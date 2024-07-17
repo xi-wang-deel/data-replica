@@ -15,6 +15,7 @@ include: "../views/dbt_deel_peo/base/prism_resource_requests.view.lkml"
 include: "../views/dbt_deel_peo/base/fact_peo_user_events_pivoted.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
+include: "../views/dbt_contracts/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -39,12 +40,12 @@ explore: peo_contracts {
     sql_on: ${peo_contracts.organization_id} = ${dim_profile.last_organization_id} ;;
   }
 
-  join: fact_contracts {
-    from: fact_contracts
+  join: dim_contracts {
+    from: dim_contracts
     view_label: "Contract"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${peo_contracts.deel_contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${peo_contracts.deel_contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   join: fact_emails {
@@ -112,7 +113,7 @@ explore: peo_contracts {
     relationship: one_to_many
     sql_on: ${peo_client_events.deel_profile_id} = ${dim_profile.profile_id} ;;
   }
-  
+
   join: salesforce_accounts {
     from: salesforce_accounts
     fields: []

@@ -10,6 +10,7 @@ include: "../views/dbt_payments/*/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
+include: "../views/dbt_contracts/*/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
@@ -50,11 +51,11 @@ explore: payroll_support_messages {
     sql_on: ${payroll_support_messages.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${payroll_support_messages.affected_employee_contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${payroll_support_messages.affected_employee_contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   join: zendesk_support_deel__events_history {
@@ -91,12 +92,12 @@ explore: data_changes_management_logs {
   view_label: "» Employment Data Changes"
   description: "This explore enables you to highlight and monitor changes in values for employee and contract personal information, as well as terms of employment data when updates occur. The data source for this dashboard is the deel_payroll_change_logs database."
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contract Types & Status"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${data_changes_management_logs.employee_contract_oid} = ${fact_contracts.contract_oid} ;;
-    fields: [fact_contracts.contract_type, fact_contracts.contract_type_group, fact_contracts.is_active_now]
+    sql_on: ${data_changes_management_logs.employee_contract_oid} = ${dim_contracts.contract_oid} ;;
+    fields: [dim_contracts.contract_type, dim_contracts.contract_type_group, dim_contracts.is_active_now]
   }
 }
 
@@ -123,19 +124,19 @@ explore: eor_offcycle_payroll_requests {
     fields: [adjustment_request_id, payroll_report_column_system_name, created_date, last_verified_date, last_verifier_email, adjustment_category_group_name, last_verification_escalation_description, last_verification_escalation_reason]
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${eor_offcycle_payroll_requests.contract_oid} = ${fact_contracts.contract_oid} ;;
-    fields: [fact_contracts.client_legal_entity_id]
+    sql_on: ${eor_offcycle_payroll_requests.contract_oid} = ${dim_contracts.contract_oid} ;;
+    fields: [dim_contracts.client_legal_entity_id]
   }
 
   join: dim_legal_entity {
     view_label: "Legal Entity Names"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
     fields: [dim_legal_entity.legal_entity_name]
   }
 }
@@ -234,25 +235,25 @@ explore: fact_payslips {
     sql_on: ${fact_payslips.payslip_id} = ${fact_eor_payslip_approvals.payslip_id} ;;
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
     type: inner
     relationship: many_to_one
-    sql_on: ${fact_payslips.contract_oid} = ${fact_contracts.contract_oid} ;;
+    sql_on: ${fact_payslips.contract_oid} = ${dim_contracts.contract_oid} ;;
   }
 
   join: dim_legal_entity {
     view_label: "Entities"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
   join: dim_gp_entities {
     view_label: "GP Entities"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+    sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
     fields: [
       dim_gp_entities.has_embedded_payroll_enabled,
       dim_gp_entities.has_pricing_set,
