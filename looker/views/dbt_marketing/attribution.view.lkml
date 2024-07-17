@@ -379,14 +379,14 @@ view: attribution {
       label: "Product Code List (Marketing Grouping)"
       description: "Marketing product grouping based on the 'Product Code List'. Multi-product SQOs are grouped under 'General / Other'."
       type: string
-      sql: case when replace(${product_code_list},'_','-')  like any ('%gp%','%pggp%') then 'GP'
-            when replace(${product_code_list},'_','-')  like any ('mob-eor','mob-sa') then 'MOB'
-                when replace(${product_code_list},'_','-')  like any ('eor') then 'EOR'
-                  when replace(${product_code_list},'_','-')  like any ('ic','shd-a','shd') then 'IC / SHD'
-                when replace(${product_code_list},'_','-')  like any ('peo-t1','peo-t2','usp','peo implementation fee','bam','prc') then 'PEO / USP'
-              when replace(${product_code_list},'_','-')  like any ('dhr','dhr-p','eng','deel hr + engage') then 'DHR'
-            else 'General / Other'
-          end;;
+      sql: case when replace(${product_code_list},'_','-')  like any ('%gp%') then 'GP'
+             when replace(${product_code_list},'_','-')  like any ('%mob%') then 'MOB'
+              when replace(${product_code_list},'_','-')  like any ('eor') then 'EOR'
+                when replace(${product_code_list},'_','-')  like any ('%ic%','%shd%') then 'IC / SHD'
+                  when replace(${product_code_list},'_','-')  like any ('%peo%','%usp%') then 'PEO / USP'
+                when replace(${product_code_list},'_','-')  like any ('%dhr%','%eng%') then 'DHR'
+              else 'General / Other'
+            end;;
     }
 
 
