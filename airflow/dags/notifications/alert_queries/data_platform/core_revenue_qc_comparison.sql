@@ -35,5 +35,5 @@ final as (
 
 select *
 from final
-where abs(diff) > 5000
+where abs(diff) > 10000
 order by abs(diff) desc

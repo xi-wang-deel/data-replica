@@ -396,7 +396,7 @@
   schedule_interval: '0 11 * * *'
   channel: C06FPFFQKS9
   message: |
-    Core Models [daily/monthly] are not aligned! cc: <@U03SVHG674M>, <@U03800LM7QD>
+    Core Models [org_product/region_product] are not aligned! cc: <@U03SVHG674M>, <@U03800LM7QD>
   query_path: alert_queries/data_platform/core_checksum_daily_to_month.sql
 
 - name: fintech_team_meeting_assignment
