@@ -6,6 +6,16 @@
     tags = ['hourly'],
 ) }}
 
+--setting the invoice types that can be used to define the credit window start date
+{% set crediting_window_invoice_types = ('BENEFITS_ADMIN_FEE',
+    'DEEL_PERCENTAGE_FEE', 'ENTITY_SETUP_SERVICE', 'EOR_DEPOSIT',
+    'EOR_FIRST_PAYMENT', 'EOR_MANAGEMENT_FEE', 'GLOBAL_PAYROLL_FEES',
+    'LEGAL_CONSULTING', 'LEGAL_EQUITY', 'MISSING_SAAS_FEE',
+    'MOBILITY_OFFCYCLE', 'OFFICE_SOLUTION_SERVICE', 'PAYMENT', 'PEO', 'SHIELD_DEPOSIT',
+    'SHIELD_PERCENTAGE_MANAGEMENT_FEE', 'SHIELD_STANDALONE_MANAGEMENT_FEE', 'US_PAYROLL',
+    'US_PAYROLL_FEE')
+    %}
+
 --------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
 with first_date_for_organization_profiles_input as ( -- noqa: PRS
     select
@@ -444,7 +454,8 @@ org_payments as ( --This CTE will group by month the first and last payment made
         lag(last_payment_or_deposit) over (partition by organization_id order by paid_month) as lag_payment_or_deposit
     from {{ ref('base_invoices') }}
     where
-        type in ('PAYMENT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+
+        type in {{ crediting_window_invoice_types }}
         and paid_at is not null
         and status != 'failed'
         and is_parent_invoice = false
