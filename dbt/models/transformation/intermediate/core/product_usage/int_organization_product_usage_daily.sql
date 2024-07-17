@@ -100,16 +100,16 @@ ic__ic_contracts_cte1 as ( -- final calculation for IC Contracts product metrics
 ),
 
 peo__peo_contracts_cte1 as ( -- final calculation for PEO Contracts product metrics
-    select
-        date,
-        organization_id,
+    select distinct
+        ca.date,
+        ca.organization_id,
         'contract' as feature_category,
         'peo_contracts' as feature_name,
         'peo_contracts_active' as input_metric_1_name,
         'total_contracts_active' as input_metric_2_name,
         'pct_active_peo_contracts' as output_metric_name,
-        peo_contracts_active as input_metric_1,
-        total_contracts_active as input_metric_2,
+        ca.peo_contracts_active as input_metric_1,
+        ca.total_contracts_active as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
             when output_metric > 0 then 'adopted'
@@ -117,8 +117,12 @@ peo__peo_contracts_cte1 as ( -- final calculation for PEO Contracts product metr
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
 
-    from contracts_active
-    where total_contracts_active > 0
+    from contracts_active as ca
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on ca.organization_id = le.organization_id
+    where
+        ca.total_contracts_active > 0
+        and le.country_code = 'US'
 ),
 
 hris__hris_contracts_cte1 as ( -- final calculation for HRIS Contracts product metrics
