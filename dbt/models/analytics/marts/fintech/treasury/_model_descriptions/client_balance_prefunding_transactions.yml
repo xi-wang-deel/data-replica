@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: client_balance_pre_funding_transactions
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      description:
+        This tables calculates the pre-funding (ONE_OFF_FUNDING) balance for each client, to calculate potential earning in notional pooling accounts.
+        The calculation is an approximation and has many assumptions, as in the same balance many transactions other than pre-funding are processed
+        Each row is a pre-funding or outgoing client_balance_transaction  
+
+    columns:
+      - name: client_balance_transaction_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__client_balance_transaction_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__organization_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__currency") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__type") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_client_balance_transactions__amount_usd") }}
+
+      - name: balance_eod_lc
+        description: |
+          {{ doc("int_client_balance_prefunding_transactions__balance_lc") }}
+
+      - name: balance_eod_usd
+        description: |
+          {{ doc("int_client_balance_prefunding_transactions__balance_usd") }}
+
+      - name: is_eod_balance
+        description: |
+          {{ doc("int_client_balance_prefunding_transactions__is_eod_balance") }}          
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__created_at") }}
+            
+            

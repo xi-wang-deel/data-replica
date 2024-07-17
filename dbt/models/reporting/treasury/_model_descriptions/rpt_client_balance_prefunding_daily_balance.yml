@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: rpt_client_balance_prefunding_daily_balance
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech
+
+      Slack Channel ID: C05BE04PLTF
+
+      description: 
+        Mart table for tracking clients currency pre-funding balances daily. 
+        Each row is the organization_id | currency end of day balance. 
+        The main goal of this table is to calculate projected balance revenue to assess Pre-funding Pay-Ins.
+
+    columns:
+      - name: prefunding_balance_id
+        description: |
+          {{ doc("rpt_client_balance_prefunding_daily_balance__prefunding_balance_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__organization_id") }}
+
+      - name: balance_eod_usd
+        description: |
+          {{ doc("int_client_balance_prefunding_transactions__balance_usd") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__currency") }}
+
+      - name: balance_date
+        description: |
+          {{ doc("rpt_client_balance_prefunding_daily_balance__balance_date") }}
+
+      - name: credit_base_rate
+        description: |
+          {{ doc("stg_api__notional_interest_rates__credit_base_rate") }}
+
+      - name: projected_interest_revenue_usd
+        description: |
+          {{ doc("rpt_client_balance_prefunding_daily_balance__projected_interest_revenue_usd") }}
+
+      - name: ratio_days_currency
+        description: |
+          {{ doc("rpt_client_balance_prefunding_daily_balance__ratio_days_currency") }}
