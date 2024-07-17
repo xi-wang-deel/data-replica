@@ -22,6 +22,7 @@ with final as (
         user_c as csm_id,
         main_poc_c as account_main_poc_contact_id,
         bdr_account_owner_c as bdr_account_owner_id,
+        peo_obm_c as peo_obm_id,
 
         -- Strings
         name as account_name,

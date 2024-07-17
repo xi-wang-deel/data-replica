@@ -196,3 +196,7 @@ Number of employees in total for the company
 {% docs stg_salesforce_deel_accounts__total_workforce_region %}
 Number of employees in total for the company in the given region (NAM, EMEA, LATAM, APAC)
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__peo_obm_id %}
+PEO onboarding manager id
+{% enddocs %}

@@ -187,3 +187,7 @@ models:
       - name: crunchbase_latest_round_money_raised_in_usd
         description: |
           {{ doc("stg_salesforce_deel_accounts__crunchbase_latest_round_money_raised_in_usd") }}
+
+      - name: peo_obm_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__peo_obm_id") }}
