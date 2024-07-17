@@ -27,6 +27,10 @@ models:
         description: |
           {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_name") }}
 
+      - name: assignment_category
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_category") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_public__admin_team_assignment_definitions__created_at") }}

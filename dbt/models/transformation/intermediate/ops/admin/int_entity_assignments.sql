@@ -2,8 +2,8 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'admin',
-    tags = ['hourly']
+    schema = 'ops',
+    tags = ['daily']
 ) }}
 
 with entity_assignments as (
@@ -26,7 +26,7 @@ final as (
         -- Strings
         e.entity_assignment_type,
         'PRM/PIM' as assigned_role,
-        l.country_code,
+        l.country_code as entity_country_code,
         l.name as entity_name,
 
         -- Numerics

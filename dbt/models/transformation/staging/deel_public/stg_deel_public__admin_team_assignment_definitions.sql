@@ -1,12 +1,27 @@
 -- stg_deel_public__admin_team_assignments_definitions.sql
 
-{{
-  config(
+{{ config(
     materialized = 'view',
     schema = 'deel_public',
     tags = ['hourly']
-  )
-}}
+) }}
+
+{% set role_mapping = {
+    'cfm': 'finance',
+    'mobility': 'mobility',
+    'visa': 'mobility',
+    'hrx': 'hrx',
+    'fintech': 'fintech',
+    'prm': 'payroll',
+    'pim': 'payroll',
+    'payroll': 'payroll',
+    'legal': 'legal',
+    'treasury': 'treasury',
+    'support': 'customer_support',
+    'regional team lead': 'hrx',
+    'country owner': 'hrx',
+    'country follower': 'hrx'
+} %}
 
 with final as (
     select
@@ -16,6 +31,13 @@ with final as (
 
         -- Strings
         name as assignment_name,
+        case
+            {% for search_term, role_category in role_mapping.items() %}
+                when contains(lower(name), '{{ search_term }}')
+                    then '{{ role_category }}'
+            {% endfor %}
+            else 'undefined'
+        end as assignment_category,
 
         -- Numerics
         -- Booleans

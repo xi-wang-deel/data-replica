@@ -2,8 +2,8 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'admin',
-    tags = ['hourly']
+    schema = 'ops',
+    tags = ['daily']
 ) }}
 
 with country_assignments as (
@@ -27,6 +27,7 @@ final as (
         -- Strings
         c.country_code,
         a.assignment_name as assigned_role,
+        a.assignment_category as assigned_role_category,
 
         -- Numerics
         -- Booleans

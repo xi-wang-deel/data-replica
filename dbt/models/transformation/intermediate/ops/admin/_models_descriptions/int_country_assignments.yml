@@ -33,6 +33,10 @@ models:
         description: |
           {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_name") }}
 
+      - name: assigned_role_category
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_category") }}
+
       - name: country_code
         description: |
           {{ doc("stg_deel_public__country_assignments__country_code") }}

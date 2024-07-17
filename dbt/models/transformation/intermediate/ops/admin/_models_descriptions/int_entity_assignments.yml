@@ -29,9 +29,9 @@ models:
         description: |
           {{ doc("int_entity_assignments__assigned_role") }}
 
-      - name: country_code
+      - name: entity_country_code
         description: |
-          {{ doc("int_entity_assignments__country_code") }}
+          {{ doc("int_entity_assignments__entity_country_code") }}
 
       - name: entity_assignment_type
         description: |
