@@ -15,7 +15,7 @@ def dbt_model_docs_test(changed_files: list):
     missing_models = []
     wrong_path_doc = []
     staging_path = "dbt/models/transformation/staging"
-    dbt_path = "dbt/models/"
+    dbt_model_path = "dbt/models/"
 
     def check_doc_files(file, expected_parent_dir: str):
         file_dir = os.path.dirname(file)
@@ -41,10 +41,10 @@ def dbt_model_docs_test(changed_files: list):
             if not os.path.isfile(yml_file):
                 missing_docs.append(yml_file)
 
-        elif file.endswith(".md") and file.startswith(dbt_path):
+        elif file.endswith(".md") and file.startswith(dbt_model_path):
             check_doc_files(file=file, expected_parent_dir="_field_descriptions")
 
-        elif file.endswith(".yml") or file.endswith(".yaml") and file.startswith(dbt_path):
+        elif (file.endswith(".yml") or file.endswith(".yaml")) and file.startswith(dbt_model_path):
             check_doc_files(file=file, expected_parent_dir="_model_descriptions")
 
     if missing_docs:
