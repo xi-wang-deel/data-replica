@@ -115,6 +115,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+aws-mwaa-local-runner/docker/config/.env.localrunner
 
 # Spyder project settings
 .spyderproject
