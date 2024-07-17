@@ -895,7 +895,8 @@ explore: eor_amendment_settings {
 }
 
 explore: eor_amendment_settings_changelog_snapshot {
-  label: "» EOR Amendment Settings Log"
+  label: "EOR Amendment Settings Log"
+  view_label: "» EOR Amendment Settings Log"
 }
 
 # VALUE FORMATS
