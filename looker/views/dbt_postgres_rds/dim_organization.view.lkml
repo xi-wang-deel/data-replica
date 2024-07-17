@@ -1401,7 +1401,7 @@ view: dim_organization {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."CREDITING_WINDOW_START_DT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREDITING_WINDOW_START_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: last_payment {
