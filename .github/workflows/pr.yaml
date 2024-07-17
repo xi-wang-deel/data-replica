@@ -211,9 +211,9 @@ jobs:
         run: |
           bash orchestration/python_lint/python_lint.sh
 
-      - name: Cancel Workflow on Failure
-        if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
-        uses: ./.github/actions/cancel-workflow
+      # - name: Cancel Workflow on Failure
+      #   if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
+      #   uses: ./.github/actions/cancel-workflow
 
   validate_configs:
     runs-on: [global-general]
@@ -278,6 +278,6 @@ jobs:
         run: |
           python3 orchestration/dbt_test/dbt_dir_test.py
 
-      - name: Cancel Workflow on Failure
-        if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
-        uses: ./.github/actions/cancel-workflow
+      # - name: Cancel Workflow on Failure
+      #   if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
+      #   uses: ./.github/actions/cancel-workflow
