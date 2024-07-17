@@ -161,10 +161,22 @@ models:
               min_value: 0
               max_value: 10
 
-      - name: has_active_approval_policy
+      - name: has_active_approval_policy_on_date
         description: |
-          {{ doc('has_active_approval_policy') }}
+          {{ doc('int_organization_deelhr_daily__has_active_approval_policy_on_date') }}
 
-      - name: has_sub_feature_adoption
+      - name: has_sub_feature_adoption_on_date
         description: |
-          {{ doc('has_sub_feature_adoption') }}
+          {{ doc('int_organization_deelhr_daily__has_sub_feature_adoption_on_date') }}
+
+      - name: has_active_approval_policy_on_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_active_approval_policy_on_date') }}
+
+      - name: has_substitute_approver_configured_on_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_substitute_approver_configured_on_date') }}
+
+      - name: has_policy_engagement_on_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_policy_engagement_on_date') }}

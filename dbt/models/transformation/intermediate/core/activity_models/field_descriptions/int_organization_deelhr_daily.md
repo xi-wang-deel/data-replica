@@ -148,10 +148,6 @@ Total count of features used by an organization
 The primary product code of the product. Mapping done via seed (search_keywords_business_units_product_code_mapping)
 {% enddocs %}
 
-{% docs has_active_approval_policy %}
-Organizations with an active approval policy
-{% enddocs %}
-
 {% docs has_sub_feature_adoption %}
 Organizations who meet the following criteria:
     1. Substitute Approver configured
@@ -162,4 +158,18 @@ Organizations who meet the following criteria:
     6. Have reminders turned on
 {% enddocs %}
 
+{% docs int_organization_deelhr_daily__has_sub_feature_adoption_on_date %}
+Indicates whether the organization has adopted sub-features on the specified date
+{% enddocs %}
 
+{% docs int_organization_deelhr_daily__has_active_approval_policy_on_date %}
+Indicates whether the organization has an active approval policy on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_substitute_approver_configured_on_date %}
+Indicates whether the organization has a substitute approver configured on the specified date
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_policy_engagement_on_date %}
+Indicates whether the organization has policy engagement on the specified date
+{% enddocs %}

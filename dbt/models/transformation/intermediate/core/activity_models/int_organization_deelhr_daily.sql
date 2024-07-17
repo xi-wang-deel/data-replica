@@ -317,6 +317,14 @@ logins as ( -- calculating the number of logins per organization by date
     group by mapping.organization_id, events.created_at::date
 ),
 
+policy_engagement as ( -- policies with engagement
+    select
+        organization_id,
+        coalesce(created_at::date, modified_at::date) as engagement_date
+    from {{ ref('stg_deel_public__approval_policies') }}
+    qualify row_number() over (partition by organization_id order by coalesce(created_at::date, modified_at::date) desc) = 1
+),
+
 approval_policies as ( -- organizations with an active approval policy
     select distinct
         policies.organization_id,
@@ -342,6 +350,7 @@ substitute_approver_configured as ( -- organizations with a policy that has a su
     where
         approval_policy_id in (select approval_policy_id from approval_policy_substitutes)
         and modified_by != -100
+    group by all
 ),
 
 approval_policy_levels as ( -- policies with multiple approval levels
@@ -483,8 +492,11 @@ final as (
         (custom_role_assignments.count_custom_role_assignments > 0) as is_custom_role_assigned_on_date,
 
         -- approval policies
-        iff(approval_policies.organization_id is not null, true, false) as has_active_approval_policy,
-        iff(sub_feature_adoption.organization_id is not null, true, false) as has_sub_feature_adoption,
+        iff(approval_policies.organization_id is not null, true, false) as has_active_approval_policy_on_date,
+        iff(sub_feature_adoption.organization_id is not null, true, false) as has_sub_feature_adoption_on_date,
+        iff(policy_engagement.organization_id is not null, true, false) as has_policy_engagement_on_date,
+        iff(substitute_approver_configured.organization_id is not null, true, false) as has_substitute_approver_configured_on_date,
+
 
         -- returning non-null values of the payload:activated field for each organization
         -- then propagating the value to the next non-null value (continuous lag)
@@ -591,6 +603,14 @@ final as (
             on
                 cross_join.organization_id = sub_feature_adoption.organization_id
                 and cross_join.date = sub_feature_adoption.date
+        left join policy_engagement
+            on
+                cross_join.organization_id = policy_engagement.organization_id
+                and cross_join.date = policy_engagement.engagement_date
+        left join substitute_approver_configured
+            on
+                cross_join.organization_id = substitute_approver_configured.organization_id
+                and cross_join.date = substitute_approver_configured.date
 )
 
 select *
