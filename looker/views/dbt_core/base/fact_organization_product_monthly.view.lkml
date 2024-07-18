@@ -1,6 +1,6 @@
 view: fact_organization_product_monthly {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_core.fact_organization_product_monthly
+   -- if dev -- analytics.dbt_core.fact_organization_product_monthly
    -- if prod -- analytics.dbt_core.fact_organization_product_monthly
    ;;
 
@@ -547,7 +547,7 @@ view: fact_organization_product_monthly {
   dimension: expected_mrr_closed_won_non_additive {
     type: number
     hidden: yes
-    sql: ${TABLE}.expected_mrr_closed_won_closed_won ;;
+    sql: ${TABLE}.expected_mrr_closed_won ;;
     description: ""
   }
 

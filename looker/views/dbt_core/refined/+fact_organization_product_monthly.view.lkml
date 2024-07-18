@@ -28,7 +28,7 @@ dimension: has_product {
     group_label: "Contracts"
     label: "# Contracts Active Monthly"
     description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.contracts_active_monthly ;;
     drill_fields: [detail*, count_contracts_active_monthly]
   }
@@ -37,7 +37,7 @@ dimension: has_product {
     group_label: "Contracts"
     label: "# Contracts New"
     description: "Distinct count of new contracts (activated) for an organization in a given time period."
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.contracts_new ;;
     drill_fields: [detail*, count_contracts_new]
   }
@@ -46,7 +46,7 @@ dimension: has_product {
     group_label: "Contracts"
     label: "# Contracts Ended"
     description: "Count of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.contracts_ended ;;
     drill_fields: [detail*, count_contracts_ended]
   }
@@ -55,7 +55,7 @@ dimension: has_product {
     group_label: "Contracts"
     label: "# Terminations"
     description: "Count of terminations executed by an organization in given time period. This is captured across all contacts types."
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.terminations_executed ;;
     drill_fields: [detail*, count_terminations_executed]
   }
@@ -64,7 +64,7 @@ dimension: has_product {
     group_label: "Contracts"
     label: "# Terminations Addressable"
     description: "Count of addressable terminations executed by an organization in given time period. This is captured across all contract types. Addressable logic is defined per contract type."
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.terminations_addressable_executed ;;
     drill_fields: [detail*, count_terminations_addressable_executed]
   }
@@ -73,7 +73,7 @@ dimension: has_product {
     group_label: "Product Usage"
     label: "# Engage Plugins Active Monthly"
     description: "Distinct count of engage plugins with a status = active in a given month"
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.engage_plugins_active_monthly ;;
     drill_fields: [detail*, count_engage_plugins_active_monthly]
   }
@@ -82,7 +82,7 @@ dimension: has_product {
     group_label: "Zendesk Tickets"
     label: "# ZD Tickets Created"
     description: "Count of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.zd_tickets_created ;;
     drill_fields: [detail*, count_zd_tickets_created]
   }
@@ -91,7 +91,7 @@ dimension: has_product {
     group_label: "Zendesk Tickets"
     label: "# ZD Tickets Escalated"
     description: "Count of Zendesk tickets escalated to the first assigned escalation agent in a given time range"
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.zd_tickets_first_escalated ;;
     drill_fields: [detail*, count_zd_tickets_first_escalated]
   }
@@ -110,7 +110,7 @@ dimension: has_product {
     group_label: "Product CSAT"
     label: "# Reviews"
     description: "Count of total CSAT reviews recorded for an organization in a given time period. This metric is tracked by the day of submission."
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.csat_reviews_submitted ;;
     drill_fields: [detail*, count_csat_reviews_submitted]
   }
@@ -119,7 +119,7 @@ dimension: has_product {
     group_label: "Product CSAT"
     label: "# Reviews Good"
     description: "Count of CSAT reviews recorded with a `good` rating for an organization in a given time period. This metric is tracked by the day of submission."
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.csat_reviews_submitted_good ;;
     drill_fields: [detail*, count_csat_reviews_submitted_good]
   }
@@ -128,7 +128,7 @@ dimension: has_product {
     group_label: "Product CSAT"
     label: "# Reviews Bad"
     description: "Count of CSAT reviews recorded with a `bad` rating for an organization in a given time period. This metric is tracked by the day of submission."
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.csat_reviews_submitted_bad ;;
     drill_fields: [detail*, count_csat_reviews_submitted_bad]
   }
@@ -137,16 +137,26 @@ dimension: has_product {
     group_label: "Product CSAT"
     label: "# Reviews Neutral"
     description: "Count of CSAT reviews recorded with a `nuetral` rating for an organization in a given time period. This metric is tracked by the day of submission."
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.csat_reviews_submitted_neutral ;;
     drill_fields: [detail*, count_csat_reviews_submitted_neutral]
+  }
+
+  measure: pct_csat_reviews_good {
+    group_label: "Product CSAT"
+    label: "% CSAT Reviews Good"
+    description: "The percent of CSAT reviews that were good in a given time range. The denominator for this metric is total CSAT review count."
+    type: number
+    value_format_name: percent_0
+    sql: ${count_csat_reviews_submitted_good} / nullif(${count_csat_reviews_submitted}, 0) ;;
+    drill_fields: [detail*, count_csat_reviews_submitted_good, count_csat_reviews_submitted_bad, count_csat_reviews_submitted]
   }
 
   measure: count_contracts_payable {
     group_label: "Contracts"
     label: "# Contracts Payable"
     description: "Distinct count of contracts with paid/issued invoices in a given month paid by the organization"
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.contracts_payable ;;
     drill_fields: [detail*, count_contracts_payable]
   }
@@ -155,7 +165,7 @@ dimension: has_product {
     group_label: "Invoices"
     label: "# Invoices Issued"
     description: "Count of invoices issued for an organization"
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.invoices_issued ;;
     drill_fields: [detail*, count_invoices_issued]
   }
@@ -164,7 +174,7 @@ dimension: has_product {
     group_label: "Invoices"
     label: "$ Invoices Issued"
     description: "Sum of invoice [$] amount issued for an organization"
-    type: sum
+    type: sum_distinct
     value_format_name: currency_value_format
     sql: ${TABLE}.invoice_issued_amount_usd ;;
     drill_fields: [detail*, sum_invoice_issued_amount_usd]
@@ -174,7 +184,7 @@ dimension: has_product {
     group_label: "GMV"
     label: "$ GMV"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open"
-    type: sum
+    type: sum_distinct
     value_format_name: currency_value_format
     sql: ${TABLE}.gmv_amount_usd ;;
     drill_fields: [detail*, sum_gmv_amount_usd]
@@ -184,7 +194,7 @@ dimension: has_product {
     group_label: "GMV"
     label: "$ GMV Paid"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid only"
-    type: sum
+    type: sum_distinct
     value_format_name: currency_value_format
     sql: ${TABLE}.gmv_paid_amount_usd ;;
     drill_fields: [detail*, sum_gmv_paid_amount_usd]
@@ -194,7 +204,7 @@ dimension: has_product {
     group_label: "GMV"
     label: "$ GMV Processing"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are processing only"
-    type: sum
+    type: sum_distinct
     value_format_name: currency_value_format
     sql: ${TABLE}.gmv_processing_amount_usd ;;
     drill_fields: [detail*, sum_gmv_processing_amount_usd]
@@ -204,7 +214,7 @@ dimension: has_product {
     group_label: "GMV"
     label: "$ GMV Pending"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are pending only"
-    type: sum
+    type: sum_distinct
     value_format_name: currency_value_format
     sql: ${TABLE}.gmv_pending_amount_usd ;;
     drill_fields: [detail*, sum_gmv_pending_amount_usd]
@@ -214,7 +224,7 @@ dimension: has_product {
     group_label: "GMV"
     label: "$ GMV Open"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are open only"
-    type: sum
+    type: sum_distinct
     value_format_name: currency_value_format
     sql: ${TABLE}.gmv_open_amount_usd ;;
     drill_fields: [detail*, sum_gmv_open_amount_usd]
@@ -224,7 +234,7 @@ dimension: has_product {
     group_label: "Revenue"
     label: "$ SaaS Revenue"
     description: "Sum of total SAAS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = SaaS Subscription."
-    type: sum
+    type: sum_distinct
     value_format_name: currency_value_format
     sql: ${TABLE}.saas_revenue_usd ;;
     drill_fields: [detail*, sum_saas_revenue_usd]
@@ -234,7 +244,7 @@ dimension: has_product {
     group_label: "Revenue"
     label: "$ Service Revenue"
     description: "Sum of total Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = Services."
-    type: sum
+    type: sum_distinct
     value_format_name: currency_value_format
     sql: ${TABLE}.service_revenue_usd ;;
     drill_fields: [detail*, sum_service_revenue_usd]
@@ -244,7 +254,7 @@ dimension: has_product {
     group_label: "Revenue"
     label: "$ Revenue"
     description: "Sum of total revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams."
-    type: sum
+    type: sum_distinct
     value_format_name: currency_value_format
     sql: ${TABLE}.revenue_usd ;;
     drill_fields: [detail*, sum_revenue_usd]
@@ -256,7 +266,7 @@ dimension: has_product {
     description: "Sum of total ARR recognized for an organization, revenue where is_arr = true and multiplied by 12.
 
     Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
-    type: sum
+    type: sum_distinct
     value_format_name: currency_value_format
     sql: ${TABLE}.arr_usd ;;
     drill_fields: [detail*, sum_arr_usd]
@@ -277,7 +287,7 @@ dimension: has_product {
     group_label: "Contracts"
     label: "# Contracts w/ Revenue"
     description: "Sum of contracts that generated revenue above $0 in a given month"
-    type: sum
+    type: sum_distinct
     sql: ${TABLE}.contracts_generating_revenue ;;
     drill_fields: [detail*, count_contracts_generating_revenue, sum_revenue_usd]
   }
@@ -336,7 +346,7 @@ dimension: has_product {
   measure: sum_saas_revenue_usd_0m {
     group_label: "Retention"
     label: "$ SaaS Revenue 0m"
-    type: sum
+    type: sum_distinct
     sql: ${saas_revenue_usd_0m};;
     description: "Sum of saas revenue at the start of a period"
   }
@@ -344,7 +354,7 @@ dimension: has_product {
   measure: sum_saas_revenue_usd_12m {
     group_label: "Retention"
     label: "$ SaaS Revenue 12m"
-    type: sum
+    type: sum_distinct
     sql: ${saas_revenue_usd_0m};;
     description: "Sum of saas revenue at the end of the period"
   }
@@ -366,7 +376,7 @@ dimension: has_product {
   measure: opportunities_closed_won {
     group_label: "Opportunities - Closed Won"
     label: "# Opportunities Closed Won"
-    type: sum
+    type: sum_distinct
     sql: case when ${has_product} then ${opportunities_closed_won_non_additive}
       else ${fact_organization_monthly.opportunities_closed_won} end ;;
     description: "Number of Closed Won opportunities"
@@ -374,7 +384,7 @@ dimension: has_product {
 
   measure: opportunities_closed {
     group_label: "Opportunities - Closed Won"
-    type: sum
+    type: sum_distinct
     sql: case when ${has_product} then ${opportunities_closed_non_additive}
       else ${fact_organization_monthly.opportunities_closed} end ;;
     description: "Number of Closed opportunities"
@@ -382,7 +392,7 @@ dimension: has_product {
 
   measure: opportunities_new_business_closed {
     group_label: "Opportunities - Closed Won"
-    type: number
+    type: sum_distinct
     hidden: yes
     sql: case when ${has_product} then ${opportunities_new_business_closed_non_additive}
       else ${fact_organization_monthly.opportunities_new_business_closed} end ;;
@@ -391,7 +401,7 @@ dimension: has_product {
 
   measure: opportunities_expansion_closed {
     group_label: "Opportunities - Closed Won"
-    type: number
+    type: sum_distinct
     hidden: yes
     sql: case when ${has_product} then ${opportunities_expansion_closed_non_additive}
       else ${fact_organization_monthly.opportunities_expansion_closed} end ;;
@@ -400,7 +410,7 @@ dimension: has_product {
 
   measure: opportunities_cross_sell_closed {
     group_label: "Opportunities - Closed Won"
-    type: number
+    type: sum_distinct
     hidden: yes
     sql: case when ${has_product} then ${opportunities_cross_sell_closed_non_additive}
       else ${fact_organization_monthly.opportunities_cross_sell_closed} end ;;
@@ -411,7 +421,7 @@ dimension: has_product {
     group_label: "Opportunities - Closed Won"
     hidden: yes
     label: "# xSell Opps Closed Won"
-    type: number
+    type: sum_distinct
     sql: case when ${has_product} then ${opportunities_cross_sell_closed_won_non_additive}
       else ${fact_organization_monthly.opportunities_cross_sell_closed_won} end ;;
     description: "Number of Closed Won Cross-Sell opportunities"
@@ -421,7 +431,7 @@ dimension: has_product {
     group_label: "Opportunities - Closed Won"
     hidden: yes
     label: "# NewBiz Opps Closed Won"
-    type: number
+    type: sum_distinct
     sql: case when ${has_product} then ${opportunities_new_business_closed_won_non_additive}
       else ${fact_organization_monthly.opportunities_new_business_closed_won} end ;;
     description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
@@ -431,7 +441,7 @@ dimension: has_product {
     group_label: "Opportunities - Closed Won"
     hidden: yes
     label: "# Expansion Opps Closed Won"
-    type: number
+    type: sum_distinct
     sql: case when ${has_product} then ${opportunities_expansion_closed_won_non_additive}
       else ${fact_organization_monthly.opportunities_expansion_closed_won} end ;;
     description: "Number of Expansion opportunities that have been Closed Won. Expansion in this context means that the account has had a previous
@@ -481,14 +491,14 @@ dimension: has_product {
   measure: sum_expected_mrr_closed_won {
     group_label: "Opportunities - Closed Won"
     label: "$ Expected MRR Won"
-    type: sum
+    type: sum_distinct
     sql: ${expected_mrr_closed_won_non_additive} ;;
   }
 
   measure: sum_expected_employees_closed_won {
     group_label: "Opportunities - Closed Won"
     label: "$ Expected Employees Won"
-    type: sum
+    type: sum_distinct
     sql: ${line_item_quantity_closed_won_non_additive} ;;
   }
 
