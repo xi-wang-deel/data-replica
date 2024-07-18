@@ -1,6 +1,22 @@
-include: "/looker/views/dbt_core/base/fact_organization_monthly.view.lkml"
+include: "/looker/views/dbt_core/base/fact_organization_product_monthly.view.lkml"
 
-view: +fact_organization_monthly {
+view: +fact_organization_product_monthly {
+
+##################
+#----CUSTOM DIMENSIONS----#
+##################
+
+dimension: has_product {
+    hidden: yes
+    type: yesno
+    sql: {% if primary_product_code._is_selected or primary_product_code._is_filtered or business_unit._is_selected or business_unit._is_filtered %}
+          true
+        {% else %}
+          false
+        {% endif %} ;;
+  }
+
+
 
 ##################
 #----CORE MEASURES----#
@@ -345,6 +361,137 @@ view: +fact_organization_monthly {
     value_format_name: percent_1
   }
 
+# Non additive measures   ((product_selection._parameter_value == "'Business Unit'" or product_selection._parameter_value == "'Primary Product'")
+
+  measure: opportunities_closed_won {
+    group_label: "Opportunities - Closed Won"
+    label: "# Opportunities Closed Won"
+    type: sum
+    sql: case when ${has_product} then ${opportunities_closed_won_non_additive}
+      else ${fact_organization_monthly.opportunities_closed_won} end ;;
+    description: "Number of Closed Won opportunities"
+  }
+
+  measure: opportunities_closed {
+    group_label: "Opportunities - Closed Won"
+    type: sum
+    sql: case when ${has_product} then ${opportunities_closed_non_additive}
+      else ${fact_organization_monthly.opportunities_closed} end ;;
+    description: "Number of Closed opportunities"
+  }
+
+  measure: opportunities_new_business_closed {
+    group_label: "Opportunities - Closed Won"
+    type: number
+    hidden: yes
+    sql: case when ${has_product} then ${opportunities_new_business_closed_non_additive}
+      else ${fact_organization_monthly.opportunities_new_business_closed} end ;;
+    description: "Number of Closed new business opportunities"
+  }
+
+  measure: opportunities_expansion_closed {
+    group_label: "Opportunities - Closed Won"
+    type: number
+    hidden: yes
+    sql: case when ${has_product} then ${opportunities_expansion_closed_non_additive}
+      else ${fact_organization_monthly.opportunities_expansion_closed} end ;;
+    description: "Number of Closed new business opportunities"
+  }
+
+  measure: opportunities_cross_sell_closed {
+    group_label: "Opportunities - Closed Won"
+    type: number
+    hidden: yes
+    sql: case when ${has_product} then ${opportunities_cross_sell_closed_non_additive}
+      else ${fact_organization_monthly.opportunities_cross_sell_closed} end ;;
+    description: "Number of Closed new business opportunities"
+  }
+
+  measure: opportunities_cross_sell_closed_won {
+    group_label: "Opportunities - Closed Won"
+    hidden: yes
+    label: "# xSell Opps Closed Won"
+    type: number
+    sql: case when ${has_product} then ${opportunities_cross_sell_closed_won_non_additive}
+      else ${fact_organization_monthly.opportunities_cross_sell_closed_won} end ;;
+    description: "Number of Closed Won Cross-Sell opportunities"
+  }
+
+  measure: opportunities_new_business_closed_won {
+    group_label: "Opportunities - Closed Won"
+    hidden: yes
+    label: "# NewBiz Opps Closed Won"
+    type: number
+    sql: case when ${has_product} then ${opportunities_new_business_closed_won_non_additive}
+      else ${fact_organization_monthly.opportunities_new_business_closed_won} end ;;
+    description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
+  }
+
+  measure: opportunities_expansion_closed_won {
+    group_label: "Opportunities - Closed Won"
+    hidden: yes
+    label: "# Expansion Opps Closed Won"
+    type: number
+    sql: case when ${has_product} then ${opportunities_expansion_closed_won_non_additive}
+      else ${fact_organization_monthly.opportunities_expansion_closed_won} end ;;
+    description: "Number of Expansion opportunities that have been Closed Won. Expansion in this context means that the account has had a previous
+    Closed Won opportunity for the same primary product   "
+  }
+
+
+  measure: opportunity_win_rate {
+    group_label: "Opp Pipeline Ratios"
+    label: "% Opportunity Win Rate"
+    type: number
+    sql: ${opportunities_closed_won} / nullif(${opportunities_closed}, 0)  ;;
+    description: "% of closed opportunities that were won"
+    value_format_name: percent_1
+  }
+
+  measure: opportunity_new_business_win_rate {
+    group_label: "Opp Pipeline Ratios"
+    label: "% NewBiz Win Rate"
+    type: number
+    hidden: yes
+    sql: ${opportunities_new_business_closed_won} / nullif(${opportunities_new_business_closed}, 0)  ;;
+    description: "% of closed New Business opportunities that were won"
+    value_format_name: percent_1
+  }
+
+  measure: opportunity_expansion_win_rate {
+    group_label: "Opp Pipeline Ratios"
+    label: "% Expansion Win Rate"
+    type: number
+    hidden: yes
+    sql: ${opportunities_expansion_closed_won} / nullif(${opportunities_expansion_closed}, 0)  ;;
+    description: "% of closed Expansion opportunities that were won"
+    value_format_name: percent_1
+  }
+
+  measure: opportunity_cross_sell_win_rate {
+    group_label: "Opp Pipeline Ratios"
+    label: "% x-Sell Win Rate"
+    type: number
+    hidden: yes
+    sql: ${opportunities_cross_sell_closed_won} / nullif(${opportunities_cross_sell_closed}, 0)  ;;
+    description: "% of closed Cross Sell opportunities that were won"
+    value_format_name: percent_1
+  }
+
+  measure: sum_expected_mrr_closed_won {
+    group_label: "Opportunities - Closed Won"
+    label: "$ Expected MRR Won"
+    type: sum
+    sql: ${expected_mrr_closed_won_non_additive} ;;
+  }
+
+  measure: sum_expected_employees_closed_won {
+    group_label: "Opportunities - Closed Won"
+    label: "$ Expected Employees Won"
+    type: sum
+    sql: ${line_item_quantity_closed_won_non_additive} ;;
+  }
+
 #}
 
 ##################
@@ -401,7 +548,7 @@ view: +fact_organization_monthly {
       {% endif %} ;;
   }
 
-  dimension: date_granularity_dynamic{
+  dimension: date_granularity_dynamic {
     group_label: "Dynamic Dimensions"
     description: "Date field that can be set to a specified aggregate level via parameter selection."
     label: "{%
@@ -418,7 +565,7 @@ view: +fact_organization_monthly {
     {% elsif date_granularity_param._parameter_value == 'Yearly' %}
       ${reporting_year}
     {% else %}
-      ${reporting_date}
+      ${reporting_month}
     {% endif %} ;;
   }
 

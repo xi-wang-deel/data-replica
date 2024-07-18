@@ -19,8 +19,9 @@ access_grant: can_view_region_model {
 
 ## CODEOWNERS = Trevor Pahigian, Petter Premberg, Elijah Evans
 
-explore: fact_organization_monthly {
+explore: fact_organization_product_monthly {
   label: "Core Deel KPIs (Monthly KPIs by Org)"
+  view_label: ">> Core Monthly KPIs - by Org / BU / Product"
   description: "
   We have prepared a model at the granularity of month, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
 
@@ -28,18 +29,23 @@ explore: fact_organization_monthly {
 
   Additionally, we join to views like salesforce user and organization for additional metadata.
   "
+  join: fact_organization_monthly {
+    relationship: many_to_one
+    sql_on: ${fact_organization_product_monthly.reporting_month} = ${fact_organization_monthly.reporting_month}
+    and ${fact_organization_product_monthly.organization_id} = ${fact_organization_monthly.organization_id};;
+  }
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_organization_monthly.organization_id} = to_char(${dim_organization.organization_id}) ;;
+    sql_on: ${fact_organization_product_monthly.organization_id} = to_char(${dim_organization.organization_id}) ;;
   }
   join: dim_salesforce_user {
     view_label: "Account Owner"
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_organization_monthly.account_owner_id} = ${dim_salesforce_user.user_id} ;;
+    sql_on: ${fact_organization_product_monthly.account_owner_id} = ${dim_salesforce_user.user_id} ;;
   }
   join: dim_salesforce_user_csm {
     from: dim_salesforce_user
