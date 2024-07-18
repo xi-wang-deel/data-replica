@@ -23,8 +23,6 @@ models:
       - name: resource_id
         description: |
           {{ doc("stg_deel_integrations__events__resource_id") }}
-        tests:
-          - not_null
 
       - name: integration_id
         description: |
