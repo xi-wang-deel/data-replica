@@ -533,6 +533,16 @@ view: fact_jira_issues {
     Business Owner: abdur.siddiqui@deel.com"
   }
 
+  dimension: customfield_12636_reason_for_rejection {
+    label: "Reason for Rejection"
+    type: string
+    sql: ${TABLE}.customfield_12636_reason_for_rejection ;;
+    description: "Service Desk: Reason for Rejection -
+    Field: Reason for Rejection
+    Source: JIRA  -customfield_12636-
+    Business Owner: jaime.trope@deel.com"
+  }
+
   dimension: is_msa_negotiated_in_ms_word_required {
     type: yesno
     label: "Is MSA required to be negotiated using MS Word?"

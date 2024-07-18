@@ -2557,6 +2557,33 @@ view: +tickets {
     description: "Percentage of tickets that took less than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved over total solved tickets"
   }
 
+  dimension: are_hours_to_solve_less_6 {
+    label: "Is solved within 6hs ?"
+    type: yesno
+    sql: ${hours_minutes_seconds_to_solve} <= 0.2511;;
+    group_label: "Processing times"
+    description: "Hs between ticket Creation & Solved are less than 6hs"
+  }
+
+  measure: count_less_than_6_hs_to_solve {
+    type: count
+    label: "Count solved within 6hs"
+    group_label: "Time to Solve"
+    filters: [is_solved: "Yes", are_hours_to_solve_less_6: "Yes"]
+    drill_fields: [response_detail*]
+    description: "Count tickets in 'solved' status that took less than 6 hours from initially assigned to solved or closed"
+  }
+
+  measure: pct_solved_within_6hs {
+    label: "% solved within 6hs"
+    group_label: "Time to Solve"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_less_than_6_hs_to_solve}/nullif(${count_solved_tickets},0) * 100 ;;
+    drill_fields: [response_detail*, hours_minutes_seconds_to_solve]
+    description: "Percentage of tickets that took less than 24 hours from initially assigned to solved or closed "
+  }
+
   measure: my_avg_days_to_solve {
     type: average
     sql: CASE WHEN ${assignee.name} = {% parameter name_select %} THEN ${days_to_solve}
