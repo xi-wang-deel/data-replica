@@ -41,7 +41,7 @@ services:
               target: "/usr/local/airflow/startup/startup.sh"
             - type: bind
               source: "~/.dbt/profiles.yml"
-              target: "/usr/local/deel_user_files/profiles.yml"
+              target: "/usr/local/airflow/dbt/profiles.yml"
             - type: bind
               source: "~/rsa_snowflake_key.p8"
               target: "/usr/local/deel_user_files/rsa_snowflake_key.p8"
