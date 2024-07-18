@@ -21,6 +21,7 @@ include: "../views/dbt_jira/base/fact_jira_issues.view.lkml"
 include: "../views/dbt_zendesk/base/tickets.view.lkml"
 include: "../views/dbt_zendesk/base/zendesk_support_deel__events_history.view.lkml"
 include: "../views/dbt_zendesk/refined/+zendesk_support_deel__events_history.view.lkml"
+include: "../views/dbt_ops/base/*.view.lkml"
 
 
 
@@ -1291,7 +1292,7 @@ explore: fact_payroll_implement_quality_score {
 
   join: dim_gp_entities {
     view_label: "GP Legal Entities"
-    type: inner
+    type: left_outer
     relationship: one_to_one
     sql_on: ${fact_payroll_implement_quality_score.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
@@ -1302,6 +1303,16 @@ explore: fact_payroll_implement_quality_score {
     relationship: many_to_one
     sql_on: ${dim_gp_entities.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: dim_country_assignments {
+    view_label: "Country Teams"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_country_assignments.country_code} = ${dim_gp_entities.country_code} ;;
+    sql_where: ${dim_country_assignments.assigned_role} = 'Payroll Team Lead' ;;
+
+  }
+
   }
 
 explore: derived_g2n_report_item_variances {
