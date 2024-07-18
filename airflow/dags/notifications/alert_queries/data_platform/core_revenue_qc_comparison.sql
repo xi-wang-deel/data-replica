@@ -4,7 +4,7 @@ with incremental_metrics as (
         reporting_month,
         business_unit || reporting_month as unique_key,
         round(sum(revenue_usd),0) as rev_analytics
-    from analytics.dbt_core.fact_organization_monthly
+    from analytics.dbt_core.fact_organization_product_monthly
     where true
     group by all
 ),

@@ -46,7 +46,7 @@ organizations as ( -- get active organizations
         count(distinct case when is_organization_payable_monthly = true then organization_id end) as payable_organizations,
         count(distinct case when is_organization_new = true then organization_id end) as new_organizations
 
-    from {{ ref('fact_organization_monthly') }}
+    from {{ ref('fact_organization_product_monthly') }}
     group by all
 ),
 

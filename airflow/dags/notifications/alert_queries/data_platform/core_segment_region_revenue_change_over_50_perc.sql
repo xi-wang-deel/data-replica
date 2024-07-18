@@ -5,7 +5,7 @@ with metrics as (
         reporting_month,
         segment || region || reporting_month as unique_key,
         round(sum(revenue_usd),0) as rev
-    from analytics.dbt_core.fact_organization_monthly
+    from analytics.dbt_core.fact_organization_product_monthly
     where
         true
         and reporting_month between (date_trunc(month, current_date) - interval '2 months')

@@ -9,7 +9,7 @@ models:
 
       Model Description: 
       
-      We have prepared a model at the granularity of month, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
+      We have prepared a model at the granularity of month and organization. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
       
       This model contains information pertaining to various domains, Contracts, CSAT, Invoices, HR, Revenue, etc. in the goal to define a SSOT to be used across the Data Platform. 
       
@@ -23,30 +23,18 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("fact_organization_monthly__unique_key") }}
+          {{ doc("fact_organization_product_monthly__unique_key") }}
         tests:
           - unique
           - not_null
 
-      - name: organization_month_key
-        description: |
-          {{ doc("int_organization_spine_monthly__organization_month_key") }} 
-
       - name: date
         description: |
-          {{ doc("fact_organization_monthly__date") }} 
+          {{ doc("fact_organization_product_monthly__date") }} 
 
       - name: organization_id
         description: |
-          {{ doc("deel_public_organization__id") }}
-
-      - name: business_unit
-        description: |
-          {{ doc("business_units__business_unit") }}        
-
-      - name: primary_product_code
-        description: |
-          {{ doc("business_units__primary_product_code") }}          
+          {{ doc("deel_public_organization__id") }}       
 
       - name: segment
         description: |
@@ -59,165 +47,3 @@ models:
       - name: sub_region
         description: |
           {{ doc("int_organization_salesforce__account_owner_sub_region") }}
-
-      - name: contracts_active_monthly
-        description: |
-          {{ doc("int_organization_contracts_monthly__contracts_active_monthly") }}
-
-      - name: contracts_new
-        description: |
-          {{ doc("int_organization_contracts_daily__contracts_new") }}
-
-      - name: contracts_ended
-        description: |
-          {{ doc("int_organization_contracts_daily__contracts_ended") }}                    
-
-      - name: terminations_executed
-        description: |
-          {{ doc("int_organization_contracts_daily__terminations_executed") }}
-
-      - name: terminations_addressable_executed
-        description: |
-          {{ doc("int_organization_contracts_daily__terminations_addressable_executed") }}
-
-      - name: engage_plugins_active_monthly
-        description: |
-          {{ doc("int_organization_engage_monthly__engage_plugins_active_monthly") }}
-
-      - name: zd_tickets_created
-        description: |
-          {{ doc("int_organization_zd_tickets_daily__zd_tickets_created") }}
-
-      - name: zd_tickets_first_escalated
-        description: |
-          {{ doc("int_organization_zd_tickets_daily__zd_tickets_first_escalated") }}                 
-
-      - name: csat_reviews_submitted
-        description: |
-          {{ doc("int_organization_csat_daily__csat_reviews_submitted") }}
-
-      - name: csat_reviews_submitted_good
-        description: |
-          {{ doc("int_organization_csat_daily__csat_reviews_submitted_good") }}
-
-      - name: csat_reviews_submitted_bad
-        description: |
-          {{ doc("int_organization_csat_daily__csat_reviews_submitted_bad") }}
-
-      - name: csat_reviews_submitted_neutral
-        description: |
-          {{ doc("int_organization_csat_daily__csat_reviews_submitted_neutral") }}
-
-      - name: contracts_payable
-        description: |
-          {{ doc("int_organization_payables_monthly__contracts_payable") }}
-
-      - name: has_contracts_payable_monthly
-        description: |
-          {{ doc("int_organization_payables_monthly__has_contracts_payable_monthly") }}
-
-      - name: golden_deel_points
-        description: |
-          {{ doc("int_organization_golden_deel_monthly__golden_deel_points") }}
-
-      - name: is_organization_golden
-        description: |
-          {{ doc("int_organization_golden_deel_monthly__is_organization_golden") }}
-
-      - name: invoices_issued
-        description: |
-          {{ doc("int_organization_payables_monthly__invoices_issued") }}
-
-      - name: invoice_issued_amount_usd
-        description: |
-          {{ doc("int_organization_payables_monthly__invoice_issued_amount_usd") }}
-
-      - name: gmv_amount_usd
-        description: |
-          {{ doc("int_organization_gmv_daily__gmv_amount_usd") }}
-
-      - name: gmv_paid_amount_usd
-        description: |
-          {{ doc("int_organization_gmv_daily__gmv_paid_amount_usd") }}
-
-      - name: gmv_processing_amount_usd
-        description: |
-          {{ doc("int_organization_gmv_daily__gmv_processing_amount_usd") }}
-
-      - name: gmv_pending_amount_usd
-        description: |
-          {{ doc("int_organization_gmv_daily__gmv_pending_amount_usd") }}
-
-      - name: gmv_open_amount_usd
-        description: |
-          {{ doc("int_organization_gmv_daily__gmv_open_amount_usd") }}
-
-      - name: contracts_generating_revenue
-        description: |
-          {{ doc("int_organization_revenue_monthly__contracts_generating_revenue") }}
-
-      - name: saas_revenue_usd
-        description: |
-          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
-
-      - name: service_revenue_usd
-        description: |
-          {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
-
-      - name: revenue_usd
-        description: |
-          {{ doc("int_contract_revenue_daily__revenue_usd") }}
-
-      - name: arr_usd
-        description: |
-          {{ doc("int_contract_revenue_daily__arr_usd") }}
-
-      - name: is_organization_active_monthly
-        description: |
-          {{ doc("fact_organization_monthly__is_organization_active_monthly") }}
-
-      - name: is_organization_payable_monthly
-        description: |
-          {{ doc("int_organization_payables_monthly__is_organization_payable_monthly") }}
-
-      - name: is_organization_generating_saas_service_revenue_monthly
-        description: |
-          {{ doc("int_organization_revenue_monthly__is_organization_generating_saas_service_revenue_monthly") }}      
-
-      - name: is_organization_generating_revenue_monthly
-        description: |
-          {{ doc("fact_organization_monthly__is_organization_generating_revenue_monthly") }}
-
-      - name: is_organization_new
-
-      - name: saas_revenue_usd_0m
-
-      - name: saas_revenue_usd_12m
-
-      - name: revenue_usd_0m
-
-      - name: revenue_usd_12m
-
-      - name: products_active_start_of_month
-
-      - name: products_churning_end_of_month
-
-      - name: products_active_12m
-
-      - name: products_churned_end_of_month_after_active_12m
-
-      - name: products_churned_in_next_12m
-
-      - name: products_won_back_in_next_12m
-
-      - name: products_active_start_of_month_orgs_above_500_usd
-
-      - name: products_churning_end_of_month_orgs_above_500_usd
-
-      - name: products_active_12m_orgs_above_500_usd
-
-      - name: products_churned_end_of_month_after_active_12m_orgs_above_500_usd
-
-      - name: products_churned_in_next_12m_orgs_above_500_usd
-
-      - name: products_won_back_in_next_12m_orgs_above_500_usd

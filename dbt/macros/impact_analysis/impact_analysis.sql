@@ -10,7 +10,7 @@
         ('revenue','analytics', 'dbt_revenue', 'fact_revenues'),
         ('contract','analytics', 'dbt_contracts', 'dim_contracts'),
         ('marketing','analytics', 'dbt_marketing', 'attribution'),
-        ('core_monthly','analytics', 'dbt_core', 'fact_organization_monthly')
+        ('core_monthly','analytics', 'dbt_core', 'fact_organization_product_monthly')
     ] %}
 
     -- Run check on object_type argument, provide error message with argument options

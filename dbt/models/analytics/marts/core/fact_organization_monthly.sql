@@ -32,83 +32,29 @@
     {{ log("Running as table materialization.", True) }} -- noqa
 {% endif %} -- noqa
 
+{% set opportunity_types = ['new_business', 'expansion', 'cross_sell'] %}
 
 -- Importing CTEs --
 with active_org_date_spine as ( -- import date values (month only) for date spine
-    select *
+    select
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id']) }} as unique_key,
+        reporting_month,
+        organization_id,
+        account_id,
+        account_owner_id,
+        region,
+        sub_region,
+        segment
     from {{ ref('int_organization_spine_monthly') }}
     {% if is_incremental() %}
       where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
+    group by all
 ),
 
-org_rev_monthly as ( -- import organization revenue metrics on monthly granularity (nrr, churn, contract contributing revenue, etc)
+organization_closed_won_monthly as (
     select *
-    from {{ ref('int_organization_revenue_monthly') }}
-    {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-organization_engage_monthly as (
-    select *
-    from {{ ref('int_organization_engage_monthly') }}
-    {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-organization_contracts_monthly as (
-    select *
-    from {{ ref('int_organization_contracts_monthly') }}
-    {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-organization_payables_monthly as (
-    select *
-    from {{ ref('int_organization_payables_monthly') }}
-    {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-organization_retention_monthly as (
-    select *
-    from {{ ref('int_retention_organization_product_monthly') }}
-    {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-organization_golden_deel_monthly as (
-    select *
-    from {{ ref('int_organization_golden_deel_monthly') }}
-    {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-organization_csat_monthly as (
-    select *
-    from {{ ref('int_organization_csat_monthly') }}
-    {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-organization_gmv_monthly as (
-    select *
-    from {{ ref('int_organization_gmv_monthly') }}
-    {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-organization_zd_tickets_monthly as (
-    select *
-    from {{ ref('int_organization_zd_tickets_monthly') }}
+    from {{ ref('int_opportunity_closed_won_organization_monthly') }}
     {% if is_incremental() %}
       where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
@@ -117,108 +63,28 @@ organization_zd_tickets_monthly as (
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
-        acods.organization_month_key,
         acods.reporting_month,
         acods.organization_id,
         acods.account_id,
         acods.account_owner_id,
-        acods.business_unit,
-        acods.primary_product_code,
         acods.region,
         acods.sub_region,
         acods.segment,
 
-        -- contracts
-        ocm.contracts_active_monthly,
-        ocm.contracts_new,
-        ocm.contracts_ended,
+        -- Closed Won, Expected MRR, and Line Item Quantity metrics
+        ocwm.opportunities_closed_won,
+        ocwm.opportunities_closed,
+        {% for opportunity_type in opportunity_types %}
+        ocwm.opportunities_{{ opportunity_type }}_closed,
+        ocwm.opportunities_{{ opportunity_type }}_closed_won
+        {% if not loop.last %}
+            ,
+        {% endif %}
+        {% endfor %}
 
-        -- terminations
-        ocm.terminations_executed,
-        ocm.terminations_addressable_executed,
-
-        -- engage plugins active
-        oem.engage_plugins_active_monthly,
-
-        -- count zd tickets
-        oztm.zd_tickets_created,
-        oztm.zd_tickets_first_escalated,
-
-        -- csat ratings
-        ocsatm.csat_reviews_submitted,
-        ocsatm.csat_reviews_submitted_good,
-        ocsatm.csat_reviews_submitted_bad,
-        ocsatm.csat_reviews_submitted_neutral,
-
-        -- organization payable metrics
-        opm.contracts_payable,
-        opm.has_contracts_payable_monthly,
-        opm.is_organization_payable_monthly,
-
-        -- golden deel
-        ogdm.golden_deel_points,
-        ogdm.is_organization_golden,
-
-        -- invoices
-        opm.invoices_issued,
-        round(opm.invoice_issued_amount_usd, 2) as invoice_issued_amount_usd,
-
-        -- gmv
-        round(ogm.gmv_amount_usd, 2) as gmv_amount_usd,
-        round(ogm.gmv_paid_amount_usd, 2) as gmv_paid_amount_usd,
-        round(ogm.gmv_processing_amount_usd, 2) as gmv_processing_amount_usd,
-        round(ogm.gmv_pending_amount_usd, 2) as gmv_pending_amount_usd,
-        round(ogm.gmv_open_amount_usd, 2) as gmv_open_amount_usd,
-
-        -- revenue producing contracts
-        rc.contracts_generating_revenue,
-
-        -- revenues, MRR, & ARR
-        rc.saas_revenue_usd,
-        rc.service_revenue_usd,
-        rc.revenue_usd,
-        rc.arr_usd,
-        rc.contracts_generating_revenue > 0 as is_organization_generating_revenue_monthly,
-        rc.is_organization_generating_saas_service_revenue_monthly,
-        rc.saas_revenue_usd > 0 or rc.service_revenue_usd > 0 or ocm.contracts_active_monthly > 0 as is_organization_active_monthly,
-
-        -- nrr and churn metrics
-        coalesce(orm.organization_revenue_status = 'new_business', false) as is_organization_new,
-        orm.saas_revenue_usd_0m,
-        orm.saas_revenue_usd_12m,
-        orm.revenue_usd_0m,
-        orm.revenue_usd_12m,
-        orm.products_churning_end_of_month,
-        orm.products_active_start_of_month,
-        orm.products_churned_end_of_month_after_active_12m,
-        orm.products_active_12m,
-        orm.products_churned_in_next_12m,
-        orm.products_won_back_in_next_12m,
-        orm.products_churning_end_of_month_orgs_above_500_usd,
-        orm.products_active_start_of_month_orgs_above_500_usd,
-        orm.products_churned_end_of_month_after_active_12m_orgs_above_500_usd,
-        orm.products_active_12m_orgs_above_500_usd,
-        orm.products_churned_in_next_12m_orgs_above_500_usd,
-        orm.products_won_back_in_next_12m_orgs_above_500_usd
     from active_org_date_spine as acods
-        left join org_rev_monthly as rc
-            on acods.unique_key = rc.unique_key
-        left join organization_engage_monthly as oem
-            on acods.unique_key = oem.unique_key
-        left join organization_contracts_monthly as ocm
-            on acods.unique_key = ocm.unique_key
-        left join organization_payables_monthly as opm
-            on acods.unique_key = opm.unique_key
-        left join organization_retention_monthly as orm
-            on acods.unique_key = orm.unique_key
-        left join organization_golden_deel_monthly as ogdm
-            on acods.unique_key = ogdm.unique_key
-        left join organization_csat_monthly as ocsatm
-            on acods.unique_key = ocsatm.unique_key
-        left join organization_gmv_monthly as ogm
-            on acods.unique_key = ogm.unique_key
-        left join organization_zd_tickets_monthly as oztm
-            on acods.unique_key = oztm.unique_key
+        left join organization_closed_won_monthly as ocwm
+            on acods.unique_key = ocwm.unique_key
 )
 
 select *

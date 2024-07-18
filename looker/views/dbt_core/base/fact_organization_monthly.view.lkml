@@ -1,7 +1,7 @@
 view: fact_organization_monthly {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_core.fact_organization_monthly
-   -- if prod -- analytics.dbt_core.fact_organization_monthly
+   -- if dev -- analytics.dbt_core.fact_organization_product_monthly
+   -- if prod -- analytics.dbt_core.fact_organization_product_monthly
    ;;
 
 ##################
