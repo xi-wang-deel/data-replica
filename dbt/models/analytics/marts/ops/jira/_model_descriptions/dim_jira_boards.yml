@@ -12,6 +12,11 @@ models:
       Model Description: "Dim Jira Boards" links boards to issues in a many-to-many relationship. JIRA Boards can aggregate several Projects and their JIRA Issues. Jira Boards play a crucial role in managing projects. They can aggregate tasks from multiple projects and facilitate a many-to-many relationship with issues. While a Jira project contains all the tasks needed for a specific goal, a Jira board is the dynamic tool used to oversee these tasks from creation to completion. Boards are versatile tools, adapting to different team working styles. For instance: Scrum Teams: Use the board to display a prioritized set of issues committed to completing within a sprint. Other issues reside in the backlog. Kanban Teams: Employ the board as their work management tool for all issues, guiding each issue through columns from creation to completion. Large Projects or Multiple Workstreams: Utilize multiple or cross-project boards to effectively track and manage various types of work. These boards come in different types such as Kanban, Scrum, Simple, or null, allowing teams to choose the most suitable approach for their unique workflows.
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: board_id
         description: |
           {{ doc("jira_deel_board__id") }}

@@ -1,4 +1,4 @@
--- fact_contract_tags.sql
+-- fact_contract_tags
 
 {{ config(
     materialized = 'table',
@@ -18,7 +18,7 @@ select
     t.description as tag_description,
     u.email as creator_email
 
-from {{ ref('stg_deel_public__entity_tags') }} et
-left join {{ ref('stg_deel_public__tags') }} t on et.tag_id = t.id
-left join {{ ref('stg_deel_public__users') }} u on u.user_id = et.creator_id
+from {{ ref('stg_deel_public__entity_tags') }} as et
+    left join {{ ref('stg_deel_public__tags') }} as t on et.tag_id = t.id
+    left join {{ ref('stg_deel_public__users') }} as u on et.creator_id = u.user_id
 where et.contract_id is not null

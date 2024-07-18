@@ -1,4 +1,4 @@
---zendesk_support_deel__users.sql
+--zendesk_support_deel__users
 
 {{ config(
     materialized = 'table',

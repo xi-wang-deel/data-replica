@@ -13,6 +13,9 @@ models:
       - name: month
         description: |
           {{ doc("manual_screenings_per_active_contractor__month") }}
+        tests:
+          - unique
+          - not_null
 
       - name: new_contractors_and_eor
         description: |

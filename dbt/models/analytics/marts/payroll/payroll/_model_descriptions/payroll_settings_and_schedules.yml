@@ -14,6 +14,9 @@ models:
       - name: payroll_settings_id
         description: |
           {{ doc("deel_employment__payroll_settings__payroll_settings_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: icp_id
         description: |

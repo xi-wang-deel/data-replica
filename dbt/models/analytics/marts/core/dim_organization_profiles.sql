@@ -1,4 +1,4 @@
--- dim_organization_profiles.sql
+-- dim_organization_profiles
 
 {{ config(
     materialized = 'table',

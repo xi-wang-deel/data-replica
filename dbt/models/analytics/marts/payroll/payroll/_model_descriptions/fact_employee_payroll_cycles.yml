@@ -13,7 +13,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("fact_employee_payroll_cycles__unique_key") }}
-        test:
+        tests:
           - unique
           - not_null
 

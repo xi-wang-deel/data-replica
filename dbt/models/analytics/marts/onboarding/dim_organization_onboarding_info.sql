@@ -1,3 +1,5 @@
+-- dim_organization_onboarding_info
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

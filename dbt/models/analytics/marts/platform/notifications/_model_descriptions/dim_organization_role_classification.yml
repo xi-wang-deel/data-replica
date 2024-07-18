@@ -13,6 +13,9 @@ models:
       - name: organization_id
         description: |
           {{ doc("dim_organization_role_classification__organization_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: has_new_role
         description: |

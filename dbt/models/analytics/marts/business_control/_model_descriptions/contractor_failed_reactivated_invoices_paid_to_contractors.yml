@@ -65,6 +65,9 @@ models:
       - name: child_invoices_invoice_id
         description: |
           {{ doc("contractor_failed_reactivated_invoices_paid_to_contractors__child_invoices_invoice_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: child_contractor_name
         description: |

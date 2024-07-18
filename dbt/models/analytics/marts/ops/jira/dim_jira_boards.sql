@@ -9,6 +9,7 @@
 
 with boards as (
     select
+        {{ dbt_utils.generate_surrogate_key(['issue_b.issue_id', 'board.board_id',]) }} as unique_key,
         issue_b.issue_id as issue_id,
         board.board_id,
         board.board_name,

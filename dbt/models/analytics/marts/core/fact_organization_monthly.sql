@@ -1,4 +1,4 @@
--- fact_organization_monthly
+-- fact_organization_monthly.sql
 
 {{
   config(

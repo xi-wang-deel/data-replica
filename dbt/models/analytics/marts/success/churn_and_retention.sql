@@ -1,4 +1,4 @@
--- churn_and_retention
+-- churn_and_retention.sql
 
 {{
   config(

@@ -1,4 +1,4 @@
--- fact_jira_issue_links.sql
+-- fact_jira_issue_links
 
 {{ config(
     materialized = "table",
@@ -21,6 +21,7 @@ issues as (
 final as (
     select
         -- IDs
+        issue_links.unique_key,
         issue_links.issue_id,
         issue_links.related_issue_id,
 

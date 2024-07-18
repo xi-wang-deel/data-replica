@@ -21,6 +21,9 @@ models:
       - name: background_check_id
         description: |
           {{ doc("fact_background_checks__background_check_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: contract_id
         description: |

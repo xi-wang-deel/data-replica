@@ -8,6 +8,11 @@ models:
       Who can use it: only admin roles at Deel.
       The purpose is to create a simple way to identify clients/contractor/employees with specific cases and situations In order to better manage and serve our customer base.
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: id
         description:
           "The unique id of the usage of the admin tags.Every row and thus id is a new usage of the corresponding tag.

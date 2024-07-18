@@ -1,4 +1,4 @@
--- fact_background_checks.sql
+-- fact_background_checks
 
 {{ config(
     materialized = 'table',

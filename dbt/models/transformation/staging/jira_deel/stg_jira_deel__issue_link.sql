@@ -10,6 +10,7 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['issue_id', 'related_issue_id', 'relationship']) }} as unique_key,
         issue_id,
         related_issue_id,
         relationship,

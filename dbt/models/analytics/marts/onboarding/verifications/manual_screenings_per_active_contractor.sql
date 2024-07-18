@@ -1,4 +1,4 @@
--- manual_screenings_per_active_contractor.sql
+-- manual_screenings_per_active_contractor
 
 {{ config(
 materialized = "table",

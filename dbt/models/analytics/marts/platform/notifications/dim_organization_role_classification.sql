@@ -1,4 +1,4 @@
--- dim_organization_role_classification.sql
+-- dim_organization_role_classification
 
 {{ config(
     materialized = "table",

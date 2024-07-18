@@ -9,6 +9,6 @@ models:
     columns:
       - name: unique_key
         description: ""
-        test:
+        tests:
           - unique
           - not_null

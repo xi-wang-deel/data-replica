@@ -6,6 +6,7 @@
 ) }}
 
 select
+    pat.unique_key,
     pat.id,
     pat.profile_id,
     pat.contract_id,

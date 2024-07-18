@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: dim_csat_sub_flows
+    columns:
+      - name: product_review_id
+        tests:
+          - unique
+          - not_null

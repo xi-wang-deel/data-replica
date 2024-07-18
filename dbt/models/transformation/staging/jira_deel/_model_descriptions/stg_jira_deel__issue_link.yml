@@ -13,6 +13,11 @@ models:
       This resource represents links between issues. Use it to get, create, and delete links between issues.
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: issue_id
         description: |
           {{ doc("jira_deel_issue_link__issue_id") }}

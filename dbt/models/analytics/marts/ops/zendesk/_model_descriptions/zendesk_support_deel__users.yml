@@ -31,6 +31,9 @@ models:
       - name: user_id
         description: |
           {{ doc("zendesk_support_deel_users__user_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: agent_cohort
         description: |

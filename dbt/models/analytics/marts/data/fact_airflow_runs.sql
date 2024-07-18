@@ -1,4 +1,4 @@
--- fact_airflow_runs.sql
+-- fact_airflow_runs
 
 {{ config(
     materialized = 'table',

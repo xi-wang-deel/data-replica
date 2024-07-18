@@ -1,11 +1,5 @@
 version: 2
 
-source:
-  - name: zendesk
-    description: |
-      Owner: Javier Gamboa
-      Tables containing all Zendesk Tickets.
-
 model:
   - name: zendesk_support_deel__tickets
     description: |
@@ -138,6 +132,9 @@ model:
     - name: ticket_id
       description: |
         {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+      tests:
+        - unique
+        - not_null
 
     - name: ticket_linked_organization_id
       description: |
@@ -1372,4 +1369,3 @@ model:
     - name: updated_at
       description: |
         {{ doc("zendesk_support_deel_tickets__updated_at") }}
-  

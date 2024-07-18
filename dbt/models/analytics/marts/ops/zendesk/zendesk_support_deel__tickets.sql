@@ -1,4 +1,4 @@
---zendesk_support_deel__tickets.sql
+--zendesk_support_deel__tickets
 
 {{ config(
     materialized = 'table',

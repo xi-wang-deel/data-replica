@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: dim_organization_onboarding_info
+    columns:
+      - name: organization_id
+        tests:
+          - unique
+          - not_null

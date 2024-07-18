@@ -1,4 +1,4 @@
--- payroll_settings_and_schedules.sql
+-- payroll_settings_and_schedules
 
 {{
   config(
@@ -15,7 +15,7 @@ with payroll_schedules as (
         epsch.payroll_settings_id,
         listagg(epsch.lock_day_in_month, ',') within group (order by epsch.lock_day_in_month) as lock_days_in_month,
         listagg(epsch.pay_day_in_month, ',') within group (order by epsch.pay_day_in_month) as pay_days_in_month
-    from {{ ref('stg_deel_employment__payroll_schedules') }} epsch
+    from {{ ref('stg_deel_employment__payroll_schedules') }} as epsch
     group by 1
 ),
 
@@ -46,9 +46,9 @@ final as (
 
         -- Semi-structured data
 
-    from {{ ref('stg_deel_employment__payroll_settings') }} pset
-    left join payroll_schedules psch
-        on psch.payroll_settings_id = pset.payroll_settings_id
+    from {{ ref('stg_deel_employment__payroll_settings') }} as pset
+        left join payroll_schedules as psch
+            on pset.payroll_settings_id = psch.payroll_settings_id
 )
 
 select *
