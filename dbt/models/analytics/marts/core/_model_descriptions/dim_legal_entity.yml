@@ -95,3 +95,23 @@ models:
 
       - name: insurance_buyer_id
         description: "This is the number we will use to identify the client for insurance purposes"
+
+      - name: postal_address_city
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_city") }}
+
+      - name: postal_address_country
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_country") }}
+
+      - name: postal_address_province
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_province") }}
+
+      - name: postal_address_street
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_street") }}
+
+      - name: postal_address_zip
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_zip") }}

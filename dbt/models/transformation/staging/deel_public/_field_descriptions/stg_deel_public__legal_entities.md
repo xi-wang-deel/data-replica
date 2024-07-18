@@ -1,0 +1,153 @@
+# stg_deel_public__legal_entities
+
+{% docs stg_deel_public__legal_entities__creator_profile_id %}
+creator profile id
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__individual_profile_id %}
+individual profile id
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__legal_entity_id %}
+legal entity id
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__organization_id %}
+organization id
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__public_id %}
+public generated id
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__vat_id %}
+vat id
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__address %}
+legal entity address
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__city %}
+city
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__country_code %}
+country code
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__debughash %}
+""
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__email %}
+email address
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__entity_type %}
+entity type
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__is_deel_shield %}
+is shielded
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__is_gp_expenses_enabled %}
+boolean are gp expenses enabled
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__is_use_addressas_postal_address %}
+boolean uses entity address as postal address
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__legal_entity_country %}
+legal entity country
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__legal_type %}
+legal entity type
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__name %}
+name of legal entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__payment_method %}
+GP indication for the payment method, deel means the payment goes through deel account
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__phone %}
+phone number related to legal entity
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__postal_address %}
+legal entity postal address 
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__postaladdress_city %}
+legal entity postaladdress city
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__postaladdress_country %}
+legal entity postal address country
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__postaladdress_province %}
+legal entity postal address province
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__postaladdress_street %}
+legal entity postal address street
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__postaladdress_zip %}
+legal entity postal address zip
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__province %}
+legal entity province
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__registration_address %}
+legal entity registration address
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__registration_number %}
+legal entity registration number
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__street %}
+legal entity street name
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__was_onboarded_with_existing_payroll_provider %}
+boolean legal entity was_onboarded_with_existing_payroll_provider
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__zip %}
+legal entity zip code
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__created_at %}
+legal entity created at
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__deleted_at %}
+legal entity soft deleted at 
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__onboarding_completed_at %}
+legal entity completed onboarding at 
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__updated_at %}
+legal entity detailed updated at
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities___fivetran_deleted %}
+legal entity fivetran deleted
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities___fivetran_synced %}
+legal entity synced at
+{% enddocs %}

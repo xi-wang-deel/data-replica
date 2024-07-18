@@ -12,8 +12,157 @@ models:
       This model is for staging the records from the deel_public.legalentities source.
 
     columns:
+      - name: creator_profile_id
+        description: |
+          {{ doc("stg_deel_public__legal_entities__creator_profile_id") }}
+
+      - name: individual_profile_id
+        description: |
+          {{ doc("stg_deel_public__legal_entities__individual_profile_id") }}
+
       - name: legal_entity_id
-        description: ""
+        description: |
+          {{ doc("stg_deel_public__legal_entities__legal_entity_id") }}
         tests:
           - unique
           - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__legal_entities__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__legal_entities__public_id") }}
+
+      - name: vat_id
+        description: |
+          {{ doc("stg_deel_public__legal_entities__vat_id") }}
+
+      - name: address
+        description: |
+          {{ doc("stg_deel_public__legal_entities__address") }}
+
+      - name: city
+        description: |
+          {{ doc("stg_deel_public__legal_entities__city") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__legal_entities__country_code") }}
+
+      - name: debughash
+        description: |
+          {{ doc("stg_deel_public__legal_entities__debughash") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_public__legal_entities__email") }}
+
+      - name: entity_type
+        description: |
+          {{ doc("stg_deel_public__legal_entities__entity_type") }}
+
+      - name: is_deel_shield
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_deel_shield") }}
+
+      - name: is_gp_expenses_enabled
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_gp_expenses_enabled") }}
+
+      - name: is_use_addressas_postal_address
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_use_addressas_postal_address") }}
+
+      - name: legal_entity_country
+        description: |
+          {{ doc("stg_deel_public__legal_entities__legal_entity_country") }}
+
+      - name: legal_type
+        description: |
+          {{ doc("stg_deel_public__legal_entities__legal_type") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_public__legal_entities__name") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_deel_public__legal_entities__payment_method") }}
+
+      - name: phone
+        description: |
+          {{ doc("stg_deel_public__legal_entities__phone") }}
+
+      - name: postal_address
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postal_address") }}
+
+      - name: postal_address_city
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_city") }}
+
+      - name: postal_address_country
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_country") }}
+
+      - name: postal_address_province
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_province") }}
+
+      - name: postal_address_street
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_street") }}
+
+      - name: postal_address_zip
+        description: |
+          {{ doc("stg_deel_public__legal_entities__postaladdress_zip") }}
+
+      - name: province
+        description: |
+          {{ doc("stg_deel_public__legal_entities__province") }}
+
+      - name: registration_address
+        description: |
+          {{ doc("stg_deel_public__legal_entities__registration_address") }}
+
+      - name: registration_number
+        description: |
+          {{ doc("stg_deel_public__legal_entities__registration_number") }}
+
+      - name: street
+        description: |
+          {{ doc("stg_deel_public__legal_entities__street") }}
+
+      - name: was_onboarded_with_existing_payroll_provider
+        description: |
+          {{ doc("stg_deel_public__legal_entities__was_onboarded_with_existing_payroll_provider") }}
+
+      - name: zip
+        description: |
+          {{ doc("stg_deel_public__legal_entities__zip") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__legal_entities__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__legal_entities__deleted_at") }}
+
+      - name: onboarding_completed_at
+        description: |
+          {{ doc("stg_deel_public__legal_entities__onboarding_completed_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__legal_entities__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__legal_entities___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__legal_entities___fivetran_synced") }}

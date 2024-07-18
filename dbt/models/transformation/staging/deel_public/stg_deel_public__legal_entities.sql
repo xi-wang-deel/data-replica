@@ -1,4 +1,4 @@
--- stg_deel_public__legal_entities.sql
+-- stg_deel_public__legal_entities
 
 {{
   config(
@@ -10,20 +10,18 @@
 
 with final as (
     select
+        -- IDs
         le.id as legal_entity_id,
         le.organizationid as organization_id,
         le.vatid as vat_id,
-        le.vatcountry as legal_entity_country,
         le.creatorid as creator_profile_id,
         le.individualprofileid as individual_profile_id,
         le.public_id,
-
+        -- Strings
+        le.vatcountry as legal_entity_country,
         le.name,
         le.entitytype as entity_type,
         le.legaltype as legal_type,
-        le.registrationnumber as registration_number,
-
-        le.isdeelshield as is_deel_shield,
         replace(le.address['country'], '"', '') as country_code,
         coalesce(
             replace(
@@ -40,25 +38,34 @@ with final as (
         replace(le.address['city'], '"', '') as city,
         replace(le.address['street'], '"', '') as street,
         replace(le.address['zip'], '"', '') as zip,
-        le.useaddressaspostaladdress as is_use_addressas_postal_address,
-        le.is_gp_expenses_enabled,
-        le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
-        le.onboarding_completed_at,
-
         le.email,
-        le.phone,
-        le.debughash,
-
         le.registrationaddress as registration_address,
         le.address,
         le.postaladdress as postal_address,
         le.payment_method,
-
+        le.postaladdress['city']::string as postal_address_city,
+        le.postaladdress['country']::string as postal_address_country,
+        le.postaladdress['province']::string as postal_address_province,
+        le.postaladdress['street']::string as postal_address_street,
+        le.postaladdress['zip']::string as postal_address_zip,
+        -- Numerics
+        le.registrationnumber as registration_number,
+        le.phone,
+        le.debughash,
+        -- Booleans
+        le.isdeelshield as is_deel_shield,
+        le.useaddressaspostaladdress as is_use_addressas_postal_address,
+        le.is_gp_expenses_enabled,
+        le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
+        -- Dates
+        -- Timestamps
+        le.onboarding_completed_at,
         le.createdat as created_at,
         le.updatedat as updated_at,
         le.deletedat as deleted_at,
         le._fivetran_deleted,
         le._fivetran_synced
+        -- Semi-structured data
     from {{ source('deel_public', 'legalentities') }} as le
         left join {{ ref('bad_entities_data') }} as be
             on le.id = be.entity_id

@@ -52,7 +52,11 @@ final as (
         le.payment_method,
         cs.credit_score,
         cs.credit_limit_currency,
-
+        le.postal_address_city,
+        le.postal_address_country,
+        le.postal_address_province,
+        le.postal_address_street,
+        le.postal_address_zip,
         -- Numerics
         row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org,
         cs.credit_limit,
