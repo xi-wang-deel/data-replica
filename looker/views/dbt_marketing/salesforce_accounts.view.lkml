@@ -107,6 +107,12 @@ view: salesforce_accounts {
     sql: ${TABLE}."TRUE_PARTNER_MANAGER_ID" ;;
   }
 
+  dimension: peo_obm_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."PEO_OBM_ID" ;;
+  }
+
   dimension: ref_code_partner_priority {
     group_label: "IDs"
     type: string

@@ -143,6 +143,14 @@ explore: salesforce_opportunities {
             and ${salesforce_accounts.account_created_date} = ${account_onboarding_manager.partition_date} ;;
   }
 
+  join: account_peo_onboarding_manager {
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.peo_obm_id} = ${account_peo_onboarding_manager.user_id} ;;
+  }
+
   join: opportunity_owner_current {
     view_label: "Users"
     from: salesforce_users
