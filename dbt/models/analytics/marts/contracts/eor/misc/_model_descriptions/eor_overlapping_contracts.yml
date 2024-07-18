@@ -11,6 +11,14 @@ models:
       Also includes pairs of contracts where one contract is onboarding while the other is active, or has an SOW accepted.
 
     columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("eor_overlapping_contracts__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
       - name: employee_profile_id
         description: |
           {{ doc("eor_overlapping_contracts__employee_profile_id") }}

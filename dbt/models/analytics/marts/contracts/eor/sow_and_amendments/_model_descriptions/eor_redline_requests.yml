@@ -12,6 +12,14 @@ models:
       This staging file is for preparing eor contract redline request data for downstream data modeling.
 
     columns:
+
+      - name: unique_key
+        description: |
+          {{ doc("eor_redline_requests__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
       - name: redline_request_id
         description: |
           {{ doc("deel_eor_experience__contract_redline_request__redline_request_id") }}

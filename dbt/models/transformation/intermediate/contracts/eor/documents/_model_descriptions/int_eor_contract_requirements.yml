@@ -11,3 +11,8 @@ models:
 
     columns:
       - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        tests:
+          - unique
+          - not_null

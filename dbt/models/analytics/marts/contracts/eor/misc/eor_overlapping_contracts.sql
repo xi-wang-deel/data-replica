@@ -10,6 +10,9 @@ with final as (
 
     select
 
+        -- Primary Key
+        unique_key,
+
         -- IDs
         employee_profile_id,
         first_contract_id,

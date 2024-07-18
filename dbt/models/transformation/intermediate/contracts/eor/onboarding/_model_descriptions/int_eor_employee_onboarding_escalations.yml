@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_eor_employee_onboarding_escalations
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      This table contains details on all events in which an onboarding flow was escalated from GSC to HRX.
+
+    columns:
+    - name: escalation_event_id
+      description: |
+        {{ doc("deel_eor_experience__onboarding_escalations__escalation_event_id") }}
+      tests:
+        - unique
+        - not_null

@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_eor_incorrect_quote_validation_reports
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+      Dev Owner: None
+
+      Logs of feedback given by clients during the process of EOR contract creation, specifically filling job title and scope.
+      Also shows the first contract created after each report. If time between the report and contract creation is less than 1 hour,
+      assumes that it is the same contract being created.
+
+    columns:
+      - name: quote_validation_report_id
+        description: |
+          {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__quote_validation_report_id") }}
+        tests:
+          - unique
+          - not_null

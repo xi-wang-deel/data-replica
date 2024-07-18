@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_eor_amendment_logs_aggregated
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+      Slack Channel ID: C05C6K760TA
+
+      DEV Owner: EOR
+
+      Intermediate file containing aggregated Amendment transition logs and corresponding data
+
+    columns:
+      - name: transition_log_aggregate_id
+        tests:
+          - unique
+          - not_null

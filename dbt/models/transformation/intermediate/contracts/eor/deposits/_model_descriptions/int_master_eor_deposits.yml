@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_master_eor_deposits
+    description: |
+      Data Owner: Mikael Alafriz, EOR Data Team
+
+      Slack Channel ID: C05C6K760TA
+
+      Intermediate model serving as a source of truth for all EOR deposits related data.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract__contract_id") }}
+        tests:
+          - unique
+          - not_null

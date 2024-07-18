@@ -13,6 +13,10 @@
 with final as (
 
     select
+
+        -- Primary Key
+        unique_key,
+
         -- IDs
         redline_request_id,
         eor_contract_id,

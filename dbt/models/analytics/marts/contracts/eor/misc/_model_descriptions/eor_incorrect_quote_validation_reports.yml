@@ -15,6 +15,9 @@ models:
       - name: quote_validation_report_id
         description: |
           {{ doc("stg_deel_public__eor_incorrect_quote_validation_reports__quote_validation_report_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: reporter_user_id
         description: |

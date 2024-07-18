@@ -30,6 +30,7 @@ final as (
 
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['r.redline_request_id', 'r.eor_contract_id', 'ri.redline_request_item_id']) }} as unique_key,
         r.redline_request_id,
         r.eor_contract_id,
         r.creator_profile_id,

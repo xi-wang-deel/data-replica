@@ -1,6 +1,10 @@
 
 # EOR Overlapping Contracts 
 
+{% docs eor_overlapping_contracts__unique_key %}
+Unique Key comprised of the two overlapping contracts' OIDs
+{% enddocs %}
+
 {% docs eor_overlapping_contracts__employee_profile_id %}
 Employee Profile ID with overlapping contracts
 {% enddocs %}

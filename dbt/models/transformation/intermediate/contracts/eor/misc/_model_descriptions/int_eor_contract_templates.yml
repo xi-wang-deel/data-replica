@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_eor_contract_templates
+    description:  |
+        Data Owner: Mikael Alafriz, EOR
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+        
+        Table containing data on EOR contract templates created via the Template Manager
+
+    columns:
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__templates__template_id") }}
+        tests:
+          - unique
+          - not_null

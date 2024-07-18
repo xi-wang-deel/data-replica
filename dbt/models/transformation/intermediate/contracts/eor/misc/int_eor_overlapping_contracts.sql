@@ -137,6 +137,7 @@ windows as (
 
 final as (
     select distinct
+        {{ dbt_utils.generate_surrogate_key(['w.contract_oid', 'w.second_contract_oid']) }} as unique_key,
         w.employee_profile_id,
         w.contract_id as first_contract_id,
         w.contract_oid as first_contract_oid,
@@ -229,6 +230,10 @@ final as (
 )
 
 select
+
+    -- Primary Key
+    unique_key,
+
     -- IDs
     employee_profile_id,
     first_contract_id,
