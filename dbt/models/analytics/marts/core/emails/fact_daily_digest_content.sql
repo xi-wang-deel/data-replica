@@ -20,7 +20,7 @@ with email_content as (
         lateral flatten(input => email_data:cards),
         lateral flatten(input => value:subgroups) as subgroup
     where
-        aws_emails.email_template_name = 'CLIENT_DAILY_DIGEST'
+        aws_emails.email_template_name in ('CLIENT_DAILY_DIGEST', 'DAILY_DIGEST')
 ),
 
 final as (

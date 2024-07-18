@@ -713,6 +713,12 @@ final as (
         cdd2.cdd2_created_at,
         cdd2.cdd2_updated_at,
 
+        -- Visa Data
+        -- Fields that explain the migration status of the contractor
+        coalesce(c_visas.has_work_visa, false) as has_work_visa,
+        c_visas.is_sponsored_by_deel as is_visa_sponsored_by_deel,
+        c_visas.visa_type,
+
         -- Contract Revenue
         -- Fields for revenue gerneated by the contract
         cr.unique_months_generating_revenue,
@@ -784,6 +790,8 @@ final as (
             on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on contracts.client_legal_entity_id = le.legal_entity_id
+        left join {{ ref( 'int_deel_mobility__contract_visas') }} as c_visas
+            on contracts.contract_id = c_visas.contract_id
 
         -- Joins on CTE's
         left join tags

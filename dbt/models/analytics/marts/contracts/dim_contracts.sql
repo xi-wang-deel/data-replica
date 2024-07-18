@@ -309,6 +309,12 @@ with final as (
         contracts.cdd2_created_at,
         contracts.cdd2_updated_at,
 
+        -- Visa Data
+        -- Fields that explain the migration status of the contractor
+        contracts.has_work_visa,
+        contracts.is_visa_sponsored_by_deel,
+        contracts.visa_type,
+
         -- Contract Revenue
         -- Fields for revenue gerneated by the contract
         contracts.unique_months_generating_revenue,

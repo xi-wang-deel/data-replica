@@ -1,0 +1,30 @@
+version: 2
+models:
+
+  - name: int_deel_mobility__contract_visas
+    description:  |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Table containing data on the contracts that have a work visa
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_deel_mobility__contract_visas__contract_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: has_work_visa
+        description: |
+          {{ doc("int_deel_mobility__contract_visas__has_work_visa") }}
+
+      - name: is_sponsored_by_deel
+        description: |
+          {{ doc("int_deel_mobility__contract_visas__is_sponsored_by_deel") }}
+
+      - name: visa_type
+        description: |
+          {{ doc("int_deel_mobility__contract_visas__visa_type") }}

@@ -1122,3 +1122,15 @@ models:
       - name: eor_id
         description: |
           {{ doc("stg_deel_public__eor_contracts__eor_id") }}
+
+      - name: has_work_visa
+        description: |
+          {{ doc("int_deel_mobility__contract_visas__has_work_visa") }}
+
+      - name: is_visa_sponsored_by_deel
+        description: |
+          {{ doc("int_deel_mobility__contract_visas__is_sponsored_by_deel") }}
+
+      - name: visa_type
+        description: |
+          {{ doc("int_deel_mobility__contract_visas__visa_type") }}
