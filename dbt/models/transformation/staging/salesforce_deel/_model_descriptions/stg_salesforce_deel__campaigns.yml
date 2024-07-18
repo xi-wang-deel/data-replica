@@ -25,3 +25,12 @@ models:
       - name: campaign_created_at
         description: |
           {{ doc("stg_salesforce_deel_campaigns__campaign_created_at") }}
+      - name: start_date
+        description: |
+          {{ doc("stg_salesforce_deel_campaigns__start_date") }}
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_salesforce_deel_campaigns__utm_campaign") }}
+      - name: cost
+        description: |
+          {{ doc("stg_salesforce_deel_campaigns__cost") }}

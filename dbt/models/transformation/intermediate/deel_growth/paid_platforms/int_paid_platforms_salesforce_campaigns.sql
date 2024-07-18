@@ -1,0 +1,36 @@
+-- int_paid_platforms_salesforce_campaigns.sql
+
+{{ config(
+    schema = 'marketing',
+    materialized = 'view',
+    tags = ['salesforce']
+  ) }}
+
+with campaign_stats as (
+    select * from {{ ref('stg_salesforce_deel__campaigns') }}
+    where utm_campaign is not null
+),
+
+final as (
+    select
+        start_date as traffic_date,
+        null as iso_country_code_2,
+        null as ad_id,
+        null as ad_name,
+        null as campaign_id,
+        campaign_name,
+        campaign_name as campaign_join_key,
+        'na' as platform_source, -- TO DO: platform_source value must be defined
+        'na' as platform_medium, -- TO DO: platform_medium value must be defined
+        null as num_clicks,
+        null as num_impressions,
+        cost,
+        null as num_platform_engagements,
+        null as num_platform_form_submissions,
+        null as num_platform_calculate_conversions,
+        null as num_platform_video_views,
+        null as num_platform_video_views_75
+    from campaign_stats
+)
+
+select * from final
