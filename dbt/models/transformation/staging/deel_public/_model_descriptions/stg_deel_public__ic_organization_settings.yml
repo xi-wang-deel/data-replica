@@ -31,6 +31,10 @@ models:
         description: |
           {{ doc("deel_public__ic_organization_settings__milestone_reminder_due_days") }}
 
+      - name: payg_reminder_due_days
+        description: |
+          {{ doc("deel_public__ic_organization_settings__payg_reminder_due_days") }}
+
       - name: can_contractor_add_milestone
         description: |
           {{ doc("deel_public__ic_organization_settings__can_contractor_add_milestones") }}
@@ -46,6 +50,10 @@ models:
       - name: has_enabled_milestone_due_date_reminder
         description: |
           {{ doc("deel_public__ic_organization_settings__has_enabled_milestone_due_date_reminder") }}
+
+      - name: has_enabled_payg_due_date_reminder
+        description: |
+          {{ doc("deel_public__ic_organization_settings__has_enabled_payg_due_date_reminder") }}
 
       - name: created_at
         description: |

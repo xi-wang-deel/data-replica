@@ -317,6 +317,7 @@ final as (
         base_organization.total_workforce_apac,
         base_organization.payment_settings_late_payment_fee,
         ios.milestone_reminder_due_days,
+        ios.payg_reminder_due_days,
 
         -- Invoices
         base_organization.count_eor_overdue_invoices,
@@ -437,6 +438,7 @@ final as (
         base_organization.is_whitelabel_enabled,
         eeo.is_enabled as is_org_equity_enabled, -- enabling is only necessary for eor employees
         ios.has_enabled_milestone_due_date_reminder,
+        ios.has_enabled_payg_due_date_reminder,
 
         -- Booleans - Product Interest
         base_organization.has_product_interest,

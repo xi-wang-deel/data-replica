@@ -39,3 +39,11 @@ Timestamp of creation
 {% docs deel_public__ic_organization_settings__updated_at %}
 Timestamp of update
 {% enddocs %}
+
+{% docs deel_public__ic_organization_settings__has_enabled_payg_due_date_reminder %}
+Send pay as you go due date email reminder
+{% enddocs %}
+
+{% docs deel_public__ic_organization_settings__payg_reminder_due_days %}
+Pay as you go due days reminder value
+{% enddocs %}

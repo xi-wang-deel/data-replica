@@ -861,3 +861,11 @@ models:
       - name: active_gp_country_codes_list
         description: |
           {{ doc("dim_organization__active_gp_country_codes_list") }}
+
+      - name: payg_reminder_due_days
+        description: |
+          {{ doc("deel_public__ic_organization_settings__payg_reminder_due_days") }}
+
+      - name: has_enabled_payg_due_date_reminder
+        description: |
+          {{ doc("deel_public__ic_organization_settings__has_enabled_payg_due_date_reminder") }}
