@@ -1,4 +1,4 @@
--- stg_paid_platforms__facebook_ad_country_insights
+-- stg_paid_platforms__facebook_ad_country_insights.sql
 
 {{ config(
     materialized = 'view',
@@ -9,6 +9,13 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key([
+            'date',
+            'ad_id',
+            'adset_id',
+            'country'
+            ]
+        ) }} as unique_key,
         date as traffic_date,
         ad_id,
         ad_name,

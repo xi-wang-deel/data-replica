@@ -9,6 +9,7 @@
 
 with final as (
     select
+        _fivetran_id as fivetran_id,
         date as traffic_date,
         keyword_text as keyword,
         campaign_id,

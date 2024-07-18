@@ -9,6 +9,14 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key([
+            'date',
+            'creative_id__linkedin',
+            'creative_name__linkedin',
+            'campaign_id__linkedin',
+            'campaign__linkedin'
+            ]
+        ) }} as unique_key,
         date as traffic_date,
         creative_id__linkedin as ad_id,
         creative_name__linkedin as ad_name,

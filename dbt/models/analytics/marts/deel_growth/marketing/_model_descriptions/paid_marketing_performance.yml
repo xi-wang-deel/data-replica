@@ -14,6 +14,9 @@ models:
       - name: date_campaign_country_id
         description: |
           {{ doc("marketing_deel_paid_marketing_performance__date_campaign_country_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: traffic_date
         description: |

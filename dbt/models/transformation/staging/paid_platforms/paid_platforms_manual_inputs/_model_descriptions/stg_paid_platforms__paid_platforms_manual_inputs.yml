@@ -12,6 +12,8 @@ models:
       https://docs.google.com/spreadsheets/d/1V2Ze4vllcyF59x1bes7XLZPaRQ1dOmITTLvCV17jLVE/edit#gid=0
 
       Used for paid performance reporting. Source: Above Google sheet, processed in Fivetran
+      
+      Note: no way to test uniqueness, Marketing team owns the process for keeping the sheet up to date
 
     columns:
       - name: traffic_date

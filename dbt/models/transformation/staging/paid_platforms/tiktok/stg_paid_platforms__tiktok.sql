@@ -9,6 +9,14 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key([
+            'stat_time_day',
+            'ad_id',
+            'ad_name',
+            'adgroup_id',
+            'adgroup_name'
+            ]
+        ) }} as unique_key,
         stat_time_day as traffic_date,
         ad_id,
         ad_name,

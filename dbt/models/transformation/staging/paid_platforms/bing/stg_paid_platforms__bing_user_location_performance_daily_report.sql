@@ -1,4 +1,4 @@
--- stg_paid_platforms__facebook_adset_country_insights
+-- stg_paid_platforms__bing_user_location_performance_daily_report
 
 {{ config(
     materialized = 'view',
@@ -19,5 +19,3 @@ with final as (
 )
 
 select * from final
-
-

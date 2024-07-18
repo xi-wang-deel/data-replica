@@ -84,7 +84,6 @@ aggregated as (
     select
         traffic_date,
         iso_country_code_2,
-        ad_id,
         ad_name,
         lower(campaign_name) as campaign_name,
         lower(campaign_join_key) as campaign_join_key,
@@ -100,7 +99,7 @@ aggregated as (
         sum(num_platform_video_views) as num_platform_video_views,
         sum(num_platform_video_views_75) as num_platform_video_views_75
     from unioned
-    {{ dbt_utils.group_by(n=8) }} -- noqa
+    group by all
 ),
 
 final as (

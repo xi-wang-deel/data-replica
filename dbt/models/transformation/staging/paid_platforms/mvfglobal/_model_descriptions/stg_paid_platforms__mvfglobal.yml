@@ -10,6 +10,11 @@ models:
       Platform data from MVF Global, coming in via email from the platform itself
 
     columns:
+      - name: unique_key
+        description: |
+            {{ doc("stg_paid_platforms__unique_key") }}
+        tests:
+          - unique
       - name: traffic_date
         description: |
           {{ doc("stg_paid_platforms__traffic_date") }}

@@ -10,6 +10,12 @@ models:
       Platform data from Bench, used for paid performance reporting. Source: Email from provider, processed in Fivetran
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_paid_platforms__unique_key") }}
+        tests:
+          - unique
+          - not_null
       - name: traffic_date
         description: |
           {{ doc("stg_paid_platforms__traffic_date") }}

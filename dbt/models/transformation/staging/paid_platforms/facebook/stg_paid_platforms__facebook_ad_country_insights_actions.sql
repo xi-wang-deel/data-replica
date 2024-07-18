@@ -9,6 +9,13 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key([
+            'date',
+            'ad_id',
+            'action_type',
+            '_fivetran_id'
+            ]
+        ) }} as unique_key,
         date as traffic_date,
         ad_id,
         action_type as platform_action,

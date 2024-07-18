@@ -10,6 +10,12 @@ models:
       Mapping table from ID to country code, used for Google ads reporting. Source: Fivetran
 
     columns:
+      - name: fivetran_id
+        description: |
+          {{ doc("stg_paid_platforms__fivetran_id") }}
+        tests:
+          - unique
+          - not_null
       - name: traffic_date
         description: |
           {{ doc("stg_paid_platforms__traffic_date") }}

@@ -9,6 +9,11 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key([
+            'day',
+            'listicle_name'
+            ]
+        ) }} as unique_key,
         day as traffic_date,
         listicle_name,
         clicks as num_clicks,

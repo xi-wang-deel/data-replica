@@ -10,3 +10,8 @@ Identifier for an ad campaign where the concept exists. Special cases:
 - For Quora we use ad group
 - For Tiktok we use ad group
 {% enddocs %}
+
+{% docs int_paid_platforms__date_campaign_country_id %}
+Surrogate key of date, source, medium, campaign join key (name or ID), ad name and country, to test uniqueness of the 
+int_paid_platforms table 
+{% enddocs %}

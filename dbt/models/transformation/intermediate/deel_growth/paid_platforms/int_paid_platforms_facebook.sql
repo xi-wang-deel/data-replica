@@ -16,7 +16,7 @@ with ads_raw as (
 campaigns_raw as (
     -- Facebook's ad stats only date back to mid Sept 2022, use campaigns before that
     select
-        *,
+        * exclude unique_key,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
         null as num_platform_calculate_conversions,
@@ -212,7 +212,7 @@ final as (
         sum(num_platform_video_views) as num_platform_video_views,
         sum(num_platform_video_views_75) as num_platform_video_views_75
     from unioned
-    {{ dbt_utils.group_by(n=9) }}
+    group by all
 )
 
 select * from final

@@ -1,4 +1,4 @@
--- stg_paid_platforms__google_geo_target.sql
+-- stg_paid_platforms__google_geo_target
 
 {{ config(
     materialized = 'view',

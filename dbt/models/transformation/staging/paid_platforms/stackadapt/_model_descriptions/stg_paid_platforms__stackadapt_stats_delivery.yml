@@ -10,6 +10,12 @@ models:
       Platform data from Stackadapt, source: Fivetran
 
     columns:
+      - name: fivetran_id
+        description: |
+          {{ doc("stg_paid_platforms__fivetran_id") }}
+        tests:
+          - unique
+          - not_null
       - name: traffic_date
         description: |
           {{ doc("stg_paid_platforms__traffic_date") }}
