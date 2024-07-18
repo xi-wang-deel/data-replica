@@ -229,6 +229,29 @@ view: metrics_deelhr__bu_product_org_daily {
     description: ""
   }
 
+  dimension: has_active_approval_policy_on_date {
+    type: yesno
+    sql: ${TABLE}.has_active_approval_policy_on_date ;;
+    description: ""
+  }
+
+  dimension: has_sub_feature_adoption_on_date {
+    type: yesno
+    sql: ${TABLE}.has_sub_feature_adoption_on_date ;;
+    description: ""
+  }
+
+  dimension: has_policy_engagement_on_date {
+    type: yesno
+    sql: ${TABLE}.has_policy_engagement_on_date ;;
+    description: ""
+  }
+
+  dimension: has_substitute_approver_configured_on_date {
+    type: yesno
+    sql: ${TABLE}.has_substitute_approver_configured_on_date ;;
+    description: ""
+  }
 
 #}
 
