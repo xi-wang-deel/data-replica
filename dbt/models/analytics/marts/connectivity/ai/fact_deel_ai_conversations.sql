@@ -36,6 +36,9 @@ select
     tags.country_codes,
 
     -- Numerics
+    row_number()
+        over (partition by c.conversation_id order by coalesce(cc.created_at, c.created_at))
+        as conversation_content_rank,
     cc.feedback_score,
     cc.feedback_last_response_time,
     cc.feedback_total_response_time,

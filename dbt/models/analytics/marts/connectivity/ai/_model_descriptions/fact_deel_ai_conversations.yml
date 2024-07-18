@@ -172,3 +172,7 @@ models:
       - name: country_codes
         description: |
           {{ doc("stg_deel_wiki__conversation_tags__country_codes") }}
+
+      - name: conversation_content_rank
+        description: |
+          {{ doc("fact_deel_ai_conversations__conversation_content_rank") }}
