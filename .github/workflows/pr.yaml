@@ -132,8 +132,6 @@ jobs:
 
       - name: get-targets
         working-directory: ${{ github.workspace }}/dbt
-        env:
-          CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
         run: |
           result_array=()
 
@@ -144,7 +142,7 @@ jobs:
               "/fact_organization_product_monthly.sql:core_monthly"          
           )
 
-          for file in ${CHANGED_FILES[@]}; do
+          for file in ${CHANGED_MODELS[@]}; do
               for phrase_keyword_pair in "${phrases_and_keywords[@]}"; do
                   IFS=':' read -r phrase keyword <<< "$phrase_keyword_pair"
                   if [[ $file == *"$phrase"* ]]; then
@@ -161,7 +159,6 @@ jobs:
         working-directory: ${{ github.workspace }}/dbt
         env:
           GITHUB_PULL_REQUEST: ${{ github.event.number }}
-          CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
           TARGETS: ${{ env.targets }}
         run: |
           echo "Result Array: ${TARGETS}"                    

@@ -1,4 +1,4 @@
--- fact_organization_monthly.sql
+-- fact_organization_monthly
 
 {{
   config(
@@ -14,7 +14,7 @@
 }}
 
 /*  The macro below is for our incremental modeling for core models.
-    Using the tag = 'weekly_full_refresh', we execute a full refresh weekly.
+    Using the tag = 'weekly_full_refresh', we execute a full refresh twice a week.
     On a daily schedule, we execute an incremental build using the lookback date value on each importing CTE to reduce the volume of records for joins and transformations.
     This lookback value is captured in the `date_query` value below.
     During the execution of the model, we will log the date value for reference. */
