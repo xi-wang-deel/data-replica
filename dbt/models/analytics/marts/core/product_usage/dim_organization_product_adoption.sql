@@ -27,10 +27,10 @@ aggregation as (
         ad.organization_id,
         ad.feature_category,
         ad.feature_name,
-        dsoo.onboarding_completed_at::date as onboarding_completed_date,
+        dsoo.set_up_basics_completed_at::date as onboarding_completed_date,
         min(ad.reporting_date) as first_adopted_date
     from adoption_data as ad
-        left join {{ ref('dim_signup_and_onboarding_organizations') }} as dsoo
+        left join {{ ref('int_organization_onboarding_pivoted') }} as dsoo
             on ad.organization_id = dsoo.organization_id
     where ad.rn = 1
     group by all

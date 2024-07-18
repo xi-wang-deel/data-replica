@@ -20,7 +20,10 @@ with int_signup_and_onboarding as (
 ),
 
 profiles as (
-    select *
+    select
+        profile_id,
+        is_employee,
+        created_at
     from {{ ref('stg_deel_public__profile') }}
 ),
 

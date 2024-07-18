@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     schema = 'product',
-    tags = ['hourly']
+    tags = ['hourly', 'onboarding']
   )
 }}
 
@@ -62,19 +62,6 @@ new_onboarding_framework_org_events as ( -- obtaining the onboarding steps from 
         = 1
 ),
 
-deel_organization_ids as ( -- obtaining the organization IDs of the deel client accounts
-    select distinct org.organization_id
-    from {{ ref('stg_deel_public__users') }} as user
-        left join {{ ref('stg_deel_public__profile') }} as profile
-            on user.user_id = profile.user_id
-        left join {{ ref('stg_deel_public__organizations') }} as org
-            on profile.last_organization_id = org.organization_id
-    where
-        (contains(user.email, 'deel.com') or contains(user.email, 'deel.wtf'))
-        and org.organization_id is not null
-        and profile.profile_type = 'client'
-),
-
 all_events as ( -- combining the setup steps with the new onboarding framework steps
     select * from base_org_events
     union all
@@ -84,6 +71,7 @@ all_events as ( -- combining the setup steps with the new onboarding framework s
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['all_events.organization_id','all_events.current_step']) }} as onboarding_step_id,
+        'organization' as profile_type,
         all_events.organization_id,
         all_events.current_step,
         all_events.current_step_completed_at,
@@ -95,9 +83,6 @@ final as (
             on all_events.organization_id = dor.organization_id
         left join {{ ref('int_organization_salesforce') }} as ios
             on all_events.organization_id = ios.organization_id
-
-    -- removing orgs with deel client accounts (not created by a deel user and test accounts)
-    where all_events.organization_id not in (select organization_id from deel_organization_ids)
 )
 
 select * from final

@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'onboarding_step_id',
     schema = 'product',
-    tags = ['hourly', 'product']
+    tags = ['hourly', 'product', 'onboarding']
 ) }}
 
 with step_durations as (

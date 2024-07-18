@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_organization_onboarding_pivoted
+    description:  |
+        Data Owner: Orest Tokovenko, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        This table pivots the onboarding steps for each organization
+
+    columns:
+      - name: organization_id
+        description: 'unique key'
+        tests:
+          - unique
+          - not_null
