@@ -44,15 +44,40 @@
     'plugin error': "'%plugin is not enabled%'"
 } %}
 
--- last row per resource_id per day
-with filtered as (
+-- last sync per resource_id per day
+with sync_events as (
 
-    select *
+    select
+        *,
+        'sync' as event_category
     from {{ source('deel_integrations', 'integration_transactions') }}
     where
         changed_at::date >= '2023-08-01'  -- having data from Aug 2023
+        and lower(type) != 'integration_status_change'
     qualify  -- we currently have multiple rows by this partition and are expecting to see one row per day going forward
         row_number() over (partition by resource_id, changed_at::date order by changed_at desc) = 1
+
+),
+
+status_events as (
+
+    select
+        *,
+        'integration_status_change' as event_category
+    from {{ source('deel_integrations', 'integration_transactions') }}
+    where
+        changed_at::date >= '2024-07-17'  -- the min date of data exist
+        and lower(type) = 'integration_status_change'
+
+),
+
+unioned as (
+
+    select *
+    from sync_events
+    union all
+    select *
+    from status_events
 
 ),
 
@@ -70,28 +95,34 @@ final as (
 
         -- Strings
         lower(integration_name) as integration_name,
+        event_category,
         lower(type) as event_type,
         lower(status) as event_status_cleaned,
-        'sync' as event_category, -- can include plugin in the future
 
-        -- to-do: requires more cleaning
         regexp_replace(trim(lower(error_description)), '[\\[\\]"]', '') as error_trimmed,
+        /* below are not actual errors, hence mapping them to null */
         iff(
-            error_trimmed not in ('null', 'null, null', 'null, null, null, null', 'done', 'gp: done', 'isok\\:true', ',isok:true}', '}'),
+            error_trimmed not in ('null', 'null, null', 'null, null, null, null', 'done', 'gp: done', 'isok\\:true', ',isok:true}', '}', ''),
             error_trimmed, null
         ) as error_message,
-
         case
-            {% for key, value in error_message_contains.items() %}
-                when error_message like any ({{ value }}) then '{{ key }}'
-            {% endfor %}
-            else 'other'
+            when error_message is not null then
+                case
+                    {% for key, value in error_message_contains.items() -%}
+                        when error_message like any ({{ value }}) then '{{ key }}'
+                    {% endfor -%}
+                    else 'other'
+                end
         end as error_type,
 
-        -- error_message must exist to map to sync_failed
         case
-            when event_status_cleaned = 'sync_completed' or error_message is null then 'sync_completed'
-            when error_message is not null then 'sync_failed'
+            when event_category = 'sync'
+                then
+                    case
+                        when error_message is not null then 'sync_failed' /* error_message must exist to map to sync_failed */
+                        when event_status_cleaned = 'sync_completed' or error_message is null then 'sync_completed'
+                    end
+            else event_status_cleaned
         end as event_status,
 
         case
@@ -112,7 +143,7 @@ final as (
         changed_at::timestamp as event_created_at,
         _fivetran_synced::timestamp as fivetran_synced_at
 
-    from filtered
+    from unioned
 
 )
 

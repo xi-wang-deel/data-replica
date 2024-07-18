@@ -35,7 +35,7 @@ The status of the event.
 {% enddocs %}
 
 {% docs stg_deel_integrations__events__event_category %}
-The category of the event, currently `sync` only.
+The category of the event, can be `sync` or `integration_status_change`.
 {% enddocs %}
 
 {% docs stg_deel_integrations__events__accounting_plugin %}

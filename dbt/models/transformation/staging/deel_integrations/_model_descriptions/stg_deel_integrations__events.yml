@@ -9,8 +9,7 @@ models:
 
       DEV Owner: Integrations
 
-      This table returns one row for each integration event per day.
-      Events can be related to syncs or plugins, currently only includes syncs.
+      This table returns one row for each integration event per day, including integration sync and status events.
 
     columns:
       - name: event_id
