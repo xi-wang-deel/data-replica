@@ -31,8 +31,9 @@ def test_expected_dirs(changed_files: list) -> None:
                 unexpected_files[file] = f"folder {folder_name} should not be in {directory_db} path"
 
     if unexpected_files:
-        log.info("The following files were created in a directory that is not allowed:\n")
-        for file, reason in unexpected_files.items():
+        sorted_by_keys = dict(sorted(unexpected_files.items()))
+        log.error("\n\nThe following files were created in a directory that is not allowed:\n")
+        for file, reason in sorted_by_keys.items():
             log.info(f"{file} - {reason}")
         sys.exit(1)
 
