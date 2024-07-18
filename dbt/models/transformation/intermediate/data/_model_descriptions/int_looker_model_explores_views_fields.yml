@@ -135,6 +135,14 @@ models:
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__num_times_historically_used") }}
 
+      - name: usage_count_last_90_days
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__usage_count_last_90_days") }}
+
+      - name: is_field_unused_last_90_days
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__is_field_unused_last_90_days") }}
+
       - name: is_field_hidden
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__is_field_hidden") }}

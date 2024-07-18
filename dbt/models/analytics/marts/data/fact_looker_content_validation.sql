@@ -16,7 +16,9 @@ dashboards as (
     select
         dashboard_id,
         item_view_count,
-        item_favorite_count
+        item_favorite_count,
+        max(query_created_date) as last_dashboard_query_ran_at,
+        min(datediff('day', query_created_date, current_date())) as days_since_last_dashboard_query_ran
     from {{ ref('int_looker_dashboards_visuals') }}
     group by 1, 2, 3
 ),
@@ -54,6 +56,7 @@ final as (
         --Numerics
         coalesce(d.item_view_count, l.look_view_count) as element_view_count,
         coalesce(d.item_favorite_count, l.look_favorite_count) as element_favorite_count,
+        coalesce(d.days_since_last_dashboard_query_ran, l.days_since_last_accessed) as days_since_last_accessed,
 
         --Booleans
         cv.is_removable,

@@ -48,7 +48,7 @@ models:
       - name: was_used_in_the_last_90_days
         description: 'Boolean flagging if element was used in the last 90 days'
 
-      - name: days_since_last_accessed_at
+      - name: days_since_last_accessed
         description: |
           {{ doc("stg_looker_deel__looks__last_accessed_at") }}
 

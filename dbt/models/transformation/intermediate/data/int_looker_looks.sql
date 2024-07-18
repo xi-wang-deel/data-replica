@@ -64,7 +64,7 @@ final as (
         -- Numerics
         coalesce(l.view_count, 0) as look_view_count,
         coalesce(l.favorite_count, 0) as look_favorite_count,
-        datediff('day', l.last_accessed_at, current_date()) as days_since_last_accessed_at,
+        datediff('day', l.last_accessed_at, current_date()) as days_since_last_accessed,
         -- dates
 
         -- timestamps-

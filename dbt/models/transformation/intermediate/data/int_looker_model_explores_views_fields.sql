@@ -21,6 +21,19 @@ explore_joins as (
     from {{ ref('stg_data_observability__looker_model_explore_joins') }}
 ),
 
+looker_query_history as (
+    select
+        h.looker_explore,
+        f.value as fields_used,
+        count(*) as usage_count_last_90_days
+    from
+        {{ ref('int_looker_query_history') }} as h,
+        lateral flatten(input => h.looker_query_fields) as f
+    where
+        h.looker_history_created_date >= dateadd(day, -90, current_date)
+        and h.looker_explore is not null
+    group by 1, 2
+),
 
 original_view_name as ( --gets explores views datapoints details that are missing in stg_looker_deel__model_explores
     select
@@ -121,7 +134,9 @@ unioned as ( --Union CTE
 final as (
     select
         u.*,
-        dd.* exclude (pk, model_name, explore_name, original_view, view_name)
+        dd.* exclude (pk, model_name, explore_name, original_view, view_name),
+        iff(lqh.usage_count_last_90_days is null, 0, lqh.usage_count_last_90_days) as usage_count_last_90_days,
+        iff(lqh.usage_count_last_90_days is null, true, false) as is_field_unused_last_90_days
 
     from
         unioned as u
@@ -130,6 +145,10 @@ final as (
                 u.model_name = dd.model_name
                 and u.explore_name = dd.explore_name
                 and u.view_name = dd.view_name
+        left join looker_query_history as lqh
+            on
+                dd.field_original_full_name = lqh.fields_used
+                and dd.explore_name = lqh.looker_explore
 )
 
 select

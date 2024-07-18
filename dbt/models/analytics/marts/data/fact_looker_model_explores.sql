@@ -33,7 +33,8 @@ final as (
         --Numerics
 
         --Booleans
-        me.is_explore_hidden
+        me.is_explore_hidden,
+        booland_agg(me.is_field_unused_last_90_days) as is_explore_unused_last_90_days
 
         -- Dates
 

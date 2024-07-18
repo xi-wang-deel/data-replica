@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: int_looker_column_lineage
+    description: |
+      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
+      
+      This table stores which Looker fields are joined to each Model from the Looker API endpoint: LookmlModelExploreField (https://developers.looker.com/api/explorer/4.0/types/LookmlModel/LookmlModelExploreJoins?sdk=py&s=explorejoins)
+    columns:
+      - name: pk
+        description: |
+          {{ doc("stg_data_observability__looker_query_history__looker_history_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: aggregated_is_field_sensitive
+        description: |
+          {{ doc("int_looker_column_lineage__aggregated_is_field_sensitive") }}
+
+      - name: aggregated_json_paths
+        description: |
+          {{ doc("int_looker_column_lineage__aggregated_json_paths") }}
+
+      - name: aggregated_json_source_nodes
+        description: |
+          {{ doc("int_looker_column_lineage__aggregated_json_source_nodes") }}
+
+      - name: aggregated_json_source_table
+        description: |
+          {{ doc("int_looker_column_lineage__aggregated_json_source_table") }}
+
+      - name: aggregated_table_references
+        description: |
+          {{ doc("int_looker_column_lineage__aggregated_table_references") }}
+
+      - name: field_original_full_name
+        description: |
+          {{ doc("int_looker_column_lineage__field_original_full_name") }}
+
+      - name: view_original_name
+        description: |
+          {{ doc("int_looker_column_lineage__view_original_name") }}
+
+

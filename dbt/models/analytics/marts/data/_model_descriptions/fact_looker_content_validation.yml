@@ -79,3 +79,6 @@ models:
       - name: data_owner_email
         description: |
           {{ doc("stg_google_sheets_deel__looker_explores_documentation__data_owner_email") }}
+
+      - name: days_since_last_accessed
+        description: 'Time elapsed since the last dashboard query was run or look was accessed'

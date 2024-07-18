@@ -33,10 +33,10 @@ with final as (
 
 
         --booleans
-        iff(days_since_last_accessed_at > 90, false, true) as was_used_in_the_last_90_days,
+        iff(days_since_last_accessed > 90, false, true) as was_used_in_the_last_90_days,
 
         -- Dates
-        days_since_last_accessed_at,
+        days_since_last_accessed,
 
 
         -- Timestamps

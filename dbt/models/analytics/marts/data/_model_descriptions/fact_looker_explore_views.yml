@@ -62,3 +62,7 @@ models:
       - name: field_view_lookml_link
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__field_view_lookml_directory") }}
+
+      - name: is_view_unused_last_90_days
+        description: |
+          {{ doc("stg_data_observability_looker_data_dictionary__is_field_unused_last_90_days") }}
