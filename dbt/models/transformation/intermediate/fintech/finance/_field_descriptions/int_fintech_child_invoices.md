@@ -38,75 +38,114 @@ Revenue stream id ('5') realized by deel, in LC
 Revenue stream id ('5') realized by deel, in USD
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__contractor_saas_fees_revenue_lc %}
-Revenue stream id ('28') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__contractor_service_fees_revenue_lc %}
-Revenue stream id ('29') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__total_contractor_fees_revenue_lc %}
-Revenue_category = 'Contractor fees' realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__eor_revenue_lc %}
-Revenue stream id ('9') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__eor_benefits_admin_revenue_lc %}
-Revenue stream id ('10') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__eor_benefits_share_revenue_lc %}
-Revenue stream id ('41') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__eor_collection_fee_revenue_lc %}
-Revenue stream id ('56') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__eor_off_boarding_revenue_lc %}
-Revenue stream id ('57') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__eor_cycle_payroll_revenue_lc %}
-Revenue stream id ('58') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__eor_setup_revenue_lc %}
-Revenue stream id ('59') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__eor_wet_ink_revenue_lc %}
-Revenue stream id ('60') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__eor_foreign_currency_revenue_lc %}
-Revenue stream id ('62') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__total_eor_revenue_lc %}
-revenue_category = 'EOR' realized by deel, in LC
-{% enddocs %}
-
 {% docs int_fintech_child_invoices__eor_immigration_services_lc %}
 Revenue stream id ('38') realized by deel, in LC
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__total_revenue_lc %}
-revenue_category in ('EOR', 'Contractor fees', 'EOR immigration fees') realized by deel, in LC
+{% docs int_fintech_child_invoices__eor_immigration_services_usd %}
+Revenue stream id ('38') realized by deel, in USD 
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__amount_diff %}
+{% docs int_fintech_child_invoices__contractor_saas_fees_revenue_lc %}
+Revenue stream id ('28') realized by deel, in LC 
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__contractor_saas_fees_revenue_usd %}
+Revenue stream id ('28') realized by deel, in USD 
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__contractor_service_fees_revenue_lc %}
+Revenue stream id ('29') realized by deel, in LC 
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__contractor_service_fees_revenue_usd %}
+Revenue stream id ('29') realized by deel, in USD 
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_management_fee_lc %}
+Revenue stream id ('9') realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_management_fee_usd %}
+Revenue stream id ('9') realized by deel, in USD
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__total_gp_revenue_lc %}
+Revenue revenue_category = 'Global payroll' realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__total_gp_revenue_usd %}
+Revenue revenue_category = 'Global payroll' realized by deel, in USD
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__other_eor_revenue_lc %}
+Revenue revenue_category = 'EOR' -  eor_management_fee (9) realized by deel, in LC 
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__other_eor_revenue_usd %}
+Revenue revenue_category = 'EOR' -  eor_management_fee (9) realized by deel, in USD
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__amount_diff_lc %}
 Difference between revenue amount (lc) and invoice amount. If invoice has hourly report fees, the difference will be calculated using the hourly report amount
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__is_amount_consistent %}
+{% docs int_fintech_child_invoices__amount_diff_usd %}
+Difference between revenue amount (USD) and invoice amount. If invoice has hourly report fees, the difference will be calculated using the hourly report amount
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__is_amount_lc_consistent %}
 Booelan, true if abs(amount_diff) < 1
 {% enddocs %}
 
-{% docs int_fintech_child_invoices__is_fee_invoice %}
-Boolean, true if invoice has hourly report fee
+{% docs int_fintech_child_invoices__is_amount_usd_consistent %}
+Booelan, true if abs(amount_diff_usd) < 1
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__contract_aggregation %}
+EOR, GP or IC. Logic copied from revenue looker dashboard
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__is_contractor_balances_invoice %}
+Boolean, true if invoice is from contract_aggregation = 'ic' and invoice is in fact_transaction
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__deposit_lc %}
+Total (LC) from invoice hourly report, types in ('gp_deposit', 'deposit')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__deposit_usd %}
+Total (USD) from invoice hourly report, types in ('gp_deposit', 'deposit')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__employee_funding_lc %}
+Total (LC) from invoice hourly report, types in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__employee_funding_usd %}
+Total (USD) from invoice hourly report, types in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__employer_cost_lc %}
+Total (LC) from invoice hourly report, types in ('employer_cost', 'pension', 'signing_bonus_employer_cost')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__employer_cost_usd %}
+Total (USD) from invoice hourly report, types in ('employer_cost', 'pension', 'signing_bonus_employer_cost')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__others_lc %}
+Total (LC) from invoice hourly report, all types not categorized
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__others_usd %}
+Total (USD) from invoice hourly report, all types not categorized
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__salary_lc %}
+Total (LC) from invoice hourly report, types in ('work')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__salary_usd %}
+Total (USD) from invoice hourly report, types in ('work')
+{% enddocs %}

@@ -7,6 +7,7 @@ models:
       Slack Channel ID: C05BE04PLTF
       Description: A table that summarizes child invoices calculation
 
+
     columns:
       - name: invoice_id
         description: description
@@ -17,10 +18,6 @@ models:
       - name: adjustment_vat
         description: |
           {{ doc("stg_deel_public__invoice__adjustment") }}
-
-      - name: adjusted_shield_parent_invoice_id
-        description: |
-          {{ doc("int_fintech_child_invoices__adjusted_shield_parent_invoice_id") }}
 
       - name: contract_id
         description: |
@@ -40,7 +37,11 @@ models:
 
       - name: contractor_tx_id
         description: |
-          {{ doc("stg_deel_public__invoice__contractor_tx_id") }} 
+          {{ doc("stg_deel_public__invoice__contractor_tx_id") }}
+
+      - name: adjusted_shield_parent_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices__adjusted_shield_parent_invoice_id") }}          
 
       - name: amount
         description: |
@@ -53,6 +54,10 @@ models:
       - name: currency
         description: |
           {{ doc("stg_deel_public__invoice__currency") }}
+
+      - name: contract_aggregation
+        description: |
+          {{ doc("int_fintech_child_invoices__contract_aggregation") }}
 
       - name: exchange_fees
         description: |
@@ -118,85 +123,21 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__shield_payment_method") }}
 
-      - name: contractor_saas_fees_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__contractor_saas_fees_revenue_lc") }}
-
-      - name: contractor_service_fees_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_lc") }}
-
-      - name: total_contractor_fees_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__total_contractor_fees_revenue_lc") }}
-
-      - name: eor_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_revenue_lc") }}
-
-      - name: eor_benefits_admin_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_benefits_admin_revenue_lc") }}
-
-      - name: eor_benefits_share_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_benefits_share_revenue_lc") }}
-
-      - name: eor_collection_fee_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_collection_fee_revenue_lc") }}
-
-      - name: eor_off_boarding_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_off_boarding_revenue_lc") }}
-
-      - name: eor_cycle_payroll_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_cycle_payroll_revenue_lc") }}
-
-      - name: eor_setup_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_setup_revenue_lc") }}
-
-      - name: eor_wet_ink_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_wet_ink_revenue_lc") }}
-
-      - name: eor_foreign_currency_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_foreign_currency_revenue_lc") }}
-
-      - name: eor_immigration_services_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__eor_immigration_services_lc") }}
-
       - name: provider
         description: |
           {{ doc("treasury_fact_treasury_transactions__provider") }}
-
-      - name: total_eor_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__total_eor_revenue_lc") }}
-
-      - name: total_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__total_revenue_lc") }}
 
       - name: type
         description: |
           {{ doc("stg_deel_public__invoice__type") }}               
 
-      - name: int_fintech_child_invoices__amount_diff
+      - name: amount_diff_lc
         description: |
-          {{ doc("int_fintech_child_invoices__amount_diff") }}
+          {{ doc("int_fintech_child_invoices__amount_diff_lc") }}
 
-      - name: int_fintech_child_invoices__is_amount_consistent
+      - name: amount_diff_usd
         description: |
-          {{ doc("int_fintech_child_invoices__is_amount_consistent") }}
-
-      - name: is_fee_invoice
-        description: |
-          {{ doc("int_fintech_child_invoices__is_fee_invoice") }}          
+          {{ doc("int_fintech_child_invoices__amount_diff_usd") }}          
 
       - name: deel_shield_fee_lc
         description: |
@@ -204,4 +145,104 @@ models:
 
       - name: deel_shield_fee_usd
         description: |
-          {{ doc("int_fintech_child_invoices__deel_shield_fee_usd") }}
+          {{ doc("int_fintech_child_invoices__deel_shield_fee_usd") }}          
+
+      - name: deposit_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__deposit_lc") }}
+
+      - name: deposit_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__deposit_usd") }}
+
+      - name: employee_funding_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__employee_funding_lc") }}
+
+      - name: employee_funding_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__employee_funding_usd") }}
+
+      - name: is_amount_lc_consistent
+        description: |
+          {{ doc("int_fintech_child_invoices__is_amount_lc_consistent") }}
+
+      - name: is_amount_usd_consistent
+        description: |
+          {{ doc("int_fintech_child_invoices__is_amount_usd_consistent") }}
+
+      - name: is_contractor_balances_invoice
+        description: |
+          {{ doc("int_fintech_child_invoices__is_contractor_balances_invoice") }}
+
+      - name: employer_cost_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__employer_cost_lc") }}
+
+      - name: employer_cost_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__employer_cost_usd") }}
+
+      - name: eor_immigration_services_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_immigration_services_lc") }}
+
+      - name: eor_immigration_services_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_immigration_services_usd") }}
+
+      - name: eor_management_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_management_fee_lc") }}
+
+      - name: eor_management_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_management_fee_usd") }}
+
+      - name: other_eor_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__other_eor_revenue_lc") }}
+
+      - name: other_eor_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__other_eor_revenue_usd") }}
+
+      - name: others_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__others_lc") }}
+
+      - name: others_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__others_usd") }}          
+
+      - name: salary_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__salary_lc") }}
+
+      - name: salary_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__salary_usd") }}
+
+      - name: total_gp_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__total_gp_revenue_lc") }}          
+
+      - name: total_gp_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__total_gp_revenue_usd") }}
+
+      - name: contractor_saas_fees_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__contractor_saas_fees_revenue_lc") }}
+
+      - name: contractor_saas_fees_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__contractor_saas_fees_revenue_usd") }}
+
+      - name: contractor_service_fees_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_lc") }}
+
+      - name: contractor_service_fees_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_usd") }}                              
