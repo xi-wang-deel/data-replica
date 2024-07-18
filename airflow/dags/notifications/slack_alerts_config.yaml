@@ -154,7 +154,7 @@
     Triggers
     
     Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
-  query_path: alert_queries/zendesk_audit_log_changes.sql
+  query_path: alert_queries/ops/zendesk_audit_log_changes.sql
 
 - name: jira_audit_log_changes
   owner: Javier Gamboa
@@ -171,7 +171,7 @@
     Custom Fields
     
     Please review the list for any changes that may impact workflows or require communication to stakeholders. Tag all impacted stakeholders for visibility.
-  query_path: alert_queries/jira_audit_log_changes.sql
+  query_path: alert_queries/ops/jira_audit_log_changes.sql
 
 - name: eor_overlapping_contracts
   owner: Mikael Alafriz
@@ -232,7 +232,7 @@
     
     Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
 
-  query_path: alert_queries/zendesk_no_chats_in_the_last_hour.sql
+  query_path: alert_queries/ops/zendesk_no_chats_in_the_last_hour.sql
 
 - name: zendesk_no_emails_in_last_hour
   owner: Javier Gamboa
@@ -244,7 +244,7 @@
     
     Check the <https://deel.cloud.looker.com/dashboards/570|"CX Daily Monitoring"> dashboard :looker_:
 
-  query_path: alert_queries/zendesk_no_emails_in_the_last_hour.sql
+  query_path: alert_queries/ops/zendesk_no_emails_in_the_last_hour.sql
 
 - name: parallel_payroll_not_approved_last_15_days
   owner: Lam Dinh
@@ -362,7 +362,7 @@
 
     Note that some errors might be due to ongoing developments on your branches and can be disregarded.
 
-  query_path: alert_queries/looker_content_validation_errors.sql
+  query_path: alert_queries/ops/looker_content_validation_errors.sql
   slack_users_column: slack_users_column
 
 - name: looker_new_explore_created
@@ -374,7 +374,7 @@
     :red-siren: Alert! A new Looker Explore was created! Please complete the explore documentation in the following link!  :red-siren:
     
     Check the <https://docs.google.com/spreadsheets/d/18z6gTnspJfgd1QTVPDIWk-gqv-NM6ONfUAVXaIqlvWE/edit?gid=0#gid=0|"Looker Explores Documentation">  :gsheets: :
-  query_path: alert_queries/looker_new_explore_created.sql
+  query_path: alert_queries/ops/looker_new_explore_created.sql
 
 - name: looker_content_validation_error_weekly_report
   owner: Javier Gamboa
@@ -388,7 +388,7 @@
     
     Let's keep our workspace clean and tidy :broom:
     
-  query_path: alert_queries/looker_content_validation_errors_weekly_report.sql
+  query_path: alert_queries/ops/looker_content_validation_errors_weekly_report.sql
 
 - name: core_checksum_daily_to_month
   owner: Trevor Pahigian
@@ -416,3 +416,31 @@
   message: This is a test
   query_path: alert_queries/examples/send_query_results_dm.sql
   slack_users_column: slack_user_id
+
+- name: zendesk_unused_macros_cleanup
+  owner: Javier Gamboa
+  type: send_query_results
+  schedule_interval: '0 7 15 *  *'
+  channel: C07AZ5F014Z
+  message: |
+    :mag: <!here> These are the macros we currently have in our :zendesk: project, showing their usage in the last 30 days.
+    
+    :deel-speed: Action: Delete any macros that are no longer in use.
+    
+    Let's keep our Zendesk Macros clean and tidy :broom:
+
+  query_path: alert_queries/ops/zendesk_unused_macros_cleanup.sql
+
+- name: looker_team_meeting_agenda_reminder
+  owner: Javier Gamboa
+  type: send_if_true
+  schedule_interval: '@daily'
+  channel: C05M9E5KXDK
+  message: |
+
+    :wave: <!here> Hi, Team!
+    :bell: Just a friendly reminder for our Looker Bi-Weekly Call
+    :bulb: If you're interested in presenting what you're working on or discuss any initiative you might have, please fill in a slot in the <https://docs.google.com/spreadsheets/d/18mOCD-l4ViT2XYybZOU85Lzg5mlT3JFoRUT2QZuAumM/edit?gid=0#gid=0|"agenda"> for next week's call:date:
+    *This reminder is sent every second Wednesday to help us plan the next week's call in advance.*
+
+  query_path: alert_queries/ops/looker_team_meeting_agenda_reminder.sql
