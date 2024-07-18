@@ -1362,3 +1362,30 @@ explore: derived_usp_new_state_per_entity {
     sql_on: ${derived_usp_new_state_per_entity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
+
+explore: fact_payout_request_changelogs {
+  label: "Payout Request Changelogs"
+  view_label: "» Payout Request Changelogs"
+  description: "This explore stores all the actions for each payout request"
+
+  join: fact_payout_requests {
+    view_label: "Payout Requests"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_payout_request_changelogs.payout_request_id} = ${fact_payout_requests.payout_request_id} ;;
+  }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_payout_requests.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
+  join: fact_payout_packages {
+    view_label: "Payout Packages"
+    type: inner
+    relationship: many_to_one
+    sql_on: ${fact_payout_requests.payout_package_id} = ${fact_payout_packages.payout_package_id} ;;
+  }
+}
