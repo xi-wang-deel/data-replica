@@ -637,7 +637,7 @@ final as (
         org.company_segment,
         org.industry,
         org.legal_entity_country_code,
-        org_country.numeric as organization_country,
+        org_country.alpha_2 as organization_country_code,
         org_country.name as org_country_full_name,
         org_country.common_name as org_country_common_name,
         org_country.official_name as org_country_official_name,

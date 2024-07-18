@@ -1518,7 +1518,7 @@ view: fact_contracts {
   dimension: organization_country {
     group_label: "Organization"
     type: number
-    sql: ${TABLE}.organization_country ;;
+    sql: ${TABLE}.organization_country_code ;;
     description: "2 letter org country code"
   }
 

@@ -1546,7 +1546,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
   dimension: organization_country {
     group_label: "Organizations"
     type: number
-    sql: ${TABLE}.organization_country ;;
+    sql: ${TABLE}.organization_country_code ;;
     description: "2 letter org country code"
   }
 

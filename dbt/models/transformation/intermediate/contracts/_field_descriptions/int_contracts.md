@@ -275,7 +275,7 @@ This is the profile id that corresponds to the contractor_profile_id of the rele
 For eor contracts, this shows the contractor_profile_id of the corresponding employee contract
 {% enddocs %}
 
-{% docs int_contracts__organization_country %}
+{% docs int_contracts__organization_country_code %}
 2 letter org country code
 {% enddocs %}
 

@@ -25,7 +25,7 @@ final as (
         c.worker_citizen_country,
         c.worker_residential_country,
         c.industry,
-        c.organization_country,
+        c.organization_country_code,
         count(distinct e.contract_id) as distinct_contract_count,
         count(distinct e.organization_id) as distinct_organization_count,
         round(avg(e.compensation_rate_usd), 1) as avg_compensation_rate_usd,

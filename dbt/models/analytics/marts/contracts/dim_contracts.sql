@@ -233,7 +233,7 @@ with final as (
         contracts.company_segment,
         contracts.industry,
         contracts.legal_entity_country_code,
-        contracts.organization_country,
+        contracts.organization_country_code,
         contracts.org_country_full_name,
         contracts.org_country_common_name,
         contracts.org_country_official_name,

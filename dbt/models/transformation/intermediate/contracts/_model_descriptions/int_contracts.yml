@@ -835,9 +835,9 @@ models:
         description: |
           {{ doc("int_contracts__org_country_id") }}
 
-      - name: organization_country
+      - name: organization_country_code
         description: |
-          {{ doc("int_contracts__organization_country") }}
+          {{ doc("int_contracts__organization_country_code") }}
 
       - name: org_country_common_name
         description: |
