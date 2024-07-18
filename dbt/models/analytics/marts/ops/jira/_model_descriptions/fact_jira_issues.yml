@@ -1424,6 +1424,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__cohd_region") }}
 
+      - name: customfield_12636_reason_for_rejection
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_12636_reason_for_rejection") }}
+
       - name: is_legal_local_franchise_registration_required
         description: |
           {{ doc("int_jira_deel_issues__is_legal_local_franchise_registration_required") }}

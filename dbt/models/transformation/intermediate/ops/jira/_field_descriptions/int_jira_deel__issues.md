@@ -2819,6 +2819,13 @@ Source: JIRA  -customfield_13734-
 Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_12636_reason_for_rejection %}
+Service Desk: -
+Field: Reason For Rejection
+Source: JIRA  -customfield_12636- 
+Business Owner: jaime.trope@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__is_legal_local_franchise_registration_required %}
 Service Desk: Legal Corp - Local Franchise Registration Required -
 Field: Legal Corp - Local Franchise Registration Required

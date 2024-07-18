@@ -676,6 +676,7 @@ final as (
         issues.is_platform_generated,
         issues.oshd_zendesk_root_cause,
         issues.cohd_region,
+        issues.customfield_12636_reason_for_rejection,
         issues.is_legal_local_franchise_registration_required,
         issues.is_legal_payroll_registration_required,
         issues.opsf_has_deel_credits_applied,

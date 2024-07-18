@@ -924,6 +924,7 @@ final as ( -- final to combine all CTEs
         iff(aifhf.is_platform_generated = 'True', true, null) as is_platform_generated,
         aifhf.oshd_zendesk_root_cause,
         aifhf.cohd_region,
+        aifhf.customfield_12636_reason_for_rejection,
         iff(aifhf.is_legal_local_franchise_registration_required = 'Yes', true, null) as is_legal_local_franchise_registration_required,
         iff(aifhf.is_legal_payroll_registration_required = 'Yes', true, null) as is_legal_payroll_registration_required,
 
