@@ -19,6 +19,8 @@ include: "../views/dbt_deel_time_tracking/base/*.view.lkml"
 include: "../views/dbt_deel_time_tracking/refined/*.view.lkml"
 include: "../views/dbt_contracts/base/*.view.lkml"
 include: "../views/dbt_contracts/refined/*.view.lkml"
+include: "../views/dbt_core/base/*.view.lkml"
+include: "../views/dbt_core/refined/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -34,6 +36,13 @@ explore: deel_hr_daily {
     type: left_outer
     relationship: many_to_one
     sql_on: ${deel_hr_daily.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: fact_organization_monthly {
+    view_label: "Fact Organization Monthly"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${deel_hr_daily.organization_id} = ${fact_organization_monthly.organization_id} and ${deel_hr_daily.reporting_month} = ${fact_organization_monthly.reporting_month};;
   }
 }
 
@@ -381,4 +390,8 @@ explore: fact_zavvy_assignments {
     relationship: many_to_one
     sql_on: ${fact_zavvy_assignments.company_id} = ${companies.company_id} ;;
   }
+}
+
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
