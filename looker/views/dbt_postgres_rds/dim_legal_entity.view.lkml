@@ -112,6 +112,37 @@ view: dim_legal_entity {
     sql: ${TABLE}."ZIP" ;;
   }
 
+  dimension: postal_address_country {
+    type: string
+    map_layer_name: countries
+    sql: ${TABLE}.postal_address_country ;;
+    description: "Legal entity postal country from postaladdress JSON"
+  }
+
+  dimension: postal_address_province {
+    type: string
+    sql: ${TABLE}.postal_address_province ;;
+    description: "Legal entity postal state from postaladdress JSON"
+  }
+
+  dimension: postal_address_city {
+    type: string
+    sql: ${TABLE}.postal_address_city ;;
+    description: "Legal entity postal city from postaladdress JSON"
+  }
+
+  dimension: postal_address_street {
+    type: string
+    sql: ${TABLE}.postal_address_street ;;
+    description: "Legal entity postal street from postaladdress JSON"
+  }
+
+  dimension: postal_address_zip {
+    type: string
+    sql: ${TABLE}.postal_address_zip ;;
+    description: "Legal entity postal ZIP code from postaladdress JSON"
+  }
+
   dimension: credit_score {
     label: "Credit Score"
     description: "The current client score"
