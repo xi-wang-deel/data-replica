@@ -72,6 +72,8 @@ final as (
         pr.bank_reference,
         pr.status,
         timeliness.payout_request_payment_timeliness,
+        pr.third_party_default_payer,
+        pr.informational_status,
 
         -- Numerics
         pr.amount,

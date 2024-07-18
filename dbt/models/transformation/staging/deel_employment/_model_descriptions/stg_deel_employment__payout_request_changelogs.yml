@@ -45,3 +45,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_employment__payout_request_changelogs__updated_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_employment__payout_request_changelogs__deleted_at") }}          

@@ -1,0 +1,51 @@
+version: 2
+
+models:
+
+  - name: fact_payout_request_changelogs
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Analytics table that stores the change log of all payout requests, including excluded ones
+
+    columns:
+      - name: payout_request_changelogs_id
+        description: |
+          {{ doc("fact_payout_request_changelogs__payout_request_changelogs_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payout_request_id
+        description: |
+          {{ doc("fact_payout_request_changelogs__payout_request_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("fact_payout_request_changelogs__user_id") }}
+
+      - name: action
+        description: |
+          {{ doc("fact_payout_request_changelogs__action") }}
+
+      - name: user_email
+        description: |
+          {{ doc("fact_payout_request_changelogs__user_email") }}
+
+      - name: is_prm
+        description: |
+          {{ doc("fact_payout_request_changelogs__is_prm") }}
+
+      - name: is_cfm
+        description: |
+          {{ doc("fact_payout_request_changelogs__is_cfm") }}
+
+      - name: payout_request_action_created_at
+        description: |
+          {{ doc("fact_payout_request_changelogs__payout_request_action_created_at") }}
+
+      - name: payout_request_action_deleted_at
+        description: |
+          {{ doc("fact_payout_request_changelogs__payout_request_action_deleted_at") }}

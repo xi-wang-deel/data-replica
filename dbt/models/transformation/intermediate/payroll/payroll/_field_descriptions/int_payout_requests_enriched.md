@@ -82,3 +82,11 @@ Date when the payout request was deleted
 {% docs int_payout_requests_enriched__payout_request_due_date %}
 Expected date to pay the payout request
 {% enddocs %}
+
+{% docs int_payout_requests_enriched__third_party_default_payer %}
+Payer type for liabilities payout packages
+{% enddocs %}
+
+{% docs int_payout_requests_enriched__informational_status %}
+Define if the request is paid by client or by deel, for filter by CFMs
+{% enddocs %}

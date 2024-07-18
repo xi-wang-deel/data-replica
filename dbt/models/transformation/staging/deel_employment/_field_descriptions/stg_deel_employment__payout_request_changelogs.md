@@ -32,3 +32,8 @@ Time when the payout request action was done
 {% docs stg_deel_employment__payout_request_changelogs__updated_at %}
 Last time when the payout request log record was updated
 {% enddocs %}
+
+{% docs stg_deel_employment__payout_request_changelogs__deleted_at %}
+Time when the payout request was deleted
+{% enddocs %}
+

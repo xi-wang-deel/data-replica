@@ -60,3 +60,11 @@ Due date of payout request
 {% docs stg_deel_employment__payout_requests__updated_at %}
 Last time when the payout request record was updated
 {% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__third_party_default_payer %}
+Payer type for liabilities payout packages
+{% enddocs %}
+
+{% docs stg_deel_employment__payout_requests__informational_status %}
+Define if the request is paid by client or by deel, for filter by CFMs
+{% enddocs %}

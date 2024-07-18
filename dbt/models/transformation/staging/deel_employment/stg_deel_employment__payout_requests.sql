@@ -22,6 +22,8 @@ with final as (
         counterparty_name,
         bank_reference,
         status,
+        third_party_default_payer,
+        informational_status,
 
         -- Numerics
         amount,

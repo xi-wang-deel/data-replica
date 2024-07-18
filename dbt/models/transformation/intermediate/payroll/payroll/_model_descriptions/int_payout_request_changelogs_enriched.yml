@@ -1,0 +1,51 @@
+version: 2
+
+models:
+
+  - name: int_payout_request_changelogs_enriched
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Intermediate table with payout request changelogs enriched with PRM and CFM data
+
+    columns:
+      - name: payout_request_changelogs_id
+        description: |
+          {{ doc("int_payout_request_changelogs_enriched__payout_request_changelogs_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payout_request_id
+        description: |
+          {{ doc("int_payout_request_changelogs_enriched__payout_request_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("int_payout_request_changelogs_enriched__user_id") }}
+
+      - name: action
+        description: |
+          {{ doc("int_payout_request_changelogs_enriched__action") }}
+
+      - name: user_email
+        description: |
+          {{ doc("int_payout_request_changelogs_enriched__user_email") }}
+
+      - name: is_prm
+        description: |
+          {{ doc("int_payout_request_changelogs_enriched__is_prm") }}    
+
+      - name: is_cfm
+        description: |
+          {{ doc("int_payout_request_changelogs_enriched__is_cfm") }}
+
+      - name: payout_request_action_created_at
+        description: |
+          {{ doc("int_payout_request_changelogs_enriched__payout_request_action_created_at") }}
+
+      - name: payout_request_action_deleted_at
+        description: |
+          {{ doc("int_payout_request_changelogs_enriched__payout_request_action_deleted_at") }}

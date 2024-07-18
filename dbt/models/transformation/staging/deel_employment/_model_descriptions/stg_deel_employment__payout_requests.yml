@@ -72,3 +72,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_employment__payout_requests__updated_at") }}
+
+      - name: third_party_default_payer
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__third_party_default_payer") }}
+
+      - name: informational_status
+        description: |
+          {{ doc("stg_deel_employment__payout_requests__informational_status") }}

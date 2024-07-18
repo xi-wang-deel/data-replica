@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: fact_payout_requests
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Analytical table that stores all payout requests, including excluded ones 
+
+    columns:
+      - name: payout_request_id
+        description: |
+          {{ doc("fact_payout_requests__payout_request_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_payout_requests__contract_oid") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("fact_payout_requests__employee_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("fact_payout_requests__payout_package_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_payout_requests__payroll_event_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("fact_payout_requests__third_party_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("fact_payout_requests__amount") }}
+
+      - name: bank_reference
+        description: |
+          {{ doc("fact_payout_requests__bank_reference") }}
+
+      - name: informational_status
+        description: |
+          {{ doc("fact_payout_requests__informational_status") }}
+
+      - name: last_payout_request_status
+        description: |
+          {{ doc("fact_payout_requests__last_payout_request_status") }}
+
+      - name: payout_request_payment_timeliness
+        description: |
+          {{ doc("fact_payout_requests__payout_request_payment_timeliness") }}
+
+      - name: third_party_default_payer
+        description: |
+          {{ doc("fact_payout_requests__third_party_default_payer") }}
+
+      - name: first_request_approved_at
+        description: |
+          {{ doc("fact_payout_requests__first_request_approved_at") }}
+
+      - name: first_request_created_at
+        description: |
+          {{ doc("fact_payout_requests__first_request_created_at") }}
+
+      - name: first_request_payment_done_at
+        description: |
+          {{ doc("fact_payout_requests__first_request_payment_done_at") }}
+
+      - name: last_request_approved_at
+        description: |
+          {{ doc("fact_payout_requests__last_request_approved_at") }}
+
+      - name: last_request_created_at
+        description: |
+          {{ doc("fact_payout_requests__last_request_created_at") }}
+
+      - name: last_request_payment_done_at
+        description: |
+          {{ doc("fact_payout_requests__last_request_payment_done_at") }}
+
+      - name: payout_request_deleted_at
+        description: |
+          {{ doc("fact_payout_requests__payout_request_deleted_at") }}
+
+      - name: payout_request_due_date
+        description: |
+          {{ doc("fact_payout_requests__payout_request_due_date") }}

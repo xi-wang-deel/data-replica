@@ -89,3 +89,11 @@ models:
       - name: payout_request_due_date
         description: |
           {{ doc("int_payout_requests_enriched__payout_request_due_date") }}
+
+      - name: third_party_default_payer
+        description: |
+          {{ doc("int_payout_requests_enriched__third_party_default_payer") }}
+
+      - name: informational_status
+        description: |
+          {{ doc("int_payout_requests_enriched__informational_status") }}
