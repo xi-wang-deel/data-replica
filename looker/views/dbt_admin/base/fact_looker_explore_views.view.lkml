@@ -110,6 +110,12 @@ view: fact_looker_explore_views {
     description: "View Lookml Link in the Looker project"
   }
 
+  dimension: is_view_unused_last_90_days {
+    type: yesno
+    sql: ${TABLE}.is_view_unused_last_90_days ;;
+    description: "Flags whether all fields in the view have been used within Looker reports, dashboards, or queries in the last 90 days"
+  }
+
 #}
 
 

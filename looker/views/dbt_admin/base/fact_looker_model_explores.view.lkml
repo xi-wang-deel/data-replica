@@ -78,6 +78,12 @@ view: fact_looker_model_explores {
     description: "This field specifies whether the explore is hidden from the Looker UI. If set to true, the explore will not be visible to end-users, which can be useful for internal testing or deprecated explores that should no longer be used."
   }
 
+dimension: is_explore_unused_last_90_days {
+type: yesno
+sql: ${TABLE}.is_explore_unused_last_90_days ;;
+description: "Flags whether all fields in the explore views have been used within Looker reports, dashboards, or queries in the last 90 days"
+}
+
 #}
 
 

@@ -17,7 +17,7 @@ view: +dim_looker_view_fields {
 
   set: detail {
     fields: [model_name, explore_name, view_original_name, field_category, field_type, field_full_name, field_description, field_sql, is_field_hidden, lookml_link,
-            dbt_table_reference, dbt_field_paths, dbt_field_source_nodes, dbt_field_source_table, dbt_is_field_sensitive]
+            dbt_table_reference, dbt_field_paths, dbt_field_source_nodes, dbt_field_source_table, dbt_is_field_sensitive, usage_count_last_90_days]
   }
 
 #}

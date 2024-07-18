@@ -147,10 +147,16 @@ view: dim_looker_view_fields {
     description: "LookML layering allows for organizing code into flexible layers, enabling dimensions and logic to be defined and refined across multiple views. This field defines the `field_layer` which can be base, refinements, or extended layers, enhancing code readability and modularity within Looker projects."
   }
 
-  dimension: num_times_historically_used {
+  dimension: usage_count_last_90_days {
     type: string
-    sql: ${TABLE}.num_times_historically_used ;;
-    description: "ndicates the number of times the field has been used within Looker reports, dashboards, or queries. This metric helps assess the popularity and relevance of the field in data analysis."
+    sql: ${TABLE}.usage_count_last_90_days ;;
+    description: "Indicates the number of times the field has been used within Looker reports, dashboards, or queries. This metric helps assess the usage and relevance of the field in data analysis in the last 90 days."
+  }
+
+  dimension: is_field_unused_last_90_days {
+    type: yesno
+    sql: ${TABLE}.is_field_unused_last_90_days ;;
+    description: "Flags whether the field has been used within Looker reports, dashboards, or queries in the last 90 days"
   }
 
   dimension: is_field_hidden {
