@@ -220,6 +220,12 @@ view: fact_deel_ai_conversations {
     description: "has feedback category"
   }
 
+  dimension: conversation_content_rank {
+    type: number
+    sql: ${TABLE}.conversation_content_rank ;;
+    description: "Rank of conversations content in a conversation"
+  }
+
   dimension: items_in_interest {
     type: string
     group_label: "Question content info"
