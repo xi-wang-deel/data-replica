@@ -334,6 +334,24 @@ explore: rpt_fx_monthly_activity {
   view_label: "» FX Monthly Activity"
   description: "FX moviment aggregated per month"
 }
+
+explore: client_balance_prefunding_transactions {
+  label: "Client Balance Pre-funding transactions"
+  view_label: "» Client Balance Pre-funding transactions"
+  description:
+    "This tables calculates the pre-funding (ONE_OFF_FUNDING) balance for each client, to calculate potential earning in notional pooling accounts.
+     The calculation is an approximation and has many assumptions, as in the same balance many transactions other than pre-funding are processed
+     Each row is a pre-funding or outgoing client_balance_transaction"
+}
+
+explore: rpt_client_balance_prefunding_daily_balance {
+  label: "Client Balance Pre-funding Daily Balances"
+  view_label: "» Client Balance Pre-funding Daily Balances"
+  description:
+      "Mart table for tracking clients currency pre-funding balances daily.
+      Each row is the organization_id | currency end of day balance.
+      The main goal of this table is to calculate projected balance revenue to assess Pre-funding Pay-Ins"
+}
 #
 
 #######################
