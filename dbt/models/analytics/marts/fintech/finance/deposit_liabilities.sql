@@ -124,6 +124,7 @@ final as (
         u.contract_id,
         u.contract_oid,
         u.invoice_id,
+        u.parent_invoice_id,
         u.organization_id,
         u.legal_entity_id,
         -- Strings
@@ -133,6 +134,7 @@ final as (
         c.contract_status,
         u.type,
         u.status,
+        u.parent_invoice_status,
         u.payment_currency,
         u.deposit_currency,
         u.transaction_type,
