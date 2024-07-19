@@ -868,6 +868,31 @@ explore: fact_transactions {
     type: left_outer
     sql_on: ${fact_transactions.profile_id} = ${dim_profile.profile_id};;
   }
+
+  join: fact_profile_events {
+    from: fact_profile_events
+    view_label: "Profile Events"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${fact_transactions.transaction_id} = ${fact_profile_events.transaction_id};;
+  }
+
+  join: event_actor_admin_user {
+    from: dim_user
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_profile_events.actor_id} = ${event_actor_admin_user.user_id}
+      and ${fact_profile_events.actor_type} = 'AdminAgent' ;;
+  }
+
+  join: dim_deel_org_chart_relationships {
+    view_label: "Deel Org Chart Relationships"
+    from: dim_deel_org_chart_relationships
+    type: left_outer
+    sql_on: ${event_actor_admin_user.email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    relationship: many_to_one
+    fields: [dim_deel_org_chart_relationships.view_pure_set*]
+  }
 }
 
 explore: payment_methods {

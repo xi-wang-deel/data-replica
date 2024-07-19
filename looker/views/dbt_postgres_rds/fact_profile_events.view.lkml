@@ -40,7 +40,14 @@ view: fact_profile_events {
 
   dimension: payment_transaction_id {
     type: string
+    description: "References payments.transaction.id"
     sql: ${TABLE}."PAYMENT_TRANSACTION_ID" ;;
+  }
+
+  dimension: transaction_id {
+    type: string
+    description: "References public.transaction.id"
+    sql: ${TABLE}."TRANSACTION_ID" ;;
   }
 
   dimension: previous_event_value {
