@@ -18,7 +18,8 @@ def dbt_model_docs_test(changed_files: list):
     dbt_model_path = "dbt/models/"
     excluded_suffix_patterns = [
         "sources.yaml",
-        "sources.yml"
+        "sources.yml",
+        "common_fields.md",
     ]
     excluded_prefix_patterns = [
         "dbt/models/transformation/staging/paid_platforms",
