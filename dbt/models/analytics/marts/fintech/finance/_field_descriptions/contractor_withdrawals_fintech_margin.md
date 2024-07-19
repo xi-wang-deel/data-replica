@@ -136,11 +136,11 @@ Exchange variable revenue percentage applied by Deel (deducted from revenue real
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__deel_cards_new_revenue_usd %}
-Revenue stream id ('2') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('4') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__deel_card_delivery_revenue_usd %}
-Revenue stream id ('4') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
+Revenue stream id ('2') realized by deel, in USD (converted at the moment the withdrawal is processed by Deel)
 {% enddocs %}
 
 {% docs contractor_withdrawals_fintech_margin__fx_deel_cards_revenue_usd %}

@@ -172,16 +172,14 @@ final as (
         i.amount_usd,
         i.payment_amount,
         i.payment_amount_usd,
-        i.deel_fee,
         i.fee,
         i.fee_usd,
-        i.deel_fee_usd,
-        r.fx_payin_spread,
-        r.fx_payin_spread_usd,
-        r.fintech_revenue,
-        r.fintech_revenue_usd,
-        round((i.payment_amount - i.amount - (i.deel_fee + i.fee) - coalesce(r.fintech_revenue, 0)), 2) as fintech_revenue_reconciliation,
-        round((i.payment_amount_usd - i.amount_usd - (i.deel_fee_usd + i.fee_usd) - coalesce(r.fintech_revenue_usd, 0)), 2)
+        coalesce(r.fx_payin_spread, 0) as fx_payin_spread,
+        coalesce(r.fx_payin_spread_usd, 0) as fx_payin_spread_usd,
+        coalesce(r.fintech_revenue, 0) + coalesce(i.fee, 0) as fintech_revenue,
+        coalesce(r.fintech_revenue_usd, 0) + coalesce(i.fee_usd, 0) as fintech_revenue_usd,
+        round((i.payment_amount - i.amount - i.fee - coalesce(r.fintech_revenue, 0)), 2) as fintech_revenue_reconciliation,
+        round((i.payment_amount_usd - i.amount_usd - i.fee_usd - coalesce(r.fintech_revenue_usd, 0)), 2)
             as fintech_revenue_reconciliation_usd,
         i.deposit_refund_from_client_balance_usd,
         i.deposit_refund_from_client_balance,
@@ -192,7 +190,7 @@ final as (
         i.net_payment_amount,
         i.net_payment_amount_usd,
         coalesce(tms_withdrawal.base_total_fees, tms_client_refund.base_total_fees) as total_fees,
-        coalesce(tms_withdrawal.base_total_fees, tms_client_refund.base_total_fees) * tms_fx_rate as total_fees_usd,
+        coalesce(tms_withdrawal.base_total_fees, tms_client_refund.base_total_fees) * coalesce(tms_fx_rate, 0) as total_fees_usd,
         coalesce(tms_withdrawal.base_tms_cashin, tms_client_refund.base_tms_cashin) as tms_cashin,
         coalesce(tms_withdrawal.base_tms_cashin_usd, tms_client_refund.base_tms_cashin_usd) as tms_cashin_usd,
         coalesce(tms_withdrawal.base_tms_cashout, tms_client_refund.base_tms_cashout) as tms_cashout,
@@ -206,12 +204,11 @@ final as (
         round(i.net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0), 2) as fintech_cost_reconciliation_usd,
 
         -- Booleans
-        i.is_parent_invoice,
         iff(tms_withdrawal.financial_account_id is not null or tms_client_refund.financial_account_id is not null, true, false)
             as is_paired_tms_transaction,
         iff(account_currency = i.payment_currency, true, false) as is_currency_consistent,
-        abs(i.payment_amount_usd + rf.settlement_amount_usd - total_fees_usd) < 1 as is_amount_consistent,
-        tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction as has_incoming_transaction,
+        coalesce(abs(i.payment_amount_usd + coalesce(rf.settlement_amount_usd, 0) - total_fees_usd) < 1, false) as is_amount_consistent,
+        coalesce(tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction, false) as has_incoming_transaction,
 
         -- Dates
         i.issued_at,

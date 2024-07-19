@@ -128,14 +128,6 @@ models:
         description: |
           {{ doc("base_invoices__payment_amount_usd") }}
 
-      - name: deel_fee
-        description: |
-          {{ doc("stg_deel_public__invoice__deel_fee") }}
-
-      - name: deel_fee_usd
-        description: |
-          {{ doc("fintech_margin_refund_payin__deel_fee_usd") }}    
-
       - name: fee
         description: |
           {{ doc("stg_deel_public__invoice__fee") }}   
@@ -215,10 +207,6 @@ models:
       - name: fintech_cost_reconciliation_usd
         description: |
           {{ doc("fintech_margin_refund_payin__fintech_cost_reconciliation_usd") }}
-
-      - name: is_parent_invoice
-        description: |
-          {{ doc("stg_deel_public__invoice__is_parent_invoice") }}
 
       - name: is_paired_tms_transaction
         description: |

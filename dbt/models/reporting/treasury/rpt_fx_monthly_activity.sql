@@ -68,7 +68,7 @@ base_source as ( -- FX transactions aggregated by source currency
     from {{ ref('fact_fx_orders') }}
     where
         kind = 'HEDGE'
-        and status != 'Failed'
+        and status in ('Booked', 'Reconciled')
     group by all
 ),
 
@@ -81,7 +81,7 @@ base_destination as ( -- FX transactions aggregated by destination currency
     from {{ ref('fact_fx_orders') }}
     where
         kind = 'HEDGE'
-        and status != 'Failed'
+        and status in ('Booked', 'Reconciled')
     group by all
 ),
 
@@ -94,7 +94,11 @@ base_fx_hedge as ( -- join source and destination transactions per currency and 
         d.lc_bought,
         d.usd_bought,
         coalesce(d.lc_bought, 0) - coalesce(s.lc_sold, 0) as hedge_lc,
-        coalesce(s.usd_sold, 0) - coalesce(d.usd_bought, 0) as hedge_usd
+        case
+        -- if FX operation is USD, calculate it in LC
+            when currency = 'USD' then coalesce(s.lc_sold, 0) - coalesce(d.lc_bought, 0)
+            else coalesce(s.usd_sold, 0) - coalesce(d.usd_bought, 0)
+        end as hedge_usd
     from base_destination as d
         full outer join base_source as s
             on

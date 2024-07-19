@@ -206,8 +206,8 @@ cards_revenues as ( -- deel cards revenue
             when r.revenue_stream_id in ('2', '4') then coalesce(b.withdrawal_card_transaction_id, r.card_transaction_id)
             else r.card_transaction_id
         end as card_transaction_id,
-        sum(iff(r.revenue_stream_id in ('2'), r.revenue_usd, 0)) as deel_cards_new_revenue_usd,
-        sum(iff(r.revenue_stream_id in ('4'), r.revenue_usd, 0)) as deel_card_delivery_revenue_usd,
+        sum(iff(r.revenue_stream_id in ('2'), r.revenue_usd, 0)) as deel_card_delivery_revenue_usd,
+        sum(iff(r.revenue_stream_id in ('4'), r.revenue_usd, 0)) as deel_cards_new_revenue_usd,
         sum(iff(r.revenue_stream_id in ('13'), r.revenue_usd, 0)) as fx_deel_cards_revenue_usd,
         sum(r.revenue_usd) as revenue_in_usd
     from {{ ref('transactional_revenue') }} as r
@@ -340,7 +340,7 @@ final as (
         end as final_withdrawal_amount,
         case
             when w.is_deel_card then t.usd_amount
-            when final_withdrawal_currency = 'USD' then final_withdrawal_amount
+            when initial_withdrawal_currency = 'USD' and final_withdrawal_currency = 'USD' then final_withdrawal_amount
             when p.to_currency = 'USD' then p.to_currency_amount
             when p.amount is not null then p.amount / payment_platform_conversion_live_rate
             when p.amount is null then w.initial_withdrawal_amount_usd

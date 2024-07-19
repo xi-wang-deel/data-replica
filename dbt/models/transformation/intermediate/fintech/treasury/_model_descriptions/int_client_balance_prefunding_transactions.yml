@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: int_client_balance_pre_funding_transactions
+  - name: int_client_balance_prefunding_transactions
     description: |
       Data Owner: Aaron Hockey, Connectivity & Fintech
 
