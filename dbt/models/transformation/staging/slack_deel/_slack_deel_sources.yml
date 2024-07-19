@@ -5,3 +5,7 @@ sources:
     database: RAW
     tables:
       - name: channel_messages
+  - name: slack
+    database: RAW
+    tables:
+      - name: users

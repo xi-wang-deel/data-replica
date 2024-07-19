@@ -4,6 +4,10 @@
 Primary Key Automatically assigned when the user is created
 {% enddocs %}
 
+{% docs zendesk_support_deel_users__slack_user_id %}
+Unique ID of the slack user (custom field)
+{% enddocs %}
+
 {% docs zendesk_support_deel_users__name %}
 The user's name
 {% enddocs %}
@@ -156,4 +160,8 @@ Timestamp for agents starting day and assigned them to an specific cohort.
 
 {% docs zendesk_support_deel_users__agent_cohort_starting_flag%}
 Agents official starting day after 3 weeks of onboarding. This flag is to considered only tickets they handled once they officially finished their onboarding
+{% enddocs %}
+
+{% docs zendesk_support_deel_users__iana_standard_timezone %}
+Timezone of the ZD user in the format "Country/City"
 {% enddocs %}

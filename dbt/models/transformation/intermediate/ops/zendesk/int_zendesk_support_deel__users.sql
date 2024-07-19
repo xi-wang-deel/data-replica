@@ -11,6 +11,11 @@ with zd_users as (
     from {{ ref('stg_zendesk_support_deel__users') }}
 ),
 
+slack_users as (
+    select *
+    from {{ ref('stg_slack_deel__users') }}
+),
+
 group_members as (
     select
         gm.user_id,
@@ -58,6 +63,7 @@ select
     u.locale_id,
     u.organization_id,
     ad.profile_organization_id,
+    coalesce(u.slack_user_id, su.slack_user_id) as slack_user_id,
 
     -- Strings
     u.name,
@@ -75,6 +81,7 @@ select
     u.ticket_restriction,
     u.time_zone,
     u.iana_time_zone,
+    u.iana_standard_timezone,
     u.url,
     u.support_team_lead,
     u.pod_affiliation,
@@ -85,9 +92,11 @@ select
     g.group_names,
     g.group_categories,
     g.group_ids,
+    su.time_zone as slack_user_timezone,
 
     -- Numerics
     u.user_age,
+    su.utc_offset_hours as slack_user_utc_offset_hours,
 
     -- Booleans
     u.is_active,
@@ -120,3 +129,5 @@ from
         on u.user_id = ad.user_id
     left join group_members as g
         on u.user_id = g.user_id
+    left join slack_users as su
+        on u.email = su.profile_email

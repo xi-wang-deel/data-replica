@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: stg_slack_deel__users
+    description:  |
+        Data Owner: Hannah Webb [Central Ops]
+
+        Staging model containing the slack users in our Deel Slack instance. One row per user.
+
+    columns:
+      - name: slack_team_id
+        description: |
+          {{ doc("stg_slack_deel__users__slack_team_id") }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_slack_deel__users__slack_user_id") }}
+
+      - name: is_admin
+        description: |
+          {{ doc("stg_slack_deel__users__is_admin") }}
+
+      - name: is_bot
+        description: |
+          {{ doc("stg_slack_deel__users__is_bot") }}
+
+      - name: is_deactivated
+        description: |
+          {{ doc("stg_slack_deel__users__is_deactivated") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_slack_deel__users__job_title") }}
+
+      - name: locale
+        description: |
+          {{ doc("stg_slack_deel__users__locale") }}
+
+      - name: profile_display_name
+        description: |
+          {{ doc("stg_slack_deel__users__profile_display_name") }}
+
+      - name: profile_email
+        description: |
+          {{ doc("stg_slack_deel__users__profile_email") }}
+
+      - name: profile_fields
+        description: |
+          {{ doc("stg_slack_deel__users__profile_fields") }}
+
+      - name: profile_first_name
+        description: |
+          {{ doc("stg_slack_deel__users__profile_first_name") }}
+
+      - name: profile_last_name
+        description: |
+          {{ doc("stg_slack_deel__users__profile_last_name") }}
+
+      - name: profile_status_text
+        description: |
+          {{ doc("stg_slack_deel__users__profile_status_text") }}
+
+      - name: slack_user_name
+        description: |
+          {{ doc("stg_slack_deel__users__slack_user_name") }}
+
+      - name: time_zone
+        description: |
+          {{ doc("stg_slack_deel__users__time_zone") }}
+
+      - name: time_zone_label
+        description: |
+          {{ doc("stg_slack_deel__users__time_zone_label") }}
+
+      - name: utc_offset_hours
+        description: |
+          {{ doc("stg_slack_deel__users__utc_offset_hours") }}
+
+      - name: employee_start_date
+        description: |
+          {{ doc("stg_slack_deel__users__employee_start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_slack_deel__users__updated_at") }}

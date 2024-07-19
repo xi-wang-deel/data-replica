@@ -15,6 +15,7 @@ with final as (
         u.external_id,
         u.locale_id,
         u.organization_id,
+        nullif(u.custom_slack_id, '#N/A') as slack_user_id,
 
         -- Strings
         u.name,
@@ -31,6 +32,7 @@ with final as (
         u.signature,
         u.ticket_restriction,
         u.time_zone,
+        u.iana_time_zone as iana_standard_timezone,
         case
             when u.iana_time_zone = 'Etc/UTC' then 'UTC'
             else initcap(concat(split_part(u.iana_time_zone, '/', 1)))

@@ -83,6 +83,18 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__iana_time_zone") }}
 
+      - name: iana_standard_timezone
+        description: |
+          {{ doc("zendesk_support_deel_users__iana_standard_timezone") }}
+
+      - name: slack_user_utc_offset_hours
+        description: |
+          {{ doc("stg_slack_deel__users__utc_offset_hours") }}
+
+      - name: slack_user_timezone
+        description: |
+          {{ doc("stg_slack_deel__users__time_zone") }}
+
       - name: is_active
         description: |
           {{ doc("zendesk_support_deel_users__is_active") }}

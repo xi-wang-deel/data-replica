@@ -25,6 +25,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__name") }}
 
+      - name: slack_user_id
+        description: |
+          {{ doc("zendesk_support_deel_users__slack_user_id") }}
+
       - name: is_active
         description: |
           {{ doc("zendesk_support_deel_users__is_active") }}
@@ -136,6 +140,10 @@ models:
       - name: iana_time_zone
         description: |
           {{ doc("zendesk_support_deel_users__iana_time_zone") }}
+
+      - name: iana_standard_timezone
+        description: |
+          {{ doc("zendesk_support_deel_users__iana_standard_timezone") }}
 
       - name: has_two_factor_auth_enabled
         description: |
