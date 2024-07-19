@@ -333,7 +333,7 @@ sf_opportunities as (
     where
         o.opportunity_type = 'New Business'
         and o.is_won
-        and lower(o.product_code_list) like '%peo%'
+        and o.product_code_list ilike '%peo%'
     -- Should already be unique, but add a qualify statement to enforce uniqueness
     qualify row_number() over (partition by a.organization_id order by o.opportunity_close_date) = 1
 

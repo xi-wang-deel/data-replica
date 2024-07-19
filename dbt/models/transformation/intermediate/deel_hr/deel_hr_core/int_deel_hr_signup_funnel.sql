@@ -90,7 +90,7 @@ closed_loss_opportunities as (
         left join {{ ref('salesforce_accounts') }} as accounts
             on opportunities.account_id = accounts.account_id
     where
-        opportunities.product_code_list like '%DHR%'
+        opportunities.product_code_list ilike '%dhr%'
         and opportunities.stage_name = 'Closed Lost'
     group by 1
 ),
@@ -104,7 +104,7 @@ closed_won_opportunities as (
         left join {{ ref('salesforce_accounts') }} as accounts
             on opportunities.account_id = accounts.account_id
     where
-        opportunities.product_code_list like '%DHR%'
+        opportunities.product_code_list ilike '%dhr%'
         and opportunities.stage_name = 'Closed Won'
     group by 1
 ),

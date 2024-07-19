@@ -66,7 +66,7 @@ opportunities as (
             {{ ref('dim_organization') }} as org
             on opportunities.account_id = org.account_id
     where
-        opportunities.product_code_list like '%DHR%'
+        opportunities.product_code_list ilike '%dhr%'
         and opportunities.opportunity_close_date is not null
 ),
 

@@ -21,7 +21,7 @@ with sf_first_onboarding_timestamp as (
             on o.account_id = sda.account_id
     where
         opps.stage_name in ('Onboarding', 'Closed Won')
-        and o.product_code_list ilike '%GP%'
+        and o.product_code_list ilike '%gp%'
     group by all
 ),
 
