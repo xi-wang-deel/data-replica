@@ -43,3 +43,15 @@ Null for refunds.
 "standard" for deposits.
 This column is more useful in downstream models.
 {% enddocs %}
+
+{% docs int_gp_deposit_liabilities__status %}
+status of invoice
+{% enddocs %}
+
+{% docs int_gp_deposit_liabilities__parent_invoice_id %}
+root invoice id 
+{% enddocs %}
+
+{% docs int_gp_deposit_liabilities__parent_invoice_status %}
+status of parent invoice
+{% enddocs %}

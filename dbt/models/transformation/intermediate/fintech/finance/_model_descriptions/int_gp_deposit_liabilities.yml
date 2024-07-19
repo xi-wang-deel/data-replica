@@ -65,10 +65,6 @@ models:
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_currency") }}
 
-      - name: payment_amount
-        description: |
-          {{ doc("int_shield_deposit_liabilities__payment_amount") }}
-
       - name: is_money_received_at_missing
         description: |
           {{ doc("int_gp_deposit_liabilities__is_money_received_at_missing") }}
@@ -76,3 +72,15 @@ models:
       - name: deposit_type
         description: |
           {{ doc("int_gp_deposit_liabilities__deposit_type") }}
+
+      - name: status
+        description: |
+          {{ doc("int_gp_deposit_liabilities__status") }}
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("int_gp_deposit_liabilities__parent_invoice_id") }}
+
+      - name: parent_invoice_status
+        description: |
+          {{ doc("int_gp_deposit_liabilities__parent_invoice_status") }}

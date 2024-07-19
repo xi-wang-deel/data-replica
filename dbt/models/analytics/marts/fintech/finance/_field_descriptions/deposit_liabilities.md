@@ -101,3 +101,15 @@ this field converts invoice amount to a USD amount by dividing todays USD rate f
 {% docs deposit_liabilities__fx_rate %}
 daily fx rate which is generated from int_forex model
 {% enddocs %}
+
+{% docs deposit_liabilities__status %}
+status of invoice
+{% enddocs %}
+
+{% docs deposit_liabilities__parent_invoice_id %}
+root invoice id
+{% enddocs %}
+
+{% docs deposit_liabilities__parent_invoice_status %}
+root invoice status
+{% enddocs %}

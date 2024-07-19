@@ -11,22 +11,24 @@
 with
 invoices as (
     select
-        contract_id,
-        currency,
-        invoice_id,
-        amount,
-        issued_at,
-        updated_at,
-        paid_at,
-        root_invoice_id as parent_invoice_id,
-        is_parent_invoice,
-        type,
-        status,
-        payment_amount,
-        payment_currency,
-        payment_processed_at,
-        money_received_at
-    from {{ ref('stg_deel_public__invoice') }}
+        child.contract_id,
+        child.currency,
+        child.invoice_id,
+        child.amount,
+        child.issued_at,
+        child.updated_at,
+        child.paid_at,
+        child.root_invoice_id as parent_invoice_id,
+        child.is_parent_invoice,
+        child.type,
+        child.status,
+        parent.status as parent_invoice_status,
+        child.payment_currency,
+        child.payment_processed_at,
+        child.money_received_at
+    from {{ ref('stg_deel_public__invoice') }} as child
+        left join {{ ref('stg_deel_public__invoice') }} as parent
+            on child.root_invoice_id = parent.invoice_id
 ),
 
 contracts as (
@@ -78,12 +80,11 @@ shield_deposits as (
         shield_i.invoice_id,
         'shield_deposits' as deposit_name,
         'deposit' as category,
-        shield_i.amount as invoice_amount,
+        shield_i.amount as amount,
         shield_i.issued_at,
         shield_i.paid_at as transacted_at,
         shield_i.money_received_at is null as is_money_received_at_missing,
         shield_c.contract_oid,
-        shield_i.payment_amount,
         shield_i.payment_currency,
         le.legal_entity_id,
         le.name as legal_entity_name,
@@ -164,11 +165,10 @@ shield_deposit_refunds as (
         case
             when shield_deposit_refunds.shield_deposit_refund_id is not null then abs(shield_deposit_refunds.total) * -1.0
             else shield_i.amount * -1.0
-        end as invoice_amount,
+        end as amount,
         shield_i.issued_at as issued_at,
         shield_i.updated_at as transacted_at,
         shield_c.contract_oid,
-        shield_i.payment_amount,
         shield_i.payment_currency,
         le.legal_entity_id,
         le.name as legal_entity_name,
@@ -236,10 +236,9 @@ unioned as (
         sd.legal_entity_name,
         sd.organization_name,
         'shield' as type,
-        sd.payment_amount,
         sd.payment_currency,
         sd.deposit_currency,
-        sd.invoice_amount,
+        sd.amount,
         sd.transacted_at,
         'standard' as deposit_type,
         sd.is_money_received_at_missing
@@ -256,10 +255,9 @@ unioned as (
         sdr.legal_entity_name,
         sdr.organization_name,
         'shield' as type,
-        sdr.payment_amount,
         sdr.payment_currency,
         sdr.deposit_currency,
-        sdr.invoice_amount,
+        sdr.amount,
         sdr.transacted_at,
         null as deposit_type,
         null as is_money_received_at_missing
@@ -270,30 +268,34 @@ unioned as (
 final as (
     select
     -- IDs
-        {{ dbt_utils.generate_surrogate_key(['contract_id' , 'invoice_id','invoice_amount', 'deposit_type']) }}
+        {{ dbt_utils.generate_surrogate_key(['u.contract_id' , 'u.invoice_id','u.amount', 'u.deposit_type']) }}
             as unique_key,
-        contract_id,
-        contract_oid,
-        invoice_id,
-        legal_entity_id,
-        organization_id,
+        u.contract_id,
+        u.contract_oid,
+        u.invoice_id,
+        i.parent_invoice_id,
+        u.legal_entity_id,
+        u.organization_id,
         -- Strings
-        legal_entity_name,
-        organization_name,
+        u.legal_entity_name,
+        u.organization_name,
         'shield' as type,
-        payment_currency,
-        deposit_currency,
-        deposit_type,
+        i.status,
+        i.parent_invoice_status,
+        u.payment_currency,
+        u.deposit_currency,
+        u.deposit_type,
         -- Numerics
-        payment_amount,
-        invoice_amount,
-        iff(invoice_amount > 0, 'deposit', 'refund') as transaction_type,
+        u.amount,
+        iff(u.amount > 0, 'deposit', 'refund') as transaction_type,
         -- Booleans
-        is_money_received_at_missing,
+        u.is_money_received_at_missing,
         -- Dates
-        to_date(transacted_at) as transacted_date
+        to_date(u.transacted_at) as transacted_date
 
-    from unioned
+    from unioned as u
+        left join invoices as i
+            on u.invoice_id = i.invoice_id
 )
 
 select *

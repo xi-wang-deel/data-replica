@@ -41,19 +41,21 @@ with contracts_joined as (
 
 invoices as (
     select
-        invoice_id,
-        root_invoice_id,
-        contract_id,
-        refund_for,
-        transaction_id,
-        amount,
-        payment_amount,
-        status,
-        currency,
-        payment_currency,
-        issued_at,
-        money_received_at
-    from {{ ref('stg_deel_public__invoice') }}
+        child.invoice_id,
+        child.root_invoice_id,
+        child.contract_id,
+        child.refund_for,
+        child.transaction_id,
+        child.amount,
+        child.status,
+        parent.status as parent_invoice_status,
+        child.currency,
+        child.payment_currency,
+        child.issued_at,
+        child.money_received_at
+    from {{ ref('stg_deel_public__invoice') }} as child
+        left join {{ ref('stg_deel_public__invoice') }} as parent
+            on child.root_invoice_id = parent.invoice_id
 ),
 
 deposit_hourly_report as (
@@ -128,7 +130,7 @@ deposit_paid as (
         i.invoice_id,
         i.issued_at as invoice_issue_date,
         i.money_received_at as invoice_money_received_at,
-        i.payment_amount as deposit_payment_amount,
+        i.amount,
         i.payment_currency,
         i.transaction_id,
         cj.organization_id,
@@ -161,7 +163,7 @@ deposit_refund as (
         cn.issued_at as credit_note_issue_date,
         cn.money_received_at,
         cn.payment_currency,
-        cn.payment_amount as refund_payment_amount,
+        cn.amount,
         cj.organization_id,
         cj.organization_name,
         cj.legal_entity_id,
@@ -198,7 +200,7 @@ missed_deposit_paid_refund as (
         cn.issued_at as credit_note_issue_date,
         cn.money_received_at,
         cn.payment_currency,
-        cn.payment_amount as refund_payment_amount,
+        cn.amount,
         cj.organization_id,
         cj.organization_name,
         cj.legal_entity_id,
@@ -235,7 +237,7 @@ unioned as (
         deposit_paid as invoice_amount,
         date_trunc(day, to_date(invoice_money_received_at)) as transacted_date,
         payment_currency,
-        deposit_payment_amount as payment_amount,
+        amount,
         organization_id,
         organization_name,
         legal_entity_id,
@@ -256,7 +258,7 @@ unioned as (
         credit_note_amount as invoice_amount,
         date_trunc(day, to_date(credit_note_issue_date)) as transacted_date,
         payment_currency,
-        refund_payment_amount as payment_amount,
+        amount,
         organization_id,
         organization_name,
         legal_entity_id,
@@ -277,7 +279,7 @@ unioned as (
         credit_note_amount as invoice_amount,
         date_trunc(day, to_date(credit_note_issue_date)) as transacted_date,
         payment_currency,
-        refund_payment_amount as payment_amount,
+        amount,
         organization_id,
         organization_name,
         legal_entity_id,
@@ -292,35 +294,38 @@ unioned as (
 final as (
     select
         -- ids
-        {{ dbt_utils.generate_surrogate_key(['contract_id' , 'invoice_id','invoice_amount', 'deposit_type']) }}
+        {{ dbt_utils.generate_surrogate_key(['u.contract_id' , 'u.invoice_id','u.amount', 'u.deposit_type']) }}
             as unique_key,
-        contract_id,
-        contract_oid,
-        invoice_id,
-        organization_id,
-        legal_entity_id,
+        u.contract_id,
+        u.contract_oid,
+        u.invoice_id,
+        i.root_invoice_id as parent_invoice_id,
+        u.organization_id,
+        u.legal_entity_id,
 
         -- strings
-        organization_name,
-        legal_entity_name,
+        u.organization_name,
+        u.legal_entity_name,
         'eor' as type,
-        payment_currency,
-        currency as deposit_currency,
-        transaction_type,
-        deposit_type,
-
+        u.payment_currency,
+        u.currency as deposit_currency,
+        u.transaction_type,
+        u.deposit_type,
+        i.status,
+        i.parent_invoice_status,
         -- numerics
-        payment_amount,
-        invoice_amount,
+        u.amount,
 
         -- booleans
-        is_contract_refunded_off_platform,
-        is_money_received_at_missing,
+        u.is_contract_refunded_off_platform,
+        u.is_money_received_at_missing,
 
         -- dates
-        date_trunc(day, to_date(transacted_date)) as transacted_date
+        date_trunc(day, to_date(u.transacted_date)) as transacted_date
 
-    from unioned
+    from unioned as u
+        left join invoices as i
+            on u.invoice_id = i.invoice_id
 )
 
 select *

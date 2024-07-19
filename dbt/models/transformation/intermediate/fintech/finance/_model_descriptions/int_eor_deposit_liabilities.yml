@@ -29,7 +29,7 @@ models:
         description: |
           {{ doc("int_eor_deposit_liabilities__contract_oid") }}
 
-      - name: invoice_amount
+      - name: amount
         description: |
           {{ doc("int_eor_deposit_liabilities__invoice_amount") }}
 
@@ -69,10 +69,6 @@ models:
         description: |
           {{ doc("int_shield_deposit_liabilities__payment_currency") }}
 
-      - name: payment_amount
-        description: |
-          {{ doc("int_shield_deposit_liabilities__payment_amount") }}
-
       - name: is_contract_refunded_off_platform
         description: |
           {{ doc("int_eor_deposit_liabilities__is_contract_refunded_off_platform") }}
@@ -84,3 +80,11 @@ models:
       - name: deposit_type
         description: |
           {{ doc("int_eor_deposit_liabilities__deposit_type") }}
+
+      - name: status
+        description: |
+          {{ doc("int_eor_deposit_liabilities__status") }}
+
+      - name: parent_invoice_status
+        description: |
+          {{ doc("int_eor_deposit_liabilities__parent_invoice_status") }}

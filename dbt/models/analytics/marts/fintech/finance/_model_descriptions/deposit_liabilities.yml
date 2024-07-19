@@ -100,3 +100,15 @@ models:
       - name: contract_status
         description: |
           {{ doc("deposit_liabilities__contract_status") }}
+
+      - name: status
+        description: |
+          {{ doc("deposit_liabilities__status") }}
+
+      - name: parent_invoice_status
+        description: |
+          {{ doc("deposit_liabilities__parent_invoice_status") }}
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("deposit_liabilities__parent_invoice_id") }}

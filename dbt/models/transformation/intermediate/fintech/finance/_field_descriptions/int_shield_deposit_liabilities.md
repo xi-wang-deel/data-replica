@@ -77,3 +77,15 @@ This column is more useful in downstream models.
 {% docs int_shield_deposit_liabilities__is_money_received_at_missing %}
 Whether or not money received at info is null
 {% enddocs %}
+
+{% docs int_shield_deposit_liabilities__status %}
+status of invoice
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__parent_invoice_id %}
+root invoice id 
+{% enddocs %}
+
+{% docs int_shield_deposit_liabilities__parent_invoice_status %}
+status of parent invoice
+{% enddocs %}

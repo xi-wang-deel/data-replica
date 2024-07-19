@@ -8,12 +8,24 @@
   )
 }}
 
-with deposits as (
+with invoices as (
+    select
+        child.invoice_id,
+        child.root_invoice_id as parent_invoice_id,
+        child.status,
+        parent.status as parent_invoice_status
+    from {{ ref('stg_deel_public__invoice') }} as child
+        left join {{ ref('stg_deel_public__invoice') }} as parent
+            on child.root_invoice_id = parent.invoice_id
+),
+
+deposits as (
     select
         c.contract_id,
         c.contract_oid,
         hr.invoice_id,
         hr.hourly_report_id,
+        i.status,
         'gp' as type,
         c.currency,
         hr.amount,
@@ -22,7 +34,6 @@ with deposits as (
         o.name as organization_name,
         le.legal_entity_id,
         le.name as legal_entity_name,
-        i.payment_amount,
         i.payment_currency,
         i.money_received_at is null as is_money_received_at_missing
     from {{ ref('stg_deel_public__hourly_report') }} as hr
@@ -55,6 +66,7 @@ refunds as (
         i.invoice_id,
         hr.hourly_report_id,
         i.organization_id,
+        si.status,
         le.legal_entity_id,
         o.name as organization_name,
         le.name as legal_entity_name,
@@ -93,12 +105,12 @@ unioned as (
         organization_name,
         legal_entity_name,
         type,
+        status,
         currency as payment_currency,
         currency as deposit_currency,
         'standard' as deposit_type,
         'refund' as transaction_type,
-        amount as payment_amount,
-        amount as invoice_amount,
+        amount,
         transacted_date,
         is_money_received_at_missing
     from refunds
@@ -115,12 +127,12 @@ unioned as (
         organization_name,
         legal_entity_name,
         type,
+        status,
         payment_currency,
         currency as deposit_currency,
         'standard' as deposit_type,
         'deposit' as transaction_type,
-        payment_amount,
-        amount as invoice_amount,
+        amount,
         transacted_date,
         is_money_received_at_missing
     from deposits
@@ -130,33 +142,37 @@ unioned as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['contract_id' , 'invoice_id', 'invoice_amount', 'hourly_report_id']) }}
+        {{ dbt_utils.generate_surrogate_key(['u.contract_id' , 'u.invoice_id', 'u.amount', 'u.hourly_report_id']) }}
             as unique_key,
-        contract_id,
-        contract_oid,
-        invoice_id,
-        hourly_report_id,
-        organization_id,
-        legal_entity_id,
+        u.contract_id,
+        u.contract_oid,
+        u.invoice_id,
+        i.parent_invoice_id,
+        u.hourly_report_id,
+        u.organization_id,
+        u.legal_entity_id,
         -- Strings
-        organization_name,
-        legal_entity_name,
-        type,
-        payment_currency,
-        deposit_currency,
-        deposit_type,
+        u.organization_name,
+        u.legal_entity_name,
+        u.type,
+        u.status,
+        i.parent_invoice_status,
+        u.payment_currency,
+        u.deposit_currency,
+        u.deposit_type,
         -- Numerics
-        payment_amount,
-        invoice_amount,
-        transaction_type,
+        u.amount,
+        u.transaction_type,
         -- Booleans
-        iff(transaction_type = 'deposit', is_money_received_at_missing, null) as is_money_received_at_missing,
+        iff(u.transaction_type = 'deposit', u.is_money_received_at_missing, null) as is_money_received_at_missing,
         -- Dates
         -- Timestamps
-        transacted_date
+        u.transacted_date
     -- Semi-structured data
 
-    from unioned
+    from unioned as u
+        left join invoices as i
+            on u.invoice_id = i.invoice_id
 )
 
 select *
