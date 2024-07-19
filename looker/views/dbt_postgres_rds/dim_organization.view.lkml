@@ -1220,6 +1220,13 @@ view: dim_organization {
     sql: ${TABLE}."IS_HRIS_DISABILITY_STATUS_FIELD_ENABLED" ;;
   }
 
+  dimension: is_hris_direct_employee_payroll_data_collection_enabled{
+    group_label: "2) Organization Booleans"
+    type: yesno
+    description: "Boolean retuns true if org has the HRIS Direct Employee Payroll Data Collection setting enabled."
+    sql: ${TABLE}."IS_HRIS_DIRECT_EMPLOYEE_PAYROLL_DATA_COLLECTION_ENABLED" ;;
+  }
+
   dimension: has_product_interest {
     group_label: "2) Organization Booleans"
     type: yesno
