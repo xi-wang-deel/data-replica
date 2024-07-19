@@ -19,10 +19,11 @@ def get_individual_dev_environment_prefixes(**ti):
     who need an individual dev env.
     """
     var = {"prefixes": [], "databases": []}
-    config = ti["dag_run"].conf
-    if config:
+    config = ti["params"]
+    if config["prefixes"] and config["databases"]:
         var["prefixes"] = config["prefixes"]
         var["databases"] = config["databases"]
+        print(f'I got the configs, {config["prefixes"]}, {config["databases"]}')
     else:
         raw_db = "RAW"
         is_prod = Variable.get("is_prod", "true")
@@ -104,6 +105,10 @@ default_args = {
     "depends_on_past": False,
     "on_failure_callback": slack.send_dag_failure_alert,
     "start_date": datetime.datetime(2023, 2, 22),
+    "params": {
+        "prefixes": [],
+        "databases": DB_LIST,
+    },
 }
 
 dag = DAG(
