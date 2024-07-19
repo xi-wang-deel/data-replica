@@ -63,3 +63,11 @@ Timestamp when record was last updated
 {% docs deel_public_hris_profiles__start_date %}
 Date of employee start
 {% enddocs %}
+
+{% docs deel_public_hris_profiles__preferred_last_name %}
+The worker preferred last name
+{% enddocs %}
+
+{% docs deel_public_hris_profiles__preferred_first_name %}
+The worker preferred first name
+{% enddocs %}

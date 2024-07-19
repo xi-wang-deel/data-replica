@@ -12,7 +12,7 @@ view: dim_deel_employees_ssot {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:07/09/24;;
-## Updated date:07/09/24;;
+## Updated date:07/19/24;;
 ## Description:'';;
 
 #}
@@ -28,12 +28,9 @@ view: dim_deel_employees_ssot {
    fields: [
   legal_first_name,
   legal_middle_name,
-  first_name,
   legal_entity_name,
   preferred_name,
-  legal_last_name,
-  middle_name,
-  last_name
+  legal_last_name
   ]
  }
 
@@ -73,13 +70,13 @@ view: dim_deel_employees_ssot {
   dimension: contract_oid {
     type: string
     sql: ${TABLE}.contract_oid ;;
-    description: "The id of the contract"
+    description: "Reference to the contract"
   }
 
   dimension: contract_id {
     type: string
     sql: ${TABLE}.contract_id ;;
-    description: ""
+    description: "The id of the contract"
   }
 
   dimension: worker_id {
@@ -88,28 +85,22 @@ view: dim_deel_employees_ssot {
     description: "Worker ID of the hris profile"
   }
 
+  dimension: preferred_first_name {
+    type: string
+    sql: ${TABLE}.preferred_first_name ;;
+    description: "The worker preferred first name"
+  }
+
+  dimension: preferred_last_name {
+    type: string
+    sql: ${TABLE}.preferred_last_name ;;
+    description: "The worker preferred last name"
+  }
+
   dimension: preferred_name {
     type: string
     sql: ${TABLE}.preferred_name ;;
     description: "Employee preferred name"
-  }
-
-  dimension: first_name {
-    type: string
-    sql: ${TABLE}.first_name ;;
-    description: "First name of user"
-  }
-
-  dimension: middle_name {
-    type: string
-    sql: ${TABLE}.middle_name ;;
-    description: "Middle name of user"
-  }
-
-  dimension: last_name {
-    type: string
-    sql: ${TABLE}.last_name ;;
-    description: "Last name of user"
   }
 
   dimension: legal_first_name {
@@ -226,22 +217,70 @@ view: dim_deel_employees_ssot {
     description: "The contract country"
   }
 
+  dimension: region_tier {
+    type: string
+    sql: ${TABLE}.region_tier ;;
+    description: "Tier of the region"
+  }
+
   dimension: year_end_compensation_increase_pct {
     type: string
     sql: ${TABLE}.year_end_compensation_increase_pct ;;
     description: ""
   }
 
-  dimension: currency {
+  dimension: base_pay_currency {
     type: string
-    sql: ${TABLE}.currency ;;
-    description: "Employment compensation currency"
+    sql: ${TABLE}.base_pay_currency ;;
+    description: "The currency of the base pay"
   }
 
-  dimension: base_compensation {
+  dimension: base_pay_scale {
     type: string
-    sql: ${TABLE}.base_compensation ;;
-    description: "Normalized annual base compensation"
+    sql: ${TABLE}.base_pay_scale ;;
+    description: "If the base pay is paid in a monthly, annually or any other scale."
+  }
+
+  dimension: base_pay_rate {
+    type: string
+    sql: ${TABLE}.base_pay_rate ;;
+    description: "The amount paid corresponding to the indicated scale"
+  }
+
+  dimension: base_annual_compensation {
+    type: string
+    sql: ${TABLE}.base_annual_compensation ;;
+    description: "The base pay amount standardized as an annual payment"
+  }
+
+  dimension: bonus_effective_date {
+    type: date
+    sql: ${TABLE}.bonus_effective_date ;;
+    description: "The effective date of bonus variable compensation"
+  }
+
+  dimension: bonus_currency {
+    type: string
+    sql: ${TABLE}.bonus_currency ;;
+    description: "The currency of the bonus"
+  }
+
+  dimension: bonus_type {
+    type: string
+    sql: ${TABLE}.bonus_type ;;
+    description: "The bonus type"
+  }
+
+  dimension: bonus_frequency {
+    type: string
+    sql: ${TABLE}.bonus_frequency ;;
+    description: "The frequency that the bonus is paid"
+  }
+
+  dimension: target_bonus_amount {
+    type: number
+    sql: ${TABLE}.target_bonus_amount ;;
+    description: "The paid amount for the bonus"
   }
 
   dimension: target_annual_bonus {
@@ -256,10 +295,34 @@ view: dim_deel_employees_ssot {
     description: "The percentage which the target annual bonus represents compared with the base compensation"
   }
 
+  dimension: commission_effective_date {
+    type: date
+    sql: ${TABLE}.commission_effective_date ;;
+    description: "The effective date of commission variable compensation"
+  }
+
+  dimension: commission_currency {
+    type: string
+    sql: ${TABLE}.commission_currency ;;
+    description: "The currency of the commission"
+  }
+
+  dimension: commission_type {
+    type: string
+    sql: ${TABLE}.commission_type ;;
+    description: "The commission type"
+  }
+
+  dimension: commission_frequency {
+    type: string
+    sql: ${TABLE}.commission_frequency ;;
+    description: "The frequency that the commission is paid"
+  }
+
   dimension: on_target_commission {
     type: number
     sql: ${TABLE}.on_target_commission ;;
-    description: ""
+    description: "The amount paid for the commission"
   }
 
   dimension: commission_pct_split {
@@ -268,11 +331,6 @@ view: dim_deel_employees_ssot {
     description: "The percentage which the target commission represents compared with the base compensation"
   }
 
-  dimension: ote_compensation {
-    type: string
-    sql: ${TABLE}.ote_compensation ;;
-    description: "The sum of the target commission amount, base compensation and target bonus amount"
-  }
 
   dimension: offer_accepted_date {
     type: string
@@ -280,7 +338,7 @@ view: dim_deel_employees_ssot {
     description: "The date when the offer was accepted"
   }
 
- dimension_group: start_date {
+  dimension_group: start_date {
     type: time
     timeframes: [
       date,
@@ -299,7 +357,7 @@ view: dim_deel_employees_ssot {
     description: "The start date when the worker started for the first time"
   }
 
- dimension_group: completion_date {
+  dimension_group: completion_date {
     type: time
     timeframes: [
       raw,
@@ -350,10 +408,28 @@ view: dim_deel_employees_ssot {
     description: ""
   }
 
+  dimension: parent_department {
+    type: string
+    sql: ${TABLE}.parent_department ;;
+    description: ""
+  }
+
   dimension: department {
     type: string
     sql: ${TABLE}.department ;;
     description: "The worker department"
+  }
+
+  dimension: department_route {
+    type: string
+    sql: ${TABLE}.department_route ;;
+    description: ""
+  }
+
+  dimension: business_control {
+    type: string
+    sql: ${TABLE}.business_control ;;
+    description: "Auxiliary temporary field to transitioning from one department to two departments"
   }
 
   dimension: team_name {
@@ -386,6 +462,12 @@ view: dim_deel_employees_ssot {
     description: "The hris profile id of the worker manager"
   }
 
+  dimension: manager_preferred_name {
+    type: string
+    sql: ${TABLE}.manager_preferred_name ;;
+    description: "The preferred name of the worker manager"
+  }
+
   dimension: manager_first_name {
     type: string
     sql: ${TABLE}.manager_first_name ;;
@@ -404,6 +486,12 @@ view: dim_deel_employees_ssot {
     description: "The work email of the worker manager"
   }
 
+  dimension: manager_worker_id {
+    type: string
+    sql: ${TABLE}.manager_worker_id ;;
+    description: "The worker id the worker manager"
+  }
+
   dimension: teams {
     type: string
     sql: ${TABLE}.teams ;;
@@ -414,6 +502,12 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.sales_region ;;
     description: "The worker sales region"
+  }
+
+  dimension: sales_subregion {
+    type: string
+    sql: ${TABLE}.sales_subregion ;;
+    description: ""
   }
 
   dimension: sales_segment {
@@ -464,24 +558,6 @@ view: dim_deel_employees_ssot {
     description: "The worker weekly hours"
   }
 
-  dimension: referred_by {
-    type: string
-    sql: ${TABLE}.referred_by ;;
-    description: "The person that referred the worker"
-  }
-
-  dimension: ats_req_number {
-    type: string
-    sql: ${TABLE}.ats_req_number ;;
-    description: "The worker ATS requisition number"
-  }
-
-  dimension: source_ats {
-    type: string
-    sql: ${TABLE}.source_ats ;;
-    description: "The source ATS"
-  }
-
   dimension: is_termination_addressable {
     type: yesno
     sql: ${TABLE}.is_termination_addressable ;;
@@ -509,6 +585,36 @@ view: dim_deel_employees_ssot {
     description: "Actual end date associated with the termination object for the contract"
   }
 
+  dimension: termination_type {
+    type: string
+    sql: ${TABLE}.termination_type ;;
+    description: "type of termination reason (BOTH, CLIENT, CONTRACTOR)"
+  }
+
+  dimension: hris_termination_additional_details {
+    type: string
+    sql: ${TABLE}.hris_termination_additional_details ;;
+    description: ""
+  }
+
+  dimension: termination_impact {
+    type: string
+    sql: ${TABLE}.termination_impact ;;
+    description: "Impact of termination, primary values are regrettable / non-regrettable"
+  }
+
+  dimension: hris_termination_executed_by {
+    type: number
+    sql: ${TABLE}.hris_termination_executed_by ;;
+    description: ""
+  }
+
+  dimension: hris_termination_severance_amount {
+    type: string
+    sql: ${TABLE}.hris_termination_severance_amount ;;
+    description: ""
+  }
+
   dimension: legal_entity_name {
     type: string
     sql: ${TABLE}.legal_entity_name ;;
@@ -531,12 +637,6 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.eeo_reporting_classification ;;
     description: ""
-  }
-
-  dimension: language {
-    type: string
-    sql: ${TABLE}.language ;;
-    description: "Worker main language"
   }
 
   dimension: options_holder_type {
@@ -566,7 +666,49 @@ view: dim_deel_employees_ssot {
   dimension: tshirt_size {
     type: string
     sql: ${TABLE}.tshirt_size ;;
-    description: ""
+    description: "Worker size of tshirt"
+  }
+
+  dimension: ats_request_number {
+    type: string
+    sql: ${TABLE}.ats_request_number ;;
+    description: "The request number of the ATS"
+  }
+
+  dimension: source_ats {
+    type: string
+    sql: ${TABLE}.source_ats ;;
+    description: "The source ATS"
+  }
+
+  dimension: is_rehire {
+    type: string
+    sql: ${TABLE}.is_rehire ;;
+    description: "Boolean indicating if the worker is a rehire"
+  }
+
+  dimension: referred_by {
+    type: string
+    sql: ${TABLE}.referred_by ;;
+    description: "The person that referred the worker"
+  }
+
+  dimension: is_hybrid {
+    type: string
+    sql: ${TABLE}.is_hybrid ;;
+    description: "Boolean indicating if the worker is a hybrid"
+  }
+
+  dimension: dietary_restrictions {
+    type: string
+    sql: ${TABLE}.dietary_restrictions ;;
+    description: "Worker dietary restrictions"
+  }
+
+  dimension: language {
+    type: string
+    sql: ${TABLE}.language ;;
+    description: "Worker main language"
   }
 
   dimension: min_pto_date_last_4_weeks {

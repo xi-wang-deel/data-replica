@@ -21,6 +21,8 @@ with final as (
         first_name,
         middle_name,
         last_name,
+        preferred_first_name,
+        preferred_last_name,
         preferred_name,
         country,
         state,

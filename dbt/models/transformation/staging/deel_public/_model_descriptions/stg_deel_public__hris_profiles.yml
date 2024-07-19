@@ -77,3 +77,11 @@ models:
       - name: start_date
         description: |
           {{ doc("deel_public_hris_profiles__start_date") }}
+
+      - name: preferred_last_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_last_name') }}
+
+      - name: preferred_first_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_first_name') }}

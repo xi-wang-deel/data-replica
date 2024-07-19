@@ -30,7 +30,7 @@ models:
         description: |
           {{ doc('stg_deel_public__hris_employments__contract_oid') }}
           
-      - name: contract_oid
+      - name: contract_id
         description: |
           {{ doc('dim_deel_employees_hris__contract_id') }}
           
@@ -105,7 +105,15 @@ models:
       - name: street
         description: |
           {{ doc('stg_deel_public__addresses__street') }}
-          
+
+      - name: preferred_last_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_last_name') }}
+
+      - name: preferred_first_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_first_name') }}
+
       - name: state_province
         description: |
           {{ doc('stg_deel_public__addresses__state') }}
@@ -133,10 +141,6 @@ models:
       - name: currency
         description: |
           {{ doc('stg_deel_public__hris_compensations__currency') }}
-                
-      - name: base_compensation
-        description: |
-          {{ doc('dim_deel_employees_hris__base_compensation') }}
           
       - name: target_annual_bonus
         description: |
@@ -213,6 +217,14 @@ models:
       - name: manager_hris_profile_id
         description: |
           {{ doc('dim_deel_employees_hris__manager_hris_profile_id') }}
+          
+      - name: manager_preferred_name
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_preferred_name') }}
+          
+      - name: manager_worker_id
+        description: |
+          {{ doc('dim_deel_employees_hris__manager_worker_id') }}
           
       - name: manager_first_name
         description: |
@@ -306,6 +318,10 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__language') }}
           
+      - name: dietary_restrictions
+        description: |
+          {{ doc('dim_deel_employees_hris__dietary_restrictions') }}
+          
       - name: options_holder_type
         description: |
           {{ doc('dim_deel_employees_hris__options_holder_type') }}
@@ -342,4 +358,94 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__has_pto_in_next_4_weeks') }}
           
-        
+      - name: base_pay_currency
+        description: |
+          {{ doc('dim_deel_employees_hris__base_pay_currency') }}
+
+      - name: base_pay_scale
+        description: |
+          {{ doc('dim_deel_employees_hris__base_pay_scale') }}
+
+      - name: base_pay_rate
+        description: |
+          {{ doc('dim_deel_employees_hris__base_pay_rate') }}
+
+      - name: base_annual_compensation
+        description: |
+          {{ doc('dim_deel_employees_hris__base_annual_compensation') }}
+
+      - name: bonus_effective_date
+        description: |
+          {{ doc('dim_deel_employees_hris__bonus_effective_date') }}
+
+      - name: bonus_currency
+        description: |
+          {{ doc('dim_deel_employees_hris__bonus_currency') }}
+
+      - name: bonus_type
+        description: |
+          {{ doc('dim_deel_employees_hris__bonus_type') }}
+
+      - name: bonus_frequency
+        description: |
+          {{ doc('dim_deel_employees_hris__bonus_frequency') }}
+
+      - name: commission_effective_date
+        description: |
+          {{ doc('dim_deel_employees_hris__commission_effective_date') }}
+
+      - name: commission_currency
+        description: |
+          {{ doc('dim_deel_employees_hris__commission_currency') }}
+
+      - name: commission_type
+        description: |
+          {{ doc('dim_deel_employees_hris__commission_type') }}
+
+      - name: commission_frequency
+        description: |
+          {{ doc('dim_deel_employees_hris__commission_frequency') }}
+
+      - name: on_target_commission
+        description: |
+          {{ doc('dim_deel_employees_hris__on_target_commission') }}
+
+      - name: total_cash_compensation
+        description: |
+          {{ doc('dim_deel_employees_hris__total_cash_compensation') }}
+
+      - name: business_control
+        description: |
+          {{ doc('dim_deel_employees_hris__business_control') }}
+
+      - name: tshirt_size
+        description: |
+          {{ doc('dim_deel_employees_hris__tshirt_size') }}
+
+      - name: ats_request_number
+        description: |
+          {{ doc('dim_deel_employees_hris__ats_request_number') }}
+
+      - name: is_rehire
+        description: |
+          {{ doc('dim_deel_employees_hris__is_rehire') }}
+
+      - name: is_hybrid
+        description: |
+          {{ doc('dim_deel_employees_hris__is_hybrid') }}
+
+      - name: region_tier
+        description: |
+          {{ doc('dim_deel_employees_hris__region_tier') }}
+
+      - name: target_bonus_amount
+        description: |
+          {{ doc('dim_deel_employees_hris__target_bonus_amount') }}
+
+      - name: termination_impact
+        description: |
+          {{ doc('int_contract_terminations__termination_impact') }}
+
+      - name: termination_type
+        description: |
+          {{ doc('contract_terminations__termination_type') }}

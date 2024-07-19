@@ -97,11 +97,11 @@ If the column needs the standard where condition, just add "" to the third entry
     [
 ("acquired_org","acquired_org",""),
 ("address_line_1_2","street",""),
-("base_comp","base_compensation","abs(( hris.base_compensation - coalesce(try_cast(ssot.base_comp as number), 0)
+("base_comp","base_annual_compensation","abs(( hris.base_annual_compensation - coalesce(try_cast(ssot.base_comp as number), 0)
         )) >= 1"),
 ("country","contract_country",""),
 ("country_code","contract_country_code",""),
-("currency_code","currency",""),
+("currency_code","base_pay_currency",""),
 ("title","job_title",""),
 ("start_date","start_date","to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD') != trim(hris_value::varchar)"),
 ("teams","team_name",""),

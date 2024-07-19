@@ -23,12 +23,16 @@ with hris_profiles as ( -- Get spine of all HRIS profile related to Deel Org ID
         hp.first_name,
         hp.middle_name,
         hp.last_name,
+        hp.preferred_first_name,
+        hp.preferred_last_name,
         hp.preferred_name,
 
         hps.direct_manager_id as manager_hris_profile_id,
+        manager_information.preferred_name as manager_preferred_name,
         manager_information.first_name as manager_first_name,
         manager_information.last_name as manager_last_name,
         manager_information.work_email as manager_work_email,
+        manager_information.worker_id as manager_worker_id,
 
         hp.date_of_birth,
         hp.country as hp_country,
@@ -126,7 +130,8 @@ org_structure as ( -- Get Org Chart fields from HRIS for Deelers
         p.role_id,
         p.created_at as position_created_at,
         max(case when ht.id = p.hris_team_id then ht.name end) as team_name,
-        max(case when ht.id = p.hris_team_id then parent_ht.name end) as department
+        max(case when ht.id = p.hris_team_id then parent_ht.name end) as department,
+        max(case when ht.id = p.hris_team_id then ht.name_route end) as department_route
     from raw.deel_public.hris_teams as ht
         inner join raw.deel_public.hris_org_structures as org
             on ht.hris_org_structure_id = org.id
@@ -162,6 +167,11 @@ hris_terminations as ( -- CTE for Terminations
     select
         contract_id,
         termination_reason,
+        termination_type,
+        hris_termination_additional_details,
+        termination_impact,
+        hris_termination_executed_by,
+        hris_termination_severance_amount,
         is_termination_addressable,
         termination_end_date
     from {{ ref('int_contract_terminations') }}
@@ -176,10 +186,23 @@ custom_fields as ( -- CTE to get custom field data for 3 key fields
         max(case when f.custom_field_id = 284967 then cf.value end) as ats_request_number,
         max(case when f.custom_field_id = 284969 then cf.value end) as source_ats,
         coalesce(max(case when f.custom_field_id = 310351 then cf.value end), false) as is_rehire,
-        max(case when f.custom_field_id = 284966 then cf.value end) as referred_by
+        max(case when f.custom_field_id = 284966 then cf.value end) as referred_by,
+        max(case when f.custom_field_id = 312161 then cf.value end) as is_hybrid,
+        max(case when f.custom_field_id = 284963 then cf.value end) as dietary_restrictions,
+        max(case when f.custom_field_id = 284968 then cf.value end) as language,
+        max(case when f.custom_field_id = 320781 then cf.value end) as sales_region,
+        max(case when f.custom_field_id = 320782 then cf.value end) as sales_subregion,
+        max(case when f.custom_field_id = 320784 then cf.value end) as sales_segment,
+        max(case when f.custom_field_id = 320785 then cf.value end) as sales_product_line,
+        max(case when f.custom_field_id = 320783 then cf.value end) as sales_team,
+        max(case when f.custom_field_id = 252741 then cf.value end) as teams
+
     from {{ ref('stg_deel_public__hris_profile_custom_fields') }} as cf
         left join {{ ref('stg_deel_public__custom_fields') }} as f on cf.custom_field_id = f.custom_field_id
-    where f.custom_field_id in (256677, 284999, 310034, 284966, 310351, 284969, 284967)
+    where
+        f.custom_field_id in (
+            256677, 284999, 310034, 312161, 284966, 310351, 284969, 284967, 284963, 284968, 320781, 320784, 320785, 320783, 320782, 252741
+        )
     group by 1
 ),
 
@@ -213,10 +236,12 @@ bonuses as ( -- CTE to extract out just Bonuses from variable compensation base 
         contract_oid,
         frequency,
         status,
+        type,
+        compensation_amount as target_bonus_amount,
         case
             when frequency = 'QUARTERLY' then compensation_amount * 4
             else compensation_amount
-        end as target_bonus_amount,
+        end as target_bonus_annual_amount,
         currency,
         effective_date
     from variable_compensation_base
@@ -230,6 +255,7 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
         contract_oid,
         frequency,
         status,
+        type,
         compensation_amount as target_commission_amount,
         currency,
         effective_date
@@ -265,8 +291,9 @@ daily_pto_logs as ( -- PTO Logs in 8 week window for each Deel Employee
 countries as (
     select
         alpha_2 as country_code,
-        webflow_name as country_name
-    from {{ ref('int_country') }}
+        webflow_name as country_name,
+        region_tier
+    from {{ ref('dim_country') }}
 ),
 
 final as (
@@ -278,13 +305,12 @@ final as (
         he.contract_oid,
         he.contract_id,
         he.worker_id,
-        he.preferred_name,
-        he.first_name,
-        he.middle_name,
-        he.last_name,
-        null as legal_first_name,
-        null as legal_middle_name,
-        null as legal_last_name,
+        he.preferred_first_name,
+        he.preferred_last_name,
+        concat(he.preferred_first_name, ' ', he.preferred_last_name) as preferred_name,
+        he.first_name as legal_first_name,
+        he.middle_name as legal_middle_name,
+        he.last_name as legal_last_name,
         he.work_email,
         null as invite_email,
         he.email as personal_email,
@@ -309,18 +335,30 @@ final as (
             else coc.country_name
         end
             as contract_country,
+        coc.region_tier as region_tier,
         null as year_end_compensation_increase_pct,
-        lhc.currency,
+        lhc.currency as base_pay_currency,
+        lhc.scale as base_pay_scale,
+        lhc.rate as base_pay_rate,
         case
             when lhc.scale = 'annual' then lhc.rate
             when lhc.scale = 'monthly' then lhc.rate * 12
             when lhc.scale = 'semimonthly' then lhc.rate * 24
-        end as base_compensation,
-        bonus.target_bonus_amount as target_annual_bonus,
-        round(bonus.target_bonus_amount / base_compensation, 2) as target_annual_bonus_pct,
+        end as base_annual_compensation,
+        bonus.effective_date as bonus_effective_date,
+        bonus.currency as bonus_currency,
+        bonus.type as bonus_type,
+        bonus.frequency as bonus_frequency,
+        bonus.target_bonus_amount,
+        bonus.target_bonus_annual_amount as target_annual_bonus,
+        round(bonus.target_bonus_annual_amount / base_annual_compensation, 2) as target_annual_bonus_pct,
+        commission.effective_date as commission_effective_date,
+        commission.currency as commission_currency,
+        commission.type as commission_type,
+        commission.frequency as commission_frequency,
         commission.target_commission_amount as on_target_commission,
-        round(commission.target_commission_amount / base_compensation, 2) as commission_pct_split,
-        commission.target_commission_amount + base_compensation + bonus.target_bonus_amount as ote_compensation,
+        round(commission.target_commission_amount / base_annual_compensation, 2) as commission_pct_split,
+        -- coalesce(commission.target_commission_amount,0) + coalesce(base_annual_compensation,0) + coalesce(bonus.target_bonus_annual_amount,0) as total_cash_compensation, --will be refactored to take into consideration different currencies
         null as offer_accepted_date,
         he.start_date,
         null as original_start_date,
@@ -330,20 +368,26 @@ final as (
         he.contract_type_main,
         case when he.contract_type_main = 'ic' then 'contractor' else 'fte' end as type,
         null as overtime_exemption,
+        ddl.parent_department,
         coalesce(org.department, org.team_name) as department,
+        org.department_route,
+        ddl.control_mapping as business_control,
         case when org.department is not null then org.team_name end as team_name,
         he.people_list_group,
         coalesce(drc.count_direct_reports >= 1, false) as is_manager,
         drc.count_direct_reports,
         he.manager_hris_profile_id,
+        he.manager_preferred_name,
         he.manager_first_name,
         he.manager_last_name,
         he.manager_work_email,
-        null as teams,
-        null as sales_region,
-        null as sales_segment,
-        null as sales_product_line,
-        null as sales_team,
+        he.manager_worker_id,
+        cf.teams,
+        cf.sales_region,
+        cf.sales_subregion,
+        cf.sales_segment,
+        cf.sales_product_line,
+        cf.sales_team,
         he.seniority_level,
         he.job_title,
         null as location,
@@ -352,11 +396,15 @@ final as (
         ht.is_termination_addressable,
         ht.termination_reason,
         ht.termination_end_date,
+        ht.termination_type,
+        ht.hris_termination_additional_details,
+        ht.termination_impact,
+        ht.hris_termination_executed_by,
+        ht.hris_termination_severance_amount,
         he.legal_entity_name,
         he.ethnicity,
         he.gender,
         null as eeo_reporting_classification,
-        null as language,
         null as options_holder_type,
         he.timezone,
         cf.acquired_org,
@@ -366,6 +414,9 @@ final as (
         cf.source_ats,
         cf.is_rehire,
         cf.referred_by,
+        cf.is_hybrid,
+        cf.dietary_restrictions,
+        cf.language,
 
         -- PTO Log Fields from Deel Time Off Plugin in Slack
         daily_pto_logs.min_pto_date_last_4_weeks,
@@ -396,6 +447,8 @@ final as (
             on he.country = co.country_code
         left join countries as coc
             on he.contract_country = coc.country_code
+        left join {{ ref('dim_department_lookup') }} as ddl
+            on org.department = ddl.department_hr
     where he.is_primary = true
 )
 

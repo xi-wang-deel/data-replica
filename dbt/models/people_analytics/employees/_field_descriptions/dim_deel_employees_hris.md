@@ -68,12 +68,12 @@ The contract country code
 ----------------------
 {% enddocs %}
 
-{% docs dim_deel_employees_hris__base_compensation %}
-Normalized annual base compensation
-{% enddocs %}
-
 {% docs dim_deel_employees_hris__target_annual_bonus %}
 The normalized annual amount for a variable compensation
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__target_bonus_amount %}
+The paid amount for the bonus
 {% enddocs %}
 
 {% docs dim_deel_employees_hris__target_annual_bonus_pct %}
@@ -130,6 +130,14 @@ The number of direct reports a manager has
 
 {% docs dim_deel_employees_hris__manager_hris_profile_id %}
 The hris profile id of the worker manager
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_worker_id %}
+The worker id the worker manager
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_preferred_name %}
+The preferred name of the worker manager
 {% enddocs %}
 
 {% docs dim_deel_employees_hris__manager_first_name %}
@@ -228,6 +236,10 @@ The region in the world where the worker is assigned
 Worker size of tshirt
 {% enddocs %}
 
+{% docs dim_deel_employees_hris__dietary_restrictions%}
+Worker dietary restrictions
+{% enddocs %}
+
 {% docs dim_deel_employees_hris__min_pto_date_last_4_weeks %}
 The minimum PTO date in the last 4 weeks
 {% enddocs %}
@@ -248,3 +260,78 @@ Boolean indicating if worker was on PTO in the last 4 weeks
 Boolean indicating if worker will have PTO in the next 4 weeks
 {% enddocs %}
 
+{% docs dim_deel_employees_hris__base_pay_currency %}
+The currency of the base pay
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__base_pay_scale %}
+If the base pay is paid in a monthly, annually or any other scale.
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__base_pay_rate %}
+The amount paid corresponding to the indicated scale
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__base_annual_compensation %}
+The base pay amount standardized as an annual payment
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__bonus_effective_date %}
+The effective date of bonus variable compensation
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__bonus_currency %}
+The currency of the bonus
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__bonus_type %}
+The bonus type
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__bonus_frequency %}
+The frequency that the bonus is paid
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__commission_effective_date %}
+The effective date of commission variable compensation
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__commission_currency %}
+The currency of the commission
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__commission_type %}
+The commission type
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__commission_frequency %}
+The frequency that the commission is paid
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__on_target_commission %}
+The amount paid for the commission
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__total_cash_compensation %}
+The total cash compensation regarding the base and variable payments
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__business_control %}
+Auxiliary temporary field to transitioning from one department to two departments
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__ats_request_number %}
+The request number of the ATS
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__is_rehire %}
+Boolean indicating if the worker is a rehire
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__is_hybrid %}
+Boolean indicating if the worker is a hybrid
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__region_tier %}
+Tier of the region
+{% enddocs %}
