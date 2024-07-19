@@ -229,7 +229,7 @@ view: +dim_contracts {
       type: count
       group_label: "Contract Info measures"
       drill_fields: [details*]
-      filters: [eor_has_work_visa: "Yes"]
+      filters: [has_work_visa: "Yes"]
     }
 
     measure: count_salary_match {

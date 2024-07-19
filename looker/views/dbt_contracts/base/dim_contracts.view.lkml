@@ -2047,6 +2047,34 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     description: "Timestamp of update of the cdd1 screening"
   }
 
+  dimension: has_work_visa {
+    group_label: "Visa Dimensions"
+    type: yesno
+    sql: ${TABLE}.has_work_visa ;;
+    description: "Contract details section: Needs a work visa?"
+  }
+
+  dimension: is_visa_sponsored_by_deel {
+    group_label: "Visa Dimensions"
+    type: yesno
+    sql: ${TABLE}.is_visa_sponsored_by_deel ;;
+    description: "Whether or not the visa type is supported by deel"
+  }
+
+  dimension: visa_type {
+    group_label: "Visa Dimensions"
+    type: string
+    sql: ${TABLE}.visa_type ;;
+    description: "what type of visa does the contractor have"
+  }
+
+  dimension: is_employment_country_different_than_nationality {
+    group_label: "Visa Dimensions"
+    type: yesno
+    sql: ${TABLE}.worker_citizen_country <> ${TABLE}.employment_country ;;
+    description: "Is the contractor working on a different country than its citinzenship?"
+  }
+
   dimension: unique_months_generating_revenue {
     group_label: "Contract Revenue"
     type: number

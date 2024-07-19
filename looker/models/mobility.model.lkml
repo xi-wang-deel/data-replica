@@ -19,6 +19,7 @@ include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
+include: "../views/dbt_contracts/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -188,7 +189,7 @@ explore:  deel_mobility_work_authorization_verifications {
   }
 
   join: fact_contracts {
-    from: fact_contracts
+    from: dim_contracts
     view_label: "Contracts"
     fields: [contract_id, contract_oid]
     type: left_outer
@@ -334,7 +335,7 @@ explore:  deel_mobility_visa_immigration_assessments {
   }
 
   join: fact_contracts {
-    from: fact_contracts
+    from: dim_contracts
     view_label: "Contracts"
     fields: [contract_id, contract_oid]
     type: left_outer
@@ -513,11 +514,11 @@ explore: deel_mobility_additional_immigration_fees {
     sql_on: ${deel_mobility_visa_immigration_assessments.agent_profile_id} = ${dim_profile.profile_id} ;;
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Fact Contracts"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${deel_mobility_additional_immigration_fees.contract_oid} = ${fact_contracts.contract_oid} ;;
+    sql_on: ${deel_mobility_additional_immigration_fees.contract_oid} = ${dim_contracts.contract_oid} ;;
   }
 }
 
@@ -538,24 +539,16 @@ explore: mobility_tickets_over_time_by_type {
 
 explore:  deel_mobility_visa_applicants {
   label: "Mobility Teams Explore"
-  view_label: "MBP Applicant"
+  view_label: "MBP Applicants"
 
   ######## Supporting Tables #########
 
-  join: applicant_profile {
-    from: dim_profile
-    view_label: "SP Applicant Profile"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${deel_mobility_visa_applicants.profile_id} = ${applicant_profile.profile_id} ;;
-  }
-
   join: contract {
-    from: fact_contracts
+    from: dim_contracts
     view_label: "SP Contracts"
     type: full_outer
-    relationship: one_to_one
-    sql_on: ${deel_mobility_visa_applicants.contract_id} = ${contract.contract_id} ;;
+    relationship: many_to_one
+    sql_on: ${contract.contract_id} = ${deel_mobility_visa_applicants.contract_id};;
   }
 
   join: dim_organization {
@@ -623,109 +616,6 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${revenues.ref_id}::varchar = ${deel_vs_legalpad_revenue.transaction_id}::varchar ;;
   }
 
-
-  ######## EOR #########
-  join: dim_eor_contracts {
-    from: dim_eor_contracts
-    view_label: "EOR Contracts Consolidated"
-    type: left_outer
-    sql_on: ${contract.contract_id} = ${dim_eor_contracts.contract_id} ;;
-    relationship: one_to_one
-  }
-
-  join: eor_sow {
-    from: fact_eor_sow
-    view_label: "EOR Sow"
-    type: left_outer
-    sql_on: ${dim_eor_contracts.eor_contract_id} = ${eor_sow.eor_contract_id} ;;
-    relationship: one_to_many
-  }
-
-  join: employee_contract {
-    from: fact_contracts
-    view_label: "EOR Employee Contract"
-    type: left_outer
-    sql_on: ${dim_eor_contracts.employee_contract_id} = ${employee_contract.contract_id} ;;
-    relationship: many_to_one
-  }
-
-  join: employment_country {
-    from: dim_country
-    view_label: "EOR Employment Country"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_eor_contracts.employment_country} = ${employment_country.alpha_2} ;;
-  }
-
-  join: eor_country_data {
-    from: dim_eor_country_data
-    view_label: "EOR Country Data"
-    type: left_outer
-    sql_on: ${dim_eor_contracts.employment_country} = ${eor_country_data.country_code} and ${dim_eor_contracts.country_data_version_id} = ${eor_country_data.country_data_id};;
-    relationship: many_to_one
-  }
-
-  join: time_off_requests {
-    from: time_off_requests
-    view_label: "EOR SP Time Offs"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_eor_contracts.employee_profile_id} = ${time_off_requests.requestor_profile_id} ;;
-    fields: [start_date_raw]
-  }
-
-  join: contract_hourly_report {
-    from: fact_hourly_report
-    view_label: "EOR SP Contract Hourly Report"
-    type: left_outer
-    sql_on: ${dim_eor_contracts.contract_id} = ${contract_hourly_report.contract_id} ;;
-    relationship: one_to_many
-    fields: [reviewed_raw, created_raw, hourly_report_id]
-  }
-
-  join: payrolls {
-    from: fact_eor_payrolls
-    view_label: "EOR SP Payrolls"
-    type: left_outer
-    sql_on: ${dim_eor_contracts.eor_contract_id} = ${payrolls.eor_contract_id} ;;
-    relationship: one_to_many
-    fields: [lock_time]
-  }
-
-  join: payroll_hourly_report  {
-    from: fact_eor_payroll_hourly_report
-    view_label: "EOR SP Payroll Hourly Report"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${payroll_hourly_report.payroll_id} = ${payrolls.payroll_id}
-      and ${payroll_hourly_report.hourly_report_id} = ${contract_hourly_report.hourly_report_id} ;;
-    fields: [payroll_id]
-  }
-  join: i9_sections_1 {
-    from: i9_sections_1
-    view_label: "EOR SP I9 section 1"
-    type: left_outer
-    sql_on: ${dim_eor_contracts.employee_contract_id} = ${i9_sections_1.contract_id} ;;
-    relationship: one_to_many
-    fields: [status]
-  }
-
-  join: i9_sections_2 {
-    from: i9_sections_2
-    view_label: "EOR SP I9 section 2"
-    type: left_outer
-    sql_on: ${dim_eor_contracts.employee_contract_id} = ${i9_sections_2.contract_id} ;;
-    relationship: one_to_many
-    fields: [status]
-  }
-
-  join: fact_ba_benefits {
-    view_label: "Benefits Admin Contracts"
-    type: left_outer
-    sql_on: ${fact_ba_benefits.contract_id} = ${dim_eor_contracts.contract_id} ;;
-    relationship: one_to_many
-  }
-
   ######## Mobility #########
 
   join: subscriptions {
@@ -742,6 +632,14 @@ explore:  deel_mobility_visa_applicants {
     type: full_outer
     relationship: one_to_many
     sql_on: ${contract.contract_oid} = ${cases.contract_oid};;
+  }
+
+  join: applicant_profile {
+    from: dim_profile
+    view_label: "SP Applicant Profile"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_visa_applicants.profile_id} = ${applicant_profile.profile_id} ;;
   }
 
   join: cases_country {
@@ -1073,7 +971,7 @@ explore: fact_eor_revenues {
   label: "Mobility Revenues"
 
   join: revenue_contracts {
-    from: fact_contracts
+    from: dim_contracts
     fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group]
     type: left_outer
     relationship: many_to_one
@@ -1096,7 +994,7 @@ explore: fact_eor_revenues {
   }
 
   join: contracts {
-    from: fact_contracts
+    from: dim_contracts
     fields: [contracts.status, contracts.contract_type, contracts.admin_dash_link]
     type: left_outer
     relationship: many_to_one

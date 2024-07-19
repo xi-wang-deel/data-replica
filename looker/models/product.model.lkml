@@ -986,9 +986,8 @@ explore: fact_compliance_documents {
   view_label: "Compliance Documents"
 }
 
-
 explore: contract {
-  from: fact_contracts
+  from: dim_contracts
   label: "Verification Team Explore"
   view_label: "SP Contracts"
 
@@ -1176,7 +1175,7 @@ explore: users_activity {
 }
 
 explore: contract_doc {
-  from: fact_contracts
+  from: dim_contracts
   label: "Documents Team Explore"
   view_label: "SP Contracts"
 
