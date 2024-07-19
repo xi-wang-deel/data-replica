@@ -81,6 +81,36 @@ view: csat_typeform {
     sql: ${TABLE}."IS_LAST_SUBMISSION" ;;
   }
 
+  dimension: is_csm_question {
+    group_label: "Question Dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_CSM_QUESTION" ;;
+  }
+
+  dimension: is_obm_question {
+    group_label: "Question Dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_OBM_QUESTION" ;;
+  }
+
+  dimension: is_pim_question {
+    group_label: "Question Dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_PIM_QUESTION" ;;
+  }
+
+  dimension: is_onboarding_question {
+    group_label: "Question Dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_ONBOARDING_QUESTION" ;;
+  }
+
+  dimension: is_platform_question {
+    group_label: "Question Dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_PLATFORM_QUESTION" ;;
+  }
+
   dimension: obm_email {
     type: string
     sql: ${TABLE}."OBM_EMAIL" ;;
@@ -208,7 +238,7 @@ view: csat_typeform {
     description: "Average of numeric answers for CSM rating question."
     type: average
     value_format: "0.00"
-    filters: [question_id: "f3VMW8jTgp2X"]
+    filters: [is_csm_question: "Yes"]
     sql: ${answer_value_numeric} ;;
     drill_fields: [answer_details*]
   }
@@ -217,7 +247,7 @@ view: csat_typeform {
     description: "Average of numeric answers for OBM rating question."
     type: average
     value_format: "0.00"
-    filters: [question_id: "vqwz8NfBUhnE"]
+    filters: [is_obm_question: "Yes"]
     sql: ${answer_value_numeric} ;;
     drill_fields: [answer_details*]
   }
@@ -226,7 +256,7 @@ view: csat_typeform {
     description: "Average of numeric answers for platform rating questions."
     type: average
     value_format: "0.00"
-    filters: [question_id: "ChPgBYzfv8gO, ACAO5L92cTA8, BdoL19Dq0oYr"]
+    filters: [is_platform_question: "Yes" ]
     sql: ${answer_value_numeric} ;;
     drill_fields: [answer_details*]
   }
@@ -244,11 +274,19 @@ view: csat_typeform {
     description: "Average of numeric answers for onboarding rating question."
     type: average
     value_format: "0.00"
-    filters: [question_id: "b9wlppkhVAlu"]
+    filters: [is_onboarding_question: "Yes"]
     sql: ${answer_value_numeric} ;;
     drill_fields: [answer_details*]
   }
 
+  measure: avg_pim_rating {
+    description: "Average of numeric answers for PIM rating question."
+    type: average
+    value_format: "0.00"
+    filters: [is_pim_question: "Yes"]
+    sql: ${answer_value_numeric} ;;
+    drill_fields: [answer_details*]
+  }
 
   set: answer_details {
     fields: [survey_id, answer_id, organization_id, entity_id, organization.company_name, profile_id, dim_salesforce_user.user_name, manager_email, manager_type, question_category, answer_value, submitted_at_date]
