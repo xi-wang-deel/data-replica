@@ -477,6 +477,13 @@ view: dim_organization {
     description: "Milestones due days reminder value"
   }
 
+  dimension: payg_reminder_due_days {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}."PAYG_REMINDER_DUE_DAYS" ;;
+    description: "Pay as you go due days reminder value"
+  }
+
   dimension: credit_score_probability {
     group_label: "1) Organization Dimensions"
     type: number
@@ -1309,6 +1316,13 @@ view: dim_organization {
     type: yesno
     sql: ${TABLE}."HAS_ENABLED_MILESTONE_DUE_DATE_REMINDER" ;;
     description: "True if the organization enabled milestones due date email reminder"
+  }
+
+  dimension: has_enabled_payg_due_date_reminder{
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."HAS_ENABLED_PAYG_DUE_DATE_REMINDER" ;;
+    description: "True if the organization enabled pay as you go due date email reminder"
   }
 
   dimension: has_entities_w_gp_early_payouts_allowed {
