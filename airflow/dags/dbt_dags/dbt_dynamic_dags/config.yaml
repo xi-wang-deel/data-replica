@@ -45,13 +45,6 @@
   description: "Extract, load & Transform for email database"
   connector_id: bullish_proclamation
 
-- name: mailing_tool
-  owner: airflow
-  schedule_interval: "30 3-19/12 * * *"
-  dbt_models_tags: mailing
-  description: "Push SendGrid data to Snowflake and build mailing list for marketing"
-  connector_id: hyoid_loosening
-
 - name: ml
   owner: Anthony Li
   schedule_interval: "@monthly"
@@ -69,13 +62,6 @@
   schedule_interval: "0 0 * * 1"
   dbt_models_tags: weekly_ns_looker_diff
   description: "Ingest rev difference for netsuite with looker"
-
-- name: okrs
-  owner: airflow
-  schedule_interval: "30 */6 * * *"
-  dbt_models_tags: okr
-  description: "Load raw data and run related dbt models"
-  connector_id: doth_engraver
 
 - name: people_analytics
   owner: Elijah Evans
