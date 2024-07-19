@@ -1535,6 +1535,60 @@ view: +tickets {
     description: "Date of ticket being assigned for the first time to EX agent."
   }
 
+## Time zone converted milestones
+
+  dimension_group: assignee_timezone_ticket_created_at {
+    label: "TZ Ticket Created"
+    group_label: "Assignee Timezone conversions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      time,
+      hour_of_day
+    ]
+    sql: convert_timezone(${assignee.standard_timezone}, ${tickets.created_raw}) ;;
+    description: "Time when the ticket was created in the timezone of the current assignee"
+  }
+
+  dimension_group: assignee_timezone_initially_assigned_at {
+    label: "TZ Initially Assigned"
+    group_label: "Assignee Timezone conversions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      time,
+      hour_of_day
+    ]
+    sql: convert_timezone(${assignee.standard_timezone}, ${tickets_history_fact.initially_assigned_raw}) ;;
+    description: "Time when the ticket was initially assigned in the timezone of the current assignee"
+  }
+
+  dimension_group: assignee_timezone_solved_at {
+    label: "TZ Solved"
+    group_label: "Assignee Timezone conversions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      time,
+      hour_of_day
+    ]
+    sql: convert_timezone(${assignee.standard_timezone}, ${tickets_history_fact.solved_raw}) ;;
+    description: "Time when the ticket was solved in the timezone of the current assignee"
+  }
+
+  dimension_group: assignee_timezone_first_response_at {
+    label: "TZ First Response"
+    group_label: "Assignee Timezone conversions"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      time,
+      hour_of_day
+    ]
+    sql: convert_timezone(${assignee.standard_timezone}, ${tickets_history_fact.first_response_raw}) ;;
+    description: "Time when the ticket was first responded to in the timezone of the current assignee"
+  }
+
 # dimension_group: csat_cohort_week_number {
 #   group_label: "CX CSAT"
 #   type: duration

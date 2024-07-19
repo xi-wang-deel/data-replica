@@ -183,8 +183,32 @@ view: users {
 
   dimension: time_zone {
     type: string
-    sql: ${TABLE}.IANA_TIME_ZONE ;;
-    description: "Agents CX Work Time Zone"
+    group_label: "Timezone"
+    sql: ${TABLE}.time_zone ;;
+    description: "Agents CX Work Time Zone from Zendesk: city only"
+  }
+
+  dimension: iana_standard_timezone {
+    hidden: yes
+    type: string
+    group_label: "Timezone"
+    sql: ${TABLE}.iana_standard_timezone ;;
+    description: "Agents CX Work Time Zone from Zendesk: Country/City format. Can be used for timezone conversions."
+  }
+
+  dimension: slack_user_timezone {
+    hidden: yes
+    type: string
+    group_label: "Timezone"
+    sql: ${TABLE}.slack_user_timezone ;;
+    description: "Timezone of the user as set in Slack: Country/City format. Can be used for timezone conversions."
+  }
+
+  dimension: slack_user_utc_offset_hours {
+    type: number
+    group_label: "Timezone"
+    sql: ${TABLE}.slack_user_utc_offset_hours ;;
+    description: "Number of hours +/- UTC the user is in, based on Slack timezone."
   }
 
   dimension_group: agent_cohort_week {

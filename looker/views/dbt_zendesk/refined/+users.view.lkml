@@ -71,6 +71,13 @@ view: +users {
     sql: ${TABLE}.name ;;
   }
 
+  dimension: standard_timezone {
+    group_label: "Timezone"
+    type: string
+    sql: coalesce(${slack_user_timezone}, ${iana_standard_timezone}, 'Etc/UTC') ;;
+    description: "Timezone of user: taken from Slack if applicable, otherwise from ZD user, otherwise 'Etc/UTC'"
+  }
+
 
 #}
 
@@ -116,7 +123,6 @@ view: +users {
     sql_end: ${tickets.created_raw};;
     description: "Time between the EOR employee start date & Ticket Creation"
   }
-
 #}
 
 ##################
