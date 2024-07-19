@@ -121,3 +121,23 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_typeform_deel_api_data__updated_at") }}
+
+      - name: is_csm_question
+        description: |
+          {{ doc("int_csat_typeform__is_csm_question") }}
+
+      - name: is_obm_question
+        description: |
+          {{ doc("int_csat_typeform__is_obm_question") }}
+
+      - name: is_pim_question
+        description: |
+          {{ doc("int_csat_typeform__is_pim_question") }}
+
+      - name: is_onboarding_question
+        description: |
+          {{ doc("int_csat_typeform__is_onboarding_question") }}
+
+      - name: is_platform_question
+        description: |
+          {{ doc("int_csat_typeform__is_platform_question") }}

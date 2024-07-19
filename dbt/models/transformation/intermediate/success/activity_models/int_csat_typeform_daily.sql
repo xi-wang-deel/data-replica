@@ -21,10 +21,11 @@ csat_typeform_submissions as ( -- import CSAT Typeform data and aggregate by sur
         organization_id,
         sf_manager_id,
         endpoint,
-        sum(iff(question_id in ('f3VMW8jTgp2X'), answer_value, null)) as csat_rate_csm,
-        sum(iff(question_id in ('vqwz8NfBUhnE', 'umvmvDM2yA1s', 'JiPLxZCWthEX'), answer_value, null)) as csat_rate_obm,
-        sum(iff(question_id in ('b9wlppkhVAlu', 'vDnS3EvgbaUf', 'l5hmOfHStY5f'), answer_value, null)) as csat_rate_onboarding,
-        sum(iff(question_id in ('BdoL19Dq0oYr', 'xlDVEHO0xvbE', 'RscCZ0hcrSlT'), answer_value, null)) as csat_rate_platform
+        sum(iff(is_csm_question, answer_value, null)) as csat_rate_csm,
+        sum(iff(is_obm_question, answer_value, null)) as csat_rate_obm,
+        sum(iff(is_onboarding_question, answer_value, null)) as csat_rate_onboarding,
+        sum(iff(is_platform_question, answer_value, null)) as csat_rate_platform,
+        sum(iff(is_pim_question, answer_value, null)) as csat_rate_pim
     from csat_typeform
     group by all
 ),
@@ -39,6 +40,7 @@ final as (
         sf_manager_id,
         csat_rate_csm,
         csat_rate_obm,
+        csat_rate_pim,
         csat_rate_onboarding,
         csat_rate_platform,
         submitted_date

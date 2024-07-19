@@ -15,60 +15,56 @@ with int_cs_csat_typeform as (
     from {{ ref('int_csat_typeform') }}
 ),
 
-int_cs_csat_typeform_surveys as (
-    select *
-    from {{ ref('int_csat_typeform_surveys') }}
-),
-
 final as (
     select
         -- IDs
-        cct.unique_record_id,
-        cct.organization_id,
-        cct.entity_id,
-        cct.profile_id,
-        cct.survey_id,
-        cct.question_id,
-        cct.answer_id,
-        cct.endpoint,
-        cct.org_country_key,
+        unique_record_id,
+        organization_id,
+        entity_id,
+        profile_id,
+        survey_id,
+        question_id,
+        answer_id,
+        endpoint,
+        org_country_key,
 
         -- Strings
-        cct.country_name,
-        cct.profile_email,
-        cct.obm_email,
-        cct.csm_email,
-        cct.manager_email,
-        cct.manager_type,
-        cct.survey_type,
-        ccts.survey_score,
-        cct.question_title,
-        cct.question_category,
-        cct.answer_type,
-        cct.answer_type_category,
-        cct.answer_value,
-        cct.answer_value_text,
+        country_name,
+        profile_email,
+        obm_email,
+        csm_email,
+        manager_email,
+        manager_type,
+        survey_type,
+        question_title,
+        question_category,
+        answer_type,
+        answer_type_category,
+        answer_value,
+        answer_value_text,
 
         -- Numerics
-        cct.answer_value_numeric,
-        cct.question_order as question_order_numeric,
-        ccts.survey_score_numeric,
+        answer_value_numeric,
+        question_order as question_order_numeric,
 
         -- Booleans
-        cct.is_last_submission,
-        cct.is_last_platform_rating,
+        is_csm_question,
+        is_obm_question,
+        is_pim_question,
+        is_onboarding_question,
+        is_platform_question,
+        is_last_submission,
+        is_last_platform_rating,
 
         -- Dates
 
         -- Timestamps
-        cct.submitted_at,
-        cct.updated_at
+        submitted_at,
+        updated_at
 
         -- JSON
-    from
-        int_cs_csat_typeform as cct
-        left join int_cs_csat_typeform_surveys as ccts
-            on cct.survey_id = ccts.survey_id
+    from int_cs_csat_typeform
+
 )
 
 select *

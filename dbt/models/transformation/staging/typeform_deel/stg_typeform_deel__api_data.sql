@@ -34,7 +34,7 @@ with final as (
             when survey_type = 'dMKUxHlw' then 'CSM CSAT'
             when survey_type = 'fiTacGjM' then 'OBM CSAT'
             when survey_type = 'mChFUBrz' then 'OBM CSAT 4th Phase - GP'
-            when survey_type = 'dkXv5BrB' then 'OBM CSAT 6th Phase - GP'
+            when survey_type = 'dkXv5BrB' then 'OBM CSAT - All GS'
             when survey_type = 'Stclo3y1' then 'OBM Onboarding Feedback Survey'
         end as survey_type,
         answer_field_type as answer_type,
@@ -64,7 +64,7 @@ with final as (
             'dkXv5BrB',
             'mChFUBrz',
             'Stclo3y1'
-        )
+        ) -- filter to only include intended surveys
 )
 
 select *

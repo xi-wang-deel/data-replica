@@ -10,14 +10,6 @@
 with typeform_api_data as (
     select *
     from {{ ref('stg_typeform_deel__api_data') }}
-    where endpoint in (
-        'dMKUxHlw',
-        'fiTacGjM',
-        'mgUwvsKu',
-        'dkXv5BrB',
-        'mChFUBrz',
-        'Stclo3y1'
-    ) -- filter to only include intended surveys
 ),
 
 dim_typeform_questions as (
@@ -73,9 +65,15 @@ final as (
         tad.answer_value_numeric,
         dtq.question_order,
 
-        -- Booleans
+        -- Booleans 
+        -- we do not include OBM CSAT 4th Phase - GP in the filters as there is only one valid survey response and we have a confirmation from CS to not consider it for the moment
+        tad.question_id in ('f3VMW8jTgp2X') as is_csm_question,
+        tad.question_id in ('vqwz8NfBUhnE', 'JiPLxZCWthEX', '6xLN1MU0KkMW') as is_obm_question,
+        tad.question_id in ('aJNqxMVmOb2F') as is_pim_question,
+        tad.question_id in ('b9wlppkhVAlu', 'l5hmOfHStY5f', '1bn1konNp3ix') as is_onboarding_question,
+        tad.question_id in ('ACAO5L92cTA8', 'ChPgBYzfv8gO', 'BdoL19Dq0oYr', 'RscCZ0hcrSlT', '3NOtwPy7QJgN') as is_platform_question,
         tad.submitted_at = max(tad.submitted_at) over (partition by tad.profile_id, tad.survey_type) as is_last_submission, -- last submission per user and survey type
-        tad.question_id in ('ACAO5L92cTA8', 'ChPgBYzfv8gO', 'BdoL19Dq0oYr') and tad.submitted_at = max(tad.submitted_at) over (partition by tad.profile_id) as is_last_platform_rating, -- filter for platform rating questions, last submission per user
+        is_platform_question and tad.submitted_at = max(tad.submitted_at) over (partition by tad.profile_id) as is_last_platform_rating, -- filter for platform rating questions, last submission per user
 
         -- Dates
 

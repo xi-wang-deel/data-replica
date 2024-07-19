@@ -72,7 +72,8 @@ models:
                   "OBM CSAT",
                   "Scale CSAT",
                   "OBM CSAT 4th Phase - GP",
-                  "OBM CSAT 6th Phase - GP",
+                  "OBM CSAT - All GS",
+                  "OBM Onboarding Feedback Survey",
                 ]
               config:
                 severity: warn

@@ -7,7 +7,23 @@ models:
             
       This model is designed to surface the CS leaderboard records for BI consumption. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them.
 
-      {{ doc("cs_leaderboard") }}
+      This model is designed to provide metrics captured at the account level, as well as the individual note and task level.
+
+      In this table, we output both records for leaderboard type CSM, OBM, or Support. For each leaderboard type, we provide a record per account assignment and any tasks or notes that the Deel employee is assigned. We utilize the `sub_department_c` field from salesforce users to filter each leaderboard for, ‘Onboarding’, ‘Support’, or ‘Customer Success’.
+
+      *Note that the same organization can appear twice on this model output. Once for the assignment to an OBM and another time for the CSM assignment — this is because we utilize different fields to map assignment per manager type. For this reason, you will need to filter by the `leaderboard_type` field to get records for either a CSM, an OBM, or a support team member.*
+
+      #### Notes
+
+      * OBM & Support
+        * For the OBM & Support leaderboard records, we utilize the `sfdc.OBMManagerEmail_fx__c` field in Vitally tracking the current OBM assignment. Using a full outer join, we display all notes and tasks for this assignee.
+      * CSM
+        * For the CSM records, we utilize the `SF_CSM` field to track the current CSM assignment. We perform the same full outer join using this field so that we can track assignment and task/note records. 
+      * What if historical tasks and notes don’t match the current assignee? 
+        * For these instances, we have the full outer join which allows both records for the historical tasks and notes, as well as the current assignment record to be present.
+      * What if there is no current assignee? 
+        * There can be a situation in which there is not a current assignment. This can occur naturally, or be the product of no `sub_department_c` value being present in Salesforce.
+        
     columns:
       - name: cs_leaderboard_id
         description: |

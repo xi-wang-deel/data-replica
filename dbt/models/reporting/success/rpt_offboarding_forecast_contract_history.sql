@@ -398,7 +398,7 @@ organization_csat as (
         date_trunc('week', submitted_at::date) as survey_week,
         organization_id,
         iff(submitted_at is not null, true, false) as has_csat_response,
-        sum(iff(question_id in ('f3VMW8jTgp2X', 'vqwz8NfBUhnE', 'umvmvDM2yA1s', 'JiPLxZCWthEX'), answer_value, null)) as csat_rate
+        sum(iff(question_id in ('f3VMW8jTgp2X', 'vqwz8NfBUhnE', 'umvmvDM2yA1s', 'JiPLxZCWthEX', '6xLN1MU0KkMW'), answer_value, null)) as csat_rate
     from csat_typeform
     where organization_id is not null
     group by all

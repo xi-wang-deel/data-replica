@@ -100,7 +100,7 @@ churn_and_retention as (
 csat_typeform_daily as (
     select *
     from {{ ref('int_csat_typeform_daily') }}
-    where endpoint in ('dMKUxHlw', 'fiTacGjM')
+    where endpoint in ('dMKUxHlw', 'fiTacGjM', 'dkXv5BrB', 'Stclo3y1')
 ),
 
 salesforce_user as ( -- Todo: remove this join from this file and place it upstream
@@ -373,9 +373,10 @@ csat_typeform_daily_agg as ( -- aggregate and define KPIs for organization csat 
         sf_manager_id as sf_owner_id,
         count(distinct survey_id) as csat_submitted_total,
         count(distinct iff(endpoint = 'dMKUxHlw', survey_id, null)) as csat_submitted_csm,
-        count(distinct iff(endpoint = 'fiTacGjM', survey_id, null)) as csat_submitted_obm,
+        count(distinct iff(endpoint in ('fiTacGjM', 'dkXv5BrB', 'Stclo3y1'), survey_id, null)) as csat_submitted_obm,
         sum(csat_rate_csm) as csat_rate_csm,
         sum(csat_rate_obm) as csat_rate_obm,
+        sum(csat_rate_pim) as csat_rate_pim,
         sum(csat_rate_onboarding) as csat_rate_onboarding
     from csat_typeform_daily
     group by 1, 2, 3
@@ -561,6 +562,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         csat.csat_submitted_csm,
         csat.csat_rate_csm,
         csat.csat_rate_obm,
+        csat.csat_rate_pim,
         csat.csat_rate_onboarding,
 
         -- jira
