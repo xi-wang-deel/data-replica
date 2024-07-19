@@ -68,3 +68,6 @@ Flag for the current (most recent) version of a record.
 The version number of a record.
 {% enddocs %}
 
+{% docs common_fields__reporting_month %}
+The month of reporting.
+{% enddocs %}

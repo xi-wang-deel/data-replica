@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: dim_whitelabel_resellers
+    description: |
+      Data Owner: Kadir Senkaya, Connectivity & Fintech  
+      Slack Channel ID: C05BE04PLTF
+      Dev Owner: White Label
+
+      Model Description: This table returns resellers that are potential clients of the Deel Whitelabel product, including their current enablement status and the time of enablement.
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        tests:
+          - unique
+
+      - name: organization_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: legal_entity_country_code
+        description: |
+          {{ doc("base_organization__legal_entity_country_code") }}
+
+      - name: company_segment
+        description: |
+          {{ doc("int_golden_deel__company_segment") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("int_golden_deel__company_size_segment") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: is_whitelabel_enabled
+        description: |
+          {{ doc("deel_public_organization__is_whitelabel_enabled") }}
+
+      - name: organization_created_at
+        description: |
+          {{ doc("base_organization__created_at") }}
+
+      - name: whitelabel_enabled_at
+        description: |
+          {{ doc("deel_public_organization__whitelabel_enabled_at") }}
