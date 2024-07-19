@@ -1,4 +1,4 @@
--- int_attribution_touchpoints.sql
+-- int_attribution_touchpoints
 
 {{ config(
     schema = "marketing",
@@ -149,7 +149,8 @@ with_key as (
             'utm_medium',
             'utm_content',
             'utm_term',
-            'utm_campaign'
+            'utm_campaign',
+            'referrer'
             ]
         ) }} as touchpoint_id,
         *,

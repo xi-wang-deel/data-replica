@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: int_amplitude_events
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores event data from Amplitude. 
+
+    columns:
+      - name: event_uuid
+        description: |
+          {{ doc("stg_amplitude_events__event_uuid") }}
+        tests:
+          - unique
+          - not_null

@@ -1,4 +1,4 @@
---int_paid_marketing_conversions.sql
+--int_paid_marketing_conversions
 
 {{ config(
     schema = "marketing",

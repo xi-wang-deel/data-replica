@@ -43,10 +43,21 @@ heap_sessions as (
     where heap_session_time > '2023-01-01'
 ),
 
-final as (
+unioned as (
     select * from amplitude_sessions
     union all
     select * from heap_sessions
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['session_join_key',
+            'session_id',
+            'session_date'
+        ]
+        ) }} as unique_key,
+        *
+    from unioned
 )
 
 select * from final

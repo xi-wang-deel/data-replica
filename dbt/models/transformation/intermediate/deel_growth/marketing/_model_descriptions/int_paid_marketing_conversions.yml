@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_paid_marketing_conversions
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores conversions from our paid channels, to be joined into paid_marketing_performance to calculate ROI
+
+    columns:
+      - name: date_campaign_country_id
+        description: |
+          {{ doc("int_paid_platforms__date_campaign_country_id") }}
+        tests:
+          - unique
+          - not_null
+

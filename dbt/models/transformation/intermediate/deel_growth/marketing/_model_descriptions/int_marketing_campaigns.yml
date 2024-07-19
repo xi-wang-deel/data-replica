@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_marketing_campaigns
+    description: |
+      Data Owner: Petter Premberg
+
+      This model stores data on our marketing campaigns, to be added to dbt_marketing.marketing_campaigns
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_marketing_campaigns__unique_id") }}
+        tests:
+          - unique
+          - not_null
+

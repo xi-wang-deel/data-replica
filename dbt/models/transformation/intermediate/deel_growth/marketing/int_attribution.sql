@@ -25,6 +25,10 @@ opportunities_by_touchpoint as (
 
 select
     -- IDs
+    {{ dbt_utils.generate_surrogate_key(['prospects.touchpoint_id',
+                            'opportunities.opportunity_id'
+                            ]
+    ) }} as unique_key,
     prospects.touchpoint_id,
     prospects.prospect_id,
     prospects.contact_id,

@@ -17,6 +17,8 @@ models:
           {{ doc("stg_deel_email_hubspot_email_events__email_event_id") }}
           / {{ doc("stg_deel_email_sendgrid_email_events__email_event_id") }}
 
+
+
       - name: email_campaign_id
         description: |
           {{ doc("stg_deel_email_hubspot_email_campaigns__email_campaign_id") }}

@@ -12,6 +12,11 @@ with attribution as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['utm_source',
+                                    'utm_medium',
+                                    'utm_campaign'
+                                    ]
+        ) }} as unique_key,
         utm_source,
         utm_medium,
         case when utm_medium in ('google', 'bing') then utm_campaign end as campaign_id,
@@ -29,7 +34,7 @@ final as (
             'sponsored-post', 'int-content-synd', 'int-display', 'int-email', 'int-event', 'int-lead-buy', 'int-partner', 'int-social',
             'int-sponsored-newsletter', 'int-webinar', 'int-website'
         )
-    {{ dbt_utils.group_by(n=5) }}
+    group by all
 )
 
 select * from final

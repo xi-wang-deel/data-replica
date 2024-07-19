@@ -1,4 +1,4 @@
--- int_amplitude_sessions.sql
+-- int_amplitude_sessions
 
 {{ config(
     schema = 'marketing',

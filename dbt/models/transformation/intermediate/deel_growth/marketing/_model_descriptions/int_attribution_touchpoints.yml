@@ -13,6 +13,9 @@ models:
       - name: touchpoint_id
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: surrogate_campaign_id
         description: |

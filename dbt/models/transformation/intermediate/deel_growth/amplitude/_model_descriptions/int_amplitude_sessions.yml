@@ -13,6 +13,12 @@ models:
       - name: session_id
         description: |
           {{ doc("stg_amplitude_events__session_id") }}
+      - name: session_date_id
+        description: |
+          {{ doc("int_amplitude_sessions__session_date_id") }}
+        tests:
+          - unique
+          - not_null
       - name: utm_source
         description: |
           {{ doc("stg_amplitude_events__utm_source") }}

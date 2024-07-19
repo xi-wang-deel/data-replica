@@ -43,7 +43,8 @@ unioned as (
     union all
     select * from paid_platform_campaigns
     union all
-    select * from utm_campaigns
+    select * exclude unique_key
+    from utm_campaigns
 ),
 
 google_campaigns_fixed as (
@@ -88,6 +89,10 @@ with_extracted_fields as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['utm_source',
+                                'utm_medium',
+                                'campaign_join_key']
+                              ) }} as unique_key,
         wef.*,
         split_part(wef.geo_info, '-', 1) as region,
         split_part(wef.geo_info, '-', 2) as tier,

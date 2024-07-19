@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: int_website_sessions
+    description: |
+      Data Owner: Petter Premberg
+
+      This model combines website session data from Amplitude and Heap, for use in our attribution model
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_website_sessions__unique_key") }}
+        tests:
+          - unique
+          - not_null
+

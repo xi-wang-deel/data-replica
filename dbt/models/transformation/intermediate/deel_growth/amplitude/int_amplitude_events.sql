@@ -1,4 +1,4 @@
--- int_amplitude_events.sql
+-- int_amplitude_events
 
 {{ config(
     schema = 'marketing',

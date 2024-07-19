@@ -1,3 +1,7 @@
+{% docs deel_marketing_int_attribution__unique_key %}
+Surrogate key of touchpoint_id and opportunity_id, unque identifier for our attribution model
+{% enddocs %}
+
 
 {% docs deel_marketing_int_attribution__prospect_fifty_fifty_multiplier %}
 0.5 for the first touch-point, and the last before reaching Marketing Qualified/Closed Won, 0.0 for all others

@@ -29,8 +29,9 @@ sendgrid_email_events as (
         email_chain_id,
         recipient_email_address,
         email_event,
-        created_at
+        min(created_at) as created_at
     from sendgrid_raw_email_events
+    group by all
 ),
 
 hubspot_email_events as (
@@ -41,8 +42,9 @@ hubspot_email_events as (
         email_chain_id,
         recipient_email_address,
         email_event,
-        created_at
+        min(created_at) as created_at
     from hubspot_raw_email_events
+    group by all
 ),
 
 final as (
