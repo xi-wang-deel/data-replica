@@ -81,7 +81,7 @@ view: fact_organization_product_monthly {
     convert_tz: no
     datatype: date
     description: "Month that the activity happened for a given organization"
-    sql: ${TABLE}."REPORTING_MONTH" ;;
+    sql: ${TABLE}.reporting_month ;;
   }
 
   dimension: organization_id {
@@ -142,7 +142,7 @@ view: fact_organization_product_monthly {
     description: "The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
-  dimension: contracts_active_monthly {
+  dimension: contracts_active_monthly_dim {
     hidden: yes
     label: "Contracts Active Monthly"
     group_label: "Contract Dimensions"
@@ -151,7 +151,7 @@ view: fact_organization_product_monthly {
     description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
   }
 
-  dimension: contracts_new {
+  dimension: contracts_new_dim {
     hidden: yes
     label: "Contracts New"
     group_label: "Contract Dimensions"
@@ -160,7 +160,7 @@ view: fact_organization_product_monthly {
     description: "Distinct count of new contracts (activated) for an organization in a given time period."
   }
 
-  dimension: contracts_ended {
+  dimension: contracts_ended_dim {
     hidden: yes
     label: "Contracts Ended"
     group_label: "Contract Dimensions"
@@ -169,7 +169,7 @@ view: fact_organization_product_monthly {
     description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period.                    "
   }
 
-  dimension: terminations_executed {
+  dimension: terminations_executed_dim {
     hidden: yes
     label: "Terminations Executed"
     group_label: "Contract Dimensions"
@@ -178,7 +178,7 @@ view: fact_organization_product_monthly {
     description: "Number of terminations executed by an organization in given time period. This is captured across all contacts types."
   }
 
-  dimension: terminations_addressable_executed {
+  dimension: terminations_addressable_executed_dim {
     hidden: yes
     label: "Terminations Addressable Executed"
     group_label: "Contract Dimensions"
@@ -187,7 +187,7 @@ view: fact_organization_product_monthly {
     description: "Number of addressable terminations executed by an organization in given time period. This is captured across all contract types. Addressable logic is defined per contract type."
   }
 
-  dimension: engage_plugins_active_monthly {
+  dimension: engage_plugins_active_monthly_dim {
     hidden: yes
     label: "Engage Plugins Active Monthly"
     group_label: "Product Usage Dimensions"
@@ -196,7 +196,7 @@ view: fact_organization_product_monthly {
     description: "Total number of plugins with a status = active in a given month"
   }
 
-  dimension: zd_tickets_created {
+  dimension: zd_tickets_created_dim {
     hidden: yes
     label: "Zd Tickets Created"
     group_label: "Engagement Dimensions"
@@ -205,7 +205,7 @@ view: fact_organization_product_monthly {
     description: "Number of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
   }
 
-  dimension: zd_tickets_first_escalated {
+  dimension: zd_tickets_first_escalated_dim {
     hidden: yes
     label: "Zd Tickets Escalated"
     group_label: "Engagement Dimensions"
@@ -214,7 +214,7 @@ view: fact_organization_product_monthly {
     description: "Number of Zendesk tickets escalated to the first assigned escalation agent in a given time range"
   }
 
-  dimension: csat_reviews_submitted {
+  dimension: csat_reviews_submitted_dim {
     hidden: yes
     label: "Csat Reviews Submitted"
     group_label: "Engagement Dimensions"
@@ -223,7 +223,7 @@ view: fact_organization_product_monthly {
     description: "Total number of CSAT reviews recorded for an organization in a given time period. This metric is tracked by the day of submission."
   }
 
-  dimension: csat_reviews_submitted_good {
+  dimension: csat_reviews_submitted_good_dim {
     hidden: yes
     label: "Csat Reviews Submitted Good"
     group_label: "Engagement Dimensions"
@@ -232,7 +232,7 @@ view: fact_organization_product_monthly {
     description: "Number of CSAT reviews recorded with a `good` rating for an organization in a given time period. This metric is tracked by the day of submission."
   }
 
-  dimension: csat_reviews_submitted_bad {
+  dimension: csat_reviews_submitted_bad_dim {
     hidden: yes
     label: "Csat Reviews Submitted Bad"
     group_label: "Engagement Dimensions"
@@ -241,7 +241,7 @@ view: fact_organization_product_monthly {
     description: "Number of CSAT reviews recorded with a `bad` rating for an organization in a given time period. This metric is tracked by the day of submission."
   }
 
-  dimension: csat_reviews_submitted_neutral {
+  dimension: csat_reviews_submitted_neutral_dim {
     hidden: yes
     label: "Csat Reviews Submitted Neutral"
     group_label: "Engagement Dimensions"
@@ -250,7 +250,7 @@ view: fact_organization_product_monthly {
     description: "Number of CSAT reviews recorded with a `nuetral` rating for an organization in a given time period. This metric is tracked by the day of submission."
   }
 
-  dimension: contracts_payable {
+  dimension: contracts_payable_dim {
     hidden: yes
     type: number
     label: "Contracts Payable"
@@ -276,7 +276,7 @@ view: fact_organization_product_monthly {
     description: "Returns TRUE for organizations that have at least one issued invoice in a given month. Exclusively invoices with a status of processing / paid, excluding credit notes, refunds, and deposits."
   }
 
-  dimension: invoices_issued {
+  dimension: invoices_issued_dim {
     hidden: yes
     type: number
     label: "Invoices Issued"
@@ -285,7 +285,7 @@ view: fact_organization_product_monthly {
     description: "Total number of invoices issued for an organization in a given month"
   }
 
-  dimension: invoice_issued_amount_usd {
+  dimension: invoice_issued_amount_usd_dim {
     hidden: yes
     type: number
     label: "Invoices Issued Amount USD"
@@ -294,7 +294,7 @@ view: fact_organization_product_monthly {
     description: "Invoice [$] amount issued for an organization in a given month"
   }
 
-  dimension: gmv_amount_usd {
+  dimension: gmv_amount_usd_dim {
     hidden: yes
     label: "Gmv Amount USD"
     group_label: "GMV Dimensions"
@@ -303,7 +303,7 @@ view: fact_organization_product_monthly {
     description: "Total amount of Gross Merchandise Value tied to paid, pending, processing, and open invoices"
   }
 
-  dimension: gmv_paid_amount_usd {
+  dimension: gmv_paid_amount_usd_dim {
     hidden: yes
     label: "Gmv Paid Amount USD"
     group_label: "GMV Dimensions"
@@ -312,7 +312,7 @@ view: fact_organization_product_monthly {
     description: "Total amount of Gross Merchandise Value tied to paid invoices"
   }
 
-  dimension: gmv_processing_amount_usd {
+  dimension: gmv_processing_amount_usd_dim {
     hidden: yes
     label: "Gmv Processing Amount USD"
     group_label: "GMV Dimensions"
@@ -321,7 +321,7 @@ view: fact_organization_product_monthly {
     description: "Total amount of Gross Merchandise Value tied to processing invoices"
   }
 
-  dimension: gmv_pending_amount_usd {
+  dimension: gmv_pending_amount_usd_dim {
     hidden: yes
     label: "Gmv Pending Amount USD"
     group_label: "GMV Dimensions"
@@ -330,7 +330,7 @@ view: fact_organization_product_monthly {
     description: "Total amount of Gross Merchandise Value tied to pending invoices"
   }
 
-  dimension: gmv_open_amount_usd {
+  dimension: gmv_open_amount_usd_dim {
     hidden: yes
     label: "Gmv Open Amount USD"
     group_label: "GMV Dimensions"
@@ -339,7 +339,7 @@ view: fact_organization_product_monthly {
     description: "Total amount of Gross Merchandise Value tied to open invoices"
   }
 
-  dimension: contracts_generating_revenue {
+  dimension: contracts_generating_revenue_dim {
     hidden: yes
     label: "Contracts Generating Revenue"
     group_label: "Revenue Dimensions"
@@ -348,7 +348,7 @@ view: fact_organization_product_monthly {
     description: "Number of contracts that have revenue attributed in given time period. This accounts for revenue from ALL streams."
   }
 
-  dimension: saas_revenue_usd {
+  dimension: saas_revenue_usd_dim {
     hidden: yes
     label: "SaaS Revenue USD"
     group_label: "Revenue Dimensions"
@@ -357,7 +357,7 @@ view: fact_organization_product_monthly {
     description: "Total amount of SaaS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
   }
 
-  dimension: service_revenue_usd {
+  dimension: service_revenue_usd_dim {
     hidden: yes
     label: "Service Revenue USD"
     group_label: "Revenue Dimensions"
@@ -366,7 +366,7 @@ view: fact_organization_product_monthly {
     description: "Total amount of Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'Services'."
   }
 
-  dimension: revenue_usd {
+  dimension: revenue_usd_dim {
     hidden: yes
     label: "Revenue USD"
     group_label: "Revenue Dimensions"
@@ -375,7 +375,7 @@ view: fact_organization_product_monthly {
     description: "Total amount of revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams."
   }
 
-  dimension: arr_usd {
+  dimension: arr_usd_dim {
     hidden: yes
     label: "ARR USD"
     group_label: "Revenue Dimensions"
@@ -418,224 +418,224 @@ view: fact_organization_product_monthly {
     description: ""
   }
 
-  dimension: saas_revenue_usd_0m {
+  dimension: saas_revenue_usd_0m_dim {
     hidden: yes
     type: string
     sql: ${TABLE}.saas_revenue_usd_0m ;;
     description: "SaaS revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month."
   }
 
-  dimension: saas_revenue_usd_12m {
+  dimension: saas_revenue_usd_12m_dim {
     hidden: yes
     type: string
     sql: ${TABLE}.saas_revenue_usd_12m ;;
     description: "SaaS revenue 12 months before the reporting month."
   }
 
-  dimension: revenue_usd_0m {
+  dimension: revenue_usd_0m_dim {
     hidden: yes
     type: string
     sql: ${TABLE}.revenue_usd_0m ;;
     description: "All revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month."
   }
 
-  dimension: revenue_usd_12m {
+  dimension: revenue_usd_12m_dim {
     hidden: yes
     type: string
     sql: ${TABLE}.revenue_usd_12m ;;
     description: "All revenue 12 months before the reporting month."
   }
 
-  dimension: products_active_start_of_month {
+  dimension: products_active_start_of_month_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_active_start_of_month ;;
     description: ""
   }
 
-  dimension: products_churning_end_of_month {
+  dimension: products_churning_end_of_month_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_churning_end_of_month ;;
     description: ""
   }
 
-  dimension: products_active_12m {
+  dimension: products_active_12m_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_active_12m ;;
     description: ""
   }
 
-  dimension: products_churned_end_of_month_after_active_12m {
+  dimension: products_churned_end_of_month_after_active_12m_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_churned_end_of_month_after_active_12m ;;
     description: ""
   }
 
-  dimension: products_churned_in_next_12m {
+  dimension: products_churned_in_next_12m_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_churned_in_next_12m ;;
     description: ""
   }
 
-  dimension: products_won_back_in_next_12m {
+  dimension: products_won_back_in_next_12m_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_won_back_in_next_12m ;;
     description: ""
   }
 
-  dimension: products_churning_end_of_month_orgs_above_500_usd {
+  dimension: products_churning_end_of_month_orgs_above_500_usd_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_churning_end_of_month_orgs_above_500_usd ;;
     description: "The number of products which are churning at the end of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  dimension: products_active_start_of_month_orgs_above_500_usd {
+  dimension: products_active_start_of_month_orgs_above_500_usd_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_active_start_of_month_orgs_above_500_usd ;;
     description: "The number of products which are active at the start of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  dimension: products_churned_end_of_month_after_active_12m_orgs_above_500_usd {
+  dimension: products_churned_end_of_month_after_active_12m_orgs_above_500_usd_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_churned_end_of_month_after_active_12m_orgs_above_500_usd ;;
     description: "The number of products lost in the last 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  dimension: products_active_12m_orgs_above_500_usd {
+  dimension: products_active_12m_orgs_above_500_usd_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_active_12m_orgs_above_500_usd ;;
     description: "The number of products which were active 12 months before the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  dimension: products_churned_in_next_12m_orgs_above_500_usd {
+  dimension: products_churned_in_next_12m_orgs_above_500_usd_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_churned_in_next_12m_orgs_above_500_usd ;;
     description: "The number of products which are churning at the end of the reporting month and remain churned in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  dimension: products_won_back_in_next_12m_orgs_above_500_usd {
+  dimension: products_won_back_in_next_12m_orgs_above_500_usd_dim {
     hidden: yes
     type: number
     sql: ${TABLE}.products_won_back_in_next_12m_orgs_above_500_usd ;;
     description: "The number of products which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
-  dimension: opportunities_closed_won_non_additive {
+  dimension: opportunities_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.opportunities_closed_won ;;
     description: ""
   }
 
-  dimension: opportunities_closed_non_additive {
+  dimension: opportunities_closed_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.opportunities_closed ;;
     description: ""
   }
 
-  dimension: expected_mrr_closed_won_non_additive {
+  dimension: expected_mrr_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.expected_mrr_closed_won ;;
     description: ""
   }
 
-  dimension: line_item_quantity_closed_won_non_additive {
+  dimension: line_item_quantity_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.line_item_quantity_closed_won ;;
     description: ""
   }
 
-  dimension: opportunities_new_business_closed_non_additive {
+  dimension: opportunities_new_business_closed_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.opportunities_new_business_closed ;;
     description: ""
   }
 
-  dimension: opportunities_new_business_closed_won_non_additive {
+  dimension: opportunities_new_business_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.opportunities_new_business_closed_won ;;
     description: ""
   }
 
-  dimension: expected_mrr_new_business_closed_won_non_additive {
+  dimension: expected_mrr_new_business_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.expected_mrr_new_business_closed_won ;;
     description: ""
   }
 
-  dimension: line_item_quantity_new_business_closed_won_non_additive {
+  dimension: line_item_quantity_new_business_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.line_item_quantity_new_business_closed_won ;;
     description: ""
   }
 
-  dimension: opportunities_expansion_closed_non_additive {
+  dimension: opportunities_expansion_closed_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.opportunities_expansion_closed ;;
     description: ""
   }
 
-  dimension: opportunities_expansion_closed_won_non_additive {
+  dimension: opportunities_expansion_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.opportunities_expansion_closed_won ;;
     description: ""
   }
 
-  dimension: expected_mrr_expansion_closed_won_non_additive {
+  dimension: expected_mrr_expansion_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.expected_mrr_expansion_closed_won ;;
     description: ""
   }
 
-  dimension: line_item_quantity_expansion_closed_won_non_additive {
+  dimension: line_item_quantity_expansion_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.line_item_quantity_expansion_closed_won ;;
     description: ""
   }
 
-  dimension: opportunities_cross_sell_closed_non_additive {
+  dimension: opportunities_cross_sell_closed_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.opportunities_cross_sell_closed ;;
     description: ""
   }
 
-  dimension: opportunities_cross_sell_closed_won_non_additive {
+  dimension: opportunities_cross_sell_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.opportunities_cross_sell_closed_won ;;
     description: ""
   }
 
-  dimension: expected_mrr_cross_sell_closed_won_non_additive {
+  dimension: expected_mrr_cross_sell_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.expected_mrr_cross_sell_closed_won ;;
     description: ""
   }
 
-  dimension: line_item_quantity_cross_sell_closed_won_non_additive {
+  dimension: line_item_quantity_cross_sell_closed_won_non_additive_dim {
     type: number
     hidden: yes
     sql: ${TABLE}.line_item_quantity_cross_sell_closed_won ;;
@@ -643,7 +643,6 @@ view: fact_organization_product_monthly {
   }
 
 #}
-
 
 ##################
 #----MEASURES----#
@@ -656,6 +655,430 @@ view: fact_organization_product_monthly {
     type: count
     drill_fields: [detail*]
     description: "Number of rows in the source table"
+  }
+
+  measure: contracts_active_monthly {
+    label: "Contracts Active Monthly"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.contracts_active_monthly ;;
+    description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
+  }
+
+  measure: contracts_new {
+    label: "Contracts New"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.contracts_new ;;
+    description: "Distinct count of new contracts (activated) for an organization in a given time period."
+  }
+
+  measure: contracts_ended {
+    label: "Contracts Ended"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.contracts_ended ;;
+    description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period.                    "
+  }
+
+  measure: terminations_executed {
+    label: "Terminations Executed"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.terminations_executed ;;
+    description: "Number of terminations executed by an organization in given time period. This is captured across all contacts types."
+  }
+
+  measure: terminations_addressable_executed {
+    label: "Terminations Addressable Executed"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.terminations_addressable_executed ;;
+    description: "Number of addressable terminations executed by an organization in given time period. This is captured across all contract types. Addressable logic is defined per contract type."
+  }
+
+  measure: engage_plugins_active_monthly {
+    label: "Engage Plugins Active Monthly"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.engage_plugins_active_monthly ;;
+    description: "Total number of plugins with a status = active in a given month"
+  }
+
+  measure: zd_tickets_created {
+    label: "Zd Tickets Created"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_tickets_created ;;
+    description: "Number of Zendesk tickets created for an organization in a given time range. This does not include tickets with a 'deleted' status."
+  }
+
+  measure: zd_tickets_first_escalated {
+    label: "Zd Tickets Escalated"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.zd_tickets_first_escalated ;;
+    description: "Number of Zendesk tickets escalated to the first assigned escalation agent in a given time range"
+  }
+
+  measure: csat_reviews_submitted {
+    label: "Csat Reviews Submitted"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.csat_reviews_submitted ;;
+    description: "Total number of CSAT reviews recorded for an organization in a given time period. This metric is tracked by the day of submission."
+  }
+
+  measure: csat_reviews_submitted_good {
+    label: "Csat Reviews Submitted Good"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.csat_reviews_submitted_good ;;
+    description: "Number of CSAT reviews recorded with a `good` rating for an organization in a given time period. This metric is tracked by the day of submission."
+  }
+
+  measure: csat_reviews_submitted_bad {
+    label: "Csat Reviews Submitted Bad"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.csat_reviews_submitted_bad ;;
+    description: "Number of CSAT reviews recorded with a `bad` rating for an organization in a given time period. This metric is tracked by the day of submission."
+  }
+
+  measure: csat_reviews_submitted_neutral {
+    label: "Csat Reviews Submitted Neutral"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.csat_reviews_submitted_neutral ;;
+    description: "Number of CSAT reviews recorded with a `nuetral` rating for an organization in a given time period. This metric is tracked by the day of submission."
+  }
+
+  measure: contracts_payable {
+    type: sum
+    label: "Contracts Payable"
+    hidden: yes
+    sql: ${TABLE}.contracts_payable ;;
+    description: "Total number of contracts with paid/issued invoices in a given month paid by the organization"
+  }
+
+  measure: invoices_issued {
+    type: sum
+    label: "Invoices Issued"
+    sql: ${TABLE}.invoices_issued ;;
+    hidden: yes
+    description: "Total number of invoices issued for an organization in a given month"
+  }
+
+  measure: invoice_issued_amount_usd_m {
+    type: sum
+    label: "Invoices Issued Amount USD"
+    sql: ${TABLE}.invoice_issued_amount_usd ;;
+    hidden: yes
+    description: "Invoice [$] amount issued for an organization in a given month"
+  }
+
+  measure: gmv_amount_usd_m {
+    label: "Gmv Amount USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.gmv_amount_usd ;;
+    description: "Total amount of Gross Merchandise Value tied to paid, pending, processing, and open invoices"
+  }
+
+  measure: gmv_paid_amount_usd_m {
+    label: "Gmv Paid Amount USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.gmv_paid_amount_usd ;;
+    description: "Total amount of Gross Merchandise Value tied to paid invoices"
+  }
+
+  measure: gmv_processing_amount_usd_m {
+    label: "Gmv Processing Amount USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.gmv_processing_amount_usd ;;
+    description: "Total amount of Gross Merchandise Value tied to processing invoices"
+  }
+
+  measure: gmv_pending_amount_usd_m {
+    label: "Gmv Pending Amount USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.gmv_pending_amount_usd ;;
+    description: "Total amount of Gross Merchandise Value tied to pending invoices"
+  }
+
+  measure: gmv_open_amount_usd_m {
+    label: "Gmv Open Amount USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.gmv_open_amount_usd ;;
+    description: "Total amount of Gross Merchandise Value tied to open invoices"
+  }
+
+  measure: contracts_generating_revenue {
+    label: "Contracts Generating Revenue"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.contracts_generating_revenue ;;
+    description: "Number of contracts that have revenue attributed in given time period. This accounts for revenue from ALL streams."
+  }
+
+  measure: saas_revenue_usd_m {
+    label: "SaaS Revenue USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.saas_revenue_usd ;;
+    description: "Total amount of SaaS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
+  }
+
+  measure: service_revenue_usd_m {
+    label: "Service Revenue USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.service_revenue_usd ;;
+    description: "Total amount of Service revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'Services'."
+  }
+
+  measure: revenue_usd_m {
+    label: "Revenue USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.revenue_usd ;;
+    description: "Total amount of revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams."
+  }
+
+  measure: arr_usd_m {
+    label: "ARR USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.arr_usd ;;
+    description: "Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
+  }
+
+  measure: saas_revenue_usd_0m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.saas_revenue_usd_0m ;;
+    description: "SaaS revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month."
+  }
+
+  measure: saas_revenue_usd_12m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.saas_revenue_usd_12m ;;
+    description: "SaaS revenue 12 months before the reporting month."
+  }
+
+  measure: revenue_usd_0m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.revenue_usd_0m ;;
+    description: "All revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month."
+  }
+
+  measure: revenue_usd_12m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.revenue_usd_12m ;;
+    description: "All revenue 12 months before the reporting month."
+  }
+
+  measure: products_active_start_of_month {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_active_start_of_month ;;
+    description: ""
+  }
+
+  measure: products_churning_end_of_month {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_churning_end_of_month ;;
+    description: ""
+  }
+
+  measure: products_active_12m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_active_12m ;;
+    description: ""
+  }
+
+  measure: products_churned_end_of_month_after_active_12m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_churned_end_of_month_after_active_12m ;;
+    description: ""
+  }
+
+  measure: products_churned_in_next_12m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_churned_in_next_12m ;;
+    description: ""
+  }
+
+  measure: products_won_back_in_next_12m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_won_back_in_next_12m ;;
+    description: ""
+  }
+
+  measure: products_churning_end_of_month_orgs_above_500_usd {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_churning_end_of_month_orgs_above_500_usd ;;
+    description: "The number of products which are churning at the end of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: products_active_start_of_month_orgs_above_500_usd {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_active_start_of_month_orgs_above_500_usd ;;
+    description: "The number of products which are active at the start of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: products_churned_end_of_month_after_active_12m_orgs_above_500_usd {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_churned_end_of_month_after_active_12m_orgs_above_500_usd ;;
+    description: "The number of products lost in the last 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: products_active_12m_orgs_above_500_usd {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_active_12m_orgs_above_500_usd ;;
+    description: "The number of products which were active 12 months before the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: products_churned_in_next_12m_orgs_above_500_usd {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_churned_in_next_12m_orgs_above_500_usd ;;
+    description: "The number of products which are churning at the end of the reporting month and remain churned in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: products_won_back_in_next_12m_orgs_above_500_usd {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.products_won_back_in_next_12m_orgs_above_500_usd ;;
+    description: "The number of products which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: opportunities_closed_won_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.opportunities_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_closed_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.opportunities_closed ;;
+    description: ""
+  }
+
+  measure: expected_mrr_closed_won_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.expected_mrr_closed_won ;;
+    description: ""
+  }
+
+  measure: line_item_quantity_closed_won_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.line_item_quantity_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_closed_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.opportunities_new_business_closed ;;
+    description: ""
+  }
+
+  measure: opportunities_new_business_closed_won_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.opportunities_new_business_closed_won ;;
+    description: ""
+  }
+
+  measure: expected_mrr_new_business_closed_won_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.expected_mrr_new_business_closed_won ;;
+    description: ""
+  }
+
+  measure: line_item_quantity_new_business_closed_won_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.line_item_quantity_new_business_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_expansion_closed_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.opportunities_expansion_closed ;;
+    description: ""
+  }
+
+  measure: opportunities_expansion_closed_won_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.opportunities_expansion_closed_won ;;
+    description: ""
+  }
+
+  measure: expected_mrr_expansion_closed_won_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.expected_mrr_expansion_closed_won ;;
+    description: ""
+  }
+
+  measure: line_item_quantity_expansion_closed_won_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.line_item_quantity_expansion_closed_won ;;
+    description: ""
+  }
+
+  measure: opportunities_cross_sell_closed_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.opportunities_cross_sell_closed ;;
+    description: ""
+  }
+
+  measure: opportunities_cross_sell_closed_won_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.opportunities_cross_sell_closed_won ;;
+    description: ""
+  }
+
+  measure: expected_mrr_cross_sell_closed_won_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.expected_mrr_cross_sell_closed_won ;;
+    description: ""
+  }
+
+  measure: line_item_quantity_cross_sell_closed_won_non_additive {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.line_item_quantity_cross_sell_closed_won ;;
+    description: ""
   }
 
 #}

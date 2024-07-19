@@ -2,8 +2,8 @@ view: fact_organization_monthly {
 
   fields_hidden_by_default: yes
   sql_table_name:
-   -- if dev -- analytics.dbt_core.fact_organization_product_monthly
-   -- if prod -- analytics.dbt_core.fact_organization_product_monthly
+   -- if dev -- analytics.dbt_core.fact_organization_monthly
+   -- if prod -- analytics.dbt_core.fact_organization_monthly
    ;;
 
 ##################
@@ -31,6 +31,7 @@ view: fact_organization_monthly {
 
   dimension: unique_key {
     type: string
+    primary_key: yes
     sql: ${TABLE}.unique_key ;;
     description: "Unique id for a record. A surrogate key created from date (month), organization, and business unit, and primary product code."
   }
@@ -41,7 +42,7 @@ view: fact_organization_monthly {
     convert_tz: no
     datatype: date
     description: "Month that the activity happened for a given organization"
-    sql: ${TABLE}."REPORTING_MONTH" ;;
+    sql: ${TABLE}.reporting_month ;;
   }
 
   dimension: organization_id {
@@ -80,58 +81,58 @@ view: fact_organization_monthly {
     description: "The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
-  dimension: opportunities_closed_won {
-    type: number
-    hidden: yes
+#}
+
+##################
+#---MEASURES---#
+##################
+
+#{
+
+  measure: opportunities_closed_won {
+    type: sum
     sql: ${TABLE}.opportunities_closed_won ;;
     description: ""
   }
 
-  dimension: opportunities_closed {
-    type: number
-    hidden: yes
+  measure: opportunities_closed {
+    type: sum
     sql: ${TABLE}.opportunities_closed ;;
     description: ""
   }
 
-  dimension: opportunities_new_business_closed {
-    type: number
-    hidden: yes
+  measure: opportunities_new_business_closed {
+    type: sum
     sql: ${TABLE}.opportunities_new_business_closed ;;
     description: ""
   }
 
-  dimension: opportunities_new_business_closed_won {
-    type: number
-    hidden: yes
+  measure: opportunities_new_business_closed_won {
+    type: sum
     sql: ${TABLE}.opportunities_new_business_closed_won ;;
     description: ""
   }
 
-  dimension: opportunities_expansion_closed {
-    type: number
-    hidden: yes
+  measure: opportunities_expansion_closed {
+    type: sum
     sql: ${TABLE}.opportunities_expansion_closed ;;
     description: ""
   }
 
-  dimension: opportunities_expansion_closed_won {
-    type: number
-    hidden: yes
+  measure: opportunities_expansion_closed_won {
+    type: sum
     sql: ${TABLE}.opportunities_expansion_closed_won ;;
     description: ""
   }
 
-  dimension: opportunities_cross_sell_closed {
-    type: number
-    hidden: yes
+  measure: opportunities_cross_sell_closed {
+    type: sum
     sql: ${TABLE}.opportunities_cross_sell_closed ;;
     description: ""
   }
 
-  dimension: opportunities_cross_sell_closed_won {
-    type: number
-    hidden: yes
+  measure: opportunities_cross_sell_closed_won {
+    type: sum
     sql: ${TABLE}.opportunities_cross_sell_closed_won ;;
     description: ""
   }
