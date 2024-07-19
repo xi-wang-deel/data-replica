@@ -3093,11 +3093,10 @@ view: dim_eor_contracts {
   }
 
   dimension: has_termination_requested_during_probation_period {
-    hidden: yes
     group_label: "Termination details"
-    type: number
+    type: yesno
     sql: ${TABLE}.has_termination_requested_during_probation_period ;;
-    description: ""
+    description: "Flag indicating whether termination was requested during the probation period."
   }
 
   dimension_group: requested_termination_timezone {
@@ -3437,7 +3436,7 @@ view: dim_eor_contracts {
 
   dimension: termination_confirmed_severance_amount {
     group_label: "Termination details"
-    type: number
+    type: string
     sql: ${TABLE}.termination_confirmed_severance_amount ;;
     description: ""
   }
@@ -4771,7 +4770,7 @@ view: dim_eor_contracts {
     description: "Boolean field to mark whether the client created the quote from draft mode."
     sql: ${TABLE}."IS_QUOTE_FROM_DRAFT" ;;
   }
-  
+
   dimension_group: seniority_at {
     type: time
     description: "Applicable only to EORs that are transferred. Transfer settings must be enabled on Deel Engine for the respective country. The seniority date is the original start date."
