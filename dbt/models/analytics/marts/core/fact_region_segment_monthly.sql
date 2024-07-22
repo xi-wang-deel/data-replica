@@ -138,8 +138,8 @@ final as (
         gtm.orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd,
         gtm.orgs_active_12m_orgs_above_500_usd,
         gtm.orgs_churned_in_next_12m_orgs_above_500_usd,
-        gtm.orgs_won_back_in_next_12m_orgs_above_500_usd
-
+        gtm.orgs_won_back_in_next_12m_orgs_above_500_usd,
+        gtm.opportunities_new_business_sales_qualified_target
 
     from
         date_spine as ds

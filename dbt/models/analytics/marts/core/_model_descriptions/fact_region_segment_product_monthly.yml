@@ -192,3 +192,23 @@ models:
       - name: new_organizations
         description: |
           {{ doc("fact_region_segment_monthly__new_organizations") }}
+
+      - name: opportunities_new_business_sales_qualified_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target") }}
+
+      - name: expected_mrr_new_business_sales_qualified_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__mrr_target") }}
+
+      - name: saas_revenue_target
+        description: |
+          {{ doc("stg_google_sheets_deel__region_segment_product_revenue_targets__saas_revenue_target") }}
+
+      - name: opportunities_new_business_closed_won_target
+        description: |
+          {{ doc("int_targets_region_segment_product_monthly__new_business_closed_won_target") }}
+
+      - name: ae_ramped_target
+        description: |
+          {{ doc("int_targets_region_segment_product_monthly__ae_ramped_target") }}

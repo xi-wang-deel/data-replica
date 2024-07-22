@@ -41,7 +41,6 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
 
-
       - name: opportunities_closed_won
         description: |
           {{ doc("int_opportunity_closed_region_monthly__opportunities_new_business_closed_won") }}   

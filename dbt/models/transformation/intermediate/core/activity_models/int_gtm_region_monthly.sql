@@ -37,7 +37,9 @@ retention_and_churn as (
     select * from {{ ref('int_retention_region_monthly') }}
 ),
 
--- TODO: Add remaining int model imports
+targets as (
+    select * from {{ ref('int_targets_region_segment_monthly') }}
+),
 
 ranges_unioned as (
     select
@@ -74,6 +76,15 @@ ranges_unioned as (
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
     from retention_and_churn
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from targets
     group by all
 ),
 
@@ -148,7 +159,9 @@ final as (
             {% endfor %}
         {% endfor %}
         qm.opportunities_new_business_qualified_meeting,
-        qm.expected_mrr_new_business_qualified_meeting
+        qm.expected_mrr_new_business_qualified_meeting,
+        t.opportunities_new_business_sales_qualified_target
+
     from
         date_spine as ds
         left join accounts_monthly as am
@@ -161,7 +174,8 @@ final as (
             on ds.unique_key = qm.unique_key
         left join retention_and_churn as rc
             on ds.unique_key = rc.unique_key
--- TODO: Join in remaining other int GTM models
+        left join targets as t
+            on ds.unique_key = t.unique_key
 )
 
 select * from final

@@ -1,0 +1,65 @@
+version: 2
+
+models:
+    - name: int_targets_region_segment_product_monthly
+      description: |
+        Data Owner: Petter Premberg, Revenue & Growth
+
+        Slack Channel ID: C04SEHYPA85
+
+        Intermediate table for opportunity metrics by closed won month
+
+      columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_region_gtm_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_region_gtm_monthly__reporting_month") }}
+
+      - name: region
+        description: |
+          {{ doc("int_country__deel_region") }}
+      - name: region
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__region") }}
+
+      - name: subregion
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__subregion") }}
+
+      - name: segment
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__segment") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("stg_google_sheets_deel__map_primary_product__primary_product_code") }}
+
+      - name: opportunities_new_business_sales_qualified_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target") }}
+
+      - name: expected_mrr_new_business_sales_qualified_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__mrr_target") }}
+
+      - name: saas_revenue_target
+        description: |
+          {{ doc("stg_google_sheets_deel__region_segment_product_revenue_targets__saas_revenue_target") }}
+
+      - name: opportunities_new_business_closed_won_target
+        description: |
+          {{ doc("int_targets_region_segment_product_monthly__new_business_closed_won_target") }}
+
+      - name: ae_ramped_target
+        description: |
+          {{ doc("int_targets_region_segment_product_monthly__ae_ramped_target") }}

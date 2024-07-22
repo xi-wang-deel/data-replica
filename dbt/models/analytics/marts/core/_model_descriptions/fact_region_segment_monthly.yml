@@ -166,3 +166,6 @@ models:
         description: |
           {{ doc("int_opportunity_closed_region_monthly__mrr_cross_sell_closed_won") }}   
 
+      - name: opportunities_new_business_sales_qualified_target
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__sqo_target") }}

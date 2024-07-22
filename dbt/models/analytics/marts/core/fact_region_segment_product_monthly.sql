@@ -213,7 +213,12 @@ final as (
         gtm.products_churned_end_of_month_after_active_12m_orgs_above_500_usd,
         gtm.products_active_12m_orgs_above_500_usd,
         gtm.products_churned_in_next_12m_orgs_above_500_usd,
-        gtm.products_won_back_in_next_12m_orgs_above_500_usd
+        gtm.products_won_back_in_next_12m_orgs_above_500_usd,
+        gtm.opportunities_new_business_sales_qualified_target,
+        gtm.expected_mrr_new_business_sales_qualified_target,
+        gtm.saas_revenue_target,
+        gtm.opportunities_new_business_closed_won_target,
+        gtm.ae_ramped_target
     from date_spine as spine
         left join region_gtm_monthly as gtm
             on spine.unique_key = gtm.unique_key

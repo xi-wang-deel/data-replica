@@ -43,7 +43,10 @@ marketing_cost as (
 retention_and_churn as (
     select * from {{ ref('int_retention_region_product_monthly') }}
 ),
--- TODO: Add remaining int model imports
+
+targets as (
+    select * from {{ ref('int_targets_region_segment_product_monthly') }}
+),
 
 ranges_unioned as (
     select
@@ -110,6 +113,17 @@ ranges_unioned as (
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
     from retention_and_churn
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from targets
     group by all
 ),
 
@@ -209,13 +223,16 @@ final as (
         rc.products_churned_end_of_month_after_active_12m_orgs_above_500_usd,
         rc.products_active_12m_orgs_above_500_usd,
         rc.products_churned_in_next_12m_orgs_above_500_usd,
-        rc.products_won_back_in_next_12m_orgs_above_500_usd
-    -- TODO: Add remaining metrics from other GTM areas
+        rc.products_won_back_in_next_12m_orgs_above_500_usd,
+        t.opportunities_new_business_sales_qualified_target,
+        t.expected_mrr_new_business_sales_qualified_target,
+        t.saas_revenue_target,
+        t.opportunities_new_business_closed_won_target,
+        t.ae_ramped_target
     from
         date_spine as ds
         left join accounts_monthly as am
             on ds.unique_key = am.unique_key
-        -- TODO: Change joins to use unique keys
         left join opportunities_sales_qualified as osq
             on ds.unique_key = osq.unique_key
         left join opportunities_closed as oc
@@ -228,7 +245,8 @@ final as (
             on ds.unique_key = qm.unique_key
         left join retention_and_churn as rc
             on ds.unique_key = rc.unique_key
--- TODO: Join in remaining other int GTM models
+        left join targets as t
+            on ds.unique_key = t.unique_key
 )
 
 select * from final

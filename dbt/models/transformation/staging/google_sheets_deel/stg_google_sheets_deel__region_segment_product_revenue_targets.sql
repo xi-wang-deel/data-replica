@@ -1,0 +1,25 @@
+-- stg_google_sheets_deel__region_segment_product_revenue_targets.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'google_sheets_deel',
+    tags = ['daily']
+) }}
+
+with final as (
+    select
+        -- Timestamps
+        to_date(month) as target_month,
+        -- Strings
+        region,
+        subregion as sub_region,
+        segment,
+        product,
+        -- Numerics
+        mrr_target as saas_revenue_target
+    from
+        {{ source('google_sheets', 'region_segment_product_revenue_targets') }}
+)
+
+select *
+from final

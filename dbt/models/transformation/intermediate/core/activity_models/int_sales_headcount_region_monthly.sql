@@ -17,7 +17,7 @@ with users_daily as ( -- Pick out current snapshot to use; if today's date is be
         (dayofmonth(current_date) <= 15 and partition_date = max_partition_date)
         or (partition_date < current_date and partition_date = date_trunc('month', partition_date) + 14) as is_reporting_snapshot
     from {{ ref('int_salesforce_users_daily') }}
-    where is_active
+    where is_active and (sales_role != 'AE' or products = 'EOR/IC')
 ),
 
 ramp_schedule as (
