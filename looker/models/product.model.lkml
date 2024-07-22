@@ -11,6 +11,7 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
 include: "../views/dbt_product/deel_ai/*.view.lkml"
+include: "../views/dbt_product/whitelabel/*/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
@@ -110,6 +111,31 @@ explore: webhooks  {
     type: left_outer
     sql_on: ${organization.organization_id} = ${webhooks.organization_id}
       and ${webhooks.is_webhook_enabled} ;;
+  }
+}
+
+explore: whitelabel_resellers_org  {
+  label: "White Label / Reseller organizations"
+  group_label: "Connectivity - White Label"
+  from: dim_whitelabel_resellers
+  view_label: "» White Label / Reseller organizations"
+  join: organization {
+    from: dim_organization
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${whitelabel_resellers_org.organization_id} ;;
+  }
+}
+
+explore: fact_whitelabel_reseller_metrics  {
+  label: "White Label / Reseller metrics"
+  group_label: "Connectivity - White Label"
+  view_label: "» White Label / Reseller metrics"
+  join: organization {
+    from: dim_organization
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${organization.organization_id} = ${fact_whitelabel_reseller_metrics.organization_id} ;;
   }
 }
 

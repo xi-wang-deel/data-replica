@@ -1,0 +1,109 @@
+view: dim_whitelabel_resellers {
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_deel_whitelabel.dim_whitelabel_resellers
+   -- if prod -- analytics.dbt_deel_whitelabel.dim_whitelabel_resellers
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'MARCO_MONG' ;;
+## Created date:07/22/24;;
+## Updated date:07/22/24;;
+## Description:' This table returns resellers that are potential clients of the Deel Whitelabel product, including their current enablement status and the time of enablement. ';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: pk {
+    type: string
+    sql: ${TABLE}.pk ;;
+    primary_key: yes
+    hidden: yes
+    description: "The primary key of the table, uniquely identifying each row."
+  }
+
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of each organization in the Deel platform"
+  }
+
+  dimension: organization_name {
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    description: "The name of the organization when registering on Deel platform"
+    }
+
+    dimension: legal_entity_country_code {
+    type: string
+    sql: ${TABLE}.legal_entity_country_code ;;
+    description: "Country code of the legal entity of the organization with the most active contracts"
+  }
+
+  dimension: company_segment {
+    type: string
+    sql: ${TABLE}.company_segment ;;
+    description: "Company segment from salesforce"
+  }
+
+  dimension: company_size_segment {
+    type: string
+    sql: ${TABLE}.company_size_segment ;;
+    description: "Company size segment from salesforce"
+  }
+
+  dimension: industry {
+    type: string
+    sql: ${TABLE}.industry ;;
+    description: "The industry the account's company is in"
+  }
+
+  dimension: is_whitelabel_enabled {
+    type: yesno
+    sql: ${TABLE}.is_whitelabel_enabled ;;
+    description: "Boolean whether the whitelabel feature is enabled.
+    Whitelabel is about offering aspects of the Deel platform whitelabelled, enabling staffing agencies, talent marketplaces, and enterprises to quickly offer global employment capabilities to their clients."
+  }
+
+  dimension_group: organization_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.organization_created_at ;;
+    description: "Timestamp of creation"
+  }
+
+  dimension_group: whitelabel_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.whitelabel_enabled_at ;;
+    description: "Timestamp when the whitelabel feature was enabled."
+  }
+
+#}
+
+}

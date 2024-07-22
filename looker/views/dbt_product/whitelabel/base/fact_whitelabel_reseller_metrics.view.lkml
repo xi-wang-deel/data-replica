@@ -1,0 +1,97 @@
+view: fact_whitelabel_reseller_metrics {
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_deel_whitelabel.fact_whitelabel_reseller_metrics
+   -- if prod -- analytics.dbt_deel_whitelabel.fact_whitelabel_reseller_metrics
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'MARCO_MONG' ;;
+## Created date:07/22/24;;
+## Updated date:07/22/24;;
+## Description:' This table returns monthly metrics for potential Whitelabel resellers, including active contract counts, contract details, revenue, and ARR. ';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: pk {
+    type: string
+    sql: ${TABLE}.pk ;;
+    primary_key: yes
+    hidden: yes
+    description: "The primary key of the table, uniquely identifying each row."
+  }
+
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    description: "The id of each organization in the Deel platform"
+  }
+
+  dimension_group: reporting_month {
+    type: time
+    timeframes: [
+      month
+    ]
+    sql: ${TABLE}.reporting_month ;;
+    description: "The month of reporting."
+  }
+
+  dimension: revenue_usd {
+    type: string
+    sql: ${TABLE}.revenue_usd ;;
+    description: "Total amount of revenue we receive from our customer, measured in USD. This includes revenue from ALL revenue streams."
+  }
+
+  dimension: arr_usd {
+    type: string
+    sql: ${TABLE}.arr_usd ;;
+    description: "Annual Recurring Revenue (ARR) is the total money we expect to make from our subscription services in a year. It helps us understand our steady income from ongoing subscriptions, excluding one-time fees and variable charges."
+  }
+
+  dimension: count_active_contracts {
+    type: number
+    sql: ${TABLE}.count_active_contracts ;;
+    description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
+  }
+
+  dimension: contract_count_details {
+    type: string
+    sql: ${TABLE}.contract_count_details ;;
+    description: "Number of active contracts by type and month as JSON object."
+  }
+
+  dimension: is_whitelabel_enabled {
+    type: yesno
+    sql: ${TABLE}.is_whitelabel_enabled ;;
+    description: "Boolean whether the whitelabel feature is enabled.
+    Whitelabel is about offering aspects of the Deel platform whitelabelled, enabling staffing agencies, talent marketplaces, and enterprises to quickly offer global employment capabilities to their clients."
+  }
+
+  dimension_group: whitelabel_enabled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.whitelabel_enabled_at ;;
+    description: "Timestamp when the whitelabel feature was enabled."
+  }
+
+#}
+
+}
