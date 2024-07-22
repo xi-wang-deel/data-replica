@@ -70,7 +70,8 @@ gp_contracts as (
         fc.name,
         o.onboarding_completed_at,
         fc.created_at,
-        fc.expected_end_date as completion_date
+        fc.expected_end_date as completion_date,
+        fc.state
     from
         {{ ref('int_contracts') }} as fc
         left join onboarding_completed_timestamps as o
@@ -124,7 +125,7 @@ final as (
         gp_contracts.name as name,
         gp_employments.employee_number,
         gp_employments.employment_country,
-        gp_employments.employment_state,
+        coalesce(gp_employments.employment_state, gp_contracts.state) as employment_state,
         gpeo.onboarding_method,
         gpeo.integration_type,
         'https://admin.deel.network/contracts/' || gp_employments.contract_oid as admin_link_to_contract,
