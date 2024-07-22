@@ -20,16 +20,6 @@ with active_eor_payrolls as (
         and p.eor_contract_id is not null
 ),
 
-contract_addons as (
-    select
-        reporting_date,
-        contract_id,
-        product_id,
-        product_type
-    from {{ ref('int_contract_addon_daily') }}
-    qualify row_number() over (partition by contract_id order by activated_at desc) = 1
-),
-
 final as (
     select
 
@@ -195,7 +185,7 @@ final as (
             on
                 aca.contract_id = cpm.contract_id
                 and date_trunc('month', aca.date) = cpm.issued_month
-        left join contract_addons as addons
+        left join {{ ref('int_contract_addon_daily') }} as addons
             on
                 aca.contract_id = addons.contract_id
                 and aca.date = addons.reporting_date
