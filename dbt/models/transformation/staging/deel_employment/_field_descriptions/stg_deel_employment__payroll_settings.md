@@ -18,7 +18,7 @@
 {% enddocs %}
 
 {% docs stg_deel_employment__payroll_settings__experience_type %}
-"Identifies the type of experience (GP or EOR) these settings refer to"
+"Identifies the type of experience (GP, EOR and PEO) these settings refer to"
 {% enddocs %}
 
 {% docs stg_deel_employment__payroll_settings__has_embedded_payroll_enabled %}

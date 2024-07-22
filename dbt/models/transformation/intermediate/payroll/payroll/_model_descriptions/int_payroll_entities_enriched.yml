@@ -1,0 +1,54 @@
+version: 2
+
+models:
+  - name: int_payroll_entities_enriched
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Intermediate table centralizing all main payroll information at entity level
+
+    columns:
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_payroll_entities_enriched__payroll_legal_entity_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("int_payroll_entities_enriched__organization_id") }}
+
+      - name: count_active_payroll_settings
+        description: |
+          {{ doc("int_payroll_entities_enriched__count_active_payroll_settings") }}
+
+      - name: count_deactivated_payroll_settings
+        description: |
+          {{ doc("int_payroll_entities_enriched__count_deactivated_payroll_settings") }}
+
+      - name: payroll_legal_entity_name
+        description: |
+          {{ doc("int_payroll_entities_enriched__payroll_legal_entity_name") }}
+
+      - name: first_payroll_setting_created_at
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_payroll_setting_created_at") }}
+
+      - name: first_payroll_setting_deactivation_at
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_payroll_setting_deactivation_at") }}
+
+      - name: last_payroll_setting_created_at
+        description: |
+          {{ doc("int_payroll_entities_enriched__last_payroll_setting_created_at") }}
+
+      - name: last_payroll_setting_deactivation_at
+        description: |
+          {{ doc("int_payroll_entities_enriched__last_payroll_setting_deactivation_at") }}
+
+      - name: usp_enabled_at
+        description: |
+          {{ doc("int_payroll_entities_enriched__usp_enabled_at") }}

@@ -433,6 +433,7 @@ final as (
         base_organization.is_deel_engage_enabled,
         base_organization.is_deel_peo_enabled,
         base_organization.is_deel_shield_enabled,
+        base_organization.is_usp_enabled,
         base_organization.has_equity,
         base_organization.is_eor_early_invoice_enabled,
         base_organization.is_whitelabel_enabled,
@@ -510,6 +511,7 @@ final as (
         base_organization.deel_engage_last_enabled_at,
         base_organization.deel_peo_last_enabled_at,
         base_organization.deel_shield_last_enabled_at,
+        base_organization.usp_enabled_at,
         base_organization.first_equity_at,
         eeo.created_at as org_equity_enabled_at, -- enabling is only necessary for eor employees
         base_organization.insights_enabled_at, --null if insights were enabled before 2024 Feb 28

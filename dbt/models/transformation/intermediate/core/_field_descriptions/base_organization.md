@@ -369,3 +369,11 @@ Timestamp when NetX terms were created
 {% docs base_organization__credit_score_probability %}
 Prediction whether an organization will not pay the invoice in the next 3 months. Value between 0 and 1. Is visible only for deel admins.
 {% enddocs %}
+
+{% docs base_organization__usp_enabled_at %}
+Timestamp for when the USP (embedded payroll) was first activated at entity level in the organization
+{% enddocs %}
+
+{% docs base_organization__is_usp_enabled %}
+TRUE If the organization has at least one entity with USP (embedded payroll) enabled
+{% enddocs %}

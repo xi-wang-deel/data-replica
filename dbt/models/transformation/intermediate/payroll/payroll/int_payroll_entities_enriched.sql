@@ -1,0 +1,96 @@
+-- int_payroll_entities_enriched
+
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'payroll_legal_entity_id',
+    schema = 'payroll',
+    tags = ['daily']
+  )
+}}
+
+--TODO: move logic from dim_gp_entities_historical to this model
+
+with payroll_settings_aggregated_to_entity as (
+    select
+        payroll_legal_entity_id::varchar as payroll_legal_entity_id,
+        sum(iff(is_payroll_entity_setting_active = true, 1, 0)) as count_active_payroll_settings,
+        sum(iff(is_payroll_entity_setting_active = false, 1, 0)) as count_deactivated_payroll_settings,
+        min(created_at) as first_payroll_setting_created_at,
+        max(created_at) as last_payroll_setting_created_at,
+        min(deactivated_at) as first_payroll_setting_deactivation_at,
+        max(deactivated_at) as last_payroll_setting_deactivation_at,
+        min(iff(has_embedded_payroll_enabled = true, created_at, null)) as usp_setting_created_at
+    from {{ ref('stg_deel_employment__payroll_settings') }}
+    group by 1
+),
+
+/*
+    CTEs to identify when USP was enabled based in when the USP vendor was enabled
+    USP Vendors:
+        - EXECUPAY - first USP vendor, starting wo work with in April-2023
+        - SYMMETRY - new USP vendor. Gradually migrating all EXECUPAY to the new vendor
+ */
+usp_vendor_mapping_history as (
+    select
+        replace(history['homeId']::varchar, '"', '') as legal_entity_id,
+        min(created_at) as first_vendor_created_at
+    from {{ ref('stg_deel_payroll_processing_api__vendor_mapping_history') }}
+    where
+        ( -- search for the USP vendors
+            history['vendor']::varchar = 'SYMMETRY'
+            or history['vendor']::varchar = 'EXECUPAY'
+        )
+        and history['homeTable']::varchar = 'BACKEND_LEGAL_ENTITY'
+        and operation = 'CREATE' --only creation record in vendor mapping history table
+    group by 1
+),
+
+usp_enablement as (
+    select
+        settings.payroll_legal_entity_id,
+        -- few entities don't have EXECUPAY vendor record in data source so the payroll settings creation date is the best timestamp to track USP enablement
+        case
+            when vmh.first_vendor_created_at < settings.usp_setting_created_at
+                then vmh.first_vendor_created_at
+            else settings.usp_setting_created_at
+        end as usp_enabled_at
+    from payroll_settings_aggregated_to_entity as settings
+        left join usp_vendor_mapping_history as vmh
+            on settings.payroll_legal_entity_id = vmh.legal_entity_id
+    where settings.usp_setting_created_at is not null
+),
+
+final as (
+    select
+        -- IDs
+        ps.payroll_legal_entity_id,
+        le.organization_id,
+
+        -- Strings
+        le.name as payroll_legal_entity_name,
+
+        -- Numerics
+        ps.count_active_payroll_settings,
+        ps.count_deactivated_payroll_settings,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        ps.first_payroll_setting_created_at,
+        ps.last_payroll_setting_created_at,
+        ps.first_payroll_setting_deactivation_at,
+        ps.last_payroll_setting_deactivation_at,
+        usp.usp_enabled_at
+
+    from payroll_settings_aggregated_to_entity as ps
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on ps.payroll_legal_entity_id = le.legal_entity_id
+        left join usp_enablement as usp
+            on ps.payroll_legal_entity_id = usp.payroll_legal_entity_id
+)
+
+select *
+from final

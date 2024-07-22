@@ -605,6 +605,10 @@ models:
         description: |
           {{ doc("int_product_usage__product_activation__is_deel_shield_enabled") }}
 
+      - name: is_usp_enabled
+        description: |
+          {{ doc("base_organization__is_usp_enabled") }}
+
       - name: has_product_interest
         description: |
           {{ doc("base_organization__has_product_interest") }}
@@ -733,6 +737,10 @@ models:
 
       - name: deel_shield_last_enabled_at
         description: "Timestamp for when Shield was enabled for the Organization, as shown in Product Activation tab in Admin"
+
+      - name: usp_enabled_at
+        description: |
+          {{ doc("base_organization__usp_enabled_at") }}
 
       - name: min_not_deleted_integration_installed_at
         description: "The minimum created_at when deleted_at is null (not deleted) for all integrations per organization"

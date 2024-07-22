@@ -43,13 +43,13 @@ final as (
         -- Dates
 
         -- Timestamps
-        created_at,
-        updated_at,
+        created_at::timestamp_ntz as created_at,
+        updated_at::timestamp_ntz as updated_at,
         case
-            when deactivated_at is not null then deactivated_at
-            when deactivated_at is null and is_active = false then updated_at
+            when deactivated_at is not null then deactivated_at::timestamp_ntz
+            when deactivated_at is null and is_active = false then updated_at::timestamp_ntz
         end as deactivated_at,
-        _fivetran_synced
+        _fivetran_synced::timestamp_ntz as _fivetran_synced
 
         -- Semi-structured data
 

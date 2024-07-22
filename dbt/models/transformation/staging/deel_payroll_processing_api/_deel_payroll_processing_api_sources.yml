@@ -7,3 +7,4 @@ sources:
       - name: input_payroll_report_columns
       - name: payslip_item_templates
       - name: output_payroll_report_columns
+      - name: vendor_mapping_history

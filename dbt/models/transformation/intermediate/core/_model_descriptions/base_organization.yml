@@ -232,6 +232,10 @@ models:
         description: |
           {{ doc("int_product_usage__product_activation__is_deel_shield_enabled") }}
 
+      - name: is_usp_enabled
+        description: |
+          {{ doc("base_organization__is_usp_enabled") }}          
+
       - name: is_ea_redlining_allowed
         description: |
           {{ doc("deel_public_organization__ea_redlining_allowed") }}
@@ -479,6 +483,10 @@ models:
       - name: deel_shield_last_enabled_at
         description: |
           {{ doc("base_organization__deel_shield_last_enabled_at") }}
+
+      - name: usp_enabled_at
+        description: |
+          {{ doc("base_organization__usp_enabled_at") }}                              
 
       - name: ea_redlining_enabled_date
         description: |

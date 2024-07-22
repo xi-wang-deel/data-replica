@@ -502,6 +502,14 @@ credit_control_settings as (
     group by 1
 ),
 
+usp_enablement as (
+    select
+        organization_id,
+        min(usp_enabled_at) as usp_enabled_at
+    from {{ ref('int_payroll_entities_enriched') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -622,12 +630,14 @@ final as (
         iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
         coalesce(tc.organization_id is not null, false) as is_trading_company,
         dd_settings.is_daily_digest_active,
+
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
         pa.is_global_payroll_enabled,
         pa.is_deel_engage_enabled,
         pa.is_deel_peo_enabled,
         pa.is_deel_shield_enabled,
+        usp.usp_enabled_at is not null as is_usp_enabled,
         equity.has_equity,
         org.is_eor_early_invoice_enabled,
         org.is_hris_gender_field_enabled,
@@ -699,6 +709,7 @@ final as (
         pa.deel_engage_last_enabled_at,
         pa.deel_peo_last_enabled_at,
         pa.deel_shield_last_enabled_at,
+        usp.usp_enabled_at,
         equity.first_equity_at,
         case
             when
@@ -792,6 +803,8 @@ final as (
             on org.organization_id = cca.organization_id
         left join credit_control_settings as ccs
             on org.organization_id = ccs.organization_id
+        left join usp_enablement as usp
+            on org.organization_id = usp.organization_id
 )
 
 select *

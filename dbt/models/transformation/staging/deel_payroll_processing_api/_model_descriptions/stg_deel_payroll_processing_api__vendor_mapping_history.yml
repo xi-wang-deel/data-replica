@@ -1,0 +1,35 @@
+version: 2
+
+models:
+
+  - name: stg_deel_payroll_processing_api__vendor_mapping_history
+    description:  |
+        Data Owner: Joao Ducatti, Payroll
+        Slack Channel ID: C05BGTUMZ9Q
+        Dev Owner: None
+        
+        Staging model with history of entities vendor mapping
+
+    columns:
+      - name: vendor_mapping_history_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor_mapping_history_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: history
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__history") }}
+
+      - name: operation
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__operation") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__created_at") }}
