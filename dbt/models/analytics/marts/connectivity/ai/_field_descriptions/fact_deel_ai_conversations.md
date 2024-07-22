@@ -19,3 +19,15 @@ timestamp when feedback review is closed
 {% docs fact_deel_ai_conversations__conversation_content_rank %}
 Rank of conversations content in a conversation
 {% enddocs %}
+
+{% docs fact_deel_ai_conversations__conversation_content_rank_desc %}
+Rank of conversations content in a conversation in descending order
+{% enddocs %}
+
+{% docs fact_deel_ai_conversations__conversation_is_first_question_in_conversation %}
+True if the question is first in the conversation
+{% enddocs %}
+
+{% docs fact_deel_ai_conversations__conversation_is_last_question_in_conversation %}
+True if the question is last in the conversation
+{% enddocs %}

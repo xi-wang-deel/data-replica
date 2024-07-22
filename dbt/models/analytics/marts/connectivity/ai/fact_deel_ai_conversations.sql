@@ -21,6 +21,7 @@ select
     -- Strings
     cc.question,
     cc.answer,
+    cc.answer_type,
     cc.status,
     cc.feedback,
     cc.feedback_group,
@@ -39,6 +40,9 @@ select
     row_number()
         over (partition by c.conversation_id order by coalesce(cc.created_at, c.created_at))
         as conversation_content_rank,
+    row_number()
+        over (partition by c.conversation_id order by coalesce(cc.created_at, c.created_at) desc)
+        as conversation_content_rank_desc,
     cc.feedback_score,
     cc.feedback_last_response_time,
     cc.feedback_total_response_time,
@@ -53,6 +57,8 @@ select
     cc.is_advanced,
     cc.is_cached,
     tags.is_tagged,
+    conversation_content_rank = 1 as is_first_question_in_conversation,
+    conversation_content_rank_desc = 1 as is_last_question_in_conversation,
 
     -- Dates
     -- Timestamps

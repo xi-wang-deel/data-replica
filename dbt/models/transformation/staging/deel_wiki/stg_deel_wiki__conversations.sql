@@ -19,8 +19,11 @@ with final as (
         -- internal users mapped to org_id 0
         iff(lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user'), 0, organization_id)::varchar as organization_id,
 
-        -- no profile_id before 2024-31-0 in the source, filling in with last non-null value
-        last_value(profile_id ignore nulls) over (partition by user_id order by created_at)::varchar as profile_id,
+        -- no profile_id before 2024-3-10 in the source, filling in with last non-null value
+        case
+            when profile_id is null then last_value(profile_id ignore nulls) over (partition by user_id order by created_at)::varchar
+            else profile_id::varchar
+        end as profile_id,
 
         -- Strings
         user_type,
