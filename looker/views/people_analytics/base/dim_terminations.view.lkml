@@ -3,6 +3,7 @@ view: dim_terminations {
 
   dimension: contract_id {
     type: string
+    primary_key: yes
     sql: ${TABLE}."CONTRACT_ID" ;;
   }
   dimension: contract_type_main {
