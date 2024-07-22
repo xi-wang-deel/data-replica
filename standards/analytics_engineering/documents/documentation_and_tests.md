@@ -73,6 +73,13 @@ You can also access the DEV team’s table documentation via Pycharm. See here f
 
 </details>
 
+<details>
+<summary> Leverage common_fields.md </summary><p></p>
+
+You can find the most commonly used generic fields across the project in [common_fields.md](../../../dbt/models/transformation/staging/_common_descriptions/common_fields.md) and use them to keep docs DRY.
+
+</details>
+
 ### Source Documentation
 
 For data sources in our RAW databases, we document them in `.yml` files within our dbt project. To keep our file tree navigable, we organize dbt source files by their schema in the staging directory. Each schema should have an independent source file to document the data sources that pertain to that schema in the native system.
