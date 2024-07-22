@@ -40,6 +40,7 @@ view: fact_region_segment_product_monthly {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."REPORTING_MONTH" ;;
+    description: "We map metrics onto month by time of occurence. For example: SQOs are mapped in the month where the opportunity was qualified"
   }
 
   dimension_group: current {
@@ -61,24 +62,27 @@ view: fact_region_segment_product_monthly {
   dimension: primary_product_code {
     type: string
     sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
+    description: "The primary product to which the metrics maps (options: EOR, IC, SHD, GP, USP, DHR, ENG, PEO, MOB).
+Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-xpdL8Efoc1Rzg/edit"
+
   }
 
   dimension: region {
     type: string
     sql: ${TABLE}."REGION" ;;
-    description: "Region the country is in, as defined by the RevOps team  "
+    description: "If the metric can be attributed to an organization, we use the Account Owner Region. Region/SubRegion structure and attribution are owned by the RevOps team, here: https://docs.google.com/spreadsheets/d/1Lq5yDmQTCqiH8x3LB9qwHVT5RwhGtB1wYjpcKEe-WnM/edit#gid=1234915232"
   }
 
   dimension: segment {
     type: string
     sql: ${TABLE}."SEGMENT" ;;
-    description: "CS Client Segmentation of an account, based on a mix of metrics like customer size and revenue contribution"
+    description: "If the metric can be attributed to an organization, we use the Account Owner Segment. If the owner owns multipe segments, we use the Account Segment data from Salesforce. (Options: SMB, MM, ENT)"
   }
 
   dimension: sub_region {
     type: string
     sql: ${TABLE}."SUB_REGION" ;;
-    description: "Sub-region the country is in, as defined by the RevOps team  "
+    description: "If the metric can be attributed to an organization, we use the Account Owner SubRegion. Region/SubRegion structure and attribution are owned by the RevOps team, here: https://docs.google.com/spreadsheets/d/1Lq5yDmQTCqiH8x3LB9qwHVT5RwhGtB1wYjpcKEe-WnM/edit#gid=1234915232"
   }
 
   dimension: unique_key {
@@ -91,6 +95,7 @@ view: fact_region_segment_product_monthly {
   dimension: business_unit {
     type: string
     sql: ${TABLE}."BUSINESS_UNIT" ;;
+    description: "The overarching Business Unit to which the metric is atttributed. There are different ways in which this mapping occurs, e.g. for Revenue, we link revenue streams, for opportunities it's based on the product codes in the quote. "
   }
 
   ##################
@@ -158,6 +163,7 @@ view: fact_region_segment_product_monthly {
     type: sum
     sql: ${TABLE}."AE_ACTIVE" ;;
     value_format_name: decimal_0
+    description: "Unique Account Executives with at least 1 activity in Salesforce in the observed timeframe. "
   }
 
   measure: ae_ramped {
@@ -166,6 +172,7 @@ view: fact_region_segment_product_monthly {
     type: sum
     sql: ${TABLE}."AE_RAMPED" ;;
     value_format_name: decimal_0
+    description: "Is the % sum of all ramped Account Executives that have at least 1 activity in Salesforce. E.g. if we have one rep at 50% and one rep fully ramped, we have 1.5 ramped reps. Note: if a Rep's first activity is in before the 15th of their first month, we count that month towards ramp, if it's in the last 15 days, we start the ramp the next month. We apply a slightly simplified Ramp Schedule (here). The official OpenDeel, which is slightly more complex here. "
   }
 
   measure: contracts_active {
@@ -206,6 +213,7 @@ view: fact_region_segment_product_monthly {
     type: sum
     sql: ${TABLE}."GWC_ACTIVE" ;;
     value_format_name: decimal_0
+    description: "Unique Global Workforce Consultants (GWCs) with at least 1 activity in Salesforce in the observed timeframe. GWCs focus on selling to existing customers."
   }
 
   measure: gwc_ramped {
@@ -214,6 +222,7 @@ view: fact_region_segment_product_monthly {
     type: sum
     sql: ${TABLE}."GWC_RAMPED" ;;
     value_format_name: decimal_0
+    description: "Is the % sum of all ramped Global Workforce Consultants (GWCs) that have at least 1 activity in Salesforce. E.g. if we have one rep at 50% and one rep fully ramped, we have 1.5 ramped reps. Note: if a Rep's first activity is in before the 15th of their first month, we count that month towards ramp, if it's in the last 15 days, we start the ramp the next month. GWCs focus on selling to existing customers. We apply a slightly simplified Ramp Schedule (here). The official OpenDeel, which is slightly more complex here. "
   }
 
   measure: expected_mrr_closed_won {
@@ -221,7 +230,7 @@ view: fact_region_segment_product_monthly {
     label: "$ eMRR Closed Won"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_CLOSED_WON" ;;
-    description: "Expected MRR for opportunities that have been Closed Won   "
+    description: "Total Expected MRR of products within the observed dimensions that have been Closed Won in the observed time-window. Expected MRR is calculated as the highest recurring revenue that will be generated in the first year of a opportunity. "
     value_format_name: usd_0
   }
 
@@ -250,6 +259,7 @@ view: fact_region_segment_product_monthly {
     label: "$ NewBiz eMRR Closed Won"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_NEW_BUSINESS_CLOSED_WON" ;;
+    description: "Expected MRR for New Business opportunities that have been Closed Won by our sales team. New Business is based on the opportunity type in Salesforce. Note: there are some cases where new accounts can have multipe New Business Opportunities (e.g. when a AE sells multiple products in the crediting window of a new customers)."
     value_format_name: usd_0
   }
 
@@ -268,7 +278,7 @@ view: fact_region_segment_product_monthly {
     label: "$ eMRR Sales Qualfied"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_SALES_QUALIFIED" ;;
-    description: "MRR for opportunities that have been Sales Qualified by our sales team   "
+    description: "Expected MRR for opportunities that have been Sales Qualified in the observed timeframe"
     value_format_name: usd_0
   }
 
@@ -277,7 +287,7 @@ view: fact_region_segment_product_monthly {
     label: "$ eMRR Sales Qualfied - Marketing"
     type: sum
     sql: ${TABLE}.expected_mrr_new_business_marketing_sales_qualified ;;
-    description: ""
+    description: "Expected MRR of Opportunities that were Sales Qualified by Marketing Lead Sources in the observed timeframe"
     value_format_name: usd_0
   }
 
@@ -286,7 +296,7 @@ view: fact_region_segment_product_monthly {
     label: "$ eMRR Sales Qualfied - AE"
     type: sum
     sql: ${TABLE}.expected_mrr_new_business_ae_sales_qualified ;;
-    description: ""
+    description: "Expected MRR of Opportunities that were Sales Qualified by Outbound-AEs in the observed timeframe"
     value_format_name: usd_0
   }
 
@@ -304,7 +314,7 @@ view: fact_region_segment_product_monthly {
     label: "$ eMRR Sales Qualfied - Partner"
     type: sum
     sql: ${TABLE}.expected_mrr_new_business_partner_sales_qualified ;;
-    description: ""
+    description: "Expected MRR of Opportunities that were Sales Qualified by Partner Lead Sources in the observed timeframe"
     value_format_name: usd_0
   }
 
@@ -313,8 +323,7 @@ view: fact_region_segment_product_monthly {
     label: "$ Expansion eMRR Closed Won"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_EXPANSION_CLOSED_WON" ;;
-    description: "ARR for Expansion opportunities that have been Closed Won by our sales team. Expansion in this context means that the account
-    has had a previous Closed Won opportunity for the same primary product   "
+    description: "Expected MRR for expansion opportunities that have been Closed Won by our sales team. expansion in this context means that the account has had a previous Closed Won opportunity for the same primary product"
     value_format_name: usd_0
   }
 
@@ -323,8 +332,7 @@ view: fact_region_segment_product_monthly {
     label: "$ Expansion eMRR Sales Qualified"
     type: sum
     sql: ${TABLE}."EXPECTED_MRR_EXPANSION_SALES_QUALIFIED" ;;
-    description: "ARR for Expansion opportunities that have been Sales Qualified by our sales team. Expansion in this context means that the account
-    has had a previous Closed Won opportunity for the same primary product   "
+    description: "Expected MRR for expansion opportunities that have been Sales Qualified by our sales team. expansion in this context means that the account has had a previous Closed Won opportunity for the same primary product"
     value_format_name: usd_0
   }
 
@@ -488,6 +496,47 @@ view: fact_region_segment_product_monthly {
     description: "Count of distinct organizations in a given month with at least one contract contributing revenue"
   }
 
+  measure: opportunities_new_business_sales_qualified_target_non_additive {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_sales_qualified_target ;;
+  }
+
+
+  measure: expected_mrr_new_business_sales_qualified_target {
+    group_label: "Targets"
+    label: "$ eMRR NewBiz Sales Qualified Target"
+    type: sum
+    sql: ${TABLE}.expected_mrr_new_business_sales_qualified_target ;;
+    description: "Target $ Expected MRR for New Business sales qualified opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: saas_revenue_target {
+    group_label: "Targets"
+    label: "$ SaaS Revenue Target"
+    type: sum
+    sql: ${TABLE}.saas_revenue_target ;;
+    description: "Target for $ SaaS Revenue"
+    value_format_name: usd_0
+  }
+
+  measure: opportunities_new_business_closed_won_target {
+    group_label: "Targets"
+    label: "# Opps NewBiz Closed Won Target"
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_closed_won_target ;;
+    description: "Target for closed won New Business Opportunities"
+  }
+
+  measure: ae_ramped_target {
+    group_label: "Targets"
+    label: "# AE Ramped Target"
+    type: sum
+    sql: ${TABLE}.ae_ramped_target ;;
+    description: "Target for number of ramped AEs"
+  }
+
   measure: saas_revenue_usd {
     group_label: "Revenue"
     label: "$ SaaS Revenue"
@@ -503,6 +552,7 @@ view: fact_region_segment_product_monthly {
     type: sum
     sql: ${TABLE}."SDR_ACTIVE" ;;
     value_format_name: decimal_0
+    description: "Unique SDR with at least 1 activity in Salesforce in the observed timeframe. SDR focus on sourcing opportunities for new and existing customers."
   }
 
   measure: sdr_ramped {
@@ -511,6 +561,7 @@ view: fact_region_segment_product_monthly {
     type: sum
     sql: ${TABLE}."SDR_RAMPED" ;;
     value_format_name: decimal_0
+    description: "Is the % sum of all ramped SDRs that have at least 1 activity in Salesforce. E.g. if we have one rep at 50% and one rep fully ramped, we have 1.5 ramped reps. Note: if a Rep's first activity is in before the 15th of their first month, we count that month towards ramp, if it's in the last 15 days, we start the ramp the next month. We apply a slightly simplified Ramp Schedule (here). The official OpenDeel, which is slightly more complex here.  "
   }
 
   measure: paid_marketing_cost {
@@ -518,7 +569,7 @@ view: fact_region_segment_product_monthly {
     label: "$ Paid Marketing Cost"
     type: sum
     sql: ${TABLE}."PAID_MARKETING_COST" ;;
-    description: "Funds spent on paid marketing (platform costs only)"
+    description: "Total funds spent on paid marketing in the observed timeframe"
     value_format_name: usd_0
   }
 
@@ -527,7 +578,7 @@ view: fact_region_segment_product_monthly {
     label: "$ Paid Marketing Acquisition Cost"
     type: sum
     sql: ${TABLE}.paid_marketing_acquisition_cost ;;
-    description: "Funds spent on paid marketing acquisition campaigns (platform costs only)"
+    description: "Funds spent on paid marketing acquisition campaigns in the observed timeframe"
     value_format_name: usd_0
   }
 
@@ -536,7 +587,7 @@ view: fact_region_segment_product_monthly {
     label: "$ Paid Marketing Awareness Cost"
     type: sum
     sql: ${TABLE}.paid_marketing_awareness_cost ;;
-    description: "Funds spent on paid marketing awareness campaigns (platform costs only)"
+    description: "Funds spent on paid marketing awareness campaigns in the observed timeframe"
     value_format_name: usd_0
   }
 
@@ -545,7 +596,7 @@ view: fact_region_segment_product_monthly {
     label: "$ Paid Marketing Consideration Cost"
     type: sum
     sql: ${TABLE}.paid_marketing_consideration_cost ;;
-    description: "Funds spent on paid marketing consideration campaigns (platform costs only)"
+    description: "Funds spent on paid marketing consideration campaigns in the observed timeframe"
     value_format_name: usd_0
   }
 

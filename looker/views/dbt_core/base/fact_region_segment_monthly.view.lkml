@@ -261,6 +261,12 @@ view: fact_region_segment_monthly {
     description: ""
   }
 
+  measure: opportunities_new_business_sales_qualified_target {
+    type: sum
+    sql: ${TABLE}.opportunities_new_business_sales_qualified_target ;;
+    description: ""
+  }
+
   measure: opportunities_ae_closed {
     type: sum
     sql: ${TABLE}.opportunities_ae_closed ;;

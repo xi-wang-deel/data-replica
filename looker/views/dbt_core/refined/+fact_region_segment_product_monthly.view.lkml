@@ -139,7 +139,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_closed_won} end ;;
-    description: "Number of Closed Won opportunities"
+    description: "Closed Won Opportunities with a Closed Date in the observed timeframe"
   }
 
   measure: opportunities_closed {
@@ -180,7 +180,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_sales_qualified} end ;;
-    description: "Number of Closed Won opportunities"
+    description: "Opportunities with a Sales Qualified date in the observed timeframe. "
   }
 
   measure: opportunities_cross_sell_closed_won {
@@ -189,7 +189,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_cross_sell_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_cross_sell_closed_won} end ;;
-    description: "Number of Closed Won Cross-Sell opportunities"
+    description: "Number of Cross-sell opportunities that have been Closed Won by our sales team. Cross-sell in this context refers to a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product"
   }
 
   measure: opportunities_cross_sell_sales_qualified {
@@ -198,7 +198,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_cross_sell_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_cross_sell_sales_qualified} end ;;
-    description: "Number of Sales Qualified Cross-Sell opportunities"
+    description: "Number of Cross-sell opportunities with a Sales Qualified date in the observed timeframe. Cross-sell in this context refers to a new opportunity for an existing account that has not had a previous Closed Won opportunity for the same primary product"
   }
 
   measure: opportunities_new_business_ae_closed_won {
@@ -207,7 +207,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_ae_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_ae_closed_won} end ;;
-    description: "Number of opportunities that have been Closed Won, qualified by our AE horseman"
+    description: "Number of New Business opportunities that have been Closed Won, qualified by our AE horseman"
   }
 
   measure: opportunities_new_business_ae_sales_qualified {
@@ -216,7 +216,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_ae_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_ae_sales_qualified} end ;;
-    description: "Number of opportunities sales qualified by our AE horseman lead sources "
+    description: "Number of New Business opportunities that were Sales Qualified by Outbound-AEs in the observed timeframe"
   }
 
   measure: opportunities_new_business_marketing_closed_won {
@@ -225,7 +225,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_marketing_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_marketing_closed_won} end ;;
-    description: "Number of Closed Won opportunities that have been sourced by our marketing horseman"
+    description: "Number of Closed Won New Business opportunities that have been sourced by our marketing horseman"
   }
 
   measure: opportunities_new_business_marketing_sales_qualified {
@@ -234,7 +234,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_marketing_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_marketing_sales_qualified} end ;;
-    description: "Number of opportunities sales qualified by our marketing horseman lead sources "
+    description: "Opportunities that were Sales Qualified by Marketing in the observed timeframe"
   }
 
   measure: opportunities_new_business_closed_won {
@@ -243,7 +243,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_closed_won} end ;;
-    description: "Number of New Business opportunities that have been Closed Won. New Business is based on the opportunity type in Salesforce   "
+    description: "Closed Won New Business Opportunities with a Closed Date in the observed timeframe. New Business is based on the opportunity type in Salesforce."
   }
 
   measure: opportunities_new_business_sales_qualified {
@@ -252,7 +252,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_sales_qualified} end ;;
-    description: "Number of sales qualified New Business Opportunities"
+    description: "New Business Opportunities with a Sales Qualified Date in the observed timeframe. New Business is based on the opportunity type in Salesforce"
   }
 
   measure: opportunities_new_business_partner_closed_won {
@@ -270,7 +270,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_partner_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_partner_sales_qualified} end ;;
-    description: "Number of opportunities sales qualified by our partner horseman lead sources "
+    description: "Number of New Business opportunities sales qualified by our partner horseman lead sources "
   }
 
   measure: opportunities_new_business_sdr_closed_won {
@@ -279,7 +279,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_sdr_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_sdr_closed_won} end ;;
-    description: "Number of Closed Won opportunities that have been sourced by our SDR horseman"
+    description: "Number of Closed Won New Business opportunities that have been sourced by our SDR horseman"
   }
 
   measure: opportunities_new_business_sdr_sales_qualified {
@@ -288,7 +288,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_new_business_sdr_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_new_business_sdr_sales_qualified} end ;;
-    description: "Number of opportunities sales qualified by our SDR horseman lead sources "
+    description: "Number of New Business Opportunities that were Sales Qualified by Outbound-SDRs in the observed timeframe"
   }
 
   measure: opportunities_expansion_closed_won {
@@ -297,8 +297,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_expansion_closed_won_non_additive}
       else ${fact_region_segment_monthly.opportunities_expansion_closed_won} end ;;
-    description: "Number of Expansion opportunities that have been Closed Won. Expansion in this context means that the account has had a previous
-    Closed Won opportunity for the same primary product   "
+    description: "Closed Won expansion opportunities that have a Closed Date in the observed timeframe. expansion in this context means that the account has had a previous Closed Won opportunity for the same primary product"
   }
 
   measure: opportunities_expansion_sales_qualified {
@@ -307,8 +306,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${opportunities_expansion_sales_qualified_non_additive}
       else ${fact_region_segment_monthly.opportunities_expansion_sales_qualified} end ;;
-    description: "Number of Expansion opportunities that have been Sales Qualified by our sales team. Expansion in this context means that the account
-    has had a previous Closed Won opportunity for the same primary product   "
+    description: "Expansion Opportunities with a Sales Qualified Date in the observed timeframe. expansion in this context means that the account has had a previous Closed Won opportunity for the same primary product"
   }
 
   measure: opportunities_new_business_qualified_meeting {
@@ -320,15 +318,15 @@ view: +fact_region_segment_product_monthly {
     description: "Number of opportunities where Qualified Meeting Date is set"
   }
 
-  measure: expected_mrr_new_business_qualified_meeting {
-    group_label: "Opportunities"
-    label: "$ NewBiz eMRR Qualified Meeting"
-    type: number
-    sql: case when ${has_product} then ${expected_mrr_new_business_qualified_meeting_non_additive}
-      else ${fact_region_segment_monthly.expected_mrr_new_business_qualified_meeting} end ;;
-    description: "Expected MRR for opportunities with a Qualified Meeting"
-    value_format_name: usd_0
-  }
+  # measure: expected_mrr_new_business_qualified_meeting {
+  #   group_label: "Opportunities"
+  #   label: "$ NewBiz eMRR Qualified Meeting"
+  #   type: number
+  #   sql: case when ${has_product} then ${expected_mrr_new_business_qualified_meeting_non_additive}
+  #     else ${fact_region_segment_monthly.expected_mrr_new_business_qualified_meeting} end ;;
+  #   description: "Expected MRR for opportunities with a Qualified Meeting"
+  #   value_format_name: usd_0
+  # }
 
   measure: saas_revenue_usd_12m {
     hidden: yes
@@ -417,7 +415,7 @@ view: +fact_region_segment_product_monthly {
     label: "Ratio MQA to SRA"
     type: number
     sql: ${accounts_sales_ready} / nullif(${accounts_marketing_qualified}, 0)  ;;
-    description: "% Marketing Qualified Accounts that turn into Sales Ready"
+    description: "Ratio of Sales Ready Accounts to Marketing Qualified Accounts. Helps understand the rough % of MQAs that turn into SRAs. Note, this is an approximation of conversion rate of MQA to SRA, but not a cohort analysis."
     value_format_name: percent_1
   }
 
@@ -426,7 +424,7 @@ view: +fact_region_segment_product_monthly {
     label: "Ratio - SRA to SWA"
     type: number
     sql: ${accounts_sales_working} / nullif(${accounts_sales_ready}, 0)  ;;
-    description: "% Sales Ready Accounts that turn into Sales Working"
+    description: "Ratio of Sales Ready Accounts to Sales Working Accounts. Helps identify the what % of SRAs get worked on. "
     value_format_name: percent_1
   }
 
@@ -435,25 +433,16 @@ view: +fact_region_segment_product_monthly {
     label: "Ratio - NewBiz SWA to SQO"
     type: number
     sql: ${opportunities_new_business_sales_qualified} / nullif(${accounts_sales_working}, 0)  ;;
-    description: "% Sales Ready Accounts that turn into Sales Working"
+    description: "Ratio fo Sales Working Accounts to New Biz SQOs. Helps identifiy the quality of the Leads that are being worked on "
     value_format_name: percent_1
   }
-
-  # measure: new_business_sqo_to_closed_won {
-  #   group_label: "Pipeline Ratios"
-  #   label: "Ratio - NewBiz SQO to Closed Won"
-  #   type: number
-  #   sql: ${opportunities_new_business_closed_won} / nullif(${opportunities_new_business_sales_qualified}, 0)  ;;
-  #   description: "% Sales Ready Accounts that turn into Sales Working"
-  #   value_format_name: percent_1
-  # }
 
   measure: opportunity_win_rate {
     group_label: "Pipeline Ratios"
     label: "% Opportunity Win Rate"
     type: number
     sql: ${opportunities_closed_won} / nullif(${opportunities_closed}, 0)  ;;
-    description: "% of closed opportunities that were won"
+    description: "% of Closed Opps that where Won in the observed timeframe. "
     value_format_name: percent_1
   }
 
@@ -462,7 +451,7 @@ view: +fact_region_segment_product_monthly {
     label: "% NewBiz Win Rate"
     type: number
     sql: ${opportunities_new_business_closed_won} / nullif(${opportunities_new_business_closed}, 0)  ;;
-    description: "% of closed New Business opportunities that were won"
+    description: "% of New Biz Closed Opp that where Won in the observed timeframe"
     value_format_name: percent_1
   }
 
@@ -471,7 +460,7 @@ view: +fact_region_segment_product_monthly {
     label: "% Expansion Win Rate"
     type: number
     sql: ${opportunities_expansion_closed_won} / nullif(${opportunities_expansion_closed}, 0)  ;;
-    description: "% of closed Expansion opportunities that were won"
+    description: "% of expansion Closed Opps that where Won in the observed timeframe"
     value_format_name: percent_1
   }
 
@@ -480,7 +469,7 @@ view: +fact_region_segment_product_monthly {
     label: "% x-Sell Win Rate"
     type: number
     sql: ${opportunities_cross_sell_closed_won} / nullif(${opportunities_cross_sell_closed}, 0)  ;;
-    description: "% of closed Cross Sell opportunities that were won"
+    description: "% of Cross-Sell Closed Opps that where Won in the observed timeframe"
     value_format_name: percent_1
   }
 
@@ -526,7 +515,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${active_organizations_non_additive}
       else ${fact_region_segment_monthly.active_organizations} end ;;
-    description: "Distinct count of organizations that had either saas_revenue, service_revenue, or contracts_active above 0 in a given month"
+    description: "Distinct count of organizations with their first issued invoice where revenue_type = 'SaaS Subscription' in the observed time-frame"
   }
 
   measure: rev_contributing_organizations {
@@ -535,7 +524,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${rev_contributing_organizations_non_additive}
       else ${fact_region_segment_monthly.rev_contributing_organizations} end ;;
-    description: "Distinct count of organizations that had at least one contract contributing revenue in a given month"
+    description: "Unique organizations with at least one contract contributing revenue in the observed timeframe"
   }
 
   measure: payable_organizations {
@@ -556,6 +545,14 @@ view: +fact_region_segment_product_monthly {
     description: "Distinct count of organizations with their first issued invoice where revenue_type = 'SaaS Subscription' in the observed time-frame"
   }
 
+  measure: opportunities_new_business_sales_qualified_target {
+    group_label: "Targets"
+    label: "# Opps NewBiz Sales Qualified Target"
+    type: number
+    sql: case when ${has_product} then ${opportunities_new_business_sales_qualified_target_non_additive}
+      else ${fact_region_segment_monthly.opportunities_new_business_sales_qualified_target} end ;;
+    description: "Distinct count of organizations with their first issued invoice where revenue_type = 'SaaS Subscription' in the observed time-frame"
+  }
 
   measure: opportunity_sales_qualified_ae_per_ramped_ae {
     group_label: "Sales Ratios"
@@ -593,12 +590,48 @@ view: +fact_region_segment_product_monthly {
     value_format_name: usd_0
   }
 
+  measure: expected_mrr_per_closed_won_opportunity {
+    group_label: "Sales Ratios"
+    label: "Avg Deal Size ($ MRR)"
+    type: number
+    sql: ${expected_mrr_closed_won} / nullif(${opportunities_closed_won}, 0)  ;;
+    description: "$ Expected MRR of Closed Won Opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: expected_mrr_per_closed_won_new_business_opportunity {
+    group_label: "Sales Ratios"
+    label: "Avg New Business Deal Size ($ eMRR)"
+    type: number
+    sql: ${expected_mrr_new_business_closed_won} / nullif(${opportunities_new_business_closed_won}, 0)  ;;
+    description: "$ Expected MRR of Closed Won New Business Opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: expected_mrr_per_closed_won_cross_sell_opportunity {
+    group_label: "Sales Ratios"
+    label: "Avg Cross Sell Deal Size ($ eMRR)"
+    type: number
+    sql: ${expected_mrr_cross_sell_closed_won} / nullif(${opportunities_cross_sell_closed_won}, 0)  ;;
+    description: "$ Expected MRR of Closed Won Cross Sell Opportunities"
+    value_format_name: usd_0
+  }
+
+  measure: expected_mrr_per_closed_won_expansion_opportunity {
+    group_label: "Sales Ratios"
+    label: "Avg Expansion Deal Size ($ eMRR)"
+    type: number
+    sql: ${expected_mrr_expansion_closed_won} / nullif(${opportunities_expansion_closed_won}, 0)  ;;
+    description: "$ Expected MRR of Closed Won Expansion Opportunities"
+    value_format_name: usd_0
+  }
+
   measure: saas_revenue_per_active_contract {
     group_label: "Revenue Ratios"
     label: "SaaS Revenue per Active Contract"
     type: number
     sql: ${saas_revenue_usd} / nullif(${contracts_active}, 0)  ;;
-    description: ""
+    description: "SaaS Revenue per Active Contract in the observed timeframe"
     value_format_name: usd_0
   }
 
@@ -607,7 +640,7 @@ view: +fact_region_segment_product_monthly {
     label: "SaaS Revenue per Rev Generating Contract"
     type: number
     sql: ${saas_revenue_usd} / nullif(${contracts_generating_revenue}, 0)  ;;
-    description: ""
+    description: "SaaS Revenue per Revenue Generating Contract in the observed timeframe"
     value_format_name: usd_0
   }
 
@@ -616,7 +649,7 @@ view: +fact_region_segment_product_monthly {
     label: "SaaS Revenue per Active Organization"
     type: number
     sql: ${saas_revenue_usd} / nullif(${active_organizations}, 0)  ;;
-    description: ""
+    description: "SaaS Revenue per Active Organization in the observed timeframe"
     value_format_name: usd_0
   }
 
