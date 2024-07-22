@@ -7,7 +7,7 @@ models:
       Slack Channel ID: C05BE04PLTF
       Dev Owner: White Label
 
-      Model Description: This table returns resellers that are potential clients of the Deel Whitelabel product, including their current enablement status and the time of enablement.
+      Model Description: This table returns monthly metrics for potential Whitelabel resellers, including active contract counts, contract details, revenue, and ARR.
 
     columns:
       - name: pk
