@@ -1369,8 +1369,15 @@ explore: derived_usp_new_state_per_entity {
   join: dim_legal_entity {
     view_label: "Legal Entities"
     type: left_outer
-    relationship: one_to_one
+    relationship: many_to_one
     sql_on: ${derived_usp_new_state_per_entity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${derived_usp_new_state_per_entity.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
   }
 }
 
