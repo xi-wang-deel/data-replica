@@ -341,7 +341,7 @@
 - name: mischarged_orgs_with_percentage_based_pricing
   owner: Isin Pesch
   type: send_query_results
-  schedule_interval: '0 0 20 * *'
+  schedule_interval: '0 1 20 * *'
   channel: C07965X7W2W
   message: |
     :money_with_wings: Following organizations are mischarged for the previous month!
