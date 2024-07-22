@@ -200,12 +200,6 @@ view: fact_ba_benefits {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."END_AT" AS TIMESTAMP_NTZ) ;;
   }
-  dimension_group: ended {
-    type: time
-    label: "Benefit Coverage End"
-    timeframes: [raw, time, date, week, month, quarter, year]
-    sql: CAST(${TABLE}."ENDED_AT" AS TIMESTAMP_NTZ) ;;
-  }
   dimension_group: enrolled {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
