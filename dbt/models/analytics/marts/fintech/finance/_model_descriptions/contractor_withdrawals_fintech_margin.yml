@@ -274,4 +274,4 @@ models:
 
       - name: reconciled_at
         description: |
-          {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}
+          {{ doc("treasury_int_treasury_reconciliations__reconciled_at") }}

@@ -17,35 +17,35 @@ models:
 
       - name: deel_platform_id
         description: |
-          {{ doc("treasury_fact_treasury_reconciliations__deel_platform_id") }}
+          {{ doc("treasury_int_treasury_reconciliations__deel_platform_id") }}
 
       - name: financial_account_id
         description: |
-          {{ doc("treasury_fact_treasury_transactions__financial_account_id") }}
+          {{ doc("treasury_int_treasury_transactions__financial_account_id") }}
 
       - name: financial_transaction_id
         description: |
-          {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
+          {{ doc("treasury_int_treasury_transactions__financial_transaction_id") }}
 
       - name: netsuite_journal_entry_id
         description: |
-          {{ doc("treasury_fact_treasury_reconciliations__netsuite_journal_entry_id") }}
+          {{ doc("treasury_int_treasury_reconciliations__netsuite_journal_entry_id") }}
 
       - name: reconciliation_id
         description: |
-          {{ doc("treasury_fact_treasury_transactions__reconciliation_id") }}
+          {{ doc("treasury_int_treasury_transactions__reconciliation_id") }}
 
       - name: deel_platform_type
         description: |
-          {{ doc("treasury_fact_treasury_reconciliations__deel_platform_type") }}
+          {{ doc("treasury_int_treasury_reconciliations__deel_platform_type") }}
 
       - name: direction
         description: |
-          {{ doc("treasury_fact_treasury_transactions__direction") }}
+          {{ doc("treasury_int_treasury_transactions__direction") }}
 
       - name: provider
         description: |
-          {{ doc("treasury_fact_treasury_transactions__provider") }}
+          {{ doc("treasury_int_treasury_transactions__provider") }}
 
       - name: transaction_currency
         description: |
@@ -57,7 +57,7 @@ models:
 
       - name: transactions_fees
         description: |
-          {{ doc("treasury_fact_treasury_transactions__fee") }}
+          {{ doc("treasury_int_treasury_transactions__fee") }}
 
       - name: transactions_fees_usd
         description: |
@@ -89,4 +89,4 @@ models:
 
       - name: reconciled_at
         description: |
-          {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}
+          {{ doc("treasury_int_treasury_reconciliations__reconciled_at") }}

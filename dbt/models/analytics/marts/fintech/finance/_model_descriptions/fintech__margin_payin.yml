@@ -35,15 +35,15 @@ models:
 
       - name: financial_transaction_id
         description: |
-          {{ doc("treasury_fact_treasury_transactions__financial_transaction_id") }}
+          {{ doc("treasury_int_treasury_transactions__financial_transaction_id") }}
 
       - name: netsuite_journal_entry_id
         description: |
-          {{ doc("treasury_fact_treasury_reconciliations__netsuite_journal_entry_id") }}
+          {{ doc("treasury_int_treasury_reconciliations__netsuite_journal_entry_id") }}
 
       - name: reconciliation_id
         description: |
-          {{ doc("treasury_fact_treasury_reconciliations__reconciliation_id") }}
+          {{ doc("treasury_int_treasury_reconciliations__reconciliation_id") }}
 
       - name: payment_method
         description: |
@@ -51,7 +51,7 @@ models:
 
       - name: provider
         description: |
-          {{ doc("treasury_fact_treasury_transactions__provider") }}
+          {{ doc("treasury_int_treasury_transactions__provider") }}
 
       - name: status
         description: |
@@ -307,7 +307,7 @@ models:
 
       - name: reconciled_at
         description: |
-          {{ doc("treasury_fact_treasury_reconciliations__reconciled_at") }}
+          {{ doc("treasury_int_treasury_reconciliations__reconciled_at") }}
 
       - name: paid_at
         description: |

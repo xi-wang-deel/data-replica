@@ -1,40 +1,43 @@
--- fact_treasury_reconciliations.sql
+-- fact_treasury_reconciliations
 
 {{ config(
     materialized = 'table',
+    unique_key = 'reconciliation_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
-    tags = ['postgres_rds_dimensions', 'transform', 'quicksync']
+    tags = ['quicksync']
 ) }}
 
-select
+with final as (
+    select
     -- IDs
-    r.reconciliation_id,
-    r.external_financial_account_id,
-    r.receiver_id,
-    r.deel_platform_id,
-    r.netsuite_journal_entry_id,
-    -- Strings
-    u.email as reconciled_by,
-    r.explanation,
-    r.type,
-    r.deel_platform_type,
-    r.reconciliation_method,
-    -- Numerics
-    get(get(r.attachments, 0), 'counterPartyAmount')::float as attachment_counter_party_amount,
-    get(get(r.attachments, 0), 'counterPartyCurrency')::string as attachment_counter_party_currency,
-    get(get(r.attachments, 0), 'amount')::float as attachment_amount,
-    get(get(r.attachments, 0), 'fxRate')::float as attachment_fx_rate,
-    get(get(r.attachments, 0), 'currency')::string as attachment_currency,
-    -- Booleans
-    r.is_reconciled,
-    -- Dates
-
-    -- Timestamps
-    r.created_at,
-    r.reconciled_at
+        reconciliation_id,
+        external_financial_account_id,
+        receiver_id,
+        deel_platform_id,
+        netsuite_journal_entry_id,
+        -- Strings
+        reconciled_by,
+        explanation,
+        type,
+        deel_platform_type,
+        reconciliation_method,
+        -- Numerics
+        attachment_counter_party_amount,
+        attachment_counter_party_currency,
+        attachment_amount,
+        attachment_fx_rate,
+        attachment_currency,
+        -- Booleans
+        is_reconciled,
+        -- Dates
+        -- Timestamps
+        created_at,
+        reconciled_at
     -- Semi-structured data
 
-from {{ ref('stg_deel_treasury__reconciliations') }} as r
-    left join {{ ref('stg_deel_treasury__users') }} as u
-        on r.reconciled_by_id = u.user_id
+    from {{ ref('int_treasury_reconciliations') }}
+)
+
+select *
+from final

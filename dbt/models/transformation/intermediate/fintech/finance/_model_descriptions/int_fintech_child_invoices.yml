@@ -124,7 +124,7 @@ models:
 
       - name: provider
         description: |
-          {{ doc("treasury_fact_treasury_transactions__provider") }}
+          {{ doc("treasury_int_treasury_transactions__provider") }}
 
       - name: type
         description: |
