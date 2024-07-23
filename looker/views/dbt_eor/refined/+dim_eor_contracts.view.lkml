@@ -259,6 +259,29 @@ view: +dim_eor_contracts {
     END ;;
   }
 
+  dimension: dynamic_timeframe_contract_created {
+    type: string
+    description: "Dynamic timeframe of contract creation - adjusted using 'Timeframe picker'"
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' THEN ${created_at_date}
+      when {% parameter timeframe_picker %} = 'Week' THEN ${created_at_week}
+      when {% parameter timeframe_picker %} = 'Month' THEN ${created_at_month}
+    end ;;
+  }
+
+  dimension: dynamic_timeframe_invitation_sent {
+    type: string
+    description: "Dynamic timeframe of invitation sent at - adjusted using 'Timeframe picker'"
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' THEN ${invitation_sent_at_date}
+      when {% parameter timeframe_picker %} = 'Week' THEN ${invitation_sent_at_week}
+      when {% parameter timeframe_picker %} = 'Month' THEN ${invitation_sent_at_month}
+    end ;;
+  }
+
+
   dimension: dynamic_timeframe_actual_start_date {
     type: string
     sql:
