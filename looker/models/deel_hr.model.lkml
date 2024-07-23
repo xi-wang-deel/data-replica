@@ -59,6 +59,8 @@ explore: deel_hr_monthly {
   }
 }
 
+explore: fact_worker_org_structure_monthly {}
+
 
 explore: deel_hr_usage {
   join: dim_organization {
