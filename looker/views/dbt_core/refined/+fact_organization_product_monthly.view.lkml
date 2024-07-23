@@ -394,6 +394,7 @@ dimension: has_product {
   measure: opportunities_new_business_closed {
     group_label: "Opportunities - Closed Won"
     type: number
+    hidden: yes
     sql: case when ${has_product} then ${opportunities_new_business_closed_non_additive}
       else ${fact_organization_monthly.opportunities_new_business_closed} end ;;
     description: "Number of Closed new business opportunities"
@@ -402,6 +403,7 @@ dimension: has_product {
   measure: opportunities_expansion_closed {
     group_label: "Opportunities - Closed Won"
     type: number
+    hidden: yes
     sql: case when ${has_product} then ${opportunities_expansion_closed_non_additive}
       else ${fact_organization_monthly.opportunities_expansion_closed} end ;;
     description: "Number of Closed new business opportunities"
@@ -410,6 +412,7 @@ dimension: has_product {
   measure: opportunities_cross_sell_closed {
     group_label: "Opportunities - Closed Won"
     type: number
+    hidden: yes
     sql: case when ${has_product} then ${opportunities_cross_sell_closed_non_additive}
       else ${fact_organization_monthly.opportunities_cross_sell_closed} end ;;
     description: "Number of Closed new business opportunities"

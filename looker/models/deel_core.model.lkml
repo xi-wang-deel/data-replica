@@ -9,6 +9,7 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_core/base/*.view.lkml"
 include: "../views/dbt_core/refined/*.view.lkml"
 include: "../views/dbt_admin/*/*.view.lkml"
+include: "../views/dbt_deel_hr/*/*.view.lkml"
 
 access_grant: can_view_region_model {
   user_attribute: team
@@ -35,13 +36,13 @@ explore: fact_organization_product_monthly {
     and ${fact_organization_product_monthly.organization_id} = ${fact_organization_monthly.organization_id};;
   }
   join: dim_organization {
-    view_label: "Organization"
+    view_label: ">>> Organization Dimensions"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_organization_product_monthly.organization_id} = to_char(${dim_organization.organization_id}) ;;
   }
   join: dim_salesforce_user {
-    view_label: "Account Owner"
+    view_label: ">>> Account Owner Dimensions"
     from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
@@ -49,10 +50,21 @@ explore: fact_organization_product_monthly {
   }
   join: dim_salesforce_user_csm {
     from: dim_salesforce_user
-    view_label: "Customer Success Manager"
+    view_label: ">>> CSM Dimensions"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_organization.csm_id} = ${dim_salesforce_user_csm.user_id} ;;
+  }
+  join: metrics_deelhr__bu_product_org_monthly {
+    from: metrics_deelhr__bu_product_org_monthly
+    view_label: "L2 Metrics - Deel HR"
+    type: left_outer
+    relationship: one_to_one
+    sql_on:
+      ${fact_organization_product_monthly.reporting_month} =  ${metrics_deelhr__bu_product_org_monthly.reporting_month_month}
+      and ${fact_organization_product_monthly.organization_id} = ${metrics_deelhr__bu_product_org_monthly.organization_id}
+      and ${fact_organization_product_monthly.primary_product_code} = ${metrics_deelhr__bu_product_org_monthly.primary_product_code}
+    ;;
   }
 }
 
