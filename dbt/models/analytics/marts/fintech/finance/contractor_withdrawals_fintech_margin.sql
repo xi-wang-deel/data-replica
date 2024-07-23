@@ -230,6 +230,8 @@ fact_withdrawals as (
         country,
         conversion_rate,
         transaction_currency,
+        settlement_currency,
+        settlement_amount,
         custom_payment_method as withdrawal_custom_payment_method,
         transaction_currency as initial_withdrawal_currency,
         transaction_amount as initial_withdrawal_amount,
@@ -284,7 +286,7 @@ final as (
             when p.provider is not null then p.provider
             when p.provider is null then t.provider
         end as payment_provider_name,
-        w.transaction_currency as initial_withdrawal_currency,
+        coalesce(w.transaction_currency, w.settlement_currency) as initial_withdrawal_currency,
         t.type as tms_reconciliation_type,
         case
             when w.is_deel_card then t.currency
@@ -294,8 +296,12 @@ final as (
         t.currency as cashout_currency,
 
         -- Numerics
-        w.initial_withdrawal_amount,
-        w.initial_withdrawal_amount_usd,
+        coalesce(w.initial_withdrawal_amount, w.settlement_amount) as initial_withdrawal_amount,
+        case
+            when w.initial_withdrawal_amount_usd is not null then w.initial_withdrawal_amount_usd
+            -- if initial withdrawal amount is null, use the settlement amount (2024-07: all null initial withdrawal amount null are settlement_currency = 'USD')
+            when w.initial_withdrawal_amount_usd is null and w.settlement_currency = 'USD' then w.settlement_amount
+        end as initial_withdrawal_amount_usd,
         iff(w.is_deel_card, 0, r.fx_payout_spread_revenue) as fx_payout_spread_revenue,
         iff(w.is_deel_card, 0, r.fx_payout_spread_revenue_usd) as fx_payout_spread_revenue_usd,
         iff(w.is_deel_card, 0, r.payout_exchange_fixed_revenue) as payout_exchange_fixed_revenue,
@@ -334,13 +340,17 @@ final as (
 
         --------------------------------------------------
         case
-            when w.is_deel_card then t.amount
+            when w.is_deel_card and t.amount is not null then t.amount
+            -- if the tms amount is null, use the initial withdrawal amount
+            when w.is_deel_card and t.amount is null then w.initial_withdrawal_amount
             when p.amount is not null then p.amount
             when p.amount is null then w.initial_withdrawal_amount
         end as final_withdrawal_amount,
         case
-            when w.is_deel_card then t.usd_amount
-            when initial_withdrawal_currency = 'USD' and final_withdrawal_currency = 'USD' then final_withdrawal_amount
+            when w.is_deel_card and t.usd_amount is not null then t.usd_amount
+            -- if the tms amount is null, use the initial withdrawal amount
+            when w.is_deel_card and t.usd_amount is null then w.initial_withdrawal_amount_usd
+            when final_withdrawal_currency = 'USD' then final_withdrawal_amount
             when p.to_currency = 'USD' then p.to_currency_amount
             when p.amount is not null then p.amount / payment_platform_conversion_live_rate
             when p.amount is null then w.initial_withdrawal_amount_usd

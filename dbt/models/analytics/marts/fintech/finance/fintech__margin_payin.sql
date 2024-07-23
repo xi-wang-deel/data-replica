@@ -466,7 +466,8 @@ final as (
                 )
         end as fintech_cost_reconciliation,
         round(fintech_cost_reconciliation * tms_fx_rate, 2) as fintech_cost_reconciliation_usd,
-        i.amount_usd + coalesce(sr.fintech_fx_shield_revenue_usd, 0) - i.sum_child_invoice_amount_usd as parent_child_amount_diff,
+        -- parent invoice amount - parent invoice FX shield revenue - child invoice amount (with the shield revenue)
+        i.amount_usd - coalesce(sr.fintech_fx_shield_revenue_usd, 0) - i.sum_child_invoice_amount_usd as parent_child_amount_diff,
         -- Booleans
         i.is_parent_invoice,
         t.has_invoice_more_than_1_reconciliation,
