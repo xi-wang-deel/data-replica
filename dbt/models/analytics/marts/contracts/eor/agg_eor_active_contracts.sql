@@ -19,7 +19,7 @@ with final as (
         act.eor_id,
         act.eor_type,
         act.eor_name,
-        count(*) as count_active
+        count(distinct act.contract_id) as count_active
     from {{ ref('fact_contracts_activity') }} as act
         left join {{ ref('dim_country') }} as c on act.employment_country = c.alpha_2
     where
