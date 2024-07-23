@@ -146,6 +146,7 @@ view: salesforce_prospects {
 
   dimension: prospect_id {
     group_label: "IDs"
+    primary_key: yes
     type: string
     sql: ${TABLE}."PROSPECT_ID" ;;
   }
@@ -883,5 +884,35 @@ view: salesforce_prospects {
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_qualified_date}, ${closed_won_date}) ;;
+  }
+
+  set: prospect_dims {
+    fields: [
+      sales_ready_date,
+      sales_ready_month,
+      sales_ready_week,
+      sales_ready_quarter,
+      sales_ready_year,
+      marketing_qualified_date,
+      marketing_qualified_month,
+      marketing_qualified_week,
+      marketing_qualified_quarter,
+      marketing_qualified_year,
+      sales_working_date,
+      sales_working_month,
+      sales_working_week,
+      sales_working_quarter,
+      sales_working_year,
+      mql_reason,
+      prospect_company,
+      prospect_company_industry,
+      prospect_company_size,
+      lead_source,
+      lead_source_assets,
+      lead_source_category,
+      partner_lead_source,
+      prospect_status,
+      prospect_sdr_owner_id
+    ]
   }
 }

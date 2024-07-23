@@ -573,6 +573,14 @@ explore: tmp_salesforce_activities {
     relationship: many_to_one
     sql_on: ${salesforce_accounts.sdr_owner_id} = ${sdr_owner.user_id} ;;
   }
+
+  join: contacts {
+    view_label: "Contacts"
+    fields: [contacts.prospect_dims*]
+    from: salesforce_prospects
+    relationship: many_to_one
+    sql_on: ${tmp_salesforce_activities.contact_id} = ${contacts.contact_id} ;;
+  }
 }
 
 explore: paid_channels_targets {

@@ -181,7 +181,7 @@ view: tmp_salesforce_activities {
   }
 
   dimension: contact_id {
-    type: number
+    type: string
     sql: ${TABLE}.contact_id ;;
     description: "The number of Salesforce contacts that have been contacted in relation to any event or task"
   }
