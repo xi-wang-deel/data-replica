@@ -1,0 +1,39 @@
+-- stg_deel_vms__vendors.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_vms',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as vendor_id,
+        public_id,
+        organization_id,
+
+        -- Strings
+        name as vendor_name,
+        status as vendor_status,
+        website_url,
+        linkedin_url,
+        logo_url,
+        public_email,
+        notification_email,
+        description as vendor_description,
+
+        -- Timestamps
+        created_at,
+        updated_at
+
+    from
+        {{ source('deel_vms', 'vendors') }}
+    where
+        _fivetran_deleted = false
+)
+
+select *
+from final

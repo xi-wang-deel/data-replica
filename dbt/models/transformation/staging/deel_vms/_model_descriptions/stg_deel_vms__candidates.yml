@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: stg_deel_vms__candidates
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Rostislav Azarenok, Back-end Engineer | Extra-2
+
+      Staging model for the deel_vsm.candidates source. Store candidate information for requisition
+
+    columns:
+      - name: candidate_id
+        description: |
+          {{ doc("stg_deel_vms__candidates__candidate_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: approval_request_id
+        description: |
+          {{ doc("stg_deel_vms__candidates__approval_request_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_vms__candidates__contract_id") }}
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_deel_vms__candidates__created_by_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_vms__candidates__public_id") }}
+
+      - name: talent_id
+        description: |
+          {{ doc("stg_deel_vms__candidates__talent_id") }}
+
+      - name: updated_by_id
+        description: |
+          {{ doc("stg_deel_vms__candidates__updated_by_id") }}
+
+      - name: vendor_requisition_id
+        description: |
+          {{ doc("stg_deel_vms__candidates__vendor_requisition_id") }}
+
+      - name: avatar_url
+        description: |
+          {{ doc("stg_deel_vms__candidates__avatar_url") }}
+
+      - name: candidate_status
+        description: |
+          {{ doc("stg_deel_vms__candidates__candidate_status") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_vms__candidates__currency") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_vms__candidates__email") }}
+
+      - name: first_name
+        description: |
+          {{ doc("stg_deel_vms__candidates__first_name") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_vms__candidates__job_title") }}
+
+      - name: last_name
+        description: |
+          {{ doc("stg_deel_vms__candidates__last_name") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_deel_vms__candidates__linkedin_url") }}
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_vms__candidates__note") }}
+
+      - name: open_to_work_countries
+        description: |
+          {{ doc("stg_deel_vms__candidates__open_to_work_countries") }}
+
+      - name: portfolio_url
+        description: |
+          {{ doc("stg_deel_vms__candidates__portfolio_url") }}
+
+      - name: rate
+        description: |
+          {{ doc("stg_deel_vms__candidates__rate") }}
+
+      - name: rate_scale
+        description: |
+          {{ doc("stg_deel_vms__candidates__rate_scale") }}
+
+      - name: residence_country
+        description: |
+          {{ doc("stg_deel_vms__candidates__residence_country") }}
+
+      - name: right_to_work_countries
+        description: |
+          {{ doc("stg_deel_vms__candidates__right_to_work_countries") }}
+
+      - name: yoe
+        description: |
+          {{ doc("stg_deel_vms__candidates__yoe") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_vms__candidates__approved_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_vms__candidates__created_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_vms__candidates__rejected_at") }}
+
+      - name: status_updated_at
+        description: |
+          {{ doc("stg_deel_vms__candidates__status_updated_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_vms__candidates__updated_at") }}

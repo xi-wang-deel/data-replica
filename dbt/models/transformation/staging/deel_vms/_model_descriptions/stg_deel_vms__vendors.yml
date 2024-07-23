@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_deel_vms__vendors
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Rostislav Azarenok, Back-end Engineer | Extra-2
+
+      Staging model for the deel_vsm.vendors source. Stores vendor profile information.
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_vms__vendors__organization_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_vms__vendors__public_id") }}
+
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_vms__vendors__vendor_id") }}
+
+      - name: linkedin_url
+        description: |
+          {{ doc("stg_deel_vms__vendors__linkedin_url") }}
+
+      - name: logo_url
+        description: |
+          {{ doc("stg_deel_vms__vendors__logo_url") }}
+
+      - name: notification_email
+        description: |
+          {{ doc("stg_deel_vms__vendors__notification_email") }}
+
+      - name: public_email
+        description: |
+          {{ doc("stg_deel_vms__vendors__public_email") }}
+
+      - name: vendor_description
+        description: |
+          {{ doc("stg_deel_vms__vendors__vendor_description") }}
+
+      - name: vendor_name
+        description: |
+          {{ doc("stg_deel_vms__vendors__vendor_name") }}
+
+      - name: vendor_status
+        description: |
+          {{ doc("stg_deel_vms__vendors__vendor_status") }}
+
+      - name: website_url
+        description: |
+          {{ doc("stg_deel_vms__vendors__website_url") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_vms__vendors__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_vms__vendors__updated_at") }}
+
+

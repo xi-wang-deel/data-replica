@@ -1,0 +1,124 @@
+version: 2
+
+models:
+  - name: stg_deel_vms__candidate_offers
+    description: |
+      Data Owner: Isin Pesch, Contractor Data Team
+
+      Slack Channel ID: C0609TD9C6N
+
+      DEV Owner: Rostislav Azarenok, Back-end Engineer | Extra-2
+
+      Staging model for the deel_vsm.candidate_offers source. Store candidate offer information
+
+    columns:
+      - name: candidate_offer_id
+        description: |
+            {{ doc("stg_deel_vms__candidate_offers__candidate_offer_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: candidate_id
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__candidate_id") }}
+
+      - name: country_id
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__country_id") }}
+
+      - name: created_by_id
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__created_by_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__public_id") }}
+
+      - name: updated_by_id
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__updated_by_id") }}
+
+      - name: contract_length_type
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__contract_length_type") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__contract_type") }}
+
+      - name: employment_type
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__employment_type") }}
+
+      - name: fee_amount
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__fee_amount") }}
+
+      - name: fee_condition
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__fee_condition") }}
+
+      - name: fee_currency
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__fee_currency") }}
+
+      - name: fee_delay
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__fee_delay") }}
+
+      - name: hours_per_month
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__hours_per_month") }}
+
+      - name: job_title
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__job_title") }}
+
+      - name: note
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__note") }}
+
+      - name: rate
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__rate") }}
+
+      - name: rate_currency
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__rate_currency") }}
+
+      - name: rate_scale
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__rate_scale") }}
+
+      - name: response_note
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__response_note") }}
+
+      - name: work_mode
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__work_mode") }}
+
+      - name: approved_at
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__approved_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__created_at") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__end_date") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__rejected_at") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__start_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_vms__candidate_offers__updated_at") }}
