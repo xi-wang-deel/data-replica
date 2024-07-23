@@ -1,0 +1,24 @@
+name: sync-master-s3
+on:
+  schedule:
+    - cron: '0 0 * * *'
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  sync-master-s3:
+    runs-on: [global-general]
+    steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-python@v4
+      with:
+        python-version: 3.10.8
+    - uses: ./.github/actions/install-uv
+    - uses: ./.github/actions/get-secrets
+
+    - name: sync DAGs and models
+      id: sync-dags-models
+      run: | 
+        cp -a dbt/. airflow/dags/dbt/
+        cp -a sql/. airflow/dags/sql/
+        aws s3 sync airflow/dags s3://deel-data/airflow_test_sync/dags --delete
