@@ -3,7 +3,7 @@ version: 2
 models:
   - name: contractor_document_compliance
     description: |
-      Data Owner: Orest Tokovenko, Platform & HR
+      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
       Slack Channel ID: C053J8H89K2
 
       Model Description: Table used by onboarding to understand how many contractors are uploading required compliance documents.

@@ -48,7 +48,7 @@
 {% set column_desc_dict =  codegen.build_dict_column_descriptions(model_name) if upstream_descriptions else {} %}
 
 {% set verticals_dict = {
-    "Platform & HR": "C05B5SLE8CX",
+    "Deel HR, Engage & Onboarding": "C05B5SLE8CX",
     "Connectivity & Fintech": "C05BE04PLTF",
     "Payroll": "C05BGTUMZ9Q",
     "EOR": "C05C6K760TA",

@@ -5,7 +5,7 @@ snapshots:
     description: |
       this model is a test to see if we can use the check all columns configuration in a snapshot for the users table
 
-      Temporary Data Owner: Orest Tokovenko, Platform & HR
+      Temporary Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
 
     columns:
       - name: id

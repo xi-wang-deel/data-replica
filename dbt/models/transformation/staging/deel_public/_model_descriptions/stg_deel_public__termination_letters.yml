@@ -3,7 +3,7 @@ version: 2
 models:
   - name: stg_deel_public__termination_letters
     description: |
-      Data Owner: First Last, Platform & HR
+      Data Owner: First Last, Deel HR, Engage & Onboarding
       Slack Channel ID: C05B5SLE8CX
       Dev Owner: Rafael Henrique
 

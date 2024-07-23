@@ -3,7 +3,7 @@ version: 2
 models:
   - name: dim_hris_profile_demographics
     description: |
-      Data Owner: Guillermo Garcia, Platform & HR
+      Data Owner: Guillermo Garcia, Deel HR, Engage & Onboarding
 
       Slack Channel ID: C05B5SLE8CX
 

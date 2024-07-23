@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_platform_product_adoption_metrics
     description: |
-      Data Owner: Javier Diez, Platform & HR
+      Data Owner: Javier Diez, Deel HR, Engage & Onboarding
       Slack Channel ID: C053J8H89K2
       Dev Owner: None
 

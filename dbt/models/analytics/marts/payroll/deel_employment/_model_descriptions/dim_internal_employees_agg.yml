@@ -3,7 +3,7 @@ version: 2
 models:
   - name: dim_internal_employees_agg
     description:  |
-        Data Owner: Orest Tokovenko, Platform & HR
+        Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
         Slack Channel ID: C05B5SLE8CX
         Dev Owner: None
         

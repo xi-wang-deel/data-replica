@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_contractor_document_requirement_spine
     description: |
-      Data Owner: Orest Tokovenko, Platform & HR
+      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
 
       DEV Owner: TBD
 
