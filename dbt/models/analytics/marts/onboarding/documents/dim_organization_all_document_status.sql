@@ -26,7 +26,8 @@ with resolved_legal_entity as (
         document_requirement.legal_entity_document_requirements_id,
         document_requirement.legal_entity_document_requirements_oid,
         document_requirement.created_at as requested_at,
-        document_requirement.applicable_at as legal_entity_document_requirements_applicable_stage
+        document_requirement.applicable_at as legal_entity_document_requirements_applicable_stage,
+        document_compliance.reviewed_at as reviewed_at
     from {{ ref("stg_deel_public__legal_entities") }} as legal_entity
         cross join {{ ref("stg_deel_public__legal_entity_document_requirements") }} as document_requirement
         inner join {{ ref("base_organization") }} as org
@@ -121,6 +122,7 @@ requested_documents as (
         resolved_legal_entity.legal_entity_document_requirements_applicable_stage as time_to_be_submitted,
         resolved_legal_entity.requested_at,
         resolved_legal_entity.submitted_at,
+        resolved_legal_entity.reviewed_at,
         resolved_legal_entity.legal_entity_id,
         resolved_legal_entity.legal_entity_name,
         resolved_legal_entity.legal_entity_country,
@@ -146,6 +148,7 @@ submitted_docs as (
         ds.legal_entity_document_requirements_applicable_stage as time_to_be_submitted,
         ds.legal_entity_document_requirements_published_at as requested_at,
         ds.legal_entity_document_submission_created_at as submitted_at,
+        ds.reviewed_at,
         ds.legal_entity_id,
         dle.name as legal_entity_name,
         ds.legal_entity_document_requirement_locations_country as legal_entity_country,

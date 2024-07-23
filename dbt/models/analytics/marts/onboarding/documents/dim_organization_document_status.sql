@@ -66,6 +66,7 @@ final as (
         fp.first_payroll_at,
         fp.first_regular_payroll_at,
         leds.archived_at,
+        leds.reviewed_at,
         case
             when ledr.target_entities = upper('only_new') then datediff(days, legal_entity_created_at, legal_entity_document_submission_created_at)
             when
