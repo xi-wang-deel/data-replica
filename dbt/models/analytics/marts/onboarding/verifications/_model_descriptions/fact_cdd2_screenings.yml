@@ -28,6 +28,9 @@ models:
       - name: linkedin_url
         description: "LinkedIn URL"
 
+      - name: legal_entity_id
+        description: "Legal entity id to which the CDD2 screening is applied"
+
       - name: client_contractor_relationship
         description: "Free text - description of the client - contractor relationship"
 

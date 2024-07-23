@@ -11,6 +11,7 @@ with final as (
     select
         screening_id,
         profile_id,
+        legal_entity_id,
         status,
         is_active,
         full_name,

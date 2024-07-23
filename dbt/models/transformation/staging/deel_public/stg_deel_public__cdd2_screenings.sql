@@ -14,6 +14,7 @@ with final as (
         id as screening_id,
         profileid as profile_id,
         organization_id,
+        legal_entity_id,
 
         -- Strings
         status,
