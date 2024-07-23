@@ -8,7 +8,9 @@
 
 with campaign_stats as (
     select * from {{ ref('stg_salesforce_deel__campaigns') }}
-    where utm_campaign is not null
+    where
+        utm_campaign is not null
+        and start_date is not null
 ),
 
 final as (
@@ -24,7 +26,7 @@ final as (
         'na' as platform_medium, -- TO DO: platform_medium value must be defined
         null as num_clicks,
         null as num_impressions,
-        cost,
+        coalesce(cost, 0) as cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
         null as num_platform_calculate_conversions,
