@@ -1337,6 +1337,13 @@ explore: fact_deel_ai_conversations {
     relationship: many_to_one
     sql_on: ${fact_deel_ai_conversations.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: dim_profile {
+    view_label: "User Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_deel_ai_conversations.profile_id} = ${dim_profile.profile_id} ;;
+  }
 }
 
 # VALUE FORMATS

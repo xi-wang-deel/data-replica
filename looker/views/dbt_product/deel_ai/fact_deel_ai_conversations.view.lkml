@@ -1,5 +1,5 @@
 view: fact_deel_ai_conversations {
-  sql_table_name:
+sql_table_name:
     -- if dev -- dev_analytics.dbt_deel_ai.fact_deel_ai_conversations
     -- if prod -- analytics.dbt_deel_ai.fact_deel_ai_conversations
     ;;
@@ -223,7 +223,15 @@ view: fact_deel_ai_conversations {
   dimension: conversation_content_rank {
     type: number
     sql: ${TABLE}.conversation_content_rank ;;
+    group_label: "Question Ranks"
     description: "Rank of conversations content in a conversation"
+  }
+
+  dimension: conversation_content_rank_desc {
+    type: number
+    sql: ${TABLE}.conversation_content_rank_desc ;;
+    group_label: "Question Ranks"
+    description: "Rank of conversations content in a conversation in descending order"
   }
 
   dimension: items_in_interest {
@@ -294,6 +302,28 @@ view: fact_deel_ai_conversations {
     sql: ${TABLE}.is_cached ;;
     description: "Whether the question is cached and has been asked before"
   }
+
+  dimension: is_first_question_in_conversation {
+    type: yesno
+    sql: ${TABLE}.is_first_question_in_conversation ;;
+    group_label: "Question Ranks"
+    description: "True if the question is first in the conversation"
+  }
+
+  dimension: is_last_question_in_conversation {
+    type: yesno
+    sql: ${TABLE}.is_last_question_in_conversation ;;
+    group_label: "Question Ranks"
+    description: "True if the question is last in the conversation"
+  }
+
+  dimension: answer_type {
+    type: string
+    sql: ${TABLE}.answer_type ;;
+    group_label: "Conversation content"
+    description: "Type of answer from AI, e.g. salary_insights, employer_cost, worker_info etc."
+  }
+
 
   dimension_group: slack_message_sent_at {
     type: time
@@ -564,6 +594,26 @@ view: fact_deel_ai_conversations {
     filters: [is_feedback_resolved_within_24h: "yes"]
     sql: ${conversation_content_id} ;;
     description: "Count feedback review resolved within 24h"
+    drill_fields: [detail*]
+  }
+
+  measure: max_number_of_question_in_conversation {
+    group_label: "Question Number Metrics"
+    type: max
+    sql: ${conversation_content_rank} ;;
+    filters: [is_last_question_in_conversation: "yes"]
+    description: "The maximum number of questions in a conversation"
+    drill_fields: [detail*]
+  }
+
+  measure: average_question_in_conversation {
+    group_label: "Question Number Metrics"
+    type: average_distinct
+    sql: ${conversation_content_rank} ;;
+    filters: [is_last_question_in_conversation: "yes"]
+    sql_distinct_key: ${conversation_content_id} ;;
+    value_format_name: decimal_2
+    description: "The average number of questions in a conversation"
     drill_fields: [detail*]
   }
 }
