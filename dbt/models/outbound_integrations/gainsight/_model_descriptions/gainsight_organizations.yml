@@ -1,119 +1,6 @@
 version: 2
 
 models:
-  - name: gainsight_profiles
-    description: |
-      Data Owner: CS Analytics Engineering      
-
-      Model Description: This model is for presenting Profile level information and aggregated metrics. This model is then ingested into the Gainsight environment and presented to the CS team as Person data. 
-
-      This model will present a record per profile and organization combination. The transformations for Gainsight Profiles are located in the snapshot in the "Depends On" section. Refer to the snapshot model to see data transformations and sources for each metric.
-
-      Note that this model will only output profiles with profile_type as 'client'.
-
-      See below for column descriptions of each field.
-    columns:
-      - name: profile_key
-        description: |
-          {{ doc("export_gainsight_profiles__profile_key") }}
-        tests:
-          - unique
-          - not_null
-
-      - name: profile_id
-        description: |
-          {{ doc("export_gainsight_profiles__profile_id") }}
-
-      - name: organization_id
-        description: |
-          {{ doc("export_gainsight_profiles__organization_id") }}
-
-      - name: last_sf_contact_id
-        description: |
-          {{ doc("export_gainsight_profiles__last_sf_contact_id") }}
-
-      - name: profile_type
-        description: |
-          {{ doc("export_gainsight_profiles__profile_type") }}
-
-      - name: organization_name
-        description: |
-          {{ doc("export_gainsight_profiles__organization_name") }}
-        tests:
-          - not_null:
-              where: "deleted_at is null"
-
-      - name: first_name
-        description: |
-          {{ doc("export_gainsight_profiles__first_name") }}
-
-      - name: last_name
-        description: |
-          {{ doc("export_gainsight_profiles__last_name") }}
-
-      - name: email
-        description: |
-          {{ doc("export_gainsight_profiles__email") }}
-        tests:
-          - not_null:
-              where: "deleted_at is null"
-
-      - name: domain
-        description: |
-          {{ doc("export_gainsight_profiles__domain") }}
-
-      - name: domain_type
-        description: |
-          {{ doc("export_gainsight_profiles__domain_type") }}
-
-      - name: country_code
-        description: |
-          {{ doc("export_gainsight_profiles__country_code") }}
-
-      - name: organization_role_list
-        description: |
-          {{ doc("export_gainsight_profiles__organization_role_list") }}
-
-      - name: is_organization_admin
-        description: |
-          {{ doc("export_gainsight_profiles__is_organization_admin") }}
-
-      - name: created_at
-        description: |
-          {{ doc("export_gainsight_profiles__created_at") }}
-
-      - name: max_invoice_paid_at
-        description: |
-          {{ doc("export_gainsight_profiles__max_invoice_paid_at") }}
-
-      - name: max_login_at
-        description: |
-          {{ doc("export_gainsight_profiles__max_login_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("export_gainsight_profiles__updated_at") }}
-
-      - name: deleted_at
-        description: |
-          {{ doc("export_gainsight_profiles__deleted_at") }}
-
-      - name: poc_type_list
-        description: |
-          {{ doc("base_profile_organization_mapping__poc_type_list") }}
-
-      - name: poc_region_list
-        description: |
-          {{ doc("base_profile_organization_mapping__poc_region_list") }}
-
-      - name: poc_notes_list
-        description: |
-          {{ doc("base_profile_organization_mapping__poc_notes_list") }}
-
-      - name: poc_level
-        description: |
-          {{ doc("stg_deel_public__organization_main_pocs__poc_level") }}
-
   - name: gainsight_organizations
     description: |
       Data Owner: CS Analytics Engineering      
@@ -453,6 +340,10 @@ models:
         description: |
           {{ doc("machine_learning_deel__org_churn_prediction_predicted_at") }}
 
+      - name: deel_hr_first_adoption_date
+        description: |
+          {{ doc("golden_deel_max_adoption_per_org__deel_hr_first_adoption_date") }}
+
       - name: updated_at
         description: |
           {{ doc("export_gainsight_organizations__updated_at") }}
@@ -461,47 +352,3 @@ models:
         description: |
           {{ doc("export_gainsight_organizations__deleted_at") }}
 
-  - name: gainsight_events
-    description: |
-      Data Owner: CS Analytics Engineering      
-
-      Model Description: This model is for presenting Event records for Gainsight consumption.
-
-      This model will present a record per event record. The transformations for Gainsight Events are located in the snapshot in the "Depends On" section. Refer to the snapshot model to see data transformations and sources for each metric. 
-
-      See below for column descriptions of each field.
-    columns:
-      - name: unique_key
-        description: |
-          {{ doc("gainsight_events__unique_key") }}
-        tests:
-          - unique
-          - not_null
-
-      - name: event
-        description: |
-          {{ doc("gainsight_events__event") }}
-
-      - name: timestamp
-        description: |
-          {{ doc("gainsight_events__timestamp") }}
-
-      - name: organization_id
-        description: |
-          {{ doc("gainsight_events__organization_id") }}
-
-      - name: profile_id
-        description: |
-          {{ doc("gainsight_events__profile_id") }}
-
-      - name: tech_id
-        description: |
-          {{ doc("gainsight_events__tech_id") }}
-
-      - name: admin_link
-        description: |
-          {{ doc("gainsight_events__admin_link") }}
-
-      - name: meta_data
-        description: |
-          {{ doc("gainsight_events__meta_data") }}

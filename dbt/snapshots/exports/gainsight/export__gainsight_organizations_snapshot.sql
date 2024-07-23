@@ -174,10 +174,14 @@
 
     golden_deel as ( -- pull in the golden deel data
         select
-            organization_id,
-            total_points as golden_deel_total_points,
-            is_deel_hr_adopted,
-        from {{ ref('int_golden_deel') }} --todo: This data should ideally be added on org level (e.g. base_organization). Not easily achievable due to cyclical dependencies.
+            gd.organization_id,
+            gd.total_points as golden_deel_total_points,
+            gd.is_deel_hr_adopted,
+            ad.deel_hr_first_adoption_date
+        from {{ ref('int_golden_deel') }} as gd
+            left join {{ ref('golden_deel_max_adoption_per_org') }} as ad
+                on gd.organization_id = ad.organization_id
+            --todo: This data should ideally be added on org level (e.g. base_organization). Not easily achievable due to cyclical dependencies.
     ),
 
     nps_last_30_days as ( -- pull in nps score for the last 30 days
@@ -396,6 +400,7 @@
             o.max_discount_ic_end_at,
             o.min_integration_date,
             o.max_churn_month,
+            gd.deel_hr_first_adoption_date,
 
             -- Timestamps
             o.min_eor_overdue_invoice_due_at as min_invoice_eor_outstanding_at,

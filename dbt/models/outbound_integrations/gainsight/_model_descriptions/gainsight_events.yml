@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: gainsight_events
+    description: |
+      Data Owner: CS Analytics Engineering      
+
+      Model Description: This model is for presenting Event records for Gainsight consumption.
+
+      This model will present a record per event record. The transformations for Gainsight Events are located in the snapshot in the "Depends On" section. Refer to the snapshot model to see data transformations and sources for each metric. 
+
+      See below for column descriptions of each field.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("gainsight_events__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: event
+        description: |
+          {{ doc("gainsight_events__event") }}
+
+      - name: timestamp
+        description: |
+          {{ doc("gainsight_events__timestamp") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("gainsight_events__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("gainsight_events__profile_id") }}
+
+      - name: tech_id
+        description: |
+          {{ doc("gainsight_events__tech_id") }}
+
+      - name: admin_link
+        description: |
+          {{ doc("gainsight_events__admin_link") }}
+
+      - name: meta_data
+        description: |
+          {{ doc("gainsight_events__meta_data") }}

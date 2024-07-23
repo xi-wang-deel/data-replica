@@ -150,6 +150,7 @@ final as (
         max_discount_ic_end_at,
         min_integration_date,
         max_churn_month,
+        deel_hr_first_adoption_date,
 
         -- Timestamps
         min_invoice_eor_outstanding_at,
