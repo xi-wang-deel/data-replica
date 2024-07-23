@@ -90,6 +90,36 @@ view: dim_organization_all_document_status {
     description: "Time of Document Submission"
   }
 
+  dimension_group: approved_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: case when ${document_compliance_status} = 'APPROVED' ${TABLE}.reviewed_at  else null end;;
+    description: "Time of Document Approved"
+  }
+
+  dimension_group: rejected_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: case when ${document_compliance_status} = 'REJECTED' ${TABLE}.reviewed_at  else null end;;
+    description: "Time of Document Rejected"
+  }
+
   dimension: legal_entity_id {
     type: number
     sql: ${TABLE}.legal_entity_id ;;

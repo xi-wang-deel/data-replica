@@ -649,13 +649,6 @@ explore: dim_gp_entities {
     sql_on: ${dim_gp_entities.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
-  join: dim_organization_document_status {
-    view_label: "Entity Documents Status"
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_organization_document_status.legal_entity_id} ;;
-  }
-
   join: dim_organization_all_document_status {
     view_label: "Entity All Documents Status"
     type: left_outer
