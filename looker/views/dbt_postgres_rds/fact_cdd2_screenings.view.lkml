@@ -59,6 +59,11 @@ view: fact_cdd2_screenings {
     sql: ${TABLE}."SCREENING_ID" ;;
   }
 
+  dimension: legal_entity_id {
+    type: string
+    sql: ${TABLE}."LEGAL_ENTITY_ID" ;;
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;

@@ -585,6 +585,13 @@ explore: dim_gp_employments {
     sql_on: ${dim_gp_employments.gp_contract_id} = ${dim_employee_contract_additional_info.employee_contract_id} ;;
   }
 
+  join: fact_cdd2_screenings {
+    view_label: "Entity Cdd2 Screenings"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${fact_cdd2_screenings.legal_entity_id} ;;
+  }
+
 }
 
 explore: dim_gp_entities {
