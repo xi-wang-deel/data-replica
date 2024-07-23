@@ -1123,7 +1123,7 @@ view: salesforce_opportunities {
     group_label: "MRR / ARR / Forecasts"
     type: sum
     sql:${TABLE}."EXPECTED_MRR" ;;
-    value_format_name: usd
+    value_format_name: usd_0
   }
 
   measure: expected_arr {
@@ -1140,7 +1140,7 @@ view: salesforce_opportunities {
     group_label: "MRR per SQO"
     type: number
     sql:${expected_mrr} / nullif(${num_sales_qualified_opportunities}, 0)   ;;
-    value_format_name: usd
+    value_format_name: usd_0
   }
 
 
@@ -1148,7 +1148,7 @@ view: salesforce_opportunities {
     group_label: "MRR / ARR / Forecasts"
     type: sum
     sql: ${TABLE}."QUOTE_DISCOUNT" ;;
-    value_format_name: usd
+    value_format_name: usd_0
   }
 
   measure: pipeline_arr_generated {

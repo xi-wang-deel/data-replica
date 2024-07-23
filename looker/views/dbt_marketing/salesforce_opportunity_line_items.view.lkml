@@ -236,7 +236,7 @@ view: salesforce_opportunity_line_items {
     type: sum
     label: "$ Expected MRR"
     sql: ${TABLE}."EXPECTED_MRR" ;;
-    value_format_name: usd
+    value_format_name: usd_0
   }
 
 

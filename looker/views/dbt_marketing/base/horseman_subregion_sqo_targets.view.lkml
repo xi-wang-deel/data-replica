@@ -95,6 +95,7 @@ view: horseman_subregion_sqo_targets {
     type: number
     sql: case when ${has_product} then ${salesforce_opportunity_line_items.expected_mrr}
       else ${salesforce_opportunities.expected_mrr} end ;;
+    value_format_name: usd_0
   }
 
   measure: target_metric {
