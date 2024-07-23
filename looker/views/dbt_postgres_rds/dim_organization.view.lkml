@@ -1069,6 +1069,13 @@ view: dim_organization {
     description: "True if organization has Deel Shield enabled on Platform, as displayed in Product Activation tab in Admin"
   }
 
+  dimension: is_usp_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_USP_ENABLED" ;;
+    description: "TRUE If the organization has at least one entity with USP (embedded payroll) enabled"
+  }
+
   dimension: has_equity {
     group_label: "2) Organization Booleans"
     type: yesno
@@ -1726,6 +1733,20 @@ view: dim_organization {
       year
     ]
     sql: CAST(${TABLE}.default_insights_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: usp_enabled_at {
+    description: "Timestamp for when the USP (embedded payroll) was first activated at entity level in the organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.usp_enabled_at AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: netx_terms_created {
