@@ -11,20 +11,18 @@
 with step_durations as (
     select
         onboarding_step_id,
-        entity_id,
+        legal_entity_id,
         organization_id,
         current_step,
-        cs_customer_tier,
         checklist_type,
         current_step_completed_at,
-        entity_created_at,
-        organization_created_at,
-        'entity' as profile_type,
-        lag(current_step) over (partition by entity_id order by current_step_completed_at asc) as previous_step,
-        lag(current_step_completed_at) over (partition by entity_id order by current_step_completed_at asc) as previous_step_completed_at,
+        legal_entity_created_at,
+        'legal_entity' as profile_type,
+        lag(current_step) over (partition by legal_entity_id order by current_step_completed_at asc) as previous_step,
+        lag(current_step_completed_at) over (partition by legal_entity_id order by current_step_completed_at asc) as previous_step_completed_at,
         datediff(
             second,
-            lag(current_step_completed_at) over (partition by entity_id order by current_step_completed_at asc),
+            lag(current_step_completed_at) over (partition by legal_entity_id order by current_step_completed_at asc),
             current_step_completed_at
         ) as seconds_spent_at_each_step
     from {{ ref('int_entity_onboarding_steps') }}
@@ -33,14 +31,12 @@ with step_durations as (
 final as (
     select
         onboarding_step_id,
-        entity_id,
+        legal_entity_id,
         organization_id,
         current_step,
-        cs_customer_tier,
         checklist_type,
         current_step_completed_at,
-        entity_created_at,
-        organization_created_at,
+        legal_entity_created_at,
         profile_type,
         previous_step,
         previous_step_completed_at,

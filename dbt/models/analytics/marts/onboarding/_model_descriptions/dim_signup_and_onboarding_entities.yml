@@ -8,12 +8,12 @@ models:
         Slack Channel ID: C05B5SLE8CX
         Dev Owner: Rafael Henrique Onboarding Team
         
-        dimensional model which tracks global payroll onboarding steps for each entity
+        dimensional model which tracks onboarding steps for each entity
 
     columns:
-      - name: entity_id
+      - name: legal_entity_id
         description: |
-          {{ doc("dim_signup_and_onboarding_entities__entity_id") }}
+          {{ doc("dim_signup_and_onboarding_entities__legal_entity_id") }}
         tests:
           - unique
           - not_null

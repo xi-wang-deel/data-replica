@@ -1,6 +1,6 @@
 # dim_signup_and_onboarding_entities
 
-{% docs dim_signup_and_onboarding_entities__entity_id %}
+{% docs dim_signup_and_onboarding_entities__legal_entity_id %}
 Entity id
 {% enddocs %}
 
