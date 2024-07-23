@@ -176,3 +176,15 @@ models:
       - name: is_demandbase_lifecycle_abm_account
         description: |
           {{ doc("salesforce_accounts__is_demandbase_lifecycle_abm_account") }}
+
+      - name: demandbase_journey_stage_status
+        description: |
+          {{ doc("salesforce_accounts__is_demandbase_lifecycle_abm_account") }}
+
+      - name: demandbase_pipeline_prediction_score
+        description: |
+          {{ doc("salesforce_accounts__is_demandbase_lifecycle_abm_account") }}
+
+      - name: demandbase_qualification_score
+        description: |
+          {{ doc("salesforce_accounts__is_demandbase_lifecycle_abm_account") }}

@@ -83,7 +83,12 @@ with final as (
         -- Timestamps
         created_date as account_created_at,
         bda_account_status_date_c as bda_account_status_date,
-        crunchbase_latest_round_date_c as crunchbase_latest_round_date
+        crunchbase_latest_round_date_c as crunchbase_latest_round_date,
+
+        -- Demandbase Fields
+        engagio_status_c as demandbase_journey_stage_status,
+        engagio_pipeline_predict_score_c as demandbase_pipeline_prediction_score,
+        engagio_qualification_score_c as demandbase_qualification_score
 
     from {{ source('salesforce', 'account') }}
     where

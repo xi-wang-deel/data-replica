@@ -119,7 +119,11 @@ final as (
         accounts.account_created_at,
         accounts.bda_account_status_date,
         accounts.crunchbase_latest_round_date,
-        account_opportunities.first_new_biz_opp_created_at
+        account_opportunities.first_new_biz_opp_created_at,
+        -- Demandbase Account Data
+        accounts.demandbase_journey_stage_status,
+        accounts.demandbase_pipeline_prediction_score,
+        accounts.demandbase_qualification_score
     from
         accounts
         left join accounts_daily

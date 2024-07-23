@@ -200,3 +200,15 @@ Number of employees in total for the company in the given region (NAM, EMEA, LAT
 {% docs stg_salesforce_deel_accounts__peo_obm_id %}
 PEO onboarding manager id
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__demandbase_journey_stage_status %}
+Demandbase journey stage status
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__demandbase_pipeline_prediction_score %}
+Demandvase prediction score
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__demandbase_qualification_score %}
+Demandbase qualification score
+{% enddocs %}
