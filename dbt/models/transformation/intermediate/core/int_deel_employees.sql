@@ -27,7 +27,8 @@ salesforce_users_today as (
 last_deel_profile as ( -- selects 1 deel profile record per email
     select
         profile_id,
-        email
+        email,
+        user_id
     from {{ ref('stg_deel_public__profile') }}
     where email ilike any ('%@deel.com', '%@letsdeel.com')
     qualify row_number() over (partition by email order by last_login desc) = 1
@@ -59,6 +60,7 @@ final as ( -- joins together all tables with Deel Org chart as the spine
         su.user_id as salesforce_user_id,
         zu.user_id as zendesk_user_id,
         pc.hris_profile_id,
+        p.user_id as deel_user_id,
 
         -- Org Chart Dimensions
         org.deel_work_email,

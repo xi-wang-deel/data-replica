@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: int_user_profile_events_daily
+    description:  |
+        Data Owner: Hannah Webb [Central Ops]
+        
+        This table tracks the number of actions that Deel employees do on profiles on a daily basis. One row per actioner per day.
+        This is primarily for Fintech and Payops team members as they carry out various payment related tasks on profiles in admin.
+
+    columns:
+      - name: user_id
+        description: |
+          {{ doc("int_user_profile_events_daily__user_id") }}
+
+      - name: date
+        description: |
+          {{ doc("int_user_profile_events_daily__date") }}
+
+      - name: invoices_payment_approved_profile_events
+        description: |
+          {{ doc("int_user_profile_events_daily__invoices_payment_approved_profile_events") }}
+
+      - name: invoices_processed_profile_events
+        description: |
+          {{ doc("int_user_profile_events_daily__invoices_processed_profile_events") }}
+
+      - name: invoices_refunded_profile_events
+        description: |
+          {{ doc("int_user_profile_events_daily__invoices_refunded_profile_events") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("int_user_profile_events_daily__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: withdrawal_notification_updated_profile_events
+        description: |
+          {{ doc("int_user_profile_events_daily__withdrawal_notification_updated_profile_events") }}
+
+      - name: withdrawals_cancelled_profile_events
+        description: |
+          {{ doc("int_user_profile_events_daily__withdrawals_cancelled_profile_events") }}
+
+      - name: withdrawals_paid_profile_events
+        description: |
+          {{ doc("int_user_profile_events_daily__withdrawals_paid_profile_events") }}

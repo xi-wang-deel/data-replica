@@ -35,6 +35,7 @@ tickets_field_history as (
 ticket_comments as (
     select *
     from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
+    where role = 'agent'
 ),
 
 date_spine as (
@@ -159,28 +160,28 @@ last_daily_updates as ( -- gets the state of the ticket at the end of the day in
 ticket_activity_joined as ( -- creates a ticket x user x date spine for the days that an "action" happened
     select
         ticket_id,
-        assigned_user_id as user_id,
+        assigned_user_id::string as user_id,
         solved_date as date
     from
         solved_tickets
     union
     select
         ticket_id,
-        sla_breach_assignee_id as user_id,
+        sla_breach_assignee_id::string as user_id,
         sla_breach_date as date
     from
         ticket_sla_count
     union
     select
         ticket_id,
-        first_escalation_assignee_id as user_id,
+        first_escalation_assignee_id::string as user_id,
         first_escalated_date as date
     from
         tickets
     union
     select
         ticket_id,
-        commenter_user_id as user_id,
+        commenter_user_id::string as user_id,
         comment_created_date as date
     from
         ticket_comment_count
@@ -196,7 +197,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['date_spine.date', 't.ticket_id']) }} as ticket_day_key,
         {{ dbt_utils.generate_surrogate_key(['date_spine.date', 'ta.user_id']) }} as agent_day_key,
         t.ticket_id,
-        coalesce(ta.user_id::string, 'no_user_attributed') as agent_user_id,
+        coalesce(ta.user_id, 'no_user_attributed') as agent_user_id,
         daily_update.assigned_user_id as eod_assigned_agent_id,
         daily_update.assigned_group_id as eod_group_id,
         t.ticket_linked_organization_id,
