@@ -21,6 +21,7 @@ with final as (
         primary_product_code,
         new_revenue_type,
         new_revenue_stream,
+        recognition_date_source,
 
         -- Numbers
         active,
