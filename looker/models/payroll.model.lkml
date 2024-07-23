@@ -540,6 +540,15 @@ explore: dim_gp_employments {
     sql_where:  ${fact_hris_termination_details.type} = 'GLOBAL_PAYROLL' ;;
   }
 
+  join: agent_profile {
+    from: dim_profile
+    view_label: "Agent Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${agent_profile.profile_id} = ${fact_hris_termination_details.agent_profile_id} ;;
+    fields: [agent_profile.profile_id, agent_profile.email]
+  }
+
   join: gross_to_net_payroll_reports {
     view_label: "G2N"
     type: left_outer
