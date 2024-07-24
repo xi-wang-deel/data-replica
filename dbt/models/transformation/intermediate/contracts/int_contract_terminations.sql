@@ -209,7 +209,9 @@ all_contracts as (
         hris.is_vacation_days_confirmed_with_client as hris_termination_is_vacation_days_confirmed_with_client,
         hris.is_severance_confirmed_with_icp as hris_termination_is_severance_confirmed_with_icp,
         hris.is_end_date_confirmed_with_client as hris_termination_is_end_date_confirmed_with_client,
-        hris.prm_confirmed_at as hris_termination_prm_confirmed_at
+        hris.prm_confirmed_at as hris_termination_prm_confirmed_at,
+        hris.eligible_for_rehire_reason as hris_eligible_for_rehire_reason,
+        hris.is_eligible_for_rehire as hris_is_eligible_for_rehire
 
     from ic_eor_and_peo as iep
         full outer join hris_generic as hris
@@ -255,6 +257,7 @@ final as (
         ac.hris_termination_severance_type,
         ac.hris_termination_severance_time_unit,
         ac.hris_termination_severance_currency,
+        ac.hris_eligible_for_rehire_reason,
 
         -- Numerics
         ac.hris_termination_severance_amount,
@@ -272,6 +275,7 @@ final as (
         ac.hris_termination_is_vacation_days_confirmed_with_client,
         ac.hris_termination_is_severance_confirmed_with_icp,
         ac.hris_termination_is_end_date_confirmed_with_client,
+        ac.hris_is_eligible_for_rehire,
 
         -- Dates
         ac.termination_end_date::date as termination_end_date,

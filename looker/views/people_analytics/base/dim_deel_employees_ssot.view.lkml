@@ -12,7 +12,7 @@ view: dim_deel_employees_ssot {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:07/09/24;;
-## Updated date:07/19/24;;
+## Updated date:07/24/24;;
 ## Description:'';;
 
 #}
@@ -193,15 +193,15 @@ view: dim_deel_employees_ssot {
     description: "Address city"
   }
 
-  dimension: country_code {
+  dimension: residence_country_code {
     type: string
-    sql: ${TABLE}.country_code ;;
+    sql: ${TABLE}.residence_country_code ;;
     description: "Employment country code"
   }
 
-  dimension: country {
+  dimension: residence_country {
     type: string
-    sql: ${TABLE}.country ;;
+    sql: ${TABLE}.residence_country ;;
     description: "Employment country"
   }
 
@@ -289,10 +289,16 @@ view: dim_deel_employees_ssot {
     description: "The normalized annual amount for a variable compensation"
   }
 
-  dimension: target_annual_bonus_pct {
+  dimension: target_annual_bonus_pct_base_pay {
     type: string
-    sql: ${TABLE}.target_annual_bonus_pct ;;
-    description: "The percentage which the target annual bonus represents compared with the base compensation"
+    sql: ${TABLE}.target_annual_bonus_pct_base_pay ;;
+    description: "The percentage that the bonus corresponds to the base pay salary"
+  }
+
+  dimension: target_annual_bonus_pct_total_compensation {
+    type: string
+    sql: ${TABLE}.target_annual_bonus_pct_total_compensation ;;
+    description: "The percentage that the bonus corresponds to the total compensation (base pay + bonus amount)"
   }
 
   dimension: commission_effective_date {
@@ -325,12 +331,17 @@ view: dim_deel_employees_ssot {
     description: "The amount paid for the commission"
   }
 
-  dimension: commission_pct_split {
+  dimension: commission_pct_base_pay {
     type: string
-    sql: ${TABLE}.commission_pct_split ;;
-    description: "The percentage which the target commission represents compared with the base compensation"
+    sql: ${TABLE}.commission_pct_base_pay ;;
+    description: "The percentage that the commission corresponds to the base pay salary"
   }
 
+  dimension: commission_pct_ote {
+    type: string
+    sql: ${TABLE}.commission_pct_ote ;;
+    description: "The percentage that the commission corresponds to the OTE (base pay + commissions)"
+  }
 
   dimension: offer_accepted_date {
     type: string
@@ -349,6 +360,19 @@ view: dim_deel_employees_ssot {
     ]
     sql: ${TABLE}.start_date ;;
     description: "Start date of the person linked to the hris profile"
+  }
+
+  dimension_group: contract_start_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.contract_start_date ;;
+    description: ""
   }
 
   dimension: original_start_date {
@@ -376,6 +400,12 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.status ;;
     description: "Employment hiring status"
+  }
+
+  dimension: is_worker_active {
+    type: yesno
+    sql: ${TABLE}.is_worker_active ;;
+    description: "Boolean indicating if the worker is active. Checks if they have already started and didn't terminate yet."
   }
 
   dimension: is_contract_active_now {
@@ -612,13 +642,31 @@ view: dim_deel_employees_ssot {
   dimension: hris_termination_severance_amount {
     type: string
     sql: ${TABLE}.hris_termination_severance_amount ;;
-    description: ""
+    description: "The severance amount of the termination"
+  }
+
+  dimension: hris_eligible_for_rehire_reason {
+    type: string
+    sql: ${TABLE}.hris_eligible_for_rehire_reason ;;
+    description: "The reason indicating why the worker is eligible for being rehired"
+  }
+
+  dimension: hris_is_eligible_for_rehire {
+    type: yesno
+    sql: ${TABLE}.hris_is_eligible_for_rehire ;;
+    description: "Boolean indicating if the worker is eligible for being rehired"
   }
 
   dimension: legal_entity_name {
     type: string
     sql: ${TABLE}.legal_entity_name ;;
     description: "Legal entity name"
+  }
+
+  dimension: nationality {
+    type: string
+    sql: ${TABLE}.nationality ;;
+    description: "The nationality of the worker"
   }
 
   dimension: ethnicity {
@@ -754,7 +802,7 @@ view: dim_deel_employees_ssot {
     type: count
     drill_fields: [detail*]
   }
-
+  
 #}
 
 }

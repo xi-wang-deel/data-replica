@@ -77,6 +77,7 @@ final as (
         tsr.time_unit as severance_time_unit,
         tsr.amount as severance_amount,
         tsr.currency as severance_currency,
+        t.eligible_for_rehire_reason,
 
         -- Numerics
         t.confirmed_vacation_days_used,
@@ -90,6 +91,7 @@ final as (
         htc.is_vacation_days_confirmed_with_client,
         htc.is_severance_confirmed_with_icp,
         htc.is_end_date_confirmed_with_client,
+        t.is_eligible_for_rehire,
 
         -- Dates
 

@@ -167,12 +167,17 @@ hris_terminations as ( -- CTE for Terminations
     select
         contract_id,
         termination_reason,
+        case
+            when hris_termination_is_voluntary then 'Voluntary'
+            when hris_termination_is_voluntary = 'False' then 'Involuntary' end as
         termination_type,
         hris_termination_additional_details,
         termination_impact,
         hris_termination_executed_by,
         hris_termination_severance_amount,
         is_termination_addressable,
+        hris_is_eligible_for_rehire,
+        hris_eligible_for_rehire_reason,
         termination_end_date
     from {{ ref('int_contract_terminations') }}
 ),
@@ -266,10 +271,15 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
 
 direct_report_count as ( -- Counts the number of direct reports per Manager
     select
-        manager_hris_profile_id,
-        count(distinct hris_profile_id) as count_direct_reports
-    from hris_employees
-    where manager_hris_profile_id is not null
+        he.manager_hris_profile_id,
+        count(distinct he.hris_profile_id) as count_direct_reports
+    from hris_employees as he
+        left join hris_terminations as ht
+            on he.contract_id = ht.contract_id
+    where
+        he.manager_worker_id is not null
+        and he.start_date < current_date
+        and (coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) > current_date)
     group by all
 ),
 
@@ -323,12 +333,12 @@ final as (
         he.street,
         he.state_province,
         he.city,
-        he.country as country_code,
+        he.country as residence_country_code,
         case
             when co.country_name = 'The United States of America' then 'United States'
             else co.country_name
         end
-            as country,
+            as residence_country,
         he.contract_country as contract_country_code,
         case
             when coc.country_name = 'The United States of America' then 'United States'
@@ -351,19 +361,29 @@ final as (
         bonus.frequency as bonus_frequency,
         bonus.target_bonus_amount,
         bonus.target_bonus_annual_amount as target_annual_bonus,
-        round(bonus.target_bonus_annual_amount / base_annual_compensation, 2) as target_annual_bonus_pct,
+        round(bonus.target_bonus_annual_amount / base_annual_compensation, 2) as target_annual_bonus_pct_base_pay,
+        round(bonus.target_bonus_annual_amount / (base_annual_compensation + bonus.target_bonus_annual_amount), 2)
+            as target_annual_bonus_pct_total_compensation,
         commission.effective_date as commission_effective_date,
         commission.currency as commission_currency,
         commission.type as commission_type,
         commission.frequency as commission_frequency,
         commission.target_commission_amount as on_target_commission,
-        round(commission.target_commission_amount / base_annual_compensation, 2) as commission_pct_split,
+        round(commission.target_commission_amount / base_annual_compensation, 2) as commission_pct_base_pay,
+        round(commission.target_commission_amount / (base_annual_compensation + commission.target_commission_amount), 2) as commission_pct_ote,
         -- coalesce(commission.target_commission_amount,0) + coalesce(base_annual_compensation,0) + coalesce(bonus.target_bonus_annual_amount,0) as total_cash_compensation, --will be refactored to take into consideration different currencies
         null as offer_accepted_date,
         he.start_date,
+        he.contract_start_date,
         null as original_start_date,
         he.completion_date,
         he.hiring_status as status,
+        (
+            he.start_date < current_date
+            and (
+                coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) > current_date
+            )
+        ) as is_worker_active,
         he.is_contract_active_now,
         he.contract_type_main,
         case when he.contract_type_main = 'ic' then 'contractor' else 'fte' end as type,
@@ -401,7 +421,10 @@ final as (
         ht.termination_impact,
         ht.hris_termination_executed_by,
         ht.hris_termination_severance_amount,
+        ht.hris_eligible_for_rehire_reason,
+        ht.hris_is_eligible_for_rehire,
         he.legal_entity_name,
+        he.nationality,
         he.ethnicity,
         he.gender,
         null as eeo_reporting_classification,

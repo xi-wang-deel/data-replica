@@ -122,13 +122,13 @@ models:
         description: |
           {{ doc('stg_deel_public__addresses__city') }}
           
-      - name: country_code
+      - name: residence_country_code
         description: |
-          {{ doc('dim_deel_employees_hris__country_code') }}
+          {{ doc('dim_deel_employees_hris__residence_country_code') }}
           
-      - name: country
+      - name: residence_country
         description: |
-          {{ doc('dim_deel_employees_hris__country') }}
+          {{ doc('dim_deel_employees_hris__residence_country') }}
           
       - name: contract_country_code
         description: |
@@ -449,3 +449,39 @@ models:
       - name: termination_type
         description: |
           {{ doc('contract_terminations__termination_type') }}
+
+      - name: is_worker_active
+        description: |
+          {{ doc('dim_deel_employees_hris__is_worker_active') }}
+
+      - name: nationality
+        description: |
+          {{ doc('dim_deel_employees_hris__nationality') }}
+
+      - name: hris_is_eligible_for_rehire
+        description: |
+          {{ doc('dim_deel_employees_hris__hris_is_eligible_for_rehire') }}
+
+      - name: hris_eligible_for_rehire_reason
+        description: |
+          {{ doc('dim_deel_employees_hris__hris_eligible_for_rehire_reason') }}
+
+      - name: hris_termination_severance_amount
+        description: |
+          {{ doc('dim_deel_employees_hris__hris_termination_severance_amount') }}
+
+      - name: target_annual_bonus_pct_base_pay
+        description: |
+          {{ doc('dim_deel_employees_hris__target_annual_bonus_pct_base_pay') }}
+
+      - name: target_annual_bonus_pct_total_compensation
+        description: |
+          {{ doc('dim_deel_employees_hris__target_annual_bonus_pct_total_compensation') }}
+
+      - name: commission_pct_base_pay
+        description: |
+          {{ doc('dim_deel_employees_hris__commission_pct_base_pay') }}
+
+      - name: commission_pct_ote
+        description: |
+          {{ doc('dim_deel_employees_hris__commission_pct_ote') }}

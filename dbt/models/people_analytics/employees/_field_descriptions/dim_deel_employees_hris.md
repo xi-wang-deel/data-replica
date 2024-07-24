@@ -48,11 +48,11 @@ The passport number of the person linked to the hris profile
 The full address (street, city, state_province, zip, country) of the worker
 {% enddocs %}
 
-{% docs dim_deel_employees_hris__country_code %}
+{% docs dim_deel_employees_hris__residence_country_code %}
 Employment country code
 {% enddocs %}
 
-{% docs dim_deel_employees_hris__country %}
+{% docs dim_deel_employees_hris__residence_country %}
 Employment country
 {% enddocs %}
 
@@ -334,4 +334,40 @@ Boolean indicating if the worker is a hybrid
 
 {% docs dim_deel_employees_hris__region_tier %}
 Tier of the region
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__is_worker_active %}
+Boolean indicating if the worker is active. Checks if they have already started and didn't terminate yet.
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__nationality %}
+The nationality of the worker
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__hris_is_eligible_for_rehire %}
+Boolean indicating if the worker is eligible for being rehired
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__hris_eligible_for_rehire_reason %}
+The reason indicating why the worker is eligible for being rehired
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__hris_termination_severance_amount %}
+The severance amount of the termination
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__target_annual_bonus_pct_base_pay %}
+The percentage that the bonus corresponds to the base pay salary
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__target_annual_bonus_pct_total_compensation %}
+The percentage that the bonus corresponds to the total compensation (base pay + bonus amount)
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__commission_pct_base_pay %}
+The percentage that the commission corresponds to the base pay salary
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__commission_pct_ote %}
+The percentage that the commission corresponds to the OTE (base pay + commissions)
 {% enddocs %}

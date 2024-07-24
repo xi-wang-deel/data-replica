@@ -51,8 +51,8 @@ First element: SSOT Value, Second element: Corresponding HRIS Value.
 When the second element has only 1 item, finish the entry with a comma (See 'Inactive' example)
 */
 
-{%- set ns = namespace(status_condition = "", type_condition = "") %}
-
+{%- set ns = namespace(status_condition = "", type_condition = "", ) %}
+{%set added_columns = ["work_email","worker_number"] %}
 {%- set worker_status_mapping = 
     [
       (('ACTIVE'),('active', 'offboarding', 'draft', 'Pending invite', 'Quote Requires Changes', 'onboarding_overdue', 'invited')),
@@ -97,15 +97,14 @@ If the column needs the standard where condition, just add "" to the third entry
     [
 ("acquired_org","acquired_org",""),
 ("address_line_1_2","street",""),
-("base_comp","base_annual_compensation","abs(( hris.base_annual_compensation - coalesce(try_cast(ssot.base_comp as number), 0)
-        )) >= 1"),
+("base_comp","base_annual_compensation","abs(( hris_value - coalesce(try_cast(ssot_value as number), 0))) >= 1"),
 ("country","contract_country",""),
 ("country_code","contract_country_code",""),
 ("currency_code","base_pay_currency",""),
-("title","job_title",""),
+("title","job_title","lower(trim(ssot_value)) != lower(trim(hris_value))"),
 ("start_date","start_date","to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD') != trim(hris_value::varchar)"),
 ("teams","team_name",""),
-("personal_email","personal_email",""),
+("personal_email","personal_email","lower(trim(ssot_value)) != lower(trim(hris_value))"),
 ("ats_req_number","ats_request_number",""),
 ("source_ats","source_ats",""),
 ("rehire","is_rehire","trim(hris_value) != substr(ssot_value,1,3)"),
@@ -113,6 +112,50 @@ If the column needs the standard where condition, just add "" to the third entry
 ("status","status",ns.status_condition),
 ("type","contract_type_main",ns.type_condition),
 ("date_of_birth","date_of_birth","to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD') != trim(hris.date_of_birth::varchar)"),
+("city", "city",""),
+("department", "department",""),
+("dietary_restrictions", "dietary_restrictions","regexp_replace(ssot_value, '\\s+', ' ') != regexp_replace(hris_value, '\\s+', ' ')"),
+("end_date", "termination_end_date","to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD') != trim(hris_value::varchar)"),
+("full_address", "full_address",""),
+("identified_gender", "gender",""),
+("is_a_manager", "is_manager",""),
+("legal_entity", "legal_entity_name","lower(trim(ssot_value)) != lower(trim(hris_value))"),
+("level", "seniority_level",""),
+("manager_email", "manager_work_email","lower(trim(ssot_value)) != lower(trim(hris_value))"),
+("manager_worker_id", "manager_worker_id",""),
+("original_start_date_m_a", "original_start_date",""),
+("passport_number_or_id_number", "passport_number","lower(trim(ssot_value)) != lower(trim(hris_value))"),
+("phone_number", "phone_number","regexp_replace(ssot_value, '[^0-9]', '', 1, 0) != regexp_replace(hris_value, '[^0-9]', '', 1, 0)"),
+("preferred_first_name", "preferred_first_name",""),
+("preferred_full_name", "preferred_name",""),
+("preferred_last_name", "preferred_last_name",""),
+("region", "region",""),
+("sales_product_line", "sales_product_line",""),
+("sales_region", "sales_region",""),
+("sales_sales_team", "sales_team",""),
+("sales_segment", "sales_segment",""),
+("severance_amount", "hris_termination_severance_amount",""),
+("source_ats", "source_ats",""),
+("ssn_tid", "ssn","replace(trim(ssot_value),'-') != replace(trim(hris_value),'-')"),
+("state_code", "state_province",""),
+("t_shirt_size", "tshirt_size",""),
+("termination_details", "hris_termination_additional_details",""),
+("termination_impact", "termination_impact","lower(trim(ssot_value)) != lower(trim(hris_value))"),
+("termination_reason_code", "termination_reason",""),
+("termination_type", "termination_type","lower(trim(ssot_value)) != lower(trim(hris_value))"),
+("timezone_utc", "timezone",""),
+("what_is_your_gender_", "gender",""),
+("what_is_your_race_ethnicity_", "ethnicity",""),
+("work_email", "work_email","lower(trim(ssot_value)) != lower(trim(hris_value))"),
+("worker_number", "worker_id",""),
+("currency_code", "bonus_currency","lower(trim(ssot_value)) != lower(trim(hris_value)) and hris_value is not null"),
+("currency_code", "commission_currency","lower(trim(ssot_value)) != lower(trim(hris_value)) and hris_value is not null"),
+("target_annual_bonus","target_annual_bonus","abs((hris_value - coalesce(try_cast(ssot_value as number), 0))) >= 1"),
+("on_target_commission","on_target_commission","abs((hris_value - coalesce(try_cast(ssot_value as number), 0))) >= 1"),
+("target_annual_bonus_","target_annual_bonus_pct_base_pay","abs((hris_value - coalesce(try_cast(ssot_value as number), 0))) >= 0.1"),
+("commission_split","commission_pct_base_pay","abs((hris_value - coalesce(try_cast(ssot_value as number), 0))) >= 0.1"),
+("nationality","nationality",""),
+("eligible_for_rehire","hris_is_eligible_for_rehire","to_boolean(ssot_value) != hris_value"),
 
     ]
     -%}
@@ -127,16 +170,43 @@ if its value is a null
       "acquired_org",
       "source_ats",
       "rehire",
-      "referred_by"
+      "referred_by",
+      "end_date",
+      "identified_gender",
+      "original_start_date_m_a",
+      "severance_amount",
+      "termination_details",
+      "termination_impact",
+      "termination_reason_code",
+      "termination_type",
+      "dietary_restrictions",
+      "t_shirt_size",
+      "passport_number_or_id_number",
+      "sales_product_line",
+      "sales_region",
+      "sales_sales_team",
+      "sales_segment",
+      "ssn_tid",
+      "what_is_your_gender_",
+      "what_is_your_race_ethnicity_",
+      "state_province_prefecture",
+      "target_annual_bonus_",
+      "commission_split",
+      "on_target_commission",
+      "target_annual_bonus",
+      "eligible_for_rehire"
+
     ]
-    -%}
+    %}
 
 with filtered_ssot_data AS ( --filter out entries with both worker number and email invalid
   select 
   work_email,
   worker_number,
   {%- for ssot_column, hris_column, condition in columns_to_check %}
-    {{ssot_column }}{%- if not loop.last %},
+    {%- if ssot_column not in added_columns %}
+    {{ssot_column}}{%- if not loop.last %}, {% set added_columns = added_columns.append(ssot_column) %}
+    {%- endif %}
   {%- endif %}
   {%- endfor %} 
   from people_analytics_raw.google_sheets.hris_ssot_spreadsheet
@@ -144,7 +214,11 @@ with filtered_ssot_data AS ( --filter out entries with both worker number and em
 ),
 
 {%- for ssot_column, hris_column, condition in columns_to_check %}
- {{ssot_column | lower}}_check as (
+ {%- if ssot_column != 'currency_code' %} {# currency code is an exception column that will be compared to more than one column from HRIS #}
+ {{ssot_column | lower}}_check 
+ {%- else %}
+{{hris_column | lower}}_check 
+{%- endif %} as (
     select
         hris.worker_id::varchar as worker_id,
         ssot.work_email as ssot_email,
@@ -153,7 +227,11 @@ with filtered_ssot_data AS ( --filter out entries with both worker number and em
         hris.preferred_name,
         hris.is_contract_active_now,
         hris.contract_type_main,
-        '{{ssot_column | lower}}_check' as data_check_name,
+{%- if ssot_column != 'currency_code' %} {# currency code is an exception column that will be compared to more than one column from HRIS #}
+        '{{ssot_column | lower}}_check'
+{%- else %}
+        '{{hris_column | lower}}_check'
+{%- endif %} as data_check_name,
         ssot.{{ssot_column | lower}}::varchar as ssot_value,
         hris.{{hris_column | lower}}::varchar as hris_value,
         hris.acquired_org,
@@ -172,17 +250,21 @@ with filtered_ssot_data AS ( --filter out entries with both worker number and em
     {%- else %}
       {{condition}}
     {%- endif %}
-    {%- if ssot_column not in can_be_null_columns %}
+    {%- if ssot_column not in can_be_null_columns and hris_column not in ('commission_currency', 'bonus_currency') %}
     or (concat(ssot_value, hris_value) is null) 
     {%- endif %}
 ) {%- if not loop.last -%}, {% endif %} 
 {% endfor %}
 
 , union_checks as (
-    {%- for ssot_column, _, _ in columns_to_check %}
+    {%- for ssot_column, hris_column, _ in columns_to_check %}
     select *
     from
-        {{ssot_column | lower}}_check
+    {%- if ssot_column != 'currency_code' %} {# currency code is an exception column that will be compared to more than one column from HRIS #}
+      {{ssot_column | lower}}_check 
+    {%- else %}
+      {{hris_column | lower}}_check 
+    {%- endif %} 
     {%- if not loop.last %} 
     union all 
     {%- endif %}
