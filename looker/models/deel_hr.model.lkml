@@ -109,12 +109,12 @@ explore: time_off_requests {
     sql_on: ${time_off_requests.requestor_profile_id} = ${dim_eor_contracts.employee_profile_id} and ${dim_eor_contracts.termination_status} is null;;
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     type: left_outer
     relationship: one_to_one
-    fields: [fact_contracts.contract_oid, fact_contracts.contract_type, fact_contracts.admin_dash_link, fact_contracts.client_profile_id, fact_contracts.contract_type_group, fact_contracts.country, fact_contracts.effective_date_date, fact_contracts.worker_name]
+    fields: [dim_contracts.contract_oid, dim_contracts.contract_type, dim_contracts.admin_dash_link, dim_contracts.client_profile_id, dim_contracts.contract_type_group, dim_contracts.country, dim_contracts.effective_date, dim_contracts.worker_name]
     #JOIN TO BE CHANGED
-    sql_on: ${dim_eor_contracts.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${dim_eor_contracts.contract_id} = ${dim_contracts.contract_id} ;;
   }
 }
 
@@ -200,24 +200,24 @@ explore: hris_termination_steps {
 
 explore: hris_termination_details {
   from: fact_hris_termination_details
-  join: fact_contracts {
+  join: dim_contracts {
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} = ${hris_termination_details.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${hris_termination_details.contract_id} ;;
   }
 
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_contracts.organization_id} = ${organization.organization_id} ;;
+    sql_on: ${dim_contracts.organization_id} = ${organization.organization_id} ;;
   }
 
   join: dim_legal_entity {
     view_label: "Legal Entity"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
 
@@ -260,21 +260,21 @@ explore: deel_hr_hris_profiles{
     sql_on: ${equities.hris_profile_id} = ${deel_hr_hris_profiles.hris_profile_id} ;;
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Hris profiles contract details"
     type: left_outer
-    sql_on: ${deel_hr_hris_profiles.hris_profile_id} = ${fact_contracts.hris_profile_id} ;;
+    sql_on: ${deel_hr_hris_profiles.hris_profile_id} = ${dim_contracts.hris_profile_id} ;;
     relationship: one_to_many
-    fields: [fact_contracts.contract_id,
-      fact_contracts.hris_profile_id,
-      fact_contracts.contract_type_group,
-      fact_contracts.status,
-      fact_contracts.country,
-      fact_contracts.client_profile_id,
-      fact_contracts.admin_dash_link,
-      fact_contracts.is_contract_terminated,
-      fact_contracts.completed_at_date,
-      fact_contracts.contract_oid
+    fields: [dim_contracts.contract_id,
+      dim_contracts.hris_profile_id,
+      dim_contracts.contract_type_group,
+      dim_contracts.status,
+      dim_contracts.country,
+      dim_contracts.client_profile_id,
+      dim_contracts.admin_dash_link,
+      dim_contracts.is_termination_executed,
+      dim_contracts.end_date,
+      dim_contracts.contract_oid
       ]
   }
 
@@ -313,7 +313,7 @@ explore: deel_hr_hris_profiles{
     from: dim_country
     view_label: "Contractor Country"
     relationship: many_to_one
-    sql_on: ${fact_contracts.country} = ${contractor_country.alpha_2} ;;
+    sql_on: ${dim_contracts.country} = ${contractor_country.alpha_2} ;;
   }
 
   join: client {
@@ -322,7 +322,7 @@ explore: deel_hr_hris_profiles{
     type: left_outer
     relationship: many_to_one
     fields: [client.profile_id , client.country]
-    sql_on: ${fact_contracts.client_profile_id} = ${client.profile_id} ;;
+    sql_on: ${dim_contracts.client_profile_id} = ${client.profile_id} ;;
   }
 
   join: client_country {
@@ -356,12 +356,12 @@ explore: deel_time_tracking_new {
   #   sql_on: ${deel_time_tracking_new.contract_oid} =  ${contracts_activity.contract_oid} ;;
   # }
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     relationship: one_to_one
-    sql_on: ${deel_time_tracking_new.contract_oid} =  ${fact_contracts.contract_oid} ;;
+    sql_on: ${deel_time_tracking_new.contract_oid} =  ${dim_contracts.contract_oid} ;;
   }
 
   join: organization {
@@ -369,7 +369,7 @@ explore: deel_time_tracking_new {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.organization_id} = ${organization.id} ;;
+    sql_on: ${dim_contracts.organization_id} = ${organization.id} ;;
   }
 }
 
