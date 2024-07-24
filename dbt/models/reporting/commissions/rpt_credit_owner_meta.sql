@@ -42,6 +42,17 @@ final as (
         su.manager as owner_manager_sfdc,
         m.manager_email as owner_manager_email_deelhr,
         m.job_title as owner_job_title,
+        su.role,
+        case
+            when su.role = 'Global Workforce Consultant' then 'Expansion'
+            when su.role = 'Account Executive' then 'New Business'
+            when
+                (
+                    su.role in ('Head of Sales', 'Account Executive (Hybrid)', 'Country Leader')
+                    or su.role like any ('Team Lead, %', 'Manager, %', ' Director, %')
+                )
+                then 'Both' -- this needed as there are roles that should not be credited at all e.g. Sales Engineer
+        end as crediting_role,
         case
             when su.segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB', 'ALL')
                 then 180
@@ -75,7 +86,8 @@ final as (
             'Senior Account Executive, SMB',
             'Senior Manager, Account Executive, SMB',
             'Senior Manager, Account Executive, SMB-MM'
-        ) as is_new_biz_ae
+        ) as is_new_biz_ae,
+        true as is_primary_territory -- this is true for now until we have the field added to Salesforce
     from salesforce_users as su
         left join deelhr_manager as m
             on su.email = m.work_email

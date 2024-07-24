@@ -93,6 +93,7 @@ pre_audit as ( -- Adds crediting window exception rules
         om.owner_manager_sfdc as credited_owner_manager,
         om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
         om.owner_job_title as credited_owner_job_title,
+        om.crediting_role,
         case
             when e.exception_days is null
                 then o.credit_status
@@ -111,7 +112,8 @@ pre_audit as ( -- Adds crediting window exception rules
         end as is_window_exception,
         e.exception_days as requested_exception_days,
         false as is_audit_override,
-        null as audit_file_row
+        null as audit_file_row,
+        om.is_primary_territory
 
     from sales_crediting_arr as o
         left join greatest_exception as e
@@ -159,6 +161,7 @@ audit_overrides as (
         om.owner_manager_sfdc as credited_owner_manager,
         om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
         om.owner_job_title as credited_owner_job_title,
+        om.crediting_role,
         coalesce(
             la.credit_status,
             case
@@ -176,7 +179,8 @@ audit_overrides as (
         false as is_window_exception,
         null as requested_exception_days,
         true as is_audit_override,
-        la._row as audit_file_row
+        la._row as audit_file_row,
+        om.is_primary_territory
     from override_mapped_audit_log_adjustment as la
         left join rpt_credit_owner_meta as om
             on
@@ -194,7 +198,14 @@ unified as (
 final as (
     select
         row_number() over (order by credit_at, organization_id, contract_id, crediting_value_rule, uid) as id,
-        *
+        *,
+        case
+            when crediting_role = 'Expansion' and credit_status = 'Expansion' then true
+            when crediting_role = 'New Business' and credit_status = 'New' then true
+            when crediting_role = 'Both' then true
+            else false
+        end as is_credit_status_due,
+        is_credit_status_due and is_primary_territory as is_credited
     from unified
     where credit_at >= '2024-05-01' -- Show only May forward
 )

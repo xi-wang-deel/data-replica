@@ -246,10 +246,8 @@ core_crediting as (
         case
             when ct.contract_category = 'eor' and ct.eor_exclusivity_end is not null
                 then 'eor_exclusivity'
-            when ct.contract_category = 'eor' and ct.eor_type = 'deel'
+            when ct.contract_category = 'eor'
                 then 'eor_deel'
-            when ct.contract_category = 'eor' and ct.eor_type in ('partner', 'affiliate')
-                then 'eor_partner'
             when ct.contract_category = 'shield' and ct.contract_type_group = 'fixed'
                 then 'shield_fixed'
             when ct.contract_category = 'shield' and ct.contract_type_group != 'fixed'
@@ -277,7 +275,7 @@ core_crediting as (
             -- EOR Deposit Waived
             when ct.contract_category = 'eor' and (ct.eor_first_deposit_paid_at is null or ct.first_payroll_at < ct.eor_first_deposit_paid_at)
                 then ct.first_payroll_at
-            -- EOR (+ Exclusvity & Partner/Affiliate)
+            -- EOR (+ Exclusvity)
             when ct.contract_category = 'eor'
                 then ct.eor_first_deposit_paid_at
             -- Shield Fixed
@@ -290,8 +288,6 @@ core_crediting as (
         case crediting_value_rule
             when 'eor_deel'
                 then coalesce(ct.eor_management_fee_usd, ct.pricing_plan_fee)
-            when 'eor_partner'
-                then 250
             when 'eor_exclusivity'
                 then 250
             when 'contractor'
@@ -442,6 +438,26 @@ contractor_services_crediting as ( -- Gets the contractor services crediting val
         and c.contract_category = 'contractor'
 ),
 
+-- ENTITY SETUP CREDITING
+entity_setup_crediting as ( -- Gets the entity setup crediting value based on revenue per organization
+    select
+        r.organization_id,
+        r.contract_id,
+        'organization' as contract_category,
+        'entity_setup' as crediting_value_rule,
+        r.revenue_stream_id,
+        i.paid_at as credit_at,
+        sum(r.revenue_in_usd) / 12 as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['r.organization_id', 'crediting_value_rule', 'r.invoice_id']) }} as uid
+    from fact_revenues as r
+        left join fact_invoices as i
+            on r.invoice_id = i.invoice_id
+    where
+        r.revenue_stream_id = 111
+        and i.paid_at is not null
+    group by all
+),
+
 -- BACKGROUND CHECKS CREDITING
 background_checks_crediting as ( -- Gets the background checks crediting value based on revenue per organization
     select
@@ -508,7 +524,8 @@ consulting_crediting as ( -- Gets the crediting value for consulting services ba
     )
 ),
 
--- HOFY CREDITING
+/*
+-- HOFY CREDITING -- removing from the code as per request in July
 hofy_crediting as ( -- Gets the Hofy crediting value based on revenue per organization
     select
         r.organization_id,
@@ -525,7 +542,7 @@ hofy_crediting as ( -- Gets the Hofy crediting value based on revenue per organi
     where r.revenue_stream_id in (70, 40)
     qualify row_number() over (partition by r.organization_id order by i.issued_at) = 1
 ),
-
+*/
 peo_payments as ( -- Aggregates PEO invoices by payment date and issue month
     select
         organization_id,
@@ -791,11 +808,13 @@ unified as ( -- Unites as crediting CTEs
     union all
     select * from background_checks_crediting
     union all
+    select * from entity_setup_crediting
+    union all
     select * from equity_crediting
+    --union all 
+    --select * from hofy_crediting -- hofy removed from credit from July comp
     union all
     select * from consulting_crediting
-    union all
-    select * from hofy_crediting
     union all
     select * from gp_crediting
     union all
@@ -851,7 +870,8 @@ original as (
             when u.credit_at::date <= crediting_window_end
                 then 'New'
             else 'Expansion'
-        end as credit_status
+        end as credit_status,
+        om.is_primary_territory
 
     from unified as u
         left join rpt_account_attribution_daily as ad
