@@ -68,13 +68,10 @@ explore: fact_organization_product_monthly {
   }
 }
 
-explore: fact_region_monthly {
-  label: "Metrics Cube - Dimensions -> Month / Region / SubRegion / Segment / BU / Product"
-  description: "This is an experimental explore. It is a metrics cube with pre-calculated metrics at each different permutation of the five dimensions. The metrics are GTM and Revenue focused."
-  required_access_grants: [can_view_region_model]
-}
 
 explore: fact_region_segment_product_monthly {
+  label: "Core Deel KPIs (Monthly KPIs by Region + Segment + Product)"
+  view_label: ">> Core Deel KPIs - by Region / Sub-Region / Segment / BU / Product"
   description: "This is an experimental explore on Month / Region / SubRegion / Segment / BU / Product. The metrics are GTM and Revenue focused."
   join: fact_region_segment_monthly {
     relationship: many_to_one
