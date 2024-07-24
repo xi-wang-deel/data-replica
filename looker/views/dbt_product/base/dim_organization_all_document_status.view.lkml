@@ -90,6 +90,21 @@ view: dim_organization_all_document_status {
     description: "Time of Document Submission"
   }
 
+  dimension_group: reviewed_at{
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reviewed_at;;
+    description: "Time of Document Reviewed"
+  }
+
   dimension_group: approved_at {
     type: time
     timeframes: [
@@ -101,7 +116,7 @@ view: dim_organization_all_document_status {
       quarter,
       year
     ]
-    sql: case when ${document_compliance_status} = 'APPROVED' ${TABLE}.reviewed_at  else null end;;
+    sql: case when ${document_compliance_status} = 'APPROVED' then ${reviewed_at_raw}  else null end;;
     description: "Time of Document Approved"
   }
 
@@ -116,7 +131,7 @@ view: dim_organization_all_document_status {
       quarter,
       year
     ]
-    sql: case when ${document_compliance_status} = 'REJECTED' ${TABLE}.reviewed_at  else null end;;
+    sql: case when ${document_compliance_status} = 'REJECTED' then ${reviewed_at_raw}  else null end;;
     description: "Time of Document Rejected"
   }
 
@@ -174,6 +189,24 @@ view: dim_organization_all_document_status {
     hidden: no
     type: count
     drill_fields: [detail*]
+  }
+
+  measure: time_to_submission {
+    type: median
+    sql: datediff('d', ${requested_at_date}, ${submitted_at_date}) ;;
+    description: "Median number of days between request and submition the document"
+  }
+
+  measure: time_to_review {
+    type: median
+    sql: datediff('d', ${requested_at_date}, ${reviewed_at_date}) ;;
+    description: "Median number of days between request and review the document"
+  }
+
+  measure: time_to_approval {
+    type: median
+    sql: datediff('d', ${requested_at_date}, ${approved_at_date}) ;;
+    description: "Median number of days between request and approval the document"
   }
 
 #}
