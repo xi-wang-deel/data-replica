@@ -15,6 +15,7 @@ include: "../views/dbt_deel_peo/base/prism_resource_requests.view.lkml"
 include: "../views/dbt_deel_peo/base/fact_peo_user_events_pivoted.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
+include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
 include: "../views/dbt_contracts/*/*.view.lkml"
 
 ################
@@ -128,5 +129,13 @@ explore: peo_contracts {
     type: left_outer
     relationship: one_to_many
     sql_on: ${salesforce_opportunities.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+
+  join: account_peo_onboarding_manager {
+    from: salesforce_users
+    fields: [name]
+    view_label: "PEO Onboarding Manager"
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.peo_obm_id} = ${account_peo_onboarding_manager.user_id} ;;
   }
 }
