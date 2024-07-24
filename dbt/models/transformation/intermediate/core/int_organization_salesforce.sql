@@ -59,7 +59,6 @@ final as (
             else 'No SF Data'
         end as company_size_segment,
         salesforce_accounts.account_csm_segment,
-        salesforce_accounts.csm_journey,
         salesforce_accounts.account_industry as industry,
         account_owners.name as account_owner,
         account_owners.email as account_owner_email,

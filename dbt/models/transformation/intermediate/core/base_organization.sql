@@ -510,6 +510,13 @@ usp_enablement as (
     group by 1
 ),
 
+csm_journey_gainsight as (
+    select distinct
+        organization_id,
+        csm_journey
+    from {{ ref('stg_gainsight_deel__company') }}
+),
+
 final as (
     select
         -- IDs
@@ -578,7 +585,7 @@ final as (
         salesforce_accounts.main_poc_territory,
         salesforce_accounts.sf_onboarding_status,
         salesforce_accounts.sf_stage,
-        salesforce_accounts.csm_journey,
+        gs.csm_journey,
         org.eor_early_invoice_currency,
         eaa.engage_apps_active_list,
         org.screening_status,
@@ -805,6 +812,8 @@ final as (
             on org.organization_id = ccs.organization_id
         left join usp_enablement as usp
             on org.organization_id = usp.organization_id
+        left join csm_journey_gainsight as gs
+            on org.organization_id = gs.organization_id
 )
 
 select *

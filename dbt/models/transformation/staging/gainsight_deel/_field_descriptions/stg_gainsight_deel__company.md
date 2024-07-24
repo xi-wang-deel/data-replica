@@ -49,3 +49,14 @@ Seniority level (1-5) of client's finance stakeholder.
 {% docs stg_gainsight_deel__company__stakeholder_seniority_level_hr %}
 Seniority level (1-5) of client's HR stakeholder.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__company__csm_journey %}
+Gainsight calculates CSM Journey = CSM Owned if:
+CSM Client Segment =! SMB - Pooled Scale
+Status = Active
+Stage =! Onboarding
+OR if:
+Status = Active
+First Payment Date > Last 30 days (aka 30+ days ago)
+If neither of these groups of arguments are true, the Company's CSM Journey is set to Escalations Only.
+{% enddocs %}

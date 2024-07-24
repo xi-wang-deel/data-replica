@@ -109,10 +109,6 @@ CS Client Segmentation of an account, based on a mix of metrics like customer si
 [Documentation Link](https://docs.google.com/document/d/1IZM-KdvNQ5WAGhFrg5xirB8bMD7SW3SeJZ70tKwoXXE/edit#heading=h.suzd1yj36vjt)
 {% enddocs %}
 
-{% docs stg_salesforce_deel_accounts__account_csm_journey %}
-The account's csm journey which is a filter between Escalations Only / CSM Owned accounts
-{% enddocs %}
-
 {% docs stg_salesforce_deel_accounts__account_company_size_segment %}
 SMB / MM / ENT; mapped from account company size (SMB - 1-200 ; MM - 201-2000 ; ENT - 2001+)
 {% enddocs %}

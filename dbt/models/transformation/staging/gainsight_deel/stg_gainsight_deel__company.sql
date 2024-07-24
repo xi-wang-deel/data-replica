@@ -21,6 +21,7 @@ with final as (
         stage as gs_onboarding_stage,
         finance_sponsor_score_gc as stakeholder_seniority_level_finance,
         hr_sponsor_score_gc as stakeholder_seniority_level_hr,
+        csm_journey_gc as csm_journey,
 
         -- Dates
         created_date::date as created_date,

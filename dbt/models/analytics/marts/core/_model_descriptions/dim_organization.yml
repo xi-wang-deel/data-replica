@@ -132,7 +132,7 @@ models:
 
       - name: csm_journey
         description: |
-          {{ doc("stg_salesforce_deel_accounts__account_csm_journey") }}
+          {{ doc("stg_gainsight_deel__company__csm_journey") }}
 
       - name: industry
         description: |
@@ -258,10 +258,6 @@ models:
 
       - name: sf_stage
         description: ""
-
-      - name: csm_journey
-        description: |
-          {{ doc("base_organization__csm_journey") }}
 
       - name: netx_description
         description: |

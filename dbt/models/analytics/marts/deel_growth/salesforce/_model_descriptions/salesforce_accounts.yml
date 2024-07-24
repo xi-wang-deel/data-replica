@@ -69,10 +69,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_name") }}
 
-      - name: csm_journey
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__account_csm_journey") }}
-
       - name: account_website
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_website") }}

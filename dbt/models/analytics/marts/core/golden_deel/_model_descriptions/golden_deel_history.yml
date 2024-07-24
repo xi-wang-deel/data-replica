@@ -59,7 +59,7 @@ models:
 
       - name: csm_journey
         description: |
-          {{ doc("base_organization__csm_journey") }}
+          {{ doc("stg_gainsight_deel__company__csm_journey") }}
 
       - name: workflows_usage_level
         description: |

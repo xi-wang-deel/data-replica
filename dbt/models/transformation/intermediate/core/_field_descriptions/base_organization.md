@@ -26,10 +26,6 @@ Total number of employees associated with the company
 Id of the currently assigned SDR to the Account
 {% enddocs %}
 
-{% docs base_organization__csm_journey %}
-"The account's csm journey which is a filter between Escalations Only / CSM Owned accounts"
-{% enddocs %}
-
 {% docs base_organization__gs_company_id %}
 "Unique GSID of the Company, this Relationship is associated with"
 {% enddocs %}
