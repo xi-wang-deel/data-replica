@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: fact_pricing_applied
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Data Owner: Analytics Engineering
-
-      DEV Owner: None
-
-      Model Description: Mart model that brings together pricing configurations and pricing applied log records.
-
+      Mart model that brings together pricing configurations and pricing applied log records.
     columns:
       - name: unique_key
         description: "Primary key"

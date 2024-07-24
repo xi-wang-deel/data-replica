@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: fact_csat_ratings
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Owner: Michaela Luecke
       This table contains CSAT ratings of Deel products.
     columns:
       - name: review_id

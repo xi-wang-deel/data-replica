@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: dim_shareholders
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Data Owner: Javier Diez, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-
       Table that stores shareholders verification data
-
     columns:
       - name: shareholder_id
         description: |

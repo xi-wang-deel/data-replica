@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: dim_organization_profiles
+    meta:
+      owner: "{{ var('data_platform') }}"
     columns:
       - name: organization_profile_id
         tests:

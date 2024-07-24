@@ -2,7 +2,10 @@ version: 2
 
 models:
   - name: fact_contractor_activity
-    description: "Contractor activity table, each row is the contract activity (count of active contractor, etc. contracts) on a given day for a given contractor."
+    meta:
+      owner: "{{ var('data_platform') }}"
+    description: |
+      Contractor activity table, each row is the contract activity (count of active contractor, etc. contracts) on a given day for a given contractor.
     columns:
       - name: key
         description: "Primary key"

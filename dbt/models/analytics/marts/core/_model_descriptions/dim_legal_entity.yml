@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: dim_legal_entity
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Owner: Penko Atanaschev
       Table with dimensions for the Deel legal entities. Legal entities can be either companies or individuals.
       If its a company then it could be a singular entity for a single company or could be an entity from a multi entity company
       (could be a child, sister, or parent entity).

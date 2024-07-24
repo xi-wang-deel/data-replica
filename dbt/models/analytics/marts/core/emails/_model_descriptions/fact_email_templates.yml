@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: fact_email_templates
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Data Owner: Elijah Evans, Analytics Engineering Team
 
     columns:
       - name: template_id

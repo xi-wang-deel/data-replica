@@ -2,8 +2,10 @@ version: 2
 
 models:
   - name: fact_saas_fees
-    description: "Fact table of SaaS (software as a service) fees"
-    Owner: Guillermo Garcia
+    meta:
+      owner: "{{ var('data_platform') }}"
+    description: |
+      Fact table of SaaS (software as a service) fees
     columns:
       - name: saas_fees_id
         description: Technical ID

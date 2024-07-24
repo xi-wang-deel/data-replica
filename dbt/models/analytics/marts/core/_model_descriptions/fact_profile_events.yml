@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: fact_profile_events
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Owner: Anthony Li
       Table of profile events, usually triggered on Deel admin.
     columns:
       - name: profile_event_id

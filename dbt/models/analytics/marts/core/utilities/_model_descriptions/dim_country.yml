@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: dim_country
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Data Owner: Analytics Engineering Team
-      Slack Channel ID: C0514AZSN9Z
-
       Mart table that reads from the countries.csv seed file with each country and corresponding information
-
     columns:
       - name: alpha_2
         description: |

@@ -2,7 +2,10 @@ version: 2
 
 models:
   - name: fact_client_activity
-    description: "Client activity table, each row is the contract activity (count of active EOR, contractor, etc. contracts) on a given day for a given client."
+    meta:
+      owner: "{{ var('data_platform') }}"
+    description: |
+      Client activity table, each row is the contract activity (count of active EOR, contractor, etc. contracts) on a given day for a given client.
     columns:
       - name: key
         description: "Primary key"

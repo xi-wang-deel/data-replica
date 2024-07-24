@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_profile_notes
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-
-      Owner: Maciej Szturo
-
       Table contains all notes from Deel Platfrom Profiles.
     columns:
       - name: id

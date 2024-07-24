@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: dim_user
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Owner: Penko Atanaschev
       Table with dimensions for Deel Users.
       Users carry individual information. One user can have multiple profiles.
       For example: User john@doe.com can have a client profile and a contractor profile.

@@ -11,13 +11,16 @@ There should be **one unique `.yml` file per `.sql` model**, storing all files i
 <pre>
 
     - name: [model_name]
-        description: |
-         Data Owner: [Data Owner], [Data Team Vertical]
-
-         DEV Owner: [DEV Owner], [DEV Team]
-    
-         Model Description: [Brief summary describing the purpose of the model, the granularity, as well as any nuances to the model. Always explain what a single row of the model represents]
+      meta:
+        owner: "{{ var('data_vertical') }}"
+      description: |
+        [Brief summary describing the purpose of the model, the granularity, as well as any nuances to the model. Always explain what a single row of the model represents]
 </pre>
+
+Notes:
+- For <b>staging models</b>, it is extremely helpful to include a note about the Product/Development teams responsible for the production data.
+- We store the dbt ownership metadata as <b>dbt Project Variables</b> in the <code>dbt_project.yml</code> file. 
+  - This is to reduce the number of models to update in the case we need to change the owner value.
 </details>
 
 ### Field Descriptions

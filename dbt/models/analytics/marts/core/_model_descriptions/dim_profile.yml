@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: dim_profile
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Owner: Penko Atanaschev
       Table with dimensions for the Deel Profiles. One user can have multiple profiles. Profiles are typically clients, contractors, EOR, direct_employee.
     columns:
       - name: profile_id

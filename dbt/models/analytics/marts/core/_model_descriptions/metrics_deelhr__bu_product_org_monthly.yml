@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: metrics_deelhr__bu_product_org_monthly
+    meta:
+      owner: "{{ var('deelhr_platform') }}"
     description: |
-      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
-
       This table contains daily metrics for Deel HR products and organizations, aggregated at the monthly level
-
     columns:
       - name: unique_key
         description: |

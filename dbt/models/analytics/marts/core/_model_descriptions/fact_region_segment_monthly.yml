@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: fact_region_segment_monthly
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Data Owner: Petter Premberg, Revenue & Growth
-
-      Slack Channel ID: C04SEHYPA85
-      
       Fact table for non-additive aggregated GMT + platform metrics region + month + segment level. No cube.
-
     columns:
       - name: unique_key
         description: |

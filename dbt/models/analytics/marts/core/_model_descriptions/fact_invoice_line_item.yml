@@ -2,14 +2,10 @@ version: 2
 
 models:
   - name: fact_invoice_line_item
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: Kaiwen Song
-            
-        Description: This model breaks down each line item we see on an invoice. Each row in this table is a row from the invoice.
-
-
+    meta:
+      owner: "{{ var('data_platform') }}"
+    description:  |            
+        This model breaks down each line item we see on an invoice. Each row in this table is a row from the invoice.
     columns:
       - name: invoice_id
         description: |

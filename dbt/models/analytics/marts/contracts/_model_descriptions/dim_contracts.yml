@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: dim_contracts
+    meta:
+      owner: "{{ var('data_platform') }}"
     description: |
-      Data Owner: Analytics Engineering Team
-
-      DEV Owner: TBD
-
       This is the final model This model consolidates main data that points that exists at Contract granularity.
-
     columns:
       - name: contract_id
         description: |

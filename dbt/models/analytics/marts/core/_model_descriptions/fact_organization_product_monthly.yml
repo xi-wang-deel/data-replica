@@ -2,13 +2,9 @@ version: 2
 
 models:
   - name: fact_organization_product_monthly
-    description: |
-      Data Owner: Data Platform Team
-
-      DEV Owner: None
-
-      Model Description: 
-      
+    meta:
+      owner: "{{ var('data_platform') }}"
+    description: |      
       We have prepared a model at the granularity of month, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
       
       This model contains information pertaining to various domains, Contracts, CSAT, Invoices, HR, Revenue, etc. in the goal to define a SSOT to be used across the Data Platform. 
@@ -19,7 +15,6 @@ models:
       Notes:
       - We utilize incremental modeling to fetch records from the intermediate layer. This means that we update the current and last completed month on each run. On Wednesdays and Sundays, we execute a full-refresh on the Core analytics tables.
       - Some metrics are non-additive meaning that they are calculated at a specific granularity. Example being contracts_active_monthly. For each Core aggregation, we will redefine these metrics at their specific grain.
-
     columns:
       - name: unique_key
         description: |

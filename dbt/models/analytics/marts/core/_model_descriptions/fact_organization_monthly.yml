@@ -2,13 +2,9 @@ version: 2
 
 models:
   - name: fact_organization_monthly
-    description: |
-      Data Owner: Data Platform Team
-
-      DEV Owner: None
-
-      Model Description: 
-      
+    meta:
+      owner: "{{ var('data_platform') }}"
+    description: |      
       We have prepared a model at the granularity of month and organization. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
       
       This model contains information pertaining to various domains, Contracts, CSAT, Invoices, HR, Revenue, etc. in the goal to define a SSOT to be used across the Data Platform. 

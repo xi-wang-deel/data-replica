@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: fact_daily_digest_content
+    meta:
+      owner: "{{ var('deelhr_platform') }}"
     description: |
-      Data Owner: Javier Diez, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
-      
       Table that contains the breakdown of the daily digest emails snet to our clients
-      
     columns:
       - name: email_id
         description: |
