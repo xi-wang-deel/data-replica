@@ -39,12 +39,12 @@ models:
 
       - name: user_department
         description: |
-          {{ doc("int_deel_engage_deel_org_chart_daily__department") }}
+          {{ doc("int_deel_engage_deel_org_chart__department") }}
 
       - name: user_direct_manager_email
         description: |
-          {{ doc("int_deel_engage_deel_org_chart_daily__deel_work_email") }}
+          {{ doc("int_deel_engage_deel_org_chart__deel_work_email") }}
 
       - name: user_direct_manager_name
         description: |
-          {{ doc("int_deel_engage_deel_org_chart_daily__name") }}
+          {{ doc("int_deel_engage_deel_org_chart__name") }}

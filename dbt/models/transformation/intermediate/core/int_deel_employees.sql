@@ -73,9 +73,6 @@ final as ( -- joins together all tables with Deel Org chart as the spine
         org.manager_department,
         org.work_relationship,
 
-        -- Date of most recent org chart snapshot
-        org.inserted_date,
-
         -- contract dimensions
         pc.start_date,
         pc.end_date,

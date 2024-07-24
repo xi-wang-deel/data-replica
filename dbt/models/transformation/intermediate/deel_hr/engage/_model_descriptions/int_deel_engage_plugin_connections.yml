@@ -1,13 +1,6 @@
 version: 2
 
 models:
-  - name: int_deel_engage_deel_org_chart_daily
-
-    columns:
-      - name: unique_key
-        tests:
-          - unique
-
   - name: int_deel_engage_plugin_connections
     description: |
       Data Owner: Elijah Evans, Platform Team
@@ -18,6 +11,8 @@ models:
       This intermediate model joins Deel Engage plugin data with Roots plugin data to create an enriched base plugin dataset.
     columns:
       - name: plugin_installation_id
+        description: |
+          {{ doc("int_deel_engage_plugin_connections__plugin_installation_id") }}
         tests:
           - unique
           - not_null
