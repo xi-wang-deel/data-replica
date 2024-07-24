@@ -70,6 +70,10 @@ dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel
 # All Looker view changes to EOR require EOR Data Analytics approval
 /looker/views/dbt_eor/ @letsdeel/eor-data-analytics
 
+# All Looker changes to dim_contracts and contract_activity views require Contracts Data Analytics team approval
+/looker/views/dbt_contracts/base/dim_contracts.view.lkml @letsdeel/contracts-data-analytics
+/looker/views/dbt_contracts/base/fact_contracts_activity.view.lkml @letsdeel/contracts-data-analytics
+/looker/views/dbt_contracts/refined/+dim_contracts.view.lkml @letsdeel/contracts-data-analytics
 
 # Github and Analytics Engineering Standards
 /standards/analytics_engineering/ @trevor-pahigian-deel @elijah-evans-deel
