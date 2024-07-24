@@ -39,19 +39,16 @@ view: +dim_country_assignments {
   measure: count_distinct_assigned_profiles {
     type: count_distinct
     sql: ${admin_profile_id} ;;
-    group_label: "Counts"
   }
 
   measure: count_distinct_assigned_roles {
     type: count_distinct
     sql: ${assigned_role} ;;
-    group_label: "Counts"
   }
 
   measure: count_distinct_countries {
     type: count_distinct
     sql: ${country_code} ;;
-    group_label: "Counts"
   }
 #}
 

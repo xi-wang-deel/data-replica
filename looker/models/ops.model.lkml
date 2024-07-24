@@ -7,3 +7,8 @@ explore: dim_country_assignments {
   label: "Country Teams Table"
   view_label: "» Country Assignments"
 }
+
+explore: dim_entity_assignments {
+  label: "PRM Entity Assignments"
+  view_label: "» Entity Assignments"
+}
