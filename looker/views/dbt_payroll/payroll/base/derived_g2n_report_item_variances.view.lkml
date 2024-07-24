@@ -2,6 +2,7 @@ view: derived_g2n_report_item_variances {
   derived_table: {
     sql: with variance as (
       select c.payroll_event_id,
+             c.experience_type,
              e.country_code,
              c.cycle_start_date,
              c.cycle_end_date,
@@ -16,12 +17,14 @@ view: derived_g2n_report_item_variances {
       )
 
       select contract_id,
+             experience_type,
              date_trunc(month, cycle_start_date) as cycle_month,
              country_code,
              count(distinct case when is_automated_explanation = true then g2n_report_item_variance_id end)/nullif(count(distinct g2n_report_item_variance_id),0) as auto_explanation_rate,
+             count(distinct case when is_automated_explanation = true then g2n_report_item_variance_id end) as count_auto_explained_variances,
              count(distinct g2n_report_item_variance_id) as count_variances
       from variance
-      group by 1, 2, 3;;
+      group by 1, 2, 3, 4;;
   }
 
 
@@ -53,6 +56,11 @@ view: derived_g2n_report_item_variances {
     sql: ${TABLE}."AUTO_EXPLANATION_RATE" ;;
   }
 
+  dimension: experience_type {
+    type: string
+    sql: ${TABLE}."EXPERIENCE_TYPE" ;;
+  }
+
   set: detail {
     fields: [
       contract_id,
@@ -64,6 +72,11 @@ view: derived_g2n_report_item_variances {
   measure:  count_variances{
     type: sum
     sql: ${TABLE}."COUNT_VARIANCES" ;;
+  }
+
+  measure:  count_auto_explained_variances{
+    type: sum
+    sql: ${TABLE}."COUNT_AUTO_EXPLAINED_VARIANCES" ;;
   }
 
   measure: count_contracts_fully_auto_explained {
