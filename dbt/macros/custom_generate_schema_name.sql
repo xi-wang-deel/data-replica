@@ -8,6 +8,8 @@
         {{ custom_schema_name | trim }}
     {%- elif node.name | truncate(14, true, '') == 'base_gainsight' -%}
         {{ custom_schema_name | trim }}
+    {%- elif node.name == 'int_golden_deel_history' -%}
+        {{ custom_schema_name | trim }}
     {%- else -%}
         {{ default_schema }}_{{ custom_schema_name | trim }}
     {%- endif -%}

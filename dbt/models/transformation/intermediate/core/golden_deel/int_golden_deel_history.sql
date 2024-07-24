@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
-    schema = 'product',
+    schema = 'core',
     on_schema_change='append_new_columns',
     full_refresh = false,
     tags = ['daily', 'product'],
