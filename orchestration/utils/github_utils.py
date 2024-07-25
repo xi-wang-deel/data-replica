@@ -156,3 +156,60 @@ def exe_cmd(file_name: str, cmd: str, output: bool = True):
             log.info(cmd_output)
 
     return cmd_run.returncode, cmd_output
+
+
+def comment_on_pr(
+        token: str = GITHUB_AUTH_TOKEN,
+        repo_name: str = "data",
+        pr_number: str = PR_NUMBER,
+        comment_body: str = None
+        ):
+    """
+    Function to comment on a pull request on GitHub.
+
+    Parameters:
+        token (str): GitHub authentication token. Defaults to GITHUB_AUTH_TOKEN from AWS Secrets.
+        repo_name (str): Name of the repository. Defaults to "data".
+        pr_number (str): Pull request number. Defaults to PR_NUMBER from github environment.
+        comment_body (str): Body of the comment to be posted.
+
+    Raises:
+        HTTPError: If an HTTP error occurs during the POST request.
+        Exception: If any other error occurs during the POST request.
+
+    Logs:
+        Logs HTTP errors or any other exceptions that occur during the POST request.
+        Logs successful posting of the comment.
+    """
+    pr_url = f"https://api.github.com/repos/letsdeel/{repo_name}/pulls/{pr_number}"
+    comment_url = f"https://api.github.com/repos/letsdeel/{repo_name}/issues/{pr_number}/comments"
+    headers = {
+        "Authorization": f"token {token}",
+        "Content-Type": "application/json"
+    }
+    pr_owner_login = None
+
+    try:
+        pr = requests.get(pr_url, headers=headers)
+        pr_data = pr.json()
+        pr_owner_login = pr_data["user"]["login"]
+
+    except Exception as err:
+        log.error(f"An error occurred: {err}")
+
+    if pr_owner_login:
+        comment_body = f"Hi @{pr_owner_login}\n" + comment_body
+
+    data = {
+        "body": comment_body
+    }
+
+    try:
+        response = requests.post(comment_url, json=data, headers=headers)
+        response.raise_for_status()
+    except requests.exceptions.HTTPError as http_err:
+        log.error(f"HTTP error occurred: {http_err}")
+    except Exception as err:
+        log.error(f"An error occurred: {err}")
+    else:
+        log.info("Comment posted successfully.")
