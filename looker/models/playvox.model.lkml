@@ -63,7 +63,7 @@ explore: playvox_evaluations {
     type: left_outer
     sql_on: ${playvox_evaluations.zendesk_ticket_id} = ${satisfaction_rating.ticket_id} ;;
     relationship: one_to_one
-    fields: [l1_csat_score, l1_csat_agent_name, l1_csat_agent_pod, l1_csat_agent_team_lead, l1_csat_inserted_at_month, pct_l1_csat_score_positive, weeks_csat_cohort_week_number ]
+    fields: [csat_score, csat_agent_name, csat_agent_pod, csat_agent_team_lead, csat_inserted_at_month, pct_csat_score_positive, weeks_csat_cohort_week_number ]
   }
 
  join: groups {

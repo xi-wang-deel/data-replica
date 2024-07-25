@@ -22,7 +22,7 @@ view: +zendesk_support_deel__daily_activity {
 
 #{
   set: detail {
-    fields: [calendar_date_date, ticket_link,group_assigned, group_assigned_category, assigned_agent, days_since_created, is_tpt_sla_breached]
+    fields: [calendar_date_date, ticket_link, group_assigned, group_assigned_category, assigned_agent, days_since_created]
   }
 
 
@@ -110,32 +110,99 @@ view: +zendesk_support_deel__daily_activity {
 
 #{
 
+  dimension: calendar_date_plus_one {
+    hidden: yes
+    type: date
+    sql: DATEADD(day, 1, ${calendar_date_date}) ;;
+    description: "Calendar date plus One Day for explore link filter"
+  }
+
+  dimension: is_older_than_30_days {
+    hidden: yes
+    type: yesno
+    sql: ${days_since_created} >= 30 ;;
+    description: "Flags if ticket is older than 30 days"
+  }
+
+  dimension: count_older_than_30_days {
+    hidden: yes
+    type: number
+    sql: iff(${is_older_than_30_days} >= 30, 1,0) ;;
+    description: "Flags if ticket is older than 30 days"
+  }
 
   dimension: is_older_than_21_days {
+    hidden: yes
     type: yesno
     sql: ${days_since_created} >= 21 ;;
     description: "Flags if ticket is older than 21 days"
   }
 
   dimension: count_older_than_21_days {
+    hidden: yes
     type: number
     sql: iff(${is_older_than_21_days} >= 21, 1,0) ;;
     description: "Flags if ticket is older than 21 days"
   }
 
   dimension: is_older_than_14_days {
+    hidden: yes
     type: yesno
     sql: ${days_since_created} >= 14 ;;
     description: "Flags if ticket is older than 14 days"
   }
 
   dimension: count_older_than_14_days {
+    hidden: yes
     type: number
     sql: iff(${is_older_than_14_days} >= 14, 1,0) ;;
     description: "Flags if ticket is older than 14 days"
   }
 
+  dimension: is_older_than_7_days_and_not_escalated {
+    hidden: yes
+    type: yesno
+    sql: ${days_since_created} >= 7 and ${days_since_first_escalated} is null ;;
+    description: "Flags if ticket is older than 7 days and not escalated"
+  }
+
+  dimension: count_older_than_7_days_and_not_escalated {
+    hidden: yes
+    type: number
+    sql: iff(${is_older_than_7_days_and_not_escalated} = 'Yes', 1,0) ;;
+    description: "Flags if ticket is older than 7 days and not escalated"
+  }
+
+  dimension: is_tagged_no_activity_for_3_days{
+    hidden: yes
+    type: yesno
+    sql: ${days_since_first_tagged_no_activity_for_3_days} >= 0 ;;
+    description: "Flags if ticket is older than 7 days and not escalated"
+  }
+
+  dimension: count_tagged_no_activity_for_3_days {
+    hidden: yes
+    type: number
+    sql: iff(${is_tagged_no_activity_for_3_days} = 'Yes', 1,0) ;;
+    description: "Flags if ticket is tagged no_activity_for_3_days"
+  }
+
+  dimension: is_handled_by_3plus_assignees {
+    hidden: yes
+    type: yesno
+    sql: ${total_distinct_assignees_to_date} >= 3 ;;
+    description: "Flags if ticket has had 3+ assignees up to the current point in time"
+  }
+
+  dimension: count_handled_by_3plus_assignees {
+    hidden: yes
+    type: number
+    sql: iff(${is_handled_by_3plus_assignees} = 'Yes', 1,0) ;;
+    description: "Flags if ticket has had 3+ assignees up to the current point in time"
+  }
+
   dimension: is_month_last_day_or_now {
+    hidden: yes
     type: yesno
     sql: case
             when ${calendar_date_date} = last_day(${calendar_date_date}::date) and date_trunc('month', ${calendar_date_date}::date) != date_trunc('month', current_date()) then true
@@ -145,6 +212,7 @@ view: +zendesk_support_deel__daily_activity {
   }
 
   dimension: is_week_last_day_or_now {
+    hidden: yes
     type: yesno
     sql:  case
             when date_part( dayofweek,d_date::date) = 0 and date_trunc('week', d_date::date) != date_trunc('week', current_date()) then true
@@ -162,8 +230,15 @@ view: +zendesk_support_deel__daily_activity {
 
 #{
 
+  dimension: count_active {
+    type: number
+    hidden: yes
+    sql: 1 ;;
+  }
+
   measure: count {
     label: "Count Active Backlog"
+    group_label: "Daily Flow"
     type: sum
     description: "Count active backlog at the end of selected day, week or month.
     In order to control this measure please use parameter 'count_type':
@@ -219,11 +294,12 @@ view: +zendesk_support_deel__daily_activity {
       THEN ${count_active}
       END ;;
     filters: [is_backlog: "Yes"]
-    drill_fields: [detail*]
+    drill_fields: [detail*, is_tpt_sla_breached]
   }
 
   measure: count_created {
     label: "Count Created"
+    group_label: "Daily Flow"
     type: sum
     description: "Count Created at the end of selected day, week or month.
     In order to control this measure please use parameter 'count_type':
@@ -279,11 +355,12 @@ view: +zendesk_support_deel__daily_activity {
       THEN ${count_active}
       END ;;
     filters: [is_created: "Yes"]
-    drill_fields: [detail*]
+    drill_fields: [detail*, is_tpt_sla_breached]
   }
 
   measure: count_reopened {
     label: "Count Reopened"
+    group_label: "Daily Flow"
     type: sum
     description: "Count Reopened at the end of selected day, week or month.
     In order to control this measure please use parameter 'count_type':
@@ -339,11 +416,12 @@ view: +zendesk_support_deel__daily_activity {
       THEN ${count_active}
       END ;;
     filters: [is_reopened: "Yes"]
-    drill_fields: [detail*]
+    drill_fields: [detail*, is_tpt_sla_breached]
   }
 
   measure: count_solved {
     label: "Count Solved"
+    group_label: "Daily Flow"
     type: sum
     description: "Count Solved at the end of selected day, week or month.
     In order to control this measure please use parameter 'count_type':
@@ -399,11 +477,12 @@ view: +zendesk_support_deel__daily_activity {
       THEN ${count_active}
       END ;;
     filters: [is_solved: "Yes"]
-    drill_fields: [detail*]
+    drill_fields: [detail*, is_tpt_sla_breached]
   }
 
   measure: count_tpt_breached {
-    label: "Count TPT Breached"
+    label: "Count Backlog TPT Breached"
+    group_label: "Breached"
     type: sum
     description: "Count active backlog with TPT breached at the end of selected day, week or month.
     In order to control this measure please use parameter 'count_type':
@@ -458,12 +537,13 @@ view: +zendesk_support_deel__daily_activity {
               {% parameter count_type %} = ${date_day_number}::text
               THEN 1
               END ;;
-    filters: [is_tpt_sla_breached: "Yes"]
-    drill_fields: [detail*]
+    filters: [is_backlog: "Yes", is_tpt_sla_breached: "Yes"]
+    drill_fields: [detail*, is_tpt_sla_breached]
   }
 
   measure: count_older_21_days {
-    label: "Count Older 21 days"
+    label: "Count Backlog Older 21 days"
+    group_label: "Backlog Insights"
     type: sum
     description: "Count active backlog older than 21 days at the end of selected day, week or month.
     In order to control this measure please use parameter 'count_type':
@@ -518,12 +598,13 @@ view: +zendesk_support_deel__daily_activity {
               {% parameter count_type %} = ${date_day_number}::text
               THEN ${count_older_than_21_days}
               END ;;
-    filters: [is_older_than_21_days: "Yes"]
-    drill_fields: [detail*]
+    filters: [is_backlog: "Yes", is_older_than_21_days: "Yes"]
+    drill_fields: [detail*, is_tpt_sla_breached]
   }
 
   measure: count_older_14_days {
-    label: "Count Older 14 days"
+    label: "Count Backlog Older 14 days"
+    group_label: "Backlog Insights"
     type: sum
     description: "Count active backlog older than 14 days at the end of selected day, week or month.
     In order to control this measure please use parameter 'count_type':
@@ -578,8 +659,252 @@ view: +zendesk_support_deel__daily_activity {
               {% parameter count_type %} = ${date_day_number}::text
               THEN ${count_older_than_14_days}
               END ;;
-    filters: [is_older_than_14_days: "Yes"]
-    drill_fields: [detail*]
+    filters: [is_backlog: "Yes", is_older_than_14_days: "Yes"]
+    drill_fields: [detail*, is_tpt_sla_breached]
+  }
+
+  measure: count_older_30_days {
+    label: "Count Backlog Older 30 days"
+    group_label: "Backlog Insights"
+    type: sum
+    description: "Count active backlog older than 30 days at the end of selected day, week or month.
+    In order to control this measure please use parameter 'count_type':
+    - Currently active: Backlog active older than 30 days at the end of previous day
+    - Current Day - MTD: Backlog active older than 30 days at the end of previous day and corresponding days of prior months
+    - End of the week: Backlog active older than 30 days at the end of previous day of current week and last day of prior weeks
+    - End of the month: Backlog active older than 30 days at the end of previous day of current month and last day of prior months
+    - All dates: Backlog active older than 30 days at any point in time - please use it with dimension active_date_date"
+    sql: CASE
+              WHEN
+              {% parameter count_type %} = 'Current Day - MTD' and
+              case when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number} then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1 and ${date_day_number} = 30 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2 and ${date_day_number} = 29 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3 and ${date_day_number} = 28 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3
+              end
+              THEN ${count_older_than_30_days}
+                    WHEN
+              {% parameter count_type %} = 'End of the week' and ${is_week_last_day_or_now} = 'Yes'
+              THEN ${count_older_than_30_days}
+              WHEN
+              {% parameter count_type %} = 'End of the month' and ${is_month_last_day_or_now} = 'Yes'
+              THEN ${count_older_than_30_days}
+              WHEN
+              {% parameter count_type %} = 'Currently active' and date_trunc('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${calendar_date_date}
+              THEN ${count_older_than_30_days}
+              WHEN
+              {% parameter count_type %} = 'All dates'
+              THEN ${count_older_than_30_days}
+              WHEN
+              {% parameter count_type %} = '31' and
+              case when 31 = ${date_day_number} then 31 = ${date_day_number}
+              when 31 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+1
+              when 31 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+2
+              when 31 = ${date_day_number}+3 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+3
+              end
+              THEN ${count_older_than_30_days}
+              WHEN
+              {% parameter count_type %} = '30' and
+              case when 30 = ${date_day_number} then 30 = ${date_day_number}
+              when 30 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+1
+              when 30 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+2
+              end
+              THEN ${count_older_than_30_days}
+              WHEN
+              {% parameter count_type %} = '29' and
+              case when 29 = ${date_day_number} then 29 = ${date_day_number}
+              when 29 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 29 = ${date_day_number}+1
+              end
+              THEN ${count_older_than_30_days}
+              WHEN
+              {% parameter count_type %} = ${date_day_number}::text
+              THEN ${count_older_than_30_days}
+              END ;;
+    filters: [is_backlog: "Yes", is_older_than_30_days: "Yes"]
+    drill_fields: [detail*, is_tpt_sla_breached]
+  }
+
+  measure: count_older_7_days_and_not_escalated {
+    label: "Count Backlog Older 7 days & Not Escalated"
+    group_label: "Backlog Insights"
+    type: sum
+    description: "Count active backlog older than 7 days & not Escalated at the end of selected day, week or month.
+    In order to control this measure please use parameter 'count_type':
+    - Currently active: Backlog active older than 7 days & not Escalated at the end of previous day
+    - Current Day - MTD: Backlog active older than 7 days & not Escalated at the end of previous day and corresponding days of prior months
+    - End of the week: Backlog active older than 7 days & not Escalated at the end of previous day of current week and last day of prior weeks
+    - End of the month: Backlog active older than 7 days & not Escalated at the end of previous day of current month and last day of prior months
+    - All dates: Backlog active older than 7 days & not Escalated at any point in time - please use it with dimension active_date_date"
+    sql: CASE
+              WHEN
+              {% parameter count_type %} = 'Current Day - MTD' and
+              case when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number} then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1 and ${date_day_number} = 30 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2 and ${date_day_number} = 29 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3 and ${date_day_number} = 28 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3
+              end
+              THEN ${count_older_than_7_days_and_not_escalated}
+                    WHEN
+              {% parameter count_type %} = 'End of the week' and ${is_week_last_day_or_now} = 'Yes'
+              THEN ${count_older_than_7_days_and_not_escalated}
+              WHEN
+              {% parameter count_type %} = 'End of the month' and ${is_month_last_day_or_now} = 'Yes'
+              THEN ${count_older_than_7_days_and_not_escalated}
+              WHEN
+              {% parameter count_type %} = 'Currently active' and date_trunc('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${calendar_date_date}
+              THEN ${count_older_than_7_days_and_not_escalated}
+              WHEN
+              {% parameter count_type %} = 'All dates'
+              THEN ${count_older_than_7_days_and_not_escalated}
+              WHEN
+              {% parameter count_type %} = '31' and
+              case when 31 = ${date_day_number} then 31 = ${date_day_number}
+              when 31 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+1
+              when 31 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+2
+              when 31 = ${date_day_number}+3 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+3
+              end
+              THEN ${count_older_than_7_days_and_not_escalated}
+              WHEN
+              {% parameter count_type %} = '30' and
+              case when 30 = ${date_day_number} then 30 = ${date_day_number}
+              when 30 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+1
+              when 30 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+2
+              end
+              THEN ${count_older_than_7_days_and_not_escalated}
+              WHEN
+              {% parameter count_type %} = '29' and
+              case when 29 = ${date_day_number} then 29 = ${date_day_number}
+              when 29 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 29 = ${date_day_number}+1
+              end
+              THEN ${count_older_than_7_days_and_not_escalated}
+              WHEN
+              {% parameter count_type %} = ${date_day_number}::text
+              THEN ${count_older_than_7_days_and_not_escalated}
+              END ;;
+    filters: [is_backlog: "Yes", is_older_than_7_days_and_not_escalated: "Yes"]
+    drill_fields: [detail*, days_since_created]
+  }
+
+  measure: count_no_activity_for_3_days {
+    label: "Count Backlog Tagged no_activity_3_days"
+    group_label: "Backlog Insights"
+    type: sum
+    description: "Count active backlog tagged no_activity_3_days at the end of selected day, week or month.
+    In order to control this measure please use parameter 'count_type':
+    - Currently active: Backlog tagged no_activity_3_days at the end of previous day
+    - Current Day - MTD: Backlog tagged no_activity_3_days at the end of previous day and corresponding days of prior months
+    - End of the week: Backlog tagged no_activity_3_days at the end of previous day of current week and last day of prior weeks
+    - End of the month: Backlog tagged no_activity_3_days at the end of previous day of current month and last day of prior months
+    - All dates: Backlog active tagged no_activity_3_days at any point in time - please use it with dimension active_date_date"
+    sql: CASE
+              WHEN
+              {% parameter count_type %} = 'Current Day - MTD' and
+              case when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number} then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1 and ${date_day_number} = 30 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2 and ${date_day_number} = 29 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3 and ${date_day_number} = 28 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3
+              end
+              THEN ${count_tagged_no_activity_for_3_days}
+                    WHEN
+              {% parameter count_type %} = 'End of the week' and ${is_week_last_day_or_now} = 'Yes'
+              THEN ${count_tagged_no_activity_for_3_days}
+              WHEN
+              {% parameter count_type %} = 'End of the month' and ${is_month_last_day_or_now} = 'Yes'
+              THEN ${count_tagged_no_activity_for_3_days}
+              WHEN
+              {% parameter count_type %} = 'Currently active' and date_trunc('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${calendar_date_date}
+              THEN ${count_tagged_no_activity_for_3_days}
+              WHEN
+              {% parameter count_type %} = 'All dates'
+              THEN ${count_tagged_no_activity_for_3_days}
+              WHEN
+              {% parameter count_type %} = '31' and
+              case when 31 = ${date_day_number} then 31 = ${date_day_number}
+              when 31 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+1
+              when 31 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+2
+              when 31 = ${date_day_number}+3 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+3
+              end
+              THEN ${count_tagged_no_activity_for_3_days}
+              WHEN
+              {% parameter count_type %} = '30' and
+              case when 30 = ${date_day_number} then 30 = ${date_day_number}
+              when 30 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+1
+              when 30 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+2
+              end
+              THEN ${count_tagged_no_activity_for_3_days}
+              WHEN
+              {% parameter count_type %} = '29' and
+              case when 29 = ${date_day_number} then 29 = ${date_day_number}
+              when 29 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 29 = ${date_day_number}+1
+              end
+              THEN ${count_tagged_no_activity_for_3_days}
+              WHEN
+              {% parameter count_type %} = ${date_day_number}::text
+              THEN ${count_tagged_no_activity_for_3_days}
+              END ;;
+    filters: [is_backlog: "Yes", is_tagged_no_activity_for_3_days: "Yes"]
+    drill_fields: [detail*, days_since_created, days_since_first_tagged_no_activity_for_3_days]
+  }
+
+  measure: count_3plus_assignees {
+    label: "Count Backlog Handled by 3+ Assignees"
+    group_label: "Backlog Insights"
+    type: sum
+    description: "Count active backlog having 3+ assignees at the end of selected day, week or month.
+    In order to control this measure please use parameter 'count_type':
+    - Currently active: Backlog having 3+ assignees at the end of previous day
+    - Current Day - MTD: Backlog having 3+ assignees at the end of previous day and corresponding days of prior months
+    - End of the week: Backlog having 3+ assignees at the end of previous day of current week and last day of prior weeks
+    - End of the month: Backlog having 3+ assignees at the end of previous day of current month and last day of prior months
+    - All dates: Backlog active having 3+ assignees at any point in time - please use it with dimension active_date_date"
+    sql: CASE
+              WHEN
+              {% parameter count_type %} = 'Current Day - MTD' and
+              case when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number} then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1 and ${date_day_number} = 30 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2 and ${date_day_number} = 29 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2
+              when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3 and ${date_day_number} = 28 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3
+              end
+              THEN ${count_handled_by_3plus_assignees}
+                    WHEN
+              {% parameter count_type %} = 'End of the week' and ${is_week_last_day_or_now} = 'Yes'
+              THEN ${count_handled_by_3plus_assignees}
+              WHEN
+              {% parameter count_type %} = 'End of the month' and ${is_month_last_day_or_now} = 'Yes'
+              THEN ${count_handled_by_3plus_assignees}
+              WHEN
+              {% parameter count_type %} = 'Currently active' and date_trunc('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${calendar_date_date}
+              THEN ${count_handled_by_3plus_assignees}
+              WHEN
+              {% parameter count_type %} = 'All dates'
+              THEN ${count_handled_by_3plus_assignees}
+              WHEN
+              {% parameter count_type %} = '31' and
+              case when 31 = ${date_day_number} then 31 = ${date_day_number}
+              when 31 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+1
+              when 31 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+2
+              when 31 = ${date_day_number}+3 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+3
+              end
+              THEN ${count_handled_by_3plus_assignees}
+              WHEN
+              {% parameter count_type %} = '30' and
+              case when 30 = ${date_day_number} then 30 = ${date_day_number}
+              when 30 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+1
+              when 30 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+2
+              end
+              THEN ${count_handled_by_3plus_assignees}
+              WHEN
+              {% parameter count_type %} = '29' and
+              case when 29 = ${date_day_number} then 29 = ${date_day_number}
+              when 29 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 29 = ${date_day_number}+1
+              end
+              THEN ${count_handled_by_3plus_assignees}
+              WHEN
+              {% parameter count_type %} = ${date_day_number}::text
+              THEN ${count_handled_by_3plus_assignees}
+              END ;;
+    filters: [is_backlog: "Yes", is_handled_by_3plus_assignees: "Yes"]
+    drill_fields: [detail*, days_since_created, total_distinct_assignees_to_date]
   }
 
  #}

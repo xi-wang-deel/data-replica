@@ -381,7 +381,7 @@ view: +zendesk_support_deel__events_history {
     value_format: "[hh]:mm:ss"
     group_label: "Time to Response [hs]"
     label: "Average hs to Reponse"
-    sql: ${response_time_in_minutes};;
+    sql: (${response_time_in_minutes_formatted});;
     drill_fields: [detail*]
     tags: ["Relevant KPI", "Time Processing"]
     description: "Average Hours between ticket handling started(Status Open/Assigment) & Response
@@ -395,7 +395,7 @@ view: +zendesk_support_deel__events_history {
     value_format: "[hh]:mm:ss"
     group_label: "Time to Response [hs]"
     label: "Median hs to Reponse"
-    sql: median(${response_time_in_minutes});;
+    sql: median(${response_time_in_minutes_formatted});;
     drill_fields: [detail*]
     description: "Median Hours between ticket handling started(Status Open/Assigment) & Response"
   }

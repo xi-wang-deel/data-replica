@@ -48,59 +48,59 @@
     description: "Indicates the source that captured the CSAT: Zendesk, Simplesat, Cohere or Zowie."
   }
 
-  dimension: l1_csat_agent_name {
-    group_label: "L1 CSAT"
+  dimension: csat_agent_name {
+    group_label: "CSAT"
     type: string
-    sql: ${TABLE}.l1_csat_agent_name ;;
-    description: "Agent that recevied the L1 csat score"
+    sql: ${TABLE}.csat_agent_name ;;
+    description: "Agent that recevied the csat score"
   }
 
-  dimension: l1_csat_agent_email {
-    group_label: "L1 CSAT"
+  dimension: csat_agent_email {
+    group_label: "CSAT"
     type: string
-    sql: ${TABLE}.l1_csat_agent_email ;;
-    description: "The email of the Level 2 CSAT agent."
+    sql: ${TABLE}.csat_agent_email ;;
+    description: "The email of the CSAT agent."
   }
 
-  dimension: l1_csat_agent_team_lead {
-    group_label: "L1 CSAT"
+  dimension: csat_agent_team_lead {
+    group_label: "CSAT"
     type: string
-    sql: ${TABLE}.l1_csat_agent_team_lead ;;
+    sql: ${TABLE}.csat_agent_team_lead ;;
     description: "Team the agent belongs to"
   }
 
-  dimension: l1_csat_agent_pod {
-    group_label: "L1 CSAT"
+  dimension: csat_agent_pod {
+    group_label: "CSAT"
     type: string
-    sql: ${TABLE}.l1_csat_agent_pod ;;
+    sql: ${TABLE}.csat_agent_pod ;;
     description: "Pod the agent belongs to"
   }
 
-  dimension: l1_csat_reason {
-    group_label: "L1 CSAT"
+  dimension: csat_reason {
+    group_label: "CSAT"
     type: string
-    sql: ${TABLE}.l1_csat_reason ;;
+    sql: ${TABLE}.csat_reason ;;
     description: "Customer field for feedback towards the reason for the score submitted"
   }
 
-  dimension: l1_csat_agent_resolution {
-    group_label: "L1 CSAT"
+  dimension: csat_agent_resolution {
+    group_label: "CSAT"
     type: string
-    sql: ${TABLE}.l1_csat_agent_resolution ;;
+    sql: ${TABLE}.csat_agent_resolution ;;
     description: "Customer field for feedback towards the agents resolution"
   }
 
-  dimension: l1_csat_other_feedback {
-    group_label: "L1 CSAT"
+  dimension: csat_other_feedback {
+    group_label: "CSAT"
     type: string
-    sql: ${TABLE}.l1_csat_other_feedback ;;
+    sql: ${TABLE}.csat_other_feedback ;;
     description: "Customer other freetext feedback they can submit"
   }
 
-  dimension: l1_csat_agent_csat_followup {
-    group_label: "L1 CSAT"
+  dimension: csat_agent_csat_followup {
+    group_label: "CSAT"
     type: string
-    sql: ${TABLE}.l1_csat_agent_csat_followup ;;
+    sql: ${TABLE}.csat_agent_csat_followup ;;
     description: "Customer freetext feedback"
   }
 
@@ -125,52 +125,31 @@
     description: "Enduser Freetext Additional Feeddbackr"
   }
 
-  dimension: l2_csat_follow_up_answer {
-    group_label: "L2 CSAT"
+  dimension: csat_follow_up_answer {
+    group_label: "CSAT"
     type: string
-    sql: ${TABLE}.l2_csat_follow_up_answer ;;
-    description: "Customers' follow-up answer given by the L2 score."
+    sql: ${TABLE}.csat_follow_up_answer ;;
+    description: "Customers' follow-up answer given."
   }
 
-  dimension: l2_csat_agent_name {
-    group_label: "L2 CSAT"
-    type: string
-    sql: ${TABLE}.l2_csat_agent_name ;;
-    description: "The name of the Level 2 CSAT agent."
-  }
-
-  dimension: l2_csat_agent_email {
-    group_label: "L2 CSAT"
-    type: string
-    sql: ${TABLE}.l2_csat_agent_email ;;
-    description: "The email of the Level 2 CSAT agent."
-  }
-
-  dimension: l1_csat_agent_age {
-    group_label: "L1 CSAT"
+  dimension: csat_agent_age {
+    group_label: "CSAT"
     type: number
-    sql: ${TABLE}.l1_csat_agent_age ;;
+    sql: ${TABLE}.csat_agent_age ;;
     description: "Months the agent has been already working in the company"
   }
 
-  dimension: l1_csat_score {
-    group_label: "L1 CSAT"
+  dimension: csat_score {
+    group_label: "CSAT"
     type: number
-    sql: ${TABLE}.l1_csat_score ;;
-    description: "Customers' L1 csat score (1 to 5)"
+    sql: ${TABLE}.csat_score ;;
+    description: "Customers' csat score (1 to 5)"
   }
 
-  dimension: l2_csat_score {
-    group_label: "L2 CSAT"
-    type: number
-    sql: ${TABLE}.l2_csat_score ;;
-    description: "Customers' L2 CSAT score (1 to 5)"
-  }
-
-  dimension: l1_csat_agent_cohort_flag {
-    group_label: "L1 CSAT"
+  dimension: csat_agent_cohort_flag {
+    group_label: "CSAT"
     type: yesno
-    sql: ${TABLE}.l1_csat_agent_cohort_flag ;;
+    sql: ${TABLE}.csat_agent_cohort_flag ;;
     description: "Boolean to have the possibility to filter out the casts the new agents received in their training period - Usually is 3 weeks after their starting date"
   }
 
@@ -181,7 +160,7 @@
  #}
 
   dimension: is_dsat_remediated_in_followup {
-    group_label: "L1 CSAT"
+    group_label: "CSAT"
     label: "Is DSAT Remediated in Follow up?"
     type: yesno
     sql: ${TABLE}.is_dsat_remediated_in_followup ;;
@@ -189,14 +168,14 @@
   }
 
   dimension: is_successfull_dsat_followup_remediation {
-    group_label: "L1 CSAT"
+    group_label: "CSAT"
     label: "Is a Successful DSAT Follow up Remediation?"
     type: yesno
     sql: ${TABLE}.is_successfull_dsat_followup_remediation ;;
     description: "Flag to indicate tickets that are a  remediation for a previous DSAT and now the enduser gave a new score of 4 or 5"
   }
 
-  dimension_group: l1_csat_agent_cohort {
+  dimension_group: csat_agent_cohort {
     type: time
     timeframes: [
       raw,
@@ -207,12 +186,12 @@
       quarter,
       year
     ]
-    sql: ${TABLE}.l1_csat_agent_cohort ;;
+    sql: ${TABLE}.csat_agent_cohort ;;
     description: "Timestamp indicating the cohort the agent belongs to - usually the day the started working in the company"
   }
 
-  dimension_group: l1_csat_agent_cohort_starting_flag {
-    group_label: "L1 CSAT"
+  dimension_group: csat_agent_cohort_starting_flag {
+    group_label: "CSAT"
     type: time
     timeframes: [
       raw,
@@ -223,12 +202,12 @@
       quarter,
       year
     ]
-    sql: ${TABLE}.l1_csat_agent_cohort_starting_flag ;;
+    sql: ${TABLE}.csat_agent_cohort_starting_flag ;;
     description: "Timestamp indicating the moment the agent finished the training period and their tickets csats will be considered to track their performance"
   }
 
-  dimension_group: l1_csat_inserted_at {
-    group_label: "L1 CSAT"
+  dimension_group: csat_inserted_at {
+    group_label: "CSAT"
     type: time
     timeframes: [
       raw,
@@ -239,24 +218,8 @@
       quarter,
       year
     ]
-    sql: ${TABLE}.l1_csat_inserted_at ;;
-    description: "L1 Csat Insertion Timestamp"
-  }
-
-  dimension_group: l2_csat_inserted_at {
-    group_label: "L2 CSAT"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.l2_csat_inserted_at ;;
-    description: "L2 Csat Insertion Timestamp"
+    sql: ${TABLE}.csat_inserted_at ;;
+    description: "Csat Insertion Timestamp"
   }
 
 #}

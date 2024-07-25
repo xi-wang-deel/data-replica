@@ -157,9 +157,9 @@ view: +playvox_deel__evaluations {
     type: number
     group_label: "Evaluations"
     sql: case
-            when ${satisfaction_rating.l1_csat_score} = 1 then 1.6
-            when ${satisfaction_rating.l1_csat_score} = 2 then 1.1
-            when ${satisfaction_rating.l1_csat_score} = 3 then 0.7
+            when ${satisfaction_rating.csat_score} = 1 then 1.6
+            when ${satisfaction_rating.csat_score} = 2 then 1.1
+            when ${satisfaction_rating.csat_score} = 3 then 0.7
           else 1
         end;;
     description: "CSAT Impact Calculation"

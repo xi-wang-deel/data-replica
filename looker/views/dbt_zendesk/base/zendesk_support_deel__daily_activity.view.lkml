@@ -23,46 +23,46 @@ view: zendesk_support_deel__daily_activity {
 
 #{
 
-    dimension: key {
-      group_label: "PK"
-      hidden: yes
-      primary_key: yes
-      type: number
-      sql: ${TABLE}.key ;;
-      description: "Primary Key"
-    }
-
-    dimension: ticket_id {
-      type: number
-      sql: ${TABLE}.ticket_id ;;
-      description: "Ticket ID"
-    }
-
-    dimension: ticket_link {
-    type: string
-    sql: ${ticket_id}  ;;
-    html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
+  dimension: key {
+    group_label: "PK"
+    hidden: yes
+    primary_key: yes
+    type: number
+    sql: ${TABLE}.key ;;
+    description: "Primary Key"
   }
 
-    dimension: assigned_agent_id {
-      group_label: "Agent"
-      type: number
-      hidden: yes
-      sql: ${TABLE}.assigned_agent_id ;;
-      description: "Agent assigned to the Ticket at EOD"
-    }
+  dimension: ticket_id {
+    type: number
+    sql: ${TABLE}.ticket_id ;;
+    description: "Ticket ID"
+  }
 
-    dimension_group: calendar_date {
-      type: time
-      timeframes: [
-        raw,
-        date,
-        week,
-        month
-      ]
-      sql: ${TABLE}.d_date ;;
-      description: "Calendar Date of the Aggregation"
-    }
+  dimension: ticket_link {
+  type: string
+  sql: ${ticket_id}  ;;
+  html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
+}
+
+  dimension: assigned_agent_id {
+    group_label: "Agent"
+    type: number
+    hidden: yes
+    sql: ${TABLE}.assigned_agent_id ;;
+    description: "Agent assigned to the Ticket at EOD"
+  }
+
+  dimension_group: calendar_date {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.d_date ;;
+    description: "Calendar Date of the Aggregation"
+  }
 
   dimension: date_day_number {
     type: number
@@ -70,17 +70,17 @@ view: zendesk_support_deel__daily_activity {
     sql: ${TABLE}.d_day_number ;;
   }
 
-    dimension: status {
-      type: string
-      sql: ${TABLE}.status ;;
-      description: "Status of the ticket at EOD. Allowed values are new, open, hold or pending"
-    }
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+    description: "Status of the ticket at EOD. Allowed values are new, open, hold or pending"
+  }
 
-    dimension: group_assigned {
-      type: string
-      sql: ${TABLE}.group_assigned ;;
-      description: "Group Assigned to the ticket at EOD"
-    }
+  dimension: group_assigned {
+    type: string
+    sql: ${TABLE}.group_assigned ;;
+    description: "Group Assigned to the ticket at EOD"
+  }
 
   dimension: group_assigned_category {
     type: string
@@ -88,18 +88,43 @@ view: zendesk_support_deel__daily_activity {
     description: "Category (L1,L2, etc) of Group Assigned to the ticket at EOD"
   }
 
-    dimension: assigned_agent {
-      group_label: "Agent"
-      type: string
-      sql: ${TABLE}.assigned_agent ;;
-      description: "Agent assigned to the ticket at EOD"
-    }
+  dimension: assigned_agent {
+    group_label: "Agent"
+    type: string
+    sql: ${TABLE}.assigned_agent ;;
+    description: "Agent assigned to the ticket at EOD"
+  }
 
-    dimension: days_since_created {
-      type: number
-      sql: ${TABLE}.days_since_created ;;
-      description: "Days since ticket has been created"
+  dimension: days_since_created {
+    type: number
+    sql: ${TABLE}.days_since_created ;;
+    description: "Days since ticket has been created"
+  }
+
+  dimension: days_since_first_escalated {
+    type: number
+    sql: ${TABLE}.days_since_first_escalated ;;
+    description: "Days since ticket was first Escalated"
+  }
+
+  dimension: days_since_first_tagged_no_activity_for_3_days {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.days_since_first_tagged_no_activity_for_3_days ;;
+    description: "Days since ticket was first tagged as no_activity_for_3_days"
+  }
+
+  dimension: total_distinct_assignees_to_date {
+    label: "Count Total Distinct Assignees up to Date"
+    hidden: yes
+    type: number
+    sql: ${TABLE}.total_distinct_assignees_to_date ;;
+    description: "Calculates the total number of unique assignees the ticket has had up to the current point in time."
+    link: {
+      label: "View Distinct Assignees Up to Date"
+      url: "/explore/zendesk/tickets?fields=tickets.ticket_link,agent.name&f[zendesk_support_deel__events_history.ticket_id]={{ ticket_id._value }}&f[zendesk_support_deel__events_history.event_started_at_date]=before+{{ calendar_date_plus_one._value }}"
     }
+  }
 
   dimension: is_tpt_sla_breached {
     type: yesno
@@ -134,12 +159,6 @@ view: zendesk_support_deel__daily_activity {
     hidden: yes
     sql: ${TABLE}.is_solved ;;
     description: "True if Ticket is solved at that point in Time."
-  }
-
-  dimension: count_active {
-    type: number
-    hidden: yes
-    sql: 1 ;;
   }
 
 #}

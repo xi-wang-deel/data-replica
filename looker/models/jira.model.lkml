@@ -177,7 +177,7 @@ explore: fact_jira_issues {
     type: left_outer
     sql_on: ${satisfaction_rating.ticket_id} = ${tickets.id} ;;
     relationship: one_to_one
-    fields: [l1_csat_score]
+    fields: [csat_score]
   }
 
     join: assignee {
