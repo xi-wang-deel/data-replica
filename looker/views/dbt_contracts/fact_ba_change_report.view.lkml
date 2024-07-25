@@ -109,12 +109,14 @@ view: fact_ba_change_report {
     type: string
     sql: ${TABLE}.first_name ;;
     description: "First name of employee/dependent"
+    hidden:  yes
   }
 
   dimension: last_name {
     type: string
     sql: ${TABLE}.last_name ;;
     description: "Last name of employee/dependent"
+    hidden:  yes
   }
 
   dimension: gender {
@@ -136,30 +138,35 @@ view: fact_ba_change_report {
     ]
     sql: ${TABLE}.birth_date ;;
     description: "DOB name of employee/dependent"
+    hidden:  yes
   }
 
   dimension: social_security_number {
     type: string
     sql: ${TABLE}.social_security_number ;;
     description: "SSN name of employee/dependent"
+    hidden:  yes
   }
 
   dimension: email {
     type: string
     sql: ${TABLE}.email ;;
     description: "Email name of employee/dependent"
+    hidden:  yes
   }
 
   dimension: address_line_1 {
     type: string
     sql: ${TABLE}.address_line_1 ;;
     description: "Address line 1 of employee/dependent"
+    hidden:  yes
   }
 
   dimension: address_line_2 {
     type: string
     sql: ${TABLE}.address_line_2 ;;
     description: "Address line 2 of employee/dependent"
+    hidden:  yes
   }
 
   dimension: city {
@@ -178,18 +185,21 @@ view: fact_ba_change_report {
     type: string
     sql: ${TABLE}.zip ;;
     description: "ZIP of employee/dependent"
+    hidden:  yes
   }
 
   dimension: home_phone {
     type: string
     sql: ${TABLE}.home_phone ;;
     description: "Home phone of employee/dependent"
+    hidden:  yes
   }
 
   dimension: work_phone {
     type: string
     sql: ${TABLE}.work_phone ;;
     description: "Work phone of dependent - only populated for the dependent"
+    hidden:  yes
   }
 
   dimension: is_full_time_student {

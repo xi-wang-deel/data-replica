@@ -350,6 +350,7 @@ with a single user_id. This id is only used in the back-end of the app"
     type: string
     sql: ${TABLE}.name ;;
     description: "Contract(or) Name"
+    hidden: yes
   }
 
   dimension: job_title_name {
@@ -489,6 +490,7 @@ with a single user_id. This id is only used in the back-end of the app"
     type: string
     sql: ${TABLE}.national_register_number ;;
     description: "Worker national ID number"
+    hidden: yes
   }
 
   dimension: was_in_mass_upload {
@@ -1135,6 +1137,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     type: string
     sql: ${TABLE}.worker_name ;;
     description: "generated full name"
+    hidden: yes
   }
 
   dimension: worker_first_name {
@@ -1142,6 +1145,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     type: string
     sql: ${TABLE}.worker_first_name ;;
     description: "first name"
+    hidden: yes
   }
 
   dimension: worker_last_name {
@@ -1149,6 +1153,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     type: string
     sql: ${TABLE}.worker_last_name ;;
     description: "last name/ surname / family name"
+    hidden: yes
   }
 
   dimension: worker_email {
@@ -1156,6 +1161,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     type: string
     sql: ${TABLE}.worker_email ;;
     description: "user email address (not being used anymore)"
+    hidden: yes
   }
 
   dimension: worker_country {
@@ -1268,6 +1274,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     type: string
     sql: ${TABLE}.invited_worker_email ;;
     description: "Contractor email when sending invitation"
+    hidden: yes
   }
 
   dimension_group: ic_contractor_invited_at {
@@ -1288,6 +1295,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     type: string
     sql: ${TABLE}.worker_signature ;;
     description: "Signature of the worker."
+    hidden: yes
   }
 
   dimension_group: worker_signed_at {
