@@ -256,8 +256,14 @@ reporter_grants = """
     grant select on future tables in database IDENTIFIER($dev_env) to role reporter;
     grant select on future views in database IDENTIFIER($dev_env) to role reporter;
     """
-
-
+# TODO: Remove these permissions once the sales commissions on Deel admin panel integration is done.
+deel_admin_panel_role_grants = """
+    grant usage on database dev_analytics to role deel_admin_panel_integration;
+    grant usage on schema DEV_ANALYTICS.dbt_commissions to role deel_admin_panel_integration;
+    grant select, delete, update, insert on all tables in schema DEV_ANALYTICS.dbt_commissions
+    to role deel_admin_panel_integration;
+"""
+db_tasks = []
 drop_obsolete_tables
 for db in DBS.split(","):
     role = "developer"
@@ -268,19 +274,31 @@ for db in DBS.split(","):
         sql = set_vars + dev_sql + developer_grants
     else:
         sql = set_vars + dev_sql + developer_grants + reporter_grants
-
-    drop_obsolete_tables >> SnowflakeOperator(
-        task_id="refresh_dev_" + db,
-        dag=dag,
-        snowflake_conn_id="snowflake_conn",
-        sql=sql.format(db=db, prefix="dev_", role=role),
+    db_tasks.append(
+        SnowflakeOperator(
+            task_id="refresh_dev_" + db,
+            dag=dag,
+            snowflake_conn_id="snowflake_conn",
+            sql=sql.format(db=db, prefix="dev_", role=role),
+        )
     )
+
+
+grant_admin_panel = SnowflakeOperator(
+    task_id="deel_admin_panel_role_grants",
+    dag=dag,
+    sql=deel_admin_panel_role_grants,
+    snowflake_conn_id="snowflake_conn",
+)
+drop_obsolete_tables >> db_tasks >> grant_admin_panel
 
 refresh_ext_tables = PythonOperator.partial(
     dag=dag,
     task_id="refresh_external_tables",
     python_callable=refresh_external_tables,
-).expand(op_args=[[table] for table in EXTERNAL_TABLES])  # The input has to be a list of lists.
+).expand(
+    op_args=[[table] for table in EXTERNAL_TABLES]
+)  # The input has to be a list of lists.
 
 refresh_ext_tables
 SQLTestOperator(dag=dag, task_id="data_quality_tests", test_folders="daily")
