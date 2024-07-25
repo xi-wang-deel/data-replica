@@ -94,7 +94,7 @@ for dbt_run in dbt_configs:
             connector_id=connector_id,
             on_failure_callback=slack.send_task_failure_alert,
             deferrable=False,
-            execution_timeout=datetime.timedelta(minutes=60),
+            execution_timeout=timedelta(minutes=60),
         )
 
         @task(
