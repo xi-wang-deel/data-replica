@@ -5,7 +5,7 @@ Total count of features used by an organization in a given month
 {% enddocs %}
 
 {% docs int_organization_deelhr_monthly__reporting_month %}
-Total count of features used by an organization
+The reporting month for the organization metric
 {% enddocs %}
 
 {% docs int_organization_deelhr_monthly__has_retained_custom_report_from_previous_month %}
