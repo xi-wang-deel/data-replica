@@ -32,6 +32,16 @@ amplitude_events as (
         and is_deel_internal = false
 ),
 
+salesforce_workforce_data as ( -- import cognizent workforce data
+    select
+        try_to_numeric(deel_company_id_c) as organization_id,
+        enr_employee_count_c as total_workforce,
+        partition_date::date as snapshot_date
+    from {{ ref('stg_salesforce_deel__accounts_daily') }}
+    where enr_employee_count_c > 1 and enr_employee_count_c < 100000
+
+),
+
 workflows_created as ( -- calculating the number of workflows created per organization by date
     select
         hris_workflows.organization_id as organization_id,
@@ -65,6 +75,7 @@ custom_fields_filter as (
     select *
     from {{ ref('deel_hr_custom_field_usage') }}
     where
+        -- filtering out the custom fields created for testing purposes
         not (created_at::date = '2023-10-17' and field_name in ('Seniority levels', 'Job Titles'))
         and not (created_at::date = '2023-08-21' and field_name in ('Department'))
         and not (created_at::date = '2023-09-18' and field_name in ('Job Titles'))
@@ -106,7 +117,7 @@ time_offs as ( -- combining the created and updated time off events for each org
         time_offs.time_off_id
     from {{ ref('stg_deel_time_off__time_offs') }} as time_offs
         left join {{ ref('stg_deel_time_off__profiles') }} as profiles
-            on time_offs.requester_profile_id = profiles.id
+            on time_offs.requester_profile_id = profiles.time_off_profile_id
 
     union all
 
@@ -117,7 +128,7 @@ time_offs as ( -- combining the created and updated time off events for each org
         time_offs.time_off_id
     from {{ ref('stg_deel_time_off__time_offs') }} as time_offs
         left join {{ ref('stg_deel_time_off__profiles') }} as profiles
-            on time_offs.requester_profile_id = profiles.id
+            on time_offs.requester_profile_id = profiles.time_off_profile_id
     where lower(time_offs.status) in ('approved', 'rejected')
 ),
 
@@ -257,12 +268,15 @@ dashboards_views as ( -- using FE metrics to calculate the number of dashboard v
 
 first_time_offs as ( -- calculating the first time off event for each organization
     select
-        time_off_policies.organization_id as organization_id,
-        min(time_off_events.created_at::date) as created_date
-    from {{ ref('stg_deel_time_off__events') }} as time_off_events
-        inner join {{ ref('stg_deel_time_off__policies') }} as time_off_policies
-            on time_off_events.policy_id = time_off_policies.policy_id
-    group by time_off_policies.organization_id
+        profiles.organization_id as organization_id,
+        min(iff(lower(time_offs.status) in ('approved', 'used'), time_offs.updated_at::date, null)) as earliest_time_off_approved_date
+    from {{ ref('stg_deel_time_off__time_offs') }} as time_offs
+        inner join {{ ref('stg_deel_time_off__time_off_approvals') }} as approvals
+            on time_offs.time_off_id = approvals.time_off_id
+        inner join {{ ref('stg_deel_time_off__profiles') }} as profiles
+            on time_offs.requester_profile_id = profiles.time_off_profile_id
+    -- where min(iff(lower(time_offs.status) in ('approved', 'used'), time_offs.updated_at::date, null)) is not null
+    group by profiles.organization_id
 ),
 
 org_chart as ( -- calculating the number of org chart relationships created per organization by date
@@ -383,8 +397,31 @@ sub_feature_adoption as ( -- organizations with substitute approver configured, 
 deel_hr_usage as ( -- import hr records
     select
         organization_id,
-        snapshot_date
+        snapshot_date,
+        active_count
     from {{ ref('stg_deel_hr__usage') }}
+),
+
+
+org_rev_daily as ( -- import organization revenue metrics on daily granularity
+    select
+        organization_id,
+        reporting_date,
+        sum(saas_revenue_usd) as saas_revenue_usd_daily,
+        sum(service_revenue_usd) as service_revenue_usd_daily
+    from {{ ref('int_organization_revenue_daily') }}
+    where organization_id != 'no_organization_attributed'
+    group by organization_id, reporting_date
+),
+
+organization_contracts_daily as ( -- import organization contracts metrics on daily granularity
+    select
+        organization_id,
+        reporting_date,
+        sum(contracts_active_daily) as contracts_active_daily
+    from {{ ref('int_organization_contracts_daily') }}
+    where organization_id != 'no_organization_attributed'
+    group by organization_id, reporting_date
 ),
 
 organization_events as ( -- import organization events to get the last activation date of deel_hr
@@ -485,18 +522,22 @@ final as (
         (org_chart_agg.count_relationships > 0) as is_org_chart_used_on_date,
 
         -- deel_hr activation
-        iff(deel_hr_usage.snapshot_date is not null, true, false) as is_deel_hr_active_on_date,
+        deel_hr_usage.snapshot_date is not null as is_deel_hr_active_on_date,
 
         -- custom role assignments
         coalesce(custom_role_assignments.count_custom_role_assignments, 0) as count_custom_role_assignments,
         (custom_role_assignments.count_custom_role_assignments > 0) as is_custom_role_assigned_on_date,
 
         -- approval policies
-        iff(approval_policies.organization_id is not null, true, false) as has_active_approval_policy_on_date,
-        iff(sub_feature_adoption.organization_id is not null, true, false) as has_sub_feature_adoption_on_date,
-        iff(policy_engagement.organization_id is not null, true, false) as has_policy_engagement_on_date,
-        iff(substitute_approver_configured.organization_id is not null, true, false) as has_substitute_approver_configured_on_date,
+        approval_policies.organization_id is not null as has_active_approval_policy_on_date,
+        sub_feature_adoption.organization_id is not null as has_sub_feature_adoption_on_date,
+        policy_engagement.organization_id is not null as has_policy_engagement_on_date,
+        substitute_approver_configured.organization_id is not null as has_substitute_approver_configured_on_date,
 
+        -- active organizations
+        org_rev_daily.saas_revenue_usd_daily > 0
+        or org_rev_daily.service_revenue_usd_daily > 0
+        or organization_contracts_daily.contracts_active_daily > 0 as is_organization_active_on_date,
 
         -- returning non-null values of the payload:activated field for each organization
         -- then propagating the value to the next non-null value (continuous lag)
@@ -530,7 +571,36 @@ final as (
         + case when are_direct_employees_logged_in_on_date then 1 else 0 end
         + case when is_time_offs_used_on_date then 1 else 0 end
         + case when is_org_chart_used_on_date then 1 else 0 end
-        + case when is_mass_edits_used_on_date then 1 else 0 end as daily_sum_features_used
+        + case when is_mass_edits_used_on_date then 1 else 0 end as daily_sum_features_used,
+
+        -- moments (setup, aha, habit), once they are reached they are true going forward
+        coalesce(
+            max(deel_hr_usage.active_count >= salesforce_workforce_data.total_workforce)
+                over (partition by cross_join.organization_id order by cross_join.date),
+            false
+        ) as has_setup_moment_on_date,
+        case
+            when has_setup_moment_on_date
+                then
+                    coalesce(
+                        max(first_time_offs.earliest_time_off_approved_date >= cross_join.date)
+                            over (partition by cross_join.organization_id order by cross_join.date),
+                        false
+                    )
+            else false
+        end as has_aha_moment_on_date,
+        case
+            when has_aha_moment_on_date
+                then
+                    coalesce(
+                        max(daily_sum_features_used > 5) over (
+                            partition by cross_join.organization_id
+                            order by cross_join.date rows between 4 preceding and current row
+                        ), false
+                    )
+            else false
+        end as has_habit_moment_on_date
+
     from cross_join
         left join custom_fields_agg
             on
@@ -567,7 +637,7 @@ final as (
         left join first_time_offs
             on
                 cross_join.organization_id = first_time_offs.organization_id
-                and cross_join.date = first_time_offs.created_date
+                and cross_join.date = first_time_offs.earliest_time_off_approved_date
         left join logins
             on
                 cross_join.organization_id = logins.organization_id
@@ -611,6 +681,18 @@ final as (
             on
                 cross_join.organization_id = substitute_approver_configured.organization_id
                 and cross_join.date = substitute_approver_configured.date
+        left join salesforce_workforce_data
+            on
+                cross_join.organization_id = salesforce_workforce_data.organization_id
+                and cross_join.date = salesforce_workforce_data.snapshot_date
+        left join org_rev_daily
+            on
+                cross_join.organization_id = org_rev_daily.organization_id
+                and cross_join.date = org_rev_daily.reporting_date
+        left join organization_contracts_daily
+            on
+                cross_join.organization_id = organization_contracts_daily.organization_id
+                and cross_join.date = organization_contracts_daily.reporting_date
 )
 
 select *

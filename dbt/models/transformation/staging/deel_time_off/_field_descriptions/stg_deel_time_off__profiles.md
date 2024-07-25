@@ -1,6 +1,6 @@
 # stg_deel_time_off__profiles
 
-{% docs deel_time_off_profiles__id %}
+{% docs deel_time_off_profiles__time_off_profile_id %}
 {% enddocs %}
 
 {% docs deel_time_off_profiles__hris_profile_id %}

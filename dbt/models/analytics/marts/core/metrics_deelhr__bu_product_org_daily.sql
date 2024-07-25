@@ -33,6 +33,7 @@ with final as (
         count_workflows_used,
         count_custom_role_assignments,
 
+        is_organization_active_on_date,
         is_custom_data_reports_used_on_date,
         is_custom_fields_used_on_date,
         is_dashboards_used_on_date,
@@ -52,6 +53,9 @@ with final as (
         are_direct_employees_logged_in_on_date,
         are_direct_employees_offboarded_on_date,
         are_direct_employees_onboarded_on_date,
+        has_setup_moment_on_date,
+        has_aha_moment_on_date,
+        has_habit_moment_on_date,
 
         daily_sum_features_used
 

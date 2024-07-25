@@ -9,7 +9,7 @@
 with final as (
     select
         -- IDs
-        id,
+        id as time_off_profile_id,
         hris_profile_id,
         client_profile_id,
         organization_id,

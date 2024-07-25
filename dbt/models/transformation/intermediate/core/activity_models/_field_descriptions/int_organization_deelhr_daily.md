@@ -173,3 +173,19 @@ Indicates whether the organization has a substitute approver configured on the s
 {% docs int_organization_deelhr_daily__has_policy_engagement_on_date %}
 Indicates whether the organization has policy engagement on the specified date
 {% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_setup_moment_on_date %}
+Date on which the organization likely added most of their workforce (i.e. active workers >= total workforce)
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_aha_moment_on_date %}
+Date on which the organization first experiences the value proposition of the product (i.e. approves first time off request), the setup moment must be completed for this to activate
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_habit_moment_on_date %}
+Date on which the organization has likely developed a habit of using the product (i.e. An organization performs 5 deel hr actions in a window of 5 days), the aha moment must be completed for this to activate
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__is_organization_active_on_date %}
+Indicates if an organization is active on a given date based on having positive daily SaaS/service revenue or active contracts
+{% enddocs %}

@@ -16,7 +16,7 @@ with profiles as (
     from
         {{ ref('stg_deel_time_off__policy_adopters') }} as pa
         left join {{ ref('stg_deel_time_off__profiles') }} as p
-            on p.id = pa.adopter_id
+            on pa.adopter_id = p.time_off_profile_id
     where pa.adopter_type = 'PROFILES'
 ),
 
@@ -27,7 +27,7 @@ organizations as (
     from
         {{ ref('stg_deel_time_off__policy_adopters') }} as pa
         left join {{ ref('base_organization') }} as b
-            on b.organization_id = pa.adopter_id
+            on pa.adopter_id = b.organization_id
     where pa.adopter_type = 'ORGANIZATION'
 ),
 
@@ -47,7 +47,7 @@ legal_entities as (
     from
         {{ ref('stg_deel_time_off__policy_adopters') }} as pa
         left join {{ ref('stg_deel_public__legal_entities') }} as le
-            on le.legal_entity_id = pa.adopter_id
+            on pa.adopter_id = le.legal_entity_id
     where pa.adopter_type = 'LEGAL_ENTITIES'
 ),
 
@@ -64,15 +64,15 @@ final as (
         pa.created_at,
         pa.updated_at
     from
-       {{ ref('stg_deel_time_off__policy_adopters') }} as pa
+        {{ ref('stg_deel_time_off__policy_adopters') }} as pa
         left join profiles as p
-            on p.id = pa.id
+            on pa.id = p.id
         left join organizations as o
-            on o.id = pa.id
+            on pa.id = o.id
         left join countries as c
-            on c.id = pa.id
+            on pa.id = c.id
         left join legal_entities as le
-            on le.id = pa.id
+            on pa.id = le.id
 )
 
 select *

@@ -53,7 +53,7 @@ with final as (
         left join {{ ref('stg_deel_time_off__time_off_types') }} as tt
             on t.time_off_type_id = tt.id
         left join {{ ref('stg_deel_time_off__profiles') }} as p
-            on t.requester_profile_id = p.id
+            on t.requester_profile_id = p.time_off_profile_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on hp.hris_profile_oid = coalesce(p.hris_profile_id, p.client_profile_id)
         left join {{ ref('stg_deel_public__profile') }} as bp
@@ -61,7 +61,7 @@ with final as (
                 hp.user_id = bp.user_id
                 and bp.profile_type != 'client'
         left join {{ ref('stg_deel_time_off__profiles') }} as pt
-            on t.recipient_profile_id = pt.id
+            on t.recipient_profile_id = pt.time_off_profile_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hpt
             on pt.hris_profile_id = hpt.hris_profile_oid
         left join {{ ref('stg_deel_public__profile') }} as bpt

@@ -11,9 +11,9 @@ models:
       Table storing Deel Time Off event data.
 
     columns:
-      - name: id
+      - name: time_off_profile_id
         description: |
-          {{ doc("deel_time_off_profiles__id") }}
+          {{ doc("deel_time_off_profiles__time_off_profile_id") }}
         tests:
           - unique
           - not_null

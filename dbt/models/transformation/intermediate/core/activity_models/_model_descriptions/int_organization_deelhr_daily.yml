@@ -17,6 +17,14 @@ models:
           - unique
           - not_null
 
+      - name: daily_sum_features_used
+        description: |
+          {{ doc("int_organization_deelhr_daily__daily_sum_features_used") }}
+        tests:
+         - dbt_utils.accepted_range:
+              min_value: 0
+              max_value: 10
+
       - name: organization_id
         description: |
           {{ doc("int_organization_deelhr_daily__organization_id") }}
@@ -101,10 +109,6 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__are_direct_employees_onboarded_on_date") }}
 
-      - name: habit_activation_date
-        description: |
-          {{ doc("int_organization_deelhr_daily__habit_activation_date") }}
-
       - name: is_custom_data_reports_used_on_date
         description: |
           {{ doc("int_organization_deelhr_daily__is_custom_data_reports_used_on_date") }}
@@ -120,18 +124,6 @@ models:
       - name: is_deel_hr_feature_active_on_date
         description: |
           {{ doc("int_organization_deelhr_daily__is_deel_hr_feature_active_on_date") }}
-
-      - name: is_hr_aha_active_on_date
-        description: |
-          {{ doc("int_organization_deelhr_daily__is_hr_aha_active_on_date") }}
-
-      - name: is_hr_habit_active_on_date
-        description: |
-          {{ doc("int_organization_deelhr_daily__is_hr_habit_active_on_date") }}
-
-      - name: is_hr_setup_active_on_date
-        description: |
-          {{ doc("int_organization_deelhr_daily__is_hr_setup_active_on_date") }}
 
       - name: is_mass_edits_used_on_date
         description: |
@@ -153,14 +145,6 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__setup_activation_date") }}
 
-      - name: daily_sum_features_used
-        description: |
-          {{ doc("int_organization_deelhr_daily__daily_sum_features_used") }}
-        tests:
-         - dbt_utils.accepted_range:
-              min_value: 0
-              max_value: 10
-
       - name: has_active_approval_policy_on_date
         description: |
           {{ doc('int_organization_deelhr_daily__has_active_approval_policy_on_date') }}
@@ -180,3 +164,21 @@ models:
       - name: has_policy_engagement_on_date
         description: |
           {{ doc('int_organization_deelhr_daily__has_policy_engagement_on_date') }}
+
+      - name: has_setup_moment_on_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_setup_moment_on_date') }}
+
+      - name: has_aha_moment_on_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_aha_moment_on_date') }}
+
+      - name: has_habit_moment_on_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_habit_moment_on_date') }}
+
+      - name: is_organization_active_on_date
+        description: |
+          {{ doc('int_organization_deelhr_daily__is_organization_active_on_date') }}
+
+
