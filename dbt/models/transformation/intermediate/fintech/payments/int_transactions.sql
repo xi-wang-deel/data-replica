@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'payments',
+    schema = 'fintech',
     unique_key = 'transaction_id',
     tags = ['hourly']
   )

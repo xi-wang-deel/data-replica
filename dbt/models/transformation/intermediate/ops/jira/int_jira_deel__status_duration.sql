@@ -1,6 +1,6 @@
 {{ config(
     materialized = 'table',
-    schema = 'jira_deel',
+    schema = 'ops',
     tags = ['jira'],
 ) }}
 --statuses to be used in alphabetical order

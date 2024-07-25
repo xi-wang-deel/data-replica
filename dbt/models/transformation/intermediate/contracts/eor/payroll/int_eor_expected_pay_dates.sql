@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = "view",
-    schema = "deel_public",
+    schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}
 

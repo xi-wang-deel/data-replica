@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'deel_integrations',
+    schema = 'connectivity',
     tags = ['bi_daily']
 ) }}
 

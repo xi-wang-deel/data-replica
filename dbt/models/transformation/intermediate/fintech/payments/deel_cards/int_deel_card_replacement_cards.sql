@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'replacement_card_id',
-    schema = 'deel_cards',
+    schema = 'fintech',
     tags = ['hourly']
   )
 }}

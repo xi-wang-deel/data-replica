@@ -4,7 +4,7 @@
     config(
         materialized = 'table',
         unique_key = 'worker_document_requirement_id',
-        schema = 'product',
+        schema = 'onboarding',
         tags = ['hourly']
     )
 }}

@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'product',
+    schema = 'onboarding',
     unique_key = 'onboarding_step_id',
     tags = ['hourly']
   )

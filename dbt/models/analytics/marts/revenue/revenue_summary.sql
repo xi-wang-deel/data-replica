@@ -54,7 +54,7 @@ eor_contracts_input as (
             date_trunc('month', date) as month,
             count(distinct contract_id) as monthly_count
         from
-            transformation.dbt_contracts.int_all_contracts_activity
+            transformation.contracts.int_all_contracts_activity
         where
             date > date_trunc('month', current_timestamp - interval '3 months')
             and contract_type_main = 'eor'

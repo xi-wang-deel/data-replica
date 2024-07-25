@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'financial_transaction_id',
-    schema = 'treasury',
+    schema = 'fintech',
     tags = ['hourly']
   )
 }}

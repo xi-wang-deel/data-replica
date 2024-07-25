@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
-    schema = 'zendesk_support',
+    schema = 'ops',
     tags = ['daily'],
     unique_key = 'key',
     on_schema_change='sync_all_columns',

@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'platform',
+    schema = 'onboarding',
     tags = ['hourly']
   )
 }}

@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "cleaning_inputs",
+    schema = 'core',
     tags = ["adhoc"]
 ) }}
 

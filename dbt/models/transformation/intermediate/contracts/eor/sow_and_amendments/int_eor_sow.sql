@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "deel_public",
+    schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}
 

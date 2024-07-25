@@ -2,7 +2,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'deel_invoicing',
+    schema = 'fintech',
     tags = ['hourly']
   )
 }}

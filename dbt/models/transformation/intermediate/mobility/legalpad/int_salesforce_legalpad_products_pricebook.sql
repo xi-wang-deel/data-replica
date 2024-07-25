@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'view',
-    schema = 'sales_legalpad',
+    schema = 'mobility',
     unique_key = 'product_id',
     tags = ['legalpad']
   )

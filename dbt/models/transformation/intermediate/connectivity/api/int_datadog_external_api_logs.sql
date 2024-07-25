@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'request_id',
-    schema = 'deel_api',
+    schema = 'connectivity',
     tags = ['bi_daily']
   )
 }}

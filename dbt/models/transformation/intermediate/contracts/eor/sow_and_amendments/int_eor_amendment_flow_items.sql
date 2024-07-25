@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'unique_key',
-    schema = 'deel_eor_experience',
+    schema = 'contracts',
     tags = ['hourly']
   )
 }}

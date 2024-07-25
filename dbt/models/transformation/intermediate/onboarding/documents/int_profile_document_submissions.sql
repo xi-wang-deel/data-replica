@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'platform',
+    schema = 'onboarding',
     unique_key = 'profile_document_submissions_id',
     tags = ['daily', 'product']
   )

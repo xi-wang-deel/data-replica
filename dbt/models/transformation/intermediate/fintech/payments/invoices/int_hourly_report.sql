@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'postgres_rds',
+    schema = 'fintech',
     tags = ['hourly']
 ) }}
 

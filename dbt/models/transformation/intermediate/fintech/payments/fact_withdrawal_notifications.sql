@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'withdrawal_notification_id',
-    schema = 'payments',
+    schema = 'fintech',
     tags = ['hourly']
   )
 }}

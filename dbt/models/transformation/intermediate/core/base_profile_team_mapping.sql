@@ -1,6 +1,6 @@
 {{ config(
     materialized = "incremental",
-    schema = "base",
+    schema = 'core',
     tags = ["hourly", "snapshot"],
     unique_key = "daily_key",
 ) }}

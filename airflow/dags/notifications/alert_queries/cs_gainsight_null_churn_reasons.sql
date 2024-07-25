@@ -1,5 +1,5 @@
 select *
-from transformation.dbt_success.int_churn_reasons
+from transformation.customer_success.int_churn_reasons
 where
     churned_addressable is null
     or churned_reason is null

@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'adjustment_request_id',
-    schema = 'deel_eor_experience',
+    schema = 'payroll',
     tags = ['hourly']
   )
 }}

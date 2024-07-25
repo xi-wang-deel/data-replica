@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'deel_contracts',
+    schema = 'contracts',
     tags = ['daily']
 ) }}
 

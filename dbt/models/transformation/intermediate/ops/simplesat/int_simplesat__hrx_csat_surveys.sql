@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "simplesat",
+    schema = 'ops',
     tags = ["simplesat"]
 ) }}
 --- This is for HRX CSATs Survey - only has one question per Survey

@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'jira_deel',
+    schema = 'ops',
     tags = ['jira']
 ) }}
 

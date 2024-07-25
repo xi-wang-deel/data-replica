@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "cohere",
+    schema = 'ops',
     tags = ["daily"],
 ) }}
 
@@ -151,8 +151,3 @@ from
     root_cause_filtering as r
 left join {{ ref('dim_profile') }} as p
     on r._user_id = p.profile_id
-
-
-
-
-

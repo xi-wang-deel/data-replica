@@ -1,0 +1,177 @@
+-- int_attribution_touchpoints
+
+{{ config(
+    schema = 'marketing',
+    materialized = "view",
+    tags = ["salesforce"]
+) }}
+
+with prospects as (
+    select
+        *,
+        case
+            when nullif(amplitude_device_id, 'deleted') is not null and amplitude_session_id is not null
+                then amplitude_session_id || ' | ' || amplitude_device_id
+            else heap_id
+        end as session_join_key
+    from {{ ref('int_salesforce_prospects') }}
+),
+
+sf_touches as (
+    select
+        *,
+        case when status in ('Downloaded Content', 'Downloaded') then 1 end as is_download_status
+    from {{ ref('stg_salesforce_deel__campaign_members') }}
+    where created_at >= '2023-01-01'
+),
+
+sf_campaigns as (
+    select
+        campaign_id,
+        campaign_name,
+        case when is_download_campaign then 1 end as downloads,
+        case when is_demo_signup_campaign then 1 end as demo_signups
+    from {{ ref('stg_salesforce_deel__campaigns') }}
+    where campaign_type not in ('Operational', 'Sales Prospecting')
+),
+
+website_sessions as (
+    select
+        *,
+        case
+            when utm_term ilike any ('%eor%', '%employer of record%') then 'eor'
+            when utm_term ilike any ('%contractor%', '%freelancer%') then 'ic'
+            when utm_term ilike '%payroll%' then 'gp'
+            when utm_term ilike '%visa%' then 'mob'
+            when utm_term ilike '%peo%' then 'peo'
+        end as utm_term_product,
+        case
+            when utm_term ilike any ('%eor%', '%employer of record%') then 'eor'
+            when utm_term ilike any ('%contractor%', '%freelancer%') then 'contractor'
+            when utm_term ilike '%payroll%' then 'payroll'
+            when utm_term ilike '%visa%' then 'mobility'
+            when utm_term ilike '%peo%' then 'incubation'
+        end as utm_term_business_unit
+    from {{ ref('int_website_sessions') }}
+),
+
+website_touchpoints as (
+    select
+        prospects.prospect_id,
+        prospects.contact_id,
+        prospects.account_id,
+        null as salesforce_campaign_id,
+        website_sessions.session_source as touchpoint_source,
+        case
+            when website_sessions.utm_source is not null
+                then website_sessions.utm_source
+            when website_sessions.referrer is null
+                then 'direct'
+            when website_sessions.referrer like '%google%'
+                then 'google'
+            when website_sessions.referrer like '%bing%'
+                then 'bing'
+        end as utm_source,
+        case
+            when website_sessions.utm_medium is not null
+                then website_sessions.utm_medium
+            when
+                website_sessions.referrer like '%google%'
+                or website_sessions.referrer like '%bing%'
+                then 'organic'
+        end as utm_medium,
+        website_sessions.utm_campaign,
+        website_sessions.utm_content,
+        website_sessions.utm_term,
+        website_sessions.utm_place,
+        website_sessions.referrer,
+        website_sessions.utm_term_product,
+        website_sessions.utm_term_business_unit,
+        website_sessions.session_started_at as touched_at,
+        null as salesforce_campaign_name,
+        null as downloads,
+        null as demo_signups
+    from
+        prospects
+        inner join website_sessions
+            on prospects.session_join_key = website_sessions.session_join_key
+),
+
+campaign_touchpoints as (
+    select
+        coalesce(prospects_contacts.prospect_id, prospects_leads.prospect_id) as prospect_id,
+        prospects_contacts.contact_id,
+        prospects_contacts.account_id,
+        sf_touches.campaign_id as salesforce_campaign_id,
+        'salesforce' as touchpoint_source,
+        sf_touches.utm_source,
+        sf_touches.utm_medium,
+        sf_touches.utm_campaign,
+        sf_touches.utm_content,
+        sf_touches.utm_term,
+        null as utm_place,
+        null as referrer,
+        null as utm_term_product,
+        null as utm_term_business_unit,
+        sf_touches.created_at as touched_at,
+        max(sf_campaigns.campaign_name) as salesforce_campaign_name,
+        max(coalesce(sf_touches.is_download_status, sf_campaigns.downloads)) as downloads,
+        max(sf_campaigns.demo_signups) as demo_signups
+    from
+        sf_touches
+        inner join sf_campaigns
+            on sf_touches.campaign_id = sf_campaigns.campaign_id
+        left join prospects as prospects_contacts
+            on
+                sf_touches.contact_id is not null
+                and sf_touches.contact_id = prospects_contacts.contact_id
+        left join prospects as prospects_leads
+            on
+                sf_touches.contact_id is null
+                and sf_touches.lead_id = prospects_leads.lead_id --noqa
+    group by all
+),
+
+unioned as (
+    select * from campaign_touchpoints
+    union
+    select * from website_touchpoints
+),
+
+with_key as (
+    select
+        {{ dbt_utils.generate_surrogate_key([
+            'prospect_id',
+            'salesforce_campaign_id',
+            'touchpoint_source',
+            'touched_at',
+            'utm_source',
+            'utm_medium',
+            'utm_content',
+            'utm_term',
+            'utm_campaign',
+            'referrer'
+            ]
+        ) }} as touchpoint_id,
+        *,
+        lag(touchpoint_id) over (partition by prospect_id order by touched_at) as previous_touchpoint_id
+    from unioned
+),
+
+final as (
+    select
+        touchpoints.*,
+        datediff('days', previous_touchpoints.touched_at, touchpoints.touched_at) as days_since_last_touch
+    from with_key as touchpoints
+        left join with_key as previous_touchpoints
+            on touchpoints.previous_touchpoint_id = previous_touchpoints.touchpoint_id
+    where
+        previous_touchpoints.touchpoint_id is null
+        or not (
+            touchpoints.touchpoint_source in ('salesforce', 'amplitude')
+            and previous_touchpoints.touchpoint_source in ('salesforce', 'amplitude')
+            and datediff(minutes, previous_touchpoints.touched_at, touchpoints.touched_at) between 0 and 30
+        )
+)
+
+select * from final

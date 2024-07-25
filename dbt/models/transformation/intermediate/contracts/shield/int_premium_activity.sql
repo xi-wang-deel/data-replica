@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'contract_id',
-    schema = 'deel_shield',
+    schema = 'contracts',
     tags = ['daily']
   )
 }}

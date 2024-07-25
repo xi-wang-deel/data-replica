@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'deel_accounting',
+    schema = 'connectivity',
     tags = ['hourly']
   )
 }}

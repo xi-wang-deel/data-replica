@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = "table",
-    schema = "simplesat",
+    schema = 'ops',
     tags = ['simplesat']
 ) }}
 

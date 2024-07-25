@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'product',
+    schema = 'core',
     unique_key = 'organization_id',
     tags = ['hourly', 'product'],
 ) }}

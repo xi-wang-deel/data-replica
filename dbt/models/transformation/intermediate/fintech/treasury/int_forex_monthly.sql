@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'forex_id',
-    schema = 'treasury',
+    schema = 'fintech',
     tags = ['daily']
   )
 }}

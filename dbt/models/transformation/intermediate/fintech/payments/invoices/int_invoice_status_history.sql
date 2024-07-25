@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
-    schema = 'postgres_rds',
+    schema = 'fintech',
     tags = ['hourly', 'invoices']
 ) }}
 

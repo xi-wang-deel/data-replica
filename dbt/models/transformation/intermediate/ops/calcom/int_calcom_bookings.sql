@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'calcom',
+    schema = 'ops',
     tags = ['daily'],
 ) }}
 

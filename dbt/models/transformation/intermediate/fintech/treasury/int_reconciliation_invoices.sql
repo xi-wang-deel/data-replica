@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'reconciliation_invoice_id',
-    schema = 'treasury',
+    schema = 'fintech',
     tags = ['hourly']
   )
 }}

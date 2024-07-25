@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'invoices',
+    schema = 'fintech',
     tags = ['daily']
   )
 }}

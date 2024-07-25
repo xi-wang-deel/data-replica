@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'view',
-    schema = 'slack_deel',
+    schema = 'ops',
     tags = ['hourly'],
   )
 }}

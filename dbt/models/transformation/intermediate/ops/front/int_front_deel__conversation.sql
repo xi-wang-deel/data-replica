@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'front',
+    schema = 'ops',
     tags = ['front']
 ) }}
 

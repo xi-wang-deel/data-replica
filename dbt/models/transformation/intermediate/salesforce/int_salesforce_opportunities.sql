@@ -1,0 +1,240 @@
+-- int_salesforce_opportunities.sql
+
+{{ config(
+    schema = 'salesforce',
+    materialized = "table",
+    tags = ["salesforce"]
+) }}
+
+with opportunities as (
+    select
+        *,
+        coalesce(expected_mrr > 3000, false) as is_big_deal_size,
+        coalesce(opportunity_type = 'New Business', false) as is_new_business
+    from {{ ref('stg_salesforce_deel__opportunities') }}
+),
+
+dim_date as (
+    select * from {{ ref('dim_date') }}
+),
+
+quotes as (
+    select * from {{ ref('stg_salesforce_deel__quotes') }}
+),
+
+opportunity_owner as (
+    select
+        user_id,
+        region,
+        sub_region,
+        segment
+    from {{ ref('stg_salesforce_deel__users') }}
+),
+
+opportunity_line_items as ( -- Get line item info. Note - if an opportunity has at least one cross sell product, it will
+    -- count as cross-sell
+    select
+        opportunity_id,
+        min(lifecycle_opportunity_line_item_type) as lifecycle_opportunity_type,
+        min(first_invoice_date) as first_invoice_date,
+        sum(case when primary_product_code = 'ic' then line_item_quantity end) as ic_quantity,
+        sum(case when primary_product_code = 'eor' then line_item_quantity end) as eor_quantity,
+        sum(case when primary_product_code = 'gp' then line_item_quantity end) as gp_quantity,
+        sum(case when primary_product_code = 'shd' then line_item_quantity end) as shd_quantity,
+        sum(case when primary_product_code = 'dhr' then line_item_quantity end) as dhr_quantity,
+        sum(case when primary_product_code = 'eng' then line_item_quantity end) as eng_quantity,
+        sum(case when primary_product_code = 'mob' then line_item_quantity end) as mob_quantity,
+        sum(case when primary_product_code = 'peo' then line_item_quantity end) as peo_quantity,
+        sum(case when primary_product_code = 'usp' then line_item_quantity end) as usp_quantity,
+        listagg(distinct primary_product_code, ' | ') within group (order by primary_product_code) as product_code_list
+    from
+        {{ ref('int_salesforce_opportunity_line_items') }}
+    group by 1
+),
+
+opportunity_contact_roles as (
+    select distinct opportunity_id from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
+),
+
+opportunity_revenue as (
+    select * from {{ ref('int_salesforce_opportunity_revenue') }}
+),
+
+booleans as (
+    select true as boolean_value
+    union
+    select false as boolean_value
+),
+
+date_spine as (
+    select distinct
+        dim_date.date,
+        b1.boolean_value as is_big_deal_size,
+        b2.boolean_value as is_new_business
+    from
+        dim_date
+        cross join booleans as b1
+        cross join booleans as b2
+),
+
+sqo_to_closed_won as (
+    select
+        date_spine.date as opportunity_close_date,
+        date_spine.is_big_deal_size,
+        date_spine.is_new_business,
+        sum(opportunity_revenue.pipeline_arr_generated) as sqo_arr,
+        sum(opportunity_revenue.closed_won_arr_forecast) as closed_won_arr,
+        sum(sqo_arr) over (
+            partition by
+                date_spine.is_big_deal_size,
+                date_spine.is_new_business
+            order by
+                date_spine.date
+            rows between 31 preceding and 1 preceding
+        ) as sqo_last_month,
+        sum(closed_won_arr) over (
+            partition by
+                date_spine.is_big_deal_size,
+                date_spine.is_new_business
+            order by
+                date_spine.date
+            rows between 31 preceding and 1 preceding
+        ) as closed_won_arr_last_month,
+        1.0 * closed_won_arr_last_month / nullif(sqo_last_month, 0) as sqo_closed_won_ratio_last_month
+    from
+        date_spine
+        left join opportunities
+            on
+                date_spine.date = opportunities.opportunity_close_date
+                and date_spine.is_new_business = opportunities.is_new_business
+                and date_spine.is_big_deal_size = opportunities.is_big_deal_size
+                and opportunities.stage_name in ('Closed Won', 'Closed Lost')
+        left join opportunity_revenue
+            on opportunities.opportunity_id = opportunity_revenue.opportunity_id
+    group by 1, 2, 3
+),
+
+final as (
+    select
+        -- IDs
+        opportunities.opportunity_id,
+        opportunities.opportunity_owner_id,
+        opportunities.opportunity_sdr_owner_id,
+        opportunities.opportunity_main_contact_id,
+        opportunities.opportunity_main_poc_contact_id,
+        opportunities.account_id,
+        quotes.quote_number,
+        opportunities.global_payroll_account_owner_id,
+        opportunities.opportunity_hr_solutions_consultant_id,
+
+        -- Strings
+        opportunities.opportunity_name,
+        opportunities.opportunity_type,
+        opportunities.stage_name,
+        opportunities.stage_name_ordered,
+        opportunity_owner.region as opportunity_owner_region,
+        opportunity_owner.sub_region as opportunity_owner_sub_region,
+        opportunity_owner.segment as opportunity_owner_segment,
+        opportunities.lost_reason,
+        opportunities.lost_sub_reason,
+        opportunities.loss_detail,
+        opportunities.competitor_detail,
+        opportunities.competitor,
+        opportunities.partner_lead_source,
+        opportunities.opportunity_lead_source,
+        opportunities.opportunity_lead_source_category,
+        opportunities.forecasting_category,
+        opportunity_line_items.product_code_list,
+        opportunity_line_items.lifecycle_opportunity_type,
+        opportunities.onboarding_journey_types,
+        opportunities.main_value,
+        opportunities.main_challenge,
+        opportunities.qualifying_source_type,
+        opportunities.qualifying_source_category,
+        opportunities.qualifying_horseman,
+        opportunities.loss_stage,
+        opportunities.missing_product_features,
+        opportunities.missing_product_features_detail,
+        opportunities.ai_notes_closed_lost_reason_category,
+        opportunities.ai_notes_closed_lost_summary,
+        opportunities.ai_notes_competitor,
+        opportunities.ai_notes_pricing_specifics,
+        opportunities.ai_notes_prospects_pain_points,
+        opportunities.ai_notes_existing_systems,
+        quotes.quote_status,
+        quotes.quote_agreement_term,
+        quotes.discount_justification,
+        quotes.discount_rationale,
+        quotes.deal_type,
+        quotes.quote_payment_frequency,
+        quotes.quote_payment_term,
+        opportunities.payspace_sale_type,
+
+        -- Booleans
+        opportunities.is_won,
+        opportunities.is_no_show,
+        opportunities.order_form,
+        opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
+
+        -- Numeric
+        opportunity_line_items.eor_quantity,
+        opportunity_line_items.ic_quantity,
+        opportunity_line_items.gp_quantity,
+        opportunity_line_items.shd_quantity,
+        opportunity_line_items.dhr_quantity,
+        opportunity_line_items.eng_quantity,
+        opportunity_line_items.mob_quantity,
+        opportunity_line_items.peo_quantity,
+        opportunity_line_items.usp_quantity,
+        opportunities.expected_mrr,
+        opportunity_revenue.pipeline_arr_generated,
+        opportunity_revenue.pipeline_arr_open,
+        opportunity_revenue.closed_won_arr_forecast,
+        opportunity_revenue.closed_lost_arr_forecast,
+        opportunity_revenue.realized_revenue,
+        sqo_to_closed_won.sqo_closed_won_ratio_last_month
+        * opportunity_revenue.pipeline_arr_generated as estimated_sqo_arr_forecast,
+        opportunities.num_days_since_last_stage_change,
+        case
+            when opportunities.stage_name = 'Sales Qualified' then 0.05
+            when opportunities.stage_name = 'Evaluation' then 0.1
+            when opportunities.stage_name = 'Proposal \ Negotiation' then 0.5
+            when opportunities.stage_name = 'Mutual Agreement' then 0.75
+            when opportunities.stage_name = 'Onboarding' then 0.9
+            else 0.0
+        end as win_probability,
+        quotes.quote_discount,
+
+        -- Dates
+        opportunities.first_demo_date,
+        opportunities.qualified_meeting_date,
+        opportunities.sales_qualified_date,
+        opportunities.opportunity_close_date,
+        case
+            when opportunities.stage_name = 'Closed Won'
+                then opportunities.opportunity_close_date
+        end as closed_won_date,
+        opportunity_line_items.first_invoice_date,
+
+        -- Timestamps
+        opportunities.opportunity_created_at
+
+    from opportunities
+        left join opportunity_owner
+            on opportunities.opportunity_owner_id = opportunity_owner.user_id
+        left join opportunity_contact_roles
+            on opportunities.opportunity_id = opportunity_contact_roles.opportunity_id
+        left join opportunity_line_items
+            on opportunities.opportunity_id = opportunity_line_items.opportunity_id
+        left join opportunity_revenue
+            on opportunities.opportunity_id = opportunity_revenue.opportunity_id
+        left join sqo_to_closed_won
+            on
+                opportunities.sales_qualified_date = sqo_to_closed_won.opportunity_close_date
+                and opportunities.is_big_deal_size = sqo_to_closed_won.is_big_deal_size
+                and opportunities.is_new_business = sqo_to_closed_won.is_new_business
+        left join quotes
+            on opportunities.opportunity_id = quotes.opportunity_id
+)
+
+select * from final

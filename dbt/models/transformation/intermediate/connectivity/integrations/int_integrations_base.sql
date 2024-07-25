@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'view',
-    schema = 'deel_integrations',
+    schema = 'connectivity',
     tags = ['hourly']
   )
 }}

@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'primary_key',
-    schema = 'deel_credit_control',
+    schema = 'fintech',
     tags = ['hourly']
   )
 }}

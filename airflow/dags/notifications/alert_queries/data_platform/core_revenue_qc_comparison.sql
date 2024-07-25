@@ -15,7 +15,7 @@ source_metrics as (
         reporting_month,
         business_unit || reporting_month as unique_key,
         round(sum(revenue_usd),0) as rev_intermediate
-    from transformation.dbt_core.int_organization_revenue_monthly
+    from transformation.core.int_organization_revenue_monthly
     where true
     group by all
 ),

@@ -22,7 +22,7 @@ deel_employees as (
         department,
         manager_deel_work_email,
         manager_name
-    from transformation.dbt_core.int_deel_employees as e
+    from transformation.core.int_deel_employees as e
         inner join zd_user_subset as zd on zd.user_id = e.zendesk_user_id
     where zendesk_user_id is not null
 ),
@@ -34,7 +34,7 @@ pto_logs as (
         pto.hours,
         pto.local_timezone,
         de.*
-    from transformation.dbt_deel_pto.int_deel_engage_pto_pto_logs as pto
+    from transformation.deel_hr.int_deel_engage_pto_pto_logs as pto
         inner join deel_employees as de on de.deel_work_email = pto.employee_deel_email
     where
         pto.pto_date >= current_date -7 -- PTO in the past seven days

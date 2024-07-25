@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     unique_key = 'fee_id',
-    schema = 'deel_cards',
+    schema = 'fintech',
     tags = ['hourly']
   )
 }}

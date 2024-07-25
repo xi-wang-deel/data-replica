@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     unique_key = 'rule_id',
-    schema = 'deel_engine',
+    schema = 'mobility',
     tags = ['hourly']
   )
 }}

@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = "table",
-    schema = "base",
+    schema = 'fintech',
     tags = ["hourly", "revenue"]
   )
 }}

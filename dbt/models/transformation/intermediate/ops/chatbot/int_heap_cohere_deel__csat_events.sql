@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "cohere",
+    schema = 'ops',
     tags = ["daily"],
 ) }}
 
@@ -131,9 +131,3 @@ final as (
 
 select *
 from final
-
-
-
-
-
-

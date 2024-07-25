@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
-    schema = 'jira_deel',
+    schema = 'ops',
     unique_key = 'key',
     tags = ['daily'],
     on_schema_change='sync_all_columns'

@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "dbt_cleaning_inputs",
+    schema = 'core',
     tags = ["hourly", "test_prod_data"]
 ) }}
 

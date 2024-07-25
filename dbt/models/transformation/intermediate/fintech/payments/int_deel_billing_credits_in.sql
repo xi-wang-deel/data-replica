@@ -6,7 +6,7 @@
   config(
     materialized = 'table',
     unique_key = 'balance_transaction_id',
-    schema = 'payments',
+    schema = 'fintech',
     tags = ['hourly']
   )
 }}

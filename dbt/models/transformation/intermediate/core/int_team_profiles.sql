@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'view',
-    schema = 'dbt_core',
+    schema = 'core',
     tags = ['hourly', 'core']
 ) }}
 

@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     unique_key = 'financial_account_id',
-    schema = 'treasury',
+    schema = 'fintech',
     tags = ['hourly']
 ) }}
 

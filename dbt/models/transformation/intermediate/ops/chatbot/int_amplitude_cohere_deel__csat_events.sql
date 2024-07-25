@@ -1,6 +1,6 @@
 {{ config(
     materialized = "table",
-    schema = "amplitude",
+    schema = 'ops',
     tags = ["daily"],
 ) }}
 

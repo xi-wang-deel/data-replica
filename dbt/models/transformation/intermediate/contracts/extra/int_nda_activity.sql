@@ -1,7 +1,7 @@
 {{ config(
     materialized = 'table',
     unique_key = 'unique_key',
-    schema = 'deel_extra',
+    schema = 'contracts',
     tags = ['hourly']
 ) }}
 

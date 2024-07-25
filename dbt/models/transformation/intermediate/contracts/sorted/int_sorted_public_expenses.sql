@@ -1,7 +1,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'sorted_public',
+    schema = 'contracts',
     tags = ['sorted', 'hourly']
   )
 }}

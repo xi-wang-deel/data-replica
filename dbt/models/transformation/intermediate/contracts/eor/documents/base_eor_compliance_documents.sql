@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'base',
+    schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}
 

@@ -9,7 +9,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'deel_time_tracking',
+    schema = 'deel_hr',
     tags = ['hourly']
 ) }}
 

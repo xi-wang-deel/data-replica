@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     unique_key = 'reconciliation_id',
-    schema = 'treasury',
+    schema = 'fintech',
     tags = ['quicksync']
 ) }}
 

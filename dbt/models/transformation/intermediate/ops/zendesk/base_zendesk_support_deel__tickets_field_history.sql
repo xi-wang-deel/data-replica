@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
-    schema = 'zendesk_support',
+    schema = 'ops',
     tags = ['zendesk_support'],
     unique_key = 'tickets_field_history_unique_id',
     on_schema_change = 'sync_all_columns',
