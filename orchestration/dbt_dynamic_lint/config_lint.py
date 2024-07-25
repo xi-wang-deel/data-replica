@@ -23,7 +23,6 @@ def define_schema() -> JsonType:
                 "schedule_interval": {"type": "string"},
                 "dbt_models_tags": {"type": "string"},
                 "description": {"type": "string"},
-                "sla_miss_callback": {"type": "boolean"},
                 "sla_time_minutes": {"type": "integer"},
                 "connector_id": {"type": "string"},
                 "custom_dbt_command": {"type": "string"},

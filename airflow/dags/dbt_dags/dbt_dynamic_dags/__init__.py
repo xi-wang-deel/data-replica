@@ -30,14 +30,14 @@ for dbt_run in dbt_configs:
     description = dbt_run["description"]
 
     # create optional args
-    sla_miss_callback = dbt_run.get("sla_miss_callback")
     sla_time_minutes = dbt_run.get("sla_time_minutes")
     connector_id = dbt_run.get("connector_id")
     custom_dbt_command = dbt_run.get("custom_dbt_command")
     start_date = dbt_run.get("start_date", "2024-01-01")
 
-    sla_miss_callback = slack.send_miss_sla if sla_miss_callback else None
-    sla_time_minutes = sla_time_minutes if sla_time_minutes else 60
+    sla_miss_callback = slack.send_miss_sla if sla_time_minutes else None
+    sla_time_minutes = timedelta(minutes=sla_time_minutes) if sla_time_minutes else None
+
     default_args = {
         "owner": owner,
         "depends_on_past": False,
@@ -45,6 +45,7 @@ for dbt_run in dbt_configs:
         "retries": 1,
         "on_failure_callback": slack.send_dag_failure_alert,
         "retry_delay": timedelta(minutes=1),
+        "sla": sla_time_minutes,
     }
 
     @dag(
@@ -94,7 +95,6 @@ for dbt_run in dbt_configs:
             on_failure_callback=slack.send_task_failure_alert,
             deferrable=False,
             execution_timeout=datetime.timedelta(minutes=60),
-            sla=timedelta(minutes=sla_time_minutes),
         )
 
         @task(

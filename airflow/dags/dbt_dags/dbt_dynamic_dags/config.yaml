@@ -9,8 +9,7 @@
   schedule_interval: "*/30 * * * *"
   dbt_models_tags: quicksync
   description: "Extract and load from deel databases quicksync tables"
-  sla_miss_callback: True
-  sla_time_minutes: 3
+  sla_time_minutes: 10
   connector_id: equip_severely
 
 - name: front
