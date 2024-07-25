@@ -361,7 +361,8 @@ view: +fact_region_segment_product_monthly {
   }
 
   measure: orgs_churning_end_of_month_orgs_above_500_usd {
-    hidden: yes
+    label: "# Churned Orgs (> $500)"
+    group_label: "Organizations"
     type: number
     sql: case when ${has_product} then ${products_churning_end_of_month_orgs_above_500_usd}
       else ${fact_region_segment_monthly.orgs_churning_end_of_month_orgs_above_500_usd} end ;;

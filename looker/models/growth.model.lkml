@@ -184,7 +184,6 @@ explore: salesforce_opportunities {
   }
 
   join: partner_account {
-    fields: [account_name]
     view_label: "Partner Account Name - Partner Relationship"
     from: salesforce_accounts
     relationship: many_to_one
@@ -580,6 +579,12 @@ explore: tmp_salesforce_activities {
     from: salesforce_prospects
     relationship: many_to_one
     sql_on: ${tmp_salesforce_activities.contact_id} = ${contacts.contact_id} ;;
+  }
+  join: contact_sdr_owner {
+    from: salesforce_users
+    fields: [contact_sdr_owner.name]
+    relationship: many_to_one
+    sql_on: ${contacts.prospect_sdr_owner_id} = ${contact_sdr_owner.user_id} ;;
   }
 }
 
