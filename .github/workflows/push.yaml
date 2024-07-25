@@ -180,9 +180,9 @@ jobs:
           if [ "${CHANGED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             for file in $CHANGED_FILES; do
               if [[ "$file" == airflow/dags/* ]]; then
-                aws s3 cp "$file" "s3://deel-data/airflow_test_sync/$(dirname "${file#airflow/}")"
+                aws s3 cp "$file" "s3://deel-data/airflow_test_sync/${file#airflow/}"
               elif [[ "$file" == dbt/* ]]; then
-                aws s3 cp "$file" "s3://deel-data/airflow_test_sync/dags/dbt/$(dirname "${file#dbt/}")"
+                aws s3 cp "$file" "s3://deel-data/airflow_test_sync/dags/dbt/${file#dbt/}"
               fi
             done
           else
@@ -196,9 +196,9 @@ jobs:
           if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             for file in $DELETED_FILES; do
               if [[ "$file" == airflow/* ]]; then
-                aws s3 rm "s3://deel-data/airflow_test_sync/$(dirname "${file#airflow/}")/$(basename "$file")"
+                aws s3 rm "s3://deel-data/airflow_test_sync/${file#airflow/}"
               elif [[ "$file" == dbt/* ]]; then
-                aws s3 rm "s3://deel-data/airflow_test_sync/dags/dbt/$(dirname "${file#dbt/}")/$(basename "$file")"
+                aws s3 rm "s3://deel-data/airflow_test_sync/dags/dbt/${file#dbt/}"
               fi
             done
           else
