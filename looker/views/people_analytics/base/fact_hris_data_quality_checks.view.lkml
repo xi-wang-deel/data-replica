@@ -61,10 +61,10 @@ view: fact_hris_data_quality_checks {
     description: "Employee preferred name."
   }
 
-  dimension: is_contract_active_now {
+  dimension: is_worker_active {
     type: yesno
-    sql: ${TABLE}.is_contract_active_now ;;
-    description: "Boolean showing whether the contract is currently active or not"
+    sql: ${TABLE}.is_worker_active ;;
+    description: "Boolean indicating if the worker is active. Checks if they have already started and didn't terminate yet."
   }
 
   dimension: contract_type_main {

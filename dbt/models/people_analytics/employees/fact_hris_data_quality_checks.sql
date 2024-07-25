@@ -225,7 +225,7 @@ with filtered_ssot_data AS ( --filter out entries with both worker number and em
         hris.work_email as hris_email,
         hris.contract_oid,
         hris.preferred_name,
-        hris.is_contract_active_now,
+        hris.is_worker_active,
         hris.contract_type_main,
 {%- if ssot_column != 'currency_code' %} {# currency code is an exception column that will be compared to more than one column from HRIS #}
         '{{ssot_column | lower}}_check'
