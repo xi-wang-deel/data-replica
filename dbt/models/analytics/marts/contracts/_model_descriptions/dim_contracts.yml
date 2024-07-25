@@ -1118,6 +1118,10 @@ models:
         description: |
           {{ doc("stg_deel_public__eor_contracts__eor_id") }}
 
+      - name: was_terminated_before_activation
+        description: |
+          {{ doc("int_contracts__was_terminated_before_activation") }}
+
       - name: has_work_visa
         description: |
           {{ doc("int_deel_mobility__contract_visas__has_work_visa") }}

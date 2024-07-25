@@ -28,7 +28,7 @@ ic_eor_and_peo as (
         t.termination_reason,
         t.termination_type,
         t.description as termination_description,
-        c.status in ('completed', 'cancelled', 'user_cancelled') and c.completed_at is not null as is_termination_executed,
+        c.status in ('completed', 'cancelled', 'user_cancelled') and c.completed_at < current_date as is_termination_executed,
         t.is_addressable as is_termination_addressable,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
@@ -63,11 +63,11 @@ ic_eor_and_peo as (
         t.type as termination_type,
         t.request_step__reason_detail as termination_description,
         c.status in ('completed', 'cancelled', 'user_cancelled')
-        and (t.status = 'COMPLETED' or c.completed_at is not null) as is_termination_executed,
+        and (t.status = 'COMPLETED' or c.completed_at < current_date) as is_termination_executed,
         t.is_addressable as is_termination_addressable,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
-        t.end_date::date as termination_end_date,
+        coalesce(t.end_date::date, iff(is_termination_executed = true, c.completed_at::date, null)) as termination_end_date,
         t.desired_end_date::date as termination_desired_end_date,
 
         null as ic_termination_initiated_by_profile_id,
@@ -101,11 +101,11 @@ ic_eor_and_peo as (
         t.reason as termination_reason,
         t.type as termination_type,
         null as termination_description,
-        t.status = 'EXECUTED' as is_termination_executed,
+        c.status in ('completed', 'cancelled', 'user_cancelled') and t.status = 'EXECUTED' as is_termination_executed,
         null as is_termination_addressable,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
-        c.completed_at::date as termination_end_date,
+        coalesce(peo.deactivated_at::date, c.completed_at::date) as termination_end_date,
         t.desired_contract_end_date::date as termination_desired_end_date,
 
         null as ic_termination_initiated_by_profile_id,
@@ -133,7 +133,7 @@ hris_generic as (
 
     select
         t.*,
-        t.status = 'EXECUTED' as is_termination_executed,
+        c.status in ('completed', 'cancelled', 'user_cancelled') and t.status = 'EXECUTED' as is_termination_executed,
         c.contract_type_main,
         -- Assign numeric values to each status for the purpose of ordering
         case
@@ -278,7 +278,8 @@ final as (
         ac.hris_is_eligible_for_rehire,
 
         -- Dates
-        ac.termination_end_date::date as termination_end_date,
+        -- If termination_end_date is in the past but termination has not yet been executed, nullify termination_end_date
+        iff(ac.is_termination_executed or ac.termination_end_date::date > current_date, ac.termination_end_date::date, null) as termination_end_date,
         ac.termination_desired_end_date::date as termination_desired_end_date,
         ac.hris_termination_last_date_of_work::date as hris_termination_last_date_of_work,
 

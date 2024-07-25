@@ -462,3 +462,8 @@ Flag indicating if the contract has had a termination initiated
 {% docs int_contracts__time_from_client_entity_to_contract_creation_days %}
 Days between the creation of the client's legal entity and the creation of the contract
 {% enddocs %}
+
+{% docs int_contracts__was_terminated_before_activation %}
+Flag indicating if the contract's termination date occurred before its creation/activation date.
+This typically happens when a terminated contract was migrated to Deel HRIS.
+{% enddocs %}

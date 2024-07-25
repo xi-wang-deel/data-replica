@@ -275,6 +275,7 @@ with final as (
         contracts.has_termination_details,
         contracts.is_termination_addressable,
         contracts.is_termination_executed,
+        contracts.was_terminated_before_activation,
         contracts.termination_end_date,
         contracts.termination_desired_end_date,
         contracts.termination_created_at,
