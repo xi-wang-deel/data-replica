@@ -13,6 +13,7 @@ env:
     SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
     SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
     SNOWFLAKE_PEOPLE_ANALYTICS_DB: PEOPLE_ANALYTICS
+    PYTHONPATH: ${{ github.workspace }}
 jobs:
   get_changed_files:
     runs-on: [global-general]
@@ -105,7 +106,6 @@ jobs:
       - name: run sql
         shell: bash
         run: |
-          export PYTHONPATH=./orchestration
           uv pip install -r orchestration/adhoc_sql/requirements.txt
           python3 orchestration/adhoc_sql/run_sql.py adhoc-tests
 
@@ -118,7 +118,6 @@ jobs:
 
       - name: dbt test
         env:
-          PYTHONPATH: ${{ github.workspace }}/orchestration
           DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
           DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
         run: |
@@ -241,7 +240,6 @@ jobs:
 
       - name: validate dbt dynamic config
         run: |
-          export PYTHONPATH=./orchestration
           if [[ $CHANGED_FILES[[@]] =~ $DBT_CONFIG ]]
           then
             uv pip install -r orchestration/dbt_dynamic_lint/requirements.txt
@@ -258,7 +256,6 @@ jobs:
         working-directory: ${{ github.workspace }}
     env:
       CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
-      PYTHONPATH: ${{ github.workspace }}/orchestration
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4

@@ -1,7 +1,7 @@
 import sys
 from typing import Collection, Dict
 from typing_extensions import TypeAlias
-from utils.config_lint import get_config_yaml, get_script_directory, validate_configs
+from orchestration.utils.config_lint import get_config_yaml, get_script_directory, validate_configs
 
 
 JsonType: TypeAlias = Dict[str, Collection[str]]

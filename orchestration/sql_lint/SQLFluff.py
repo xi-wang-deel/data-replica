@@ -1,8 +1,8 @@
 import logging
 
-from utils.dbt_utils import update_dbt_profile
-from utils.github_utils import get_pr_files
-from utils.secrets import PR_NUMBER
+from orchestration.utils.dbt_utils import update_dbt_profile
+from orchestration.utils.github_utils import get_pr_files
+from orchestration.utils.secrets import PR_NUMBER
 
 
 def main():
