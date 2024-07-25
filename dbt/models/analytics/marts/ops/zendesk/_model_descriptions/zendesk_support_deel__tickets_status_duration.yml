@@ -5,7 +5,7 @@ models:
     description: |
       Data Owner: Javier Gamboa [Central Ops]
       
-      One row per ticket showing the length of time spent in each status.
+      Model Description: One row per ticket showing the length of time spent in each status.
 
     columns:
       - name: ticket_id

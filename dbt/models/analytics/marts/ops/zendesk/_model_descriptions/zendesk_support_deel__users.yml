@@ -5,7 +5,7 @@ models:
     description:  |
         Data Owner: Javier Gamboa [Central Ops]
         
-        Details about Zendesk users; one row per user.
+        Model Description: Details about Zendesk users; one row per user.
 
     columns:
       - name: custom_role_id

@@ -38,7 +38,10 @@ with final as (
         end as event_subcategory,
 
         -- Numerics
-        event_category_activity_rank,
+        event_category_activity_rank_asc,
+        event_category_activity_rank_desc,
+        event_starting_value_activity_rank_asc,
+        event_starting_value_activity_rank_desc,
         event_duration_in_seconds,
         agent_response_time_in_seconds as response_time_in_seconds,
 

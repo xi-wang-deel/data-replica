@@ -5,11 +5,13 @@ models:
     description: |
       Data Owner: Javier Gamboa [Central Ops]
       
-      Table with monthly aggregations to see tickets by country.
-      Table highlights how many support tickets are raised per eor contract
+      Model Description: Table with monthly aggregations to see tickets by country. Table highlights how many support tickets are raised per eor contract
     columns:
       - name: country_ticket_id
         description: surrogate key using zendesk_employee_country and month to generate unique id
+        tests:
+          - not_null
+          - unique
 
       - name: month
         description: date

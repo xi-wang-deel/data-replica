@@ -1,0 +1,16 @@
+version: 2
+
+model:
+  - name: zendesk_support_deel__tickets_history_fact
+    description: |
+      Data Owner: Javier Gamboa [Central Ops]
+      
+      MOdel Description: facts agggregated by ticket_id  
+
+    columns:
+    - name: ticket_id
+      description: |
+        {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+      tests:
+        - unique
+        - not_null

@@ -241,6 +241,7 @@ final as (
 
     select
     -- IDs
+        {{ dbt_utils.generate_surrogate_key(['b.ticket_id', 'b.organization_id']) }} as pk,
         b.ticket_id,
         b.organization_id,
 
@@ -344,6 +345,7 @@ final as (
             on a.month = f.month
         left join eor_adjustments as ea
             on a.month = ea.month
+    where b.ticket_id is not null
 )
 
 select *

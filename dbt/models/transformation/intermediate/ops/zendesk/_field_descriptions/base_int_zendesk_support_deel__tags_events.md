@@ -20,6 +20,10 @@ Cases tagged as they need a dsat remediation
 Cases tagged as an email ticket altough it may have started in another channel
 {% enddocs %}
 
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_no_activity_for_3_days %}
+Cases tagged as a ticket wihtout activity for 3 days
+{% enddocs %}
+
 {% docs base_int_zendesk_support_deel__tags_events__linked_organization_id %}
 Linked Org tagged in the ticjet
 {% enddocs %}
@@ -570,6 +574,10 @@ Timestamp when the first tag for is_tagged__escalated_to_l2_support was added
 
 {% docs base_int_zendesk_support_deel__tags_events__is_tagged_cx_escalated_to_external_teams_min_at %}
 Timestamp when the first tag for is_tagged_cx_escalated_to_external_teams was added
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_no_activity_for_3_days_min_at %}
+Timestamp when the first tag for is_tagged_no_activity_for_3_days was added
 {% enddocs %}
 
 {% docs base_int_zendesk_support_deel__tags_events__is_tagged_escalated_to__fincrime_min_at %}

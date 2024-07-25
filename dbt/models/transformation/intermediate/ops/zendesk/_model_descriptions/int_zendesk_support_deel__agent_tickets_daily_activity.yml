@@ -47,6 +47,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_created") }}
 
+      - name: days_since_first_escalated
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_escalated") }}
+
+      - name: days_since_first_tagged_no_activity_for_3_days
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_tagged_no_activity_for_3_days") }}
+
       - name: eod_assigned_agent_name
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_assigned_agent_name") }}
@@ -103,6 +111,14 @@ models:
       - name: times_solved_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_solved_by_agent") }}
+
+      - name: times_assigned_to_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_assigned_to_agent") }}
+
+      - name: times_handled_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__times_handled_by_agent") }}
 
       - name: was_finally_solved_by_agent
         description: |

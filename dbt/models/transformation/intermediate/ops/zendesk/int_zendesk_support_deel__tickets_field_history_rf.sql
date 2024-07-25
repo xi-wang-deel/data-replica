@@ -35,9 +35,7 @@ with ticket_field_history as (
             over (partition by ticket_id, field_name order by field_updated_at asc) as field_value_valid_to,
         rank() over (partition by ticket_id, field_name order by field_updated_at asc) as field_sequence_order_asc,
         rank() over (partition by ticket_id, field_name order by field_updated_at desc) as field_sequence_order_desc,
-        row_number()
-            over (partition by ticket_id, date_trunc('day', field_updated_at) order by field_updated_at desc, tickets_field_history_unique_id asc)
-            as daily_activity_order_desc
+        lag(field_value) ignore nulls over (partition by ticket_id, field_name order by field_updated_at asc) as previous_field_value
     from {{ ref('base_zendesk_support_deel__tickets_field_history') }}
 ),
 
@@ -64,6 +62,7 @@ final as (
         ticket_field_history.assigned_group_name,
         groups.group_category as assigned_group_category,
         ticket_field_history.ticket_status,
+        ticket_field_history.previous_field_value,
 
         ticket_field_history.field_sequence_order_asc,
         ticket_field_history.field_sequence_order_desc,
@@ -73,8 +72,7 @@ final as (
 
         ticket_field_history.is_update_active,
         iff(ticket_field_history.field_sequence_order_asc = 1, true, false) as is_field_first_activity,
-        iff(ticket_field_history.field_sequence_order_desc = 1, true, false) as is_field_last_activity,
-        iff(ticket_field_history.daily_activity_order_desc = 1, true, false) as is_last_activity_of_day
+        iff(ticket_field_history.field_sequence_order_desc = 1, true, false) as is_field_last_activity
 
     from
         ticket_field_history

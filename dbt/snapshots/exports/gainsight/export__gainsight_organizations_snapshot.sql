@@ -227,38 +227,39 @@
     csat_support as ( -- pull in support csat 
         select
             ticket_linked_organization_id as organization_id,
-            l1_csat_score,
-            l2_csat_score,
-            l1_csat_inserted_at,
-            l2_csat_inserted_at
+            csat_score,
+            csat_inserted_at,
+            last_group_category_ever
         from {{ ref('zendesk_support_deel__satisfaction_rating') }}
         where ticket_linked_organization_id is not null
     ),
 
-    csat_l1_l2_support as ( -- calculate level 1 and level 2 csat 
+    csat_l1_l2_support as ( -- calculate level 1 and level 2 csat
 
         select
             organization_id,
-            {{ calculate_csat_score('l1_csat_score') }} as csat_l1_support_score_last30d,
-            count(l1_csat_score) as csat_l1_support_num_responses_last30d,
+            {{ calculate_csat_score('csat_score') }} as csat_l1_support_score_last30d,
+            count(csat_score) as csat_l1_support_num_responses_last30d,
             null as csat_l2_support_score_last30d,
             null as csat_l2_support_num_responses_last30d
         from csat_support
-        where l1_csat_score is not null
-        and l1_csat_inserted_at::date >= current_date() - interval '29 days'
+        where csat_score is not null
+        and csat_inserted_at::date >= current_date() - interval '29 days'
+        and last_group_category_ever in ('L1 Support', 'L2 Support')
         group by 1
-    
+
         union
 
         select
             organization_id,
             null as csat_l1_support_score_last30d,
             null as csat_l1_support_num_responses_last30d,
-            {{ calculate_csat_score('l2_csat_score') }} as csat_l2_support_score_last30d,
-            count(l2_csat_score) as csat_l2_support_num_responses_last30d
+            {{ calculate_csat_score('csat_score') }} as csat_l2_support_score_last30d,
+            count(csat_score) as csat_l2_support_num_responses_last30d
         from csat_support
-        where l2_csat_score is not null
-        and l2_csat_inserted_at::date >= current_date() - interval '29 days'
+        where csat_score is not null
+        and csat_inserted_at::date >= current_date() - interval '29 days'
+        and last_group_category_ever not in ('L1 Support', 'L2 Support')
         group by 1
     ),
 

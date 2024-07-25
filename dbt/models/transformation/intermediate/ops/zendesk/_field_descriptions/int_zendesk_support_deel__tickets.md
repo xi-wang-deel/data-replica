@@ -20,6 +20,10 @@ Unique identifier of the agent giving feedback (from agent filling custom fields
 Unique identifier of the user assigned to the ticket at the time that it was first escalated
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__tickets__no_activity_for_3_days_assignee_id %}
+Unique identifier of the user assigned to the ticket at the time that it was first tagged as no activity for 3 days
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__tickets__first_proactive_call_assignee_id %}
 Unique identifier of the user assigned to the ticket at the time that the first proactive call incident took place.
 {% enddocs %}

@@ -5,7 +5,7 @@ models:
     description: |
       Data Owner: Javier Gamboa [Central Ops]
       
-      Group details from zendesk support. One row per group.
+      Model Description: Group details from zendesk support. One row per group.
     columns:
       - name: group_id
         description: |

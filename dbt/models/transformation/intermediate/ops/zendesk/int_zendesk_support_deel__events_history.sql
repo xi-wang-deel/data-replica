@@ -32,7 +32,6 @@ tickets_field_history_window_functions as (
     */
     select
         *,
-        lag(field_value) over (partition by ticket_id, field_name order by field_updated_at) as previous_field_value,
         count(iff(field_value = 'open', field_value, null))
             over (partition by ticket_id order by field_updated_at rows between unbounded preceding and current row)
             as count_open_ticket
@@ -68,6 +67,7 @@ ticket_field_events as (
         updated_by_user_role as author_role,
         assigned_group_name as event_assigned_group,
         assigned_group_category as event_assigned_group_category,
+        assigned_user_name as event_assigned_agent_name,
         ticket_status as event_status,
         previous_field_value,
 
@@ -111,6 +111,7 @@ custom_events as (
         author_role,
         event_assigned_group,
         event_assigned_group_category,
+        event_assigned_agent_name,
         event_status,
         previous_field_value,
 
@@ -141,7 +142,13 @@ ranked_activity as (
             as event_category_activity_rank_asc,
         row_number()
             over (partition by ticket_id, event_category order by event_started_at desc, event_ended_at desc)
-            as event_category_activity_rank_desc
+            as event_category_activity_rank_desc,
+        row_number()
+            over (partition by ticket_id, event_category, event_starting_value_name order by event_started_at, event_ended_at)
+            as event_starting_value_activity_rank_asc,
+        row_number()
+            over (partition by ticket_id, event_category, event_starting_value_name order by event_started_at desc, event_ended_at desc)
+            as event_starting_value_activity_rank_desc
     from
         merged_events
 ),
@@ -168,10 +175,14 @@ final as (
         ranked_activity.author_role,
         ranked_activity.event_assigned_group,
         ranked_activity.event_assigned_group_category,
+        ranked_activity.event_assigned_agent_name,
         ranked_activity.event_status,
         ranked_activity.previous_field_value,
 
-        ranked_activity.event_category_activity_rank_asc as event_category_activity_rank,
+        ranked_activity.event_category_activity_rank_asc,
+        ranked_activity.event_category_activity_rank_desc,
+        ranked_activity.event_starting_value_activity_rank_asc,
+        ranked_activity.event_starting_value_activity_rank_desc,
 
         iff(ranked_activity.event_category_activity_rank_asc = 1, true, false) as is_event_category_first_activity,
         iff(ranked_activity.event_category_activity_rank_desc = 1, true, false) as is_event_category_last_activity,
@@ -237,7 +248,7 @@ final as (
                 -- filters only for tags added at the same time that the field was changed
                 and ranked_activity.event_started_at = agent_ooo.updated
 
-    {{ dbt_utils.group_by(n=25) }}
+    {{ dbt_utils.group_by(n=30) }}
 )
 
 select

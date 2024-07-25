@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: zendesk_support_deel__daily_activity
+    description: |
+      Data Owner: Javier Gamboa [Central Ops]
+
+      Model Description:
+    columns:
+      - name: key
+        description: 'Primary Key'
+        tests:
+          - unique
+          - not_null

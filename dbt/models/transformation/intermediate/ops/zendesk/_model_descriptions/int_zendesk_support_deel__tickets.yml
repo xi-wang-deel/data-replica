@@ -55,6 +55,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__tickets__first_escalation_assignee_id") }}
 
+      - name: no_activity_for_3_days_assignee_id
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__no_activity_for_3_days_assignee_id") }}
+
       - name: first_proactive_call_assignee_id
         description: |
           {{ doc("int_zendesk_support_deel__tickets__first_proactive_call_assignee_id") }}
@@ -902,6 +906,10 @@ models:
       - name: first_escalated_at
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_cx_escalated_to_external_teams_min_at") }}
+
+      - name: tagged_no_activity_for_3_days_at
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_no_activity_for_3_days_min_at") }}
 
       - name: first_solved_after_escalated_to_l2_support_at
         description: |

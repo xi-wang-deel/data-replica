@@ -160,6 +160,28 @@ first_escalated_assignee as ( --CTE to retrieve the assignee name and ID at the 
         row_number() over (partition by escalation.ticket_id order by escalation_assignee.field_updated_at desc) = 1
 ),
 
+first_tagged_no_activity as ( --CTE to retrieve the assignee name and ID at the time of the first no_activity tag
+    select
+        no_activity.ticket_id,
+        no_activity.is_tagged_no_activity_for_3_days_min_at,
+        no_activity_assignee.field_value_raw::string as no_activity_for_3_days_assignee_id,
+        no_activity_assignee.field_value as no_activity_for_3_days_assignee_name
+    from
+        mapped_tagged_events as no_activity
+
+        left join zd_tickets_field_history as no_activity_assignee
+            on
+                no_activity.ticket_id = no_activity_assignee.ticket_id
+                and no_activity.is_tagged_no_activity_for_3_days_min_at >= no_activity_assignee.field_updated_at
+    where
+        no_activity_assignee.field_name = 'assignee_id'
+        and no_activity.is_tagged_no_activity_for_3_days = true
+    -- qualify clause to get the latest assignee just before the ticket was escalated
+    -- without this clause, we'd have multiple rows where the assignee changes before escalation
+    qualify
+        row_number() over (partition by no_activity.ticket_id order by no_activity_assignee.field_updated_at desc) = 1
+),
+
 first_proactive_call_assignee as ( --CTE to retrieve the assignee name and ID at the time of the first proactive call incident
     select
         proactive_call.ticket_id,
@@ -236,6 +258,7 @@ final as (
         active_features.agent_assigned_atm_incident_raised_user_id,
         t.ticket_form_id,
         escalated_assignee.first_escalation_assignee_id,
+        no_activity_assignee.no_activity_for_3_days_assignee_id,
         proactive_call_assignee.first_proactive_call_assignee_id,
 
         t.type,
@@ -403,6 +426,7 @@ final as (
         tg.is_tagged_employee_profile_type as tags_employee_profiletype,
         tg.is_tagged_contractor_profile_type as tags_contractor_profiletype,
         tg.is_tagged_email_ticket,
+        tg.is_tagged_no_activity_for_3_days,
 
         case
             when
@@ -608,6 +632,7 @@ final as (
         first_features.hrx_form_why_was_sla_breached,
 
         iff(tg.is_tagged_cx_escalated_to_external_teams = true, tg.is_tagged_cx_escalated_to_external_teams_min_at, null) as first_escalated_at,
+        iff(tg.is_tagged_no_activity_for_3_days = true, tg.is_tagged_no_activity_for_3_days_min_at, null) as tagged_no_activity_for_3_days_at,
         first_solver.first_solver_name
 
 
@@ -631,6 +656,8 @@ final as (
             on t.ticket_id = l2_count.ticket_id
         left join first_escalated_assignee as escalated_assignee
             on t.ticket_id = escalated_assignee.ticket_id
+        left join first_tagged_no_activity as no_activity_assignee
+            on t.ticket_id = no_activity_assignee.ticket_id
         left join first_proactive_call_assignee as proactive_call_assignee
             on t.ticket_id = proactive_call_assignee.ticket_id
         left join paygroup_admin_tags as admin_tags

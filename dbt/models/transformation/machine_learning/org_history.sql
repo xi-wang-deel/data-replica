@@ -676,7 +676,7 @@ support_tickets as (
         m.organization_id,
         m.created_at,
         m.ai_sentiment as sentiment,
-        sr.l1_csat_score,
+        sr.csat_score,
         t.custom_root_cause_support as last_chat_load_root_cause,
         count(case when sla.metric = 'requester_wait_time' then sla.ticket_id end) as count_requester_wait_time
     from
@@ -715,9 +715,9 @@ support_tickets_metrics as (
             as avg_sentiment_1_month,
         avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.sentiment end)
             as avg_sentiment_3_months,
-        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.l1_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.csat_score end)
             as avg_user_csat_score_1_month,
-        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.l1_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.csat_score end)
             as avg_user_csat_score_3_months,
         avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.count_requester_wait_time end)
             as avg_wait_times_1_month,
@@ -743,9 +743,9 @@ support_tickets_onboarding_metrics as (
             as avg_sentiment_onboarding_1_month,
         avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.sentiment end)
             as avg_sentiment_onboarding_3_months,
-        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.l1_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.csat_score end)
             as avg_user_csat_score_onboarding_1_month,
-        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.l1_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.csat_score end)
             as avg_user_csat_score_onboarding_3_months
     from
         org_monthly_analysis as oma
@@ -773,9 +773,9 @@ support_tickets_payroll_metrics as (
             as avg_sentiment_payroll_1_month,
         avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.sentiment end)
             as avg_sentiment_payroll_3_months,
-        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.l1_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '1 month') then t.csat_score end)
             as avg_user_csat_score_payroll_1_month,
-        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.l1_csat_score end)
+        avg(case when t.created_at >= (oma.analysed_month - interval '3 month') then t.csat_score end)
             as avg_user_csat_score_payroll_3_months
     from
         org_monthly_analysis as oma

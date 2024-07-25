@@ -5,5 +5,12 @@ models:
     description: |
       Data Owner: Javier Gamboa [Central Ops]
       
-      Table with aggregations to see tickets by support rate by different ratios.
+      Model Description:  Table with aggregations to see tickets by support rate by different ratios.
       Table highlights how many support tickets are raised per different ratios
+
+    columns:
+      - name: pk
+        description: 'Primary Key'
+        tests:
+          - unique
+          - not_null

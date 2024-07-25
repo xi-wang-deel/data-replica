@@ -5,9 +5,14 @@ models:
     description: |
       Data Owner: Javier Gamboa [Central Ops]
       
-      Table to join ZD tickets with escalated JIRA issues
+      Model Description: Table to join ZD tickets with escalated JIRA issues
       Table links many-to-many ZD tickets & JIRA Issues and therefore has no primary key.
     columns:
+      - name: link_id
+        tests:
+          - not_null
+          - unique
+
       - name: ticket_id
         description: ZD ticket unique identifier
 

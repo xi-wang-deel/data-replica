@@ -22,78 +22,58 @@ models:
         description: |
           {{ doc("zendesk_support_deel__satisfaction_rating__is_negative_csat") }}
 
-      - name: l1_csat_agent
+      - name: csat_agent
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent") }}
 
-      - name: l1_csat_agent_age
+      - name: csat_agent_age
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_age") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_age") }}
 
-      - name: l1_csat_agent_cohort
+      - name: csat_agent_cohort
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_cohort") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_cohort") }}
 
-      - name: l1_csat_agent_cohort_flag
+      - name: csat_agent_cohort_flag
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_cohort_flag") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_cohort_flag") }}
 
-      - name: l1_csat_agent_cohort_starting_flag
+      - name: csat_agent_cohort_starting_flag
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_cohort_starting_flag") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_cohort_starting_flag") }}
 
-      - name: l1_csat_agent_csat_followup
+      - name: csat_agent_csat_followup
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_csat_followup") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_csat_followup") }}
 
-      - name: l1_csat_agent_pod
+      - name: csat_agent_pod
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_pod") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_pod") }}
 
-      - name: l1_csat_agent_resolution
+      - name: csat_agent_resolution
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_resolution") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_resolution") }}
 
-      - name: l1_csat_agent_team_lead
+      - name: csat_agent_team_lead
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_agent_team_lead") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_agent_team_lead") }}
 
-      - name: l1_csat_other_feedback
+      - name: csat_other_feedback
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_other_feedback") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_other_feedback") }}
 
-      - name: l1_csat_reason
+      - name: csat_reason
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_reason") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_reason") }}
 
-      - name: l1_csat_score
+      - name: csat_score
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_score") }}
-
-      - name: l2_csat_agent_email
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l2_csat_agent_email") }}
-
-      - name: l2_csat_agent_name
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l2_csat_agent_name") }}
-
-      - name: l2_csat_follow_up_answer
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l2_csat_follow_up_answer") }}
-
-      - name: l2_csat_score
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l2_csat_score") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_score") }}
 
       - name: created_at
         description: |
           {{ doc("zendesk_support_deel__satisfaction_rating__created_at") }}
 
-      - name: l1_csat_inserted_at
+      - name: csat_inserted_at
         description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l1_csat_inserted_at") }}
-
-      - name: l2_csat_inserted_at
-        description: |
-          {{ doc("zendesk_support_deel__satisfaction_rating__l2_csat_inserted_at") }}
+          {{ doc("zendesk_support_deel__satisfaction_rating__csat_inserted_at") }}

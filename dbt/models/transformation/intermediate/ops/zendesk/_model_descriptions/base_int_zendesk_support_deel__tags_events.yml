@@ -272,6 +272,10 @@ models:
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_email_ticket") }}
 
+      - name: is_tagged_no_activity_for_3_days
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_no_activity_for_3_days") }}
+
       - name: is_tagged_employee_profile_type
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_employee_profile_type") }}
@@ -767,6 +771,10 @@ models:
       - name: is_tagged_cx_escalated_to_external_teams_min_at
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_cx_escalated_to_external_teams_min_at") }}
+
+      - name: is_tagged_no_activity_for_3_days_min_at
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_no_activity_for_3_days_min_at") }}
 
       - name: is_tagged_deel_advance_min_at
         description: |

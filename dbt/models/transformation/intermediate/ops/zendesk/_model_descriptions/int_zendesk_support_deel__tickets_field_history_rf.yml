@@ -82,6 +82,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel_tickets_field_history__ticket_status") }}
 
+      - name: ticket_status
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets_field_history__ticket_status") }}
+
+      - name: previous_field_value
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets_field_history__previous_field_value") }}
+
       - name: is_field_first_activity
         description: |
           {{ doc("int_zendesk_support_deel_tickets_field_history__is_field_first_activity") }}
@@ -101,7 +109,3 @@ models:
       - name: field_value_valid_to
         description: |
           {{ doc("int_zendesk_support_deel_tickets_field_history__field_value_valid_to") }}
-
-      - name: is_last_activity_of_day
-        description: |
-          {{ doc("int_zendesk_support_deel_tickets_field_history__is_last_activity_of_day") }}

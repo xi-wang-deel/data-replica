@@ -10,6 +10,7 @@
 select
 
     -- IDs
+    link_id,
     ticket_id,
     jira_issue_id,
 

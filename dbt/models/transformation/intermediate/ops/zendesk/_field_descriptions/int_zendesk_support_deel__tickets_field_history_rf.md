@@ -25,6 +25,10 @@ Name of the user assigned to the ticket at the time of the field update.
 Status of the ticket at the time of the field update.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel_tickets_field_history__previous_field_value %} 
+Previous field value of the ticket.
+{% enddocs %}
+
 {% docs int_zendesk_support_deel_tickets_field_history__field_sequence_order_asc %} 
 Order of the field values for each field name in ascending order
 {% enddocs %}

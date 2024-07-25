@@ -49,8 +49,20 @@ Category of the group assigned to the ticket at the time the event started
 Status of the ticket at the time the event started
 {% enddocs %}
 
-{% docs int_zendesk_support_deel_events_history__event_category_activity_rank %} 
+{% docs int_zendesk_support_deel_events_history__event_category_activity_rank_asc %} 
 Indicates the position of this event activity in ascending order from the starting event to the ending event
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__event_category_activity_rank_desc %} 
+Indicates the position of this event activity in descending order from the starting event to the ending event
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__event_starting_value_activity_rank_asc %} 
+Indicates the position of this event activity value in ascending order from the starting event to the ending event
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_events_history__event_starting_value_activity_rank_desc %} 
+Indicates the position of this event activity value in descending order from the starting event to the ending event
 {% enddocs %}
 
 {% docs int_zendesk_support_deel_events_history__is_event_category_first_activity %} 

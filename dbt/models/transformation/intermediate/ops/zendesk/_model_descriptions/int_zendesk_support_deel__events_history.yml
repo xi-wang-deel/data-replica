@@ -82,9 +82,21 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel_events_history__event_status") }}
 
-      - name: event_category_activity_rank
+      - name: event_category_activity_rank_asc
         description: |
-          {{ doc("int_zendesk_support_deel_events_history__event_category_activity_rank") }}
+          {{ doc("int_zendesk_support_deel_events_history__event_category_activity_rank_asc") }}
+
+      - name: event_category_activity_rank_desc
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_category_activity_rank_desc") }}
+
+      - name: event_starting_value_activity_rank_asc
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_starting_value_activity_rank_asc") }}
+
+      - name: event_starting_value_activity_rank_desc
+        description: |
+          {{ doc("int_zendesk_support_deel_events_history__event_starting_value_activity_rank_desc") }}
 
       - name: is_event_category_first_activity
         description: |

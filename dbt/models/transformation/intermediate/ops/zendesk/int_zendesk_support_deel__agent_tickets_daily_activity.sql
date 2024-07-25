@@ -1,4 +1,4 @@
--- int_zendesk_support_deel__agent_tickets_daily_activity.yml
+-- int_zendesk_support_deel__agent_tickets_daily_activity.sql
 
 {{ config(
     materialized = 'table',
@@ -27,9 +27,13 @@ slas as (
     where metric in ('reply_time', 'requester_wait_time') and sla_breached_at is not null
 ),
 
-tickets_field_history as (
-    select *
-    from {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }}
+events_history as (
+    select
+        *,
+        row_number()
+            over (partition by ticket_id, date_trunc('day', event_started_at) order by event_started_at desc, tickets_field_history_unique_id asc)
+            as daily_activity_order_desc
+    from {{ ref('int_zendesk_support_deel__events_history') }}
 ),
 
 ticket_comments as (
@@ -47,16 +51,13 @@ date_spine as (
 tickets_status_history as ( -- calculates some window functions on a subset of the field history (status changes)
     select
         *,
-        -- assigns asc/desc order of activity for a field value eg indicates the 1st,2nd,3rd etc time that a ticket was solved
-        row_number() over (partition by ticket_id, field_value order by field_updated_at asc) as field_value_order_asc,
-        row_number() over (partition by ticket_id, field_value order by field_updated_at desc) as field_value_order_desc,
         -- looks for the next "non closed" status on a ticket. If there are no "non closed" statuses in future, returns null
-        lead(iff(field_value in ('closed', 'solved', 'deleted'), null, field_value)) ignore nulls
-            over (partition by ticket_id order by field_updated_at) as next_non_closed_field_value
+        lead(iff(event_starting_value_name in ('closed', 'solved', 'deleted'), null, event_starting_value_name)) ignore nulls
+            over (partition by ticket_id order by event_started_at) as next_non_closed_field_value
     from
-        tickets_field_history
+        events_history
 
-    where field_name = 'status'
+    where event_category = 'status'
 ),
 
 ticket_sla_count as ( -- aggregates SLA breach count on a ticket x assignee x day level
@@ -73,19 +74,35 @@ ticket_sla_count as ( -- aggregates SLA breach count on a ticket x assignee x da
     group by 1, 2, 3
 ),
 
+assigned_users as (-- aggregates  ticket assignments x assignee x date
+    select
+        ticket_id,
+        event_assigned_agent_id as assigned_user_id,
+        date_trunc('day', event_started_at) as assigned_date,
+        count(case when event_category = 'assign' then 1 end) as times_assigned_to_agent,
+        count(case when event_category = 'handling' then 1 end) as times_handled_by_agent
+    from
+        events_history
+
+    where
+        event_category in ('assign', 'handling')
+
+    group by 1, 2, 3
+),
+
 solved_tickets as ( -- aggregates solved ticket counts and flags on a ticket x assignee x day level
     select
         ticket_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(assigned_user_id, 'no_user_attributed') as assigned_user_id,
-        date_trunc('day', field_updated_at) as solved_date,
-        boolor_agg(field_value_order_asc = 1) as was_first_solved_by_agent, -- first time the ticket was solved
-        boolor_agg(field_value_order_desc = 1) as was_finally_solved_by_agent, -- last time the ticket was solved
-        count(field_value_order_asc is not null) as times_solved_by_agent
+        coalesce(event_assigned_agent_id, 'no_user_attributed') as assigned_user_id,
+        date_trunc('day', event_started_at) as solved_date,
+        boolor_agg(event_starting_value_activity_rank_asc = 1) as was_first_solved_by_agent, -- first time the ticket was solved
+        boolor_agg(event_starting_value_activity_rank_desc = 1) as was_finally_solved_by_agent, -- last time the ticket was solved
+        count(event_starting_value_activity_rank_asc is not null) as times_solved_by_agent
     from
         tickets_status_history
 
-    where field_value = 'solved'
+    where event_starting_value_name = 'solved'
 
     group by all
 ),
@@ -107,9 +124,9 @@ end_date as ( -- assigns an "end date" to a ticket.
 -- Tickets are only considered closed if they do not move into a "non closed" status in the future
     select
         ticket_id,
-        max(iff(field_value = 'solved', field_updated_at, null)) as max_solved_at,
-        max(iff(field_value = 'closed', field_updated_at, null)) as max_closed_at,
-        max(iff(field_value = 'deleted', field_updated_at, null)) as max_deleted_at,
+        max(iff(event_starting_value_name = 'solved', event_started_at, null)) as max_solved_at,
+        max(iff(event_starting_value_name = 'closed', event_started_at, null)) as max_closed_at,
+        max(iff(event_starting_value_name = 'deleted', event_started_at, null)) as max_deleted_at,
         coalesce(max_solved_at, max_closed_at, max_deleted_at) as ticket_end_at,
         date_trunc('day', ticket_end_at) as ticket_closed_date
     from tickets_status_history
@@ -122,9 +139,11 @@ tickets as ( -- gets some basic information about the ticket, including the star
         tickets_base.ticket_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
         coalesce(tickets_base.first_escalation_assignee_id, 'no_user_attributed') as first_escalation_assignee_id,
+        coalesce(tickets_base.no_activity_for_3_days_assignee_id, 'no_user_attributed') as no_activity_for_3_days_assignee_id,
         tickets_base.ticket_linked_organization_id,
         tickets_base.first_escalated_at,
         date_trunc('day', tickets_base.first_escalated_at) as first_escalated_date,
+        date_trunc('day', tickets_base.tagged_no_activity_for_3_days_at) as tagged_no_activity_for_3_days_date,
         date_trunc('day', tickets_base.created_at) as created_date,
         created_date as custom_start_date,
         coalesce(end_date.ticket_closed_date, current_date) as custom_end_date,
@@ -141,23 +160,30 @@ tickets as ( -- gets some basic information about the ticket, including the star
 last_daily_updates as ( -- gets the state of the ticket at the end of the day including status, group and assignee
     select
         ticket_id,
-        date_trunc('day', field_updated_at) as valid_from_date,
-        lead(field_updated_at) over (partition by ticket_id order by field_updated_at asc) as valid_to,
+        date_trunc('day', event_started_at) as valid_from_date,
+        lead(event_started_at) over (partition by ticket_id order by event_started_at asc) as valid_to,
         coalesce(dateadd(day, -1, date_trunc('day', valid_to)), current_date) as valid_to_date,
-        ticket_status,
-        assigned_group_id,
-        assigned_group_name,
-        assigned_group_category,
-        assigned_user_name,
-        assigned_user_id
+        event_status as ticket_status,
+        event_assigned_group_id as assigned_group_id,
+        event_assigned_group as assigned_group_name,
+        event_assigned_group_category as assigned_group_category,
+        event_assigned_agent_name as assigned_user_name,
+        event_assigned_agent_id as assigned_user_id
 
     from
-        tickets_field_history
-    where is_last_activity_of_day -- filters for the last activity to happen on the ticket on a day (one row per ticket per day)
+        events_history
+    where daily_activity_order_desc = 1 -- filters for the last activity to happen on the ticket on a day (one row per ticket per day)
 
 ),
 
 ticket_activity_joined as ( -- creates a ticket x user x date spine for the days that an "action" happened
+    select
+        ticket_id,
+        assigned_user_id as user_id,
+        assigned_date as date
+    from
+        assigned_users
+    union
     select
         ticket_id,
         assigned_user_id::string as user_id,
@@ -178,6 +204,13 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         first_escalated_date as date
     from
         tickets
+    union
+    select
+        ticket_id,
+        no_activity_for_3_days_assignee_id as user_id,
+        tagged_no_activity_for_3_days_date as date
+    from
+        tickets -- to be migrated to int_tickets_daily
     union
     select
         ticket_id,
@@ -216,11 +249,16 @@ final as (
 
         -- Numerics
         date_spine.day as d_day_number,
-        datediff('days', t.created_date, date_spine.date) as days_since_created,
+        datediff('days', t.created_date, date_spine.date) as days_since_created, -- to be migrated to int_tickets_daily
+        iff(date_spine.date >= t.first_escalated_date, datediff('days', t.first_escalated_date, date_spine.date), null) as days_since_first_escalated, -- to be migrated to int_tickets_daily
+        iff(date_spine.date >= t.tagged_no_activity_for_3_days_date, datediff('days', t.tagged_no_activity_for_3_days_date, date_spine.date), null)
+            as days_since_first_tagged_no_activity_for_3_days,-- to be migrated to int_tickets_daily
         coalesce(sla.first_reply_breach_count, 0) as first_reply_breach_count_by_agent,
         coalesce(sla.next_reply_breach_count, 0) as next_reply_breach_count_by_agent,
         coalesce(sla.requester_wait_time_breach_count, 0) as requester_wait_time_breach_count_by_agent,
         coalesce(solved.times_solved_by_agent, 0) as times_solved_by_agent,
+        coalesce(assigned.times_assigned_to_agent, 0) as times_assigned_to_agent,
+        coalesce(assigned.times_handled_by_agent, 0) as times_handled_by_agent,
         coalesce(comments.count_public_comments, 0) as public_comment_count_by_agent,
         coalesce(comments.count_internal_comments, 0) as internal_comment_count_by_agent,
 
@@ -255,6 +293,12 @@ final as (
                 t.ticket_id = solved.ticket_id
                 and date_spine.date = solved.solved_date
                 and ta.user_id = solved.assigned_user_id
+        -- joins ticket assignee counts for each ticket x user on the day that it happened
+        left join assigned_users as assigned
+            on
+                t.ticket_id = assigned.ticket_id
+                and date_spine.date = assigned.assigned_date
+                and ta.user_id = assigned.assigned_user_id
         -- joins comment count for each ticket x user on the day that it happened
         left join ticket_comment_count as comments
             on
