@@ -233,7 +233,8 @@ tags_classified as (
         ))
             as is_tms_tags_pyg_payout,
         max(iff(tt.name in ('Refunded', 'Client Refund', 'Client refund'), true, false)) as is_tms_tags_refund_payout,
-        max(iff(tt.name in ('Stock Option Payment'), true, false)) as is_tms_tags_stock_options_payout
+        max(iff(tt.name in ('Stock Option Payment'), true, false)) as is_tms_tags_stock_options_payout,
+        max(iff(tt.name in ('Failed Payment', 'Failed Payment with difference'), true, false)) as is_tms_tag_failed_payment
 
     from {{ ref('stg_deel_treasury__reconciliation_transaction_tags') }} as ta
         inner join {{ ref('stg_deel_treasury__tags') }} as tt
@@ -262,7 +263,7 @@ base_tms as (
         ba.is_paygroup,
         ba.is_payroll_software_serv,
         ba.is_deel_emp_internal,
-        ba.is_taxes_exp,
+        iff(ba.is_taxes_exp = true and tags.is_tms_tag_failed_payment = false, true, false) as is_taxes_exp,
 
         --incoming
         coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_ap_payin = 1, false) as is_tms_tags_ap_payin,
