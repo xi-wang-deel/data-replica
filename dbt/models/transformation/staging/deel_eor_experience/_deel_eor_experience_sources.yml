@@ -28,6 +28,7 @@ sources:
       - name: payroll_verification_details
       - name: taxreduction
       - name: templates
+      - name: template_events
       - name: template_instances
       - name: template_types
       - name: termination_flow_status

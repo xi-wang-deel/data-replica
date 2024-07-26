@@ -1,0 +1,43 @@
+version: 2
+
+models:
+
+  - name: stg_deel_eor_experience__template_events
+    description:  |
+        Data Owner: Mikael Alafriz, EOR Data Team
+        Slack Channel ID: C05C6K760TA
+        Dev Owner: None
+
+        Table containing data on events applied to EOR Contract Templates
+
+    columns:
+      - name: template_event_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_events__template_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_events__profile_id") }}
+
+      - name: template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_events__template_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_events__user_id") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_eor_experience__template_events__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_events__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_events__updated_at") }}

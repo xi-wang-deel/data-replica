@@ -6,7 +6,27 @@
     tags = ['hourly', 'eor']
 ) }}
 
-with final as (
+with profiles as (
+
+    select *
+    from {{ ref('stg_deel_public__profile') }}
+
+),
+
+last_updates as (
+
+    select
+        template_id,
+        max(created_at) as last_updated_at,
+        max_by(profile_id, created_at) as profile_id,
+        max_by(type, created_at) as last_update_type
+    from {{ ref('stg_deel_eor_experience__template_events') }}
+    group by 1
+
+),
+
+
+final as (
 
     select
 
@@ -24,10 +44,16 @@ with final as (
         p.name as legal_owner_name,
         ll.language,
         o.name as organization_name,
+        lu.last_update_type,
+        lup.name as last_update_actioner_name,
+        lup.email as last_update_actioner_email,
 
         -- Booleans
         eatd.is_auto_send_out_enabled,
-        t.secondary_language_locale_id is not null as is_bilingual
+        t.secondary_language_locale_id is not null as is_bilingual,
+
+        -- Timestamps
+        lu.last_updated_at
 
     from {{ ref('stg_deel_eor_experience__templates') }} as t
         inner join
@@ -42,7 +68,7 @@ with final as (
                 t.region_code = r.region_code
                 and t.country_code = r.country_code
         left join
-            {{ ref('stg_deel_public__profile') }} as p
+            profiles as p
             on t.legal_owner_profile_id = p.profile_id
         left join
             {{ ref('stg_deel_common__language_locales') }} as ll
@@ -50,6 +76,10 @@ with final as (
         left join
             {{ ref('stg_deel_public__organizations') }} as o
             on t.organization_id = o.organization_id
+        left join last_updates as lu
+            on t.template_id = lu.template_id
+        left join profiles as lup
+            on lu.profile_id = lup.profile_id
 
 )
 

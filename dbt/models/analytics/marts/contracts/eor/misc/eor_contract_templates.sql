@@ -24,10 +24,16 @@ with final as (
         legal_owner_name,
         language,
         organization_name,
+        last_update_type,
+        last_update_actioner_name,
+        last_update_actioner_email,
 
         -- Booleans
         is_auto_send_out_enabled,
         is_bilingual
+
+        -- Timestamps
+            as last_updated_at
 
     from {{ ref('int_eor_contract_templates') }}
 
