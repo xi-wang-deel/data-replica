@@ -49,19 +49,19 @@ final as (
         sum(saas_revenue_usd_0m) as saas_revenue_usd_0m,
         sum(revenue_usd_12m) as revenue_usd_12m,
         sum(revenue_usd_0m) as revenue_usd_0m,
-        sum(orgs_churning_end_of_month) as orgs_churning_end_of_month,
-        sum(orgs_active_start_of_month) as orgs_active_start_of_month,
-        sum(orgs_churned_end_of_month_after_active_12m) as orgs_churned_end_of_month_after_active_12m,
-        sum(orgs_active_12m) as orgs_active_12m,
-        sum(orgs_churned_in_next_12m) as orgs_churned_in_next_12m,
-        sum(orgs_won_back_in_next_12m) as orgs_won_back_in_next_12m,
+        count_if(is_churning_end_of_month) as orgs_churning_end_of_month,
+        count_if(is_active_start_of_month) as orgs_active_start_of_month,
+        count_if(is_churned_end_of_month_after_active_12m) as orgs_churned_end_of_month_after_active_12m,
+        count_if(was_active_12m) as orgs_active_12m,
+        count_if(is_churned_in_next_12m) as orgs_churned_in_next_12m,
+        count_if(is_won_back_in_next_12m) as orgs_won_back_in_next_12m,
 
-        sum(orgs_churning_end_of_month_orgs_above_500_usd) as orgs_churning_end_of_month_orgs_above_500_usd,
-        sum(orgs_active_start_of_month_orgs_above_500_usd) as orgs_active_start_of_month_orgs_above_500_usd,
-        sum(orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd) as orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd,
-        sum(orgs_active_12m_orgs_above_500_usd) as orgs_active_12m_orgs_above_500_usd,
-        sum(orgs_churned_in_next_12m_orgs_above_500_usd) as orgs_churned_in_next_12m_orgs_above_500_usd,
-        sum(orgs_won_back_in_next_12m_orgs_above_500_usd) as orgs_won_back_in_next_12m_orgs_above_500_usd
+        count_if(is_churning_end_of_month_org_above_500_usd) as orgs_churning_end_of_month_orgs_above_500_usd,
+        count_if(is_active_start_of_month_org_above_500_usd) as orgs_active_start_of_month_orgs_above_500_usd,
+        count_if(is_churned_end_of_month_after_active_12m_org_above_500_usd) as orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd,
+        count_if(was_active_12m_org_above_500_usd) as orgs_active_12m_orgs_above_500_usd,
+        count_if(is_churned_in_next_12m_org_above_500_usd) as orgs_churned_in_next_12m_orgs_above_500_usd,
+        count_if(is_won_back_in_next_12m_org_above_500_usd) as orgs_won_back_in_next_12m_orgs_above_500_usd
     from retention_region
     group by all
 )

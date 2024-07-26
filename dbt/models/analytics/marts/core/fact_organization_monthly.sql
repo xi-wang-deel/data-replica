@@ -1,4 +1,4 @@
--- fact_organization_monthly
+-- fact_organization_monthly.sql
 
 {{
   config(
@@ -60,6 +60,14 @@ organization_closed_won_monthly as (
     {% endif %}
 ),
 
+organization_retention_monthly as (
+    select *
+    from {{ ref('int_retention_organization_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
@@ -75,16 +83,22 @@ final as ( -- join all aggregations together and use date spine to represent all
         ocwm.opportunities_closed_won,
         ocwm.opportunities_closed,
         {% for opportunity_type in opportunity_types %}
-        ocwm.opportunities_{{ opportunity_type }}_closed,
-        ocwm.opportunities_{{ opportunity_type }}_closed_won
-        {% if not loop.last %}
-            ,
-        {% endif %}
+            ocwm.opportunities_{{ opportunity_type }}_closed,
+            ocwm.opportunities_{{ opportunity_type }}_closed_won,
         {% endfor %}
+
+        orm.is_churning_end_of_month_org_above_500_usd,
+        orm.is_active_start_of_month_org_above_500_usd,
+        orm.is_churned_end_of_month_after_active_12m_org_above_500_usd,
+        orm.was_active_12m_org_above_500_usd,
+        orm.is_churned_in_next_12m_org_above_500_usd,
+        orm.is_won_back_in_next_12m_org_above_500_usd
 
     from active_org_date_spine as acods
         left join organization_closed_won_monthly as ocwm
             on acods.unique_key = ocwm.unique_key
+        left join organization_retention_monthly as orm
+            on acods.unique_key = orm.unique_key
 )
 
 select *
