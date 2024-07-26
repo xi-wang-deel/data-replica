@@ -1479,6 +1479,14 @@ explore: fact_invoices {
     relationship: many_to_one
     sql_on: ${fact_invoices.recipient_legal_entity_id} = ${recipient_legal_entity_details.legal_entity_id} ;;
   }
+
+  join: legal_entity_country_details {
+    from: dim_country
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.legal_entity_country_code} = ${legal_entity_country_details.alpha_2} ;;
+  }
+
 }
 
 
