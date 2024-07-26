@@ -61,7 +61,13 @@ view: dim_revenue_stream {
   dimension: description {
     type: string
     sql: ${TABLE}."DESCRIPTION" ;;
-    description: "WIP field. Describes what the revenue stream is and how it functions."
+    description: "Describes what the revenue stream is and how it functions."
+  }
+
+  dimension: primary_product_code {
+    type: string
+    sql: ${TABLE}."PRIMARY_PRODUCT_CODE" ;;
+    description: "Specific revenue streams have a standardized primary product code used for GTM reporting."
   }
 
   dimension: business_unit {
@@ -82,6 +88,12 @@ view: dim_revenue_stream {
   dimension: revenue_stream_type {
     type: string
     sql: case when ${revenue_stream} IN ('deelShield','dpaAgreement','equipment','advanceFee','earlyPayout','fxAdvanceFee','deelCardsDeliveryFee','deelCardsInterchange','deelCardsNewCardFee','fxDeelCards','fxDeelCardSpend','deelPremium','roots') then 'extra' else 'core' end;;
+  }
+
+  dimension: recognition_date_source {
+    type: string
+    sql: ${TABLE}."RECOGNITION_DATE_SOURCE" ;;
+    description: "The source field used for determining Revenue Date."
   }
 
   measure: count {
