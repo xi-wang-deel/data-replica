@@ -30,10 +30,10 @@ with final as (
 
         -- Booleans
         is_auto_send_out_enabled,
-        is_bilingual
+        is_bilingual,
 
         -- Timestamps
-            as last_updated_at
+        last_updated_at
 
     from {{ ref('int_eor_contract_templates') }}
 
