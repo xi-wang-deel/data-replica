@@ -69,6 +69,16 @@ eor_hiring_objectives as (
     group by 1
 ),
 
+deel_hr_activation as (
+    select
+        organization_id,
+        setup_date as dhr_setup_date,
+        aha_date as dhr_aha_date,
+        habit_date as dhr_habit_date
+    from
+        {{ ref('deel_hr_activation') }}
+),
+
 final as (
     select
         organizations.organization_id,
@@ -78,7 +88,10 @@ final as (
         embedded_payroll.organization_id is not null as has_embedded_payroll_enabled,
         survey_submissions_by_organization.survey_submission_list,
         products_of_interest_by_organization.product_of_interest_list,
-        eor_hiring_objectives.eor_hiring_objectives_list
+        eor_hiring_objectives.eor_hiring_objectives_list,
+        deel_hr_activation.dhr_setup_date,
+        deel_hr_activation.dhr_aha_date,
+        deel_hr_activation.dhr_habit_date
     from
         organizations
         left join time_off_requests
@@ -95,6 +108,8 @@ final as (
             on organizations.organization_id = products_of_interest_by_organization.organization_id
         left join eor_hiring_objectives
             on organizations.organization_id = eor_hiring_objectives.organization_id
+        left join deel_hr_activation
+            on organizations.organization_id = deel_hr_activation.organization_id
 )
 
 select * from final

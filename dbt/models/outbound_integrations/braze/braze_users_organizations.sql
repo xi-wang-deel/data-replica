@@ -13,14 +13,14 @@
 {% set properties = [
     'profile_type', 'is_eligible_for_advance', 'role', 'first_name', 'last_name', 'salesforce_account_name',
     'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'onboarding_journey_types', 'csm_name',
-    'csm_email_alias', 'csm_calendar_link', 'active_eor_country_list', 'active_ic_country_list', 'active_gp_country_list',
-    'has_had_timeoff_request', 'has_used_workflows', 'deel_hr_enabled', 'has_active_eor', 'has_active_ic',
-    'first_contract_start_date', 'first_shield_contractor_start_date', 'num_active_contracts', 'is_main_poc',
+    'csm_email_alias', 'csm_calendar_link', 'account_owner_name', 'account_owner_email_alias', 'active_eor_country_list', 'active_ic_country_list',
+    'active_gp_country_list', 'active_immigration_country_list', 'has_had_timeoff_request', 'has_used_workflows', 'deel_hr_enabled', 'has_active_eor',
+    'has_active_ic', 'has_active_immigration', 'first_contract_start_date', 'first_shield_contractor_start_date', 'num_active_contracts', 'is_main_poc',
     'has_paid_invoice', 'is_scale_control_group', 'has_multiple_entities', 'account_company_hq_country_name',
     'survey_submission_list', 'product_of_interest_list', 'has_embedded_payroll_enabled', 'has_active_gp',
     'has_active_shield', 'has_active_peo', 'current_accounting_software', 'current_hris', 'current_contractor_eor_provider',
     'current_domestic_payroll_provider', 'is_in_onboarding', 'eor_hiring_objectives_list', 'is_churned',
-    'profile_country', 'job_title', 'industry'] %}
+    'profile_country', 'job_title', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -89,12 +89,15 @@ organization_properties as (
         salesforce_gainsight.csm_name,
         salesforce_gainsight.csm_email_alias,
         salesforce_gainsight.csm_calendar_link,
+        salesforce_gainsight.account_owner_name,
+        salesforce_gainsight.account_owner_email_alias,
         misc.survey_submission_list,
         misc.product_of_interest_list,
         misc.eor_hiring_objectives_list,
         organization_contracts.active_eor_country_list,
         organization_contracts.active_ic_country_list,
         organization_contracts.active_gp_country_list,
+        organization_contracts.active_immigration_country_list,
         misc.has_had_timeoff_request,
         misc.has_used_workflows,
         misc.has_paid_invoice,
@@ -106,10 +109,14 @@ organization_properties as (
         organization_contracts.has_active_gp,
         organization_contracts.has_active_shield,
         organization_contracts.has_active_peo,
+        organization_contracts.has_active_immigration,
         organizations.is_churn as is_churned,
         salesforce_gainsight.is_in_onboarding,
         organization_contracts.first_contract_start_date,
-        organization_contracts.first_shield_contractor_start_date
+        organization_contracts.first_shield_contractor_start_date,
+        misc.dhr_setup_date,
+        misc.dhr_aha_date,
+        misc.dhr_habit_date
 
     from organizations
         left join organization_contracts
@@ -158,12 +165,15 @@ users_all_orgs as (
         coalesce(organization_properties.csm_name, '') as csm_name,
         coalesce(organization_properties.csm_email_alias, '') as csm_email_alias,
         coalesce(organization_properties.csm_calendar_link, '') as csm_calendar_link,
+        coalesce(organization_properties.account_owner_name, '') as account_owner_name,
+        coalesce(organization_properties.account_owner_email_alias, '') as account_owner_email_alias,
         coalesce(organization_properties.survey_submission_list, '') as survey_submission_list,
         coalesce(organization_properties.product_of_interest_list, '') as product_of_interest_list,
         coalesce(organization_properties.eor_hiring_objectives_list, '') as eor_hiring_objectives_list,
         coalesce(organization_properties.active_eor_country_list, '') as active_eor_country_list,
         coalesce(organization_properties.active_ic_country_list, '') as active_ic_country_list,
         coalesce(organization_properties.active_gp_country_list, '') as active_gp_country_list,
+        coalesce(organization_properties.active_immigration_country_list, '') as active_immigration_country_list,
         coalesce(user_contracts.num_active_contracts, 0) as num_active_contracts,
         coalesce(organization_properties.has_had_timeoff_request, false) as has_had_timeoff_request,
         coalesce(organization_properties.has_used_workflows, false) as has_used_workflows,
@@ -173,6 +183,7 @@ users_all_orgs as (
         coalesce(organization_properties.has_active_gp, false) as has_active_gp,
         coalesce(organization_properties.has_active_shield, false) as has_active_shield,
         coalesce(organization_properties.has_active_peo, false) as has_active_peo,
+        coalesce(organization_properties.has_active_immigration, false) as has_active_immigration,
         coalesce(organization_properties.is_in_onboarding, false) as is_in_onboarding,
         coalesce(organization_properties.is_churned, false) as is_churned,
         coalesce(organization_properties.has_paid_invoice, false) as has_paid_invoice,
@@ -180,6 +191,9 @@ users_all_orgs as (
         coalesce(organization_properties.is_scale_control_group, false) as is_scale_control_group,
         organization_properties.first_contract_start_date as first_contract_start_date,
         organization_properties.first_shield_contractor_start_date as first_shield_contractor_start_date,
+        organization_properties.dhr_setup_date as dhr_setup_date,
+        organization_properties.dhr_aha_date as dhr_aha_date,
+        organization_properties.dhr_habit_date as dhr_habit_date,
         coalesce(profiles.profile_id = organization_properties.poc_profile_id, false) as is_main_poc,
         (organization_properties.poc_profile_id is null and roles.profile_id is not null)
         or is_main_poc as is_poc

@@ -50,6 +50,7 @@ salesforce as (
     select
         salesforce_accounts.organization_id,
         salesforce_accounts.csm_id,
+        salesforce_accounts.account_owner_id,
         salesforce_accounts.account_name as salesforce_account_name,
         salesforce_accounts.account_csm_segment,
         salesforce_accounts.owned_entities,
@@ -67,7 +68,8 @@ salesforce as (
                 and salesforce_opportunities.onboarding_journey_types in (
                     'IC - Drip Campaign', 'Deel HR - Drip Campaign;IC - Drip Campaign' -- noqa: RF01
                 )
-    {{ dbt_utils.group_by(n=10) }} -- noqa
+    group by
+        all
 ),
 
 csm as (
@@ -83,6 +85,16 @@ csm as (
 
 ),
 
+account_owner as (
+    select
+        salesforce_users.user_id,
+        salesforce_users.name as account_owner_name,
+        split_part(salesforce_users.email, '@', 1) as account_owner_email_alias
+    from
+        salesforce_users
+
+),
+
 gainsight_stages as (
     select
         organization_id,
@@ -94,6 +106,7 @@ final as (
     select
         salesforce.*,
         csm.* exclude user_id,
+        account_owner.* exclude user_id,
         gainsight_stages.* exclude organization_id,
         salesforce_onboarding_orgs.organization_id is not null as has_onboarding_opportunity
     from
@@ -102,6 +115,8 @@ final as (
             on organizations.organization_id = salesforce.organization_id
         left join csm
             on salesforce.csm_id = csm.user_id
+        left join account_owner
+            on salesforce.account_owner_id = account_owner.user_id
         left join gainsight_stages
             on organizations.organization_id = gainsight_stages.organization_id
         left join salesforce_onboarding_orgs

@@ -22,6 +22,14 @@ List of countries where the organization has at least one active IC contract
 List of countries where the organization has at least one active GP contract 
 {% enddocs %}
 
+{% docs braze_users_organizations__active_immigration_country_list %}
+List of countries where the organization has at least one active immigration contract 
+{% enddocs %}
+
+{% docs braze_users_organizations__has_active_immigration %}
+True if the organization has at least one active immigration contract 
+{% enddocs %}
+
 {% docs braze_users_organizations__max_num_eors_by_country %}
 What's the highest number of EORs the organizations has in the same country
 {% enddocs %}
@@ -49,4 +57,26 @@ was changed in our internal database
 {% docs braze_users__updated_at %}
 The last timestamp when the user's row in braze_users was changed. That is, the last time we sent data for this user to 
 Braze
+{% enddocs %}
+
+{% docs braze_users_organizations__account_owner_name %}
+Account owner of organization in salesforce
+{% enddocs %}
+
+{% docs braze_users_organizations__account_owner_email_alias %}
+Email alias of account owner of organization in salesforce
+{% enddocs %}
+
+{% docs braze_users_organizations__dhr_setup_date %}
+Date of Deel HR setup. Setup is defined as the moment an organization moves all workers to Deel HR
+{% enddocs %}
+
+{% docs braze_users_organizations__dhr_aha_date %}
+Date of organization's aha moment.
+Aha moment is defined as the moment an organization approves a time-off request for the first time
+{% enddocs %}
+
+{% docs braze_users_organizations__dhr_habit_date %}
+Date at which an organization is considered to be habitually using Deel HR. 
+Organizations are considered to be habitual users once they have completed 5 Deel HR actions
 {% enddocs %}

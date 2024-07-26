@@ -58,6 +58,14 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_name") }}
 
+      - name: account_owner_name
+        description: |
+          {{ doc("braze_users_organizations__account_owner_name") }}
+
+      - name: account_owner_email_alias
+        description: |
+          {{ doc("braze_users_organizations__account_owner_email_alias") }}
+
       - name: company_size
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_company_size") }}
@@ -101,6 +109,10 @@ models:
         description: |
           {{ doc("braze_users_organizations__active_gp_country_list") }}
 
+      - name: active_immigration_country_list
+        description: |
+          {{ doc("braze_users_organizations__active_immigration_country_list") }}
+
       - name: has_had_timeoff_request
         description: ""
 
@@ -113,6 +125,10 @@ models:
 
       - name: has_active_eor
         description: ""
+
+      - name: has_active_immigration
+        description: |
+          {{ doc("braze_users_organizations__has_active_immigration") }}
 
       - name: is_churned
         description: |
@@ -199,6 +215,18 @@ models:
       - name: first_shield_contractor_start_date_changed
         description: |
           {{ doc("braze_users_organizations__property_changed") }}
+
+      - name: dhr_setup_date
+        description: |
+          {{ doc("braze_users_organizations__dhr_setup_date") }}
+
+      - name: dhr_aha_date
+        description: |
+          {{ doc("braze_users_organizations__dhr_aha_date") }}
+
+      - name: dhr_habit_date
+        description: |
+          {{ doc("braze_users_organizations__dhr_habit_date") }}
 
   - name: braze_users
     description: |
