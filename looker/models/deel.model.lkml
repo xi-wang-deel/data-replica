@@ -52,7 +52,17 @@ include: "../views/dbt_benefits/refined/+ba_benefit_enrollment_history.view.lkml
 ################
 
 
-explore: contractor_activity {
+explore: active_contractors_30d { #new explore for merge queries
+  label: "Contractors Activity"
+  description: "This explore contains running number of active contractors (last 30 days) measure for specific OKR-related data models."
+}
+
+explore: active_clients { #new explore for merge queries
+  label: "Organizations Activity"
+  description: "This explore returns one row per day on running 30, 14, 7 days of unique active clients"
+}
+
+explore: contractor_activity { #TODO: delete after charts update
   join: contractor {
     from: dim_profile
     relationship: many_to_one
@@ -70,15 +80,7 @@ explore: contractor_activity {
   }
 }
 
-explore: dim_date {
-}
-
-explore: dim_country {
-  label: "Country"
-  description: "This explore just contains country details from 'dim_country' and can be used in merged queries"
-}
-
-explore: client_activity {
+explore: client_activity { #TODO: delete after charts update
   join: client {
     from: dim_profile
     relationship: many_to_one
@@ -105,6 +107,16 @@ explore: client_activity {
     sql_on: ${client_activity.day_date} = ${active_clients.date} ;;
   }
 }
+
+explore: dim_date {
+}
+
+explore: dim_country {
+  label: "Country"
+  description: "This explore just contains country details from 'dim_country' and can be used in merged queries"
+}
+
+
 
 explore: contracts_activity {
 

@@ -33,6 +33,8 @@ include: "../views/dbt_zendesk/*/zendesk_support_deel__tickets_support_rate.view
 include: "../views/dbt_zendesk/*/+zendesk_support_deel__tickets_support_rate.view.lkml"
 
 include: "../views/dbt_product/*.view.lkml"
+include: "../views/dbt_postgres_rds/running_active_clients.view.lkml"
+include: "../views/dbt_postgres_rds/running_30_d_active_contractors.view.lkml"
 
 
 
@@ -180,43 +182,42 @@ explore: fact_jira_issues {
     fields: [csat_score]
   }
 
-    join: assignee {
-     view_label: "Ι ZD Assignee"
-     from: users
-     relationship: many_to_one
-     sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
-   }
+  join: assignee {
+   view_label: "Ι ZD Assignee"
+   from: users
+   relationship: many_to_one
+   sql_on: ${tickets.assignee_id} = ${assignee.id} ;;
+  }
 
-    join: requester {
-      view_label: "Ι ZD Requester"
-      from: users
-      relationship: many_to_one
-      sql_on: ${tickets.requester_id} = ${requester.id} ;;
-    }
+  join: requester {
+    view_label: "Ι ZD Requester"
+    from: users
+    relationship: many_to_one
+    sql_on: ${tickets.requester_id} = ${requester.id} ;;
+  }
 
-    join: groups {
-      view_label: "Ι ZD Groups"
-      type: left_outer
-      sql_on: ${tickets.group_id} = ${groups.id} ;;
-      relationship: many_to_one
-    }
+  join: groups {
+    view_label: "Ι ZD Groups"
+    type: left_outer
+    sql_on: ${tickets.group_id} = ${groups.id} ;;
+    relationship: many_to_one
+  }
 
-    join: organization {
-      from: dim_organization
-      view_label: "Ι ZD Requester Organization Postgres DB Details"
-      type: left_outer
-      sql_on: ${requester.profile_organization_id} = ${organization.id} ;;
-      relationship: one_to_one
-    }
+  join: organization {
+    from: dim_organization
+    view_label: "Ι ZD Requester Organization Postgres DB Details"
+    type: left_outer
+    sql_on: ${requester.profile_organization_id} = ${organization.id} ;;
+    relationship: one_to_one
+  }
 
-    join: zendesk_support_deel__tickets_support_rate {
-      from: zendesk_support_deel__tickets_support_rate
-      view_label: "Ι ZD Support Ticket Rate"
-      type: left_outer
-      sql_on: ${zendesk_support_deel__tickets_support_rate.ticket_id} = ${tickets.id} ;;
-      relationship: one_to_one
-    }
-
+  join: zendesk_support_deel__tickets_support_rate {
+    from: zendesk_support_deel__tickets_support_rate
+    view_label: "Ι ZD Support Ticket Rate"
+    type: left_outer
+    sql_on: ${zendesk_support_deel__tickets_support_rate.ticket_id} = ${tickets.id} ;;
+    relationship: one_to_one
+  }
 
   join: employment_country {
     view_label: "Dim Employment Country"
@@ -280,7 +281,6 @@ explore: fact_jira_issues {
     relationship: one_to_one
   }
 
-
   join: questions {
     from: playvox_deel__questions
     view_label: "Playvox"
@@ -298,6 +298,21 @@ explore: fact_jira_issues {
     sql_on: ${contract_organization.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
+  join: active_clients {
+    from: active_clients
+    view_label: "ΙΙ Active Organizations (For Fintech Team Only)"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_jira_issues.created_at_date} = ${active_clients.date} ;;
+  }
+
+  join: active_contractors_30d {
+    from: active_contractors_30d
+    view_label: "ΙΙ Active Contractors (For Fintech Team Only)"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_jira_issues.created_at_date} = ${active_contractors_30d.date} ;;
+  }
 }
 
 
