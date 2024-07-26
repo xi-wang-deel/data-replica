@@ -79,9 +79,9 @@ view: salesforce_prospects {
     sql: ${TABLE}."HUBSPOT_ID" ;;
   }
 
-  dimension: inbound_product_interest {
+  dimension: products_of_interest {
     type: string
-    sql: ${TABLE}."INBOUND_PRODUCT_INTEREST" ;;
+    sql: ${TABLE}."PRODUCTS_OF_INTEREST" ;;
   }
 
   dimension: prospect_company_industry {
