@@ -262,6 +262,9 @@ deel_admin_panel_role_grants = """
     grant usage on schema DEV_ANALYTICS.dbt_commissions to role deel_admin_panel_integration;
     grant select, delete, update, insert on all tables in schema DEV_ANALYTICS.dbt_commissions
     to role deel_admin_panel_integration;
+    
+    grant select, delete, update, insert on future tables in schema DEV_ANALYTICS.dbt_commissions 
+    to role deel_admin_panel_integration
 """
 db_tasks = []
 drop_obsolete_tables
