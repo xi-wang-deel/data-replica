@@ -456,6 +456,12 @@ view: dim_deel_employees_ssot {
     description: ""
   }
 
+  dimension: department_top_level {
+    type: string
+    sql: ${TABLE}.department_top_level ;;
+    description: ""
+  }
+
   dimension: business_control {
     type: string
     sql: ${TABLE}.business_control ;;

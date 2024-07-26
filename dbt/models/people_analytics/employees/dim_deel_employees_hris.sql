@@ -129,9 +129,9 @@ org_structure as ( -- Get Org Chart fields from HRIS for Deelers
         hp.last_name,
         p.role_id,
         p.created_at as position_created_at,
-        max(case when ht.id = p.hris_team_id then ht.name end) as team_name,
-        max(case when ht.id = p.hris_team_id then parent_ht.name end) as department,
-        max(case when ht.id = p.hris_team_id then ht.name_route end) as department_route
+        max(case when ht.id = p.hris_team_id then ht.name end) as department_org,
+        max(case when ht.id = p.hris_team_id then ht.name_route end) as department_route,
+        trim(split_part(department_route, '/', 1)) as department_top_level
     from raw.deel_public.hris_teams as ht
         inner join raw.deel_public.hris_org_structures as org
             on ht.hris_org_structure_id = org.id
@@ -144,6 +144,7 @@ org_structure as ( -- Get Org Chart fields from HRIS for Deelers
     where
         org.organization_id = 3536
         and p.id is not null
+        and org.name = 'Org Department'
     group by all
     qualify row_number() over (partition by hp.hris_profile_id order by p.created_at desc) = 1
 ),
@@ -390,10 +391,11 @@ final as (
         case when he.contract_type_main = 'ic' then 'contractor' else 'fte' end as type,
         null as overtime_exemption,
         ddl.parent_department,
-        coalesce(org.department, org.team_name) as department,
+        org.department_org as department,
+        org.department_top_level,
         org.department_route,
         ddl.control_mapping as business_control,
-        case when org.department is not null then org.team_name end as team_name,
+        case when org.department_top_level is not null then org.department_org end as team_name, --will be deleted later, replaced by department_org column
         he.people_list_group,
         coalesce(drc.count_direct_reports >= 1, false) as is_manager,
         drc.count_direct_reports,
@@ -472,7 +474,7 @@ final as (
         left join countries as coc
             on he.contract_country = coc.country_code
         left join {{ ref('dim_department_lookup') }} as ddl
-            on org.department = ddl.department_hr
+            on org.department_org = ddl.department_hr
     where he.is_primary = true
 )
 
