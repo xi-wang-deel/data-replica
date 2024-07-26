@@ -72,6 +72,52 @@ contracts_equity__count_equities as ( -- CTE for the count_equities metric
     group by all
 ),
 
+contracts_provided_equipment__count_provided_equipments as ( -- CTE for the count_provided_equipments metric.
+    select
+        min(equipment_usage_created_at::date) as start_date,
+        max(coalesce(equipment_usage_ended_at::date, current_date)) as end_date,
+        contract_id,
+        'contracts' as feature_category,
+        'contracts_provided_equipment' as feature_name,
+        'count_provided_equipments' as metric_name,
+        count(distinct equipment_id) as metric_result
+    from {{ ref('int_provided_equipments') }}
+    where
+        equipment_usage_created_at is not null
+    group by all
+),
+
+contracts_hofy_equipment__count_hofy_equipments as ( -- CTE for the count_hofy_equipments metric.
+    select
+        min(delivered_at::date) as start_date,
+        max(coalesce(collection_requested_at::date, current_date)) as end_date,
+        contract_id,
+        'contracts' as feature_category,
+        'contracts_hofy_equipment' as feature_name,
+        'count_hofy_equipments' as metric_name,
+        count(distinct hofy_equipment_id) as metric_result
+    from {{ ref('stg_deel_public__hofy_equipment') }}
+    where
+        delivered_at is not null
+    group by all
+),
+
+contracts_travel_insurance__count_travel_insurances as ( -- CTE for the count_travel_insurances metric.
+    select
+        activated_at::date as start_date,
+        coalesce(cancelled_at::date, current_date) as end_date,
+        contract_id,
+        'contracts' as feature_category,
+        'contracts_travel_insurance' as feature_name,
+        'count_travel_insurances' as metric_name,
+        count(distinct travel_insurance_id) as metric_result
+    from {{ ref('stg_deel_public__travel_insurances') }}
+    where
+        pricing_plan != 'FREE'
+        and activated_at is not null
+    group by all
+),
+
 client_payment_autopay__is_autopay_enabled as (
     select
         contracts.activated_at::date as start_date,
@@ -102,6 +148,21 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
 
     select *
     from contracts_equity__count_equities
+
+    union all
+
+    select *
+    from contracts_provided_equipment__count_provided_equipments
+
+    union all
+
+    select *
+    from contracts_hofy_equipment__count_hofy_equipments
+
+    union all
+
+    select *
+    from contracts_travel_insurance__count_travel_insurances
 
     union all
 

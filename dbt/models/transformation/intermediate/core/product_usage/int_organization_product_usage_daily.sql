@@ -26,6 +26,7 @@ contracts_active as ( -- Retrieve active contracts by type by day by org
         count_if(ac.contract_type_main = 'gp' and ac.is_active = true) as gp_contracts_active,
         count_if(ac.contract_type_main = 'eor' and ac.is_active = true) as eor_contracts_active,
         count_if(ac.contract_type_main = 'ic' and ac.is_active = true) as ic_contracts_active,
+        count_if(ac.contract_type_main = 'ic' and ac.is_shielded and ac.is_active = true) as ic_shielded_contracts_active,
         count_if(ac.contract_type_main = 'peo' and ac.is_active = true) as peo_contracts_active,
         count_if(ac.contract_type_main = 'hris' and ac.is_active = true) as hris_contracts_active,
         count_if(ac.contract_type_main = 'cmod' and ac.is_active = true) as cmod_contracts_active
@@ -229,6 +230,7 @@ eor__eor_expenses_cte_2 as ( -- final calculation for EOR Expense Feature metric
 
     from eor__eor_expenses_cte_1
 ),
+
 
 eor__eor_benefits_cte1 as ( -- initial aggregation for EOR Benefits Feature metrics
     select
@@ -454,6 +456,172 @@ integrations__integration_categories__count_active_orgs__cte1 as (
     where ca.total_contracts_active > 0
 ),
 
+contracts__contracts_provided_equipment_cte1 as (
+    select
+        ca.date,
+        ca.organization_id::string as organization_id,
+        'contracts' as feature_category,
+        'contracts_provided_equipment' as feature_name,
+        count(distinct case when icfd.feature_name = 'contracts_provided_equipment' then icfd.contract_id end)
+            as count_contracts_w_provided_equipment,
+        max(ca.total_contracts_active) as total_contracts_active
+    from contracts_active as ca
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                ca.date = icfd.date
+                and ca.organization_id = icfd.organization_id
+                and icfd.feature_name = 'contracts_provided_equipment'
+    where ca.total_contracts_active > 0
+    group by 1, 2, 3, 4
+),
+
+contracts__contracts_provided_equipment_cte2 as (
+    select
+        date,
+        organization_id,
+        feature_category,
+        feature_name,
+        'active_contracts_with_provided_equipment' as input_metric_1_name,
+        'total_active_contracts' as input_metric_2_name,
+        'pct_active_contracts_with_provided_equipment' as output_metric_name,
+        count_contracts_w_provided_equipment as input_metric_1,
+        total_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .10 then 'early_adoption'
+            when output_metric >= .10 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from contracts__contracts_provided_equipment_cte1
+),
+
+contracts__contracts_hofy_equipment_cte1 as (
+    select
+        ca.date,
+        ca.organization_id::string as organization_id,
+        'contracts' as feature_category,
+        'contracts_hofy_equipment' as feature_name,
+        count(distinct case when icfd.feature_name = 'contracts_hofy_equipment' then icfd.contract_id end) as count_contracts_w_hofy_equipment,
+        max(ca.total_contracts_active) as total_contracts_active
+    from contracts_active as ca
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                ca.date = icfd.date
+                and ca.organization_id = icfd.organization_id
+                and icfd.feature_name = 'contracts_hofy_equipment'
+    where ca.total_contracts_active > 0
+    group by 1, 2, 3, 4
+),
+
+contracts__contracts_hofy_equipment_cte2 as (
+    select
+        date,
+        organization_id,
+        feature_category,
+        feature_name,
+        'active_contracts_with_hofy_equipment' as input_metric_1_name,
+        'total_active_contracts' as input_metric_2_name,
+        'pct_active_contracts_with_hofy_equipment' as output_metric_name,
+        count_contracts_w_hofy_equipment as input_metric_1,
+        total_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .10 then 'early_adoption'
+            when output_metric >= .10 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from contracts__contracts_hofy_equipment_cte1
+),
+
+contracts__contracts_travel_insurance_cte1 as (
+    select
+        ca.date,
+        ca.organization_id::string as organization_id,
+        'contracts' as feature_category,
+        'contracts_travel_insurance' as feature_name,
+        count(distinct case when icfd.feature_name = 'contracts_travel_insurance' then icfd.contract_id end) as count_contracts_w_travel_insuarnce,
+        max(ca.ic_shielded_contracts_active) as ic_shielded_contracts_active,
+        max(ca.eor_contracts_active) as eor_contracts_active
+    from contracts_active as ca
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                ca.date = icfd.date
+                and ca.organization_id = icfd.organization_id
+                and icfd.feature_name = 'contracts_travel_insurance'
+    where
+        ca.ic_shielded_contracts_active > 0
+        or ca.eor_contracts_active > 0
+    group by 1, 2, 3, 4
+),
+
+contracts__contracts_travel_insurance_cte2 as (
+    select
+        date,
+        organization_id,
+        feature_category,
+        feature_name,
+        'active_contracts_with_travel_insurance' as input_metric_1_name,
+        'active_eor_contracts + active_ic_shielded_contracts' as input_metric_2_name,
+        'pct_active_contracts_with_travel_insurance' as output_metric_name,
+        count_contracts_w_travel_insuarnce as input_metric_1,
+        ic_shielded_contracts_active + eor_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .05 then 'early_adoption'
+            when output_metric >= .05 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from contracts__contracts_travel_insurance_cte1
+),
+
+contracts__contracts_equity_cte1 as (
+    select
+        ca.date,
+        ca.organization_id::string as organization_id,
+        'contracts' as feature_category,
+        'contracts_equity' as feature_name,
+        count(distinct case when icfd.feature_name = 'contracts_equity' then icfd.contract_id end) as count_contracts_w_equity,
+        max(ca.total_contracts_active) as total_contracts_active
+    from contracts_active as ca
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                ca.date = icfd.date
+                and ca.organization_id = icfd.organization_id
+                and icfd.feature_name = 'contracts_equity'
+    where
+        ca.total_contracts_active > 0
+        and ca.ic_shielded_contracts_active = 0
+    group by 1, 2, 3, 4
+),
+
+contracts__contracts_equity_cte2 as (
+    select
+        date,
+        organization_id,
+        feature_category,
+        feature_name,
+        'active_contracts_with_equity' as input_metric_1_name,
+        'total_active_contracts' as input_metric_2_name,
+        'pct_active_contracts_with_equity' as output_metric_name,
+        count_contracts_w_equity as input_metric_1,
+        total_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .05 then 'early_adoption'
+            when output_metric >= .05 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from contracts__contracts_equity_cte1
+),
+
 feature_metric_union as (
     select *
     from eor__eor_contracts_cte1
@@ -521,6 +689,22 @@ feature_metric_union as (
     union all
     select *
     from integrations__integration_categories__count_active_orgs__cte1
+
+    union all
+    select *
+    from contracts__contracts_provided_equipment_cte2
+
+    union all
+    select *
+    from contracts__contracts_hofy_equipment_cte2
+
+    union all
+    select *
+    from contracts__contracts_travel_insurance_cte2
+
+    union all
+    select *
+    from contracts__contracts_equity_cte2
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
