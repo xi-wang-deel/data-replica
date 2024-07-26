@@ -3,7 +3,8 @@ version: 2
 models:
   - name: fact_client_activity
     meta:
-      owner: "{{ var('data_platform') }}"
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
       Client activity table, each row is the contract activity (count of active EOR, contractor, etc. contracts) on a given day for a given client.
     columns:

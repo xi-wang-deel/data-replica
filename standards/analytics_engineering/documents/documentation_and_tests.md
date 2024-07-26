@@ -12,7 +12,8 @@ There should be **one unique `.yml` file per `.sql` model**, storing all files i
 
     - name: [model_name]
       meta:
-        owner: "{{ var('data_vertical') }}"
+        owner: "{{ var('[your_data_vertical]')['owner'] }}"
+        slack_group_id: "{{ var('[your_data_vertical]')['slack_group_id'] }}"
       description: |
         [Brief summary describing the purpose of the model, the granularity, as well as any nuances to the model. Always explain what a single row of the model represents]
 </pre>

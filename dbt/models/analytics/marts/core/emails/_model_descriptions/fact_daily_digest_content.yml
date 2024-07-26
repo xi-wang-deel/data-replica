@@ -3,7 +3,8 @@ version: 2
 models:
   - name: fact_daily_digest_content
     meta:
-      owner: "{{ var('deelhr_platform') }}"
+      owner: "{{ var('deelhr_platform')['owner'] }}"
+      slack_group_id: "{{ var('deelhr_platform')['slack_group_id'] }}"
     description: |
       Table that contains the breakdown of the daily digest emails snet to our clients
     columns:

@@ -3,7 +3,8 @@ version: 2
 models:
   - name: dim_team
     meta:
-      owner: "{{ var('data_platform') }}"
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
       Table with dimensions for Deel Teams.
       Teams are a collection of people in a company e.g. a department or smaller - a team within a department.

@@ -3,7 +3,8 @@ version: 2
 models:
   - name: dim_shareholders
     meta:
-      owner: "{{ var('data_platform') }}"
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
       Table that stores shareholders verification data
     columns:

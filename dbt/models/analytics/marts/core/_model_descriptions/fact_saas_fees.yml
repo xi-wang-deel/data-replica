@@ -3,7 +3,8 @@ version: 2
 models:
   - name: fact_saas_fees
     meta:
-      owner: "{{ var('data_platform') }}"
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
       Fact table of SaaS (software as a service) fees
     columns:

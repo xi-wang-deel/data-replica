@@ -3,7 +3,8 @@ version: 2
 models:
   - name: organization_monthly_growth_revenue
     meta:
-      owner: "{{ var('data_platform') }}"
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
       Table used by the Growth Product team to understand the last 365 days of an organization's tenure at Deel,
       filtered to just organizations with more than 1 year of tenure at Deel. This aggregates the monthly values 

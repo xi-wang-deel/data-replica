@@ -3,7 +3,8 @@ version: 2
 models:
   - name: fact_region_segment_monthly
     meta:
-      owner: "{{ var('data_platform') }}"
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
       Fact table for non-additive aggregated GMT + platform metrics region + month + segment level. No cube.
     columns:

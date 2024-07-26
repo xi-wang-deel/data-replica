@@ -3,7 +3,8 @@ version: 2
 models:
   - name: fact_profile_notes
     meta:
-      owner: "{{ var('data_platform') }}"
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
       Table contains all notes from Deel Platfrom Profiles.
     columns:

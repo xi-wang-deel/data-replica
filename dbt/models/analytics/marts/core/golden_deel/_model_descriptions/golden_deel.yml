@@ -3,7 +3,8 @@ version: 2
 models:
   - name: golden_deel
     meta:
-      owner: "{{ var('contracts') }}"
+      owner: "{{ var('contracts')['owner'] }}"
+      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
     description: |
       This model aims to track usage of all Deel features, integrations and products.
       Currently we track:

@@ -3,7 +3,8 @@ version: 2
 models:
   - name: fact_profile_events
     meta:
-      owner: "{{ var('data_platform') }}"
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
       Table of profile events, usually triggered on Deel admin.
     columns:

@@ -3,7 +3,8 @@ version: 2
 models:
   - name: metrics_deelhr__bu_product_org_monthly
     meta:
-      owner: "{{ var('deelhr_platform') }}"
+      owner: "{{ var('deelhr_platform')['owner'] }}"
+      slack_group_id: "{{ var('deelhr_platform')['slack_group_id'] }}"
     description: |
       This table contains daily metrics for Deel HR products and organizations, aggregated at the monthly level
     columns:

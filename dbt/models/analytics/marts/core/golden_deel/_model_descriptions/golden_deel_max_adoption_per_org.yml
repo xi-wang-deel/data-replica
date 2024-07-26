@@ -3,7 +3,8 @@ version: 2
 models:
   - name: golden_deel_max_adoption_per_org
     meta:
-      owner: "{{ var('contracts') }}"
+      owner: "{{ var('contracts')['owner'] }}"
+      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
     description: |
       This model aims to use golden_deel_history model to indicate maximum adoption levels per each organization.
     columns:
