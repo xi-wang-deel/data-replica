@@ -280,6 +280,7 @@ direct_report_count as ( -- Counts the number of direct reports per Manager
         he.manager_worker_id is not null
         and he.start_date < current_date
         and (coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) > current_date)
+        and he.is_primary = true
     group by all
 ),
 
