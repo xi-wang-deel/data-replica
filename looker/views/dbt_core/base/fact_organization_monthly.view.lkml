@@ -2,7 +2,7 @@ view: fact_organization_monthly {
 
   fields_hidden_by_default: yes
   sql_table_name:
-   -- if dev -- analytics.dbt_core.fact_organization_monthly
+   -- if dev -- dev_analytics.dbt_core.fact_organization_monthly
    -- if prod -- analytics.dbt_core.fact_organization_monthly
    ;;
 
@@ -135,6 +135,91 @@ view: fact_organization_monthly {
     type: sum
     sql: ${TABLE}.opportunities_cross_sell_closed_won ;;
     description: ""
+  }
+
+  dimension: is_churning_end_of_month_org_above_500_usd {
+    type: yesno
+    hidden: yes
+    label: "Is Churning EOM (> $500)"
+    sql: ${TABLE}.is_churning_end_of_month_org_above_500_usd ;;
+  }
+
+  dimension: is_active_start_of_month_org_above_500_usd {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_active_start_of_month_org_above_500_usd ;;
+  }
+
+  dimension: is_churned_end_of_month_after_active_12m_org_above_500_usd {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_churned_end_of_month_after_active_12m_org_above_500_usd ;;
+  }
+
+  dimension: was_active_12m_org_above_500_usd {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.was_active_12m_org_above_500_usd ;;
+  }
+
+  dimension: is_churned_in_next_12m_org_above_500_usd {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_churned_in_next_12m_org_above_500_usd ;;
+  }
+
+  dimension: is_won_back_in_next_12m_org_above_500_usd {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_won_back_in_next_12m_org_above_500_usd ;;
+  }
+
+  measure: orgs_churning_end_of_month_orgs_above_500_usd {
+    type: count
+    hidden: yes
+    filters: [
+      is_churning_end_of_month_org_above_500_usd: "Yes"
+    ]
+  }
+
+  measure: orgs_active_start_of_month_orgs_above_500_usd {
+    type: count
+    hidden: yes
+    filters: [
+      is_active_start_of_month_org_above_500_usd: "Yes"
+    ]
+  }
+
+  measure: orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd {
+    type: count
+    hidden: yes
+    filters: [
+      is_churned_end_of_month_after_active_12m_org_above_500_usd: "Yes"
+    ]
+  }
+
+  measure: orgs_active_12m_orgs_above_500_usd {
+    type: count
+    hidden: yes
+    filters: [
+      was_active_12m_org_above_500_usd: "Yes"
+    ]
+  }
+
+  measure: orgs_churned_in_next_12m_orgs_above_500_usd {
+    type: count
+    hidden: yes
+    filters: [
+      is_churned_in_next_12m_org_above_500_usd: "Yes"
+    ]
+  }
+
+  measure: orgs_won_back_in_next_12m_orgs_above_500_usd {
+    type: count
+    hidden: yes
+    filters: [
+      is_won_back_in_next_12m_org_above_500_usd: "Yes"
+    ]
   }
 
 #}

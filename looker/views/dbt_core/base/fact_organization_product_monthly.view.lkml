@@ -1,6 +1,6 @@
 view: fact_organization_product_monthly {
   sql_table_name:
-   -- if dev -- analytics.dbt_core.fact_organization_product_monthly
+   -- if dev -- dev_analytics.dbt_core.fact_organization_product_monthly
    -- if prod -- analytics.dbt_core.fact_organization_product_monthly
    ;;
 
@@ -542,6 +542,13 @@ view: fact_organization_product_monthly {
     hidden: yes
     sql: ${TABLE}.opportunities_closed ;;
     description: ""
+  }
+
+  dimension: month_diff_reporting_month_to_current_month {
+    type: number
+    hidden: yes
+    sql: datediff(month, ${TABLE}."REPORTING_MONTH", date_trunc(month, current_date)) ;;
+    description: "This dimension is used to limit retention metrics that have not yet reached the analysis time window, typically 12 months."
   }
 
   dimension: expected_mrr_closed_won_non_additive_dim {

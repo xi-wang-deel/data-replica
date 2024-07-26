@@ -342,6 +342,7 @@ dimension: has_product {
     drill_fields: [detail*, count_distinct_organizations_w_contracts_payable]
   }
 
+
   # Retention Sums
   measure: sum_saas_revenue_usd_0m {
     group_label: "Retention"
@@ -446,6 +447,55 @@ dimension: has_product {
     Closed Won opportunity for the same primary product   "
   }
 
+  measure: orgs_churning_end_of_month_orgs_above_500_usd {
+    group_label: "Retention"
+    label: "# Churned Orgs (> $500)"
+    type: number
+    sql: case when ${has_product} then ${products_churning_end_of_month_orgs_above_500_usd}
+      else ${fact_organization_monthly.orgs_churning_end_of_month_orgs_above_500_usd} end ;;
+    description: "The number of orgs which are churning at the end of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: orgs_active_start_of_month_orgs_above_500_usd {
+    type: number
+    hidden: yes
+    sql: case when ${has_product} then ${products_active_start_of_month_orgs_above_500_usd}
+      else ${fact_organization_monthly.orgs_active_start_of_month_orgs_above_500_usd} end ;;
+    description: "The number of products which are active at the start of the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd {
+    type: number
+    hidden: yes
+    sql: case when ${has_product} then ${products_churned_end_of_month_after_active_12m_orgs_above_500_usd}
+      else ${fact_organization_monthly.orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd} end ;;
+    description: "The number of products lost in the last 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: orgs_active_12m_orgs_above_500_usd {
+    type: number
+    hidden: yes
+    sql: case when ${has_product} then ${products_active_12m_orgs_above_500_usd}
+      else ${fact_organization_monthly.orgs_active_12m_orgs_above_500_usd} end ;;
+    description: "The number of products which were active 12 months before the reporting month. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: orgs_churned_in_next_12m_orgs_above_500_usd {
+    type: number
+    hidden: yes
+    sql: case when ${has_product} then ${products_churned_in_next_12m_orgs_above_500_usd}
+    else ${fact_organization_monthly.orgs_churned_in_next_12m_orgs_above_500_usd} end ;;
+    description: "The number of products which are churning at the end of the reporting month and remain churned in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
+  measure: orgs_won_back_in_next_12m_orgs_above_500_usd {
+    type: number
+    hidden: yes
+    sql: case when ${has_product} then ${products_won_back_in_next_12m_orgs_above_500_usd}
+      else ${fact_organization_monthly.orgs_won_back_in_next_12m_orgs_above_500_usd} end ;;
+    description: "The number of products which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
+  }
+
 
   measure: opportunity_win_rate {
     group_label: "Opp Pipeline Ratios"
@@ -495,6 +545,42 @@ dimension: has_product {
     label: "$ Expected Employees Won"
     type: number
     sql: ${line_item_quantity_closed_won_non_additive} ;;
+  }
+
+  measure: churn_mom {
+    group_label: "Retention"
+    label: "% Churn - Month-over-month (Customers above $500)"
+    type: number
+    sql: ${orgs_churning_end_of_month_orgs_above_500_usd} / nullif(${orgs_active_start_of_month_orgs_above_500_usd}, 0) ;;
+    description: " Month-over-month (MoM) churn is calculated by dividing the number of customers lost during a month by the number of customers at the start of that month. Churn = the most recent SaaS revenue is prior to 2 months from the current month. (Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers).)"
+    value_format_name: percent_1
+  }
+
+  measure: churn_yoy {
+    group_label: "Retention"
+    label: "% Churn - Year-over-year (Customers above $500)"
+    type: number
+    sql: ${orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd} / nullif(${orgs_active_12m_orgs_above_500_usd}, 0) ;;
+    description: "Year-over-year (YoY) churn is calculated by dividing the number of customers lost over the year (given the same set of customers) by the number of customers at the start of the year. Churn = the most recent SaaS revenue is prior to 2 months from the current month. (Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers).)"
+    value_format_name: percent_1
+  }
+
+  measure: churn_definitive {
+    group_label: "Retention"
+    label: "% Churn - Definitive (Customers above $500)"
+    type: number
+    sql: iff(max(${month_diff_reporting_month_to_current_month}) >12, ${orgs_churned_in_next_12m_orgs_above_500_usd} / nullif(${orgs_active_start_of_month_orgs_above_500_usd},0), null) ;;
+    description: "Definitive churn is calculated by dividing the number of customers lost during the reporting month and who have remained churned in the next 12 months, by the number of customers at the start of the month. Churn = the most recent SaaS revenue is prior to 2 months from the current month. (Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers).)"
+    value_format_name: percent_1
+  }
+
+  measure: win_back_rate {
+    group_label: "Retention"
+    label: "% Win-Back Rate (Customers above $500)"
+    type: number
+    sql: iff(max(${month_diff_reporting_month_to_current_month}) >12, ${orgs_won_back_in_next_12m_orgs_above_500_usd}/nullif(${orgs_churning_end_of_month_orgs_above_500_usd},0), null) ;;
+    description: "The win-back rate is calculated by dividing the number of customers lost during the reporting month and who are won back in the next 12 months, by the number of customers lost during the reporting month. (Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers).)"
+    value_format_name: percent_1
   }
 
 #}
