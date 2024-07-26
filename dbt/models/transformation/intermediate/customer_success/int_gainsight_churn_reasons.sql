@@ -9,7 +9,7 @@
 
 with gainsight_company_history_with_churn_reason as (
     select
-        organization_id_2_gc as organization_id,
+        try_to_numeric(organization_id_2_gc) as organization_id,
         max_churn_month_gc as last_churn_month,
         churn_main_reason_gc as churned_reason,
         churn_subreason_gc as churned_sub_reason,

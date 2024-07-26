@@ -13,7 +13,7 @@ with final as (
         -- IDs
         gsid as gs_company_id,
         sfdc_account_id as sf_account_id,
-        organization_id_2_gc::int::text as organization_id,
+        try_to_numeric(organization_id_2_gc) as organization_id,
         organization_total_workforce_gc as total_workforce,
 
         -- Strings
@@ -33,7 +33,7 @@ with final as (
     from {{ source('gainsight_customer_success', 'company') }}
     where
         _fivetran_deleted = false
-        and organization_id_2_gc is not null
+        and try_to_numeric(organization_id_2_gc) is not null
     qualify row_number() over (partition by organization_id_2_gc order by created_date desc) = 1
 )
 
