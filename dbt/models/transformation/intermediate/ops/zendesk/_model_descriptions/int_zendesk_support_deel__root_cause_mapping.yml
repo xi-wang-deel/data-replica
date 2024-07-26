@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__root_cause_mapping
+    description:  |
+        Data Owner: First Last, None
+        Slack Channel ID: None
+        Dev Owner: None
+        
+        Table description 
+
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__ticket_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: domain_product_team_mapping
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__domain_product_team_mapping") }}
+
+      - name: last_chat_load_root_cause
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__last_chat_load_root_cause") }}
+
+      - name: program_mapping
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__program_mapping") }}
+
+      - name: root_cause_domain_mapping
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_domain_mapping") }}
+
+      - name: root_cause_team
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__root_cause_team") }}
+
+      - name: last_root_cause_date
+        description: |
+          {{ doc("int_zendesk_support_deel__root_cause_mapping__last_root_cause_date") }}

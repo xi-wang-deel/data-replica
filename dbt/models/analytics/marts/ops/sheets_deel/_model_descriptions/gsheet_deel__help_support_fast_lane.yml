@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: gsheet_deel__help_support_fast_lane
+    description:  |
+        Data Owner: Javier Gamboa [Central Ops]
+
+    columns:
+      - name: id_row
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__id_row") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: admin_contract_link
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__admin_contract_link") }}
+
+      - name: approval_time
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__approval_time") }}
+
+      - name: approver
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__approver") }}
+
+      - name: company_trust_main_issue_driver
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__company_trust_main_issue_driver") }}
+
+      - name: company_trust_source
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__company_trust_source") }}
+
+      - name: created_time
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__created_time") }}
+
+      - name: customer_email
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__customer_email") }}
+
+      - name: issue_description
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__issue_description") }}
+
+      - name: ji_status_category
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__ji_status_category") }}
+
+      - name: jira_assignee
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__jira_assignee") }}
+
+      - name: jira_issue_link
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__jira_issue_link") }}
+
+      - name: jira_link
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__jira_link") }}
+
+      - name: oshd_request_type2
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__oshd_request_type2") }}
+
+      - name: oshd_subcategory
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__oshd_subcategory") }}
+
+      - name: rca
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__rca") }}
+
+      - name: reason_for_fast_lane
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__reason_for_fast_lane") }}
+
+      - name: requester
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__requester") }}
+
+      - name: requester_department
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__requester_department") }}
+
+      - name: reviews_team_approval_status
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__reviews_team_approval_status") }}
+
+      - name: support_category
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__support_category") }}
+
+      - name: zd_admin_tags
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_admin_tags") }}
+
+      - name: zd_country
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_country") }}
+
+      - name: zd_customer_tier
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_customer_tier") }}
+
+      - name: zd_domain
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_domain") }}
+
+      - name: zd_domain_product_team_mapping
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_domain_product_team_mapping") }}
+
+      - name: zd_group_name
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_group_name") }}
+
+      - name: zd_priority
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_priority") }}
+
+      - name: zd_root_cause
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_root_cause") }}
+
+      - name: zd_status
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_status") }}
+
+      - name: zd_ticket_assignee
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_ticket_assignee") }}
+
+      - name: zendesk_link
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zendesk_link") }}
+
+      - name: zendesk_ticket_link
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zendesk_ticket_link") }}
+
+      - name: ji_resolved_at
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__ji_resolved_at") }}
+
+      - name: zd_solved_at
+        description: |
+          {{ doc("gsheet_deel__help_support_fast_lane__zd_solved_at") }}

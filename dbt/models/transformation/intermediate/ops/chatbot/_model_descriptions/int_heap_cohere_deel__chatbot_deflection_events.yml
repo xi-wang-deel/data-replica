@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: int_heap_cohere_deel__chatbot_deflection_events
+    description:  |
+        Data Owner: First Last, None
+        Slack Channel ID: None
+        Dev Owner: None
+        
+        Table description 
+
+    columns:
+      - name: _session_id
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events___session_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: _user_id
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events___user_id") }}
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__zendesk_ticket_id") }}
+
+      - name: agent_email
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__agent_email") }}
+
+      - name: enduser_profile_type
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__enduser_profile_type") }}
+
+      - name: final_root_cause
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__final_root_cause") }}
+
+      - name: following_user_session_is_deflected
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__following_user_session_is_deflected") }}
+
+      - name: is_deflected
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__is_deflected") }}
+
+      - name: is_session_included
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__is_session_included") }}
+
+      - name: rank
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__rank") }}
+
+      - name: session_category
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__session_category") }}
+
+      - name: time_between_sessions
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__time_between_sessions") }}
+
+      - name: user_email
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__user_email") }}
+
+      - name: workflow_name
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__workflow_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__created_at") }}
+
+      - name: following_user_session_created_at
+        description: |
+          {{ doc("int_heap_cohere_deel__chatbot_deflection_events__following_user_session_created_at") }}

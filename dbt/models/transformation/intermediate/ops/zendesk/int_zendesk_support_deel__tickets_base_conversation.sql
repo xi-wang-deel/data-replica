@@ -50,6 +50,8 @@ base_conversation as (
 select
 
     -- IDs
+    {{ dbt_utils.generate_surrogate_key(['conversation.ticket_id', 'conversation.created', 'conversation.comment_sequence', 'conversation.type']) }}
+        as unique_key,
     conversation.ticket_id,
     conversation.user_id,
 

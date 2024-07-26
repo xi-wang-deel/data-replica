@@ -1,16 +1,124 @@
 version: 2
 
-model:
+models:
   - name: zendesk_support_deel__tickets_history_fact
-    description: |
-      Data Owner: Javier Gamboa [Central Ops]
-      
-      MOdel Description: facts agggregated by ticket_id  
+    description:  |
+        Data Owner: Javier Gamboa [Central Ops]
+        
+        Model description: one row per ticket. Creates timestamps for various ticket milestones.
 
     columns:
-    - name: ticket_id
-      description: |
-        {{ doc("zendesk_support_deel_tickets__ticket_id") }}
-      tests:
-        - unique
-        - not_null
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__ticket_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: chats_proxy_first_assigment
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__chats_proxy_first_assigment") }}
+
+      - name: closed
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__closed") }}
+
+      - name: first_closed
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__first_closed") }}
+
+      - name: first_closed_by_ex
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__first_closed_by_ex") }}
+
+      - name: first_response
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__first_response") }}
+
+      - name: first_solved
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__first_solved") }}
+
+      - name: first_solved_by_ex
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__first_solved_by_ex") }}
+
+      - name: first_solved_or_closed
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__first_solved_or_closed") }}
+
+      - name: first_updated_status
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__first_updated_status") }}
+
+      - name: initially_assigned
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__initially_assigned") }}
+
+      - name: initially_assigned_to_ex
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__initially_assigned_to_ex") }}
+
+      - name: last_updated_by_assignee
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__last_updated_by_assignee") }}
+
+      - name: last_updated_by_requester
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__last_updated_by_requester") }}
+
+      - name: last_updated_status
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__last_updated_status") }}
+
+      - name: number_of_assignee_changes
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_assignee_changes") }}
+
+      - name: number_of_assignee_changes_before_first_escalated
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_assignee_changes_before_first_escalated") }}
+
+      - name: number_of_cx_distinct_assignees
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_cx_distinct_assignees") }}
+
+      - name: number_of_cx_distinct_assignees_before_first_escalated
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_cx_distinct_assignees_before_first_escalated") }}
+
+      - name: number_of_cx_distinct_groups
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_cx_distinct_groups") }}
+
+      - name: number_of_cx_distinct_groups_before_first_escalated
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_cx_distinct_groups_before_first_escalated") }}
+
+      - name: number_of_distinct_assignees
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_distinct_assignees") }}
+
+      - name: number_of_distinct_assignees_before_first_escalated
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_distinct_assignees_before_first_escalated") }}
+
+      - name: number_of_distinct_assignees_commenting_before_first_escalated
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_distinct_assignees_commenting_before_first_escalated") }}
+
+      - name: number_of_distinct_groups
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_distinct_groups") }}
+
+      - name: number_of_distinct_groups_before_first_escalated
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__number_of_distinct_groups_before_first_escalated") }}
+
+      - name: solved
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__solved") }}
+
+      - name: updated
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__updated") }}

@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: heap_cohere_deel__chatbot_deflection
+    description:  |
+        Data Owner: First Last, None
+        Slack Channel ID: None
+        Dev Owner: None
+        
+        Table description 
+
+    columns:
+      - name: _session_id
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection___session_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__zendesk_ticket_id") }}
+
+      - name: agent_email
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__agent_email") }}
+
+      - name: agent_pod
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__agent_pod") }}
+
+      - name: domain
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__domain") }}
+
+      - name: enduser_profile_type
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__enduser_profile_type") }}
+
+      - name: is_deflected
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__is_deflected") }}
+
+      - name: is_session_included
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__is_session_included") }}
+
+      - name: last_root_cause_in_workflow
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__last_root_cause_in_workflow") }}
+
+      - name: last_workflow_name
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__last_workflow_name") }}
+
+      - name: root_cause_merged
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__root_cause_merged") }}
+
+      - name: session_category
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__session_category") }}
+
+      - name: user_email
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__user_email") }}
+
+      - name: zd_ticket_root_cause
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__zd_ticket_root_cause") }}
+
+      - name: created_at
+        description: |
+          {{ doc("heap_cohere_deel__chatbot_deflection__created_at") }}

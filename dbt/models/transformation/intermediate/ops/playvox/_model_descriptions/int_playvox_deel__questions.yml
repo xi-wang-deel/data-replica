@@ -13,6 +13,9 @@ models:
       - name: question_key
         description: |
           {{ doc("stg_playvox_deel_evaluations__distinct_key_column") }}
+        tests:
+          - unique
+          - not_null
 
       - name: zendesk_ticket_id
         description: |

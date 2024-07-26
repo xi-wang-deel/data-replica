@@ -1,4 +1,4 @@
--- zendesk_support_deel__country_tickets.sql
+-- zendesk_support_deel__country_tickets
 
 {{ config(
     materialized = 'table',

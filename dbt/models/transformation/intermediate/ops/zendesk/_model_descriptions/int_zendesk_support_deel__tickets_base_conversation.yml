@@ -10,6 +10,13 @@ models:
         One row per comment/chat event.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets_base_conversation__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
       - name: ticket_id
         description: |
           {{ doc("zendesk_support_deel_tickets__ticket_id") }}

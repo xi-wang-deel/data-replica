@@ -1,4 +1,4 @@
--- zendesk_support_deel__tickets_support_rate.sql
+-- zendesk_support_deel__tickets_support_rate
 
 {{ config(
     materialized = 'table',

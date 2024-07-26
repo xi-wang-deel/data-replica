@@ -10,6 +10,13 @@ models:
       Model Description: Table from with Playvox evaluations intermediate table.
 
     columns:
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_playvox_deel_evaluations__evaluation_id") }}
+        tests:
+          - unique
+          - not_null
+
       - name: zendesk_ticket_id
         description: |
           {{ doc("stg_playvox_deel_evaluations__zendesk_ticket_id") }}
@@ -81,10 +88,6 @@ models:
       - name: workload_name
         description: |
           {{ doc("stg_playvox_deel_workloads__name") }}
-
-      - name: evaluation_id
-        description: |
-          {{ doc("stg_playvox_deel_evaluations__evaluation_id") }}
 
       - name: evaluation_time
         description: |

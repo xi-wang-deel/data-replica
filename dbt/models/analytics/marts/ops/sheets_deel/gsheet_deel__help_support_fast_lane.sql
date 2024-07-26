@@ -1,3 +1,5 @@
+-- gsheet_deel__help_support_fast_lane.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

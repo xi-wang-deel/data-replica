@@ -1,3 +1,5 @@
+-- int_heap_cohere_deel__chatbot_deflection_events.sql
+
 {{ config(
     materialized = "table",
     schema = 'ops',
@@ -17,13 +19,15 @@ events as (
         listagg(distinct workflow_name, ',, ') within group (order by workflow_name) as distinct_workflow_name_events,
         listagg(workflow_name, ',, ') within group (order by created_at asc) as workflow_name_events,
         listagg(root_cause, ',, ') within group (order by created_at asc) as root_cause_events,
-        listagg(iff(regexp_replace(workflow_name, '__', '**') ilike '%**%',regexp_replace(workflow_name, '__', '**'), null), ',, ') within group (order by created_at asc) as workflow_with_root_cause_name_events,
+        listagg(iff(regexp_replace(workflow_name, '__', '**') ilike '%**%', regexp_replace(workflow_name, '__', '**'), null), ',, ') within group (
+            order by created_at asc
+        ) as workflow_with_root_cause_name_events,
         listagg(agent_email, ',, ') within group (order by created_at asc) as agent_email_events,
         max(enduser_profile_type) as enduser_profile_type,
         max(_user_id) as _user_id
 
     from
-         chatbot_events
+        chatbot_events
     where channel = 'Chat'
     group by 1
 ),
@@ -36,20 +40,21 @@ aggregated_events as (
         b.workflow_name_events,
         b.enduser_profile_type,
         b._user_id,
-        iff(b.session_events ilike '%Handover%' or b.session_events ilike '%Survey%' or b.workflow_name_events ilike '%Contact Agent%', false, true) as is_deflected,
+        iff(b.session_events ilike '%Handover%' or b.session_events ilike '%Survey%' or b.workflow_name_events ilike '%Contact Agent%', false, true)
+            as is_deflected,
         iff(split_part(b.workflow_name_events, ',, ', -1) = '', null, split_part(b.workflow_name_events, ',, ', -1)) as workflow_name,
         iff(split_part(b.root_cause_events, ',, ', -1) = '', null, split_part(b.root_cause_events, ',, ', -1)) as root_cause,
-        iff(split_part(b.workflow_with_root_cause_name_events, ',, ', -1) = '', null, split_part(b.workflow_with_root_cause_name_events, ',, ', -1)) as root_cause_in_workflow,
+        iff(split_part(b.workflow_with_root_cause_name_events, ',, ', -1) = '', null, split_part(b.workflow_with_root_cause_name_events, ',, ', -1))
+            as root_cause_in_workflow,
         iff(split_part(b.agent_email_events, ',, ', -1) = '', null, split_part(b.agent_email_events, ',, ', -1)) as agent_email,
         min(e.created_at) as created_at,
         min(e.zendesk_ticket_id) as zendesk_ticket_id
 
     from
         events as b
-    left join chatbot_events as e
-        on e._session_id = b._session_id
+        left join chatbot_events as e
+            on b._session_id = e._session_id
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
-    order by created_at desc
 ),
 
 cte_to_include_deel_custom_logic_in_all_events as (
@@ -66,11 +71,35 @@ cte_to_include_deel_custom_logic_in_all_events as (
         zendesk_ticket_id,
         regexp_replace(workflow_name, '__', '**') as workflow_name_2,
         case
-            when is_deflected = true and (workflow_name_2 in ('Positive review', 'SVB', 'Visit help center') or workflow_name_2 ilike '%**%') then 'Self-Served'
-            when workflow_name_2 not ilike '%**%' and workflow_name_2 not in ('Greeting', 'Salutations', 'KB Lookup', 'Need detail', 'Unknown Question', 'Contact Agent', 'Phone Support', 'Positive review', 'SVB', 'Visit help center', 'Negative review', 'Empty', 'CSAT Test (CX)') then 'Neglected'
+            when
+                is_deflected = true and (workflow_name_2 in ('Positive review', 'SVB', 'Visit help center') or workflow_name_2 ilike '%**%')
+                then 'Self-Served'
+            when
+                workflow_name_2 not ilike '%**%'
+                and workflow_name_2 not in (
+                    'Greeting',
+                    'Salutations',
+                    'KB Lookup',
+                    'Need detail',
+                    'Unknown Question',
+                    'Contact Agent',
+                    'Phone Support',
+                    'Positive review',
+                    'SVB',
+                    'Visit help center',
+                    'Negative review',
+                    'Empty',
+                    'CSAT Test (CX)'
+                )
+                then 'Neglected'
             when workflow_name_2 in ('Greeting', 'Salutations') then 'Not Started'
-            when workflow_name_2 in ('KB Lookup', 'Need detail', 'Unknown Question') or (workflow_name_2 = 'Contact Agent' and merged_root_cause is null) then 'Unmatched'
-            when (workflow_name_2 in ('Contact Agent', 'Phone Support') and merged_root_cause is not null or (workflow_name_2 = 'Negative review')) then 'Contact an Agent'
+            when
+                workflow_name_2 in ('KB Lookup', 'Need detail', 'Unknown Question')
+                or (workflow_name_2 = 'Contact Agent' and merged_root_cause is null)
+                then 'Unmatched'
+            when
+                (workflow_name_2 in ('Contact Agent', 'Phone Support') and merged_root_cause is not null or (workflow_name_2 = 'Negative review'))
+                then 'Contact an Agent'
             when workflow_name_2 = 'Empty' then 'Empty'
             when workflow_name_2 = 'CSAT Test (CX)' then 'Test'
             else 'Undefined - Other'
@@ -108,11 +137,12 @@ root_cause_filtering as (
         co.following_user_session_is_deflected,
         co.time_between_sessions,
         co.rank,
-        coalesce(co.is_session_included, iff(lower(de.session_events) not like '%query%' and de.workflow_name = 'Greeting', false, true), true) as is_session_included
+        coalesce(co.is_session_included, iff(lower(de.session_events) not like '%query%' and de.workflow_name = 'Greeting', false, true), true)
+            as is_session_included
 
     from cte_to_include_deel_custom_logic_in_all_events as de
-    left join filter_to_exclude_sessions_cohere_logic as co
-        on de._session_id = co._session_id
+        left join filter_to_exclude_sessions_cohere_logic as co
+            on de._session_id = co._session_id
     where de._session_id is not null
 )
 
@@ -149,5 +179,5 @@ select
 
 from
     root_cause_filtering as r
-left join {{ ref('dim_profile') }} as p
-    on r._user_id = p.profile_id
+    left join {{ ref('dim_profile') }} as p
+        on r._user_id = p.profile_id

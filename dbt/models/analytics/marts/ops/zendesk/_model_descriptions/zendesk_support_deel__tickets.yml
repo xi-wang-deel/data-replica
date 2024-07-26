@@ -1,6 +1,6 @@
 version: 2
 
-model:
+models:
   - name: zendesk_support_deel__tickets
     description: |
       Data Owner: Javier Gamboa [Central Ops]

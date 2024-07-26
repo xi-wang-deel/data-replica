@@ -94,8 +94,7 @@ final as (
         iff(rolling_requester_wait_time_breach_count > 0, true, false) as is_tpt_sla_breached,
         is_ticket_created as is_created,
         iff(
-            status not in ('closed', 'solved', 'deleted')
-            and lag(status) over (partition by ticket_id order by d_date asc) in ('closed', 'solved', 'deleted'),
+            lag(status) over (partition by ticket_id order by d_date asc) in ('closed', 'solved', 'deleted'),
             true, false
         ) as is_reopened,
         iff(eod_status not in ('closed', 'solved', 'deleted'), true, false) as is_backlog,

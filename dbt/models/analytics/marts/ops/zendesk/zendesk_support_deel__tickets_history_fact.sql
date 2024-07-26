@@ -1,4 +1,4 @@
---zendesk_support_deel__tickets_history_fact.sql
+-- zendesk_support_deel__tickets_history_fact.sql
 
 {{ config(
     materialized = 'table',

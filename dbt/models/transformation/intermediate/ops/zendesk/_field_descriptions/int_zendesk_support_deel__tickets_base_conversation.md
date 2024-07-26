@@ -39,3 +39,7 @@ The role of the user sending the message
 {% docs int_zendesk_support_deel__tickets_base_conversation__type %}
 The type of message/comment; 'comment' or 'chat'
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets_base_conversation__unique_key %}
+Primary key of model
+{% enddocs %}

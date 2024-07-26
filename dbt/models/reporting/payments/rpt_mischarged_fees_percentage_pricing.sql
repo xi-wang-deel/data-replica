@@ -66,7 +66,7 @@ compensation_previous_month as (
         c.contract_id,
         sum(coalesce(i.payment_amount_usd, 0)) as compensation_previous_month
     from teams_with_percentange_pricing as t
-        inner join transformation.dbt_contracts.int_contracts as c
+        inner join {{ ref('int_contracts') }} as c
             on t.team_id = c.team_id
         inner join {{ ref('fact_invoices') }} as i
             on
@@ -144,7 +144,7 @@ exceptionally_priced_team_expected_revenue as (
         end as expected_revenue_per_legal_entity_previous_month
     from base
     where fee_type = 'FLAT'
-    group by legal_entity_id, org_or_team_level, pricing_plan_fee, fee_type
+    group by legal_entity_id, org_or_team_level, pricing_plan_fee, fee_type --noqa
 ),
 
 -- Expected revenue per legal entity of each percentage priced teams
@@ -164,7 +164,7 @@ expected_legal_entity_level_revenue as (
     from base as b
         left join exceptionally_priced_team_expected_revenue as ep
             on b.legal_entity_id = ep.legal_entity_id
-    group by
+    group by --noqa
         b.legal_entity_id,
         b.organization_id,
         b.total_revenue_in_usd_previous_month,

@@ -1,4 +1,4 @@
---int_zendesk_support_deel__events_history.sql
+-- int_zendesk_support_deel__events_history.sql
 
 {{ config(
     materialized = 'table',

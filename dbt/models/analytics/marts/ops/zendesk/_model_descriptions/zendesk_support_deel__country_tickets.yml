@@ -7,23 +7,46 @@ models:
       
       Model Description: Table with monthly aggregations to see tickets by country. Table highlights how many support tickets are raised per eor contract
     columns:
-      - name: country_ticket_id
-        description: surrogate key using zendesk_employee_country and month to generate unique id
-        tests:
-          - not_null
-          - unique
+    - name: country_ticket_id
+      description: |
+        {{ doc("zendesk_support_deel__country_tickets__country_ticket_id") }}
+      tests:
+        - unique
+        - not_null
 
-      - name: month
-        description: date
+    - name: avg_monthly_eor_contracts_w_benefits
+      description: |
+        {{ doc("zendesk_support_deel__country_tickets__avg_monthly_eor_contracts_w_benefits") }}
 
-      - name: zendesk_employee_country
-        description: residing country of employee
+    - name: count_l1_health_tickets
+      description: |
+        {{ doc("zendesk_support_deel__country_tickets__count_l1_health_tickets") }}
 
-      - name: tickets
-        description: sum of tickets over the month period
+    - name: count_l1_pension_tickets
+      description: |
+        {{ doc("zendesk_support_deel__country_tickets__count_l1_pension_tickets") }}
 
-      - name: avg_monthly_eor_contracts_w_benefits
-        description: average count of monthly eor contracts with benefits
+    - name: count_l2_health_tickets
+      description: |
+        {{ doc("zendesk_support_deel__country_tickets__count_l2_health_tickets") }}
 
-      - name: support_tickets_per_contract
-        description: sum of tickets divided by avg count of monthly eor contracts with benefits. Gives a good indication of support required for each contract
+    - name: count_l2_pension_tickets
+      description: |
+        {{ doc("zendesk_support_deel__country_tickets__count_l2_pension_tickets") }}
+
+    - name: month
+      description: |
+        {{ doc("zendesk_support_deel__country_tickets__month") }}
+
+    - name: support_tickets_per_contract
+      description: |
+        {{ doc("zendesk_support_deel__country_tickets__support_tickets_per_contract") }}
+
+    - name: total_tickets
+      description: |
+        {{ doc("zendesk_support_deel__country_tickets__total_tickets") }}
+
+    - name: zendesk_employee_country
+      description: |
+        {{ doc("zendesk_support_deel__country_tickets__zendesk_employee_country") }}
+

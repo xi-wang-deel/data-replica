@@ -1,4 +1,4 @@
--- fact_jira__daily_activity.sql
+-- fact_jira__daily_activity
 
 {{ config(
     materialized = 'table',
@@ -23,6 +23,31 @@ with agent_issue_activity as (
 jira_users as (
     select *
     from {{ ref('stg_jira_deel__user') }}
+),
+
+issue_day_metrics as (
+    select
+        issue_day_key,
+        issue_id,
+        eod_assigned_agent_id,
+        d_date,
+        d_day_number,
+        days_since_created,
+        is_issue_created,
+        eod_status,
+        eod_status_category,
+        eod_assigned_team_name,
+        eod_ops_sd_subcategory,
+        eod_assigned_agent_name,
+        max(rolling_processing_time_breach_count) as rolling_processing_time_breach_count,
+        boolor_agg(first_reply_breach_count_by_agent > 0) as is_frt_breached,
+        boolor_agg(reply_breach_count_by_agent > 0) as is_reply_time_breached,
+        boolor_agg(is_first_escalated_by_agent) as was_escalated
+
+    from
+        agent_issue_activity
+
+    group by all
 ),
 
 final as (
@@ -50,13 +75,17 @@ final as (
 
         -- Booleans
         iff(issues.rolling_processing_time_breach_count > 0, true, false) as is_tpt_sla_breached,
-        boolor_agg(issues.first_reply_breach_count_by_agent > 0) as is_frt_breached,
-        boolor_agg(issues.reply_breach_count_by_agent > 0) as is_reply_time_breached,
+        issues.is_frt_breached,
+        issues.is_reply_time_breached,
         issues.is_issue_created as is_created,
-        iff(issues.eod_status_category != 'Done' and issues.previous_eod_status_category = 'Done', true, false) as is_reopened,
+        iff(
+            issues.eod_status_category != 'Done'
+            and lag(issues.eod_status_category) over (partition by issues.issue_id order by issues.d_date asc) = 'Done',
+            true, false
+        ) as is_reopened,
         iff(issues.eod_status_category != 'Done', true, false) as is_backlog,
         iff(issues.eod_status_category = 'Done', true, false) as is_solved,
-        boolor_agg(issues.is_first_escalated_by_agent) as was_escalated,
+        issues.was_escalated,
 
         -- Dates
         issues.d_date
@@ -69,12 +98,10 @@ final as (
 
 
     from
-        agent_issue_activity as issues
+        issue_day_metrics as issues
 
         left join jira_users as assigned_user
             on issues.eod_assigned_agent_id = assigned_user.id
-
-    group by all
 )
 
 select *

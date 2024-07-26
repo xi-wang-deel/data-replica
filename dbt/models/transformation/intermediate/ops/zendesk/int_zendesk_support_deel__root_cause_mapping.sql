@@ -1,4 +1,4 @@
---int_zendesk_support_deel__root_cause_mapping.sql
+-- int_zendesk_support_deel__root_cause_mapping.sql
 
 {{ config(
     materialized = 'table',

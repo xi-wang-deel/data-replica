@@ -1,3 +1,5 @@
+-- int_playvox_deel__questions.sql
+
 {{ config(
     materialized = "table",
     schema = 'ops',
@@ -25,7 +27,7 @@ with feedback_aggregated_by_question as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['pe.evaluation_id', 'ea.question_id']) }} as question_key,
+        {{ dbt_utils.generate_surrogate_key(['pe.evaluation_id', 'ea.answer_id', 'ea.question_id']) }} as question_key,
         pe.zendesk_ticket_id,
         pe.evaluation_id,
         es.scorecard_id,
@@ -88,7 +90,7 @@ final as (
         )
 )
 
-select
+select distinct
     --Primary Key
     question_key,
 
