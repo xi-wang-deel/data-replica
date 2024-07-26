@@ -198,6 +198,7 @@ jobs:
             aws s3 cp dbt/packages s3://deel-data/airflow_test_sync/dags/dbt/packages  --recursive
           else
             echo "dbt/packages folder does not exist"
+          fi
       - name: sync deleted  DAGs and models
         env:
           DELETED_FILES: ${{ steps.append-renamed-files.outputs.deleted_files }}
