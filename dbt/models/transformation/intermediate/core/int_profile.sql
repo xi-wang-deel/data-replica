@@ -1,4 +1,4 @@
--- int_profiles.sql
+-- int_profile.sql
 
 {{ config(
     materialized = 'table',
@@ -284,6 +284,16 @@ tags as (
     from {{ ref('product_admin_tags') }}
     where profile_id is not null
     group by 1
+),
+
+personal_info as (
+
+    select
+        employee_id,
+        max(dob) as birth_date
+    from {{ ref('int_contract_personal_information') }}
+    group by 1
+
 )
 
 
@@ -316,7 +326,7 @@ select distinct
     bp.middle_name,
     bp.last_name,
     bp.username,
-    bp.birth_date,
+    coalesce(bp.birth_date, pi.birth_date) as birth_date,
     bp.age,
     bp.age_bracket,
     bp.age_bracket_year,
@@ -462,3 +472,5 @@ from
         on bp.profile_id = os.profile_id
     left join tags as tg
         on bp.profile_id = tg.profile_id
+    left join personal_info as pi
+        on bp.profile_id = pi.employee_id
