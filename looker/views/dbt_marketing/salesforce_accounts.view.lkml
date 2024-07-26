@@ -331,6 +331,51 @@ view: salesforce_accounts {
     sql: ${TABLE}.total_workforce_apac ;;
   }
 
+  dimension: demandbase_journey_stage_status {
+    group_label: "Demandbase Fields"
+    label: "Demandbase: Journey Stage of Account"
+    type: string
+    sql: ${TABLE}."DEMANDBASE_JOURNEY_STAGE_STATUS" ;;
+  }
+
+  dimension: demandbase_qualification_score_label {
+    group_label: "Demandbase Fields"
+    label: "Demandbase: Qualification Score Label"
+    description: "Grouping of 'Demandbase: Qualification Score'. 0 - 50: Unlikely, 50-90: Likely, +90: Very Likely"
+    type: string
+    sql: case when ${TABLE}."DEMANDBASE_QUALIFICATION_SCORE" >= 90 then 'Very Likely'
+          when ${TABLE}."DEMANDBASE_QUALIFICATION_SCORE" between 50 and 89 then 'Likely'
+            when ${TABLE}."DEMANDBASE_QUALIFICATION_SCORE" < 50 then 'Unlikely'
+         end;;
+  }
+
+  dimension: demandbase_pipeline_prediction_score_label {
+    group_label: "Demandbase Fields"
+    label: "Demandbase: Pipeline Prediction Score Label"
+    description: "Grouping of 'Demandbase: Pipeline Prediction Score'. 0 - 50: Unlikely, 50-90: Likely, +90: Very Likely"
+    type: string
+    sql: case when ${TABLE}."DEMANDBASE_PIPELINE_PREDICTION_SCORE" >= 90 then 'Very Likely'
+          when ${TABLE}."DEMANDBASE_PIPELINE_PREDICTION_SCORE" between 50 and 89 then 'Likely'
+            when ${TABLE}."DEMANDBASE_PIPELINE_PREDICTION_SCORE" < 50 then 'Unlikely'
+         end;;
+  }
+
+  measure: demandbase_pipeline_prediction_score {
+    group_label: "Demandbase Measures"
+    description: "Demandbase: Qualification score based on likelihood of account becoming an opportunity in next 30 days."
+    type: average
+    sql: ${TABLE}."DEMANDBASE_PIPELINE_PREDICTION_SCORE";;
+    value_format_name: decimal_1
+  }
+
+  measure: demandbase_qualification_score {
+    group_label: "Demandbase Measures"
+    description: "Demandbase: Qualification score based on likelihood of account ever becoming a customer"
+    type: average
+    sql: ${TABLE}."DEMANDBASE_QUALIFICATION_SCORE";;
+    value_format_name: decimal_1
+  }
+
   measure: total_workforce {
     type: sum
     label: "# Total Workforce"
