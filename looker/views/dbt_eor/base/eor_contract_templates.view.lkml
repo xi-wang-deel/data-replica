@@ -104,6 +104,24 @@ view: eor_contract_templates {
     description: "Name of organization using the template"
   }
 
+  dimension: last_update_type {
+    type: string
+    sql: ${TABLE}.last_update_type ;;
+    description: "Type of last template update"
+  }
+
+  dimension: last_update_actioner_name {
+    type: string
+    sql: ${TABLE}.last_update_actioner_name ;;
+    description: "Name of person who last updated the template"
+  }
+
+  dimension: last_update_actioner_email {
+    type: string
+    sql: ${TABLE}.last_update_actioner_email ;;
+    description: "Email of person who last updated the template"
+  }
+
   dimension: is_auto_send_out_enabled {
     type: yesno
     sql: ${TABLE}.is_auto_send_out_enabled ;;
@@ -114,6 +132,21 @@ view: eor_contract_templates {
     type: yesno
     sql: ${TABLE}.is_bilingual ;;
     description: "Flag indicating if the contract template includes a secondary language"
+  }
+
+  dimension_group: last_updated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_updated_at ;;
+    description: "Timestamp when template was last updated"
   }
 
 #}
