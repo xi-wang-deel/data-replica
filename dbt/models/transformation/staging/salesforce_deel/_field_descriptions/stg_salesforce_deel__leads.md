@@ -75,7 +75,7 @@ One of:
 Third level details of lead source
 {% enddocs %}
 
-{% docs stg_salesforce_deel_leads__inbound_product_interest %}
+{% docs stg_salesforce_deel_leads__products_of_interest %}
 Product that the lead has shown interest in
 {% enddocs %}
 

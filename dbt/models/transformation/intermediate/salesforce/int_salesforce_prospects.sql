@@ -77,7 +77,7 @@ lead_contact as (
         coalesce(contacts.lead_source_assets, leads.lead_source_assets) as lead_source_assets,
         coalesce(contacts.organic_lead_source, leads.organic_lead_source) as organic_lead_source,
         coalesce(contacts.partner_lead_source, leads.partner_lead_source) as partner_lead_source,
-        coalesce(contacts.inbound_product_interest, leads.inbound_product_interest) as inbound_product_interest,
+        coalesce(contacts.products_of_interest, leads.products_of_interest) as products_of_interest,
         coalesce(contacts.status, leads.status) as prospect_status,
         coalesce(contacts.sub_status, leads.sub_status) as prospect_sub_status,
         coalesce(contacts.status_details, leads.status_details) as prospect_status_details,

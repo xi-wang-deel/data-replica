@@ -90,9 +90,9 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__partner_lead_source") }}
 
-      - name: inbound_product_interest
+      - name: products_of_interest
         description: |
-          {{ doc("stg_salesforce_deel_contacts__inbound_product_interest") }}
+          {{ doc("stg_salesforce_deel_contacts__products_of_interest") }}
 
       - name: frontier_score
         description: |

@@ -57,7 +57,7 @@ with final as (
             when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' then 'organic'
         end as organic_lead_source,
         partner_lead_source_c as partner_lead_source,
-        inbound_product_interest_c as inbound_product_interest,
+        products_of_interest_c as products_of_interest,
         no_of_contractors_c as lead_company_size,
         case
             when no_of_contractors_c in ('1-50', '51-200') then 'SMB'

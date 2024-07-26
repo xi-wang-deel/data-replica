@@ -89,7 +89,7 @@ We use lead source information to detect specific sources that can be used to fi
 Salesforce; direct, organic, self-signup, in-app
 {% enddocs %}
 
-{% docs stg_salesforce_deel_contacts__inbound_product_interest %}
+{% docs stg_salesforce_deel_contacts__products_of_interest %}
 Product that the contact has shown interest in
 {% enddocs %}
 

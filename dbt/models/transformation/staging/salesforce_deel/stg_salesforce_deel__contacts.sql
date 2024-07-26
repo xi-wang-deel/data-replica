@@ -51,7 +51,7 @@ with final as (
             when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' then 'in-app'
             when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c = 'Organic' then 'organic'
         end as organic_lead_source,
-        inbound_product_interest_c as inbound_product_interest,
+        products_of_interest_c as products_of_interest,
         partner_lead_source_c as partner_lead_source,
         contact_status_details_c as status_details,
         sub_status_details_c as sub_status,
