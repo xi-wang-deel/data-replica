@@ -4,6 +4,8 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
+include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
@@ -68,8 +70,8 @@ explore: dim_deel_employment_employments {
   }
 
   join: contract {
-    from: fact_contracts
-    view_label: "Fact Contracts"
+    from: dim_contracts
+    view_label: "Contracts"
     type: left_outer
     relationship: one_to_one
     sql_on: ${dim_deel_employment_employments.contract_oid} = ${contract.contract_oid} ;;

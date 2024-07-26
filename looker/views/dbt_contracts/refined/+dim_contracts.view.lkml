@@ -93,6 +93,16 @@ view: +dim_contracts {
       }
     }
 
+    dimension: admin_payslip_link {
+      group_label: "Contract Core Info"
+      type: string
+      sql: concat(${admin_dash_link}, '/payslips');;
+      link: {
+        label: "Go to admin dashboard"
+        url: "{{ value }}"
+      }
+    }
+
     dimension: dynamic_timeframe_contractor_signed {
       group_label: "Worker Fields"
       type: string
@@ -211,6 +221,21 @@ view: +dim_contracts {
         sql: iff(${country}= 'US', datediff('hour', current_timestamp(), ${i9_deadline}) / 24, null) ;;
       }
 
+      dimension: days_since_last_status_updated {
+        group_label: "Contract Core Info"
+        type: number
+        sql: datediff(hours, ${last_status_updated_at_time}, current_timestamp()) / 24 ;;
+        description: "Time in hours since the last contract status update."
+      }
+
+      dimension: hours_since_last_status_updated {
+        group_label: "Contract Core Info"
+        type: number
+        sql: datediff(hours, ${last_status_updated_at_time}, current_timestamp()) ;;
+        description: "Time in hours since the last contract status update."
+      }
+
+
 #}
 
 #################
@@ -261,6 +286,15 @@ view: +dim_contracts {
       type: count
       group_label: "I9 measures"
       filters: [is_i9_section_2_approved: "No", i9_deadline_missed: "No", i9_days_left_before_deadline: "<=3"]
+    }
+
+    measure: avg_time_countersign {
+      group_label: "Contract Info measures"
+      type:  average
+      precision: 2
+      value_format: "0.00"
+      sql: ${time_to_countersign} ;;
+      drill_fields: [details*]
     }
 
     measure: avg_time_contract_create_to_client_signed {

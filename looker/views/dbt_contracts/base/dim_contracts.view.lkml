@@ -2167,16 +2167,26 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     description: "Boolean showing whether the next contract is activated before the deactivation of the previous contract."
   }
 
-  dimension: deactivated_at_next {
+  dimension_group: deactivated_at_next {
     group_label: "Contract Movements"
-    type: date
+    type: time
+    timeframes: [
+      date,
+      week,
+      month
+    ]
     sql: ${TABLE}.deactivated_at_next ;;
     description: "Timestamp when the next contract is deactivated"
   }
 
-  dimension: activated_at_next {
+  dimension_group: activated_at_next {
     group_label: "Contract Movements"
-    type: date
+    type: time
+    timeframes: [
+      date,
+      week,
+      month
+    ]
     sql: ${TABLE}.activated_at_next ;;
     description: "Timestamp when the next contract is deactivated"
   }

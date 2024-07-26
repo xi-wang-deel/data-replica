@@ -718,7 +718,7 @@ view: fact_eor_sow {
 
   dimension: days_between_amendment_and_client_sow_signature {
     type: number
-    sql: datediff(days, ${contract.client_signed_time}, ${created_time});;
+    sql: datediff(days, ${contract.client_signed_at_time}, ${created_time});;
     description: "Difference in days between first amendment date and date of client SOW signature"
   }
 

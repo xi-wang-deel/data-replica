@@ -22,6 +22,8 @@ include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
+include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -53,7 +55,7 @@ explore: eor_contracts_base {
     sql_on: ${client.profile_id} = ${contract.client_profile_id} ;;
   }
   join: contract {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     sql_on: ${eor_contracts_base.contract_id} = ${contract.contract_id} ;;
     relationship: many_to_one
@@ -83,7 +85,7 @@ explore: eor_contracts_base {
     relationship: many_to_one
   }
   join: employee_contract {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     sql_on: ${eor_contracts_base.employee_contract_id} = ${employee_contract.contract_id} ;;
     relationship: many_to_one
@@ -767,7 +769,7 @@ explore: eor_payslip_approvals {
     sql_on: ${payslips.eor_contract_id} = ${eor_contracts.eor_contract_id} ;;
   }
   join: gp_contracts {
-    from: fact_contracts
+    from: dim_contracts
     fields: [gp_contracts.country, gp_contracts.contract_id]
     type: left_outer
     relationship: many_to_one
