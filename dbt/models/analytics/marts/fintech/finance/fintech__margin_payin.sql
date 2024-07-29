@@ -106,7 +106,7 @@ paygroup_organization as (
 
 child_invoice_total_amount as (
     select
-        adjusted_shield_parent_invoice_id as invoice_id,
+        adjusted_parent_invoice_id as invoice_id,
         sum(amount) + sum(deel_shield_fee_lc) as sum_child_invoice_amount,
         sum(amount_usd) + sum(deel_shield_fee_usd) as sum_child_invoice_amount_usd
     from

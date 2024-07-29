@@ -35,18 +35,6 @@ with base_revenue as ( -- child invoice IC and EOR revenue
     group by all
 ),
 
-shield_revenue as ( --shield revenue from the msa invoice
-    select
-        contract_id,
-        invoice_id,
-        sum(iff(revenue_stream_id = 5, revenue_in_local_currency, 0)) as deel_shield_fee_lc,
-        sum(iff(revenue_stream_id = 5, revenue_in_usd, 0)) as deel_shield_fee_usd
-    from {{ ref('fact_revenues_base') }}
-    where
-        revenue_stream_id in (5)
-    group by all
-),
-
 base_hourly_report as ( -- invoice amount detail using invoice hourly report. This CTE categorize the most relevant hourly report type
     select
         invoice_id,
@@ -117,27 +105,6 @@ base_parent as ( -- select only paid parent invoices. This will be inner joined 
         and status in ('paid', 'processing')
 ),
 
-base_shield as ( -- link the shield internal and msa child invoices in one line. In the final cte the msa invoice will be removed
-    select
-        i.invoice_id,
-        i.parent_invoice_id,
-        fi.invoice_id as shield_child_invoice_id,
-        fi.parent_invoice_id as shield_parent_invoice_id,
-        fi.contract_id as shield_contract_id,
-        fi.amount as shield_amount,
-        fi.amount_usd as shield_amount_usd,
-        fi.payment_method as shield_payment_method
-
-    from {{ ref('base_invoices') }} as i --child internal invoice
-        left join {{ ref('base_invoices') }} as p --parent internal invoice
-            on i.parent_invoice_id = p.invoice_id
-        left join {{ ref('base_invoices') }} as fi --msa invoice
-            on p.shield_msa_invoice_id = fi.invoice_id
-    where
-        i.is_parent_invoice = false
-        and i.payment_method = 'internal'
-),
-
 base_contracts as ( -- product per contract
     select
         contract_id,
@@ -150,6 +117,36 @@ base_contracts as ( -- product per contract
         end as contract_aggregation --definition from revenue dashboard
     from {{ ref('int_contracts') }}
     group by all
+),
+
+base_ic_contractor_profiles as ( -- ideally it would be a join with contractor_balances. but it's only in analytics. This CTE will create the same logic used in the contractor_balances table
+    select
+        aca.contractor_profile_id,
+        -- remove contractor_profile_id that also are clients, the goal is to have only contractors in the model
+        max(pc.client_profile_id) is not null as is_contractor_client
+    from {{ ref('int_all_contracts_activity') }} as aca
+        left join {{ ref('int_contracts') }} as c
+            on aca.contract_oid = c.contract_oid
+        left join {{ ref('stg_deel_public__contract') }} as pc
+            on aca.contractor_profile_id = pc.client_profile_id
+    where
+        aca.contract_id > 0
+        and aca.is_active = true
+        and c.contract_type_main = 'ic'
+    group by all
+    having
+        is_contractor_client = false
+),
+
+contractor_balances as ( --list the same transactions that are in contractor_balance to create is_contractor_balances_invoice
+    select ft.transaction_id
+    from {{ ref('int_transactions') }} as ft
+        inner join base_ic_contractor_profiles as cp
+            on ft.profile_id = cp.contractor_profile_id
+    where
+        true
+        and ft.profile_id > 0
+        and ft.amount != 0
 ),
 
 base_invoices as ( --select child invoices
@@ -175,8 +172,10 @@ base_invoices as ( --select child invoices
         i.issued_at,
         i.paid_at,
         i.type,
+
         bc.contract_aggregation,
-        h.revenue_lc = h.total_amount_lc as is_fee_invoice,
+
+        coalesce(cb.transaction_id is not null, false) as is_contractor_balances_invoice,
         coalesce(h.revenue_lc, 0) as revenue_lc,
         coalesce(h.revenue_usd, 0) as revenue_usd,
         coalesce(h.employee_funding_lc, 0) as employee_funding_lc,
@@ -185,29 +184,65 @@ base_invoices as ( --select child invoices
         coalesce(h.salary_usd, 0) as salary_usd,
         coalesce(h.employer_cost_lc, 0) as employer_cost_lc,
         coalesce(h.employer_cost_usd, 0) as employer_cost_usd,
-        coalesce(h.deposit_lc, 0) as deposit_lc,
-        coalesce(h.deposit_usd, 0) as deposit_usd,
-        coalesce(h.others_lc, 0) as others_lc,
-        coalesce(h.others_usd, 0) as others_usd,
         coalesce(h.total_amount_lc, 0) as total_amount_lc,
         coalesce(h.total_amount_usd, 0) as total_amount_usd,
-        coalesce(bc.contract_type_main = 'ic' and cb.transaction_id is not null, false) as is_contractor_balances_invoice
+
+        case -- if it's a shield without parent_invoice_id, deposit amount is the sum of deposit and refund
+            when
+                sd.type = 'shield_without_parent_invoice_id'
+                then (sd.total_shield_deposit_lc + sd.total_shield_refund_usd)
+            else coalesce(h.deposit_lc, 0)
+        end as deposit_lc,
+        case
+            when
+                sd.type = 'shield_without_parent_invoice_id'
+                then (sd.total_shield_deposit_usd + sd.total_shield_refund_lc) / coalesce(sd.count_shield_child_invoice, 1)
+            else coalesce(h.deposit_usd, 0)
+        end as deposit_usd,
+        coalesce(h.others_lc, 0) as others_lc,
+        coalesce(h.others_usd, 0) as others_usd,
+        case -- if old shield and not shield_deposit, the full invoice amount is the amount to contractor balances
+            when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount
+            else (sd.total_shield_service_lc)
+        end as to_contractor_balance_lc,
+        case
+            when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount_usd
+            else (sd.total_shield_service_usd)
+        end as to_contractor_balance_usd,
+        coalesce(sd.total_shield_management_fee_lc, 0) as hr_shield_management_fee_lc,
+        coalesce(sd.total_shield_management_fee_usd, 0) as hr_shield_management_fee_usd,
+        coalesce(sd.shield_parent_invoice_id, i.parent_invoice_id) as adjusted_parent_invoice_id,
+        sd.shield_child_invoice_id,
+        sd.shield_parent_invoice_id,
+        sd.shield_contract_id,
+        sd.shield_payment_method,
+        sd.deel_shield_fee_lc as deel_shield_fee_lc,
+        sd.deel_shield_fee_usd as deel_shield_fee_usd,
+        sd.type as shield_type
 
     from {{ ref('base_invoices') }} as i
-        inner join base_parent as ibis
+        left join base_parent as ibis
             on i.parent_invoice_id = ibis.invoice_id
+        left join {{ ref('int_fintech_child_invoices_shield') }} as sd
+            on i.invoice_id = sd.invoice_id
+        /*remove the duplicate msa invoices*/
+        left join {{ ref('int_fintech_child_invoices_shield') }} as sd_remove
+            on i.invoice_id = sd_remove.shield_child_invoice_id
         left join base_hourly_report_type_breakdown as h
-            on i.invoice_id = h.invoice_id
+            on
+                i.invoice_id = h.invoice_id
+                and sd.invoice_id is null -- not applicable for shield invoices
         left join base_contracts as bc
             on i.contract_id = bc.contract_id
-        left join {{ ref('int_transactions') }} as cb
-            on
-                i.contractor_tx_id = cb.transaction_id
-                and cb.transaction_type = 'pay_in'
+        left join contractor_balances as cb
+            on i.contractor_tx_id = cb.transaction_id
+
     where
         i.is_parent_invoice = false
         and i.status in ('paid', 'cancelled', 'refunded', 'skipped', 'processing')
         and i.amount > 0 -- saas fees
+        and sd_remove.shield_child_invoice_id is null --removing the duplicate shield invoice
+        and (ibis.invoice_id is not null or sd.type = 'shield_without_parent_invoice_id') --child invoice with paid parent OR internal (shield) child invoice without parent
 ),
 
 base_tms as ( -- select tms provider per invoice
@@ -229,20 +264,21 @@ final as (
         i.contractor_profile_id,
         i.organization_id,
         i.parent_invoice_id,
-        coalesce(sd.shield_parent_invoice_id, i.parent_invoice_id) as adjusted_shield_parent_invoice_id, --adjusted parent invoice_id for shield invoices
+        i.adjusted_parent_invoice_id, --adjusted parent invoice_id for shield invoices
         i.contractor_tx_id,
-        sd.shield_child_invoice_id,
-        sd.shield_parent_invoice_id,
-        sd.shield_contract_id,
+        i.shield_child_invoice_id,
+        i.shield_parent_invoice_id,
+        i.shield_contract_id,
         -- Strings
         i.status,
         i.currency,
         i.payment_currency,
         i.payment_method,
         i.type,
-        sd.shield_payment_method,
+        i.shield_payment_method,
         tms.provider,
         i.contract_aggregation,
+        i.shield_type,
         -- Numerics
         i.amount,
         i.amount_usd,
@@ -252,9 +288,8 @@ final as (
         i.fx_rate,
         i.fx_rate_payment,
         i.adjustment_vat,
-        coalesce(sd.shield_amount, 0) as shield_amount,
-        coalesce(sd.shield_amount_usd, 0) as shield_amount_usd,
 
+        -- hourly report
         i.employee_funding_lc,
         i.employee_funding_usd,
         i.salary_lc,
@@ -265,9 +300,12 @@ final as (
         i.deposit_usd,
         i.others_lc,
         i.others_usd,
+        i.to_contractor_balance_usd,
+        i.to_contractor_balance_lc,
 
-        coalesce(sf.deel_shield_fee_lc / count(*) over (partition by sd.shield_child_invoice_id, i.contract_id), 0) as deel_shield_fee_lc,
-        coalesce(sf.deel_shield_fee_usd / count(*) over (partition by sd.shield_child_invoice_id, i.contract_id), 0) as deel_shield_fee_usd,
+        -- revenue
+        i.deel_shield_fee_lc,
+        i.deel_shield_fee_usd,
         coalesce(r.contractor_saas_fees_revenue_lc, 0) as contractor_saas_fees_revenue_lc,
         coalesce(r.contractor_saas_fees_revenue_usd, 0) as contractor_saas_fees_revenue_usd,
         coalesce(r.contractor_service_fees_revenue_lc, 0) as contractor_service_fees_revenue_lc,
@@ -280,6 +318,8 @@ final as (
         coalesce(r.eor_immigration_services_usd, 0) as eor_immigration_services_usd,
         coalesce(r.total_gp_revenue_lc, 0) as total_gp_revenue_lc,
         coalesce(r.total_gp_revenue_usd, 0) as total_gp_revenue_usd,
+
+        -- checks
         case
             -- if it's a negative contract_id, invoice amount should be all revenue
             when i.contract_id < 0 then i.amount - r.total_revenue_lc
@@ -293,6 +333,17 @@ final as (
                 then
                     i.amount
                     - (coalesce(i.total_amount_lc, 0) - coalesce(i.revenue_lc, 0) + coalesce(r.eor_management_fee_lc + r.other_eor_revenue_lc, 0))
+            when
+                i.contract_aggregation = 'ic'
+                then
+                    i.amount
+                    - (
+                        coalesce(i.salary_lc, 0)
+                        + coalesce(i.others_lc, 0)
+                        + coalesce(i.to_contractor_balance_lc, 0)
+                        + coalesce(i.deposit_lc, 0)
+                        + coalesce(r.total_contractor_fees_revenue_lc, 0)
+                    )
         end as amount_diff_lc,
         case
             -- if it's a negative contract_id, invoice amount should be all revenue
@@ -307,10 +358,21 @@ final as (
                 then
                     i.amount_usd
                     - (coalesce(i.total_amount_usd, 0) - coalesce(i.revenue_usd, 0) + coalesce(r.eor_management_fee_usd + r.other_eor_revenue_usd, 0))
+            when
+                i.contract_aggregation = 'ic'
+                then
+                    i.amount_usd
+                    - (
+                        coalesce(i.salary_usd, 0)
+                        + coalesce(i.others_usd, 0)
+                        + coalesce(i.to_contractor_balance_usd, 0)
+                        + coalesce(i.deposit_usd, 0)
+                        + coalesce(r.total_contractor_fees_revenue_usd, 0)
+                    )
         end as amount_diff_usd,
         -- Booleans
-        iff(i.is_contractor_balances_invoice, true, abs(amount_diff_lc) < 1) as is_amount_lc_consistent,
-        iff(i.is_contractor_balances_invoice, true, abs(amount_diff_usd) < 1) as is_amount_usd_consistent,
+        coalesce(abs(amount_diff_lc) < 1, false) as is_amount_lc_consistent,
+        coalesce(abs(amount_diff_usd) < 1, false) as is_amount_usd_consistent,
         i.is_contractor_balances_invoice,
         -- Dates
         -- Timestamps
@@ -322,19 +384,8 @@ final as (
         base_invoices as i
         left join base_revenue as r
             on i.invoice_id = r.invoice_id
-        left join base_shield as sd
-            on i.invoice_id = sd.invoice_id
-        /*remove the duplicate msa invoices*/
-        left join base_shield as sd_remove
-            on i.invoice_id = sd_remove.shield_child_invoice_id
         left join base_tms as tms
             on i.parent_invoice_id = tms.invoice_id
-        left join shield_revenue as sf
-            on
-                sd.shield_child_invoice_id = sf.invoice_id
-                and i.contract_id = sf.contract_id
-    where
-        sd_remove.shield_child_invoice_id is null
 )
 
 select *

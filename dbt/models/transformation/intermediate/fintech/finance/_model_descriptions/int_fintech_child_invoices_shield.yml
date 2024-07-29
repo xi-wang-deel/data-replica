@@ -1,0 +1,97 @@
+version: 2
+
+models:
+  - name: int_fintech_child_invoices_shield
+    description: |
+      Data Owner: Aaron Hockey, Connectivity & Fintech Team
+      Slack Channel ID: C05BE04PLTF
+      Description: 
+        A table that summarizes shield child invoices calculation.
+        For the same transaction, there will be 2 shield invoices (One for the client and one for the contractor)
+        This model will join these invoices. 
+        The process has been restructured and there is a legacy logic (shield_msa_invoice_id from fact_invoices) and a new logic (shield_source_invoice_id from hourly_report)
+        The new logic generates shield child invoices without a parent_invoice_id
+
+    columns:
+      - name: invoice_id
+        description: |
+          {{ doc("deel_invoicing_line_item__invoice_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: adjusted_parent_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__adjusted_parent_invoice_id") }}
+
+      - name: parent_invoice_id
+        description: |
+          {{ doc("stg_deel_public__invoice__root_invoice_id") }}
+
+      - name: shield_child_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_child_invoice_id") }}
+
+      - name: shield_contract_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_contract_id") }}
+
+      - name: shield_parent_invoice_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_parent_invoice_id") }}
+
+      - name: count_shield_child_invoice
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__count_shield_child_invoice") }}
+
+      - name: deel_shield_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_lc") }}
+
+      - name: deel_shield_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_usd") }}
+
+      - name: shield_payment_method
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__shield_payment_method") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__invoice__status") }}
+
+      - name: total_shield_deposit_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_deposit_lc") }}
+
+      - name: total_shield_deposit_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_deposit_usd") }}
+
+      - name: total_shield_management_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_management_fee_lc") }}
+
+      - name: total_shield_management_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_management_fee_usd") }}
+
+      - name: total_shield_service_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_service_lc") }}
+
+      - name: total_shield_service_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__total_shield_service_usd") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__invoice__type") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}

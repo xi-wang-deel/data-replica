@@ -7,10 +7,10 @@ models:
       Slack Channel ID: C05BE04PLTF
       Description: A table that summarizes child invoices calculation
 
-
     columns:
       - name: invoice_id
-        description: description
+        description: |
+          {{ doc("deel_invoicing_line_item__invoice_id") }}
         tests:
           - unique
           - not_null
@@ -39,9 +39,9 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__contractor_tx_id") }}
 
-      - name: adjusted_shield_parent_invoice_id
+      - name: adjusted_parent_invoice_id
         description: |
-          {{ doc("int_fintech_child_invoices__adjusted_shield_parent_invoice_id") }}          
+          {{ doc("int_fintech_child_invoices_shield__adjusted_parent_invoice_id") }}          
 
       - name: amount
         description: |
@@ -99,29 +99,21 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__paid_at") }}
 
-      - name: shield_amount
-        description: |
-          {{ doc("int_fintech_child_invoices__shield_amount") }}
-
-      - name: shield_amount_usd
-        description: |
-          {{ doc("int_fintech_child_invoices__shield_amount_usd") }}
-
       - name: shield_child_invoice_id
         description: |
-          {{ doc("int_fintech_child_invoices__shield_child_invoice_id") }}
+          {{ doc("int_fintech_child_invoices_shield__shield_child_invoice_id") }}
 
       - name: shield_contract_id
         description: |
-          {{ doc("int_fintech_child_invoices__shield_contract_id") }}
+          {{ doc("int_fintech_child_invoices_shield__shield_contract_id") }}
 
       - name: shield_parent_invoice_id
         description: |
-          {{ doc("int_fintech_child_invoices__shield_parent_invoice_id") }}
+          {{ doc("int_fintech_child_invoices_shield__shield_parent_invoice_id") }}
 
       - name: shield_payment_method
         description: |
-          {{ doc("int_fintech_child_invoices__shield_payment_method") }}
+          {{ doc("int_fintech_child_invoices_shield__shield_payment_method") }}
 
       - name: provider
         description: |
@@ -141,11 +133,11 @@ models:
 
       - name: deel_shield_fee_lc
         description: |
-          {{ doc("int_fintech_child_invoices__deel_shield_fee_lc") }}
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_lc") }}
 
       - name: deel_shield_fee_usd
         description: |
-          {{ doc("int_fintech_child_invoices__deel_shield_fee_usd") }}          
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_usd") }}          
 
       - name: deposit_lc
         description: |
@@ -245,4 +237,4 @@ models:
 
       - name: contractor_service_fees_revenue_usd
         description: |
-          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_usd") }}                              
+          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_usd") }}

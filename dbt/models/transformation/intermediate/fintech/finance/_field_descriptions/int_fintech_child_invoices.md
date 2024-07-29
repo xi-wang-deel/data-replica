@@ -1,43 +1,5 @@
 ## int_fintech_child_invoices
 
-{% docs int_fintech_child_invoices__adjusted_shield_parent_invoice_id %}
-Child invoices with payment_method = 'internal' have 2 parent invoices: the 'normal' parent_invoice and the msa parent invoice (shield_parent_invoice_id)
-When aggregating shield invoices, we should almost always use the shield_parent_invoice_id.
-The adjusted_shield_parent_invoice_id will use the shield_parent_invoice_id for internal invoices and the parent_invoice_id for the rest. 
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__shield_child_invoice_id %}
-invoice_id of shield child invoice linked through shield_msa_invoice_id
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__shield_parent_invoice_id %}
-parent_invoice_id of shield child invoice linked through shield_msa_invoice_id
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__shield_contract_id %}
-Contract_id of shield child invoice linked through shield_msa_invoice_id
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__shield_payment_method %}
-Payment method of shield child invoice linked through shield_msa_invoice_id
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__shield_amount %}
-Invoice amount of shield child invoice linked through shield_msa_invoice_id
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__shield_amount_usd %}
-Invoice amount usd of shield child invoice linked through shield_msa_invoice_id
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__deel_shield_fee_lc %}
-Revenue stream id ('5') realized by deel, in LC
-{% enddocs %}
-
-{% docs int_fintech_child_invoices__deel_shield_fee_usd %}
-Revenue stream id ('5') realized by deel, in USD
-{% enddocs %}
-
 {% docs int_fintech_child_invoices__eor_immigration_services_lc %}
 Revenue stream id ('38') realized by deel, in LC
 {% enddocs %}
