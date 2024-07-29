@@ -30,6 +30,21 @@ credit_score as (
     from {{ ref('stg_deel_public__legal_entity_credit_scores') }}
 ),
 
+first_eor_msa_signatures as (
+
+    select
+        sld.client_legal_entity_id,
+        min(ds.client_signed_at) as first_eor_msa_signed_at
+    from {{ ref('stg_deel_public__document_signatures') }} as ds
+        left join {{ ref('stg_deel_public__supporting_legal_documents') }} as sld
+            on ds.document_signature_id = sld.signature_id
+    where
+        sld.type = 'MSA'
+        and sld.domains::string like '%EOR%'
+    group by 1
+
+),
+
 final as (
     select
         -- IDs
@@ -77,7 +92,8 @@ final as (
         le.created_at,
         le.updated_at,
         le.deleted_at,
-        gp_doc.created_at as gp_customer_deliverables_enabled_at
+        gp_doc.created_at as gp_customer_deliverables_enabled_at,
+        msa.first_eor_msa_signed_at
 
 
     from
@@ -93,6 +109,8 @@ final as (
             on le.organization_id = base_org.organization_id
         left join credit_score as cs
             on le.legal_entity_id = cs.legal_entity_id
+        left join first_eor_msa_signatures as msa
+            on le.legal_entity_id = msa.client_legal_entity_id
 )
 
 select *

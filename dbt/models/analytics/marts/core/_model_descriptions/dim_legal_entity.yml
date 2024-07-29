@@ -117,3 +117,7 @@ models:
       - name: postal_address_zip
         description: |
           {{ doc("stg_deel_public__legal_entities__postaladdress_zip") }}
+
+      - name: first_eor_msa_signed_at
+        description: |
+          {{ doc("dim_legal_entity__first_eor_msa_signed_at") }}
