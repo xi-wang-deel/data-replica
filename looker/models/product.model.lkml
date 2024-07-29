@@ -917,7 +917,7 @@ explore: tax_form_summaries {
   }
 
   join: contracts {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     fields: [contracts.is_shielded, contracts.csm_name, contracts.csm_email]
     relationship: many_to_one

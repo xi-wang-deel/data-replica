@@ -13,7 +13,6 @@ include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
 include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_finance/*/*.view.lkml"
-include: "../views/dbt_okrs/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/*/*.view.lkml"
@@ -172,13 +171,13 @@ explore: contracts_activity {
     sql_on: ${contracts_activity.contract_id} = ${dim_eor_contracts.contract_id} ;;
   }
   join: contract {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     sql_on: ${contracts_activity.contract_id} = ${contract.contract_id} ;;
     relationship: one_to_one
   }
   join: employee_contract {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     sql_on: ${dim_eor_contracts.employee_contract_id} = ${employee_contract.contract_id} ;;
     relationship: one_to_one
@@ -968,18 +967,18 @@ explore: fact_hofy_equipments {
   label: "Hofy Equipment"
   view_label: "» Hofy Equipment"
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Hofy Contracts"
     type: inner
     relationship: many_to_one
-    sql_on: ${fact_hofy_equipments.contract_id}=${fact_contracts.contract_id} ;;
+    sql_on: ${fact_hofy_equipments.contract_id}=${dim_contracts.contract_id} ;;
   }
 
   join: dim_team {
     view_label: "Teams"
     type: inner
     relationship: many_to_one
-    sql_on: ${fact_contracts.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${dim_contracts.team_id} = ${dim_team.team_id} ;;
   }
 
   join: organizations {
@@ -1004,7 +1003,7 @@ explore: fact_hofy_equipments {
     fields: [
       is_hris_profile_active
     ]
-    sql_on: ${fact_contracts.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
+    sql_on: ${dim_contracts.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
   }
 
   join: other_hris_profile_contracts {
@@ -1025,19 +1024,19 @@ explore: fact_hofy_equipments {
 explore: travel_insurances {
   view_label: "» Travel Insurance Info"
 
-  join: fact_contracts {
-    from: fact_contracts
+  join: dim_contracts {
+    from: dim_contracts
     view_label: "Travel insurance contracts"
     type: inner
     relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} = ${travel_insurances.contract_id};;
+    sql_on: ${dim_contracts.contract_id} = ${travel_insurances.contract_id};;
   }
 
   join: organizations {
     from: dim_organization
     type: inner
     relationship: many_to_one
-    sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
+    sql_on: ${dim_contracts.organization_id} = ${organizations.id} ;;
   }
 
   join: hris_profiles {
@@ -1071,18 +1070,18 @@ explore: travel_insurances {
 explore: fact_wework_accesses {
   view_label: "» Wework Access"
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Wework access contracts"
     type: inner
     relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} = ${fact_wework_accesses.contract_id};;
+    sql_on: ${dim_contracts.contract_id} = ${fact_wework_accesses.contract_id};;
   }
 
   join: organizations {
     from: dim_organization
     type: inner
     relationship: many_to_one
-    sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
+    sql_on: ${dim_contracts.organization_id} = ${organizations.id} ;;
   }
 
   join: hris_profiles {
@@ -1093,11 +1092,11 @@ explore: fact_wework_accesses {
     fields: [
       is_hris_profile_active
     ]
-    sql_on: ${fact_contracts.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
+    sql_on: ${dim_contracts.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
   }
 
   join: other_hris_profile_contracts {
-    from: fact_contracts
+    from: dim_contracts
     view_label: "Other HRIS profile contracts"
     type: left_outer
     relationship: one_to_many
@@ -1112,31 +1111,31 @@ explore: fact_wework_accesses {
 }
 
 explore: wework_activity {
-  label: "WeWork Activity"
+  label: "» WeWork Activity"
   view_label: "WeWork Activity"
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
-    sql_on: ${wework_activity.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${wework_activity.contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   join: organizations {
     from: dim_organization
     type: inner
     relationship: many_to_one
-    sql_on: ${fact_contracts.organization_id} = ${organizations.id} ;;
+    sql_on: ${dim_contracts.organization_id} = ${organizations.id} ;;
   }
 
 }
 
 explore: travel_insurance_activity {
-  label: "Travel Insurance Activity"
-  join: fact_contracts {
+  label: "» Travel Insurance Activity"
+  join: dim_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
-    sql_on: ${travel_insurance_activity.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${travel_insurance_activity.contract_id} = ${dim_contracts.contract_id} ;;
   }
 }
 
@@ -1148,10 +1147,10 @@ explore: provided_equipments {
     relationship: many_to_one
     sql_on: ${provided_equipments.organization_id} = ${organizations.id} ;;
   }
-  join: fact_contracts {
+  join: dim_contracts {
     type: inner
     relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} = ${provided_equipments.contract_id};;
+    sql_on: ${dim_contracts.contract_id} = ${provided_equipments.contract_id};;
   }
 }
 
@@ -1281,12 +1280,12 @@ explore: scope_of_work {
 explore: equipment_activity {
   label: "Equipment Activity"
   view_label: "Equipment Activity"
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
     type:  left_outer
     fields: [contract_type_group, contract_type_main, is_shielded, is_premium]
     relationship: many_to_one
-    sql_on: ${equipment_activity.any_equipment_contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${equipment_activity.any_equipment_contract_id} = ${dim_contracts.contract_id} ;;
   }
 }
 
@@ -1732,11 +1731,11 @@ explore: deel_abandoned_contracts {
   label: "Abandoned Contracts"
   view_label: "Abandoned Contracts"
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts Info"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${deel_abandoned_contracts.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${deel_abandoned_contracts.contract_id} = ${dim_contracts.contract_id} ;;
   }
 }
 
