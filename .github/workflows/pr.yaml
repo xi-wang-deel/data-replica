@@ -106,12 +106,12 @@ jobs:
       - name: run sql
         shell: bash
         run: |
-          uv pip install -r orchestration/adhoc_sql/requirements.txt
+          uv pip install --no-build-isolation -r orchestration/adhoc_sql/requirements.txt
           python3 orchestration/adhoc_sql/run_sql.py adhoc-tests
 
       - name: dbt prep
         run: |
-            uv pip install -r orchestration/dbt_test/requirements.txt
+            uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
             cd dbt
             dbt clean
             dbt deps
@@ -193,7 +193,7 @@ jobs:
         run: |
           if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             echo "Starting SQL lint..."
-            uv pip install -r orchestration/dbt_test/requirements.txt
+            uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
             cd dbt
             dbt deps
             sqlfluff lint ${CHANGED_MODELS[@]}
@@ -232,7 +232,7 @@ jobs:
         run: |
           if [[ $CHANGED_FILES[[@]] =~ $ALERTS_CONFIG ]]
           then
-            uv pip install -r orchestration/alert_yaml_lint/requirements.txt
+            uv pip install --no-build-isolation -r orchestration/alert_yaml_lint/requirements.txt
             python3 orchestration/alert_yaml_lint/alert_yaml_lint.py
           else
             echo "No changes in slack_alerts_config.yaml. Exiting..."
@@ -242,7 +242,7 @@ jobs:
         run: |
           if [[ $CHANGED_FILES[[@]] =~ $DBT_CONFIG ]]
           then
-            uv pip install -r orchestration/dbt_dynamic_lint/requirements.txt
+            uv pip install --no-build-isolation -r orchestration/dbt_dynamic_lint/requirements.txt
             python3 orchestration/dbt_dynamic_lint/config_lint.py
           else
             echo "No changes in dbt_dynamic_dags/config.yaml. Exiting..."
@@ -266,7 +266,7 @@ jobs:
 
       - name: install requirements
         run: |
-            uv pip install -r orchestration/dbt_test/requirements.txt
+            uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
           
 
       - name: test dbt docs

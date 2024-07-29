@@ -19,3 +19,10 @@ runs:
       run: |
         pip3 install uv==0.1.45
       shell: bash
+
+    - name: temp setuptools fix
+      env:
+        UV_CONSTRAINTS: "orchestration/requirements_setup.txt"
+      run: | 
+        pip install --no-cache -r orchestration/requirements_setup.txt
+      shell: bash
