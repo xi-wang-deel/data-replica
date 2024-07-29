@@ -93,6 +93,9 @@ jobs:
       run:
         working-directory: ${{ github.workspace }}
     env:
+      DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
+      DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
+      DBT_TARGET_DIR: ${{ github.workspace }}/dbt/target
       CHANGED_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
     steps:
       - uses: actions/checkout@v3
@@ -117,9 +120,6 @@ jobs:
             dbt deps
 
       - name: dbt test
-        env:
-          DBT_PROFILES_DIR: ${{ github.workspace }}/dbt
-          DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
         run: |
           if [ "${CHANGED_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             mkdir $DBT_PROFILES_DIR/prod_manifest
