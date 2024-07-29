@@ -21,6 +21,7 @@ select
     withdrawal_method,
     client_method,
     payments_method_uuid,
+    last_payin_organization_id,
 
     -- Strings
     status,

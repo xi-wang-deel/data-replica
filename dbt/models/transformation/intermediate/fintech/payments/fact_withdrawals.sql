@@ -72,7 +72,8 @@ payments as (
         payment_type,
         beneficiary_swift,
         payment_method_aba,
-        is_wire
+        is_wire,
+        method_uuid
     from {{ ref('int_payments_payment') }}
 ),
 
@@ -100,11 +101,33 @@ first_paid_at as (
     group by 1
 ),
 
+last_payin_to_contractor as (
+    select
+        child_invoices.organization_id,
+        withdrawals.withdrawal_id
+    from withdrawals
+        left join payments
+            on payments.transaction_id = withdrawals.transaction_id
+        left join {{ ref('int_payments_method') }} as payments_method --to obtain the withdrawer profile_id for cancelled withdrawals
+            on payments.method_uuid = payments_method.payment_method_uuid
+        left join {{ ref('base_invoices') }} as child_invoices
+            on
+                payments_method.profile_id = child_invoices.contractor_profile_id
+                and withdrawals.created_at >= child_invoices.paid_at --only consider invoices paid before the withdrawal creation
+    where
+        child_invoices.status = 'paid'
+        and child_invoices.type = 'PAYMENT'
+        and not child_invoices.is_parent_invoice
+        and withdrawals.purpose != 'client_refund' --only for contractor withdrawals
+    qualify row_number() over (partition by withdrawals.withdrawal_id order by datediff('millisecond', child_invoices.paid_at, withdrawals.created_at) asc) = 1 --only keep the last paid invoice before the withdrawal creation
+),
+
 joined_decorated as (
     select
         w.*,
         -- IDs
         t.profile_id as withdrawer_profile_id,
+        lpc.organization_id as last_payin_organization_id,
 
         -- Strings
         p.provider as payment_provider,
@@ -139,6 +162,8 @@ joined_decorated as (
             on w.transaction_id = p.transaction_id
         left join delayed_withdrawals as dw
             on p.payment_id = dw.payment_id
+        left join last_payin_to_contractor as lpc
+            on w.withdrawal_id = lpc.withdrawal_id
     where {{ filter_out_test_data(profile_id_field = 't.profile_id') }}
 ),
 
@@ -176,6 +201,7 @@ final as (
         j.withdrawal_method,
         j.client_method,
         j.payments_method_uuid,
+        j.last_payin_organization_id,
 
         -- Strings
         j.status,

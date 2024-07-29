@@ -1,6 +1,10 @@
 
 # fact_withdrawals
 
+{% docs fact_withdrawals__last_payin_organization_id %}
+Organization ID of the last organization who did a payment to the contractor previous to the withdrawal
+{% enddocs %}
+
 {% docs fact_withdrawals__transaction_currency_with_crypto %}
 Currency of the internal Deel transaction in the transaction table taking crypto into account
 {% enddocs %}

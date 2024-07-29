@@ -51,6 +51,10 @@ models:
         description: |
           {{ doc("stg_deel_public__withdrawal__payments_method_uuid") }}
 
+      - name: last_payin_organization_id
+        description: |
+          {{ doc("fact_withdrawals__last_payin_organization_id") }}
+
       - name: status
         description: |
           {{ doc("stg_deel_public__withdrawal__status") }}
