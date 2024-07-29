@@ -12,19 +12,26 @@
 with gp_employments as (
     select
         c.created_at as contract_created_at,
-        u.created_at as user_created_at,
         gp.*
     from
         {{ ref('int_deel_employment_enriched') }} as gp
         left join {{ ref('stg_deel_public__contract') }} as c
             on gp.contract_oid = c.contract_oid
+    where gp.contract_type_main = 'gp'
+),
+
+gp_user_dimensions as (
+    select
+        gp.employment_id,
+        min(u.created_at) as user_created_at
+    from gp_employments as gp
         left join {{ ref('stg_deel_public__profile') }} as p
             on
                 gp.employee_id = p.employee_external_id
                 and p.profile_type = 'direct_employee'
         left join {{ ref('stg_deel_public__users') }} as u
             on p.user_id = u.user_id
-    where gp.contract_type_main = 'gp'
+    group by gp.employment_id
 ),
 
 gp_employees_via_integration as (
@@ -40,6 +47,7 @@ gp_employees_via_integration as (
         r.type = 'gp_employee'
         and i.type in ('hibob', 'bamboohr', 'ukg', 'workday')
         and i.status = 'ready'
+        and i.deleted_at is null
         and r.is_synced = true
 ),
 
@@ -58,7 +66,7 @@ get_max_window_for_mass_upload_flag as (
         payroll_legal_entity_id,
         max(employee_upload_window_num) as max_window
     from gp_employees_mass_upload_ranking
-    group by 1
+    group by payroll_legal_entity_id
 ),
 
 gp_employees_via_mass_upload_flag as (
@@ -84,7 +92,7 @@ onboarding_step_timestamps as (
         e.status = 'done'
         and e.eor_contract_id is null
         and e.name in ('compliance_docs', 'additional_details', 'bank_details')
-    group by 1
+    group by e.contract_id
 ),
 
 final as (
@@ -110,7 +118,7 @@ final as (
 
         -- Other Timestamps
         gp.contract_created_at,
-        gp.user_created_at
+        user.user_created_at
 
     from
         gp_employments as gp
@@ -122,6 +130,8 @@ final as (
                 and coalesce(gpi.contract_id is not null, false) != true
         left join onboarding_step_timestamps as ost
             on gp.contract_id = ost.contract_id
+        left join gp_user_dimensions as user
+            on gp.employment_id = user.employment_id
 )
 
 select *

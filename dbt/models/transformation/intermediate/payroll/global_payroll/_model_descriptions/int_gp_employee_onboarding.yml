@@ -1,0 +1,63 @@
+version: 2
+
+
+models:
+ - name: int_gp_employee_onboarding
+   description:  |
+       Data Owner: Joao Ducatti, Payroll
+       Slack Channel ID: C05BGTUMZ9Q
+       Dev Owner: None
+      
+       Intermediate model with GP employee (worker) onboarding metrics to be consumed downstream
+
+   columns:
+     - name: employment_id
+       description: |
+         {{ doc("int_gp_employee_onboarding__employment_id") }}
+       tests:
+         - not_null
+         - unique
+
+     - name: contract_id
+       description: |
+         {{ doc("int_gp_employee_onboarding__contract_id") }}
+
+     - name: contract_oid
+       description: |
+         {{ doc("int_gp_employee_onboarding__contract_oid") }}
+
+     - name: integration_type
+       description: |
+         {{ doc("int_gp_employee_onboarding__integration_type") }}
+
+     - name: onboarding_method
+       description: |
+         {{ doc("int_gp_employee_onboarding__onboarding_method") }}
+
+     - name: was_created_via_integration
+       description: |
+         {{ doc("int_gp_employee_onboarding__was_created_via_integration") }}
+
+     - name: was_created_via_mass_upload
+       description: |
+         {{ doc("int_gp_employee_onboarding__was_created_via_mass_upload") }}
+
+     - name: additional_details_completed_at
+       description: |
+         {{ doc("int_gp_employee_onboarding__additional_details_completed_at") }}
+
+     - name: bank_details_completed_at
+       description: |
+         {{ doc("int_gp_employee_onboarding__bank_details_completed_at") }}
+
+     - name: compliance_docs_completed_at
+       description: |
+         {{ doc("int_gp_employee_onboarding__compliance_docs_completed_at") }}
+
+     - name: contract_created_at
+       description: |
+         {{ doc("int_gp_employee_onboarding__contract_created_at") }}
+
+     - name: user_created_at
+       description: |
+         {{ doc("int_gp_employee_onboarding__user_created_at") }}

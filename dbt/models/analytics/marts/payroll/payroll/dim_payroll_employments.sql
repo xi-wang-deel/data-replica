@@ -3,6 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    unique_key = 'employment_id',
     schema = 'payroll',
     tags = ['hourly']
 ) }}
@@ -34,7 +35,7 @@ base_eor_contracts as (
 ),
 
 onboarding_integration as (
-    select contract_oid
+    select distinct contract_oid
     from {{ ref('stg_deel_gp_integration__synced_entities') }}
 ),
 
