@@ -33,8 +33,6 @@ include: "../views/dbt_zendesk/*/zendesk_support_deel__tickets_support_rate.view
 include: "../views/dbt_zendesk/*/+zendesk_support_deel__tickets_support_rate.view.lkml"
 
 include: "../views/dbt_product/*.view.lkml"
-include: "../views/dbt_postgres_rds/running_active_clients.view.lkml"
-include: "../views/dbt_postgres_rds/running_30_d_active_contractors.view.lkml"
 
 
 
@@ -296,22 +294,6 @@ explore: fact_jira_issues {
     type: left_outer
     relationship: many_to_many
     sql_on: ${contract_organization.organization_id} = ${fact_admin_tags.organization_id}  ;;
-  }
-
-  join: active_clients {
-    from: active_clients
-    view_label: "ΙΙ Active Organizations (For Fintech Team Only)"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_jira_issues.created_at_date} = ${active_clients.date} ;;
-  }
-
-  join: active_contractors_30d {
-    from: active_contractors_30d
-    view_label: "ΙΙ Active Contractors (For Fintech Team Only)"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_jira_issues.created_at_date} = ${active_contractors_30d.date} ;;
   }
 }
 

@@ -16,8 +16,6 @@ include: "../views/dbt_jira/*/fact_jira_issues.view.lkml"
 include: "../views/dbt_jira/*/+fact_jira_issues.view.lkml"
 include: "../views/dbt_jira/*/fact_jira_slas.view.lkml"
 include: "../views/dbt_jira/*/+fact_jira_slas.view.lkml"
-include: "../views/dbt_postgres_rds/running_active_clients.view.lkml"
-include: "../views/dbt_postgres_rds/running_30_d_active_contractors.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -270,23 +268,6 @@ explore: tickets {
     relationship: many_to_one
     sql_on: ${tickets.custom_destination_country} = ${destination_country.zendesk_destination_country} ;;
   }
-
-  join: active_clients {
-    from: active_clients
-    view_label: "ΙΙ Active Organizations (For Fintech Team Only)"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${tickets.created_date} = ${active_clients.date} ;;
-  }
-
-  join: active_contractors_30d {
-    from: active_contractors_30d
-    view_label: "ΙΙ Active Contractors (For Fintech Team Only)"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${tickets.created_date} = ${active_contractors_30d.date} ;;
-  }
-
 }
 
 # VALUE FORMATS

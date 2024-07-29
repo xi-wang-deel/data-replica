@@ -744,6 +744,13 @@ view: fact_contracts_activity {
     description: "Returns true if it has been more than 4 months since last invoice submission for that ic contract for the given date"
   }
 
+  dimension: ic_is_eligible_for_advance {
+    type: yesno
+    group_label: "Addon/Feature"
+    sql: ${TABLE}.ic_is_eligible_for_advance ;;
+    description: "Shows true if contract is eligible for deel advance. This is only available for ic"
+  }
+
 
 
 #}
