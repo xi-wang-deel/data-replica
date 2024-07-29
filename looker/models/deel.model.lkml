@@ -1875,11 +1875,11 @@ explore: dim_shareholders {
 explore: ba_benefit_enrollment_history {
   label: "Benefits history"
   view_label: "» Benefits history"
-  join: fact_contracts {
-    from: fact_contracts
+  join: dim_contracts {
+    from: dim_contracts
     view_label: "Contracts"
     type: left_outer
-    sql_on: ${fact_contracts.contract_id} = ${ba_benefit_enrollment_history.contract_id} and ${fact_contracts.activated_month} <= ${ba_benefit_enrollment_history.observed_month} and (${fact_contracts.deactivated_month} >= ${ba_benefit_enrollment_history.observed_month} or ${fact_contracts.deactivated_month} is null);;
+    sql_on: ${dim_contracts.contract_id} = ${ba_benefit_enrollment_history.contract_id} and ${dim_contracts.activated_at_month} <= ${ba_benefit_enrollment_history.observed_month} and (${dim_contracts.deactivated_at_month} >= ${ba_benefit_enrollment_history.observed_month} or ${dim_contracts.deactivated_at_month} is null);;
     relationship: many_to_one
   }
 }
