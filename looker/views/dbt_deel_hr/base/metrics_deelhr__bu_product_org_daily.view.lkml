@@ -229,6 +229,12 @@ view: metrics_deelhr__bu_product_org_daily {
     description: ""
   }
 
+  dimension: is_organization_active_on_date {
+    type: yesno
+    sql: ${TABLE}.is_organization_active_on_date ;;
+    description: "Flag to indicate if an organization is considered active on reporting date."
+  }
+
   dimension: has_active_approval_policy_on_date {
     type: yesno
     sql: ${TABLE}.has_active_approval_policy_on_date ;;
