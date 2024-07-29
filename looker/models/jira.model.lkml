@@ -11,7 +11,7 @@ include: "../views/dbt_eor/dim_core_ops_country_owner.view.lkml"
 include: "../views/dbt_eor/eor_redline_requests.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "../views/dbt_postgres_rds/fact_contracts.view.lkml"
+include: "../views/dbt_contracts/*/dim_contracts.view.lkml"
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
 include: "../views/dbt_playvox/*/playvox_deel__evaluations.view.lkml"
@@ -125,7 +125,7 @@ explore: fact_jira_issues {
   }
 
   join: contract {
-    from: fact_contracts
+    from: dim_contracts
     view_label: "Contract"
     type: left_outer
     sql_on: ${fact_jira_issues.contract_oid} = ${contract.contract_oid} ;;
