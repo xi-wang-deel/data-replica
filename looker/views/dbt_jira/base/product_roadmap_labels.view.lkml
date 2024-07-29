@@ -111,6 +111,20 @@ view: product_roadmap_labels {
     sql: ${TABLE}.assignee_name ;;
     description: "User Name assigned in JIRA."
   }
+  
+  dimension: epic_description {
+    type: string
+    sql: ${TABLE}.epic_description ;;
+    description: "Description which belongs to the epic ticket"
+  }
+  
+  dimension: epic_assignee_name {
+    type: string
+    sql: ${TABLE}.epic_assignee_name ;;
+    description: "Name of the epic assignee"
+  }
+
+
 
   dimension: lead_name {
     type: string

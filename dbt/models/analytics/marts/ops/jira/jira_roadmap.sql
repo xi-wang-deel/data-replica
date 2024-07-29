@@ -61,6 +61,8 @@ select
     issues.product_bug_type,
     issues.production_bug,
     concat('https://letsdeel.atlassian.net/browse/', issues.issue_key) as issue_link,
+    epics.issue_description as epic_description,
+    epics.assignee_name as epic_assignee_name,
     epics.issue_summary as epic_summary,
     epics.epic_name as epic_name_needed,
     epics.ticket_start_date as epic_start_date,

@@ -248,3 +248,11 @@ models:
       - name: des_documentation_status
         description: |
           {{ doc("int_jira_deel_issues__des_documentation_status") }}
+      
+      - name: epic_assignee_name
+        description: |
+          {{ doc("jira_roadmap__epic_assignee_name") }}
+
+      - name: epic_description
+        description: |
+          {{ doc("jira_roadmap__epic_description") }}
