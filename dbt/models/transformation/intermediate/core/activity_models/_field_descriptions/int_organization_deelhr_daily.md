@@ -189,3 +189,8 @@ Date on which the organization has likely developed a habit of using the product
 {% docs int_organization_deelhr_daily__is_organization_active_on_date %}
 Indicates if an organization is active on a given date based on having positive daily SaaS/service revenue or active contracts
 {% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_retained_custom_report_last_30d %}
+Indicates if any report load action has been has been triggered at least 1 time in the last 30 days
+{% enddocs %}
+

@@ -56,6 +56,7 @@ with final as (
         has_setup_moment_on_date,
         has_aha_moment_on_date,
         has_habit_moment_on_date,
+        has_retained_custom_report_last_30d,
 
         daily_sum_features_used
 

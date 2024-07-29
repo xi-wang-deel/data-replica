@@ -181,4 +181,9 @@ models:
         description: |
           {{ doc('int_organization_deelhr_daily__is_organization_active_on_date') }}
 
+      - name: has_retained_custom_report_last_30d
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_retained_custom_report_last_30d') }}
+
+
 

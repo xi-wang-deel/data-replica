@@ -546,6 +546,11 @@ final as (
             over (partition by cross_join.organization_id order by cross_join.date),
         organization_events.is_deel_hr_activated) as is_deel_hr_enabled,
 
+        -- return true if there is at least one true in the set, and false only if all values are false
+        max(is_custom_data_reports_used_on_date)
+            over (partition by cross_join.organization_id order by cross_join.date rows between 29 preceding and current row)
+            as has_retained_custom_report_last_30d,
+
         -- checking if at least one of the features are active on the date to get a pulse of the HR feature usage
         iff(
             is_custom_fields_used_on_date
