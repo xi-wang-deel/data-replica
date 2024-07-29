@@ -13,6 +13,11 @@ models:
       The goal of this dataset is to answer all these questions.
       It works like a value driver tree, so takes the overal monthly change and then split into 3 levels (megative impact, positive impact, no change).
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: mth_to_analyse
         description: "Month selected for analysis - driver tree will compare values for that month VS previous month"
 

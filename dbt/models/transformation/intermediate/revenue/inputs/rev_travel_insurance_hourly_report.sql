@@ -1,4 +1,4 @@
--- rev_travel_insurance_hourly_report.sql
+-- rev_travel_insurance_hourly_report
 {{
   config(
     materialized = 'table',

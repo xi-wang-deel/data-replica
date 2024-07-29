@@ -33,7 +33,8 @@ with final as (
         r.health_fee_usd + r.pension_fee_usd as total_eor_grid_revenue,
         r.health_allowance_usd,
         r.insurance_premium_paid_usd,
-        r.life_insurance_fee_usd
+        r.life_insurance_fee_usd,
+        'hourly_reports' as source
         --r.revenue_premium_share_usd --NOT YET CATEGORIZED AS REVENUE - FOR BENEFIT INTERNAL USE ONLY
         -- Elijah removed the revenue_premium_share_usd logic from the upstream model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
 
@@ -68,7 +69,8 @@ with final as (
         r.health_fee_usd + r.pension_fee_usd as total_eor_grid_revenue,
         r.health_allowance_usd,
         r.insurance_premium_paid_usd,
-        r.life_insurance_fee_usd
+        r.life_insurance_fee_usd,
+        'service_reports' as source
         --r.revenue_premium_share_usd --NOT YET CATEGORIZED AS REVENUE - FOR BENEFIT INTERNAL USE ONLY
         -- Elijah removed the revenue_premium_share_usd logic from the upstream model on 2023-02-16. Please use logic from base_eor_healthcare_events in the future
 
@@ -76,4 +78,7 @@ with final as (
         {{ ref('rev_eor_benefit_service_reports') }} as r
 )
 
-select * from final
+select
+    *,
+    {{ dbt_utils.generate_surrogate_key(['report_id', 'source']) }} as unique_key
+from final

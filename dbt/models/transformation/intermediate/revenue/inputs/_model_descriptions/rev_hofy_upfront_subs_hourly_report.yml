@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_hofy_upfront_subs_hourly_report
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

@@ -1,4 +1,4 @@
--- rev_travel_insurance_upfront_subs_service_report.sql
+-- rev_travel_insurance_upfront_subs_service_report
 {{
   config(
     materialized = 'table',
@@ -115,6 +115,7 @@ travel_insurance as (
 
 final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['ti.report_id', 'ti.transaction_id', 'ti.recognition_month']) }} as unique_key,
         ti.recognition_month,
         ti.report_id,
         ti.transaction_id,

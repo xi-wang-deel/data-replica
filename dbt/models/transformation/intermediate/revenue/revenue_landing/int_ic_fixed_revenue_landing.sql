@@ -104,4 +104,7 @@ final as (
     group by all
 )
 
-select * from final
+select
+    *,
+    {{ dbt_utils.generate_surrogate_key(['month', 'contract_id', 'organization_id']) }} as unique_key
+from final

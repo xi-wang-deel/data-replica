@@ -1,4 +1,4 @@
--- rev_fx_deel_card.sql
+-- rev_fx_deel_card
 
 {{ config(
     materialized = 'table',

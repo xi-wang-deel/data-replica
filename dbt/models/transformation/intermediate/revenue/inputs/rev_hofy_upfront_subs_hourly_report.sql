@@ -1,4 +1,4 @@
--- rev_hofy_upfront_subs_hourly_report.sql
+-- rev_hofy_upfront_subs_hourly_report
 {{
   config(
     materialized = 'table',
@@ -117,6 +117,7 @@ hofy_fees as (
 
 final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['hf.report_id', 'hf.transaction_id', 'hf.recognition_month']) }} as unique_key,
         hf.recognition_month,
         hf.report_id,
         hf.transaction_id,

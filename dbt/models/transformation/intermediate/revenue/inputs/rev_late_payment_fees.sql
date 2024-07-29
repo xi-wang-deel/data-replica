@@ -1,4 +1,4 @@
---rev_late_payment_fees.sql
+--rev_late_payment_fees
 {{
   config(
     materialized = 'table',

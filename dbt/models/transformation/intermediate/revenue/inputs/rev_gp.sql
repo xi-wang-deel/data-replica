@@ -1,4 +1,4 @@
--- rev_gp.sql
+-- rev_gp
 
 {{ config(
     materialized = 'table',

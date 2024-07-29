@@ -1,4 +1,4 @@
--- rev_refunded_card_transactions.sql
+-- rev_refunded_card_transactions
 
 {{ config(
     materialized = 'table',

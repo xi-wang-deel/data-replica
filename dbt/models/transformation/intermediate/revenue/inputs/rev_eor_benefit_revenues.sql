@@ -1,3 +1,5 @@
+-- rev_eor_benefit_revenues.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',

@@ -1,4 +1,4 @@
--- rev_early_pay_out.sql
+-- rev_early_pay_out
 
 {{ config(
     materialized = 'table',

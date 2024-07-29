@@ -1,4 +1,5 @@
 -- rev_eor_revenues.sql
+
 {{ config(
     materialized = 'table',
     schema = 'revenue',
@@ -244,6 +245,7 @@ eor_conversion as (
 
 final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['invoice_id', 'report_id', 'contract_id']) }} as unique_key,
         report_id,
         transaction_id,
         invoice_id,

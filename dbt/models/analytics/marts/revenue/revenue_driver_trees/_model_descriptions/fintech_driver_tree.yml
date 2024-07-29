@@ -11,6 +11,11 @@ models:
       of Fintech Invoice. When the currency we invoice the client with is different than the currency the client wants to pay 
       the contractor with, Deel charges the client with an fx spread.
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: mth_to_analyse
         description: "Month selected for analysis - driver tree will compare values for that month VS previous month"
 

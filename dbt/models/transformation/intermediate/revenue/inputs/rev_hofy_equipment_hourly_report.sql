@@ -1,4 +1,4 @@
--- rev_hofy_equipment_hourly_report.sql
+-- rev_hofy_equipment_hourly_report
 {{
   config(
     materialized = 'table',

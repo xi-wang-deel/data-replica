@@ -14,6 +14,11 @@ models:
       It works like a value driver tree, so takes the overal monthly change and then split into 3 levels (negative impact, positive impact, no change).
       Important to mention that this revenue driver tree just works with the revenue stream eorRevenues as requested per business.
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: mth_to_analyse
         description: "Month selected for analysis - driver tree will compare values for that month VS previous month"
 

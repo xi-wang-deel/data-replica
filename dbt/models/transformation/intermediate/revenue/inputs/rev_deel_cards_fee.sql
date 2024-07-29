@@ -1,4 +1,4 @@
--- rev_deel_cards_fee.sql
+-- rev_deel_cards_fee
 
 {{ config(
     materialized = 'table',
@@ -35,6 +35,7 @@ with base as (
 -- To account for it, the fee "amount" evenly distributed among those teams.
 final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['b.transaction_id', 'b.profile_id', 'm.team_id']) }} as unique_key,
         b.transaction_id,
         m.team_id,
         b.created_at,

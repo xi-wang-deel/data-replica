@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: rev_contractual_rev
+    columns:
+      - name: unique_key
+        tests:
+          - not_null
+          - unique
+
+      - name: currency
+        tests:
+          - accepted_values:
+              values: ["USD"]

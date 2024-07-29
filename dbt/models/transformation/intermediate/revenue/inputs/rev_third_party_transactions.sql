@@ -1,4 +1,4 @@
--- rev_third_party_transactions.sql
+-- rev_third_party_transactions
 
 {{ config(
     materialized = 'table',

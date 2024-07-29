@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: rev_third_party_transactions
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null
+
+      - name: currency
+        tests:
+          - accepted_values:
+              values: ["USD"]
+              config:
+                where: "revenue is not null"

@@ -104,6 +104,7 @@ hofy_fees_non_eor as (
 
 final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['hfne.report_id', 'hfne.transaction_id']) }} as unique_key,
         hfne.report_id,
         hfne.transaction_id,
         hfne.invoice_id,

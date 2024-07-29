@@ -1,4 +1,4 @@
---rev_custom_domain.sql
+--rev_custom_domain
 {{
   config(
     materialized = 'table',

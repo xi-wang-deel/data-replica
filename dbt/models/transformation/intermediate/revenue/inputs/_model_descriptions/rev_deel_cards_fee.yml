@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: rev_deel_cards_fee
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
+      - name: currency
+        tests:
+          - accepted_values:
+              values: ["USD"]

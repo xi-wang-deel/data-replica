@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_fx_deel_crypto
+    columns:
+      - name: transaction_id
+        tests:
+          - unique
+          - not_null

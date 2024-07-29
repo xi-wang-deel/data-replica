@@ -1,4 +1,4 @@
--- rev_shield_new_model.sql
+-- rev_shield_new_model
 
 {{ config(
     materialized = 'table',

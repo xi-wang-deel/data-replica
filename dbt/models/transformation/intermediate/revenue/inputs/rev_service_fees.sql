@@ -1,4 +1,4 @@
--- rev_service_fees.sql
+-- rev_service_fees
 
 {{ config(
     materialized = 'table',
@@ -18,6 +18,7 @@ with conversion as (
 
 final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['inv.transaction_id', 'inv.invoice_id', 'cs.contract_id', 'inv.team_id']) }} as unique_key,
         inv.transaction_id,
         inv.created_at,
         inv.profile_id,

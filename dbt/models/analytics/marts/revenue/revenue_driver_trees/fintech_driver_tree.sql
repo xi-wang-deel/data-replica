@@ -236,6 +236,7 @@ union_data as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['mth_to_analyze', 'profile_id']) }} as unique_key,
         to_char(mth_to_analyze, 'YYYY-MM') as mth_to_analyse,
         mth_to_analyze as mth_to_analyse_date,
         profile_id,

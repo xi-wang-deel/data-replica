@@ -98,6 +98,7 @@ off_cycle_input as (
 )
 
 select
+    {{ dbt_utils.generate_surrogate_key(['fq.analysed_mth', 'fc.contract_id']) }} as unique_key,
     to_char(fq.analysed_mth, 'YYYY-MM') as mth_to_analyse,
     fc.contract_id,
     case

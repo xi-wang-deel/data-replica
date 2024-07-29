@@ -10,6 +10,11 @@ models:
       and analyse pension / healtf benefits separately, apart from that with a split into client countries / comployment countries /
       job titles and different dimensions.
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: transaction_id
         description: 'Technical ID representing transaction ID from fact_transactions table'
 

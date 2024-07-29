@@ -1,4 +1,4 @@
--- rev_fx_pay_in_spread.sql
+-- rev_fx_pay_in_spread
 
 {{ config(
     materialized = 'table',
@@ -60,6 +60,7 @@ spread as (
 
 final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id']) }} as unique_key,
         transaction_id,
         invoice_id,
         invoice_oid,

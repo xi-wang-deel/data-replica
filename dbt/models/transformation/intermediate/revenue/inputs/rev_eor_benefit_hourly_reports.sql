@@ -1,4 +1,4 @@
--- rev_eor_benefit_hourly_reports.sql
+-- rev_eor_benefit_hourly_reports
 
 {{ config(
     materialized = 'table',

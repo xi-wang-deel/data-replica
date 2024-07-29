@@ -1,3 +1,5 @@
+-- revenue_summary.sql
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -74,42 +76,49 @@ eor_revenue_input as (
         dr.revenue_stream = 'eorRevenues'
         and fr.revenue_date >= date_trunc('month', current_timestamp - interval '3 months')
         and fr.revenue_date < date_trunc('month', current_timestamp)
+),
+
+final as (
+    select
+        coalesce(rf.revenue_stream, rs.revenue_stream) as revenue_stream,
+        coalesce(rf.month, rs.month) as month,
+        case
+            when rf.month = (to_char(current_timestamp, 'YYYY-MM')) then 1
+            else 0
+        end as is_current_month,
+        rf.bod_target as bod_target_revenue,
+        rf.internal_target as internal_target_revenue,
+        rs.actual_revenue,
+        case
+            when rf.month = (to_char(current_timestamp, 'YYYY-MM')) and rf.revenue_stream in ('eorRevenues')
+                then
+                    greatest(
+                        round(
+                            eci.count_eor_contracts_active_this_month
+                            * (eri.eor_revenue_in_usd_last_3_months / nullif(eci.count_eor_contracts_active_in_last_3_mths, 0))
+                        ),
+                        rs.actual_revenue
+                    )
+            when rf.month = (to_char(current_timestamp, 'YYYY-MM'))
+                then round(rs.actual_revenue_mtd / nullif((rh.revenue_mtd_last_3_months / nullif(rh.revenue_total_last_3_months, 0)), 0))
+            else 0
+        end as eom_projected_revenue
+    from
+        {{ source('google_sheets', 'revenue_forecast_input') }} as rf
+        full join rev_stats as rs
+            on
+                rf.revenue_stream = rs.revenue_stream
+                and rf.month = rs.month
+        left join rev_development as rh
+            on rf.revenue_stream = rh.revenue_stream
+        left join eor_contracts_input as eci
+            on 1 = 1
+        left join eor_revenue_input as eri
+            on 1 = 1
+    order by 1, 2
 )
 
 select
-    coalesce(rf.revenue_stream, rs.revenue_stream) as revenue_stream,
-    coalesce(rf.month, rs.month) as month,
-    case
-        when rf.month = (to_char(current_timestamp, 'YYYY-MM')) then 1
-        else 0
-    end as is_current_month,
-    rf.bod_target as bod_target_revenue,
-    rf.internal_target as internal_target_revenue,
-    rs.actual_revenue,
-    case
-        when rf.month = (to_char(current_timestamp, 'YYYY-MM')) and rf.revenue_stream in ('eorRevenues')
-            then
-                greatest(
-                    round(
-                        eci.count_eor_contracts_active_this_month
-                        * (eri.eor_revenue_in_usd_last_3_months / nullif(eci.count_eor_contracts_active_in_last_3_mths, 0))
-                    ),
-                    rs.actual_revenue
-                )
-        when rf.month = (to_char(current_timestamp, 'YYYY-MM'))
-            then round(rs.actual_revenue_mtd / nullif((rh.revenue_mtd_last_3_months / nullif(rh.revenue_total_last_3_months, 0)), 0))
-        else 0
-    end as eom_projected_revenue
-from
-    {{ source('google_sheets', 'revenue_forecast_input') }} as rf
-    full join rev_stats as rs
-        on
-            rf.revenue_stream = rs.revenue_stream
-            and rf.month = rs.month
-    left join rev_development as rh
-        on rf.revenue_stream = rh.revenue_stream
-    left join eor_contracts_input as eci
-        on 1 = 1
-    left join eor_revenue_input as eri
-        on 1 = 1
-order by 1, 2
+    *,
+    {{ dbt_utils.generate_surrogate_key(['revenue_stream', 'month']) }} as unique_key
+from final

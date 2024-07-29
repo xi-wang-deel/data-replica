@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_custom_domain
+    columns:
+      - name: report_id
+        tests:
+          - unique
+          - not_null

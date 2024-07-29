@@ -1,4 +1,4 @@
--- rev_advance_fee.sql
+-- rev_advance_fee
 
 {{ config(
     materialized = 'table',

@@ -11,6 +11,13 @@ models:
       Int model dedicated to the transformations for revenue landing to preview how revenue is gonna land for IC Contractors Fixed
 
     columns:
+      - name: unique_key
+        tests:
+          - unique:
+              config:
+                where: "organization_id is not null and contract_id is not null"
+          - not_null
+
       - name: month
         description: |
           {{ doc("int_ic_fixed_revenue_landing__month") }}

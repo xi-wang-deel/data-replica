@@ -1,4 +1,4 @@
--- rev_wework_passes_non_eor.sql
+-- rev_wework_passes_non_eor
 
 {{ config(
     materialized = 'table',

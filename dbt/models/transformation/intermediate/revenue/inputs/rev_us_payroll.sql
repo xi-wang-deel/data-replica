@@ -1,4 +1,5 @@
---rev_us_payroll.sql
+--rev_us_payroll
+
 {{ config(
   materialized = 'table',
     schema = 'revenue',

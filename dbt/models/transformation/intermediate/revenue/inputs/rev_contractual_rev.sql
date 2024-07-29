@@ -1,4 +1,4 @@
--- rev_contractual_rev.sql
+-- rev_contractual_rev
 
 {{ config(
     materialized = 'table',
@@ -11,6 +11,7 @@
 
 with final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['inv.transaction_id', 'inv.invoice_id']) }} as unique_key,
         inv.transaction_id,
         inv.created_at,
         inv.profile_id,

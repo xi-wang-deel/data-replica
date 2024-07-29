@@ -1,4 +1,4 @@
---rev_peo.sql
+--rev_peo
 {{
   config(
     materialized = 'table',

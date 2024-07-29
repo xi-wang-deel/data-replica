@@ -1,4 +1,4 @@
---rev_miscellaneous_fees.sql
+--rev_miscellaneous_fees
 {{
   config(
     materialized = 'table',

@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_travel_insurance_upfront_subs_service_report
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

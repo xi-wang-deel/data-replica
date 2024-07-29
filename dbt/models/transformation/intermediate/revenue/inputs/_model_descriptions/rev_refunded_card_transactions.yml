@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_refunded_card_transactions
+    columns:
+      - name: card_transaction_id
+        tests:
+          - unique
+          - not_null

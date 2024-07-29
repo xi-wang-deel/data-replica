@@ -1,4 +1,4 @@
---fact_revenue_service_streams.sql
+--fact_revenue_service_streams
 {{
   config(
     materialized = 'table',

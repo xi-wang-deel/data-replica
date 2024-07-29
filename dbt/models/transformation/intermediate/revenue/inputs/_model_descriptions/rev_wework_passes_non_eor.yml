@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_wework_passes_non_eor
+    columns:
+      - name: report_id
+        tests:
+          - unique
+          - not_null

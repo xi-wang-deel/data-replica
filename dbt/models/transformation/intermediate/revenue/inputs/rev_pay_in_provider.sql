@@ -1,4 +1,4 @@
--- rev_pay_in_provider.sql
+-- rev_pay_in_provider
 
 {{ config(
     materialized = 'table',
@@ -107,5 +107,7 @@ final as (
     where provider_variable != 0
 )
 
-select *
+select
+    *,
+    {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id', 'provider_type']) }} as unique_key,
 from final

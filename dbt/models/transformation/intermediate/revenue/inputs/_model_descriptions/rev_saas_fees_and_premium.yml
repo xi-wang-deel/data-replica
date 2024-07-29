@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_saas_fees_and_premium
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

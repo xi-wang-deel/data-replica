@@ -1,4 +1,4 @@
--- rev_fx_pay_out.sql
+-- rev_fx_pay_out
 
 {{ config(
     materialized = 'table',
@@ -81,7 +81,8 @@ payout as (
         fx_rate_from_forex,
         fx_rate,
         provider,
-        {{ type }} / fx_rate as amount_usd
+        {{ type }} / fx_rate as amount_usd,
+        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id', 'payment_type']) }} as unique_key
     from payout
     where
         {{ type }} != 0

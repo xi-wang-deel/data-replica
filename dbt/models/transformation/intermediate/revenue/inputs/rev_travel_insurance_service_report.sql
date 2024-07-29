@@ -1,4 +1,4 @@
--- rev_travel_insurance_service_report.sql
+-- rev_travel_insurance_service_report
 {{
   config(
     materialized = 'table',
@@ -102,6 +102,7 @@ travel_insurance as (
 
 final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['ti.report_id', 'ti.transaction_id']) }} as unique_key,
         ti.report_id,
         ti.transaction_id,
         ti.invoice_id,

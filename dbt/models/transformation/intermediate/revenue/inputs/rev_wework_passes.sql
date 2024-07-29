@@ -1,4 +1,4 @@
--- rev_wework_passes.sql
+-- rev_wework_passes
 
 {{ config(
     materialized = 'table',

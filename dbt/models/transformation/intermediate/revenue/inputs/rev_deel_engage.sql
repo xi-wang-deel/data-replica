@@ -1,4 +1,4 @@
--- rev_deel_engage.sql
+-- rev_deel_engage
 {{
   config(
     materialized = 'table',

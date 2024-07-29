@@ -1,4 +1,4 @@
--- rev_background_checks.sql
+-- rev_background_checks
 
 {{ config(
     materialized = 'table',

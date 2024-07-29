@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_us_payroll
+    columns:
+      - name: report_id
+        tests:
+          - unique
+          - not_null

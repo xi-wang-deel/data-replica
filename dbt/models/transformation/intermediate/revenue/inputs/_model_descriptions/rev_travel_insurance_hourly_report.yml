@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_travel_insurance_hourly_report
+    columns:
+      - name: report_id
+        tests:
+          - unique
+          - not_null

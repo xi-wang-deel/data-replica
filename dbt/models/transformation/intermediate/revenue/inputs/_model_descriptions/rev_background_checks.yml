@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_background_checks
+    columns:
+      - name: transaction_id
+        tests:
+          - not_null
+          - unique

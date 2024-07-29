@@ -1,4 +1,4 @@
--- rev_fx_deel_crypto.sql
+-- rev_fx_deel_crypto
 
 {{ config(
     materialized = 'table',

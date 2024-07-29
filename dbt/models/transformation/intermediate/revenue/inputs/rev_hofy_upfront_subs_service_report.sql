@@ -1,4 +1,4 @@
--- rev_hofy_equipment_service_report.sql
+-- rev_hofy_equipment_service_report
 {{
   config(
     materialized = 'table',
@@ -115,6 +115,7 @@ hofy_fees_non_eor as (
 
 final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['hfne.report_id', 'hfne.transaction_id', 'hfne.recognition_month']) }} as unique_key,
         hfne.recognition_month,
         hfne.report_id,
         hfne.transaction_id,

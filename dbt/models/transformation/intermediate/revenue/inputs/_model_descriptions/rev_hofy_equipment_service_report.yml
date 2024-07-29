@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: rev_hofy_equipment_service_report
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

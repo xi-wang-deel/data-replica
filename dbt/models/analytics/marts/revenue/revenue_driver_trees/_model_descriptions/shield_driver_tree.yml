@@ -11,6 +11,11 @@ models:
       Very similar to other driver trees that we have available to other products, this one will be used to understand more about the customer behavior and answer
       some questions related to the product growth.
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: mth_to_analyse
         description: "Month selected for analysis - driver tree will compare values for that month VS previous month"
 

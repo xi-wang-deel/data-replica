@@ -1,4 +1,4 @@
--- rev_saas_fees_and_premium.sql
+-- rev_saas_fees_and_premium
 
 {{ config(
     materialized = 'table',
@@ -191,6 +191,7 @@ latest_paid_date_for_modified_invoices as (
 
 final as (
     select
+       {{ dbt_utils.generate_surrogate_key(['fees.transaction_id', 'fees.invoice_id', 'fees.real_contract_oid', 'fees.team_id']) }} as unique_key,
         fees.transaction_id,
         fees.invoice_id,
         fees.invoice_oid,
