@@ -619,11 +619,11 @@ explore: fact_emails {
     sql_on: ${organization_roles.organization_id} = ${fact_emails.last_organization_id};;
   }
 
-  join: fact_contracts {
-    from: fact_contracts
+  join: dim_contracts {
+    from: dim_contracts
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.contract_oid} = ${fact_emails.email_contract_oid};;
+    sql_on: ${dim_contracts.contract_oid} = ${fact_emails.email_contract_oid};;
   }
 
   join: fact_daily_digest_content {
@@ -687,10 +687,10 @@ explore: fact_background_checks {
   }
 
   # added to get the contract type
-  join: fact_contracts {
+  join: dim_contracts {
     from: fact_contracts
     type: left_outer #left outer should suffice as this should be the explore for background checks only
-    sql_on: ${fact_background_checks.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${fact_background_checks.contract_id} = ${dim_contracts.contract_id} ;;
     # keeping many_to_one in case it will be allowed at some point to have multiple background checks for a single contract
     relationship: many_to_one
   }

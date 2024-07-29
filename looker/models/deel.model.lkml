@@ -1294,28 +1294,28 @@ explore: equipment_activity {
 explore: dpa_activity {
   label: "DPA Activity"
   view_label: "DPA Activity"
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
-    sql_on: ${dpa_activity.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${dpa_activity.contract_id} = ${dim_contracts.contract_id} ;;
   }
 }
 
 explore: fact_ndas {
   label: "NDAs"
   view_label: "NDAs"
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_contracts.contract_id} = ${fact_ndas.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${fact_ndas.contract_id} ;;
   }
   join: dim_team {
     view_label: "Teams"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.team_id} = ${dim_team.team_id} ;;
+    sql_on: ${dim_contracts.team_id} = ${dim_team.team_id} ;;
   }
   join: dim_organization {
     view_label: "Organizations"
@@ -1328,11 +1328,11 @@ explore: fact_ndas {
 explore: nda_activity {
   label: "NDA Activity"
   view_label: "NDA Activity"
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
     type:  left_outer
     relationship: many_to_one
-    sql_on: ${nda_activity.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${nda_activity.contract_id} = ${dim_contracts.contract_id} ;;
   }
 }
 
