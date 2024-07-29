@@ -100,6 +100,7 @@ with final as (
         planned_go_live_date_gc::date as planned_go_live_date,
         target_first_payment_date_gc::date as target_first_payment_date,
         expected_first_payroll_start_date_gc::date as expected_first_payroll_start_date,
+        onboarding_project_created_date_gc::date as onboarding_project_created_date,
 
         -- Timestamps
         created_date as created_at,

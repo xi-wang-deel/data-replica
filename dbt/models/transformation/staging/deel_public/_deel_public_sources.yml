@@ -322,6 +322,7 @@ sources:
       - name: legal_entity_profiles
       - name: contract_premium_event
       - name: employees_files
+      - name: hr_suite_organization_configurations
 
 
 

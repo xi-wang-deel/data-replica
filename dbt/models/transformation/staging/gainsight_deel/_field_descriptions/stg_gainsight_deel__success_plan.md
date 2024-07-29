@@ -301,3 +301,7 @@ Timestamp that the success plan record was synced with fivetran
 {% docs stg_gainsight_deel__success_plan__relationship_id %}
 Relationship identifier of gs to other objects.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__onboarding_project_created_date %}
+The date on which the opportunity was created in Salesforce
+{% enddocs %}

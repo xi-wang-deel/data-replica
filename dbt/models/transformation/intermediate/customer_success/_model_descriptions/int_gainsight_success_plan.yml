@@ -368,3 +368,7 @@ models:
       - name: is_high_potential_account 
         description: |
           {{ doc("stg_salesforce_deel_accounts__is_high_potential_account") }}
+
+      - name: onboarding_project_created_date
+        description: |
+          {{ doc('stg_gainsight_deel__success_plan__onboarding_project_created_date') }}
