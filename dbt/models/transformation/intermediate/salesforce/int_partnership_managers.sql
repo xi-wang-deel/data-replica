@@ -97,6 +97,7 @@ final as (
         left join ref_codes
             on accounts.partner_ref_code = ref_codes.partner_ref_code
     where accounts.partner_ref_code is not null
+    qualify row_number() over (partition by accounts.account_id order by ref_codes.account_created_at) = 1
 )
 
 select * from final
