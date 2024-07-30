@@ -1,0 +1,64 @@
+{% from 'vars.jinja' import warehouse_, evaluation_scores_table, evaluations_table, url_, stage_ with context %}
+
+{% set warehouse_ = warehouse_ | default("placeholder") %}
+{% set evaluation_scores_table = evaluation_scores_table | default("placeholder") %}
+{% set evaluations_table = evaluations_table | default("placeholder") %}
+{% set stage_ = stage_ | default("placeholder") %}
+{% set url_ = url_ | default("placeholder") %}
+
+use role loader;
+use warehouse {{ warehouse_ }};
+
+create stage if not exists {{ stage_ }}
+    URL = '{{ url_ }}'
+    STORAGE_INTEGRATION = S3_DEEL_DATA_INTEG
+    file_format = CSV_FORMAT
+;
+
+create table if not exists {{ evaluation_scores_table }}
+(
+    evaluation_id varchar,
+    evaluation_score_id varchar,
+    criterion_name varchar,
+    criterion_group varchar,
+    mode varchar,
+    is_required varchar,
+    max_rating_score varchar,
+    is_rating_skipped varchar,
+    selected_rating_name varchar,
+    selected_rating_score varchar,
+    comment varchar,
+    run_id varchar,
+    run_timestamp timestamp_ltz default current_timestamp(),
+    metadata_file_last_modified timestamp_ltz,
+    metadata_filename varchar,
+    metadata_file_row_number varchar
+);
+
+create table if not exists {{ evaluations_table }}
+(
+    evaluation_id varchar,
+    ticket_id varchar,
+    evaluation_status varchar,
+    created_at varchar,
+    updated_at varchar,
+    completed_at varchar,
+    last_edited_at varchar,
+    scorecard_name varchar,
+    workload_name varchar,
+    scorecard_pass_rate varchar,
+    value varchar,
+    reason varchar,
+    score_rate varchar,
+    comment varchar,
+    evaluator_name varchar,
+    evaluator_email varchar,
+    reviewee_name varchar,
+    reviewee_email varchar,
+    run_id varchar,
+    run_timestamp timestamp_ltz default current_timestamp(),
+    metadata_file_last_modified timestamp_ltz,
+    metadata_filename varchar,
+    metadata_file_row_number varchar
+);
+

@@ -1,0 +1,15 @@
+{% set warehouse_ = "loading" | default("placeholder") %}
+{% set run_id = run_id | default("placeholder") %}
+{% set dt_format = "%Y-%m-%d" | default("placeholder") %}
+
+{% set force_load = params.force_load | default("placeholder") %}
+{% set stage_ = params.stage | default("placeholder") %}
+{% set url_ = params.url | default("placeholder") %}
+
+{% set days = generate_dates(params.date_from, params.date_to) %}
+{% set evaluation_scores_table = "raw.api.t_getsentify_evaluation_scores" | default("placeholder") %}
+{% set evaluations_table = "raw.api.t_getsentify_evaluations" | default("placeholder") %}
+{% set temp_evaluations_table = "raw.api.t_getsentify_evaluations_temp" | default("placeholder") %}
+{% set temp_evaluation_scores_table = "raw.api.t_getsentify_evaluation_scores_temp" | default("placeholder") %}
+
+
