@@ -71,3 +71,18 @@ phases_id,phases_name,groups_id,groups_name,tasks_id,tasks_name,tasks_label
 2,Payroll package generation,3,Payroll package,36,Generate General Ledger Audit,Manual validation
 1,Payroll preparation,2,Download reports,37,Generate Liabilities Payout Package,Manual validation
 1,Payroll preparation,2,Download reports,38,Liabilities Payout Package Approval,Manual validation
+1,Payroll preparation,2,Download reports,501,Client Payroll Report,Manual
+1,Payroll preparation,2,Download reports,502,Time off report,Manual
+2,Payroll Package generation,3,Payroll package,503,Upload ICP G2N,Manual
+2,Payroll Package generation,3,Payroll package,504,Generate Deel G2N,Manual
+2,Payroll Package generation,3,Payroll package,505,Deel G2N QA,Automatic
+2,Payroll Package generation,3,Payroll package,506,Upload Payslips,Manual
+2,Payroll Package generation,3,Payroll package,507,Payslips QA,Automatic
+2,Payroll Package generation,3,Payroll package,508,Payslip splitting,Automatic
+2,Payroll Package generation,3,Payroll package,509,Payslip matching,Automatic
+2,Payroll Package generation,3,Payroll package,510,Publish payroll package for client review,Manual
+2,Payroll Package generation,3,Payroll package,511,Payroll package client review,Automatic
+2,Payroll Package generation,3,Payroll package,514,Payroll marked approved in Prism,Manual
+2,Payroll Package generation,3,Payroll package,515,Funding request sent to client,Manual
+4,Publish Payslips,7,Payslips,512,GSC matching,Manual
+4,Publish Payslips,7,Payslips,513,Publish Payslips to employees,Manual
