@@ -1,5 +1,13 @@
 view: salesforce_partner_relationship {
-  sql_table_name: dbt_marketing.salesforce_partner_relationship ;;
+  sql_table_name:
+
+    -- if dev -- dev_analytics.dbt_marketing.salesforce_partner_relationship
+    -- if prod -- analytics.dbt_marketing.salesforce_partner_relationship
+    ;;
+
+##################
+#---VIEW ADMIN---#
+##################
 
 ##################
 #---VIEW ADMIN---#
@@ -18,10 +26,10 @@ view: salesforce_partner_relationship {
 #---DIMENSIONS---#
 ##################
 
-  dimension: partner_relantionship_id {
+  dimension: partner_relationship_id {
     type: string
     primary_key: yes
-    sql: ${TABLE}.partner_relantionship_id ;;
+    sql: ${TABLE}.partner_relationship_id ;;
     description: "ID of the partner relationship"
   }
 
@@ -33,32 +41,20 @@ view: salesforce_partner_relationship {
 
   dimension: account_id {
     type: string
-    sql: ${TABLE}.account_id ;;
+    sql: ${TABLE}.partner_account_id ;;
     description: "ID of the account"
-  }
-
-  dimension: owner_id {
-    type: string
-    sql: ${TABLE}.owner_id ;;
-    description: "ID of the user who owns the referral"
-  }
-
-  dimension: created_by_id {
-    type: string
-    sql: ${TABLE}.created_by_id ;;
-    description: "ID of the user who created the partner relationship"
-  }
-
-  dimension: last_modified_by_id {
-    type: string
-    sql: ${TABLE}.last_modified_by_id ;;
-    description: "ID of the user who modified the partner relationship"
   }
 
   dimension: partner_account_owner_manager_id {
     type: string
     sql: ${TABLE}.partner_account_owner_manager_id ;;
     description: "ID of the user who is the partner manager that owns the partner account"
+  }
+
+  dimension: opportunity_partner_owner_id {
+    type: string
+    sql: ${TABLE}.opportunity_partner_owner_id ;;
+    description: "ID of the owner of the opportunity listed on the partnership relationship account"
   }
 
   dimension: partner_account_owner_id {
@@ -75,11 +71,21 @@ view: salesforce_partner_relationship {
 
   dimension: partner_channel {
     type: string
-    sql: ${TABLE}.referral_name ;;
-    description: "Channel associated with the partner account"
+    sql: ${TABLE}.partner_channel ;;
+    description: "Channel associated with the partner account, based on Account object in Salesforce"
   }
 
+  dimension: partner_sub_channel {
+    type: string
+    sql: ${TABLE}.partner_sub_channel ;;
+    description: "Sub Channel associated with the partner account, based on Account object in Salesforce"
+  }
 
+  dimension: partner_account_name {
+    type: string
+    sql: ${TABLE}.partner_account_name ;;
+    description: "Name of the partner account, based on the Account object in Salesforce"
+  }
 
   dimension: partner_lead_source {
     type: string
@@ -90,14 +96,7 @@ view: salesforce_partner_relationship {
   dimension: partner_priority {
     type: string
     sql: ${TABLE}.partner_priority ;;
-    description: "Priority of partner associated with the account, 1-3 or null"
-  }
-
-  dimension: qualifying_source_category {
-    type: string
-    sql: ${TABLE}.qualifying_source_category ;;
-    description: "The last source that drives opportunity to be sales qualified. It is stamped by RevOps team.
-It can be Inbound, Outbound, Partner or Other"
+    description: "Priority of partner associated with the account, 1-3 or null, based on Account object in Salesforce"
   }
 
   dimension: partner_type {
@@ -110,12 +109,6 @@ It can be Inbound, Outbound, Partner or Other"
     type: string
     sql: ${TABLE}.type ;;
     description: "Definition between new business or expansion"
-  }
-
-  dimension: partner_sub_channel {
-    type: string
-    sql: ${TABLE}.partner_sub_channel ;;
-    description: "Sub channel associated with the partner account"
   }
 
   dimension: is_partner_qualifying_source {
@@ -137,6 +130,7 @@ It can be Inbound, Outbound, Partner or Other"
   }
 
   dimension_group: created_date {
+    hidden: yes
     type: time
     timeframes: [
       raw,
@@ -152,6 +146,7 @@ It can be Inbound, Outbound, Partner or Other"
   }
 
   dimension_group: last_modified_date {
+    hidden: yes
     type: time
     timeframes: [
       raw,
