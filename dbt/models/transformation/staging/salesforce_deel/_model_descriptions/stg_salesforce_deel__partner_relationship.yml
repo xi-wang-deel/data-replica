@@ -12,12 +12,12 @@ models:
       table concentrating the whole partner relationship.
 
     columns:
-      - name: partner_relantionship_id
+      - name: partner_relationship_id
         tests:
           - not_null
           - unique
         description: |
-          {{ doc("stg_salesforce_deel_partner_relationship__partner_relantionship_id") }}
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_id") }}
 
       - name: owner_id
         description: |

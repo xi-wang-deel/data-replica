@@ -65,6 +65,14 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__partner_priority") }}
 
+      - name: partner_sub_channel
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_sub_channel") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_lead_source") }}
+
       - name: partner_type
         description: |
           {{ doc("stg_salesforce_deel_accounts__partner_type") }}
@@ -116,6 +124,7 @@ models:
       - name: bda_account_status_date
         description: |
           {{ doc("stg_salesforce_deel_accounts__bda_account_status_date") }}
+
       - name: bdr_account_owner_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__bdr_account_owner_id") }}

@@ -75,7 +75,15 @@ The type of partner associated with the account:
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__partner_priority %}
-Priority of partner associated with the account, 1-3 or null
+Priority of partner associated with the account, 1-3 or null. Based on partner_account_id
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_sub_channel %}
+Sub-Channel of the partner account, based on partner_account_id
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__partner_lead_source %}
+Lead source of partner, based on partner_account_id
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__partner_ref_code %}

@@ -1,4 +1,4 @@
---stg_salesforce_deel__partner_relationship.sql
+-- salesforce_partner_relationship.sql
 
 {{ config(
     schema = "marketing",
@@ -8,7 +8,7 @@
 ) }}
 
 with final as (
-    select * from {{ ref('stg_salesforce_deel__partner_relationship') }}
+    select * from {{ ref('int_salesforce_partner_relationship') }}
 )
 
 select * from final

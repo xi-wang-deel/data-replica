@@ -1,4 +1,4 @@
-{% docs stg_salesforce_deel_partner_relationship__partner_relantionship_id %}
+{% docs stg_salesforce_deel_partner_relationship__partner_relationship_id %}
 Identifier for a partner relationship in Salesforce
 {% enddocs %}
 

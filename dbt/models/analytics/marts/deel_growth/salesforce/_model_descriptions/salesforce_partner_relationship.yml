@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: salesforce_partner_relationship
+    description: |
+      Data Owner: Petter Premberg, GTM Data Analytics 
+
+      Slack Channel ID: C04SEHYPA85
+
+      Staging model dedicated for the partnerships relationships. Previously this whole relationship was implemented by Data but for a better
+      organization and management by the Partnerships team, it's moved now to a dedicated object in Salesforce that generates a unique
+      table concentrating the whole partner relationship.
+
+    columns:
+      - name: partner_relationship_id
+        tests:
+          - not_null
+          - unique
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_relationship_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__opportunity_id") }}
+
+      - name: partner_account_owner_manager_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_manager_id") }}
+
+      - name: partner_account_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_owner_id") }}
+
+      - name: partner_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_account_id") }}
+
+      - name: partner_channel
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_channel") }}
+
+      - name: partner_lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_lead_source") }}
+
+      - name: partner_priority
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__partner_priority") }}
+
+      - name: partner_type
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_type") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__type") }}
+
+      - name: partner_sub_channel
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_sub_channel") }}
+
+      - name: is_partner_qualifying_source
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__is_partner_qualifying_source") }}
+
+      - name: partner_attribution_value
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
+
+      - name: partner_manager_attribution_value
+        description: |
+          {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}

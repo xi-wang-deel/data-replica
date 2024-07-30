@@ -62,6 +62,9 @@ with final as (
         current_hris_c as current_hris,
         current_contractor_eor_provider_c as current_contractor_eor_provider,
         current_domestic_payroll_c as current_domestic_payroll_provider,
+        partner_lead_source_c as partner_lead_source,
+        partner_sub_channel_c as partner_sub_channel,
+        account_domain_c as account_domain,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,

@@ -1,0 +1,44 @@
+-- int_salesforce_partner_relationship.sql
+
+{{ config(
+    schema = 'salesforce',
+    materialized = "view",
+    tags = ["salesforce"]
+) }}
+
+with partner_relationship as (
+    select * from {{ ref('stg_salesforce_deel__partner_relationship') }}
+),
+
+accounts as (
+    select * from {{ ref('stg_salesforce_deel__accounts') }}
+),
+
+final as (
+    select
+        pr.partner_relationship_id,
+        pr.opportunity_id,
+        pr.partner_account_owner_manager_id,
+        pr.partner_account_owner_id,
+        pr.partner_account_id,
+
+        -- Strings
+        a.partner_channel,
+        a.partner_sub_channel,
+        a.partner_lead_source,
+        a.partner_priority,
+        pr.partner_type,
+        pr.type,
+        pr.partner_attribution_value,
+        pr.partner_manager_attribution_value,
+
+        -- Booleans
+        pr.is_partner_qualifying_source
+    from
+        partner_relationship as pr
+        left join accounts as a
+            on pr.partner_account_id = a.account_id
+)
+
+
+select * from final
