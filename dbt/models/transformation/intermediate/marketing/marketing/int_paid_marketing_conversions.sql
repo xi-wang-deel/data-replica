@@ -28,7 +28,7 @@ aggregated as (
         case
             when
                 attribution.utm_source in (
-                    'facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global'
+                    'facebook', 'linkedin', 'tiktok', 'quora', 'peoplemanagingpeople', 'mvf-global', 'capterra'
                 )
                 or manual_inputs.platform_source is not null
                 then lower(attribution.utm_content)

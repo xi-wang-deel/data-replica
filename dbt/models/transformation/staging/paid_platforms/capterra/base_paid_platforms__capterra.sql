@@ -20,6 +20,7 @@ final as (
         source.traffic_date,
         countries.alpha_2 as iso_country_code_2,
         source.campaign_name,
+        source.ad_name,
         source.num_clicks,
         source.num_impressions,
         source.cost

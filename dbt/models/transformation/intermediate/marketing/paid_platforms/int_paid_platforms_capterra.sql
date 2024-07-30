@@ -15,7 +15,7 @@ final as (
         traffic_date,
         iso_country_code_2,
         null as ad_id,
-        null as ad_name,
+        ad_name,
         null as campaign_id,
         campaign_name,
         campaign_name as campaign_join_key,
