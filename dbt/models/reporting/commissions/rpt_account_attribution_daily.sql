@@ -37,7 +37,8 @@ historical_assignment as (
                 lag(sad.account_owner_id, -1) ignore nulls over (partition by do.organization_id order by dd.date) is not null
                 then 'First Attribution'
             else 'Fallback Current'
-        end as attribution_rule
+        end as attribution_rule,
+        sad.ae_territory_designation
     from dim_organization as do
         left join dim_date as dd
             on

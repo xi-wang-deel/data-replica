@@ -93,6 +93,8 @@ final as (
         accounts.crunchbase_country,
         accounts.crunchbase_latest_round_funding_type_series,
         accounts.crunchbase_all_investors,
+        accounts.ae_territory_designation,
+        accounts.sdr_territory_designation,
 
         -- Numerics
         accounts.account_initial_mrr,

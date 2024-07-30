@@ -101,6 +101,7 @@ pre_audit as ( -- Adds crediting window exception rules
                 then 'New'
             else 'Expansion'
         end as credit_status,
+        ad.ae_territory_designation,
         o.snapshot_date,
         o.is_live,
         case
@@ -112,8 +113,7 @@ pre_audit as ( -- Adds crediting window exception rules
         end as is_window_exception,
         e.exception_days as requested_exception_days,
         false as is_audit_override,
-        null as audit_file_row,
-        om.is_primary_territory
+        null as audit_file_row
 
     from sales_crediting_arr as o
         left join greatest_exception as e
@@ -176,13 +176,13 @@ audit_overrides as (
                 else 'Expansion'
             end
         ) as credit_status,
+        ad.ae_territory_designation,
         current_date as snapshot_date,
         true as is_live,
         false as is_window_exception,
         null as requested_exception_days,
         true as is_audit_override,
-        la._row as audit_file_row,
-        om.is_primary_territory
+        la._row as audit_file_row
     from override_mapped_audit_log_adjustment as la
         left join rpt_credit_owner_meta as om
             on
@@ -191,6 +191,11 @@ audit_overrides as (
 
         left join dim_organization as do
             on la.organization_id = do.organization_id
+
+        left join rpt_account_attribution_daily as ad
+            on
+                la.account_id = ad.account_id
+                and la.crediting_window_end::date = ad.date
 ),
 
 unified as (
@@ -203,6 +208,7 @@ final as (
     select
         row_number() over (order by credit_at, organization_id, contract_id, crediting_value_rule, uid) as id,
         *,
+        coalesce((ae_territory_designation is null or ae_territory_designation = 'Primary Territory'), false) as is_primary_territory,
         case
             when crediting_role = 'Expansion' and credit_status = 'Expansion' then true
             when crediting_role = 'New Business' and credit_status = 'New' then true

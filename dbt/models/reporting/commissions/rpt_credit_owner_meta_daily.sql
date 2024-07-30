@@ -116,8 +116,7 @@ final as (
                 then 60
             when su.segment in ('SMB', 'Scale')
                 then 90
-        end as crediting_window_length_days,
-        true as is_primary_territory -- this is true for now until we have the field added to Salesforce
+        end as crediting_window_length_days
     from current_user_assignment as su
         left join deelhr_static as m
             on su.email = m.work_email

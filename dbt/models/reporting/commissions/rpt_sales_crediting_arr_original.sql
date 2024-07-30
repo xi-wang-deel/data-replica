@@ -871,8 +871,7 @@ original as (
                 then 'New'
             else 'Expansion'
         end as credit_status,
-        om.is_primary_territory
-
+        ad.ae_territory_designation
     from unified as u
         left join rpt_account_attribution_daily as ad
             on

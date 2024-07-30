@@ -46,6 +46,8 @@ with final as (
         owned_entities_c as owned_entities,
         account_source,
         main_poc_territory_c as main_poc_territory,
+        ae_territory_designation_c as ae_territory_designation,
+        sdr_territory_designation_c as sdr_territory_designation,
         vitally_onboarding_status_c as vitally_onboarding_status,
         vitally_target_first_payment_date_c as vitally_target_first_payment_date,
         stage_c as account_stage,
