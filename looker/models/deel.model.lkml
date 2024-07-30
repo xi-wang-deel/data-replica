@@ -61,6 +61,51 @@ explore: active_clients { #new explore for merge queries
   description: "This explore returns one row per day on running 30, 14, 7 days of unique active clients"
 }
 
+explore: contractor_activity { #TODO: delete after charts update
+  join: contractor {
+    from: dim_profile
+    relationship: many_to_one
+    sql_on: ${contractor_activity.contractor_id} = ${contractor.profile_id} ;;
+  }
+  join: contractor_country {
+    from: dim_country
+    relationship: many_to_one
+    sql_on: ${contractor.country} = ${contractor_country.alpha_2} ;;
+  }
+  join: active_contractors_30d {
+    from: active_contractors_30d
+    relationship: many_to_one
+    sql_on: ${contractor_activity.day_date} = ${active_contractors_30d.date} ;;
+  }
+}
+
+explore: client_activity { #TODO: delete after charts update
+  join: client {
+    from: dim_profile
+    relationship: many_to_one
+    sql_on: ${client_activity.client_id} = ${client.profile_id} ;;
+  }
+
+  join: client_country {
+    from: dim_country
+    type: left_outer
+    sql_on: ${client.country} = ${client_country.alpha_2} ;;
+    relationship: many_to_one
+  }
+
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    sql_on: ${client_activity.organization_id} = ${organization.id} ;;
+    relationship: many_to_one
+  }
+
+  join: active_clients {
+    from: active_clients
+    relationship: many_to_one
+    sql_on: ${client_activity.day_date} = ${active_clients.date} ;;
+  }
+}
 
 explore: dim_date {
 }
