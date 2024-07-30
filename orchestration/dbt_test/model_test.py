@@ -37,11 +37,7 @@ def main():
         log.info("Found no models to test. Exiting..")
         return
 
-    dbt_cmd = """
-    #!/usr/bin/env bash
-    set -e
-    cd dbt;
-    """
+    dbt_cmd = ""
     prod_manifest = f"{os.getenv('DBT_PROFILES_DIR')}/prod_manifest"
     log.info("Downloading Prod Manifest...")
     download_s3_file(
@@ -72,12 +68,9 @@ def main():
         dbt_clone = f"dbt clone -s {models_clone} {snapshots_clone} --resource-types model --state {prod_manifest};"
         dbt_cmd += f"dbt build -s {snapshots_str} {models_str}  --defer --state {prod_manifest};\n"
 
-    log.info("Cloning downstream incremental models if any...")
-    log.info(f"dbt clone command: {dbt_clone}")
-    exe_cmd("dbt_clone", dbt_clone)
-    log.info("Testing dbt changes")
-    log.info(f"dbt command : {dbt_cmd}")
-    exe_cmd("dbt_test", dbt_cmd)
+    with open(os.getenv("GITHUB_ENV"), "a") as f:
+        f.write(f"DBT_CLONE_CMD={dbt_clone}\n")
+        f.write(f"DBT_RUN_CMD={dbt_cmd}\n")
 
     return
 
