@@ -210,3 +210,67 @@ models:
       - name: ae_ramped_target
         description: |
           {{ doc("int_targets_region_segment_product_monthly__ae_ramped_target") }}
+
+      - name: saas_revenue_usd_0m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_0m") }}
+
+      - name: saas_revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_12m") }}
+
+      - name: revenue_usd_0m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_0m") }}
+
+      - name: revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_12m") }}
+
+      - name: products_active_start_of_month
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_start_of_month") }}
+
+      - name: products_churning_end_of_month
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churning_end_of_month") }}
+
+      - name: products_active_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_12m") }}
+
+      - name: products_churned_end_of_month_after_active_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_end_of_month_after_active_12m") }}
+
+      - name: products_churned_in_next_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_in_next_12m") }}
+
+      - name: products_won_back_in_next_12m
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_won_back_in_next_12m") }}
+
+      - name: products_active_start_of_month_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_start_of_month_orgs_above_500_usd") }}
+
+      - name: products_churning_end_of_month_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churning_end_of_month") }}
+
+      - name: products_active_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_active_12m_orgs_above_500_usd") }}
+
+      - name: products_churned_end_of_month_after_active_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_end_of_month_after_active_12m_orgs_above_500_usd") }}
+
+      - name: products_churned_in_next_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_churned_in_next_12m_orgs_above_500_usd") }}
+
+      - name: products_won_back_in_next_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_product_monthly__products_won_back_in_next_12m_orgs_above_500_usd") }}

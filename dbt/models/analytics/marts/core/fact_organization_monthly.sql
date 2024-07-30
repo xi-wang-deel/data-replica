@@ -87,6 +87,13 @@ final as ( -- join all aggregations together and use date spine to represent all
             ocwm.opportunities_{{ opportunity_type }}_closed_won,
         {% endfor %}
 
+        orm.is_churning_end_of_month,
+        orm.is_active_start_of_month,
+        orm.is_churned_end_of_month_after_active_12m,
+        orm.was_active_12m,
+        orm.is_churned_in_next_12m,
+        orm.is_won_back_in_next_12m,
+
         orm.is_churning_end_of_month_org_above_500_usd,
         orm.is_active_start_of_month_org_above_500_usd,
         orm.is_churned_end_of_month_after_active_12m_org_above_500_usd,

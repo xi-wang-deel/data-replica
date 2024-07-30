@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: int_retention_region_monthly
+    description: |
+      Data Owner: Monika Pavlova
+
+      DEV Owner: None
+
+      This model aims to aggregate the base metrics for churn and NRR calculation into month and region.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_retention_organization_monthly__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_organization_revenue_monthly__reporting_month") }} 
+
+      - name: region
+        description: |
+          {{ doc("int_country__deel_region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_country__sub_region") }}
+
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}  
+
+      - name: saas_revenue_usd_0m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_0m") }}
+
+      - name: saas_revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__saas_revenue_usd_12m") }}
+
+      - name: revenue_usd_0m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_0m") }}
+
+      - name: revenue_usd_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__revenue_usd_12m") }}
+
+      - name: orgs_active_start_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_active_start_of_month") }}
+
+      - name: orgs_churning_end_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_churning_end_of_month") }}
+
+      - name: orgs_active_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_active_12m") }}
+
+      - name: orgs_churned_end_of_month_after_active_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_churned_end_of_month_after_active_12m") }}
+
+      - name: orgs_churned_in_next_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_churned_in_next_12m") }}
+
+      - name: orgs_won_back_in_next_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_won_back_in_next_12m") }}
+
+      - name: orgs_active_start_of_month_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_active_start_of_month_orgs_above_500_usd") }}
+
+      - name: orgs_churning_end_of_month_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_churning_end_of_month") }}
+
+      - name: orgs_active_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_active_12m_orgs_above_500_usd") }}
+
+      - name: orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_churned_end_of_month_after_active_12m_orgs_above_500_usd") }}
+
+      - name: orgs_churned_in_next_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_churned_in_next_12m_orgs_above_500_usd") }}
+
+      - name: orgs_won_back_in_next_12m_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_won_back_in_next_12m_orgs_above_500_usd") }}
