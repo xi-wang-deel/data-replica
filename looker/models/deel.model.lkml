@@ -675,6 +675,12 @@ explore: withdrawals {
     relationship: many_to_one
     sql_on: ${withdrawals.withdrawer_profile_id} = ${fincrime_risk_scoring_contractor.profile_id} ;;
   }
+  join: dim_organization {
+    view_label: "Last Payin Organization"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on:  ${withdrawals.last_payin_organization_id}=${dim_organization.id};;
+  }
 }
 
 explore: withdrawal_notifications {

@@ -58,6 +58,12 @@ view: withdrawals {
     sql: ${TABLE}."WITHDRAWER_PROFILE_ID" ;;
   }
 
+  dimension: last_payin_organization_id {
+    type: string
+    description: "Organization ID of the last organization who did a payment to the contractor previous to the withdrawal. This is the org who paid the latest child invoice of PAYMENT type to that contractor profile id before the withdrawal was created"
+    sql: ${TABLE}."LAST_PAYIN_ORGANIZATION_ID" ;;
+  }
+
   dimension_group: paid {
     type: time
     timeframes: [
