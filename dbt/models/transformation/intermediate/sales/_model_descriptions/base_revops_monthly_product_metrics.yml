@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: base_revops_monthly_product_metrics
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null

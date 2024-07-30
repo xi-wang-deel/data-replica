@@ -1,4 +1,4 @@
--- int_salesforce_opportunity_revenue
+-- int_salesforce_opportunity_revenue.sql
 
 {{ config(
     schema = 'salesforce',

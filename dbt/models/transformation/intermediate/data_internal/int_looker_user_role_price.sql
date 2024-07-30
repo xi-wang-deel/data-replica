@@ -37,6 +37,7 @@ highest_value_role as ( -- bring in pricing info per role and qualify for ONLY t
 
 final as ( -- bring in coalesce for embedded users
     select
+        {{ dbt_utils.generate_surrogate_key(['ur.user_id', 'ur.role_id']) }} as unique_key,
         ur.user_id,
         ur.role_id,
         ur.highest_value_role_name,

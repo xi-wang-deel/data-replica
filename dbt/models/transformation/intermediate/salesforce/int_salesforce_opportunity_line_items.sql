@@ -1,4 +1,4 @@
--- int_salesforce_opportunity_line_items
+-- int_salesforce_opportunity_line_items.sql
 
 {{ config(
     schema = 'salesforce',

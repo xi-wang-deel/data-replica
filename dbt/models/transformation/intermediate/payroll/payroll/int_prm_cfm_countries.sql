@@ -1,4 +1,4 @@
--- int_prm_cfm_countries.sql
+-- int_prm_cfm_countries
 
 {{
   config(

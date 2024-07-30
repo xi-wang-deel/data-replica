@@ -1,4 +1,4 @@
--- int_snowflake_column_lineage_edgelist.sql
+-- int_snowflake_column_lineage_edgelist
 
 {{ config(
     materialized = 'table',
@@ -128,5 +128,7 @@ final as (
 
 )
 
-select *
+select
+    *,
+    {{ dbt_utils.generate_surrogate_key(['source', 'target']) }} as unique_key
 from final

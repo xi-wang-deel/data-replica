@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_entity_onboarding_pivoted
+    columns:
+      - name: legal_entity_id
+        description: 'unique key'
+        tests:
+          - unique
+          - not_null

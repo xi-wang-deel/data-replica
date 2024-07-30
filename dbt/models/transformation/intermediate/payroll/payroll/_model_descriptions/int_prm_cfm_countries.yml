@@ -14,9 +14,11 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_prm_cfm_countries__unique_key") }}
-        test:
+        tests:
           - not_null
-          - unique
+          - unique:
+              config:
+                where: "is_current_data = true"
 
       - name: country_code
         description: |

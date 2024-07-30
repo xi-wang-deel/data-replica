@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_accounts_region_product_monthly
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

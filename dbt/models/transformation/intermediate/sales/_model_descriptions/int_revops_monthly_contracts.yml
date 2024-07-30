@@ -1,0 +1,10 @@
+version: 2
+
+models:
+  - name: int_revops_monthly_contracts
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null

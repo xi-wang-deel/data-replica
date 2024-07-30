@@ -1,4 +1,4 @@
--- int_partnership_managers.sql
+-- int_partnership_managers
 
 {{ config(
     schema = 'salesforce',
@@ -100,4 +100,7 @@ final as (
     qualify row_number() over (partition by accounts.account_id order by ref_codes.account_created_at) = 1
 )
 
-select * from final
+select
+    *,
+    {{ dbt_utils.generate_surrogate_key(['account_id','partnership_manager_id', 'account_team_partnership_manager_id']) }} as unique_key
+from final

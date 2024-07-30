@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_looker_user_role_price
+    columns:
+      - name: unique_key
+        tests:
+          - not_null
+          - unique

@@ -58,5 +58,7 @@ final as (
     order by 2, 1
 )
 
-select *
+select
+    *,
+    {{ dbt_utils.generate_surrogate_key(['date', 'card_id', 'contractor_profile_id', 'team_id']) }} as unique_key
 from final

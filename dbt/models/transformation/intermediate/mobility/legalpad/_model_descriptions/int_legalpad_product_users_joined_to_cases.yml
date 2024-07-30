@@ -8,11 +8,17 @@ models:
       Table that joins Legalpad product users to cases for both beneficiaries and case owners.
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: user_id
         description: |
           {{ doc("user_id_lp") }}
         tests:
           - not_null
+
       - name: case_id
         description: |
           {{ doc("case_id_lp") }}

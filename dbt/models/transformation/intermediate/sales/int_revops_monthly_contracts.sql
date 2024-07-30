@@ -90,4 +90,7 @@ base_contracts as (--on fact_org_activity, we don't have contract info for premi
     group by 1, 2, 3
 )
 
-select * from base_contracts
+select
+    *,
+    {{ dbt_utils.generate_surrogate_key(['analysed_month', 'organization_id']) }} as unique_key
+from base_contracts

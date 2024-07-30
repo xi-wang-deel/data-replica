@@ -1,4 +1,4 @@
--- int_entity_onboarding_pivoted
+-- int_entity_onboarding_pivoted.sql
 
 {{
   config(

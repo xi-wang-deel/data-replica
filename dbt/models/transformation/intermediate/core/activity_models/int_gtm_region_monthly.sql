@@ -1,4 +1,4 @@
--- int_gtm_region_monthly.sql
+-- int_gtm_region_monthly
 
 {{ config(
     materialized = 'table',

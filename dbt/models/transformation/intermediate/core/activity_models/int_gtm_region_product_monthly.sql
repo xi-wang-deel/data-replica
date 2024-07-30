@@ -1,4 +1,4 @@
--- int_gtm_region_product_monthly.sql
+-- int_gtm_region_product_monthly
 {{ config(
     materialized = 'table',
     schema = 'core',

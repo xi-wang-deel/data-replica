@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_ba_benefit_enrollment_history
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

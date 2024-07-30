@@ -1,4 +1,4 @@
--- int_legalpad_product_users_joined_to_cases.sql
+-- int_legalpad_product_users_joined_to_cases
 
 {{
   config(
@@ -67,6 +67,7 @@ join_cases_to_owners as (
 
 join_customers_to_cases as (
     select
+        {{ dbt_utils.generate_surrogate_key(['users_clean.user_id', 'join_cases_to_owners.case_id']) }} as unique_key,
         users_clean.user_id,
         users_clean.user_type,
         users_clean.user_state,

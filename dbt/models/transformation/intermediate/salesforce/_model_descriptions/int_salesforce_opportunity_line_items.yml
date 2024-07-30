@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_salesforce_opportunity_line_items
+    columns:
+      - name: line_item_id
+        tests:
+          - unique
+          - not_null

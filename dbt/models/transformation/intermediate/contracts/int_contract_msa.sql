@@ -1,4 +1,4 @@
---int_contract_msa
+--int_contract_msa.sql
 
 {{ config(
     materialized = 'table',

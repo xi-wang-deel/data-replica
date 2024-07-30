@@ -168,6 +168,7 @@ rev_eor_revenues as ( -- only import revenue records for eor where related to ma
 )
 
 select
+    {{ dbt_utils.generate_surrogate_key(['r.report_id', 'r.invoice_id']) }} as unique_key,
     r.report_id,
     r.invoice_id,
     r.invoice_issued_at,

@@ -17,6 +17,9 @@ models:
       - name: prospect_id
         description: |
           {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: lead_id
         description: |

@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: int_opportunity_qualified_meeting_region_product_monthly
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

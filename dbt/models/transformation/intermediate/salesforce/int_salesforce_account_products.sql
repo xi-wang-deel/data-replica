@@ -1,4 +1,4 @@
--- int_salesforce_account_products.sql
+-- int_salesforce_account_products
 
 {{ config(
     schema = 'salesforce',

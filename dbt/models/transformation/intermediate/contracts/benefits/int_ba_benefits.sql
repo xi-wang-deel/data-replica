@@ -1,4 +1,4 @@
--- int_ba_benefits.sql
+-- int_ba_benefits
 
 {{ config(
     materialized = "table",

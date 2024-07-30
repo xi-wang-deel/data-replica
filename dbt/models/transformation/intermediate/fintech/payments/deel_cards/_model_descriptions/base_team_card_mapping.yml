@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: base_team_card_mapping
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

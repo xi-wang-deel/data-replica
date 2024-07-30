@@ -1,4 +1,4 @@
--- int_ba_benefit_enrollment_history.sql
+-- int_ba_benefit_enrollment_history
 
 {{ config(
     materialized = "table",

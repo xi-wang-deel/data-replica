@@ -12,11 +12,14 @@ models:
       Intermediate model storing information for equity feature with its attached contract.
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: equity_id
         description: |
           {{ doc("stg_deel_public__equities__equity_id") }}
-        tests:
-          - not_null
 
       - name: hris_profile_id
         description: |

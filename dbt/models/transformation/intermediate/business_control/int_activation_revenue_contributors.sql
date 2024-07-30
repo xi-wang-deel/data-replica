@@ -1,4 +1,4 @@
---int_activation_revenue_contributors.sql
+--int_activation_revenue_contributors
 {{
   config(
     materialized = 'table',

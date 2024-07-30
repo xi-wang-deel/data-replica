@@ -223,4 +223,7 @@ final as (
     group by 1, 2, 3, 4, 5, 6
 )
 
-select * from final
+select
+    *,
+    {{ dbt_utils.generate_surrogate_key(['analysed_month', 'organization_id', 'revenue_category']) }} as unique_key
+from final

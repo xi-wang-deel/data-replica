@@ -1,4 +1,4 @@
----int_activation_payable_contracts.sql
+---int_activation_payable_contracts
 {{
   config(
     materialized = 'view',

@@ -1,4 +1,4 @@
---int_accounts_region_product_monthly.sql
+--int_accounts_region_product_monthly
 
 {{ config(
     materialized = 'table',
