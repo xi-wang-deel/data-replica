@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: fact_integration_status_events
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    description: |
+      This table provides integration status events, with each row representing a single status event, including additional measures and timestamps for analysis.
+
+    columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: event_id
+        description: |
+          {{ doc("stg_deel_integrations__events__event_id") }}
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_uuid") }}
+
+      - name: old_integration_id
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+        
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_integrations__integration_schemas__integration_name") }}
+
+      - name: integration_category
+        description: |
+          {{ doc("stg_deel_integrations__integrations__integration_category") }}
+
+      - name: integration_status
+        description: |
+          {{ doc("fact_integration_status_events__integration_status") }}
+
+      - name: event_rank
+        description: |
+          {{ doc("fact_integration_status_events__event_rank") }}
+
+      - name: is_last_status
+        description: |
+          {{ doc("fact_integration_status_events__is_last_status") }}
+
+      - name: time_auth_required_to_restored_in_sec
+        description: |
+          {{ doc("fact_integration_status_events__time_auth_required_to_restored_in_sec") }}
+
+      - name: time_auth_required_to_deleted_in_sec
+        description: |
+          {{ doc("fact_integration_status_events__time_auth_required_to_deleted_in_sec") }}
+
+      - name: is_auth_required_now
+        description: |
+          {{ doc("fact_integration_status_events__is_auth_required_now") }}
+
+      - name: time_still_in_auth_required_in_min
+        description: |
+          {{ doc("fact_integration_status_events__time_still_in_auth_required_in_min") }}
+
+      - name: event_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
