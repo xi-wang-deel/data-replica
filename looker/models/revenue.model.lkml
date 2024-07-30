@@ -4,6 +4,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_contracts/*.view.lkml"
+include: "../views/dbt_contracts/*/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_eor/*.view.lkml"
@@ -191,8 +192,8 @@ explore: revenues {
     sql_on: ${eor_revenue_details.contract_id} = ${dim_eor_contracts.contract_id} ;;
   }
   join: revenue_contracts {
-    from: fact_contracts
-    fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group, revenue_contracts.client_legal_entity_id, revenue_contracts.is_hourly]
+    from: dim_contracts
+    fields: [revenue_contracts.status, revenue_contracts.count, revenue_contracts.contract_type_group, revenue_contracts.client_legal_entity_id, revenue_contracts.is_hourly_compensation]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${revenue_contracts.contract_id} ;;
@@ -206,7 +207,7 @@ explore: revenues {
   }
 
   join: contracts {
-    from: fact_contracts
+    from: dim_contracts
     fields: [contracts.status, contracts.is_shielded, contracts.is_premium, contracts.contract_type, contracts.admin_dash_link]
     type: left_outer
     relationship: many_to_one
@@ -256,7 +257,7 @@ explore: bod_revenues {}
 
 explore: saas_driver_tree {
   join: contracts {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     relationship: many_to_one
     sql_on: ${saas_driver_tree.contract_id} = ${contracts.contract_id} ;;
@@ -293,7 +294,7 @@ explore: saas_driver_tree {
 
 explore: shield_driver_tree {
   join: contracts {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     relationship: many_to_one
     sql_on: ${shield_driver_tree.contract_id} = ${contracts.contract_id} ;;
@@ -354,7 +355,7 @@ explore: fintech_driver_tree {
 
 explore: eor_driver_tree {
   join: contracts {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_driver_tree.contract_id} = ${contracts.contract_id} ;;

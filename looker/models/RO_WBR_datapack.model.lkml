@@ -4,6 +4,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
 include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
@@ -219,8 +220,8 @@ explore: revenue {
   }
 
   join: contracts {
-    from: fact_contracts
-    fields: [contracts.status, contracts.is_active_now, contracts.contract_type, contracts.contract_type_group, contracts.contract_label]
+    from: dim_contracts
+    fields: [contracts.status, contracts.is_active_now, contracts.contract_type, contracts.contract_type_group]
     type: left_outer
     relationship: many_to_one
     sql_on: ${eor_benefit_revenue_details.contract_id} = ${contracts.contract_id} ;;
