@@ -71,6 +71,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
 
+      - name: account_domain
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_domain") }}
+
       - name: opportunity_partner_owner_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}

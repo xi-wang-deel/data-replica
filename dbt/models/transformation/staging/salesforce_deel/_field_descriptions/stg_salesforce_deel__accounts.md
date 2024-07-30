@@ -216,3 +216,7 @@ Demandvase prediction score
 {% docs stg_salesforce_deel_accounts__demandbase_qualification_score %}
 Demandbase qualification score
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__account_domain %}
+Domain associated with the account, e.g. Product, Services
+{% enddocs %}

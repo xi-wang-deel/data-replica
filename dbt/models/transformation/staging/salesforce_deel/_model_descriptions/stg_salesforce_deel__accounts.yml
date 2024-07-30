@@ -93,6 +93,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_company_size_segment") }}
 
+      - name: account_domain
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_domain") }}
+
       - name: cs_customer_tier
         description: |
           {{ doc("stg_salesforce_deel_accounts__cs_customer_tier") }}
