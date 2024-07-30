@@ -4,6 +4,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
 include: "../views/dbt_okrs/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
@@ -23,10 +24,10 @@ explore: child_invoices {
     sql_on: ${child_invoices.team_id} = ${team.team_id} ;;
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.contract_id} = ${fact_contracts.contract_id};;
+    sql_on: ${child_invoices.contract_id} = ${dim_contracts.contract_id};;
   }
 
   join: organization {
@@ -83,18 +84,18 @@ explore: child_invoices {
 explore: withdrawals {
   sql_always_where: ${status} = 'paid' and ${paid_raw} is not null ;;
   label: "Public Relations Withdrawals"
-  join: fact_contracts {
+  join: dim_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${withdrawals.withdrawer_profile_id} = ${fact_contracts.worker_profile_id}
-    AND ${fact_contracts.is_latest_contract_for_worker} = true;;
+    sql_on: ${withdrawals.withdrawer_profile_id} = ${dim_contracts.worker_profile_id}
+    AND ${dim_contracts.is_latest_contract_for_worker} = true;;
   }
 
   join: contractor {
     from: dim_profile
     type: left_outer
     relationship: one_to_one
-    sql_on: ${fact_contracts.worker_profile_id} = ${contractor.profile_id} ;;
+    sql_on: ${dim_contracts.worker_profile_id} = ${contractor.profile_id} ;;
   }
 
   join: contractor_country {
@@ -108,7 +109,7 @@ explore: withdrawals {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.team_id} = ${team.team_id} ;;
+    sql_on: ${dim_contracts.team_id} = ${team.team_id} ;;
   }
 
   join: organization {

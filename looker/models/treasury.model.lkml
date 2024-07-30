@@ -4,6 +4,7 @@ connection: "snowflake_analytics"
 include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_payroll/payroll/base/fact_payslips.view.lkml"
 include: "../views/dbt_payroll/payroll/refined/+fact_payslips.view.lkml"
@@ -62,11 +63,11 @@ explore: financial_account {
       and ${reconciliations.deel_platform_id} = ${fact_payslips.payslip_id};;
     fields: [fact_payslips.payslip_id, fact_payslips.payslip_status]
   }
-  join: fact_contracts {
+  join: dim_contracts {
     type: left_outer
     view_label: "06. Fact Contracts"
     relationship: many_to_one
-    sql_on: ${fact_invoices.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${fact_invoices.contract_id} = ${dim_contracts.contract_id} ;;
   }
   join: withdrawals {
     type: left_outer

@@ -317,22 +317,22 @@ explore: child_invoices {
     sql_on: ${child_invoices.team_id} = ${team.team_id} ;;
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${child_invoices.contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   join: shield_deposit_refunds {
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_contracts.contract_id} = ${shield_deposit_refunds.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${shield_deposit_refunds.contract_id} ;;
   }
 
   join: shielded_contract_refund_methods {
     type: left_outer
     relationship: one_to_many
-    sql_on: ${fact_contracts.contract_id} = ${shielded_contract_refund_methods.contract_id} ;;
+    sql_on: ${dim_contracts.contract_id} = ${shielded_contract_refund_methods.contract_id} ;;
   }
 
   join: organization {
@@ -479,10 +479,10 @@ explore: parent_invoices {
     sql_on: ${child_invoices.team_id} = ${team.team_id} ;;
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${child_invoices.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${child_invoices.contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   join: dim_eor_contracts {
@@ -490,7 +490,7 @@ explore: parent_invoices {
     fields: [dim_eor_contracts.eor_id]
     type: left_outer
     relationship: one_to_one
-    sql_on:  ${dim_eor_contracts.contract_id} = ${fact_contracts.contract_id};;
+    sql_on:  ${dim_eor_contracts.contract_id} = ${dim_contracts.contract_id};;
   }
 
   join: organization {
@@ -723,7 +723,7 @@ explore: payments_method_validations {
     sql_on: ${withdrawal_notifications.payment_id} = ${withdrawals_payments.payment_id};;
   }
   join: contractor_contracts {
-    from:  fact_contracts
+    from: dim_contracts
     type: left_outer
     relationship: many_to_many
     sql_on: ${payments_method.profile_id} = ${contractor_contracts.worker_profile_id};;
@@ -781,7 +781,7 @@ explore: fact_poa_verifications {
     sql_on: ${poa_documents.profile_id} = ${fact_poa_verifications.profile_id} ;;
   }
   join: contracts {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     relationship: one_to_many
     sql_on: ${contracts.worker_profile_id} = ${contractor.profile_id} ;;
@@ -1378,10 +1378,10 @@ explore: fact_invoices {
     sql_on: ${fact_invoices.invoice_id} = ${credit_notes.refund_for} ;;
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_invoices.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${fact_invoices.contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   join: organization {

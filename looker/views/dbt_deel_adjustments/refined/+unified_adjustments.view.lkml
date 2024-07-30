@@ -45,7 +45,7 @@ view: +unified_adjustments {
 
   measure: count_active_organizations {
     type: count_distinct
-    sql: ${fact_contracts.organization_id} ;;
+    sql: ${dim_contracts.organization_id} ;;
     description: "The distinct number of organizations submitted adjustments"
     drill_fields: [detail*]
   }

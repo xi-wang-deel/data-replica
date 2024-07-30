@@ -5,6 +5,7 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_admin/*.view.lkml"
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_fintech/base/*.view.lkml"
 include: "../views/dbt_fintech/refined/*.view.lkml"
@@ -39,24 +40,24 @@ explore: dim_profile {
     relationship: one_to_many
     sql_on: ${dim_advance_user.contractor_id} = ${fact_advances.contractor_id} ;;
   }
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
-    from: fact_contracts
+    from: dim_contracts
     relationship: many_to_one
-    sql_on: ${fact_advances.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${fact_advances.contract_id} = ${dim_contracts.contract_id} ;;
   }
   join: clients {
     view_label: "Clients"
     from: dim_profile
     relationship: many_to_one
-    sql_on: ${fact_contracts.client_profile_id} = ${clients.profile_id} ;;
+    sql_on: ${dim_contracts.client_profile_id} = ${clients.profile_id} ;;
   }
   join: dim_organization {
     view_label: "Organizations"
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_organization.id} = ${fact_contracts.organization_id} ;;
+    sql_on: ${dim_organization.id} = ${dim_contracts.organization_id} ;;
   }
   join: fact_work_statements {
     view_label: "Work Statements"
@@ -112,11 +113,11 @@ explore: fact_cards {
     relationship: many_to_one
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on:${contractor.profile_id} = ${fact_contracts.worker_profile_id}
-      AND ${fact_contracts.is_latest_contract_for_worker} = true;;
+    sql_on:${contractor.profile_id} = ${dim_contracts.worker_profile_id}
+      AND ${dim_contracts.is_latest_contract_for_worker} = true;;
   }
 
   join: contractor_country {
@@ -130,7 +131,7 @@ explore: fact_cards {
     from: dim_team
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.team_id} = ${team.team_id} ;;
+    sql_on: ${dim_contracts.team_id} = ${team.team_id} ;;
   }
 
   join: organization {
@@ -214,10 +215,10 @@ explore: invoices {
     relationship: one_to_many
     sql_on: ${invoices.invoice_id} = ${invoice_event_log.invoice_id} ;;
   }
-  join: fact_contracts {
+  join: dim_contracts {
     type: left_outer
     relationship: many_to_one
-    sql_on: ${invoices.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${invoices.contract_id} = ${dim_contracts.contract_id} ;;
   }
   join: team {
     from: dim_team
@@ -268,11 +269,11 @@ explore: unified_adjustments {
   from: unified_adjustments
   label: "Unified Adjustments"
   view_label: "» Unified Adjustments"
-  join: fact_contracts {
-    from: fact_contracts
+  join: dim_contracts {
+    from: dim_contracts
     view_label: "Contracts"
     relationship: many_to_one
-    sql_on: ${unified_adjustments.contract_oid} =  ${fact_contracts.contract_oid};;
+    sql_on: ${unified_adjustments.contract_oid} =  ${dim_contracts.contract_oid};;
   }
   join: dim_organization {
     from: dim_organization

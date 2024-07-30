@@ -7,6 +7,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_zendesk/*/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 # Specific includes, order alphabetically
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
@@ -374,7 +375,7 @@ explore: fact_referral_invitations {
   }
 
   join: contracts {
-    from: fact_contracts
+    from: dim_contracts
     relationship: one_to_many
     sql_on: ${fact_referral_invitations.invitee_profile_id} = ${contracts.client_profile_id} ;;
   }
