@@ -63,7 +63,9 @@ final as (
         array_unique_agg(split(table_path, ' -> ')[0]) as source_tables,
         boolor_agg(is_sensitive) as is_sensitive
     from network_cte
-    where table_reference not like 'RAW.%'
+    where
+        table_reference not like 'RAW.%'
+        and table_reference not like 'TRANSFORMATION.DBT_%' -- Old Intermediate Model Convention
     group by all
 )
 
