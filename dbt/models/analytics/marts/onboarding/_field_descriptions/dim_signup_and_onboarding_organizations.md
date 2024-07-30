@@ -180,3 +180,7 @@ Boolean which indiciates if the organization has completed all the onboarding st
 {% docs dim_signup_and_onboarding_organizations__is_signup_completed %}
 Boolean which indiciates if the organization has completed all the signup steps
 {% enddocs %}
+
+{% docs dim_signup_and_onboarding_organizations__is_onboarded_using_new_framework %}
+Boolean which indiciates if the organization began onboarding after the migration to the new framework was completed
+{% enddocs %}

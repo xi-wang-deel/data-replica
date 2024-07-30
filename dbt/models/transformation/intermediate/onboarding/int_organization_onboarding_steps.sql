@@ -35,7 +35,7 @@ new_onboarding_framework_org_events as ( -- obtaining the onboarding steps from 
     select
         entity.external_id as organization_id,
         lower(replace(default_step.title, ' ', '_')) as current_step,
-        coalesce(step.completed_at::timestamp, checklist.completed_at::timestamp) as current_step_completed_at,
+        step.completed_at::timestamp as current_step_completed_at,
         lower(replace(product.product_name, ' ', '_')) as checklist_type
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
         inner join {{ ref('stg_deel_onboarding__steps') }} as step
@@ -50,7 +50,7 @@ new_onboarding_framework_org_events as ( -- obtaining the onboarding steps from 
             on active_product.product_id = product.product_id
     where
         lower(step.status) = 'done'
-        and coalesce(step.completed_at::timestamp, checklist.completed_at::timestamp) is not null
+        and step.completed_at::timestamp is not null
         and lower(entity.type) = 'organization'
     -- fetching the most recent step
     qualify

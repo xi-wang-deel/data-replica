@@ -192,3 +192,7 @@ models:
       - name: is_signup_completed
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__is_signup_completed") }}
+      
+      - name: is_onboarded_using_new_framework
+        description: |
+          {{ doc("dim_signup_and_onboarding_organizations__is_onboarded_using_new_framework") }}

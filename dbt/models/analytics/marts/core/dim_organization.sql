@@ -153,7 +153,7 @@ count_country_eor_by_org as (
 organization_onboarding as (
     select
         organization_id,
-        set_up_basics_completed_at::timestamp_ntz as onboarding_check_list_completed_at
+        onboarding_completed_at::timestamp_ntz as onboarding_check_list_completed_at
     from {{ ref('dim_signup_and_onboarding_organizations') }}
 ),
 
