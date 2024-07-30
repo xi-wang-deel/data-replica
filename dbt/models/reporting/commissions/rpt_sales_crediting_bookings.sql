@@ -25,8 +25,7 @@ override_mapped_audit_log_bookings as (select * from {{ source('google_sheets','
 sales_crediting_bookings_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
     select
         * exclude (partition_date),
-        partition_date as snapshot_date,
-        false as is_live
+        partition_date as snapshot_date
     from rpt_sales_crediting_bookings_original_daily
     where
         dayofweekiso(partition_date) not in (6, 7) -- Remove weekend snapshots
@@ -35,15 +34,104 @@ sales_crediting_bookings_frozen as ( -- Get the snapshot of each month on the 3 
 ),
 
 sales_crediting_bookings as ( -- Fallback for all months where we don't have a frozen month
-    select *
+    select
+        uid,
+        coalesce(is_credited, true) as is_credited,
+        is_product_credit_eligible,
+        is_signed,
+        is_synced,
+        is_payment_initiated,
+        has_valid_contract,
+        crediting_month,
+        account_id,
+        organization_id,
+        company_name,
+        opportunity_id,
+        quote_number,
+        quote_status,
+        coalesce(prepaid_contract::string, prepaid_contract_ids) as prepaid_contract_ids,
+        crediting_owner_type,
+        original_credited_owner_id,
+        coalesce(billing_frequency, quote_payment_frequency) as quote_payment_frequency,
+        quote_agreement_term,
+        product_name_sfdc,
+        coalesce(product, product_category_comp) as product_category_comp,
+        product_credit_type,
+        is_product_sor,
+        closed_won_date,
+        signed_date,
+        coalesce(contract_created_at::date, first_contract_created_date) as first_contract_created_date,
+        coalesce(first_payment_at::date, first_payment_date) as first_payment_date,
+        credit_at,
+        year_1,
+        year_2,
+        year_3,
+        year_4,
+        year_5,
+        segment,
+        region,
+        sub_region,
+        credited_owner_team,
+        credited_owner_name,
+        credited_owner_email,
+        credited_owner_manager,
+        credited_owner_manager_email_deelhr,
+        credited_owner_job_title,
+
+        snapshot_date,
+        false as is_live
+
     from sales_crediting_bookings_frozen
 
     union all
 
     select
-        *,
+        uid,
+        is_credited,
+        is_product_credit_eligible,
+        is_signed,
+        is_synced,
+        is_payment_initiated,
+        has_valid_contract,
+        crediting_month,
+        account_id,
+        organization_id,
+        company_name,
+        opportunity_id,
+        quote_number,
+        quote_status,
+        prepaid_contract_ids,
+        crediting_owner_type,
+        original_credited_owner_id,
+        quote_payment_frequency,
+        quote_agreement_term,
+        product_name_sfdc,
+        product_category_comp,
+        product_credit_type,
+        is_product_sor,
+        closed_won_date,
+        signed_date,
+        first_contract_created_date,
+        first_payment_date,
+        credit_at,
+        year_1,
+        year_2,
+        year_3,
+        year_4,
+        year_5,
+        segment,
+        region,
+        sub_region,
+        credited_owner_team,
+        credited_owner_name,
+        credited_owner_email,
+        credited_owner_manager,
+        credited_owner_manager_email_deelhr,
+        credited_owner_job_title,
+
         current_date as snapshot_date,
         true as is_live
+
     from rpt_sales_crediting_bookings_original
     where crediting_month not in (select distinct crediting_month from sales_crediting_bookings_frozen)
 ),
@@ -61,31 +149,39 @@ pre_audit as (
 audit_overrides as (
     select
         {{ dbt_utils.generate_surrogate_key(['la.organization_id', 'la.prepaid_contract', 'la.product', 'la._row']) }} as uid,
+        true as is_credited,
+        null as is_product_credit_eligible,
+        null as is_signed,
+        null as is_synced,
+        null as is_payment_initiated,
+        null as has_valid_contract,
         la.crediting_month,
         la.account_id,
+        la.organization_id,
         la.company_name,
+        la.opportunity_id,
+        null as quote_number,
+        null as quote_status,
+        la.prepaid_contract::string as prepaid_contract_ids,
         la.crediting_owner_type,
         la.credited_owner_id,
-        la.organization_id,
-        la.prepaid_contract,
-        la.opportunity_id,
-        la.contract_status,
-        la.billing_frequency,
-        la.product,
-        la.amount_source,
-        null as crediting_window_start,
-        null as crediting_window_end,
-        la.contract_start_date,
-        la.contract_end_date,
+        la.billing_frequency as quote_payment_frequency,
+        null as quote_agreement_term,
+        null as product_name_sfdc,
+        la.product as product_category_comp,
+        null as product_credit_type,
+        null as is_product_sor,
+        null as closed_won_date,
         la.signed_date,
-        la.contract_created_at,
-        la.first_payment_at,
+        la.contract_created_at::date as first_contract_created_date,
+        la.first_payment_at::date as first_payment_date,
         la.credit_at,
         la.year_1,
         la.year_2,
         la.year_3,
         la.year_4,
         la.year_5,
+
         om.segment,
         om.region,
         om.sub_region,
@@ -93,9 +189,9 @@ audit_overrides as (
         om.owner_name as credited_owner_name,
         om.owner_email as credited_owner_email,
         om.owner_manager_sfdc as credited_owner_manager,
-        om.owner_current_manager_email_deelhr as credited_owner_current_manager_email_deelhr,
+        om.owner_current_manager_email_deelhr as credited_owner_manager_email_deelhr,
         om.credited_owner_job_title,
-        null as credit_status,
+
         current_date as snapshot_date,
         true as is_live,
         false as is_window_exception,
@@ -118,10 +214,13 @@ unified as (
 
 final as (
     select
-        row_number() over (order by contract_created_at, prepaid_contract, product, crediting_owner_type, amount_source, audit_file_row) as id,
+        row_number() over (order by crediting_month, credit_at, opportunity_id, product_name_sfdc, crediting_owner_type, audit_file_row) as id,
         *
     from unified
-    where credit_at >= '2024-05-01' -- Show only May forward
+    where (
+        credit_at >= '2024-06-01' -- Show only May forward
+        or credit_at is null
+    )
 )
 
 select * from final
