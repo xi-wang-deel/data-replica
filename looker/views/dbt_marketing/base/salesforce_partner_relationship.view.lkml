@@ -75,6 +75,12 @@ view: salesforce_partner_relationship {
     description: "Channel associated with the partner account, based on Account object in Salesforce"
   }
 
+  dimension: account_domain {
+    type: string
+    sql: ${TABLE}.partner_channel ;;
+    description: "Domain associated with the account, e.g. Product, Services"
+  }
+
   dimension: partner_sub_channel {
     type: string
     sql: ${TABLE}.partner_sub_channel ;;
