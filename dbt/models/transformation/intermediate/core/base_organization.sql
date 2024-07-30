@@ -206,7 +206,7 @@ poc_assigned as ( -- officially set POCs
 
 poc_default as ( -- if no POC is assigned, use the organization admin
     select
-        org_profiles.organization_id as organization_id,
+        org_profiles.organization_id,
         profile.first_name as poc_first_name,
         profile.last_name as poc_last_name,
         profile.email as poc_email,
@@ -225,7 +225,7 @@ poc_default as ( -- if no POC is assigned, use the organization admin
 
 poc_aggregated as ( -- combine the assigned and default POCs, preferring the assigned ones
     select
-        poc_default.organization_id as organization_id,
+        poc_default.organization_id,
         coalesce(poc_assigned.poc_email, poc_default.poc_email) as poc_email,
         coalesce(poc_assigned.poc_last_name, poc_default.poc_last_name) as poc_first_name,
         coalesce(poc_assigned.poc_first_name, poc_default.poc_first_name) as poc_last_name,
@@ -312,7 +312,7 @@ auto_billing_enabled as (
 
 first_and_last_paid_invoice_per_org as (
     select
-        dt.organization_id,
+        coalesce(dt.organization_id, ins.organization_id) as organization_id,
         min(
             iff(
                 ins.is_paid = true and ins.type in (
@@ -340,7 +340,7 @@ first_and_last_paid_invoice_per_org as (
         )::date as last_payment_date_including_deposits,
         min(ins.first_due_date) as first_due_date
     from {{ ref('base_invoices') }} as ins
-        inner join {{ ref('stg_deel_public__teams') }} as dt
+        left join {{ ref('stg_deel_public__teams') }} as dt
             on ins.team_id = dt.team_id
     group by 1
 ),
@@ -565,7 +565,7 @@ final as (
         salesforce_accounts.company_segment,
         coalesce(salesforce_accounts.company_size_segment, 'No SF Data') as company_size_segment,
         salesforce_accounts.account_csm_segment, -- this is a segmenting specific to cs team
-        salesforce_accounts.industry as industry,
+        salesforce_accounts.industry,
         salesforce_accounts.account_owner,
         salesforce_accounts.account_owner_email,
         salesforce_accounts.account_owner_region,
