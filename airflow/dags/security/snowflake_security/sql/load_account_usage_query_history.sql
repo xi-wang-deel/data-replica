@@ -1,7 +1,8 @@
-{% from 'vars.jinja' import warehouse_, account_usage_query_history_table, account_usage_query_history_view with context %}
+{% from 'vars.jinja' import warehouse_, account_usage_query_history_table, account_usage_query_history_view, run_id with context %}
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set account_usage_query_history_table = account_usage_query_history_table | default("placeholder") %}
 {% set account_usage_query_history_view = account_usage_query_history_view | default("placeholder") %}
+{% set run_id = run_id | default("placeholder") %}
 
 use role monitoring;
 use warehouse {{ warehouse_ }};
@@ -152,7 +153,7 @@ select
     query_hash_version,
     query_parameterized_hash,
     query_parameterized_hash_version,
-    'AIRFLOW',
+    '{{ run_id }}' as run_id,
     current_timestamp
 from
     snowflake.account_usage.query_history

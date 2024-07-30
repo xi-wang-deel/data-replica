@@ -1,6 +1,7 @@
-{% from 'vars.jinja' import warehouse_, grants_table with context %}
+{% from 'vars.jinja' import warehouse_, grants_table, run_id with context %}
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set grants_table = grants_table | default("placeholder") %}
+{% set run_id = run_id | default("placeholder") %}
 
 {% set grant_type = ti.task_id.split(".")[0] | default("placeholder") %}
 {% set name_list = ti.xcom_pull(task_ids=grant_type ~ ".ingest_" ~ grant_type) | default("placeholder") %}
@@ -37,7 +38,7 @@ use warehouse {{ warehouse_ }};
         "granted_by",
         "granted_by_role_type",
         'on_user',
-        'AIRFLOW',
+        '{{ run_id }}' as run_id,
         current_timestamp
     from table(result_scan(last_query_id()));
 {% endfor %}
@@ -65,7 +66,7 @@ use warehouse {{ warehouse_ }};
         "grantee_name",
         "granted_by",
         'to_user',
-        'AIRFLOW',
+        '{{ run_id }}' as run_id,
         current_timestamp
     from table(result_scan(last_query_id()));
 {% endfor %}

@@ -61,10 +61,9 @@ with DAG(
                 sql=f"sql/load_{grant_type}.sql",
                 snowflake_conn_id="snowflake_security_conn",
             )
-            archive_type = "grants"
+            archive_type = 'admin' if grant_type == "account_usage_query_history" else "grants"
             if grant_type not in [
                 "access_history",
-                "account_usage_query_history",
                 "warehouses",
                 "users",  # TODO: Added because we have lots of users and it should be reduced before removing it
                 "roles",  # TODO: Added because we have lots of roles and timing out

@@ -1,6 +1,7 @@
-{% from 'vars.jinja' import warehouse_, access_history_table with context %}
+{% from 'vars.jinja' import warehouse_, access_history_table, run_id with context %}
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set access_history_table = access_history_table | default("placeholder") %}
+{% set run_id = run_id | default("placeholder") %}
 
 use role monitoring;
 use warehouse {{ warehouse_ }};
@@ -27,7 +28,7 @@ select
     tbl.objects_modified,
     tbl.object_modified_by_ddl,
     tbl.policies_referenced,
-    'AIRFLOW' as run_id,
+    '{{ run_id }}' as run_id,
     current_timestamp as run_timestamp
 from snowflake.account_usage.access_history as tbl
 where

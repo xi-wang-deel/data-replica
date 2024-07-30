@@ -1,7 +1,8 @@
-{% from 'vars.jinja' import warehouse_, users_table, users_active_view with context %}
+{% from 'vars.jinja' import warehouse_, users_table, users_active_view, run_id with context %}
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set users_table = users_table | default("placeholder") %}
 {% set users_active_view = users_active_view | default("placeholder") %}
+{% set run_id = run_id | default("placeholder") %}
 
 use role monitoring;
 use warehouse {{ warehouse_ }};
@@ -67,7 +68,7 @@ select
     "locked_until_time",
     "has_password",
     "has_rsa_public_key",
-    'AIRFLOW',
+    '{{ run_id }}' as run_id,
     current_timestamp
 from table(result_scan(last_query_id()));
 

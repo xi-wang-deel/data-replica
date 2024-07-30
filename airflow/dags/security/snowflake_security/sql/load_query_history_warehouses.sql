@@ -1,7 +1,8 @@
-{% from 'vars.jinja' import warehouse_, query_history_table, query_history_view with context %}
+{% from 'vars.jinja' import warehouse_, query_history_table, query_history_view, run_id with context %}
 {% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set query_history_table = query_history_table | default("placeholder") %}
 {% set query_history_view = query_history_view | default("placeholder") %}
+{% set run_id = run_id | default("placeholder") %}
 
 {% set _type = ti.task_id.split(".")[0] | default("placeholder") %}
 {% set name_list = ti.xcom_pull(task_ids=_type ~ ".ingest_" ~ _type) | default("placeholder") %}
@@ -101,7 +102,7 @@ use warehouse {{ warehouse_ }};
         a.external_function_total_sent_bytes,
         a.external_function_total_received_bytes,
         a.is_client_generated_statement,
-        'AIRFLOW',
+        '{{ run_id }}' as run_id,
         current_timestamp
     from
         table(snowflake.information_schema.query_history_by_warehouse(

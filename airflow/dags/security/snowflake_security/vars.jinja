@@ -1,12 +1,16 @@
 {% set warehouse_ = "MONITORING" | default("placeholder") %}
+{% set run_id = run_id | default("placeholder") %}
 
 {% set roles_table = "raw.security_monitoring.t_roles_archive" | default("placeholder") %}
 {% set users_table = "raw.security_monitoring.t_users_archive" | default("placeholder") %}
 {% set grants_table = "raw.security_monitoring.t_grants_archive" | default("placeholder") %}
 {% set warehouse_table = "raw.security_monitoring.t_warehouse_archive" | default("placeholder") %}
 {% set query_history_table = "raw.security_monitoring.t_query_history_archive" | default("placeholder") %}
+{% set admin_query_history_table = "raw.security_monitoring.t_query_history_archive" | default("placeholder") %}
 {% set access_history_table = "raw.security_monitoring.t_access_history_archive" | default("placeholder") %}
 {% set account_usage_query_history_table = "raw.security_monitoring.t_account_usage_query_history_archive" | default("placeholder") %}
+{% set admin_account_usage_query_history_table = "raw.security_monitoring.t_admin_account_usage_query_history_archive" | default("placeholder") %}
+{% set admin_account_usage_query_history_view = "raw.security_monitoring.admin_account_usage_query_history_archive" | default("placeholder") %}
 {% set roles_view = "raw.security_monitoring.roles_archive" | default("placeholder") %}
 {% set roles_active_view = "raw.security_monitoring.roles_active" | default("placeholder") %}
 {% set users_view = "raw.security_monitoring.users_archive" | default("placeholder") %}
