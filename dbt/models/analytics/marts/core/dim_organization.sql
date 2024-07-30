@@ -211,15 +211,21 @@ org_ent_nam as (
 --------- Payroll and Payment Milestones -------------
 payroll_payment_milestones as (
     select
-        organization_id,
-        count(distinct iff(has_milestone_due_today = true, payroll_legal_entity_id, null)) as count_gp_entities_milestone_due_today,
-        count(distinct iff(has_milestone_overdue = true, payroll_legal_entity_id, null)) as count_gp_entities_milestone_overdue,
-        count(distinct iff(has_submission_milestone_overdue = true, payroll_legal_entity_id, null)) as count_gp_entities_submission_milestone_overdue,
-        count(distinct iff(has_approval_milestone_overdue = true, payroll_legal_entity_id, null)) as count_gp_entities_approval_milestone_overdue,
-        count(distinct iff(has_payment_milestone_overdue = true, payroll_legal_entity_id, null))
+        pc.organization_id,
+        count(distinct iff(pc.has_milestone_due_today = true and ent.is_payroll_entity_setting_active, pc.payroll_legal_entity_id, null))
+            as count_gp_entities_milestone_due_today,
+        count(distinct iff(pc.has_milestone_overdue = true and ent.is_payroll_entity_setting_active, pc.payroll_legal_entity_id, null))
+            as count_gp_entities_milestone_overdue,
+        count(distinct iff(pc.has_submission_milestone_overdue = true and ent.is_payroll_entity_setting_active, pc.payroll_legal_entity_id, null))
+            as count_gp_entities_submission_milestone_overdue,
+        count(distinct iff(pc.has_approval_milestone_overdue = true and ent.is_payroll_entity_setting_active, pc.payroll_legal_entity_id, null))
+            as count_gp_entities_approval_milestone_overdue,
+        count(distinct iff(pc.has_payment_milestone_overdue = true and ent.is_payroll_entity_setting_active, pc.payroll_legal_entity_id, null))
             as count_gp_entities_payment_receipt_milestone_overdue
-    from {{ ref('fact_payroll_cycles') }}
-    where experience_type = 'GP'
+    from {{ ref('fact_payroll_cycles') }} as pc
+        left join {{ ref('dim_gp_entities') }} as ent
+            on pc.payroll_legal_entity_id = ent.payroll_legal_entity_id
+    where pc.experience_type = 'GP'
     group by 1
 ),
 
@@ -269,7 +275,7 @@ final as (
         base_organization.company_segment,
         base_organization.company_size_segment,
         base_organization.account_csm_segment, -- this is a segmenting specific to cs team
-        base_organization.industry as industry,
+        base_organization.industry,
         base_organization.account_owner,
         base_organization.account_owner_email,
         base_organization.account_owner_region,
@@ -367,13 +373,13 @@ final as (
         organization_revenues_monthly_previous.latest_saas_revenue_change as latest_revenue_saas_change,
         organization_revenues_monthly_previous.saas_revenue_in_usd
         - organization_revenues_monthly_previous.previous_saas_revenue_in_usd as latest_revenue_saas_diff,
-        organization_revenues_monthly_previous.latest_revenue_change as latest_revenue_change,
+        organization_revenues_monthly_previous.latest_revenue_change,
         organization_revenues_monthly_previous.revenue_in_usd as last_month_revenue,
         organization_revenues_monthly_previous.saas_revenue_in_usd as last_month_revenue_saas,
         organization_revenues_monthly_previous.gp_revenue_in_usd as last_month_revenue_gp,
         organization_revenues_monthly_previous.peo_revenue_in_usd as last_month_revenue_peo,
         organization_revenues_monthly_previous.non_saas_revenue_in_usd as last_month_revenue_non_saas,
-        organization_saas_revenue_latest_6months.saas_revenue_latest_6months as saas_revenue_latest_6months,
+        organization_saas_revenue_latest_6months.saas_revenue_latest_6months,
         organization_revenues_monthly_current.total_revenue_in_usd as total_revenue,
         organization_revenues_monthly_current.total_saas_revenue_in_usd as total_revenue_saas,
         organization_revenues_monthly_current.total_eor_revenue_in_usd as total_revenue_eor,

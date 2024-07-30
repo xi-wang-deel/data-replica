@@ -236,23 +236,23 @@ Date the organization has completed all onboarding steps on the platform
 {% enddocs %}
 
 {% docs deel_public_organization__count_gp_entities_milestone_due_today %}
-Number of GP entities with a payroll or payment milestones due today
+Number of active GP entities with a payroll or payment milestones due today. An active GP entity means the entity has at least one payroll settings (pay group) active 
 {% enddocs %}
 
 {% docs deel_public_organization__count_gp_entities_milestone_overdue %}
-Number of GP entities with a payroll or payment milestones overdue
+Number of GP entities with a payroll or payment milestones overdue An active GP entity means the entity has at least one payroll settings (pay group) active
 {% enddocs %}
 
 {% docs deel_public_organization__count_gp_entities_submission_milestone_overdue %}
-Number of GP entities with a submission milestones overdue
+Number of GP entities with a submission milestones overdue. An active GP entity means the entity has at least one payroll settings (pay group) active
 {% enddocs %}
 
 {% docs deel_public_organization__count_gp_entities_approval_milestone_overdue %}
-Number of GP entities with a approval milestones overdue
+Number of GP entities with a approval milestones overdue. An active GP entity means the entity has at least one payroll settings (pay group) active
 {% enddocs %}
 
 {% docs deel_public_organization__count_gp_entities_payment_receipt_milestone_overdue %}
-Number of GP entities with a payment receipt milestones overdue
+Number of GP entities with a payment receipt milestones overdue. An active GP entity means the entity has at least one payroll settings (pay group) active
 {% enddocs %}
 
 {% docs dim_organization__active_gp_country_codes_list %}
