@@ -14,6 +14,10 @@ accounts as (
     select * from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
+opportunities as (
+    select * from {{ ref('stg_salesforce_deel__opportunities') }}
+),
+
 final as (
     select
         pr.partner_relationship_id,
@@ -21,8 +25,10 @@ final as (
         pr.partner_account_owner_manager_id,
         pr.partner_account_owner_id,
         pr.partner_account_id,
+        o.opportunity_owner_id as opportunity_partner_owner_id,
 
         -- Strings
+        a.account_name as partner_account_name,
         a.partner_channel,
         a.partner_sub_channel,
         a.partner_lead_source,
@@ -38,6 +44,8 @@ final as (
         partner_relationship as pr
         left join accounts as a
             on pr.partner_account_id = a.account_id
+        left join opportunities as o
+            on pr.opportunity_id = o.opportunity_id
 )
 
 

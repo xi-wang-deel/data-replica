@@ -70,3 +70,12 @@ models:
       - name: partner_manager_attribution_value
         description: |
           {{ doc("stg_salesforce_deel_partner_relationship__partner_attribution_value") }}
+
+      - name: opportunity_partner_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+
+      - name: partner_account_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}  
+
