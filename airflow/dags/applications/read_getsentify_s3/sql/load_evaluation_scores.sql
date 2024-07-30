@@ -6,7 +6,9 @@
 {% set days = days | default("placeholder") %}
 {% set temp_table = temp_evaluation_scores_table | default("placeholder") %}
 {% set warehouse_ = warehouse_ | default("placeholder") %}
+use role loader;
 use warehouse {{ warehouse_ }};
+use schema raw.api;
 create temporary table {{ temp_table }} (data variant);
 begin transaction;
 {% for day in days %}

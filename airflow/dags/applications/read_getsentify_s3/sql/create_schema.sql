@@ -8,6 +8,7 @@
 
 use role loader;
 use warehouse {{ warehouse_ }};
+use schema raw.api;
 
 create stage if not exists {{ stage_ }}
     URL = '{{ url_ }}'
