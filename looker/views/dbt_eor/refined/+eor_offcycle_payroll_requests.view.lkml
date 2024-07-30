@@ -229,6 +229,6 @@ view: +eor_offcycle_payroll_requests {
 ############## SETS ###################
 
   set:  drill_set {
-    fields: [one_off_payment_id, request_status, employment_country, submitted_time, payroll_event_state, cycle_closed_time, payment_request_status, payment_completed_time]
+    fields: [one_off_payment_id, request_status, employment_country, submitted_time, payroll_event_state, cycle_closed_time, payment_request_status, payment_completed_time, payroll_event_id]
   }
 }

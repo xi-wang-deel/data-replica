@@ -431,6 +431,25 @@ explore: fact_payroll_entities_activity  {
     sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [
+      dim_organization.organization_id,
+      dim_organization.legal_company_name,
+      dim_organization.company_name,
+      dim_organization.company_segment,
+      dim_organization.company_type,
+      dim_organization.billing_country_code,
+      dim_organization.legal_entity_country_code,
+      dim_organization.company_size,
+      dim_organization.account_csm_segment,
+      dim_organization.industry
+      ]
+  }
+
 }
 
 explore: fact_g2n_generation {

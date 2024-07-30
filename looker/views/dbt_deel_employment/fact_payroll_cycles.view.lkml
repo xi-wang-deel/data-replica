@@ -50,6 +50,10 @@ view: fact_payroll_cycles {
     group_label: "ID"
     type: string
     sql: ${TABLE}.payroll_event_id ;;
+    link: {
+      label: "Go to Admin"
+      url: "https://admin.deel.network/payroll/{{experience_type_lower}}/cycles/{{value}}"
+    }
     description: "Identify the payroll event (cycle)"
   }
 
@@ -155,6 +159,14 @@ view: fact_payroll_cycles {
     type: string
     group_label: "Payroll Information"
     sql: ${TABLE}.experience_type ;;
+    description: "Identifies the type of experience (GP or EOR) these settings refer to"
+  }
+
+  dimension: experience_type_lower {
+    type: string
+    hidden: yes
+    group_label: "Payroll Information"
+    sql: lower(${TABLE}.experience_type) ;;
     description: "Identifies the type of experience (GP or EOR) these settings refer to"
   }
 

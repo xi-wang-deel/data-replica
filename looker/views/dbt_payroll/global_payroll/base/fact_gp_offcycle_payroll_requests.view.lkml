@@ -131,6 +131,10 @@ view: fact_gp_offcycle_payroll_requests {
   dimension: payroll_event_id {
     type: string
     sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
+    link: {
+      label: "Go to Admin"
+      url: "https://admin.deel.network/payroll/gp/cycles/{{value}}"
+    }
   }
 
   dimension: payroll_event_state {
