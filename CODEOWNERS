@@ -63,7 +63,7 @@ dbt/models/transformation/intermediate/core/base_invoices.sql @trevor-pahigian-d
 /dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql @orest-tokovenko-deel @trevor-pahigian-deel @elijah-evans-deel
 
 # All Sales Commission DBT models require Juliano or Floss's approval because this affects Commission reporting in Admin
-dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel
+dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel @elijah-evans-deel @trevor-pahigian-deel
 
 
 # All Looker view changes to EOR require EOR Data Analytics approval
