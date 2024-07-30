@@ -101,10 +101,10 @@ view: fact_looker_looks {
     description: "Boolean flagging if element was used in the last 90 days"
   }
 
-  dimension: days_since_last_accessed_at {
+  dimension: days_since_last_accessed {
     type: number
-    sql: ${TABLE}.days_since_last_accessed_at ;;
-    description: "Timestamp of the last time the Look was accessed."
+    sql: ${TABLE}.days_since_last_accessed ;;
+    description: "Total days since the last time the Look was accessed."
   }
 
   dimension_group: last_accessed_at {
