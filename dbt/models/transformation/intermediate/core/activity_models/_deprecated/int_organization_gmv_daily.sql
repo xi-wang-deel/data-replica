@@ -4,7 +4,8 @@
   config(
     materialized = 'table',
     schema = 'core',
-    tags = ['daily', 'core']
+    tags = ['daily', 'core'],
+    enabled = False
   )
 }}
 
@@ -34,8 +35,8 @@ invoice_gmv_metrics as ( -- define KPIs for gmv metrics
         invoices as i
         left join {{ ref('stg_deel_public__teams') }} as te
             on i.team_id = te.team_id
-        left join {{ ref('business_unit_contract_mapping') }} as bucm
-            on i.final_invoice_contract_type = bucm.contract_type
+        left join {{ ref('business_units') }} as bucm
+            on i.primary_product_code = bucm.primary_product_code
     group by all
 ),
 

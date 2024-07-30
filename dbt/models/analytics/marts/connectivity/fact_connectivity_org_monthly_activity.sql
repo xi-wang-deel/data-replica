@@ -35,14 +35,14 @@ revenue_monthly as (
 gmv_monthly as (
 
     select
-        date_trunc('month', reporting_date) as gmv_month,
+        reporting_month as gmv_month,
         organization_id,
         /* processed + paid GMV are taken */
-        sum(coalesce(gmv_paid_amount_usd, 0) + coalesce(gmv_processing_amount_usd, 0)) as gmv_usd
-    from {{ ref('int_organization_gmv_daily') }}
+        sum(coalesce(gmv_paid_amount_usd_by_issue_date, 0) + coalesce(gmv_processing_amount_usd_by_issue_date, 0)) as gmv_usd
+    from {{ ref('int_organization_gmv_monthly') }}
     where
         organization_id != 'no_organization_attributed'
-        and (gmv_paid_amount_usd is not null or gmv_processing_amount_usd is not null)
+        and (gmv_paid_amount_usd_by_issue_date is not null or gmv_processing_amount_usd_by_issue_date is not null)
     group by 1, 2
 
 ),

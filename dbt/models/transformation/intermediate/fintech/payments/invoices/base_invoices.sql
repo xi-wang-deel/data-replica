@@ -618,19 +618,20 @@ final as (
         cs.contract_type_main,
         cs.is_contract_shielded,
         case
-            when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then cs.contract_type
+            when cs.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
             when cs.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then cs.contract_type
             when cs.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
+
             when cs.contract_type in ('peo') then cs.contract_type
             else 'others'
         end as invoice_contract_type,
         case
-            when cs_internal.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then cs_internal.contract_type
+            when cs_internal.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
             when
                 cs_internal.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
                 then cs_internal.contract_type
             when cs_internal.contract_type in ('gp_client_agreement', 'global_payroll') then 'global_payroll'
-            when cs_internal.contract_type in ('peo') then cs.contract_type
+            when cs_internal.contract_type in ('peo') then 'peo'
             else 'others'
         end as internal_invoice_contract_type,
         case
@@ -639,19 +640,24 @@ final as (
             else 'others'
         end as final_invoice_contract_type,
         case
+            when final_invoice_contract_type = 'eor' then 'eor'
+            when final_invoice_contract_type = 'peo' then 'peo'
             when
-                i.type in ('EOR_DEPOSIT', 'EOR_MANAGEMENT_FEE', 'EOR_TERMINATION_OFFCYCLE', 'EOR_FIRST_PAYMENT', 'EOR_TAX_RULING')
-                or final_invoice_contract_type = 'eor' then 'eor'
-            when i.type = 'SHIELD_DEPOSIT' or final_invoice_contract_type = 'contractors' then 'contractors'
-            when i.type = 'PAYGROUP' then 'acquisitions'
+                final_invoice_contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
+                and cs.is_contract_shielded = true or cs_internal.is_contract_shielded = true
+                then 'shd'
             when
-                i.type in ('GP_DEPOSIT_STATEMENT', 'GP_FUNDING_STATEMENT', 'US_PAYROLL', 'US_PAYROLL_FUNDING_STATEMENT', 'GLOBAL_PAYROLL_FEES')
-                or final_invoice_contract_type = 'gp & us payroll'
-                then 'gp & us payroll'
-            when i.type = 'PEO' or final_invoice_contract_type = 'peo' then 'peo'
-            when i.type in ('LATE_PAYMENT_FEE', 'SIGNING_BONUS') then 'others'
+                final_invoice_contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks')
+                and coalesce(cs.is_contract_shielded, false) = false and coalesce(cs_internal.is_contract_shielded, false) = false
+                then 'ic'
+            when final_invoice_contract_type = 'global_payroll' and i.type in ('US_PAYROLL_FUNDING_STATEMENT', 'US_PAYROLL_FEE', 'US_PAYROLL')
+                then 'usp'
+            when final_invoice_contract_type = 'global_payroll' and i.type not in ('US_PAYROLL_FUNDING_STATEMENT', 'US_PAYROLL_FEE', 'US_PAYROLL')
+                then 'gp'
+            when i.type = 'HRIS_SERVICE_AGREEMENT' then 'dhr'
+            when i.type in ('PEO', 'PEO_FUNDING_STATEMENT') then 'peo'
             else final_invoice_contract_type
-        end as business_unit,
+        end as primary_product_code,
 
         -- Transformed Profile IDs
         coalesce(cs_internal.contractor_profile_id, i.contractor_profile_id) as transformed_contractor_profile_id,
@@ -960,7 +966,7 @@ select
     invoice_contract_type,
     internal_invoice_contract_type,
     final_invoice_contract_type,
-    business_unit,
+    primary_product_code,
     netx_description,
     netx_type,
     initial_receivable_status,

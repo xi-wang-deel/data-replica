@@ -178,16 +178,17 @@ final as ( -- join all aggregations together and use date spine to represent all
         ogdm.golden_deel_points,
         ogdm.is_organization_golden,
 
-        -- invoices
-        opm.invoices_issued,
-        round(opm.invoice_issued_amount_usd, 2) as invoice_issued_amount_usd,
+        -- gmv by issued_at date
+        round(ogm.gmv_amount_usd_by_issue_date, 2) as gmv_amount_usd_by_issue_date,
+        round(ogm.gmv_paid_amount_usd_by_issue_date, 2) as gmv_paid_amount_usd_by_issue_date,
+        round(ogm.gmv_processing_amount_usd_by_issue_date, 2) as gmv_processing_amount_usd_by_issue_date,
+        round(ogm.gmv_pending_amount_usd_by_issue_date, 2) as gmv_pending_amount_usd_by_issue_date,
+        round(ogm.gmv_open_amount_usd_by_issue_date, 2) as gmv_open_amount_usd_by_issue_date,
 
-        -- gmv
-        round(ogm.gmv_amount_usd, 2) as gmv_amount_usd,
-        round(ogm.gmv_paid_amount_usd, 2) as gmv_paid_amount_usd,
-        round(ogm.gmv_processing_amount_usd, 2) as gmv_processing_amount_usd,
-        round(ogm.gmv_pending_amount_usd, 2) as gmv_pending_amount_usd,
-        round(ogm.gmv_open_amount_usd, 2) as gmv_open_amount_usd,
+        -- gmv by paid_at date
+        round(ogm.gmv_amount_usd_by_paid_date, 2) as gmv_amount_usd_by_paid_date,
+        round(ogm.gmv_paid_amount_usd_by_paid_date, 2) as gmv_paid_amount_usd_by_paid_date,
+        round(ogm.gmv_processing_amount_usd_by_paid_date, 2) as gmv_processing_amount_usd_by_paid_date,
 
         -- revenue producing contracts
         rc.contracts_generating_revenue,

@@ -12,7 +12,7 @@ with active_organizations as (
         reporting_month as month,
         count(distinct organization_id) as active_organizations
     from {{ ref('int_organization_payables_monthly') }}
-    where invoices_paid > 0
+    where is_organization_paid_monthly = true
     group by 1
 ),
 

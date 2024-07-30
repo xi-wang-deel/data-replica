@@ -120,33 +120,37 @@ models:
         description: |
           {{ doc("int_organization_golden_deel_monthly__is_organization_golden") }}
 
-      - name: invoices_issued
+      - name: gmv_amount_usd_by_issue_date
         description: |
-          {{ doc("int_organization_payables_monthly__invoices_issued") }}
+          {{ doc("int_organization_gmv_monthly__gmv_amount_usd_by_issue_date") }}
 
-      - name: invoice_issued_amount_usd
+      - name: gmv_paid_amount_usd_by_issue_date
         description: |
-          {{ doc("int_organization_payables_monthly__invoice_issued_amount_usd") }}
+          {{ doc("int_organization_gmv_monthly__gmv_paid_amount_usd_by_issue_date") }}
 
-      - name: gmv_amount_usd
+      - name: gmv_processing_amount_usd_by_issue_date
         description: |
-          {{ doc("int_organization_gmv_daily__gmv_amount_usd") }}
+          {{ doc("int_organization_gmv_monthly__gmv_processing_amount_usd_by_issue_date") }}
 
-      - name: gmv_paid_amount_usd
+      - name: gmv_pending_amount_usd_by_issue_date
         description: |
-          {{ doc("int_organization_gmv_daily__gmv_paid_amount_usd") }}
+          {{ doc("int_organization_gmv_monthly__gmv_pending_amount_usd_by_issue_date") }}
 
-      - name: gmv_processing_amount_usd
+      - name: gmv_open_amount_usd_by_issue_date
         description: |
-          {{ doc("int_organization_gmv_daily__gmv_processing_amount_usd") }}
+          {{ doc("int_organization_gmv_monthly__gmv_open_amount_usd_by_issue_date") }}
 
-      - name: gmv_pending_amount_usd
+      - name: gmv_amount_usd_by_paid_date
         description: |
-          {{ doc("int_organization_gmv_daily__gmv_pending_amount_usd") }}
+          {{ doc("int_organization_gmv_monthly__gmv_amount_usd_by_paid_date") }}
 
-      - name: gmv_open_amount_usd
+      - name: gmv_paid_amount_usd_by_paid_date
         description: |
-          {{ doc("int_organization_gmv_daily__gmv_open_amount_usd") }}
+          {{ doc("int_organization_gmv_monthly__gmv_paid_amount_usd_by_paid_date") }}
+
+      - name: gmv_processing_amount_usd_by_paid_date
+        description: |
+          {{ doc("int_organization_gmv_monthly__gmv_processing_amount_usd_by_paid_date") }}
 
       - name: contracts_generating_revenue
         description: |

@@ -15,65 +15,54 @@ with date_base as ( -- import month values for date spine
 ),
 
 invoices as ( -- import invoice data
-    select *
-    from {{ ref('base_invoices') }}
-    where type not in (
+    select
+        i.invoice_id,
+        i.organization_id,
+        i.status,
+        i.is_paid,
+        i.issued_at,
+        i.paid_at,
+        i.amount_usd,
+        bu.primary_product_code,
+        bu.business_unit
+    from {{ ref('base_invoices') }} as i
+        left join {{ ref('business_units') }} as bu
+            on i.primary_product_code = bu.primary_product_code
+    where i.type not in (
         'GP_DEPOSIT', 'EOR_DEPOSIT', 'SHIELD_DEPOSIT', 'GP_DEPOSIT_STATEMENT', 'REFUND_STATEMENT',
         'CREDIT_STATEMENT', 'CREDIT_NOTE', 'PREPAID_BILLING_FUNDING_STATEMENT', 'PREPAID_BILLING_STATEMENT'
     )
 ),
 
-teams as (
-    select *
-    from {{ ref('stg_deel_public__teams') }}
-),
-
-business_unit_contract_mapping as (
-    select *
-    from {{ ref('business_unit_contract_mapping') }}
-),
-
 paid_invoice_metrics as ( -- define KPIs for invoices paid
     select
-        date_trunc(month, i.issued_at::date) as reporting_month,
-        coalesce(te.organization_id::text, 'no_organization_attributed') as organization_id_c,
-        coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit_c,
-        coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code_c,
+        date_trunc(month, issued_at::date) as reporting_month,
+        coalesce(organization_id::text, 'no_organization_attributed') as organization_id_c,
+        coalesce(business_unit, 'no_business_unit_attributed') as business_unit_c,
+        coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code_c,
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id_c', 'business_unit_c', 'primary_product_code_c']) }} as unique_key,
         count(*) as invoices_paid,
-        round(sum(i.amount_usd), 2) as invoice_paid_amount_usd,
         invoices_paid > 0 as is_organization_paid_monthly
-    from
-        invoices as i
-        left join teams as te
-            on i.team_id = te.team_id
-        left join business_unit_contract_mapping as bucm
-            on i.final_invoice_contract_type = bucm.contract_type
+    from invoices
     where
-        i.is_paid = true
-        and i.issued_at is not null
+        is_paid = true
+        and issued_at is not null
     group by 1, 2, 3, 4, 5
 ),
 
 issued_invoice_metrics as ( -- define KPIs for invoices issued
     select
-        date_trunc(month, i.issued_at::date) as reporting_month,
-        coalesce(te.organization_id::text, 'no_organization_attributed') as organization_id_c,
-        coalesce(bucm.business_unit, 'no_business_unit_attributed') as business_unit_c,
-        coalesce(bucm.primary_product_code, 'no_primary_product_attributed') as primary_product_code_c,
+        date_trunc(month, issued_at::date) as reporting_month,
+        coalesce(organization_id::text, 'no_organization_attributed') as organization_id_c,
+        coalesce(business_unit, 'no_business_unit_attributed') as business_unit_c,
+        coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code_c,
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id_c', 'business_unit_c', 'primary_product_code_c']) }} as unique_key,
         count(*) as invoices_issued,
-        round(sum(i.amount_usd), 2) as invoice_issued_amount_usd,
         invoices_issued > 0 as is_organization_payable_monthly
-    from
-        invoices as i
-        left join teams as te
-            on i.team_id = te.team_id
-        left join business_unit_contract_mapping as bucm
-            on i.final_invoice_contract_type = bucm.contract_type
+    from invoices
     where
-        i.issued_at is not null
-        and i.status in ('paid', 'processing')
+        issued_at is not null
+        and status in ('paid', 'processing')
     group by 1, 2, 3, 4, 5
 ),
 
@@ -154,11 +143,7 @@ final as ( -- combine invoice KPIs and date spine
         acods.organization_id,
         acods.business_unit,
         acods.primary_product_code,
-        pim.invoices_paid,
-        pim.invoice_paid_amount_usd,
         pim.is_organization_paid_monthly,
-        iim.invoices_issued,
-        iim.invoice_issued_amount_usd,
         iim.is_organization_payable_monthly,
         cpm.contracts_payable,
         cpm.has_contracts_payable_monthly
