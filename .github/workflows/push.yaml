@@ -170,9 +170,6 @@ jobs:
           AWS_REGION: eu-west-1
           AWS_BUCKET: deel-data
           AWS_BUCKET_KEY_PATH: archives/adhoc_sql
-      - name: sync dags
-        run: |
-          aws s3 sync airflow/dags s3://deel-data/airflow/dags --delete
   
       - name: sync modified DAGs and models
         env:
@@ -181,9 +178,9 @@ jobs:
           if [ "${CHANGED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             for file in $CHANGED_FILES; do
               if [[ "$file" == airflow/dags/* ]]; then
-                aws s3 cp "$file" "s3://deel-data/airflow_test_sync/${file#airflow/}"
+                aws s3 cp "$file" "s3://deel-data/airflow/${file#airflow/}"
               elif [[ "$file" == dbt/* ]]; then
-                aws s3 cp "$file" "s3://deel-data/airflow_test_sync/dags/dbt/${file#dbt/}"
+                aws s3 cp "$file" "s3://deel-data/airflow/dags/dbt/${file#dbt/}"
               fi
             done
           else
@@ -191,12 +188,12 @@ jobs:
           fi
           echo "copying the manifest and packages"
           if [ -d "dbt/target" ]; then
-            aws s3 cp dbt/target s3://deel-data/airflow_test_sync/dags/dbt/target  --recursive
+            aws s3 cp dbt/target s3://deel-data/airflow/dags/dbt/target  --recursive
           else
             echo "dbt/target folder does not exist"
           fi
           if [ -d "dbt/packages" ]; then
-            aws s3 cp dbt/packages s3://deel-data/airflow_test_sync/dags/dbt/packages  --recursive
+            aws s3 cp dbt/packages s3://deel-data/airflow/dags/dbt/packages  --recursive
           else
             echo "dbt/packages folder does not exist"
           fi
@@ -208,9 +205,9 @@ jobs:
           if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             for file in $DELETED_FILES; do
               if [[ "$file" == airflow/* ]]; then
-                aws s3 rm "s3://deel-data/airflow_test_sync/${file#airflow/}"
+                aws s3 rm "s3://deel-data/airflow/${file#airflow/}"
               elif [[ "$file" == dbt/* ]]; then
-                aws s3 rm "s3://deel-data/airflow_test_sync/dags/dbt/${file#dbt/}"
+                aws s3 rm "s3://deel-data/airflow/dags/dbt/${file#dbt/}"
               fi
             done
           else
