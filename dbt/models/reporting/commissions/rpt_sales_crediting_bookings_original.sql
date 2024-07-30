@@ -34,7 +34,7 @@ salesforce_quote_line_item as (select * from {{ source('salesforce','quote_line_
 
 salesforce_product_2 as (select * from {{ source('salesforce','product_2') }}),
 
-rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta') }}),
+rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta_daily') }}),
 
 sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallback
     select
@@ -318,7 +318,7 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
 
         {# case
             when dc.crediting_owner_type = 'SPECIALIST' then null
-            when om.is_new_biz_ae then ad.restarted_crediting_window_start_date
+            when om.crediting_role != 'Expansion' then ad.restarted_crediting_window_start_date -- including new business and roles which are credited on both
             else ad.first_crediting_window_start_date
         end as crediting_window_start,
         case
@@ -355,8 +355,8 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
         om.owner_name as credited_owner_name,
         om.owner_email as credited_owner_email,
         om.owner_manager_sfdc as credited_owner_manager,
-        om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
-        om.owner_job_title as credited_owner_job_title,
+        om.owner_current_manager_email_deelhr as credited_owner_current_manager_email_deelhr,
+        om.credited_owner_job_title,
 
         {# case
             when dc.crediting_owner_type = 'SPECIALIST' then 'Specialist'
@@ -379,6 +379,8 @@ original as ( -- Joins with dim_org and SFDc Opp & Users to make the crediting o
         left join rpt_credit_owner_meta as om
             on
                 original_credited_owner_id = om.user_id
+                and credit_at::date = om.partition_date
+
 )
 
 select * from original

@@ -46,7 +46,7 @@ shieldsows as (select * from {{ source('deel_public','shieldsows') }}),
 
 rpt_account_attribution_daily as (select * from {{ ref('rpt_account_attribution_daily') }}),
 
-rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta') }}),
+rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta_daily') }}),
 
 int_organization_contracts_monthly as (
     select
@@ -841,7 +841,7 @@ original as (
         u.crediting_value_rule,
         u.revenue_stream_id,
         iff(
-            om.is_new_biz_ae,
+            om.crediting_role != 'Expansion',
             ad.restarted_crediting_window_start_date,
             ad.first_crediting_window_start_date
         ) as crediting_window_start,
@@ -860,8 +860,8 @@ original as (
         om.owner_name as credited_owner_name,
         om.owner_email as credited_owner_email,
         om.owner_manager_sfdc as credited_owner_manager,
-        om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
-        om.owner_job_title as credited_owner_job_title,
+        om.owner_current_manager_email_deelhr as credited_owner_manager_email_deelhr,
+        om.credited_owner_job_title,
         case
             when original_credited_owner_id is not null and crediting_window_start is null
                 then 'New' -- When crediting window haven't started yet - applicable for HRIS
@@ -881,6 +881,9 @@ original as (
         left join rpt_credit_owner_meta as om
             on
                 ad.account_owner_id = om.user_id
+                and u.credit_at::date = om.partition_date
+
+
 )
 
 select * from original

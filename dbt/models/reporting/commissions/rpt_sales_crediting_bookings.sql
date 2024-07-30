@@ -18,7 +18,7 @@ rpt_sales_crediting_bookings_original as (select * from {{ ref('rpt_sales_credit
 
 rpt_sales_crediting_bookings_original_daily as (select * from {{ ref('rpt_sales_crediting_bookings_original_daily') }}),
 
-rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta') }}),
+rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta_daily') }}),
 
 override_mapped_audit_log_bookings as (select * from {{ source('google_sheets','override_mapped_audit_log_bookings') }}),
 
@@ -93,8 +93,8 @@ audit_overrides as (
         om.owner_name as credited_owner_name,
         om.owner_email as credited_owner_email,
         om.owner_manager_sfdc as credited_owner_manager,
-        om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
-        om.owner_job_title as credited_owner_job_title,
+        om.owner_current_manager_email_deelhr as credited_owner_current_manager_email_deelhr,
+        om.credited_owner_job_title,
         null as credit_status,
         current_date as snapshot_date,
         true as is_live,
@@ -104,7 +104,10 @@ audit_overrides as (
         la._row as audit_file_row
     from override_mapped_audit_log_bookings as la
         left join rpt_credit_owner_meta as om
-            on la.credited_owner_id = om.user_id
+            on
+                la.credited_owner_id = om.user_id
+                and om.partition_date = la.first_payment_at::date
+
 ),
 
 unified as (

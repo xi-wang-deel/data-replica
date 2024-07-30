@@ -22,7 +22,7 @@ rpt_sales_crediting_arr_original_daily as (select * from {{ ref('rpt_sales_credi
 
 rpt_account_attribution_daily as (select * from {{ ref('rpt_account_attribution_daily') }}),
 
-rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta') }}),
+rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta_daily') }}),
 
 dim_organization as (select * from {{ ref('dim_organization') }}),
 
@@ -91,8 +91,8 @@ pre_audit as ( -- Adds crediting window exception rules
         om.owner_name as credited_owner_name,
         om.owner_email as credited_owner_email,
         om.owner_manager_sfdc as credited_owner_manager,
-        om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
-        om.owner_job_title as credited_owner_job_title,
+        om.owner_current_manager_email_deelhr as credited_owner_current_manager_email_deelhr,
+        om.credited_owner_job_title,
         om.crediting_role,
         case
             when e.exception_days is null
@@ -126,6 +126,8 @@ pre_audit as ( -- Adds crediting window exception rules
         left join rpt_credit_owner_meta as om
             on
                 credited_owner_id = om.user_id
+                and o.credit_at::date = om.partition_date
+
 ),
 
 audit_overrides as (
@@ -159,8 +161,8 @@ audit_overrides as (
         om.owner_name as credited_owner_name,
         om.owner_email as credited_owner_email,
         om.owner_manager_sfdc as credited_owner_manager,
-        om.owner_manager_email_deelhr as credited_owner_manager_email_deelhr,
-        om.owner_job_title as credited_owner_job_title,
+        om.owner_current_manager_email_deelhr as credited_owner_current_manager_email_deelhr,
+        om.credited_owner_job_title,
         om.crediting_role,
         coalesce(
             la.credit_status,
@@ -185,6 +187,8 @@ audit_overrides as (
         left join rpt_credit_owner_meta as om
             on
                 la.credited_owner_id = om.user_id
+                and la.credit_at::date = om.partition_date
+
         left join dim_organization as do
             on la.organization_id = do.organization_id
 ),
