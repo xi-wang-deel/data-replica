@@ -234,8 +234,8 @@ fact_withdrawals as (
         settlement_amount,
         custom_payment_method as withdrawal_custom_payment_method,
         transaction_currency as initial_withdrawal_currency,
-        transaction_amount as initial_withdrawal_amount,
-        withdrawal_amount_usd as initial_withdrawal_amount_usd,
+        transaction_amount as withdrawal_amount,
+        withdrawal_amount_usd as withdrawal_amount_usd,
         created_at,
         paid_at
     from {{ ref('fact_withdrawals') }}
@@ -296,11 +296,11 @@ final as (
         t.currency as cashout_currency,
 
         -- Numerics
-        coalesce(w.initial_withdrawal_amount, w.settlement_amount) as initial_withdrawal_amount,
+        coalesce(w.withdrawal_amount, w.settlement_amount) as initial_withdrawal_amount,
         case
-            when w.initial_withdrawal_amount_usd is not null then w.initial_withdrawal_amount_usd
+            when w.withdrawal_amount_usd is not null then w.withdrawal_amount_usd
             -- if initial withdrawal amount is null, use the settlement amount (2024-07: all null initial withdrawal amount null are settlement_currency = 'USD')
-            when w.initial_withdrawal_amount_usd is null and w.settlement_currency = 'USD' then w.settlement_amount
+            when w.withdrawal_amount_usd is null and w.settlement_currency = 'USD' then w.settlement_amount
         end as initial_withdrawal_amount_usd,
         iff(w.is_deel_card, 0, r.fx_payout_spread_revenue) as fx_payout_spread_revenue,
         iff(w.is_deel_card, 0, r.fx_payout_spread_revenue_usd) as fx_payout_spread_revenue_usd,
@@ -316,15 +316,14 @@ final as (
         iff(w.is_deel_card, 0, r.transfer_wise_fee_revenue_usd) as transfer_wise_fee_revenue_usd,
         iff(w.is_deel_card, 0, r.provider_cross_border_fee) as provider_cross_border_revenue,
         iff(w.is_deel_card, 0, r.provider_cross_border_fee_usd) as provider_cross_border_revenue_usd,
-        round(payout_exchange_variable_revenue / w.initial_withdrawal_amount, 4) as calculated_exchanged_variable_pct,
+        round(div0(payout_exchange_variable_revenue, initial_withdrawal_amount), 4) as calculated_exchanged_variable_pct,
         iff(w.is_deel_card, rcard.deel_cards_new_revenue_usd, 0) as deel_cards_new_revenue_usd,
-        --         iff(w.is_deel_card, rcard.deel_cards_interchange_fee_usd, 0) as deel_cards_interchange_fee_usd,
         iff(w.is_deel_card, rcard.deel_card_delivery_revenue_usd, 0) as deel_card_delivery_revenue_usd,
         iff(w.is_deel_card, rcard.fx_deel_cards_revenue_usd, 0) as fx_deel_cards_revenue_usd,
         --------------------------------------------------
         iff(
             w.is_deel_card,
-            (w.initial_withdrawal_amount / t.amount),
+            (initial_withdrawal_amount / t.amount),
             iff(w.transaction_currency = 'USD', p.fees_user_rate, p.fees_user_rate * nullif(w.conversion_rate, 0))
         ) as payment_platform_conversion_applied_rate,
         iff(
@@ -334,26 +333,26 @@ final as (
         ) as payment_platform_conversion_live_rate,
         iff(
             w.is_deel_card,
-            round(rcard.fx_deel_cards_revenue_usd / w.initial_withdrawal_amount_usd, 4),
-            round(p.fees_fx_spread / w.initial_withdrawal_amount, 4)
+            round(div0(rcard.fx_deel_cards_revenue_usd, initial_withdrawal_amount_usd), 4),
+            round(div0(p.fees_fx_spread, initial_withdrawal_amount), 4)
         ) as calculated_deel_variable_fx_spread_pct,
 
         --------------------------------------------------
         case
             when w.is_deel_card and t.amount is not null then t.amount
             -- if the tms amount is null, use the initial withdrawal amount
-            when w.is_deel_card and t.amount is null then w.initial_withdrawal_amount
+            when w.is_deel_card and t.amount is null then initial_withdrawal_amount
             when p.amount is not null then p.amount
-            when p.amount is null then w.initial_withdrawal_amount
+            when p.amount is null then initial_withdrawal_amount
         end as final_withdrawal_amount,
         case
             when w.is_deel_card and t.usd_amount is not null then t.usd_amount
             -- if the tms amount is null, use the initial withdrawal amount
-            when w.is_deel_card and t.usd_amount is null then w.initial_withdrawal_amount_usd
+            when w.is_deel_card and t.usd_amount is null then initial_withdrawal_amount_usd
             when final_withdrawal_currency = 'USD' then final_withdrawal_amount
             when p.to_currency = 'USD' then p.to_currency_amount
             when p.amount is not null then p.amount / payment_platform_conversion_live_rate
-            when p.amount is null then w.initial_withdrawal_amount_usd
+            when p.amount is null then initial_withdrawal_amount_usd
         end as final_withdrawal_amount_usd,
         case
             when final_withdrawal_currency = t.currency then 1
@@ -432,7 +431,7 @@ final as (
             + coalesce(impact_diff_rate_platform_vs_tms, 0)
         ) as fintech_cost_usd,
         (coalesce(fintech_revenue_usd, 0) - coalesce(fintech_cost_usd, 0)) as fintech_margin_usd,
-        round(coalesce(w.initial_withdrawal_amount_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_revenue_usd, 0), 2)
+        round(coalesce(initial_withdrawal_amount_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_revenue_usd, 0), 2)
             as fintech_revenue_reconciliation_usd,
         round(coalesce(total_cashout_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_cost_usd, 0), 2)
             as fintech_cost_reconciliation_usd,

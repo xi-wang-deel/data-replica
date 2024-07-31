@@ -111,6 +111,11 @@ boolean to check if transaction is paired with refund transaction invoice
 boolean to check if transaction is paired with margin model
 {% enddocs %}
 
+{% docs contractor_balances__is_payin_contractor_refund %}
+boolean to check if transaction is paired with a refund transaction.
+Tracking cases where it's a cross border refund from contractor withdrawal
+{% enddocs %}
+
 {% docs contractor_balances__is_paired_transaction %}
 boolean to check if transaction is_deel_shield or is_early_payout_revenue or is_funding_transaction or is_deel_advance or is_paired_margin_model
 {% enddocs %}

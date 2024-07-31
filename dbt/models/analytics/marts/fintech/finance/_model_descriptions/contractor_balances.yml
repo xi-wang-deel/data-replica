@@ -114,11 +114,15 @@ models:
 
       - name: is_payout_client_refund
         description: |
-          {{ doc("contractor_balances__is_payout_client_refund") }}          
+          {{ doc("contractor_balances__is_payout_client_refund") }}
+
+      - name: is_payin_contractor_refund
+        description: |
+          {{ doc("contractor_balances__is_payin_contractor_refund") }}          
 
       - name: is_paired_margin_model
         description: |
-          {{ doc("contractor_balances__is_paired_margin_model") }}
+          {{ doc("contractor_balances__is_paired_margin_model") }}          
 
       - name: is_paired_transaction
         description: |

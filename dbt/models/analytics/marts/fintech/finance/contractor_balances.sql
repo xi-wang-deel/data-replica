@@ -40,6 +40,8 @@ contractor_withdrawals_fintech_margin as ( -- fintech withdrawal data.
     select
         transaction_id,
         initial_withdrawal_amount_usd,
+        provider_cross_border_revenue,
+        provider_cross_border_revenue_usd,
         withdrawal_paid_at
     from {{ ref('contractor_withdrawals_fintech_margin') }}
     -- qualify to remove duplicates. duplicates are due to issues in operations (e.g. 1 withdrawals reconciled with 2 financial transactions
@@ -347,6 +349,11 @@ base_contractors_balance as (
         ft.repayment_id,
         fi.invoice_id,
         fi.parent_invoice_id,
+        iff(
+            substr(ft.item_id, 0, 19) = 'cross_border_refund',
+            replace(replace(ft.item_id, 'cross_border_refund_swift_', ''), 'cross_border_refund_', ''),
+            null
+        ) as cross_border_refund_transaction_id,
         -- Strings
         dp.email,
         {{ generate_admin_link('user', 'cb.profile_id') }} as admin_link_to_profile,
@@ -368,6 +375,7 @@ base_contractors_balance as (
         end as negative_local_currency_balance_occurrence_counter,
         cb.consecutively_negative_balance_in_days,
         datediff('day', dp.profile_blocked_at, current_timestamp()) as blocked_for_days,
+
         -- Booleans
         (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at desc) = 1) as is_current_balance,
         row_number()
@@ -379,6 +387,8 @@ base_contractors_balance as (
         coalesce(ft.advance_id is not null or ft.repayment_id is not null, false) as is_deel_advance,
         iff(ac.contractor_profile_id is not null, true, false) as has_currently_active_contract,
         ac.currently_active_contract_oids, -- String field, but logically belongs here
+        substr(ft.item_id, 0, 19) = 'cross_border_refund' and ft.contract_id = -216 and cb.transaction_type = 'pay_in' as is_cross_border_refund,
+        -- Timestamps
         cb.created_at,
         cb.paid_at,
         dp.profile_blocked_at
@@ -475,6 +485,7 @@ final as (
             when cb.transaction_type = 'pay_in' and bc.transaction_id is not null then 'pay_in deel cards'
             when cb.transaction_type = 'pay_in' and r.deel_platform_id is not null then 'pay_in funding transaction'
             when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
+            when cb.transaction_type = 'pay_in' and cb.is_cross_border_refund then 'pay_in cross border refund'
             when cb.is_deel_advance = true then ba.transaction_subtype
         end as transaction_subtype,
         -- Numerics
@@ -496,8 +507,8 @@ final as (
             when r.deel_platform_id is not null then cb.amount_usd - r.usd_amount --funding_transaction
             when br.transaction_id is not null then cb.amount_usd + br.revenue_usd --early payout rev
             when cb.payment_method = 'internal' then cb.amount_local_currency - cb.invoice_amount --shield invoices
+            when cb.is_cross_border_refund then cb.amount_local_currency - cwb.provider_cross_border_revenue -- cross border refund
         end as amount_diff,
-
         -- Booleans
         cb.is_current_balance,
         cb.is_eod_balance,
@@ -513,6 +524,7 @@ final as (
         coalesce(re.transaction_id is not null, false) as is_payout_client_refund,
         coalesce(cb.invoice_id is not null, false) as is_invoice,
         coalesce(ba.advance_type_id is not null, false) as is_deel_advance,
+        coalesce(cb.is_cross_border_refund and cwb.transaction_id is not null, false) as is_payin_contractor_refund,
         iff(cb.transaction_type = 'pay_out', cwm.transaction_id is not null, false) as is_paired_margin_model,
         coalesce(
             is_payout_client_refund
@@ -522,7 +534,8 @@ final as (
             or is_funding_transaction
             or cb.is_deel_advance
             or is_paired_margin_model
-            or is_early_payout_revenue, false
+            or is_early_payout_revenue
+            or is_payin_contractor_refund, false
         ) as is_paired_transaction,
 
         case
@@ -543,6 +556,10 @@ final as (
             on
                 cb.transaction_id = cwm.transaction_id
                 and cb.transaction_type = 'pay_out'
+        left join contractor_withdrawals_fintech_margin as cwb
+            on
+                cb.cross_border_refund_transaction_id = cwb.transaction_id
+                and cb.transaction_type = 'pay_in'
         left join treasury_reconciliations as r
             on
                 cb.transaction_type = 'pay_in'
