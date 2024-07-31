@@ -359,7 +359,7 @@ the estimated insights enabled at when insights_enabled_at is not available befo
 {% enddocs %}
 
 {% docs base_organization__netx_terms_created_at %}
-Timestamp when NetX terms were created
+Timestamp of the earliest activity associated with the worker. We check various objects for this value, including profile, contract, and invoice creation.
 {% enddocs %}
 
 {% docs base_organization__credit_score_probability %}

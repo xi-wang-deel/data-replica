@@ -707,6 +707,7 @@ final as (
         salesforce_accounts.target_first_payment_date as pts_target_first_payment_date,
         org.eor_early_invoice_enabled_at,
         coalesce(first_date_for_organization.first_org_date, org.created_at) as created_at,
+        org.created_at as platform_created_at, -- do not transform this column, needs to be a 1:1 with product
         ow.first_payment_or_deposit as crediting_window_start_date,
         aopt.netx_terms_created_at,
 

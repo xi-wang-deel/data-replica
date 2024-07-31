@@ -147,6 +147,8 @@ Time when organization has enabled insights // this is null if insights were ena
 {% enddocs %}
 
 {% docs deel_public_organization__createdat %}
+Timestamp that the organization was created on the Deel product. This field is not transformed and represents the same value stored on the product backend for public.organization.
+
 {% enddocs %}
 
 {% docs deel_public_organization__updatedat %}
