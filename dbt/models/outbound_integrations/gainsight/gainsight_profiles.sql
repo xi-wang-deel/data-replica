@@ -48,7 +48,7 @@ final as (
 
     -- IDs
         profile_id,
-        organization_id,
+        organization_id::text as organization_id,
         last_sf_contact_id,
         profile_key,
 

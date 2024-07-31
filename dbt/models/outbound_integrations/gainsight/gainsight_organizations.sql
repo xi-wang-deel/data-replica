@@ -46,7 +46,7 @@ final as (
     select
 
     -- IDs
-        organization_id,
+        organization_id::text as organization_id,
         sf_account_id,
 
         -- Strings

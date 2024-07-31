@@ -47,7 +47,7 @@ final as (
         unique_key,
         event,
         timestamp,
-        organization_id,
+        organization_id::text as organization_id,
         profile_id,
         tech_id,
         admin_link,
