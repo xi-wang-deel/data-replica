@@ -6,6 +6,7 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.utils.task_group import TaskGroup
 from airflow.operators.python import PythonOperator
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import execute_query
@@ -101,7 +102,7 @@ def generate_individual_dev_environment(prefix: str, db: str):
 
 
 default_args = {
-    "owner": "Leo Henriques",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "on_failure_callback": slack.send_dag_failure_alert,
     "start_date": datetime.datetime(2023, 2, 22),

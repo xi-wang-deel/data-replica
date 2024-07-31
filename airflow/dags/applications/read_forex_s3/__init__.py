@@ -4,7 +4,7 @@ from datetime import datetime
 
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.aws_utils import S3Interface
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
@@ -60,6 +60,7 @@ def load_records(raw_db: str, records: list):
 
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime(2021, 10, 4),
     "on_failure_callback": slack.send_dag_failure_alert,

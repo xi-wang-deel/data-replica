@@ -6,7 +6,7 @@ from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.operators.sql_test import SQLTestOperator
 from deel_custom_packages.utils.dbt_utils import get_manifest
 from deel_custom_packages.utils.slack_utils import slack
@@ -22,6 +22,7 @@ EXTERNAL_TABLES = ["EXT_INVOICE_SUMMARY_REPORTS", "ext_manual_margins_fintech"]
 DBS = Variable.get("snowflake_dev_dbs")
 DB_EXCEPTIONS = Variable.get("snowflake_drop_db_exceptions", "")
 default_args = {
+    "owner": get_owner("data_platform"),
     "on_failure_callback": slack.send_dag_failure_alert,
     "start_date": datetime.datetime(2021, 9, 22),
 }

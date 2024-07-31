@@ -3,6 +3,7 @@ from datetime import datetime
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.slack_utils import slack
@@ -67,7 +68,7 @@ def get_new_cols(**context):
 
 
 default_args = {
-    "owner": "Leo",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime(2021, 11, 23),
     "on_failure_callback": slack.send_dag_failure_alert,

@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 from airflow.decorators import dag, task
+from dag_owners.owners import get_owner
 from deel_custom_packages.operators.simplesat import SimplesatApiOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
@@ -16,7 +17,7 @@ from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 default_args = {
-    "owner": "Martin",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime(2024, 5, 1),
     "on_failure_callback": slack.send_dag_failure_alert,

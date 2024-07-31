@@ -28,6 +28,7 @@ from airflow.models import (
 )
 from airflow.operators.dummy import DummyOperator
 from croniter import croniter
+from dag_owners.owners import get_owner
 from datetime import datetime, timedelta, time
 import dateutil.parser
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
@@ -108,7 +109,7 @@ session = settings.Session()
 
 # defining DAG defaults.
 DEFAULT_ARGS = {
-    "owner": "Leo",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": days_ago(1),
     "retries": 1,

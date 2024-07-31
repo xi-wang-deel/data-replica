@@ -6,6 +6,7 @@ from airflow.models import DagBag, Variable
 from cron_descriptor import get_description
 from airflow import DAG
 from airflow.operators.python import PythonOperator
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.slack_utils import slack
@@ -117,7 +118,7 @@ def list_dags():
 
 
 default_args = {
-    "owner": "Leonardo Henriques",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime.datetime(2023, 8, 1),
     "email": ["leonardo.henriques@deel.com"],

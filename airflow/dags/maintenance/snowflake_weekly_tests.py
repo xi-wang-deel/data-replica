@@ -1,13 +1,14 @@
 import datetime
 from airflow import DAG
 from airflow.models import Variable
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.operators.sql_test import SQLTestOperator
 from deel_custom_packages.utils.slack_utils import slack
 
 
 DBS = Variable.get("snowflake_dev_dbs")
 default_args = {
+    "owner": get_owner("data_platform"),
     "on_failure_callback": slack.send_dag_failure_alert,
     "start_date": datetime.datetime(2022, 7, 17),
 }

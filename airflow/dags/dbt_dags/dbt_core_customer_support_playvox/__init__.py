@@ -7,7 +7,7 @@ from airflow.operators.bash import BashOperator
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.operators.playvox import PlayvoxOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
@@ -40,6 +40,7 @@ def check_duplicate_step():
 
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime(2021, 9, 21),
     "on_failure_callback": slack.send_dag_failure_alert,

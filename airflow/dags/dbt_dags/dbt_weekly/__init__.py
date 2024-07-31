@@ -5,13 +5,14 @@ from airflow.operators.bash import BashOperator
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 
 
 default_args = {
-    "owner": "Trevor",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime.datetime(2023, 8, 13),
     "email": ["trevor.pahigian@deel.com"],

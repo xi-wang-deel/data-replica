@@ -1,11 +1,11 @@
 - name: bi_daily
-  owner: airflow
+  owner: Data Platform
   schedule_interval: "0 */12 * * *"
   dbt_models_tags: bi_daily
   description: "Runs models twice per day at 1200 UTC and 0000 UTC"
 
 - name: deel_databases_quick_sync
-  owner: airflow
+  owner: Data Platform
   schedule_interval: "*/30 * * * *"
   dbt_models_tags: quicksync
   description: "Extract and load from deel databases quicksync tables"
@@ -13,102 +13,102 @@
   connector_id: equip_severely
 
 - name: front
-  owner: Javier Gamboa
+  owner: Ops Analytics
   schedule_interval: "0 5 * * *"
   dbt_models_tags: front
   description: "DAG for Front models, runs once a day at 5 am UTC"
 
 - name: gainsight
-  owner: Trevor Pahigian
+  owner: Customer Success Analytics
   schedule_interval: "0 * * * *"
   dbt_models_tags: gainsight
   description: "DAG for Gainsight models, runs once a hour"
 
 - name: github
-  owner: Bilal Muhammad
+  owner: Ops Analytics
   schedule_interval: "@daily"
   dbt_models_tags: github
   description: "Extract, load & Transform for github databases"
   connector_id: civilisation_insignificant
 
 - name: jira
-  owner: Martin Wanjiru
+  owner: Ops Analytics
   schedule_interval: "0 */1 * * *"
   dbt_models_tags: jira
   description: "Extract, load & Transform for jira databases"
   connector_id: catch_magazine
 
 - name: mail_db
-  owner: Bilal Muhammad
+  owner: Marketing Analytics
   schedule_interval: "0 */1 * * *"
   dbt_models_tags: mail_db
   description: "Extract, load & Transform for email database"
   connector_id: bullish_proclamation
 
 - name: ml
-  owner: Anthony Li
+  owner: Data Science
   schedule_interval: "@monthly"
   dbt_models_tags: ml
   description: "Prepare transformed data for ml projects"
 
 - name: monthly
-  owner: Trevor Pahigian
+  owner: Data Platform
   schedule_interval: "0 0 1 * *"
   dbt_models_tags: monthly
   description: "DAG for runs once a month"
 
 - name: ns_looker_diff_weekly
-  owner: Bilal Muhammad
+  owner: Fintech Analytics
   schedule_interval: "0 0 * * 1"
   dbt_models_tags: weekly_ns_looker_diff
   description: "Ingest rev difference for netsuite with looker"
 
 - name: people_analytics
-  owner: Elijah Evans
+  owner: People Analytics
   schedule_interval: "0 */12 * * *"
   dbt_models_tags: people
   description: "Runs models with People tag every 12 hours. This is for Deel People team internal HR analytics."
 
 - name: psps
-  owner: Anthony Li
+  owner: Data Science
   schedule_interval: "0 */6 * * *"
   dbt_models_tags: psps
   description: "PSPs: stripe"
   connector_id: lukewarm_physiognomy
 
 - name: quarterly
-  owner: Trevor Pahigian
+  owner: Data Platform
   schedule_interval: "0 0 1 */3 *"
   dbt_models_tags: quarterly
   description: "DAG for runs once a quarter"
 
 - name: sorted_databases
-  owner: airflow
+  owner: Data Platform
   schedule_interval: "0 2 * * *"
   dbt_models_tags: sorted
   description: "Daily fivetran sync and dbt build for sorted db"
   connector_id: misapprehension_decorated
 
 - name: temp_monthly
-  owner: Leo Henriques
+  owner: Data Platform
   schedule_interval: "0 6 1 * *"
   dbt_models_tags: temp_monthly
   description: "Temporary dag created for ML. Will be dropped in the near future. DO NOT ADD ANY TASKS!"
 
 - name: twice_a_day
-  owner: Anthony Li
+  owner: Data Science
   schedule_interval: "0 */12 * * *"
   dbt_models_tags: twice_a_day
   description: "DAG for runs every 12 hours"
 
 - name: zavyy
-  owner: Trevor Pahigian
+  owner: Customer Success Analytics
   schedule_interval: "0 5 * * *"
   dbt_models_tags: zavyy
   description: "DAG for Zavyy models, runs once a day at 5 am UTC"
 
 - name: full_refresh
-  owner: Leonardo Henriques
+  owner: Data Platform
   schedule_interval: "20 0 * * 0,3"
   dbt_models_tags: weekly_full_refresh
   description: "DAG to fully refresh dbt models tagged with weekly_full_refresh twice a week. Runs on SUN and WED."
@@ -116,7 +116,7 @@
   start_date: "2024-06-18"
 
 - name: invoice_full_refresh
-  owner: Elijah Evans
+  owner: Data Platform
   schedule_interval: "0 12 1 * *"
   dbt_models_tags: invoice_full_refresh
   description: "DAG to fully refresh the main invoice dbt models. Runs on the last day of every month."
@@ -124,13 +124,13 @@
   start_date: "2024-07-16"
 
 - name: legalpad_models
-  owner: Elijah Evans
+  owner: HR Engage & Onboarding Analytics
   schedule_interval: "0 */4 * * *"
   dbt_models_tags: legalpad
   description: "DAG for legalpad models"
 
 - name: project_evaluator
-  owner: Trevor Pahigian
+  owner: Data Platform
   schedule_interval: "0 8 * * 1"
   description: "DAG to run the dbt_project evaluator package, as well as downstream tables with the dbt_project_evaluator tag. This DAG is scheudled to execute Weekly @ 8am UTC on Monday."
   dbt_models_tags: dbt_project_evaluator

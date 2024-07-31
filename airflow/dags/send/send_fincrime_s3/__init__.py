@@ -2,6 +2,7 @@ from datetime import datetime, timedelta
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.airflow_utils import exe_cmd
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -99,6 +100,7 @@ def extract_delta(start_date, end_date, table_name, s3_path, is_delta):
 
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime(2023, 10, 25),

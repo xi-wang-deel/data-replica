@@ -17,6 +17,7 @@ already been syned or not. Even if a table is not published,it is visible here. 
 from datetime import datetime, timedelta, timezone
 from airflow import AirflowException
 from airflow.decorators import dag, task
+from dag_owners.owners import get_owner
 from deel_custom_packages.operators.fivetran_connectors import FivetranApiOperator
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.table_ingestion_log_utils import insert_table_ingestion_logs
@@ -30,7 +31,7 @@ for i in range(1, 6):
     params[f"table_{i}_name"] = None
 
 default_args = {
-    "owner": "Martin",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime(2024, 3, 1),
     "on_failure_callback": slack.send_dag_failure_alert,

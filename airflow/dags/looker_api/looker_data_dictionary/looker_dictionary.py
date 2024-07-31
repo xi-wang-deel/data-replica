@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 from airflow.decorators import dag, task
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from looker_api.looker_data_dictionary.utils.looker_dictionary_utils import execute
 from looker_api.looker_data_dictionary.utils.looker_data_getter import (
@@ -10,6 +11,7 @@ from looker_api.looker_data_dictionary.utils.looker_data_getter import (
 )
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime(2024, 2, 28),

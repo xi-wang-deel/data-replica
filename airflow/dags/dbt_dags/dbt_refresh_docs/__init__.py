@@ -4,7 +4,7 @@ from pathlib import Path
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.aws_utils import S3Interface
 from deel_custom_packages.utils.dbt_utils import DBT_HOME
@@ -37,7 +37,7 @@ def main() -> str:
 
 
 default_args = {
-    "owner": "Leo,Bilal",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "on_failure_callback": slack.send_dag_failure_alert,
     "start_date": datetime.datetime(2021, 8, 29),

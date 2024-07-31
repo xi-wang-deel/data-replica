@@ -1,5 +1,6 @@
 from airflow.decorators import dag, task
 from datetime import timedelta, datetime
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
@@ -12,7 +13,7 @@ from maintenance.github_branch_cleanup.utils import (
 
 
 default_args = {
-    "owner": "Martin Wanjiru",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime(2024, 7, 1),
     "retries": 1,

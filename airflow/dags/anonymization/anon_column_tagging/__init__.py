@@ -1,5 +1,6 @@
 from datetime import datetime, timedelta
 from airflow.decorators import dag, task
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import execute_query
@@ -10,7 +11,7 @@ import yaml
 
 ROLE = "LOADER"
 default_args = {
-    "owner": "Martin",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime(2024, 3, 1),
     "on_failure_callback": slack.send_dag_failure_alert,

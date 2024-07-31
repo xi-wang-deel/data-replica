@@ -4,6 +4,7 @@ import os
 from airflow import DAG
 from airflow.operators.python import PythonOperator, BranchPythonOperator
 from airflow.utils.trigger_rule import TriggerRule
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.operators.deel_communities import DeelCommunitiesOperator
@@ -66,6 +67,7 @@ def insert_into_snowflake():
 
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime(2023, 10, 25),
     "on_failure_callback": slack.send_dag_failure_alert,

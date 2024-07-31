@@ -5,7 +5,7 @@ import paramiko
 import looker_sdk
 from airflow import DAG
 from airflow.operators.python import PythonOperator
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
 from deel_custom_packages.utils.os_utils import get_current_folder_name
@@ -144,7 +144,7 @@ os.environ["LOOKERSDK_VERIFY_SSL"] = aws_secret("LOOKER_VERIFY_SSL")
 
 
 default_args = {
-    "owner": "Anthony",
+    "owner": get_owner("data_science"),
     "depends_on_past": False,
     "start_date": datetime.datetime(2021, 11, 3),
     "email": ["anthony@letsdeel.com"],

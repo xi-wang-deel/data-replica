@@ -5,6 +5,7 @@ from deel_custom_packages.utils.snowflake_utils import execute_query
 from deel_custom_packages.utils.airflow_utils import log, is_prod
 from airflow.decorators import dag, task
 from airflow.operators.python import get_current_context
+from dag_owners.owners import get_owner
 
 
 doc_string = """
@@ -18,6 +19,11 @@ Parameters: table name.
 """
 
 
+default_args = {
+    "owner": get_owner("data_platform"),
+}
+
+
 @dag(
     dag_id="adhoc_external_table_refresh",
     schedule=None,
@@ -29,6 +35,7 @@ Parameters: table name.
     tags=["adhoc", "external tables"],
     description="Manually refreshes an external table in Snowflake.",
     doc_md=doc_string,
+    default_args=default_args,
 )
 def main():
     @task

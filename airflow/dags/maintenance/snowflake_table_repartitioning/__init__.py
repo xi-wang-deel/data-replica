@@ -3,6 +3,7 @@ import json
 import logging
 from datetime import datetime
 from airflow.decorators import dag, task
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.slack_utils import slack
@@ -51,7 +52,7 @@ def get_partitions(table, cursor):
 
 
 default_args = {
-    "owner": "Leonardo Henriques",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "on_failure_callback": slack.send_dag_failure_alert,
     "start_date": datetime(2023, 4, 1),

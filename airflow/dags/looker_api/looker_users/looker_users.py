@@ -2,6 +2,7 @@ import datetime
 from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from looker_api.looker_users.looker_api_users_utils import (
     execute_all_users_pipeline,
@@ -10,6 +11,7 @@ from looker_api.looker_users.looker_api_users_utils import (
 
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime.datetime(2023, 9, 13),

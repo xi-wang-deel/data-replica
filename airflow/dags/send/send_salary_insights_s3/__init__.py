@@ -1,6 +1,7 @@
 from datetime import datetime, timezone
 from airflow.decorators import dag, task
 from airflow.operators.bash import BashOperator
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from send.send_salary_insights_s3.utils.salary_insights_utils import (
@@ -11,6 +12,11 @@ from send.send_salary_insights_s3.utils.salary_insights_utils import (
 )
 
 
+default_args = {
+    "owner": get_owner("data_platform"),
+}
+
+
 @dag(
     dag_id=get_current_folder_name(),
     schedule=None,
@@ -18,6 +24,7 @@ from send.send_salary_insights_s3.utils.salary_insights_utils import (
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
     catchup=False,
+    default_args=default_args,
 )
 def main():
 

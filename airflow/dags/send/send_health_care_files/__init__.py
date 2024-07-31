@@ -13,7 +13,7 @@ from airflow.exceptions import AirflowSkipException
 from airflow.operators.bash import BashOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from airflow.utils.email import send_email
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
@@ -26,6 +26,7 @@ from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 # copy this to the active config health_care_provider_config once changes are merged
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "start_date": datetime(2022, 6, 1),
     "on_failure_callback": slack.send_dag_failure_alert,
 }

@@ -5,6 +5,7 @@ from airflow.models.baseoperator import chain
 from airflow.operators.bash import BashOperator
 from airflow.providers.common.sql.sensors.sql import SqlSensor
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from dag_owners.owners import get_owner
 from dateutil import rrule
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -26,6 +27,7 @@ def generate_dates(start_date, end_date):
 
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime(2021, 9, 21),
     "on_failure_callback": slack.send_dag_failure_alert,

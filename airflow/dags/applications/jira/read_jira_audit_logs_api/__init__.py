@@ -4,6 +4,7 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
+from dag_owners.owners import get_owner
 from deel_custom_packages.operators.jira import JiraApiOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
@@ -45,7 +46,7 @@ def set_start_and_schedule(backfill_variable: str) -> dict:
 dag_params = set_start_and_schedule("jira_api_bf_audit_logs_start_dt")
 
 default_args = {
-    "owner": "Martin",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": dag_params["start_date"],
     "on_failure_callback": slack.send_dag_failure_alert,

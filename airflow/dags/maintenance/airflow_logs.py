@@ -7,13 +7,14 @@ from airflow.models import TaskInstance
 from airflow.operators.bash import BashOperator
 from airflow.utils.db import create_session
 from airflow.decorators import dag, task
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "start_date": datetime(2022, 4, 28),
     "on_failure_callback": slack.send_dag_failure_alert,
 }

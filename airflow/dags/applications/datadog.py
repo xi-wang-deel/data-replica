@@ -7,7 +7,7 @@ from airflow.models import Variable
 from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import write_dict_csv
 from deel_custom_packages.utils.snowflake_utils import (
@@ -88,7 +88,7 @@ def get_json(data_str: str, column_list: set):
 
 
 default_args = {
-    "owner": "Bilal",
+    "owner": get_owner("data_platform"),
     "start_date": datetime(2023, 1, 4),
     "on_failure_callback": slack.send_dag_failure_alert,
 }

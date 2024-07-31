@@ -3,13 +3,14 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime.datetime(2021, 12, 19),
     "email_on_failure": False,

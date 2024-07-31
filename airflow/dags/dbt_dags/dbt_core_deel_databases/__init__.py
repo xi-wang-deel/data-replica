@@ -5,6 +5,7 @@ from airflow.models import Variable
 from airflow.exceptions import AirflowException
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
+from dag_owners.owners import get_owner
 from fivetran_provider_async.operators import FivetranOperator
 
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
@@ -27,6 +28,7 @@ from deel_custom_packages.utils.aws_utils import log_output
 
 CONNECTOR_ID = "palm_continually"
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime.datetime(2021, 8, 11),

@@ -5,12 +5,13 @@ from airflow.operators.python import PythonOperator
 from airflow import settings
 from airflow.models import Connection
 from airflow.models import Variable
+from dag_owners.owners import get_owner
 
 from deel_custom_packages.utils.aws_utils import aws_secret
 
 
 default_args = {
-    "owner": "Bilal",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime.datetime(2023, 9, 9),
 }

@@ -3,7 +3,7 @@ from airflow import DAG
 import pendulum
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from airflow.operators.bash import BashOperator
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.operators.front import FrontApiOperator
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -12,6 +12,7 @@ from deel_custom_packages.utils.airflow_utils import is_prod
 
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime(2021, 9, 21),
     "on_failure_callback": slack.send_dag_failure_alert,

@@ -1,5 +1,6 @@
 from datetime import datetime
 from airflow.decorators import dag, task
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.airflow_utils import is_prod, log
 from deel_custom_packages.utils.os_utils import get_current_folder_name
@@ -11,12 +12,18 @@ CONFIG = {"bookings": "RAW.API.CAL_BOOKINGS"}
 DB_PREFIX = "DEV_" if not is_prod() else ""
 
 
+default_args = {
+    "owner": get_owner("data_platform"),
+}
+
+
 @dag(
     dag_id=get_current_folder_name(),
     schedule="37 0 * * *" if is_prod() else None,
     start_date=datetime(2024, 6, 7),
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
+    default_args=default_args,
 )
 def main():
 

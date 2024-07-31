@@ -1,10 +1,11 @@
 import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
+from dag_owners.owners import get_owner
 
 
 default_args = {
-    "owner": "Bilal",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime.datetime(2023, 9, 22),
     "params": {

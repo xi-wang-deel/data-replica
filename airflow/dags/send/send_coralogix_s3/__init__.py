@@ -4,6 +4,7 @@ from datetime import datetime, timedelta
 # from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import (
@@ -21,6 +22,7 @@ UNLOAD_TABLES = [
 
 
 default_args = {
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "wait_for_downstream": False,
     "start_date": datetime(2024, 1, 29),

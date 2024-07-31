@@ -1,12 +1,12 @@
 import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-
+from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 
 
 default_args = {
-    "owner": "Anthony",
+    "owner": get_owner("data_platform"),
     "depends_on_past": False,
     "start_date": datetime.datetime(2021, 9, 9),
     "on_failure_callback": slack.send_dag_failure_alert,
