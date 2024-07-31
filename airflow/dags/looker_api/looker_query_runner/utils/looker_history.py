@@ -120,7 +120,7 @@ class LookerRunInlineQuery(DeelLooker):
             )
             copy_sql += f"""
 
-                copy into {raw_db}.api.{table_name}({headers})
+                copy into {raw_db}.api.{table_name}({",".join(headers)})
                 from @s3_stage/{self.file_name}_backfill/{file_name}
                 file_format = (format_name = csv_format skip_header = 1
                     FIELD_OPTIONALLY_ENCLOSED_BY = '"');

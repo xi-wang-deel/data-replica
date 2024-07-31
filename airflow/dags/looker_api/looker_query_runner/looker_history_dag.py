@@ -44,6 +44,11 @@ In order to run the dag in backfill mode, execute the dag with the below config:
     catchup=False,
     tags=["looker", "history"],
     default_args=default_args,
+    params={
+        "start_date": "YYYY-MM-DD",
+        "end_date": "YYYY-MM-DD",
+        "batch_size": "Num of days",
+    },
 )
 def looker_history_dag():
 
@@ -61,12 +66,10 @@ def looker_history_dag():
             try:
                 start_date = context["dag_run"].conf.get("start_date")
                 end_date = context["dag_run"].conf.get("end_date")
-                batch_size = context["dag_run"].conf.get("batch_size", 7)
+                batch_size = int(context["dag_run"].conf.get("batch_size", 7))
                 qry = prepare_query("")
                 func_kwargs["body"] = qry
-                looker_qry_runner = LookerRunInlineQuery(
-                    func, func_kwargs, table_name, batch_size
-                )
+                looker_qry_runner = LookerRunInlineQuery(func, func_kwargs, table_name)
                 return looker_qry_runner.backfill(
                     start_date=start_date, end_date=end_date, batch_size=batch_size
                 )
