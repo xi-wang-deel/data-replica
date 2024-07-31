@@ -33,3 +33,11 @@ models:
       - name: plan_id
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__selected_benefit_provider_plan_id") }}
+
+      - name: ended_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefit_offerings__ended_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__ba_contract_benefit_offerings__deleted_at") }}

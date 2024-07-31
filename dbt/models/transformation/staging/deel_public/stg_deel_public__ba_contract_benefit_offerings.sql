@@ -15,7 +15,9 @@ with final as (
         id as ba_contract_benefit_offering_id,
         ba_contract_benefit_id,
         provider_id,
-        plan_id
+        plan_id,
+        ended_at,
+        deleted_at
         -- Strings
         -- Numerics
         -- Booleans

@@ -13,6 +13,7 @@ with ba_contract_benefits as (
         ba_contract_benefit.ba_contract_benefit_id,
         client_selection_mapping.provider_id as client_selected_provider_id,
         client_selection_mapping.plan_id as client_selected_plan_id,
+        client_selection_mapping.ended_at as offering_ended_at,
         ba_contract_benefit.selected_benefit_provider_id as employee_selected_provider_id,
         ba_contract_benefit.selected_benefit_provider_plan_id as employee_selected_plan_id,
         ba_contract_benefit.contract_id,
@@ -243,7 +244,7 @@ final as (
                 else to_timestamp_ntz(contracts.contract_effective_date)
             end
         ) as start_at,
-        coalesce(ba_contract_benefits.deleted_at, contracts.contract_end_date) as end_at,
+        coalesce(ba_contract_benefits.offering_ended_at, contracts.contract_end_date) as end_at,
         to_char(contracts.actual_start_date, 'DD-MM-YYYY') as confirmed_end_date_dd_mm_yyyy,
         case
             when end_at is null or end_at > current_date() then 'Active'
