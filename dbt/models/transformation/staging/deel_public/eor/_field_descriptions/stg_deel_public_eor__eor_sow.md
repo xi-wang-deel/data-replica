@@ -95,7 +95,7 @@ T/F - Indicates if the SOW record is the original SOW or an amendment.
 {% enddocs %}
 
 {% docs stg_deel_public_eor__eor_sow__late_start_date %}
-Start date if start date was pushed back. Indicated on SOW
+Start date indicated on SOW if start date was pushed back.
 {% enddocs %}
 
 {% docs stg_deel_public_eor__eor_sow__sow_end_date %}

@@ -38,7 +38,7 @@ contract_activation_details as ( -- import contract details for activation and d
         eor.is_internal,
         ad.activated_at,
         ad.deactivated_at
-    from {{ ref('int_all_contracts_activation_dates') }} as ad
+    from {{ ref('int_contract_milestone_dates') }} as ad
         left join {{ ref('stg_deel_public__contract') }} as c
             on ad.contract_oid = c.contract_oid
         left join {{ ref('base_team') }} as bt

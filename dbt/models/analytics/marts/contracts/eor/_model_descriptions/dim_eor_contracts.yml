@@ -333,7 +333,7 @@ models:
 
       - name: is_active_now
         description: |
-              {{ doc("int_all_contracts_activation_dates__is_active_now") }}
+              {{ doc("int_contract_milestone_dates__is_active_now") }}
 
       - name: is_active_payroll
         description: |
@@ -1545,7 +1545,7 @@ models:
 
       - name: actual_start_date
         description: |
-              {{ doc("dim_eor_contracts__actual_start_date") }}
+              {{ doc("int_contract_milestone_dates__start_date") }}
 
       - name: additional_information_reviewed_at
         description: |
@@ -1554,10 +1554,6 @@ models:
       - name: bank_info_updated_at
         description: |
               {{ doc("dim_eor_contracts__bank_info_updated_at") }}
-
-      - name: benefit_reporting_end_date
-        description: |
-              {{ doc("dim_eor_contracts__benefit_reporting_end_date") }}
 
       - name: client_sign_sow_at
         description: |
@@ -1735,7 +1731,7 @@ models:
         description: |
               {{ doc("stg_deel_public_eor__eor_sow__updated_at") }}
 
-      - name: start_date
+      - name: raw_start_date
         description: |
               {{ doc("stg_deel_public__eor_contracts__start_date") }}
 
@@ -2119,10 +2115,6 @@ models:
         description: |
               {{ doc("stg_deel_public_eor__eor_sow__sow_end_date") }}
 
-      - name: contract_end_date
-        description: |
-              {{ doc("dim_eor_contracts__contract_end_date") }}
-
       - name: benefit_effective_date
         description: |
               {{ doc("dim_eor_contracts__benefit_effective_date") }}
@@ -2130,14 +2122,6 @@ models:
       - name: i9_deadline
         description: |
               {{ doc("dim_eor_contracts__i9_deadline") }}
-
-      - name: contract_anticipated_or_realized_end_date
-        description: |
-              {{ doc("dim_eor_contracts__contract_anticipated_or_realized_end_date") }}
-
-      - name: salary_end_date
-        description: |
-              {{ doc("dim_eor_contracts__salary_end_date") }}
 
       - name: migrated_to_gp_at
         description: |
@@ -3165,3 +3149,15 @@ models:
       - name: is_from_draft_quote
         description: |
           {{ doc("dim_eor_contracts__is_from_draft_quote") }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__actual_end_date") }}
+
+      - name: expected_end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__expected_end_date") }}          
+
+      - name: end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__end_date") }}

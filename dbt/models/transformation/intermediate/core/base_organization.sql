@@ -136,7 +136,7 @@ legal_entities_active_contracts as (
         teams.legal_entity_id, --this is pointing at source, should be base_team
         count(distinct contract_activity.contract_oid) as active_contracts
     from
-        {{ ref('int_all_contracts_activation_dates') }} as contract_activity
+        {{ ref('int_contract_milestone_dates') }} as contract_activity
         left join {{ ref('stg_deel_public__contract') }} as contracts
             on contract_activity.contract_oid = contracts.contract_oid
         inner join {{ ref('stg_deel_public__teams') }} as teams

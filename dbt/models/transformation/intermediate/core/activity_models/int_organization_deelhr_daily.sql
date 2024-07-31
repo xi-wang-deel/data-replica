@@ -225,7 +225,7 @@ hris_direct_employees_offboarding as ( -- calculating the number of hris direct 
         c.organization_id as organization_id,
         ad.deactivated_at::date as deactivated_date,
         count(ad.contract_id) as count_direct_employees
-    from {{ ref('int_all_contracts_activation_dates') }} as ad
+    from {{ ref('int_contract_milestone_dates') }} as ad
         left join {{ ref('int_contracts') }} as c
             on ad.contract_oid = c.contract_oid
     where
@@ -239,7 +239,7 @@ hris_direct_employees_onboarding as ( -- calculating the number of hris direct e
         c.organization_id as organization_id,
         ad.activated_at::date as activated_date,
         count(ad.contract_id) as count_direct_employees
-    from {{ ref('int_all_contracts_activation_dates') }} as ad
+    from {{ ref('int_contract_milestone_dates') }} as ad
         left join {{ ref('int_contracts') }} as c
             on ad.contract_oid = c.contract_oid
     where

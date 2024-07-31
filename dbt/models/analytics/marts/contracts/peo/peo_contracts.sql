@@ -13,7 +13,6 @@
 with final as (
     select
 
-        -- Base Contracts
         contracts.*,
 
         -- Organization Applications

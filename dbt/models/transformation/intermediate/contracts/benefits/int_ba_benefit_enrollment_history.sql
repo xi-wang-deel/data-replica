@@ -208,8 +208,8 @@ final as (
             -- previous month, use the latter. This assures no monthly history is present for the current month.
             when datediff(day, c.completion_date, contract_end_at_estimated) = 1 then c.completion_date
             when
-                datediff(day, eor.contract_anticipated_or_realized_end_date, contract_end_at_estimated) = 1
-                then eor.contract_anticipated_or_realized_end_date
+                datediff(day, eor.end_date, contract_end_at_estimated) = 1
+                then eor.end_date
         end as contract_end_at,
         e.estimated_enrolled_at,
         m.contract_type,

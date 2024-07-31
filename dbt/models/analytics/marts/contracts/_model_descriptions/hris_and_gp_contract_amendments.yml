@@ -89,4 +89,4 @@ models:
 
       - name: is_contract_active
         description: |
-          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
+          {{ doc("int_contract_milestone_dates__is_active_now") }}

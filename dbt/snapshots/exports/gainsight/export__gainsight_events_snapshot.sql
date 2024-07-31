@@ -65,7 +65,7 @@
             eor_sow.document_type,
             eor_sow.amendment_type,
             iff(fc.client_signed_at is null, 'No', 'Yes') as is_ea_signed,
-            eor.start_date,
+            eor.actual_start_date as start_date,
             eor.created_at,
             fc.client_signed_at,
             eor_sow.created_at as eor_sow_created_at,
@@ -95,7 +95,7 @@
             eor.employee_nationality,
             eor.total_deposit_paid_usd,
             iff(eor.has_work_visa, 'Yes', 'No') as has_work_visa,
-            eor.start_date,
+            eor.actual_start_date as start_date,
             eor.quote_requested_at,
             eor.quote_responded_at,
             fc.worker_signed_at as contractor_signed_at,
@@ -119,7 +119,7 @@
             fc.eor_employee_contract_oid,
             fc.contract_type,
             eor.employment_country,
-            datediff('days', eor.start_date, fc.worker_signed_at) as days_to_start,
+            datediff('days', eor.actual_start_date, fc.worker_signed_at) as days_to_start,
             fc.worker_signed_at as contractor_signed_at
         from
             {{ ref('dim_eor_contracts') }} as eor
@@ -139,7 +139,7 @@
             eor.employee_nationality,
             eor.employment_country,
             eor.total_deposit_paid_usd,
-            eor.start_date,
+            eor.actual_start_date as start_date,
             cs.updated_at
         from
             {{ ref('contract_snapshot') }} as cs

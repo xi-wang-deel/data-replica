@@ -121,7 +121,7 @@ contracts as (
         contract.effective_date as contract_effective_date,
         eor_contract.actual_start_date,
         eor_contract.status,
-        eor_contract.salary_end_date,
+        eor_contract.actual_end_date,
         eor_contract.client_sign_sow_at,
         eor_contract.deel_sign_sow_at,
         eor_contract.deel_countersign_ea_at,
@@ -273,7 +273,7 @@ final as (
             or contracts.status in ('in_progress', 'processing_payment')
             or (
                 contracts.status in ('completed', 'cancelled', 'user_cancelled')
-                and contracts.salary_end_date >= current_date() - interval '3 month'
+                and contracts.actual_end_date >= current_date() - interval '3 month'
             )
         )
         and contracts.client_sign_sow_at is not null
@@ -286,7 +286,7 @@ final as (
             or contracts.status in ('in_progress', 'processing_payment')
             or (
                 contracts.status in ('completed', 'cancelled', 'user_cancelled')
-                and contracts.salary_end_date >= current_date()
+                and contracts.actual_end_date >= current_date()
             )
         )
         and contracts.client_sign_sow_at is not null

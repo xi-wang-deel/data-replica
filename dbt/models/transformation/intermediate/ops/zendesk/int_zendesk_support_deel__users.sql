@@ -36,7 +36,7 @@ zd_email_admin_data as (
         max(iff(pt.tag_name = 'vip eor', true, false)) as is_profile_tagged_in_admin_as_vip_eor,
         max(org.organization_id) as profile_organization_id,
         listagg(distinct org.name, ', ') within group (order by org.name) as organization_name,
-        min(eor.start_date) as employee_start_date,
+        min(eor.actual_start_date) as employee_start_date,
         min(p.is_employee) as is_employee
     from
         zd_users as u

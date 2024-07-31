@@ -143,7 +143,8 @@ TO BE DEPRECATED - incomplete data. Correct date is in created_at dimension
 {% enddocs %}
 
 {% docs stg_deel_public__eor_contracts__start_date %}
-Start date of the EOR Contract
+Raw start date of the EOR Contract, first set upon creation.
+Does not always account for revisions in SOW / Employment Terms.
 {% enddocs %}
 
 {% docs stg_deel_public__eor_contracts__exclusivity_end %}

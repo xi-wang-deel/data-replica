@@ -472,7 +472,10 @@ final as (
 
         -- Dates
         base_contracts.birth_date,
-        base_contracts.peo_start_date,
+        mile.start_date,
+        mile.expected_end_date,
+        mile.actual_end_date,
+        mile.end_date,
         base_contracts.orig_hire_date,
         base_contracts.last_hire_date,
         base_contracts.i9_alien_registration_expiration_date,
@@ -546,6 +549,8 @@ final as (
             on base_contracts.organization_id = sfo.organization_id
         left join first_payroll as fp
             on base_contracts.deel_contract_oid = fp.contract_oid
+        left join {{ ref('int_contract_milestone_dates') }} as mile
+            on base_contracts.deel_contract_id = mile.contract_id
 )
 
 select *

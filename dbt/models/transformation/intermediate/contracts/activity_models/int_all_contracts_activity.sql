@@ -28,7 +28,7 @@ contract_activation_details as (
         date(least_ignore_nulls(c.created_at, ad.activated_at)) as custom_start_date,
         date(greatest_ignore_nulls(c.termination_end_date, coalesce(ad.deactivated_at, current_date()))) as custom_end_date
     from {{ ref('int_contracts') }} as c
-        left join {{ ref('int_all_contracts_activation_dates') }} as ad
+        left join {{ ref('int_contract_milestone_dates') }} as ad
             on c.contract_oid = ad.contract_oid
     where c.contract_type_main is not null
 ),
@@ -127,7 +127,7 @@ final as (
         contracts.is_usp_embedded_contract,
 
         -- Contract Main Milestones
-        coalesce(eor_contracts.late_start_date, eor_contracts.start_date, contracts.effective_date) as start_date,
+        coalesce(contracts.start_date, contracts.effective_date) as start_date,
         d.date = c.activated_at::date as is_new,
         d.date = contracts.start_date as is_first_day_of_work,
         d.date = contracts.end_date as is_last_day_of_work,

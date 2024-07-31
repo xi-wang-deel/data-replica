@@ -1018,7 +1018,7 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}.start_date ;;
+    sql: ${TABLE}.raw_start_date ;;
     description: ""
   }
 
@@ -1096,7 +1096,7 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}.benefit_reporting_end_date ;;
+    sql: ${TABLE}.expected_end_date ;;
     description: ""
   }
 
@@ -1148,7 +1148,7 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}.contract_end_date ;;
+    sql: ${TABLE}.expected_end_date ;;
     description: ""
   }
 
@@ -4088,7 +4088,7 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}.contract_anticipated_or_realized_end_date ;;
+    sql: ${TABLE}.end_date ;;
     description: ""
   }
 
@@ -4101,7 +4101,7 @@ view: dim_eor_contracts {
 
   dimension: salary_end_date {
     type: date
-    sql: ${TABLE}.salary_end_date ;;
+    sql: ${TABLE}.actual_end_date ;;
     description: ""
   }
 

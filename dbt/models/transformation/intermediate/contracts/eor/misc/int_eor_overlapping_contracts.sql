@@ -160,12 +160,12 @@ final as (
         second_fop.min_out_of_progress as second_contract_out_of_progress_at,
         second_fop.out_status as second_contract_resolution_status,
         array_min([c.termination_requested_at, second_c.termination_requested_at])::timestamp as soonest_termination_requested_at,
-        array_min([c.contract_anticipated_or_realized_end_date, second_c.contract_anticipated_or_realized_end_date])::timestamp
+        array_min([c.end_date, second_c.end_date])::timestamp
             as soonest_contract_end_at,
         c.termination_requested_at as first_contract_termination_requested_at,
-        c.contract_anticipated_or_realized_end_date as first_contract_end_at,
+        c.end_date as first_contract_end_at,
         second_c.termination_requested_at as second_contract_termination_requested_at,
-        second_c.contract_anticipated_or_realized_end_date as second_contract_end_at,
+        second_c.end_date as second_contract_end_at,
         kt.onboarding_start_at as first_contract_onboarding_start_at,
         second_kt.onboarding_start_at as second_contract_onboarding_start_at,
         kt.client_sign_sow_at as first_contract_sow_signed_at,

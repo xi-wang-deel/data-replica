@@ -76,6 +76,7 @@ all_tags as (
 
 final as (
     select
+
         ec.*,
 
         -- int_contracts fields

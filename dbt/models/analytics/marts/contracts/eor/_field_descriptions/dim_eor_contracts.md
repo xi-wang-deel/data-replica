@@ -283,14 +283,14 @@ Date when termination flow was completed
 {% enddocs %}
 
 {% docs dim_eor_contracts__benefit_effective_date %}
-Actual start date of employment. Also the date when benefits take effect if any
+The date when benefits take effect if any. Typically corresponds to the worker's start date.
 {% enddocs %}
 
 {% docs dim_eor_contracts__i9_deadline %}
 Deadline for the I9 form
 {% enddocs %}
 
-{% docs dim_eor_contracts__contract_anticipated_or_realized_end_date %}
+{% docs dim_eor_contracts__end_date %}
 Actual end date of the contract if contract has already ended/been terminated, or anticipated end date if contract is still active.
 {% enddocs %}
 

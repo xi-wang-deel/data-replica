@@ -23,7 +23,7 @@ active_contracts as (
     select
         contract_oid,
         is_active_now
-    from {{ ref('int_all_contracts_activation_dates') }}
+    from {{ ref('int_contract_milestone_dates') }}
 ),
 
 base_eor_contracts as (

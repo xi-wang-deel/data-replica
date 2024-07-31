@@ -28,7 +28,7 @@ with contracts as (
         coalesce(eor_contract.was_migrated_to_gp, null) as was_migrated,
         null as migrated_at,
         null as migrated_to
-    from {{ ref('int_all_contracts_activation_dates') }} as contract_activation
+    from {{ ref('int_contract_milestone_dates') }} as contract_activation
         left join {{ ref('stg_deel_public__contract') }} as contract
             on contract_activation.contract_oid = contract.contract_oid
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract

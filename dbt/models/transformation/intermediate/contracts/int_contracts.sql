@@ -417,7 +417,7 @@ final as (
         contracts.contract_type_main,
         contracts.status,
         last_stat_change.last_status_updated_at,
-        activation_dates.is_active_now, -- this includes internal eors as well
+        milestones.is_active_now, -- this includes internal eors as well
         contracts.admin_dash_link,
         contracts.name,
         contracts.job_title_name,
@@ -464,18 +464,15 @@ final as (
         end as created_date_category,
         contracts.first_sign,
         contracts.time_to_countersign,
-        activation_dates.activated_at,
-        activation_dates.deactivated_at,
-        et.start_date,
+        milestones.activated_at,
+        milestones.deactivated_at,
+        milestones.start_date,
         contracts.effective_date,
         contracts.days_to_start as days_to_effective,
         contracts.days_to_start_bucket as days_to_effective_bucket,
-        coalesce(et.expected_end_date, contracts.completion_date) as expected_end_date,
-        coalesce(ct.termination_end_date, et.actual_end_date, contracts.completed_at) as actual_end_date,
-        coalesce(
-            ct.termination_end_date, et.actual_end_date, contracts.completed_at, -- Logic for actual_end_date
-            et.expected_end_date, contracts.completion_date) -- Logic for expected_end_date
-            as end_date,
+        milestones.expected_end_date,
+        milestones.actual_end_date,
+        milestones.end_date,
         contracts.updated_at,
 
         -- Contract IC specific info
@@ -680,7 +677,7 @@ final as (
         ct.is_termination_addressable,
         ct.is_termination_executed,
         ct.termination_end_date::date
-        < least_ignore_nulls(contracts.created_at, activation_dates.activated_at)::date as was_terminated_before_activation,
+        < least_ignore_nulls(contracts.created_at, milestones.activated_at)::date as was_terminated_before_activation,
         ct.termination_end_date,
         ct.termination_desired_end_date,
         ct.termination_created_at,
@@ -792,8 +789,6 @@ final as (
             on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on contracts.client_legal_entity_id = le.legal_entity_id
-        left join {{ ref( 'int_deel_mobility__contract_visas') }} as c_visas
-            on contracts.contract_id = c_visas.contract_id
 
         -- Joins on CTE's
         left join tags
@@ -830,8 +825,8 @@ final as (
             on contracts.client_legal_entity_id = embedded.payroll_legal_entity_id
 
         -- Joins on Intermediate Models
-        left join {{ ref('int_all_contracts_activation_dates') }} as activation_dates
-            on contracts.contract_oid = activation_dates.contract_oid
+        left join {{ ref('int_contract_milestone_dates') }} as milestones
+            on contracts.contract_oid = milestones.contract_oid
         left join {{ ref('int_client_profile_to_contract_mapping') }} as client_profiles
             on contracts.contract_id = client_profiles.contract_id
         left join {{ ref('int_worker_profile_to_contract_mapping') }} as worker_profiles
@@ -852,7 +847,8 @@ final as (
                 and et.is_active_employment_term
         left join {{ ref('int_contract_payment_aggregates') }} as contract_payments
             on contracts.contract_id = contract_payments.contract_id
-
+        left join {{ ref('int_deel_mobility__contract_visas') }} as c_visas
+            on contracts.contract_id = c_visas.contract_id
         -- Joins on Seeds
         left join {{ ref('countries') }} as org_country
             on org.billing_country_code = org_country.alpha_2

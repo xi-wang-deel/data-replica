@@ -455,20 +455,22 @@ final as (
         convert_timezone(
             c.timezone,
             coalesce(es.start_date, ec.start_date)
-        ) as start_date,  -- ec.start_date subset of es.start_date
+        ) as raw_start_date,
         convert_timezone(
             c.timezone,
             es.late_start_date
         ) as late_start_date,
-        coalesce(late_start_date, es.start_date, ec.start_date) as actual_start_date,
+        mile.start_date as actual_start_date,
         to_char(actual_start_date, 'DD-MM-YYYY') as actual_start_date_dd_mm_yyyy,
+        coalesce(actual_start_date, c.effective_date) as benefit_effective_date,
 
         dateadd(day, es.probation_period, actual_start_date) as end_of_probation_period,
         es.end_date as sow_end_date,
+        mile.expected_end_date,
+        mile.actual_end_date,
+        mile.end_date,
         epd.eor_expected_pay_date,
         es.end_date is not null as is_definite_contract,
-        coalesce(c.completion_date, ted.end_date, es.end_date) as contract_end_date,
-        contract_end_date as benefit_reporting_end_date, -- Duplicated for understandability
         ec.exclusivity_end,
         ec.seniority_date,
 
@@ -552,12 +554,6 @@ final as (
 
         ec.is_early_invoice_enabled,
         tt.is_hourly,
-        case
-            when ted.status = 'CANCELLED' then null
-            when es.end_date < current_date() then coalesce(ted.end_date, es.end_date)
-            else coalesce(ted.end_date, c.completed_at)
-        end as salary_end_date,
-        coalesce(ted.end_date, es.end_date) as contract_anticipated_or_realized_end_date,
         empc.data['invitationSentDate']::datetime as invitation_sent_at,
 
         -- SOW Data
@@ -775,7 +771,6 @@ final as (
         iff(i9_2.status = 'approved', true, false) as is_i9_section_2_approved,
 
         -- Benefit Fields
-        coalesce(actual_start_date, contract_effective_date) as benefit_effective_date,
         c.client_signed_at is not null
         and c.contractor_signed_at is not null
         and empc.client_signed_at is not null
@@ -901,8 +896,11 @@ final as (
             on ec.contract_id = fake.contract_id
         left join {{ ref('stg_deel_public__draft_quotes') }} as dq
             on ec.contract_id = dq.contract_id
+        left join {{ ref('int_contract_milestone_dates') }} as mile
+            on c.contract_id = mile.contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
+
 )
 
 -- Order columns by type
@@ -1103,15 +1101,15 @@ select
     sow_updated_at,
     employee_profile_updated_at,
     quote_requested_at_final as quote_requested_at,
-    start_date,
+    raw_start_date,
     late_start_date,
     actual_start_date,
-    actual_start_date_dd_mm_yyyy,
     end_of_probation_period,
     sow_end_date,
-    contract_end_date,
+    expected_end_date,
+    actual_end_date,
+    end_date,
     eor_expected_pay_date,
-    benefit_reporting_end_date,
     exclusivity_end,
     ending_approved_at,
     end_date_confirmed_at,
@@ -1119,12 +1117,8 @@ select
     ending_final_payment_confirmed_at,
     sow_effective_date,
     msa_effective_date,
-    termination_completed_end_date,
     proof_of_work_expiration_date,
-    benefit_effective_date,
     i9_deadline,
-    contract_anticipated_or_realized_end_date,
-    salary_end_date,
     seniority_date,
 
     -- Timestamps

@@ -162,22 +162,6 @@ Total amount paid to the contractor for the submitted work in the last complete 
 Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)
 {% enddocs %}
 
-{% docs int_contracts__start_date %} 
-Date when the employment starts
-{% enddocs %}
-
-{% docs int_contracts__expected_end_date %} 
-Date when the employment is expected to end
-{% enddocs %}
-
-{% docs int_contracts__actual_end_date %} 
-Date when the employment ends
-{% enddocs %}
-
-{% docs int_contracts__end_date %} 
-Date when the employment ends. In case of missing the end date, the expected end date will be stored
-{% enddocs %}
-
 {% docs int_contracts__employment_term_effective_date %} 
 The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts
 {% enddocs %}

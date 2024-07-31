@@ -652,7 +652,7 @@ view: peo_contracts {
     type: time
     group_label: "Contract details"
     timeframes: [date, week, month]
-    sql: ${TABLE}.peo_start_date ;;
+    sql: ${TABLE}.start_date ;;
     description: "The employee peoStartDate on PrismHR. Start date chosen by client"
   }
 

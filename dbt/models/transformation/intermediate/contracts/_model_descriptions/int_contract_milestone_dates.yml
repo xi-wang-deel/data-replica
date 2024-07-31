@@ -1,15 +1,17 @@
 version: 2
 
 models:
-  - name: int_all_contracts_activation_dates
+  - name: int_contract_milestone_dates
     description: |
-      Data Owner: Isin Pesch, Contractor Data Team
+      Data Owner: Isin Pesch, Contractor Data Team / Mikael Alafriz, EOR Data Team
 
       Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Herman Havrysh, Contractor Team
 
-      Intermediate model to calculate the activation and deactivation dates of all contract types.
+      Intermediate model to calculate all contract milestones.
+      
+      Contract milestones are listed in this sheet: https://docs.google.com/spreadsheets/d/1vmabAz35CpLQzswWv151yGCfJNOUxDH0tUeLF9xQQtk/
 
       Activity rules for contract types (agreed with product teams):
       (More info -> https://docs.google.com/document/d/1HkM1Vo3c27ekheivobUVoaseitcItxmccpxnCXoTzN4/edit?pli=1)
@@ -36,31 +38,47 @@ models:
     columns:
       - name: contract_oid
         description: |
-          {{ doc("int_all_contracts_activation_dates__contract_oid") }}
+          {{ doc("int_contract_milestone_dates__contract_oid") }}
         tests:
           - unique
           - not_null
 
       - name: contract_id
         description: |
-          {{ doc("int_all_contracts_activation_dates__contract_id") }}
+          {{ doc("int_contract_milestone_dates__contract_id") }}
 
       - name: contract_type_group
         description: |
-          {{ doc("int_all_contracts_activation_dates__contract_type_group") }}
+          {{ doc("int_contract_milestone_dates__contract_type_group") }}
 
       - name: contract_type_main
         description: |
-          {{ doc("int_all_contracts_activation_dates__contract_type_main") }}
+          {{ doc("int_contract_milestone_dates__contract_type_main") }}
 
       - name: activated_at
         description: |
-          {{ doc("int_all_contracts_activation_dates__activated_at") }}
+          {{ doc("int_contract_milestone_dates__activated_at") }}
 
       - name: deactivated_at
         description: |
-          {{ doc("int_all_contracts_activation_dates__deactivated_at") }}
+          {{ doc("int_contract_milestone_dates__deactivated_at") }}
 
       - name: is_active_now
         description: |
-          {{ doc("int_all_contracts_activation_dates__is_active_now") }}
+          {{ doc("int_contract_milestone_dates__is_active_now") }}
+          
+      - name: start_date
+        description: |
+          {{ doc("int_contract_milestone_dates__start_date") }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__actual_end_date") }}
+
+      - name: expected_end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__expected_end_date") }}          
+
+      - name: end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__end_date") }}
