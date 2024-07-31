@@ -21,7 +21,7 @@ access_grant: can_view_region_model {
 ## CODEOWNERS = Trevor Pahigian, Petter Premberg, Elijah Evans
 
 explore: fact_organization_product_monthly {
-  label: "Core Deel KPIs (Monthly KPIs by Org)"
+  label: "Product Core KPIs (Monthly KPIs by Org)"
   view_label: ">> Core Monthly KPIs - by Org / BU / Product"
   description: "
   We have prepared a model at the granularity of month, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
@@ -55,22 +55,11 @@ explore: fact_organization_product_monthly {
     relationship: many_to_one
     sql_on: ${dim_organization.csm_id} = ${dim_salesforce_user_csm.user_id} ;;
   }
-  join: metrics_deelhr__bu_product_org_monthly {
-    from: metrics_deelhr__bu_product_org_monthly
-    view_label: "L2 Metrics - Deel HR"
-    type: left_outer
-    relationship: one_to_one
-    sql_on:
-      ${fact_organization_product_monthly.reporting_month} =  ${metrics_deelhr__bu_product_org_monthly.reporting_month_month}
-      and ${fact_organization_product_monthly.organization_id} = ${metrics_deelhr__bu_product_org_monthly.organization_id}
-      and ${fact_organization_product_monthly.primary_product_code} = ${metrics_deelhr__bu_product_org_monthly.primary_product_code}
-    ;;
-  }
 }
 
 
 explore: fact_region_segment_product_monthly {
-  label: "Core Deel KPIs (Monthly KPIs by Region + Segment + Product)"
+  label: "Commercial Core KPIs (Monthly KPIs by Region + Segment + Product)"
   view_label: ">> Core Deel KPIs - by Region / Sub-Region / Segment / BU / Product"
   description: "This is an experimental explore on Month / Region / SubRegion / Segment / BU / Product. The metrics are GTM and Revenue focused."
   join: fact_region_segment_monthly {
