@@ -37,7 +37,7 @@ invoices as ( -- import invoices for gmv calcs
 
 issued_invoice_gmv_metrics as ( -- define KPIs for gmv metrics
     select
-        date_trunc(month, issued_at) as reporting_month, -- categorize issued_at as month field
+        date_trunc(month, issued_at)::date as reporting_month, -- categorize issued_at as month field
         coalesce(organization_id::text, 'no_organization_attributed') as organization_id_c,
         coalesce(business_unit, 'no_business_unit_attributed') as business_unit_c,
         coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code_c,
@@ -54,7 +54,7 @@ issued_invoice_gmv_metrics as ( -- define KPIs for gmv metrics
 
 paid_invoice_gmv_metrics as ( -- define KPIs for gmv metrics
     select
-        date_trunc(month, issued_at) as reporting_month, -- categorize paid_at as month field
+        date_trunc(month, issued_at)::date as reporting_month, -- categorize paid_at as month field
         coalesce(organization_id::text, 'no_organization_attributed') as organization_id_c,
         coalesce(business_unit, 'no_business_unit_attributed') as business_unit_c,
         coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code_c,
