@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: int_existing_business_attribution
+    description: |
+      Data Owner: Petter Premberg, GTM
+      Slack Channel ID: C04SEHYPA85
+
+      Fact table to be used for attribution analysis of existing business opportunities. The grain here is product + touchpoint; 
+      an event triggered by a user interacting with one of our advertising elements (ads/on-site content, emails, banners etc). 
+      We assign a weight (multiplier) to each touchpoint given the strength of each campaign's influence according to an even 
+      touch attribution model.
+
+      This table also includes conversion metrics and expected ARR (repeated for all touchpoints under each opportunity) that 
+      the opportunity multiplier can be applied to. For analysing non-additive opportunity metrics (e.g. SQO) on product level we can
+      sum relevant metric * opportunity multiplier. For analysing without product level we have to apply a product_multiplier,
+      e.g. sum(opportunity_multiplier * product_multiplier * sales_qualified), as an opportunity can be split between multiple products.
+
+    columns:
+      - name: touchpoint_id
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
+
+      - name: contact_id
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__contact_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_source") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_medium") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_units__primary_product_code") }}   
+
+      - name: lead_source
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source") }}
+
+      - name: lead_source_category
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__lead_source_category") }}
+
+      - name: product_multiplier
+        description: |
+          {{ doc("int_existing_business_attribution__product_multiplier") }}
+
+      - name: opportunity_multiplier
+        description: |
+          For prospects: {{ doc("deel_marketing_int_attribution__opportunity_multiplier") }}
+
+      - name: qualified_meeting
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__qualified_meeting") }}
+
+      - name: sales_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
+
+      - name: closed_won
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
+
+      - name: touched_at
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touched_at") }}
+
+      - name: opportunity_close_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+
+      - name: qualified_meeting_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__qualified_meeting_date") }}
+
+      - name: sales_qualified_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}

@@ -50,16 +50,6 @@ final as (
             on
                 o.opportunity_id = od_opportunity_created.opportunity_id
                 and o.opportunity_created_at::date = od_opportunity_created.partition_date
-
-        left join opportunities_daily as od_sales_qualified
-            on
-                o.opportunity_id = od_sales_qualified.opportunity_id
-                and o.sales_qualified_date = od_sales_qualified.partition_date
-
-        left join opportunities_daily as od_opportunity_closed
-            on
-                o.opportunity_id = od_opportunity_closed.opportunity_id
-                and o.opportunity_close_date = od_opportunity_closed.partition_date
 )
 
 select * from final
