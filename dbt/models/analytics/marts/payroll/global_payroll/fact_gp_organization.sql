@@ -108,6 +108,11 @@ final as (
         sf.first_started_onboarding_at,
         gain.first_gainsight_project_created_at,
         org.first_entity_created_at,
+        iff(
+            gain.first_gainsight_project_created_at > org.first_regular_payroll_cycle_completed_at,
+            org.first_entity_created_at,
+            greatest_ignore_nulls(org.first_entity_created_at, gain.first_gainsight_project_created_at)
+        ) as first_entity_created_at_adj,
         org.first_entity_gp_enabled_at,
         con.first_gp_contract_created_at,
         con.first_eor_contract_created_at,
@@ -140,7 +145,7 @@ final as (
         case
             when org.first_entity_created_at::date < '2023-07-01' then null
             when org.first_entity_created_at is not null and org.first_regular_payroll_cycle_completed_at is not null
-                then timestampdiff(day, org.first_entity_created_at, org.first_regular_payroll_cycle_completed_at)
+                then timestampdiff(day, first_entity_created_at_adj, org.first_regular_payroll_cycle_completed_at)
         end as time_to_onboard_client_days,
 
         --onboarding milestones

@@ -197,6 +197,16 @@ gp_app_access as (
     where key = 'ALLOW_GP_EMPLOYEE_APP_ACCESS'
 ),
 
+gainsight_projects as (
+    select
+        organization_id,
+        min(created_at) as first_gainsight_project_created_at
+    from {{ ref('gainsight_success_plan') }}
+    where
+        success_plan_type = 'GP'
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -258,10 +268,16 @@ final as (
         first_cycle.first_payroll_cycle_generated_at,
         first_cycle.first_payroll_cycle_completed_at,
         first_cycle.first_payroll_submitted_at,
+        gain.first_gainsight_project_created_at,
+        iff(
+            gain.first_gainsight_project_created_at > frce.first_regular_payroll_cycle_completed_at,
+            entities.created_at,
+            greatest_ignore_nulls(entities.created_at, gain.first_gainsight_project_created_at)
+        ) as entity_created_at_adj,
         -- definition time from entity creation to first regular cycle end date
         case
             when frce.first_regular_payroll_cycle_completed_at is not null
-                then timestampdiff(hour, entities.created_at, frce.first_regular_payroll_cycle_completed_at)
+                then timestampdiff(hour, entity_created_at_adj, frce.first_regular_payroll_cycle_completed_at)
         end as time_to_onboard_entity_hours_raw,
         round(case
             when time_to_onboard_entity_hours_raw >= 0
@@ -370,6 +386,8 @@ final as (
             on settings.payroll_legal_entity_id = gp_app_access.legal_entity_id
         left join ee_in_last_approved_regular_cycles as eelc
             on settings.payroll_legal_entity_id = eelc.payroll_legal_entity_id
+        left join gainsight_projects as gain
+            on entities.organization_id = gain.organization_id
 )
 
 select * exclude row_num
