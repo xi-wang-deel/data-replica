@@ -11,6 +11,7 @@ with campaign_stats as (
     where
         utm_campaign is not null
         and start_date is not null
+        and campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar')
 ),
 
 final as (
