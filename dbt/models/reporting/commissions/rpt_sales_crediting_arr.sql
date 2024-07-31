@@ -101,7 +101,7 @@ pre_audit as ( -- Adds crediting window exception rules
                 then 'New'
             else 'Expansion'
         end as credit_status,
-        ad.ae_territory_designation,
+        o.ae_territory_designation,
         o.snapshot_date,
         o.is_live,
         case

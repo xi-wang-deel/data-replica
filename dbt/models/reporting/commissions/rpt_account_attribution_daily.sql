@@ -38,7 +38,14 @@ historical_assignment as (
                 then 'First Attribution'
             else 'Fallback Current'
         end as attribution_rule,
-        sad.ae_territory_designation
+        case
+            when sad.ae_territory_designation is not null then sad.ae_territory_designation
+            when sa.ae_territory_designation is not null then sa.ae_territory_designation
+            when dd.date >= '2024-07-01' and sa0.ae_territory_designation is not null then sa0.ae_territory_designation -- needed as the field was implemented mid month and needed for all of July
+            when
+                dd.date >= '2024-07-01'
+                then lag(sad.ae_territory_designation, -1) ignore nulls over (partition by do.organization_id order by dd.date)
+        end as ae_territory_designation
     from dim_organization as do
         left join dim_date as dd
             on
