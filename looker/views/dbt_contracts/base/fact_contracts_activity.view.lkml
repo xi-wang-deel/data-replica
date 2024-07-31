@@ -419,13 +419,6 @@ view: fact_contracts_activity {
       description: "Boolean flag to identify if contract is deel internal eor contract."
     }
 
-    dimension: eor_active_type {
-      type: string
-      group_label: "EOR Contracts"
-      sql: ${TABLE}.eor_active_type ;;
-      description: "Type of eor active state"
-    }
-
     dimension: eor_termination_type {
       type: string
       group_label: "EOR Contracts"

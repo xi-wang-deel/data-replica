@@ -14,10 +14,6 @@ Flag to identify if the day of activity is the last day of the month or the curr
 Annual salary in USD
 {% enddocs %}
 
-{% docs fact_contracts_activity__eor_active_type %}
-Type of eor active state
-{% enddocs %}
-
 {% docs fact_contracts_activity__eor_legal_name %}
 EOR legal entity name.
 {% enddocs %}

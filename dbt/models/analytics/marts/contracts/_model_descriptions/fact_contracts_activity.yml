@@ -124,10 +124,6 @@ models:
         description: |
           {{ doc("stg_deel_public__eor_contracts__employment_state") }}
 
-      - name: eor_active_type
-        description: |
-          {{ doc("fact_contracts_activity__eor_active_type") }}
-
       - name: eor_is_internal
         description: |
           {{ doc("int_all_contracts_activity__is_internal") }}

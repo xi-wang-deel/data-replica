@@ -8,74 +8,78 @@
     tags = ['daily']
 ) }}
 
-with active_eor_payrolls as (
-    select distinct
-        d.date,
-        p.eor_contract_id
-    from {{ ref('stg_deel_public__payrolls') }} as p
-        inner join {{ ref('dim_date') }} as d
-            on d.date between p.start_at and p.ends_at
-    where
-        p.status in ('completed', 'locked', 'active')
-        and p.deleted_at is null
-        and p.eor_contract_id is not null
-),
-
-final as (
+with final as (
     select
+        -- Grouping is made according to context except Ids.
+        -- Please follow this grouping when adding fields.
 
-        {{ dbt_utils.generate_surrogate_key([ 'aca.contract_id', 'aca.date']) }} as unique_key,
-        -- Contract fields
+        -- Date ranges
+        aca.unique_key,
         aca.date,
         aca.is_month_last_day_or_now,
-        case
-            when aca.date = last_day(aca.date, 'quarter') and date_trunc('quarter', aca.date) != date_trunc('quarter', current_date()) then 1
-            when aca.date = current_date() then 1
-            else 0
-        end as is_end_of_quarter_or_now,
+        aca.is_end_of_quarter_or_now,
+
+        -- IDs
         aca.contract_id,
         aca.contract_oid,
-        c.team_id,
-        c.hris_profile_id,
-        c.contract_type,
-        c.contract_type_main,
-        c.contract_type_group,
-        c.status as contract_status,
-        c.admin_dash_link,
-        c.job_title_name,
-        c.country,
-        c.state,
-        c.compensation_currency as currency,
+        aca.client_profile_id,
+        aca.contractor_profile_id,
+        aca.organization_id,
+        aca.hris_profile_id,
+        aca.team_id,
+        aca.last_organization_id as client_last_organization_id,
+        aca.eor_id,
+
+        -- Contract Core Info
+        -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
+        -- These fields are related to the contract itself
+        aca.contract_type,
+        aca.contract_type_main,
+        aca.contract_type_group,
+        aca.status as contract_status,
+        aca.admin_dash_link,
+        aca.job_title_name,
+        aca.contract_job_title as job_title,
+        aca.job_title_group,
+        aca.country,
+        aca.state,
+        aca.compensation_currency as currency,
         aca.is_effective,
-        case
-            when
-                aca.date < '2023-10-01'
-                and org.legal_entity_country_code not in ('US', 'CA')
-                and aca.contract_type_main not in ('eor', 'ic')
-                and c.country not in {{ list_bgc_eligible_countries() }}
-                then false
-            else true
-        end as is_background_check_eligible,
-        coalesce(bc.contract_id is not null, false) as has_background_check,
-        iff(
-            to_char(aca.date, 'YYYY-MM') < to_char(coalesce(ec.late_start_date, ec.start_date, c.effective_date) + interval '1 months', 'YYYY-MM'),
-            true,
-            false
-        ) as is_new_contract,
-        iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
-        c.ic_has_misclassification_signal as has_misclassification_signal,
-        c.ic_is_paid_outside_of_deel as is_paid_outside_of_deel,
-        aca.is_abandoned_ic_contract,
-        coalesce(ec.late_start_date, ec.start_date, c.effective_date) as start_date,
-        c.actual_end_date,
+
+        -- Contract Main Milestones
+        -- This group is for main milestone points of a contract within its whole lifecycle.
+        aca.is_new as is_new_contract,
+        aca.start_date,
+        aca.actual_end_date,
         aca.activated_at,
         aca.deactivated_at,
 
-        -- Addon/Feature
-        aca.has_mobility_management_fee_subscription,
+        -- Contract IC specific info
+        -- Fields related to the contract itself and specific to IC contracts
+        aca.is_contract_payable_current_month,
+        aca.is_abandoned_ic_contract,
+        aca.ic_has_misclassification_signal as has_misclassification_signal,
+        aca.ic_is_paid_outside_of_deel as is_paid_outside_of_deel,
+        aca.count_total_invoices_paid_at_per_worker,
+
+        -- Contract EOR specific info
+        -- Fields related to the contract itself and specific to EOR contracts
+        aca.eor_name,
+        aca.eor_legal_name,
         aca.eor_has_work_visa,
+        aca.eor_type,
+        aca.eor_termination_type,
+        aca.employment_country,
+        aca.employment_state,
+        aca.is_payroll_active,
+        aca.is_internal as eor_is_internal,
+
+        -- Addon/Feature
         aca.is_shielded,
         aca.ic_is_premium_active,
+        aca.has_mobility_management_fee_subscription,
+        aca.has_background_check,
+        aca.is_background_check_eligible,
         aca.ic_is_eligible_for_advance,
         iff(addons.contract_id is not null and addons.product_type = 'nda', true, false) as has_nda_active,
         iff(addons.contract_id is not null and addons.product_type = 'dpa', true, false) as has_dpa_active,
@@ -84,108 +88,57 @@ final as (
         iff(addons.contract_id is not null and addons.product_type = 'we_work', true, false) as has_wework_active,
         iff(addons.contract_id is not null and addons.product_type = 'provided_equipment', true, false) as has_provided_equipment_active,
 
-        -- EOR specific fields
-        ec.employment_country,
-        ec.employment_state,
-        eor.eor_id,
-        eor.eor_name,
-        eor.eor_legal_name,
-        eor.eor_type,
-        eor.is_internal as eor_is_internal,
-        case
-            when ec.is_termination_in_progress = 1 and aca.date = current_date() then 'termination_in_progress'
-            when ec.first_deposit_paid_at is null then 'awaiting_deposit'
-            when ec.actual_start_date > current_date() then 'start_date_in_future'
-            else 'live_employee'
-        end as eor_active_type,
-        et.type as eor_termination_type,
-        iff(p.eor_contract_id is null, false, true) as is_payroll_active,
+        -- Employment Terms
+        -- Fields related to compensation data of the contract.
+        aca.compensation_scale,
+        aca.annualized_compensation_estimated_usd,
+        aca.is_hourly_compensation,
 
-        -- Contractor/Employee fields
-        aca.contractor_profile_id,
-        con.email as contractor_email,
-        con.name as contractor_name,
-        con.country as contractor_country,
-        coalesce(c.job_title_name, ec.job_title) as job_title,
-        {{ generate_job_title_group('c.job_title_name', 'ec.job_title') }} as job_title_group,
+        -- Payments and Invoices
+        -- Fields for payments and invoices that the contract have.
+        aca.payment_cycle_scale,
+        aca.payment_cycle_status,
+        aca.latest_hourly_report_reported_at,
+        aca.first_payment_at,
+        aca.last_payment_at,
+        aca.next_payment_due_at,
+
+        -- Worker Fields
+        -- Fields related to the information about the worker profile of the contract.
+        aca.worker_name as contractor_name,
+        aca.worker_email as contractor_email,
+        aca.worker_country as contractor_country,
 
         -- Client fields
-        aca.client_profile_id,
-        cli.email as client_email,
-        cli.name as client_name,
-        cli.country as client_country,
-        cli.last_organization_id as client_last_organization_id,
+        -- Fields related to the information about the client profile of the contract.
+        aca.client_name,
+        aca.client_email,
+        aca.client_country,
 
-        -- Organization info
-        aca.organization_id,
-        org.name as company_name,
-        coalesce(
-            iff(org.billing_country_code = 'Unknown', null, org.billing_country_code),
-            iff(org.legal_entity_country_code = 'Unknown', null, org.legal_entity_country_code),
-            cli.country
-        ) as hiring_country,
-        c.company_size_segment,
-        c.company_segment,
-        c.industry,
-        c.org_first_payment_date as first_payment_date,
-        c.deel_hr_access_status_changed_at,
+        -- Organizations
+        -- Fields related to the organization that the contract is arranged with.
+        aca.company_name,
+        aca.hiring_country,
+        aca.company_size_segment,
+        aca.company_segment,
+        aca.industry,
+        aca.org_first_payment_date as first_payment_date,
+        aca.deel_hr_access_status_changed_at,
 
         -- Salesforce fields
-        c.account_owner_id,
-        c.account_id,
-        c.account_name,
-        c.account_owner_name,
-        c.account_csm_segment,
-        c.csm_name,
-        c.csm_email,
-        c.cs_customer_tier,
-        c.account_owner_manager_name,
-
-        -- Payments / Salary
-        c.annualized_compensation_estimated_usd,
-        c.is_hourly_compensation,
-        c.compensation_scale,
-        c.payment_cycle_scale,
-        c.payment_cycle_status,
-        c.latest_hourly_report_reported_at,
-        c.first_payment_at,
-        c.last_payment_at,
-        c.next_payment_due_at
+        -- Fields that are coming from salesforce and related to the contract.
+        aca.account_owner_id,
+        aca.account_id,
+        aca.account_name,
+        aca.account_owner_name,
+        aca.account_csm_segment,
+        aca.csm_name,
+        aca.csm_email,
+        aca.cs_customer_tier,
+        aca.account_owner_manager_name
 
     from
         {{ ref('int_all_contracts_activity') }} as aca
-        left join {{ ref('int_contracts') }} as c
-            on aca.contract_oid = c.contract_oid
-        left join {{ ref('dim_team') }} as ts
-            on c.team_id = ts.team_id
-        left join {{ ref('dim_organization') }} as org
-            on ts.organization_id = org.organization_id
-        left join {{ ref('stg_deel_public__profile') }} as cli
-            on aca.client_profile_id = cli.profile_id
-        left join {{ ref('stg_deel_public__profile') }} as con
-            on aca.contractor_profile_id = con.profile_id
-        -- EOR joins
-        left join {{ ref('dim_eor_contracts') }} as ec
-            on aca.contract_id = ec.contract_id
-        left join {{ ref('int_eors') }} as eor
-            on ec.eor_id = eor.eor_id
-        left join active_eor_payrolls as p
-            on
-                ec.eor_contract_id = p.eor_contract_id
-                and aca.date = p.date
-        left join {{ ref('eor_termination_flows') }} as et
-            on
-                ec.eor_contract_id = et.eor_contract_id
-                and et.status != 'CANCELLED'
-        left join {{ ref('fact_background_checks') }} as bc
-            on
-                aca.contract_id = bc.contract_id
-                and aca.date >= bc.created_at
-                and c.status not in ('completed', 'user_cancelled', 'cancelled')
-        left join {{ ref('int_contract_payable_monthly') }} as cpm
-            on
-                aca.contract_id = cpm.contract_id
-                and date_trunc('month', aca.date) = cpm.issued_month
         left join {{ ref('int_contract_addon_daily') }} as addons
             on
                 aca.contract_id = addons.contract_id
