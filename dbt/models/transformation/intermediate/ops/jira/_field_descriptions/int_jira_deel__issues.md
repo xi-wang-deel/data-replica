@@ -1895,6 +1895,12 @@ Source: JIRA  - customfield_14400 -
 Business Owner: sebastian.johnson@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_15061_deal_desk_order_form_creation %}
+COHD Project: Deal Desk - Order Form Creation -
+Source: JIRA customfield_15061 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__goisd_additional_score_1 %}
 GSC Service Desk: Additional Score 1 - 
 label: Additional Score 1 - 
@@ -2088,6 +2094,13 @@ Business Owner: samuel.james@deel.com.
  EC Project: Compliance Release Date  - 
 label: Compliance Release Date  -  
 Source: JIRA  - customfield_14335 - 
+Business Owner: samuel.james@deel.com.
+{% enddocs %} 
+
+{% docs int_jira_deel_issues__customfield_14552_compsd_team %}
+EC Project: COMPSD - Team  - 
+label: COMPSD - Team  -  
+Source: JIRA  - customfield_14552 - 
 Business Owner: samuel.james@deel.com.
 {% enddocs %} 
 

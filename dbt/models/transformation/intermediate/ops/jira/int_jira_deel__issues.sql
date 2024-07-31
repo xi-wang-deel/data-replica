@@ -810,6 +810,7 @@ final as ( -- final to combine all CTEs
         aifhf.ec_compliance_category,
         aifhf.ec_compliance_announcement_date::date as ec_compliance_announcement_date,
         aifhf.ec_compliance_release_date::date as ec_compliance_release_date,
+        aifhf.customfield_14552_compsd_team,
         --integrations_project
         aifhf.is_integration_request_new_or_existing,
         aifhf.integration_request_product,
@@ -819,6 +820,9 @@ final as ( -- final to combine all CTEs
         aifhf.integration_request_ic,
         aifhf.integration_request_peo,
         aifhf.integration_request_shield,
+
+        -- cohd project
+        aifhf.customfield_15061_deal_desk_order_form_creation,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,

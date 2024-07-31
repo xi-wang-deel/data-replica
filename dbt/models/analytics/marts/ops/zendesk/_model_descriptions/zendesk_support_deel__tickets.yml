@@ -1166,6 +1166,10 @@ models:
       description: |
         {{ doc("zendesk_support_deel__tickets__was_internal_help_requested_on_this_ticket") }}
 
+    - name: type_of_internal_help_requested_on_this_ticket
+      description: |
+        {{ doc("zendesk_support_deel__tickets__type_of_internal_help_requested_on_this_ticket") }}
+
     - name: was_manager_involved
       description: |
         {{ doc("zendesk_support_deel_tickets__was_manager_involved") }}

@@ -1236,6 +1236,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15078_gsc_process") }}
 
+      - name: customfield_15061_deal_desk_order_form_creation
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15061_deal_desk_order_form_creation") }}
+
       - name: gsc_peo_preferred_go_live_date
         description: |
           {{ doc("int_jira_deel_issues__gsc_peo_preferred_go_live_date") }}
@@ -1375,6 +1379,10 @@ models:
       - name: ec_compliance_release_date
         description: |
           {{ doc("int_jira_deel_issues__ec_compliance_release_date") }}
+
+      - name: customfield_14552_compsd_team
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14552_compsd_team") }}
 
       - name: ec_product_line_affected
         description: |

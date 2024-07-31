@@ -541,6 +541,7 @@ select
     rpt.requester_previous_ticket_has_autoclosed_tag,
     iff(sc.ticket_id is not null, true, false) as is_call_successful,
     iff(side_ticket.form_name = 'Support Internal requests', true, false) as was_internal_help_requested_on_this_ticket,
+    side_ticket.support_internal_help_request_type as type_of_internal_help_requested_on_this_ticket,
     iff(t.form_name = 'Support Internal requests', true, false) as is_internal_help_ticket,
 
     -- Dates

@@ -521,6 +521,7 @@ final as (
         issues.manual_long_process_category,
         issues.is_question_raised_in_accordance_to_gtm_fast_lane_criteria,
         issues.is_answer_to_the_request_available_in_open_deel,
+        issues.customfield_15061_deal_desk_order_form_creation,
         issues.customfield_15068_status,
         issues.customfield_15069_poc,
         issues.customfield_15070_metric,
@@ -699,6 +700,7 @@ final as (
         issues.gtm_comms_date_5,
         issues.ec_compliance_announcement_date,
         issues.ec_compliance_release_date,
+        issues.customfield_14552_compsd_team,
 
 
         -- Timestamps
