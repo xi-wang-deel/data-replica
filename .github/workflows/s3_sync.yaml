@@ -21,4 +21,4 @@ jobs:
       run: | 
         cp -a dbt/. airflow/dags/dbt/
         cp -a sql/. airflow/dags/sql/
-        aws s3 sync airflow/dags s3://deel-data/airflow/dags --delete --exclude "airflow/dags/dbt/target/*" --exclude "airflow/dags/dbt/packages/*"
+        aws s3 sync airflow/dags s3://deel-data/airflow_test_sync/dags --delete --exclude "airflow_test_sync/dags/dbt/target/*" --exclude "airflow_test_sync/dags/dbt/packages/*"
