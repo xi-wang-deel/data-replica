@@ -194,6 +194,7 @@ final as (
         opportunity_revenue.realized_revenue,
         sqo_to_closed_won.sqo_closed_won_ratio_last_month
         * opportunity_revenue.pipeline_arr_generated as estimated_sqo_arr_forecast,
+        sqo_to_closed_won.sqo_closed_won_ratio_last_month,
         opportunities.num_days_since_last_stage_change,
         case
             when opportunities.stage_name = 'Sales Qualified' then 0.05
