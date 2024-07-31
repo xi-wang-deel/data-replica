@@ -367,4 +367,46 @@ view: fact_region_segment_monthly {
     description: "The number of organizations which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
+  measure: orgs_churning_end_of_month {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_churning_end_of_month ;;
+    description: "The number of organizations which are churning at the end of the reporting month."
+  }
+
+  measure: orgs_active_start_of_month {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_active_start_of_month ;;
+    description: "The number of organizations which are active at the start of the reporting month."
+  }
+
+  measure: orgs_churned_end_of_month_after_active_12m{
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_churned_end_of_month_after_active_12m ;;
+    description: "The number of organizations lost in the last 12 months."
+  }
+
+  measure: orgs_active_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_active_12m ;;
+    description: "The number of organizations which were active 12 months before the reporting month."
+  }
+
+  measure: orgs_churned_in_next_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_churned_in_next_12m ;;
+    description: "The number of organizations which are churning at the end of the reporting month and remain churned in the next 12 months."
+  }
+
+  measure: orgs_won_back_in_next_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.orgs_won_back_in_next_12m_orgs_above_500_usd ;;
+    description: "The number of organizations which are churning at the end of the reporting month and are won back in the next 12 months."
+  }
+
 }

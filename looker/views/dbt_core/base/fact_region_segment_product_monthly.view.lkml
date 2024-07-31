@@ -670,4 +670,46 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     description: "The number of products which are churning at the end of the reporting month and are won back in the next 12 months. Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers)."
   }
 
+  measure: products_churning_end_of_month {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churning_end_of_month ;;
+    description: "The number of products which are churning at the end of the reporting month."
+  }
+
+  measure: products_active_start_of_month {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_active_start_of_month ;;
+    description: "The number of products which are active at the start of the reporting month. "
+  }
+
+  measure: products_churned_end_of_month_after_active_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churned_end_of_month_after_active_12m ;;
+    description: "The number of products lost in the last 12 months."
+  }
+
+  measure: products_active_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_active_12m ;;
+    description: "The number of products which were active 12 months before the reporting month."
+  }
+
+  measure: products_churned_in_next_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_churned_in_next_12m ;;
+    description: "The number of products which are churning at the end of the reporting month and remain churned in the next 12 months."
+  }
+
+  measure: products_won_back_in_next_12m {
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.products_won_back_in_next_12m ;;
+    description: "The number of products which are churning at the end of the reporting month and are won back in the next 12 months."
+  }
+
 }

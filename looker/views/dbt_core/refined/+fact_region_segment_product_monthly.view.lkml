@@ -366,7 +366,7 @@ view: +fact_region_segment_product_monthly {
     type: number
     sql: case when ${has_product} then ${products_churning_end_of_month_orgs_above_500_usd}
       else ${fact_region_segment_monthly.orgs_churning_end_of_month_orgs_above_500_usd} end ;;
-    description: "Number of organizations/products which are churning at the end of the reporting month."
+    description: "Number of organizations/products which are churning at the end of the reporting month. (Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers).)"
   }
 
   measure: orgs_active_start_of_month_orgs_above_500_usd {
@@ -409,6 +409,54 @@ view: +fact_region_segment_product_monthly {
     description: "Number of organizations/products which are churning at the end of the reporting month and are won back in the next 12 months. (Only for organizations which have spent $500 at least once (thus excluding self-service and small IC customers).)"
   }
 
+  measure: orgs_churning_end_of_month {
+    label: "# Churned Orgs"
+    group_label: "Organizations"
+    type: number
+    sql: case when ${has_product} then ${products_churning_end_of_month}
+      else ${fact_region_segment_monthly.orgs_churning_end_of_month} end ;;
+    description: "Number of organizations/products which are churning at the end of the reporting month."
+  }
+
+  measure: orgs_active_start_of_month {
+    hidden: yes
+    type: number
+    sql: case when ${has_product} then ${products_active_start_of_month}
+      else ${fact_region_segment_monthly.orgs_active_start_of_month} end ;;
+    description: "Number of organizations/products which are active at the start of the reporting month. They might not remain active until the end of the reporting month. This count is important for comparison between start and end of the reporting month in churn calculations."
+  }
+
+  measure: orgs_churned_end_of_month_after_active_12m {
+    hidden: yes
+    type: number
+    sql: case when ${has_product} then ${products_churned_end_of_month_after_active_12m}
+      else ${fact_region_segment_monthly.orgs_churned_end_of_month_after_active_12m} end ;;
+    description: "Number of organizations/products which are churned at the end of the reporting month and were active 12 months ago, i.e. they have churned within previous 12 months from the reporting month."
+  }
+
+  measure: orgs_active_12m {
+    hidden: yes
+    type: number
+    sql: case when ${has_product} then ${products_active_12m}
+      else ${fact_region_segment_monthly.orgs_active_12m} end ;;
+    description: "Number of organizations/products which were active 12 months ago from the reporting month."
+  }
+
+  measure: orgs_churned_in_next_12m {
+    hidden: yes
+    type: number
+    sql: case when ${has_product} then ${products_churned_in_next_12m}
+      else ${fact_region_segment_monthly.orgs_churned_in_next_12m} end ;;
+    description: "Number of organizations/products which are churning at the end of the reporting month and remain churned in the next 12 months."
+  }
+
+  measure: orgs_won_back_in_next_12m {
+    hidden: yes
+    type: number
+    sql: case when ${has_product} then ${products_won_back_in_next_12m}
+      else ${fact_region_segment_monthly.orgs_won_back_in_next_12m} end ;;
+    description: "Number of organizations/products which are churning at the end of the reporting month and are won back in the next 12 months."
+  }
   # Ratios
 
   measure: mqa_to_sra {
@@ -708,6 +756,41 @@ view: +fact_region_segment_product_monthly {
     value_format_name: percent_1
   }
 
+  measure: churn_mom_all_orgs {
+    group_label: "Retention Ratios"
+    label: "% Churn - Month-over-month"
+    type: number
+    sql: ${orgs_churning_end_of_month} / nullif(${orgs_active_start_of_month}, 0) ;;
+    description: " Month-over-month (MoM) churn is calculated by dividing the number of customers lost during a month by the number of customers at the start of that month. Churn = the most recent SaaS revenue is prior to 2 months from the current month."
+    value_format_name: percent_1
+  }
+
+  measure: churn_yoy_all_orgs {
+    group_label: "Retention Ratios"
+    label: "% Churn - Year-over-year"
+    type: number
+    sql: ${orgs_churned_end_of_month_after_active_12m} / nullif(${orgs_active_12m}, 0) ;;
+    description: "Year-over-year (YoY) churn is calculated by dividing the number of customers lost over the year (given the same set of customers) by the number of customers at the start of the year. Churn = the most recent SaaS revenue is prior to 2 months from the current month."
+    value_format_name: percent_1
+  }
+
+  measure: churn_definitive_all_orgs {
+    group_label: "Retention Ratios"
+    label: "% Churn - Definitive"
+    type: number
+    sql: iff(max(${month_diff_reporting_month_to_current_month}) >12, ${orgs_churned_in_next_12m}/nullif(${orgs_active_start_of_month},0), null) ;;
+    description: "Definitive churn is calculated by dividing the number of customers lost during the reporting month and who have remained churned in the next 12 months, by the number of customers at the start of the month. Churn = the most recent SaaS revenue is prior to 2 months from the current month."
+    value_format_name: percent_1
+  }
+
+  measure: win_back_rate_all_orgs {
+    group_label: "Retention Ratios"
+    label: "% Win-Back Rate"
+    type: number
+    sql: iff(max(${month_diff_reporting_month_to_current_month}) >12, ${orgs_won_back_in_next_12m}/nullif(${orgs_churning_end_of_month},0), null) ;;
+    description: "The win-back rate is calculated by dividing the number of customers lost during the reporting month and who are won back in the next 12 months, by the number of customers lost during the reporting month."
+    value_format_name: percent_1
+  }
 #
 #
 #
