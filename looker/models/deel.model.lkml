@@ -1013,7 +1013,7 @@ explore: fact_hofy_equipments {
   }
 
   join: other_hris_profile_contracts {
-    from: fact_contracts
+    from: dim_contracts
     view_label: "Other HRIS profile contracts"
     type: left_outer
     relationship: one_to_many
@@ -1057,7 +1057,7 @@ explore: travel_insurances {
   }
 
   join: other_hris_profile_contracts {
-    from: fact_contracts
+    from: dim_contracts
     view_label: "Other HRIS profile contracts"
     type: left_outer
     relationship: one_to_many
@@ -1518,7 +1518,7 @@ explore: organization {
   }
 
   join: contracts {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer
     relationship: one_to_many
     sql_on: ${organization.id} = ${contracts.organization_id} ;;
@@ -1718,18 +1718,18 @@ explore: deel_service_reports {
     sql_on: ${fact_hourly_report.payment_cycle_id} = ${fact_payment_cycle.payment_cycle_id} ;;
   }
 
-  join: fact_contracts {
+  join: dim_contracts {
     view_label: "Contracts"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${deel_service_reports.contract_id} = ${fact_contracts.contract_id} ;;
+    sql_on: ${deel_service_reports.contract_id} = ${dim_contracts.contract_id} ;;
   }
 
   join: dim_organization {
     view_label: "Organizations"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_contracts.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${dim_contracts.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 

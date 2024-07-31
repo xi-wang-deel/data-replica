@@ -689,7 +689,7 @@ explore: fact_background_checks {
 
   # added to get the contract type
   join: dim_contracts {
-    from: fact_contracts
+    from: dim_contracts
     type: left_outer #left outer should suffice as this should be the explore for background checks only
     sql_on: ${fact_background_checks.contract_id} = ${dim_contracts.contract_id} ;;
     # keeping many_to_one in case it will be allowed at some point to have multiple background checks for a single contract
@@ -749,39 +749,6 @@ explore: hris_upselling_heap_events{
   label: "HRIS Upselling Heap Metrics"
 }
 
-explore: fact_heap_events {
-  label: "Heap Events (All)"
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_heap_events.parameter_organization_id} = ${dim_organization.organization_id} ;;
-  }
-
-  join: dim_profile {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_heap_events.global_parameter_profile_id} = ${dim_profile.profile_id} ;;
-  }
-
-  join: fact_contracts {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_heap_events.parameter_contract_oid} = ${fact_contracts.contract_oid} ;;
-  }
-
-  join: msa_contracts {
-    from: fact_contracts
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_contracts.shield_msa_contract_id} = ${msa_contracts.contract_id};;
-  }
-
-  join: ip_ct {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${fact_heap_events.heap_user_id} = ${ip_ct.heap_user_id};;
-  }
-}
 
 explore: total_products_per_organization{
   description: "This explore shows the total products per organization comulatively.
