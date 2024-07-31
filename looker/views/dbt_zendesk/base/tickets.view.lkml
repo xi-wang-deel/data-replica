@@ -1252,6 +1252,28 @@ view: tickets{
     description: "Internal Help Type Field"
   }
 
+  dimension: was_internal_help_requested_on_this_ticket {
+    type: yesno
+    sql: ${TABLE}.was_internal_help_requested_on_this_ticket;;
+    group_label: "Internal Help from this ticket"
+    description: "Indicates whether internal help was requested on this ticket (ie. this ticket triggered someone to create another ticket using the Support form)"
+  }
+
+  dimension: type_of_internal_help_requested_on_this_ticket {
+    type: yesno
+    sql: ${TABLE}.type_of_internal_help_requested_on_this_ticket;;
+    group_label: "Internal Help from this ticket"
+    description: "The type of internal help that was requested on this ticket (ie. the help that this ticket triggered someone to need)
+    One of:
+    1. assistance_request
+    2. transfer_approval
+    3. phone_support
+    4. reassignment_request
+    5. takeover
+    6. escalation
+    7. fast_lane"
+  }
+
   dimension: custom_role {
     type: string
     sql: ${TABLE}.user_role_in_admin;;

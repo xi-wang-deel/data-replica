@@ -1895,6 +1895,17 @@ dimension_group: sla_starting_timer{
     Business Owner: samuel.james@deel.com. "
   }
 
+  dimension: customfield_14552_compsd_team {
+    group_label: "EOR Compliance Team"
+    label: "COMPSD Team"
+    type: string
+    sql: ${TABLE}.customfield_14552_compsd_team ;;
+    description: "EC Project: COMPSD - Team  -
+    label: COMPSD - Team  -
+    Source: JIRA  - customfield_14552 -
+    Business Owner: samuel.james@deel.com."
+  }
+
   #################################
   #---Integrations Service DESK---#
   #################################
@@ -2181,6 +2192,16 @@ dimension_group: sla_starting_timer{
     sql: ${TABLE}.customfield_15078_gsc_process ;;
     description: "GSC Project: GSC Process -
     Source: JIRA customfield_15078 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: customfield_15061_deal_desk_order_form_creation {
+    type: string
+    label: "Deal Desk Order Form Creation"
+    group_label: "COHD"
+    sql: ${TABLE}.customfield_15061_deal_desk_order_form_creation ;;
+    description: "COHD Project: Deal Desk - Order Form Creation -
+    Source: JIRA customfield_15061 -
     Business Owner: abdur.siddiqui@deel.com"
   }
 
