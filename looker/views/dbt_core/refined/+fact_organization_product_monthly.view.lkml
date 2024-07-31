@@ -161,73 +161,84 @@ dimension: has_product {
     drill_fields: [detail*, count_contracts_payable]
   }
 
-  measure: count_invoices_issued {
-    group_label: "Invoices"
-    label: "# Invoices Issued"
-    description: "Count of invoices issued for an organization"
-    type: number
-    sql: ${invoices_issued} ;;
-    drill_fields: [detail*, count_invoices_issued]
-  }
-
-  measure: sum_invoice_issued_amount_usd {
-    group_label: "Invoices"
-    label: "$ Invoices Issued"
-    description: "Sum of invoice [$] amount issued for an organization"
-    type: number
-    value_format_name: currency_value_format
-    sql: ${invoice_issued_amount_usd_m} ;;
-    drill_fields: [detail*, sum_invoice_issued_amount_usd]
-  }
-
-  measure: sum_gmv_amount_usd {
-    group_label: "GMV"
+  measure: sum_gmv_amount_usd_by_issue_date {
+    group_label: "GMV by Issue Date"
     label: "$ GMV"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open"
     type: number
     value_format_name: currency_value_format
-    sql: ${gmv_amount_usd_m};;
-    drill_fields: [detail*, sum_gmv_amount_usd]
+    sql: ${gmv_amount_usd_by_issue_date_m};;
+    drill_fields: [detail*, sum_gmv_amount_usd_by_issue_date]
   }
 
-  measure: sum_gmv_paid_amount_usd {
-    group_label: "GMV"
+  measure: sum_gmv_paid_amount_usd_by_issue_date {
+    group_label: "GMV by Issue Date"
     label: "$ GMV Paid"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid only"
     type: number
     value_format_name: currency_value_format
-    sql: ${gmv_paid_amount_usd_m};;
-    drill_fields: [detail*, sum_gmv_paid_amount_usd]
+    sql: ${gmv_paid_amount_usd_by_issue_date_m};;
+    drill_fields: [detail*, sum_gmv_paid_amount_usd_by_issue_date]
   }
 
-  measure: sum_gmv_processing_amount_usd {
-    group_label: "GMV"
+  measure: sum_gmv_processing_amount_usd_by_issue_date {
+    group_label: "GMV by Issue Date"
     label: "$ GMV Processing"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are processing only"
     type: number
     value_format_name: currency_value_format
-    sql: ${gmv_processing_amount_usd_m};;
-    drill_fields: [detail*, sum_gmv_processing_amount_usd]
+    sql: ${gmv_processing_amount_usd_by_issue_date_m};;
+    drill_fields: [detail*, sum_gmv_processing_amount_usd_by_issue_date]
   }
 
-  measure: sum_gmv_pending_amount_usd {
-    group_label: "GMV"
+  measure: sum_gmv_pending_amount_usd_by_issue_date {
+    group_label: "GMV by Issue Date"
     label: "$ GMV Pending"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are pending only"
     type: number
     value_format_name: currency_value_format
-    sql: ${gmv_pending_amount_usd_m};;
-    drill_fields: [detail*, sum_gmv_pending_amount_usd]
+    sql: ${gmv_pending_amount_usd_by_issue_date_m};;
+    drill_fields: [detail*, sum_gmv_pending_amount_usd_by_issue_date]
   }
 
-  measure: sum_gmv_open_amount_usd {
-    group_label: "GMV"
+  measure: sum_gmv_open_amount_usd_by_issue_date {
+    group_label: "GMV by Issue Date"
     label: "$ GMV Open"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are open only"
     type: number
     value_format_name: currency_value_format
-    sql: ${gmv_open_amount_usd_m};;
-    drill_fields: [detail*, sum_gmv_open_amount_usd]
+    sql: ${gmv_open_amount_usd_by_issue_date_m};;
+    drill_fields: [detail*, sum_gmv_open_amount_usd_by_issue_date]
+  }
+
+  measure: sum_gmv_amount_usd_by_paid_date {
+    group_label: "GMV by Paid Date"
+    label: "$ GMV"
+    description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open"
+    type: number
+    value_format_name: currency_value_format
+    sql: ${gmv_amount_usd_by_paid_date_m};;
+    drill_fields: [detail*, sum_gmv_amount_usd_by_paid_date]
+  }
+
+  measure: sum_gmv_paid_amount_usd_by_paid_date {
+    group_label: "GMV by Paid Date"
+    label: "$ GMV Paid"
+    description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid only"
+    type: number
+    value_format_name: currency_value_format
+    sql: ${gmv_paid_amount_usd_by_paid_date_m};;
+    drill_fields: [detail*, sum_gmv_paid_amount_usd_by_paid_date]
+  }
+
+  measure: sum_gmv_processing_amount_usd_by_paid_date {
+    group_label: "GMV by Paid Date"
+    label: "$ GMV Processing"
+    description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are processing only"
+    type: number
+    value_format_name: currency_value_format
+    sql: ${gmv_processing_amount_usd_by_paid_date_m};;
+    drill_fields: [detail*, sum_gmv_processing_amount_usd_by_paid_date]
   }
 
   measure: sum_saas_revenue_usd {

@@ -276,67 +276,76 @@ view: fact_organization_product_monthly {
     description: "Returns TRUE for organizations that have at least one issued invoice in a given month. Exclusively invoices with a status of processing / paid, excluding credit notes, refunds, and deposits."
   }
 
-  dimension: invoices_issued_dim {
-    hidden: yes
-    type: number
-    label: "Invoices Issued"
-    sql: ${TABLE}.invoices_issued ;;
-    group_label: "Payment Dimensions"
-    description: "Total number of invoices issued for an organization in a given month"
-  }
-
-  dimension: invoice_issued_amount_usd_dim {
-    hidden: yes
-    type: number
-    label: "Invoices Issued Amount USD"
-    sql: ${TABLE}.invoice_issued_amount_usd ;;
-    group_label: "Payment Dimensions"
-    description: "Invoice [$] amount issued for an organization in a given month"
-  }
-
-  dimension: gmv_amount_usd_dim {
+  dimension: gmv_amount_usd_by_issue_date_dim {
     hidden: yes
     label: "Gmv Amount USD"
-    group_label: "GMV Dimensions"
+    group_label: "GMV by Issue Date Dimensions"
     type: number
-    sql: ${TABLE}.gmv_amount_usd ;;
+    sql: ${TABLE}.gmv_amount_usd_by_issue_date ;;
     description: "Total amount of Gross Merchandise Value tied to paid, pending, processing, and open invoices"
   }
 
-  dimension: gmv_paid_amount_usd_dim {
+  dimension: gmv_paid_amount_usd_by_issue_date_dim {
     hidden: yes
     label: "Gmv Paid Amount USD"
-    group_label: "GMV Dimensions"
+    group_label: "GMV by Issue Date Dimensions"
     type: number
-    sql: ${TABLE}.gmv_paid_amount_usd ;;
+    sql: ${TABLE}.gmv_paid_amount_usd_by_issue_date ;;
     description: "Total amount of Gross Merchandise Value tied to paid invoices"
   }
 
-  dimension: gmv_processing_amount_usd_dim {
+  dimension: gmv_processing_amount_usd_by_issue_date_dim {
     hidden: yes
     label: "Gmv Processing Amount USD"
-    group_label: "GMV Dimensions"
+    group_label: "GMV by Issue Date Dimensions"
     type: number
-    sql: ${TABLE}.gmv_processing_amount_usd ;;
+    sql: ${TABLE}.gmv_processing_amount_usd_by_issue_date ;;
     description: "Total amount of Gross Merchandise Value tied to processing invoices"
   }
 
-  dimension: gmv_pending_amount_usd_dim {
+  dimension: gmv_pending_amount_usd_by_issue_date_dim {
     hidden: yes
     label: "Gmv Pending Amount USD"
-    group_label: "GMV Dimensions"
+    group_label: "GMV by Issue Date Dimensions"
     type: number
-    sql: ${TABLE}.gmv_pending_amount_usd ;;
+    sql: ${TABLE}.gmv_pending_amount_usd_by_issue_date ;;
     description: "Total amount of Gross Merchandise Value tied to pending invoices"
   }
 
-  dimension: gmv_open_amount_usd_dim {
+  dimension: gmv_open_amount_usd_by_issue_date_dim {
     hidden: yes
     label: "Gmv Open Amount USD"
-    group_label: "GMV Dimensions"
+    group_label: "GMV by Issue Date Dimensions"
     type: number
-    sql: ${TABLE}.gmv_open_amount_usd ;;
+    sql: ${TABLE}.gmv_open_amount_usd_by_issue_date ;;
     description: "Total amount of Gross Merchandise Value tied to open invoices"
+  }
+
+  dimension: gmv_amount_usd_by_paid_date_dim {
+    hidden: yes
+    label: "Gmv Amount USD"
+    group_label: "GMV by Paid Date Dimensions"
+    type: number
+    sql: ${TABLE}.gmv_amount_usd_by_paid_date ;;
+    description: "Total amount of Gross Merchandise Value tied to paid, pending, processing, and open invoices"
+  }
+
+  dimension: gmv_paid_amount_usd_by_paid_date_dim {
+    hidden: yes
+    label: "Gmv Paid Amount USD"
+    group_label: "GMV by Paid Date Dimensions"
+    type: number
+    sql: ${TABLE}.gmv_paid_amount_usd_by_paid_date ;;
+    description: "Total amount of Gross Merchandise Value tied to paid invoices"
+  }
+
+  dimension: gmv_processing_amount_usd_by_paid_date_dim {
+    hidden: yes
+    label: "Gmv Processing Amount USD"
+    group_label: "GMV by Paid Date Dimensions"
+    type: number
+    sql: ${TABLE}.gmv_processing_amount_usd_by_paid_date ;;
+    description: "Total amount of Gross Merchandise Value tied to processing invoices"
   }
 
   dimension: contracts_generating_revenue_dim {
@@ -768,60 +777,68 @@ view: fact_organization_product_monthly {
     description: "Total number of contracts with paid/issued invoices in a given month paid by the organization"
   }
 
-  measure: invoices_issued {
-    type: sum
-    label: "Invoices Issued"
-    sql: ${TABLE}.invoices_issued ;;
-    hidden: yes
-    description: "Total number of invoices issued for an organization in a given month"
-  }
-
-  measure: invoice_issued_amount_usd_m {
-    type: sum
-    label: "Invoices Issued Amount USD"
-    sql: ${TABLE}.invoice_issued_amount_usd ;;
-    hidden: yes
-    description: "Invoice [$] amount issued for an organization in a given month"
-  }
-
-  measure: gmv_amount_usd_m {
+  measure: gmv_amount_usd_by_issue_date_m {
     label: "Gmv Amount USD"
     hidden: yes
     type: sum
-    sql: ${TABLE}.gmv_amount_usd ;;
+    sql: ${TABLE}.gmv_amount_usd_by_issue_date ;;
     description: "Total amount of Gross Merchandise Value tied to paid, pending, processing, and open invoices"
   }
 
-  measure: gmv_paid_amount_usd_m {
+  measure: gmv_paid_amount_usd_by_issue_date_m {
     label: "Gmv Paid Amount USD"
     hidden: yes
     type: sum
-    sql: ${TABLE}.gmv_paid_amount_usd ;;
+    sql: ${TABLE}.gmv_paid_amount_usd_by_issue_date ;;
     description: "Total amount of Gross Merchandise Value tied to paid invoices"
   }
 
-  measure: gmv_processing_amount_usd_m {
+  measure: gmv_processing_amount_usd_by_issue_date_m {
     label: "Gmv Processing Amount USD"
     hidden: yes
     type: sum
-    sql: ${TABLE}.gmv_processing_amount_usd ;;
+    sql: ${TABLE}.gmv_processing_amount_usd_by_issue_date ;;
     description: "Total amount of Gross Merchandise Value tied to processing invoices"
   }
 
-  measure: gmv_pending_amount_usd_m {
+  measure: gmv_pending_amount_usd_by_issue_date_m {
     label: "Gmv Pending Amount USD"
     hidden: yes
     type: sum
-    sql: ${TABLE}.gmv_pending_amount_usd ;;
+    sql: ${TABLE}.gmv_pending_amount_usd_by_issue_date ;;
     description: "Total amount of Gross Merchandise Value tied to pending invoices"
   }
 
-  measure: gmv_open_amount_usd_m {
+  measure: gmv_open_amount_usd_by_issue_date_m {
     label: "Gmv Open Amount USD"
     hidden: yes
     type: sum
-    sql: ${TABLE}.gmv_open_amount_usd ;;
+    sql: ${TABLE}.gmv_open_amount_usd_by_issue_date ;;
     description: "Total amount of Gross Merchandise Value tied to open invoices"
+  }
+
+  measure: gmv_amount_usd_by_paid_date_m {
+    label: "Gmv Amount USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.gmv_amount_usd_by_paid_date ;;
+    description: "Total amount of Gross Merchandise Value tied to paid, pending, processing, and open invoices"
+  }
+
+  measure: gmv_paid_amount_usd_by_paid_date_m {
+    label: "Gmv Paid Amount USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.gmv_paid_amount_usd_by_paid_date ;;
+    description: "Total amount of Gross Merchandise Value tied to paid invoices"
+  }
+
+  measure: gmv_processing_amount_usd_by_paid_date_m {
+    label: "Gmv Processing Amount USD"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.gmv_processing_amount_usd_by_paid_date ;;
+    description: "Total amount of Gross Merchandise Value tied to processing invoices"
   }
 
   measure: contracts_generating_revenue {
