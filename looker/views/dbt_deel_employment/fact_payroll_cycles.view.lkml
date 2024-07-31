@@ -854,6 +854,142 @@ view: fact_payroll_cycles {
     group_label: "Payroll Timestamps"
   }
 
+  dimension_group: first_payroll_mark_paid {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_mark_paid_at ;;
+    description: "First date the payroll cycle gets marked as paid"
+    group_label: "Payroll Timestamps"
+  }
+
+  dimension_group: last_payroll_mark_paid {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_payroll_mark_paid_at ;;
+    description: "Last date the payroll cycle gets marked as paid"
+    group_label: "Payroll Timestamps"
+  }
+
+  dimension_group: first_payroll_mark_completed {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_mark_completed_at ;;
+    description: "First date the payroll cycle gets marked as completed by client"
+    group_label: "Payroll Timestamps"
+  }
+
+  dimension_group: last_payroll_mark_completed {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_payroll_mark_completed_at ;;
+    description: "Last date the payroll cycle gets marked as completed by client"
+    group_label: "Payroll Timestamps"
+  }
+
+  dimension_group: first_payroll_reverted {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_reverted ;;
+    description: "First date the payroll cycle gets reverted"
+    group_label: "Payroll Timestamps"
+  }
+
+  dimension_group: last_payroll_reverted {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_payroll_reverted_at ;;
+    description: "Last date the payroll cycle gets reverted"
+    group_label: "Payroll Timestamps"
+  }
+
+  dimension_group: first_payroll_rejected {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_payroll_reverted_at ;;
+    description: "First date the payroll cycle gets rejected"
+    group_label: "Payroll Timestamps"
+  }
+
+  dimension_group: last_payroll_rejected {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_payroll_reverted_at ;;
+    description: "Last date the payroll cycle gets rejected"
+    group_label: "Payroll Timestamps"
+  }
+
   dimension_group: calendar_updated {
     type: time
     datatype: datetime

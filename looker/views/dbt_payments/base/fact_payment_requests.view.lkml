@@ -287,7 +287,7 @@ view: fact_payment_requests {
   }
 
   dimension: request_id {
-    type: number
+    type: string
     primary_key: yes
     sql: ${TABLE}."REQUEST_ID" ;;
   }

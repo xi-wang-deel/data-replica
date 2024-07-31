@@ -861,6 +861,13 @@ explore: fact_payroll_cycles {
     fields: [fact_payment_requests.count_packages, fact_payment_requests.package_id]
   }
 
+  join: fact_payout_requests {
+    view_label: "Payout Requests"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_payroll_cycles.payroll_event_id} = ${fact_payout_requests.payroll_event_id} ;;
+  }
+
   join: dim_gp_client_input_files {
     view_label: "GP Client Upload Files"
     type: left_outer
