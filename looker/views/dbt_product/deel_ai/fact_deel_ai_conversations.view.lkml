@@ -37,6 +37,31 @@ sql_table_name:
 
 #}
 
+
+##################
+#---PARAMETER---#
+##################
+
+  parameter: group_by_parameter {
+    type: string
+    allowed_value: {
+      label: "No Group"
+      value: "No Group"
+    }
+    allowed_value: {
+      label: "User Category"
+      value: "User Category"
+    }
+    allowed_value: {
+      label: "Channel"
+      value: "Channel"
+    }
+    allowed_value: {
+      label: "Worker Type"
+      value: "Worker Type"
+    }
+  }
+
 ##################
 #---DIMENSIONS---#
 ##################
@@ -409,6 +434,19 @@ sql_table_name:
     group_label: "feedback review timestamps"
     sql: ${TABLE}.feedback_total_response_time < 24*60*60*1000 ;;
     description: "Whether the feedback is resolved within 24 hours"
+  }
+
+  dimension: group_by_dimension {
+    type: string
+    sql: CASE
+    WHEN {% parameter group_by_parameter %} = 'User Category'
+      THEN ${user_category}
+    WHEN {% parameter group_by_parameter %} = 'Channel'
+      THEN ${channel}
+    WHEN {% parameter group_by_parameter %} = 'Worker Type'
+      THEN ${worker_type}
+    END
+    ;;
   }
 
 
