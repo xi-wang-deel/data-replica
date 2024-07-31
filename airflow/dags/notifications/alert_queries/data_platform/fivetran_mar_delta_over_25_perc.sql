@@ -5,10 +5,16 @@ with week_stats as (
         schema_name,
         table_name,
         sum(incremental_rows) as mar_curr,
-        lag(sum(incremental_rows), 1, 0)
-            over (partition BY connector_name, schema_name, table_name  order by date) as mar_prev
     from raw.fivetran_log.incremental_mar
     group by all
+),
+
+stats_with_lag as (
+    select
+        *,
+        lag(mar_curr, 1, 0)
+            over (partition BY connector_name, schema_name, table_name  order by date) as mar_prev
+    from week_stats
 )
 
 select
@@ -20,7 +26,7 @@ select
     mar_prev,
     (mar_curr - mar_prev) as mar_change,
     round((mar_change) / nullif(mar_prev, 0), 1) * 100 || '%' as mar_pct_change
-from week_stats
+from stats_with_lag
 where
     date = date_trunc(day, current_date) - interval '1 day'
     and greatest(mar_curr, mar_prev) >= 10000000
