@@ -1,4 +1,4 @@
--- stg_salesforce_deel__contact_roles.sql
+-- stg_salesforce_deel__opportunity_contact_roles.sql
 
 {{ config(
     materialized = 'view',
@@ -9,6 +9,7 @@
 
 with final as (
     select
+        id as opportunity_contact_role_id,
         opportunity_id,
         contact_id,
         role,

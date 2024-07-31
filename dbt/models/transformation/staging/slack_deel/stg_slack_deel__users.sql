@@ -1,4 +1,4 @@
--- stg_slack_deel__users.sql
+-- stg_slack_deel__users
 
 {{
   config(

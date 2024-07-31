@@ -14,6 +14,9 @@ models:
       - name: event_name
         description: |
           {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_events__event_name") }}
+        tests:
+          - unique
+          - not_null
 
       - name: event_category
         description: |

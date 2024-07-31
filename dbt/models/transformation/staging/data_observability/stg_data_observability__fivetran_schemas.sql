@@ -1,4 +1,4 @@
--- stg_data_observability__fivetran_schemas.sql
+-- stg_data_observability__fivetran_schemas
 
 {{ config(
     materialized = 'view',
@@ -9,6 +9,8 @@
 with final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['id', 'connector_id']) }} as unique_key,
+
         id as fivetran_schema_id,
         connector_id,
 

@@ -11,6 +11,7 @@
 with final as (
     select
         --primary key
+        {{ dbt_utils.generate_surrogate_key(['termination_status_id', 'termination_flow_id']) }} as unique_key,
         termination_status_id,
 
         --ids

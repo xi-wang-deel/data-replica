@@ -1,4 +1,4 @@
--- stg_google_sheets_deel__zendesk_manual_mappings_channels.sql
+-- stg_google_sheets_deel__zendesk_manual_mappings_channels
 
 {{ config(
     materialized = 'view',

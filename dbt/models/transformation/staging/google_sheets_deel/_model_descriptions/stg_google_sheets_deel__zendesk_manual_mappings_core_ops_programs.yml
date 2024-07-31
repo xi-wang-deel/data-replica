@@ -26,3 +26,6 @@ models:
       - name: sql_key
         description: |
           {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_core_ops_programs__sql_key") }}
+        tests:
+          - unique
+          - not_null

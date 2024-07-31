@@ -12,6 +12,11 @@ models:
       Deel's website
 
     columns:
+      - name: campaign_member_id
+        tests:
+          - unique
+          - not_null
+
       - name: surrogate_campaign_id
         description: |
           {{ doc("stg_salesforce_deel_campaign_members__surrogate_campaign_id") }}

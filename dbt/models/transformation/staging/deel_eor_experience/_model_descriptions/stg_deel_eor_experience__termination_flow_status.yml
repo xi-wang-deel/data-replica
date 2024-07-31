@@ -11,6 +11,11 @@ models:
       This staging file is for preparing termination flow status ids for downstream modelling
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: termination_status_id
         description: |
           {{ doc("stg_deel_eor_experience__termination_flow_status_termination_status_id") }}

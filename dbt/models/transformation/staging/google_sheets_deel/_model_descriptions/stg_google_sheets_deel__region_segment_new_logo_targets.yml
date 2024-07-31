@@ -7,30 +7,35 @@ models:
       Slack Channel ID: C04SEHYPA85
 
     columns:
-     - name: target_month
-       description: |
-         {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__target_month") }}
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
 
-     - name: region
-       description: |
-         {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__region") }}
+      - name: target_month
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__target_month") }}
 
-     - name: subregion
-       description: |
-         {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__subregion") }}
+      - name: region
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__region") }}
 
-     - name: segment
-       description: |
-         {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__segment") }}
+      - name: subregion
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__subregion") }}
 
-     - name: product
-       description: |
-         {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__product") }}
+      - name: segment
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__segment") }}
 
-     - name: metric
-       description: |
-         {{ doc("stg_google_sheets_deel__region_segment_new_logo_targets__metric") }}
+      - name: product
+        description: |
+          {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__product") }}
 
-     - name: target
-       description: |
-         {{ doc("stg_google_sheets_deel__region_segment_new_logo_targets__metric") }}
+      - name: metric
+        description: |
+          {{ doc("stg_google_sheets_deel__region_segment_new_logo_targets__metric") }}
+
+      - name: target
+        description: |
+          {{ doc("stg_google_sheets_deel__region_segment_new_logo_targets__metric") }}

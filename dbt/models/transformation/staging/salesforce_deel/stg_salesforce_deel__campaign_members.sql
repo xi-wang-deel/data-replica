@@ -9,6 +9,7 @@
 
 with final as (
     select
+        id as campaign_member_id,
         lead_id,
         contact_id,
         campaign_id,

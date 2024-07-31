@@ -1,4 +1,4 @@
--- stg_salesforce_deel__users_daily.sql
+-- stg_salesforce_deel__users_daily
 
 {{ config(
     materialized = 'incremental',

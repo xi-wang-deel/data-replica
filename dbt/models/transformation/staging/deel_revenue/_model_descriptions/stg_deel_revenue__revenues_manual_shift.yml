@@ -16,6 +16,7 @@ models:
           {{ doc("deel_revenue__invoice_id") }}
         tests:
           - not_null
+          - unique
 
       - name: revenue_stream_id
         description: |

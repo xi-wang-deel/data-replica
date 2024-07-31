@@ -10,7 +10,7 @@ with final as (
     select
 
         -- Primary Key
-
+        {{ dbt_utils.generate_surrogate_key(['lookml_model_name', 'name']) }} as unique_key,
         -- IDs
 
 

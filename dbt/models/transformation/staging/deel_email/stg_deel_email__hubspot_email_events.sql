@@ -1,3 +1,5 @@
+-- stg_deel_email__hubspot_email_events.sql
+
 {{
   config(
     materialized = 'view',

@@ -1,4 +1,4 @@
--- stg_google_sheets_deel__jira_manual_mappings_customfields.sql
+-- stg_google_sheets_deel__jira_manual_mappings_customfields
 
 {{ config(
     materialized = 'view',

@@ -11,6 +11,10 @@ models:
       - name: email_event_id
         description: |
           {{ doc("stg_deel_email_hubspot_email_events__email_event_id") }}
+        tests:
+          - unique
+          - not_null
+
       - name: recipient_email_address
         description: |
           {{ doc("stg_deel_email_hubspot_email_events__recipient_email_address") }}

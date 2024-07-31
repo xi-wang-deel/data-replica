@@ -12,8 +12,7 @@ models:
       This table stores schema names of Postgres tables synced to Snowflake via Fivetran
 
     columns:
-      - name: fivetran_schema_id
-        description: |
-
+      - name: unique_key
         tests:
           - not_null
+          - unique

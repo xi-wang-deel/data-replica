@@ -15,6 +15,9 @@ models:
       - name: slack_user_id
         description: |
           {{ doc("stg_slack_deel__users__slack_user_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: is_admin
         description: |

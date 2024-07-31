@@ -11,6 +11,11 @@ models:
       Table to tie contacts to opportunities, where there's more than one
 
     columns:
+      - name: opportunity_contact_role_id
+        tests:
+          - not_null
+          - unique
+
       - name: opportunity_id
         tests:
           - not_null

@@ -14,6 +14,9 @@ models:
       - name: via_channel
         description: |
           {{ doc("stg_google_sheets_deel_zendesk_manual_mappings_channels__via_channel") }}
+        tests:
+          - unique
+          - not_null
 
       - name: via_channel_category
         description: |

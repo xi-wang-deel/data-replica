@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__opportunities_daily
+    columns:
+      - name: id
+        tests:
+          - unique:
+              config:
+                where: "partition_date = current_date - 1"
+          - not_null

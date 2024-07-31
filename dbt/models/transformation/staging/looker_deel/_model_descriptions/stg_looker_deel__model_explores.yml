@@ -8,6 +8,11 @@ models:
       Model Description: This table stores all Looker Model & Explores coming from fivetran Looker Connector.
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: explore_description
         description: |
           {{ doc("stg_looker_deel__model_explores__explore_description") }}
@@ -35,5 +40,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_looker_deel__model_explores___fivetran_synced") }}
-
-

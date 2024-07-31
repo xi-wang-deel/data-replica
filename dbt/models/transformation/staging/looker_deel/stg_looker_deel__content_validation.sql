@@ -12,6 +12,7 @@ with final as (
         -- Primary Key
 
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['inserted_at']) }} as unique_key,
 
 
         -- strings

@@ -9,6 +9,7 @@
 with final as (
     select
         -- IDs
+        event_id,
         session_id,
         _session_id,
         agent_id,

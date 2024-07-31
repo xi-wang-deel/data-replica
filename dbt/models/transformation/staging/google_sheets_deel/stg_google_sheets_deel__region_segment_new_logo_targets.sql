@@ -8,6 +8,7 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['to_date(month)', 'region', 'subregion', 'segment', 'metric']) }} as unique_key,
         -- Timestamps
         to_date(month) as target_month,
         -- Strings

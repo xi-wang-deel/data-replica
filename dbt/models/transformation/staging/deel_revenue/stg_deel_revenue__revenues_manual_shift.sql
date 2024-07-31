@@ -1,4 +1,4 @@
---stg_deel_revenue__revenues_manual_shift.sql
+--stg_deel_revenue__revenues_manual_shift
 {{
   config(
     materialized = 'view',

@@ -7,6 +7,11 @@ models:
       
       This table stores all Looker Content Validation from the Looker API endpoint: ContentValidation (https://developers.looker.com/api/explorer/4.0/types/Content/ContentValidation?sdk=py&s=content)
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: computation_time
         description: |
           {{ doc("stg_looker_deel__content_validation__computation_time") }}
@@ -42,5 +47,3 @@ models:
       - name: inserted_at
         description: |
           {{ doc("stg_looker_deel__content_validation__inserted_at") }}
-
-

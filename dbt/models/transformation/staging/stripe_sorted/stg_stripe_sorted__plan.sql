@@ -1,4 +1,4 @@
--- stg_stripe_sorted__plan
+-- stg_stripe_sorted__plan.sql
 
 {{
   config(

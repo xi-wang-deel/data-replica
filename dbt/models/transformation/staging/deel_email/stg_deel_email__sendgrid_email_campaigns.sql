@@ -1,3 +1,5 @@
+-- stg_deel_email__sendgrid_email_campaigns.sql
+
 {{
   config(
     materialized = 'view',
