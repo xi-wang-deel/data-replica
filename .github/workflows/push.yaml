@@ -102,9 +102,11 @@ jobs:
         id: dbt_config
         env:
           RAW_DB: RAW
-        uses: mikefarah/yq@master
-        with:
-          cmd: |
+        run: |
+            sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys CC86BB64
+            sudo add-apt-repository ppa:rmescandon/yq
+            sudo apt update -y
+            sudo apt install yq -y
             yq eval '.snowflake.outputs.transformation.threads = 12' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
             yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}"' -i dbt/profiles.yml
@@ -149,9 +151,11 @@ jobs:
           EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
           CHANGED_DBT_SEEDS: ${{ env.CHANGED_DBT_SEEDS }}
       - name: set key path
-        uses: mikefarah/yq@master
-        with:
-          cmd: |
+        run: |
+            sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys CC86BB64
+            sudo add-apt-repository ppa:rmescandon/yq
+            sudo apt update -y
+            sudo apt install yq -y
             yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i airflow/dags/dbt/profiles.yml
             yq eval '.target-path = "${{ env.DBT_TARGET }}"' -i airflow/dags/dbt/dbt_project.yml
         env:

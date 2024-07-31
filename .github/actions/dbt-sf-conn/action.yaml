@@ -22,9 +22,11 @@ runs:
       env:
         RAW_DB: RAW
         DB_PREFIX: "PR${{ env.GITHUB_PULL_REQUEST }}"
-      uses: mikefarah/yq@master
-      with:
-        cmd: |
+      run: |
+          sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys CC86BB64
+          sudo add-apt-repository ppa:rmescandon/yq
+          sudo apt update -y
+          sudo apt install yq -y
           yq eval '.snowflake.outputs.transformation.threads = 12' -i dbt/profiles.yml
           yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
           yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER }}"' -i dbt/profiles.yml
@@ -38,3 +40,4 @@ runs:
           yq eval '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' -i dbt/profiles.yml
           yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml            
           yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
+      shell: bash
