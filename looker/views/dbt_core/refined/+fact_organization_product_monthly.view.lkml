@@ -163,7 +163,7 @@ dimension: has_product {
 
   measure: sum_gmv_amount_usd_by_issue_date {
     group_label: "GMV by Issue Date"
-    label: "$ GMV"
+    label: "$ GMV by Issue Date"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open"
     type: number
     value_format_name: currency_value_format
@@ -173,7 +173,7 @@ dimension: has_product {
 
   measure: sum_gmv_paid_amount_usd_by_issue_date {
     group_label: "GMV by Issue Date"
-    label: "$ GMV Paid"
+    label: "$ GMV Paid by Issue Date"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid only"
     type: number
     value_format_name: currency_value_format
@@ -183,7 +183,7 @@ dimension: has_product {
 
   measure: sum_gmv_processing_amount_usd_by_issue_date {
     group_label: "GMV by Issue Date"
-    label: "$ GMV Processing"
+    label: "$ GMV Processing by Issue Date"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are processing only"
     type: number
     value_format_name: currency_value_format
@@ -193,7 +193,7 @@ dimension: has_product {
 
   measure: sum_gmv_pending_amount_usd_by_issue_date {
     group_label: "GMV by Issue Date"
-    label: "$ GMV Pending"
+    label: "$ GMV Pending by Issue Date"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are pending only"
     type: number
     value_format_name: currency_value_format
@@ -203,7 +203,7 @@ dimension: has_product {
 
   measure: sum_gmv_open_amount_usd_by_issue_date {
     group_label: "GMV by Issue Date"
-    label: "$ GMV Open"
+    label: "$ GMV Open by Issue Date"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are open only"
     type: number
     value_format_name: currency_value_format
@@ -213,7 +213,7 @@ dimension: has_product {
 
   measure: sum_gmv_amount_usd_by_paid_date {
     group_label: "GMV by Paid Date"
-    label: "$ GMV"
+    label: "$ GMV by Paid Date"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid, processing, pending, and open"
     type: number
     value_format_name: currency_value_format
@@ -223,7 +223,7 @@ dimension: has_product {
 
   measure: sum_gmv_paid_amount_usd_by_paid_date {
     group_label: "GMV by Paid Date"
-    label: "$ GMV Paid"
+    label: "$ GMV Paid by Paid Date"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are paid only"
     type: number
     value_format_name: currency_value_format
@@ -233,7 +233,7 @@ dimension: has_product {
 
   measure: sum_gmv_processing_amount_usd_by_paid_date {
     group_label: "GMV by Paid Date"
-    label: "$ GMV Processing"
+    label: "$ GMV Processing by Paid Date"
     description: "Sum of amount (USD) of Gross Merchandise Value for an organization, considering invoices that are processing only"
     type: number
     value_format_name: currency_value_format
