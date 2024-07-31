@@ -34,6 +34,7 @@ runs:
           yq eval '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' -i dbt/profiles.yml
           yq eval '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' -i dbt/profiles.yml
           yq eval '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.analytics.database = "${{ env.DB_PREFIX }}_analytics"' -i dbt/profiles.yml
           yq eval '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' -i dbt/profiles.yml
           yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml            
           yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
