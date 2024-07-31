@@ -13,7 +13,8 @@ use schema raw.api;
 create stage if not exists {{ stage_ }}
     URL = '{{ url_ }}'
     STORAGE_INTEGRATION = S3_DEEL_DATA_INTEG
-    file_format = CSV_FORMAT
+    file_format = (format_name = csv_format skip_header = 1
+                FIELD_OPTIONALLY_ENCLOSED_BY = '"')
 ;
 
 create table if not exists {{ evaluation_scores_table }}

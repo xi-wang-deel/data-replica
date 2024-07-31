@@ -41,7 +41,7 @@ cd aws-mwaa-local-runner;
 ### Step zero: Setup AWS SSO
 Go to AWS SSO on https://deel-sso.awsapps.com/start/ and click ```DEV``` account.
 Choose ```Data``` role from options and click on ```Access Keys``` 
-Copy These 3 values and copy into file ```aws-mwaa-local-runner/docker/config/.env.localrunner```
+Copy These 3 values and copy into file ```data/.env```
 ```bash
 AWS_ACCESS_KEY_ID=???
 AWS_SECRET_ACCESS_KEY=???
