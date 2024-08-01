@@ -1260,7 +1260,7 @@ view: tickets{
   }
 
   dimension: type_of_internal_help_requested_on_this_ticket {
-    type: yesno
+    type: string
     sql: ${TABLE}.type_of_internal_help_requested_on_this_ticket;;
     group_label: "Internal Help from this ticket"
     description: "The type of internal help that was requested on this ticket (ie. the help that this ticket triggered someone to need)
@@ -3063,6 +3063,13 @@ view: tickets{
     type: string
     sql: ${TABLE}.end_user_comments_list ;;
     description: "List of all comments left on the ticket by an end user. Should only be used with 'contains' filter."
+  }
+
+  dimension: num_days_flagged_by_falcon {
+    label: "Number of days flagged by Falcon"
+    type: number
+    sql: ${TABLE}.num_days_flagged_by_falcon ;;
+    description: "Number of days that the ticket has been flagged by Falcon. This means that the ticket has been unactioned for this many days, despite being raised in Falcon."
   }
 
 #}
