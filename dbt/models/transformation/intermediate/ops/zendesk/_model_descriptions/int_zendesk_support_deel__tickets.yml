@@ -1046,3 +1046,7 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__tickets__first_proactive_call_assignee_name") }}
 
+      - name: num_days_falcon_reported
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__num_days_falcon_reported") }}
+

@@ -99,7 +99,8 @@ ticket_features_still_active as (
         )) as agent_filling_if_article_user_id,
         max(iff(field_name = 'Link to OpenDeel article used', user_id, null)) as agent_filling_article_link_user_id,
         max(iff(field_name = 'Was screen sharing used?', user_id, null)) as agent_filling_screensharing_user_id,
-        max(iff(field_name = 'Incident Type', assigned_user_id, null)) as agent_assigned_atm_incident_raised_user_id
+        max(iff(field_name = 'Incident Type', assigned_user_id, null)) as agent_assigned_atm_incident_raised_user_id,
+        max(iff(field_name = 'Falcon reported', field_value_raw, null)) as falcon_reported
     from
         zd_tickets_field_history
     where
@@ -116,7 +117,8 @@ ticket_features_still_active as (
             'Is there a relevant OpenDeel article?',
             'Link to OpenDeel article used',
             'Was screen sharing used?',
-            'Incident Type'
+            'Incident Type',
+            'Falcon reported'
         )
         and is_update_active = true
     group by 1
@@ -362,6 +364,7 @@ final as (
         {{ datediff_hours_excluding_weekends('t.created_at', current_timestamp()) }} as time_from_created_to_now_business_hours,
         (datediff(minute, t.created_at, current_timestamp()) / 60) as time_from_created_to_now_hours,
         l2_count.times_l2_escalated,
+        active_features.falcon_reported as num_days_flagged_by_falcon,
 
         iff(t.form_name in ('Employee Experience', 'HR Experience'), 'HR Experience', t.form_name) as form_name,
         case

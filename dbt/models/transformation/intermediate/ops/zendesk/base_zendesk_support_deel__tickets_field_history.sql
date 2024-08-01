@@ -32,6 +32,7 @@
     '6740618547985', -- Ex escalated ticket, used in zendesk_support_deel__tickets
     '8448928283921' -- Payroll Escalated ticket, used in zendesk_support_deel__tickets
     '24521908733969' -- Assignee when FRT breached, used in SLA breaches
+    '27086991233553' -- Falcon reported
  */
 -- below is the set of fields that we use downstream, if more fields are needed we should add
 -- to this list and update the 'documentation' above
@@ -57,7 +58,8 @@
   '17150989414929',
   '6740618547985',
   '8448928283921',
-  '24521908733969'
+  '24521908733969',
+  '27086991233553'
 ) %}
 
 
@@ -68,12 +70,12 @@ with ticket_field_history as (
     where
         field_name in {{ used_fields }}
 
-        {% if is_incremental() %} --noqa
-            -- this filter will only be applied on an incremental run
-            -- (uses >= to include records arriving later on the same day as the last run of this model)
-            and updated >= (select dateadd(day, -7, max(field_updated_at)) from {{ this }})
+    {% if is_incremental() %} --noqa
+        -- this filter will only be applied on an incremental run
+        -- (uses >= to include records arriving later on the same day as the last run of this model)
+        and updated >= (select dateadd(day, -7, max(field_updated_at)) from {{ this }})
 
-        {% endif %} -- noqa
+    {% endif %} -- noqa
 ),
 
 custom_fields as (
@@ -96,11 +98,7 @@ zd_users as (
     from {{ ref('stg_zendesk_support_deel__users') }}
 ),
 
-ticket_form as (
-/*
-    Takes the first instance of the form. In most cases, the fields in this form history table do not change so this doesn't
-    make a difference
- */ --noqa
+ticket_form as ( --Takes the first instance of the form. In most cases, the fields in this form history table do not change so this doesn't make a difference
     select *
     from {{ ref('stg_zendesk_support_deel__tickets_form_history') }}
     qualify row_number() over (partition by form_id order by created_at asc) = 1

@@ -424,6 +424,7 @@ select
     ame.count_first_reply_time_breach,
     ame.count_next_reply_time_breach,
     ame.count_periodic_update_time_breach,
+    t.num_days_flagged_by_falcon,
 
     -- Booleans
     t.brand_is_active,
