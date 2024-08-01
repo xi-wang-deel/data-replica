@@ -177,11 +177,21 @@ union_cte as (
         = 1
 ),
 
+entities as (
+    select
+        legal_entity_id,
+        created_at
+    from {{ ref("dim_legal_entity") }}
+),
+
 final as (
-    select *
-    from union_cte
+    select
+        uc.*,
+        e.created_at as entity_created_at
+    from union_cte as uc
+        left join entities as e on uc.legal_entity_id = e.legal_entity_id
     -- this filters out instances where the same document has multiple submission datetimes
-    qualify row_number() over (partition by organization_id, document_name, legal_entity_name order by requested_at desc) = 1
+    qualify row_number() over (partition by uc.organization_id, uc.document_name, uc.legal_entity_name order by uc.requested_at desc) = 1
 )
 
 select * from final
