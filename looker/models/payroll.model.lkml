@@ -25,9 +25,6 @@ include: "../views/dbt_ops/base/*.view.lkml"
 
 
 
-
-
-
 ################
 #---EXPLORES---#
 ################
@@ -1441,4 +1438,18 @@ explore: fact_payout_request_changelogs {
     relationship: many_to_one
     sql_on: ${fact_payout_requests.payout_package_id} = ${fact_payout_packages.payout_package_id} ;;
   }
+}
+
+explore: dim_payroll_settings {
+  label: "Payroll Settings"
+  view_label: "» Payroll Settings"
+  description: "Explore with payroll settings also know as pay group"
+
+  join: dim_organization  {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_payroll_settings.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
 }

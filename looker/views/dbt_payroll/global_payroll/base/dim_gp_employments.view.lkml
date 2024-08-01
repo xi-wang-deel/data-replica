@@ -5,7 +5,7 @@ access_grant: can_access_pii_data {
 
 view: dim_gp_employments {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.dim_gp_employments
+    -- if dev -- sand_joaod_analytics.dbt_payroll.dim_gp_employments
     -- if prod -- analytics.dbt_payroll.dim_gp_employments
     ;;
 
@@ -261,6 +261,12 @@ view: dim_gp_employments {
     sql: ${TABLE}."NAME" ;;
   }
 
+  dimension: payroll_settings_name {
+    type: string
+    description: "Name of the payroll settings. It is the same as the name of payroll group"
+    sql: ${TABLE}.payroll_settings_name ;;
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}."ORGANIZATION_ID" ;;
@@ -269,6 +275,12 @@ view: dim_gp_employments {
   dimension: payroll_legal_entity_id {
     type: number
     sql: ${TABLE}."PAYROLL_LEGAL_ENTITY_ID" ;;
+  }
+
+  dimension: payroll_settings_id {
+    type: string
+    description: "Payroll settings (pay group) identification"
+    sql: ${TABLE}.payroll_settings_id ;;
   }
 
   dimension: gp_onboarding_emails {
@@ -336,6 +348,23 @@ view: dim_gp_employments {
     convert_tz: no
     datatype: date
     sql: ${TABLE}."COMPLETION_DATE" ;;
+  }
+
+  dimension_group: employment_payroll_settings_effective_date {
+    type: time
+    label: "Employment Payroll Settings Effective"
+    description: "Date past which the payroll settings association came into effect"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    sql: ${TABLE}.employment_payroll_settings_effective_date ;;
   }
 
   dimension: is_employee_entity_transfer {
