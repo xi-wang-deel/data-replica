@@ -21,6 +21,10 @@ models:
         description: |
           {{ doc("rpt_false_positive_reconciliations__id") }}
 
+      - name: financial_transaction_id
+        description: |
+          {{ doc("treasury_int_treasury_transactions__financial_transaction_id") }}
+
       - name: financial_account_id
         description: |
           {{ doc("treasury_int_treasury_account__financial_account_id") }}

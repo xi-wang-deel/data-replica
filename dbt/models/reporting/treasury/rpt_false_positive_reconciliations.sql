@@ -58,6 +58,7 @@ with base_transactions as (
 
 base_intercompany as (
     select
+        intercompany_transaction_id,
         buyer_tms_transaction_id,
         buyer_created_at,
         buyer_amount_usd,
@@ -74,7 +75,8 @@ base_intercompany as (
 
 final as (
     select
-        financial_transaction_id as id,
+        cast(financial_transaction_id as string) as id,
+        financial_transaction_id as financial_transaction_id,
         'financial_transaction_id' as id_type,
         financial_account_id,
         provider,
@@ -98,7 +100,8 @@ final as (
     union all
 
     select
-        buyer_tms_transaction_id as id,
+        intercompany_transaction_id as id,
+        buyer_tms_transaction_id as financial_transaction_id,
         'buyer_tms_transaction_id' as id_type,
         buyer_account as financial_account_id,
         buyer_provider as provider,
@@ -118,7 +121,8 @@ final as (
     union all
 
     select
-        t.financial_transaction_id as id,
+        cast(t.financial_transaction_id as string) as id,
+        t.financial_transaction_id as financial_transaction_id,
         'financial_transaction_id' as id_type,
         t.financial_account_id,
         t.provider,
@@ -140,6 +144,7 @@ select
     -- IDs
     {{ dbt_utils.generate_surrogate_key(['id', 'created_at', 'false_positive_type']) }} as false_positive_reconciliation_id,
     id,
+    financial_transaction_id,
     financial_account_id,
     -- Strings
     id_type,

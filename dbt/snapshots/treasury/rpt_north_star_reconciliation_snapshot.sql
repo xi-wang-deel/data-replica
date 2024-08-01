@@ -28,7 +28,7 @@ with base_reconiliation as (
 
 base_false_positives as (
     select
-        count(distinct reconciliations.id) as count_transactions_false_positive
+        count(distinct reconciliations.financial_transaction_id) as count_transactions_false_positive
     from {{ ref('rpt_false_positive_reconciliations') }} as reconciliations
         left join {{ ref('dim_treasury_account') }} as treasury_account
             on reconciliations.financial_account_id = treasury_account.financial_account_id
