@@ -1319,4 +1319,17 @@ view: peo_contracts {
     description: "Timestamp when first payroll was issued for the PEO contract"
     sql: ${TABLE}.first_payroll_issued_at ;;
   }
+
+  dimension_group: prism_contract_status_started_at {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when the PEO contract status was turned to 'STARTED' on Prism"
+    sql: ${TABLE}.prism_contract_status_started_at ;;
+  }
+
 }
