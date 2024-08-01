@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_braze__email_open
+    description: |
+      Data Owner: Gavin Friel
+
+      Slack Channel ID: C04SEHYPA85
+
+      Email Open Event data from Braze
+
+    columns:
+      - name: open_id
+        description: |
+          {{ doc('stg_braze__open_id') }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc('stg_braze__user_id') }}
+
+      - name: external_user_id
+        description: |
+          {{ doc('stg_braze__external_user_id') }}
+
+      - name: open_time
+        description: |
+          {{ doc('stg_braze__open_time') }}
+
+      - name: campaign_id
+        description: |
+          {{ doc('stg_braze__campaign_id') }}
+
+      - name: campaign_name
+        description: |
+          {{ doc('stg_braze__campaign_name') }}
+          

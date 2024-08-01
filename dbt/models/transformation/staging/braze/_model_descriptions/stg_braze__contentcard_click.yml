@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: stg_braze__contentcard_click
+    description: |
+      Data Owner: Gavin Friel
+
+      Slack Channel ID: C04SEHYPA85
+
+      Banner Click Event data from Braze
+
+    columns:
+      - name: click_id
+        description: |
+          {{ doc('stg_braze__click_id') }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc('stg_braze__user_id') }}
+
+      - name: external_user_id
+        description: |
+          {{ doc('stg_braze__external_user_id') }}
+
+      - name: click_time
+        description: |
+          {{ doc('stg_braze__click_time') }}
+
+      - name: campaign_id
+        description: |
+          {{ doc('stg_braze__campaign_id') }}
+
+      - name: campaign_name
+        description: |
+          {{ doc('stg_braze__campaign_name') }}
+

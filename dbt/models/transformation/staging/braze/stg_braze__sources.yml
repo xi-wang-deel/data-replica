@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: braze_currents
+    database: RAW
+    tables:
+      - name: users_messages_email_unsubscribe
+      - name: users_messages_email_send
+      - name: users_messages_email_open
+      - name: users_messages_email_delivery
+      - name: users_messages_email_click
+      - name: users_messages_contentcard_send
+      - name: users_messages_contentcard_impression
+      - name: users_messages_contentcard_dismiss
+      - name: users_messages_contentcard_click
+
+    freshness:
+      warn_after: { count: 24, period: hour }
+

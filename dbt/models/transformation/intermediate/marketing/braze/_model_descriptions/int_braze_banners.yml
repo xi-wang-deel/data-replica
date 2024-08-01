@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: int_braze_banners
+    description: |
+      Data Owner: Gavin Friel
+      
+      Intermediate model for Braze banner metrics
+
+    columns:
+      - name: traffic_date
+        description: |
+          {{ doc('int_braze_banners__traffic_date') }}
+
+      - name: campaign_id
+        description: |
+          {{ doc('int_braze_banners__campaign_id') }}
+
+      - name: number_of_sends
+        description: |
+          {{ doc('int_braze_banners__number_of_sends') }}
+
+      - name: number_of_impressions
+        description: |
+          {{ doc('int_braze_banners__number_of_impressions') }}
+
+      - name: number_of_unique_impressions
+        description: |
+          {{ doc('int_braze_banners__number_of_unique_impressions') }}
+
+      - name: number_of_dismisses
+        description: |
+          {{ doc('int_braze_banners__number_of_dismisses') }}
+
+      - name: number_of_clicks
+        description: |
+          {{ doc('int_braze_banners__number_of_clicks') }}
+
+      - name: number_of_unique_clicks
+        description: |
+          {{ doc('int_braze_banners__number_of_unique_clicks') }}
+

@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: int_braze_emails
+    description: |
+      Data Owner: Gavin Friel
+      
+      Intermediate model for Braze email metrics
+
+    columns:
+      - name: traffic_date
+        description: |
+          {{ doc('int_braze_emails__traffic_date') }}
+
+      - name: campaign_id
+        description: |
+          {{ doc('int_braze_emails__campaign_id') }}
+
+      - name: number_of_sends
+        description: |
+          {{ doc('int_braze_emails__number_of_sends') }}
+
+      - name: number_of_opens
+        description: |
+          {{ doc('int_braze_emails__number_of_opens') }}
+
+      - name: number_of_deliveries
+        description: |
+          {{ doc('int_braze_emails__number_of_deliveries') }}
+
+      - name: number_of_clicks
+        description: |
+          {{ doc('int_braze_emails__number_of_clicks') }}
+
+      - name: number_of_unsubscribes
+        description: |
+          {{ doc('int_braze_emails__number_of_unsubscribes') }}
+

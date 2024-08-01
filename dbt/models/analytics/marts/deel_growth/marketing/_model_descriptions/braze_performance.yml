@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: braze_performance
+    description: |
+      Data Owner: Gavin Friel
+      
+      Reporting model for Braze email and banner performance metrics
+
+    columns:
+      - name: braze_performance_unique_key
+        description: |
+          {{ doc('braze_performance__braze_performance_unique_key') }}
+
+      - name: traffic_date
+        description: |
+          {{ doc('braze_performance__traffic_date') }}
+
+      - name: email_sends
+        description: |
+          {{ doc('braze_performance__email_sends') }}
+
+      - name: email_delivered
+        description: |
+          {{ doc('braze_performance__email_delivered') }}
+
+      - name: email_opens
+        description: |
+          {{ doc('braze_performance__email_opens') }}
+
+      - name: email_clicks
+        description: |
+          {{ doc('braze_performance__email_clicks') }}
+
+      - name: email_unsubscribes
+        description: |
+          {{ doc('braze_performance__email_unsubscribes') }}
+
+      - name: banner_sends
+        description: |
+          {{ doc('braze_performance__banner_sends') }}
+
+      - name: banner_impressions
+        description: |
+          {{ doc('braze_performance__banner_impressions') }}
+
+      - name: banner_unique_impressions
+        description: |
+          {{ doc('braze_performance__banner_unique_impressions') }}
+
+      - name: banner_total_clicks
+        description: |
+          {{ doc('braze_performance__banner_total_clicks') }}
+
+      - name: banner_unique_clicks
+        description: |
+          {{ doc('braze_performance__banner_unique_clicks') }}
+
+      - name: banner_dismissals
+        description: |
+          {{ doc('braze_performance__banner_dismissals') }}
+
