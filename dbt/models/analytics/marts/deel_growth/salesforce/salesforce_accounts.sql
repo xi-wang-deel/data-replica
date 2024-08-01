@@ -95,6 +95,7 @@ final as (
         accounts.crunchbase_all_investors,
         accounts.ae_territory_designation,
         accounts.sdr_territory_designation,
+        accounts.current_contractor_eor_provider,
 
         -- Numerics
         accounts.account_initial_mrr,
