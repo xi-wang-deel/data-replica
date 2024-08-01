@@ -394,6 +394,18 @@ explore: fact_zavvy_assignments {
   }
 }
 
+explore: dim_deel_engage_cs_onboarding_organizations {
+  label: "Deel Engage Onboarding"
+  view_label: "Deel Engage CS Onboarding"
+
+  join: dim_organization {
+    view_label: "Organzations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_deel_engage_cs_onboarding_organizations.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
