@@ -36,8 +36,8 @@ default_args = {
     "params": {
         "date_from": pendulum.today(tz="UTC").subtract(days=10).strftime("%Y-%m-%d"),
         "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
-        "poke_interval": 60 * 60,
-        "timeout": 6 * 60 * 60,
+        "poke_interval": 3 * 60 * 60,  # every 3 hours
+        "timeout": 25 * 60 * 60,  # 25 hours
         "stage": "raw.api.s3_import_getsentify",
         "force_load": False,
         "url": "s3://deel-data-import/getsentify/",
