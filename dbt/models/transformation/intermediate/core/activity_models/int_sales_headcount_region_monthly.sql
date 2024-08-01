@@ -11,10 +11,12 @@
 
 {% set horsemen = ['Marketing', 'AE', 'SDR', 'Partner'] %}
 
-with users_daily as ( -- Pick out current snapshot to use; if today's date is before or on the 15th we use yesterday's snapshot, otherwise the 15th of the month
+with users_daily as ( -- Pick out snapshots to use for each month:
     select
         *,
-        (dayofmonth(current_date) <= 15 and partition_date = max_partition_date)
+        -- if yesterday's date is before or on the 15th we use yesterday's snapshot
+        (dayofmonth(current_date - 1) <= 15 and partition_date = max_partition_date)
+        -- otherwise the 15th of the month
         or (partition_date < current_date and partition_date = date_trunc('month', partition_date) + 14) as is_reporting_snapshot
     from {{ ref('int_salesforce_users_daily') }}
     where is_active and (sales_role != 'AE' or products = 'EOR/IC')
