@@ -471,3 +471,11 @@
     :mag: Attention Team, the following employee(s) in India have an ending contract and a starting contract in the same month. Please take necessary action.
 
   query_path: alert_queries/ops/hrx_india_eors_rejoining_in_same_month.sql
+
+- name: test_snowflake_admin_usage
+  owner: Data Platform
+  type: query_output_to_message
+  schedule_interval: '@daily'
+  channel: U038CLKH92T
+  message: ''
+  query_path: alert_queries/data_platform/snowflake_security/snowflake_admin_usage.sql
