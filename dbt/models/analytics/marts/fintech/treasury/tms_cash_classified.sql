@@ -1,4 +1,4 @@
---tms_cash_classified.sql
+--tms_cash_classified
 
 {{
   config(

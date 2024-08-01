@@ -88,6 +88,7 @@ all_roles as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['all_roles.role', 'all_roles.cs_customer_tier', 'all_roles.role_type']) }} as unique_key,
         all_roles.role,
         all_roles.cs_customer_tier,
         all_roles.role_type,

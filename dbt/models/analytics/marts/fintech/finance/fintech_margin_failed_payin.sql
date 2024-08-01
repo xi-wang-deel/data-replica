@@ -36,6 +36,7 @@ with pool as (
 final as (
     select
     -- IDs
+        {{ dbt_utils.generate_surrogate_key(['ins.financial_transaction_id', 'ins.invoice_id', 'outs.financial_transaction_id']) }} as unique_key,
         ins.financial_transaction_id as tms_transaction_id_in,
         ins.invoice_id as invoice_id,
         outs.financial_transaction_id as tms_transaction_id_out,

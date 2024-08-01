@@ -1,4 +1,4 @@
---salesforce_opportunities.sql
+--salesforce_opportunities
 
 {{ config(
     schema = "marketing",

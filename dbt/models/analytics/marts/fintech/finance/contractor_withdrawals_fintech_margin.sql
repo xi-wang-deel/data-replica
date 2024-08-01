@@ -265,6 +265,7 @@ nium_airwallex_payment_provider as (
 final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['w.withdrawal_id', 't.financial_transaction_id', 'c.contractor_profile_id']) }} as unique_key,
         w.withdrawal_id,
         w.transaction_id,
         c.contractor_profile_id,

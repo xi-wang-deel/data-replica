@@ -1,3 +1,5 @@
+-- email_campaigns.sql
+
 {{ config(
     schema = "marketing",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

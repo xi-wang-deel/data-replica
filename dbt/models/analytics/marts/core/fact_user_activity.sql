@@ -1,4 +1,4 @@
--- fact_user_activity.sql
+-- fact_user_activity
 
 {{ config(
     materialized = 'table',

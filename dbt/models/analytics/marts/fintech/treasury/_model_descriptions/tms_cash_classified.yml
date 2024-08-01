@@ -13,6 +13,9 @@ models:
       - name: financial_transaction_id
         description: |
           {{ doc("tms_cash_classified__financial_transaction_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: reconciliation_id
         description: |

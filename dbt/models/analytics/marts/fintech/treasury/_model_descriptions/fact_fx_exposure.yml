@@ -12,6 +12,9 @@ models:
       - name: currency
         description: |
           {{ doc("treasury_fact_fx_exposure__currency") }}
+        tests:
+          - unique
+          - not_null
 
       - name: total_exposure_in_local_currency
         description: |

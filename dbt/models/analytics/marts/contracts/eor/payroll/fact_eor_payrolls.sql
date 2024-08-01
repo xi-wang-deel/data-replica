@@ -1,4 +1,4 @@
--- fact_eor_payrolls.sql
+-- fact_eor_payrolls
 
 {{ config(
     materialized = 'table',

@@ -9,6 +9,11 @@ models:
       Description: This model calculates the Finance/Business Control margin checks for contractors paid withdrawals . More info in ("https://www.notion.so/deel/Fintech-Margin-Finance-Analytics-3ba798bce7cb484098040ea3b6ed83b6#b3a51c9e4d7d445c923b72a070ce5678")
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: contractor_profile_id
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__contractor_profile_id") }}

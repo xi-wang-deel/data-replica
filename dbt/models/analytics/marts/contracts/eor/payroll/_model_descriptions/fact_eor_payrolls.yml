@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: fact_eor_payrolls
+    columns:
+      - name: payroll_id
+        tests:
+          - unique
+          - not_null

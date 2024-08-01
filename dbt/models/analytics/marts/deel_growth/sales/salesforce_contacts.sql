@@ -5,13 +5,14 @@
     tags = ["salesforce"]
 ) }}
 
-    select
+select
 --OPPORTUNITY
+    {{ dbt_utils.generate_surrogate_key(['o.opportunity_id', 'c.contact_id']) }} as unique_key,
     o.opportunity_id,
     o.stage_name,
     o.created_date as opportunity_created_date,
     o.type,
---CONTACTS
+    --CONTACTS
     c.account_id,
     c.contact_id,
     c.contact_email,
@@ -25,9 +26,9 @@
     c.lead_source_details,
     c.lead_source_asset
 
-    from {{ ref('active_salesforce_contacts') }} as c
+from {{ ref('active_salesforce_contacts') }} as c
 
     left join {{ ref('active_salesforce_opportunities') }} as o --dev_TRANSFORMATION.DBT_SALESFORCE.active_salesforce_opportunities as o
-    on o.account_id = c.account_id
+        on c.account_id = o.account_id
 
-    order by 1
+order by 1

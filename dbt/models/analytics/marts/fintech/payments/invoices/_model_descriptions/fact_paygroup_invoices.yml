@@ -14,6 +14,11 @@ models:
       Paygroup migrated their invoices from Xero to Deel. As a crucial step in this transition, each invoice generated through Deel must be imported into Xero to generate a tax report. This model helps to streamline this shift in Paygroup's invoicing process to Deel.
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: invoice_number
         description: |
           {{ doc("fact_paygroup_invoices__invoice_number") }}

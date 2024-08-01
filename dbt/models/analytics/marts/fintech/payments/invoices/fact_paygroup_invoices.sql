@@ -10,6 +10,7 @@
 with final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['invoices.invoice_id', 'service_reports.type', 'service_reports.servicereports_id']) }} as unique_key,
         sequencing_books.output_prefix || '-'
         || sequencing_books.sequencing_book_index || '-'
         || sequencing_books.year as invoice_number,

@@ -16,6 +16,9 @@ models:
       - name: activity_id
         description: |
           {{ doc("stg_salesforce_deel_activities__activity_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: activity_owner_id
         description: |

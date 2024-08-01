@@ -12,6 +12,11 @@ models:
       Table description: Capturing cost margins for failed and cancelled payins
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: invoice_id
         description: |
           {{ doc("fintech_margin_failed_payin__invoice_id") }}

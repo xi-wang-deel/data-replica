@@ -1,0 +1,12 @@
+version: 2
+
+models:
+  - name: fact_user_activity
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    columns:
+      - name: reporting_date
+        tests:
+          - unique
+          - not_null

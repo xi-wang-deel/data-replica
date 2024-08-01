@@ -1,4 +1,4 @@
--- fact_treasury_missing_balances.sql
+-- fact_treasury_missing_balances
 
 {{ config(
     materialized = 'table',

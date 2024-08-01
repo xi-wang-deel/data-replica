@@ -1,3 +1,5 @@
+-- fact_fx_exposure
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -31,10 +33,10 @@ summary as (
         tl.currency as currency,
         tl.total as liabilities_total,
         ta.total as assets_total,
-        coalesce(ta.total,0) - coalesce(tl.total,0) as fx_exposure
+        coalesce(ta.total, 0) - coalesce(tl.total, 0) as fx_exposure
     from total_liabilities as tl
-    left join total_assets_summary as ta
-        on ta.currency = tl.currency
+        left join total_assets_summary as ta
+            on tl.currency = ta.currency
 ),
 
 conversion as (
@@ -53,8 +55,8 @@ fx_rates as (
         summary.fx_exposure,
         1 / b.fx_rate as rate
     from summary
-    left join conversion as b
-        on summary.currency = b.to_currency
+        left join conversion as b
+            on summary.currency = b.to_currency
 )
 
 select
@@ -65,7 +67,7 @@ select
     -- Numerics
     fx_exposure as total_exposure_in_local_currency,
     rate as fx_rate,
-     sum(fx_exposure * rate) as total_exposure_in_usd
+    sum(fx_exposure * rate) as total_exposure_in_usd
     -- Booleans
 
     -- Dates
@@ -76,5 +78,5 @@ select
 
 from fx_rates
 where currency != 'USD'
-group by 1,2,3
+group by 1, 2, 3
 order by 1

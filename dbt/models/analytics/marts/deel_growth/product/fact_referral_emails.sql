@@ -1,3 +1,5 @@
+-- fact_referral_emails
+
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -15,11 +17,13 @@ select
     min(case when e.event_type = 'Delivery' then e.event_created_at end) as delivery_timestamp,
     min(case when e.event_type = 'Open' then e.event_created_at end) as open_timestamp,
     min(case when e.event_type = 'Click' and e.event_data like '%referral%' then e.event_created_at end) as click_timestamp
-from {{ ref('stg_aws_emails') }} sm
-    left join {{ ref('stg_aws_email_events') }} e on e.email_id = sm.email_id
-    left join {{ ref('stg_aws_email_templates') }} t on t.template_name = sm.email_template_name
-where t.sendgrid_template_id in
-      ('d-1f0996a5f9d4493ab69815b97c4f224d', -- CSAT
+from {{ ref('stg_aws_emails') }} as sm
+    left join {{ ref('stg_aws_email_events') }} as e on sm.email_id = e.email_id
+    left join {{ ref('stg_aws_email_templates') }} as t on sm.email_template_name = t.template_name
+where
+    t.sendgrid_template_id in
+    (
+        'd-1f0996a5f9d4493ab69815b97c4f224d', -- CSAT
         'd-14b07db795a24aeb840d54f981d2a59e', -- First Payment
         'd-b175305e5f4e4ae480a029519d5cc237', -- Footer - Your balance withdrawal is processing
         'd-264f54a5b0614d978cfe9dfce225a8a0', -- Footer - Upcoming payment's due
@@ -28,7 +32,7 @@ where t.sendgrid_template_id in
         'd-25224ddd109f49d6a64cebed8e2511de', -- Deel Advance Approval
         'd-71c9ccb8ffc94b07a7afc6e7ecf5465f', -- Your money is on the way
         'd-26804ff3e4b0497e839b7667bdfdf103' -- Employee agreement signed
-      )
-and sm.email_created_at::date >= '2022-07-19' and sm.email_created_at::time >= '10:12'
-and sm.email_address not like '%@%deel.%'
-group by 1,2,3,4,5
+    )
+    and sm.email_created_at::date >= '2022-07-19' and sm.email_created_at::time >= '10:12'
+    and sm.email_address not like '%@%deel.%'
+group by 1, 2, 3, 4, 5

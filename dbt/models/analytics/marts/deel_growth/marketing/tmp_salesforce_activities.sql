@@ -1,4 +1,4 @@
--- tmp_salesforce_activities.sql
+-- tmp_salesforce_activities
 
 {{ config(
     schema = 'marketing',

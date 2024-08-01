@@ -1,4 +1,4 @@
--- salesforce_accounts.sql
+-- salesforce_accounts
 
 {{ config(
     schema = 'marketing',

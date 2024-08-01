@@ -1,4 +1,4 @@
---dim_product_usage
+-- dim_product_usage
 
 {{
   config(

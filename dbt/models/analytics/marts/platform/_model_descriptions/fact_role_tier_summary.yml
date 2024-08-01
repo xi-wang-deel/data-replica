@@ -10,6 +10,11 @@ models:
       Table description
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: cs_customer_tier
         description: |
           {{ doc("fact_role_tier_summary__cs_customer_tier") }}
