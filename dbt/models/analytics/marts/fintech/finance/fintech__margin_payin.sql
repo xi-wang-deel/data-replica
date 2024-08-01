@@ -29,7 +29,7 @@ with aggregated_payin_revenue as (
         sum(iff(revenue_stream_id = 5, revenue_usd, 0)) as shield_revenue_usd,
         sum(iff(revenue_category = 'Fintech invoice' and revenue_stream_id not in ('76'), revenue_local_currency, 0)) as fintech_revenue,
         sum(iff(revenue_category = 'Fintech invoice' and revenue_stream_id not in ('76'), revenue_usd, 0)) as fintech_revenue_usd
-    from {{ ref('transactional_revenue') }}
+    from {{ ref('transactional_revenue') }} --missing parent_invoice_id in transformation model
     where revenue_category = 'Fintech invoice' or revenue_stream_id in (5, 29)
     group by 1
 ),
@@ -91,7 +91,7 @@ base_client_balance_transactions as (
         sum(iff(type = 'PAYMENT', amount, 0)) as payment_from_client_balance_,
         sum(iff(type = 'OVERPAYMENT', amount, 0)) as overpayment_from_client_balance_
 
-    from {{ ref('client_balance_transactions') }}
+    from {{ ref('int_client_balance_transactions') }}
     where
         type in ('OVERPAYMENT', 'PAYMENT')
         and cancelled_at is null
@@ -100,7 +100,7 @@ base_client_balance_transactions as (
 
 paygroup_organization as (
     select distinct organization_id
-    from {{ ref('fact_admin_tags') }}
+    from {{ ref('product_admin_tags') }} --int model
     where tag_name = 'pay group customer'
 ),
 
@@ -182,7 +182,7 @@ fx_shield_revenue_usd as (
     from fact_invoices as i
         left join aggregated_payin_revenue as revenue
             on i.invoice_id = revenue.parent_invoice_id
-        left join {{ ref('fact_invoices') }} as fi
+        left join {{ ref('base_invoices') }} as fi
             on i.shield_msa_invoice_id = fi.invoice_id
     where
         i.payment_method in ('internal')
@@ -213,7 +213,7 @@ tms_reconciliations_invoices as (
         avg(i.net_payment_amount_usd) as net_payment_amount_usd
 
     from {{ ref('int_reconciliation_invoices') }} as rec_inv
-        left join {{ ref('dim_treasury_account') }} as treasury_account
+        left join {{ ref('int_treasury_account') }} as treasury_account
             on rec_inv.financial_account_id = treasury_account.financial_account_id
         left join fact_invoices as i
             on rec_inv.invoice_id = i.invoice_id
@@ -249,7 +249,7 @@ tms_reconciliations_invoices as (
         avg(i.net_payment_amount_usd) as net_payment_amount_usd
 
     from {{ ref('int_reconciliation_invoices') }} as rec_inv
-        left join {{ ref('dim_treasury_account') }} as treasury_account
+        left join {{ ref('int_treasury_account') }} as treasury_account
             on rec_inv.financial_account_id = treasury_account.financial_account_id
         left join fact_invoices as i
             on rec_inv.invoice_id = i.invoice_id
@@ -317,7 +317,7 @@ tms_base_table as (
             on tmt.invoice_id = ria.invoice_id
         left join fact_invoices as i
             on tmt.invoice_id = i.invoice_id
-        left join {{ ref('dim_treasury_account') }} as a
+        left join {{ ref('int_treasury_account') }} as a
             on tmt.financial_account_id = a.financial_account_id
     where
         tmt.invoice_id is not null

@@ -19,12 +19,12 @@ with pool as (
         i.invoice_id,
         i.status,
         t.created_at
-    from {{ ref('stg_deel_treasury__reconciliations') }} as r
+    from {{ ref('int_treasury_transactions') }} as t
+        left join {{ ref('int_treasury_reconciliations') }} as r
+            on r.reconciliation_id = t.reconciliation_id
         left join {{ ref('base_invoices') }} as i
             on r.deel_platform_id = i.invoice_id
-        left join {{ ref('stg_deel_treasury__financial_transactions') }} as t
-            on r.reconciliation_id = t.reconciliation_id
-        left join {{ ref('stg_deel_treasury__accounts') }} as a
+        left join {{ ref('int_treasury_account') }} as a
             on t.financial_account_id = a.financial_account_id
     where
         i.is_parent_invoice = true

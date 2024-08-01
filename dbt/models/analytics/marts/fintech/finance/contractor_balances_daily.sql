@@ -121,7 +121,7 @@ base_withdrawals as (
     select distinct
         withdrawer_profile_id as profile_id,
         transaction_currency as last_initial_withdrawal_currency
-    from {{ ref('fact_withdrawals') }}
+    from {{ ref('fact_withdrawals') }} --to be referenced to transformation
     qualify max(created_at) over (partition by withdrawer_profile_id) = created_at
 ),
 

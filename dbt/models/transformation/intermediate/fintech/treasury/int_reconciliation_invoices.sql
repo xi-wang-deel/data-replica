@@ -49,8 +49,8 @@ final as (
         base_invoices.currency as invoice_currency,
         coalesce(transaction_currency = base_invoices.currency, false) as is_currency_consistent
 
-    from {{ ref('stg_deel_treasury__reconciliations') }} as reconciliations
-        left join {{ ref('stg_deel_treasury__financial_transactions') }} as transactions
+    from {{ ref('int_treasury_transactions') }} as transactions
+        left join {{ ref('int_treasury_reconciliations') }} as reconciliations
             on reconciliations.reconciliation_id = transactions.reconciliation_id
         left join payment_transaction
             on

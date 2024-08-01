@@ -15,7 +15,7 @@ with contractor_profiles as (
         contracts.contractor_profile_id,
         max(contractors_client.client_profile_id) is not null as is_contractor_client
 
-    from {{ ref('fact_contracts_activity') }} as contracts
+    from {{ ref('fact_contracts_activity') }} as contracts --to be referenced to transformation when refactored
         left join {{ ref('stg_deel_public__contract') }} as contractors_client
             on contracts.contractor_profile_id = contractors_client.client_profile_id
     where
@@ -248,22 +248,21 @@ treasury_reconciliations as ( -- reconciled treasury financial transactions
         sum(iff(t.direction = 'INCOMING', t.fee * t.usd_amount / t.amount, t.fee * t.usd_amount / t.amount * -1)) as usd_fee,
         sum(iff(t.direction = 'INCOMING', t.amount, t.amount * -1)) as amount,
         sum(iff(t.direction = 'INCOMING', t.fee, t.fee * -1)) as fee
-    from {{ ref('fact_treasury_transactions') }} as t
-        left join {{ ref('fact_treasury_reconciliations') }} as r
+    from {{ ref('int_treasury_transactions') }} as t
+        left join {{ ref('int_treasury_reconciliations') }} as r
             on t.reconciliation_id = r.reconciliation_id
     where
         r.is_reconciled = true
     group by all
 ),
 
-base_revenue as (
+base_revenue as ( -- transaction early payout revenue
     select
         revenue_local_currency,
         revenue_usd,
         currency,
         transaction_id,
         revenue_date,
-        revenue_stream,
         profile_id
     from {{ ref('transactional_revenue') }}
     where
@@ -279,8 +278,8 @@ base_cards as (
         c.transaction_amount,
         t.transaction_id
 
-    from {{ ref('fact_cards') }} as c
-        inner join {{ ref('fact_transactions') }} as t
+    from {{ ref('int_deel_card_transactions') }} as c
+        inner join {{ ref('fact_transactions') }} as t --to be referenced to transformation
             on c.card_transaction_id = t.card_transaction_id
 ),
 
@@ -290,7 +289,7 @@ repayment_rates as (
         ft.transaction_currency,
         ft.transaction_type,
         pr.currency_rates
-    from {{ ref('fact_transactions') }} as ft
+    from {{ ref('fact_transactions') }} as ft --to be referenced to transformation
         inner join {{ ref('stg_deel_public__repayments') }} as pr
             on ft.repayment_id = pr.repayment_id
     where
@@ -315,7 +314,7 @@ coalesce_repayments as (
     select
         advance_id,
         repayment_id
-    from {{ ref('fact_transactions') }}
+    from {{ ref('fact_transactions') }} --to be referenced to transformation
     where
         advance_id is not null
         and repayment_id is not null
@@ -333,9 +332,9 @@ base_refunds as (
         fi.payment_amount_usd,
         ft.transaction_id
     from {{ ref('fintech_margin_refund_payin') }} as rp
-        left join {{ ref('fact_invoices') }} as fi
+        left join {{ ref('base_invoices') }} as fi
             on rp.invoice_id = fi.parent_invoice_id
-        left join {{ ref('fact_transactions') }} as ft
+        left join {{ ref('fact_transactions') }} as ft --to be referenced to transformation
             on fi.invoice_id = ft.invoice_id
 ),
 
@@ -396,13 +395,13 @@ base_contractors_balance as (
     from contractor_balances_with_consecutive_negative_balance_counter as cb
         inner join contractor_profiles as cpl
             on cb.profile_id = cpl.contractor_profile_id
-        left join {{ ref('dim_profile') }} as dp
+        left join {{ ref('int_profile') }} as dp
             on cb.profile_id = dp.profile_id
-        left join {{ ref('dim_organization') }} as do
+        left join {{ ref('dim_organization') }} as do --to be referenced to transformation
             on dp.last_organization_id = do.organization_id
         left join active_contracts as ac
             on cb.profile_id = ac.contractor_profile_id
-        left join {{ ref('fact_transactions') }} as ft
+        left join {{ ref('fact_transactions') }} as ft --to be referenced to transformation
             on cb.transaction_id = ft.transaction_id
         left join coalesce_repayments as cr
             on ft.repayment_id = cr.repayment_id
@@ -454,7 +453,8 @@ base_deel_advance as (
     from base_contractors_balance as cb
         left join {{ ref('int_deel_advances') }} as da
             on cb.advance_id = da.advance_id
-        left join {{ ref('fact_transactions') }} as ft --only used to join repayment rates
+        left join {{ ref('fact_transactions') }} as ft --to be referenced to transformation
+            --only used to join repayment rates
             on cb.transaction_id = ft.transaction_id
         left join base_repayment_rates as rr
             on

@@ -14,7 +14,7 @@ with payin_revenues as (
         sum(iff(revenue_stream_id = 16, revenue_usd, 0)) as fx_payin_spread_usd,
         sum(iff(revenue_category = 'Fintech invoice', revenue_local_currency, 0)) as fintech_revenue,
         sum(iff(revenue_category = 'Fintech invoice', revenue_usd, 0)) as fintech_revenue_usd
-    from {{ ref('transactional_revenue') }}
+    from {{ ref('transactional_revenue') }} --missing parent invoice in int model
     where revenue_category = 'Fintech invoice' or revenue_stream_id in (5, 29)
     group by all
 ),
@@ -59,10 +59,10 @@ tms_base as (
         count(r.reconciliation_id) as count_reconciliations,
         sum(iff(t.direction = 'INCOMING', 1, 0)) > 0 as has_incoming_transaction
 
-    from {{ ref('fact_treasury_reconciliations') }} as r
-        left join {{ ref('fact_treasury_transactions') }} as t
+    from {{ ref('int_treasury_transactions') }} as t
+        left join {{ ref('int_treasury_reconciliations') }} as r
             on r.reconciliation_id = t.reconciliation_id
-        left join {{ ref('dim_treasury_account') }} as a
+        left join {{ ref('int_treasury_account') }} as a
             on t.financial_account_id = a.financial_account_id
     where
         r.deel_platform_type in ('Withdrawal', 'ClientRefund')
@@ -120,7 +120,7 @@ base_invoices as (
         + (deposit_refund_from_client_balance_usd + refund_from_client_balance_usd + ajustment_from_client_balance_usd) as net_payment_amount_usd,
         bc.invoice_id is not null as is_client_balance_transaction
 
-    from {{ ref('fact_invoices') }} as i
+    from {{ ref('base_invoices') }} as i
         left join base_client_balance_transactions as bc
             on i.invoice_id::text = bc.invoice_id::text
     where

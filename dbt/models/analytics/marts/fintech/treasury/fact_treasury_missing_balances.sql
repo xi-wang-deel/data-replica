@@ -13,7 +13,7 @@ with date_spine as (
         to_timestamp_tz(d.date) as date_spine
     from
         {{ ref('dim_date') }} as d
-        cross join {{ ref('dim_treasury_account') }} as a
+        cross join {{ ref('int_treasury_account') }} as a
     where
         d.date >= '2021-01-01'
         and d.date <= current_date()
@@ -52,14 +52,14 @@ treasury_balances as (
         dateadd(day, -7, date) as delayed_date_at,
         created_at
     from
-        {{ ref('fact_last_treasury_balance_per_day') }}
+        {{ ref('fact_last_treasury_balance_per_day') }} --to be referenced to transformation model
 ),
 
 treasury_first_creator_type as (
     select
         financial_account_id,
         min(date) as first_system_creator_type_at
-    from {{ ref('fact_last_treasury_balance_per_day') }}
+    from {{ ref('fact_last_treasury_balance_per_day') }} --to be referenced to transformation model
     where creator_type = 'System'
     group by 1
 ),
@@ -91,7 +91,6 @@ final as (
         iff(dateadd(day, 7, ds.date_spine) >= treasury_first_creator_type.first_system_creator_type_at, true, false) as has_system_creator_type,
 
         -- Dates
-        --         dateadd(day, -7, ds.date_spine) as delayed_date,
         treasury_first_creator_type.first_system_creator_type_at,
         ds.date_spine as balance_at,
         tb.created_at as balance_created_at

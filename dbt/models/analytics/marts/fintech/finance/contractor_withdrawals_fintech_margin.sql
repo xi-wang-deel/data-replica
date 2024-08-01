@@ -12,25 +12,25 @@
 with withdrawals_revenues as (
     select
         transaction_id,
-        sum(iff(revenue_stream_id = 17, revenue_local_currency, 0)) as fx_payout_spread_revenue,
-        sum(iff(revenue_stream_id = 17, revenue_usd, 0)) as fx_payout_spread_revenue_usd,
-        sum(iff(revenue_stream_id = 23, revenue_local_currency, 0)) as payout_exchange_fixed_revenue,
-        sum(iff(revenue_stream_id = 23, revenue_usd, 0)) as payout_exchange_fixed_revenue_usd,
-        sum(iff(revenue_stream_id = 24, revenue_local_currency, 0)) as payout_exchange_variable_revenue,
-        sum(iff(revenue_stream_id = 24, revenue_usd, 0)) as payout_exchange_variable_revenue_usd,
-        sum(iff(revenue_stream_id = 25, revenue_local_currency, 0)) as provider_fixed_revenue,
-        sum(iff(revenue_stream_id = 25, revenue_usd, 0)) as provider_fixed_revenue_usd,
-        sum(iff(revenue_stream_id = 26, revenue_local_currency, 0)) as provider_variable_revenue,
-        sum(iff(revenue_stream_id = 26, revenue_usd, 0)) as provider_variable_revenue_usd,
-        sum(iff(revenue_stream_id = 30, revenue_local_currency, 0)) as transfer_wise_fee_revenue,
-        sum(iff(revenue_stream_id = 30, revenue_usd, 0)) as transfer_wise_fee_revenue_usd,
-        sum(iff(revenue_stream_id = 77, revenue_local_currency, 0)) as provider_cross_border_fee,
-        sum(iff(revenue_stream_id = 77, revenue_usd, 0)) as provider_cross_border_fee_usd,
-        sum(revenue_local_currency) as revenue_in_local_currency,
-        sum(revenue_usd) as revenue_in_usd,
-        div0(revenue_in_usd, revenue_in_local_currency) as fx_ratio
+        sum(iff(revenue_stream_id = 17, revenue_in_local_currency, 0)) as fx_payout_spread_revenue,
+        sum(iff(revenue_stream_id = 17, revenue_in_usd, 0)) as fx_payout_spread_revenue_usd,
+        sum(iff(revenue_stream_id = 23, revenue_in_local_currency, 0)) as payout_exchange_fixed_revenue,
+        sum(iff(revenue_stream_id = 23, revenue_in_usd, 0)) as payout_exchange_fixed_revenue_usd,
+        sum(iff(revenue_stream_id = 24, revenue_in_local_currency, 0)) as payout_exchange_variable_revenue,
+        sum(iff(revenue_stream_id = 24, revenue_in_usd, 0)) as payout_exchange_variable_revenue_usd,
+        sum(iff(revenue_stream_id = 25, revenue_in_local_currency, 0)) as provider_fixed_revenue,
+        sum(iff(revenue_stream_id = 25, revenue_in_usd, 0)) as provider_fixed_revenue_usd,
+        sum(iff(revenue_stream_id = 26, revenue_in_local_currency, 0)) as provider_variable_revenue,
+        sum(iff(revenue_stream_id = 26, revenue_in_usd, 0)) as provider_variable_revenue_usd,
+        sum(iff(revenue_stream_id = 30, revenue_in_local_currency, 0)) as transfer_wise_fee_revenue,
+        sum(iff(revenue_stream_id = 30, revenue_in_usd, 0)) as transfer_wise_fee_revenue_usd,
+        sum(iff(revenue_stream_id = 77, revenue_in_local_currency, 0)) as provider_cross_border_fee,
+        sum(iff(revenue_stream_id = 77, revenue_in_usd, 0)) as provider_cross_border_fee_usd,
+        sum(revenue_in_local_currency) as revenue_local_currency,
+        sum(revenue_in_usd) as revenue_usd,
+        div0(revenue_usd, revenue_local_currency) as fx_ratio
     from
-        {{ ref('transactional_revenue') }}
+        {{ ref('fact_revenues_base') }}
     where
         revenue_category = 'Fintech withdrawal'
     group by
@@ -43,7 +43,7 @@ cte_to_flag_deel_contractors as (
         boolor_agg(organization_id in (3536, 72564, 5650, 3940, 17757, 39203)) as is_internal_deel_contractor
 
     from
-        {{ ref('int_contracts') }}  -- to be referenced to transformation when fact_contracts is refactored
+        {{ ref('int_contracts') }}
     group by
         worker_profile_id
 ),
@@ -78,10 +78,10 @@ tms_base as ( --base CTE with all TMS data
         row_number() over (partition by t.reconciliation_id order by abs(t.counter_party_amount) desc) as rn_reconciliation_counter_party_amount
 
     from
-        {{ ref('fact_treasury_transactions') }} as t -- to be referenced to transformation when treasury is refactored
-        left join {{ ref('dim_treasury_account') }} as acc -- to be referenced to transformation when treasury is refactored
+        {{ ref('int_treasury_transactions') }} as t
+        left join {{ ref('int_treasury_account') }} as acc
             on t.financial_account_id = acc.financial_account_id
-        left join {{ ref('fact_treasury_reconciliations') }} as reconc -- to be referenced to transformation when treasury is refactored
+        left join {{ ref('int_treasury_reconciliations') }} as reconc
             on t.reconciliation_id = reconc.reconciliation_id
     where
         t.direction = 'OUTGOING'
@@ -206,11 +206,11 @@ cards_revenues as ( -- deel cards revenue
             when r.revenue_stream_id in ('2', '4') then coalesce(b.withdrawal_card_transaction_id, r.card_transaction_id)
             else r.card_transaction_id
         end as card_transaction_id,
-        sum(iff(r.revenue_stream_id in ('2'), r.revenue_usd, 0)) as deel_card_delivery_revenue_usd,
-        sum(iff(r.revenue_stream_id in ('4'), r.revenue_usd, 0)) as deel_cards_new_revenue_usd,
-        sum(iff(r.revenue_stream_id in ('13'), r.revenue_usd, 0)) as fx_deel_cards_revenue_usd,
-        sum(r.revenue_usd) as revenue_in_usd
-    from {{ ref('transactional_revenue') }} as r
+        sum(iff(r.revenue_stream_id in ('2'), r.revenue_in_usd, 0)) as deel_card_delivery_revenue_usd,
+        sum(iff(r.revenue_stream_id in ('4'), r.revenue_in_usd, 0)) as deel_cards_new_revenue_usd,
+        sum(iff(r.revenue_stream_id in ('13'), r.revenue_in_usd, 0)) as fx_deel_cards_revenue_usd,
+        sum(r.revenue_in_usd) as revenue_in_usd
+    from {{ ref('fact_revenues_base') }} as r
         left join base_new_cards_ids as b
             on r.card_transaction_id = b.revenue_card_transaction_id
     where
@@ -238,7 +238,7 @@ fact_withdrawals as (
         withdrawal_amount_usd as withdrawal_amount_usd,
         created_at,
         paid_at
-    from {{ ref('fact_withdrawals') }}
+    from {{ ref('fact_withdrawals') }} --to be referenced to transformation model
     where
         status = 'paid'
         and purpose not in ('client_refund')
@@ -254,8 +254,8 @@ nium_airwallex_payment_provider as (
             else 'other_deel_card'
         end as payment_provider_name_deel_card
 
-    from {{ ref('withdrawals') }} as w
-        left join {{ ref('fact_transactions') }} as t
+    from {{ ref('withdrawals') }} as w --to be referenced to transformation model
+        left join {{ ref('fact_transactions') }} as t --to be referenced to transformation model
             on w.transaction_id = t.transaction_id
         left join {{ ref('int_deel_card_transactions') }} as c
             on t.card_transaction_id = c.card_transaction_id
@@ -265,9 +265,9 @@ nium_airwallex_payment_provider as (
 final as (
     select
         -- IDs
-        c.contractor_profile_id,
         w.withdrawal_id,
         w.transaction_id,
+        c.contractor_profile_id,
         t.financial_transaction_id as tms_financial_transaction_id,
         t.reconciliation_id as tms_reconciliation_id,
         t.financial_account_id as tms_financial_account_id,
@@ -421,7 +421,7 @@ final as (
         iff(
             w.is_deel_card,
             coalesce(rcard.revenue_in_usd, 0),
-            iff(r.revenue_in_usd > 0, coalesce(r.revenue_in_usd, 0), 0)
+            iff(r.revenue_usd > 0, coalesce(r.revenue_usd, 0), 0)
         ) as fintech_revenue_usd,
         (
             coalesce(tms_provider_fixed_fee_usd, 0)
@@ -457,17 +457,17 @@ final as (
         fact_withdrawals as w
         left join tms_base_table as t
             on w.withdrawal_id = t.deel_platform_id
-        left join {{ ref('fact_payments') }} as p
+        left join {{ ref('fact_payments') }} as p --to be referenced to transformation model
             on w.transaction_id = p.transaction_id
         left join withdrawals_revenues as r
             on p.transaction_id = r.transaction_id
         left join cte_to_flag_deel_contractors as c
             on w.withdrawer_profile_id = c.contractor_profile_id
-        left join {{ ref('fact_transactions') }} as trx
+        left join {{ ref('fact_transactions') }} as trx --to be referenced to transformation model
             on w.transaction_id = trx.transaction_id
         left join cards_revenues as rcard
             on trx.card_transaction_id = rcard.card_transaction_id
-        left join {{ ref('fact_cards') }} as cards
+        left join {{ ref('int_deel_card_transactions') }} as cards
             on trx.card_transaction_id = cards.card_transaction_id
         left join nium_airwallex_payment_provider as na
             on w.withdrawal_id = na.withdrawal_id

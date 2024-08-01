@@ -20,7 +20,7 @@ with date_spine as (
         a.account_use
 
     from {{ ref('dim_date') }} as d
-        cross join {{ ref('dim_treasury_account') }} as a
+        cross join {{ ref('int_treasury_account') }} as a
     where
         d.date >= '2020-12-31'
         and d.date <= current_date()
@@ -76,7 +76,7 @@ last_treasury_balance as (
         ft.financial_account_id is not null as is_eor_gp_account
 
     from date_spine as d
-        left join {{ ref('fact_last_treasury_balance_per_day') }} as ltb
+        left join {{ ref('fact_last_treasury_balance_per_day') }} as ltb --to be referenced to transformation model
             on
                 date_trunc(day, d.date) = date_trunc(day, ltb.date)
                 and d.financial_account_id = ltb.financial_account_id
@@ -128,8 +128,8 @@ transactions_table as (
         sum(case when ftt.direction = 'OUTGOING' then ftt.amount end) as outgoing_total_trs_lc,
         (incoming_amount - outgoing_amount) as trs_lc,
         max(ftt.uploaded_at) as time_last_uploaded_transaction
-    from {{ ref('fact_treasury_transactions') }} as ftt
-        left join {{ ref('fact_treasury_reconciliations') }} as ftr
+    from {{ ref('int_treasury_transactions') }} as ftt
+        left join {{ ref('int_treasury_reconciliations') }} as ftr
             on
                 ftt.reconciliation_id = ftr.reconciliation_id
                 and ftt.deleted_at is null
