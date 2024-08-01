@@ -55,4 +55,4 @@ models:
 
       - name: is_organization_generating_saas_service_revenue_monthly
         description: |
-          {{ doc("int_organization_revenue_monthly__is_organization_generating_saas_service_revenue_monthly") }}      
+          {{ doc("int_organization_revenue_monthly__is_organization_generating_saas_service_revenue_monthly") }}

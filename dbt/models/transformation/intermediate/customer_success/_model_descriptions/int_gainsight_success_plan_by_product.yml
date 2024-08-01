@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__gs_owner_id") }}
 
+      - name: pim_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_id") }}
+
       - name: sf_owner_id
         description: |
           {{ doc("stg_gainsight_deel__user__sf_user_id") }}
@@ -287,3 +291,19 @@ models:
       - name: fivetran_synced
         description: |
           {{ doc("stg_gainsight_deel__success_plan___fivetran_synced") }}
+
+      - name: pim_email
+        description: |
+          {{ doc("int_gainsight_success_plan__pim_email") }}
+
+      - name: pim_name
+        description: |
+          {{ doc("int_gainsight_success_plan__pim_name") }}
+
+      - name: pim_manager_email
+        description: |
+          {{ doc("int_gainsight_success_plan__pim_manager_email") }}
+
+      - name: pim_manager_name
+        description: |
+          {{ doc("int_gainsight_success_plan__pim_manager_name") }}

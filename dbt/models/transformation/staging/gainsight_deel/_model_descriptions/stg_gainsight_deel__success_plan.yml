@@ -29,6 +29,10 @@ models:
         description: |
           {{ doc("stg_gainsight_deel__success_plan__gs_owner_id") }}
 
+      - name: pim_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_id") }}
+
       - name: status_id
         description: |
           {{ doc("stg_gainsight_deel__success_plan__status_id") }}

@@ -147,3 +147,39 @@ Number of days between min_eor_outstanding_start and the current date
 {% docs export_gainsight_organizations__updated_at %}
 Timestamp that the organization record was last updated
 {% enddocs %}
+
+{% docs export_gainsight_organizations__max_contracts_active_eor_in_1m_over_lifetime%}
+Maximum EOR contracts a client had in 1 month over their lifetime with Deel.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__max_contracts_active_ic_in_1m_over_lifetime%}
+Maximum IC contracts a client had in 1 month over their lifetime with Deel.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__max_contracts_active_gp_in_1m_over_lifetime%}
+Maximum GP contracts a client had in 1 month over their lifetime with Deel.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__max_contracts_active_shd_in_1m_over_lifetime%}
+Maximum Shield contracts a client had in 1 month over their lifetime with Deel.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__max_contracts_active_dhr_in_1m_over_lifetime%}
+Maximum DHR contracts a client had in 1 month over their lifetime with Deel.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__max_contracts_active_peo_in_1m_over_lifetime%}
+Maximum PEO contracts a client had in 1 month over their lifetime with Deel.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__max_contracts_active_usp_in_1m_over_lifetime%}
+Maximum USP contracts a client had in 1 month over their lifetime with Deel.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__max_arr_in_usd_in_1m_over_lifetime %}
+The maximum ARR amount a client had in a month over their lifetime with Deel.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__max_saas_arr_in_usd_in_1m_over_lifetime %}
+The maximum SaaS ARR amount a client had in a month over their lifetime with Deel.
+{% enddocs %}

@@ -77,6 +77,7 @@ final as (
         success_plan.success_plan_id,
         success_plan.gs_creator_id,
         success_plan.gs_owner_id,
+        success_plan.pim_id,
         gs_user.sf_user_id as sf_owner_id,
         gs_user.gs_manager_id,
         success_plan.success_plan_type_id,
@@ -109,6 +110,10 @@ final as (
         gs_user.name as owner_name,
         gs_manager.user_email as manager_email,
         gs_manager.name as manager_name,
+        pim.user_email as pim_email,
+        pim.name as pim_name,
+        pim_manager.user_email as pim_manager_email,
+        pim_manager.name as pim_manager_name,
 
         -- Numbers
         success_plan.objective_closed_won,
@@ -179,6 +184,10 @@ final as (
             on success_plan.success_plan_country = countries.name
         left join sf_account as sf_account
             on gs_company.sf_account_id = sf_account.account_id
+        left join gs_user as pim
+            on success_plan.pim_id = pim.gs_user_id
+        left join gs_user as pim_manager
+            on pim.gs_manager_id = pim_manager.gs_user_id
 )
 
 select *

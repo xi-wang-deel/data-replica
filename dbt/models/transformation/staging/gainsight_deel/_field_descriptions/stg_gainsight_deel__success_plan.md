@@ -13,6 +13,10 @@ GS User ID for the user that created the success plan
 GS User ID for the user that owns the success plan
 {% enddocs %}
 
+{% docs stg_gainsight_deel__success_plan__pim_id %}
+Payroll Implementation Manager id.
+{% enddocs %}
+
 {% docs stg_gainsight_deel__success_plan__status_id %}
 GS status ID associated with the success plan
 {% enddocs %}

@@ -71,6 +71,7 @@ final as (
         gs_creator_id,
         sf_owner_id,
         gs_owner_id,
+        pim_id,
         gs_manager_id,
         success_plan_type_id,
         gs_company_id,
@@ -100,6 +101,10 @@ final as (
         owner_name,
         manager_email,
         manager_name,
+        pim_email,
+        pim_name,
+        pim_manager_email,
+        pim_manager_name,
         product,
 
         -- Numbers

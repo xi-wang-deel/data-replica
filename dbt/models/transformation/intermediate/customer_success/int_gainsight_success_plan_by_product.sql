@@ -47,6 +47,7 @@ final as (
         success_plan.gs_creator_id,
         success_plan.gs_owner_id,
         success_plan.sf_owner_id,
+        success_plan.pim_id,
         success_plan.gs_manager_id,
         success_plan.success_plan_type_id,
         success_plan.gs_company_id,
@@ -77,6 +78,10 @@ final as (
         success_plan.owner_name,
         success_plan.manager_email,
         success_plan.manager_name,
+        success_plan.pim_email,
+        success_plan.pim_name,
+        success_plan.pim_manager_email,
+        success_plan.pim_manager_name,
         products.product,
 
         -- Numbers

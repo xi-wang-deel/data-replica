@@ -872,4 +872,4 @@ models:
 
       - name: has_enabled_payg_due_date_reminder
         description: |
-          {{ doc("deel_public__ic_organization_settings__has_enabled_payg_due_date_reminder") }}
+          {{ doc("deel_public__ic_organization_settings__has_enabled_payg_due_date_reminder") }} 

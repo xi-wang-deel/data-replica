@@ -94,12 +94,30 @@
     ),
 
     --------- Import revenue monthly aggregations ---------
+    revenue_monthly as ( -- pull in monthly revenue per organization
+        select
+            month_date,
+            organization_id,
+            is_latest_month,
+            saas_revenue_in_usd,
+            -- max ARR in a month over the lifetime of a client
+            max(arr_in_usd) over (partition by organization_id) as max_arr_in_usd_in_1m_over_lifetime,
+            max(saas_arr_in_usd) over (partition by organization_id) as max_saas_arr_in_usd_in_1m_over_lifetime
+        from {{ ref('int_organization_revenues_monthly') }}
+    ),
+
+    max_arr_per_organization as (
+        select *
+        from revenue_monthly
+        where is_latest_month = true
+    ),
+
     previous_3_month_revenue_comparison as ( -- pull in previous 3 month for comparison revenue values
         select
             month_date,
             organization_id,
             saas_revenue_in_usd as saas_revenue_previous_3months
-        from {{ ref('int_organization_revenues_monthly') }}
+        from revenue_monthly
         where month_date = date_trunc(month, current_date) - interval '3 Month'
     ),
 
@@ -108,7 +126,7 @@
             month_date,
             organization_id,
             saas_revenue_in_usd as saas_revenue_previous_6months
-        from {{ ref('int_organization_revenues_monthly') }}
+        from revenue_monthly
         where month_date = date_trunc(month, current_date) - interval '6 Month'
     ),
 
@@ -170,6 +188,48 @@
         group by 1
     ),
 
+    contracts_by_org_and_product_monthly as ( -- select total active contracts by org, product and month
+        select
+            reporting_month,
+            organization_id,
+            primary_product_code,
+            sum(contracts_active_monthly) as contracts_active_monthly
+        from {{ ref('int_organization_contracts_monthly') }}
+        group by all
+    ),
+
+    max_contracts_by_org_and_product as ( -- pivot the max active contracts per month by product
+
+        {% set product = ["gp", "eor", "dhr", "ic", "shd", "peo", "usp"] %}
+
+        select
+            reporting_month,
+            organization_id,
+            {% for field in product %}
+                case
+                    when primary_product_code = '{{ field }}' then max(contracts_active_monthly) over (partition by organization_id, primary_product_code)
+                end as max_contracts_active_{{ field }}_in_1m_over_lifetime
+                {%- if not loop.last -%}
+                    ,
+                {% endif %}
+            {% endfor %}
+
+        from contracts_by_org_and_product_monthly
+    ),
+
+    max_contracts_in_1m as ( -- get the max active contracts by product in a month over client lifetime
+        select
+            try_to_numeric(organization_id) as organization_id,
+            {% for field in product %}
+                max(max_contracts_active_{{ field }}_in_1m_over_lifetime) as max_contracts_active_{{ field }}_in_1m_over_lifetime
+                {%- if not loop.last -%}
+                    ,
+                {% endif %}
+            {% endfor %}
+
+        from max_contracts_by_org_and_product
+        group by 1
+    ),
     --------- Import further CTEs ---------
 
     golden_deel as ( -- pull in the golden deel data
@@ -347,6 +407,13 @@
             nws.count_contracts_payg_no_work,
             o.count_countries_five_eor,
             o.count_countries_three_eor,
+            mc.max_contracts_active_ic_in_1m_over_lifetime,
+            mc.max_contracts_active_eor_in_1m_over_lifetime,
+            mc.max_contracts_active_gp_in_1m_over_lifetime,
+            mc.max_contracts_active_shd_in_1m_over_lifetime,
+            mc.max_contracts_active_dhr_in_1m_over_lifetime,
+            mc.max_contracts_active_peo_in_1m_over_lifetime,
+            mc.max_contracts_active_usp_in_1m_over_lifetime,
             -- Revenues
             o.latest_revenue_saas_change,
             o.latest_revenue_change,
@@ -378,6 +445,8 @@
             round(o.total_arr, 2) as total_arr,
             round(o.total_arr_saas, 2) as total_arr_saas,
             round(o.total_arr_non_saas, 2) as total_arr_non_saas,
+            round(ma.max_arr_in_usd_in_1m_over_lifetime, 2) as max_arr_in_usd_in_1m_over_lifetime,
+            round(ma.max_saas_arr_in_usd_in_1m_over_lifetime, 2) as max_saas_arr_in_usd_in_1m_over_lifetime,
             -- Invoices
 
             datediff(day, o.min_eor_overdue_invoice_due_at::date, current_date) as count_days_eor_outstanding,
@@ -430,6 +499,10 @@
                 on o.organization_id = csat_oc.organization_id
             left join csat_l1_l2_final as l1_l2
                 on o.organization_id = l1_l2.organization_id
+            left join max_contracts_in_1m as mc
+                on o.organization_id = mc.organization_id
+            left join max_arr_per_organization as ma
+                on o.organization_id = ma.organization_id
 
     )
 

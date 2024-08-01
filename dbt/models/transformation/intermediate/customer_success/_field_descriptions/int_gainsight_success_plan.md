@@ -29,3 +29,19 @@ Returns TRUE if the Success Plan has a status of 'Cancelled'
 {% docs int_gainsight_success_plan__cancelled_date %}
 Date that the success plan status was changed to Cancelled - this is created through an activity timeline triggered on the status change for a given SP. Please note we backfill some data using the closed_date, this is due to the cancellation event being created after Gainsight implementation.
 {% enddocs %}
+
+{% docs int_gainsight_success_plan__pim_email %}
+Payroll Implementation Manager email.
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__pim_name %}
+Payroll Implementation Manager name.
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__pim_manager_email %}
+Email of the Payroll Implementation Manager manager.
+{% enddocs %}
+
+{% docs int_gainsight_success_plan__pim_manager_name %}
+Name of the Payroll Implementation Manager manager.
+{% enddocs %}

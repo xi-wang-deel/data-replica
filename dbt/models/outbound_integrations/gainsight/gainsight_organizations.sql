@@ -46,7 +46,8 @@ final as (
     select
 
     -- IDs
-        organization_id::text as organization_id,
+        organization_id,
+        organization_id::text as organization_id_string,
         sf_account_id,
 
         -- Strings
@@ -103,6 +104,13 @@ final as (
         count_terminations_total_requested_last30d,
         count_countries_five_eor,
         count_countries_three_eor,
+        max_contracts_active_ic_in_1m_over_lifetime,
+        max_contracts_active_eor_in_1m_over_lifetime,
+        max_contracts_active_gp_in_1m_over_lifetime,
+        max_contracts_active_shd_in_1m_over_lifetime,
+        max_contracts_active_dhr_in_1m_over_lifetime,
+        max_contracts_active_peo_in_1m_over_lifetime,
+        max_contracts_active_usp_in_1m_over_lifetime,
         -- Revenues
         latest_revenue_saas_diff,
         latest_revenue_saas_change,
@@ -128,6 +136,8 @@ final as (
         total_arr,
         total_arr_saas,
         total_arr_non_saas,
+        max_arr_in_usd_in_1m_over_lifetime,
+        max_saas_arr_in_usd_in_1m_over_lifetime,
         -- Invoices
         count_days_eor_outstanding,
         count_invoices_eor_outstanding,

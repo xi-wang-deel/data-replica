@@ -14,11 +14,12 @@ with final as (
         gsid as success_plan_id,
         created_by_id as gs_creator_id,
         owner_id as gs_owner_id,
+        payroll_implementation_manager_gc as pim_id,
         success_plan_type_id,
         company_id as gs_company_id,
         relationship_id,
         status_id,
-        nullif(vitaly_entity_id_gc, '') as entity_id,
+        coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, '')) as entity_id,
         sfdc_opportunity_id_gc as sf_opportunity_id,
 
         -- Strings

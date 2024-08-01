@@ -47,12 +47,14 @@ final as (
         unique_key,
         event,
         timestamp,
-        organization_id::text as organization_id,
+        organization_id,
+        organization_id::text as organization_id_string,
         profile_id,
         tech_id,
         admin_link,
         events_count,
         meta_data,
+
 
         greatest(coalesce(deleted_at, '1999-9-1'), dbt_valid_from) as updated_at,
         deleted_at
