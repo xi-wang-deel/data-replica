@@ -98,7 +98,7 @@ activity_base_with_lag as ( -- create support fields for revenue activity
     from revenue_base
 ),
 
-revenue_activity_status as ( -- create the revenue activity per product and revenue org status 
+revenue_activity_status as ( -- create the revenue activity per product and revenue org status
     select
         *,
         case

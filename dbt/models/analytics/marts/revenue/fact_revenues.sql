@@ -64,6 +64,7 @@ final as (
         b.account_id,
         b.account_owner_id,
         b.previous_account_owner_id,
+        irom.organization_revenue_status,
         iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '3 months', 'YYYY-MM'), true, false) as is_new_company, -- default Deel standard
         iff(
             to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '1 months', 'YYYY-MM'),
@@ -144,6 +145,10 @@ final as (
                 b.profile_id = pa.profile_id
                 and b.revenue_stream_id = pa.revenue_stream_id
                 and pa.sales_revenue_date = to_char(b.sales_revenue_date - interval '1 month', 'YYYY-MM')
+        left join {{ ref('int_retention_organization_monthly') }} as irom
+            on
+                b.organization_id = irom.organization_id
+                and date_trunc('month', b.revenue_date) = irom.reporting_month
 )
 
 select *
