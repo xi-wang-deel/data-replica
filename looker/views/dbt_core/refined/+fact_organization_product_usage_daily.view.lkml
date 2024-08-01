@@ -47,6 +47,10 @@ view: +fact_organization_product_usage_daily {
     allowed_value: {label: "Integrations: HRIS" value: "integrations_hris"}
     allowed_value: {label: "Integrations: Internal" value: "integrations_internal"}
     allowed_value: {label: "Integrations: SSO" value: "integrations_sso"}
+    allowed_value: {label: "Feature: Provided Equipment" value: "contracts_provided_equipment"}
+    allowed_value: {label: "Feature: Equity" value: "contracts_equity"}
+    allowed_value: {label: "Feature: Travel Insurance" value: "contracts_travel_insurance"}
+    allowed_value: {label: "Feature: Hofy Equipment" value: "contracts_hofy_equipment"}
     allowed_value: {label: "All features" value: "all"}
     description: "Use this parameter to select a product item to track."
   }
@@ -136,6 +140,10 @@ view: +fact_organization_product_usage_daily {
           when ${output_metric_name} = 'pct_orgs_using_integrations_hris' then '% orgs using HRIS Integrations'
           when ${output_metric_name} = 'pct_orgs_using_integrations_internal' then '% orgs using Internal (Deel-owned) Integrations'
           when ${output_metric_name} = 'pct_orgs_using_integrations_sso' then '% orgs using SSO Integrations'
+          when ${output_metric_name} = 'pct_active_contracts_with_provided_equipment' then '% active contracts with provided equipment'
+          when ${output_metric_name} = 'pct_active_contracts_with_equity' then '% active contracts with equity'
+          when ${output_metric_name} = 'pct_active_contracts_with_hofy_equipment' then '% active contracts with hofy equipment'
+          when ${output_metric_name} = 'pct_active_contracts_with_travel_insurance' then '% active contracts with travel insurance'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
