@@ -651,9 +651,16 @@ def insert_delta_data(db: str, table_name: str, unique_key: str):
         - the two tables have the same structure, but main table has two extra columns _audit_created_date
             and _audit_created_by
     """
+    delta_column_names = get_table_column_names(
+        database=db,
+        schema_name="API",
+        table_name=f"{table_name}_delta"
+    )
+    delta_col_str = ", ".join(delta_column_names)
+    prefixed_delta_cols_str = ", ".join(f"delta.{col}" for col in delta_column_names)
     query = f"""
-        insert into {db}.API.{table_name}
-        select delta.*,
+        insert into {db}.API.{table_name} ({delta_col_str}, _audit_created_date, _audit_created_by)
+        select {prefixed_delta_cols_str},
             current_timestamp() as _audit_created_date,
             'AIRFLOW' as _audit_created_by
         from {db}.API.{table_name}_delta as delta
@@ -793,3 +800,36 @@ class SnowflakeLoader:
         stage_file_path = self.load_stage()
         self.create_table(stage_file_path)
         self.load_table(stage_file_path=stage_file_path)
+
+
+def add_new_api_cols(ti, database: str, schema: str, table_name: str, csv_headers_task: str, csv_headers_xcom_key: str):
+    """
+    Funtion to add new columns to API ingestion table names if a new column is added in the API.
+    Compares a given table column names and the csv headers after getting data from the API.
+    Args
+        - ti: DAG task instance
+        - database: The table Database.
+        - schema: The table Schema.
+        - table_name: The table's name.
+        - csv_headers_task: The task in the DAG that publishes the csv headers.
+        - csv_headers_xcom_key: the key used to get csv headers from xcoms.
+
+    """
+    current_cols = get_table_column_names(
+        database=database,
+        schema_name=schema,
+        table_name=table_name
+    )
+    current_cols_set = {col.lower() for col in current_cols}
+    csv_headers = ti.xcom_pull(task_ids=csv_headers_task, key=csv_headers_xcom_key)
+    csv_headers_set = {col.lower() for col in csv_headers}
+    new_cols = csv_headers_set - current_cols_set
+    if new_cols:
+        log.info(f"found new columns in the API {new_cols}")
+        for col in new_cols:
+            add_column(
+                database=database,
+                schema_name=schema,
+                table_name=table_name,
+                col_name=col
+            )

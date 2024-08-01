@@ -183,4 +183,6 @@ class SimplesatApiOperator(BaseOperator, SkipMixin):
         logging.info(csv_files)
         s3 = S3Interface()
         sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
-        return sql_copy
+        context["ti"].xcom_push(key="sql_copy", value=sql_copy)
+        context["ti"].xcom_push(key="csv_headers", value=csv_headers)
+        return

@@ -2,6 +2,7 @@ from datetime import datetime, timedelta
 from airflow.decorators import dag, task
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.simplesat import SimplesatApiOperator
+from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import (
@@ -9,8 +10,8 @@ from deel_custom_packages.utils.snowflake_utils import (
     drop_table,
     load_delta_table,
     insert_delta_data,
+    add_new_api_cols,
 )
-import logging
 import os
 import pendulum
 from deel_custom_packages.utils.airflow_utils import is_prod
@@ -33,6 +34,7 @@ default_args = {
 
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+schema = "api"
 responses_delta_cols = {
     "id": "bigint not null primary key",
     "survey": "varchar",
@@ -68,7 +70,7 @@ def read_simplesat_responses():
         """
         Dummy task to mark the beginning of the dag
         """
-        logging.info("starting task")
+        log.info("starting task")
 
     @task
     def get_data(**kwargs):
@@ -79,30 +81,46 @@ def read_simplesat_responses():
             end_date=kwargs["params"]["end_date"],
             on_failure_callback=slack.send_task_failure_alert,
         )
-        return get_simplesat_data.execute({})
+        return get_simplesat_data.execute(kwargs)
 
     @task
-    def create_main_table():
+    def create_main_table(ti):
         create_table(
             db=raw_db,
-            schema="api",
+            schema=schema,
             table_name=responses_table,
             cols_dict=responses_cols,
         )
+        add_new_api_cols(
+            ti=ti,
+            database=raw_db,
+            schema=schema,
+            table_name=responses_table,
+            csv_headers_task="get_data",
+            csv_headers_xcom_key="csv_headers"
+        )
 
     @task
-    def create_delta_table():
+    def create_delta_table(ti):
         create_table(
             db=raw_db,
-            schema="api",
+            schema=schema,
             table_name=f"{responses_table}_delta",
             cols_dict=responses_delta_cols,
             drop_first=True,
         )
+        add_new_api_cols(
+            ti=ti,
+            database=raw_db,
+            schema=schema,
+            table_name=f"{responses_table}_delta",
+            csv_headers_task="get_data",
+            csv_headers_xcom_key="csv_headers"
+        )
 
     @task
     def load_delta(ti):
-        load_delta_table(task_id="get_data", ti=ti)
+        load_delta_table(task_id="get_data", ti=ti, key="sql_copy")
 
     @task
     def merge_data():
@@ -117,11 +135,12 @@ def read_simplesat_responses():
         """
         Dummy task to mark the end of the dag
         """
-        logging.info("ending task successfully")
+        log.info("ending task successfully")
 
     (
         start_task()
-        >> [get_data(), create_main_table(), create_delta_table()]
+        >> get_data()
+        >> [create_main_table(), create_delta_table()]
         >> load_delta()
         >> merge_data()
         >> drop_delta()
