@@ -12,6 +12,7 @@
         table=ref('stg_deel_public__profile_events'),
         where="type = 'onboarding.step_completed'",
         column='payload:current::varchar',
+        default=['None']
 ) %}
 
 with int_signup_and_onboarding as (

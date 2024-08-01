@@ -13,7 +13,8 @@
 {% set statuses = dbt_utils.get_column_values(
         table=ref('int_deel_mobility__process_stage_duration'),
         column='process_status_name',
-        where="is_last_stage = false"
+        where="is_last_stage = false",
+        default=['None']
 ) %}
 
 with status_duration as (
@@ -78,11 +79,11 @@ final as (
             on updates.process_status_id = status.process_status_id
         left join status_duration
             on process.process_id = status_duration.process_id
-        left join {{ ref('stg_deel_public__profile') }} hrx_prof
+        left join {{ ref('stg_deel_public__profile') }} as hrx_prof
             on process.hrx_agent_id = hrx_prof.profile_uuid
-        left join {{ ref('stg_deel_public__profile') }} gm_prof
+        left join {{ ref('stg_deel_public__profile') }} as gm_prof
             on process.gm_agent_id = gm_prof.profile_uuid
-        left join {{ ref('stg_deel_public__profile') }} csm_prof
+        left join {{ ref('stg_deel_public__profile') }} as csm_prof
             on process.csm_agent_id = csm_prof.profile_uuid
 )
 

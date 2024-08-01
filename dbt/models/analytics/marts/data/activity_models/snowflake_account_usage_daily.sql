@@ -10,6 +10,7 @@
 {% set usage_types = dbt_utils.get_column_values(
     table=ref('stg_snowflake_public_deel__usage_in_currency_daily'),
     column='usage_type',
+    default=['None']
 ) %}
 
 with remaining_balance_daily as (

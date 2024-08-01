@@ -9,12 +9,14 @@
 {% set steps = dbt_utils.get_column_values(
         table=ref('int_organization_onboarding_steps'),
         column='lower(current_step)',
+        default=['None']
 ) %}
 
 {% set checklist_types = dbt_utils.get_column_values(
         table=ref('int_organization_onboarding_steps'),
         column='checklist_type',
         where="checklist_type != 'signup_step'",
+        default=['None']
 ) %}
 
 with entity_data as (

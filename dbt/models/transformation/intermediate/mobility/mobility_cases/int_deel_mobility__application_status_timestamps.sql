@@ -11,7 +11,8 @@
 -- possible application statuses
 {% set status_values = dbt_utils.get_column_values(
         table=ref('stg_deel_mobility__event_log'),
-        column='details:status::string'
+        column='details:status::string',
+        default=['None']
 ) %}
 
 with events as (
