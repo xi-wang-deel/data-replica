@@ -23,7 +23,9 @@ users as (
 ),
 
 account_team as (
-    select *
+    select distinct
+        account_id,
+        user_id
     from {{ ref('stg_salesforce_deel__account_team_members') }}
     where team_member_role = 'Partner Manager'
 ),
@@ -80,7 +82,7 @@ final as (
             users.user_id,
             ref_codes.ref_code_partnership_manager
         ) as opportunity_team_partnership_manager_id,
-        account_team.account_team_member_id as account_team_partnership_manager_id,
+        account_team.user_id as account_team_partnership_manager_id,
         coalesce(
             opportunity_team_partnership_manager_id,
             partnership_manager_id

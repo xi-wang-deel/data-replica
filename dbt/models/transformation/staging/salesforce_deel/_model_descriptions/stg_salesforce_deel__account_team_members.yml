@@ -11,7 +11,7 @@ models:
       account, and what role they have for that account specifically
 
     columns:
-      - name: unique_key
+      - name: account_team_member_id
         tests:
           - not_null
           - unique
@@ -22,14 +22,16 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
 
-      - name: account_team_member_id
+      - name: user_id
         tests:
           - not_null
         description: |
-          {{ doc("stg_salesforce_deel_account_team_members__account_team_member_id") }}
+          {{ doc("stg_salesforce_deel_account_team_members__user_id") }}
+
       - name: team_member_role
         description: |
           {{ doc("stg_salesforce_deel_account_team_members__team_member_role") }}
+
       - name: account_team_member_created_at
         description: |
           {{ doc("stg_salesforce_deel_account_team_members__account_team_member_created_at") }}

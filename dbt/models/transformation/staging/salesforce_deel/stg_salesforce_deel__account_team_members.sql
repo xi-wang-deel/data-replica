@@ -10,10 +10,9 @@
 
 with final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['user_id', 'account_id']) }}
-            as unique_key,
+        id as account_team_member_id,
         account_id,
-        user_id as account_team_member_id,
+        user_id,
         team_member_role,
         created_date as account_team_member_created_at
     from {{ source('salesforce', 'account_team_member') }}
