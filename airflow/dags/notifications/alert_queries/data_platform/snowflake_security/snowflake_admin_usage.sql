@@ -12,7 +12,7 @@ with admin_queries as ( -- get dag stats for last completed week
 
 usage_summary as ( -- create messaging
 select
-        role_name || ' Used by ' || listagg(user_name || ' (' || query_count ||') ')
+        role_name || ' Used by ' || listagg(user_name || ' (' || query_count ||') ', '| ')
              as message
     from admin_queries
     group by role_name
@@ -25,6 +25,6 @@ usage_summary_one_row as (
     from usage_summary
 )
 select
-    listagg('Yesterday, following people used high end roles. Please mention the usage reason in thread:'|| coalesce(message,'')) as message
+    listagg('Yesterday, following people used high end roles:'|| coalesce(message,'')) as message
 from usage_summary_one_row
 group by message
