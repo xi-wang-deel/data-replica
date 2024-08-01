@@ -55,3 +55,6 @@ models:
       - name: last_modified_at
         description: |
           {{ doc("stg_salesforce_deel_campaign_members__last_modified_at") }}
+      - name: event_date
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__event_date") }}

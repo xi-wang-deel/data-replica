@@ -20,7 +20,8 @@ with final as (
         utm_term_c as utm_term,
         utm_campaign_c as utm_campaign,
         created_date as created_at,
-        last_modified_date as last_modified_at
+        last_modified_date as last_modified_at,
+        event_date_c as event_date
     from {{ source('salesforce', 'campaign_member') }}
     where not is_deleted and not _fivetran_deleted
 )

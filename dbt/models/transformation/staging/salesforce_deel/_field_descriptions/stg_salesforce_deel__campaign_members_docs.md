@@ -45,3 +45,7 @@ The time the user became a member of the campaign
 {% docs stg_salesforce_deel_campaign_members__last_modified_at %}
 The last time the campaign membership was modified
 {% enddocs %}
+
+{% docs stg_salesforce_deel_campaign_members__event_date %}
+Actual date of event. Custom solution for event marketing teams to correct date of event touch point 
+{% enddocs %}

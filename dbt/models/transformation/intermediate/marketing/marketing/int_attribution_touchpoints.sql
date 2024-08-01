@@ -29,6 +29,7 @@ sf_campaigns as (
     select
         campaign_id,
         campaign_name,
+        is_event,
         case when is_download_campaign then 1 end as downloads,
         case when is_demo_signup_campaign then 1 end as demo_signups
     from {{ ref('stg_salesforce_deel__campaigns') }}
@@ -113,7 +114,7 @@ campaign_touchpoints as (
         null as referrer,
         null as utm_term_product,
         null as utm_term_business_unit,
-        sf_touches.created_at as touched_at,
+        iff(sf_campaigns.is_event and sf_touches.event_date is not null, sf_touches.event_date, sf_touches.created_at) as touched_at,
         max(sf_campaigns.campaign_name) as salesforce_campaign_name,
         max(coalesce(sf_touches.is_download_status, sf_campaigns.downloads)) as downloads,
         max(sf_campaigns.demo_signups) as demo_signups
