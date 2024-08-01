@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'incremental',
+    transient = false,
     unique_key = 'line_item_id',
     incremental_strategy = 'merge',
     schema = 'deel_public',

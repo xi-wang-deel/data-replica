@@ -3,6 +3,7 @@
 {{ config(
     schema = 'salesforce',
     materialized = 'incremental',
+    transient = false,
     unique_key = 'opportunity_date_id',
     tags = ['salesforce']
 ) }}

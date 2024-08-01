@@ -1,5 +1,6 @@
 {{ config(
-    materialized = "incremental",
+    materialized = 'incremental',
+    transient = false,
     schema = 'core',
     tags = ["hourly", "snapshot"],
     unique_key = "daily_key",

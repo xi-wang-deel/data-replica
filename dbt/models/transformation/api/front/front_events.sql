@@ -1,5 +1,6 @@
 {{ config(
     materialized = 'incremental',
+    transient = false,
     schema = "api_front",
     tags = ["api_front"],
     unique_key = "unique_record_id",

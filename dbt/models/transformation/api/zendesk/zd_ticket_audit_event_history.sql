@@ -1,5 +1,6 @@
 {{ config(
-    materialized = "incremental",
+    materialized = 'incremental',
+    transient = false,
     schema = "api_zendesk",
     tags = ["zendesk_api_audits"],
     unique_key = "audit_history_key",

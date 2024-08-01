@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'incremental',
+    transient = false,
     schema = 'snowflake_security_monitoring',
     tags = ['daily'],
   )

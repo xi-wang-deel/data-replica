@@ -1,5 +1,6 @@
 {{ config(
-    materialized = "incremental",
+    materialized = 'incremental',
+    transient = false,
     schema = "playvox",
     tags = ["playvox"],
     unique_key = "section_key",

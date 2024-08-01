@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'incremental',
+    transient = false,
     unique_key = 'g2n_report_item_id',
     schema = 'payroll',
     tags = ['hourly'],

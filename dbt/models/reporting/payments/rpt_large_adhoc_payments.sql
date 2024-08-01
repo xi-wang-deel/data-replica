@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     full_refresh = false,
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',

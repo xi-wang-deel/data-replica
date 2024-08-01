@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'incremental',
+    transient = false,
     snowflake_warehouse = 'TRANSFORMING_S',
     schema = 'core',
     unique_key = 'unique_key',

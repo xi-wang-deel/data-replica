@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     unique_key='profile_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'amplitude',

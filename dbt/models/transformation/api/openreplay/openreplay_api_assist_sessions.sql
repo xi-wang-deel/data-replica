@@ -1,6 +1,7 @@
 {{
   config(
     materialized = 'incremental',
+    transient = false,
     schema = 'openreplay',
     tags = ['openreplay_api'],
     on_schema_change = 'sync_all_columns'

@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     schema = 'data_internal',
     tags = ['daily'],
     on_schema_change = 'append_new_columns'

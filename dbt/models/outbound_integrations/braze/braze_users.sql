@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'braze_cloud_ingestion',
     tags = ['daily']

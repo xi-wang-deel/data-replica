@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     schema = 'ops',
     tags = ['zendesk_support'],
     unique_key = 'tickets_field_history_unique_id',

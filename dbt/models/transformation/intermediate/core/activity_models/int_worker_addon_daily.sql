@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'incremental',
+    transient = false,
     schema = 'core',
     tags = ['daily', 'core'],
     unique_key = 'unique_key',

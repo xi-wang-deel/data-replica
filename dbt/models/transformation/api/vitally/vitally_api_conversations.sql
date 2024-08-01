@@ -1,6 +1,7 @@
 {{
   config(
     materialized = 'incremental',
+    transient = false,
     schema = 'api_vitally',
     tags = ['vitally_api'],
     unique_key = 'conversation_id',

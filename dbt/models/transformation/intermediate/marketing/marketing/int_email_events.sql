@@ -1,6 +1,7 @@
 {{ config(
     schema = 'marketing',
     materialized = 'incremental',
+    transient = false,
     unique_key = 'email_event_id',
     tags = ['salesforce']
 ) }}

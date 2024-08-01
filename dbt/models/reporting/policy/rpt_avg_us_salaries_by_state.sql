@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     on_schema_change='append_new_columns',
     full_refresh = false,
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

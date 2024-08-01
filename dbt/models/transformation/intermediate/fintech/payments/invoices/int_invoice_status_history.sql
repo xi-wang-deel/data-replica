@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     schema = 'fintech',
     tags = ['hourly', 'invoices']
 ) }}

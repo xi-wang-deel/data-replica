@@ -1,5 +1,6 @@
 {{ config(
     materialized = 'incremental',
+    transient = false,
     schema = 'dbt_salesforce',
     tags = ['salesforce'],
     unique_key = 'unique_activity_key',

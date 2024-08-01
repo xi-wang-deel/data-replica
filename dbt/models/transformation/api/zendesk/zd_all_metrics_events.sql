@@ -1,5 +1,6 @@
 {{ config(
-    materialized = "incremental",
+    materialized = 'incremental',
+    transient = false,
     schema = "api_zendesk",
     tags = ["zendesk_metric_events"],
     unique_key = "metric_event_id",

@@ -3,6 +3,7 @@
 {{ config(
     schema = 'marketing',
     materialized = 'incremental',
+    transient = false,
     unique_key = 'event_uuid',
     tags = ['salesforce'],
     on_schema_change='sync_all_columns'

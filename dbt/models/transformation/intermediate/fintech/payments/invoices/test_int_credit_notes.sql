@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'incremental',
+    transient = false,
     unique_key = 'invoice_id',
     incremental_strategy = 'merge',
     schema = 'fintech',

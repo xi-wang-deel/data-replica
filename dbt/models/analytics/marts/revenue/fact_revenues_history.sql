@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     schema = 'revenue',
     on_schema_change = 'append_new_columns',
     tags = 'weekly',

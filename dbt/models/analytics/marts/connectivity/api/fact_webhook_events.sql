@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     incremental_strategy='delete+insert',
     unique_key=['event_id'],
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

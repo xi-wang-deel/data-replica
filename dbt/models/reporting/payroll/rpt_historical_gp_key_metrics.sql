@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     incremental_strategy = 'merge',
     unique_key = 'month',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),

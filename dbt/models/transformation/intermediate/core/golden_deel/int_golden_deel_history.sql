@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     schema = 'core',
     on_schema_change='append_new_columns',
     full_refresh = false,

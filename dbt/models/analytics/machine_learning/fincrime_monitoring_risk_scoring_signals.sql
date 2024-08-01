@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "machine_learning",
     tags = ['daily'],

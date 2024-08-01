@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     schema = 'machine_learning',
     tags = ['monthly'],
     on_schema_change='sync_all_columns',

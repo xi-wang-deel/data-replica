@@ -3,6 +3,7 @@
 {{
   config(
     materialized = 'incremental',
+    transient = false,
     unique_key = 'invoice_id',
     snowflake_warehouse = 'TRANSFORMING_S',
     incremental_strategy = 'merge',

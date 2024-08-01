@@ -1,6 +1,7 @@
 {{
   config(
     materialized = 'incremental',
+    transient = false,
     unique_key = 'contract_action_event_id',
     schema = 'contracts',
     tags = ['hourly']

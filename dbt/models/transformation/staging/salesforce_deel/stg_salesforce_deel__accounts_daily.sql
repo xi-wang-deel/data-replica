@@ -2,6 +2,7 @@
 
 {{ config(
     materialized = 'incremental',
+    transient = false,
     full_refresh = false,
     on_schema_change='append_new_columns',
     schema = 'salesforce_deel',
