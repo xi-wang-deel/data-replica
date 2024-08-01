@@ -578,3 +578,7 @@ models:
       - name: first_payroll_issued_at
         description: |
           {{ doc("int_peo_contracts__first_payroll_issued_at") }}
+
+      - name: prism_contract_status_started_at
+        description: |
+          {{ doc("int_peo_contracts__prism_contract_status_started_at") }}

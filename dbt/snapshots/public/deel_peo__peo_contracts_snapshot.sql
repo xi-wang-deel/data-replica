@@ -5,7 +5,7 @@
     target_schema = 'deel_public',
     unique_key = 'id',
     strategy = 'check',
-    check_cols = ['address'],
+    check_cols = ['address', 'peo_contract_status'],
   )
 }}
 
@@ -17,6 +17,7 @@ select
     deel_contract_oid,
 
     -- Strings
+    peo_contract_status,
     citizen_status,
     state_code,
     zip_code,

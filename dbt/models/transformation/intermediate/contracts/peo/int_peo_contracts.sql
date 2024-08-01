@@ -285,16 +285,33 @@ onboarding_steps as (
     group by 1
 ),
 
-address_history as (
+peo_contract_history as (
 
     select
-        snap.deel_contract_id,
-        max_by(snap.address, snap.dbt_valid_to) as previous_address,
+        deel_contract_id,
+        peo_contract_status,
+        address,
+        dbt_updated_at,
+        lag(address) over (partition by deel_contract_id order by dbt_updated_at) as previous_address,
+        last_value(address) over (partition by deel_contract_id order by dbt_updated_at) as current_address,
+        lag(peo_contract_status) over (partition by deel_contract_id order by dbt_updated_at) as previous_status
+    from {{ ref('deel_peo__peo_contracts_snapshot') }}
 
-        -- address_updated_at currently works if snapshot is configured to check_cols = ['address'] only.
-        -- Otherwise, handle edge-case where address changes to a previous value (from A -> to B -> to A)
-        min(case when snap.dbt_valid_to is null then snap.dbt_updated_at end) as address_updated_at
-    from {{ ref('deel_peo__peo_contracts_snapshot') }} as snap
+),
+
+peo_fields_updated_at as (
+
+    select
+        deel_contract_id,
+        max_by(
+            previous_address,
+            case when address = current_address and (previous_address != address or previous_address is null) then dbt_updated_at end
+        ) as previous_address,
+        max(case when address = current_address and (previous_address != address or previous_address is null) then dbt_updated_at end)
+            as address_updated_at,
+        min(case when peo_contract_status = 'STARTED' and (previous_status != 'STARTED' or previous_status is null) then dbt_updated_at end)
+            as prism_contract_status_started_at
+    from peo_contract_history
     group by 1
 
 ),
@@ -438,7 +455,7 @@ final as (
         vitally_accounts.poc_last_name,
         vitally_accounts.poc_phone_number,
 
-        ah.previous_address,
+        pfua.previous_address,
 
         -- Numerics
 
@@ -492,7 +509,8 @@ final as (
         base_contracts.client_legal_entity_created_at,
         i9sec1.i9_section_1_approved_at,
         i9sec1.i9_section_1_rejected_at,
-        ah.address_updated_at,
+        pfua.address_updated_at,
+        pfua.prism_contract_status_started_at,
         first_act.org_first_peo_contract_created_at,
 
         peo_employees.employee_accepted_electronic_consent_fill_at,
@@ -539,8 +557,8 @@ final as (
             on base_contracts.deel_contract_id = onboarding_steps.deel_contract_id
         left join {{ ref('stg_deel_public__i9_representative_invitations') }} as i9ri
             on base_contracts.deel_contract_id = i9ri.contract_id
-        left join address_history as ah
-            on base_contracts.deel_contract_id = ah.deel_contract_id
+        left join peo_fields_updated_at as pfua
+            on base_contracts.deel_contract_id = pfua.deel_contract_id
         left join org_first_peo_contract_activity as first_act
             on base_contracts.organization_id = first_act.organization_id
         left join status_timestamps as st

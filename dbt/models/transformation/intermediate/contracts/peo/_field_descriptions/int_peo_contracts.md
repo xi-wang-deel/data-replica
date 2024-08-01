@@ -243,3 +243,7 @@ Date when the salesforce opportunity corresponding to the PEO client was closed
 {% docs int_peo_contracts__first_payroll_issued_at %}
 Date when first payroll was issued for the PEO contract
 {% enddocs %}
+
+{% docs int_peo_contracts__prism_contract_status_started_at %}
+Timestamp when the PEO contract status was turned to 'STARTED' on Prism
+{% enddocs %}
