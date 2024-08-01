@@ -61,6 +61,11 @@ models:
       +database: RAW # optional, default is your target database
       +schema: artifacts # optional, default is your target schema
 
+# Snapshots should not be transient tables
+snapshots:
+  snowflake:
+    +transient: false
+
 # for dbt_snowflake_monitoring
 dispatch:
   - macro_namespace: dbt
