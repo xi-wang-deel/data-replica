@@ -11,8 +11,9 @@ models:
       Therefore, this database does not contain uniqueness in the entity ID
 
     columns:
-      - name: unique_key
-        description: Table PK. It is a concat of entity ID and is_payroll_entity_setting_active
-        test:
+      - name: payroll_settings_id
+        description: |
+          {{ doc("deel_employment_payroll_settings__id") }}
+        tests:
           - unique
-          - not null
+          - not_null

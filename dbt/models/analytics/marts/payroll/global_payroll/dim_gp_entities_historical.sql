@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    unique_key = 'unique_key',
+    unique_key = 'payroll_settings_id',
     schema = 'payroll',
     tags = ['hourly']
 ) }}
@@ -210,7 +210,7 @@ gainsight_projects as (
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['settings.payroll_legal_entity_id', 'settings.is_payroll_entity_setting_active']) }} as unique_key,
+        settings.payroll_settings_id,
         settings.payroll_legal_entity_id,
         settings.icp_id,
         entities.organization_id,

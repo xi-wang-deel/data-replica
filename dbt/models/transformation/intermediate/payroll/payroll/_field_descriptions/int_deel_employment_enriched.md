@@ -122,3 +122,11 @@ Start date of the employment's first payroll cycle with when the employee has th
 {% docs int_deel_employment_enriched__profile_id %}
 Employment profile ID from data source employment.employees
 {% enddocs %}
+
+{% docs int_deel_employment_enriched__payroll_settings_id %}
+The payroll settings for which the employment is tied to
+{% enddocs %}
+
+{% docs int_deel_employment_enriched__employment_payroll_settings_effective_date %}
+Date past which the payroll settings association came into effect
+{% enddocs %}

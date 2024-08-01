@@ -38,6 +38,7 @@ with resolved_legal_entity as (
             on
                 legal_entity.legal_entity_id = payroll_setting.payroll_legal_entity_id
                 and payroll_setting.is_payroll_entity_setting_active
+                and payroll_setting.is_latest_payroll_setting
         left join {{ ref("stg_deel_public__legal_entity_document_submissions") }} as document_compliance
             on
                 legal_entity.legal_entity_id = document_compliance.legal_entity_id

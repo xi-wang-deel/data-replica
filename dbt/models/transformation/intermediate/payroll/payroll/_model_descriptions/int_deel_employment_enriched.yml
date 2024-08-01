@@ -129,3 +129,11 @@ models:
       - name: profile_id
         description: |
           {{ doc("int_deel_employment_enriched__profile_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("int_deel_employment_enriched__payroll_settings_id") }}        
+
+      - name: employment_payroll_settings_effective_date
+        description: |
+          {{ doc("int_deel_employment_enriched__employment_payroll_settings_effective_date") }}

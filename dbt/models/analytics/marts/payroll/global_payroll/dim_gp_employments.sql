@@ -92,16 +92,6 @@ employees_entity_transfer as (
         and count(distinct gp_employments.payroll_legal_entity_id) > 1
 ),
 
-payroll_settings as (
-    select
-        payroll_legal_entity_id,
-        is_payroll_entity_setting_active
-    from {{ ref('stg_deel_employment__payroll_settings') }}
-    where
-        experience_type = 'GP'
-        and is_latest_payroll_setting = true
-),
-
 gp_employee_onboarding as (
     select *
     from {{ ref('int_gp_employee_onboarding') }}
@@ -114,6 +104,7 @@ final as (
         gp_employments.employment_id,
         gp_employments.contract_oid,
         gp_employments.payroll_legal_entity_id,
+        gp_employments.payroll_settings_id,
         gp_employments.contract_id as gp_contract_id,
         gp_employments.client_team_id,
         gp_contracts.organization_id,
@@ -129,13 +120,14 @@ final as (
         gpeo.onboarding_method,
         gpeo.integration_type,
         'https://admin.deel.network/contracts/' || gp_employments.contract_oid as admin_link_to_contract,
+        payroll_settings.payroll_settings_name,
 
         -- Numerics
         gp_employments.registration_lead_time,
         timestampdiff(hour, gp_contracts.created_at, gp_contracts.onboarding_completed_at) as hours_to_onboard,
 
         -- Booleans
-        coalesce(payroll_settings.is_payroll_entity_setting_active, false) as is_payroll_entity_setting_active, --few results with wrong experience type
+        payroll_settings.is_payroll_entity_setting_active,
         gp_employments.is_migrated_from_previous_payroll_provider,
         gp_employments.is_registered_by_icp,
         coalesce(ll.last_login_at is not null, false) as has_employee_profile_logged_in,
@@ -152,6 +144,9 @@ final as (
         gp_contracts.created_at as contract_created_at,
         gp_employments.starter_cycle_start_date,
         gp_employments.leaver_cycle_start_date,
+        gp_employments.employment_payroll_settings_effective_date,
+
+        -- Employee onboarding related timestamps
         gp_employments.onboarding_due_date,
         gp_contracts.onboarding_completed_at,
         gp_contracts.completion_date,
@@ -175,9 +170,8 @@ final as (
             on gp_employments.employment_id = gpeo.employment_id
         left join employees_entity_transfer as eet
             on gp_contracts.contractor_profile_id = eet.contractor_profile_id
-        left join payroll_settings
-            on gp_employments.payroll_legal_entity_id = payroll_settings.payroll_legal_entity_id
-
+        left join {{ ref('stg_deel_employment__payroll_settings') }} as payroll_settings
+            on gp_employments.payroll_settings_id = payroll_settings.payroll_settings_id
 )
 
 select *

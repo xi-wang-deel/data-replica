@@ -84,3 +84,15 @@ models:
 
       - name: is_profiles_first_gp_contract
         description: Boolean flag for if this is a profiles first GP contract
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("int_deel_employment_enriched__payroll_settings_id") }}        
+
+      - name: employment_payroll_settings_effective_date
+        description: |
+          {{ doc("int_deel_employment_enriched__employment_payroll_settings_effective_date") }}
+
+      - name: payroll_settings_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings___payroll_settings_name") }}

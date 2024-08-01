@@ -1,0 +1,96 @@
+version: 2
+
+models:
+
+  - name: dim_payroll_settings
+    meta:
+      owner: "{{ var('payroll')['owner'] }}"
+      slack_group_id: "{{ var('payroll')['slack_group_id'] }}"
+    description:  |
+        
+        Analytics table to storage payroll settings (pay group) per entity.
+        The table stores active and non active payroll settings for EOR, GP and PEO payroll types 
+
+    columns:
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__payroll_settings_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: deactivated_by_user_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings___deactivated_by_user_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__icp_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__legal_entities__organization_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__payroll_legal_entity_id") }}
+
+      - name: cycle_type
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__cycle_type") }}
+
+      - name: deactivation_reason
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings___deactivation_reason") }}
+
+      - name: deactivation_reason_additional_details
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings___deactivation_reason_additional_details") }}
+
+      - name: deactivation_subreason
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings___deactivation_subreason") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__experience_type") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__has_embedded_payroll_enabled") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__is_payroll_entity_setting_active") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__is_soft_gp_enabled") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_deel_public__legal_entities__name") }}
+
+      - name: payroll_settings_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings___payroll_settings_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__created_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__deactivated_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__updated_at") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_deel_public__legal_entities__country_code") }}          
+
+      - name: has_entity_multiple_active_settings
+        description: |
+          {{ doc("dim_payroll_settings__has_entity_multiple_active_settings") }}

@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__employment_payroll_settings
+    meta:
+      owner: "{{ var('payroll')['owner'] }}"
+      slack_group_id: "{{ var('payroll')['slack_group_id'] }}"
+    description:  |        
+        Staging model touching the pay group (payroll setting) for each employment id (contract id) for Global Payroll and PEO contracts.
+        Each contract needs to be part of a payroll group, so Deel would know what type of payroll to run for it.
+        Wiki link with more information: https://wiki.deel.network/i/19766
+
+        Dev Owner: GP Onboarding and Enterprise team
+
+    columns:
+      - name: employment_payroll_settings_id
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_settings__employment_payroll_settings_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: deleted_by_profile_id
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_settings__deleted_by_profile_id") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_settings__employment_id") }}
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_settings__payroll_settings_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_settings__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_settings__deleted_at") }}
+
+      - name: effective_date
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_settings__effective_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_settings__updated_at") }}

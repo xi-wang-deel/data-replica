@@ -47,6 +47,7 @@ final as (
         ee.profile_id,
         ee.first_name || ' ' || ee.last_name as employee_name,
         e.payroll_legal_entity_id,
+        eps.payroll_settings_id,
         e.client_team_id,
         e.icp_id,
 
@@ -75,17 +76,24 @@ final as (
         ecd.leaver_cycle_start_date,
         ecd.leaver_cycle_end_date,
         date_trunc('day', e.registered_by_icp_at) as registered_by_icp_date,
-        e.onboarding_due_date
+        e.onboarding_due_date,
+
+        -- Timestamps
+        eps.effective_date as employment_payroll_settings_effective_date
 
     from {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__employees') }} as ee
             on e.employee_id = ee.employee_id
         left join {{ ref('stg_deel_employment__country_payroll_policies') }} as cpp
-            on cpp.country = e.employment_country
+            on e.employment_country = cpp.country
         left join {{ ref('stg_deel_public__contract') }} as c
             on e.contract_oid = c.contract_oid
         left join max_min_employment_cycle_dates as ecd
             on e.employment_id = ecd.employment_id
+        left join {{ ref('stg_deel_employment__employment_payroll_settings') }} as eps
+            on
+                e.employment_id = eps.employment_id
+                and eps.deleted_at is null
 )
 
 select *
