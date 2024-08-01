@@ -13,6 +13,5 @@ select
 from
 
 ANALYTICS.DBT_ADMIN.fact_looker_content_validation
-where team_owner_slack_group_id is null
 
 

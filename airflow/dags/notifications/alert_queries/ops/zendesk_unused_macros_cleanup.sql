@@ -31,5 +31,4 @@ where m.active = true
 select
     *
 from final
-order by was_unused_in_last_30_days descreated_at) = current_date()-1
 order by created_at asc

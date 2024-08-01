@@ -354,13 +354,13 @@
   schedule_interval: '0 1 * * 1'
   channel: C07AZ5F014Z
   message: |
-    :red-siren: Alert! LookML Errors Detected in Production :red-siren:
+    :bell: Weekly :looker_: Reminder: Please review your team's LookML errors.
     
-    Check the <https://deel.cloud.looker.com/content_validator|"Looker Content Validator"> to fix them :looker_:
+    Check the <https://deel.cloud.looker.com/content_validator|"Looker Content Validator"> or the errors path to fix them :looker_:
     
-    We have identified several LookML errors in production as of midnight. Please review and resolve the errors assigned to your team.
-
-    Note that some errors might be due to ongoing developments on your branches and can be disregarded.
+    Note that some errors might be due to ongoing developments on your local branches and can be disregarded.
+    
+    As of midnight, these were the errors linked to your team's Explores:
 
   query_path: alert_queries/ops/looker_content_validation_errors.sql
   slack_users_column: slack_users_column
@@ -371,9 +371,9 @@
   schedule_interval: '0 0 * * 5'
   channel: C07AZ5F014Z
   message: |
-    :red-siren: Alert! A new Looker Explore was created! Please complete the explore documentation in the following link!  :red-siren:
+    :red-siren: These new Looker Explore were created last week! Please complete the documentation for the Explore you own in the following link!  :red-siren:
     
-    Check the <https://docs.google.com/spreadsheets/d/18z6gTnspJfgd1QTVPDIWk-gqv-NM6ONfUAVXaIqlvWE/edit?gid=0#gid=0|"Looker Explores Documentation">  :gsheets: :
+    <https://docs.google.com/spreadsheets/d/18z6gTnspJfgd1QTVPDIWk-gqv-NM6ONfUAVXaIqlvWE/edit?gid=0#gid=0|"Looker Explores Documentation">  :gsheets: :
   query_path: alert_queries/ops/looker_new_explore_created.sql
 
 - name: looker_content_validation_error_weekly_report
@@ -386,7 +386,7 @@
     
     :deel-speed: Action: Review the errors in <https://letsdeel.slack.com/archives/C07AZ5F014Z|"#data_looker_alerts">. Fix the errors by using the provided links or use the <https://deel.cloud.looker.com/content_validator|"Looker Content Validator">.
     
-    Let's keep our workspace clean and tidy :broom:
+    Let's keep :looker_: clean :broom:
     
   query_path: alert_queries/ops/looker_content_validation_errors_weekly_report.sql
 
@@ -426,8 +426,6 @@
     :mag: <!here> These are the macros we currently have in our :zendesk: project, showing their usage in the last 30 days.
     
     :deel-speed: Action: Delete any macros that are no longer in use.
-    
-    Let's keep our Zendesk Macros clean and tidy :broom:
 
   query_path: alert_queries/ops/zendesk_unused_macros_cleanup.sql
 
@@ -438,7 +436,7 @@
   channel: C05M9E5KXDK
   message: |
 
-    :wave: <!here> Hi, Team!
+    :wave: Hi, Team!
     :bell: Just a friendly reminder for our Looker Bi-Weekly Call
     :bulb: If you're interested in presenting what you're working on or discuss any initiative you might have, please fill in a slot in the <https://docs.google.com/spreadsheets/d/18mOCD-l4ViT2XYybZOU85Lzg5mlT3JFoRUT2QZuAumM/edit?gid=0#gid=0|"agenda"> for next week's call:date:
     *This reminder is sent every second Wednesday to help us plan the next week's call in advance.*
@@ -462,3 +460,14 @@
 
   query_path: alert_queries/cs_shield_unescalated_termination.sql
   slack_users_column: slack_user_id
+
+- name: hrx_india_eors_rejoining_in_same_month
+  owner: Javier Gamboa
+  type: send_query_results
+  schedule_interval: '@weekly'
+  channel: C06E8Q1SF1R
+  message: |
+    
+    :mag: Attention Team, the following employee(s) in India have an ending contract and a starting contract in the same month. Please take necessary action.
+
+  query_path: alert_queries/ops/hrx_india_eors_rejoining_in_same_month.sql
