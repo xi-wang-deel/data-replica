@@ -225,6 +225,11 @@ view: salesforce_accounts {
     sql: ${TABLE}.crunchbase_all_investors ;;
   }
 
+  dimension: current_eor_provider {
+    type: string
+    sql: ${TABLE}."CURRENT_CONTRACTOR_EOR_PROVIDER" ;;
+  }
+
   dimension: account_type {
     type: string
     sql: ${TABLE}."ACCOUNT_TYPE" ;;
