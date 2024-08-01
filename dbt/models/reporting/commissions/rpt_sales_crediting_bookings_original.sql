@@ -114,7 +114,19 @@ sfdc_of_line_items as ( -- Gets the quote line items for all DH Won Committed Op
         case
             when ql.year_c is not null
                 then regexp_replace(ql.year_c, '[^0-9]')
-            when pr.product_code in ('ESU', 'Parallel Payroll Fee', 'PAY-SU', 'PAY-OB', 'Managed HR')
+            when
+                pr.product_code in (
+                    'ESU',
+                    'Parallel Payroll Fee',
+                    'PAY-SU',
+                    'PAY-SU-PC',
+                    'PAY-OB',
+                    'Managed HR',
+                    'MOB-SA',
+                    'Loyalty Credit',
+                    'PEO Implementation Fee',
+                    'GCS-2'
+                )
                 then 1
             else 0
         end as year,
@@ -129,7 +141,7 @@ sfdc_of_line_items as ( -- Gets the quote line items for all DH Won Committed Op
                 then 'SHIELD'
             when pr.product_code in ('ESU', 'ESU-L')
                 then 'ENTITY_SETUP'
-            when pr.product_code in ('Parallel Payroll Fee', 'PAY-SU', 'PAY-OB', 'GP', 'Managed HR', 'PRC', 'PTF', 'UK Payroll')
+            when pr.product_code in ('Parallel Payroll Fee', 'PAY-SU', 'PAY-SU-PC', 'PAY-OB', 'GP', 'Managed HR', 'PRC', 'PTF', 'UK Payroll')
                 then 'GP'
             when pr.product_code in ('PEO-T1', 'PEO-T2')
                 then 'PEO'
@@ -149,7 +161,8 @@ sfdc_of_line_items as ( -- Gets the quote line items for all DH Won Committed Op
             'MOB-SA',
             'PEO Implementation Fee',
             'Franchise Registration Setup & Service Fee',
-            'Payroll Registration Setup & Service Fee'
+            'Payroll Registration Setup & Service Fee',
+            'GCS-2'
         ) as is_product_credit_eligible,
         pr.product_code in (
             'ENG',
@@ -204,6 +217,7 @@ sfdc_opp_pivot_year as ( -- Aggregates SFDC OFs on opportunity and product level
         quote_name,
         quote_payment_frequency,
         quote_agreement_term,
+        quote_agreement_term_years,
         closed_won_date,
         signed_at,
         min(product_start_date) as product_first_start_date,
@@ -212,11 +226,13 @@ sfdc_opp_pivot_year as ( -- Aggregates SFDC OFs on opportunity and product level
         is_product_credit_eligible,
         is_cross_sell_elegible,
         is_product_sor,
-        sum(iff(year = 1, total_price, null)) + coalesce(sum(iff(year = 0, total_price / quote_agreement_term_years, null)), 0) as year_1,
-        sum(iff(year = 2, total_price, null)) + coalesce(sum(iff(year = 0, total_price / quote_agreement_term_years, null)), 0) as year_2,
-        sum(iff(year = 3, total_price, null)) + coalesce(sum(iff(year = 0, total_price / quote_agreement_term_years, null)), 0) as year_3,
-        sum(iff(year = 4, total_price, null)) + coalesce(sum(iff(year = 0, total_price / quote_agreement_term_years, null)), 0) as year_4,
-        sum(iff(year = 5, total_price, null)) + coalesce(sum(iff(year = 0, total_price / quote_agreement_term_years, null)), 0) as year_5
+
+        sum(iff(year = 0, total_price / quote_agreement_term_years, 0)) as year_0_split,
+        sum(iff(year = 1, total_price, 0)) + iff(quote_agreement_term_years >= 1, year_0_split, 0) as year_1,
+        sum(iff(year = 2, total_price, 0)) + iff(quote_agreement_term_years >= 2, year_0_split, 0) as year_2,
+        sum(iff(year = 3, total_price, 0)) + iff(quote_agreement_term_years >= 3, year_0_split, 0) as year_3,
+        sum(iff(year = 4, total_price, 0)) + iff(quote_agreement_term_years >= 4, year_0_split, 0) as year_4,
+        sum(iff(year = 5, total_price, 0)) + iff(quote_agreement_term_years >= 5, year_0_split, 0) as year_5
     from sfdc_of_line_items
     group by all
 ),
@@ -330,7 +346,17 @@ sfdc_admin as ( -- Joins admin to SFDC OFs data
             else not array_contains(do.organization_id, ao.organization_ids_array)
         end as is_contract_in_other_org,
 
-        ao.organization_ids as org_ids_with_contracts
+        ao.organization_ids as org_ids_with_contracts,
+
+        date_trunc(
+            'month',
+            least_ignore_nulls(
+                product_first_start_month,
+                admin.first_payment_at::date,
+                sfdc.signed_at::date,
+                admin.first_contract_created_at::date
+            )
+        ) as existing_product_base_month -- Used to compare with the last fee payment for existing prod classification
 
     from sfdc_opp_pivot_year as sfdc
         left join dim_organization as do
@@ -343,14 +369,14 @@ sfdc_admin as ( -- Joins admin to SFDC OFs data
             on
                 do.organization_id = ep.organization_id
                 and sfdc.product_category_comp = ep.product_category_comp
-                and product_first_start_month = ep.month
+                and existing_product_base_month = ep.month
         left join salesforce_accounts as sa
             on sfdc.account_id = sa.account_id
         left join admin_orgs_per_opp as ao
             on sfdc.opportunity_id = ao.opportunity_id
 
     where
-        coalesce(sfdc.year_1, sfdc.year_2, sfdc.year_3, sfdc.year_4, sfdc.year_5) is not null -- Removes all null records
+        (sfdc.year_1 + sfdc.year_2 + sfdc.year_3 + sfdc.year_4 + sfdc.year_5) != 0 -- Removes all null records
         and (
             sfdc.quote_status = 'Won'
             or is_synced

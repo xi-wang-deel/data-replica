@@ -590,7 +590,7 @@ peo_crediting as ( -- Gets the crediting value of PEO by organization based on t
     where incremental_mrr > 0
 ),
 
-engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Engage revenues monhly
+engage_usp_monthly_fee as ( -- Support CTE for aggregating USP and Engage revenues monhly
     select
         r.organization_id,
         r.contract_id,
@@ -604,7 +604,7 @@ engage_monthly_fee as ( -- Support CTE for aggregating SHD, GP, PEO and Engage r
         left join fact_invoices as i
             on r.invoice_id = i.invoice_id
     where
-        r.revenue_stream_id in (37)
+        r.revenue_stream_id in (37, 63)
         and i.paid_at is not null
         and i.status not in ('failed', 'refunded')
     group by all
@@ -635,8 +635,38 @@ engage_crediting as ( -- Gets the Engage crediting values by organization based 
             )
         ) as credited_mrr,
         {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'payment_month']) }} as uid
-    from engage_monthly_fee
+    from engage_usp_monthly_fee
     where revenue_stream_id = 37
+    qualify credited_mrr > 0
+),
+
+-- US PAYROLL FEES CREDITING
+usp_crediting as ( -- Gets the Engage crediting values by organization based on the incremental monthly revenue
+    select
+        organization_id,
+        null as contract_id,
+        'organization' as contract_category,
+        'us_payroll' as crediting_value_rule,
+        revenue_stream_id,
+        paid_at as credit_at,
+        iff(
+            amount_usd
+            < coalesce(
+                max(amount_usd)
+                    over (partition by organization_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
+                0
+            ),
+            0,
+            amount_usd
+            - coalesce(
+                max(amount_usd)
+                    over (partition by organization_id, revenue_stream_id order by payment_month rows between unbounded preceding and 1 preceding),
+                0
+            )
+        ) as credited_mrr,
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'payment_month']) }} as uid
+    from engage_usp_monthly_fee
+    where revenue_stream_id = 63
     qualify credited_mrr > 0
 ),
 
@@ -823,6 +853,8 @@ unified as ( -- Unites as crediting CTEs
     select * from shield_payg_crediting
     union all
     select * from engage_crediting
+    union all
+    select * from usp_crediting
     union all
     select * from hris_crediting
 ),
