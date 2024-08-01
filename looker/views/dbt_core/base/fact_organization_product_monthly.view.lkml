@@ -12,7 +12,7 @@ view: fact_organization_product_monthly {
 
 ## Owner:'TREVOR_PAHIGIAN' ;;
 ## Created date:06/14/24;;
-## Updated date:06/14/24;;
+## Updated date:08/01/24;;
 # ## Description:'
 
 #       Data Owner: Data Platform Team
@@ -259,12 +259,29 @@ view: fact_organization_product_monthly {
     description: "Total number of contracts with paid/issued invoices in a given month paid by the organization"
   }
 
+  dimension: contracts_payable_new_dim {
+    hidden: yes
+    type: number
+    label: "New Contracts Payable"
+    group_label: "Contract Dimensions"
+    sql: ${TABLE}.contracts_payable_new ;;
+    description: "Total number of contracts with paid/issued invoices for the first time EVER, in a given month paid by the organization "
+  }
+
   dimension: has_contracts_payable_monthly {
     hidden: yes
     type: yesno
     group_label: "Organization Booleans"
     sql: ${TABLE}.has_contracts_payable_monthly ;;
     description: "Returns TRUE for organizations that have at least one contract with an issued/payable invoice in a given month."
+  }
+
+  dimension: has_contracts_payable_new_monthly {
+    hidden: yes
+    type: yesno
+    group_label: "Organization Booleans"
+    sql: ${TABLE}.has_contracts_payable_new_monthly ;;
+    description: "Returns TRUE for organizations that have at least one contract with an issued/payable invoice for the first time ever in a given month. "
   }
 
   dimension: is_organization_payable_monthly {
@@ -775,6 +792,14 @@ view: fact_organization_product_monthly {
     hidden: yes
     sql: ${TABLE}.contracts_payable ;;
     description: "Total number of contracts with paid/issued invoices in a given month paid by the organization"
+  }
+
+  measure: contracts_payable_new {
+    type: sum
+    label: "New Contracts Payable"
+    hidden: yes
+    sql: ${TABLE}.contracts_payable_new ;;
+    description: "Total number of contracts with paid/issued invoices for the first time EVER, in a given month paid by the organization "
   }
 
   measure: gmv_amount_usd_by_issue_date_m {

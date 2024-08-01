@@ -13,6 +13,7 @@
     tags = ['daily', 'core', 'weekly_full_refresh']
   )
 }}
+
 /*  The macro below is for our incremental modeling for core models.
     Using the tag = 'weekly_full_refresh', we execute a full refresh weekly.
     On a daily schedule, we execute an incremental build using the lookback date value on each importing CTE to reduce the volume of records for joins and transformations.
@@ -172,7 +173,9 @@ final as ( -- join all aggregations together and use date spine to represent all
 
         -- organization payable metrics
         opm.contracts_payable,
+        opm.contracts_payable_new,
         opm.has_contracts_payable_monthly,
+        opm.has_contracts_payable_new_monthly,
         opm.is_organization_payable_monthly,
 
         -- golden deel

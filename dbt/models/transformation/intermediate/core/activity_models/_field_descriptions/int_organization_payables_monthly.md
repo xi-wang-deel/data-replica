@@ -31,3 +31,11 @@ Total number of invoices issued for an organization in a given month
 {% docs int_organization_payables_monthly__invoice_issued_amount_usd %}
 Invoice $ amount issued for an organization in a given month
 {% enddocs %}
+
+{% docs int_organization_payables_monthly__contracts_payable_new %}
+Total number of contracts with paid/issued invoices for the first time EVER, in a given month paid by the organization 
+{% enddocs %}
+
+{% docs int_organization_payables_monthly__has_contracts_payable_new_monthly %}
+Returns TRUE for organizations that have at least one contract with an issued/payable invoice for the first time ever in a given month. 
+{% enddocs %}

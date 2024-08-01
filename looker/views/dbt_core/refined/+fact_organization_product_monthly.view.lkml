@@ -161,6 +161,15 @@ dimension: has_product {
     drill_fields: [detail*, count_contracts_payable]
   }
 
+  measure: count_contracts_payable_new {
+    group_label: "Contracts"
+    label: "# New Contracts Payable"
+    description: "Distinct count of contracts with paid/issued invoices for the first time EVER, in a given month paid by the organization"
+    type: number
+    sql: ${contracts_payable_new} ;;
+    drill_fields: [detail*, count_contracts_payable_new]
+  }
+
   measure: sum_gmv_amount_usd_by_issue_date {
     group_label: "GMV by Issue Date"
     label: "$ GMV by Issue Date"
@@ -353,6 +362,15 @@ dimension: has_product {
     drill_fields: [detail*, count_distinct_organizations_w_contracts_payable]
   }
 
+  measure: count_distinct_organizations_w_contracts_payable_new {
+    group_label: "Organizations"
+    label: "# Organizations w/ New Contracts Payable"
+    description: "Distinct count of organizations that had at least one contract with an issued/payable invoice for the first time EVER in the user-defined time period"
+    type: count_distinct
+    filters: [has_contracts_payable_new_monthly: "yes"]
+    sql: ${organization_id} ;;
+    drill_fields: [detail*, count_distinct_organizations_w_contracts_payable_new]
+  }
 
   # Retention Sums
   measure: sum_saas_revenue_usd_0m {

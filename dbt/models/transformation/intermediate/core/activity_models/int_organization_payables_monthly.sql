@@ -74,7 +74,9 @@ contracts_payable_metrics as (
         business_unit,
         primary_product_code,
         count(distinct contract_id) as contracts_payable,
-        contracts_payable > 0 as has_contracts_payable_monthly
+        count(distinct case when is_new_contract = true then contract_id end) as contracts_payable_new,
+        contracts_payable > 0 as has_contracts_payable_monthly,
+        contracts_payable_new > 0 as has_contracts_payable_new_monthly
     from {{ ref('int_contract_payable_monthly') }}
     group by 1, 2, 3, 4, 5
 ),
@@ -146,7 +148,9 @@ final as ( -- combine invoice KPIs and date spine
         pim.is_organization_paid_monthly,
         iim.is_organization_payable_monthly,
         cpm.contracts_payable,
-        cpm.has_contracts_payable_monthly
+        cpm.contracts_payable_new,
+        cpm.has_contracts_payable_monthly,
+        cpm.has_contracts_payable_new_monthly
 
     from active_org_date_spine as acods
         left join issued_invoice_metrics as iim

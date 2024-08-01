@@ -82,6 +82,7 @@ final as (
         business_unit,
         primary_product_code,
         contract_type,
+        is_new_contract,
         is_shielded,
         ic_is_premium_active,
         count(distinct invoice_id) as invoices_payable,
