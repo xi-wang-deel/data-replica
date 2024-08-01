@@ -206,6 +206,13 @@ explore: salesforce_opportunities {
     sql_on: ${account_partner_relationship.partner_account_owner_id} = ${account_partner_owner.user_id};;
   }
 
+  join: account_sdr_owner{
+    fields: [name]
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.sdr_owner_id} = ${account_sdr_owner.user_id};;
+  }
 
 
   # join: partner_account_partner_owner_manager{
