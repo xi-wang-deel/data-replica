@@ -1,8 +1,8 @@
 {{
   config(
     materialized = 'view',
-    schema = 'braze',
-    tags = ['braze']
+    schema = 'braze_deel',
+    tags = ['salesforce']
   )
 }}
 

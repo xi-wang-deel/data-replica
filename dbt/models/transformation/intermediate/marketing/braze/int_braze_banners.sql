@@ -1,8 +1,8 @@
 {{
   config(
     materialized = 'table',
-    schema = 'intermediate',
-    tags = ['braze']
+    schema = 'marketing',
+    tags = ['salesforce']
   )
 }}
 
