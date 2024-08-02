@@ -466,6 +466,15 @@ original as ( -- Joins owner data and stipulates crediting rules
             when dc.crediting_owner_type = 'SPECIALIST' then coalesce(dc.signed_date, dc.first_contract_created_date)
         end as credit_at,
 
+        coalesce(
+            credit_at,
+            greatest_ignore_nulls(
+                dc.first_payment_date,
+                dc.signed_date,
+                dc.first_contract_created_date
+            )
+        )::date as owner_meta_date, -- Used to avoid null dates for the owner meta table join
+
         dc.year_1,
         dc.year_2,
         dc.year_3,
@@ -489,7 +498,7 @@ original as ( -- Joins owner data and stipulates crediting rules
         left join rpt_credit_owner_meta as om
             on
                 original_credited_owner_id = om.user_id
-                and credit_at::date = om.partition_date
+                and owner_meta_date = om.partition_date
 )
 
 select * from original
