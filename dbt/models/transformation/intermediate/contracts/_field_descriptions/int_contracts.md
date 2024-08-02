@@ -455,3 +455,4 @@ This typically happens when a terminated contract was migrated to Deel HRIS.
 {% docs int_contracts__eor_has_mobility_management_fee_revenue %}
 Flag indicating if contract generates revenue from Mobility Management Fees. Only valid for eor contracts
 {% enddocs %}
+

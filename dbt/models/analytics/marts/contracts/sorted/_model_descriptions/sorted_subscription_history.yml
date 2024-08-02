@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: sorted_subscription_history
+    meta:
+      owner: "{{ var('contractors')['owner'] }}"
+      slack_group_id: "{{ var('contractors')['slack_group_id'] }}"
     description: |
-      Data Owner: Isin Pesch, Contractor Data Team
-
-      Slack Channel ID: C0609TD9C6N
 
       Subscriptions allow you to charge a customer on a recurring basis.
       Please note that the more recent subscription_history table replaced the subscription table, so the source used in this model depends on which one you have.

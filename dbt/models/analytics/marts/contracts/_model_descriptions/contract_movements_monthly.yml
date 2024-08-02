@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: contract_movements_monthly
-    description: |
-      Data Owner: Isin Pesch, Contractor Data Team
-
-      Slack Channel ID: C0609TD9C6N      
+    meta:
+      owner: "{{ var('contractors')['owner'] }}"
+      slack_group_id: "{{ var('contractors')['slack_group_id'] }}"
+    description: |    
 
       This table shows the daily movements between contracts types and the effect on revenue.
 

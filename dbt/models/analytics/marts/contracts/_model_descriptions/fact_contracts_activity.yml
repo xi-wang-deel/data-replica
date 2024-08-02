@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: fact_contracts_activity
+    meta:
+      owner: "{{ var('contracts')['owner'] }}"
+      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
     description: |
-      Data Owner: Isin Pesch, Contractor Data Team
-
-      Dev Owner: No single team ownership
-
-      Slack Channel ID: C0609TD9C6N
 
       This model is the single source of truth for activity related metrics of all contract types.
       Activity rules in the model is agreed by each product team and engineering.

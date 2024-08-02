@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: int_all_contracts_activity
+    meta:
+      owner: "{{ var('contracts')['owner'] }}"
+      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
     description: |
-      Data Owner: Isin Pesch, Contractor Data Team
-
-      Slack Channel ID: C0609TD9C6N
-
-      DEV Owner: Herman Havrysh, Contractor Team
 
       Unified activity model for all contract types activity table. Each row represents a single row per contract ID and day. 
       

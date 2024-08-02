@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: int_contract_milestone_dates
+    meta:
+      owner: "{{ var('contracts')['owner'] }}"
+      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
     description: |
-      Data Owner: Isin Pesch, Contractor Data Team / Mikael Alafriz, EOR Data Team
-
-      Slack Channel ID: C0609TD9C6N
 
       DEV Owner: Herman Havrysh, Contractor Team
 

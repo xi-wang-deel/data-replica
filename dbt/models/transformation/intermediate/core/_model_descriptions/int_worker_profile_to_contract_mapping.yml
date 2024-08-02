@@ -2,8 +2,11 @@ version: 2
 
 models:
   - name: int_worker_profile_to_contract_mapping
+    meta:
+      owner: "{{ var('contractors')['owner'] }}"
+      slack_group_id: "{{ var('contractors')['slack_group_id'] }}"
     description: |
-      Owner: Isin Pesch
+
       This table consolidates the worker profiles of all main contract types and joins all contract_ids that a single profile is associated with.
       Hence, not each profile_id is unique.
       Below are all the worker profile types there is.
