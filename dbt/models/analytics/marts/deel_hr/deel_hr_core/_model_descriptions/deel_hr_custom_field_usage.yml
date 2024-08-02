@@ -21,3 +21,27 @@ models:
           {{ doc("deel_public_custom_fields__custom_field_id") }}
         tests:
           - not_null
+
+      - name: default_value
+        description: |
+            {{ doc("deel_public_custom_fields__default_value") }}
+
+      - name: provided_by_client_or_worker
+        description: |
+          {{ doc("deel_public_custom_fields__provided_by_client_or_worker") }}
+
+      - name: is_required
+        description: |
+          {{ doc("deel_public_custom_fields__is_required") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("deel_public_custom_fields__is_enabled") }}
+
+      - name: is_sensitive
+        description: |
+          {{ doc("deel_public_custom_fields__is_sensitive") }}
+
+      - name: only_for_worker_types
+        description: |
+          {{ doc("deel_public_custom_fields__only_for_worker_types") }}

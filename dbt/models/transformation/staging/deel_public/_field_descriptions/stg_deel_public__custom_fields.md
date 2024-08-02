@@ -31,3 +31,27 @@ Timestamp that record was created
 {% docs deel_public_custom_fields__updated_at %}
 Timestamp when record was last updated
 {% enddocs %}
+
+{% docs deel_public_custom_fields__default_value %}
+Default value for the custom field
+{% enddocs %}
+
+{% docs deel_public_custom_fields__provided_by_client_or_worker %}
+Specifies if the custom field is to be provided by client or worker
+{% enddocs %}
+
+{% docs deel_public_custom_fields__is_required %}
+Specifies if the custom field is mandatory or not
+{% enddocs %}
+
+{% docs deel_public_custom_fields__is_enabled %}
+Specifies if the custom field is enabled or not
+{% enddocs %}
+
+{% docs deel_public_custom_fields__is_sensitive %}
+Specifies if the custom field contains sensitive information
+{% enddocs %}
+
+{% docs deel_public_custom_fields__only_for_worker_types %}
+Specifies if the custom field is only meant for a specific type of workers
+{% enddocs %}
