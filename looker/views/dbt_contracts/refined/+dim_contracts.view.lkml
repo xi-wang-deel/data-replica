@@ -264,6 +264,16 @@ view: +dim_contracts {
       drill_fields: [details*]
     }
 
+    measure: sum_avg_realized_mrr_last_6_months {
+      group_label: "Revenue measures"
+      type: sum
+      label: "Sum of Avg Realized MRR in Last 6 Months"
+      description: "Sum of Avg realized SaaS revenue of past 6 closed months per contract"
+      value_format_name: usd_0
+      sql: ${avg_monthly_saas_revenue_last_6_months} ;;
+      drill_fields: [detail*]
+    }
+
     measure: count_i9_section_2_approved {
       type: count
       group_label: "I9 measures"
