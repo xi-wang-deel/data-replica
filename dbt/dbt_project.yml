@@ -100,6 +100,9 @@ vars:
   contracts:
     owner: "Contractors & EOR Analytics"
     slack_group_id: "TBD"
+  contractors:
+    owner: "Contractors Analytics"
+    slack_group_id: "S0585MTS18A"
   connectivity:
     owner: "Connectivity Analytics"
     slack_group_id: "S0585H9K1QB"
