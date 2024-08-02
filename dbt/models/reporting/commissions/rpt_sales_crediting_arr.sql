@@ -101,7 +101,7 @@ pre_audit as ( -- Adds crediting window exception rules
                 then 'New'
             else 'Expansion'
         end as credit_status,
-        o.ae_territory_designation,
+        coalesce((o.ae_territory_designation is null or o.ae_territory_designation = 'Primary Territory'), false) as is_primary_territory,
         o.snapshot_date,
         o.is_live,
         case
@@ -163,7 +163,7 @@ audit_overrides as (
         om.owner_manager_sfdc as credited_owner_manager,
         om.owner_current_manager_email_deelhr as credited_owner_current_manager_email_deelhr,
         om.credited_owner_job_title,
-        om.crediting_role,
+        la.crediting_role,
         coalesce(
             la.credit_status,
             case
@@ -176,7 +176,7 @@ audit_overrides as (
                 else 'Expansion'
             end
         ) as credit_status,
-        ad.ae_territory_designation,
+        la.is_primary_territory,
         current_date as snapshot_date,
         true as is_live,
         false as is_window_exception,
@@ -208,7 +208,6 @@ final as (
     select
         row_number() over (order by credit_at, organization_id, contract_id, crediting_value_rule, uid) as id,
         *,
-        coalesce((ae_territory_designation is null or ae_territory_designation = 'Primary Territory'), false) as is_primary_territory,
         case
             when crediting_role = 'Expansion' and credit_status = 'Expansion' then true
             when crediting_role = 'New Business' and credit_status = 'New' then true
