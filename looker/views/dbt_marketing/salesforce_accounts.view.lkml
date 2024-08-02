@@ -336,6 +336,13 @@ view: salesforce_accounts {
     sql: ${TABLE}.total_workforce_apac ;;
   }
 
+  dimension: is_demandbase_paid_abm_account {
+    group_label: "Demandbase Fields"
+    description: "Boolean (Yes / No) to identify Salesforce Account IDs, which are being targeted by paid marketing using Demandbase."
+    type: yesno
+    sql:  ${TABLE}."IS_DEMANDBASE_PAID_ABM_ACCOUNT";;
+  }
+
   dimension: demandbase_journey_stage_status {
     group_label: "Demandbase Fields"
     label: "Demandbase: Journey Stage of Account"
