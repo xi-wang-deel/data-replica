@@ -56,12 +56,6 @@ view: fact_contracts_activity {
       description: "Flag to identify if the day of activity is the last day of the month or the current day"
     }
 
-    dimension: is_end_of_quarter_or_now {
-      type: number
-      group_label: "Contract fields"
-      sql: ${TABLE}.is_end_of_quarter_or_now ;;
-      description: "Flag to identify if the day of activity is the last day of the quarter or the current day"
-    }
 
     dimension: contract_id {
       type: number
@@ -186,25 +180,11 @@ view: fact_contracts_activity {
       description: "Payment currency of the contract"
     }
 
-    dimension: is_effective {
-      type: yesno
-      group_label: "Contract fields"
-      sql: ${TABLE}.is_effective ;;
-      description: "Boolean showing whether the contract is after effective date"
-    }
-
     dimension: is_hourly_compensation {
       type: yesno
       group_label: "Contract fields"
       sql: ${TABLE}.is_hourly_compensation ;;
       description: "Boolean showing whether the contract compensation scale hourly"
-    }
-
-    dimension: is_background_check_eligible {
-      type: yesno
-      group_label: "Contract fields"
-      sql: ${TABLE}.is_background_check_eligible ;;
-      description: "Boolean showing whether it is background check eligible"
     }
 
     dimension: has_background_check {
@@ -377,32 +357,11 @@ view: fact_contracts_activity {
       description: "Country of employment"
     }
 
-    dimension: employment_state {
-      type: string
-      group_label: "EOR Contracts"
-      sql: ${TABLE}.employment_state ;;
-      description: "State of employment"
-    }
-
-    dimension: eor_id {
-      type: number
-      group_label: "EOR Contracts"
-      sql: ${TABLE}.eor_id ;;
-      description: "Link to EORs table"
-    }
-
     dimension: eor_name {
       type: string
       group_label: "EOR Contracts"
       sql: ${TABLE}.eor_name ;;
       description: "EOR short name - used for analytical purposes."
-    }
-
-    dimension: eor_legal_name {
-      type: string
-      group_label: "EOR Contracts"
-      sql: ${TABLE}.eor_legal_name ;;
-      description: "EOR legal entity name."
     }
 
     dimension: eor_type {
@@ -501,13 +460,6 @@ view: fact_contracts_activity {
       group_label: "Client fields"
       sql: ${TABLE}.client_country ;;
       description: "The user's country "
-    }
-
-    dimension: client_last_organization_id {
-      type: number
-      group_label: "Client fields"
-      sql: ${TABLE}.client_last_organization_id ;;
-      description: ""
     }
 
     dimension: organization_id {
@@ -664,22 +616,6 @@ view: fact_contracts_activity {
       group_label: "Payments/Salary"
       sql: ${TABLE}.payment_cycle_status ;;
       description: "Contract's payment cycle status"
-    }
-
-    dimension_group: latest_hourly_report_reported_at {
-      type: time
-      group_label: "Payments/Salary"
-      timeframes: [
-        raw,
-        time,
-        date,
-        week,
-        month,
-        quarter,
-        year
-      ]
-      sql: ${TABLE}.latest_hourly_report_reported_at ;;
-      description: "When the last line item was reported"
     }
 
     dimension_group: first_payment_at {

@@ -8,7 +8,22 @@
     tags = ['daily']
 ) }}
 
-with final as (
+with addons_aggregated as (
+    select
+        contract_id,
+        reporting_date,
+        max(coalesce(product_type = 'nda', false)) as has_nda_active,
+        max(coalesce(product_type = 'dpa', false)) as has_dpa_active,
+        max(coalesce(product_type = 'hofy', false)) as has_hofy_active,
+        max(coalesce(product_type = 'travel_insurance', false)) as has_travel_insurance_active,
+        max(coalesce(product_type = 'we_work', false)) as has_wework_active,
+        max(coalesce(product_type = 'provided_equipment', false)) as has_provided_equipment_active
+    from
+        {{ ref('int_contract_addon_daily') }}
+    group by 1, 2
+),
+
+final as (
     select
         -- Grouping is made according to context except Ids.
         -- Please follow this grouping when adding fields.
@@ -17,7 +32,6 @@ with final as (
         aca.unique_key,
         aca.date,
         aca.is_month_last_day_or_now,
-        aca.is_end_of_quarter_or_now,
 
         -- IDs
         aca.contract_id,
@@ -27,8 +41,6 @@ with final as (
         aca.organization_id,
         aca.hris_profile_id,
         aca.team_id,
-        aca.last_organization_id as client_last_organization_id,
-        aca.eor_id,
 
         -- Contract Core Info
         -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
@@ -39,12 +51,9 @@ with final as (
         aca.status as contract_status,
         aca.admin_dash_link,
         aca.job_title_name,
-        aca.contract_job_title as job_title,
-        aca.job_title_group,
         aca.country,
         aca.state,
-        aca.compensation_currency as currency,
-        aca.is_effective,
+        aca.compensation_currency as currency, --todo: change naming
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
@@ -65,12 +74,10 @@ with final as (
         -- Contract EOR specific info
         -- Fields related to the contract itself and specific to EOR contracts
         aca.eor_name,
-        aca.eor_legal_name,
         aca.eor_has_work_visa,
         aca.eor_type,
         aca.eor_termination_type,
         aca.employment_country,
-        aca.employment_state,
         aca.is_payroll_active,
         aca.is_internal as eor_is_internal,
 
@@ -79,17 +86,18 @@ with final as (
         aca.ic_is_premium_active,
         aca.has_mobility_management_fee_subscription,
         aca.has_background_check,
-        aca.is_background_check_eligible,
         aca.ic_is_eligible_for_advance,
-        iff(addons.contract_id is not null and addons.product_type = 'nda', true, false) as has_nda_active,
-        iff(addons.contract_id is not null and addons.product_type = 'dpa', true, false) as has_dpa_active,
-        iff(addons.contract_id is not null and addons.product_type = 'hofy', true, false) as has_hofy_active,
-        iff(addons.contract_id is not null and addons.product_type = 'travel_insurance', true, false) as has_travel_insurance_active,
-        iff(addons.contract_id is not null and addons.product_type = 'we_work', true, false) as has_wework_active,
-        iff(addons.contract_id is not null and addons.product_type = 'provided_equipment', true, false) as has_provided_equipment_active,
+        coalesce(addons.has_nda_active, false) as has_nda_active,
+        coalesce(addons.has_dpa_active, false) as has_dpa_active,
+        coalesce(addons.has_hofy_active, false) as has_hofy_active,
+        coalesce(addons.has_travel_insurance_active, false) as has_travel_insurance_active,
+        coalesce(addons.has_wework_active, false) as has_wework_active,
+        coalesce(addons.has_provided_equipment_active, false) as has_provided_equipment_active,
 
         -- Employment Terms
         -- Fields related to compensation data of the contract.
+        aca.job_title,
+        aca.job_title_group,
         aca.compensation_scale,
         aca.annualized_compensation_estimated_usd,
         aca.is_hourly_compensation,
@@ -98,7 +106,6 @@ with final as (
         -- Fields for payments and invoices that the contract have.
         aca.payment_cycle_scale,
         aca.payment_cycle_status,
-        aca.latest_hourly_report_reported_at,
         aca.first_payment_at,
         aca.last_payment_at,
         aca.next_payment_due_at,
@@ -139,7 +146,7 @@ with final as (
 
     from
         {{ ref('int_all_contracts_activity') }} as aca
-        left join {{ ref('int_contract_addon_daily') }} as addons
+        left join addons_aggregated as addons
             on
                 aca.contract_id = addons.contract_id
                 and aca.date = addons.reporting_date

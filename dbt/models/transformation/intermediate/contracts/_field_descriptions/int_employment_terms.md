@@ -110,6 +110,10 @@ Indicates if the employment is the primary one
 Employment job title
 {% enddocs %}
 
+{% docs int_employment_terms__job_title_group %}
+Grouping of the job title family for ai team
+{% enddocs %}
+
 {% docs int_employment_terms__name %}
 Employment name 
 {% enddocs %}

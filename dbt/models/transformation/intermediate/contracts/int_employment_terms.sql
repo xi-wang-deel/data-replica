@@ -372,6 +372,7 @@ final as (
         employment_terms.employment_term_status,
         employment_terms.name,
         employment_terms.job_title,
+        {{ generate_job_title_group('employment_terms.job_title') }} as job_title_group, -- field used by AI team
         employment_terms.scope,
         employment_terms.state,
         employment_terms.country,

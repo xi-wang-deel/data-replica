@@ -55,16 +55,13 @@ with final as (
         contracts.contract_type_main,
         contracts.status,
         contracts.people_list_status,
-
         contracts.last_status_updated_at,
         contracts.is_active_now, -- this includes internal eors as well
         contracts.admin_dash_link,
         contracts.name,
         contracts.job_title_name,
-        {{ generate_job_title_group('contracts.job_title_name', 'ec.job_title') }} as job_title_group,
         contracts.seniority_name,
         contracts.seniority_level,
-
         contracts.state,
         contracts.country,
         contracts.employment_country,
@@ -154,6 +151,8 @@ with final as (
         contracts.annualized_compensation_estimated_usd,
         contracts.is_hourly_compensation,
         contracts.employment_term_effective_date,
+        contracts.job_title,
+        contracts.job_title_group,
 
         -- Payments and Invoices
         -- Fields for payments and invoices that the contract have.

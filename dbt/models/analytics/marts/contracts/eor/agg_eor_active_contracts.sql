@@ -20,10 +20,10 @@ with final as (
         act.eor_type,
         act.eor_name,
         count(distinct act.contract_id) as count_active
-    from {{ ref('fact_contracts_activity') }} as act
+    from {{ ref('int_all_contracts_activity') }} as act
         left join {{ ref('dim_country') }} as c on act.employment_country = c.alpha_2
     where
-        not act.eor_is_internal
+        not act.is_internal
         and act.contract_type_main = 'eor'
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
     order by 1, 2, 3

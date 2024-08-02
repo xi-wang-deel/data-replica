@@ -12,8 +12,7 @@
 with date_base as (
     select
         date,
-        is_month_last_day_or_now,
-        is_quarter_last_day_or_now as is_end_of_quarter_or_now
+        is_month_last_day_or_now
     from {{ ref('dim_date') }}
     where date <= current_date()
 ),
@@ -38,9 +37,12 @@ employment_terms as (
     select
         contract_id,
         job_title,
+        job_title_group,
+        is_hourly_compensation,
+        compensation_scale,
         compensation_rate,
-        annualized_compensation_estimated,
         compensation_rate_usd,
+        annualized_compensation_estimated,
         annualized_compensation_estimated_usd,
         effective_from,
         effective_to
@@ -94,7 +96,6 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['c.contract_oid', 'c.contract_id', 'd.date']) }} as unique_key,
         d.date,
         d.is_month_last_day_or_now,
-        d.is_end_of_quarter_or_now,
 
         -- IDs
         c.contract_oid,
@@ -105,8 +106,7 @@ final as (
         contracts.organization_id,
         contracts.team_id,
         contracts.hris_profile_id,
-        cli.last_organization_id, -- todo: pull this from int_contracts table
-        eor.eor_id,
+        contracts.eor_id,
 
         -- Contract Core Info
         contracts.contract_type,
@@ -115,15 +115,13 @@ final as (
         contracts.status,
         contracts.admin_dash_link,
         contracts.job_title_name,
-        coalesce(contracts.job_title_name, eor_contracts.job_title) as contract_job_title, -- todo: deprecate this as this is redundant with job_title from employment_terms
-        {{ generate_job_title_group('contracts.job_title_name', 'eor_contracts.job_title') }} as job_title_group,
         contracts.country,
         contracts.state,
-        contracts.compensation_currency, -- todo: deprecate this as this is redundant with currency from employment_terms
+        contracts.compensation_currency,
         contracts.business_unit,
         contracts.primary_product_code,
         iff(d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date()), true, false) as is_active,
-        iff(contracts.effective_date <= d.date, true, false) as is_effective,
+        iff(contracts.effective_date <= d.date, true, false) as is_effective, -- todo: change logic
         contracts.is_usp_embedded_contract,
 
         -- Contract Main Milestones
@@ -147,12 +145,10 @@ final as (
 
         -- Contract EOR specific info
         eor.eor_name,
-        eor.eor_legal_name,
         contracts.eor_has_work_visa,
         eor.eor_type,
         et.type as eor_termination_type,
         eor_contracts.employment_country,
-        eor_contracts.employment_state,
         iff(p.eor_contract_id is null, false, true) as is_payroll_active,
         eor.is_internal,
         ec.exclusivity_end,
@@ -162,15 +158,6 @@ final as (
         iff(premium.contract_id is not null, true, false) as ic_is_premium_active,
         contracts.has_mobility_management_fee_subscription,
         contracts.has_background_check,
-        case
-            when
-                d.date < '2023-10-01'
-                and org.legal_entity_country_code not in ('US', 'CA')
-                and contracts.contract_type_main not in ('eor', 'ic')
-                and contracts.country not in {{ list_bgc_eligible_countries() }}
-                then false
-            else true
-        end as is_background_check_eligible,
         iff(
             advance_eligibility.contract_id is null,
             null,
@@ -179,8 +166,9 @@ final as (
 
         -- Employment Terms
         emp_terms.job_title,
-        contracts.is_hourly_compensation, --todo: pull from emp_terms_scd as well
-        contracts.compensation_scale, --todo: pull from emp_terms_scd as well
+        emp_terms.job_title_group, -- field used by AI team
+        emp_terms.is_hourly_compensation,
+        emp_terms.compensation_scale,
         emp_terms.compensation_rate,
         emp_terms.compensation_rate_usd,
         emp_terms.annualized_compensation_estimated,
@@ -189,7 +177,6 @@ final as (
         -- Payments and Invoices
         contracts.payment_cycle_scale, --todo: pull from payment sources as these are only showing the current scale for all dates
         contracts.payment_cycle_status,
-        contracts.latest_hourly_report_reported_at,
         contracts.first_payment_at,
         contracts.last_payment_at,
         contracts.next_payment_due_at,
@@ -204,11 +191,11 @@ final as (
         contracts.client_email,
         contracts.client_country,
 
-        -- Organizations -- todo: pull org details from int_contracts
+        -- Organizations
         contracts.company_name,
         coalesce(
-            iff(org.billing_country_code = 'Unknown', null, org.billing_country_code),
-            iff(org.legal_entity_country_code = 'Unknown', null, org.legal_entity_country_code),
+            iff(contracts.billing_country_code = 'Unknown', null, contracts.billing_country_code),
+            iff(contracts.legal_entity_country_code = 'Unknown', null, contracts.legal_entity_country_code),
             contracts.country
         ) as hiring_country,
         contracts.company_size_segment,
@@ -284,10 +271,6 @@ final as (
                 c.contract_oid = bc.contract_oid
                 and d.date >= bc.created_at
                 and contracts.status not in ('completed', 'user_cancelled', 'cancelled')
-        left join {{ ref('stg_deel_public__profile') }} as cli -- todo: remove this join
-            on contracts.client_profile_id = cli.profile_id
-        left join {{ ref('base_organization') }} as org
-            on contracts.organization_id = org.organization_id -- todo: remove this join
     where d.date <= current_date
 )
 

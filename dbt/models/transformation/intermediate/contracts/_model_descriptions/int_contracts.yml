@@ -1061,7 +1061,7 @@ models:
 
       - name: job_title_group
         description: |
-          {{ doc("fact_contracts_activity__job_title_group") }}
+          {{ doc("int_employment_terms__job_title_group") }}
 
       - name: is_contract_payable_current_month
         description: |

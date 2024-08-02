@@ -16,17 +16,13 @@ models:
     columns:
       - name: unique_key
         description: "Unique key"
-        test:
+        tests:
           - unique
           - not_null
 
       - name: date
         description: |
           {{ doc("int_all_contracts_activity__date") }}
-
-      - name: is_end_of_quarter_or_now
-        description: |
-          {{ doc("fact_contracts_activity__is_end_of_quarter_or_now") }}
 
       - name: is_month_last_day_or_now
         description: |
@@ -36,17 +32,9 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__contract_id") }}
 
-      - name: client_last_organization_id
-        description: |
-          {{ doc("stg_deel_public__profile__last_organization_id") }}
-
       - name: client_profile_id
         description: |
           {{ doc("stg_deel_public__contract__client_profile_id") }}
-
-      - name: eor_id
-        description: |
-          {{ doc("stg_deel_public__eor_contracts__eor_id") }}
 
       - name: organization_id
         description: |
@@ -120,17 +108,9 @@ models:
         description: |
           {{ doc("stg_deel_public__eor_contracts__eor_employment_country") }}
 
-      - name: employment_state
-        description: |
-          {{ doc("stg_deel_public__eor_contracts__employment_state") }}
-
       - name: eor_is_internal
         description: |
           {{ doc("int_all_contracts_activity__is_internal") }}
-
-      - name: eor_legal_name
-        description: |
-          {{ doc("fact_contracts_activity__eor_legal_name") }}
 
       - name: eor_name
         description: |
@@ -151,14 +131,6 @@ models:
       - name: hiring_country
         description: |
           {{ doc("fact_contracts_activity__hiring_country") }}
-
-      - name: is_background_check_eligible
-        description: |
-          {{ doc("fact_contracts_activity__is_background_check_eligible") }}
-
-      - name: is_effective
-        description: |
-          {{ doc("fact_contracts_activity__is_effective") }}
 
       - name: is_msa
         description: |
@@ -194,7 +166,7 @@ models:
 
       - name: job_title_group
         description: |
-          {{ doc("fact_contracts_activity__job_title_group") }}
+          {{ doc("int_employment_terms__job_title_group") }}
 
       - name: job_title_name
         description: |
@@ -239,10 +211,6 @@ models:
       - name: has_wework_active
         description: |
           {{ doc("int_contracts__has_wework_active") }}
-
-      - name: latest_hourly_report_reported_at
-        description: |
-          {{ doc("int_contracts__latest_hourly_report_reported_at") }}
 
       - name: industry
         description: |

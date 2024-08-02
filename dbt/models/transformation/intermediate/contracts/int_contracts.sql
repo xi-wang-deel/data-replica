@@ -551,6 +551,8 @@ final as (
             else et.annualized_compensation_estimated_usd
         end as annualized_compensation_estimated_usd,
         coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
+        et.job_title,
+        et.job_title_group, -- field used by AI team
         et.employment_term_effective_date,
 
         -- Payments and Invoices
@@ -633,6 +635,7 @@ final as (
         org.company_size_segment,
         org.company_segment,
         org.industry,
+        org.billing_country_code,
         org.legal_entity_country_code,
         org_country.alpha_2 as organization_country_code,
         org_country.name as org_country_full_name,
