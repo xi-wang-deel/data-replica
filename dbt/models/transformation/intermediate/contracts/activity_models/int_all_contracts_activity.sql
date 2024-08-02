@@ -68,9 +68,10 @@ contractor_invoices_paid_at as (
 -- Advance eligibility over time
 advance_eligibility as (
     select distinct
-        contract_id::string as contract_id,
+        contractor_id::string as contractor_id,
         validity_start_at::date as validity_start_date,
-        validity_end_at::date as validity_end_date
+        lead(validity_start_date) over (partition by contractor_id order by validity_start_at) as next_validity_start_date,
+        iff(next_validity_start_date = validity_end_at::date, dateadd(day, -1, validity_end_at::date), validity_end_at::date) as validity_end_date -- in September 2023 interval ended and started in the same date for 26 ICs, this produced duplicates in the final query. The following logic handles such cases and ends interval day before if end and start are the same date
     from {{ ref('stg_deel_public__advance_eligibility_intervals') }}
     where
         validity_start_at != validity_end_at
@@ -159,9 +160,9 @@ final as (
         contracts.has_mobility_management_fee_subscription,
         contracts.has_background_check,
         iff(
-            advance_eligibility.contract_id is null,
+            advance_eligibility.contractor_id is null,
             null,
-            iff(contracts.contract_type_main = 'ic' and advance_eligibility.contract_id is not null, true, false)
+            iff(contracts.contract_type_main = 'ic' and advance_eligibility.contractor_id is not null, true, false)
         ) as ic_is_eligible_for_advance,
 
         -- Employment Terms
@@ -254,14 +255,8 @@ final as (
                 and d.date = premium.date
         left join advance_eligibility as advance_eligibility
             on
-                c.contract_id::string = advance_eligibility.contract_id
-                and (
-                    (advance_eligibility.validity_end_date is null and d.date >= advance_eligibility.validity_start_date)
-                    or (
-                        advance_eligibility.validity_end_date is not null
-                        and d.date between advance_eligibility.validity_start_date and advance_eligibility.validity_end_date
-                    )
-                )
+                contracts.worker_profile_id::string = advance_eligibility.contractor_id
+                and d.date between advance_eligibility.validity_start_date and coalesce(advance_eligibility.validity_end_date, current_date())
         left join {{ ref('int_contract_payable_monthly') }} as cpm
             on
                 c.contract_id = cpm.contract_id
