@@ -1,4 +1,4 @@
--- stg_zendesk_support_deel__tickets_field_sf_customer_tier.sql
+-- stg_zendesk_support_deel__tickets_field_sf_customer_tier
 
 {{ config(
     materialized = 'view',

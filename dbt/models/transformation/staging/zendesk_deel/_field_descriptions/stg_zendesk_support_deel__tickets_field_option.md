@@ -15,3 +15,7 @@ Shows the value option - how it shows in Database
 {% docs zendesk_support_deel_tickets_field_option__ticket_custom_field_id %} 
 Related custom field id to this option field
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets_field_option__unique_key %} 
+Unique key of model (ticket custom field id, name, value)
+{% enddocs %}

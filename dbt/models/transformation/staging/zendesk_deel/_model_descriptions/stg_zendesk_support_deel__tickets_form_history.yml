@@ -13,6 +13,13 @@ models:
       Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_forms/
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("zendesk_support_deel_tickets_form_history__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: form_id
         description: |
           {{ doc("zendesk_support_deel_tickets_form_history__form_id") }}

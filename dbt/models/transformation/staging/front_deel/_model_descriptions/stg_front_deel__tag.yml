@@ -18,6 +18,7 @@ models:
           {{ doc("stg_front_deel_tag__tag_id") }}
         tests:
           - not_null
+          - unique
 
       - name: tag_name
         description: |

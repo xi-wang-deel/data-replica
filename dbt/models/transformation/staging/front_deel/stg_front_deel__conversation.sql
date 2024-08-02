@@ -1,4 +1,4 @@
--- stg_front_deel__conversation.sql
+-- stg_front_deel__conversation
 
 {{ config(
     materialized = 'view',

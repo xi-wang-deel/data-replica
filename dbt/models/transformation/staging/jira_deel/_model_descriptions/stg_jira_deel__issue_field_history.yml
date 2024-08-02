@@ -14,6 +14,13 @@ models:
       This table contains custom field values, their historical changes, and historical changes of non-array system fields. See the [Historical changes](https://fivetran.com/docs/applications/jira#historicalchanges) section for details about how we track historical changes.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("jira_deel_issue_field_history__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: field_id
         description: |
           {{ doc("jira_deel_issue_field_history__field_id") }}

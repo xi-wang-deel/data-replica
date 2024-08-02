@@ -18,6 +18,7 @@ models:
           {{ doc("stg_front_deel_comment__comment_id") }}
         tests:
           - not_null
+          - unique
 
       - name: conversation_id
         description: |

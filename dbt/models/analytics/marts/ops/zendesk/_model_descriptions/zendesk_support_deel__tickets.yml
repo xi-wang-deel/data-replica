@@ -1374,6 +1374,6 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__updated_at") }}
 
-    - name: num_days_falcon_reported
+    - name: num_days_flagged_by_falcon
       description: |
-        {{ doc("int_zendesk_support_deel__tickets__num_days_falcon_reported") }}
+        {{ doc("int_zendesk_support_deel__tickets__num_days_flagged_by_falcon") }}

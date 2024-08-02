@@ -18,6 +18,7 @@ models:
           {{ doc("stg_front_deel_conversation__conversation_id") }}
         tests:
           - not_null
+          - unique
 
       - name: teammate_id
         description: |

@@ -1,4 +1,4 @@
--- stg_jira_deel__service.sql
+-- stg_jira_deel__service
 
 {{
   config(

@@ -31,3 +31,7 @@ True if the attachement is inserted in the message body (ie: an image in the bod
 {% docs stg_front_deel_attachment__fivetran_synced %}
 Fivetran Connector sync timestamp
 {% enddocs %}
+
+{% docs stg_front_deel_attachment__unique_key %}
+Unique key of the model (message_id, index)
+{% enddocs %}

@@ -109,7 +109,7 @@ final as (
     select
         ticket_field_history.ticket_id,
         nullif(ticket_field_history.user_id, -1) as user_id,
-        {{ dbt_utils.generate_surrogate_key(['ticket_id', 'field_name', 'ticket_field_history.updated']) }} as tickets_field_history_unique_id,
+        ticket_field_history.unique_key as tickets_field_history_unique_id,
 
         ticket_field_history.field_name::string as field_name_raw,
         coalesce(custom_fields.title, ticket_field_history.field_name)::string as field_name,

@@ -1,4 +1,4 @@
--- stg_front_deel__channel.sql
+-- stg_front_deel__channel
 
 {{ config(
     materialized = 'view',

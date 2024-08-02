@@ -12,6 +12,13 @@ models:
       This model is for storing the active records for the JIRA's request table from Deel's instance.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("jira_deel_request__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: issue_id
         description: |
           {{ doc("jira_deel_request__issue_id") }}

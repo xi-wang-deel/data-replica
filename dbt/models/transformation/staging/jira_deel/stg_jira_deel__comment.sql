@@ -1,4 +1,4 @@
--- stg_jira_deel__comment.sql
+-- stg_jira_deel__comment
 
 {{
   config(

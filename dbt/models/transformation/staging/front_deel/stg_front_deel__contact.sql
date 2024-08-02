@@ -1,4 +1,4 @@
--- stg_front_deel__contact.sql
+-- stg_front_deel__contact
 
 {{ config(
     materialized = 'view',

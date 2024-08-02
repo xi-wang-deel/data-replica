@@ -10,6 +10,7 @@ with final as (
     select
         -- IDs
         a.message_id,
+        {{ dbt_utils.generate_surrogate_key(['a.message_id', 'a.index']) }} as unique_key,
 
         -- Strings
         a.filename as attachment_file_name,

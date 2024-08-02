@@ -23,3 +23,7 @@ Boolean to indicate if the recipient has a Deel email address. This is identifie
 {% docs stg_front_deel_message_recipient__is_legalpad_recipient %}
 Boolean to indicate if the recipient has a Legalpad email address. This is identified by matching the email address with '%.%@legalpad.io'
 {% enddocs %}
+
+{% docs stg_front_deel_message_recipient__unique_key %}
+Unique key of the model (message id, contact id, index)
+{% enddocs %}

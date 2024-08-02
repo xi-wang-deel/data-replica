@@ -15,6 +15,9 @@ models:
       - name: board_id
         description: |
           {{ doc("jira_deel_board__id") }}
+        tests:
+          - not_null
+          - unique
 
       - name: board_name
         description: |

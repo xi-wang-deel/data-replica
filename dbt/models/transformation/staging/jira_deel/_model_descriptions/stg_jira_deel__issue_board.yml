@@ -13,6 +13,13 @@ models:
       Bridge table between issue and board tables.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("jira_deel_issue_board__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: board_id
         description: |
           {{ doc("jira_deel_issue_board__board_id") }}

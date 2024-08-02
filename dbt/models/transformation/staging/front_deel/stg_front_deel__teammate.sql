@@ -1,4 +1,4 @@
--- stg_front_deel__teammate.sql
+-- stg_front_deel__teammate
 
 {{ config(
     materialized = 'view',

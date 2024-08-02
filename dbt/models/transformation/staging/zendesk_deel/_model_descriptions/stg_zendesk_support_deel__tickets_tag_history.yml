@@ -18,6 +18,13 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets_tag__tag") }}
 
+      - name: unique_key
+        description: |
+          {{ doc("zendesk_support_deel_tickets_tag_history__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: tagged
         description: |
           {{ doc("zendesk_support_deel_tickets_tag_history__tagged") }}

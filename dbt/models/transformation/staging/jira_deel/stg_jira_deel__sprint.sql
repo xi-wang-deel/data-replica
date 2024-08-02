@@ -1,4 +1,4 @@
--- stg_jira_deel__sprint.sql
+-- stg_jira_deel__sprint
 
 {{
   config(

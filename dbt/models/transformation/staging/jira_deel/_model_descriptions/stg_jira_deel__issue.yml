@@ -14,9 +14,12 @@ models:
       The table contains values of non-array system fields.
 
     columns:
-      - name: id
+      - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__id") }}
+          {{ doc("jira_deel_issue__issue_id") }}
+        tests:
+          - not_null
+          - unique
 
       - name: key
         description: |

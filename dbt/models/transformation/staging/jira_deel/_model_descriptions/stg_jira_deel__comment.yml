@@ -16,6 +16,9 @@ models:
       - name: id
         description: |
           {{ doc("jira_deel_comment__id") }}
+        tests:
+          - not_null
+          - unique
 
       - name: issue_id
         description: |

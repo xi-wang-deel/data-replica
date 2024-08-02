@@ -18,6 +18,13 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets_sla_policy__sla_policy_id") }}
 
+      - name: unique_key
+        description: |
+          {{ doc("zendesk_support_deel_tickets_sla_policy_history__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: updated_at
         description: |
           {{ doc("zendesk_support_deel_tickets_sla_policy_history__updated_at") }}

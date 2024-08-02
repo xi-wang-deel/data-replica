@@ -1,4 +1,4 @@
--- stg_api_zendesk_support_deel__all_metric_events.sql
+-- stg_api_zendesk_support_deel__all_metric_events
 
 {{ config(
     materialized = 'view',

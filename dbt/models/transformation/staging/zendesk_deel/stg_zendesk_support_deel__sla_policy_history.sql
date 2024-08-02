@@ -11,6 +11,7 @@ with final as (
 
         -- IDs
         id as sla_policy_id,
+        {{ dbt_utils.generate_surrogate_key(['id', 'updated_at']) }} as unique_key,
 
         -- Strings
         title,

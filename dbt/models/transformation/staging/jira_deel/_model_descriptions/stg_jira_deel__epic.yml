@@ -15,6 +15,9 @@ models:
       - name: epic_issue_id
         description: |
           {{ doc("jira_deel_epic__id") }}
+        tests:
+          - not_null
+          - unique
 
       - name: epic_key
         description: |

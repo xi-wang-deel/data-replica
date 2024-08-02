@@ -16,6 +16,10 @@ The ID of the service desk linked to the request type.
 The issue link.
 {% enddocs %}
 
+{% docs jira_deel_request__unique_key %}
+Unique key of model (issue_id, request_type_id)
+{% enddocs %}
+
 {% docs jira_deel_request__fivetran_synced %}
 Fivetran synced timestamp.
 {% enddocs %}

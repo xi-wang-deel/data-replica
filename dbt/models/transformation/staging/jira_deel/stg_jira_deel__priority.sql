@@ -1,4 +1,4 @@
--- stg_jira_deel__priority.sql
+-- stg_jira_deel__priority
 
 {{
   config(

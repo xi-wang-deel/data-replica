@@ -1,6 +1,6 @@
 # stg_jira_deel__issue
 
-{% docs jira_deel_issue__id %}
+{% docs jira_deel_issue__issue_id %}
 Is the Database Unique Identifier for each JIRA Issue.
 {% enddocs %}
 

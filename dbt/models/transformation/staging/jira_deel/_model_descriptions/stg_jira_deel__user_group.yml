@@ -20,6 +20,13 @@ models:
         description: |
           {{ doc("jira_deel_user_group__group_name") }}
 
+      - name: unique_key
+        description: |
+          {{ doc("jira_deel_user_group__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: _fivetran_synced
         description: |
           {{ doc("jira_deel_user_group___fivetran_synced") }}

@@ -14,6 +14,13 @@ models:
       Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/#satisfaction-rating-events
 
     columns:
+      - name: satisfaction_rating_id
+        description: |
+          {{ doc("zendesk_support_deel_satisfaction_rating__satisfaction_rating_id") }}
+        tests:
+          - not_null
+          - unique
+
       - name: score
         description: |
           {{ doc("zendesk_support_deel_satisfaction_rating__score") }}

@@ -14,6 +14,13 @@ models:
       Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_fields/#list-ticket-field-options
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("zendesk_support_deel_tickets_field_history__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: field_name
         description: |
           {{ doc("zendesk_support_deel_tickets_field_history__field_name") }}

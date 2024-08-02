@@ -13,6 +13,13 @@ models:
       Front documentation link: https://dev.frontapp.com/reference/get_comments-comment-id-mentions
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_front_deel_comment_mention__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: comment_id
         description: |
           {{ doc("stg_front_deel_comment_mention__comment_id") }}

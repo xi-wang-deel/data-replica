@@ -10,7 +10,7 @@ models:
     columns:
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__id") }}
+          {{ doc("jira_deel_issue__issue_id") }}
         tests:
           - unique
           - not_null

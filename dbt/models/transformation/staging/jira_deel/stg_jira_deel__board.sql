@@ -1,4 +1,4 @@
--- stg_jira_deel__board.sql
+-- stg_jira_deel__board
 
 {{
   config(

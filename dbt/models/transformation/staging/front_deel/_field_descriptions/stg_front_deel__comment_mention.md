@@ -8,6 +8,10 @@ Comment Table Unique Identifier
 Teammate Table Unique Identifier
 {% enddocs %}
 
+{% docs stg_front_deel_comment_mention__unique_key %}
+Unique key of the model (teammate id, comment id)
+{% enddocs %}
+
 {% docs stg_front_deel_comment_mention__fivetran_synced %}
 Fivetran Connector sync timestamp
 {% enddocs %}

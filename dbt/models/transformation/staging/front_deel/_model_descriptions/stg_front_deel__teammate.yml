@@ -18,6 +18,7 @@ models:
           {{ doc("stg_front_deel_teammate__teammate_id") }}
         tests:
           - not_null
+          - unique
 
       - name: teammate_email
         description: |

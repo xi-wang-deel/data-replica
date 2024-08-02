@@ -45,6 +45,7 @@ issue_type as (
 joins as (
     select
         -- selecting the relevant fields from the joins
+        field_history.unique_key,
         field_history.issue_id,
         author.id as author_id,
         field_history.field_id as field_id,
@@ -130,7 +131,7 @@ joins as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['joins.issue_id', 'joins.field_id', 'joins.field_updated_at']) }} as unique_pk_id,
+        joins.unique_key as unique_pk_id,
         joins.issue_id,
         joins.author_id,
         joins.field_id,

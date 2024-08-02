@@ -11,6 +11,7 @@ with final as (
         -- IDs
         a.inbox_id,
         a.channel_id,
+        {{ dbt_utils.generate_surrogate_key(['a.channel_id', 'a.inbox_id']) }} as unique_key,
 
         -- Strings
 

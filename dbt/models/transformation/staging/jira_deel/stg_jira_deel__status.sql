@@ -1,4 +1,4 @@
--- stg_jira_deel__status.sql
+-- stg_jira_deel__status
 
 {{
   config(

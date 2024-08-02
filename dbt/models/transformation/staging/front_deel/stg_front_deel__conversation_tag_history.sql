@@ -11,6 +11,7 @@ with final as (
         -- IDs
         a.conversation_id,
         a.tag_id,
+        {{ dbt_utils.generate_surrogate_key(['a.conversation_id', 'a.tag_id', 'a.updated_at']) }} as unique_key,
         a.source_teammate_id,
         a.source_rule_id,
 

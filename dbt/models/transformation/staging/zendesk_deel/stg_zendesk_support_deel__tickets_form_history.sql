@@ -11,6 +11,7 @@ with final as (
 
         -- IDs
         t.id as form_id,
+        {{ dbt_utils.generate_surrogate_key(['t.id', 't.updated_at']) }} as unique_key,
 
         -- Strings
         iff(t.name in ('Employee Experience', 'HR Experience'), 'HR Experience', t.name) as name,

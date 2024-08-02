@@ -20,7 +20,7 @@ models:
 
       - name: issue_id
         description: |
-          {{ doc("jira_deel_issue__id") }}
+          {{ doc("jira_deel_issue__issue_id") }}
 
       - name: assignee_id
         description: |

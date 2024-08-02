@@ -28,3 +28,7 @@ Conversation Updated timestamp
 {% docs stg_front_deel_conversation_status_history__fivetran_synced %}
 Fivetran Connector sync timestamp
 {% enddocs %}
+
+{% docs stg_front_deel_conversation_status_history__unique_key %}
+Unique key of the model (conversation_id, status, updated_at)
+{% enddocs %}

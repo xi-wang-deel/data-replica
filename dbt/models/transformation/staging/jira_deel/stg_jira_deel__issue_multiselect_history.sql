@@ -12,6 +12,7 @@ with final as (
     select
         lower(field_id) as field_id, -- using lower alters value 'fixVersions'
         issue_id,
+        {{ dbt_utils.generate_surrogate_key(['field_id', 'issue_id', 'time', 'value']) }} as unique_key,
         time,
         _fivetran_id,
         value,

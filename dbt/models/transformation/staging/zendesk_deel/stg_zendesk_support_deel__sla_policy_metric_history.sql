@@ -11,6 +11,14 @@ with final as (
 
         -- IDs
         sla_policy_id,
+        {{ dbt_utils.generate_surrogate_key(
+            ['sla_policy_id',
+            'priority',
+            'metric',
+            'target',
+            'business_hours',
+            'index']
+        ) }} as unique_key,
 
         -- Strings
         priority,
@@ -18,6 +26,7 @@ with final as (
 
         -- Numerics
         target,
+        index,
 
         -- Booleans
         business_hours as is_business_hours,
@@ -30,6 +39,10 @@ with final as (
         -- Semi-structured data
 
     from {{ source('zendesk_support', 'sla_policy_metric_history') }}
+
+    -- qualify included to filter out rows that only have a difference in "updated_at" timestamp,
+    -- but none of the other fields change
+    qualify row_number() over (partition by unique_key order by sla_policy_updated_at desc) = 1
 
 )
 

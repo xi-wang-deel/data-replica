@@ -1,4 +1,4 @@
--- stg_jira_deel__status_category.sql
+-- stg_jira_deel__status_category
 
 {{
   config(

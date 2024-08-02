@@ -1,4 +1,4 @@
--- stg_front_deel__team.sql
+-- stg_front_deel__team
 
 {{ config(
     materialized = 'view',

@@ -16,6 +16,9 @@ models:
       - name: metric_event_id
         description: |
           {{ doc("api_zendesk_support_deel_all_metric_events__metric_event_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: ticket_id
         description: |

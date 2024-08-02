@@ -11,6 +11,11 @@ with final as (
 
         -- IDs
         t.ticket_custom_field_id,
+        {{ dbt_utils.generate_surrogate_key(
+            ['t.ticket_custom_field_id',
+            't.name',
+            't.value']
+        ) }} as unique_key,
 
         -- Strings
         t.name,

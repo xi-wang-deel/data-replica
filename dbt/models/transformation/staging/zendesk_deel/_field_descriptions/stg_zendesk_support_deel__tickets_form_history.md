@@ -27,3 +27,7 @@ Timestamp with last update
 {% docs zendesk_support_deel_tickets_form_history__created_at %} 
 Timestamp with creation time
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets_form_history__unique_key %} 
+Unique key of model (form_id, updated_at)
+{% enddocs %}

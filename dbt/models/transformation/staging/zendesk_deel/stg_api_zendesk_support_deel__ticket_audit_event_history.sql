@@ -1,4 +1,4 @@
--- stg_api_zendesk_support_deel__ticket_audit_event_history.sql
+-- stg_api_zendesk_support_deel__ticket_audit_event_history
 
 {{ config(
     materialized = 'view',
@@ -58,6 +58,9 @@ with final as (
         tags
     from
         {{ ref('zd_ticket_audit_event_history') }}
+
+    -- qualify to filter out duplicated row where audit_history_key is 2d443f275cd76ef1a65cfbcf023ce803
+    qualify row_number() over (partition by audit_history_key order by timestamp asc) = 1
 )
 
 select *

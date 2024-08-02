@@ -15,6 +15,9 @@ models:
       - name: id
         description: |
           {{ doc("jira_deel_project__id") }}
+        tests:
+          - not_null
+          - unique
 
       - name: key
         description: |

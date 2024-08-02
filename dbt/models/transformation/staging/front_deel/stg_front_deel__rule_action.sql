@@ -10,6 +10,7 @@ with final as (
     select
         -- IDs
         a.rule_id,
+        {{ dbt_utils.generate_surrogate_key(['a.rule_id', 'a.index']) }} as unique_key,
 
         -- Strings
         a.action as rule_action,

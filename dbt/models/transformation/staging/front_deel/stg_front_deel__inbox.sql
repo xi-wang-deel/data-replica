@@ -1,4 +1,4 @@
--- stg_front_deel__inbox.sql
+-- stg_front_deel__inbox
 
 {{ config(
     materialized = 'view',

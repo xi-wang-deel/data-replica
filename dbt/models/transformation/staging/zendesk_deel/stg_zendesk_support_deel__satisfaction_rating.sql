@@ -10,6 +10,7 @@ with final as (
     select
 
         -- IDs
+        sr.id as satisfaction_rating_id,
         sr.assignee_id,
         sr.requester_id,
         sr.ticket_id,

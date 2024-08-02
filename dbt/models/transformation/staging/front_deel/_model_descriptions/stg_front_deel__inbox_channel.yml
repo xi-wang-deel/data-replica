@@ -13,6 +13,13 @@ models:
       Front documentation link: https://dev.frontapp.com/reference/inboxes
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_front_deel_inbox_channel__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: inbox_id
         description: |
           {{ doc("stg_front_deel_inbox__inbox_id") }}

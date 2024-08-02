@@ -19,3 +19,7 @@ Timestamp for the moment the fivetran sync happened
 {% docs zendesk_support_deel_tickets_field_history__user_id %} 
 Unique identifier of the user that triggered the change
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets_field_history__unique_key %} 
+Unique key of model (ticket id, field name, updated at)
+{% enddocs %}

@@ -1,4 +1,4 @@
--- stg_jira_deel__epic.sql
+-- stg_jira_deel__epic
 
 {{
   config(

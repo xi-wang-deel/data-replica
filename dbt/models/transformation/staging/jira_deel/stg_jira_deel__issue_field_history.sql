@@ -32,12 +32,15 @@ issue_fields_that_matter as (
 ),
 
 final as (
-    select ifh.*
+    select
+        ifh.*,
+        {{ dbt_utils.generate_surrogate_key(['ifh.issue_id', 'ifh.field_id', 'ifh.field_updated_at']) }} as unique_key
     from
         issue_field_history as ifh
-        join issue_fields_that_matter as ifm
-            on ifh.issue_id = ifm.issue_id
-            and ifh.field_id = ifm.field_id
+        inner join issue_fields_that_matter as ifm
+            on
+                ifh.issue_id = ifm.issue_id
+                and ifh.field_id = ifm.field_id
 )
 
 select *

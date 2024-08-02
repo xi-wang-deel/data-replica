@@ -13,6 +13,7 @@ with final as (
         -- IDs
         sla.issue_id,
         sla.sla_id,
+        {{ dbt_utils.generate_surrogate_key(['sla.issue_id', 'sla.sla_id', 'sla.start_time']) }} as unique_key,
 
         -- Strings
 
@@ -44,6 +45,9 @@ with final as (
 
     from
         {{ source('jira', 'sla') }} as sla
+
+    -- qualify to remove 27 duplicate rows with only difference being elapsed time
+    qualify row_number() over (partition by unique_key order by elapsed_time desc) = 1
 )
 
 select *

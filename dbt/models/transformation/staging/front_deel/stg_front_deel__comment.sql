@@ -1,4 +1,4 @@
--- stg_front_deel__comment.sql
+-- stg_front_deel__comment
 
 {{ config(
     materialized = 'view',

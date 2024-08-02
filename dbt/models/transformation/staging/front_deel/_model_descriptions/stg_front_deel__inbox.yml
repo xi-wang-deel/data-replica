@@ -18,6 +18,7 @@ models:
           {{ doc("stg_front_deel_inbox__inbox_id") }}
         tests:
           - not_null
+          - unique
 
       - name: inbox_address
         description: |

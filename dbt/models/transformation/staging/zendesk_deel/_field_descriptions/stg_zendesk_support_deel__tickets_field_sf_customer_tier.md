@@ -11,3 +11,7 @@ Shows the custom dropdown value name
 {% docs stg_zendesk_support_deel__tickets_field_sf_customer_tier__index %} 
 Shows the custom dropdown value index in the Ticket - Tickets can have multiple values for this Dropdown
 {% enddocs %}
+
+{% docs stg_zendesk_support_deel__tickets_field_sf_customer_tier__unique_key %} 
+Unique key of the model
+{% enddocs %}

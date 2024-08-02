@@ -1,4 +1,4 @@
--- stg_front_deel__tag.sql
+-- stg_front_deel__tag
 
 {{ config(
     materialized = 'view',

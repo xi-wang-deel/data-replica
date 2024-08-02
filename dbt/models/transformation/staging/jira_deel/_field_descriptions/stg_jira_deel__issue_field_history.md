@@ -1,5 +1,9 @@
 # stg_jira_deel__issue_field_history
 
+{% docs jira_deel_issue_field_history__unique_key %}
+Unique key of the model (field_id, issue_id, field_updated_at)
+{% enddocs %}
+
 {% docs jira_deel_issue_field_history__field_id %}
 Field unique identifier
 {% enddocs %}

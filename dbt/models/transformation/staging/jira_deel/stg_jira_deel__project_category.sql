@@ -1,4 +1,4 @@
--- stg_jira_deel__project_category.sql
+-- stg_jira_deel__project_category
 
 {{
   config(

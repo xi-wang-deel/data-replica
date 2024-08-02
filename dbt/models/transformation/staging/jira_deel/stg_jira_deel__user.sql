@@ -1,4 +1,4 @@
--- stg_jira_deel__user.sql
+-- stg_jira_deel__user
 
 {{
   config(

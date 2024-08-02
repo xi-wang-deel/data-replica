@@ -13,6 +13,13 @@ models:
       this table contains array field values and their historical changes.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("jira_deel_issue_multiselect_history__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: field_id
         description: |
           {{ doc("jira_deel_issue_multiselect_history__field_id") }}

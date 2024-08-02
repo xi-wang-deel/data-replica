@@ -1,4 +1,4 @@
--- stg_jira_deel__field.sql
+-- stg_jira_deel__field
 
 {{
   config(

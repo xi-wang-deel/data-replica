@@ -14,6 +14,13 @@ models:
       Fivretran documentation link: https://developer.zendesk.com/api-reference/ticketing/business-rules/sla_policies/
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("zendesk_support_deel_tickets_sla_policy_metric_history__unique_key") }}
+        tests:
+          - not_null
+          - unique
+
       - name: sla_policy_id
         description: |
           {{ doc("zendesk_support_deel_tickets_sla_policy__sla_policy_id") }}

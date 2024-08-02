@@ -59,3 +59,7 @@ SLA stop timestamp
 {% docs jira_deel_sla___fivetran_synced %}
 Fivetran Synced Timestamp
 {% enddocs %}
+
+{% docs jira_deel_sla__unique_key %}
+Unique key of model (issue id, sla id, start time)
+{% enddocs %}

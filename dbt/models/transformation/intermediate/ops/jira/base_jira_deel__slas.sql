@@ -109,7 +109,6 @@ issue_field_history as ( -- noqa: PRS
 slas as (
     select
         _slas.*,
-        {{ dbt_utils.generate_surrogate_key(['_slas.issue_id', '_slas.sla_id', '_slas.sla_start_time']) }} as unique_key,
         field_history.field_name as sla_name,
         field_history.sla_category,
         {% set case_statements = [] %}

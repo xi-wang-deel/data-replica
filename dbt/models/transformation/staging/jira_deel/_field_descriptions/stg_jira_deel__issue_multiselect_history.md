@@ -31,3 +31,7 @@ The user who made the change.
 {% docs jira_deel_issue_multiselect_history___fivetran_synced %}
 Fivetran synced timestamp.
 {% enddocs %}
+
+{% docs jira_deel_issue_multiselect_history__unique_key %}
+Unique key of the model ('field_id', 'issue_id', 'time', 'value')
+{% enddocs %}

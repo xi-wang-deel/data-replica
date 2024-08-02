@@ -12,6 +12,7 @@ with final as (
         -- IDs
         t.ticket_id,
         t.user_id,
+        {{ dbt_utils.generate_surrogate_key(['t.ticket_id', 't.tag', 't.updated']) }} as unique_key,
 
         -- Strings
         t.tag,

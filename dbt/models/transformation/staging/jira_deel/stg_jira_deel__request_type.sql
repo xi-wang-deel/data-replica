@@ -1,4 +1,4 @@
--- stg_jira_deel__request_type.sql
+-- stg_jira_deel__request_type
 
 {{
   config(

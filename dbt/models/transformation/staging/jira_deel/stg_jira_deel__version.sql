@@ -1,4 +1,4 @@
--- stg_jira_deel__version.sql
+-- stg_jira_deel__version
 
 {{
   config(
@@ -40,5 +40,3 @@ with final as (
 
 select *
 from final
-
-

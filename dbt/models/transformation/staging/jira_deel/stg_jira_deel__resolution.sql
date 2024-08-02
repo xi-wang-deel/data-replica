@@ -1,4 +1,4 @@
--- stg_jira_deel__resolution.sql
+-- stg_jira_deel__resolution
 
 {{
   config(

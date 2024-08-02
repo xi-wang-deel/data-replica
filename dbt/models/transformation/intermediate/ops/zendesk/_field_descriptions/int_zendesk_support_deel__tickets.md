@@ -248,6 +248,6 @@ Timestamp when the ticket was first moved to 'solved' status after being escalat
 Timestamp of most recent pod tag added
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__tickets__num_days_falcon_reported %}
+{% docs int_zendesk_support_deel__tickets__num_days_flagged_by_falcon %}
 Number of days that the ticket has been flagged by Falcon. This means that the ticket has been unactioned for this many days, despite being raised in Falcon.
 {% enddocs %}

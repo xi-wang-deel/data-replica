@@ -18,6 +18,7 @@ models:
           {{ doc("stg_front_deel_contact__contact_id") }}
         tests:
           - not_null
+          - unique
 
       - name: contact_name
         description: |

@@ -15,6 +15,9 @@ models:
       - name: id
         description: |
           {{ doc("jira_deel_resolution__id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: name
         description: |

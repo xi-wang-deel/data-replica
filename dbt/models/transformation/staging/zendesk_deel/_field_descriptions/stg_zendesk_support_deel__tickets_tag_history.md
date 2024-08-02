@@ -7,3 +7,7 @@ Flags if the the ticket has a certain tag (true/false)
 {% docs zendesk_support_deel_tickets_tag_history__updated %}
 Timestamp showing when the tag was updated
 {% enddocs %}
+
+{% docs zendesk_support_deel_tickets_tag_history__unique_key %}
+Unique key of the model (ticket_id, tag, updated)
+{% enddocs %}

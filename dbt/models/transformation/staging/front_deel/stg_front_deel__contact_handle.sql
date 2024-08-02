@@ -10,6 +10,7 @@ with final as (
     select
         -- IDs
         a.contact_id,
+        {{ dbt_utils.generate_surrogate_key(['a.contact_id', 'a.handle']) }} as unique_key,
 
         -- Strings
         a.handle as contact_account,
