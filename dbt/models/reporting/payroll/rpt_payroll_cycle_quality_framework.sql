@@ -78,6 +78,7 @@ payroll_cycles as (
         pc.last_payroll_approved_at,
         pc.expected_pay_date,
         count(distinct payslips.payslip_id) as count_payslips,
+        count(distinct case when payslips.payslip_published_at is not null then payslips.payslip_id end) as count_payslips_published,
         sum(
             iff(payslips.payslip_deleted_at is not null and payslips.payslip_published_at is not null, 1, 0)
         ) as count_payslips_deleted_after_publishing,
@@ -380,7 +381,7 @@ quality as (
         coalesce(zd_tickets.tickets_per_payslip, 0) as avg_tickets_per_payslip,
 
         -- Custom Booleans for Summary Metrics
-        coalesce(pc.count_payslips = pc.count_payslips_published_on_time, false) as was_cycle_ontime,
+        coalesce(pc.count_payslips_published = pc.count_payslips_published_on_time, false) as was_cycle_ontime,
         coalesce(
             coalesce(pc.count_payslips_deleted_after_publishing, 0) = 0
             and coalesce(adj.count_payslips_with_items_adjusted_after_publishing_date, 0) = 0
