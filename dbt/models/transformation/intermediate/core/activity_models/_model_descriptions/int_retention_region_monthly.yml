@@ -2,13 +2,11 @@ version: 2
 
 models:
   - name: int_retention_region_monthly
+    meta:
+      owner: "{{ var('customer_success')['owner'] }}"
+      slack_group_id: "{{ var('customer_success')['slack_group_id'] }}"
     description: |
-      Data Owner: Monika Pavlova
-
-      DEV Owner: None
-
       This model aims to aggregate the base metrics for churn and NRR calculation into month and region.
-
     columns:
       - name: unique_key
         description: |

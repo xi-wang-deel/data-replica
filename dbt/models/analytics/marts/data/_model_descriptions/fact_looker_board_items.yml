@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_looker_board_items
+    meta:
+      owner: "{{ var('ops')['owner'] }}"
+      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
     description: |
-      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
-
-      Model Description: This model stores Looker active boards details and dashboards_ids linked to them.
-
+      This model stores Looker active boards details and dashboards_ids linked to them.
     columns:
       - name: board_id
         description: |
@@ -50,4 +50,3 @@ models:
       - name: content_updated_at
         description: |
           {{ doc("stg_looker_deel__board_items__content_updated_at") }}
-

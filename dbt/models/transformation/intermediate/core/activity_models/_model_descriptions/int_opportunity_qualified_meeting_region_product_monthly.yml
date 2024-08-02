@@ -2,6 +2,9 @@ version: 2
 
 models:
   - name: int_opportunity_qualified_meeting_region_product_monthly
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     columns:
       - name: unique_key
         tests:

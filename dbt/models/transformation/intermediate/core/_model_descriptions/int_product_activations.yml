@@ -2,14 +2,11 @@ version: 2
 
 models:
   - name: int_product_activations
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Elijah Evans, Analytics Engineering Team
-      Slack Channel ID: C053J8H89K2
-
-      DEV Owner: TBD
-
       This model is for storing last enabled at timestamps for each Organization product activations.
-
     columns:
       - name: organization_id
         description: "Unique key"

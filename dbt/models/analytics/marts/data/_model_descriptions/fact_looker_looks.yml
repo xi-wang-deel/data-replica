@@ -2,10 +2,11 @@ version: 2
 
 models:
   - name: fact_looker_looks
+    meta:
+      owner: "{{ var('ops')['owner'] }}"
+      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
     description: |
-      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
-      
-      Model Description: This table stores Looks details.
+      This table stores Looks details.
     columns:
       - name: look_id
         description: |

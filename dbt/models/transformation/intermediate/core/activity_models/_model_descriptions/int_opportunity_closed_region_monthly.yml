@@ -2,13 +2,11 @@ version: 2
 
 models:
     - name: int_opportunity_closed_region_monthly
+      meta:
+        owner: "{{ var('data_platform')['owner'] }}"
+        slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
       description: |
-        Data Owner: Petter Premberg, Revenue & Growth
-
-        Slack Channel ID: C04SEHYPA85
-
         Intermediate table for opportunity metrics by closed won month
-
       columns:
       - name: unique_key
         description: |

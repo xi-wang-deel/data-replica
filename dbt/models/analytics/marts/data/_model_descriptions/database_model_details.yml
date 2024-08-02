@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: database_model_details
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Analytics Engineering Team
-
-      Slack Channel ID: C0514AZSN9Z
       This model is for storing model description details from postgres DBs. This table unions records from the sorted, deel, netsuite, and wiki DB.
     columns:
       - name: unique_key

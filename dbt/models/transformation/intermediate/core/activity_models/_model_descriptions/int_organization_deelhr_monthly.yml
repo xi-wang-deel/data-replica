@@ -2,15 +2,11 @@ version: 2
 
 models:
   - name: int_organization_deelhr_monthly
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Analytics Engineering Team
-
-      Slack Channel ID: C0514AZSN9Z
-
-      DEV Owner: None
-
       This model aggregates a daily log of Deel HR usage by organization at the granularity of date / organization id
-
     columns:
       - name: unique_key
         description: |
@@ -74,4 +70,3 @@ models:
       - name: is_workflow_returning_after_gap
         description: |
           {{ doc("int_organization_deelhr_monthly__is_workflow_returning_after_gap") }}
- 

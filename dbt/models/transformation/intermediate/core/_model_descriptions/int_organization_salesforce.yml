@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: int_organization_salesforce
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Data Platform Team
-
-      Model Description:
-      
-      TBD
     columns:
       - name: organization_id
         description: |

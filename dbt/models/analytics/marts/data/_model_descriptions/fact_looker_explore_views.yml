@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_looker_explore_views
+    meta:
+      owner: "{{ var('ops')['owner'] }}"
+      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
     description: |
-      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
-
-      Model Description: This model stores the mapping between active explores & the views its using. 
-
+      This model stores the mapping between active explores & the views its using.
     columns:
       - name: pk
         description: |

@@ -2,9 +2,10 @@ version: 2
 
 models:
   - name: int_organization_golden_deel_monthly
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Owner: EOR Team / Data Platform Team
-
       Intermediate model that will aggregate Golden Deel stats for each month. A row in the table will represent a month, organization, business unit, and product code.
     columns:
       - name: unique_key

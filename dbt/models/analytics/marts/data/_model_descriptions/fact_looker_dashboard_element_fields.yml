@@ -2,10 +2,11 @@ version: 2
 
 models:
   - name: fact_looker_dashboard_element_fields
+    meta:
+      owner: "{{ var('ops')['owner'] }}"
+      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
     description: |
-      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
-      
-      Model Description: This model contains information about the fields used in each visual of Looker dashboards. It helps in understanding the utilization of different fields across various dashboards and visuals, enabling better data governance and optimization.
+      This model contains information about the fields used in each visual of Looker dashboards. It helps in understanding the utilization of different fields across various dashboards and visuals, enabling better data governance and optimization.
 
     columns:
       - name: pk
@@ -50,4 +51,3 @@ models:
       - name: field_usage_category
         description: |
           {{ doc("fact_looker_dashboard_element_fields__field_usage_category") }}
-

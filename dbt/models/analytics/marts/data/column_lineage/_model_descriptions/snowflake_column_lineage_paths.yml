@@ -2,12 +2,11 @@ version: 2
 
 models:
   - name: snowflake_column_lineage_paths
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Analytics Engineering Team
-      Slack Channel ID: C0514AZSN9Z
-
       Table containing column lineages in the form of an edgelist. Each source column is a dependency of the target column.
-
     columns:
       - name: node
         description: |

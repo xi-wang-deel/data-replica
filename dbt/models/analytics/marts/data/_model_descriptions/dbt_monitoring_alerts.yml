@@ -2,8 +2,10 @@ version: 2
 
 models:
   - name: dbt_monitoring_alerts
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Owner: Petter Premberg
       This model generates daily alerts when the runtime of a model is more than 5 standard
       deviations higher than the mean of the last 14 days. This can be used to send alerts via
       Slack / email to highlight that the team responsible for the model should investigate and

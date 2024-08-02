@@ -2,9 +2,10 @@ version: 2
 
 models:
   - name: int_team_profiles
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Owner: Analytics Engineering
-      TBD
     columns:
       - name: unique_key
         description: ""

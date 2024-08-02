@@ -1,13 +1,13 @@
 version: 2
 
 models:
-  - name: snowflake_sensitive_table_usage
+  - name: snowflake_sensitive_column_usage
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Analytics Engineering Team
-      Slack Channel ID: C0514AZSN9Z
-
-      Mart table containing Snowflake query history at granularity of table, user, and day. Only includes tables labeled sensitive.
-      Tables are labeled sensitive when at least one of their columns is labeled sensitive at the Postgres layer.
+      Mart table containing Snowflake query history at granularity of column, table, user, and day.
+      Only includes columns labeled sensitive at the Postgres layer.
 
     columns:
       - name: unique_key
@@ -62,4 +62,8 @@ models:
 
       - name: is_sensitive
         description: |
-          {{ doc("snowflake_table_usage__is_sensitive") }}
+          {{ doc("snowflake_column_usage__is_sensitive") }}
+
+      - name: is_explicit_select
+        description: |
+          {{ doc("snowflake_column_usage__is_explicit_select") }}

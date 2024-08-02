@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_looker_dashboards
+    meta:
+      owner: "{{ var('ops')['owner'] }}"
+      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
     description: |
-      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
-
-      Model Description: This model stores Looker active dashsboards details. 
-
+      This model stores Looker active dashsboards details.
     columns:
       - name: dashboard_id
         description: |

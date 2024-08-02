@@ -2,12 +2,12 @@ version: 2
 
 models:
   - name: int_user_profile_events_daily
-    description:  |
-        Data Owner: Hannah Webb [Central Ops]
-        
+    meta:
+      owner: "{{ var('ops')['owner'] }}"
+      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
+    description:  |        
         This table tracks the number of actions that Deel employees do on profiles on a daily basis. One row per actioner per day.
         This is primarily for Fintech and Payops team members as they carry out various payment related tasks on profiles in admin.
-
     columns:
       - name: user_id
         description: |

@@ -2,13 +2,11 @@ version: 2
 
 models:
   - name: int_organization_deelhr_daily
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Data Platform Team
-
-      DEV Owner: None
-
       This model is intended to aggegate HR activity at the day, organization, business unit, and product code granularity.
-
     columns:
       - name: unique_key
         description: |
@@ -184,6 +182,3 @@ models:
       - name: has_retained_custom_report_last_30d
         description: |
           {{ doc('int_organization_deelhr_daily__has_retained_custom_report_last_30d') }}
-
-
-

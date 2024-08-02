@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: int_looker_model_explores_views_fields
-    description: |
-      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
-      
+    meta:
+      owner: "{{ var('ops')['owner'] }}"
+      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
+    description: |      
       This table maps  Looker Models, Explores, Views and fields.
-
     columns:
       - name: pk
         description: |
@@ -158,4 +158,3 @@ models:
       - name: field_tags
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__field_tags") }}
-

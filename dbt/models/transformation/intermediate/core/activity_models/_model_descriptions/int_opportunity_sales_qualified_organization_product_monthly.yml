@@ -2,11 +2,11 @@ version: 2
 
 models:
     - name: int_opportunity_sales_qualified_organization_product_monthly
+      meta:
+        owner: "{{ var('data_platform')['owner'] }}"
+        slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
       description: |
-        Data Owner: Petter Premberg, Revenue & Growth
-
         Intermediate table for opportunity metrics by sales qualified month, organization_id, and primary product code
-
       columns:
       - name: unique_key
         description: |

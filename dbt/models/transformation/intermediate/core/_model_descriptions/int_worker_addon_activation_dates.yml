@@ -2,13 +2,11 @@ version: 2
 
 models:
   - name: int_worker_addon_activation_dates
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: AE team
-
-      DEV Owner: TBD
-
       This model is a log of activation dates of hris profile addons.
-
     columns:
       - name: organization_id
         description: |

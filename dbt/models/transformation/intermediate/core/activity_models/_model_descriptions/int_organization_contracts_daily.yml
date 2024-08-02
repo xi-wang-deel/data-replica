@@ -2,13 +2,11 @@ version: 2
 
 models:
   - name: int_organization_contracts_daily
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Data Platform Team
-
-      DEV Owner: None
-
       This model is intended to aggegate Contract activity at the day, organization, business unit, and product code granularity.
-
     columns:
       - name: unique_key
         description: |

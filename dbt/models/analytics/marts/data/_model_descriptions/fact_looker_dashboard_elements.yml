@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_looker_dashboard_elements
+    meta:
+      owner: "{{ var('ops')['owner'] }}"
+      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
     description: |
-      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
-      
-      Model Description: This model contains information about the visuals used in each Looker dashboards.
-
+      This model contains information about the visuals used in each Looker dashboards.
     columns:
       - name: pk
         description: |
@@ -42,4 +42,3 @@ models:
       - name: element_note_text
         description: |
           {{ doc("stg_looker_deel__dashboard_elements__element_note_text") }}
-

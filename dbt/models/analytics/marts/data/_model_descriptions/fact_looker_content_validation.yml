@@ -2,13 +2,13 @@ version: 2
 
 models:
   - name: fact_looker_content_validation
+    meta:
+      owner: "{{ var('ops')['owner'] }}"
+      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
     description: |
-      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
-      
-      Model Description:  This model stores which Looker views are joined to each Model from the Looker API endpoint: LookmlModelExploreField (https://developers.looker.com/api/explorer/4.0/types/LookmlModel/LookmlModelExploreJoins?sdk=py&s=explorejoins)
+      This model stores which Looker views are joined to each Model from the Looker API endpoint: LookmlModelExploreField (https://developers.looker.com/api/explorer/4.0/types/LookmlModel/LookmlModelExploreJoins?sdk=py&s=explorejoins)
 
       Model can have duplicate rows that are considered different errors by Looker.The dbt model for Looker errors may contain duplicate rows due to the JSON structure, making it impossible to perform a uniqueness test.
-
     columns:
       - name: pk
         description: |

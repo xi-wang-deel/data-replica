@@ -2,10 +2,11 @@ version: 2
 
 models:
   - name: dim_snowflake_users
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Data Platform Team
-
-      Model Description: Model for storing active snowflake user information. We provide information specific to the Snowflake system, as well as Deel Org Chart dimensions to see info by department.
+      Model for storing active snowflake user information. We provide information specific to the Snowflake system, as well as Deel Org Chart dimensions to see info by department.
       
       For each user, you will see an aggregate of Snowflake activity over the last few months.
       

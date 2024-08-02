@@ -2,9 +2,10 @@ version: 2
 
 models:
   - name: base_looker__dashboard_elements
-    description: |
-      Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
-      
+    meta:
+      owner: "{{ var('ops')['owner'] }}"
+      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
+    description: |      
       This table combines all Looker dashboards elements coming from fivetran Looker Connector and the API endpoint.
     columns:
       - name: dashboard_element_id
@@ -93,4 +94,3 @@ models:
       - name: element_pivots
         description: |
           {{ doc("stg_looker_api_deel__dashboard_elements__element_pivots") }}
-

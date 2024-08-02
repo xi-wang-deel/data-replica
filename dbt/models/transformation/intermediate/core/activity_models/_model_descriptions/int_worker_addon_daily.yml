@@ -2,15 +2,11 @@ version: 2
 
 models:
   - name: int_worker_addon_daily
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Analytics Engineering Team
-
-      Slack Channel ID: C0514AZSN9Z
-
-      DEV Owner: None
-
       This model is a daily log of active hris profile addons at the granularity of date / profile addon id
-
     columns:
       - name: unique_key
         description: "Unique key"

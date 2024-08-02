@@ -2,11 +2,10 @@ version: 2
 
 models:
   - name: int_gd_csm_scoring
+    meta:
+      owner: "{{ var('contracts')['owner'] }}"
+      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
     description: |
-      Data Owner: Maciej Szturo, EOR Team
-      Slack Channel ID: C05C6K760TA
-      Dev Owner:
-
       This model aims to assign CSM points.
 
     columns:

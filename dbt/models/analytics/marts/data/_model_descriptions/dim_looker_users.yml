@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: dim_looker_users
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Analytics Engineering Team
-
-      Slack Channel ID: C0514AZSN9Z
       This model is designed to output a row per use in our Looker. 
 
       Transformations are performed to include the highest priced role for each user. In addition, we source user metadata from the Deel Org Chart dataset.

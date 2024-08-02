@@ -2,12 +2,11 @@ version: 2
 
 models:
   - name: master_country_teams
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
-
       Mart table with ops vertical owners by country and region
-
     columns:
       - name: row_id
         description: |

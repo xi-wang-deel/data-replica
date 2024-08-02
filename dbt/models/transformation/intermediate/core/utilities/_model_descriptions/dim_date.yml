@@ -2,13 +2,11 @@ version: 2
 
 models:
   - name: dim_date
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
-      Data Owner: Analytics Engineering
-
-      DEV Owner: None
-
-      Model Description: Date dimension model containing various date-related fields.
-
+      Date dimension model containing various date-related fields.
     columns:
       - name: date
         description: |
