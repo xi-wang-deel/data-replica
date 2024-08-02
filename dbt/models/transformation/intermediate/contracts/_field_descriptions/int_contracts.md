@@ -451,3 +451,7 @@ Days between the creation of the client's legal entity and the creation of the c
 Flag indicating if the contract's termination date occurred before its creation/activation date.
 This typically happens when a terminated contract was migrated to Deel HRIS.
 {% enddocs %}
+
+{% docs int_contracts__eor_has_mobility_management_fee_revenue %}
+Flag indicating if contract generates revenue from Mobility Management Fees. Only valid for eor contracts
+{% enddocs %}

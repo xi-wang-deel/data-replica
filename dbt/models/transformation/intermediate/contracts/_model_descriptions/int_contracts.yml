@@ -1138,3 +1138,7 @@ models:
       - name: visa_type
         description: |
           {{ doc("int_deel_mobility__contract_visas__visa_type") }}
+
+      - name: eor_has_mobility_management_fee_revenue
+        description: |
+          {{ doc("int_contracts__eor_has_mobility_management_fee_revenue") }}

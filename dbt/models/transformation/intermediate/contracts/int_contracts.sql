@@ -371,6 +371,14 @@ embedded_contracts as (
         and experience_type = 'GP'
 ),
 
+mobility_flags as (
+    select
+        contract_id,
+        boolor_agg(mobility_management_fee_usd > '0') as eor_has_mobility_management_fee_revenue
+    from {{ ref('int_eor_revenues') }}
+    group by 1
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -726,6 +734,8 @@ final as (
         cr.unique_months_generating_revenue,
         cr.avg_monthly_revenue,
         cr.avg_monthly_saas_revenue_last_6_months,
+        iff(contracts.contract_type_main = 'eor' and mobility_rev.eor_has_mobility_management_fee_revenue, true, null)
+            as eor_has_mobility_management_fee_revenue,
         cr.total_revenue,
         cr.first_revenue_date
 
@@ -826,6 +836,8 @@ final as (
             on contracts.contract_id = cr.contract_id
         left join embedded_contracts as embedded
             on contracts.client_legal_entity_id = embedded.payroll_legal_entity_id
+        left join mobility_flags as mobility_rev
+            on contracts.contract_id = mobility_rev.contract_id
 
         -- Joins on Intermediate Models
         left join {{ ref('int_contract_milestone_dates') }} as milestones
