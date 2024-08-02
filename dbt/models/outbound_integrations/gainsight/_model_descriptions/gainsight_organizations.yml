@@ -387,3 +387,19 @@ models:
       - name: max_saas_arr_in_usd_in_1m_over_lifetime
         description: |
           {{ doc("export_gainsight_organizations__max_saas_arr_in_usd_in_1m_over_lifetime") }}
+
+      - name: is_deel_engage_activated
+        description: |
+          {{ doc("export_gainsight_organizations__is_deel_engage_activated") }}
+
+      - name: learning_enabled_at
+        description: |
+          {{ doc("stg_deel_public__hr_suite_organization_configurations__learning_enabled_at") }}
+
+      - name: performance_enabled_at
+        description: |
+          {{ doc("stg_deel_public__hr_suite_organization_configurations__performance_enabled_at") }}
+
+      - name: career_enabled_at
+        description: |
+          {{ doc("stg_deel_public__hr_suite_organization_configurations__career_enabled_at") }}

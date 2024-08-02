@@ -151,6 +151,7 @@ final as (
         is_deel_peo_enabled,
         is_deel_shield_enabled,
         is_deel_hr_adopted,
+        is_deel_engage_activated,
 
         -- Dates
         min_payment_date,
@@ -166,6 +167,9 @@ final as (
         min_invoice_eor_outstanding_at,
         onboarding_check_list_completed_at,
         churn_predicted_at,
+        performance_enabled_at,
+        learning_enabled_at,
+        career_enabled_at,
 
         greatest(coalesce(deleted_at, '1999-9-1'), dbt_valid_from) as updated_at,
         deleted_at

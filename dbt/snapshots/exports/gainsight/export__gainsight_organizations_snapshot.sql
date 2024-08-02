@@ -340,6 +340,15 @@
         group by 1
 
     ),
+
+    deel_engage_activation as ( -- pull in deel engage timestamps
+        select -- todo: pull activation logic from a historic activity model, once developed by product
+            organization_id,
+            performance_enabled_at,
+            learning_enabled_at,
+            career_enabled_at,
+        from {{ ref('stg_deel_public__hr_suite_organization_configurations') }}
+    ),
     -----------------------
     -----------------------
 
@@ -461,6 +470,7 @@
             o.is_deel_peo_enabled,
             o.is_deel_shield_enabled,
             gd.is_deel_hr_adopted,
+            coalesce(deel_engage.learning_enabled_at, deel_engage.performance_enabled_at, deel_engage.career_enabled_at) is not null as is_deel_engage_activated,
 
             -- Dates
             o.min_payment_date,
@@ -475,7 +485,10 @@
             -- Timestamps
             o.min_eor_overdue_invoice_due_at as min_invoice_eor_outstanding_at,
             o.onboarding_check_list_completed_at,
-            o.churn_predicted_at
+            o.churn_predicted_at,
+            deel_engage.performance_enabled_at,
+            deel_engage.learning_enabled_at,
+            deel_engage.career_enabled_at
 
         from
             organizations as o
@@ -503,6 +516,8 @@
                 on o.organization_id = mc.organization_id
             left join max_arr_per_organization as ma
                 on o.organization_id = ma.organization_id
+            left join deel_engage_activation as deel_engage
+                on o.organization_id = deel_engage.organization_id
 
     )
 

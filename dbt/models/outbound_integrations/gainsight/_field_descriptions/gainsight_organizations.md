@@ -183,3 +183,7 @@ The maximum ARR amount a client had in a month over their lifetime with Deel.
 {% docs export_gainsight_organizations__max_saas_arr_in_usd_in_1m_over_lifetime %}
 The maximum SaaS ARR amount a client had in a month over their lifetime with Deel.
 {% enddocs %}
+
+{% docs export_gainsight_organizations__is_deel_engage_activated %}
+Deel Engage is considered activated if there is a timestamp in any of its modules (performance, learning, or career).
+{% enddocs %}
