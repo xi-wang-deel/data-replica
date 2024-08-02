@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: deel_hr_user_segmentation
+    description: |
+      Data Owner: Guillermo Garcia, Deel HR Team
+      Slack Channel ID: C053J8H89K2
+
+      Dev Owner: TBD
+
+      Mart model for Deel HR user segmentation data.
+
+    columns:
+      - name: unique_record_id
+        description: |
+          {{ doc("deel_hr_user_segmentation__unique_record_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: habit_month
+        description: |
+          {{ doc("deel_hr_user_segmentation__habit_month") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("deel_hr_user_segmentation__reporting_month") }}
+
+      - name: month_diff_normalized
+        description: |
+          {{ doc("deel_hr_user_segmentation__month_diff_normalized") }}
+
+      - name: sum_total_actions
+        description: |
+          {{ doc("deel_hr_user_segmentation__sum_total_actions") }}
+
+      - name: count_features_used
+        description: |
+          {{ doc("deel_hr_user_segmentation__count_features_used") }}
+
+      - name: p25_total_actions
+        description: |
+          {{ doc("deel_hr_user_segmentation__p25_total_actions") }}
+
+      - name: p50_total_actions
+        description: |
+          {{ doc("deel_hr_user_segmentation__p50_total_actions") }}
+
+      - name: p75_total_actions
+        description: |
+          {{ doc("deel_hr_user_segmentation__p75_total_actions") }}
+
+      - name: p25_features_used
+        description: |
+          {{ doc("deel_hr_user_segmentation__p25_features_used") }}
+
+      - name: p50_features_used
+        description: |
+          {{ doc("deel_hr_user_segmentation__p50_features_used") }}
+
+      - name: p75_features_used
+        description: |
+          {{ doc("deel_hr_user_segmentation__p75_features_used") }}
+
+      - name: user_segment
+        description: |
+          {{ doc("deel_hr_user_segmentation__user_segment") }}
