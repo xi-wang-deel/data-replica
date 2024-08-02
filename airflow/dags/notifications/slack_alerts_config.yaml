@@ -479,3 +479,11 @@
   channel: C06FPFFQKS9
   message: ''
   query_path: alert_queries/data_platform/snowflake_security/snowflake_admin_usage.sql
+
+- name: test_snowflake_warehouse_change
+  owner: Data Platform
+  type: query_output_to_message
+  schedule_interval: '0 1 * * *'
+  channel: C06FPFFQKS9
+  message: ''
+  query_path: alert_queries/data_platform/snowflake_security/snowflake_warehouse_change.sql
