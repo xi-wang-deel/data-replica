@@ -55,11 +55,11 @@ last_org_per_profile_invoice as (
 ),
 
 opportunity_domains as (
-    select distinct split_part(split_part(c.contact_email, '@', 2), '.', 1) as opp_domain
+    select distinct split_part(split_part(o.email, '@', 2), '.', 1) as opp_domain
     from
-        {{ ref('active_salesforce_opportunities') }} as o
-        inner join {{ ref('active_salesforce_contacts') }} as c
-            on o.account_id = c.account_id
+        {{ ref('stg_salesforce_deel__contacts') }} as o
+        inner join {{ ref('stg_salesforce_deel__opportunity_contact_roles') }} as c
+            on o.contact_id = c.contact_id
 ),
 
 first_profile_with_domain as (
@@ -73,11 +73,11 @@ first_profile_with_domain as (
 
 clean_sf_contact_info as (
     select distinct
-        ssc.contact_email,
-        first_value(ssc.contact_id) over (partition by ssc.contact_email order by ssc.created_date desc) as last_sf_contact_id
-    from {{ ref('active_salesforce_contacts') }} as ssc
+        ssc.email as contact_email,
+        first_value(ssc.contact_id) over (partition by ssc.email order by ssc.contact_created_at desc) as last_sf_contact_id
+    from {{ ref('stg_salesforce_deel__contacts') }} as ssc
     where
-        ssc.contact_email is not null
+        ssc.email is not null
         and ssc.contact_id is not null
 ),
 
@@ -154,12 +154,12 @@ contractor_files_count as (
 firstbase_leads as (
     select
         sf.lead_id,
-        sf.lead_email,
-        sf.partner_ref_code
-    from {{ ref('active_salesforce_leads') }} as sf
+        sf.email as lead_email,
+        sf.partner_lead_source as partner_ref_code
+    from {{ ref('stg_salesforce_deel__leads') }} as sf
     where
-        sf.partner_ref_code = 'firstbaseapi'
-        and sf.lead_email not like '%deel%'
+        sf.partner_lead_source = 'firstbaseapi'
+        and sf.email not like '%deel%'
 ),
 
 users_with_employee_and_contractor_profiles as (

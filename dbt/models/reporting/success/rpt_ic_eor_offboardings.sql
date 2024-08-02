@@ -21,15 +21,15 @@ with organization_csm as ( -- grab all org data and join to user in order to gra
         dim_org.organization_id,
         dim_org.name as organization_name,
         dim_org.account_csm_segment,
-        sales_u.user_name as csm,
-        sales_m.user_name as csm_manager,
-        sales_o.user_name as account_owner
+        sales_u.name as csm,
+        sales_m.name as csm_manager,
+        sales_o.name as account_owner
     from {{ ref('dim_organization') }} as dim_org
-        left join {{ ref('active_salesforce_users') }} as sales_u
+        left join {{ ref('stg_salesforce_deel__users') }} as sales_u
             on dim_org.csm_id = sales_u.user_id
-        left join {{ ref('active_salesforce_users') }} as sales_m
+        left join {{ ref('stg_salesforce_deel__users') }} as sales_m
             on sales_u.manager_id = sales_m.user_id
-        left join {{ ref('active_salesforce_users') }} as sales_o
+        left join {{ ref('stg_salesforce_deel__users') }} as sales_o
             on dim_org.owner_id = sales_o.user_id
 ),
 
