@@ -1,4 +1,5 @@
 from airflow.decorators import dag, task
+from airflow.operators.bash import BashOperator
 from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
@@ -6,7 +7,6 @@ from deel_custom_packages.utils.slack_utils import slack
 from fivetran_provider_async.operators import FivetranOperator
 import logging
 import os
-import subprocess
 import yaml
 
 
@@ -37,6 +37,11 @@ for dbt_run in dbt_configs:
 
     sla_miss_callback = slack.send_miss_sla if sla_time_minutes else None
     sla_time_minutes = timedelta(minutes=sla_time_minutes) if sla_time_minutes else None
+
+    if custom_dbt_command:
+        dbt_command = custom_dbt_command
+    else:
+        dbt_command = f"dbt --use-experimental-parser build -s tag:{dbt_models_tags} {DBT_CONFIG}"
 
     default_args = {
         "owner": owner,
@@ -97,22 +102,12 @@ for dbt_run in dbt_configs:
             execution_timeout=timedelta(minutes=60),
         )
 
-        @task(
-            on_failure_callback=slack.send_dbt_failure_alert, trigger_rule="one_success"
+        t_run_dbt_models = BashOperator(
+            task_id="run_dbt_models",
+            bash_command=dbt_command,
+            on_failure_callback=slack.send_dbt_failure_alert,
+            trigger_rule="one_success",
         )
-        def run_dbt_models(dbt_models_tags: str = None, custom_dbt_command: str = None):
-            """
-            Executed a dbt command
-            """
-            if custom_dbt_command:
-                dbt_command = custom_dbt_command
-            else:
-                dbt_command = f"dbt --use-experimental-parser build -s tag:{dbt_models_tags} {DBT_CONFIG}"
-            logging.info(f"running the dbt command: {dbt_command}")
-            result = subprocess.run(
-                dbt_command, shell=True, check=True, text=True, capture_output=True
-            )
-            return result.stdout.strip()
 
         @task
         def end_task():
@@ -125,7 +120,6 @@ for dbt_run in dbt_configs:
         t_download_manifest = download_manifest()
         t_check_fivetran_connector = check_fivetran_connector(connector_id=connector_id)
         t_skip_fivetran_refresh = skip_fivetran_refresh()
-        t_run_dbt_models = run_dbt_models(dbt_models_tags, custom_dbt_command)
         t_end_task = end_task()
 
         (
