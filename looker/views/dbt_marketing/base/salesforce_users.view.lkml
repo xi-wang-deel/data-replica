@@ -102,6 +102,8 @@ view: salesforce_users {
     group_label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %}"
     type: string
     sql: ${TABLE}."SEGMENT" ;;
+    # alias: [account_owner.segment_clean]
+
   }
 
   dimension: seniority_level {
@@ -139,7 +141,7 @@ view: salesforce_users {
     label: "Created"
     # hidden: yes
     type: time
-    timeframes: [date]
+    timeframes: [date, month]
     sql: CAST(${TABLE}."USER_CREATED_AT" AS TIMESTAMP_NTZ) ;;
   }
 

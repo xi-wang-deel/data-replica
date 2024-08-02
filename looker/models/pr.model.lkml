@@ -8,6 +8,7 @@ include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
 include: "../views/dbt_okrs/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_marketing/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -45,7 +46,7 @@ explore: child_invoices {
   }
 
   join: account_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: full_outer
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;

@@ -22,6 +22,7 @@ include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
+include: "../views/dbt_marketing/*/*.view.lkml"
 include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
 include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
 
@@ -43,7 +44,7 @@ explore: eor_contracts_base {
   #   sql_on: ${eor_contracts_base.contract_id} = ${dim_eor_contracts.contract_id} ;;
   # }
   join: account_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${contract.account_owner_id} = ${account_owner.user_id} ;;

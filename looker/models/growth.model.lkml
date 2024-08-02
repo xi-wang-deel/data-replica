@@ -7,7 +7,6 @@ include: "../views/dbt_postgres_rds/dim_user.view.lkml"
 include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/dbt_marketing/base/*.view.lkml"
 include: "../views/dbt_marketing/refined/*.view.lkml"
-include: "../views/dbt_sales/dim_salesforce_user.view.lkml"
 include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
 
 include: "../views/dbt_revenue/organization_monthly_growth_revenue.view.lkml"
@@ -83,7 +82,7 @@ explore: inbound_leads {
   }
 
   join: lead_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${inbound_leads.owner_id} = ${lead_owner.user_id} ;;
@@ -469,7 +468,7 @@ explore: gtm_funnel_action_date {
   }
 
   join: lead_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${gtm_funnel_action_date.owner_id} = ${lead_owner.user_id} ;;

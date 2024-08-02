@@ -2,6 +2,7 @@ connection: "snowflake_analytics"
 
 include: "/looker/views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_marketing/*/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
@@ -41,15 +42,14 @@ explore: fact_organization_product_monthly {
     relationship: many_to_one
     sql_on: ${fact_organization_product_monthly.organization_id} = to_char(${dim_organization.organization_id}) ;;
   }
-  join: dim_salesforce_user {
+  join: salesforce_users {
     view_label: ">>> Account Owner Dimensions"
-    from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_organization_product_monthly.account_owner_id} = ${dim_salesforce_user.user_id} ;;
+    sql_on: ${fact_organization_product_monthly.account_owner_id} = ${salesforce_users.user_id} ;;
   }
   join: dim_salesforce_user_csm {
-    from: dim_salesforce_user
+    from: salesforce_users
     view_label: ">>> CSM Dimensions"
     type: left_outer
     relationship: many_to_one

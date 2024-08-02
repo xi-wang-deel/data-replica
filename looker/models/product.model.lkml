@@ -25,7 +25,7 @@ include: "../views/dbt_payroll/*/*/*.view.lkml"
 include: "../views/dbt_contracts/base/*.view.lkml"
 include: "../views/dbt_core/*/*.view.lkml"
 include: "../views/dbt_core/*/*.view.lkml"
-
+include: "../views/dbt_marketing/*/*.view.lkml"
 
 
 ################
@@ -925,7 +925,7 @@ explore: golden_deel {
   }
 
   join: customer_success_manager {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${organizations.csm_id} = ${customer_success_manager.user_id} ;;
@@ -967,7 +967,7 @@ explore: golden_deel_history {
   }
 
   join: customer_success_manager {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${organizations.csm_id} = ${customer_success_manager.user_id} ;;
