@@ -53,6 +53,10 @@ admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admi
         cc.sync_reference,
         bp.id as period_id,
         cc.status as contract_status,
+        concat(
+            cc.id,
+            '(' || left(cc.status, 1) || ')'
+        ) as contract_id_with_status,
         cc.billing_frequency,
         cc.created_at as contract_created_at,
         cc.start_date::date as contract_start_date,
@@ -81,7 +85,7 @@ admin_of_grouped as ( -- Groups admin contracts on opportunity level
         organization_id,
         sync_reference as opportunity_id,
         not booland_agg(contract_status in ('CANCELLED', 'TERMINATED')) as has_valid_contract,
-        listagg(distinct prepaid_billing_client_contract_id, ', ') within group (order by prepaid_billing_client_contract_id) as prepaid_contract_ids,
+        listagg(distinct contract_id_with_status, ', ') within group (order by contract_id_with_status) as prepaid_contract_ids,
         min(contract_created_at) as first_contract_created_at,
         min(iff(invoice_status not in ('failed', 'refunded'), invoice_paid_at, null)) as first_payment_at
     from admin_prepaid_contract_periods
@@ -403,13 +407,20 @@ original as ( -- Joins owner data and stipulates crediting rules
         {{ dbt_utils.generate_surrogate_key(['dc.organization_id', 'dc.opportunity_id', 'dc.product_name_sfdc', 'dc.crediting_owner_type']) }} as uid, -- noqa
 
         -- Fields for Credit Audit
-        (
-            dc.is_product_credit_eligible
-            {# dc.is_signed and #}
-            and dc.is_synced
-            and dc.is_payment_initiated
-            and dc.has_valid_contract
-        ) as is_credited,
+        case
+            when dc.crediting_owner_type = 'CORE'
+                then (
+                    dc.is_product_credit_eligible
+                    and dc.is_synced
+                    and dc.is_payment_initiated
+                    and dc.has_valid_contract
+                )
+            when dc.crediting_owner_type = 'SPECIALIST'
+                then (
+                    dc.is_product_credit_eligible
+                    and dc.has_valid_contract
+                )
+        end as is_credited,
         dc.is_product_credit_eligible,
         dc.is_signed,
         dc.is_synced,
