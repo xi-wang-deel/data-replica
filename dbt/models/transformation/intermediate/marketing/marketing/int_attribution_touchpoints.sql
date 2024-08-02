@@ -19,15 +19,25 @@ with prospects as (
 
 sf_touches as (
     select
-        *,
-        case when status in ('Downloaded Content', 'Downloaded') then 1 end as is_download_status
+        campaign_id as salesforce_campaign_id,
+        utm_source,
+        utm_medium,
+        utm_campaign,
+        utm_content,
+        utm_term,
+        created_at,
+        event_date,
+        case when status in ('Downloaded Content', 'Downloaded') then 1 end as is_download_status,
+        contact_id as contact_id,
+        lead_id as lead_id,
+        max(contact_id is not null) over (partition by lead_id) as has_contact
     from {{ ref('stg_salesforce_deel__campaign_members') }}
     where created_at >= '2023-01-01'
 ),
 
 sf_campaigns as (
     select
-        campaign_id,
+        campaign_id as salesforce_campaign_id,
         campaign_name,
         is_event,
         case when is_download_campaign then 1 end as downloads,
@@ -101,9 +111,9 @@ website_touchpoints as (
 campaign_touchpoints as (
     select
         coalesce(prospects_contacts.prospect_id, prospects_leads.prospect_id) as prospect_id,
-        prospects_contacts.contact_id,
-        prospects_contacts.account_id,
-        sf_touches.campaign_id as salesforce_campaign_id,
+        max(prospects_contacts.contact_id) as contact_id,
+        max(prospects_contacts.account_id) as account_id,
+        sf_touches.salesforce_campaign_id,
         'salesforce' as touchpoint_source,
         sf_touches.utm_source,
         sf_touches.utm_medium,
@@ -121,14 +131,14 @@ campaign_touchpoints as (
     from
         sf_touches
         inner join sf_campaigns
-            on sf_touches.campaign_id = sf_campaigns.campaign_id
+            on sf_touches.salesforce_campaign_id = sf_campaigns.salesforce_campaign_id
         left join prospects as prospects_contacts
             on
                 sf_touches.contact_id is not null
                 and sf_touches.contact_id = prospects_contacts.contact_id
         left join prospects as prospects_leads
             on
-                sf_touches.contact_id is null
+                sf_touches.has_contact = false
                 and sf_touches.lead_id = prospects_leads.lead_id --noqa
     group by all
 ),
