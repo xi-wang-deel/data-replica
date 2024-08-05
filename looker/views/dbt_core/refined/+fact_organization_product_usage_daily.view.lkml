@@ -130,7 +130,7 @@ view: +fact_organization_product_usage_daily {
           when ${output_metric_name} = 'pct_orgs_w_prefunded_balance' then '% orgs with prefunded balance'
           when ${output_metric_name} = 'pct_orgs_w_paid_netx_fee' then '% orgs with paid NetX fee'
           when ${output_metric_name} = 'pct_contracts_active_w_autopay_enabled' then '% active contracts with autopay enabled'
-          when ${output_metric_name} = 'deel_ai_conversations_last_90_days' then '# Deel AI conversations - last 90 days'
+          when ${output_metric_name} = 'pct_orgs_has_deel_ai_conversation_last_30_days' then '% orgs has Deel AI conversation - last 30 days'
           when ${output_metric_name} = 'pct_orgs_using_integrations_accounting' then '% orgs using Accounting Integrations'
           when ${output_metric_name} = 'pct_orgs_using_integrations_ats' then '% orgs using ATS Integrations'
           when ${output_metric_name} = 'pct_orgs_using_integrations_calendar' then '% orgs using Calendar Integrations'
