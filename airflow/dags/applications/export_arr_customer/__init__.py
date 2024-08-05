@@ -52,6 +52,7 @@ def export_arr_customer():
         sql="export.sql",
         database="RAW",
         schema="API",
+        role="unloader",
     )
 
     @task

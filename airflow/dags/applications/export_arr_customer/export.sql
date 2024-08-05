@@ -1,5 +1,6 @@
-use schema raw.api;   
-use warehouse loading;      
+use schema raw.api;
+use role unloader;
+use warehouse integrations;      
 COPY INTO @s3_stage_looker_exports/ARR_customer.csv from 
 (with cte_total as(
 SELECT coalesce(organization_id::varchar,''NULL'') as "Organization ID",     
