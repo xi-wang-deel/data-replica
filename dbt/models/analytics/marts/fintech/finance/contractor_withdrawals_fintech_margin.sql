@@ -254,11 +254,11 @@ nium_airwallex_payment_provider as (
             else 'other_deel_card'
         end as payment_provider_name_deel_card
 
-    from {{ ref('withdrawals') }} as w --to be referenced to transformation model
-        left join {{ ref('fact_transactions') }} as t --to be referenced to transformation model
+    from {{ ref('withdrawals') }} as w
+        left join {{ ref('int_transactions') }} as t
             on w.transaction_id = t.transaction_id
         left join {{ ref('int_deel_card_transactions') }} as c
-            on t.card_transaction_id = c.card_transaction_id
+            on t.deel_card_tx_id = c.card_transaction_id
     where c.card_issuer_id is not null
 ),
 
@@ -273,7 +273,7 @@ final as (
         t.reconciliation_id as tms_reconciliation_id,
         t.financial_account_id as tms_financial_account_id,
         p.payment_id as payment_id,
-        trx.card_transaction_id as card_transaction_id,
+        trx.deel_card_tx_id as card_transaction_id,
 
         -- Strings
         w.payment_method,
@@ -464,12 +464,12 @@ final as (
             on p.transaction_id = r.transaction_id
         left join cte_to_flag_deel_contractors as c
             on w.withdrawer_profile_id = c.contractor_profile_id
-        left join {{ ref('fact_transactions') }} as trx --to be referenced to transformation model
+        left join {{ ref('int_transactions') }} as trx
             on w.transaction_id = trx.transaction_id
         left join cards_revenues as rcard
-            on trx.card_transaction_id = rcard.card_transaction_id
+            on trx.deel_card_tx_id = rcard.card_transaction_id
         left join {{ ref('int_deel_card_transactions') }} as cards
-            on trx.card_transaction_id = cards.card_transaction_id
+            on trx.deel_card_tx_id = cards.card_transaction_id
         left join nium_airwallex_payment_provider as na
             on w.withdrawal_id = na.withdrawal_id
 )

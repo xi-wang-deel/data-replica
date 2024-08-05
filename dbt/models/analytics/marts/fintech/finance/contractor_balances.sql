@@ -53,12 +53,12 @@ transaction_history as ( --base fact_transaction table excluding amount = 0 and 
         t.transaction_id,
         t.profile_id,
         t.transaction_type,
-        t.transaction_currency,
+        t.currency as transaction_currency,
 
         -- This logic is actually INCORRECT in general, as there are transactions that do not adhere to this!
         -- An example is currency conversion, contract_id: -206
         -- Transform amounts to negative if it's a pay_out:
-        case when t.transaction_type = 'pay_out' then -1 * t.amount_local_currency else t.amount_local_currency end as amount_local_currency,
+        case when t.transaction_type = 'pay_out' then -1 * abs(t.amount) else abs(t.amount) end as amount_local_currency,
         case when t.transaction_type = 'pay_out' then -1 * t.amount_usd else t.amount_usd end as amount_usd,
 
         t.created_at,
@@ -68,13 +68,13 @@ transaction_history as ( --base fact_transaction table excluding amount = 0 and 
             when c.transaction_id is not null then coalesce(c.withdrawal_paid_at, t.created_at)
             else t.created_at
         end as paid_at
-    from {{ ref('fact_transactions') }} as t
+    from {{ ref('int_transactions') }} as t
         left join contractor_withdrawals_fintech_margin as c
             on t.transaction_id = c.transaction_id
     where
         true
         and t.profile_id > 0
-        and amount_local_currency != 0
+        and abs(t.amount) != 0
 ),
 
 transaction_history_with_cumulative_sums as (
@@ -279,17 +279,17 @@ base_cards as (
         t.transaction_id
 
     from {{ ref('int_deel_card_transactions') }} as c
-        inner join {{ ref('fact_transactions') }} as t --to be referenced to transformation
-            on c.card_transaction_id = t.card_transaction_id
+        inner join {{ ref('int_transactions') }} as t --to be referenced to transformation
+            on c.card_transaction_id = t.deel_card_tx_id
 ),
 
 repayment_rates as (
     select
         ft.repayment_id,
-        ft.transaction_currency,
+        ft.currency as transaction_currency,
         ft.transaction_type,
         pr.currency_rates
-    from {{ ref('fact_transactions') }} as ft --to be referenced to transformation
+    from {{ ref('int_transactions') }} as ft
         inner join {{ ref('stg_deel_public__repayments') }} as pr
             on ft.repayment_id = pr.repayment_id
     where
@@ -314,7 +314,7 @@ coalesce_repayments as (
     select
         advance_id,
         repayment_id
-    from {{ ref('fact_transactions') }} --to be referenced to transformation
+    from {{ ref('int_transactions') }}
     where
         advance_id is not null
         and repayment_id is not null
@@ -334,7 +334,7 @@ base_refunds as (
     from {{ ref('fintech_margin_refund_payin') }} as rp
         left join {{ ref('base_invoices') }} as fi
             on rp.invoice_id = fi.parent_invoice_id
-        left join {{ ref('fact_transactions') }} as ft --to be referenced to transformation
+        left join {{ ref('int_transactions') }} as ft
             on fi.invoice_id = ft.invoice_id
 ),
 
@@ -401,7 +401,7 @@ base_contractors_balance as (
             on dp.last_organization_id = do.organization_id
         left join active_contracts as ac
             on cb.profile_id = ac.contractor_profile_id
-        left join {{ ref('fact_transactions') }} as ft --to be referenced to transformation
+        left join {{ ref('int_transactions') }} as ft
             on cb.transaction_id = ft.transaction_id
         left join coalesce_repayments as cr
             on ft.repayment_id = cr.repayment_id
@@ -453,14 +453,13 @@ base_deel_advance as (
     from base_contractors_balance as cb
         left join {{ ref('int_deel_advances') }} as da
             on cb.advance_id = da.advance_id
-        left join {{ ref('fact_transactions') }} as ft --to be referenced to transformation
-            --only used to join repayment rates
+        left join {{ ref('int_transactions') }} as ft --only used to join repayment rates
             on cb.transaction_id = ft.transaction_id
         left join base_repayment_rates as rr
             on
                 ft.repayment_id = rr.repayment_id
                 and ft.transaction_type = rr.transaction_type
-                and ft.transaction_currency = rr.transaction_currency
+                and ft.currency = rr.transaction_currency
     where
         cb.is_deel_advance = true
 ),

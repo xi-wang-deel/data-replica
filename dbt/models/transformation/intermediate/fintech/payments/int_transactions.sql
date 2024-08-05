@@ -40,15 +40,94 @@ invoices as (
         invoice_id,
         invoice_oid,
         team_id,
-        contract_id
+        contract_id,
+        currency_rates,
+        payment_method
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
 contracts as (
     select
         contract_id,
-        team_id
+        team_id,
+        country
     from {{ ref('stg_deel_public__contract') }}
+),
+
+conversion as (
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
+),
+
+withdrawals as (
+    select *
+    from {{ ref('stg_deel_public__withdrawal') }}
+),
+
+team as (
+    select *
+    from {{ ref('base_team') }}
+),
+
+profile as (
+    select *
+    from {{ ref('stg_deel_public__profile') }}
+),
+
+withdraw_method as (
+    select *
+    from {{ ref('stg_deel_public__withdraw_method') }}
+),
+
+joined_cte as (
+    select
+        t.transaction_id,
+        t.profile_id,
+        t.contract_id,
+        i.invoice_id,
+        i.invoice_oid,
+        coalesce(i.team_id, c.team_id, c2.team_id) as team_id,
+        c.country as transaction_country,
+        wi.country as withdrawal_country,
+        p.country as profile_country,
+        coalesce(i.payment_method, wi.used_psp, wm.payment_method) as used_psp,
+        t.advance_id,
+        t.item_id,
+        t.deel_card_tx_id,
+        t.repayment_id,
+        t.transaction_type,
+        t.currency,
+        t.amount,
+        iff(t.currency in ('USD', 'USDC'), 1, coalesce(i.currency_rates['rates'][t.currency], wi.rates['rates'][t.currency], fx.fx_rate)::numeric(38, 8)) as currency_fx_rate, -- apply conversion directly here
+        t.pending,
+        t.completed_at,
+        t.created_at,
+        t.updated_at,
+        t.deleted_at,
+        t._fivetran_synced
+    from
+        transactions as t
+        left join invoices as i
+            on try_to_number(t.item_id) = i.invoice_id
+        left join contracts as c
+            on i.contract_id = c.contract_id
+        left join contracts as c2
+            on t.contract_id = c2.contract_id
+        left join conversion as fx
+            on
+                t.currency = fx.to_currency
+                and t.created_at::date = fx.conversion_date
+        left join withdrawals as wi
+            on t.transaction_id = wi.transaction_id
+        left join withdraw_method as wm
+            on wi.transaction_id = wm.withdraw_method_id
+        left join profile as p
+            on t.profile_id = p.profile_id
+
 ),
 
 final as (
@@ -57,9 +136,9 @@ final as (
         t.transaction_id,
         t.profile_id,
         t.contract_id,
-        i.invoice_id,
-        i.invoice_oid,
-        coalesce(i.team_id, c.team_id, c2.team_id) as team_id,
+        t.invoice_id,
+        t.invoice_oid,
+        t.team_id,
         t.advance_id,
         t.item_id,
         t.deel_card_tx_id,
@@ -68,10 +147,12 @@ final as (
         -- Strings
         t.transaction_type,
         t.currency,
-
+        coalesce(t.transaction_country, t.withdrawal_country, bt.country, t.profile_country, 'Unknown') as transaction_country,
+        t.used_psp,
         -- Numerics
         t.amount,
-
+        t.currency_fx_rate, -- apply conversion directly here
+        abs(t.amount) / t.currency_fx_rate as amount_usd,
         -- Booleans
         t.pending,
 
@@ -85,14 +166,14 @@ final as (
         t._fivetran_synced
 
         -- Semi-structured data
-    from
-        transactions as t
-        left join invoices as i
-            on try_to_number(t.item_id) = i.invoice_id
-        left join contracts as c
-            on c.contract_id = i.contract_id
-        left join contracts as c2
-            on c2.contract_id = t.contract_id
+    from joined_cte as t
+        left join team as bt
+            on t.team_id = bt.team_id
+    where {{ filter_out_test_data(profile_id_field = 't.profile_id',
+                                contract_id_field = 't.contract_id',
+                                team_id_field = 't.team_id') }}
+
+
 )
 
 select *

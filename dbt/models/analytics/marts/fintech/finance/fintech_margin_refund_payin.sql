@@ -31,7 +31,7 @@ base_refund as (
         w.withdrawal_amount_usd,
         w.transaction_amount
 
-    from {{ ref('fact_transactions') }} as ft
+    from {{ ref('int_transactions') }} as ft
         left join {{ ref('fact_withdrawals') }} as w
             on w.transaction_id::string = ft.transaction_id::string
     where

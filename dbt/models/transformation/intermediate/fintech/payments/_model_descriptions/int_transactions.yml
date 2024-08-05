@@ -91,3 +91,11 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_public__transactions___fivetran_synced") }}
+
+      - name: currency_fx_rate
+        description: |
+          {{ doc("fact_transactions__currency_fx_rate") }}
+
+      - name: used_psp
+        description: |
+          {{ doc("fact_transactions__used_psp") }}
