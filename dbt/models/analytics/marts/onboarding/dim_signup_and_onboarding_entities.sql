@@ -1,4 +1,4 @@
--- dim_signup_and_onboarding_organizations.sql
+-- dim_signup_and_onboarding_entities.sql
 
 {{ config(
     materialized = 'table',
@@ -25,6 +25,7 @@ with final as (
         dso.upload_registration_documents_step_at,
 
         -- booleans
+        dso.is_new_gp_onboarding,
         dso.is_activate_global_payroll_step_completed,
         dso.is_add_your_people_step_completed,
         dso.is_first_payroll_cycle_step_completed,

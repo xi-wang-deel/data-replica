@@ -13,16 +13,19 @@ with step_durations as (
         onboarding_step_id,
         organization_id,
         current_step,
-        cs_customer_tier,
         checklist_type,
         current_step_completed_at,
         organization_created_at,
+        is_new_setup_basics_onboarding,
+        is_new_deel_hr_onboarding,
         'organization' as profile_type,
-        lag(current_step) over (partition by organization_id order by current_step_completed_at asc) as previous_step,
-        lag(current_step_completed_at) over (partition by organization_id order by current_step_completed_at asc) as previous_step_completed_at,
+        lag(current_step) over (partition by organization_id, checklist_type order by current_step_completed_at asc) as previous_step,
+        lag(current_step_completed_at)
+            over (partition by organization_id, checklist_type order by current_step_completed_at asc)
+            as previous_step_completed_at,
         datediff(
             second,
-            lag(current_step_completed_at) over (partition by organization_id order by current_step_completed_at asc),
+            lag(current_step_completed_at) over (partition by organization_id, checklist_type order by current_step_completed_at asc),
             current_step_completed_at
         ) as seconds_spent_at_each_step
     from {{ ref('int_organization_onboarding_steps') }}
@@ -33,10 +36,11 @@ final as (
         onboarding_step_id,
         organization_id,
         current_step,
-        cs_customer_tier,
         checklist_type,
         current_step_completed_at,
         organization_created_at,
+        is_new_setup_basics_onboarding,
+        is_new_deel_hr_onboarding,
         profile_type,
         previous_step,
         previous_step_completed_at,

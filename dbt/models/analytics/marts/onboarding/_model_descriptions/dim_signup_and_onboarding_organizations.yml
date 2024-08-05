@@ -192,7 +192,11 @@ models:
       - name: is_signup_completed
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__is_signup_completed") }}
-      
+
+      - name: is_deel_hr_onboarded_using_new_framework
+        description: |
+          {{ doc("int_organization_onboarding_steps__is_new_deel_hr_onboarding") }}
+
       - name: is_onboarded_using_new_framework
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_onboarded_using_new_framework") }}
+          {{ doc("int_organization_onboarding_steps__is_new_setup_basics_onboarding") }}

@@ -43,6 +43,9 @@ base_steps as (
             on checklist.entity_id = entity_data.entity_id
         inner join {{ ref('stg_deel_onboarding__steps') }} as step
             on checklist.checklist_id = step.checklist_id
+        inner join {{ ref('stg_deel_onboarding__default_steps') }} as de_step
+            on step.default_step_id = de_step.default_step_id
+    where de_step.title != 'Create client account'
 ),
 
 invoice_data_orgs as (
@@ -77,7 +80,7 @@ pivot_checklist_completions as (
         organization_id,
         {% for checklist_type in checklist_types %}
             max(case when checklist_type = '{{ checklist_type }}' then onboarding_completed_at end) as {{ checklist_type }}_completed_at
-            {% if not loop.last %}, {% endif %}
+        {% if not loop.last %}, {% endif %}
         {% endfor %}
     from completed_checklists
     group by organization_id
@@ -89,7 +92,7 @@ pivot_earliest_step as (
         {% for checklist_type in checklist_types %}
             max(case when checklist_type = '{{ checklist_type }}' then earliest_step_completed_at end)
                 as earliest_{{ checklist_type }}_step_completed_at
-            {% if not loop.last %}, {% endif %}
+        {% if not loop.last %}, {% endif %}
         {% endfor %}
     from earliest_step_per_org
     group by organization_id
@@ -106,10 +109,14 @@ pivot_steps as (
         {% for step in steps %}
             {{ step }}_step_at is not null as is_{{ step }}_step_completed,
         {% endfor %}
-        max(current_step = 'first_profile_completed') as is_signup_completed
+        max(current_step = 'first_profile_completed') as is_signup_completed,
+        max(current_step != 'link_your_services' and checklist_type = 'set_up_basics' and is_new_setup_basics_onboarding)
+            as is_onboarded_using_new_framework,
+        max(checklist_type = 'deel_hr' and is_new_deel_hr_onboarding) as is_deel_hr_onboarded_using_new_framework
     from
         {{ ref('int_organization_onboarding_steps') }}
-    group by organization_id, organization_created_at, profile_type
+    group by
+        organization_id, organization_created_at, profile_type
 ),
 
 final as (
@@ -117,6 +124,8 @@ final as (
         pivot_steps.organization_id,
         pivot_steps.organization_created_at,
         pivot_steps.profile_type,
+        pivot_steps.is_onboarded_using_new_framework,
+        pivot_steps.is_deel_hr_onboarded_using_new_framework,
         invoice_data_orgs.first_paid_invoice_at,
         {% for checklist_type in checklist_types %}
             pivot_checklist_completions.{{ checklist_type }}_completed_at,
@@ -132,7 +141,7 @@ final as (
         {% endfor %}
         {% for step in steps %}
             pivot_steps.is_{{ step }}_step_completed
-            {% if not loop.last %}, {% endif %}
+        {% if not loop.last %}, {% endif %}
         {% endfor %}
     from pivot_steps
         left join pivot_checklist_completions

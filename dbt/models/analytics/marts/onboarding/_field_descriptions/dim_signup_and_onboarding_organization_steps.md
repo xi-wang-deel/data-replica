@@ -12,10 +12,6 @@ Unique key
 Type of the checklist associated with the onboarding step
 {% enddocs %}
 
-{% docs dim_signup_and_onboarding_organization_steps__cs_customer_tier %}
-Tier value captured in the sfdc.CS_Customer_Tier__c field
-{% enddocs %}
-
 {% docs dim_signup_and_onboarding_organization_steps__current_step %}
 Indicates the current step in the onboarding process
 {% enddocs %}

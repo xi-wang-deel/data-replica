@@ -35,3 +35,7 @@ Timestamp of when the entity was created
 {% docs int_entity_onboarding_steps__organization_created_at %}
 Timestamp of when the organization was created
 {% enddocs %}
+
+{% docs int_entity_onboarding_steps__is_new_gp_onboarding %}
+Is the gp product onboarded using the new client onboarding framework
+{% enddocs %}

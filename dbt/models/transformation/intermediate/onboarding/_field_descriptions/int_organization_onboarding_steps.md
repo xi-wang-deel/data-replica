@@ -27,3 +27,11 @@ Timestamp of when the current step was completed
 {% docs int_organization_onboarding_steps__organization_created_at %}
 Timestamp of when the organization was created
 {% enddocs %}
+
+{% docs int_organization_onboarding_steps__is_new_deel_hr_onboarding %}
+Did the organization onboard to the Deel HR product using the new onboarding framework
+{% enddocs %}
+
+{% docs int_organization_onboarding_steps__is_new_setup_basics_onboarding %}
+Did the organization onboard using the new onboarding framework
+{% enddocs %}

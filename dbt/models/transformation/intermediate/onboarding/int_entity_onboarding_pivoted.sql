@@ -70,7 +70,7 @@ pivot_checklist_completions as (
         legal_entity_id,
         {% for checklist_type in checklist_types %}
             max(case when checklist_type = '{{ checklist_type }}' then onboarding_completed_at end) as {{ checklist_type }}_completed_at
-            {% if not loop.last %}, {% endif %}
+        {% if not loop.last %}, {% endif %}
         {% endfor %}
     from completed_checklists
     group by legal_entity_id
@@ -82,7 +82,7 @@ pivot_earliest_step as (
         {% for checklist_type in checklist_types %}
             max(case when checklist_type = '{{ checklist_type }}' then earliest_step_completed_at end)
                 as earliest_{{ checklist_type }}_step_completed_at
-            {% if not loop.last %}, {% endif %}
+        {% if not loop.last %}, {% endif %}
         {% endfor %}
     from earliest_step_per_org
     group by legal_entity_id
@@ -99,7 +99,7 @@ pivot_steps as (
         {% for step in steps %}
             {{ step }}_step_at is not null as is_{{ step }}_step_completed,
         {% endfor %}
-        max(current_step = 'first_profile_completed') as is_signup_completed
+        max(is_new_gp_onboarding) as is_new_gp_onboarding
     from
         {{ ref('int_entity_onboarding_steps') }}
     group by legal_entity_id, legal_entity_created_at, profile_type
@@ -110,6 +110,7 @@ final as (
         pivot_steps.legal_entity_id,
         pivot_steps.profile_type,
         pivot_steps.legal_entity_created_at,
+        pivot_steps.is_new_gp_onboarding,
         {% for checklist_type in checklist_types %}
             pivot_checklist_completions.{{ checklist_type }}_completed_at,
         {% endfor %}
@@ -124,7 +125,7 @@ final as (
         {% endfor %}
         {% for step in steps %}
             pivot_steps.is_{{ step }}_step_completed
-            {% if not loop.last %}, {% endif %}
+        {% if not loop.last %}, {% endif %}
         {% endfor %}
     from pivot_steps
         left join pivot_checklist_completions

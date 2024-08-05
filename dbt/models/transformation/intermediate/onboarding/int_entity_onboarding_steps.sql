@@ -40,6 +40,20 @@ with new_onboarding_framework_events as ( -- obtaining the onboarding steps from
         = 1
 ),
 
+onboarding_type as (
+    select
+        organization_id,
+        min(event_at) as first_new_onboarding
+    from
+        {{ ref('int_amplitude_events') }}
+    where
+        event_action = 'View Product Recommendation'
+        and
+        product = 'gp'
+    group by
+        1
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['new_onboarding_framework_events.legal_entity_id','new_onboarding_framework_events.current_step']) }}
@@ -50,10 +64,15 @@ final as (
         new_onboarding_framework_events.current_step,
         new_onboarding_framework_events.current_step_completed_at,
         new_onboarding_framework_events.checklist_type,
-        entities.created_at as legal_entity_created_at
+        entities.created_at as legal_entity_created_at,
+        onboarding_type.organization_id is not null as is_new_gp_onboarding
     from new_onboarding_framework_events
         left join {{ ref('stg_deel_public__legal_entities') }} as entities
             on new_onboarding_framework_events.legal_entity_id = entities.legal_entity_id
+        left join onboarding_type
+            on
+                entities.organization_id = onboarding_type.organization_id
+                and new_onboarding_framework_events.current_step_completed_at >= onboarding_type.first_new_onboarding
 )
 
 select * from final

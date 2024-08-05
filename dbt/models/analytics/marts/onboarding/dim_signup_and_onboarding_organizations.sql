@@ -31,17 +31,10 @@ with final as (
         dso.set_up_basics_completed_at as onboarding_completed_at,
         dso.set_your_org_structure_step_at,
         dso.first_paid_invoice_at,
-        -- organizations which have an id ending in 50 or higher are onboarded using the new framework on June 24th, 2024, otherwise June 10th, 2024
-        case
-            when
-                to_number(regexp_substr(to_varchar(dso.organization_id), '\\d{2}$')) < 50
-                and dso.organization_created_at > '2024-06-10' then true
-            when
-                to_number(regexp_substr(to_varchar(dso.organization_id), '\\d{2}$')) >= 50
-                and dso.organization_created_at > '2024-06-24' then true
-            else false
-        end as is_onboarded_using_new_framework,
         -- booleans
+
+        dso.is_onboarded_using_new_framework,
+        dso.is_deel_hr_onboarded_using_new_framework,
         dso.is_add_your_people_step_completed,
         dso.is_create_a_time_off_policy_step_completed,
         dso.is_create_client_account_step_completed,

@@ -68,6 +68,20 @@ all_events as ( -- combining the setup steps with the new onboarding framework s
     select * from new_onboarding_framework_org_events
 ),
 
+onboarding_type as (
+    select
+        organization_id,
+        max(iff(product = 'deel hr', 1, 0)) = 1 as deel_hr_new,
+        max(iff(product = 'setup basics', 1, 0)) = 1 as sub_new,
+        min(event_at) as first_new_onboarding
+    from
+        {{ ref('int_amplitude_events') }}
+    where
+        event_action = 'View Product Recommendation'
+    group by
+        1
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['all_events.organization_id','all_events.current_step']) }} as onboarding_step_id,
@@ -76,13 +90,19 @@ final as (
         all_events.current_step,
         all_events.current_step_completed_at,
         all_events.checklist_type,
-        dor.created_at::timestamp_ntz as organization_created_at,
-        ios.cs_customer_tier
+        dor.platform_created_at::timestamp_ntz as organization_created_at,
+
+        coalesce(ot.sub_new, false) as is_new_setup_basics_onboarding,
+        coalesce(ot.deel_hr_new, false) as is_new_deel_hr_onboarding
+
+
     from all_events
         left join {{ ref('base_organization') }} as dor
             on all_events.organization_id = dor.organization_id
-        left join {{ ref('int_organization_salesforce') }} as ios
-            on all_events.organization_id = ios.organization_id
+        left join onboarding_type as ot
+            on
+                all_events.organization_id = ot.organization_id
+                and all_events.current_step_completed_at >= ot.first_new_onboarding
 )
 
 select * from final

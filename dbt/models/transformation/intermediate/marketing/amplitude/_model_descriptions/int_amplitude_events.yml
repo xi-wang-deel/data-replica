@@ -7,6 +7,13 @@ models:
 
       This model stores event data from Amplitude. 
 
+    tests:
+      - dbt_utils.recency:
+          field: event_at
+          datepart: day
+          interval: 2
+          where: "event_action = 'View Product Recommendation'"
+
     columns:
       - name: event_uuid
         description: |

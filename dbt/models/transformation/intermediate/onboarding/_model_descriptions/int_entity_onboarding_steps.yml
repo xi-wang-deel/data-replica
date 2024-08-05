@@ -49,3 +49,7 @@ models:
       - name: organization_created_at
         description: |
           {{ doc("int_entity_onboarding_steps__organization_created_at") }}
+
+      - name: is_new_gp_onboarding
+        description: |
+          {{ doc("int_entity_onboarding_steps__is_new_gp_onboarding") }}
