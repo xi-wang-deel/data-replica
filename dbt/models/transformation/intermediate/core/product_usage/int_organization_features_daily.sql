@@ -25,9 +25,9 @@ deel_ai__count_deel_ai_conversations as (
         'ai' as feature_category,
         'deel_ai' as feature_name,
         'count_deel_ai_conversations' as metric_name,
-        count(distinct conversation_id) as metric_result
+        count(*) as metric_result
     from {{ ref('stg_deel_wiki__conversations') }}
-    where user_type = 'DEEL_USER'
+    where user_category in ('client', 'worker')
     group by all
 ),
 

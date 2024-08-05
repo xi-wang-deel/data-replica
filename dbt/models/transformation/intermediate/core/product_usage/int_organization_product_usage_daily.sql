@@ -398,17 +398,16 @@ deel_ai__conversations__cte1 as (
         ca.organization_id::string as organization_id,
         'ai' as feature_category,
         'deel_ai' as feature_name,
-        'count_deel_ai_conversations' as input_metric_1_name,
+        'count_deel_ai_conversations_last_30_days' as input_metric_1_name,
         'orgs_active' as input_metric_2_name,
-        'deel_ai_conversations_last_90_days' as output_metric_name_1,
-        iofd.metric_result as input_metric_1,
-        1::integer as input_metric_2,
+        'pct_orgs_has_deel_ai_conversation_last_30_days' as output_metric_name,
         sum(iofd.metric_result)
-            over (partition by ca.organization_id order by ca.date asc rows between 89 preceding and current row)
-            as output_metric,
+            over (partition by ca.organization_id order by ca.date rows between 29 preceding and current row)
+            as input_metric_1,
+        1::integer as input_metric_2,
+        case when input_metric_1 >= 1 then 1 end / input_metric_2 as output_metric,
         case
-            when output_metric >= 1 and output_metric > 15 then 'early_adoption'
-            when output_metric >= 15 then 'adopted'
+            when output_metric >= 1 then 'adopted'
             else 'no_adoption'
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
