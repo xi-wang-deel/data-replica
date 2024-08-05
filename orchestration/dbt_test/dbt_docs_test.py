@@ -1,10 +1,10 @@
-from orchestration.utils.logging_utils import log
-from orchestration.utils.github_utils import comment_on_pr
 import os
 import sys
+from orchestration.utils.logging_utils import log
+from orchestration.utils.github_utils import comment_on_pr
 
 
-def dbt_model_docs_test(changed_files: list):
+def dbt_model_docs_test(changed_files: list, is_ci: bool):
     """
     Tests that
         - for every .sql file in data/dbt/models/transformation/staging, there exists a .md and .yml file.
@@ -91,7 +91,8 @@ def dbt_model_docs_test(changed_files: list):
         log.error(mm_message)
 
     if missing_docs or missing_models or wrong_path_doc:
-        comment_on_pr(comment_body=message)
+        if is_ci:
+            comment_on_pr(comment_body=message)
         sys.exit(1)
     else:
         log.info("All necessary documentation files are present.")
@@ -99,5 +100,15 @@ def dbt_model_docs_test(changed_files: list):
 
 if __name__ == "__main__":
     changed_files_str = os.environ.get("CHANGED_FILES")
-    changed_files = changed_files_str.split()
-    dbt_model_docs_test(changed_files=changed_files)
+    if changed_files_str is None and len(sys.argv) > 1:
+        changed_files_str = sys.argv[1]
+
+    if changed_files_str:
+        changed_files = changed_files_str.split()
+        # Check if we're running in a CI environment
+        is_ci = os.environ.get("CI", "false").lower() == "true"
+        dbt_model_docs_test(changed_files=changed_files, is_ci=is_ci)
+    else:
+        log.error(
+            "No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument.")
+        sys.exit(1)

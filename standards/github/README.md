@@ -26,7 +26,19 @@ Commit messages should be descriptive. The more precise and descriptive commit m
 * Commit large-scale changes in batches utilizing the local commit button in PyCharm. 
   * Select the files to commit for a specific section, and specify a detailed message about those file changes.
   * Benefits to this process include the simplification to the review process in which changes are organized by layer. Additionally, this makes it easier to write descriptions for bigger PRs where you can more commonly forget each change made. 
-  
+
+## Local Tests
+Before you push your local commits to the remote branch in Github or open a Pull Request, you should run local tests. 
+* For DBT changes, you should always build changes locally with a dbt build command
+* After you validate your DBT changes, you should execute the local test suite
+  * To install the local test suite, follow these steps from your terminal
+    * Navigate to `/data`
+    * Run `pip install -e .`
+    * Now you can run `run_local_tests` from any directory
+  * This will run two types of tests
+    * Sqlfluff lint on your changed dbt files
+    * DBT CI checks
+
 ## Pull Requests
 <details>
 <summary> When creating a Pull Request, use a <code>draft</code> before the PR is ready for final review </summary><p></p>

@@ -259,6 +259,7 @@ jobs:
         working-directory: ${{ github.workspace }}
     env:
       CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      CI: 'true'  # Setting CI variable to true for DBT standard CI checks
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4

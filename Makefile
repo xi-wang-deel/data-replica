@@ -25,7 +25,7 @@ create-virtualenv:
 
 install-requirements:
 	@echo "Installing requirements..."
-	. venv/bin/activate && pip3 install -r dev_requirements.txt
+	. venv/bin/activate && pip3 install -r dev_requirements.txt && pip install -e .
 
 clean: ## Remove the virtual environment directory
 	@echo "Cleaning up virtual environment..."
