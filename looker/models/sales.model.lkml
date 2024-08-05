@@ -11,6 +11,7 @@ include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_revops/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
+include: "../views/dbt_marketing/*/*.view.lkml"
 
 ##############
 #---ACCESS---#
@@ -34,7 +35,7 @@ explore: fact_organization_activity {
   }
 
   join: account_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: full_outer
     relationship: many_to_one
     sql_on: ${fact_organization_activity.account_owner_id} = ${account_owner.user_id} ;;
@@ -105,72 +106,6 @@ explore: dim_sales_quotas {
 ## - Leads                 - ##
 ###############################
 
-explore: RevOp_DP_Leads_model {
-  view_name: inbound_leads
-  join: lead_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${inbound_leads.country_code} = ${lead_country.alpha_2} ;;
-  }
-
-  join: partner_pricebook {
-    from: dim_partnerships_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${salesforce_model.partner_ref_code} = ${partner_pricebook.partner_ref_code} ;;
-    fields: [
-      partner_pricebook.account_id,
-      partner_pricebook.account_name,
-      partner_pricebook.account_type,
-      partner_pricebook.partner_channel,
-      partner_pricebook.partner_ref_code,
-      partner_pricebook.partner_type,
-      partner_pricebook.partnerships_manager
-    ]
-    sql_where: ${partner_pricebook.account_type} = 'Partner' and ${partner_pricebook.partner_ref_code} is not null
-      ;;
-  }
-
-  join: opportunity_team_partnership_manager {
-    from: dim_partnerships_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${salesforce_model.account_id} = ${opportunity_team_partnership_manager.account_id} ;;
-    fields: [
-      opportunity_team_partnership_manager.account_id,
-      opportunity_team_partnership_manager.account_name,
-      opportunity_team_partnership_manager.account_type,
-      opportunity_team_partnership_manager.partner_channel,
-      opportunity_team_partnership_manager.partner_ref_code,
-      opportunity_team_partnership_manager.partner_type,
-      opportunity_team_partnership_manager.opportunity_team_partnership_manager,
-      opportunity_team_partnership_manager.partnership_team_opportunity_id
-    ]
-    }
-
-  join: lead_owner {
-    from: dim_salesforce_user
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${inbound_leads.owner_id} = ${lead_owner.user_id} ;;
-  }
-
-  join: salesforce_model {
-    from: salesforce_model
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${inbound_leads.id}=${salesforce_model.lead_id} ;;
-  }
-
-  join: salesforce_stage_processing_time {
-    from: salesforce_stage_processing_time
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${salesforce_stage_processing_time.opportunity_id} = ${salesforce_model.opportunity_id} ;;
-  }
-
-}
 
 ###############################
 ## - Dev Ops KPI Data Pack - ##
@@ -192,13 +127,6 @@ explore: RevOps_DP_rev {
     sql_on: ${organization.id} = ${revenues.organization_id} ;;
   }
 
-  join: salesforce_model {
-    from: salesforce_model
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${salesforce_model.account_id} = ${organization.account_id} ;;
-  }
-
   join: partner_pricebook {
     from: dim_partnerships_manager
     type: left_outer
@@ -213,7 +141,7 @@ explore: RevOps_DP_rev {
   }
 
   join: account_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.account_owner_id} = ${account_owner.user_id} ;;

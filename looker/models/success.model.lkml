@@ -5,6 +5,7 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_marketing/*/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
@@ -24,7 +25,7 @@ explore: churn_and_retention {
     sql_on: ${churn_and_retention.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: account_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_organization.owner_id} = ${account_owner.user_id} ;;
@@ -59,10 +60,9 @@ explore: vitally_objects {
     sql_on: ${organization.id} = ${vitally_objects.organization_id} ;;
   }
   join: salesforce_users {
-    from: dim_salesforce_user
     type: left_outer
     relationship: many_to_one
-    sql_on: ${vitally_objects.assignee_email} = ${salesforce_users.user_email} ;;
+    sql_on: ${vitally_objects.assignee_email} = ${salesforce_users.email} ;;
   }
 }
 
@@ -76,10 +76,11 @@ explore: csat_typeform {
     sql_on: ${organization.id} = ${csat_typeform.organization_id} ;;
   }
   join: dim_salesforce_user {
+    from: salesforce_users
     view_label: "Salesforce User (Manager Details)"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_salesforce_user.user_email} = ${csat_typeform.manager_email} ;;
+    sql_on: ${dim_salesforce_user.email} = ${csat_typeform.manager_email} ;;
   }
 }
 
@@ -106,17 +107,18 @@ explore: vitally_projects_api {
     sql_on: ${vitally_projects_api.organization_id} = ${dim_organization.id} ;;
   }
   join: dim_salesforce_user {
+    from: salesforce_users
     view_label: "Vitally Project Owner"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${vitally_projects_api.project_owner_email} = ${dim_salesforce_user.user_email} ;;
+    sql_on: ${vitally_projects_api.project_owner_email} = ${dim_salesforce_user.email} ;;
   }
   join: dim_salesforce_user__task {
-    from: dim_salesforce_user
+    from: salesforce_users
     view_label: "Vitally Task Assignee"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${vitally_tasks_api.task_assignee_email} = ${dim_salesforce_user__task.user_email} ;;
+    sql_on: ${vitally_tasks_api.task_assignee_email} = ${dim_salesforce_user__task.email} ;;
   }
 }
 
@@ -131,9 +133,10 @@ explore: vitally_tasks_api {
   }
   join: dim_salesforce_user {
     view_label: "Vitally Task Assignee"
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
-    sql_on: ${vitally_tasks_api.task_assignee_email} = ${dim_salesforce_user.user_email} ;;
+    sql_on: ${vitally_tasks_api.task_assignee_email} = ${dim_salesforce_user.email} ;;
   }
 }
 
@@ -147,10 +150,11 @@ explore: vitally_notes_api {
     sql_on: ${vitally_notes_api.organization_id} = ${dim_organization.id} ;;
   }
   join: dim_salesforce_user {
+    from: salesforce_users
     view_label: "Vitally Note Assignee"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${vitally_notes_api.note_assignee_email} = ${dim_salesforce_user.user_email} ;;
+    sql_on: ${vitally_notes_api.note_assignee_email} = ${dim_salesforce_user.email} ;;
   }
 }
 
@@ -164,7 +168,7 @@ explore: gainsight_call_to_action {
     sql_on: ${gainsight_call_to_action.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: dim_salesforce_user_cta {
-    from: dim_salesforce_user
+    from: salesforce_users
     view_label: "Call to Action Owner"
     type: left_outer
     relationship: many_to_one
@@ -183,6 +187,7 @@ explore: gainsight_success_plan {
   view_label: "Success Plan"
   join: dim_salesforce_user {
     view_label: "Success Plan Owner"
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${gainsight_success_plan.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
@@ -200,7 +205,7 @@ explore: gainsight_success_plan {
     sql_on: ${gainsight_success_plan.success_plan_id} = ${gainsight_call_to_action.success_plan_id} ;;
   }
   join: dim_salesforce_user_cta {
-    from: dim_salesforce_user
+    from: salesforce_users
     view_label: "Call to Action Owner"
     type: left_outer
     relationship: many_to_one
@@ -224,6 +229,7 @@ explore: gainsight_activity_timeline {
     sql_on: ${gainsight_activity_timeline.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: dim_salesforce_user {
+    from: salesforce_users
     view_label: "Activity Timeline Owner"
     type: left_outer
     relationship: many_to_one
@@ -241,6 +247,7 @@ explore: cs_activity_monthly {
     sql_on: ${cs_activity_monthly.organization_id} = ${dim_organization.organization_id}::text ;;
   }
   join: dim_salesforce_user {
+    from: salesforce_users
     view_label: "Salesforce Owner"
     type: left_outer
     relationship: many_to_one
@@ -258,7 +265,7 @@ explore: cs_onboarding {
     sql_on: ${cs_onboarding.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: dim_salesforce_user {
-    from: dim_salesforce_user
+    from: salesforce_users
     view_label: "Salesforce Owner"
     type: left_outer
     relationship: many_to_one
