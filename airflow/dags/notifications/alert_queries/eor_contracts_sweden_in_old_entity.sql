@@ -31,5 +31,5 @@ from analytics.dbt_eor.dim_eor_contracts c
 inner join filter_clients
 on c.client_legal_entity_id = filter_clients.client_legal_entity_id
 where c.eor_legal_entity_id in ('27679')
-and c.status not in ('cancelled','user_cancelled','waiting_for_client_sign')
+and c.status not in ('cancelled','user_cancelled','waiting_for_client_sign','rejected')
 order by c.client_legal_entity_id, c.organization_name, c.created_at, entity_type
