@@ -720,6 +720,24 @@ view: +fact_region_segment_product_monthly {
     value_format_name: percent_1
   }
 
+  measure: gross_revenue_retention {
+    group_label: "Retention Ratios"
+    label: "% Gross Revenue Retention (GRR) - SaaS Revenue"
+    type: number
+    sql: least(${saas_revenue_usd_0m}, ${saas_revenue_usd_12m}) / nullif(${saas_revenue_usd_12m}, 0)  ;;
+    description: "Gross retention rate (GRR) is calculated by dividing the amount of SaaS revenue retained from existing customers over a specific period by the total SaaS revenue at the start of that period, excluding any upsells or expansions. As our standard version, we use a 12-month window for comparison."
+    value_format_name: percent_1
+  }
+
+  measure: gross_revenue_retention_all_revenue {
+    group_label: "Retention Ratios"
+    label: "% Gross Revenue Retention (GRR) - All Revenue"
+    type: number
+    sql: least(${revenue_usd_0m}, ${revenue_usd_12m}) / nullif(${revenue_usd_12m}, 0)  ;;
+    description: "Gross retention rate (GRR) is calculated by dividing the amount of (all) revenue retained from existing customers over a specific period by the total (all) revenue at the start of that period, excluding any upsells or expansions. As our standard version, we use a 12-month window for comparison."
+    value_format_name: percent_1
+  }
+
   measure: churn_mom {
     group_label: "Retention Ratios"
     label: "% Churn - Month-over-month (Customers above $500)"
