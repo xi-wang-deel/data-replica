@@ -253,6 +253,12 @@ view: dim_signup_and_onboarding_entities {
     description: "Indicates if parallel run step was completed"
   }
 
+  dimension: is_new_gp_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_new_gp_onboarding ;;
+    description: "Boolean for user going through GP activation using the new framework"
+  }
+
 #}
 
 ##################

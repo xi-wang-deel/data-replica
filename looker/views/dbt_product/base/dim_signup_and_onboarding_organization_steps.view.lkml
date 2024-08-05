@@ -66,6 +66,18 @@ view: dim_signup_and_onboarding_organization_steps {
     description: "Type of the checklist associated with the onboarding step"
   }
 
+  dimension: is_new_deel_hr_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_new_deel_hr_onboarding ;;
+    description: "Boolean for user completed Deel HR activation step using the new framework"
+  }
+
+  dimension: is_new_setup_basics_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_new_setup_basics_onboarding ;;
+    description: "Boolean for user completed onboarding step using the new framework"
+  }
+
   dimension_group: current_step_completed_at {
     type: time
     timeframes: [

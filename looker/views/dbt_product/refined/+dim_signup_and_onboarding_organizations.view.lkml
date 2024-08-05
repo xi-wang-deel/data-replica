@@ -27,6 +27,11 @@ view: +dim_signup_and_onboarding_organizations {
     sql: ${TABLE}."COMPLETED_SIGNUP_NO_ONBOARDING_STARTED" ;;
   }
 
+  dimension: days_to_activate {
+    type: number
+    sql: datediff('days', ${organization_created_at_raw}, ${first_paid_invoice_at_raw}) ;;
+  }
+
 #}
 
 #######################
@@ -204,6 +209,18 @@ view: +dim_signup_and_onboarding_organizations {
     label: "Count Activation Completions"
     type: count_distinct
     sql:  case when ${first_paid_invoice_at_date} is not null then ${organization_id} end ;;
+  }
+
+  measure: AVG_days_to_activate {
+    type: average
+    value_format: "0.00"
+    sql: ${days_to_activate} ;;
+  }
+
+  measure: median_days_to_activate {
+    type: median
+    value_format: "0.00"
+    sql: ${days_to_activate} ;;
   }
 
   measure: count_activated_30days_after_onboarding {

@@ -45,7 +45,7 @@ view: dim_signup_and_onboarding_entity_steps {
 
   dimension: entity_id {
     type: number
-    sql: ${TABLE}.entity_id ;;
+    sql: ${TABLE}.legal_entity_id ;;
     description: "Entity id"
   }
 
@@ -55,16 +55,16 @@ view: dim_signup_and_onboarding_entity_steps {
     description: "Unique key"
   }
 
+  dimension: is_new_gp_onboarding {
+    type: yesno
+    sql: ${TABLE}.is_new_gp_onboarding ;;
+    description: "Boolean for user completed GP activation step using the new framework"
+  }
+
   dimension: current_step {
     type: string
     sql: ${TABLE}.current_step ;;
     description: "Indicates the current step in the onboarding process"
-  }
-
-  dimension: cs_customer_tier {
-    type: string
-    sql: ${TABLE}.cs_customer_tier ;;
-    description: "Tier value captured in the sfdc.CS_Customer_Tier__c field"
   }
 
   dimension: checklist_type {

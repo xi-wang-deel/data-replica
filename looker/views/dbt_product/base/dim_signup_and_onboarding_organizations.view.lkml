@@ -376,6 +376,18 @@ view: dim_signup_and_onboarding_organizations {
     description: "Indicates if set up your organization step was completed"
   }
 
+  dimension: is_onboarded_using_new_framework {
+    type: yesno
+    sql: ${TABLE}.is_onboarded_using_new_framework ;;
+    description: "Boolean for user going through Deel HR activation using the new framework"
+  }
+
+  dimension: is_deel_hr_onboarded_using_new_framework {
+    type: yesno
+    sql: ${TABLE}.is_deel_hr_onboarded_using_new_framework ;;
+    description: "Boolean for user going through onboarding using the new framework"
+  }
+
 #}
 
 ##################
