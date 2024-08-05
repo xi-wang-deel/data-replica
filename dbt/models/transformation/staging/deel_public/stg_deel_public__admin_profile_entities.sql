@@ -14,6 +14,7 @@ with final as (
         id as entity_assignment_id,
         legal_entity_id,
         admin_profile_id,
+        assignment_id,
 
         -- Strings
         type as entity_assignment_type,

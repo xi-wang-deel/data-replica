@@ -1,7 +1,7 @@
 # int_entity_assignments
 
 {% docs int_entity_assignments__assigned_role %}
-Name of the assignment. At the moment entity assignment is only relevant for PRMs or PIMs
+Name of the assignment. At the moment entity assignment is only relevant for PRMs or Payroll Team Leader
 {% enddocs %}
 
 {% docs int_entity_assignments__entity_country_code %}

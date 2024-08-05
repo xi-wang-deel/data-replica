@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("stg_deel_public__admin_profile_entities__legal_entity_id") }}
 
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_public__country_assignments__assignment_id") }}
+
       - name: entity_assignment_type
         description: |
           {{ doc("stg_deel_public__admin_profile_entities__entity_assignment_type") }}

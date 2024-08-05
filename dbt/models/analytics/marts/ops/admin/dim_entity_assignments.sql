@@ -33,6 +33,7 @@ final as (
         e.entity_assignment_id,
         e.legal_entity_id,
         e.admin_profile_id,
+        e.assignment_id,
         p.user_id as assigned_user_id,
         p.admin_profile_email as assigned_email,
         p.admin_profile_full_name as assigned_full_name,
@@ -40,6 +41,7 @@ final as (
         -- Strings
         e.entity_assignment_type,
         e.assigned_role,
+        e.assigned_role_category,
         e.entity_country_code,
         e.entity_name,
 

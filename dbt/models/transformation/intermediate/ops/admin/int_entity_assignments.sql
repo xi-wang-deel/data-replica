@@ -16,16 +16,23 @@ legal_entities as (
     from {{ ref('stg_deel_public__legal_entities') }}
 ),
 
+assignment_definitions as (
+    select *
+    from {{ ref('stg_deel_public__admin_team_assignment_definitions') }}
+),
+
 final as (
     select
         -- IDs
         e.entity_assignment_id,
         e.legal_entity_id,
         e.admin_profile_id,
+        e.assignment_id,
 
         -- Strings
         e.entity_assignment_type,
-        'PRM/PIM' as assigned_role,
+        a.assignment_name as assigned_role,
+        a.assignment_category as assigned_role_category,
         l.country_code as entity_country_code,
         l.name as entity_name,
 
@@ -42,6 +49,9 @@ final as (
 
         left join legal_entities as l
             on e.legal_entity_id = l.legal_entity_id
+
+        left join assignment_definitions as a
+            on e.assignment_id = a.assignment_id
 )
 
 select *
