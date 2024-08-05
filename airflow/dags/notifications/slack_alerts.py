@@ -2,10 +2,10 @@ from airflow.decorators import dag, task
 from airflow.operators.python_operator import BranchPythonOperator
 from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
+from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import slack, SlackFormatter
 from deel_custom_packages.utils.snowflake_utils import execute_query
-import logging
 import os
 import subprocess
 import yaml
@@ -55,14 +55,14 @@ for idx, alert in enumerate(alert_configs):
             """
             Decides whether to run a dbt command
             """
-            logging.info("Checking if to run dbt before executing query")
+            log.info("Checking if to run dbt before executing query")
             print("input to be eveluated if it is a dbt command: ", dbt_command[0])
             check = dbt_command[0] is not None
             if check:
-                logging.info("dbt command found. Preparing dbt run")
+                log.info("dbt command found. Preparing dbt run")
                 return 'run_dbt'
             else:
-                logging.info("No dbt command to run. Skipping dbt")
+                log.info("No dbt command to run. Skipping dbt")
                 return 'skip_dbt'
 
         branch_task = BranchPythonOperator(
@@ -76,7 +76,7 @@ for idx, alert in enumerate(alert_configs):
             """
             Executed a dbt command
             """
-            logging.info(f"running the dbt command: {dbt_command} {DBT_CONFIG}")
+            log.info(f"running the dbt command: {dbt_command} {DBT_CONFIG}")
             result = subprocess.run(
                 f"{dbt_command} {DBT_CONFIG}",
                 shell=True,
@@ -120,7 +120,7 @@ for idx, alert in enumerate(alert_configs):
                 if not results.empty:
                     if tagged_users:
                         tagged_users_column = tagged_users.upper()
-                        logging.info("Preparing to tag users")
+                        log.info("Preparing to tag users")
                         users = results[tagged_users_column].unique().tolist()
                         results = results.drop(tagged_users_column, axis=1)
                         formatted_users = ", ".join(f"{SlackFormatter.format_slack_id(user)}" for user in users)
@@ -131,7 +131,7 @@ for idx, alert in enumerate(alert_configs):
                         file_path=file_name, message=comment, channel=channel
                     )
                 else:
-                    logging.info("Query produced no results. Exiting without sending alert.")
+                    log.info("Query produced no results. Exiting without sending alert.")
 
             elif alert_type == "send_if_true":
                 results = list(query_results[0].values())[0]
@@ -149,7 +149,10 @@ for idx, alert in enumerate(alert_configs):
                         )
             elif alert_type == "query_output_to_message":
                 results = list(query_results[0].values())[0]
-                slack.send_message(message=results, channel=channel, context=context)
+                if results:
+                    slack.send_message(message=results, channel=channel, context=context)
+                else:
+                    log.info("Query produced no results. Exiting without sending alert.")
 
             elif alert_type in ("send_query_results_loop", "send_query_results_dm"):
                 import pandas as pd
