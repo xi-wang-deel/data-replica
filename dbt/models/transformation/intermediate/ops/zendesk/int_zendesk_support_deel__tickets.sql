@@ -364,7 +364,7 @@ final as (
         {{ datediff_hours_excluding_weekends('t.created_at', current_timestamp()) }} as time_from_created_to_now_business_hours,
         (datediff(minute, t.created_at, current_timestamp()) / 60) as time_from_created_to_now_hours,
         l2_count.times_l2_escalated,
-        active_features.falcon_reported as num_days_flagged_by_falcon,
+        nullif(active_features.falcon_reported, '') as num_days_flagged_by_falcon,
 
         iff(t.form_name in ('Employee Experience', 'HR Experience'), 'HR Experience', t.form_name) as form_name,
         case
