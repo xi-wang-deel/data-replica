@@ -18,16 +18,16 @@ with base_shield_hr as ( --all invoices with an shield_source_invoice_id
 base_shield_hr_amount as ( -- for each invoice and contract, split in columns the shield hourly report types
     select
         invoice_id,
+        shield_source_invoice_id,
         shield_source_contract_id,
         round(sum(iff(type in ('shield_service'), total_usd, 0)), 2) as total_shield_service_usd,
         round(sum(iff(type in ('shield_service'), total, 0)), 2) as total_shield_service_lc,
-        round(sum(iff(type in ('management_fee'), total_usd, 0)), 2) as total_shield_management_fee_usd,
-        round(sum(iff(type in ('management_fee'), total, 0)), 2) as total_shield_management_fee_lc,
         round(sum(iff(type in ('deposit'), total_usd, 0)), 2) as total_shield_deposit_usd,
         round(sum(iff(type in ('deposit'), total, 0)), 2) as total_shield_deposit_lc,
         round(sum(iff(type in ('refund'), total_usd, 0)), 2) as total_shield_refund_usd,
-        round(sum(iff(type in ('refund'), total, 0)), 2) as total_shield_refund_lc
-
+        round(sum(iff(type in ('refund'), total, 0)), 2) as total_shield_refund_lc,
+        round(sum(iff(type in ('management_fee'), total_usd, 0)), 2) as total_shield_management_fee_usd,
+        round(sum(iff(type in ('management_fee'), total, 0)), 2) as total_shield_management_fee_lc
     from {{ ref('int_hourly_report') }}
     where
         invoice_id in (select invoice_id from base_shield_hr)
@@ -38,6 +38,7 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
     select
         'shield_without_parent_invoice_id' as type,
         fi.invoice_id as invoice_id,
+        fi.contract_id,
         fi.parent_invoice_id as parent_invoice_id,
         fi_shield.invoice_id as shield_child_invoice_id, --invoice to remove from int_fintech_child_invoices
         fi_shield.parent_invoice_id as shield_parent_invoice_id,
@@ -46,11 +47,10 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
         fi_shield.amount as shield_amount,
         fi_shield.amount_usd as shield_amount_usd,
         fi_shield.payment_method as shield_payment_method,
+        row_number() over (partition by shield_child_invoice_id, fi.contract_id order by fi_shield.amount_usd desc) as shield_rn,
 
         sha.total_shield_service_usd,
         sha.total_shield_service_lc,
-        sha.total_shield_management_fee_usd,
-        sha.total_shield_management_fee_lc,
         sha.total_shield_deposit_usd,
         sha.total_shield_deposit_lc,
         sha.total_shield_refund_usd,
@@ -64,9 +64,10 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
         left join base_shield_hr_amount as sha
             on
                 hr.invoice_id = sha.invoice_id
+                and hr.shield_source_invoice_id = sha.shield_source_invoice_id
                 and hr.shield_source_contract_id = sha.shield_source_contract_id
     where
-        hr.type = 'shield_service'
+        hr.type in ('shield_service', 'deposit')
         and hr.invoice_id is not null
         and hr.status not in ('declined', 'not_payable')
         and fi.invoice_id is not null
@@ -77,6 +78,7 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
     select
         'shield_with_parent_invoice_id' as type,
         i.invoice_id,
+        i.contract_id,
         i.parent_invoice_id,
         fi.invoice_id as shield_child_invoice_id, --invoice to remove from int_fintech_child_invoices
         fi.parent_invoice_id as shield_parent_invoice_id,
@@ -85,11 +87,10 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
         fi.amount as shield_amount,
         fi.amount_usd as shield_amount_usd,
         fi.payment_method as shield_payment_method,
+        row_number() over (partition by shield_child_invoice_id, i.contract_id order by fi.amount_usd desc) as shield_rn,
 
         coalesce(sha.total_shield_service_usd, 0) as total_shield_service_usd,
         coalesce(sha.total_shield_service_lc, 0) as total_shield_service_lc,
-        coalesce(sha.total_shield_management_fee_usd, 0) as total_shield_management_fee_usd,
-        coalesce(sha.total_shield_management_fee_lc, 0) as total_shield_management_fee_lc,
         coalesce(sha.total_shield_deposit_usd, 0) as total_shield_deposit_usd,
         coalesce(sha.total_shield_deposit_lc, 0) as total_shield_deposit_lc,
         coalesce(sha.total_shield_refund_usd, 0) as total_shield_refund_usd,
@@ -139,6 +140,7 @@ final as (
         -- IDs
         c.invoice_id,
         c.parent_invoice_id,
+        c.contract_id,
         c.shield_child_invoice_id, --invoice to remove from int_fintech_child_invoices
         c.shield_parent_invoice_id,
         c.adjusted_parent_invoice_id,
@@ -152,8 +154,6 @@ final as (
         c.shield_amount_usd,
         c.total_shield_service_usd,
         c.total_shield_service_lc,
-        c.total_shield_management_fee_usd,
-        c.total_shield_management_fee_lc,
         c.total_shield_deposit_usd,
         c.total_shield_deposit_lc,
         c.total_shield_refund_usd,
@@ -173,7 +173,8 @@ final as (
         left join shield_revenue as sf
             on
                 c.shield_child_invoice_id = sf.invoice_id
-                and fi.contract_id = sf.contract_id
+                and c.contract_id = sf.contract_id
+                and c.shield_rn = 1  --if invoice has many shield_child_invoice_id, revenue will be join with the highest amount
     where
         fi.status in ('paid', 'processing')
 )

@@ -174,6 +174,7 @@ base_invoices as ( --select child invoices
         i.type,
 
         bc.contract_aggregation,
+        sd.invoice_id is not null as is_shield_invoice,
 
         coalesce(cb.transaction_id is not null, false) as is_contractor_balances_invoice,
         coalesce(h.revenue_lc, 0) as revenue_lc,
@@ -188,15 +189,13 @@ base_invoices as ( --select child invoices
         coalesce(h.total_amount_usd, 0) as total_amount_usd,
 
         case -- if it's a shield without parent_invoice_id, deposit amount is the sum of deposit and refund
-            when
-                sd.type = 'shield_without_parent_invoice_id'
-                then (sd.total_shield_deposit_lc + sd.total_shield_refund_usd)
+            when sd.type = 'shield_without_parent_invoice_id' then (sd.total_shield_deposit_lc + sd.total_shield_refund_usd)
+            when is_shield_invoice then coalesce(h_shield.deposit_lc, 0)
             else coalesce(h.deposit_lc, 0)
         end as deposit_lc,
         case
-            when
-                sd.type = 'shield_without_parent_invoice_id'
-                then (sd.total_shield_deposit_usd + sd.total_shield_refund_lc) / coalesce(sd.count_shield_child_invoice, 1)
+            when sd.type = 'shield_without_parent_invoice_id' then (sd.total_shield_deposit_usd + sd.total_shield_refund_lc)
+            when is_shield_invoice then coalesce(h_shield.deposit_usd, 0)
             else coalesce(h.deposit_usd, 0)
         end as deposit_usd,
         coalesce(h.others_lc, 0) as others_lc,
@@ -209,8 +208,6 @@ base_invoices as ( --select child invoices
             when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount_usd
             else (sd.total_shield_service_usd)
         end as to_contractor_balance_usd,
-        coalesce(sd.total_shield_management_fee_lc, 0) as hr_shield_management_fee_lc,
-        coalesce(sd.total_shield_management_fee_usd, 0) as hr_shield_management_fee_usd,
         coalesce(sd.shield_parent_invoice_id, i.parent_invoice_id) as adjusted_parent_invoice_id,
         sd.shield_child_invoice_id,
         sd.shield_parent_invoice_id,
@@ -231,7 +228,11 @@ base_invoices as ( --select child invoices
         left join base_hourly_report_type_breakdown as h
             on
                 i.invoice_id = h.invoice_id
-                and sd.invoice_id is null -- not applicable for shield invoices
+                and sd.invoice_id is null -- only applicable for deposit amount. Creating another join bellow to reduce iff statements in the query
+        left join base_hourly_report_type_breakdown as h_shield
+            on
+                i.invoice_id = h_shield.invoice_id
+                and sd.invoice_id is not null --only necessary for deposit amount
         left join base_contracts as bc
             on i.contract_id = bc.contract_id
         left join contractor_balances as cb
