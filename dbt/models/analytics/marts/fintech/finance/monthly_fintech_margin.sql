@@ -173,8 +173,7 @@ base_payin as (
     from {{ ref('fintech__margin_payin') }}
     where
         status in ('paid', 'processing')
-    qualify
-        row_number() over (partition by invoice_id order by paid_at desc) = 1
+        and unique_invoice_filter = true
 ),
 
 payin as (
@@ -192,6 +191,50 @@ payin as (
 
     from base_payin
     group by 1, 2
+),
+
+child_invoices_gmv as (
+    select
+        date_trunc(month, bi.paid_at) as month,
+        p.provider,
+        sum(bi.amount_usd) as total_volumes_usd,
+        0 as revenue_usd,
+        0 as cost_usd,
+        0 as margin_usd,
+        0 as payment_exchange_fixed_revenue_usd,
+        0 as fx_final_usd_amount,
+        0 as count_transactions,
+        true as is_not_paid_revenue
+    from {{ ref('base_invoices') }} as bi
+        left join base_payin as p
+            on bi.parent_invoice_id = p.invoice_id
+    where
+        bi.contract_id not in (-223, -200)
+        and bi.is_parent_invoice = false
+        and bi.status in ('paid', 'processing')
+        and bi.type not in ('CREDIT_NOTE', 'REFUND_STATEMENT')
+    group by all
+),
+
+payin_margin_ajusted_child_gmv as (
+    -- in the company, the GMV reported is from child invoices using the revenue dashboard definition (https://deel.cloud.looker.com/dashboards/5)
+    -- this CTE will adjust the parent pay-in GMV to match with the company's GMV
+    select
+        ci.month,
+        ci.provider,
+        ci.total_volumes_usd - p.total_volumes_usd as total_volumes_usd,
+        0 as revenue_usd,
+        0 as cost_usd,
+        0 as margin_usd,
+        0 as payment_exchange_fixed_revenue_usd,
+        0 as fx_final_usd_amount,
+        0 as count_transactions,
+        true as is_not_paid_revenue
+    from child_invoices_gmv as ci
+        left join payin as p
+            on
+                ci.month = p.month
+                and coalesce(ci.provider, '') = coalesce(p.provider, '') --join null providers
 ),
 
 payin_shield as (
@@ -427,6 +470,26 @@ unioned as (
         is_not_paid_revenue
 
     from payin
+    where month is not null
+
+
+    union all
+
+    select
+        'payin_margin' as type,
+        'payin_margin_adjusted_child_invoice_gmv' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
+    from payin_margin_ajusted_child_gmv
     where month is not null
 
     union all
