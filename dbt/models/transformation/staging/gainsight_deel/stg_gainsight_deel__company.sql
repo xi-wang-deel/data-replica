@@ -34,8 +34,13 @@ with final as (
     where
         _fivetran_deleted = false
         and try_to_numeric(organization_id_2_gc) is not null
-    qualify row_number() over (partition by organization_id_2_gc order by created_date desc) = 1
 )
 
 select *
 from final
+qualify row_number() over (partition by organization_id order by created_at desc) = 1
+/*
+ * Do not add the QUALIFY clause to the above CTE, as the WHERE clauses might contradict each other and create duplicates.
+ * For example, organization_id = 46043, the newest record is deleted, yet the QUALIFY clause would still select it.
+ * todo: check whether it makes sense to move that downstream
+ */
