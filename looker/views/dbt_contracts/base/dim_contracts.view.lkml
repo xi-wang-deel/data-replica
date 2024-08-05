@@ -865,7 +865,7 @@ A contract is payable if it has any invoice issued in a given month (open, pendi
     description: "Boolean flag to identify if contract is shielded"
   }
 
-  dimension: is_premium {
+  dimension: ic_is_premium_active {
     group_label: "Contract Addons/Features"
     type: yesno
     sql: ${TABLE}.ic_is_premium_active ;;

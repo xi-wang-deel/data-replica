@@ -1289,7 +1289,7 @@ explore: equipment_activity {
   join: dim_contracts {
     view_label: "Contracts"
     type:  left_outer
-    fields: [contract_type_group, contract_type_main, is_shielded, is_premium]
+    fields: [contract_type_group, contract_type_main, is_shielded, ic_is_premium_active]
     relationship: many_to_one
     sql_on: ${equipment_activity.any_equipment_contract_id} = ${dim_contracts.contract_id} ;;
   }

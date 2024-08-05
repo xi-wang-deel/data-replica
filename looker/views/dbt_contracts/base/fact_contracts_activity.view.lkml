@@ -350,6 +350,13 @@ view: fact_contracts_activity {
       description: "Shows whether there is any active provided equipment related to this contract"
     }
 
+    dimension: ic_is_premium_active {
+      type: yesno
+      group_label: "Addon/Feature"
+      sql: ${TABLE}.ic_is_premium_active ;;
+      description: "Shows true if contract has premium active"
+    }
+
     dimension: employment_country {
       type: string
       group_label: "EOR Contracts"
@@ -679,6 +686,8 @@ view: fact_contracts_activity {
     sql: ${TABLE}.ic_is_eligible_for_advance ;;
     description: "Shows true if contract is eligible for deel advance. This is only available for ic"
   }
+
+
 
 
 
