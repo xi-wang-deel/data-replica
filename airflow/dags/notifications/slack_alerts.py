@@ -148,8 +148,8 @@ for idx, alert in enumerate(alert_configs):
                         """
                         )
             elif alert_type == "query_output_to_message":
-                results = list(query_results[0].values())[0]
-                if results:
+                if query_results:
+                    results = list(query_results[0].values())[0]
                     slack.send_message(message=results, channel=channel, context=context)
                 else:
                     log.info("Query produced no results. Exiting without sending alert.")
