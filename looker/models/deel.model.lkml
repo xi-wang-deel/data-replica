@@ -1785,7 +1785,6 @@ explore: dim_user {
 
 }
 
-explore: variable_compensation_activity {}
 
 explore: client_balance_transactions {
   join: withdrawals {
