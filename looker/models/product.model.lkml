@@ -327,6 +327,21 @@ explore: fact_gp_integration_metrics {
 
 }
 
+explore: fact_integration_status_events {
+  label: "Integration Status Metrics"
+  group_label: "Connectivity - Integrations"
+  description: "This table provides integration status events, with each row representing a single status event, including additional measures and timestamps for analysis."
+
+  from: fact_integration_status_events
+  join: organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${organization.id} = ${fact_integration_status_events.organization_id};;
+  }
+
+}
+
 explore: dim_custom_data_reports {
   label: "Custom Data Reports"
   join: dim_profile {
