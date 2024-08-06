@@ -44,7 +44,7 @@ accounting_syncs as (
         organization_id,
         null as external_employee_id,
         null as raw_external_employee_id,
-        null as legal_entity_id,
+        legal_entity_id,
         integration_name,
         integration_category,
         sync_status,
