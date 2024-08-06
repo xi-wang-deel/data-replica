@@ -27,7 +27,7 @@ aggregation as (
         ad.organization_id,
         ad.feature_category,
         ad.feature_name,
-        dsoo.set_up_basics_completed_at::date as onboarding_completed_date,
+        dsoo.signup_completed_at::date as signup_completed_date,
         min(ad.reporting_date) as first_adopted_date
     from adoption_data as ad
         left join {{ ref('int_organization_onboarding_pivoted') }} as dsoo
@@ -39,7 +39,7 @@ aggregation as (
 final as (
     select
         *,
-        datediff(day, onboarding_completed_date, first_adopted_date) as days_to_value
+        datediff(day, signup_completed_date, first_adopted_date) as days_to_value
     from aggregation
 )
 

@@ -109,7 +109,7 @@ pivot_steps as (
         {% for step in steps %}
             {{ step }}_step_at is not null as is_{{ step }}_step_completed,
         {% endfor %}
-        max(current_step = 'first_profile_completed') as is_signup_completed,
+        max(case when current_step = 'first_profile_completed' then current_step_completed_at end) as first_profile_completed_at,
         max(current_step != 'link_your_services' and checklist_type = 'set_up_basics' and is_new_setup_basics_onboarding)
             as is_onboarded_using_new_framework,
         max(checklist_type = 'deel_hr' and is_new_deel_hr_onboarding) as is_deel_hr_onboarded_using_new_framework
@@ -119,11 +119,32 @@ pivot_steps as (
         organization_id, organization_created_at, profile_type
 ),
 
+at_least_one_client as (
+    select
+        org_profiles.organization_id,
+        min(profile_onboarding.current_step_completed_at) as at_least_one_client_completed_at
+    from {{ ref('int_signup_and_onboarding') }} as profile_onboarding
+        inner join {{ ref('stg_deel_public__organization_profiles') }} as org_profiles
+            on profile_onboarding.profile_id = org_profiles.profile_id
+    where lower(profile_onboarding.current_step) = 'profile_completed' or lower(profile_onboarding.current_step) = 'onboarding_completed'
+    group by org_profiles.organization_id
+),
+
 final as (
     select
         pivot_steps.organization_id,
         pivot_steps.organization_created_at,
         pivot_steps.profile_type,
+        -- 1. prefer the first_profile_completed_at date from pivot_steps if it's available
+        -- 2. if first_profile_completed_at from pivot_steps is not available, use the at_least_one_client_completed_at date 
+        --    if at least one client belonging to the organization has completed their profile
+        --    or onboarding step in their profile onboarding funnel
+        case
+            when pivot_steps.first_profile_completed_at is not null then pivot_steps.first_profile_completed_at
+            when
+                pivot_steps.first_profile_completed_at is null and at_least_one_client.at_least_one_client_completed_at is not null
+                then at_least_one_client.at_least_one_client_completed_at
+        end as signup_completed_at,
         pivot_steps.is_onboarded_using_new_framework,
         pivot_steps.is_deel_hr_onboarded_using_new_framework,
         invoice_data_orgs.first_paid_invoice_at,
@@ -150,6 +171,8 @@ final as (
             on pivot_steps.organization_id = pivot_earliest_step.organization_id
         left join invoice_data_orgs
             on pivot_steps.organization_id = invoice_data_orgs.organization_id
+        left join at_least_one_client
+            on pivot_steps.organization_id = at_least_one_client.organization_id
 )
 
 select * from final
