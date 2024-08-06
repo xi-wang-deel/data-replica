@@ -81,6 +81,10 @@ models:
         description: |
           {{ doc("deel_public_shield_agreements__msa_contract_id") }}
 
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("int_contracts__payroll_legal_entity_id") }}
+
       - name: national_register_number
         description: |
           {{ doc("stg_deel_public__contract__national_register_number") }}

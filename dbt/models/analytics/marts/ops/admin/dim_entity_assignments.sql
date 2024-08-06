@@ -17,14 +17,15 @@ admin_profiles as (
     from {{ ref('stg_deel_public__admin_profile') }}
 ),
 
-payroll_country_assignments as (
-    select distinct
-        country_code,
-        admin_profile_id,
-        true as is_assigned_payroll
-    from {{ ref('int_country_assignments') }}
+contracts as (
+    select
+        payroll_legal_entity_id,
+        count_if(is_active_now = true) as active_contracts,
+        count_if(status in ('onboarding', 'onboarded', 'in_progress')) as active_or_onboarding_contracts
 
-    where assigned_role_category = 'payroll'
+    from {{ ref('int_contracts') }}
+
+    group by 1
 ),
 
 final as (
@@ -46,9 +47,11 @@ final as (
         e.entity_name,
 
         -- Numerics
+        coalesce(c.active_contracts, 0) as active_contracts,
+        coalesce(c.active_or_onboarding_contracts, 0) as active_or_onboarding_contracts,
+
         -- Booleans
         p.is_admin_profile_active as is_assigned_profile_active,
-        coalesce(c.is_assigned_payroll, false) as is_assigned_country_payroll_role,
         -- Dates
         -- Timestamps
         e.entity_assignment_created_at,
@@ -61,10 +64,8 @@ final as (
         left join admin_profiles as p
             on e.admin_profile_id = p.admin_profile_id
 
-        left join payroll_country_assignments as c
-            on
-                e.entity_country_code = c.country_code
-                and e.admin_profile_id = c.admin_profile_id
+        left join contracts as c
+            on e.legal_entity_id = c.payroll_legal_entity_id
 )
 
 select *

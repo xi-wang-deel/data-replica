@@ -416,6 +416,10 @@ final as (
         msa.msa_contract_id,
         shield_aggreements.msa_contract_id as shield_msa_contract_id,  -- To Do: Deprecate shield_msa_contract_id. Keeping it for now in case it is still used.
         msa.msa_document_id,
+        case
+            when contracts.contract_type_main = 'eor' then eors.legal_entity_id
+            when contracts.contract_type_main = 'gp' then contracts.client_legal_entity_id
+        end as payroll_legal_entity_id, -- TO DO: check payroll entity for other contract types
 
         -- Contract Core Info
         -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
@@ -864,6 +868,8 @@ final as (
             on contracts.contract_id = contract_payments.contract_id
         left join {{ ref('int_deel_mobility__contract_visas') }} as c_visas
             on contracts.contract_id = c_visas.contract_id
+        left join {{ ref('int_eors') }} as eors
+            on contracts.eor_id = eors.eor_id
         -- Joins on Seeds
         left join {{ ref('countries') }} as org_country
             on org.billing_country_code = org_country.alpha_2

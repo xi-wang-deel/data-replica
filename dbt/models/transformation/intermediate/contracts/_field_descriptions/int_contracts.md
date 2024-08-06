@@ -456,3 +456,9 @@ This typically happens when a terminated contract was migrated to Deel HRIS.
 Flag indicating if contract generates revenue from Mobility Management Fees. Only valid for eor contracts
 {% enddocs %}
 
+{% docs int_contracts__payroll_legal_entity_id %}
+Unique ID of the legal entity handling the payroll for this contract. 
+For GP contracts, this is the client_legal_entity_id. 
+For EOR contracts, this is the eor_legal_entity_id.
+{% enddocs %}
+

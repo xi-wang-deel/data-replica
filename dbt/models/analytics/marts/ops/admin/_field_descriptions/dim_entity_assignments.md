@@ -19,3 +19,13 @@ Indicates if the assigned profile has a corresponding assignment in the country 
 {% docs dim_entity_assignments__is_assigned_profile_active %}
 Indicates if the assigned profile is currently active.
 {% enddocs %}
+
+{% docs dim_entity_assignments__active_contracts %}
+Number of active contracts on this Payroll Legal entity.
+Considers contracts where is_active_now = true.
+{% enddocs %}
+
+{% docs dim_entity_assignments__active_or_onboarding_contracts %}
+Number of active or onboarding contracts on this Payroll Legal entity.
+Considers contracts where status in (onboarding, onboarded, in_progress)
+{% enddocs %}
