@@ -61,22 +61,11 @@ explore: deel_hr_monthly {
 
 explore: fact_worker_org_structure_monthly {}
 
-
 explore: deel_hr_usage {
   join: dim_organization {
     type: left_outer
     relationship: many_to_one
     sql_on: ${deel_hr_usage.organization_id} = ${dim_organization.organization_id} ;;
-  }
-}
-
-explore: deel_hr_signup_funnel {}
-
-explore: deel_hr_signup_funnel_days {
-  join: dim_organization {
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${deel_hr_signup_funnel_days.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 
@@ -87,6 +76,7 @@ explore: time_off_policies {
     sql_on: ${time_off_policies.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
+
 explore: time_off_requests {
   join: time_off_policies {
     type: left_outer
