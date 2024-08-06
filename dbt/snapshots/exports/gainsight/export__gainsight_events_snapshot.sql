@@ -265,6 +265,23 @@
             and has_embedded_payroll_enabled = false
             and is_soft_gp_enabled = false
     ),
+
+    deel_ai_1_star_rating as (
+        select
+            organization_id,
+            conversation_content_id as tech_id,
+            created_at,
+            profile_id,
+            question,
+            answer,
+            feedback_score,
+        from {{ ref('fact_deel_ai_conversations') }}
+        where
+            organization_id != 0 -- the 0 is generally for workers we only need clients 
+            and lower(user_category) != 'deel_internal'
+            and lower(user_type) != 'support_user'
+            and feedback_score = 1
+    ),
     -----------------------
     -----------------------
 
@@ -771,6 +788,22 @@
             ) as meta_data
         from gp_pending_deactivation
 
+        union all
+
+        select
+            '1 Star Rating Recorded on Deel AI' as event,
+            created_at::timestamp_tz as timestamp,
+            organization_id,
+            try_to_number(profile_id) as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
+            object_construct(
+                'Question', question,
+                'Answer', answer,
+                'Feedback Score', feedback_score
+            ) as meta_data
+        from deel_ai_1_star_rating
     )
 
     select
