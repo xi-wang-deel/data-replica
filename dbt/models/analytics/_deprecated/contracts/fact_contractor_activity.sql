@@ -4,7 +4,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'postgres_rds',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = False
 ) }}
 
 

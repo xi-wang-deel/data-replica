@@ -4,7 +4,8 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "postgres_rds",
-    tags = ["hourly", "transform"]
+    tags = ["hourly", "transform"],
+    enabled = False
 ) }}
 with contract_flags as (
     select
