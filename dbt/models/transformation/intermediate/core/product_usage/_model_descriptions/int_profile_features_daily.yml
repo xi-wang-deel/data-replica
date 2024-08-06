@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: int_profile_features_daily
+    meta:
+      owner: "{{ var('data_platform')['owner'] }}"
+      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    description: |
+      This model is a long table of metrics at the profile / feature / day granularity.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_profile_features_daily__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_profile_features_daily__date") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_profile_features_daily__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_profile_features_daily__organization_id") }}
+
+      - name: feature_category
+        description: |
+          {{ doc("int_profile_features_daily__feature_category") }}
+
+      - name: feature_name
+        description: |
+          {{ doc("int_profile_features_daily__feature_name") }}
+
+      - name: metric_name
+        description: |
+          {{ doc("int_profile_features_daily__metric_name") }}
+
+      - name: metric_result
+        description: |
+          {{ doc("int_profile_features_daily__metric_result") }}
