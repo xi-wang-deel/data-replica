@@ -46,13 +46,14 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payroll_settings') }} as ps
+    from {{ ref('deel_employment__payroll_settings_snapshot') }} as ps
         left join {{ ref('bad_entities_data') }} as be
             on ps.payroll_legal_entity_id = be.entity_id
     where
         ps._fivetran_deleted = false
         and {{ filter_out_test_entity_id('ps.payroll_legal_entity_id') }}
         and be.entity_id is null
+        and ps.dbt_valid_to is null
 )
 
 select *

@@ -7,15 +7,13 @@
     unique_key = 'id',
     strategy = 'check',
     check_cols = 'all',
+    invalidate_hard_deletes = true,
     enabled = true
   )
 }}
 
--- snapshot is disabled
-
 select
-    {{ dbt_utils.star(source('deel_employment', 'employments')) }},
-    null as deleted_at
+    {{ dbt_utils.star(source('deel_employment', 'employments')) }}
 from
     {{ source('deel_employment', 'employments') }}
 

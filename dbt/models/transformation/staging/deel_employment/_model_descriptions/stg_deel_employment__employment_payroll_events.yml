@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_employment__employment_payroll_events
+    meta:
+      owner: "{{ var('payroll')['owner'] }}"
+      slack_group_id: "{{ var('payroll')['slack_group_id'] }}"
     description: |
-      Data Owner: Yujun Liu, Payroll Analytics
-      Slack Channel ID: C05BGTUMZ9Q
-
-      DEV Owner: N/A
-
       This staging file is for preparing the employment_payroll_events data for downstream data modeling.
 
     columns:
@@ -20,16 +18,28 @@ models:
 
       - name: employment_id
         description: |
-          {{ doc("deel_employment_employment_payroll_events__employment_id") }}
+          {{ doc("stg_deel_employment__employment_payroll_events__employment_id") }}
 
       - name: payroll_event_id
         description: |
-          {{ doc("deel_employment_employment_payroll_events__payroll_event_id") }}
+          {{ doc("stg_deel_employment__employment_payroll_events__payroll_event_id") }}
 
       - name: created_by
         description: |
-          {{ doc("deel_employment_employment_payroll_events__created_by") }}
+          {{ doc("stg_deel_employment__employment_payroll_events__created_by") }}
 
       - name: employee_status
         description: |
-          {{ doc("deel_employment_employment_payroll_events__employee_status") }}
+          {{ doc("stg_deel_employment__employment_payroll_events__employee_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_events__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_events__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_events___fivetran_synced") }}

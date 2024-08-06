@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_employment__employments
+    meta:
+      owner: "{{ var('payroll')['owner'] }}"
+      slack_group_id: "{{ var('payroll')['slack_group_id'] }}"
     description: |
-      Data Owner: Joao Ducatti, Payroll Analytics
-      Slack Channel ID: C05BGTUMZ9Q
-
-      DEV Owner: N/A
-
       This staging file is for preparing the employments data for downstream data modeling.
 
     columns:
@@ -18,86 +16,106 @@ models:
           - unique
           - not_null
 
-      - name: eor_contract_id
-        description: |
-          {{ doc("deel_employment_employments__eor_contract_id") }}
-
-      - name: employment_status
-        description: |
-          {{ doc("deel_employment_employments__status") }}
-
-      - name: employment_country
-        description: |
-          {{ doc("deel_employment_employments__country") }}
-
-      - name: payroll_legal_entity_id
-        description: |
-          {{ doc("deel_employment_employments__payroll_legal_entity_id") }}
-
       - name: client_team_id
         description: |
-          {{ doc("deel_employment_employments__client_team_id") }}
-
-      - name: employee_id
-        description: |
-          {{ doc("deel_employment_employments__employee_id") }}
-
-      - name: created_at
-        description: |
-          {{ doc("deel_employment_employments__created_at") }}
-
-      - name: updated_at
-        description: |
-          {{ doc("deel_employment_employments__updated_at") }}
-
-      - name: icp_id
-        description: |
-          {{ doc("deel_employment_employments__icp_id") }}
-
-      - name: registered_by_icp_at
-        description: |
-          {{ doc("deel_employment_employments__registered_by_icp_at") }}
-
-      - name: gp_contract_id
-        description: |
-          {{ doc("deel_employment_employments__gp_contract_id") }}
-
-      - name: employement_state
-        description: |
-          {{ doc("deel_employment_employments__state") }}
-
-      - name: cost_center_id
-        description: |
-          {{ doc("deel_employment_employments__cost_center_id") }}
-
-      - name: employee_number
-        description: |
-          {{ doc("deel_employment_employments__employee_number") }}
-
-      - name: is_registered_by_icp
-        description: |
-          {{ doc("deel_employment_employments__registered_by_icp") }}
-
-      - name: has_work_visa
-        description: |
-          {{ doc("deel_employment_employments__work_visa") }}
-
-      - name: email
-        description: |
-          {{ doc("deel_employment_employments__email") }}
-
-      - name: pto_accrual_start_date
-        description: |
-          {{ doc("deel_employment_employments__pto_accrual_start_date") }}
-
-      - name: pto_yearly_allowance
-        description: |
-          {{ doc("deel_employment_employments__pto_yearly_allowance") }}
-
-      - name: is_migrated_from_previous_payroll_provider
-        description: |
-          {{ doc("deel_employment_employments__migrated_from_previous_payroll_provider") }}
+          {{ doc("stg_deel_employment__employments__client_team_id") }}
 
       - name: contract_oid
         description: |
-          {{ doc("deel_employment_employments__contract_oid") }}
+          {{ doc("stg_deel_employment__employments__contract_oid") }}
+
+      - name: cost_center_id
+        description: |
+          {{ doc("stg_deel_employment__employments__cost_center_id") }}
+
+      - name: employee_id
+        description: |
+          {{ doc("stg_deel_employment__employments__employee_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_employment__employments__eor_contract_id") }}
+
+      - name: gp_contract_id
+        description: |
+          {{ doc("stg_deel_employment__employments__gp_contract_id") }}
+
+      - name: icp_id
+        description: |
+          {{ doc("stg_deel_employment__employments__icp_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__employments__payroll_legal_entity_id") }}
+
+      - name: email
+        description: |
+          {{ doc("stg_deel_employment__employments__email") }}
+
+      - name: email_type
+        description: |
+          {{ doc("stg_deel_employment__employments__email_type") }}
+
+      - name: employee_number
+        description: |
+          {{ doc("stg_deel_employment__employments__employee_number") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("stg_deel_employment__employments__employment_country") }}
+
+      - name: employment_state
+        description: |
+          {{ doc("stg_deel_employment__employments__employment_state") }}
+
+      - name: employment_status
+        description: |
+          {{ doc("stg_deel_employment__employments__employment_status") }}
+
+      - name: has_work_visa
+        description: |
+          {{ doc("stg_deel_employment__employments__has_work_visa") }}
+
+      - name: icp_status
+        description: |
+          {{ doc("stg_deel_employment__employments__icp_status") }}
+
+      - name: is_migrated_from_previous_payroll_provider
+        description: |
+          {{ doc("stg_deel_employment__employments__is_migrated_from_previous_payroll_provider") }}
+
+      - name: is_registered_by_icp
+        description: |
+          {{ doc("stg_deel_employment__employments__is_registered_by_icp") }}
+
+      - name: is_start_date_finalized
+        description: |
+          {{ doc("stg_deel_employment__employments__is_start_date_finalized") }}
+
+      - name: pto_yearly_allowance
+        description: |
+          {{ doc("stg_deel_employment__employments__pto_yearly_allowance") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__employments__created_at") }}
+
+      - name: deel_payroll_start_date
+        description: |
+          {{ doc("stg_deel_employment__employments__deel_payroll_start_date") }}
+
+      - name: onboarding_due_date
+        description: |
+          {{ doc("stg_deel_employment__employments__onboarding_due_date") }}
+
+      - name: pto_accrual_start_date
+        description: |
+          {{ doc("stg_deel_employment__employments__pto_accrual_start_date") }}
+
+      - name: registered_by_icp_at
+        description: |
+          {{ doc("stg_deel_employment__employments__registered_by_icp_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__employments__updated_at") }}

@@ -1,0 +1,17 @@
+create or replace table transformation.deel_employment.deel_employment__payroll_settings_snapshot
+copy grants
+as
+select *
+from transformation.deel_employment.deel_employment__payroll_settings_snapshot;
+
+create or replace table transformation.deel_employment.deel_employment__payroll_events_snapshot
+copy grants
+as
+select *
+from transformation.deel_employment.deel_employment__payroll_events_snapshot;
+
+create or replace table transformation.deel_employment.deel_employment__employment_payroll_events_snapshot
+copy grants
+as
+select *
+from transformation.deel_employment.deel_employment__employment_payroll_events_snapshot;

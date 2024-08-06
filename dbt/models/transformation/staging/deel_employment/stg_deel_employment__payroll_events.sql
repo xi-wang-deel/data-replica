@@ -43,8 +43,10 @@ with final as (
 
         -- Semi-structured data
 
-    from {{ source('deel_employment', 'payroll_events') }}
-    where _fivetran_deleted = false
+    from {{ ref('deel_employment__payroll_events_snapshot') }}
+    where
+        _fivetran_deleted = false
+        and dbt_valid_to is null
 )
 
 select *

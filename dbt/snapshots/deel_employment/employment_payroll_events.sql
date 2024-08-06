@@ -7,15 +7,13 @@
     unique_key = 'id',
     strategy = 'check',
     check_cols = 'all',
-    enabled = false
+    invalidate_hard_deletes = true,
+    enabled = true
   )
 }}
 
--- snapshot is disabled
-
 select
-    {{ dbt_utils.star(source('deel_employment', 'employment_payroll_events')) }},
-    null as deleted_at
+    {{ dbt_utils.star(source('deel_employment', 'employment_payroll_events')) }}
 from
     {{ source('deel_employment', 'employment_payroll_events') }}
 
