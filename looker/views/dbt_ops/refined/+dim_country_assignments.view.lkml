@@ -38,11 +38,13 @@ view: +dim_country_assignments {
 #{
   measure: count_distinct_assigned_profiles {
     type: count_distinct
+    group_label: "Assignee counts"
     sql: ${admin_profile_id} ;;
   }
 
   measure: count_distinct_assigned_roles {
     type: count_distinct
+    group_label: "Assignee counts"
     sql: ${assigned_role} ;;
   }
 

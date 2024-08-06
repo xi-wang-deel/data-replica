@@ -67,12 +67,14 @@ view: dim_country_assignments {
   }
 
   dimension: assigned_role {
+    group_label: "Assigned Role"
     type: string
     sql: ${TABLE}.assigned_role ;;
     description: "Name of the assignment eg Payroll Regional Lead, Legal - MSA, Mobility Regional Lead"
   }
 
   dimension: assigned_role_category {
+    group_label: "Assigned Role"
     type: string
     sql: ${TABLE}.assigned_role_category ;;
     description: "Inferred category of the assignment. Uses a custom mapping on the assignment name to determine the category.

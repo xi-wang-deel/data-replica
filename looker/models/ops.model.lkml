@@ -9,6 +9,6 @@ explore: dim_country_assignments {
 }
 
 explore: dim_entity_assignments {
-  label: "PRM Entity Assignments"
+  label: "Payroll Entity Assignments"
   view_label: "» Entity Assignments"
 }

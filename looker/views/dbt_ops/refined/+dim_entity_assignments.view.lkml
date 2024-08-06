@@ -38,11 +38,13 @@ view: +dim_entity_assignments {
 #{
   measure: count_distinct_assigned_profiles {
     type: count_distinct
+    group_label: "Assignee counts"
     sql: ${admin_profile_id} ;;
     description: "Number of unique admin profiles assigned"
   }
 
   measure: count_distinct_assigned_roles {
+    group_label: "Assignee counts"
     type: count_distinct
     sql: ${assigned_role} ;;
     description: "Number of unique roles assigned"
@@ -55,24 +57,76 @@ view: +dim_entity_assignments {
   }
 
   measure: count_distinct_entities {
+    group_label: "Entity counts"
     type: count_distinct
     sql: ${legal_entity_id} ;;
     description: "Number of unique legal entities"
   }
 
   measure: count_gp_assignments {
+    group_label: "Entity counts"
     type: count_distinct
+    label: "Count Distinct GP Entities"
     sql: ${legal_entity_id} ;;
     filters: [entity_assignment_type: "GP"]
     description: "Number of GP legal entities"
   }
 
   measure: count_eor_assignments {
+    group_label: "Entity counts"
+    label: "Count Distinct EOR Entities"
     type: count_distinct
     sql: ${legal_entity_id} ;;
     filters: [entity_assignment_type: "EOR"]
     description: "Number of EOR legal entities"
   }
+
+  measure: count_active_contracts {
+    group_label: "Contract counts"
+    type: sum
+    sql: ${active_contracts} ;;
+    description: "Total number of active contracts"
+  }
+
+  measure: count_active_or_onboarding_contracts {
+    group_label: "Contract counts"
+    type: sum
+    sql: ${active_or_onboarding_contracts} ;;
+    description: "Total number of active or onboarding contracts"
+  }
+
+  measure: count_gp_active_contracts {
+    group_label: "Contract counts"
+    type: sum
+    sql: ${active_contracts} ;;
+    filters: [entity_assignment_type: "GP"]
+    description: "Total number of active contracts"
+  }
+
+  measure: count_gp_active_or_onboarding_contracts {
+    group_label: "Contract counts"
+    type: sum
+    sql: ${active_or_onboarding_contracts} ;;
+    filters: [entity_assignment_type: "GP"]
+    description: "Total number of active or onboarding contracts"
+  }
+
+  measure: count_eor_active_contracts {
+    group_label: "Contract counts"
+    type: sum
+    sql: ${active_contracts} ;;
+    filters: [entity_assignment_type: "EOR"]
+    description: "Total number of active contracts"
+  }
+
+  measure: count_eor_active_or_onboarding_contracts {
+    group_label: "Contract counts"
+    type: sum
+    sql: ${active_or_onboarding_contracts} ;;
+    filters: [entity_assignment_type: "EOR"]
+    description: "Total number of active or onboarding contracts"
+  }
+
 #}
 
 #########################################
