@@ -250,7 +250,8 @@ view: fact_payout_requests {
 #{
 
   measure: count_payout_requests {
-    type: count
+    type: count_distinct
+    sql: ${payout_request_id} ;;
     description: "Count of payout requests"
     drill_fields: [detail*]
   }

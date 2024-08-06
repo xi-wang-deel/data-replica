@@ -26,6 +26,13 @@ view: fact_payout_packages {
 
   set: detail {
     fields: [
+      payout_package_id,
+      legal_entity_id,
+      legal_entity_name,
+      name,
+      number_of_payout_requests,
+      amount,
+      payer_type
     ]
   }
 
@@ -217,9 +224,10 @@ view: fact_payout_packages {
 
 #{
 
-  measure: count {
-    hidden: no
-    type: count
+  measure: count_packages {
+    type: count_distinct
+    sql: ${payout_package_id}  ;;
+    description: "Distinct count of payout_package_id"
     drill_fields: [detail*]
   }
 
