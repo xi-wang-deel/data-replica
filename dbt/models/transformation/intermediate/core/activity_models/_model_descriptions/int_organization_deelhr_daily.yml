@@ -7,6 +7,7 @@ models:
       slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
     description: |
       This model is intended to aggegate HR activity at the day, organization, business unit, and product code granularity.
+
     columns:
       - name: unique_key
         description: |
@@ -166,14 +167,29 @@ models:
       - name: has_setup_moment_on_date
         description: |
           {{ doc('int_organization_deelhr_daily__has_setup_moment_on_date') }}
+        tests:
+          - test_immutable_true:
+              column_name: has_setup_moment_on_date
+              organization_column: organization_id
+              date_column: reporting_date
 
       - name: has_aha_moment_on_date
         description: |
           {{ doc('int_organization_deelhr_daily__has_aha_moment_on_date') }}
+        tests:
+          - test_immutable_true:
+              column_name: has_aha_moment_on_date
+              organization_column: organization_id
+              date_column: reporting_date
 
       - name: has_habit_moment_on_date
         description: |
           {{ doc('int_organization_deelhr_daily__has_habit_moment_on_date') }}
+        tests:
+          - test_immutable_true:
+              column_name: has_habit_moment_on_date
+              organization_column: organization_id
+              date_column: reporting_date
 
       - name: is_organization_active_on_date
         description: |

@@ -463,7 +463,7 @@ cross_join as ( -- cross join date_spine with organization ids
         cross join organizations
 ),
 
-final as (
+aggregated_results as (
     select
         {{ dbt_utils.generate_surrogate_key(['cross_join.date',
                                              'cross_join.organization_id',
@@ -579,32 +579,23 @@ final as (
         + case when is_mass_edits_used_on_date then 1 else 0 end as daily_sum_features_used,
 
         -- moments (setup, aha, habit), once they are reached they are true going forward
-        coalesce(
-            max(deel_hr_usage.active_count >= salesforce_workforce_data.total_workforce)
-                over (partition by cross_join.organization_id order by cross_join.date),
-            false
-        ) as has_setup_moment_on_date,
+        sum(daily_sum_features_used) over (
+            partition by cross_join.organization_id
+            order by cross_join.date
+            rows between 4 preceding and current row
+        ) as sum_features_used_5d,
+
+        conditional_true_event(deel_hr_usage.active_count >= salesforce_workforce_data.total_workforce)
+            over (partition by cross_join.organization_id order by cross_join.date)
+        > 0 as has_setup_moment_on_date,
+
         case
             when has_setup_moment_on_date
-                then
-                    coalesce(
-                        max(first_time_offs.earliest_time_off_approved_date >= cross_join.date)
-                            over (partition by cross_join.organization_id order by cross_join.date),
-                        false
-                    )
+                then conditional_true_event(
+                    first_time_offs.earliest_time_off_approved_date >= cross_join.date
+                ) over (partition by cross_join.organization_id order by cross_join.date) > 0
             else false
-        end as has_aha_moment_on_date,
-        case
-            when has_aha_moment_on_date
-                then
-                    coalesce(
-                        max(daily_sum_features_used > 5) over (
-                            partition by cross_join.organization_id
-                            order by cross_join.date rows between 4 preceding and current row
-                        ), false
-                    )
-            else false
-        end as has_habit_moment_on_date
+        end as has_aha_moment_on_date
 
     from cross_join
         left join custom_fields_agg
@@ -698,6 +689,22 @@ final as (
             on
                 cross_join.organization_id = organization_contracts_daily.organization_id
                 and cross_join.date = organization_contracts_daily.reporting_date
+),
+
+-- window functions cannot be used as inputs or parameters to other window functions, so we need to create another CTE to use the sum_features_used_5d column
+final as (
+    select
+        *,
+        case
+            when has_aha_moment_on_date
+                then
+                    conditional_true_event(sum_features_used_5d > 5) over (
+                        partition by organization_id
+                        order by reporting_date
+                    ) > 0
+            else false
+        end as has_habit_moment_on_date
+    from aggregated_results
 )
 
 select *
