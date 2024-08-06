@@ -9,7 +9,6 @@ from dataclasses import dataclass
 from orchestration.utils.github_utils import get_pr_files
 from orchestration.utils.snowflake_utils import snowflake_connection, clone_db_for_pull_request
 from orchestration.utils.secrets import (
-    SCRIPT_PATH,
     AWS_ACCESS_KEY_ID,
     AWS_SECRET_ACCESS_KEY,
     AWS_REGION,
@@ -100,7 +99,7 @@ def process_file(file: file_atts, s3):
     try:
         conn = snowflake_connection()
 
-        full_file_path = os.path.join(os.path.dirname(SCRIPT_PATH), file.file_path)
+        full_file_path = os.path.join(os.getenv("PYTHONPATH"), file.file_path)
         run_sql(conn, full_file_path)
 
         if file.sql_dir == "adhoc" and GIT_BUILD_EVENT == "push":
