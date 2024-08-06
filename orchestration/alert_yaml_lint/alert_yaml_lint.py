@@ -68,6 +68,17 @@ def get_config_yaml(yaml_path: Path) -> Any:
     return alert_configs
 
 
+def check_unique_name(alert_configs: List[Dict[str, str]]):
+    names = set()
+    for alert in alert_configs:
+        if alert["name"] in names:
+            logging.info(f"The alert name {alert['name']} already exists. Alert name has to be unique.")
+            return False
+        else:
+            names.add(alert["name"])
+    return True
+
+
 def validate_alert_configs(
     alert_configs: List[Dict[str, str]], schema: JsonType
 ) -> bool:
@@ -94,7 +105,8 @@ def main() -> None:
     alert_configs = get_config_yaml(yaml_path)
     schema = define_schema()
     valid = validate_alert_configs(alert_configs, schema)
-    if not valid:
+    valid_alert_name = check_unique_name(alert_configs)
+    if not valid or not valid_alert_name:
         sys.exit(1)
 
 

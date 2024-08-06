@@ -11,7 +11,7 @@
   owner: Martin Wanjiru
   type: send_if_true
   schedule_interval: '5 4 * * Mon-Fri'
-  channel: C06E8Q1SF1R
+  channel: U0665F70PL0
   message: |
     OMG! Okay, its happening, everybody stay calm!
     What's the procedure?
@@ -487,3 +487,4 @@
   channel: C06FPFFQKS9
   message: ''
   query_path: alert_queries/data_platform/snowflake_security/snowflake_warehouse_change.sql
+

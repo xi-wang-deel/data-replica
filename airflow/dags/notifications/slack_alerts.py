@@ -21,9 +21,8 @@ with open(abs_config_path, 'r') as file:
     alert_configs = yaml.safe_load(file)
 
 
-for idx, alert in enumerate(alert_configs):
-    # using idx to enforce uniqueness if users create dags with the same name
-    dag_id = f"{DAG_PREFIX}_{idx}_{alert['name']}"
+for alert in alert_configs:
+    dag_id = f"{DAG_PREFIX}_{alert['name']}"
     if current_dag_id is not None and current_dag_id != dag_id:
         continue
     default_args = {
