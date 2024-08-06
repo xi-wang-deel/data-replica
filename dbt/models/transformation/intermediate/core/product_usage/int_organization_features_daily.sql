@@ -31,6 +31,120 @@ deel_ai__count_deel_ai_conversations as (
     group by all
 ),
 
+-- CTE for the count_quotes_w_early_invoice_enabled_90d metric
+-- Only counts contracts created between 90 days prior to the reporting_date and the reporting_date itself
+eor__count_quotes_w_early_invoice_enabled_90d as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_early_invoicing' as feature_name,
+        'count_quotes_w_early_invoice_enabled_90d' as metric_name,
+        count(distinct eor.eor_contract_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_eor_contracts') }} as eor
+            on
+                org.organization_id = eor.organization_id
+                and eor.created_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+                and eor.is_early_invoice_enabled
+    group by all
+
+),
+
+-- CTE for the count_quotes_used_template_90d metric
+-- Only counts contracts created between 90 days prior to the reporting_date and the reporting_date itself
+eor_onboarding__count_quotes_used_template_90d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_onboarding_job_templates' as feature_name,
+        'count_quotes_used_template_90d' as metric_name,
+        count(distinct eor.eor_contract_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_eor_contracts') }} as eor
+            on
+                org.organization_id = eor.organization_id
+                and eor.created_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+                and eor.is_job_scope_and_title_from_template
+    group by all
+),
+
+-- CTE for the is_auto_quote_validation_passed metric
+-- Only counts contracts created between 90 days prior to the reporting_date and the reporting_date itself
+eor_onboarding__count_quotes_pass_validation_90d as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_onboarding_quote_automation' as feature_name,
+        'count_quotes_pass_automation_90d' as metric_name,
+        count(distinct eor.eor_contract_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_eor_contracts') }} as eor
+            on
+                org.organization_id = eor.organization_id
+                and eor.created_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+                and eor.is_auto_quote_validation_passed
+    group by all
+
+),
+
+-- CTE for the count_terminations_sign_off_in_platform_client_90d metric
+-- Only counts contracts with termination docs submitted between 90 days prior to the reporting_date and the reporting_date itself
+eor_terminations___count_terminations_sign_off_in_platform_client_90d as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_termination_documents_signed_in_platform_client' as feature_name,
+        'count_terminations_sign_off_in_platform_client_90d' as metric_name,
+        count(distinct t.eor_contract_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_eor_contracts') }} as eor
+            on org.organization_id = eor.organization_id
+        inner join {{ ref('int_eor_termination_flows') }} as t
+            on
+                eor.eor_contract_id = t.eor_contract_id
+                and t.status = 'COMPLETED'
+                and t.documents_step__confirmed_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+                and t.client_documents_sent_offline = true
+    group by all
+
+),
+
+-- CTE for the count_terminations_sign_off_in_platform_employee_90d metric
+-- Only counts contracts with termination docs submitted between 90 days prior to the reporting_date and the reporting_date itself
+eor_terminations___count_terminations_sign_off_in_platform_employee_90d as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_termination_documents_signed_in_platform_employee' as feature_name,
+        'count_terminations_sign_off_in_platform_employee_90d' as metric_name,
+        count(distinct t.eor_contract_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_eor_contracts') }} as eor
+            on org.organization_id = eor.organization_id
+        inner join {{ ref('int_eor_termination_flows') }} as t
+            on
+                eor.eor_contract_id = t.eor_contract_id
+                and t.status = 'COMPLETED'
+                and t.documents_step__confirmed_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+                and t.employee_documents_sent_offline = true
+    group by all
+
+),
+
 /*  one row per activity by organization and integration_category
     organization is considered to be active for the entire month by definition */
 integrations__count_active_orgs as (
@@ -103,6 +217,31 @@ fintech__count_invoices_paid_w_netx_fee as (
 organization_feature_union as ( -- Union all organization feature CTE's into one table
     select *
     from deel_ai__count_deel_ai_conversations
+
+    union all
+
+    select *
+    from eor__count_quotes_w_early_invoice_enabled_90d
+
+    union all
+
+    select *
+    from eor_onboarding__count_quotes_used_template_90d
+
+    union all
+
+    select *
+    from eor_onboarding__count_quotes_pass_validation_90d
+
+    union all
+
+    select *
+    from eor_terminations___count_terminations_sign_off_in_platform_client_90d
+
+    union all
+
+    select *
+    from eor_terminations___count_terminations_sign_off_in_platform_employee_90d
 
     union all
 
