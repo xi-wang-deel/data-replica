@@ -12,9 +12,7 @@ For the cases below, we have altered this to EXCLUDE the default dbt_ prefix:
 
     {%- if custom_schema_name is none -%}
         {{ default_schema }}
-    {%- elif node.name | truncate(4, true, '') == 'stg_' -%}
-        {{ custom_schema_name | trim }}
-    {%- elif node.name | truncate(14, true, '') == 'base_gainsight' -%}
+    {%- elif 'transformation/staging' in node.path -%}
         {{ custom_schema_name | trim }}
     {%- elif 'transformation/intermediate' in node.path -%}
         {{ custom_schema_name | trim }}

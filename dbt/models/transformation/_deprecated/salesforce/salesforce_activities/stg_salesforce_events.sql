@@ -1,7 +1,7 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    schema = 'dbt_salesforce',
+    schema = 'salesforce',
     tags = ['salesforce'],
     unique_key = 'event_id',
     on_schema_change='append_new_columns'
@@ -43,5 +43,5 @@ from
     {{ source('salesforce','event') }} as ev
 
 {% if is_incremental() %}
-    where last_modified_date > (select max(last_modified_date) from {{ this }})
+    where ev.last_modified_date > (select max(last_modified_date) from {{ this }})
 {% endif %}

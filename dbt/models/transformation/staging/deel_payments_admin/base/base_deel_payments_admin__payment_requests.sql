@@ -2,9 +2,9 @@
 
 {{
     config(
-        materialized = "view",
-        schema = "payments_admin",
-        tags = ["hourly", "transform"]
+        materialized = 'view',
+        schema = 'deel_payments_admin',
+        tags = ['hourly', 'transform']
     )
 }}
 

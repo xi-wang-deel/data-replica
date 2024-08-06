@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'dbt_base',
+    schema = 'dbt_emails',
     tags = ['daily', 'emails']
 ) }}
 

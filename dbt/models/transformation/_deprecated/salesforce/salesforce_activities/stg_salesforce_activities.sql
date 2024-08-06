@@ -1,7 +1,7 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    schema = 'dbt_salesforce',
+    schema = 'salesforce',
     tags = ['salesforce'],
     unique_key = 'unique_activity_key',
     on_schema_change='append_new_columns'
@@ -43,13 +43,13 @@ with events_input as (
     where
         ev.is_deleted = false
 
-    {% if is_incremental() %}
-        and last_modified_date > (select max(last_modified_date) from {{ this }})
-    {% endif %}
+        {% if is_incremental() %}
+            and ev.last_modified_date > (select max(last_modified_date) from {{ this }})
+        {% endif %}
 ),
 
 tasks_input as (
-      select
+    select
         'Task' as activity_category,
         tt.task_id as activity_id,
         {{ dbt_utils.generate_surrogate_key(['activity_category', 'activity_id']) }} as unique_activity_key,
@@ -84,9 +84,9 @@ tasks_input as (
     where
         tt.is_deleted = false
 
-    {% if is_incremental() %}
-        and last_modified_date > (select max(last_modified_date) from {{ this }})
-    {% endif %}
+        {% if is_incremental() %}
+            and tt.last_modified_date > (select max(last_modified_date) from {{ this }})
+        {% endif %}
 ),
 
 merged_data as (
@@ -107,7 +107,7 @@ select
     md.created_date,
     md.end_date_time,
     dateadd(minute, coalesce(md.duration_in_minutes, 0), md.created_date) as end_date,
-    lag(end_date) over(partition by md.owner_id, md.what_id order by md.created_date) as prev_end_date_for_owner_and_what,
+    lag(end_date) over (partition by md.owner_id, md.what_id order by md.created_date) as prev_end_date_for_owner_and_what,
     timestampdiff(minute, prev_end_date_for_owner_and_what, md.created_date) as gap_in_minutes_between_activities,
     md.last_modified_by_id,
     md.last_modified_date,
@@ -134,7 +134,7 @@ select
 
     md._fivetran_synced
 
-from merged_data md
+from merged_data as md
 
-left join {{ source('salesforce','user') }} as assigned
-    on md.owner_id = assigned.id
+    left join {{ source('salesforce','user') }} as assigned
+        on md.owner_id = assigned.id

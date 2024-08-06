@@ -1,7 +1,7 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    schema = 'internal_metrics',
+    schema = 'dbt_internal_metrics',
     tags = ['airflow'],
     unique_key = ['task_key', 'map_index'] 
 ) }}

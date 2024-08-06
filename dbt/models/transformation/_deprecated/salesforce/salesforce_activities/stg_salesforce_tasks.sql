@@ -1,7 +1,7 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    schema = 'dbt_salesforce',
+    schema = 'salesforce',
     tags = ['salesforce'],
     unique_key = 'task_id',
     on_schema_change='sync_all_columns'
@@ -40,5 +40,5 @@ from
     {{ source('salesforce','task') }} as tt
 
 {% if is_incremental() %}
-    where last_modified_date > (select max(last_modified_date) from {{ this }})
+    where tt.last_modified_date > (select max(last_modified_date) from {{ this }})
 {% endif %}
