@@ -39,3 +39,8 @@ models:
       - name: touched_at
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__touched_at") }}
+
+      - name: products_of_interest
+        description: |
+          {{ doc("deel_marketing_sales_prospects__products_of_interest") }}
+          

@@ -18,3 +18,7 @@ Boolean (true/false) field, indicating whether an account is being targeted thro
 {% docs salesforce_accounts__is_demandbase_lifecycle_abm_account %}
 Boolean (true/false) field, indicating whether an account is being targeted through account based marketing by lifecycle marketing team (Demandbase)
 {% enddocs %}
+
+{% docs deel_marketing_sales_prospects__products_of_interest %}
+Product(s) that the prospect has shown interest in via demo form
+{% enddocs %}

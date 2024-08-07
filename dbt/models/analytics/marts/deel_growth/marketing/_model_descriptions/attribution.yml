@@ -167,3 +167,8 @@ models:
       - name: sales_qualified_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__sales_qualified_date") }}
+
+      - name: products_of_interest
+        description: |
+          {{ doc("deel_marketing_sales_prospects__products_of_interest") }}
+          

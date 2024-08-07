@@ -141,6 +141,7 @@ final as (
         prospect_company_size,
         prospect_company_size_segment,
         days_since_last_touch,
+        products_of_interest,
 
         -- Attribution multipliers
         multiplier,

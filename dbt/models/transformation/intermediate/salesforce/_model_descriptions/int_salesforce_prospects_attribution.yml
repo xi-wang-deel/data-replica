@@ -79,3 +79,8 @@ models:
       - name: touched_at
         description: |
           {{ doc("stg_salesforce_deel_campaign_members__created_at") }}
+
+      - name: products_of_interest
+        description: |
+          {{ doc("deel_marketing_sales_prospects__products_of_interest") }}
+          
