@@ -28,8 +28,8 @@ Commit messages should be descriptive. The more precise and descriptive commit m
   * Benefits to this process include the simplification to the review process in which changes are organized by layer. Additionally, this makes it easier to write descriptions for bigger PRs where you can more commonly forget each change made. 
 
 ## Local Tests
-Before you push your local commits to the remote branch in Github or open a Pull Request, you should run local tests. 
-* For DBT changes, you should always build changes locally with a dbt build command
+Before you push your local commits to the remote branch in Github or open a Pull Request, you should run local tests. CI runs cost money which gets quite expensive as the team gets bigger, so please execute these tests before you push to your remote branch and open a PR
+* For DBT changes, you should **always** build changes locally with a dbt build command
 * After you validate your DBT changes, you should execute the local test suite
   * To install the local test suite, follow these steps from your terminal
     * Navigate to `/data`
@@ -37,20 +37,56 @@ Before you push your local commits to the remote branch in Github or open a Pull
     * Now you can run `run_local_tests` from any directory
   * This will run two types of tests
     * Sqlfluff lint on your changed dbt files
-    * DBT CI checks
+    * DBT CI checks (see CI section below)
 
 ## Pull Requests
 <details>
 <summary> When creating a Pull Request, use a <code>draft</code> before the PR is ready for final review </summary><p></p>
 
+Draft PRs allows us to have a place for collaborative work (commenting) before an approval is required. The Data Team has automations that **notify reviewers every hour** when a PR is marked `ready for review`.
+
 See below for a screenshot of where the Draft option exists in Github UI.
 <img width="530" alt="" src="https://github.com/letsdeel/data/assets/102390158/6f8f9fa8-119b-4856-8440-56859c87b01d">
 </details> 
 
-* Draft PRs allows us to have a place for collaborative work (commenting) before an approval is required. The Data Team has automations that **notify reviewers every hour** when a PR is marked `ready for review`.
-* Include the JIRA key for the branch in the PR name for compliance reasons. 
+### PR Titles
+The naming convention of a PR title is important for our code readability. Most of the time, PR title will end up as the commit message, having a consistent format of PR title and commit message improve our code quality and maintainability.
+
+The format of the PR starts with a semantic category of a PR, it's one of the following:
+- `feat`: (new feature for the user, not a new feature for build script)
+- `refactor`: (refactoring production code, eg. renaming a variable)
+- `fix`: (bug fix for the user, not a fix to a build script)
+- `docs`: (changes to the documentation)
+- `style`: (formatting, missing semi colons, etc; no production code change)
+- `test`: (adding missing tests, refactoring tests; no production code change)
+- `chore`: (updating grunt tasks etc; no production code change)
+
+PR Title Format: `<prefix>: <JIRA-ticket-number> <summary>`
+* The prefix must be followed by a colon `:` and a space. 
+* The JIRA ticket number should start with the uppercase abbreviation of the JIRA project. 
+* A brief summary should follow the ticket number. 
+* The PR title should be between 17 and 80 characters.
+
+A valid example is `feat: DP-748 Add PR title validator`
+
+<details>
+<summary> See here for examples of invalid PR Titles, and reasons why.</summary><p></p>
+
+* `chore/dp-123` Using / instead of :, and no summary. 
+* `fix: DP-123Update file` - missing space between JIRA ticket number and summary.
+* `fix:DP-123 Update file` - missing space between prefix & : and JRIA ticket number.
+* `release: DP-123 release changes` - release is not a valid prefix.
+</details> 
+
+### PR Templates
+It is important to apply and fill out the proper PR template for your dbt and Looker. This is to guide the reviewer and provide all nexecrrary details to complete a review. This can include a summary of the PR purpose, detailed breakdown of changes, QC results, and links to relevant information.
+* Link to the [dbt PR template](https://github.com/letsdeel/data/blob/master/.github/PULL_REQUEST_TEMPLATE/dbt_template_a.md)
+* Link to the [Looker PR template](https://github.com/letsdeel/data/blob/master/.github/PULL_REQUEST_TEMPLATE/looker_template_a.md)
+
 * In the PR it is required to record a description/summary of changes. 
   * See below for a link to our team’s template. 
+
+### PR Labels
 * Add labels to your PR to help provide context around the type of changes and in what system they took place. 
   * `dbt`, `looker`, `airflow`, and `python`
 
@@ -67,11 +103,16 @@ See below for a screenshot of where the Draft option exists in Github UI.
   * It’s slower than Slack, but it will persist and is much easier to find in the future, especially if we migrate to a different service for communication. 
   * Also, you can highlight specific snippets of code and suggest commits to make.
 
+## CI/CD
+On the creation of a Pull Request, we run a Github Action for the PR Workflow.
+
+During this workflow, we execute a suite of dbt related tests during the CI Job `dbt-file-and-schema-test`. Within this Job we run:
+1. [`test dbt docs`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_docs_test.py) - This check validates that ALL staging models have a corresponding `.yml` and `.md` file in their respective directories. 
+2. [`test dbt directories`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_dir_test.py) - The check validates that ALL files are located in a defined directory / schema combination. Defined combinations are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
+3. [`test mandatory tests`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_mandatory_tests_check.py) - This check validates that ALL staging models, and models with a `join` clause contain at least one `unique` and `not_null` test.
+
+
 ## Merging
 * When merging your branch back to master, make sure to `squash & merge`. 
   * A squash & merge is meant to simplify and summarize the commits that have taken place in your feature branch, yet the operation itself creates no commit at all. This is meant to reduce clutter in the GitHub history. 
   * Additionally, a squash & merge has the benefit of reverting a commit as a single package.
-
-## PR Templates
-* Link to the [dbt PR template](https://github.com/letsdeel/data/blob/master/.github/PULL_REQUEST_TEMPLATE/dbt_template_a.md)
-* Link to the [Looker PR template](https://github.com/letsdeel/data/blob/master/.github/PULL_REQUEST_TEMPLATE/looker_template_a.md)
