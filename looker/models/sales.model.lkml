@@ -12,6 +12,8 @@ include: "../views/dbt_revops/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
 include: "../views/dbt_marketing/*/*.view.lkml"
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
+include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
 
 ##############
 #---ACCESS---#
@@ -171,8 +173,8 @@ explore: RevOps_DP_rev {
   }
 
   join: contracts {
-    from: fact_contracts
-    fields: [contracts.status, contracts.is_active_now, contracts.contract_type, contracts.contract_type_group, contracts.contract_label]
+    from: dim_contracts
+    fields: [contracts.status, contracts.is_active_now, contracts.contract_type, contracts.contract_type_group]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${contracts.contract_id} ;;

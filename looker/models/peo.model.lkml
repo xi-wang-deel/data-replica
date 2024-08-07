@@ -5,7 +5,6 @@ include: "../views/dbt_deel_peo/base/peo_contracts.view.lkml"
 include: "../views/dbt_deel_peo/refined/+peo_contracts.view.lkml"
 
 # Specific includes
-include: "../views/dbt_postgres_rds/fact_contracts.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_emails/fact_emails.view.lkml"
@@ -16,7 +15,8 @@ include: "../views/dbt_deel_peo/base/fact_peo_user_events_pivoted.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
-include: "../views/dbt_contracts/*/*.view.lkml"
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
+include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
 
 ################
 #---EXPLORES---#

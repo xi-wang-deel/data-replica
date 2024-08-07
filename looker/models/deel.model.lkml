@@ -159,6 +159,42 @@ explore: contractor_balances {
 
 explore: dim_contracts {
   view_label: "» Dim Contracts"
+  fields: [
+    ALL_FIELDS*,
+    -client.job_title,
+    -client.legal_company_name,
+    -contract_hourly_report_reporter_profile.job_title,
+    -contract_hourly_report_reporter_profile.legal_company_name,
+    -contract_hourly_report.contract_id,
+    -contract_personal_information.contract_id,
+    -contract_personal_information.contract_type,
+    -contract_personal_information.job_title,
+    -deposits.contract_id,
+    -deposits.eor_contract_id,
+    -fact_ba_change_report.contract_id,
+    -fact_ba_change_report.contract_oid,
+    -fact_ba_change_report.contract_type,
+    -fact_ba_change_report.job_title,
+    -fact_saas_fees.contract_id,
+    -fact_saas_fees.organization_id,
+    -i9_sections_1.contract_id,
+    -i9_sections_2.contract_id,
+    -organization.account_csm_segment,
+    -organization.account_id,
+    -organization.account_name,
+    -organization.company_name,
+    -organization.company_segment,
+    -organization.csm_email,
+    -organization.industry,
+    -organization.legal_company_name_clean,
+    -organization.legal_company_name,
+    -organization.legal_entity_country_code,
+    -organization.organization_id,
+    -work_statements.client_signature,
+    -work_statements.contract_id,
+    -worker.job_title,
+    -worker.legal_company_name
+  ]
   join: organization {
     from: dim_organization
     type: left_outer
@@ -215,7 +251,6 @@ explore: dim_contracts {
     relationship: one_to_one
     sql_on: ${dim_contracts.contract_id} = ${deposits.contract_id} ;;
   }
-
   join: i9_sections_1 {
     from: i9_sections_1
     view_label: "I9 section 1"
@@ -237,7 +272,6 @@ explore: dim_contracts {
     sql_on: ${dim_contracts.contract_id} = ${fact_ba_change_report.contract_id} ;;
     relationship: one_to_many
   }
-
   join: contract_personal_information {
     from: contract_personal_information
     view_label: "Contract Personal Information"
