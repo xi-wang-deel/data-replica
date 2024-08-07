@@ -72,6 +72,31 @@ view: revenues {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: organization_revenue_status_code {
+    type: string
+    hidden: yes
+    sql: ${TABLE}."ORGANIZATION_REVENUE_STATUS" ;;
+  }
+
+  dimension: organization_revenue_status {
+    type: string
+    group_label: "Organization Revenue Status"
+    description: "The organization's revenue status for the month. Revenues without an organization ID are tagged as \"No Organization\"."
+    sql: decode(${organization_revenue_status_code},
+                'pre-saas', 'Pre-SaaS',
+                'new_business', 'New Business',
+                'post_churn', 'Post Churn',
+                'existing_business', 'Existing Business',
+                'No Organization') ;;
+  }
+
+  dimension: is_new_business {
+    type: yesno
+    group_label: "Organization Revenue Status"
+    description: "Revenue is in the month where the organization is considered a New Business (first month of SaaS Revenue)."
+    sql: ${organization_revenue_status_code} = 'new_business' ;;
+  }
+
   dimension: is_new_company {
     type: yesno
     group_label: "Is new company?"
