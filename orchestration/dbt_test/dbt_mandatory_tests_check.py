@@ -23,10 +23,18 @@ def check_mandatory_test(changed_files: list, is_ci: bool):
     ]
     yaml_files = ["yaml", "yml"]
     all_file_types = yaml_files + ["sql"]
+    excluded_suffix_patterns = [
+        "sources.yaml",
+        "sources.yml",
+    ]
     file_paths = required_test_paths + conditional_test_paths
     message = ""
     for file in changed_files:
-        if file.startswith(tuple(file_paths)) and file.endswith(tuple(all_file_types)):
+        if (
+            file.startswith(tuple(file_paths))
+            and file.endswith(tuple(all_file_types))
+            and not file.endswith(tuple(excluded_suffix_patterns))
+        ):
             if file.endswith(".sql"):
                 model_file = file
                 base_name = os.path.basename(model_file).replace(".sql", "")
