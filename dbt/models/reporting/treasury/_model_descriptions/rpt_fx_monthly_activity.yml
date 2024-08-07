@@ -19,6 +19,10 @@ models:
           - not_null
           - unique
 
+      - name: contract_aggregation
+        description: |
+          {{ doc("rpt_fx_monthly_activity__contract_aggregation") }}
+
       - name: currency
         description: |
           {{ doc("rpt_fx_monthly_activity__currency") }}

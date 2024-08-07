@@ -244,6 +244,7 @@ treasury_reconciliations as ( -- reconciled treasury financial transactions
     select
         r.deel_platform_id,
         r.deel_platform_type,
+        t.direction,
         sum(iff(t.direction = 'INCOMING', t.usd_amount, t.usd_amount * -1)) as usd_amount,
         sum(iff(t.direction = 'INCOMING', t.fee * t.usd_amount / t.amount, t.fee * t.usd_amount / t.amount * -1)) as usd_fee,
         sum(iff(t.direction = 'INCOMING', t.amount, t.amount * -1)) as amount,
@@ -562,8 +563,9 @@ final as (
         left join treasury_reconciliations as r
             on
                 cb.transaction_type = 'pay_in'
-                and cb.transaction_id = r.deel_platform_id
+                and cb.transaction_id = (r.deel_platform_id - 1) -- transaction funding
                 and r.deel_platform_type = 'Transaction'
+                and r.direction = 'INCOMING'
         left join base_deel_advance as ba
             on cb.transaction_id = ba.transaction_id
         left join base_revenue as br
