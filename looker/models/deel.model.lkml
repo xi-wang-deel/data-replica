@@ -45,6 +45,8 @@ include: "../views/dbt_deel_hr/base/dim_hris_profile_demographics.view.lkml"
 include: "../views/dbt_deel_hr/refined/+dim_hris_profile_demographics.view.lkml"
 include: "../views/dbt_benefits/base/ba_benefit_enrollment_history.view.lkml"
 include: "../views/dbt_benefits/refined/+ba_benefit_enrollment_history.view.lkml"
+include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
+include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -1651,6 +1653,23 @@ explore: organization {
     relationship: one_to_many
     sql_on: ${hris_profile_demographics.organization_id} = ${organization.organization_id} ;;
   }
+
+  join: salesforce_accounts {
+    from: salesforce_accounts
+    fields: []
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.organization_id} = ${organization.organization_id} ;;
+  }
+
+  join: account_peo_onboarding_manager {
+    from: salesforce_users
+    fields: [name]
+    view_label: "PEO Onboarding Manager"
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.peo_obm_id} = ${account_peo_onboarding_manager.user_id} ;;
+  }
+
 
 }
 
