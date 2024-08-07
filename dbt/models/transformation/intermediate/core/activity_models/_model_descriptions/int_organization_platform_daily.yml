@@ -1,0 +1,169 @@
+version: 2
+
+models:
+    - name: int_organization_platform_daily
+      meta:
+        owner: "{{ var('platform')['owner'] }}"
+        slack_group_id: "{{ var('platform')['slack_group_id'] }}"
+      description: |
+        Data Owner: Javier Diez, Platform & HR
+        Slack Channel ID: C05B5SLE8CX
+        Dev Owner: None
+        
+        Intermediate table for all the activity metrics for platform onboarding subvertical teams
+
+      columns:
+        - name: unique_key
+          description: |
+            {{ doc("int_organization_platform_daily__unique_key") }}
+          tests:
+            - unique
+            - not_null
+
+        - name: organization_id
+          description: |
+            {{ doc("int_organization_platform_daily__organization_id") }}
+
+        - name: active_contracts_with_background_checks
+          description: |
+            {{ doc("int_organization_platform_daily__active_contracts_with_background_checks") }}
+
+        - name: background_checks_revenue_usd
+          description: |
+            {{ doc("int_organization_platform_daily__background_checks_revenue_usd") }}
+
+        - name: business_unit
+          description: |
+            {{ doc("int_organization_platform_daily__business_unit") }}
+
+        - name: count_background_checks
+          description: |
+            {{ doc("int_organization_platform_daily__count_background_checks") }}
+
+        - name: count_custom_documents
+          description: |
+            {{ doc("int_organization_platform_daily__count_custom_documents") }}
+
+        - name: count_mobility_cases
+          description: |
+            {{ doc("int_organization_platform_daily__count_mobility_cases") }}
+
+        - name: count_mobility_non_sponsored_cases
+          description: |
+            {{ doc("int_organization_platform_daily__count_mobility_non_sponsored_cases") }}
+
+        - name: count_mobility_sponsored_cases
+          description: |
+            {{ doc("int_organization_platform_daily__count_mobility_sponsored_cases") }}
+
+        - name: count_registration_submissions
+          description: |
+            {{ doc("int_organization_platform_daily__count_registration_submissions") }}
+
+        - name: count_sv_files
+          description: |
+            {{ doc("int_organization_platform_daily__count_sv_files") }}
+
+        - name: count_termination_letters
+          description: |
+            {{ doc("int_organization_platform_daily__count_termination_letters") }}
+
+        - name: count_termination_reasons
+          description: |
+            {{ doc("int_organization_platform_daily__count_termination_reasons") }}
+
+        - name: date
+          description: |
+            {{ doc("int_organization_platform_daily__date") }}
+
+        - name: is_background_checks_adopted
+          description: |
+            {{ doc("int_organization_platform_daily__is_background_checks_adopted") }}
+
+        - name: is_custom_documents_adopted
+          description: |
+            {{ doc("int_organization_platform_daily__is_custom_documents_adopted") }}
+
+        - name: is_mobility_adopted
+          description: |
+            {{ doc("int_organization_platform_daily__is_mobility_adopted") }}
+
+        - name: is_registration_adopted
+          description: |
+            {{ doc("int_organization_platform_daily__is_registration_adopted") }}
+
+        - name: is_sv_files_adopted
+          description: |
+            {{ doc("int_organization_platform_daily__is_sv_files_adopted") }}
+
+        - name: is_termination_letters_adopted
+          description: |
+            {{ doc("int_organization_platform_daily__is_termination_letters_adopted") }}
+
+        - name: is_termination_reasons_adopted
+          description: |
+            {{ doc("int_organization_platform_daily__is_termination_reasons_adopted") }}
+
+        - name: mobility_revenue_usd
+          description: |
+            {{ doc("int_organization_platform_daily__mobility_revenue_usd") }}
+
+        - name: pctg_active_contracts_with_background_checks
+          description: |
+            {{ doc("int_organization_platform_daily__pctg_active_contracts_with_background_checks") }}
+
+        - name: platform_services_revenue_usd
+          description: |
+            {{ doc("int_organization_platform_daily__platform_services_revenue_usd") }}
+
+        - name: primary_product_code
+          description: |
+            {{ doc("int_organization_platform_daily__primary_product_code") }}
+
+        - name: total_background_checks
+          description: |
+            {{ doc("int_organization_platform_daily__total_background_checks") }}
+
+        - name: total_background_checks_revenue_usd
+          description: |
+            {{ doc("int_organization_platform_daily__total_background_checks_revenue_usd") }}
+
+        - name: total_custom_documents
+          description: |
+            {{ doc("int_organization_platform_daily__total_custom_documents") }}
+
+        - name: total_mobility_cases
+          description: |
+            {{ doc("int_organization_platform_daily__total_mobility_cases") }}
+
+        - name: total_mobility_non_sponsored_cases
+          description: |
+            {{ doc("int_organization_platform_daily__total_mobility_non_sponsored_cases") }}
+
+        - name: total_mobility_revenue_usd
+          description: |
+            {{ doc("int_organization_platform_daily__total_mobility_revenue_usd") }}
+
+        - name: total_mobility_sponsored_cases
+          description: |
+            {{ doc("int_organization_platform_daily__total_mobility_sponsored_cases") }}
+
+        - name: total_platform_services_revenue_usd
+          description: |
+            {{ doc("int_organization_platform_daily__total_platform_services_revenue_usd") }}
+
+        - name: total_registration_submissions
+          description: |
+            {{ doc("int_organization_platform_daily__total_registration_submissions") }}
+
+        - name: total_sv_files
+          description: |
+            {{ doc("int_organization_platform_daily__total_sv_files") }}
+
+        - name: total_termination_letters
+          description: |
+            {{ doc("int_organization_platform_daily__total_termination_letters") }}
+
+        - name: total_termination_reasons
+          description: |
+            {{ doc("int_organization_platform_daily__total_termination_reasons") }}

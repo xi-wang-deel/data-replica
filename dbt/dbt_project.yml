@@ -109,7 +109,10 @@ vars:
   fintech:
     owner: "Fintech Analytics"
     slack_group_id: "TBD"
-  deelhr_platform:
+  platform:
+    owner: "Platform"
+    slack_group_id: "TBD"
+  deelhr_engage_onboarding:
     owner: "Deel HR Engage & Onboarding Analytics"
     slack_group_id: "S0585GWCPM1"
   payroll:

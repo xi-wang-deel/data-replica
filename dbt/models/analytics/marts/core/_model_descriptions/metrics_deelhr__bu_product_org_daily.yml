@@ -3,8 +3,8 @@ version: 2
 models:
   - name: metrics_deelhr__bu_product_org_daily
     meta:
-      owner: "{{ var('deelhr_platform')['owner'] }}"
-      slack_group_id: "{{ var('deelhr_platform')['slack_group_id'] }}"
+      owner: "{{ var('deelhr_engage_onboarding')['owner'] }}"
+      slack_group_id: "{{ var('deelhr_engage_onboarding')['slack_group_id'] }}"
     description: |
       This table contains daily metrics for Deel HR products and organizations, at the daily level
     columns:
@@ -23,6 +23,6 @@ models:
         description: |
           {{ doc("int_organization_deelhr_daily__daily_sum_features_used") }}
         tests:
-         - dbt_utils.accepted_range:
+          - dbt_utils.accepted_range:
               min_value: 0
               max_value: 10
