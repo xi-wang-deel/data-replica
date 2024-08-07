@@ -43,6 +43,9 @@ active_contract_counts as ( -- CTE for daily count of active contracts per org
         count_if(ac.is_active = true) as total_contracts_active,
         count_if(ac.contract_type_main = 'gp' and ac.is_active = true) as gp_contracts_active,
         count_if(ac.contract_type_main = 'eor' and ac.is_active = true) as eor_contracts_active,
+        count_if(ac.contract_type_main = 'eor' and ac.is_hourly_compensation and ac.is_active = true) as eor_hourly_contracts_active,
+        count_if(ac.contract_type_main = 'eor' and ac.has_mobility_management_fee_subscription and ac.is_active = true)
+            as eor_mobility_contracts_active,
         count_if(ac.contract_type_main = 'ic' and ac.is_active = true) as ic_contracts_active,
         count_if(ac.contract_type_main = 'ic' and ac.is_shielded and ac.is_active = true) as ic_shielded_contracts_active,
         count_if(ac.contract_type_main = 'peo' and ac.is_active = true) as peo_contracts_active,
@@ -56,14 +59,14 @@ eor__eor_contracts_cte1 as ( -- final calculation for EOR Contracts product metr
     select
         date,
         organization_id,
-        'contract' as feature_category,
+        'contract_type' as feature_category,
         'eor_contracts' as feature_name,
         'eor_contracts_active' as input_metric_1_name,
         'total_contracts_active' as input_metric_2_name,
         'pct_active_eor_contracts' as output_metric_name,
         eor_contracts_active as input_metric_1,
         total_contracts_active as input_metric_2,
-        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        input_metric_1 / nullif(input_metric_2, 0) as output_metric,
         case
             when output_metric > 0 then 'adopted'
             else 'no_adoption'
@@ -74,11 +77,55 @@ eor__eor_contracts_cte1 as ( -- final calculation for EOR Contracts product metr
     where total_contracts_active > 0
 ),
 
+eor__eor_hourly_contracts_cte1 as ( -- final calculation for EOR Hourly Contracts product metrics
+    select
+        date,
+        organization_id,
+        'contract_type' as feature_category,
+        'eor_hourly_contracts' as feature_name,
+        'eor_hourly_contracts_active' as input_metric_1_name,
+        'eor_contracts_active' as input_metric_2_name,
+        'pct_active_eor_hourly_contracts' as output_metric_name,
+        eor_hourly_contracts_active as input_metric_1,
+        eor_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from active_contract_counts
+    where eor_contracts_active > 0
+),
+
+eor__eor_mobility_contracts_cte1 as ( -- final calculation for EOR Contracts with mobility product metrics
+    select
+        date,
+        organization_id,
+        'contract_type' as feature_category,
+        'eor_mobility_contracts' as feature_name,
+        'eor_mobility_contracts_active' as input_metric_1_name,
+        'eor_contracts_active' as input_metric_2_name,
+        'pct_active_eor_mobility_contracts' as output_metric_name,
+        eor_mobility_contracts_active as input_metric_1,
+        eor_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from active_contract_counts
+    where eor_contracts_active > 0
+),
+
 gp__gp_contracts_cte1 as ( -- final calculation for GP Contracts product metrics
     select
         date,
         organization_id,
-        'contract' as feature_category,
+        'contract_type' as feature_category,
         'gp_contracts' as feature_name,
         'gp_contracts_active' as input_metric_1_name,
         'total_contracts_active' as input_metric_2_name,
@@ -100,7 +147,7 @@ ic__ic_contracts_cte1 as ( -- final calculation for IC Contracts product metrics
     select
         date,
         organization_id,
-        'contract' as feature_category,
+        'contract_type' as feature_category,
         'ic_contracts' as feature_name,
         'ic_contracts_active' as input_metric_1_name,
         'total_contracts_active' as input_metric_2_name,
@@ -118,11 +165,33 @@ ic__ic_contracts_cte1 as ( -- final calculation for IC Contracts product metrics
     where total_contracts_active > 0
 ),
 
+ic__ic_shielded_contracts_cte1 as ( -- final calculation for IC Shielded Contracts product metrics
+    select
+        date,
+        organization_id,
+        'contract_type' as feature_category,
+        'ic_shielded_contracts' as feature_name,
+        'ic_shielded_contracts_active' as input_metric_1_name,
+        'ic_contracts_active' as input_metric_2_name,
+        'pct_active_ic_shielded_contracts' as output_metric_name,
+        ic_shielded_contracts_active as input_metric_1,
+        ic_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from active_contract_counts
+    where ic_contracts_active > 0
+),
+
 peo__peo_contracts_cte1 as ( -- final calculation for PEO Contracts product metrics
     select distinct
         acc.date,
         acc.organization_id,
-        'contract' as feature_category,
+        'contract_type' as feature_category,
         'peo_contracts' as feature_name,
         'peo_contracts_active' as input_metric_1_name,
         'total_contracts_active' as input_metric_2_name,
@@ -148,7 +217,7 @@ hris__hris_contracts_cte1 as ( -- final calculation for HRIS Contracts product m
     select
         date,
         organization_id,
-        'contract' as feature_category,
+        'contract_type' as feature_category,
         'hris_contracts' as feature_name,
         'hris_contracts_active' as input_metric_1_name,
         'total_contracts_active' as input_metric_2_name,
@@ -170,7 +239,7 @@ cmod__cmod_contracts_cte1 as ( -- final calculation for CMOD Contracts product m
     select
         date,
         organization_id,
-        'contract' as feature_category,
+        'contract_type' as feature_category,
         'cmod_contracts' as feature_name,
         'cmod_contracts_active' as input_metric_1_name,
         'total_contracts_active' as input_metric_2_name,
@@ -793,12 +862,27 @@ feature_metric_union as (
     union all
 
     select *
+    from eor__eor_hourly_contracts_cte1
+
+    union all
+
+    select *
+    from eor__eor_mobility_contracts_cte1
+
+    union all
+
+    select *
     from gp__gp_contracts_cte1
 
     union all
 
     select *
     from ic__ic_contracts_cte1
+
+    union all
+
+    select *
+    from ic__ic_shielded_contracts_cte1
 
     union all
 

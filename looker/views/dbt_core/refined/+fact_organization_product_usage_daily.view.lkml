@@ -26,13 +26,21 @@ view: +fact_organization_product_usage_daily {
   parameter: product_item_selector {
     label: "Parameter: Product Item to track"
     allowed_value: {label: "Product: EOR Contracts" value: "eor_contracts"}
+    allowed_value: {label: "Product: EOR Hourly Contracts" value: "eor_hourly_contracts"}
+    allowed_value: {label: "Product: EOR Contracts with mobility" value: "eor_mobility_contracts"}
     allowed_value: {label: "Product: GP Contracts" value: "gp_contracts"}
     allowed_value: {label: "Product: IC Contracts" value: "ic_contracts"}
+    allowed_value: {label: "Product: IC Shielded Contracts" value: "ic_shielded_contracts"}
     allowed_value: {label: "Product: PEO Contracts" value: "peo_contracts"}
     allowed_value: {label: "Product: HRIS Contracts" value: "hris_contracts"}
     allowed_value: {label: "Product: CMOD Contracts" value: "cmod_contracts"}
     allowed_value: {label: "Feature: EOR Expenses" value: "eor_expenses"}
     allowed_value: {label: "Feature: EOR Benefits" value: "eor_benefits"}
+    allowed_value: {label: "Feature: EOR Early Invoicing" value: "eor_early_invoicing"}
+    allowed_value: {label: "Feature: EOR Onboarding Job Templates" value: "eor_onboarding_job_templates"}
+    allowed_value: {label: "Feature: EOR Onboarding Quote Automation" value: "eor_onboarding_quote_automation"}
+    allowed_value: {label: "Feature: EOR Termination Docs Signed in platform - client" value: "eor_termination_documents_signed_in_platform_client"}
+    allowed_value: {label: "Feature: EOR Termination Docs Signed in platform - employee" value: "eor_termination_documents_signed_in_platform_employee"}
     allowed_value: {label: "Feature: Deel AI" value: "deel_ai"}
     allowed_value: {label: "Feature: Client payment autopay" value: "client_payment_autopay"}
     allowed_value: {label: "Feature: Client payment billing credits" value: "client_payment_billing_credits"}
@@ -119,13 +127,21 @@ view: +fact_organization_product_usage_daily {
     sql:
         case
           when ${output_metric_name} = 'pct_active_eor_contracts' then '% active EOR contracts'
+          when ${output_metric_name} = 'pct_active_eor_hourly_contracts' then '% active EOR hourly contracts'
+          when ${output_metric_name} = 'pct_active_eor_mobility_contracts' then '% active EOR contracts with mobility'
           when ${output_metric_name} = 'pct_active_gp_contracts' then '% active GP contracts'
           when ${output_metric_name} = 'pct_active_ic_contracts' then '% active IC contracts'
+          when ${output_metric_name} = 'pct_active_ic_shielded_contracts' then '% active IC shielded contracts'
           when ${output_metric_name} = 'pct_active_peo_contracts' then '% active PEO contracts'
           when ${output_metric_name} = 'pct_active_hris_contracts' then '% active HRIS contracts'
           when ${output_metric_name} = 'pct_active_cmod_contracts' then '% active CMOD contracts'
           when ${output_metric_name} = 'pct_active_eor_contracts_w_expenses' then '% active EOR contracts with expenses'
           when ${output_metric_name} = 'pct_active_eor_contracts_w_benefits' then '% active EOR contracts with benefits'
+          when ${output_metric_name} = 'pct_quotes_w_early_invoice_enabled_90d' then '% EOR quotes with early invoice enabled - last 90 days'
+          when ${output_metric_name} = 'pct_quotes_used_template_90d' then '% EOR quotes with template used - last 90 days'
+          when ${output_metric_name} = 'pct_quotes_pass_automation_90d' then '% EOR quotes passed through automation - last 90 days'
+          when ${output_metric_name} = 'pct_terminations_sign_off_in_platform_client_90d' then '% EOR terminations with client sign off in platform - last 90 days'
+          when ${output_metric_name} = 'pct_terminations_sign_off_in_platform_employee_90d' then '% EOR terminations with employee sign off in platform - last 90 days'
           when ${output_metric_name} = 'pct_orgs_paid_via_billing_credits' then '% orgs paid via billing credits'
           when ${output_metric_name} = 'pct_orgs_w_prefunded_balance' then '% orgs with prefunded balance'
           when ${output_metric_name} = 'pct_orgs_w_paid_netx_fee' then '% orgs with paid NetX fee'

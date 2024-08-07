@@ -1,4 +1,4 @@
--- int_all_contracts_activity
+-- int_all_contracts_activity.sql
 
 {{ config(
     materialized = 'table',
