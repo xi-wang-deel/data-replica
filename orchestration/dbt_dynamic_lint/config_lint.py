@@ -27,6 +27,7 @@ def define_schema() -> JsonType:
                 "connector_id": {"type": "string"},
                 "custom_dbt_command": {"type": "string"},
                 "start_date": {"type": "string"},
+                "fivetran_timeout": {"type": "integer"},
             },
             "required": [
                 "name",

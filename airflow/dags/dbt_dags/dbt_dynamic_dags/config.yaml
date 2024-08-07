@@ -30,6 +30,7 @@
   dbt_models_tags: github
   description: "Extract, load & Transform for github databases"
   connector_id: civilisation_insignificant
+  fivetran_timeout: 360
 
 - name: jira
   owner: Ops Analytics

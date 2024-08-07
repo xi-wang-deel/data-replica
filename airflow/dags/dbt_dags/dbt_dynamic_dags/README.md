@@ -24,4 +24,5 @@ Below is an example of a configuration
 | `description`        | ✔       | The description of the DAG                                  |                                                                                                                                     |
 | `connector_id`       | X        | The ID of the Fivetran connector to be refreshed            | When this is provided, we will first refresh the connector before running the dbt models.                                           |
 | `custom_dbt_command` | X        | A custom dbt command to be executed.                        | When passed the tags parameter is ignored. Make sure you are passing the tags or another model selector on your command.            |
-| start_date             | X        | Overrides the default start date (2024-01-01)               | Pass a date with the YYYY-MM-DD format.                                                                                             |
+| `start_date`         | X        | Overrides the default start date (2024-01-01)               | Pass a date with the YYYY-MM-DD format.                                                                                             |
+| `fivetran_timeout`  | X         | Sets the timeout in minutes for the fivetran sync.          |   Defaults to 60 mins.   
