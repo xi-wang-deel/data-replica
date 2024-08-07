@@ -114,6 +114,14 @@ view: dim_profile {
     group_label: "Personal information"
   }
 
+  dimension: middle_name {
+    required_access_grants: [can_access_pii_data]
+    type: string
+    sql: ${TABLE}."MIDDLE_NAME" ;;
+    group_label: "Personal information"
+    description: "Middle name of a worker"
+  }
+
   dimension: gender {
     type: string
     sql: null ;;
