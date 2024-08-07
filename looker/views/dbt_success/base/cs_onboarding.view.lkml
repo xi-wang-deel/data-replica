@@ -178,6 +178,34 @@
     description: "Name of the manager of a success plan owner"
   }
 
+  dimension: pim_email {
+    group_label: "PRM/PIM Dimensions"
+    type: string
+    sql: ${TABLE}.pim_email ;;
+    description: "Payroll Implementation Manager email"
+  }
+
+  dimension: pim {
+    group_label: "PRM/PIM Dimensions"
+    type: string
+    sql: ${TABLE}.pim_name ;;
+    description: "Payroll Implementation Manager name"
+  }
+
+  dimension: pim_manager_email {
+    group_label: "PRM/PIM Dimensions"
+    type: string
+    sql: ${TABLE}.pim_manager_email ;;
+    description: "Email of the manager of the Payroll Implementation Manager"
+  }
+
+  dimension: pim_manager_name {
+    group_label: "PRM/PIM Dimensions"
+    type: string
+    sql: ${TABLE}.pim_manager_name ;;
+    description: "Name of the manager of the Payroll Implementation Manager"
+  }
+
   dimension: product {
     group_label: "Success Plan Dimensions"
     type: string

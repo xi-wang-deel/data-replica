@@ -11,6 +11,7 @@ include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
 include: "../views/dbt_workbench/base/*.view.lkml"
 include: "../views/dbt_workbench/refined/*.view.lkml"
+include: "../views/dbt_payroll/*/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -276,6 +277,12 @@ explore: cs_onboarding {
     type: left_outer
     relationship: one_to_many
     sql_on: ${cs_onboarding.success_plan_id} = ${gainsight_call_to_action.success_plan_id} ;;
+  }
+  join: dim_gp_entities {
+    view_label: "Global Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${cs_onboarding.entity_id} ;;
   }
 }
 
