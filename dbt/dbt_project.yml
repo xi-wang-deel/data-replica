@@ -120,13 +120,13 @@ vars:
     slack_group_id: "TBD"
   marketing:
     owner: "Marketing Analytics"
-    slack_group_id: "TBD"
+    slack_group_id: "C04SEHYPA85"
   sales:
     owner: "Sales Analytics"
-    slack_group_id: "TBD"
+    slack_group_id: "C04SEHYPA85"
   customer_success:
     owner: "Customer Success Analytics"
-    slack_group_id: "TBD"
+    slack_group_id: "C04SEHYPA85"
   ops:
     owner: "Ops Analytics"
     slack_group_id: "S077LMHE6UT"

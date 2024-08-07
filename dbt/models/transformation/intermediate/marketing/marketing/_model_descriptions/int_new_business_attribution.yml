@@ -1,0 +1,120 @@
+version: 2
+
+models:
+  - name: int_new_business_attribution
+    meta:
+      owner: "{{ var('marketing')['owner'] }}"
+      slack_group_id: "{{ var('marketing')['slack_group_id'] }}"
+    description: |
+      Data Owner: Petter Premberg, GTM
+      Slack Channel ID: C04SEHYPA85
+      
+      Fact table to be used for attribution analysis of new business opportunities. The grain here is product + touchpoint; 
+      an event triggered by a user interacting with one of our advertising elements (ads/on-site content, emails, banners etc). 
+      We assign a weight (multiplier) to each touchpoint given the strength of each campaign's influence according to an even 
+      touch attribution model.
+
+      This table also includes conversion metrics and expected ARR (repeated for all touchpoints under each opportunity) that 
+      the opportunity multiplier can be applied to. For analysing non-additive opportunity metrics (e.g. SQO) on product level we can
+      sum relevant metric * opportunity multiplier. For analysing without product level we have to apply a product_multiplier,
+      e.g. sum(opportunity_multiplier * product_multiplier * sales_qualified), as an opportunity can be split between multiple products.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_marketing_int_new_business_attribution__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: touchpoint_id
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: utm_source
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_source") }}
+
+      - name: utm_medium
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_medium") }}
+
+      - name: utm_campaign
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}
+
+      - name: utm_content
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_content") }}
+
+      - name: utm_term
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
+
+      - name: salesforce_campaign_name
+        description: |
+          {{ doc("stg_salesforce_deel_campaigns__campaign_name") }}  
+
+      - name: business_unit
+        description: |
+          {{ doc("business_units__business_unit") }}   
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_units__primary_product_code") }}   
+
+      - name: accounts_marketing_qualified
+        description: |
+          {{ doc("int_new_business_attribution__accounts_marketing_qualified") }}           
+
+      - name: accounts_sales_ready
+        description: |
+          {{ doc("int_new_business_attribution__accounts_sales_ready") }}    
+
+      - name: accounts_sales_working
+        description: |
+          {{ doc("int_new_business_attribution__accounts_sales_working") }}  
+
+      - name: accounts_sales_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
+
+      - name: accounts_closed_won
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}
+
+      - name: pipeline_arr_generated
+        description: |
+          {{ doc("int_new_business_attribution__pipeline_arr_generated") }}
+
+      - name: estimated_arr_forecast
+        description: |
+          {{ doc("int_new_business_attribution__estimated_arr_forecast") }}
+
+      - name: closed_won_arr
+        description: |
+          {{ doc("int_new_business_attribution__closed_won_arr") }}
+
+      - name: touched_at
+        description: |
+          {{ doc("deel_marketing_int_attribution_touchpoints__touched_at") }}
+
+      - name: first_contact_created_at
+        description: |
+          {{ doc("int_new_business_attribution__first_contact_created_at") }}
+
+      - name: first_opportunity_created_at
+        description: |
+          {{ doc("int_new_business_attribution__first_opportunity_created_at") }}
+
+      - name: account_multiplier
+        description: |
+          {{ doc("int_new_business_attribution__account_multiplier") }}
+
+      - name: product_account_multiplier
+        description: |
+          {{ doc("int_new_business_attribution__product_account_multiplier") }}

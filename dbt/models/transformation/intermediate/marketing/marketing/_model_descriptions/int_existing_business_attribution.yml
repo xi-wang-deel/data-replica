@@ -2,6 +2,9 @@ version: 2
 
 models:
   - name: int_existing_business_attribution
+    meta:
+      owner: "{{ var('marketing')['owner'] }}"
+      slack_group_id: "{{ var('marketing')['slack_group_id'] }}"
     description: |
       Data Owner: Petter Premberg, GTM
       Slack Channel ID: C04SEHYPA85
@@ -17,6 +20,13 @@ models:
       e.g. sum(opportunity_multiplier * product_multiplier * sales_qualified), as an opportunity can be split between multiple products.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("deel_marketing_int_existing_business_attribution__unique_key") }}
+        tests:
+          - unique
+          - not_null
+
       - name: touchpoint_id
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}

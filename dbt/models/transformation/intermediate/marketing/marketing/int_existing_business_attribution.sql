@@ -107,20 +107,22 @@ with_opportunity_multiplier as (
 opportunity_line_item_products as (
     select
         opportunity_id,
+        business_unit,
         primary_product_code,
         1 / count(primary_product_code) over (partition by opportunity_id) as product_opportunity_multiplier,
         sum(expected_mrr * 12) as expected_arr
     from opportunity_line_items
-    group by 1, 2
+    group by 1, 2, 3
 ),
 
-final as (
+touchpoint_conversions as (
     select
         -- IDs
         wom.touchpoint_id,
         wom.opportunity_id,
         wom.account_id,
         wom.contact_id,
+        wom.salesforce_campaign_id,
 
         -- Strings
         wom.utm_medium,
@@ -130,7 +132,9 @@ final as (
         wom.utm_term,
         wom.utm_place,
         wom.salesforce_campaign_name,
-        olip.primary_product_code,
+        wom.touchpoint_source,
+        coalesce(olip.business_unit, 'no_products') as business_unit,
+        coalesce(olip.primary_product_code, 'no_products') as primary_product_code,
 
         -- Numerics
         wom.opportunity_multiplier,
@@ -153,6 +157,18 @@ final as (
         with_opportunity_multiplier as wom
         left join opportunity_line_item_products as olip
             on wom.opportunity_id = olip.opportunity_id
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key([
+            'touchpoint_id',
+            'opportunity_id',
+            'primary_product_code'
+            ]
+        ) }} as unique_key,
+        *
+    from touchpoint_conversions
 )
 
 select * from final

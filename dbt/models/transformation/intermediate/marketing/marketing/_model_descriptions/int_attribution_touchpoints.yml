@@ -2,6 +2,9 @@ version: 2
 
 models:
   - name: int_attribution_touchpoints
+    meta:
+      owner: "{{ var('marketing')['owner'] }}"
+      slack_group_id: "{{ var('marketing')['slack_group_id'] }}"
     description: |
       Data Owner: Petter Premberg
 
