@@ -7,6 +7,9 @@ permissions:
 jobs:
   sync-master-s3:
     runs-on: [global-general]
+    env:
+      RAW_DB: RAW
+      SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: ${{ github.workspace }}/airflow/dags/dbt/rsa_dbt_enc_key.p8
     steps:
     - uses: actions/checkout@v3
     - uses: actions/setup-python@v4
