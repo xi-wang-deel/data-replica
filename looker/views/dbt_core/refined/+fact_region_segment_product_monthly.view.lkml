@@ -104,6 +104,33 @@ view: +fact_region_segment_product_monthly {
         {% endif %} ;;
   }
 
+  dimension: default_value {
+    hidden: yes
+    type: string
+    sql: {% if region._is_selected %}
+      'no_region_attributed'
+    {% elsif sub_region._is_selected %}
+      'no_sub_region_attributed'
+    {% elsif segment._is_selected %}
+      'no_segment_attributed'
+    {% elsif business_unit._is_selected %}
+      'no_business_unit_attributed'
+    {% elsif primary_product_code._is_selected %}
+      'no_primary_product_attributed'
+    {% endif %} ;;
+    description: "This field stores the default values for each of our main dims, can be used for excluding default values as a dashboard filter"
+  }
+
+  dimension: exclude_unattributed {
+    type: yesno
+    sql: ${region} != ${default_value}
+    and ${sub_region} != ${default_value}
+    and ${segment} != ${default_value}
+    and ${business_unit} != ${default_value}
+    and ${primary_product_code} != ${default_value} ;;
+    description: "Set to Yes to exclude default values, e.g. 'no_region_attributed'"
+  }
+
 # Non additive measures   ((product_selection._parameter_value == "'Business Unit'" or product_selection._parameter_value == "'Primary Product'")
 
   measure: accounts_marketing_qualified {
