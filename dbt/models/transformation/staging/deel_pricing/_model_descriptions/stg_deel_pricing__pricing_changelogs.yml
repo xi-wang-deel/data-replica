@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_pricing__pricing_changelogs
+    meta:
+      owner: "{{ var('contractors')['owner'] }}"
+      slack_group_id: "{{ var('contractors')['slack_group_id'] }}"
+    description: |
+
+      DEV Owner: 
+
+      This model is for storing the records for the source deel_pricing.pricing_changelogs. Light transformations are performed here to make the data ready for further data modeling.
+
+    columns:
+      - name: organization_public_id
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__organization_public_id") }}
+
+      - name: pricing_changelog_id
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__pricing_changelog_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__public_id") }}
+
+      - name: user_public_id
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__user_public_id") }}
+
+      - name: new_pricing
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__new_pricing") }}
+
+      - name: old_pricing
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__old_pricing") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__product") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__source") }}
+
+      - name: source_reference
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__source_reference") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_pricing__pricing_changelogs__updated_at") }}
