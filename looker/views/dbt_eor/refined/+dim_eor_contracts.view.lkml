@@ -548,6 +548,14 @@ view: +dim_eor_contracts {
       then true else false end ;;
   }
 
+  dimension: is_expedite {
+    type: yesno
+    group_label: "EOR"
+    description: "Boolean field to determine if expedite onboarding was requested during quote creation"
+    sql:  case when ARRAY_CONTAINS('expedite'::VARIANT,${current_tags}) = true
+      then true else false end ;;
+  }
+
 #}
 
 #################
