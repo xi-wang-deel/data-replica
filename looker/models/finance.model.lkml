@@ -9,6 +9,7 @@ include: "../views/dbt_finance/base/contractor_withdrawals_fintech_margin.view.l
 include: "../views/dbt_finance/base/contractor_balances_daily.view.lkml"
 include: "../views/dbt_finance/base/deposit_liabilities.view.lkml"
 include: "../views/dbt_finance/base/eor_deposits.view.lkml"
+include: "../views/dbt_finance/base/fintech_child_invoices.view.lkml"
 include: "../views/dbt_finance/base/fintech__margin_payin.view.lkml"
 include: "../views/dbt_finance/base/fintech_payout_payslip.view.lkml"
 include: "../views/dbt_finance/base/intercompany_transactions.view.lkml"
@@ -19,6 +20,7 @@ include: "../views/dbt_finance/refined/+contractor_withdrawals_fintech_margin.vi
 include: "../views/dbt_finance/refined/+contractor_balances_daily.view.lkml"
 include: "../views/dbt_finance/refined/+deposit_liabilities.view.lkml"
 include: "../views/dbt_finance/refined/+eor_deposits.view.lkml"
+include: "../views/dbt_finance/refined/+fintech_child_invoices.view.lkml"
 include: "../views/dbt_finance/refined/+fintech__margin_payin.view.lkml"
 include: "../views/dbt_finance/refined/+fintech_payout_payslip.view.lkml"
 include: "../views/dbt_finance/refined/+intercompany_transactions.view.lkml"
@@ -140,6 +142,12 @@ explore: monthly_fintech_margin {
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/monthly_fintech_margin.md"
   label: "Monthly fintech margins"
   view_label: "monthly fintech margin"
+}
+
+explore: fintech_child_invoices {
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/monthly_fintech_margin.md"
+  label: "Fintech Child Invoices"
+  view_label: "» Fintech Child Invoices"
 }
 
 # VALUE FORMATS
