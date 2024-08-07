@@ -41,7 +41,7 @@ view: +dim_organization_all_document_status {
 
   measure: number_requests {
     type: count_distinct
-    sql: case when ${requested_at_date} is not null then concat(${document_name}, ${legal_entity_id}, ${document_compliance_status}) end ;;
+    sql: case when ${document_name} is not null then concat(${document_name}, ${legal_entity_id}, ${document_compliance_status}) end ;;
     drill_fields: [detail*]
     description: "Measure for the Number of Requests"
   }

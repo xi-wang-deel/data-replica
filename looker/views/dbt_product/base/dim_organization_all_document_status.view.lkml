@@ -60,20 +60,20 @@ view: dim_organization_all_document_status {
     description: "When is the client supposed to submit the document"
   }
 
-  dimension_group: requested_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.requested_at ;;
-    description: "Time of Document request"
-  }
+  #dimension_group: requested_at {
+    #type: time
+    #timeframes: [
+      #raw,
+      #time,
+      #date,
+      #week,
+      #month,
+      #quarter,
+      #year
+    #]
+    #sql: ${TABLE}.requested_at ;;
+    #description: "Time of Document request"
+  #}
 
   dimension_group: submitted_at {
     type: time
@@ -135,6 +135,21 @@ view: dim_organization_all_document_status {
     description: "Time of Document Rejected"
   }
 
+  dimension_group: entity_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.entity_created_at ;;
+    description: "Time of Entity Creation"
+  }
+
   dimension: legal_entity_id {
     type: number
     sql: ${TABLE}.legal_entity_id ;;
@@ -193,20 +208,38 @@ view: dim_organization_all_document_status {
 
   measure: time_to_submission {
     type: median
-    sql: datediff('d', ${requested_at_date}, ${submitted_at_date}) ;;
-    description: "Median number of days between request and submition the document"
+    sql: datediff('d', ${entity_created_at_raw}, ${submitted_at_date}) ;;
+    description: "Median number of days between entity created and submition the document"
   }
 
   measure: time_to_review {
     type: median
-    sql: datediff('d', ${requested_at_date}, ${reviewed_at_date}) ;;
-    description: "Median number of days between request and review the document"
+    sql: datediff('d', ${entity_created_at_raw}, ${reviewed_at_date}) ;;
+    description: "Median number of days between entity created and review the document"
   }
 
   measure: time_to_approval {
     type: median
-    sql: datediff('d', ${requested_at_date}, ${approved_at_date}) ;;
-    description: "Median number of days between request and approval the document"
+    sql: datediff('d', ${entity_created_at_raw}, ${approved_at_date}) ;;
+    description: "Median number of days between entity created and approval the document"
+  }
+
+  measure: time_to_submission_for_entity {
+    type: max
+    sql: datediff('d', ${entity_created_at_raw}, ${approved_at_date}) ;;
+    description: "Time between entity created and last document submission"
+  }
+
+  measure: time_to_review_for_entity {
+    type: max
+    sql: datediff('d', ${entity_created_at_raw}, ${reviewed_at_date}) ;;
+    description: "Time between entity created and last document review"
+  }
+
+  measure: time_to_approval_for_entity {
+    type: max
+    sql: datediff('d', ${entity_created_at_raw}, ${approved_at_date}) ;;
+    description: "Time between entity created and last document approval"
   }
 
 #}
