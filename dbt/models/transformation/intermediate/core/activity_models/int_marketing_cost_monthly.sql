@@ -40,7 +40,7 @@ non_search_costs as (
             on
                 pp.platform_medium = mc.utm_medium
                 and pp.platform_source = mc.utm_source
-                and pp.campaign_join_key = mc.campaign_join_key
+                and pp.campaign_join_key::varchar = mc.campaign_join_key::varchar
         left join
             countries as c
             on pp.iso_country_code_2 = c.alpha_2
@@ -64,7 +64,7 @@ paid_search_costs as (
         paid_search_keywords as psk
         left join marketing_campaigns as mc
             on
-                psk.campaign_id = mc.campaign_id
+                psk.campaign_id::varchar = mc.campaign_id::varchar
                 and mc.utm_medium = 'paid-search'
     group by all
 ),

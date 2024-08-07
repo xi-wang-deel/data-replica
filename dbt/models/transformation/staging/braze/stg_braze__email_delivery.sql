@@ -12,7 +12,7 @@ with final as (
         external_user_id,
         campaign_id,
         campaign_name,
-        cast(time as timestamp) as delivery_time
+        time::timestamp_tz(9) as delivery_time
     from
         {{ source('braze_currents', 'users_messages_email_delivery') }}
 )

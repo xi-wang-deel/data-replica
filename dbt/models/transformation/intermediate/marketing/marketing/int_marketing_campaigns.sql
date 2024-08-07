@@ -12,7 +12,13 @@ with business_units as (
 
 email_campaigns as (
     select
-        *,
+        utm_source,
+        utm_medium,
+        campaign_id::varchar as campaign_id,
+        campaign_name,
+        campaign_join_key,
+        created_at,
+        last_seen_at,
         1 as priority
     from {{ ref('email_campaigns') }}
 ),
@@ -21,7 +27,7 @@ paid_platform_campaigns as (
     select
         platform_source,
         platform_medium,
-        campaign_id,
+        campaign_id::varchar as campaign_id,
         campaign_name,
         campaign_join_key,
         min(traffic_date) as created_at,
@@ -29,6 +35,34 @@ paid_platform_campaigns as (
         1 as priority
     from {{ ref('int_paid_platforms') }}
     group by 1, 2, 3, 4, 5, 8
+),
+
+braze_email_campaigns as (
+    select
+        'braze' as utm_source,
+        'email' as utm_medium,
+        campaign_id,
+        campaign_name,
+        campaign_id as campaign_join_key,
+        min(send_time) as created_at,
+        max(send_time) as last_seen_at,
+        1 as priority
+    from {{ ref('stg_braze__email_send') }}
+    group by all
+),
+
+braze_banner_campaigns as (
+    select
+        'braze' as utm_source,
+        'banner' as utm_medium,
+        campaign_id,
+        campaign_name,
+        campaign_id as campaign_join_key,
+        min(send_time) as created_at,
+        max(send_time) as last_seen_at,
+        1 as priority
+    from {{ ref('stg_braze__contentcard_send') }}
+    group by all
 ),
 
 utm_campaigns as (
@@ -45,6 +79,10 @@ unioned as (
     union all
     select * exclude unique_key
     from utm_campaigns
+    union all
+    select * from braze_email_campaigns
+    union all
+    select * from braze_banner_campaigns
 ),
 
 google_campaigns_fixed as (
