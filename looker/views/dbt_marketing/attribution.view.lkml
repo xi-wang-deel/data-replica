@@ -287,6 +287,12 @@ view: attribution {
       sql: ${TABLE}."PROSPECT_FRONTIER_SCORE" ;;
     }
 
+    dimension: products_of_interest {
+      group_label: "Prospect Details"
+      type: string
+      sql: ${TABLE}."PRODUCTS_OF_INTEREST" ;;
+    }
+
     dimension: prospect_company_name {
       group_label: "Prospect Company Details"
       type: string
