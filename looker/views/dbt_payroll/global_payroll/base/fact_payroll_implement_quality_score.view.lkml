@@ -15,9 +15,9 @@ view: fact_payroll_implement_quality_score {
       csat as (
       select *
       from DBT_SUCCESS.CSAT_TYPEFORM
-      where question_category = 'Onboarding Rating'
-      )
-
+      where ( question_category = 'Onboarding Rating' or  question_id = 'aJNqxMVmOb2F')
+      ),
+      merge_query as (
       select f.*,
              case when c.first_payroll_submitted_at is null or c.first_payroll_approved_at is null then 1 else 0 end as payroll_platform_adoption,
              case when f.was_cycle_accurate = false and has_customer_contact = false then 1 else 0 end as payroll_implement_issue,
@@ -26,9 +26,7 @@ view: fact_payroll_implement_quality_score {
              case when f.count_qa_flag >= 2 then 1 else 0 end as entity_g2n_issue,
              case when p.first_parallel_not_approved is not null then 1 else 0 end as parallel_payroll_issue,
              coalesce(g.pim_1_email,g.pim_2_email) as pim_email,
-             csat.answer_value,
-             csat.profile_id as csat_submitted_profile_id,
-             csat.profile_email as csat_submitted_profile_email
+             coalesce(csat_q.unique_record_id,csat_bu.unique_record_id) as csat_id
        from DBT_PAYROLL.RPT_PAYROLL_CYCLE_QUALITY_FRAMEWORK f
       left join DBT_PAYROLL.FACT_PAYROLL_CYCLES c
       on f.payroll_event_id = c.payroll_event_id
@@ -39,10 +37,24 @@ view: fact_payroll_implement_quality_score {
       left join parallel p
       on p.payroll_legal_entity_id = f.payroll_legal_entity_id
       and p.first_parallel_not_approved <= dateadd(month, 3, gp.gp_enabled_at)
-      left join csat
-      on csat.entity_id = f.payroll_legal_entity_id
+      left join csat as csat_q
+        on csat_q.entity_id = f.payroll_legal_entity_id
+        and csat_q.question_id = 'aJNqxMVmOb2F'
+      left join csat as csat_bu
+        on csat_bu.entity_id = f.payroll_legal_entity_id
+        and csat_bu.question_category = 'Onboarding Rating'
+
       where f.experience_type = 'GP'
-      and f.is_first_cycle = true;;
+      and f.is_first_cycle = true
+      )
+      select m.*,
+             c.answer_value,
+             c.profile_id as csat_submitted_profile_id,
+             c.profile_email as csat_submitted_profile_email
+
+      from merge_query m
+      left join csat c
+      on m.csat_id = c.unique_record_id;;
   }
 
   measure: count {
