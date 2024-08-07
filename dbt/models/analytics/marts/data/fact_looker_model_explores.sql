@@ -48,6 +48,7 @@ final as (
             on
                 lower(me.model_name) = eo.explore_model
                 and me.explore_name = eo.explore_name
+                and me.explore_label = eo.explore_label
     {{ dbt_utils.group_by(n=8) }}
 )
 

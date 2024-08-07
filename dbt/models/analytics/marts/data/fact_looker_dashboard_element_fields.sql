@@ -112,15 +112,16 @@ enriched_fields as (
         eo.data_owner_email
 
     from fields_union as t
-        left join explore_owner as eo
-            on
-                t.model_name = eo.explore_model
-                and t.explore_name = eo.explore_name
         left join explore_labels as el
             on
                 t.model_name = el.model_name
                 and t.explore_name = el.explore_name
                 and t.field_full_name = el.field_full_name
+        left join explore_owner as eo
+            on
+                t.model_name = eo.explore_model
+                and t.explore_name = eo.explore_name
+                and el.explore_label = eo.explore_label
 )
 
 select distinct
