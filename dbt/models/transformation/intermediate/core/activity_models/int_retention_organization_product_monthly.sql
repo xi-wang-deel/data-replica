@@ -186,8 +186,10 @@ final as (
         -- Numerics
         saas_revenue_usd_12m,
         iff(saas_revenue_usd_12m is not null, saas_revenue_usd_0m, null) as saas_revenue_usd_0m, -- consider only when there is a window of 12 months
+        iff(saas_revenue_usd_12m is not null, least(saas_revenue_usd_0m, saas_revenue_usd_12m), null) as least_saas_revenue_usd_0m_12m, -- consider only when there is a window of 12 months
         revenue_usd_12m,
         iff(revenue_usd_12m is not null, revenue_usd_0m, null) as revenue_usd_0m, -- consider only when there is a window of 12 months
+        iff(revenue_usd_12m is not null, least(revenue_usd_0m, revenue_usd_12m), null) as least_revenue_usd_0m_12m, -- consider only when there is a window of 12 months
         count_if(is_product_churning_end_of_month = true) as products_churning_end_of_month,
         count_if(is_product_active_start_of_month = true) as products_active_start_of_month,
         count_if(was_product_active_12m = true and is_product_churned_end_of_month = true) as products_churned_end_of_month_after_active_12m,

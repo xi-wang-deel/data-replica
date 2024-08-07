@@ -1,4 +1,4 @@
--- int_salesforce_prospects_attribution.sql
+-- int_salesforce_prospects_attribution
 
 {{ config(
     schema = 'salesforce',

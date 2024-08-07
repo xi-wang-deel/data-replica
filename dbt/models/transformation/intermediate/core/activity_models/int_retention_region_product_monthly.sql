@@ -50,8 +50,10 @@ final as (
         -- Numerics
         sum(saas_revenue_usd_12m) as saas_revenue_usd_12m,
         sum(saas_revenue_usd_0m) as saas_revenue_usd_0m,
+        sum(least_saas_revenue_usd_0m_12m) as least_saas_revenue_usd_0m_12m,
         sum(revenue_usd_12m) as revenue_usd_12m,
         sum(revenue_usd_0m) as revenue_usd_0m,
+        sum(least_revenue_usd_0m_12m) as least_revenue_usd_0m_12m,
         sum(products_churning_end_of_month) as products_churning_end_of_month,
         sum(products_active_start_of_month) as products_active_start_of_month,
         sum(products_churned_end_of_month_after_active_12m) as products_churned_end_of_month_after_active_12m,

@@ -3,7 +3,7 @@
     {% set fields = [
         ('sum', 'terminations_executed'),
         ('sum', 'csat_reviews_submitted'),
-        ('sum', 'gmv_amount_usd'),
+        ('sum', 'gmv_amount_usd_by_issue_date'),
         ('sum', 'saas_revenue_usd'),
         ('sum', 'zd_tickets_created')
     ] %}

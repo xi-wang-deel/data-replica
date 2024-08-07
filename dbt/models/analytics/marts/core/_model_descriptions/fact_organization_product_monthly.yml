@@ -206,6 +206,10 @@ models:
         description: |
           {{ doc("int_retention_organization_monthly__saas_revenue_usd_12m") }}
 
+      - name: least_saas_revenue_usd_0m_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__least_saas_revenue_usd_0m_12m") }}
+
       - name: revenue_usd_0m
         description: |
           {{ doc("int_retention_organization_monthly__revenue_usd_0m") }}
@@ -213,6 +217,10 @@ models:
       - name: revenue_usd_12m
         description: |
           {{ doc("int_retention_organization_monthly__revenue_usd_12m") }}
+
+      - name: least_revenue_usd_0m_12m
+        description: |
+          {{ doc("int_retention_organization_monthly__least_revenue_usd_0m_12m") }}
 
       - name: products_active_start_of_month
         description: |

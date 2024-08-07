@@ -47,8 +47,10 @@ final as (
         -- Numerics
         sum(saas_revenue_usd_12m) as saas_revenue_usd_12m,
         sum(saas_revenue_usd_0m) as saas_revenue_usd_0m,
+        sum(least_saas_revenue_usd_0m_12m) as least_saas_revenue_usd_0m_12m,
         sum(revenue_usd_12m) as revenue_usd_12m,
         sum(revenue_usd_0m) as revenue_usd_0m,
+        sum(least_revenue_usd_0m_12m) as least_revenue_usd_0m_12m,
         count_if(is_churning_end_of_month) as orgs_churning_end_of_month,
         count_if(is_active_start_of_month) as orgs_active_start_of_month,
         count_if(is_churned_end_of_month_after_active_12m) as orgs_churned_end_of_month_after_active_12m,

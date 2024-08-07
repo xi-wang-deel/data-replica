@@ -100,7 +100,15 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.is_churned_end_of_month_after_active_12m_org_above_500_usd,
         orm.was_active_12m_org_above_500_usd,
         orm.is_churned_in_next_12m_org_above_500_usd,
-        orm.is_won_back_in_next_12m_org_above_500_usd
+        orm.is_won_back_in_next_12m_org_above_500_usd,
+
+        -- nrr and grr metrics
+        orm.saas_revenue_usd_0m,
+        orm.saas_revenue_usd_12m,
+        orm.least_saas_revenue_usd_0m_12m,
+        orm.revenue_usd_0m,
+        orm.revenue_usd_12m,
+        orm.least_revenue_usd_0m_12m
 
     from active_org_date_spine as acods
         left join organization_closed_won_monthly as ocwm

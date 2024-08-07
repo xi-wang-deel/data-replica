@@ -34,12 +34,20 @@ SaaS revenue 12 months before the reporting month.
 SaaS revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month
 {% enddocs %}
 
+{% docs int_retention_organization_monthly__least_saas_revenue_usd_0m_12m %}
+Least SaaS revenue between the reporting month and 12 months before, only for organizations which had revenue 12 months before the reporing month
+{% enddocs %}
+
 {% docs int_retention_organization_monthly__revenue_usd_12m %}
 Total revenue 12 months before the reporting month.
 {% enddocs %}
 
 {% docs int_retention_organization_monthly__revenue_usd_0m %}
 Total revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month
+{% enddocs %}
+
+{% docs int_retention_organization_monthly__least_revenue_usd_0m_12m %}
+Least total revenue between the reporting month and 12 months before, only for organizations which had revenue 12 months before the reporing month
 {% enddocs %}
 
 {% docs int_retention_organization_monthly__orgs_churning_end_of_month %}
