@@ -2,7 +2,11 @@ version: 2
 
 models:
   - name: int_accounting_integration_syncs
-    description: '{{ doc("int_accounting_integration_syncs") }}'
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    description: |
+      This table returns syncs against accounting integrations. One row per sync event.
 
     columns:
       - name: sync_id

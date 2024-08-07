@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: int_integration_schemas_mapped
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-      Data Owner: Kadir Senkaya, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      Dev Owner: Integrations
-
       This table maps integration schemas (names) to integrations.
 
     columns:

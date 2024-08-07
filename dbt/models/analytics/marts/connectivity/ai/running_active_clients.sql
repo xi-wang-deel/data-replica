@@ -83,6 +83,7 @@ c7d as (
 final as (
 
     select
+        {{ dbt_utils.generate_surrogate_key(['dd.date']) }} as pk,
         dd.date as window_end_date,
         c7d.window_start_date_7d,
         c7d.running_7d_active_clients,

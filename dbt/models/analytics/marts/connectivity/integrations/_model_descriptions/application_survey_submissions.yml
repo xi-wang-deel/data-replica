@@ -2,18 +2,21 @@ version: 2
 
 models:
   - name: application_survey_submissions
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Connectivity - API
-
-      This model is a joined version of survey submissions with survey applications data.
-
+      This table is a joined version of survey submissions with survey applications data.
       The grain of this model is 1 row per app submitted.
 
     columns:
+      - name: pk
+        description: |
+          {{ doc("common_fields__pk") }}
+        tests:
+          - unique
+          - not_null
+
       - name: survey_submission_id
         description: |
           {{ doc("int_augmented_application_survey_submissions__survey_submission_id") }}

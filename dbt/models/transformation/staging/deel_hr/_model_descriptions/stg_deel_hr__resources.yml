@@ -2,8 +2,11 @@ version: 2
 
 models:
   - name: stg_deel_hr__resources
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-      {{ doc("stg_deel_hr__resources") }}
+      This table returns resource sync attempts against HRIS integrations with one row per sync event.
 
     columns:
       - name: resource_id

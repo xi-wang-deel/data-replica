@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: fact_api_org_daily_activity
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-      Data Owner: Kadir Senkaya, Marco Mong, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: API
-
       This table returns one row per organization per day per resource on successful API usage.
 
     columns:

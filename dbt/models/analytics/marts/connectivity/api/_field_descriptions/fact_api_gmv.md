@@ -1,12 +1,5 @@
 # fact_api_gmv
 
-{% docs fact_api_gmv %}
-**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
-**Slack Channel ID**: C05BE04PLTF  
-**Dev Owner**: Dmytro Soliannyk, API  
-**Model description**: This model returns GMV of transactions handled by Deel API. It includes various transactions like the amount of off-cycle payments, invoice adjustments, task payments or contract adjustments etc.
-{% enddocs %}
-
 {% docs fact_api_gmv__hourly_report_id %}
 ID of the timesheet associated with API request, reference to `hourly_report_id`.
 {% enddocs %}

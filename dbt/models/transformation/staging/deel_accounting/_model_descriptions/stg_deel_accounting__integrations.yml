@@ -2,7 +2,11 @@ version: 2
 
 models:
   - name: stg_deel_accounting__integrations
-    description: '{{ doc("stg_deel_accounting__integrations") }}'
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    description: |
+      This table returns integrations with third-party accounting tools with one row for each integration.
 
     columns:
       - name: integration_id

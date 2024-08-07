@@ -2,7 +2,11 @@ version: 2
 
 models:
   - name: fact_integrations
-    description: '{{ doc("fact_integrations") }}'
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    description: |
+      This table returns integrations including both Deel-built and partner-built, with one row per integration.
 
     columns:
       - name: pk

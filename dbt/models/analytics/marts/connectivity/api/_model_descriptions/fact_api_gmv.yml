@@ -2,8 +2,12 @@ version: 2
 
 models:
   - name: fact_api_gmv
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-        {{ doc("fact_api_gmv") }}
+      This model returns GMV of transactions handled by Deel API.
+      It includes various transactions like the amount of off-cycle payments, invoice adjustments, task payments or contract adjustments etc.
 
     columns:
       - name: pk

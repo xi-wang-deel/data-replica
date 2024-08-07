@@ -2,7 +2,12 @@ version: 2
 
 models:
   - name: fact_org_integration_lifecycle_events
-    description: '{{ doc("fact_org_integration_lifecycle_events") }}'
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    description: |
+      This table returns organization lifecycle events on Deel-built integrations, with one row per organization per month.
+      It classifies each month as one of ne`, reactivation, retention, churn, or inactive.  
 
     columns:
       - name: pk

@@ -2,8 +2,11 @@ version: 2
 
 models:
   - name: fact_api_requests
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-        {{ doc("fact_api_requests") }}
+      This model returns API requests (calls) to Deel API, with one row per request.
     tests:
       - dbt_utils.equal_rowcount: # to check if incremental run is correct
             compare_model: ref('int_datadog_external_api_logs')

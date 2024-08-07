@@ -1,13 +1,4 @@
-
-
 # stg_deel_hr__resources
-
-{% docs stg_deel_hr__resources %}
-**Data Owner:** Kadir Senkaya, Connectivity & Fintech  
-**Slack Channel ID:** C05BE04PLTF  
-**DEV Owner:** Integrations  
-**Model description:** This table returns resource sync attempts against HRIS integrations. One row per sync attempt.
-{% enddocs %}
 
 {% docs stg_deel_hr__resources__is_slack_notification_synced %}
 Flag whether a Slack notification resource was synced.

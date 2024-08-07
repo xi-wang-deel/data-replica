@@ -2,8 +2,11 @@ version: 2
 
 models:
   - name: stg_deel_accounting__bills
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-      {{ doc("stg_deel_accounting__bills") }}
+      This table returns invoice sync attempts for some accounting integrations. Should be only used for `xero` integration.
 
     columns:
       - name: bill_sync_attempt_id

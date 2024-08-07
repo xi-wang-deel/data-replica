@@ -2,7 +2,12 @@ version: 2
 
 models:
   - name: int_xero_syncs
-    description: '{{ doc("int_xero_syncs") }}'
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    description: |
+      This table returns invoice sync events for Xero v1 integration.
+      Note that sync events of other integrations have been migrated to `integration_transactions` table, except for Xero.
 
     columns:
       - name: sync_id

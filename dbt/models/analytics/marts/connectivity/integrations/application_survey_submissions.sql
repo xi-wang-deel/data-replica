@@ -9,7 +9,7 @@
   )
 }}
 
-with joined as (
+with final as (
     select
         -- IDs
         ss.survey_submission_id,
@@ -40,5 +40,7 @@ with joined as (
 
 )
 
-select *
-from joined
+select
+    {{ dbt_utils.generate_surrogate_key(['survey_submission_id', 'submission_application_id', 'application_name']) }} as pk,
+    *
+from final

@@ -2,12 +2,11 @@ version: 2
 
 models:
   - name: dim_whitelabel_resellers
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-      Data Owner: Kadir Senkaya, Connectivity & Fintech  
-      Slack Channel ID: C05BE04PLTF
-      Dev Owner: White Label
-
-      Model Description: This table returns resellers that are potential clients of the Deel Whitelabel product, including their current enablement status and the time of enablement.
+      This table returns resellers that are potential clients of the Deel Whitelabel product, including their current enablement status and the time of enablement.
 
     columns:
       - name: pk

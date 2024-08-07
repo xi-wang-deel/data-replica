@@ -2,12 +2,11 @@ version: 2
 
 models:
   - name: fact_whitelabel_reseller_metrics
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-      Data Owner: Kadir Senkaya, Connectivity & Fintech  
-      Slack Channel ID: C05BE04PLTF
-      Dev Owner: White Label
-
-      Model Description: This table returns monthly metrics for potential Whitelabel resellers, including active contract counts, contract details, revenue, and ARR.
+      This table returns monthly metrics for potential Whitelabel resellers, including active contract counts, contract details, revenue, and ARR.
 
     columns:
       - name: pk

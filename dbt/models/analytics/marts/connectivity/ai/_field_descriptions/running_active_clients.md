@@ -1,11 +1,6 @@
 
 # running_active_clients
 
-{% docs running_active_clients %}
-**Data Owner**: Kadir Senkaya, Marco Mong
-**Model description**: This table returns one row per day on running 30, 14, 7 days of unique active clients.
-{% enddocs %}
-
 {% docs running_active_clients__running_30d_active_clients %}
 The number of unique active clients in the last 30 days
 {% enddocs %}

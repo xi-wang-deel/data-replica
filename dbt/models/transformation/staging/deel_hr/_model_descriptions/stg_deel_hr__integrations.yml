@@ -2,14 +2,11 @@ version: 2
 
 models:
   - name: stg_deel_hr__integrations
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-      Data Owner: Kadir Senkaya, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Integrations
-
-      Model description: This table returns HR integrations. One row per integration.
+      This table returns integrations from hr schema with one row per integration.
 
     columns:
       - name: integration_id

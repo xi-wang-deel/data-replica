@@ -1,12 +1,5 @@
 # fact_integration_syncs_daily
 
-{% docs fact_integration_syncs_daily %}
-**Data Owner**: Kadir Senkaya, Connectivity & Fintech  
-**Slack Channel ID**: C05BE04PLTF  
-**Dev Owner**: Integrations  
-**Model description**: This table returns integration sync events per day, designed to track outstanding errors and resolution time.
-{% enddocs %}
-
 {% docs fact_integration_syncs_daily__is_outstanding %}
 Flag whether the sync error was outstanding on a particular date.
 {% enddocs %}

@@ -2,7 +2,11 @@ version: 2
 
 models:
   - name: int_gp_integration_syncs_daily
-    description: '{{ doc("int_gp_integration_syncs_daily") }}'
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    description: |
+      This table returns GP integration sync events per day per external employee, designed to track outstanding errors and resolution time.
 
     columns:
       - name: sync_id

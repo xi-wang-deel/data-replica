@@ -2,8 +2,11 @@ version: 2
 
 models:
   - name: int_datadog_external_api_logs
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-        {{ doc("int_datadog_external_api_logs") }}
+      This table returns Deel API logs from Datadog.
 
     columns:
       - name: request_id

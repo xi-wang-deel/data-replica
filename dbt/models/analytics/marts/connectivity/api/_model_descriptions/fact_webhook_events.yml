@@ -2,8 +2,11 @@ version: 2
 
 models:
   - name: fact_webhook_events
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-        {{ doc("fact_webhook_events") }}
+      This model returns webhook events, one row per event. Every webhook subscription by the client results in Deel sending events to the url in webhook subscription.
     tests:
       - dbt_utils.equal_rowcount: # to check if incremental run is correct
             compare_model: ref('stg_deel_oauth2__events')

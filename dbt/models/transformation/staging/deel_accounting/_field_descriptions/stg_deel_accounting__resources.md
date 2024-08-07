@@ -1,12 +1,5 @@
 #  stg_deel_accounting__resources
 
-{% docs stg_deel_accounting__resources %}
-**Data Owner:** Kadir Senkaya, Connectivity & Fintech  
-**Slack Channel ID:** C05BE04PLTF  
-**DEV Owner:** Integrations  
-**Model description:** This table returns resource sync attempts against integrations. One row for each resource.
-{% enddocs %}
-
 {% docs stg_deel_accounting__resources__invoice_id %}
 The ID of the invoice associated with the resource synced.
 {% enddocs %}

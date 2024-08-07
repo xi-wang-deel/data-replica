@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_integrations__calendar_usage
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-      Data Owner: Kadir Senkaya, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Connectivity - API
-
       Staging model for the deel_integrations.calendar_usage source.
       The grain of this table is one row per organization.
 

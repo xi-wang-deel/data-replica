@@ -2,7 +2,12 @@ version: 2
 
 models:
   - name: fact_connectivity_org_monthly_activity
-    description: '{{ doc("fact_connectivity_org_monthly_activity") }}'
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    description: |
+      This table returns active months of organizations using Connectivity products with one row per organization per month.
+      One organization can have activity on multiple Connectivity product segments e.g. a Deel-built integration, partner-built integration or Deel API. They will be represented in a single row.
 
     columns:
       - name: pk

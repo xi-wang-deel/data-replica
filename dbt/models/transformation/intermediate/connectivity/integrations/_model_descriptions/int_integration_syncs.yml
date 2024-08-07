@@ -2,8 +2,11 @@ version: 2
 
 models:
   - name: int_integration_syncs
+    meta:
+      owner: "{{ var('connectivity')['owner'] }}"
+      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
     description: |
-      {{ doc("int_integration_syncs") }}
+      This table returns syncs against integrations except accounting integrations with one row per sync event.
 
     columns:
       - name: sync_id
