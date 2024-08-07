@@ -1,7 +1,6 @@
 name: sync-master-s3
 on:
-  schedule:
-    - cron: '0 0 * * *'
+  workflow_dispatch:
 permissions:
   id-token: write
   contents: read
@@ -15,10 +14,19 @@ jobs:
         python-version: 3.10.8
     - uses: ./.github/actions/install-uv
     - uses: ./.github/actions/get-secrets
+    - uses: ./.github/actions/prod-dbt-sf-conn
+
+    - name: dbt packages and target
+      id: dbt_packages_and_manifest
+      run: |
+        uv pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt
+        dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+        dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+        dbt parse --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
 
     - name: sync DAGs and models
       id: sync-dags-models
       run: | 
         cp -a dbt/. airflow/dags/dbt/
         cp -a sql/. airflow/dags/sql/
-        aws s3 sync airflow/dags s3://deel-data/airflow_test_sync/dags --delete --exclude "airflow_test_sync/dags/dbt/target/*" --exclude "airflow_test_sync/dags/dbt/packages/*"
+        aws s3 sync airflow/dags s3://deel-data/airflow_test_sync/dags --delete
