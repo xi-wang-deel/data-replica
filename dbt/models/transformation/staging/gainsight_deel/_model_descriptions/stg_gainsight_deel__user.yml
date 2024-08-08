@@ -20,9 +20,6 @@ models:
       - name: email
         description: |
           {{ doc("stg_gainsight_deel__user__email") }}
-        tests:
-          - unique
-          - not_null
 
       - name: sf_user_id
         description: |

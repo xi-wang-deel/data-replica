@@ -1,4 +1,4 @@
--- int_retention_organization_monthly.sql
+-- int_retention_organization_monthly
 
 {{
   config(
