@@ -117,6 +117,8 @@ view: +fact_region_segment_product_monthly {
       'no_business_unit_attributed'
     {% elsif primary_product_code._is_selected %}
       'no_primary_product_attributed'
+    {% else %}
+      'no_dimension_selected'
     {% endif %} ;;
     description: "This field stores the default values for each of our main dims, can be used for excluding default values as a dashboard filter"
   }
