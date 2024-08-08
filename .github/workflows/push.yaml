@@ -194,12 +194,12 @@ jobs:
             echo "Found no added or modified files"
           fi
           echo "copying the manifest and packages"
-          if [ -d "dbt/target" ]; then
+          if [ -d "airflow/dbt/target" ]; then
             aws s3 cp dbt/target s3://deel-data/airflow_test_sync/dags/dbt/target  --recursive
           else
             echo "dbt/target folder does not exist"
           fi
-          if [ -d "dbt/packages" ]; then
+          if [ -d "airflow/dbt/packages" ]; then
             aws s3 cp dbt/packages s3://deel-data/airflow_test_sync/dags/dbt/packages  --recursive
           else
             echo "dbt/packages folder does not exist"
