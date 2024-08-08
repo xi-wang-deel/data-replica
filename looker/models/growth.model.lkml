@@ -66,6 +66,8 @@ explore: emails {
 
 explore: existing_business_attribution {}
 
+explore: new_business_attribution {}
+
 explore: inbound_leads {
   join: lead_country {
     type: left_outer
