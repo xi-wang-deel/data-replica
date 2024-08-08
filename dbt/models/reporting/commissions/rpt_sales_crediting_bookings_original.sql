@@ -19,6 +19,8 @@ salesforce_accounts as (select * from {{ ref('salesforce_accounts') }}),
 
 dim_organization as (select * from {{ ref('dim_organization') }}),
 
+dim_profile as (select * from {{ ref('dim_profile') }}),
+
 stg_salesforce_deel__opportunities_daily as (select * from {{ ref('stg_salesforce_deel__opportunities_daily') }}),
 
 prepaid_billing_client_contracts as (select * from {{ source('deel_public','prepaid_billing_client_contracts') }}),
@@ -86,8 +88,8 @@ admin_of_grouped as ( -- Groups admin contracts on opportunity level
         sync_reference as opportunity_id,
         not booland_agg(contract_status in ('CANCELLED', 'TERMINATED')) as has_valid_contract,
         listagg(distinct contract_id_with_status, ', ') within group (order by contract_id_with_status) as prepaid_contract_ids,
-        min(contract_created_at) as first_contract_created_at,
-        min(iff(invoice_status not in ('failed', 'refunded'), invoice_paid_at, null)) as first_payment_at
+        min(contract_created_at)::timestamp as first_contract_created_at,
+        min(iff(invoice_status not in ('failed', 'refunded'), invoice_paid_at, null))::timestamp as first_payment_at
     from admin_prepaid_contract_periods
     group by all
 ),
@@ -105,6 +107,7 @@ sfdc_of_line_items as ( -- Gets the quote line items for all DH Won Committed Op
     select
         so.account_id,
         so.opportunity_id,
+        so.stage_name as opportunity_stage,
         so.opportunity_owner_id,
         sq.quote_number,
         sq.id as quote_id,
@@ -157,6 +160,8 @@ sfdc_of_line_items as ( -- Gets the quote line items for all DH Won Committed Op
                 then 'ENGAGE'
             when pr.product_code = 'EAS'
                 then 'EQUITY'
+            when pr.product_code in ('GCS-1', 'GCS-2')
+                then 'CONSULTING'
             else 'OTHER'
         end as product_category_comp,
         pr.product_code not in (
@@ -165,10 +170,9 @@ sfdc_of_line_items as ( -- Gets the quote line items for all DH Won Committed Op
             'MOB-SA',
             'PEO Implementation Fee',
             'Franchise Registration Setup & Service Fee',
-            'Payroll Registration Setup & Service Fee',
-            'GCS-2'
+            'Payroll Registration Setup & Service Fee'
         ) as is_product_credit_eligible,
-        pr.product_code in (
+        {# pr.product_code in (
             'ENG',
             'ESU',
             'EOR',
@@ -182,8 +186,9 @@ sfdc_of_line_items as ( -- Gets the quote line items for all DH Won Committed Op
             'IC-P',
             'SHD',
             'SHD-A',
-            'USP'
-        ) as is_cross_sell_elegible,
+            'USP',
+            'GCS-2'
+        ) as is_cross_sell_elegible, #}
         pr.product_code in ('ENG', 'GP', 'PEO-T1', 'PEO-T2', 'USP') as is_product_sor,
 
         ql.start_date_c as product_start_date,
@@ -214,6 +219,7 @@ sfdc_opp_pivot_year as ( -- Aggregates SFDC OFs on opportunity and product level
     select
         account_id,
         opportunity_id,
+        opportunity_stage,
         opportunity_owner_id,
         quote_id,
         quote_number,
@@ -228,7 +234,7 @@ sfdc_opp_pivot_year as ( -- Aggregates SFDC OFs on opportunity and product level
         product_name_sfdc,
         product_category_comp,
         is_product_credit_eligible,
-        is_cross_sell_elegible,
+        {# is_cross_sell_elegible, #}
         is_product_sor,
 
         sum(iff(year = 0, total_price / quote_agreement_term_years, 0)) as year_0_split,
@@ -255,6 +261,7 @@ existing_product_fees as ( -- Gets the monthly past payments for all product cat
             when fr.revenue_stream_id = 34 then 'PREMIUM'
             when fr.revenue_stream_id = 5 then 'SHIELD'
             when fr.revenue_stream_id in (63, 64) then 'US_PAYROLL'
+            when fr.revenue_stream_id = 113 then 'CONSULTING'
         end as product_category_comp,
         date_trunc(month, fi.paid_at::date) as paid_month,
         max(fi.paid_at::date) as latest_paid_at
@@ -308,6 +315,7 @@ sfdc_admin as ( -- Joins admin to SFDC OFs data
         coalesce(do.account_name, sa.account_name, do.name) as company_name,
         sfdc.account_id,
         sfdc.opportunity_id,
+        sfdc.opportunity_stage,
         sfdc.opportunity_owner_id,
         sfdc.quote_number,
         sfdc.quote_status,
@@ -320,7 +328,8 @@ sfdc_admin as ( -- Joins admin to SFDC OFs data
         case
             when ep.is_existing_product
                 then 'existing_product'
-            when sfdc.is_cross_sell_elegible
+            when sfdc.product_category_comp != 'OTHER'
+                {# when sfdc.is_cross_sell_elegible #}
                 then 'cross_sell'
             else 'na'
         end as product_credit_type,
@@ -329,8 +338,11 @@ sfdc_admin as ( -- Joins admin to SFDC OFs data
 
         sfdc.closed_won_date::date as closed_won_date,
         sfdc.signed_at::date as signed_date,
-        admin.first_contract_created_at::date as first_contract_created_date,
-        admin.first_payment_at::date as first_payment_date,
+        convert_timezone('UTC', dp.timezone, admin.first_contract_created_at)::date as first_contract_created_date,
+        convert_timezone('UTC', dp.timezone, admin.first_payment_at)::date as first_payment_date,
+
+        admin.first_contract_created_at,
+        admin.first_payment_at,
 
         sfdc.year_1,
         sfdc.year_2,
@@ -340,6 +352,7 @@ sfdc_admin as ( -- Joins admin to SFDC OFs data
 
         coalesce(admin.has_valid_contract, false) as has_valid_contract,
         (sfdc.signed_at is not null) as is_signed,
+        (sfdc.opportunity_stage = 'Closed Won') as is_closed_won,
         (admin.first_contract_created_at is not null) as is_synced,
         (admin.first_payment_at is not null) as is_payment_initiated,
         case
@@ -378,6 +391,8 @@ sfdc_admin as ( -- Joins admin to SFDC OFs data
             on sfdc.account_id = sa.account_id
         left join admin_orgs_per_opp as ao
             on sfdc.opportunity_id = ao.opportunity_id
+        left join dim_profile as dp
+            on do.poc_profile_id = dp.profile_id
 
     where
         (sfdc.year_1 + sfdc.year_2 + sfdc.year_3 + sfdc.year_4 + sfdc.year_5) != 0 -- Removes all null records
@@ -390,6 +405,7 @@ sfdc_admin as ( -- Joins admin to SFDC OFs data
 core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE crediting
     select
         'CORE' as crediting_owner_type,
+        'CORE' as crediting_owner_subtype,
         *
     from sfdc_admin
 
@@ -397,14 +413,24 @@ core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE c
 
     select
         'SPECIALIST' as crediting_owner_type,
+        'ACCOUNT_OWNER' as crediting_owner_subtype,
         *
     from sfdc_admin
-    where product_category_comp in ('GP', 'US_PAYROLL', 'PEO', 'ENGAGE')
+    where product_category_comp in ('GP', 'US_PAYROLL', 'ENGAGE')
+
+    union all
+
+    select
+        'SPECIALIST' as crediting_owner_type,
+        'SOLUTIONS_CONSULTANT' as crediting_owner_subtype,
+        *
+    from sfdc_admin
+    where product_category_comp in ('GP', 'US_PAYROLL', 'PEO')
 ),
 
 original as ( -- Joins owner data and stipulates crediting rules
     select
-        {{ dbt_utils.generate_surrogate_key(['dc.organization_id', 'dc.opportunity_id', 'dc.product_name_sfdc', 'dc.crediting_owner_type']) }} as uid, -- noqa
+        {{ dbt_utils.generate_surrogate_key(['dc.organization_id', 'dc.opportunity_id', 'dc.product_name_sfdc', 'dc.crediting_owner_subtype']) }} as uid, -- noqa
 
         -- Fields for Credit Audit
         case
@@ -423,6 +449,7 @@ original as ( -- Joins owner data and stipulates crediting rules
         end as is_credited,
         dc.is_product_credit_eligible,
         dc.is_signed,
+        dc.is_closed_won,
         dc.is_synced,
         dc.is_payment_initiated,
         dc.has_valid_contract,
@@ -432,17 +459,18 @@ original as ( -- Joins owner data and stipulates crediting rules
         -- Fields for OF meta & crediting rules
         to_varchar(
             case
-                when not is_credited
+                when not is_credited and dc.crediting_owner_type = 'CORE'
                     then greatest_ignore_nulls(dc.signed_date, dc.first_contract_created_date, dc.first_payment_date)
                 when dc.crediting_owner_type = 'CORE'
                     then dc.first_payment_date
                 when dc.crediting_owner_type = 'SPECIALIST'
-                    then coalesce(dc.signed_date, dc.first_contract_created_date)
+                    then coalesce(least_ignore_nulls(dc.signed_date, dc.first_contract_created_date), current_date)
             end,
             'yyyy-MM'
         ) as crediting_month,
         dc.account_id,
         dc.organization_id,
+        dc.opportunity_stage,
         dc.company_name,
         dc.opportunity_id,
         dc.quote_number,
@@ -452,8 +480,10 @@ original as ( -- Joins owner data and stipulates crediting rules
         case
             when dc.crediting_owner_type = 'CORE'
                 then dc.opportunity_owner_id
-            when dc.crediting_owner_type = 'SPECIALIST' and dc.product_category_comp in ('GP', 'US_PAYROLL')
+            when dc.crediting_owner_subtype = 'ACCOUNT_OWNER' and dc.product_category_comp in ('GP', 'US_PAYROLL')
                 then so.global_payroll_account_owner_c
+            when dc.crediting_owner_subtype = 'SOLUTIONS_CONSULTANT' and dc.product_category_comp in ('GP', 'US_PAYROLL')
+                then so.global_payroll_solution_engineer_user_c
             when dc.crediting_owner_type = 'SPECIALIST' and dc.product_category_comp = 'PEO'
                 then so.peo_solutions_consultant_c
             when dc.crediting_owner_type = 'SPECIALIST' and dc.product_category_comp = 'ENGAGE'
@@ -474,15 +504,17 @@ original as ( -- Joins owner data and stipulates crediting rules
         case
             when not is_credited then null
             when dc.crediting_owner_type = 'CORE' then dc.first_payment_date
-            when dc.crediting_owner_type = 'SPECIALIST' then coalesce(dc.signed_date, dc.first_contract_created_date)
+            when dc.crediting_owner_type = 'SPECIALIST' then least_ignore_nulls(dc.signed_date, dc.first_contract_created_date)
         end as credit_at,
+
+        dc.first_payment_at as first_payment_at_utc,
 
         coalesce(
             credit_at,
             greatest_ignore_nulls(
-                dc.first_payment_date,
+                dc.first_payment_at::date, -- Uses UTC date for join
                 dc.signed_date,
-                dc.first_contract_created_date
+                dc.first_contract_created_at::date -- Uses UTC date for join
             )
         )::date as owner_meta_date, -- Used to avoid null dates for the owner meta table join
 
@@ -510,6 +542,8 @@ original as ( -- Joins owner data and stipulates crediting rules
             on
                 original_credited_owner_id = om.user_id
                 and owner_meta_date = om.partition_date
+
+    where original_credited_owner_id is not null
 )
 
 select * from original

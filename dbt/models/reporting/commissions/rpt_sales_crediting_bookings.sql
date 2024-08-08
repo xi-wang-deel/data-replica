@@ -33,12 +33,51 @@ sales_crediting_bookings_frozen as ( -- Get the snapshot of each month on the 3 
     qualify dense_rank() over (partition by date_trunc(month, partition_date) order by partition_date) = 3 -- Takes 3rd business day
 ),
 
+post_cancelled_deals as ( -- Gets a list of the delas credited in past months that now are cancelled
+    select
+        * exclude (crediting_month, is_credited, year_1, year_2, year_3, year_4, year_5),
+        to_varchar((select max(credit_at) from sales_crediting_bookings_frozen) + interval '1 month', 'yyyy-MM') as crediting_month,
+        true as is_credited,
+        year_1 * -1 as year_1,
+        year_2 * -1 as year_2,
+        year_3 * -1 as year_3,
+        year_4 * -1 as year_4,
+        year_5 * -1 as year_5
+    from rpt_sales_crediting_bookings_original
+    where
+        not has_valid_contract
+        and credit_at >= '2024-06-01'
+        and opportunity_id in (select distinct opportunity_id from sales_crediting_bookings_frozen where is_credited)
+),
+
+sales_crediting_bookings_live as ( -- Unifies original table with cancelled contracts
+
+    select
+        * exclude (crediting_month, is_credited, year_1, year_2, year_3, year_4, year_5),
+        crediting_month,
+        is_credited,
+        year_1,
+        year_2,
+        year_3,
+        year_4,
+        year_5
+    from rpt_sales_crediting_bookings_original
+    where opportunity_id not in (select distinct opportunity_id from post_cancelled_deals)
+
+    union all
+
+    select *
+    from post_cancelled_deals
+
+),
+
 sales_crediting_bookings as ( -- Fallback for all months where we don't have a frozen month
     select
         uid,
         coalesce(is_credited, true) as is_credited,
         is_product_credit_eligible,
         is_signed,
+        is_closed_won,
         is_synced,
         is_payment_initiated,
         has_valid_contract,
@@ -47,6 +86,7 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
         organization_id,
         company_name,
         opportunity_id,
+        opportunity_stage,
         quote_number,
         quote_status,
         coalesce(prepaid_contract::string, prepaid_contract_ids)::string as prepaid_contract_ids,
@@ -90,6 +130,7 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
         is_credited,
         is_product_credit_eligible,
         is_signed,
+        is_closed_won,
         is_synced,
         is_payment_initiated,
         has_valid_contract,
@@ -98,6 +139,7 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
         organization_id,
         company_name,
         opportunity_id,
+        opportunity_stage,
         quote_number,
         quote_status,
         prepaid_contract_ids::string as prepaid_contract_ids,
@@ -132,7 +174,7 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
         current_date as snapshot_date,
         true as is_live
 
-    from rpt_sales_crediting_bookings_original
+    from sales_crediting_bookings_live
     where crediting_month not in (select distinct crediting_month from sales_crediting_bookings_frozen)
 ),
 
@@ -150,6 +192,7 @@ audit_overrides as (
         coalesce(la.is_credited, true) as is_credited,
         null as is_product_credit_eligible,
         null as is_signed,
+        null as is_closed_won,
         null as is_synced,
         null as is_payment_initiated,
         null as has_valid_contract,
@@ -158,6 +201,7 @@ audit_overrides as (
         la.organization_id,
         la.company_name,
         la.opportunity_id,
+        null as opportunity_stage,
         null as quote_number,
         null as quote_status,
         coalesce(la.prepaid_contract_ids, la.prepaid_contract::string)::string as prepaid_contract_ids,
