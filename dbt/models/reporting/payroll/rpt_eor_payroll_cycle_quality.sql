@@ -253,7 +253,7 @@ final as (
                 -- and has_corrected_payroll_packages = false
                 --    and was_payment_ontime = true
                 then 'perfect'
-            else 'good'
+            else 'satisfactory'
         end as cycle_quality
     from payroll_cycles
 )

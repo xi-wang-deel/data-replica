@@ -635,7 +635,7 @@ quality_join as (
                 and rpt.was_rejected = false
                 and rpt.payment_status = 'paid_on_time'
                 then 'perfect'
-            else 'good'
+            else 'satisfactory'
         end as cycle_quality,
         -- Interim Payment Metrics
         coalesce(date_trunc(day, rpt.payment_date_1) <= date_trunc(day, rpt.expected_pay_date), false) as was_payment_ontime,
@@ -738,6 +738,7 @@ quality_join as (
     where
         rpt.cycle_start_date between '2023-06-01' and current_date()
         and pc.payroll_event_type = 'REGULAR'
+        and pc.experience_type = 'GP'
 ),
 
 final as (
