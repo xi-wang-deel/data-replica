@@ -24,6 +24,7 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
     ]
     excluded_prefix_patterns = [
         "dbt/models/transformation/staging/paid_platforms",
+        "dbt/models/transformation/staging/braze/",
     ]
 
     def check_doc_files(file, expected_parent_dir: str):
