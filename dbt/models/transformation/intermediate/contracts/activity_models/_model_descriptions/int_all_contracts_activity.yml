@@ -161,3 +161,7 @@ models:
       - name: ic_is_eligible_for_advance
         description: |
           {{ doc("int_all_contracts_activity__ic_is_eligible_for_advance") }}
+
+      - name: worker_country
+        description: |
+          {{ doc("int_all_contracts_activity__worker_country") }}

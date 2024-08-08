@@ -80,3 +80,7 @@ Shows true if the premium feature is enabled for the contract on the analyzed da
 {% docs int_all_contracts_activity__ic_is_eligible_for_advance %}
 Shows true if contract is eligible for deel advance. This is only available for ic.
 {% enddocs %}
+
+{% docs int_all_contracts_activity__worker_country %}
+The country which corresponds to the contract of the worker
+{% enddocs %}

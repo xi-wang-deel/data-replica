@@ -48,3 +48,7 @@ models:
       - name: active_on_90_following_days
         description: |
           {{ doc("time_off_activity__active_on_90_following_days") }}
+
+      - name: worker_country
+        description: |
+          {{ doc("int_all_contracts_activity__worker_country") }}
