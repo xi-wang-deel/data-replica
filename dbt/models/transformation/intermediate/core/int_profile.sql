@@ -1,4 +1,4 @@
--- int_profile.sql
+-- int_profile
 
 {{ config(
     materialized = 'table',

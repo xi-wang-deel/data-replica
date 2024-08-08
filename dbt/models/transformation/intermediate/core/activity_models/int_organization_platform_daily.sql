@@ -54,7 +54,7 @@ background_checks_created_agg as (-- aggregating the number of requested backgro
         organization_id,
         count(distinct background_check_id) as num_background_checks
     from
-        {{ ref('stg_deel_public__background_checks') }}
+        {{ ref('stg_deel_verifications__background_checks') }}
     group by
         1, 2
 ),
@@ -68,7 +68,7 @@ active_contracts_with_bgc_agg as (-- aggregating the number of active cases with
             as active_contracts_with_bgc
     from
         {{ ref('int_all_contracts_activity') }} as cont_act
-        left join {{ ref('stg_deel_public__background_checks') }} as background_checks
+        left join {{ ref('stg_deel_verifications__background_checks') }} as background_checks
             on
                 cont_act.contract_oid = background_checks.contract_oid
                 and

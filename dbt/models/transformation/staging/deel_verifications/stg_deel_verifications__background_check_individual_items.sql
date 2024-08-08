@@ -1,4 +1,4 @@
--- stg_deel_verifications__background_check_individual_items.sql
+-- stg_deel_verifications__background_check_individual_items
 
 {{
   config(

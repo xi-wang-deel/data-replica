@@ -1,4 +1,4 @@
--- stg_deel_verifications__background_check_individual_item_prices.sql
+-- stg_deel_verifications__background_check_individual_item_prices
 
 {{
   config(
