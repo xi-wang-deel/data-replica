@@ -10,7 +10,6 @@ sources:
       - name: automationrules
       - name: abandoned_contracts
       - name: benefit_providers
-      - name: background_checks
       - name: client_methods
       - name: client_balance_transactions
       - name: contract
@@ -162,7 +161,6 @@ sources:
       - name: servicereports
       - name: referral_invitation_rewards
       - name: product_review_topics
-      - name: background_check_accounts
       - name: wework_accesses
       - name: integration_survey_answers
       - name: integration_survey_answer_items

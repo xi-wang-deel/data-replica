@@ -1,0 +1,39 @@
+version: 2
+
+models:
+    - name: stg_deel_verifications__background_check_individual_item_prices
+      description: |
+          Data Owner: Javier Diez, Platform Team
+          Slack Channel ID: C05B5SLE8CX
+        
+          DEV Owner: Anton Huzhov
+        
+          This model is for storing the current records of background_checks individual item prices from deel.verifications.
+
+      columns:
+        - name: unique_key
+          description: |
+            {{ doc("stg_deel_verifications__background_check_individual_item_prices__unique_key") }}
+          tests:
+            - unique
+            - not_null
+
+        - name: check_individual_item_id
+          description: |
+            {{ doc("stg_deel_verifications__background_check_individual_items__check_individual_item_id") }}
+
+        - name: country_code
+          description: |
+            {{ doc("stg_deel_verifications__background_check_individual_item_prices__country_code") }}
+
+        - name: price
+          description: |
+            {{ doc("stg_deel_verifications__background_check_individual_item_prices__price") }}
+
+        - name: created_at
+          description: |
+            {{ doc("stg_deel_verifications__background_check_individual_item_prices__created_at") }}
+
+        - name: updated_at
+          description: |
+            {{ doc("stg_deel_verifications__background_check_individual_item_prices__updated_at") }}

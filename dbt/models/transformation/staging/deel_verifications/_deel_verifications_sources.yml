@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: deel_verifications
+    database: RAW
+    tables:
+      - name: background_checks
+      - name: background_check_accounts
+      - name: background_check_individual_item_prices
+      - name: background_check_individual_items
+      - name: background_check_packages

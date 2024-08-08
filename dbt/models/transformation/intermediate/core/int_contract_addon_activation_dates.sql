@@ -143,7 +143,7 @@ background_checks as (
         fact_bc.created_at::timestamp_ntz as activated_at,
         null as deactivated_at
     from
-        {{ ref('stg_deel_public__background_checks') }} as fact_bc
+        {{ ref('stg_deel_verifications__background_checks') }} as fact_bc
         left join {{ ref('stg_deel_public__contract') }} as contract
             on fact_bc.contract_oid = contract.contract_oid
     where fact_bc.contract_oid is not null

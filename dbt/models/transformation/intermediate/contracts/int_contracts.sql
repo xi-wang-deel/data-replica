@@ -248,7 +248,7 @@ was_mass_upload_contract_flag as (
 
 has_background_check as (
     select distinct contract_oid
-    from {{ ref('stg_deel_public__background_checks') }}
+    from {{ ref('stg_deel_verifications__background_checks') }}
 ),
 
 salesforce_owner as (

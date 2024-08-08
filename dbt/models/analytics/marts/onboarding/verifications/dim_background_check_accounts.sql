@@ -12,13 +12,13 @@ with final as (
         background_check_account_id,
         organization_id,
         creator_id,
-        reason,
+        external_id,
         status,
-        provider_status,
+        provider,
+        should_store_results,
         created_at,
-        updated_at,
-        deleted_at
-    from {{ ref('stg_deel_public__background_check_accounts') }}
+        updated_at
+    from {{ ref('stg_deel_verifications__background_check_accounts') }}
 )
 
 select *

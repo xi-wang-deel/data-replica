@@ -1,83 +1,147 @@
- # fact_background_checks
+# fact_background_checks
 
 {% docs fact_background_checks__applicant_id %}
-"Related profile id for background check applicant"
+Related profile id for background check applicant
 {% enddocs %}
 
 {% docs fact_background_checks__background_check_account_id %}
-"TBD"
+Unique Id for the record
 {% enddocs %}
 
 {% docs fact_background_checks__background_check_id %}
-"Id for each record"
+Id for each record
+{% enddocs %}
+
+{% docs fact_background_checks__check_individual_item_id %}
+Unique Id for the record
 {% enddocs %}
 
 {% docs fact_background_checks__contract_id %}
-"Numerical contract D from Deel platform"
+Numerical contract ID from Deel platform
 {% enddocs %}
 
 {% docs fact_background_checks__contract_oid %}
-"Hashed ID for the contract, used on Deel Platform."
+Hashed ID for the contract, used on Deel Platform.
 {% enddocs %}
 
 {% docs fact_background_checks__invoicing_legal_entity_id %}
-"id for the requesting legal entity"
+id for the requesting legal entity
+{% enddocs %}
+
+{% docs fact_background_checks__invoicing_team_id %}
+id for the requesting team
 {% enddocs %}
 
 {% docs fact_background_checks__organization_id %}
-"Related id to organization table"
+Related id to organization table
 {% enddocs %}
 
-{% docs fact_background_checks__application_url %}
-"Url to background check"
+{% docs fact_background_checks__package_id %}
+Unique ID for the record
+{% enddocs %}
+
+{% docs fact_background_checks__requester_id %}
+Profile Id of the BGC requester
 {% enddocs %}
 
 {% docs fact_background_checks__candidate_country %}
-"the candidates country"
+Country code of the BGC candidate
+{% enddocs %}
+
+{% docs fact_background_checks__grouped_time_since_contract_creation %}
+If the BGC was created more or less than 30 days after contract creation
+{% enddocs %}
+
+{% docs fact_background_checks__individual_item_country_code %}
+Country Code of the BGC individual item
+{% enddocs %}
+
+{% docs fact_background_checks__individual_item_name %}
+Name of the BGC individual item
+{% enddocs %}
+
+{% docs fact_background_checks__individual_item_price %}
+Price of the BGC individual item
+{% enddocs %}
+
+{% docs fact_background_checks__individual_item_provider %}
+Provider of the BGC individual item
+{% enddocs %}
+
+{% docs fact_background_checks__individual_item_third_party_name %}
+Provider Name of the BGC individual item
 {% enddocs %}
 
 {% docs fact_background_checks__is_standalone %}
-"boolean for whether the bgc has a contract or not"
+Does the BGC have a contract id or not
+{% enddocs %}
+
+{% docs fact_background_checks__kind %}
+Is it a Package or an Individual check
+{% enddocs %}
+
+{% docs fact_background_checks__minutes_since_contract_creation %}
+Minutes from contract creation to BGC request
+{% enddocs %}
+
+{% docs fact_background_checks__minutes_to_complete %}
+Minuted from BGC request to completion
+{% enddocs %}
+
+{% docs fact_background_checks__package_custom_price %}
+BGC Package custom price
+{% enddocs %}
+
+{% docs fact_background_checks__package_name %}
+BGC Package Name
+{% enddocs %}
+
+{% docs fact_background_checks__package_provider %}
+BGC Package third party provider
 {% enddocs %}
 
 {% docs fact_background_checks__requested_check %}
-"what type of check will be performed"
+Type of check requested
 {% enddocs %}
 
 {% docs fact_background_checks__status %}
 "Current contract status. One of the following values: 
 
-| status                            | definition                                       |
-|-----------------------------------|--------------------------------------------------|
-| new                               |                                                  |
-| under_review                      |                                                  |
-| waiting_for_employee_contract     |                                                  |
-| waiting_for_client_sign           |                                                  |
-| waiting_for_contractor_sign       |                                                  |
-| waiting_for_eor_sign              |                                                  |
-| waiting_for_employee_sign         |                                                  |
-| processing_payment                |                                                  |
-| awaiting_deposit_paymen           |                                                  |
-| in_progress                       |                                                  |
-| rejected                          |                                                  |
-| waiting_for_client_payment        |                                                  |
-| user_cancelled                    |                                                  |
-| cancelled                         |                                                  |
-| completed                         |                                                  |"
+| status                        | description                                |
+|-------------------------------|--------------------------------------------|
+| new                           | Contract is new                            |
+| onboarding                    | Contract is onboarding                     |
+| under_review                  | Contract is under review                   |
+| processing_payment            | Contract is processing payment             |
+| in_progress                   | Contract is in progress                    |
+| awaiting_deposit_payment      | Contract is awaiting deposit payment       |
+| waiting_for_employee_contract | Contract is waiting for employee contract  |
+| waiting_for_client_payment    | Contract is waiting for client payment     |
+| waiting_for_eor_sign          | Contract is waiting for EOR signature      |
+| waiting_for_contractor_sign   | Contract is waiting for contractor sign    |
+| waiting_for_employee_sign     | Contract is waiting for employee signature |
+| waiting_for_client_sign       | Contract is waiting for client signature   |
+| completed                     | Contract is completed                      |
+| user_cancelled                | Contract has been cancelled by the user    |
+| rejected                      | Contract has been rejected                 |"
 {% enddocs %}
 
-{% docs fact_background_checks__time_since_contract_creation %}
-"how long it takes from the contract creation date to the bgc creation date"
+{% docs fact_background_checks__completed_at %}
+"Timestamp for the BGC being completed"
 {% enddocs %}
 
 {% docs fact_background_checks__contract_created_at %}
-"timestamp for contract creation"
+Timestamp of contract creation
 {% enddocs %}
 
 {% docs fact_background_checks__created_at %}
-"timestamp for bgc creation"
+Timestamp of record creation
+{% enddocs %}
+
+{% docs fact_background_checks__requested_at %}
+Timestamp of the request of the record
 {% enddocs %}
 
 {% docs fact_background_checks__updated_at %}
-"timestamp for bgc last update"
+Timestamp of record last update
 {% enddocs %}

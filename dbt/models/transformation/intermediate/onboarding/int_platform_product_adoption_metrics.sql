@@ -24,7 +24,7 @@ background_checks_adoption as (
         organization_id,
         count(distinct background_check_id) as num_background_checks
     from
-        {{ ref('stg_deel_public__background_checks') }}
+        {{ ref('stg_deel_verifications__background_checks') }}
     group by
         1, 2
 ),

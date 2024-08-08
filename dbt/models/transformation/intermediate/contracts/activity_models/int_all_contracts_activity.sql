@@ -92,6 +92,17 @@ active_eor_payrolls as (
         and p.eor_contract_id is not null
 ),
 
+-- Background Checks
+background_checks as (
+-- The qualify is to get rid of duplicated contract ids in the background checks table
+    select
+        bc.created_at,
+        bc.contract_oid
+    from {{ ref('stg_deel_verifications__background_checks') }} as bc
+    qualify
+        row_number() over (partition by bc.contract_oid order by bc.created_at asc) = 1
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['c.contract_oid', 'c.contract_id', 'd.date']) }} as unique_key,
@@ -261,7 +272,7 @@ final as (
             on
                 c.contract_id = cpm.contract_id
                 and date_trunc('month', d.date) = cpm.issued_month
-        left join {{ ref('stg_deel_public__background_checks') }} as bc
+        left join background_checks as bc
             on
                 c.contract_oid = bc.contract_oid
                 and d.date >= bc.created_at

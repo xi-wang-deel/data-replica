@@ -1,0 +1,39 @@
+version: 2
+
+models:
+    - name: stg_deel_verifications__background_check_packages
+      description: |
+          Data Owner: Javier Diez, Platform Team
+          Slack Channel ID: C05B5SLE8CX
+        
+          DEV Owner: Anton Huzhov
+        
+          This model is for storing the current records of background_checks packages from deel.verifications.
+
+      columns:
+      - name: package_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_packages__package_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: custom_price
+        description: |
+          {{ doc("stg_deel_verifications__background_check_packages__custom_price") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_verifications__background_check_packages__name") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_verifications__background_check_packages__provider") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_packages__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_packages__updated_at") }}

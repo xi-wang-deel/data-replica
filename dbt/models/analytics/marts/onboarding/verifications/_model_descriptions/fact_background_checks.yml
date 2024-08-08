@@ -25,6 +25,10 @@ models:
           - unique
           - not_null
 
+      - name: check_individual_item_id
+        description: |
+          {{ doc("fact_background_checks__check_individual_item_id") }}
+
       - name: contract_id
         description: |
           {{ doc("fact_background_checks__contract_id") }}
@@ -37,21 +41,77 @@ models:
         description: |
           {{ doc("fact_background_checks__invoicing_legal_entity_id") }}
 
+      - name: invoicing_team_id
+        description: |
+          {{ doc("fact_background_checks__invoicing_team_id") }}
+
       - name: organization_id
         description: |
           {{ doc("fact_background_checks__organization_id") }}
 
-      - name: application_url
+      - name: package_id
         description: |
-          {{ doc("fact_background_checks__application_url") }}
+          {{ doc("fact_background_checks__package_id") }}
+
+      - name: requester_id
+        description: |
+          {{ doc("fact_background_checks__requester_id") }}
 
       - name: candidate_country
         description: |
           {{ doc("fact_background_checks__candidate_country") }}
 
+      - name: grouped_time_since_contract_creation
+        description: |
+          {{ doc("fact_background_checks__grouped_time_since_contract_creation") }}
+
+      - name: individual_item_country_code
+        description: |
+          {{ doc("fact_background_checks__individual_item_country_code") }}
+
+      - name: individual_item_name
+        description: |
+          {{ doc("fact_background_checks__individual_item_name") }}
+
+      - name: individual_item_price
+        description: |
+          {{ doc("fact_background_checks__individual_item_price") }}
+
+      - name: individual_item_provider
+        description: |
+          {{ doc("fact_background_checks__individual_item_provider") }}
+
+      - name: individual_item_third_party_name
+        description: |
+          {{ doc("fact_background_checks__individual_item_third_party_name") }}
+
       - name: is_standalone
         description: |
           {{ doc("fact_background_checks__is_standalone") }}
+
+      - name: kind
+        description: |
+          {{ doc("fact_background_checks__kind") }}
+
+      - name: minutes_since_contract_creation
+        description: |
+          {{ doc("fact_background_checks__minutes_since_contract_creation") }}
+
+      - name: minutes_to_complete
+        description: |
+          {{ doc("fact_background_checks__minutes_to_complete") }}
+
+      - name: package_custom_price
+        description: |
+          {{ doc("fact_background_checks__package_custom_price") }}
+
+      - name: package_name
+        description: |
+          {{ doc("fact_background_checks__package_name") }}
+
+      - name: package_provider
+        description: |
+          {{ doc("fact_background_checks__package_provider") }}
 
       - name: requested_check
         description: |
@@ -61,9 +121,9 @@ models:
         description: |
           {{ doc("fact_background_checks__status") }}
 
-      - name: time_since_contract_creation
+      - name: completed_at
         description: |
-          {{ doc("fact_background_checks__time_since_contract_creation") }}
+          {{ doc("fact_background_checks__completed_at") }}
 
       - name: contract_created_at
         description: |
@@ -72,6 +132,10 @@ models:
       - name: created_at
         description: |
           {{ doc("fact_background_checks__created_at") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("fact_background_checks__requested_at") }}
 
       - name: updated_at
         description: |

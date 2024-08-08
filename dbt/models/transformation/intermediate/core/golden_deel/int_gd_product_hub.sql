@@ -426,7 +426,7 @@ time_off_per_contract as (
 -- BACKGROUND CHECK
 background_checks_per_contract as (
     select contract_oid
-    from {{ ref('stg_deel_public__background_checks') }}
+    from {{ ref('stg_deel_verifications__background_checks') }}
     where created_at >= current_date() - interval '6 months'
     group by 1
 

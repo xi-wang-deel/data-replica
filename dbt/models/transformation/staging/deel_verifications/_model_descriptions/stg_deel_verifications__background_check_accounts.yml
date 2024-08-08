@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: stg_deel_verifications__background_check_accounts
+    description: |
+      Data Owner: Javier Diez, Platform Team
+      Slack Channel ID: C05B5SLE8CX
+
+      DEV Owner: Anton Huzhov
+
+      This model is for storing the current records of background_checks_accounts from deel.verifications.
+
+    columns:
+      - name: background_check_account_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__background_check_account_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__creator_id") }}
+
+      - name: external_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__external_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__organization_id") }}
+
+      - name: api_key
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__api_key") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__provider") }}
+
+      - name: should_store_results
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__should_store_results") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__status") }}
+
+      - name: webhook_secret
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__webhook_secret") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_verifications__background_check_accounts__updated_at") }}
+    
