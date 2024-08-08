@@ -12,14 +12,14 @@ There should be **one unique `.yml` file per `.sql` model**, storing all files i
 
     - name: [model_name]
       config:
-        group: [your group name]
+        group: [group_name]
       description: |
         [Brief summary describing the purpose of the model, the granularity, as well as any nuances to the model. Always explain what a single row of the model represents]
 </pre>
 
 Notes:
 - For <b>staging models</b>, it is extremely helpful to include a note about the Product/Development teams responsible for the production data.
-- We store the dbt ownership in a groups.yml file under the data/dbt/models directory. 
+- We store the dbt ownership in a [groups.yml](https://github.com/letsdeel/data/blob/master/dbt/models/groups.yml) file under the `dbt/models` directory. 
   - This is to reduce the number of models to update in the case we need to change the owner value.
 </details>
 
