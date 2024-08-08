@@ -373,6 +373,14 @@ view: +fact_region_segment_product_monthly {
     description: "Total amount of SaaS revenue at the reporting month, measured in USD. This value is relevant for Net Revenue Retention (NRR) calculation."
   }
 
+  measure: least_saas_revenue_usd_0m_12m {
+    hidden: yes
+    type: number
+    sql: case when ${has_product} then ${least_saas_revenue_usd_0m_12m_non_additive}
+      else ${fact_region_segment_monthly.least_saas_revenue_usd_0m_12m} end ;;
+    description: "Least total amount of SaaS revenue between the reporting month and 12 months ago, measured in USD. This value is relevant for Gross Revenue Retention (GRR) calculation."
+  }
+
   measure: revenue_usd_12m {
     hidden: yes
     type: number
@@ -387,6 +395,14 @@ view: +fact_region_segment_product_monthly {
     sql: case when ${has_product} then ${revenue_usd_0m_non_additive}
       else ${fact_region_segment_monthly.revenue_usd_0m} end ;;
     description: "Total amount of revenue at the reporting month, measured in USD. This value is relevant for Net Revenue Retention (NRR) - All Revenue calculation."
+  }
+
+  measure: least_revenue_usd_0m_12m {
+    hidden: yes
+    type: number
+    sql: case when ${has_product} then ${least_revenue_usd_0m_12m_non_additive}
+      else ${fact_region_segment_monthly.least_revenue_usd_0m_12m} end ;;
+    description: "Least total amount of revenue between the reporting month and 12 months ago, measured in USD. This value is relevant for Gross Revenue Retention (GRR) - All Revenue calculation."
   }
 
   measure: orgs_churning_end_of_month_orgs_above_500_usd {
@@ -753,7 +769,7 @@ view: +fact_region_segment_product_monthly {
     group_label: "Retention Ratios"
     label: "% Gross Revenue Retention (GRR) - SaaS Revenue"
     type: number
-    sql: least(${saas_revenue_usd_0m}, ${saas_revenue_usd_12m}) / nullif(${saas_revenue_usd_12m}, 0)  ;;
+    sql: ${least_saas_revenue_usd_0m_12m} / nullif(${saas_revenue_usd_12m}, 0)  ;;
     description: "Gross retention rate (GRR) is calculated by dividing the amount of SaaS revenue retained from existing customers over a specific period by the total SaaS revenue at the start of that period, excluding any upsells or expansions. As our standard version, we use a 12-month window for comparison."
     value_format_name: percent_1
   }
@@ -762,7 +778,7 @@ view: +fact_region_segment_product_monthly {
     group_label: "Retention Ratios"
     label: "% Gross Revenue Retention (GRR) - All Revenue"
     type: number
-    sql: least(${revenue_usd_0m}, ${revenue_usd_12m}) / nullif(${revenue_usd_12m}, 0)  ;;
+    sql: ${least_revenue_usd_0m_12m} / nullif(${revenue_usd_12m}, 0)  ;;
     description: "Gross retention rate (GRR) is calculated by dividing the amount of (all) revenue retained from existing customers over a specific period by the total (all) revenue at the start of that period, excluding any upsells or expansions. As our standard version, we use a 12-month window for comparison."
     value_format_name: percent_1
   }

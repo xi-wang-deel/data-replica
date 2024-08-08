@@ -458,6 +458,13 @@ view: fact_organization_product_monthly {
     description: "SaaS revenue 12 months before the reporting month."
   }
 
+  dimension: least_saas_revenue_usd_0m_12m_dim {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.least_saas_revenue_usd_0m_12m ;;
+    description: "Least SaaS revenue between the reporting month and 12 months ago, only for organizations which had revenue 12 months before the reporing month."
+  }
+
   dimension: revenue_usd_0m_dim {
     hidden: yes
     type: string
@@ -470,6 +477,13 @@ view: fact_organization_product_monthly {
     type: string
     sql: ${TABLE}.revenue_usd_12m ;;
     description: "All revenue 12 months before the reporting month."
+  }
+
+  dimension: least_revenue_usd_0m_12m_dim {
+    hidden: yes
+    type: string
+    sql: ${TABLE}.least_revenue_usd_0m_12m ;;
+    description: "Least all revenue between the reporting month and 12 months ago, only for organizations which had revenue 12 months before the reporing month."
   }
 
   dimension: products_active_start_of_month_dim {
@@ -920,6 +934,13 @@ view: fact_organization_product_monthly {
     description: "SaaS revenue 12 months before the reporting month."
   }
 
+  measure: least_saas_revenue_usd_0m_12m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.least_saas_revenue_usd_0m_12m ;;
+    description: "Least SaaS revenue between the reporting month and 12 months ago, only for organizations which had revenue 12 months before the reporing month."
+  }
+
   measure: revenue_usd_0m_m {
     type: sum
     hidden: yes
@@ -932,6 +953,13 @@ view: fact_organization_product_monthly {
     hidden: yes
     sql: ${TABLE}.revenue_usd_12m ;;
     description: "All revenue 12 months before the reporting month."
+  }
+
+  measure: least_revenue_usd_0m_12m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.least_revenue_usd_0m_12m ;;
+    description: "Least all revenue between the reporting month and 12 months ago, only for organizations which had revenue 12 months before the reporing month."
   }
 
   measure: products_active_start_of_month {

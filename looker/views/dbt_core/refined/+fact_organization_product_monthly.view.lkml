@@ -377,7 +377,8 @@ dimension: has_product {
     group_label: "Retention"
     label: "$ SaaS Revenue 0m"
     type: number
-    sql: ${saas_revenue_usd_0m_m} ;;
+    sql: case when ${has_product} then ${saas_revenue_usd_0m_m}
+      else ${fact_organization_monthly.saas_revenue_usd_0m_m} end ;;
     description: "Sum of saas revenue at the start of a period"
   }
 
@@ -385,8 +386,18 @@ dimension: has_product {
     group_label: "Retention"
     label: "$ SaaS Revenue 12m"
     type: number
-    sql: ${saas_revenue_usd_12m_m} ;;
+    sql: case when ${has_product} then ${saas_revenue_usd_12m_m}
+      else ${fact_organization_monthly.saas_revenue_usd_12m_m} end ;;
     description: "Sum of saas revenue at the end of the period"
+  }
+
+  measure: sum_least_saas_revenue_usd_0m_12m {
+    group_label: "Retention"
+    label: "$ Least SaaS Revenue 0m 12m"
+    type: number
+    sql: case when ${has_product} then ${least_saas_revenue_usd_0m_12m_m}
+      else ${fact_organization_monthly.least_saas_revenue_usd_0m_12m_m} end ;;
+    description: "Sum of least saas revenue between the start and end of the period. Relevant for GRR calculation"
   }
 
 
@@ -398,6 +409,15 @@ dimension: has_product {
     type: number
     sql: ${sum_saas_revenue_usd_0m} / nullif(${sum_saas_revenue_usd_12m}, 0)  ;;
     description: "Net revenue retention (NRR) is calculated by comparing the saas revenue at the start of a period with the saas revenue at the end of that period. As our standard version, we use a 12-month window for comparison."
+    value_format_name: percent_1
+  }
+
+  measure: gross_revenue_retention {
+    group_label: "Retention"
+    label: "% GRR"
+    type: number
+    sql: ${sum_least_saas_revenue_usd_0m_12m} / nullif(${sum_saas_revenue_usd_12m}, 0)  ;;
+    description: "Gross retention rate (GRR) is calculated by dividing the amount of SaaS revenue retained from existing customers over a specific period by the total SaaS revenue at the start of that period, excluding any upsells or expansions. As our standard version, we use a 12-month window for comparison."
     value_format_name: percent_1
   }
 

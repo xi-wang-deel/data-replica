@@ -222,6 +222,48 @@ view: fact_organization_monthly {
     ]
   }
 
+  measure: saas_revenue_usd_0m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.saas_revenue_usd_0m ;;
+    description: "SaaS revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month."
+  }
+
+  measure: saas_revenue_usd_12m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.saas_revenue_usd_12m ;;
+    description: "SaaS revenue 12 months before the reporting month."
+  }
+
+  measure: least_saas_revenue_usd_0m_12m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.least_saas_revenue_usd_0m_12m ;;
+    description: "Least SaaS revenue between the reporting month and 12 months ago, only for organizations which had revenue 12 months before the reporing month."
+  }
+
+  measure: revenue_usd_0m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.revenue_usd_0m ;;
+    description: "All revenue at the reporting month, only for organizations which had revenue 12 months before the reporing month."
+  }
+
+  measure: revenue_usd_12m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.revenue_usd_12m ;;
+    description: "All revenue 12 months before the reporting month."
+  }
+
+  measure: least_revenue_usd_0m_12m_m {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.least_revenue_usd_0m_12m ;;
+    description: "Least all revenue between the reporting month and 12 months ago, only for organizations which had revenue 12 months before the reporing month."
+  }
+
 #}
 
 }
