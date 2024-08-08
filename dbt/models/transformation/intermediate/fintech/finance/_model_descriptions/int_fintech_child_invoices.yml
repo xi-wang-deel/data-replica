@@ -237,4 +237,14 @@ models:
 
       - name: contractor_service_fees_revenue_usd
         description: |
-          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_usd") }}                              
+          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_usd") }}              
+
+      - name: travel_insurance_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__travel_insurance_revenue_lc") }}
+
+      - name: travel_insurance_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__travel_insurance_revenue_usd") }}
+          
+          

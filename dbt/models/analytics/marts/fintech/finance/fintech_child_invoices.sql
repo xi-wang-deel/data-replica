@@ -64,6 +64,8 @@ with final as (
         eor_immigration_services_usd,
         total_gp_revenue_lc,
         total_gp_revenue_usd,
+        travel_insurance_revenue_lc,
+        travel_insurance_revenue_usd,
         amount_diff_lc,
         amount_diff_usd,
         -- Booleans

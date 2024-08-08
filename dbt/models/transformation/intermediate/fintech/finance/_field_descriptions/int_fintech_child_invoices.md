@@ -48,6 +48,14 @@ Revenue revenue_category = 'EOR' -  eor_management_fee (9) realized by deel, in 
 Revenue revenue_category = 'EOR' -  eor_management_fee (9) realized by deel, in USD
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__travel_insurance_revenue_lc %}
+Revenue revenue_category = 'TravelInsurance' (stream_id 67 and 71) realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__travel_insurance_revenue_usd %}
+Revenue revenue_category = 'TravelInsurance' (stream_id 67 and 71) realized by deel, in USD
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__amount_diff_lc %}
 Difference between revenue amount (lc) and invoice amount. If invoice has hourly report fees, the difference will be calculated using the hourly report amount
 {% enddocs %}

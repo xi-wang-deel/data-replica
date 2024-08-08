@@ -15,7 +15,7 @@ with base_shield_hr as ( --all invoices with an shield_source_invoice_id
         shield_source_invoice_id is not null
 ),
 
-base_shield_hr_amount as ( -- for each invoice and contract, split in columns the shield hourly report types
+base_shield_hr_amount_new_logic as ( -- for each invoice and contract, split in columns the shield hourly report types
     select
         invoice_id,
         shield_source_invoice_id,
@@ -34,6 +34,22 @@ base_shield_hr_amount as ( -- for each invoice and contract, split in columns th
     group by all
 ),
 
+base_shield_hr_amount_old_logic as ( -- old logic aggregates using only shield_source_invoice_id and shield_source_contract_id
+    select
+        shield_source_invoice_id,
+        shield_source_contract_id,
+        sum(total_shield_service_usd) as total_shield_service_usd,
+        sum(total_shield_service_lc) as total_shield_service_lc,
+        sum(total_shield_deposit_usd) as total_shield_deposit_usd,
+        sum(total_shield_deposit_lc) as total_shield_deposit_lc,
+        sum(total_shield_refund_usd) as total_shield_refund_usd,
+        sum(total_shield_refund_lc) as total_shield_refund_lc,
+        sum(total_shield_management_fee_usd) as total_shield_management_fee_usd,
+        sum(total_shield_management_fee_lc) as total_shield_management_fee_lc
+    from base_shield_hr_amount_new_logic
+    group by all
+),
+
 base_new_shield as ( --new shield design from 2023-10 where the internal invoices is paid and does not have a parent_invoice_id
     select
         'shield_without_parent_invoice_id' as type,
@@ -47,7 +63,7 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
         fi_shield.amount as shield_amount,
         fi_shield.amount_usd as shield_amount_usd,
         fi_shield.payment_method as shield_payment_method,
-        row_number() over (partition by shield_child_invoice_id, fi.contract_id order by fi_shield.amount_usd desc) as shield_rn,
+        row_number() over (partition by fi_shield.invoice_id, fi.contract_id order by fi_shield.amount_usd desc) as shield_rn,
 
         sha.total_shield_service_usd,
         sha.total_shield_service_lc,
@@ -61,7 +77,7 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
             on hr.shield_source_invoice_id = fi.invoice_id
         left join {{ ref('base_invoices') }} as fi_shield
             on hr.invoice_id = fi_shield.invoice_id
-        left join base_shield_hr_amount as sha
+        left join base_shield_hr_amount_new_logic as sha
             on
                 hr.invoice_id = sha.invoice_id
                 and hr.shield_source_invoice_id = sha.shield_source_invoice_id
@@ -87,7 +103,7 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
         fi.amount as shield_amount,
         fi.amount_usd as shield_amount_usd,
         fi.payment_method as shield_payment_method,
-        row_number() over (partition by shield_child_invoice_id, i.contract_id order by fi.amount_usd desc) as shield_rn,
+        row_number() over (partition by fi.invoice_id, i.contract_id order by fi.amount_usd desc) as shield_rn,
 
         coalesce(sha.total_shield_service_usd, 0) as total_shield_service_usd,
         coalesce(sha.total_shield_service_lc, 0) as total_shield_service_lc,
@@ -103,9 +119,9 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
             on p.shield_msa_invoice_id = fi.invoice_id
         left join base_new_shield as bsh
             on i.invoice_id = bsh.invoice_id
-        left join base_shield_hr_amount as sha
+        left join base_shield_hr_amount_old_logic as sha
             on
-                i.invoice_id = sha.invoice_id
+                i.invoice_id = sha.shield_source_invoice_id
                 and i.contract_id = sha.shield_source_contract_id
     where
         i.is_parent_invoice = false
