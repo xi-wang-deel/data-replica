@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: arr_customer_s3_export
+    description: |
+      Data Owner: Data Platform
+
+      Model Description: The data is then unloaded into s3://deel-data/looker_exports/ARR_customer.csv into a CSV file, and contains last months ARR customer data and is used by the engineering team, to compare arr monthly stats.
+
