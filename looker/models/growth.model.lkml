@@ -600,7 +600,7 @@ explore: paid_channels_targets {
 explore: paid_search_keywords {
  join: marketing_campaigns {
   relationship: many_to_one
-  fields: [marketing_campaigns.campaign_group, marketing_campaigns.campaign_audience, marketing_campaigns.campaign_country_code, marketing_campaigns.campaign_details, marketing_campaigns.campaign_region, marketing_campaigns.campaign_tier, marketing_campaigns.campaign_type, marketing_campaigns.geo_info
+  fields: [marketing_campaigns.campaign_name, marketing_campaigns.campaign_group, marketing_campaigns.campaign_audience, marketing_campaigns.campaign_country_code, marketing_campaigns.campaign_details, marketing_campaigns.campaign_region, marketing_campaigns.campaign_tier, marketing_campaigns.campaign_type, marketing_campaigns.geo_info
           , marketing_campaigns.campaign_created_date, marketing_campaigns.campaign_created_month, marketing_campaigns.campaign_created_quarter, marketing_campaigns.campaign_created_year]
   sql_on: lower(${paid_search_keywords.utm_medium}) = lower(${marketing_campaigns.utm_medium})
           AND lower(${paid_search_keywords.utm_source}) = lower(${marketing_campaigns.utm_source})

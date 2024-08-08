@@ -86,6 +86,22 @@ view: paid_search_keywords {
       else 'General / Other' end;;
   }
 
+  dimension: combo_region_tier {
+    label: "Region Tier Combo"
+    description: "This combo dimension uses prospect region tier for cost by country breakdown provided paid channels and it uses campaign region tier for others."
+    type: string
+    sql: case
+          when ${marketing_campaigns.campaign_region} = 'ww' then upper(${marketing_campaigns.campaign_region})
+          when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't1' then 'AMS-T1'
+          when ${marketing_campaigns.campaign_region} = 'nam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T3'
+          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1a' then 'EMEA-T1'
+          when ${marketing_campaigns.campaign_region} = 'emea' and ${marketing_campaigns.campaign_tier} = 't1b' then 'EMEA-T1'
+          when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't1' then 'BRAZIL-T1'
+          when ${marketing_campaigns.campaign_region} = 'latam' and ${marketing_campaigns.campaign_tier} = 't2' then 'AMS-T2'
+          else upper(concat(${marketing_campaigns.campaign_region}, '-', ${marketing_campaigns.campaign_tier}))
+        end ;;
+  }
+
   ################
   #---MEASURES---#
   ################
