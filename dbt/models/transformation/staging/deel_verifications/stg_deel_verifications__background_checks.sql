@@ -1,4 +1,4 @@
--- stg_deel_verifications__background_checks
+-- stg_deel_verifications__background_checks.sql
 
 {{
   config(

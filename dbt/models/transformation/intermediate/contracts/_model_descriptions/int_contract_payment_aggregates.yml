@@ -7,24 +7,46 @@ models:
         Slack Channel ID: C05BGTUMZ9Q
         Dev Owner: None
         
-        This model aggregates payment data at contract level for workers in one row per contract.
-        Each contract and piece of information is present in different data sources and this model seeks to centralize and unite common information. The only exceptions are the hourly report and payment cycle fields which are only for EOR and IC
+        Intermediate model with payment fields per contract and per payroll or payment cycle.
+        There are old aggregated payment related fields data at contract level for workers that is consumed downstream in contracts models.
+        The invoice and hourly report fields are only filled by EOR and IC contracts.
+        PEO contracts and GP contracts for cycles that client owns the employee payment don't have data in this model
 
     columns:
-      - name: contract_id
+      - name: unique_key
         description: |
           {{ doc("int_contract_payment_aggregates__contract_id") }}
         tests:
-          - unique
           - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_id") }}
 
       - name: contract_oid
         description: |
           {{ doc("int_contract_payment_aggregates__contract_oid") }}
 
+      - name: payment_cycle_id
+        description: |
+          {{ doc("int_contract_payment_aggregates__payment_cycle_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("int_contract_payment_aggregates__payroll_event_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("int_contract_payment_aggregates__contract_type") }}
+
       - name: contract_type_main
         description: |
           {{ doc("int_contract_payment_aggregates__contract_type_main") }}
+
+      - name: is_parent_invoice
+        description: |
+          {{ doc("int_contract_payment_aggregates__is_parent_invoice") }}
 
       - name: latest_hourly_report_status
         description: |
@@ -46,6 +68,14 @@ models:
         description: |
           {{ doc("int_contract_payment_aggregates__payment_cycle_status") }}
 
+      - name: cycle_end_date
+        description: |
+          {{ doc("int_contract_payment_aggregates__cycle_end_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("int_contract_payment_aggregates__cycle_start_date") }}
+
       - name: first_payment_at
         description: |
           {{ doc("int_contract_payment_aggregates__first_payment_at") }}
@@ -61,3 +91,7 @@ models:
       - name: next_payment_due_at
         description: |
           {{ doc("int_contract_payment_aggregates__next_payment_due_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__paid_at") }}

@@ -379,6 +379,25 @@ mobility_flags as (
     group by 1
 ),
 
+/* CTE created to merge the PR#11335.
+    Isin will will work on it in a later PR  */
+int_contract_payment_aggregates as (
+    select
+        contract_id,
+        new_or_renewal_payment,
+        first_payment_at,
+        last_payment_at,
+        next_payment_due_at,
+        latest_hourly_report_type,
+        latest_hourly_report_status,
+        latest_hourly_report_reported_at,
+        paid_work_last_complete_month_amount_usd,
+        payment_cycle_status,
+        is_parent_invoice
+    from {{ ref('int_contract_payment_aggregates') }}
+    qualify row_number() over (partition by contract_id order by cycle_start_date desc) = 1
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -864,7 +883,7 @@ final as (
             on
                 contracts.contract_id = et.contract_id
                 and et.is_active_employment_term
-        left join {{ ref('int_contract_payment_aggregates') }} as contract_payments
+        left join int_contract_payment_aggregates as contract_payments
             on contracts.contract_id = contract_payments.contract_id
         left join {{ ref('int_deel_mobility__contract_visas') }} as c_visas
             on contracts.contract_id = c_visas.contract_id

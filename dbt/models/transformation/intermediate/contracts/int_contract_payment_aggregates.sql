@@ -10,47 +10,147 @@ with contracts as (
     select
         contract_id,
         contract_oid,
+        contract_type,
         contract_type_main
     from {{ ref('stg_deel_public__contract') }}
 ),
 
-payment_cycle as (
+/*
+    Payment related fields for EOR and IC come from invoice database
+ */
+invoices as (
     select
-        payment_cycle_id,
         contract_id,
-        due_at as next_payment_due_at,
-        status as payment_cycle_status,
-        start_at,
-        row_number() over (partition by contract_id order by created_at desc, start_at desc) as rn
-    from {{ ref('stg_deel_public__payment_cycle') }}
+        invoice_id,
+        is_parent_invoice,
+        created_at,
+        paid_at,
+        is_paid
+    from {{ ref('base_invoices') }}
 ),
 
+/*
+    Getting the invoice ID not deleted for the payment cycles (EOR and IC)
+    Inner join is used to remove deleted invoices for payment cycle since one payment cycle could have more than one invoice id
+ */
+invoice_payment_cycles as (
+    select
+        ipc.payment_cycle_id,
+        ipc.invoice_id
+    from {{ ref('stg_deel_public__invoices_payment_cycles') }} as ipc
+        inner join invoices as i
+            on ipc.invoice_id = i.invoice_id
+),
+
+/*
+    All payment cycles, except off cycles, for EOR and IC, even the cycles without payment (old payment cycles)
+ */
+
+payment_cycles as (
+    select
+        pc.payment_cycle_id,
+        ipc.invoice_id,
+        pc.contract_id,
+        pc.created_at,
+        pc.due_at,
+        pc.status as payment_cycle_status,
+        pc.start_at as payment_cycle_start_at,
+        pc.end_at as payment_cycle_end_at
+    from {{ ref('stg_deel_public__payment_cycle') }} as pc
+        left join invoice_payment_cycles as ipc
+            on pc.payment_cycle_id = ipc.payment_cycle_id
+),
+
+/*
+    Getting all off payment cycle for EOR and IC, except the deleted records
+ */
+
+payment_off_cycles as (
+    select
+        eor_off_cycle_id as payment_cycle_id,
+        invoice_id,
+        contract_id,
+        created_at::timestamp_ntz as created_at,
+        due as due_at,
+        status as payment_cycle_status,
+        created_at as payment_cycle_start_at,
+        created_at as payment_cycle_end_at
+    from {{ ref('stg_deel_public__off_cycles') }}
+    where deleted_at is null
+),
+
+/*
+    Union "regular" payment cycle with payment off cycle to get all payment cycles for EOR and IC
+ */
+payment_cycle_union_off_cycle as (
+    select *
+    from payment_cycles
+    union all
+    select *
+    from payment_off_cycles
+),
+
+eor_ic_cycles as (
+    select
+        *,
+        row_number() over (partition by contract_id, payment_cycle_start_at order by created_at desc) as contract_cycle_order_desc, --to exclude duplicated cycles
+        lead(due_at, 1) over (partition by contract_id order by payment_cycle_start_at) as next_payment_due_at
+    from payment_cycle_union_off_cycle
+),
+
+/*
+    Payroll cycle for GP and PEO.
+    EOR have payroll cycle too but it was excluded from query because EOR data is coming from payment cycle
+ */
 payroll_cycle as (
     select
         pej.contract_oid,
-        csm.expected_pay_date
+        lead(csm.expected_pay_date, 1) over (partition by pej.contract_oid order by pej.cycle_start_date) as next_payment_due_at,
+        pej.payroll_event_id,
+        pej.cycle_start_date as payroll_cycle_start_date,
+        pej.cycle_end_date as payroll_cycle_end_date
     from {{ ref('int_deel_employment_payroll_events_joined') }} as pej
         left join {{ ref('int_payroll_calendar_steps_mapped') }} as csm
             on pej.payroll_event_id = csm.payroll_event_id
-    where pej.cycle_action_state in ('AWAITING_SELF_PAYMENT', 'AWAITING_GP_PAYMENT')
-    qualify row_number() over (partition by pej.contract_oid order by pej.cycle_start_date desc) = 1
+        left join contracts
+            on pej.contract_oid = contracts.contract_oid
+    where contracts.contract_type_main != 'eor'
 ),
 
-hourly_report as (
-    select
-        payment_cycle_id,
-        contract_id,
-        reported_at,
-        status,
-        type,
-        total_usd,
-        deleted_at
-    from {{ ref('int_hourly_report') }}
-),
-
+/*
+    Payment related fields for GP when Deel are responsible for employee payment comes from payment request database
+    PEO payment related fields are missing for now. The postgres table don't have payment status COMPLETED to get the date
+    GP workers where client is responsible for payment is missing too
+ */
 payment_requests as (
     select
         pr.beneficiary_id as contract_oid,
+        pr.payroll_event_id,
+        pr.payroll_cycle_start,
+        pr.amount_usd,
+        pr.request_created_at,
+        pr.request_completed_at,
+        pr.status
+    from {{ ref('int_payment_requests') }} as pr
+        left join contracts
+            on pr.beneficiary_id = contracts.contract_oid
+    where
+        pr.purpose_code = 'SALARY'
+        and pr.status = 'COMPLETED'
+        and pr.request_deleted_at is null
+        and contracts.contract_type_main != 'eor'
+        and pr.payroll_event_id is not null
+    /* some contracts have two valid payment request record, example contract_oid mgjd6kq */
+    qualify row_number() over (partition by pr.beneficiary_id, pr.payroll_event_id order by pr.request_created_at desc) = 1
+),
+
+/*
+    Getting aggregated payment fields for GP contracts when Deel owns the responsibility to pay the employee
+ */
+
+payment_request_aggregated as (
+    select
+        pr.contract_oid,
         round(
             sum(
                 iff(
@@ -64,112 +164,131 @@ payment_requests as (
         ) as paid_work_last_complete_month_amount_usd,
         min(pr.request_completed_at) as first_payment_at,
         max(pr.request_completed_at) as last_payment_at
-    from {{ ref('int_payment_requests') }} as pr
-        left join contracts as c
-            on pr.beneficiary_id = c.contract_oid
-    where
-        pr.purpose_code = 'SALARY'
-        and pr.status = 'COMPLETED'
-        and pr.request_deleted_at is null
+    from payment_requests as pr
     group by 1
 ),
 
-hourly_report_payments as (
+hourly_report as (
     select
-        hr.contract_id,
+        payment_cycle_id,
+        contract_id,
+        reported_at,
+        status,
+        type,
+        total_usd,
+        row_number() over (partition by contract_id order by created_at desc) as hourly_report_order_desc
+    from {{ ref('int_hourly_report') }}
+    where deleted_at is null
+),
+
+/*
+    Getting aggregated fields from hourly report for EOR and IC contracts
+ */
+
+hourly_report_payments_aggregated as (
+    select
+        contract_id,
         round(
             sum(
                 iff(
-                    pc.start_at >= add_months(date_trunc('month', current_date()), -1) and pc.start_at < date_trunc('month', current_date()),
-                    hr.total_usd,
+                    reported_at >= add_months(date_trunc('month', current_date()), -1) and reported_at < date_trunc('month', current_date()),
+                    total_usd,
                     0
                 )
             ),
             2
-        ) as paid_work_last_complete_month_amount_usd,
-        min(hr.reported_at) as first_payment_at,
-        max(hr.reported_at) as last_payment_at
-    from hourly_report as hr
-        left join payment_cycle as pc
-            on hr.payment_cycle_id = pc.payment_cycle_id
-    where
-        hr.status = 'paid'
-        and hr.deleted_at is null
-    group by 1
-),
-
-latest_hourly_report as (
-    select
-        contract_id,
-        max(type) as latest_hourly_report_type,
-        max(status) as latest_hourly_report_status,
-        max(reported_at) as latest_hourly_report_reported_at
+        ) as paid_work_last_complete_month_amount_usd
     from hourly_report
+    where status = 'paid'
     group by 1
 ),
 
-invoices as (
+/*
+    Getting aggregated fields from invoice database for EOR and IC contracts
+ */
+
+invoices_aggregated as (
     select
         contract_id,
-        is_parent_invoice,
         min(paid_at) as first_payment_at,
         max(paid_at) as last_payment_at
-    from {{ ref('base_invoices') }}
-    where
-        is_paid = true
-    group by 1, 2
+    from invoices
+    where is_paid = true
+    group by 1
 ),
-
 
 final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['c.contract_id',
+                            'eor_ic_cycles.payment_cycle_id',
+                            'payroll.payroll_event_id'
+                            ]
+        ) }} as unique_key,
         c.contract_id,
         c.contract_oid,
-        c.contract_type_main,
+        eor_ic_cycles.payment_cycle_id, --ID for EOR and IC cycles
+        payroll.payroll_event_id, --ID for GP and PEO cycles
 
         -- Strings
-        pc.payment_cycle_status,
-
+        c.contract_type,
+        c.contract_type_main,
+        coalesce(eor_ic_cycles.payment_cycle_status, pr.status) as payment_cycle_status,
         case
-            when i.contract_id is null then 'no_payment'
-            when date_trunc('month', coalesce(i.first_payment_at, pr.first_payment_at)) = date_trunc('month', current_date) then 'new'
+            /* some payment requests (for GP and PEO) and invoices (for EOR and IC) are created but not paid */
+            when coalesce(pr.request_completed_at, i.paid_at) is null then 'not paid'
+            when coalesce(pr.request_completed_at, i.paid_at) = coalesce(ia.first_payment_at, pra.first_payment_at) then 'new'
             else 'renewal'
         end as new_or_renewal_payment,
 
         -- Numerics
-        coalesce(pr.paid_work_last_complete_month_amount_usd, hrp.paid_work_last_complete_month_amount_usd, 0)
+        coalesce(pra.paid_work_last_complete_month_amount_usd, hrp.paid_work_last_complete_month_amount_usd, 0)
             as paid_work_last_complete_month_amount_usd,
-        lhr.latest_hourly_report_type,
-        lhr.latest_hourly_report_status,
+        hourly_report.type as latest_hourly_report_type,
+        hourly_report.status as latest_hourly_report_status,
 
         -- Booleans
+        /*  100% null for GP and PEO;
+            part of records are null for IC and EOR (cycles without invoice)
+         */
         i.is_parent_invoice,
 
         -- Dates
 
         -- Timestamps
-        coalesce(i.first_payment_at, pr.first_payment_at) as first_payment_at,
-        coalesce(i.last_payment_at, pr.last_payment_at) as last_payment_at,
-
-        coalesce(pc.next_payment_due_at, payroll.expected_pay_date) as next_payment_due_at,
-        lhr.latest_hourly_report_reported_at
+        coalesce(i.paid_at, pr.request_completed_at) as paid_at,
+        coalesce(eor_ic_cycles.next_payment_due_at, payroll.next_payment_due_at) as next_payment_due_at,
+        coalesce(eor_ic_cycles.payment_cycle_start_at::date, payroll.payroll_cycle_start_date) as cycle_start_date,
+        coalesce(eor_ic_cycles.payment_cycle_end_at::date, payroll.payroll_cycle_end_date) as cycle_end_date,
+        coalesce(ia.first_payment_at, pra.first_payment_at) as first_payment_at,
+        coalesce(ia.last_payment_at, pra.last_payment_at) as last_payment_at,
+        hourly_report.reported_at as latest_hourly_report_reported_at
 
     from contracts as c
-        left join payment_requests as pr
-            on c.contract_oid = pr.contract_oid
-        left join hourly_report_payments as hrp
-            on c.contract_id = hrp.contract_id
-        left join latest_hourly_report as lhr
-            on c.contract_id = lhr.contract_id
-        left join payment_cycle as pc
-            on
-                c.contract_id = pc.contract_id
-                and pc.rn = 1
+        /* HISTORICAL JOINS */
+        left join hourly_report as hourly_report
+            on c.contract_id = hourly_report.contract_id
+            /* getting latest dimensions for hourly report for each contract */
+            and hourly_report.hourly_report_order_desc = 1
+        left join eor_ic_cycles
+            on c.contract_id = eor_ic_cycles.contract_id
+            /* some payment cycle are duplicated. getting the most recent based in created_at field */
+            and eor_ic_cycles.contract_cycle_order_desc = 1
         left join invoices as i
-            on c.contract_id = i.contract_id
+            on eor_ic_cycles.invoice_id = i.invoice_id
         left join payroll_cycle as payroll
             on c.contract_oid = payroll.contract_oid
+        left join payment_requests as pr
+            on
+                payroll.contract_oid = pr.contract_oid
+                and payroll.payroll_event_id = pr.payroll_event_id
+        /* AGGREGATED JOINS */
+        left join payment_request_aggregated as pra
+            on c.contract_oid = pra.contract_oid
+        left join hourly_report_payments_aggregated as hrp
+            on c.contract_id = hrp.contract_id
+        left join invoices_aggregated as ia
+            on c.contract_id = ia.contract_id
 )
 
 select *

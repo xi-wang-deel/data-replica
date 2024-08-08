@@ -92,6 +92,17 @@ active_eor_payrolls as (
         and p.eor_contract_id is not null
 ),
 
+/* CTE created to merge the PR#11335.
+    Isin will will work on it in a later PR  */
+int_contract_payment_aggregates as (
+    select
+        contract_id,
+        last_payment_at,
+        is_parent_invoice
+    from {{ ref('int_contract_payment_aggregates') }}
+    qualify row_number() over (partition by contract_id order by cycle_start_date desc) = 1
+),
+
 -- Background Checks
 background_checks as (
 -- The qualify is to get rid of duplicated contract ids in the background checks table
@@ -239,7 +250,7 @@ final as (
             on
                 c.contract_id = emp_terms.contract_id
                 and d.date between date(emp_terms.effective_from) and date(emp_terms.effective_to)
-        left join {{ ref('int_contract_payment_aggregates') }} as cp
+        left join int_contract_payment_aggregates as cp
             on c.contract_id = cp.contract_id
         left join contractor_invoices_paid_at as ci
             on
