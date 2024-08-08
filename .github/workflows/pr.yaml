@@ -20,6 +20,7 @@ jobs:
     outputs:
       run_py_checks: ${{ steps.set-branching-checkers.outputs.run_py_checks }}
       run_sql_checks: ${{ steps.set-branching-checkers.outputs.run_sql_checks }}
+      run_dbt_checks: ${{ steps.set-branching-checkers.outputs.run_dbt_checks }}
       changed_files: ${{ steps.changed-files.outputs.all_changed_files }}
       changed_sql_files: ${{ steps.changed-sql-files.outputs.all_changed_files }}
       changed_py_files: ${{ steps.changed-py-files.outputs.all_changed_files }}
@@ -54,7 +55,7 @@ jobs:
       - name: Get change dbt models
         id: changed-dbt-models
         env:
-          CHANGED_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
         run: |
           EMPTY_ARRAY=()
           echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
@@ -72,6 +73,7 @@ jobs:
         env:
           CHANGED_SQL_FILES: ${{ steps.changed-sql-files.outputs.all_changed_files }}
           CHANGED_PYTHON_FILES: ${{ steps.changed-py-files.outputs.all_changed_files }}
+          CHANGED_DBT_MODELS: ${{ steps.changed-dbt-models.outputs.all_changed_files }}
           EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
         run: |
           if [ "${CHANGED_PYTHON_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
@@ -84,11 +86,16 @@ jobs:
           else
             echo "run_sql_checks=false" >> "$GITHUB_OUTPUT"
           fi
+          if [ "${CHANGED_DBT_MODELS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "run_dbt_checks=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_dbt_checks=false" >> "$GITHUB_OUTPUT"
+          fi
 
   dbt_tests:
     runs-on: [global-general]
     needs: get_changed_files
-    if: ${{ needs.get_changed_files.outputs.run_sql_checks == 'true' }}
+    if: ${{ needs.get_changed_files.outputs.run_sql_checks == 'true' || needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -216,6 +223,7 @@ jobs:
   validate_configs:
     runs-on: [global-general]
     needs: get_changed_files
+    if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -284,6 +292,17 @@ jobs:
       - name: test mandatory model tests
         run: |
           python3 orchestration/dbt_test/dbt_mandatory_tests_check.py
+
+      - name: generate manifest
+        run: |
+          uv pip install -r orchestration/dbt_test/requirements.txt
+          cd dbt
+          dbt deps
+          dbt parse
+
+      - name: test schemas
+        run: |
+          python3 orchestration/dbt_test/dbt_schema_test.py
 
       # - name: Cancel Workflow on Failure
       #   if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'

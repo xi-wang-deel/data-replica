@@ -104,13 +104,23 @@ source → (snapshot) → (base) → staging → (intermediate) → mart → (ex
 ```
 *Note that snapshots are an extension of the source, rather than a basis for modeling.*
 
-# Directory Structure
-We store our dbt model files in the primary parent directories listed above, `staging`, `intermediate`, `marts`. Within these directories, we store models by sequences of parent/child directory relationships. 
-1. In the `staging` directory, we store models by `source`.
-2. In the `intermediate` and `marts` layers, we store models by `business domain`.
-   1. For example
-      1. API and Integrations datasets may come from various staging directories, mirroring our Postgres connection. However, we group them together in a single connectivity directory. 
-   2. This grouping in our analytical layers enables us to better assign [CODEOWNERS](https://github.com/letsdeel/data/blob/master/CODEOWNERS) per business domain.
+# Directory and Schema Structure
+We store our dbt models in a primary directory: `staging`, `intermediate`, `marts`. Within these directories, we store models by either the source schema or the business domain that the analytics covers. 
+
+In the `staging` directory, we store models by `source`. 
+* If you have a new source dataset coming from a new schema, ie `raw.deel_new_product.applications`, we will expect a new directory and schema to align with this new source schema.
+* All staging directories need to align with the schema naming convention that the models are materialized under.
+
+In the `intermediate` and `marts` layers, we store models by `business domain`.
+* For example, API and Integrations datasets may come from various staging directories, mirroring our Postgres connection. However, we group them together in a single connectivity directory, and a single connectivity schema. 
+* This grouping in our analytical layers enables us to better assign [CODEOWNERS](https://github.com/letsdeel/data/blob/master/CODEOWNERS) per business domain.
+
+## Directory and Schema Validation
+In order to maintain a well organized Snowflake DB, we have CI testing to validate directory/schema definitions during the development phase.❗Note, this is currently only executed for models in the `INTERMEDIATE` directory. 
+
+During the CI workflow, we execute a step, `test schemas`, executing [`dbt-schema-test.py`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) which validated against a CSV of defined combinations of directory and schema that are permitted within the `TRANSFORMATION` database. We store these possible combinations on the [`schema_structure.csv`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv) file within our project. 
+
+In the case that you have a new directory/schema to add to the defined list, please feel free to prepare the change on your existing PR and submit for review from a member of the @data-platform team.
 
 # Model Types
 ## [Staging](https://docs.getdbt.com/guides/best-practices/how-we-structure/2-staging)
