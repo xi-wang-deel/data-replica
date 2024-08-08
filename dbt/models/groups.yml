@@ -1,5 +1,5 @@
 groups:
-  # 'name' or 'email' is required; additional properties allowed
+  # 'name' or 'email' is required; additional 'owner' properties allowed
 
   - name: data_platform
     owner:
