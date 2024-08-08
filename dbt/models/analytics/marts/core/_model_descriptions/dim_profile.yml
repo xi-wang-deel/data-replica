@@ -101,6 +101,10 @@ models:
       - name: legal_company_name
         description: "Name of the legal company to which this profile belongs"
 
+      - name: is_auto_withdraw_enabled
+        description: |
+          {{ doc("stg_deel_public__profile__is_auto_withdraw_enabled") }}
+
       - name: is_churn
         description: "True/False - if its a client profile and the last payment was made more than 2 months ago then it is considered churned"
 

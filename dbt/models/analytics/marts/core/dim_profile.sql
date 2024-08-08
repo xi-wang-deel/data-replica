@@ -61,6 +61,7 @@ final as (
         i.company_personal_citizen,
         i.company_personal_id_type,
         i.company_personal_id,
+        i.is_auto_withdraw_enabled,
 
         -- Clients
         i.last_saas_revenue_date,

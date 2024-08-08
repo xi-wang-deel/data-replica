@@ -138,6 +138,10 @@ models:
         description: |
           {{ doc("stg_deel_public__profile__legal_company_name") }}
 
+      - name: is_auto_withdraw_enabled
+        description: |
+          {{ doc("stg_deel_public__profile__is_auto_withdraw_enabled") }}
+
       - name: is_churn
         description: |
           {{ doc("int_profile__is_churn") }}

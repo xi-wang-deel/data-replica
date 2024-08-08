@@ -350,6 +350,7 @@ select distinct
     bp.company_personal_citizen,
     bp.company_personal_id_type,
     bp.company_personal_id,
+    bp.is_auto_withdraw_enabled,
     -- Clients
     ci.last_saas_revenue_date,
     case
