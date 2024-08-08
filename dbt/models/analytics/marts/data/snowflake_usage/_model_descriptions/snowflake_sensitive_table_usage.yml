@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: snowflake_sensitive_table_usage
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Mart table containing Snowflake query history at granularity of table, user, and day. Only includes tables labeled sensitive.
       Tables are labeled sensitive when at least one of their columns is labeled sensitive at the Postgres layer.

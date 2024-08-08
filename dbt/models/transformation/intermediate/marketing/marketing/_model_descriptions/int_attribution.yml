@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_attribution
-    meta:
-      owner: "{{ var('marketing')['owner'] }}"
-      slack_group_id: "{{ var('marketing')['slack_group_id'] }}"
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg
 
@@ -46,4 +45,3 @@ models:
       - name: products_of_interest
         description: |
           {{ doc("deel_marketing_sales_prospects__products_of_interest") }}
-          

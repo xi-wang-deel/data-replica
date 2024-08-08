@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_organization_monthly
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |      
       We have prepared a model at the granularity of month and organization. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
       

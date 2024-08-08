@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_api_org_monthly_activity
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns active months of organizations using API. One row per organization_id per month.
       Active implies that organization is actively using Deel API or has a webhook subscription in a given month.

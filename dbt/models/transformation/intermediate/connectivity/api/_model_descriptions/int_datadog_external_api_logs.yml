@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_datadog_external_api_logs
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns Deel API logs from Datadog.
 

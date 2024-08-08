@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_feedbacks
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       A table which gathers all the feedback from the platform
     columns:

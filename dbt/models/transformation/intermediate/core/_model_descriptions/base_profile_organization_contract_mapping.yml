@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: base_profile_organization_contract_mapping
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: Profile to org mapping, including contracts
     tests:
       - dbt_utils.unique_combination_of_columns:

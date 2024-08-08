@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_daily_digest_content
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Table that contains the breakdown of the daily digest emails snet to our clients
     columns:

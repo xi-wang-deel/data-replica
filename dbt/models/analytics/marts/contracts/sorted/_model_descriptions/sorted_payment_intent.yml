@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: sorted_payment_intent
-    meta:
-      owner: "{{ var('contractors')['owner'] }}"
-      slack_group_id: "{{ var('contractors')['slack_group_id'] }}"
+    config:
+      group: contractors
     description: |
 
       Table storing sorted payment intents records from Stripe.

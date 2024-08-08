@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: running_active_clients
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns one row per day on running 30, 14, 7 days of unique active clients.
 

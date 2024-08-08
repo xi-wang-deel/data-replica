@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_employment__employments
-    meta:
-      owner: "{{ var('payroll')['owner'] }}"
-      slack_group_id: "{{ var('payroll')['slack_group_id'] }}"
+    config:
+      group: payroll
     description: |
       This staging file is for preparing the employments data for downstream data modeling.
 

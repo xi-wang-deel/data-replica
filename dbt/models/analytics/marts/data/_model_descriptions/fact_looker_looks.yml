@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_looker_looks
-    meta:
-      owner: "{{ var('ops')['owner'] }}"
-      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
+    config:
+      group: ops
     description: |
       This table stores Looks details.
     columns:

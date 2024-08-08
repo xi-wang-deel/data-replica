@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_emails
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Some emails before 7th July 2022 have no corresponding email events, therefore, there is no other event type is present for them, just "Send".
       For these events a different template ID is used (i.e. Sendgrid)

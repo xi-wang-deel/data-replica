@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_opportunity_sales_qualified_region_product_monthly
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     columns:
       - name: unique_key
         tests:

@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_gd_csm_scoring
-    meta:
-      owner: "{{ var('contracts')['owner'] }}"
-      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
+    config:
+      group: contracts
     description: |
       This model aims to assign CSM points.
 

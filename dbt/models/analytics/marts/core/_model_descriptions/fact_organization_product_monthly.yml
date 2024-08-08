@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_organization_product_monthly
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |      
       We have prepared a model at the granularity of month, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
       
@@ -269,4 +268,3 @@ models:
       - name: products_won_back_in_next_12m_orgs_above_500_usd
         description: |
           {{ doc("int_retention_organization_product_monthly__products_won_back_in_next_12m_orgs_above_500_usd") }}
-

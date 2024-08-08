@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: snowflake_account_usage_daily
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       This model is designed to output a row per day.
       The columns show remaining credit balance, daily credit usage, and daily spend across various categories.

@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: snowflake_warehouse_usage_daily
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       This model is designed to output a row per day per warehouse.
       The columns show credit usage and computed spend across warehouses.

@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_gp_integration_metrics
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns monthly GP integration revenue and GMV metrics for each organization.
       Note that this model includes only organizations with an active contract during the month and their associated revenue, hence, it doesn't include the entire revenue of GP.

@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_deel_ai_conversations
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table shows the all the content of conversations with Deel AI.
 

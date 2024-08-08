@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_region_spine_monthly
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       This model provides a spine for regional monthly activity models. This model includes grouped roll-ups, so use with care.
     columns:

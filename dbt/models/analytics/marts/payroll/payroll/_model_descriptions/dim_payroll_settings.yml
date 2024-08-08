@@ -3,9 +3,8 @@ version: 2
 models:
 
   - name: dim_payroll_settings
-    meta:
-      owner: "{{ var('payroll')['owner'] }}"
-      slack_group_id: "{{ var('payroll')['slack_group_id'] }}"
+    config:
+      group: payroll
     description:  |
         
         Analytics table to storage payroll settings (pay group) per entity.

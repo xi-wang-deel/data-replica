@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: golden_deel_history
-    meta:
-      owner: "{{ var('contracts')['owner'] }}"
-      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
+    config:
+      group: contracts
     description: |
       This model is an incremental version of int_golden_deel, intended to keep full historical records of Golden Deel values.
       Scheduled daily using an append-only incremental strategy.

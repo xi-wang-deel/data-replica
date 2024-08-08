@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_accounting_integration_syncs_daily
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns accounting integration sync events per day per resource, designed to track outstanding errors and resolution time.
 

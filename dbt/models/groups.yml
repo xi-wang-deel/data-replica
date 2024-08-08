@@ -1,0 +1,67 @@
+groups:
+  # 'name' or 'email' is required; additional properties allowed
+
+  - name: data_platform
+    owner:
+      name: Data Platform Team
+      slack_group_id: S06H6R3UG7K
+
+  - name: contracts
+    owner:
+      name: Contractors & EOR Analytics
+      slack_group_id: TBD
+
+  - name: contractors
+    owner:
+      name: Contractors Analytics
+      slack_group_id: S0585MTS18A
+
+  - name: connectivity
+    owner:
+      name: Connectivity Analytics
+      slack_group_id: S0585H9K1QB
+
+  - name: fintech
+    owner:
+      name: Fintech Analytics
+      slack_group_id: TBD
+
+  - name: platform
+    owner:
+      name: Platform
+      slack_group_id: TBD
+
+  - name: deelhr_engage_onboarding
+    owner:
+      name: Deel HR Engage & Onboarding Analytics
+      slack_group_id: S0585GWCPM1
+
+  - name: payroll
+    owner:
+      name: Payroll Analytics
+      slack_group_id: S058869LEKE
+
+  - name: revenue
+    owner:
+      name: Revenue Analytics
+      slack_group_id: TBD
+
+  - name: marketing
+    owner:
+      name: Marketing Analytics
+      slack_group_id: C04SEHYPA85
+
+  - name: sales
+    owner:
+      name: Sales Analytics
+      slack_group_id: C04SEHYPA85
+
+  - name: customer_success
+    owner:
+      name: Customer Success Analytics
+      slack_group_id: C04SEHYPA85
+
+  - name: ops
+    owner:
+      name: Ops Analytics
+      slack_group_id: S077LMHE6UT

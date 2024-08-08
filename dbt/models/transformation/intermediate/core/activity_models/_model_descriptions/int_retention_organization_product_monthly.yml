@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_retention_organization_product_monthly
-    meta:
-      owner: "{{ var('customer_success')['owner'] }}"
-      slack_group_id: "{{ var('customer_success')['slack_group_id'] }}"
+    config:
+      group: customer_success
     description: |
       This model aims to aggregate revenue activity by month, organization, business unit, and product code, 
       and to establish the base metrics for churn and NRR calculation.

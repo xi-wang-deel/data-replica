@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_deel_invoicing__invoice
-    meta:
-      owner: "{{ var('contractors')['owner'] }}"
-      slack_group_id: "{{ var('contractors')['slack_group_id'] }}"
+    config:
+      group: contractors
     description: |
 
       Dev Owner: Victor Lombardi | Contractor Sorted Team

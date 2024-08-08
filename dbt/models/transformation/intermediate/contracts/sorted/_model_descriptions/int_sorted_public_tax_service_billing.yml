@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: int_sorted_public_tax_service_billing
+    config:
+      group: contractors
     description: |
-      Dev Owner: Victor Lombardi
-
-      owner: "{{ var('contractors')['owner'] }}"
-      
-      slack_group_id: "{{ var('contractors')['slack_group_id'] }}"
+      Dev Owner: Victor Lombardi      
 
       Table storing the Sorted tax service billings.
 

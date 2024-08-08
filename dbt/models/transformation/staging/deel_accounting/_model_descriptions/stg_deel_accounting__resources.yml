@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_accounting__resources
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns resource sync attempts against integrations with one row for each resource.
 

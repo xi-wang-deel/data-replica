@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: airflow_runs_daily
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       This model aggregates our airflow run data to show counts by DAG by day. For each day we will provide the summary report for DAG runs and their performance.
     columns:

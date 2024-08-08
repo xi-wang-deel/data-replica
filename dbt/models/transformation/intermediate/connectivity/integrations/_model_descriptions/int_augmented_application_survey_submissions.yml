@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_augmented_application_survey_submissions
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This model is an exploded version of `stg_deel_integrations__survey_submissions`.
       The grain of this model is 1 row per app submitted.

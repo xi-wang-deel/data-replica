@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_deel_ai_users_activity
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns one row per user, user category, organization, and worker type for each day since user was active.
       User activity refers that a user had a conversation with Deel AI.

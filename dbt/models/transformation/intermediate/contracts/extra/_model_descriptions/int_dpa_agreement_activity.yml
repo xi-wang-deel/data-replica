@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_dpa_agreement_activity
-    meta:
-      owner: "{{ var('contractors')['owner'] }}"
-      slack_group_id: "{{ var('contractors')['slack_group_id'] }}"
+    config:
+      group: contractors
     description: |
 
       DEV Owner: Egor Yatsuk, Extra Team

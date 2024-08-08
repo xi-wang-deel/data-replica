@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_api_org_daily_activity
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns one row per organization per day per resource on successful API usage.
 

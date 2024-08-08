@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_looker_users
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       This model is designed to output a row per use in our Looker. 
 

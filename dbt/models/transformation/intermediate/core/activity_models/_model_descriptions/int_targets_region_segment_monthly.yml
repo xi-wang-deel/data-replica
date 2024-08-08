@@ -2,9 +2,8 @@ version: 2
 
 models:
     - name: int_targets_region_segment_monthly
-      meta:
-        owner: "{{ var('data_platform')['owner'] }}"
-        slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+      config:
+        group: data_platform
       description: |
         Intermediate table for aggregated SQO targets (i.e. not split by product)
       columns:

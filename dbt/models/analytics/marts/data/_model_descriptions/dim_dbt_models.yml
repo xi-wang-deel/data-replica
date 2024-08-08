@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_dbt_models
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       This model will output a summary report for our dbt_project_evaluator package. We utilize this model to roll up stats from the specific fct_ output tables.
     columns:

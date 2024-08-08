@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_integrations__survey_applications
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       Staging model for the deel_integrations.survey_applications source.
 

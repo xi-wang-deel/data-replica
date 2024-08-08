@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_looker_view_fields
-    meta:
-      owner: "{{ var('ops')['owner'] }}"
-      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
+    config:
+      group: ops
     description: |
       This model stores the mapping between active views & the fields its storing.
     columns:

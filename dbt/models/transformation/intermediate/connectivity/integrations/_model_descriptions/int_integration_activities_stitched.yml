@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_integration_activities_stitched
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns active months of integrations, with one row per integration and per month.
 

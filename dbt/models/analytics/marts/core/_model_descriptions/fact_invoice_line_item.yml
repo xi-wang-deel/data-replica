@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_invoice_line_item
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description:  |            
         This model breaks down each line item we see on an invoice. Each row in this table is a row from the invoice.
     columns:

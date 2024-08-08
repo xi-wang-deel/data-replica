@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_organization_product_usage_daily
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       This model is a long table of final metrics at the organization / feature / day granularity.
     columns:

@@ -1,4 +1,4 @@
--- dim_shareholders.sql
+-- dim_shareholders
 
 {{ config(
     materialized = 'table',

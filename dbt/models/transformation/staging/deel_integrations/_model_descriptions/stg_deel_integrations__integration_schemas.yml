@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_integrations__integration_schemas
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns one row for each integrated app (e.g. Slack, Microsoft Teams etc).
 

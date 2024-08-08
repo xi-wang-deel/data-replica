@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_webhooks
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This model returns webhooks created on Deel API.
       Webhooks are automated messages sent by Deel in response to platform events, enabling clients to subscribe to data changes and receive notifications.

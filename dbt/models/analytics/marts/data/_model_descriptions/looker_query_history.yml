@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: looker_query_history
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Looker query history including Snowflake query ID's and query text.
     columns:

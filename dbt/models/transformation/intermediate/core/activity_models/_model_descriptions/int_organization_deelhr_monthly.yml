@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_organization_deelhr_monthly
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       This model aggregates a daily log of Deel HR usage by organization at the granularity of date / organization id
     columns:

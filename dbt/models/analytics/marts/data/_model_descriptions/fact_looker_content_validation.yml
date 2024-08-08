@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_looker_content_validation
-    meta:
-      owner: "{{ var('ops')['owner'] }}"
-      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
+    config:
+      group: ops
     description: |
       This model stores which Looker views are joined to each Model from the Looker API endpoint: LookmlModelExploreField (https://developers.looker.com/api/explorer/4.0/types/LookmlModel/LookmlModelExploreJoins?sdk=py&s=explorejoins)
 

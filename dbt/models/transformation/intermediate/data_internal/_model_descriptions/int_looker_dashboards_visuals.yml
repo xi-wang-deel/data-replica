@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_looker_dashboards_visuals
-    meta:
-      owner: "{{ var('ops')['owner'] }}"
-      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
+    config:
+      group: ops
     description: |      
       This table stores which Looker fields are joined to each Model from the Looker API endpoint: LookmlModelExploreField (https://developers.looker.com/api/explorer/4.0/types/LookmlModel/LookmlModelExploreJoins?sdk=py&s=explorejoins)
     columns:

@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_looker_dashboard_elements
-    meta:
-      owner: "{{ var('ops')['owner'] }}"
-      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
+    config:
+      group: ops
     description: |
       This model contains information about the visuals used in each Looker dashboards.
     columns:

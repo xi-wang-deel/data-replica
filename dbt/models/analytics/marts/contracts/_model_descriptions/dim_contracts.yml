@@ -2,8 +2,8 @@ version: 2
 
 models:
   - name: dim_contracts
-    meta:
-      owner: "{{ var('data_platform') }}"
+    config:
+      group: contracts
     description: |
       This is the final model This model consolidates main data that points that exists at Contract granularity.
     columns:

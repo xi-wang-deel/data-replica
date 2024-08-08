@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_webhook_events
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This model returns webhook events, one row per event. Every webhook subscription by the client results in Deel sending events to the url in webhook subscription.
     tests:

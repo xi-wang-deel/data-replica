@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_airflow_runs
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |              
       This model will output a row per dag run and error message. We can utilize this table to role up daily metrics per dag run.
     columns:

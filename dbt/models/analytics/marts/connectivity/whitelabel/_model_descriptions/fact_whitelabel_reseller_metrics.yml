@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_whitelabel_reseller_metrics
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns monthly metrics for potential Whitelabel resellers, including active contract counts, contract details, revenue, and ARR.
 

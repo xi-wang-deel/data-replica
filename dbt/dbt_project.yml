@@ -93,46 +93,5 @@ vars:
   end_date: "2000-01-01" # Date variable for Airflow Amplitude model
   model_execution: false # Variable used to apply conditional filtering
 
-  # Model Ownership
-  data_platform:
-    owner: "Data Platform Team"
-    slack_group_id: "S06H6R3UG7K"
-  contracts:
-    owner: "Contractors & EOR Analytics"
-    slack_group_id: "TBD"
-  contractors:
-    owner: "Contractors Analytics"
-    slack_group_id: "S0585MTS18A"
-  connectivity:
-    owner: "Connectivity Analytics"
-    slack_group_id: "S0585H9K1QB"
-  fintech:
-    owner: "Fintech Analytics"
-    slack_group_id: "TBD"
-  platform:
-    owner: "Platform"
-    slack_group_id: "TBD"
-  deelhr_engage_onboarding:
-    owner: "Deel HR Engage & Onboarding Analytics"
-    slack_group_id: "S0585GWCPM1"
-  payroll:
-    owner: "Payroll Analytics"
-    slack_group_id: "S058869LEKE"
-  revenue:
-    owner: "Revenue Analytics"
-    slack_group_id: "TBD"
-  marketing:
-    owner: "Marketing Analytics"
-    slack_group_id: "C04SEHYPA85"
-  sales:
-    owner: "Sales Analytics"
-    slack_group_id: "C04SEHYPA85"
-  customer_success:
-    owner: "Customer Success Analytics"
-    slack_group_id: "C04SEHYPA85"
-  ops:
-    owner: "Ops Analytics"
-    slack_group_id: "S077LMHE6UT"
-
 on-run-start: "{{create_udfs()}}"
 on-run-end: "{% if target.database in ('TRANSFORMATION', 'ANALYTICS') %}{{ dbt_artifacts.upload_results(results) }}{% endif %}"

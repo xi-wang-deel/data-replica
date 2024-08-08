@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_integrations__events
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns one row for each integration event per day, including integration sync and status events.
 

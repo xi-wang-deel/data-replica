@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: snowflake_table_usage
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Mart table containing Snowflake query history at granularity of table, user, and day.
       Data available from 2023-11-22 onwards as this is when Looker query history is available. 

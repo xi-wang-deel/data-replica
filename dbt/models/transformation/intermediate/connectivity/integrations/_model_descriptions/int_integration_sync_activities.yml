@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_integration_sync_activities
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns active months of integrations requiring ongoing syncs, e.g. accounting, hris or ats integrations. One row per integration per month.
       Activity means a successful sync in a month.

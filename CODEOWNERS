@@ -78,7 +78,8 @@ dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel @elija
 /standards/analytics_engineering/ @trevor-pahigian-deel @elijah-evans-deel
 /standards/github/ @trevor-pahigian-deel @elijah-evans-deel
 
-
+# Dbt Groups
+/dbt/models/groups.yml @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
 
 # All ad hoc sql queries, airflow notifications, and github actions require Data Platform approval
 /airflow/dags/sql/adhoc/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel

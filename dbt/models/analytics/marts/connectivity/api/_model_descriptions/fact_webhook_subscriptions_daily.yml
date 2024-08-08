@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_webhook_subscriptions_daily
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This model returns active webhook subscriptions for each day, with one row per day per webhook.
 

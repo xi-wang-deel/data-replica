@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_deel_org_chart_relationships
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Mart table that shows Deel Company manager <> direct report relationships
     columns:

@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_country
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Mart table that reads from the countries.csv seed file with each country and corresponding information
     columns:

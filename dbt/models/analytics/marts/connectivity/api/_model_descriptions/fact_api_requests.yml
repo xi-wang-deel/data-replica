@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_api_requests
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This model returns API requests (calls) to Deel API, with one row per request.
     tests:

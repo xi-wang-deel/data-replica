@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_invoices
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Main invoices table, contains both child and parent invoices.
 

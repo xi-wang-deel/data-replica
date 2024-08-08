@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_all_contracts_activity
-    meta:
-      owner: "{{ var('contracts')['owner'] }}"
-      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
+    config:
+      group: contracts
     description: |
 
       Unified activity model for all contract types activity table. Each row represents a single row per contract ID and day. 

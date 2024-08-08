@@ -11,16 +11,15 @@ There should be **one unique `.yml` file per `.sql` model**, storing all files i
 <pre>
 
     - name: [model_name]
-      meta:
-        owner: "{{ var('[your_data_vertical]')['owner'] }}"
-        slack_group_id: "{{ var('[your_data_vertical]')['slack_group_id'] }}"
+      config:
+        group: [your group name]
       description: |
         [Brief summary describing the purpose of the model, the granularity, as well as any nuances to the model. Always explain what a single row of the model represents]
 </pre>
 
 Notes:
 - For <b>staging models</b>, it is extremely helpful to include a note about the Product/Development teams responsible for the production data.
-- We store the dbt ownership metadata as <b>dbt Project Variables</b> in the <code>dbt_project.yml</code> file. 
+- We store the dbt ownership in a groups.yml file under the data/dbt/models directory. 
   - This is to reduce the number of models to update in the case we need to change the owner value.
 </details>
 

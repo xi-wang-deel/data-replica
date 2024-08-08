@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_organization_product_adoption
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       This model is a dimension table with one row per Organization and Feature. It contains metrics at that granularity.
     columns:

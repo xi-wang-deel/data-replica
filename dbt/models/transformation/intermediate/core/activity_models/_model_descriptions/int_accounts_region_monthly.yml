@@ -2,9 +2,8 @@ version: 2
 
 models:
     - name: int_accounts_region_monthly
-      meta:
-        owner: "{{ var('data_platform')['owner'] }}"
-        slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+      config:
+        group: data_platform
       description: |
         Intermediate table for sales/marketing metrics on organization + month + business unit/primary product level
       columns:

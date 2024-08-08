@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_contracts_activity
-    meta:
-      owner: "{{ var('contracts')['owner'] }}"
-      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
+    config:
+      group: contracts
     description: |
 
       This model is the single source of truth for activity related metrics of all contract types.

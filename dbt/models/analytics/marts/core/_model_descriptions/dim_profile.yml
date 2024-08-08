@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_profile
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Table with dimensions for the Deel Profiles. One user can have multiple profiles. Profiles are typically clients, contractors, EOR, direct_employee.
     columns:

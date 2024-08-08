@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_integrations__calendar_usage
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       Staging model for the deel_integrations.calendar_usage source.
       The grain of this table is one row per organization.

@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: base_looker__dashboard_elements
-    meta:
-      owner: "{{ var('ops')['owner'] }}"
-      slack_group_id: "{{ var('ops')['slack_group_id'] }}"
+    config:
+      group: ops
     description: |      
       This table combines all Looker dashboards elements coming from fivetran Looker Connector and the API endpoint.
     columns:

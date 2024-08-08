@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_integration_syncs_daily
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns integration sync events per day, designed to track outstanding errors and resolution time.
 

@@ -2,9 +2,8 @@ version: 2
 
 models:
     - name: int_organization_platform_daily
-      meta:
-        owner: "{{ var('platform')['owner'] }}"
-        slack_group_id: "{{ var('platform')['slack_group_id'] }}"
+      config:
+        group: data_platform
       description: |
         Data Owner: Javier Diez, Platform & HR
         Slack Channel ID: C05B5SLE8CX

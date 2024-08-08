@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_employment__employment_payroll_settings
-    meta:
-      owner: "{{ var('payroll')['owner'] }}"
-      slack_group_id: "{{ var('payroll')['slack_group_id'] }}"
+    config:
+      group: payroll
     description:  |        
         Staging model touching the pay group (payroll setting) for each employment id (contract id) for Global Payroll and PEO contracts.
         Each contract needs to be part of a payroll group, so Deel would know what type of payroll to run for it.

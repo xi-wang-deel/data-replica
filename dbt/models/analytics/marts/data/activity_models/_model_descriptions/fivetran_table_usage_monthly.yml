@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fivetran_table_usage_monthly
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       This model will output usage metrics per month and table for our Fivetran connection. 
       The granularity for this table is a Fivetran table and month.

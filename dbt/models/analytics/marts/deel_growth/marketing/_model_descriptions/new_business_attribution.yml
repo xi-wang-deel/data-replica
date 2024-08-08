@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: new_business_attribution
-    meta:
-      owner: "{{ var('marketing')['owner'] }}"
-      slack_group_id: "{{ var('marketing')['slack_group_id'] }}"
+    config:
+      group: marketing
     description: |
 
       Fact table to be used for attribution analysis of new business opportunities. The grain here is product + touchpoint; 

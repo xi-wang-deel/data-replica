@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_user
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Table with dimensions for Deel Users.
       Users carry individual information. One user can have multiple profiles.

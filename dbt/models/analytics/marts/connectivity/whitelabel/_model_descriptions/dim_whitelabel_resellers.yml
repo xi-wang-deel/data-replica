@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: dim_whitelabel_resellers
-    meta:
-      owner: "{{ var('connectivity')['owner'] }}"
-      slack_group_id: "{{ var('connectivity')['slack_group_id'] }}"
+    config:
+      group: connectivity
     description: |
       This table returns resellers that are potential clients of the Deel Whitelabel product, including their current enablement status and the time of enablement.
 

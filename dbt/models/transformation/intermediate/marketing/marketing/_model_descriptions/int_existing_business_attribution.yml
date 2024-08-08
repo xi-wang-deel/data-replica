@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_existing_business_attribution
-    meta:
-      owner: "{{ var('marketing')['owner'] }}"
-      slack_group_id: "{{ var('marketing')['slack_group_id'] }}"
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, GTM
       Slack Channel ID: C04SEHYPA85

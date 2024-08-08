@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: fact_dbt_model_executions
-    meta:
-      owner: "{{ var('data_platform')['owner'] }}"
-      slack_group_id: "{{ var('data_platform')['slack_group_id'] }}"
+    config:
+      group: data_platform
     description: |
       Mash-up of dbt_artifacts for query performance data on specific dbt models and dbt_snowflake_monitoring for
       cost / and detailed compute information on Snowflake query level. Individual fields are described here:

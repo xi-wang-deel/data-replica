@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: int_contracts
-    meta:
-      owner: "{{ var('contracts')['owner'] }}"
-      slack_group_id: "{{ var('contracts')['slack_group_id'] }}"
+    config:
+      group: contracts
     description: |
 
       This model is for storing transformed contract data.

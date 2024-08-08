@@ -2,9 +2,8 @@ version: 2
 
 models:
   - name: metrics_platform__product_org_daily
-    meta:
-      owner: "{{ var('platform')['owner'] }}"
-      slack_group_id: "{{ var('platform')['slack_group_id'] }}"
+    config:
+      group: platform
     description: |
       This table contains daily metrics for Platform features, at the daily level
     columns:
