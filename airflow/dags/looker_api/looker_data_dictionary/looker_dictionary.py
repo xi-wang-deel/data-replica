@@ -1,8 +1,13 @@
 from datetime import datetime, timedelta
-from airflow.decorators import dag, task
+from airflow.decorators import dag, task, task_group
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from looker_api.looker_data_dictionary.utils.looker_dictionary_utils import execute
+from looker_api.looker_data_dictionary.utils.views_sql_table_utils import (
+    get_looker_file_paths,
+    parse_lokml_views,
+    insert_snowflake,
+)
 from looker_api.looker_data_dictionary.utils.looker_data_getter import (
     LookerDataGetter,
     CONFIGS,
@@ -52,9 +57,30 @@ def looker_data_dictionary():
     def load_dashboard_elements(ids):
         get_dashboard_elements(ids, batch_size=25, threads=8, timeout=1200)
 
-    all_other_data = get_data_from_config.expand(config=CONFIGS)
+    @task_group(group_id="view_sql_table_tasks")
+    def views_sql_table():
+        # @task
+        # def get_file_paths():
+        #     return
 
-    [run_etl(), all_other_data, load_dashboard_elements(load_dashboards())]
+        @task
+        def parse_views():
+            file_paths = get_looker_file_paths()
+            return parse_lokml_views(file_paths)
+
+        @task
+        def load_snowflake(data):
+            insert_snowflake(data)
+
+        load_snowflake(parse_views())
+
+    all_other_data = get_data_from_config.expand(config=CONFIGS)
+    [
+        run_etl(),
+        all_other_data,
+        load_dashboard_elements(load_dashboards()),
+        views_sql_table(),
+    ]
 
 
 looker_data_dictionary()
