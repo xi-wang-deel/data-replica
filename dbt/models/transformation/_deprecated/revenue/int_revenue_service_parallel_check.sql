@@ -4,6 +4,7 @@
     materialized = 'view',
     schema = 'revenue',
     tags = ['hourly', 'revenue'],
+    enabled = false
   )
 }}
 
