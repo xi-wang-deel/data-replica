@@ -59,3 +59,11 @@ Let's dive into each step to ensure a seamless modeling experience.
 - [ ] Add model descriptions to a unique `[model_name].yml` in the `/_model_descriptions` subdirectory for the schema/directory
 - [ ] Add data validation as required
   - We utilize the Mart layer to perform JOINs, so it's a best practice to at least test a primary key is unique and not_null.
+
+## Deprecating a dbt model
+- [ ] Move the deprecated model to the `_deprecated` subdirectory within the transformation/analytics directory
+- [ ] Add the `enabled = false` argument to the model's config block
+- [ ] Disabling the model will result in deletion
+  - Ensure there are no downstream dependencies (Looker and dbt) and alert stakeholder to the change
+  - If Looker dependencies exist, update the Content Validator to remove deprecated content
+- [ ] Document the reason for deprecation and any alternative models or data sources that replace the deprecated model

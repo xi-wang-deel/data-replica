@@ -20,7 +20,8 @@ Navigate through the structure of our dbt projects. Learn how we organize and ma
 See the above link for information about:
 * Project structure
   * Lineage
-  * Directory structure
+  * Directory/schema structure
+  * Deprecating models
 * Details/recommendations about model types 
   * Staging, Intermediate, Marts, etc.
 * Snapshots

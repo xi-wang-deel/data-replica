@@ -122,6 +122,33 @@ During the CI workflow, we execute a step, `test schemas`, executing [`dbt-schem
 
 In the case that you have a new directory/schema to add to the defined list, please feel free to prepare the change on your existing PR and submit for review from a member of the @data-platform team.
 
+# dbt Model Deprecation
+
+This outlines the standard process for deprecating models in dbt.
+
+## Deprecation Steps
+
+1. **Relocate the Model:**
+   1. Move the deprecated model to the `_deprecated` subdirectory within the transformation/analytics directory.
+2. **Update Model Configuration:**
+   1. Add the following flag to the model's config block:
+     ```yaml
+       enabled = False
+     ```
+   1. Note: This configuration will result in the deletion of the corresponding table in Snowflake.
+3. **Dependency Check:**
+   1. Before proceeding with deprecation, confirm that there are no:
+      1. Downstream dbt dependencies
+      2. Looker dependencies
+4. **Looker Update (if applicable):**
+   1. If Looker dependencies exist, update Content Validator to remove deprecated content.
+
+## Important Considerations
+
+* Ensure all stakeholders are informed about the model deprecation.
+* Document the reason for deprecation and any alternative models or data sources that replace the deprecated model.
+* Consider setting up a transition period where both the old and new models coexist before full deprecation.
+
 # Model Types
 ## [Staging](https://docs.getdbt.com/guides/best-practices/how-we-structure/2-staging)
 > Throughout this guide, we'll emphasize the importance of thinking modularly when working with dbt. We'll consider our data pipeline in terms of distinct layers, each building upon the previous one to create increasingly refined and useful outputs. The staging layer is the first step in this process, where we take the raw data from our source systems and apply initial transformations and cleaning steps. This prepares the data for further processing in the intermediate and mart layers, where it will be combined and aggregated to create the final tables and views used by our end users and applications.
