@@ -2,8 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_oauth2__webhooks
+    config:
+      group: connectivity
     description: |
-        {{ doc("stg_deel_oauth2__webhooks") }}
+      This model returns webhook subscriptions.
+      Webhooks are messages sent to a specific URL, allowing clients to get notified when there's a data update in Deel.
+      For more info [here](https://developer.deel.com/docs/webhooks).
 
     columns:
       - name: webhook_id

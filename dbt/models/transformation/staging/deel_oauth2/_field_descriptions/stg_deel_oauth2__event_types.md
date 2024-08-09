@@ -1,13 +1,6 @@
 
 # stg_deel_oauth2__event_types
 
-{% docs stg_deel_oauth2__event_types %}
-**Data Owner:** Kadir Senkaya, Connectivity & Fintech   
-**Slack Channel ID:** C05BE04PLTF  
-**Dev Owner:** Dmytro Soliannyk, API  
-**Model description:**  This model returns webhook event types. For more info [here](https://developer.deel.com/docs/events).
-{% enddocs %}
-
 {% docs stg_deel_oauth2__event_types__event_type_id %}
 ID of the webhook event type.
 {% enddocs %}

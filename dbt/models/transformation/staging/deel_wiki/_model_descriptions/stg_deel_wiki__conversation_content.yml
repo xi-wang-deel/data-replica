@@ -2,14 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_wiki__conversation_content
+    config:
+      group: connectivity
     description: |
-      Data Owner: Kadir Senkaya, Connectivity & Fintech
-
-      Dev Owner: Aviv Haim, Knowledge Base - Insights Dev Team
-
-      Slack Channel ID: C05BE04PLTF
-
-      Model Description: This table shows the content of conversations on Deel AI.
+      This table shows the content of conversations on Deel AI.
       Each row represents an individual message of a conversation.
 
     columns:

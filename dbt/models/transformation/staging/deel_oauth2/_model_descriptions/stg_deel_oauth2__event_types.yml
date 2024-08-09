@@ -2,8 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_oauth2__event_types
+    config:
+      group: connectivity
     description: |
-        {{ doc("stg_deel_oauth2__event_types") }}
+      This model returns webhook event types. For more info [here](https://developer.deel.com/docs/events).
 
     columns:
       - name: event_type_id

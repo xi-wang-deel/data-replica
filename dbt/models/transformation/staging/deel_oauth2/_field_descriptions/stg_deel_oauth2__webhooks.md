@@ -1,13 +1,5 @@
 # stg_deel_oauth2__webhooks
 
-{% docs stg_deel_oauth2__webhooks %}
-**Data Owner:** Kadir Senkaya, Connectivity & Fintech   
-**Slack Channel ID:** C05BE04PLTF  
-**Dev Owner:** Dmytro Soliannyk, API  
-**Model description:**  This model returns webhook subscriptions. Webhooks are messages sent to a specific URL, allowing clients to get notified when there's a data update in Deel. For more info [here](https://developer.deel.com/docs/webhooks).
-{% enddocs %}
-
-
 {% docs deel_oauth2__webhooks__webhook_id %}
 ID of the webhook.
 {% enddocs %}
