@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: ic_recognition_curve
+    description: |
+      Data Owner: Kevyn Borges, GTM Analytics team
+      Slack Channel ID: C04SEHYPA85
+      
+      Estimative based on past 3 month with the cumulative recognition curve based on paid_at. With this model, 
+      we are able to have an idea about the probability of payments in a given day.
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
+      - name: days
+        description: |
+          {{ doc("ic_recognition_curve__days") }}
+
+      - name: perc_revenue_realized
+        description: |
+          {{ doc("ic_recognition_curve__perc_revenue_realized") }}
+
+      - name: new_revenue_stream
+        description: |
+          {{ doc("int_ic_revenue_landing__new_revenue_stream") }}

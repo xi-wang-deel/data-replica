@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: ic_revenue_windows
+    description: |
+      Data Owner: Kevyn Borges, GTM Analytics team
+      Slack Channel ID: C04SEHYPA85
+      
+      Model created to store lags including the past revenues to identify if the contract had revenue 
+      generated for each contract in the past 3 months.
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
+      - name: revenue_month
+        description: |
+          {{ doc("int_ic_revenue_landing__landing_forecast_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_ic_revenue_landing__contract_id") }}
+
+      - name: new_revenue_stream
+        description: |
+          {{ doc("int_ic_revenue_landing__new_revenue_stream") }}
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("ic_revenue_windows__revenue_in_usd") }}
+
+      - name: has_m0_revenue
+        description: |
+          {{ doc("ic_revenue_windows__has_m0_revenue") }}
+
+      - name: has_revenue_before
+        description: |
+          {{ doc("ic_revenue_windows__has_revenue_before") }}
+
+      - name: has_m1_revenue
+        description: |
+          {{ doc("ic_revenue_windows__has_m1_revenue") }}
+
+      - name: has_m2_revenue
+        description: |
+          {{ doc("ic_revenue_windows__has_m2_revenue") }}
+
+      - name: has_m3_revenue
+        description: |
+          {{ doc("ic_revenue_windows__has_m3_revenue") }}
+ 

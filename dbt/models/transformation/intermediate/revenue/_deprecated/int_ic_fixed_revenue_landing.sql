@@ -2,7 +2,8 @@
 {{ config(
     materialized = 'view',
     schema = 'revenue',
-    tags = ['daily', 'revenue']
+    tags = ['daily', 'revenue'],
+    enabled = false
 )
 }}
 
