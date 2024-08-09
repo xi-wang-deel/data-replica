@@ -1,20 +1,27 @@
 -- int_all_contracts_activity.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
     schema = 'contracts',
     snowflake_warehouse = 'TRANSFORMING_S',
-    tags = ['daily']
+    unique_key = 'unique_key',
+    tags = ['daily', 'weekly_full_refresh'],
+    incremental_strategy='delete+insert',
+    on_schema_change = 'sync_all_columns',
+    transient = false
 ) }}
 
--- todo: change this model to incremental
 -- Creating Date Spine
 with date_base as (
     select
         date,
         is_month_last_day_or_now
     from {{ ref('dim_date') }}
-    where date <= current_date()
+    where
+        date <= current_date()
+    {% if is_incremental() %}
+            and date >= (select coalesce(max(date), '2015-01-01') from {{ this }}) --noqa
+    {% endif %}
 ),
 
 -- Getting contract activation details

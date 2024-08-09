@@ -465,3 +465,13 @@
   channel: C06FPFFQKS9
   message: ''
   query_path: alert_queries/data_platform/snowflake_security/snowflake_warehouse_change.sql
+
+- name: contracts_activity_qc_comparison
+  owner: Isin Pesch
+  type: send_query_results
+  schedule_interval: '10 11 * * *'
+  channel: U051QDM762V
+  message: |
+    Contracts Activity QC Check
+  query_path: alert_queries/contracts_activity_qc_comparison.sql
+

@@ -14,23 +14,26 @@ models:
       (More info -> https://docs.google.com/document/d/1HkM1Vo3c27ekheivobUVoaseitcItxmccpxnCXoTzN4/edit?pli=1)
 
       1. IC Contracts ( Fixed term contract, Pay as you go, Milestone, Shield)
-        Actvation criteria: Signed by both the client and the contractor
+        Activation criteria: Signed by both the client and the contractor
         Deactivation criteria: The contract has a completed date
 
       2. EOR Contracts
-        Actvation criteria: Contract is both signed by the client and the employee.
+        Activation criteria: Contract is both signed by the client and the employee.
         Deactivation criteria: Contract is terminated or ended
 
       3. Direct Employee Contracts
         a. Global Payroll
-          Actvation criteria: start date of employee’s first payroll cycle at deel
+          Activation criteria: start date of employee’s first payroll cycle at deel
           Deactivation criteria: last day of the month of employee's last generated payroll cycle at deel, including one-off payments.
         b. HRIS
-          Actvation criteria: Contract is onboarded to the deel HR platform.
+          Activation criteria: Contract is onboarded to the deel HR platform.
           Deactivation criteria: Contract is ended or terminated
 
       4. PEO Contracts
         Activation and deactivation dates are directly read from peo_contracts table.
+      
+      Notes:
+      - We utilize incremental modeling to fetch records from the intermediate layer. This means that we update the current and last completed month on each run. On Wednesdays and Sundays, we execute a full-refresh on this table.
 
     columns:
       - name: unique_key
