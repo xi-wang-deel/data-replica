@@ -134,6 +134,18 @@ models:
       - name: street
         description: |
           {{ doc("stg_deel_public__legal_entities__street") }}
+      
+      - name: handover_file_link
+        description: |
+          {{ doc("stg_deel_public__legal_entities__handover_file_link") }}
+      
+      - name: handover_status
+        description: |
+          {{ doc("stg_deel_public__legal_entities__handover_status") }}
+
+      - name: handover_outcome
+        description: |
+          {{ doc("stg_deel_public__legal_entities__handover_outcome") }}
 
       - name: was_onboarded_with_existing_payroll_provider
         description: |

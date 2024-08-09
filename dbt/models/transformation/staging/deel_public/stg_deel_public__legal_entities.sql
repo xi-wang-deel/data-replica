@@ -48,6 +48,9 @@ with final as (
         le.postaladdress['province']::string as postal_address_province,
         le.postaladdress['street']::string as postal_address_street,
         le.postaladdress['zip']::string as postal_address_zip,
+        le.handover_file_link,
+        le.handover_status,
+        le.handover_outcome,
         -- Numerics
         le.registrationnumber as registration_number,
         le.phone,

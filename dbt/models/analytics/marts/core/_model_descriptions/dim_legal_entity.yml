@@ -120,3 +120,15 @@ models:
       - name: first_eor_msa_signed_at
         description: |
           {{ doc("dim_legal_entity__first_eor_msa_signed_at") }}
+      
+      - name: handover_file_link
+        description: |
+          {{ doc("dim_legal_entity__handover_file_link") }}
+
+      - name: handover_status
+        description: |
+          {{ doc("dim_legal_entity__handover_status") }}
+
+      - name: handover_outcome
+        description: |
+          {{ doc("dim_legal_entity__handover_outcome") }}

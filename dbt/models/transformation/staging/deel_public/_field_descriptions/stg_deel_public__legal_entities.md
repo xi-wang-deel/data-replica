@@ -120,6 +120,18 @@ legal entity registration number
 legal entity street name
 {% enddocs %}
 
+{% docs stg_deel_public__legal_entities__handover_file_link %}
+Link to the audit file in the Deel app when we audit a GP implementation
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__handover_status %}
+The status of when we execute audit for GP implementation
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__handover_outcome %}
+The outcome of when we execute audit for GP implementation. E.g, Successful or Unsuccessful
+{% enddocs %}
+
 {% docs stg_deel_public__legal_entities__was_onboarded_with_existing_payroll_provider %}
 boolean legal entity was_onboarded_with_existing_payroll_provider
 {% enddocs %}

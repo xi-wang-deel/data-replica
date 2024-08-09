@@ -72,6 +72,10 @@ final as (
         le.postal_address_province,
         le.postal_address_street,
         le.postal_address_zip,
+        le.handover_file_link,
+        le.handover_status,
+        le.handover_outcome,
+
         -- Numerics
         row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org,
         cs.credit_limit,
