@@ -107,15 +107,15 @@ view: +fact_region_segment_product_monthly {
   dimension: default_value {
     hidden: yes
     type: string
-    sql: {% if region._is_selected %}
+    sql: {% if region._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Region'") %}
       'no_region_attributed'
-    {% elsif sub_region._is_selected %}
+    {% elsif sub_region._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Sub-Region'") %}
       'no_sub_region_attributed'
-    {% elsif segment._is_selected %}
+    {% elsif segment._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Segment'") %}
       'no_segment_attributed'
-    {% elsif business_unit._is_selected %}
+    {% elsif business_unit._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Business Unit'") %}
       'no_business_unit_attributed'
-    {% elsif primary_product_code._is_selected %}
+    {% elsif primary_product_code._is_selected or (selected_dimension._is_selected and dimension_selection._parameter_value == "'Primary Product'") %}
       'no_primary_product_attributed'
     {% else %}
       'no_dimension_selected'
