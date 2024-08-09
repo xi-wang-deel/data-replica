@@ -37,6 +37,12 @@ view: rpt_fx_monthly_activity {
     description: "Reference Currency"
   }
 
+  dimension: contract_aggregation {
+    type: string
+    sql: ${TABLE}.contract_aggregation ;;
+    description: "EOR, GP or IC. Logic from revenue looker dashboardy"
+  }
+
   dimension: pay_in_lc {
     type: string
     value_format_name: usd
