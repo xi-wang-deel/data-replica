@@ -5,6 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales',
     tags = ['salesforce'],
+    enabled = false
 ) }}
 
 with salesforce_users as (

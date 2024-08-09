@@ -85,7 +85,7 @@ with contracts as (
             on fc.team_id = dt.team_id
         left join {{ ref('dim_organization') }} as dor
             on fc.organization_id = dor.organization_id
-        left join {{ ref('dim_salesforce_user') }} as sfdc_user
+        left join {{ ref('salesforce_users') }} as sfdc_user
             on fc.account_owner_id = sfdc_user.user_id
         left join {{ ref('dim_eors') }} as dim_eor
             on fec.eor_id = dim_eor.eor_id
