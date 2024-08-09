@@ -6,6 +6,13 @@ SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
 # Get the parent directory (orchestration)
 ORCHESTRATION_DIR="$(dirname "$SCRIPT_DIR")"
 
+# Initialize counters
+total_tests=0
+passed_tests=0
+
+# Initialize an array to store names of failed tests
+failed_tests=()
+
 # Function to print colored output
 print_colored() {
     python3 -c "
@@ -24,7 +31,14 @@ run_sqlfluff() {
     local file="$1"
     local relative_path="${file#dbt/models/}"
     print_colored MAGENTA "Running SQLFluff on $file..."
-    sqlfluff lint "dbt/models/$relative_path" --dialect snowflake --templater jinja
+    output=$(sqlfluff lint "dbt/models/$relative_path" --dialect snowflake --templater jinja)
+    if echo "$output" | grep -qE "== \[$file\] FAIL[[:space:]]*$"; then
+        echo "$output"
+        return 1
+    else
+        print_colored GREEN "SQLFluff test PASSED for $file"
+        return 0
+    fi
 }
 
 # Print header
@@ -50,11 +64,34 @@ print_colored YELLOW "Total number of changed files: $total_files"
 # Run SQLFluff on changed SQL files in data/dbt/models/
 print_colored MAGENTA ""
 print_colored MAGENTA "Running SQLFluff on changed SQL files in dbt/models/ and subdirectories..."
-echo "$changed_files" | while IFS= read -r file; do
+sqlfluff_failed_files=()
+sql_files_found=false
+
+while IFS= read -r file; do
     if [[ "$file" == dbt/models/*.sql || "$file" == dbt/models/**/*.sql ]]; then
-        run_sqlfluff "$file"
+        sql_files_found=true
+        if ! run_sqlfluff "$file"; then
+            sqlfluff_failed_files+=("$file")
+        fi
     fi
-done
+done <<< "$changed_files"
+
+if $sql_files_found; then
+    ((total_tests++))
+    failed_count=${#sqlfluff_failed_files[@]}
+    if [ $failed_count -eq 0 ]; then
+        ((passed_tests++))
+        print_colored GREEN "SQLFluff test PASSED. All files passed lint check."
+    else
+        print_colored RED "SQLFluff test FAILED. $failed_count file(s) failed lint check:"
+        for failed_file in "${sqlfluff_failed_files[@]}"; do
+            print_colored RED "  - $failed_file"
+        done
+    fi
+else
+    print_colored YELLOW "No SQL files found to run SQLFluff on. Skipping SQLFluff test."
+fi
+
 
 # Python Linting
 print_colored MAGENTA ""
@@ -80,8 +117,10 @@ if [ ${#python_files[@]} -gt 0 ]; then
         print_colored GREEN "Linting requirements already installed."
     fi
     print_colored MAGENTA "Running Flake8..."
+    ((total_tests++))
     if flake8 --config="$ORCHESTRATION_DIR/python_lint/.flake8" "${python_files[@]}"; then
         print_colored GREEN "Congratulations! No Python lint issues were found."
+        ((passed_tests++))
     else
         print_colored RED "Lint issues were found. Please fix them and try again."
     fi
@@ -102,7 +141,23 @@ for script in "${test_scripts[@]}"; do
     if [ -f "$full_path" ]; then
         print_colored MAGENTA ""
         print_colored MAGENTA "Running $script..."
-        CHANGED_FILES="$changed_files" python3 "$full_path"
+        ((total_tests++))
+        output=$(CHANGED_FILES="$changed_files" python3 "$full_path" 2>&1)
+        exit_code=$?
+        echo "Full output of $script:"
+        echo "$output"
+        if [ $exit_code -eq 0 ]; then
+            ((passed_tests++))
+            print_colored GREEN "Test passed"
+        else
+            failed_tests+=("$script")
+            print_colored RED "Test failed"
+            error_message=$(echo "$output" | sed -n '/ERROR:/,$p')
+            if [ -z "$error_message" ]; then
+                error_message="$output"  # If no ERROR: line, use full output
+            fi
+            failed_files="$failed_files\n$script:$error_message"
+        fi
     else
         print_colored RED ""
         print_colored RED "Warning: $script not found at $full_path. Skipping."
@@ -114,3 +169,28 @@ print_colored CYAN ""
 print_colored CYAN "============================================================"
 print_colored CYAN "                   Tests Completed                          "
 print_colored CYAN "============================================================"
+
+# Print test results
+if [ ${#failed_tests[@]} -gt 0 ]; then
+    print_colored RED "Failed tests:"
+
+    echo -e "$failed_files" | while IFS= read -r line; do
+        if [[ $line == *.py:* ]]; then
+            IFS=':' read -r test_script error_message <<< "$line"
+            print_colored RED "  • $test_script"
+        fi
+    done
+fi
+
+# Check if SQLFluff failed
+if [ ${#sqlfluff_failed_files[@]} -gt 0 ]; then
+    print_colored RED "SQLFluff failed for the following files:"
+    for file in "${sqlfluff_failed_files[@]}"; do
+        print_colored RED "  • $file"
+    done
+fi
+
+# Check if Python linting failed
+if [ ${#python_files[@]} -gt 0 ] && [ $passed_tests -lt $total_tests ]; then
+    print_colored RED "Python linting failed"
+fi
