@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sorted_public',
-    tags = ['sorted','hourly']
+    tags = ['sorted','daily']
   )
 }}
 
@@ -33,4 +33,3 @@ select
     updated_at
 
 from {{ ref('stg_sorted_public__tax_registration') }}
-

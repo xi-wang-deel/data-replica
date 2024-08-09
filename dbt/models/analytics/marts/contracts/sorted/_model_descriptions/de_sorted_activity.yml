@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: de_sorted_activity
+    config:
+      group: contractors
+    description: |
+
+      This model is for storing the Sorted activity.
+
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null

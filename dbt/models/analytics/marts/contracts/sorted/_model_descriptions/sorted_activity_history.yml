@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: sorted_activity_history
+    config:
+      group: contractors
+    description: |
+
+      This model is for storing the Sorted activity history.
+    columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
