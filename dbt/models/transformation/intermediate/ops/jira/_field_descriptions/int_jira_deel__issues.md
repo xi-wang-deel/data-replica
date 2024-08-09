@@ -3233,3 +3233,9 @@ Service Desk:  Custom Categorization to track Long Processes -
 Source: JIRA  - Many - 
 Business Owner: mateus.meneghini@deel.com.
 {% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15156_operational_feedback_type %}
+Service Desk:  Select the type of Operational Feedback  -
+Source: JIRA  - customfield_15156 - 
+Business Owner: marina.lima@deel.com.
+{% enddocs %}

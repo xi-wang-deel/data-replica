@@ -430,6 +430,8 @@ final as (
         tg.is_tagged_contractor_profile_type as tags_contractor_profiletype,
         tg.is_tagged_email_ticket,
         tg.is_tagged_no_activity_for_3_days,
+        tg.is_tagged_variance_used as tags_variance_used,
+        tg.is_tagged_variance_reason_unclear as tags_variance_reason_unclear,
 
         case
             when

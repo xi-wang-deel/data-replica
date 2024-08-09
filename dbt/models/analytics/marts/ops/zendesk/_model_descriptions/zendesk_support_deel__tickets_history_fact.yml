@@ -122,3 +122,7 @@ models:
       - name: updated
         description: |
           {{ doc("zendesk_support_deel__tickets_history_fact__updated") }}
+
+      - name: first_open
+        description: |
+          {{ doc("zendesk_support_deel__tickets_history_fact__first_open") }}

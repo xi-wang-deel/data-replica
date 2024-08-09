@@ -2,7 +2,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'simplesat',
-    tags = ['simplesat']
+    tags = ['simplesat'],
+    enabled = false
 ) }}
 
 with final as (

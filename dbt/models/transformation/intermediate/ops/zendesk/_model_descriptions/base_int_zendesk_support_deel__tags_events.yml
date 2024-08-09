@@ -536,6 +536,14 @@ models:
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_upset_client") }}
 
+      - name: is_tagged_variance_used
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_variance_used") }}
+
+      - name: is_tagged_variance_reason_unclear
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_variance_reason_unclear") }}
+
       - name: last_escalated_to
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__last_escalated_to") }}

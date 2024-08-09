@@ -458,6 +458,7 @@ final as (
         issues.opsf_escalation_outcome,
         issues.opsf_employee_full_name,
         issues.opsf_driver,
+        issues.customfield_15156_operational_feedback_type,
         issues.global_mobility_work_reason,
         issues.global_mobility_ticket_category,
         issues.global_mobility_work_type,

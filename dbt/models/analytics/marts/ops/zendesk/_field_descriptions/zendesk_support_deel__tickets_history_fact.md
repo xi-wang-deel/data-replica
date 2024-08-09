@@ -111,3 +111,7 @@
 {% docs zendesk_support_deel__tickets_history_fact__updated %}
 ""
 {% enddocs %}
+
+{% docs zendesk_support_deel__tickets_history_fact__first_open %}
+Timestamp when ticket is first moved to 'open'
+{% enddocs %}

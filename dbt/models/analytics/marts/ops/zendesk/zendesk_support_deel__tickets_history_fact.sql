@@ -171,6 +171,12 @@ final as (
                     then tfh.field_updated_at
             end
         ) as first_closed_by_ex,
+        min(
+            case
+                when tfh.field_name = 'status' and tfh.field_value_raw = 'open' and tfh.field_updated_at > tc.created
+                    then tfh.field_updated_at
+            end
+        ) as first_open,
         max(tfh.field_updated_at) as updated,
         min(case when tfh.field_name = 'assignee_id' then tfh.field_updated_at end) as initially_assigned,
         min(

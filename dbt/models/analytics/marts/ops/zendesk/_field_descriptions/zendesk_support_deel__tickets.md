@@ -484,3 +484,7 @@ Timestamp when the ticket was escalated from L1 to L2 support (based on tag)
 {% docs zendesk_support_deel__tickets__ticket_escalated_from_created_at %}
 Creation timestamp of the ticket that this one was escalated from
 {% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_variance_reason_unclear %}
+True if ticket is tagged as 'variance_used' and not tagged 'variance_reason_unclear', null if not tagged 'variance_used'
+{% enddocs %}

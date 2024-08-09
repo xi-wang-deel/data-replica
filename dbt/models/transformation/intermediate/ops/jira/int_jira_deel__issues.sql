@@ -682,6 +682,7 @@ final as ( -- final to combine all CTEs
         aifhf.what_did_we_cross_sell,
         aifhf.reason_for_unsuccessful_upsell_or_cross_sell,
         try_to_number(aifhf.cross_sell_arr_added) as cross_sell_arr_added,
+        aifhf.customfield_15156_operational_feedback_type,
         --ops_feedback_project --NPS
         aifhf.opsf_nps_issue_type,
         coalesce(aifhf.opsf_nps_score, aifhf.opsf_nps_rating) as opsf_nps_score,

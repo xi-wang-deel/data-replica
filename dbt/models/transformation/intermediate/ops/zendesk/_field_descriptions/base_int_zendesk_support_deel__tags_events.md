@@ -1531,3 +1531,11 @@ Timestamp when the latest tag for is_tagged_platform_project was added
 {% docs base_int_zendesk_support_deel__tags_events__is_pod_priority_case__pc1_max_at %}
 Timestamp when the latest tag for is_pod_priority_case__pc1 was added
 {% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_variance_used %}
+Cases tagged as variance_used
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_variance_reason_unclear %}
+Cases tagged as variance_reason_unclear
+{% enddocs %}

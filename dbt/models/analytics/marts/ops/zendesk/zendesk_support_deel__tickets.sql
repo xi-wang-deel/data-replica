@@ -539,6 +539,8 @@ select
     t.has_scheduled_call_tag,
     t.has_cx_transfer_to_another_pod_tag,
     t.is_tagged_proactive_call_incident as has_proactive_call_incident,
+    t.tags_variance_used as is_variance_used,
+    iff(t.tags_variance_used, coalesce(t.tags_variance_reason_unclear, false), null) as is_variance_reason_unclear,
     rpt.requester_previous_ticket_has_autoclosed_tag,
     iff(sc.ticket_id is not null, true, false) as is_call_successful,
     iff(side_ticket.form_name = 'Support Internal requests', true, false) as was_internal_help_requested_on_this_ticket,
