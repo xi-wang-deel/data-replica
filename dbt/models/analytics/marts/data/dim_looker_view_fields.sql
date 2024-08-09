@@ -78,7 +78,9 @@ final as (
     from
         fields as f
         left join column_lineage_paths as scl
-            on f.field_original_full_name = lower(scl.node)
+            on
+                f.snowflake_source_table = lower(scl.table_reference)
+                and f.field_name = lower(scl.column_name)
         left join looker_lineage_paths as lcl
             on f.field_original_full_name = lcl.field_original_full_name
     {{ dbt_utils.group_by(n=29) }} --noqa

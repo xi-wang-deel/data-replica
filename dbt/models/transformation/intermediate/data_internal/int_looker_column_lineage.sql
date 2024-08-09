@@ -65,18 +65,18 @@ adding_snowflake_lineage as (-- CTE to join the snowflake source to lookml refer
         uv.field_name,
         coalesce(uv.snowflake_source_table, cl.table_reference) as snowflake_source_table,
         uv.lookml_sql_path_field_original_full_name as lookml_path,
-        lower(coalesce(cl.column_name, ad.column_name)) as column_name,
-        lower(coalesce(cl.table_reference, ad.table_reference)) as dbt_table_reference,
-        coalesce(cl.is_sensitive, ad.is_sensitive) as dbt_is_field_sensitive,
-        coalesce(cl.paths, ad.paths) as dbt_field_paths,
-        coalesce(cl.source_nodes, ad.source_nodes) as dbt_field_source_nodes,
-        coalesce(cl.source_tables, ad.source_tables) as dbt_field_source_table
+        cl.column_name as column_name,
+        cl.table_reference as dbt_table_reference,
+        cl.is_sensitive as dbt_is_field_sensitive,
+        cl.paths as dbt_field_paths,
+        cl.source_nodes as dbt_field_source_nodes,
+        cl.source_tables as dbt_field_source_table
 
     from unnested_values as uv
         left join {{ ref('int_snowflake_column_lineage_paths') }} as cl
-            on uv.field_original_full_name = lower(cl.node)
-        left join {{ ref('int_snowflake_column_lineage_paths') }} as ad
-            on uv.lookml_sql_path_field_original_full_name = lower(ad.node)
+            on
+                uv.snowflake_source_table = lower(cl.table_reference)
+                and uv.field_name = lower(cl.column_name)
     group by all
 ),
 
@@ -105,7 +105,6 @@ one_level_deeper as (--This CTE handles lookml fields that reference fields two 
 final as (--CTE to create object to pair lookml field with snowflake lineage
     select
         {{ dbt_utils.generate_surrogate_key(['b.view_original_name', 'b.field_original_full_name']) }} as pk,
-
         b.view_original_name,
         b.field_original_full_name,
         array_agg(object_construct(b.lookml_paths, b.dbt_table_references)) as aggregated_table_references,

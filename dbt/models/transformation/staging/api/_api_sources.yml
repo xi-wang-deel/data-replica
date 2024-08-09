@@ -57,3 +57,4 @@ sources:
       - name: gainsight_activity_api_data
       - name: cal_bookings
       - name: cal_users
+      - name: looker_views_sql_table_mapping

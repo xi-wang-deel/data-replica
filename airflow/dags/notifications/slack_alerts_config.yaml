@@ -330,7 +330,7 @@
   owner: Javier Gamboa
   type: send_query_results_loop
   schedule_interval: '0 1 * * 1'
-  channel: C07AZ5F014Z
+  channel: C07GRSXL9JL
   message: |
     :bell: Weekly :looker_: Reminder: Please review your team's LookML errors.
     
@@ -347,9 +347,9 @@
   owner: Javier Gamboa
   type: send_query_results
   schedule_interval: '0 0 * * 5'
-  channel: C07AZ5F014Z
+  channel: C07GRSXL9JL
   message: |
-    :red-siren: These new Looker Explore were created last week! Please complete the documentation for the Explore you own in the following link!  :red-siren:
+    :red-siren: These new Looker Explore were created last week! Please assign yourself and your team as owner for the Explores you created in the following link!  :red-siren:
     
     <https://docs.google.com/spreadsheets/d/18z6gTnspJfgd1QTVPDIWk-gqv-NM6ONfUAVXaIqlvWE/edit?gid=0#gid=0|"Looker Explores Documentation">  :gsheets: :
   query_path: alert_queries/ops/looker_new_explore_created.sql
@@ -358,11 +358,11 @@
   owner: Javier Gamboa
   type: send_query_results
   schedule_interval: '0 1 * * 1'
-  channel: C07AZ5F014Z
+  channel: C05M9E5KXDK
   message: |
     :mag: Here are the total errors we currently have in our :looker_: project. Please follow these steps to resolve them:
     
-    :deel-speed: Action: Review the errors in <https://letsdeel.slack.com/archives/C07AZ5F014Z|"#data_looker_alerts">. Fix the errors by using the provided links or use the <https://deel.cloud.looker.com/content_validator|"Looker Content Validator">.
+    :deel-speed: Action: Review the errors in <https://letsdeel.slack.com/archives/C07GRSXL9JL|"#data_looker_alerts">. Fix the errors by using the provided links or use the <https://deel.cloud.looker.com/content_validator|"Looker Content Validator">.
     
     Let's keep :looker_: clean :broom:
     
@@ -399,7 +399,7 @@
   owner: Javier Gamboa
   type: send_query_results
   schedule_interval: '0 7 15 *  *'
-  channel: C07AZ5F014Z
+  channel: C07GRSXL9JL
   message: |
     :mag: <!here> These are the macros we currently have in our :zendesk: project, showing their usage in the last 30 days.
     

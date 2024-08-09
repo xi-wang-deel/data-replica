@@ -147,7 +147,7 @@ final as (
                 and u.view_name = dd.view_name
         left join looker_query_history as lqh
             on
-                dd.field_original_full_name = lqh.fields_used
+                dd.field_full_name = lqh.fields_used
                 and dd.explore_name = lqh.looker_explore
 )
 
