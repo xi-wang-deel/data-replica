@@ -51,17 +51,17 @@ models:
         description: |
           {{ doc('braze_performance__banner_impressions') }}
 
-      - name: banner_unique_impressions
+      - name: unique_banner_impressions_in_campaign_all_time
         description: |
-          {{ doc('braze_performance__banner_unique_impressions') }}
+          {{ doc('braze_performance__unique_banner_impressions_in_campaign_all_time') }}
 
       - name: banner_total_clicks
         description: |
           {{ doc('braze_performance__banner_total_clicks') }}
 
-      - name: banner_unique_clicks
+      - name: unique_banner_clicks_in_campaign_all_time
         description: |
-          {{ doc('braze_performance__banner_unique_clicks') }}
+          {{ doc('braze_performance__unique_banner_clicks_in_campaign_all_time') }}
 
       - name: banner_dismissals
         description: |

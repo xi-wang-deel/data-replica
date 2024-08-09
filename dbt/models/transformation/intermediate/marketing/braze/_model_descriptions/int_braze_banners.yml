@@ -24,9 +24,9 @@ models:
         description: |
           {{ doc('int_braze_banners__number_of_impressions') }}
 
-      - name: number_of_unique_impressions
+      - name: unique_banner_impressions_in_campaign_all_time
         description: |
-          {{ doc('int_braze_banners__number_of_unique_impressions') }}
+          {{ doc('int_braze_banners__unique_banner_impressions_in_campaign_all_time') }}
 
       - name: number_of_dismisses
         description: |
@@ -36,7 +36,7 @@ models:
         description: |
           {{ doc('int_braze_banners__number_of_clicks') }}
 
-      - name: number_of_unique_clicks
+      - name: unique_banner_clicks_in_campaign_all_time
         description: |
-          {{ doc('int_braze_banners__number_of_unique_clicks') }}
+          {{ doc('int_braze_banners__unique_banner_clicks_in_campaign_all_time') }}
 

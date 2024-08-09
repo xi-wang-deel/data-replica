@@ -14,8 +14,8 @@ Number of banner sends
 Number of banner impressions
 {% enddocs %}
 
-{% docs int_braze_banners__number_of_unique_impressions %}
-Number of unique banner impressions
+{% docs int_braze_banners__unique_banner_impressions_in_campaign_all_time %}
+Number of unique banner impressions over the course of a campaign. An impression is only counted on a given day if it is the user's first impression on that campaign.
 {% enddocs %}
 
 {% docs int_braze_banners__number_of_dismisses %}
@@ -26,6 +26,6 @@ Number of banner dismisses
 Number of banner clicks
 {% enddocs %}
 
-{% docs int_braze_banners__number_of_unique_clicks %}
-Number of unique banner clicks
+{% docs int_braze_banners__unique_banner_clicks_in_campaign_all_time %}
+Number of unique banner clicks over the course of a campaign. A click is only counted on a given day if it is the user's first click on that campaign.
 {% enddocs %}

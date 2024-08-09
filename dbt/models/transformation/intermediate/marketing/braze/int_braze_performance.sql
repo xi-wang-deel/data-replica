@@ -1,7 +1,6 @@
 {{
   config(
     materialized = 'table',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'marketing',
     tags = ['salesforce']
   )
@@ -28,9 +27,9 @@ banners as (
         campaign_id,
         sum(number_of_sends) as banner_sends,
         sum(number_of_impressions) as banner_impressions,
-        sum(number_of_unique_impressions) as banner_unique_impressions,
+        sum(unique_banner_impressions_in_campaign_all_time) as unique_banner_impressions_in_campaign_all_time,
         sum(number_of_clicks) as banner_total_clicks,
-        sum(number_of_unique_clicks) as banner_unique_clicks,
+        sum(unique_banner_clicks_in_campaign_all_time) as unique_banner_clicks_in_campaign_all_time,
         sum(number_of_dismissals) as banner_dismissals
     from
         {{ ref('int_braze_banners') }}
@@ -49,9 +48,9 @@ combine_email_banner as (
         coalesce(emails.email_unsubscribes, 0) as email_unsubscribes,
         coalesce(banners.banner_sends, 0) as banner_sends,
         coalesce(banners.banner_impressions, 0) as banner_impressions,
-        coalesce(banners.banner_unique_impressions, 0) as banner_unique_impressions,
+        coalesce(banners.unique_banner_impressions_in_campaign_all_time, 0) as unique_banner_impressions_in_campaign_all_time,
         coalesce(banners.banner_total_clicks, 0) as banner_total_clicks,
-        coalesce(banners.banner_unique_clicks, 0) as banner_unique_clicks,
+        coalesce(banners.unique_banner_clicks_in_campaign_all_time, 0) as unique_banner_clicks_in_campaign_all_time,
         coalesce(banners.banner_dismissals, 0) as banner_dismissals
     from
         emails

@@ -5,7 +5,7 @@
     tags = ['salesforce']
   )
 }}
-
+--
 with send as (
     select
         date_trunc('day', date(send_time)) as traffic_date,
