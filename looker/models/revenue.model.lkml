@@ -16,6 +16,7 @@ include: "../views/dbt_revenue/refined/*.view.lkml"
 include: "../views/dbt_revenue/dbt_revenue_driver_tree/*.view.lkml"
 include: "../views/dbt_product/dim_public_files.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_marketing/*/*.view.lkml"
 include: "../views/dbt_deel_client_payments/refined/+fact_payment_statement_fx_fees_comparisons.view.lkml"
 include: "../views/dbt_contracts/base/*.view.lkml"
 
@@ -143,21 +144,21 @@ explore: revenues {
   }
 
   join: account_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.account_owner_id} = ${account_owner.user_id} ;;
   }
 
   join: previous_account_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.previous_account_owner_id} = ${previous_account_owner.user_id} ;;
   }
 
   join: customer_success_manager {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
@@ -278,7 +279,7 @@ explore: saas_driver_tree {
   }
 
   join: account_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${account_owner.user_id} = ${contracts.account_owner_id};;
@@ -309,7 +310,7 @@ explore: shield_driver_tree {
   }
 
   join: account_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${account_owner.user_id} = ${contracts.account_owner_id};;
@@ -376,7 +377,7 @@ explore: eor_driver_tree {
   }
 
   join: account_owner {
-    from: dim_salesforce_user
+    from: salesforce_users
     type: left_outer
     relationship: many_to_one
     sql_on: ${account_owner.user_id} = ${contracts.account_owner_id};;
