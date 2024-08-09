@@ -12,7 +12,8 @@ view: existing_business_attribution {
   dimension: product_multiplier {
     hidden: yes
     type: number
-    sql: {% if primary_product_code._is_selected or primary_product_code._is_filtered %}
+    sql: {% if primary_product_code._is_selected or primary_product_code._is_filtered
+            or business_unit._is_selected or business_unit._is_filtered %}
           1
         {% else %}
           ${TABLE}.product_opportunity_multiplier
@@ -23,7 +24,7 @@ view: existing_business_attribution {
     type: string
     group_label: "IDs"
     sql: ${TABLE}.touchpoint_id ;;
-    description: "Identifier for a marketing touchpoint"
+    description: "Unique identifier for a touchpoint (the event of a prospect interacting with a marketing campaign)"
   }
 
   dimension: opportunity_id {
@@ -47,34 +48,59 @@ view: existing_business_attribution {
     description: "Contact ID from Salesforce"
   }
 
+  dimension: salesforce_campaign_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.salesforce_campaign_id ;;
+    description: "Campaign ID from Salesforce"
+  }
+
   dimension: utm_medium {
     type: string
+    group_label: "Traffic Source"
     sql: ${TABLE}.utm_medium ;;
   }
 
   dimension: utm_source {
     type: string
+    group_label: "Traffic Source"
     sql: ${TABLE}.utm_source ;;
   }
 
   dimension: utm_campaign {
     type: string
+    group_label: "Traffic Source"
     sql: ${TABLE}.utm_campaign ;;
   }
 
   dimension: utm_content {
     type: string
+    group_label: "Traffic Source"
     sql: ${TABLE}.utm_content ;;
   }
 
   dimension: utm_term {
     type: string
+    group_label: "Traffic Source"
     sql: ${TABLE}.utm_term ;;
   }
 
   dimension: utm_place {
     type: string
+    group_label: "Traffic Source"
     sql: ${TABLE}.utm_place ;;
+  }
+
+  dimension: salesforce_campaign_name {
+    type: string
+    group_label: "Traffic Source"
+    sql: ${TABLE}.salesforce_campaign_name ;;
+  }
+
+  dimension: business_unit{
+    type: string
+    sql: ${TABLE}.business_unit ;;
+    description: "Business Unit based on the opportunity's line items"
   }
 
   dimension: primary_product_code {
@@ -90,51 +116,18 @@ view: existing_business_attribution {
     description: "Share of the opportunity that's attributed to the touchpoint in question"
   }
 
-  measure: qualified_meeting {
-    type: sum
-    sql: ${TABLE}.qualified_meeting * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "Attributed qualified meetings"
-    value_format_name: decimal_0
-  }
-
-  measure: sales_qualified {
-    type: sum
-    sql: ${TABLE}.sales_qualified * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "Attributed SQOs"
-    value_format_name: decimal_0
-  }
-
-  measure: closed_won {
-    type: sum
-    sql: ${TABLE}.closed_won * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "Attributed closed won opportunities"
-    value_format_name: decimal_0
-  }
-
   dimension: sqo_closed_won_ratio_last_month {
+    hidden: yes
     type: number
     sql: ${TABLE}.sqo_closed_won_ratio_last_month ;;
-    description: "Attributed qualified meetings"
-    value_format_name: decimal_0
-  }
-
-  measure: estimated_closed_won_arr {
-    type: sum
-    sql: ${TABLE}.expected_arr * ${sqo_closed_won_ratio_last_month} * ${opportunity_multiplier} ;;
-    description: "Estimated closed won ARR"
-    value_format_name: usd_0
-  }
-
-  dimension: expected_arr {
-    type: string
-    sql: ${TABLE}.expected_arr * ${opportunity_multiplier} ;;
-    description: "Attributed Pipeline"
-    value_format_name: usd_0
+    description: "Historical win rate (closed won ARR / closed ARR within last 30 days)"
   }
 
   dimension_group: sales_qualified {
     type: time
     timeframes: [
+      raw,
+      time,
       date,
       week,
       month,
@@ -148,6 +141,8 @@ view: existing_business_attribution {
   dimension_group: opportunity_close {
     type: time
     timeframes: [
+      raw,
+      time,
       date,
       week,
       month,
@@ -155,7 +150,7 @@ view: existing_business_attribution {
       year
     ]
     sql: ${TABLE}.opportunity_close_date ;;
-    description: "Time when the opportunity was qualified by our sales team"
+    description: "Time when the opportunity was closed"
   }
 
   dimension_group: touched {
@@ -170,7 +165,7 @@ view: existing_business_attribution {
       year
     ]
     sql: ${TABLE}.touched_at ;;
-    description: "Time when the opportunity was qualified by our sales team"
+    description: "The time the user was influenced by the campaign in question"
   }
 
   dimension_group: opportunity_created {
@@ -185,6 +180,55 @@ view: existing_business_attribution {
       year
     ]
     sql: ${TABLE}.opportunity_created_at ;;
-    description: "Time when the opportunity was qualified by our sales team"
+    description: "Time when the opportunity was created"
+  }
+
+##################
+#----MEASURES----#
+##################
+
+  measure: qualified_meeting {
+    type: sum
+    label: "# QM"
+    group_label: "Conversions"
+    sql: ${TABLE}.qualified_meeting * ${opportunity_multiplier} * ${product_multiplier} ;;
+    description: "Attributed qualified meetings"
+    value_format_name: decimal_0
+  }
+
+  measure: sales_qualified {
+    type: sum
+    label: "# SQO"
+    group_label: "Conversions"
+    sql: ${TABLE}.sales_qualified * ${opportunity_multiplier} * ${product_multiplier} ;;
+    description: "Attributed SQOs"
+    value_format_name: decimal_0
+  }
+
+  measure: closed_won {
+    type: sum
+    label: "# Closed Won"
+    group_label: "Conversions"
+    sql: ${TABLE}.closed_won * ${opportunity_multiplier} * ${product_multiplier} ;;
+    description: "Attributed closed won opportunities"
+    value_format_name: decimal_0
+  }
+
+  measure: expected_arr {
+    type: string
+    label: "$ Expected ARR"
+    group_label: "MRR / ARR"
+    sql: ${TABLE}.expected_arr * ${opportunity_multiplier} ;;
+    description: "Attributed Pipeline"
+    value_format_name: usd_0
+  }
+
+  measure: estimated_closed_won_arr {
+    type: sum
+    group_label: "MRR / ARR"
+    label: "$ Estimated ARR Forecast"
+    sql: ${TABLE}.expected_arr * ${sqo_closed_won_ratio_last_month} * ${opportunity_multiplier} ;;
+    description: "Estimated closed won ARR"
+    value_format_name: usd_0
   }
   }
