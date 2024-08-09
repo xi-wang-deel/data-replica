@@ -68,3 +68,87 @@ models:
       - name: checked_at
         description: |
           {{ doc("fact_hris_data_quality_checks__checked_at") }}
+      
+      - name: is_worker_active
+        description: |
+          {{ doc("dim_deel_employees_hris__is_worker_active") }}
+      
+      - name: worker_id
+        description: |
+          {{ doc("fact_hris_data_quality_checks__worker_id") }}
+      
+      - name: ssot_email
+        description: |
+          {{ doc("fact_hris_data_quality_checks__ssot_email") }}
+      
+      - name: hris_email
+        description: |
+          {{ doc("fact_hris_data_quality_checks__hris_email") }}
+      
+      - name: is_ssot_null
+        description: |
+          {{ doc("fact_hris_data_quality_checks__is_ssot_null") }}
+      
+      - name: is_hris_null
+        description: |
+          {{ doc("fact_hris_data_quality_checks__is_hris_null") }}
+      
+      - name: is_unique_null
+        description: |
+          {{ doc("fact_hris_data_quality_checks__is_unique_null") }}
+      
+      - name: is_entry_equal
+        description: |
+          {{ doc("fact_hris_data_quality_checks__is_entry_equal") }}
+      
+      - name: is_entry_wrong
+        description: |
+          {{ doc("fact_hris_data_quality_checks__is_entry_wrong") }}
+      
+      - name: is_column_nullable
+        description: |
+          {{ doc("fact_hris_data_quality_checks__is_column_nullable") }}
+      
+      - name: column_name
+        description: |
+          {{ doc("fact_hris_data_quality_checks__column_name") }}
+      
+      - name: hris_count
+        description: |
+          {{ doc("fact_hris_data_quality_checks__hris_count") }}
+      
+      - name: hris_null_count
+        description: |
+          {{ doc("fact_hris_data_quality_checks__hris_null_count") }}
+      
+      - name: ssot_count
+        description: |
+          {{ doc("fact_hris_data_quality_checks__ssot_count") }}
+      
+      - name: ssot_null_count
+        description: |
+          {{ doc("fact_hris_data_quality_checks__ssot_null_count") }}
+      
+      - name: matching_entry_count
+        description: |
+          {{ doc("fact_hris_data_quality_checks__matching_entry_count") }}
+      
+      - name: unmatching_entry_count
+        description: |
+          {{ doc("fact_hris_data_quality_checks__unmatching_entry_count") }}
+      
+      - name: correct_data_count
+        description: |
+          {{ doc("fact_hris_data_quality_checks__correct_data_count") }}
+      
+      - name: wrong_data_count
+        description: |
+          {{ doc("fact_hris_data_quality_checks__wrong_data_count") }}
+      
+      - name: correct_data_pct
+        description: |
+          {{ doc("fact_hris_data_quality_checks__correct_data_pct") }}
+      
+      - name: matching_data_pct
+        description: |
+          {{ doc("fact_hris_data_quality_checks__matching_data_pct") }}

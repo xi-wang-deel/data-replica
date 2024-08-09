@@ -50,3 +50,83 @@ Boolean indicating if the value on the Deel HRIS source is null
 The minimum value between Deel HRIS table build time and SSOT Spreadsheet last refresh
 {% enddocs %}
 
+{% docs fact_hris_data_quality_checks__worker_id %}
+The ID of the worker, referred on HRIS model
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__ssot_email %}
+The email of the worker on SSOT spreadsheet
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__hris_email %}
+The email of the worker on HRIS model
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__is_ssot_null %}
+Boolean indicating if the entry in SSOT is null
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__is_hris_null %}
+Boolean indicating if the entry in HRIS is null
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__is_unique_null %}
+Boolean indicating if there is an exclusive null entry between SSOT and HRIS
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__is_entry_equal %}
+Boolean indicating if the entries in both SSOT and HRIS are equal. It doesn't evaluate if the entry is wrong or not
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__is_entry_wrong %}
+Boolean indicating if the entry is wrong accordingly with the conditions written for said column
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__is_column_nullable %}
+Boolean indicating if the entry for that column can be null, i.e. a null entry will not necessarily set the entry as wrong
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__column_name %}
+Name of the column being checked. The name will be referring to the SSOT spreadsheet column name
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__hris_count %}
+The count of non-null values in HRIS for the column being checked 
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__hris_null_count %}
+The count of null values in HRIS for the column being checked
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__ssot_count %}
+The count of non-null values in SSOT for the column being checked 
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__ssot_null_count %}
+The count of null values in SSOT for the column being checked
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__matching_entry_count %}
+The total number of matching (equal) entries for the column being checked
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__unmatching_entry_count %}
+The total number of unmatching (not equal) entries for the column being checked
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__correct_data_count %}
+The total number of correct (accordingly to the conditions written for the column) entries for the column being checked
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__wrong_data_count %}
+The total number of wrong (accordingly to the conditions written for the column) entries for the column being checked
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__correct_data_pct %}
+The percentage of correct data divided by total data
+{% enddocs %}
+
+{% docs fact_hris_data_quality_checks__matching_data_pct %}
+The percentage of matching data divided by total data
+{% enddocs %}
+
