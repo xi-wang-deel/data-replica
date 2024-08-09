@@ -25,6 +25,35 @@ view: +fact_api_requests {
 #}
 
 #########################
+#-------PARAMETERS------#
+#########################
+
+  parameter: group_by_parameter {
+    type: string
+    allowed_value: {
+      label: "No Group"
+      value: "No Group"
+    }
+    allowed_value: {
+      label: "Request Type"
+      value: "Request Type"
+    }
+    allowed_value: {
+      label: "Resource"
+      value: "Resource"
+    }
+    allowed_value: {
+      label: "Method"
+      value: "Method"
+    }
+
+    allowed_value: {
+      label: "Status Code"
+      value: "Status Code"
+    }
+  }
+
+#########################
 #---CUSTOM DIMENSIONS---#
 #########################
 
@@ -48,6 +77,20 @@ view: +fact_api_requests {
     description: "Is Status code of the request are 5xx "
   }
 
+  dimension: group_by_dimension {
+    type: string
+    sql: CASE
+    WHEN {% parameter group_by_parameter %} = 'Request Type'
+      THEN ${request_type}
+    WHEN {% parameter group_by_parameter %} = 'Resource'
+      THEN ${resource}
+    WHEN {% parameter group_by_parameter %} = 'Method'
+      THEN ${method}
+    WHEN {% parameter group_by_parameter %} = 'Status Code'
+      THEN cast(${status_code} as string)
+    END;;
+    description: "Used for dashboard and reporting"
+  }
 
 
 #}
