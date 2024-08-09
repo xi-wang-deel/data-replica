@@ -71,22 +71,22 @@ base_payslip as ( -- to be replaced once we have the net pay in the payslip mode
 
 base_tms as (
     select
-        ftt.financial_transaction_id,
-        ftt.reconciliation_id,
-        ftt.amount,
-        ftt.usd_amount,
-        ftt.fee,
-        ftt.creator_type,
-        ftt.created_at,
-        ftt.direction,
-        ftt.financial_account_id,
-        ftt.currency,
-        ftr.is_reconciled,
-        ftr.deel_platform_id,
-        ftr.deel_platform_type
-    from {{ ref('fact_treasury_transactions') }} as ftt
-        left join {{ ref('fact_treasury_reconciliations') }} as ftr
-            on ftt.reconciliation_id = ftr.reconciliation_id
+        itt.financial_transaction_id,
+        itt.reconciliation_id,
+        itt.amount,
+        itt.usd_amount,
+        itt.fee,
+        itt.creator_type,
+        itt.created_at,
+        itt.direction,
+        itt.financial_account_id,
+        itt.currency,
+        itr.is_reconciled,
+        itr.deel_platform_id,
+        itr.deel_platform_type
+    from {{ ref('int_treasury_transactions') }} as itt
+        left join {{ ref('int_treasury_reconciliations') }} as itr
+            on itt.reconciliation_id = itr.reconciliation_id
 ),
 
 final as (
