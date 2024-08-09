@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     schema = 'fintech',
-    tags = ['bi_daily']
+    tags = ['hourly']
   )
 }}
 
@@ -27,6 +27,10 @@ with base_revenue as ( -- child invoice IC and EOR revenue
         sum(iff(revenue_category = 'Global payroll', revenue_in_usd, 0)) as total_gp_revenue_usd,
         sum(iff(revenue_category = 'TravelInsurance', revenue_in_local_currency, 0)) as travel_insurance_revenue_lc,
         sum(iff(revenue_category = 'TravelInsurance', revenue_in_usd, 0)) as travel_insurance_revenue_usd,
+        sum(iff(revenue_category = 'WeWork Access Fee', revenue_in_local_currency, 0)) as wework_access_fee_revenue_lc,
+        sum(iff(revenue_category = 'WeWork Access Fee', revenue_in_usd, 0)) as wework_access_fee_revenue_usd,
+        sum(iff(revenue_category = 'hofyEquipment', revenue_in_local_currency, 0)) as hofy_equipment_revenue_lc,
+        sum(iff(revenue_category = 'hofyEquipment', revenue_in_usd, 0)) as hofy_equipment_revenue_usd,
         sum(revenue_in_local_currency) as total_revenue_lc,
         sum(revenue_in_usd) as total_revenue_usd
 
@@ -48,7 +52,8 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
                 'management_fee', 'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_onboarding_fee',
                 'gp_offcycle_modifications_or_rerun_fee', 'gp_payroll_offboarding_fee', 'gp_add_on_fee',
                 'gp_payroll_entity_setup_fee', 'gp_parallel_run_fee', 'foreign_currency_contract_fee',
-                'anytime_payroll_fee', 'off_boarding_fee'
+                'anytime_payroll_fee', 'off_boarding_fee', 'wework_access', 'hofy_equipment_monthly_subscription_fee',
+                'health_insurance_fee', 'hofy_equipment_termination_fee'
             )
             or description in ('Extra management fee for local payment'),
             false
@@ -196,11 +201,13 @@ base_invoices as ( --select child invoices
 
         case -- if it's a shield without parent_invoice_id, deposit amount is the sum of deposit and refund
             when sd.type = 'shield_without_parent_invoice_id' then (sd.total_shield_deposit_lc + sd.total_shield_refund_usd)
+            when i.type in ('EOR_DEPOSIT') then i.amount
             when is_shield_invoice then coalesce(h_shield.deposit_lc, 0)
             else coalesce(h.deposit_lc, 0)
         end as deposit_lc,
         case
             when sd.type = 'shield_without_parent_invoice_id' then (sd.total_shield_deposit_usd + sd.total_shield_refund_lc)
+            when i.type in ('EOR_DEPOSIT') then i.amount_usd
             when is_shield_invoice then coalesce(h_shield.deposit_usd, 0)
             else coalesce(h.deposit_usd, 0)
         end as deposit_usd,
@@ -235,10 +242,12 @@ base_invoices as ( --select child invoices
             on
                 i.invoice_id = h.invoice_id
                 and sd.invoice_id is null -- only applicable for deposit amount. Creating another join bellow to reduce iff statements in the query
+                and i.type not in ('EOR_DEPOSIT')
         left join base_hourly_report_type_breakdown as h_shield
             on
                 i.invoice_id = h_shield.invoice_id
                 and sd.invoice_id is not null --only necessary for deposit amount
+                and i.type not in ('EOR_DEPOSIT')
         left join base_contracts as bc
             on i.contract_id = bc.contract_id
         left join contractor_balances as cb
@@ -327,6 +336,10 @@ final as (
         coalesce(r.total_gp_revenue_usd, 0) as total_gp_revenue_usd,
         coalesce(r.travel_insurance_revenue_lc, 0) as travel_insurance_revenue_lc,
         coalesce(r.travel_insurance_revenue_usd, 0) as travel_insurance_revenue_usd,
+        coalesce(r.wework_access_fee_revenue_lc, 0) as wework_access_fee_revenue_lc,
+        coalesce(r.wework_access_fee_revenue_usd, 0) as wework_access_fee_revenue_usd,
+        coalesce(r.hofy_equipment_revenue_lc, 0) as hofy_equipment_revenue_lc,
+        coalesce(r.hofy_equipment_revenue_usd, 0) as hofy_equipment_revenue_usd,
         -- checks
         case
             -- if it's a negative contract_id, invoice amount should be all revenue
@@ -337,13 +350,23 @@ final as (
                 then i.amount - (coalesce(i.total_amount_lc, 0) - coalesce(i.revenue_lc, 0) + coalesce(r.total_gp_revenue_lc, 0))
             when i.contract_aggregation = 'gp' then i.amount - coalesce(r.total_gp_revenue_lc, 0)
             when
+                i.contract_aggregation = 'eor' and i.type in ('EOR_DEPOSIT')
+                then i.amount - i.deposit_lc --always true
+            when
                 i.contract_aggregation = 'eor'
                 then
                     i.amount
                     - (
                         coalesce(i.total_amount_lc, 0)
                         - coalesce(i.revenue_lc, 0)
-                        + coalesce(r.eor_management_fee_lc + r.other_eor_revenue_lc + r.travel_insurance_revenue_lc, 0)
+                        + coalesce(
+                            r.eor_management_fee_lc
+                            + r.other_eor_revenue_lc
+                            + r.travel_insurance_revenue_lc
+                            + r.wework_access_fee_revenue_lc
+                            + r.hofy_equipment_revenue_lc,
+                            0
+                        )
                     )
             when
                 i.contract_aggregation = 'ic'
@@ -366,13 +389,23 @@ final as (
                 then i.amount_usd - (coalesce(i.total_amount_usd, 0) - coalesce(i.revenue_usd, 0) + coalesce(r.total_gp_revenue_usd, 0))
             when i.contract_aggregation = 'gp' then i.amount_usd - coalesce(r.total_gp_revenue_usd, 0)
             when
+                i.contract_aggregation = 'eor' and i.type in ('EOR_DEPOSIT')
+                then i.amount_usd - i.deposit_usd --always true
+            when
                 i.contract_aggregation = 'eor'
                 then
                     i.amount_usd
                     - (
                         coalesce(i.total_amount_usd, 0)
                         - coalesce(i.revenue_usd, 0)
-                        + coalesce(r.eor_management_fee_usd + r.other_eor_revenue_usd + r.travel_insurance_revenue_usd, 0)
+                        + coalesce(
+                            r.eor_management_fee_usd
+                            + r.other_eor_revenue_usd
+                            + r.travel_insurance_revenue_usd
+                            + r.wework_access_fee_revenue_usd
+                            + r.hofy_equipment_revenue_usd,
+                            0
+                        )
                     )
             when
                 i.contract_aggregation = 'ic'

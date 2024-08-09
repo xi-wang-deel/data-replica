@@ -4,7 +4,7 @@
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'finance',
-    tags = ['bi_daily']
+    tags = ['hourly']
 ) }}
 
 with final as (
@@ -66,6 +66,10 @@ with final as (
         total_gp_revenue_usd,
         travel_insurance_revenue_lc,
         travel_insurance_revenue_usd,
+        wework_access_fee_revenue_lc,
+        wework_access_fee_revenue_usd,
+        hofy_equipment_revenue_lc,
+        hofy_equipment_revenue_usd,
         amount_diff_lc,
         amount_diff_usd,
         -- Booleans

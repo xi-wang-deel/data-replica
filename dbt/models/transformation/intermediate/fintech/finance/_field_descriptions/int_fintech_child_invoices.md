@@ -119,3 +119,19 @@ Total (LC) from invoice hourly report, types in ('work')
 {% docs int_fintech_child_invoices__salary_usd %}
 Total (USD) from invoice hourly report, types in ('work')
 {% enddocs %}
+
+{% docs int_fintech_child_invoices__wework_access_fee_revenue_lc %}
+Total (LC) from invoice hourly report, types in ('WeWork Access Fee')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__wework_access_fee_revenue_usd %}
+Total (USD) from invoice hourly report, types in ('WeWork Access Fee')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__hofy_equipment_revenue_lc %}
+Total (LC) from invoice hourly report, types in ('hofyEquipment')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__hofy_equipment_revenue_usd %}
+Total (USD) from invoice hourly report, types in ('hofyEquipment')
+{% enddocs %}

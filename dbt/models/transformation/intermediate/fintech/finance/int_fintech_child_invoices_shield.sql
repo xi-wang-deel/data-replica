@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     schema = 'fintech',
-    tags = ['bi_daily']
+    tags = ['hourly']
   )
 }}
 
