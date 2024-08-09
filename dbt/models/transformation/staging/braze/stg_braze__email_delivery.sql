@@ -1,12 +1,14 @@
 {{
   config(
     materialized = 'view',
-    schema = 'braze_deel'
+    schema = 'braze_deel',
+    tags = ['salesforce']
   )
 }}
 
 with final as (
-    select
+    -- Our Braze Currents connector can sometimes push duplicate rows to our raw tables. A DISTINCT statement is needed to deduplicate.
+    select distinct
         id as delivery_id,
         user_id,
         external_user_id,
