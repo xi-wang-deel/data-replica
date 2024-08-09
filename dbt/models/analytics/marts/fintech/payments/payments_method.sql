@@ -36,12 +36,14 @@ final as (
 
         -- Numerics
         pm.funds_distribution,
-        count(distinct iff(pm.archived_at is null and pm.is_active_version = true, pm.payment_method_chain_id, null)) over (partition by pm.profile_id) as active_methods_count,
+        count(distinct iff(pm.archived_at is null and pm.is_active_version = true, pm.payment_method_chain_id, null))
+            over (partition by pm.profile_id)
+            as active_methods_count,
 
         -- Booleans
         pm.is_default,
         pm.is_active_version,
-        coalesce(pm.is_default and aw.is_auto_withdraw_enabled, false) as is_auto_withdraw_enabled,
+        coalesce(pm.funds_distribution > 0 and aw.is_auto_withdraw_enabled, false) as is_auto_withdraw_enabled,
         active_methods_count > 1 as has_more_than_one_active_method,
 
         -- Dates
@@ -53,9 +55,9 @@ final as (
         pm.deleted_at
 
         -- Semi-structured data
-    from {{ ref('int_payments_method') }} pm
-    left join auto_withdraw aw
-        on pm.profile_id = aw.profile_id
+    from {{ ref('int_payments_method') }} as pm
+        left join auto_withdraw as aw
+            on pm.profile_id = aw.profile_id
 )
 
 select *
