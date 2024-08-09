@@ -31,10 +31,11 @@ with final as (
         exchange_currency,
 
         -- Numerics
-        advance_amount,
-        discount_amount,
+        advance_amount_lc,
+        advance_amount_usd,
+        discount_amount_usd,
         discount_rate,
-        purchased_amount,
+        purchased_amount_usd,
         limit_amount,
         out_of_limit_pct,
         days_until_due,
@@ -42,7 +43,7 @@ with final as (
         paid_advance_index,
         days_to_repay_against_due_date,
         days_to_repay_against_withdrawn_date,
-        repayment_amount,
+        repayment_amount_usd,
         repayments_count,
         external_repayment_amount,
         external_repayments_count,

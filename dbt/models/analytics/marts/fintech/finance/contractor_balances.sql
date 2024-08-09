@@ -442,11 +442,11 @@ base_deel_advance as (
         end as transaction_subtype,
         case
             when advance_type_id in (1, 3) then (advance_amount_206_usd + da.fx_revenue_usd) / advance_amount_206_count
-            when advance_type_id = 2 then (abs(advance_amount_209_210_local_currency) - da.advance_amount) / advance_amount_209_210_count
-            when advance_type_id = 4 then (abs(advance_amount_209_210_local_currency) - da.discount_amount) / advance_amount_209_210_count
+            when advance_type_id = 2 then (abs(advance_amount_209_210_local_currency) - da.advance_amount_lc) / advance_amount_209_210_count
+            when advance_type_id = 4 then (abs(advance_amount_209_210_local_currency) - da.discount_amount_usd) / advance_amount_209_210_count
             when
                 advance_type_id = 5
-                then (abs(advance_amount_209_210_local_currency) - (da.repayment_amount - da.discount_amount)) / advance_amount_209_210_count
+                then (abs(advance_amount_209_210_local_currency) - (da.repayment_amount_usd - da.discount_amount_usd)) / advance_amount_209_210_count
         end as advance_amount_diff,
         da.fx_revenue_usd as advance_fx_revenue,
         abs(advance_amount_diff) < 1 as is_amount_consistent

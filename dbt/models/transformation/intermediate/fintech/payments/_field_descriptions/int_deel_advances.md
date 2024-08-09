@@ -48,7 +48,7 @@ Days until the advance gets fully repaid after due date
 Days until the advance gets fully repaid after withdrawn date
 {% enddocs %}
 
-{% docs int_deel_advances__repayment_amount %}
+{% docs int_deel_advances__repayment_amount_usd %}
 Total repayment amount via transactions
 {% enddocs %}
 
@@ -127,4 +127,26 @@ Timestamp when the advance was first settled
 
 {% docs int_deel_advances__withdrawn_at %}
 Timestamp of the advance withdrawal transaction
+{% enddocs %}
+
+{% docs int_deel_advances__advance_amount_usd %}
+Total the user would like to borrow in contract's currency, converted to USD. 
+Before 2024, all advances amounts were in USD
+{% enddocs %}
+
+{% docs int_deel_advances__advance_amount_lc %}
+Total the user would like to borrow in contract's currency.
+Before 2024, all advances amounts were in USD
+{% enddocs %}
+
+{% docs int_deel_advances__discount_amount_usd %}
+Total cost of the advance for the user in USD
+{% enddocs %}
+
+{% docs int_deel_advances__purchased_amount_usd %}
+Total amount the user has to repay in USD
+{% enddocs %}
+
+{% docs int_deel_advances__advance_currency %}
+Currency of the advance amount.
 {% enddocs %}

@@ -88,21 +88,29 @@ models:
         description: |
           {{ doc("stg_deel_public__advances__exchange_currency") }}
 
-      - name: advance_amount
+      - name: advance_currency
         description: |
-          {{ doc("stg_deel_public__advances__advance_amount") }}
+          {{ doc("int_deel_advances__advance_currency") }}          
 
-      - name: discount_amount
+      - name: advance_amount_lc
         description: |
-          {{ doc("stg_deel_public__advances__discount_amount") }}
+          {{ doc("int_deel_advances__advance_amount_lc") }}
+
+      - name: advance_amount_usd
+        description: |
+          {{ doc("int_deel_advances__advance_amount_usd") }}          
+
+      - name: discount_amount_usd
+        description: |
+          {{ doc("int_deel_advances__discount_amount_usd") }}
 
       - name: discount_rate
         description: |
           {{ doc("stg_deel_public__advances__discount_rate") }}
 
-      - name: purchased_amount
+      - name: purchased_amount_usd
         description: |
-          {{ doc("stg_deel_public__advances__purchased_amount") }}
+          {{ doc("int_deel_advances__purchased_amount_usd") }}
 
       - name: limit_amount
         description: |
@@ -132,9 +140,9 @@ models:
         description: |
           {{ doc("int_deel_advances__days_to_repay_against_withdrawn_date") }}
 
-      - name: repayment_amount
+      - name: repayment_amount_usd
         description: |
-          {{ doc("int_deel_advances__repayment_amount") }}
+          {{ doc("int_deel_advances__repayment_amount_usd") }}  
 
       - name: repayments_count
         description: |

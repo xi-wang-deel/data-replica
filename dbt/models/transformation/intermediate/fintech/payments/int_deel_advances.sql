@@ -35,7 +35,9 @@ with repayments as (
 withdrawals as (
     select
         advance_id,
-        created_at
+        created_at,
+        currency,
+        amount
     from {{ ref('int_transactions') }}
     where
         transaction_type = 'pay_in'
@@ -188,12 +190,14 @@ final as (
         adv.created_date_category,
         adv.custom_status,
         adv.exchange_currency,
+        w.currency as advance_currency,
 
         -- Numerics
-        adv.advance_amount,
-        adv.discount_amount,
+        w.amount as advance_amount_lc,
+        adv.advance_amount as advance_amount_usd,
+        adv.discount_amount as discount_amount_usd,
         adv.discount_rate,
-        adv.purchased_amount,
+        adv.purchased_amount as purchased_amount_usd,
         adv.limit_amount,
         adv.out_of_limit_pct,
         adv.days_until_due,
@@ -201,7 +205,7 @@ final as (
         adv.paid_advance_index,
         adv.days_to_repay_against_due_date,
         case when adv.status = 'paid' then datediff('day', w.created_at, adv.settled_at) end as days_to_repay_against_withdrawn_date,
-        coalesce(rep.repayment_amount, 0) as repayment_amount,
+        coalesce(rep.repayment_amount, 0) as repayment_amount_usd,
         coalesce(rep.repayments_count, 0) as repayments_count,
         coalesce(rep.external_repayment_amount, 0) as external_repayment_amount,
         coalesce(rep.external_repayments_count, 0) as external_repayments_count,

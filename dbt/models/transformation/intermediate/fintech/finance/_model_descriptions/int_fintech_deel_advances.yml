@@ -33,9 +33,13 @@ models:
         description: |
           {{ doc("stg_deel_public_advances__root_advance_id") }}
 
-      - name: advance_amount
+      - name: advance_amount_lc
         description: |
-          {{ doc("stg_deel_public__advances__advance_amount") }}
+          {{ doc("int_deel_advances__advance_amount_lc") }}
+
+      - name: advance_amount_usd
+        description: |
+          {{ doc("int_deel_advances__advance_amount_usd") }}          
 
       - name: approval_type
         description: |
@@ -53,9 +57,9 @@ models:
         description: |
           {{ doc("int_fintech_deel_advances__total_revenue_usd") }}
 
-      - name: discount_amount
+      - name: discount_amount_usd
         description: |
-          {{ doc("stg_deel_public__advances__discount_amount") }}
+          {{ doc("int_deel_advances__advance_amount_usd") }}
 
       - name: discount_rate
         description: |
@@ -85,13 +89,13 @@ models:
         description: |
           {{ doc("int_deel_advances__internal_repayments_count") }}
 
-      - name: purchased_amount
+      - name: purchased_amount_usd
         description: |
-          {{ doc("stg_deel_public__advances__purchased_amount") }}
+          {{ doc("int_deel_advances__purchased_amount_usd") }}
 
-      - name: repayment_amount
+      - name: repayment_amount_usd
         description: |
-          {{ doc("int_deel_advances__repayment_amount") }}
+          {{ doc("int_deel_advances__repayment_amount_usd") }}
 
       - name: repayments_count
         description: |
