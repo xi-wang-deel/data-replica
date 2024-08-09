@@ -277,6 +277,12 @@ view: dim_profile {
     sql: ${TABLE}."COMPANY_TYPE" ;;
   }
 
+  dimension: is_auto_withdraw_enabled {
+    type: yesno
+    sql: ${TABLE}."IS_AUTO_WITHDRAW_ENABLED" ;;
+    description: "When true - we will automatically send money to this user when he is getting paid by a client, so he does not need to explicitly withdraw his funds"
+  }
+
   dimension: has_accepted_get_hired_program {
     type: yesno
     sql: ${TABLE}."HAS_ACCEPTED_GET_HIRED_PROGRAM" ;;
