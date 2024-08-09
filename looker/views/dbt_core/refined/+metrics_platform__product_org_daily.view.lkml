@@ -1,6 +1,5 @@
-
-include: "/looker/views/dbt_product/base/rpt_platform_product_adoption.view.lkml"
-view: +rpt_platform_product_adoption {
+include: "/looker/views/dbt_core/base/metrics_platform__product_org_daily.view.lkml"
+view: +metrics_platform__product_org_daily {
 
 ##################
 #------SETS------#
@@ -20,6 +19,10 @@ view: +rpt_platform_product_adoption {
 
 #{
 
+  dimension: is_last_day_of_month {
+    type: yesno
+    sql: EXTRACT(day from DATEADD(day,1,${reporting_date}) ) = 1 or ${reporting_date} = current_date ;;
+  }
 
 #}
 
@@ -35,121 +38,148 @@ view: +rpt_platform_product_adoption {
 
   measure: organizations_background_checks_active {
     type: count_distinct
-    sql: case when ${total_background_checks} > 0 then  ${organization_id} end;;
+    sql: case when ${is_background_checks_adopted} then  ${organization_id} end;;
     drill_fields: [detail*]
     description: "Organizations that have hired at least 1 BGC in its live at Deel"
   }
 
+  measure: organizations_more_than_one_background_check_active {
+    type: count_distinct
+    sql: case when ${total_background_checks} > 1 then  ${organization_id} end;;
+    drill_fields: [detail*]
+    description: "Organizations that have hired more than 1 BGC in its live at Deel"
+  }
+
   measure: organizations_registration_submissions_active {
     type: count_distinct
-    sql: case when ${total_registration_submissions} > 0 then  ${organization_id} end;;
+    sql: case when ${is_registration_adopted} then  ${organization_id} end;;
     drill_fields: [detail*]
     description: "Organizations that have submitted at least 1 file to registration in its live at Deel"
   }
 
   measure: organizations_sv_files_active {
     type: count_distinct
-    sql: case when ${total_sv_files} > 0 then  ${organization_id} end;;
+    sql: case when ${is_sv_files_adopted} then  ${organization_id} end;;
     drill_fields: [detail*]
     description: "Organizations that have submitted at least 1 file to secure vault in its live at Deel"
   }
 
   measure: organizations_custom_documents_active {
     type: count_distinct
-    sql: case when ${total_custom_documents} > 1 and ${dim_organization.is_deel_hr_enabled} then  ${organization_id} end;;
+    sql: case when ${is_custom_documents_adopted} then  ${organization_id} end;;
     drill_fields: [detail*]
     description: "Organizations that have created at least 2 custom documents in its live at Deel and have Deel HR enabled"
   }
 
   measure: organizations_termination_reasons_active {
     type: count_distinct
-    sql: case when ${total_termination_reasons} > 0 then  ${organization_id} end;;
+    sql: case when ${is_termination_reasons_adopted} then  ${organization_id} end;;
     drill_fields: [detail*]
     description: "Organizations that have created at least 1 termination reason in its live at Deel"
   }
 
   measure: organizations_termination_letters_active {
     type: count_distinct
-    sql: case when ${total_termination_letters} > 0 then  ${organization_id} end;;
+    sql: case when ${is_termination_letters_adopted} then  ${organization_id} end;;
     drill_fields: [detail*]
     description: "Organizations that have created at least 1 termination letter in its live at Deel"
   }
 
-  measure: activated_background_checks {
-    type: sum
-    sql: ${num_background_checks} ;;
+  measure: organizations_mobility_active {
+    type: count_distinct
+    sql: case when ${is_mobility_adopted} then  ${organization_id} end;;
+    drill_fields: [detail*]
+    description: "Organizations that have created a case or had mobility revenue in its live at Deel"
+  }
+
+  measure: average_percentage_active_contracts_with_bgc {
+    type: average
+    sql: ${pctg_active_contracts_with_background_checks} ;;
     drill_fields: [detail*]
   }
 
-  measure: rolling_total_background_checks {
+  measure: sum_platform_revenue_usd {
     type: sum
-    sql: ${total_background_checks} ;;
+    sql: ${platform_services_revenue_usd} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_background_checks_revenue_usd {
+    type: sum
+    sql: ${background_checks_revenue_usd} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: sum_mobility_revenue_usd {
+    type: sum
+    sql: ${mobility_revenue_usd} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: activated_background_checks {
+    type: sum
+    sql: ${count_background_checks} ;;
     drill_fields: [detail*]
   }
 
   measure: activated_registration_submissions {
     type: sum
-    sql: ${num_registration_submissions} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: rolling_total_registration_submissions {
-    type: sum
-    sql: ${total_registration_submissions} ;;
+    sql: ${count_registration_submissions} ;;
     drill_fields: [detail*]
   }
 
   measure: activated_sv_files {
     type: sum
-    sql: ${num_registration_submissions} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: rolling_total_sv_files {
-    type: sum
-    sql: ${total_registration_submissions} ;;
+    sql: ${count_sv_files} ;;
     drill_fields: [detail*]
   }
 
   measure: activated_custom_documents {
     type: sum
-    sql: ${num_custom_documents} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: rolling_total_custom_documents {
-    type: sum
-    sql: ${total_custom_documents} ;;
+    sql: ${count_custom_documents} ;;
     drill_fields: [detail*]
   }
 
   measure: activated_termination_reasons {
     type: sum
-    sql: ${num_termination_reasons} ;;
-    drill_fields: [detail*]
-  }
-
-  measure: rolling_total_termination_reasons {
-    type: sum
-    sql: ${total_termination_reasons} ;;
+    sql: ${count_termination_reasons} ;;
     drill_fields: [detail*]
   }
 
   measure: activated_termination_letters {
     type: sum
-    sql: ${num_termination_letters} ;;
+    sql: ${count_termination_letters} ;;
     drill_fields: [detail*]
   }
 
-  measure: rolling_total_termination_letters {
+  measure: activated_mobility_cases {
     type: sum
-    sql: ${total_termination_letters} ;;
+    sql: ${count_mobility_cases} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: activated_mobility_sponsored_cases {
+    type: sum
+    sql: ${count_mobility_sponsored_cases} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: activated_mobility_non_sponsored_cases {
+    type: sum
+    sql: ${count_mobility_non_sponsored_cases} ;;
     drill_fields: [detail*]
   }
 
   measure: background_checks_adoption_rate {
     type: number
     sql: ${organizations_background_checks_active} / ${number_organizations} ;;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+  }
+
+  measure: more_than_one_background_check_adoption_rate {
+    type: number
+    sql: ${organizations_more_than_one_background_check_active} / ${number_organizations} ;;
     drill_fields: [detail*]
     value_format_name: percent_2
   }
@@ -189,5 +219,11 @@ view: +rpt_platform_product_adoption {
     value_format_name: percent_2
   }
 
+  measure: mobility_adoption_rate {
+    type: number
+    sql: ${organizations_mobility_active} / ${number_organizations} ;;
+    drill_fields: [detail*]
+    value_format_name: percent_2
+  }
 
 }

@@ -47,6 +47,8 @@ include: "../views/dbt_benefits/base/ba_benefit_enrollment_history.view.lkml"
 include: "../views/dbt_benefits/refined/+ba_benefit_enrollment_history.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
+include: "../views/dbt_core/*/*.view.lkml"
+include: "../views/dbt_core/*/*.view.lkml"
 
 ################
 #---EXPLORES---#

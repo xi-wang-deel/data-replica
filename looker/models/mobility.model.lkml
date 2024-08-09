@@ -20,6 +20,8 @@ include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_contracts/*/*.view.lkml"
+include: "../views/dbt_core/*/*.view.lkml"
+include: "../views/dbt_core/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -565,6 +567,13 @@ explore:  deel_mobility_visa_applicants {
     type: left_outer
     relationship: many_to_one
     sql_on: ${contract.organization_id} = ${organization.id};;
+  }
+
+  join: metrics_platform__product_org_daily {
+    view_label: "SP Product Adoption"
+    type:  left_outer
+    relationship: one_to_many
+    sql_on:  ${dim_organization.id} = ${metrics_platform__product_org_daily.organization_id};;
   }
 
   join: salesforce_model {
