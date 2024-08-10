@@ -199,8 +199,8 @@ premium as (
         'premium' as product_type,
         'ongoing' as service_type,
         coalesce(premium.deactivated_at is null and current_date > premium.activated_at, false) as is_active,
-        premium.activated_at::timestamp_ntz as activated_at,
-        premium.deactivated_at::timestamp_ntz as deactivated_at
+        min(premium.activated_at::timestamp_ntz) as activated_at,
+        max(premium.deactivated_at::timestamp_ntz) as deactivated_at
     from
         {{ ref('int_premium_activity') }} as premium
         left join {{ ref('stg_deel_public__contract') }} as contract
@@ -208,6 +208,7 @@ premium as (
         left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent
             on contract.client_legal_entity_id = legal_ent.legal_entity_id
     where premium.contract_id is not null
+    group by all
 ),
 
 unioned_addons as (
@@ -265,6 +266,7 @@ unioned_addons as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['contract_id', 'product_id' ,'product_type']) }} as unique_key,
         *,
         coalesce(deactivated_at, current_date()) as deactivated_at_clean
     from unioned_addons

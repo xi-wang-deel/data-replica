@@ -11,6 +11,11 @@ models:
       This model is a log of activation dates of contract addons.
 
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: organization_id
         description: |
           {{ doc("base_organization__organization_id") }}
