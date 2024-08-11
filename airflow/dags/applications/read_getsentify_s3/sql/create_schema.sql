@@ -10,11 +10,21 @@ use role loader;
 use warehouse {{ warehouse_ }};
 use schema raw.api;
 
+create or replace file format sentify_csv_format
+    type = 'CSV'
+    field_optionally_enclosed_by = '"'
+    escape_unenclosed_field = NONE
+    escape = '\\'
+    record_delimiter = '\n'
+    field_delimiter = ','
+    skip_header = 1
+    trim_space = true
+;
+
 create stage if not exists {{ stage_ }}
     URL = '{{ url_ }}'
     STORAGE_INTEGRATION = S3_DEEL_DATA_INTEG
-    file_format = (format_name = csv_format skip_header = 1
-                FIELD_OPTIONALLY_ENCLOSED_BY = '"')
+    file_format = (format_name = sentify_csv_format)
 ;
 
 create table if not exists {{ evaluation_scores_table }}
@@ -41,6 +51,7 @@ create table if not exists {{ evaluations_table }}
 (
     evaluation_id varchar,
     ticket_id varchar,
+    intryc_ticket_id varchar,
     evaluation_status varchar,
     created_at varchar,
     updated_at varchar,
