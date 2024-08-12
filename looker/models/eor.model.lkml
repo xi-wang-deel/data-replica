@@ -761,6 +761,13 @@ explore: eor_payslip_approvals {
     relationship: many_to_one
     sql_on: ${eor_payslip_approvals.payslip_id} = ${payslips.payslip_id} ;;
   }
+  join: payroll_cycle {
+    view_label: "Payroll Cycles"
+    from: fact_payroll_cycles
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${payslips.payroll_event_external_id} = ${payroll_cycle.payroll_event_id} ;;
+  }
   join: eor_contracts {
     view_label: "EOR Contracts"
     from: dim_eor_contracts
@@ -770,17 +777,19 @@ explore: eor_payslip_approvals {
     sql_on: ${payslips.eor_contract_id} = ${eor_contracts.eor_contract_id} ;;
   }
   join: gp_contracts {
-    from: dim_contracts
-    fields: [gp_contracts.country, gp_contracts.contract_id]
+    view_label: "GP Contracts"
+    from: dim_gp_employments
+    fields: [gp_contracts.employment_country, gp_contracts.gp_contract_id]
     type: left_outer
     relationship: many_to_one
-    sql_on: ${payslips.contract_id} = ${gp_contracts.contract_id} ;;
+    sql_on: ${payslips.contract_id} = ${gp_contracts.gp_contract_id} ;;
+
   }
   join: gp_legal_entity {
     from: dim_legal_entity
     type: left_outer
     relationship: many_to_one
-    sql_on: ${gp_contracts.client_legal_entity_id} = ${gp_legal_entity.legal_entity_id} ;;
+    sql_on: ${gp_contracts.payroll_legal_entity_id} = ${gp_legal_entity.legal_entity_id} ;;
   }
 }
 

@@ -27,4 +27,11 @@ view: +fact_payslips {
     drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status]
   }
 
+  measure: count_payslips {
+    type: count_distinct
+    sql: ${payslip_id} ;;
+    description: "Number of distinct payslips"
+    drill_fields: [contract.admin_payslip_link, payslip_id, payslip_created_date, cycle_start_date, cycle_end_date, payslip_status]
+  }
+
 }

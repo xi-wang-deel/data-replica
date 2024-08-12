@@ -59,4 +59,11 @@ view: fact_eor_payslip_approvals {
     sql: case when ${approver_user_id} not in (-123, -54321) then 1 else 0 end ;;
     drill_fields: []
   }
+
+  measure: count_manual_approved_payslips {
+    type: count_distinct
+    description: "This metric tracks the number of payslips that were manually approved, defining by they were not approved by AI"
+    sql: case when ${approver_user_id} not in (-123, -54321) then ${payslip_id} end ;;
+    drill_fields: []
+  }
 }
