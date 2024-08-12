@@ -17,7 +17,11 @@ help: ## Print all commands (including this one)
 ####################################################################################################################
 # Create a Virtual Environment
 
-venv-setup: create-virtualenv install-requirements ## Create a virtual environment and installs requirements
+venv-setup: clean create-virtualenv install-requirements ## Create a virtual environment and installs requirements
+
+clean: ## Remove the virtual environment directory
+	@echo "Cleaning up virtual environment..."
+	rm -rf venv
 
 create-virtualenv:
 	@echo "Creating virtual environment with python3.10..."
@@ -26,10 +30,6 @@ create-virtualenv:
 install-requirements:
 	@echo "Installing requirements..."
 	. venv/bin/activate && pip3 install -r dev_requirements.txt && pip install -e .
-
-clean: ## Remove the virtual environment directory
-	@echo "Cleaning up virtual environment..."
-	rm -rf venv
 
 ####################################################################################################################
 # Setup dbt Environment
