@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: eor_employee_onboarding_funnel_and_cohorts
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains dimensions necessary to create employee onboarding funnel and cohorts. Is based solely on base_eor_employee_onboarding_flows table.
     columns:

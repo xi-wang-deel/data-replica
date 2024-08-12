@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: fact_eor_deposit_refunds
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains info about deposit refunds. This info can be also found in invoices table where invoice type = 'REFUND_STATEMENT'.
     columns:

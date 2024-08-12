@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: int_eor_sow
-    description: |
-
-      Owner: Mikael Alafriz
+    config:
+      group: eor
+    description:  |
 
       Table contains info about initial SOWs as well as amendments to SOW and EA. In order to see contract amendments only please use condition is_initial = false.
 

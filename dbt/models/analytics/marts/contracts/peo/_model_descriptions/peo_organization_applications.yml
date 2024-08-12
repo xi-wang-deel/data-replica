@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: peo_organization_applications
+    config:
+      group: contracts
     description:  |
-        Data Owner: Mikael Alafriz, EOR
-        Slack Channel ID: C05C6K760TA
         Dev Owner: None
         
         Model Description: Table to store all PEO organization applications. Each row represents an organization's application to the PEO Solution.

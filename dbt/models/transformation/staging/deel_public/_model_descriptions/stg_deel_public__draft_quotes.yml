@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__draft_quotes
+    config:
+      group: contracts
     description:  |
-        Data Owner: Mikael Alafriz, EOR
-        Slack Channel ID: C05C6K760TA
         Dev Owner: None
         
         Table containing draft data from EOR quote creation flow

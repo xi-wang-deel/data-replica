@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: eor_contract_history
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains info about changes in employee data from SOW such as:
 

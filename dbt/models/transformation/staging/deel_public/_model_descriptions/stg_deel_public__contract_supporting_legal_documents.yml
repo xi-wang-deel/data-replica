@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__contract_supporting_legal_documents
-    description: |
-      Data Owner: Mikael Alafriz, EOR Data Team
-
-      Slack Channel ID: C0609TD9C6N
+    config:
+      group: contracts
+    description:  |
 
       DEV Owner: Dmitry Shamshurin
 

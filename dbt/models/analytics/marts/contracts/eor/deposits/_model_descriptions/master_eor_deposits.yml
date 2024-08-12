@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: master_eor_deposits
-    description: |
-      Data Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
       Business Owner: Youssef Debbagh Nour
       
       This model is one source of truth for all deposits related data.

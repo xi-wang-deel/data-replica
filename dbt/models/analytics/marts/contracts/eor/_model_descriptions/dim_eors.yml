@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: dim_eors
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains info about EOR entities (Employer or record). Each EOR entity can be joined to dim_profile table in order to get more details.
     columns:

@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: int_fake_contract_flags
+    config:
+      group: contracts
     description:  |
-        Data Owner: Mikael Alafriz, EOR
-        Slack Channel ID: C05C6K760TA
         Dev Owner: None
         
         Table containing hard-coded rules for detecting probable fake contracts / test quotes.

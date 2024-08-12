@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: base_eor_employee_onboarding_logs
-    description: |
-
-      Owner: Mikael Alafriz
+    config:
+      group: eor
+    description:  |
 
       Table contains data logs from new employee manager (onboardings). Each record contains previous and next statuses as well as rrelated dimensions such as timestamp, step duration and actioner email.
 

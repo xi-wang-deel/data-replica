@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: contract_requirements
-    description: |
-      Data Owner: Mikael Alafriz, EOR Data Team
-
-      Slack Channel ID: C0609TD9C6N
+    config:
+      group: contracts
+    description:  |
 
       DEV Owner: Herman Havrysh (Contracts Team)
 

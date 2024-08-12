@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: fact_contract_terminations
+    config:
+      group: contracts
     description:  |
-        Data Owner: Mikael Alafriz, EOR Data team
-        Slack Channel ID: C05C6K760TA
         Dev Owner: None
         
         Table containing data on Contract Terminations for all contract types.

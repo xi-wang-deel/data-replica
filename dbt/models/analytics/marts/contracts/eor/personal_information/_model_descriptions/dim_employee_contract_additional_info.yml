@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: dim_employee_contract_additional_info
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains info from Contract Additional details section from Deel Platform.
     columns:

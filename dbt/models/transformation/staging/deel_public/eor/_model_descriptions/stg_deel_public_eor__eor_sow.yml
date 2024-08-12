@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public_eor__eor_sow
-    description: |
-      Data Owner: Maciej Szturo, Data EOR Analytics Team
-
-      Slack Channel ID: C05C6K760TA
+    config:
+      group: eor
+    description:  |
 
       DEV Owner: EOR Team
 

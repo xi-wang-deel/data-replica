@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: fact_employee_contract_additional_info_changes
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains info about any changes in the employee additional info data. Thanks to it you can know what datapoint changed when. Based on that you can build analytics how often certain datapoints are being modified and if it's update of the data or input that was previously missing.
     columns:

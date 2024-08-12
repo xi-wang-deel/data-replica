@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: eor_overlapping_contracts
-    description: |
-      Data Owner: Mikael Alafriz, EOR Data Team
-      Slack Channel ID: C05C6K760TA
+    config:
+      group: eor
+    description:  |
       Dev Owner: None
 
       Shows pairs of contracts belonging to the same employee that have historically been active at the same time.

@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_eor_contract_org_referential
-    description: |
-      Data Owner: Mikael Alafriz, EOR Data Team
-
-      Slack Channel ID: C05C6K760TA
+    config:
+      group: eor
+    description:  |
 
       Intermediate model mapping EOR contracts with their respective contract ID's and organizations
 

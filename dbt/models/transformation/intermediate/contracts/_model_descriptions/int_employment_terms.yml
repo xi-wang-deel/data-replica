@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: int_employment_terms
+    config:
+      group: contracts
     description:  |
-        Data Owner: AE Contract Team 
-        Slack Channel ID: C05BGTUMZ9Q
         Dev Owner: None
         
         SSoT Intermediate model to query employment term and compensation data for all contract types (EOR, PEO, GP, IC and HRIS).

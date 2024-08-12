@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: peo_contracts
-    description: |
-      Data Owner: Maciej Szturo, EOR Team
-      Slack Channel ID: C05C6K760TA
+    config:
+      group: contracts
+    description:  |
       Dev Owner: Ronaldo Rangel, PEO Team
 
       Model Description: Table contains all PEO contract related data. This table is base for PEO contracts data and PEO onboardings.

@@ -3,9 +3,9 @@ version: 2
 snapshots:
 
   - name: deel_peo__peo_contracts_snapshot
-    description: |
-      Data Owner: Mikael Alafriz, EOR Team
-      Slack Channel ID: C05C6K760TA
+    config:
+      group: contracts
+    description:  |
       Dev Owner: Ronaldo Rangel, PEO Team
 
       Snapshot table to store all the data to new hire on PrismaHR

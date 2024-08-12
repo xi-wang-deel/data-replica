@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: fact_eor_compliance_documents
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains info about all required compliance documents per EOR contract and info if it was delivered and review status.
     columns:

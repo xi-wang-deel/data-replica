@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: fact_ba_benefit_enrollment_history
+    config:
+      group: contracts
     description:  |
-        Data Owner: Mikael Alafriz, EOR Data Team
-        Slack Channel ID: C05C6K760TA
         Dev Owner: None
         
         Contains monthly history of enrolled benefits and their respective contributions and revenue shares. 

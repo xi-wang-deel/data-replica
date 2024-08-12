@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_peo__prism_resource_requests
+    config:
+      group: contracts
     description:  |
-        Data Owner: Mikael Alafriz, EOR
-        Slack Channel ID: C05C6K760TA
         Dev Owner: None
 
         Model Description: Table to store PEO prism resource requests. Each row represents a request for a resource (Position, Work Location) by a client.

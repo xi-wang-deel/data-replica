@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: fact_eor_deposit_accruals
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains info about deposit accruals for EOR contracts.
     columns:

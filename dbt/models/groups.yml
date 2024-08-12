@@ -8,7 +8,7 @@ groups:
 
   - name: contracts
     owner:
-      name: Contractors & EOR Analytics
+      name: Contracts Analytics
       slack_group_id: TBD
 
   - name: contractors
@@ -20,6 +20,11 @@ groups:
     owner:
       name: Connectivity Analytics
       slack_group_id: S0585H9K1QB
+
+  - name: eor
+    owner:
+      name: EOR Analytics
+      slack_group_id: TBD
 
   - name: fintech
     owner:

@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: dim_eor_country_data
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains info from Deel Platform -> EOR -> Country Validations.
     columns:

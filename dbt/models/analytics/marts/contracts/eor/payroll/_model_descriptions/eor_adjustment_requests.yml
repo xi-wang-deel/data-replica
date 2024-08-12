@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: eor_adjustment_requests
-    description: |
-      Data Owner: Charles Verrell, EOR Analytics
+    config:
+      group: eor
+    description:  |
   
       DEV Owner: EOR ACT
 

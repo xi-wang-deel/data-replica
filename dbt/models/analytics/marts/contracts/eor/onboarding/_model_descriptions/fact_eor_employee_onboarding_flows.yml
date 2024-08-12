@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: fact_eor_employee_onboarding_flows
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains data from new employee manager (onboardings) - one row is one onboarding record. Table contains info about current onboarding statuses as well as main timestamps from onboarding logs table.
     columns:

@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_eor_experience__template_instances
+    config:
+      group: eor
     description:  |
-        Data Owner: Mikael Alafriz, EOR Data Team
-        Slack Channel ID: C05C6K760TA
         Dev Owner: None
         
         Table containing EOR Contract Template Instances, i.e. individual files using templates

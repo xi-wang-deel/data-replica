@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_eor_termination_flows
-    description: |
-      Data Owner: Mikael Alafriz, EOR Data Team
-
-      DEV Owner: EOR
+    config:
+      group: eor
+    description:  |
 
       This model is for surfacing the eor temrination data in analytics. This source is used to power the Looker analytics.
 

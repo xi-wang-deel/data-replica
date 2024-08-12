@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: fact_compliance_docs_validation_logs
+    config:
+      group: eor
     description:  |
-        Data Owner: Hannah Webb
       
         Shows logs for AI powered document validation. One row for each document validation; this means that there is a many to one relationship with contracts as they can have multiple validations (eg. one fails and they need to submit another).
         

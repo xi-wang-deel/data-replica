@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: eor_amendment_timestamps
-    description: |
-      Data Owner (Ops): Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       DEV Owner: EOR
 

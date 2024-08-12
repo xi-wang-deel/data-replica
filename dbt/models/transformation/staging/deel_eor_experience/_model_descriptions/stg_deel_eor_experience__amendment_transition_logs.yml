@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_eor_experience__amendment_transition_logs
-    description: |
-      Data Owner: Mikael Alafriz, EOR Data Team
-      Slack Channel ID: C05C6K760TA
+    config:
+      group: eor
+    description:  |
 
       DEV Owner: EOR
 

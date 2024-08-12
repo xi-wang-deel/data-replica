@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: dim_ba_benefit_providers_per_country
+    config:
+      group: contracts
     description:  |
-        Data Owner: Mikael Alafriz, EOR Data Team
-        Slack Channel ID: C05C6K760TA
         Dev Owner: None
         
         Shows benefit providers and types available per country

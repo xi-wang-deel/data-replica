@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_ba_benefits
+    config:
+      group: contracts
     description:  |
-        Data Owner: Maciej Szturo
-        Analytics Engineer: Mikael Alafriz
-        Slack Channel ID: None
         Dev Owner: Diego Segovia
 
 

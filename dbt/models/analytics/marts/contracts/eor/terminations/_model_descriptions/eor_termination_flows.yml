@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: eor_termination_flows
-    description: |
-      Data Owner (Ops): Maciej Szturo
-
-      Data Owner (Product): Charlie Verrell
+    config:
+      group: eor
+    description:  |
 
       DEV Owner: EOR
 

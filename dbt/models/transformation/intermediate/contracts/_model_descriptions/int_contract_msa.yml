@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: int_contract_msa
+    config:
+      group: contracts
     description:  |
-        Data Owner: Mikael Alafriz, EOR Data Team
-        Slack Channel ID: C05C6K760TA
         Dev Owner: None
         
         Table containing data on MSA's (Master Service Agreements) per Contract

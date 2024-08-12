@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: int_peo_contracts
-    description: |
-      Data Owner: Maciej Szturo, EOR Team
-      Slack Channel ID: C05C6K760TA
+    config:
+      group: contracts
+    description:  |
       Dev Owner: Ronaldo Rangel, PEO Team
 
       Table joining multiple staging tables in order to bring all PEO contract related data to one place. This table will be base for PEO contracts data and PEO onboardings.

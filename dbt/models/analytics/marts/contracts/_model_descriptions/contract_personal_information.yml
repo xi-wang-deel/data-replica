@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: contract_personal_information
-    description: |
-      Data Owner: Mikael Alafriz, Contractor Data Team
-
-      Slack Channel ID: C0609TD9C6N      
+    config:
+      group: contracts
+    description:  |
 
       DEV Owner: Diego Segovia, Benefits Team
 

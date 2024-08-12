@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_ba_change_report
-    description: |
-      Data Owner: Charles Verell
-
-      DEV Owner: Benefits Admin Eng
+    config:
+      group: contracts
+    description:  |
 
       This model model for Looker usage based on int_ba_benefits_change_report model
 

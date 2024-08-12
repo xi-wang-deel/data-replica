@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: fact_country_employer_checks
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains info from Deel Platform -> Employer Manager -> Employer tasks about all tasks required in certain country and their status.
     columns:

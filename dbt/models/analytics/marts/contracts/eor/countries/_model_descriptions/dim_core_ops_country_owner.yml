@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: dim_core_ops_country_owner
-    description: |
-
-      Owner: Maciej Szturo
+    config:
+      group: eor
+    description:  |
 
       Table contains info about country owner per country, taken from Deel Platform: EOR -> Country validations -> Employee Experience.
     columns:

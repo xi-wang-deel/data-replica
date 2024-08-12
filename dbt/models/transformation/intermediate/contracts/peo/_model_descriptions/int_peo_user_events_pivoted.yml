@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: int_peo_user_events_pivoted
+    config:
+      group: contracts
     description:  |
-        Data Owner: Mikael Alafriz, EOR
-        Slack Channel ID: C05C6K760TA
         Dev Owner: None
         
         Table showing key timestamps (requests + approvals) per PEO contract requesting each resource
