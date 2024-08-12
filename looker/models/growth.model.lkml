@@ -607,3 +607,13 @@ explore: paid_search_keywords {
           AND lower(${paid_search_keywords.campaign_id}) = lower(${marketing_campaigns.campaign_join_key});;
 }
 }
+
+explore: braze_performance {
+  join: marketing_campaigns {
+    relationship: many_to_one
+    fields: [ marketing_campaigns.campaign_name]
+    sql_on: (${braze_performance.campaign_id}) = (${marketing_campaigns.campaign_join_key})
+            and (${marketing_campaigns.utm_source}) = 'braze'
+            and (${marketing_campaigns.utm_medium}) in ('email','banner');;
+  }
+}
