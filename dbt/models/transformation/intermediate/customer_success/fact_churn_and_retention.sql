@@ -134,7 +134,7 @@ onboarding_assignments as ( -- Todo: remove this section once the sf historical 
         va.organization_id,
         va.sf_csm_id as onboarding_assignment_id
     from {{ ref('stg_vitally_deel__accounts') }} as va
-        inner join {{ ref('active_salesforce_users') }} as su
+        inner join {{ ref('stg_salesforce_deel__users') }} as su
             on
                 va.sf_csm_id = su.user_id
                 and su.sub_department = 'Onboarding'
