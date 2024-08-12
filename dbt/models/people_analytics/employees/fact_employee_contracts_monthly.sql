@@ -45,13 +45,15 @@ contracts_monthly as (
         iac.start_date,
         iac.activated_at as activated_at,
         iac.deactivated_at as deactivated_at,
-        t.termination_end_date as termination_end_date
+        t.termination_end_date as termination_end_date,
+        {{ is_last_day_or_now('month') }}
     from {{ ref('int_all_contracts_activity') }} as iac
         inner join deel_employees as de
             on iac.contract_oid = de.contract_oid
         left join terminations as t
             on iac.contract_id = t.contract_id
-    where iac.is_month_last_day_or_now = true
+    where
+        iac.organization_id = 3536
 ),
 
 final as (
@@ -92,6 +94,7 @@ final as (
         end as was_active_on_last_day_of_quarter,
         (lower(job_title) like any ('%president%', '%director%', '%head%')) as is_key_hire
     from contracts_monthly
+    where is_month_last_day_or_now = true
 )
 
 select *
