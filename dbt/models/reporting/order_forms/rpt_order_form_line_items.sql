@@ -49,6 +49,17 @@ salesforce_user as (
     select * from {{ ref('stg_salesforce_deel__users') }}
 ),
 
+prepaid_billing_client_contracts_dedupe as (
+    -- select one Admin OF per sync_reference
+    -- arbitrary but select first ID based on start_date
+    select
+        *,
+        listagg(id::varchar, ',') within group (order by start_date asc) over (partition by sync_reference) as list_prepaid_contract_ids,
+        row_number() over (partition by sync_reference order by start_date asc) as row_num
+    from prepaid_billing_client_contracts
+    qualify row_num = 1
+),
+
 /*=============================================SFDC SOURCE============================================*/
 sfdc_of_line_items as (
     select
@@ -64,7 +75,9 @@ sfdc_of_line_items as (
         account_owner.region as account_owner_region,
         account_owner.sub_region as account_owner_sub_region,
         account_owner.segment as account_owner_segment,
-        cc.id as prepaid_contract_id,
+        cc.id::varchar as prepaid_contract_id,
+        cc.list_prepaid_contract_ids,
+        cc.client_billing_entity_id,
         oli.opportunity_id,
         oli.id as line_item_id,
         oli.product_code,
@@ -91,12 +104,13 @@ sfdc_of_line_items as (
             on oli.product_2_id = p2.product_name_id
         left join salesforce_account as a
             on o.account_id = a.account_id
-        left join prepaid_billing_client_contracts as cc
+        left join prepaid_billing_client_contracts_dedupe as cc
             on oli.opportunity_id = cc.sync_reference
         left join dim_organization as do
             on cc.organization_id = do.organization_id
         left join salesforce_user as account_owner
             on a.account_owner_id = account_owner.user_id
+
     where
         -- either the opp is already getting synced, or we have a closed won opp for an org with no OFs
         -- this is to reduce double-counting unsynced OFs
@@ -114,6 +128,7 @@ admin_prepaid_contracts as ( -- Retrieves prepaid contracts from admin not found
         cc.organization_id,
         do.name as organization_name,
         cc.id::varchar as prepaid_contract_id,
+        cc.client_billing_entity_id,
         cc.sync_reference as opportunity_id,
         cc.start_date::date as contract_start_date,
         cc.end_date::date as contract_end_date,
@@ -162,6 +177,7 @@ admin_contracts_unpivot as ( -- Unpivot admin products
         organization_id,
         organization_name,
         prepaid_contract_id,
+        client_billing_entity_id,
         opportunity_id,
         primary_product,
 
@@ -195,6 +211,7 @@ admin_contracts_yearly as (
         a.organization_id,
         a.organization_name,
         a.prepaid_contract_id,
+        a.client_billing_entity_id,
         a.opportunity_id,
         concat(a.source, '-', a.prepaid_contract_id, '-', lower(a.primary_product), '-year-', y.year) as line_item_id,
         dateadd(year, y.year - 1, a.of_product_start_date) as product_start_date,
@@ -222,6 +239,8 @@ admin_of_line_items as (
         account_owner.sub_region as account_owner_sub_region,
         account_owner.segment as account_owner_segment,
         acy.prepaid_contract_id,
+        acy.prepaid_contract_id as list_prepaid_contract_ids,
+        acy.client_billing_entity_id,
         acy.opportunity_id,
         acy.line_item_id,
         null as product_code,
@@ -257,7 +276,11 @@ union_sources as (
 /*=============================================CALCULATE METRICS============================================*/
 final as (
     select
-        * exclude (total_amount),
+        * exclude (total_amount, quantity),
+
+        prepaid_contract_id::varchar != list_prepaid_contract_ids as has_multiple_prepaid_contract_ids,
+
+        quantity as expected_quantity,
 
         case
             when product_code = 'GP End of the Year Report' then date_from_parts(year(product_start_date), 12, 1)

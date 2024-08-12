@@ -25,6 +25,9 @@ final as (
         li.organization_id,
         li.organization_name,
         li.prepaid_contract_id,
+        li.list_prepaid_contract_ids,
+        li.has_multiple_prepaid_contract_ids,
+        li.client_billing_entity_id,
         li.opportunity_id,
         li.line_item_id,
         li.product_code,
@@ -36,7 +39,8 @@ final as (
         li.expected_one_time_revenue,
         li.expected_monthly_recurring_revenue + li.expected_one_time_revenue as expected_revenue,
         li.quantity_type,
-        li.expected_primary_recurring_quantity
+        li.expected_primary_recurring_quantity,
+        li.expected_quantity,
     from of_line_items as li
         left join month_array as ma
             on
