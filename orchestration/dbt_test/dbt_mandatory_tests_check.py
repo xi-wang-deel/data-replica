@@ -60,11 +60,15 @@ def check_mandatory_test(changed_files: list, is_ci: bool):
                 for model in model_config.get('models', []):
                     for column in model.get('columns', []):
                         tests = column.get('tests', [])
-                        if "unique" in tests and "not_null" in tests:
+                        # For instances where we add an 'where' clause, we treat as dict
+                        unique_test = any(
+                            test == "unique" or (isinstance(test, dict) and "unique" in test) for test in tests)
+                        not_null_test = any(
+                            test == "not_null" or (isinstance(test, dict) and "not_null" in test) for test in tests)
+                        if unique_test and not_null_test:
                             has_tests = True
                             break
-                    if has_tests:
-                        break
+
                 if not has_tests:
                     missing_mandatory_tests.append(model_file)
             else:
