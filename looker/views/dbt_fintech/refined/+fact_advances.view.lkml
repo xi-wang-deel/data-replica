@@ -40,12 +40,12 @@ view: +fact_advances {
 #########################
 
 #{
-  dimension: discount_amount_bucket {
+  dimension: discount_amount_usd_bucket {
     group_label: "4) Buckets and Groups"
     type: string
-    sql: case when ${discount_amount} = 0 then '1. 0'
-              when ${discount_amount} <= 10 then '2. 0-10'
-              when ${discount_amount} > 10 then '3. >10' end;;
+    sql: case when ${discount_amount_usd} = 0 then '1. 0'
+              when ${discount_amount_usd} <= 10 then '2. 0-10'
+              when ${discount_amount_usd} > 10 then '3. >10' end;;
     description: "Buckets based on discount advance amount from 0, 0-10, 10+"
   }
 
@@ -170,7 +170,7 @@ view: +fact_advances {
   measure: total_revenue_paid {
     type: sum
     group_label: "2) Revenue Measures"
-    sql:  ${discount_amount} ;;
+    sql:  ${discount_amount_usd} ;;
     filters: [status: "paid"]
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     drill_fields: [detail*]
@@ -181,7 +181,7 @@ view: +fact_advances {
     type: sum
     group_label: "3) Repayments Measures"
     sql: case
-          when ${is_within_grace_period} then ${advance_amount}
+          when ${is_within_grace_period} then ${advance_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -193,7 +193,7 @@ view: +fact_advances {
     type: sum
     group_label: "3) Repayments Measures"
     sql: case
-          when ${status} not in ('paid','declined','new') then ${advance_amount}
+          when ${status} not in ('paid','declined','new') then ${advance_amount_usd}
         end;;
     filters: [is_within_grace_period: "no"]
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -201,34 +201,34 @@ view: +fact_advances {
     description: "Total settled advance amount outside of grace period"
   }
 
-  measure: total_advance_amount_requested {
+  measure: total_advance_amount_requested_usd {
     type: sum
     group_label: "1) General Measures"
-    sql: ${advance_amount} ;;
+    sql: ${advance_amount_usd} ;;
+    filters: [status: "-new, -declined"]
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    drill_fields: [detail*]
+    description: "Total advance amount requested in USD"
+  }
+
+  measure: total_advance_amount_usd_requested {
+    type: sum
+    group_label: "1) General Measures"
+    sql: ${advance_amount_usd} ;;
     filters: [status: "-new, -declined"]
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     drill_fields: [detail*]
     description: "Total advance amount requested"
   }
 
-  measure: total_advance_amount_requested {
+  measure: total_advance_amount_requested_w_declined_usd {
     type: sum
     group_label: "1) General Measures"
-    sql: ${advance_amount} ;;
-    filters: [status: "-new, -declined"]
-    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
-    drill_fields: [detail*]
-    description: "Total advance amount requested"
-  }
-
-  measure: total_advance_amount_requested_w_declined {
-    type: sum
-    group_label: "1) General Measures"
-    sql: ${advance_amount} ;;
+    sql: ${advance_amount_usd} ;;
     filters: [status: "-new"]
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
     drill_fields: [detail*]
-    description: "Total advance amount requested including declined for business control"
+    description: "Total advance amount requested including declined for business control in USD"
   }
 
   measure: approved_count {
@@ -245,7 +245,7 @@ view: +fact_advances {
     type: average
     value_format_name: decimal_2
     filters: [status: "-new, -declined"]
-    sql: ${advance_amount};;
+    sql: ${advance_amount_usd};;
     drill_fields: [detail*]
     description: "Avg advance amount"
   }
@@ -268,11 +268,11 @@ view: +fact_advances {
     description: "The number of unique contractors"
   }
 
-  measure: total_advance_amount {
+  measure: total_advance_amount_usd {
     type: sum
     group_label: "1) General Measures"
     sql: case
-          when ${status} not in ('new', 'pending', 'declined') then ${advance_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${advance_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -280,11 +280,11 @@ view: +fact_advances {
     description: "Total advance amount with status (excluding discount amount) = new, pending, declined"
   }
 
-  measure: total_purchased_amount {
+  measure: total_purchased_amount_usd {
     group_label: "1) General Measures"
     type: sum
     sql: case
-          when ${status} not in ('new', 'pending', 'declined') then ${purchased_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${purchased_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -292,11 +292,11 @@ view: +fact_advances {
     description: "Total purchased advance amount (including discount amount) with status = new, pending, declined"
   }
 
-  measure: average_advance_amount {
+  measure: average_advance_amount_usd {
     group_label: "1) General Measures"
     type: average
     sql: case
-          when ${status} not in ('new', 'pending', 'declined') then ${advance_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${advance_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -308,7 +308,7 @@ view: +fact_advances {
     group_label: "2) Revenue Measures"
     type: sum
     sql: case
-          when ${status} not in ('new', 'pending', 'declined') then ${discount_amount} + ifnull(${fx_revenue_usd},0)
+          when ${status} not in ('new', 'pending', 'declined') then ${discount_amount_usd} + ifnull(${fx_revenue_usd},0)
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -320,7 +320,7 @@ view: +fact_advances {
     group_label: "2) Revenue Measures"
     type: sum
     sql: case
-          when ${repayment_amount} - ${advance_amount} > 0 then ${repayment_amount} - ${advance_amount}
+          when ${repayment_amount_usd} - ${advance_amount_usd} > 0 then ${repayment_amount_usd} - ${advance_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -328,23 +328,23 @@ view: +fact_advances {
     description: "The sum of repaid discount amount"
   }
 
-  measure: total_purchased_amount_paid {
+  measure: total_purchased_amount_paid_usd {
     group_label: "1) General Measures"
     type: sum
     sql: case
-          when ${status} = 'paid' then ${purchased_amount}
-          else coalesce(${repayment_amount}, 0)
+          when ${status} = 'paid' then ${purchased_amount_usd}
+          else coalesce(${repayment_amount_usd}, 0)
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [detail*]
     description: "The sum of repaid purchased amount"
   }
 
-  measure: total_purchased_amount_active {
+  measure: total_purchased_amount_active_usd {
     group_label: "1) General Measures"
     type: sum
     sql: case
-          when ${status} in ('active') then ${purchased_amount}
+          when ${status} in ('active') then ${purchased_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -352,11 +352,11 @@ view: +fact_advances {
     description: "The sum of purchased amount where status = active"
   }
 
-  measure: total_purchased_amount_overdue {
+  measure: total_purchased_amount_overdue_usd {
     group_label: "1) General Measures"
     type: sum
     sql: case
-          when ${status} in ('overdue') then ${purchased_amount} - ${repayment_amount}
+          when ${status} in ('overdue') then ${purchased_amount_usd} - ${repayment_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -364,12 +364,12 @@ view: +fact_advances {
     description: "The sum of purchased amount where status = overdue minus repaid amount"
   }
 
-  measure: total_purchased_amount_paid_late {
+  measure: total_purchased_amount_paid_late_usd {
     group_label: "1) General Measures"
     type: sum
     sql: case
-          when ${status} in ('overdue') then ${purchased_amount}
-          when ${status} in ('paid') and ${due_raw} < ${settled_raw} then ${purchased_amount}
+          when ${status} in ('overdue') then ${purchased_amount_usd}
+          when ${status} in ('paid') and ${due_raw} < ${settled_raw} then ${purchased_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -381,7 +381,7 @@ view: +fact_advances {
     group_label: "3) Repayments Measures"
     type: sum
     sql: case
-          when ${status} not in ('new', 'pending', 'declined') then ${purchased_amount} - ${repayment_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${purchased_amount_usd} - ${repayment_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -393,7 +393,7 @@ view: +fact_advances {
     group_label: "3) Repayments Measures"
     type: sum
     sql: case
-          when ${status} not in ('new', 'pending', 'declined') then ${advance_amount} - ${repayment_amount}
+          when ${status} not in ('new', 'pending', 'declined') then ${advance_amount_usd} - ${repayment_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -409,7 +409,7 @@ view: +fact_advances {
     group_label: "3) Repayments Measures"
     sql: case
           when ${status} in ('lost') or (${status} = 'overdue' and ${days_in_overdue} >= 17)
-            then ${advance_amount} - ${repayment_amount}
+            then ${advance_amount_usd} - ${repayment_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -421,7 +421,7 @@ view: +fact_advances {
     type: sum
     group_label: "3) Repayments Measures"
     sql: case
-          when ${status} in ('overdue') then ${advance_amount} - ${repayment_amount}
+          when ${status} in ('overdue') then ${advance_amount_usd} - ${repayment_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -436,7 +436,7 @@ view: +fact_advances {
     sql: case
           when ${status} in ('active')
             or ${status} in ('overdue')
-            then ${advance_amount} - ${repayment_amount}
+            then ${advance_amount_usd} - ${repayment_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -449,7 +449,7 @@ view: +fact_advances {
     type: sum
     group_label: "3) Repayments Measures"
     sql: case
-          when ${status} in ('lost', 'overdue') then ${advance_amount} - ${repayment_amount}
+          when ${status} in ('lost', 'overdue') then ${advance_amount_usd} - ${repayment_amount_usd}
           else 0
         end;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
@@ -522,7 +522,7 @@ view: +fact_advances {
   measure: total_amount_repayments {
     type: sum
     group_label: "3) Repayments Measures"
-    sql:  ${repayment_amount} ;;
+    sql:  ${repayment_amount_usd} ;;
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [detail*]
     description: "The amount of repayments"
@@ -544,7 +544,7 @@ view: +fact_advances {
     type: number
     group_label: "1) General Measures"
     label: "% of Advance Limit Taken"
-    sql: ${total_advance_amount} / nullif(${total_advance_limit_amount}, 0) ;;
+    sql: ${total_advance_amount_usd} / nullif(${total_advance_limit_amount}, 0) ;;
     value_format: "0.0%"
     drill_fields: [detail*]
     description: "The percentage of advance limit taken"
@@ -574,7 +574,7 @@ view: +fact_advances {
   measure: total_actual_loss_amount {
     type: sum
     group_label: "2) Revenue Measures"
-    sql:  ${purchased_amount} - ${repayment_amount} ;;
+    sql:  ${purchased_amount_usd} - ${repayment_amount_usd} ;;
     filters: [days_in_overdue: ">30", status: "overdue"]
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0.00,\"K\";$0.00"
     drill_fields: [detail*]

@@ -36,10 +36,10 @@ view: fact_advances {
       declined_time,
       status,
       due_time,
-      advance_amount,
-      discount_amount,
+      advance_amount_usd,
+      discount_amount_usd,
       discount_rate,
-      purchased_amount
+      purchased_amount_usd
     ]
   }
 
@@ -164,18 +164,25 @@ view: fact_advances {
     description: "Target currency for amount exchange from USD"
   }
 
-  dimension: advance_amount {
+  dimension: advance_amount_usd {
     group_label: "3) Amounts and Counts"
     type: number
-    sql: ${TABLE}.advance_amount ;;
-    description: "Total the user would like to borrow in contract's currency"
+    sql: ${TABLE}.advance_amount_usd ;;
+    description: "Total the user would like to borrow in contract's currency, converted to USD."
   }
 
-  dimension: discount_amount {
+  dimension: advance_amount_lc {
     group_label: "3) Amounts and Counts"
     type: number
-    sql: ${TABLE}.discount_amount ;;
-    description: "Total cost of the advance for the user in contract's currency"
+    sql: ${TABLE}.advance_amount_lc ;;
+    description: "Total the user would like to borrow in contract's currency."
+  }
+
+  dimension: discount_amount_usd {
+    group_label: "3) Amounts and Counts"
+    type: number
+    sql: ${TABLE}.discount_amount_usd ;;
+    description: "Total cost of the advance for the user in USD"
   }
 
   dimension: discount_rate {
@@ -185,11 +192,11 @@ view: fact_advances {
     description: "Rate of cost of the advance"
   }
 
-  dimension: purchased_amount {
+  dimension: purchased_amount_usd {
     group_label: "3) Amounts and Counts"
     type: number
-    sql: ${TABLE}.purchased_amount ;;
-    description: "Total amount the user has to repay in contract's currency"
+    sql: ${TABLE}.purchased_amount_usd ;;
+    description: "Total amount the user has to repay in USD"
   }
 
   dimension: limit_amount {
@@ -241,10 +248,10 @@ view: fact_advances {
     description: "Days until the advance gets fully repaid after withdrawn date"
   }
 
-  dimension: repayment_amount {
+  dimension: repayment_amount_usd {
     group_label: "3) Amounts and Counts"
     type: number
-    sql: ${TABLE}.repayment_amount ;;
+    sql: ${TABLE}.repayment_amount_usd ;;
     description: "Total repayment amount via transactions"
   }
 
@@ -577,4 +584,4 @@ view: fact_advances {
 
 #}
 
-}
+  }
