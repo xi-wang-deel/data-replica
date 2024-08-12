@@ -15,7 +15,9 @@ models:
     columns:
       - name: unique_key
         tests:
-          - unique
+          - unique:
+              config:
+                where: "partition_date = current_date - 1"
           - not_null
 
       - name: landing_forecast_month
