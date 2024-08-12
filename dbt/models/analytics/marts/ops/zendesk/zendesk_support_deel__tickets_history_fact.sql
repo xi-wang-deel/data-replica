@@ -134,9 +134,15 @@ final as (
         max(case when tfh.field_name = 'status' then tfh.field_updated_at end) as last_updated_status,
         max(case when tfh.field_name = 'assignee_id' then tfh.field_updated_at end) as last_updated_by_assignee,
         max(case when tfh.field_name = 'requester_id' then tfh.field_updated_at end) as last_updated_by_requester,
-        coalesce(
+        greatest_ignore_nulls(
             max(case when tfh.field_name = 'status' and tfh.field_value_raw = 'solved' then tfh.field_updated_at end),
-            max(case when tfh.field_name = 'status' and tfh.field_value_raw = 'closed' then tfh.field_updated_at end)
+            max(case
+                when
+                    tfh.field_name = 'status'
+                    and tfh.field_value_raw = 'closed'
+                    and tfh.previous_field_value != 'solved'
+                    then tfh.field_updated_at
+            end)
         ) as solved,
         min(case when tfh.field_name = 'status' and tfh.field_value_raw = 'solved' then tfh.field_updated_at end) as first_solved,
         min(case when tfh.field_name = 'status' and tfh.field_value_raw in ('solved', 'closed') then tfh.field_updated_at end)
