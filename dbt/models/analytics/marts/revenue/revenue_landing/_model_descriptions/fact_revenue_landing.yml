@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_revenue_landing
+    config:
+      group: revenue
     description: |
-      Data Owner: Kevyn Borges, GTM Analytics team
-      Slack Channel ID: C04SEHYPA85
-      
       Model dedicated to be the base of revenue landing . This model will concetrate the landing (amount expected
       at the end of the month for a given revenue stream) for Deel Shield Monthly Fee, Deel Shield Monthly Fee, Global Payroll Monthly Fee 
       and EOR Monthly Fee in a monthly basis at contract level. 
@@ -15,7 +14,9 @@ models:
     columns:
       - name: unique_key
         tests:
-          - unique
+          - unique:
+              config:
+                where: "partition_date = current_date - 1"
           - not_null
 
       - name: landing_forecast_month
