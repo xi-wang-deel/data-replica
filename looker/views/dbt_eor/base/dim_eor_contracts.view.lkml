@@ -1076,8 +1076,8 @@ view: dim_eor_contracts {
       week,
       month
     ]
-    sql: ${TABLE}.sow_end_date ;;
-    description: ""
+    sql: ${TABLE}.end_date ;;
+    description: "Date when the employment ends. In case of missing the end date, the expected end date will be stored"
   }
 
   dimension: eor_expected_pay_date {
