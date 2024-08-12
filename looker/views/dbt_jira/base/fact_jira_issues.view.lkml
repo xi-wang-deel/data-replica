@@ -4061,6 +4061,16 @@ dimension_group: sla_starting_timer{
     Business Owner: georgi.tomov@deel.com"
   }
 
+  dimension: customfield_15156_operational_feedback_type {
+    type: string
+    label: "Operational Feedback Type"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_15156_operational_feedback_type ;;
+    description: "Service Desk:  Select the type of Operational Feedback  -
+    Source: JIRA  - customfield_15156 -
+    Business Owner: marina.lima@deel.com."
+  }
+
   dimension: is_case_remediated {
     type: string
     label: "R&C case remediated?"

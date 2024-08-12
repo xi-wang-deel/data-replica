@@ -195,6 +195,19 @@ view: tickets_history_fact {
     sql:${TABLE}.first_solved_or_closed ;;
   }
 
+  dimension_group: first_open {
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+    ]
+    sql:${TABLE}.first_open ;;
+  }
+
   dimension_group: first_solved_by_ex {
     type: time
     datatype: timestamp

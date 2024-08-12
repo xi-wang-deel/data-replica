@@ -717,6 +717,18 @@ view: +tickets {
 
   #### TIME TO X fields ####
 
+  dimension: trt_start_timestamp {
+    type: date_time
+    sql:
+        case
+            when ${has_scheduled_call_tag} or ${via_channel} = 'calcom'
+              then ${tickets_history_fact.first_open_raw}
+            else ${created_raw}
+        end;;
+    hidden: yes
+    description: "TRT start timestamp. Normally this is the ticket created timestamp, but for scheduled calls this is timestamp the ticket is first opened."
+  }
+
   dimension: days_to_solve {
     type: number
     sql: 1.00 * DATEDIFF(day, ${created_date}, ${tickets_history_fact.solved_date}) ;;
@@ -837,14 +849,14 @@ view: +tickets {
 
   dimension: hours_to_solve {
     type: number
-    sql: 1.00 * DATEDIFF(hour, ${created_raw},  ${tickets_history_fact.solved_raw}) ;;
+    sql: 1.00 * DATEDIFF(hour, ${trt_start_timestamp},  ${tickets_history_fact.solved_raw}) ;;
     group_label: "Processing times"
     description: "Hs between ticket Creation & Solved"
   }
 
   dimension: minutes_to_solve {
     type: number
-    sql: 1.00 * DATEDIFF(minute, ${created_raw},${tickets_history_fact.solved_raw}) ;;
+    sql: 1.00 * DATEDIFF(minute, ${trt_start_timestamp},${tickets_history_fact.solved_raw}) ;;
     group_label: "Processing times"
     description: "Minutes between ticket Creation & Solved"
   }

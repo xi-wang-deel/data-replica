@@ -368,6 +368,20 @@ view: tickets{
     description: "Is true if a ticket has been escalated to JIRA in ZD. Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
   }
 
+  dimension: is_variance_used {
+    type: yesno
+    group_label: "Tags"
+    sql: ${TABLE}.is_variance_used ;;
+    description: "True if variance_used tag has been added to the ticket"
+  }
+
+  dimension: is_variance_reason_unclear {
+    type: yesno
+    group_label: "Tags"
+    sql: ${TABLE}.is_variance_reason_unclear ;;
+    description: "True if variance_reason_unclear tag has been added to the ticket"
+  }
+
   dimension: is_escalated_to_jira_eng_l3 {
     label: "Is JIRA Escalated to Eng (L3)?"
     type: yesno
