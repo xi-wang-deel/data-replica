@@ -36,7 +36,10 @@ with base_revenue as ( -- child invoice IC and EOR revenue
 
     from {{ ref('fact_revenues_base') }}
     where
-        revenue_category in ('EOR', 'Contractor fees', 'EOR immigration fees', 'TravelInsurance')
+        revenue_category in (
+            'EOR', 'Contractor fees', 'Global payroll', 'EOR immigration fees', 'TravelInsurance',
+            'WeWork Access Fee', 'hofyEquipment'
+        )
         and invoice_id is not null
     group by all
 ),
@@ -53,7 +56,7 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
                 'gp_offcycle_modifications_or_rerun_fee', 'gp_payroll_offboarding_fee', 'gp_add_on_fee',
                 'gp_payroll_entity_setup_fee', 'gp_parallel_run_fee', 'foreign_currency_contract_fee',
                 'anytime_payroll_fee', 'off_boarding_fee', 'wework_access', 'hofy_equipment_monthly_subscription_fee',
-                'health_insurance_fee', 'hofy_equipment_termination_fee'
+                'health_insurance_fee', 'hofy_equipment_termination_fee', 'gp_yearly_closing_fee', 'pension_fee'
             )
             or description in ('Extra management fee for local payment'),
             false
@@ -255,10 +258,15 @@ base_invoices as ( --select child invoices
 
     where
         i.is_parent_invoice = false
-        and i.status in ('paid', 'cancelled', 'refunded', 'skipped', 'processing')
         and i.amount > 0 -- saas fees
         and sd_remove.shield_child_invoice_id is null --removing the duplicate shield invoice
-        and (ibis.invoice_id is not null or sd.type = 'shield_without_parent_invoice_id') --child invoice with paid parent OR internal (shield) child invoice without parent
+        and i.status in ('paid', 'cancelled', 'refunded', 'skipped', 'processing', 'pending')
+        -- exceptions, without parent invoice_id
+        and (
+            ibis.invoice_id is not null  --child invoice with paid parent
+            or (ibis.invoice_id is null and sd.type = 'shield_without_parent_invoice_id') --internal (shield) child invoice without parent
+            or (i.status in ('pending') and i.type = 'EOR_MANAGEMENT_FEE' and ibis.invoice_id is null) --  pending child invoices with revenue, and without parent invoice. Only Applicable for eor_management_fee
+        )
 ),
 
 base_tms as ( -- select tms provider per invoice
