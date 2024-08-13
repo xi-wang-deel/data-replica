@@ -149,3 +149,13 @@ Date when the employment ends
 {% docs int_employment_terms__scope %}
 Employment scope
 {% enddocs %}
+
+{% docs int_employment_terms__annualized_earnings %}
+It is the annualized amount, in local currency, for the contract's earnings based in the paid invoices 
+for the last three months from the last paid invoice.
+{% enddocs %}
+
+{% docs int_employment_terms__annualized_earnings_usd %}
+It is the annualized amount, in USD, for the contract's earnings based in the paid invoices 
+for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd)
+{% enddocs %}

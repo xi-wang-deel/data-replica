@@ -287,24 +287,32 @@ employment_terms as (
 ),
 
 /*
-    CTEs for annualized compensation/salary in local
+    CTEs for annualized compensation/salary in local currency
  */
 
-annualized_comp as ( -- hourly EOR contracts have annual comp in public.hris_employments
+non_eor_annualized_comp as ( -- hourly EOR contracts have annual comp in public.hris_employments
     select
         unique_key,
+        contract_type,
         case
+            when contract_type in ('payg_milestones', 'payg_tasks') then null --removing PAYG variable contracts from logic
             when (compensation_scale = 'biweekly' or compensation_scale = 'semimonthly') then round(52.143 / 2 * compensation_rate, 2) --1y= 52.143 weeks x 2
             when compensation_scale = 'daily' then round(260 * compensation_rate, 2) --1y= 260 working days excluding public holidays
             when compensation_scale = 'monthly' then round(12 * compensation_rate, 2) --1y= 12 months
             when compensation_scale = 'weekly' then round(52.143 * compensation_rate, 2) --1y= 52.143 weeks
             when compensation_scale = 'annual' then compensation_rate
-            when compensation_scale = 'hourly' and contract_type = 'ongoing_time_based' --ongoing_time_based contract type has a fixed rate based in payment_frequency instead of the compensation_scale
-                then
-                    case
-                        when (payment_cycle_scale = 'biweekly' or payment_cycle_scale = 'semimonthly') then round(52.143 * 2 * compensation_rate, 2)
-                        when payment_cycle_scale = 'monthly' then round(12 * compensation_rate, 2)
-                    end --custom scale
+            when compensation_scale = 'hourly' then
+                case
+                    when contract_type = 'ongoing_time_based' --ongoing_time_based contract type has a fixed rate based in payment_frequency instead of the compensation_scale
+                        then
+                            case
+                                when
+                                    (payment_cycle_scale = 'biweekly' or payment_cycle_scale = 'semimonthly')
+                                    then round(52.143 / 2 * compensation_rate, 2)
+                                when payment_cycle_scale = 'monthly' then round(12 * compensation_rate, 2)
+                            end --custom scale
+                    when contract_type = 'pay_as_you_go_time_based' then round(5 * 8 * 52.143 * compensation_rate, 2) --defined with salary insights team to fix the value to be 5days*8hours*52.143weeks of work per year
+                end
         end as annualized_compensation_estimated
 
     from employment_terms
@@ -314,6 +322,7 @@ annualized_comp as ( -- hourly EOR contracts have annual comp in public.hris_emp
 hourly_eor_annualized_comp as (
     select
         employment_terms.unique_key,
+        employment_terms.contract_type,
         base_hris_employments.compensation_rate as annualized_compensation_estimated
     from employment_terms
         left join base_hris_employments
@@ -325,7 +334,7 @@ hourly_eor_annualized_comp as (
 
 union_annualized_comp as (
     select *
-    from annualized_comp
+    from non_eor_annualized_comp
     union all
     select *
     from hourly_eor_annualized_comp
@@ -335,10 +344,13 @@ union_annualized_comp as (
     CTEs for compensation/salary in USD
  */
 
-usd_comp as (
+compensation_local_and_usd as (
     select
         e.unique_key,
+        e.contract_type,
+        e.compensation_rate,
         round(e.compensation_rate / fx_t.fx_rate, 2) as compensation_rate_usd,
+        a.annualized_compensation_estimated,
         round(a.annualized_compensation_estimated / fx_t.fx_rate, 2) as annualized_compensation_estimated_usd
 
     from employment_terms as e
@@ -348,6 +360,52 @@ usd_comp as (
             on
                 current_date() = fx_t.conversion_date
                 and e.compensation_currency = fx_t.to_currency
+),
+
+/*
+    CTEs to add annualized earnings for each contract in local currency and USD.
+    Annualized earnings is the same as annualized compensation for non-PAYG contracts;
+    For PAYG contracts, annualized earnings is defined based in the average of last 3 invoices.
+    Annualized earnings was created to estimate the annual compensation for PAYG based in invoice and compare with the value based in their rates
+ */
+
+last_paid_invoice as (
+    select
+        contract_id,
+        max(paid_at) as last_invoice_paid_at
+    from {{ ref('base_invoices') }}
+    where status = 'paid'
+    group by contract_id
+),
+
+avg_invoices as (
+    select
+        i.contract_id,
+        avg(i.amount) as avg_paid_invoice,
+        avg(i.amount_usd) as avg_paid_invoice_usd
+    from {{ ref('base_invoices') }} as i
+        inner join last_paid_invoice as lpi
+            on i.contract_id = lpi.contract_id
+        left join contracts as c
+            on i.contract_id = c.contract_id
+    where
+        c.contract_type in ('payg_tasks', 'payg_milestones', 'pay_as_you_go_time_based')
+        -- getting all paid invoices in the last 3 months for each contract
+        and date_trunc(month, i.paid_at) between date_trunc(month, lpi.last_invoice_paid_at)
+        - interval '2 MONTH' and date_trunc(month, lpi.last_invoice_paid_at)
+    group by i.contract_id
+),
+
+annualized_earnings as (
+    select
+        e.unique_key,
+        /* getting the monthly avg invoice based in the avg of all invoices in the contract's last three months */
+        invoices.avg_paid_invoice / 3 as avg_paid_invoice,
+        invoices.avg_paid_invoice_usd / 3 as avg_paid_invoice_usd
+    from employment_terms as e
+        left join avg_invoices as invoices
+            on e.contract_id = invoices.contract_id
+
 ),
 
 final as (
@@ -372,7 +430,10 @@ final as (
         employment_terms.employment_term_status,
         employment_terms.name,
         employment_terms.job_title,
+        cjc.job_title_clean,
         {{ generate_job_title_group('employment_terms.job_title') }} as job_title_group, -- field used by AI team
+        cjc.job_title_clean_grouped,
+        cjc.seniority_level_clean,
         employment_terms.scope,
         employment_terms.state,
         employment_terms.country,
@@ -381,16 +442,22 @@ final as (
         employment_terms.compensation_currency,
 
         -- Numerics
-        employment_terms.compensation_rate,
-        ac.annualized_compensation_estimated,
-        usd_comp.compensation_rate_usd,
-        usd_comp.annualized_compensation_estimated_usd,
+        compensation.compensation_rate,
+        compensation.annualized_compensation_estimated,
+        compensation.compensation_rate_usd,
+        compensation.annualized_compensation_estimated_usd,
+        /* Annual earnings will be the annual compensation for non-PAYG contracts */
+        round(coalesce(earnings.avg_paid_invoice * 12, compensation.annualized_compensation_estimated), 2) as annualized_earnings,
+        round(coalesce(earnings.avg_paid_invoice_usd * 12, compensation.annualized_compensation_estimated_usd), 2) as annualized_earnings_usd,
 
         -- Booleans
         coalesce(employment_terms.is_primary, false) as is_primary,
         coalesce(employment_terms.compensation_scale = 'hourly', false) as is_hourly_compensation,
         iff(employment_terms.employment_term_status = 'active', true, false) as is_active_employment_term,
         employment_terms.is_missing_contract,
+        cjc.is_seniority_level_reliable,
+        cjc.is_seniority_level_extracted,
+        cjc.is_job_title_extracted,
 
         -- Dates
         employment_terms.start_date,
@@ -400,12 +467,14 @@ final as (
         employment_terms.employment_term_effective_date
 
     from employment_terms
-        left join union_annualized_comp as ac
-            on employment_terms.unique_key = ac.unique_key
-        left join usd_comp
-            on employment_terms.unique_key = usd_comp.unique_key
+        left join compensation_local_and_usd as compensation
+            on employment_terms.unique_key = compensation.unique_key
+        left join annualized_earnings as earnings
+            on employment_terms.unique_key = earnings.unique_key
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on employment_terms.client_legal_entity_id = le.legal_entity_id
+        left join {{ ref('stg_dbt_machine_learning__contract_jobtitle_cleaned') }} as cjc
+            on employment_terms.unique_key = cjc.unique_key
 )
 
 select *
