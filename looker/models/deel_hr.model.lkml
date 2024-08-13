@@ -361,6 +361,13 @@ explore: deel_time_tracking_new {
     relationship: many_to_one
     sql_on: ${dim_contracts.organization_id} = ${organization.id} ;;
   }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_time_tracking_new.contract_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
 }
 
 explore: fact_zavvy_assignments {
