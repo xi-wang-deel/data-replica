@@ -51,7 +51,8 @@ TABLES_TO_EXPORT = {
     "s3_product_recs_v1": {
         "s3_path": "external_data/product_recommendations",
         "is_delta": False,
-    }
+        "file_size": 5242880,
+    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
@@ -59,7 +60,7 @@ TABLES_TO_EXPORT = {
 #       or separate into different dags??
 
 
-def extract_delta(start_date, end_date, table_name, s3_path, is_delta):
+def extract_delta(start_date, end_date, table_name, s3_path, is_delta, file_size=10485760):
     """Runs the dbt model to build the daily extraction table and outputs unload to s3 query"""
     # imports inside the function according to AF's best practices
     import os
@@ -89,7 +90,7 @@ def extract_delta(start_date, end_date, table_name, s3_path, is_delta):
         FILE_FORMAT = (FORMAT_NAME ='csv_pipe_separated' )
         OVERWRITE = TRUE
         HEADER=TRUE
-        max_file_size=10485760;
+        max_file_size={file_size};
     """
     logging.info(f"DBT Command:  {dbt_cmd}")
     return_code, output = exe_cmd(dbt_cmd)
@@ -135,6 +136,8 @@ for table, configs in TABLES_TO_EXPORT.items():
             "table_name": table,
             "s3_path": configs["s3_path"],
             "is_delta": configs["is_delta"],
+            "file_size": configs.get("file_size", 10485760)
+
         },
     )
 
