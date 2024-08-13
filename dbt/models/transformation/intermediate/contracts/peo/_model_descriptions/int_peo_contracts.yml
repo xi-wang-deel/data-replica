@@ -513,3 +513,43 @@ models:
       - name: prism_contract_status_started_at
         description: |
           {{ doc("int_peo_contracts__prism_contract_status_started_at") }}
+
+      - name: peo_csa_signed_at
+        description: |
+          {{ doc("int_peo_contracts__peo_csa_signed_at") }}
+
+      - name: step_bank_details_completed_at
+        description: |
+          {{ doc("int_peo_contracts__step_bank_details_completed_at") }}
+
+      - name: step_additional_details_completed_at
+        description: |
+          {{ doc("int_peo_contracts__step_additional_details_completed_at") }}
+
+      - name: step_compliance_documents_completed_at
+        description: |
+          {{ doc("int_peo_contracts__step_compliance_documents_completed_at") }}
+
+      - name: invitation_email_sent_at
+        description: |
+          {{ doc("int_peo_contracts__invitation_email_sent_at") }}
+
+      - name: services_selected_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__services_selected_timestamp") }}
+
+      - name: ghq_started_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ghq_started_timestamp") }}
+
+      - name: ghq_submitted_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ghq_submitted_timestamp") }}
+
+      - name: ru_started_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ru_started_timestamp") }}
+
+      - name: ru_submitted_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ru_submitted_timestamp") }}

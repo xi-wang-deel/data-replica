@@ -13,6 +13,7 @@ sources:
       - name: client_methods
       - name: client_balance_transactions
       - name: contract
+      - name: contractevents
       - name: contractfiles
       - name: contractorfiles
       - name: contractrequirements

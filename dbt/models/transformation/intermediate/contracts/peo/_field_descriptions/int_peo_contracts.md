@@ -247,3 +247,23 @@ Date when first payroll was issued for the PEO contract
 {% docs int_peo_contracts__prism_contract_status_started_at %}
 Timestamp when the PEO contract status was turned to 'STARTED' on Prism
 {% enddocs %}
+
+{% docs int_peo_contracts__peo_csa_signed_at %}
+Timestamp when the client associated with the contract signed the PEO Client Service Agreement
+{% enddocs %}
+
+{% docs int_peo_contracts__step_bank_details_completed_at %}
+Timestamp when Bank Details onboarding step was completed
+{% enddocs %}
+
+{% docs int_peo_contracts__step_additional_details_completed_at %}
+Timestamp when Additional Details onboarding step was completed
+{% enddocs %}
+
+{% docs int_peo_contracts__step_compliance_documents_completed_at %}
+Timestamp when Compliance Documents onboarding step was completed
+{% enddocs %}
+
+{% docs int_peo_contracts__invitation_email_sent_at %}
+Timestamp when the invitation email was sent to the PEO worker.
+{% enddocs %}

@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract_events
+    config:
+      group: eor
+    description:  |
+        
+        Table storing the events related to a contract and by who did the action
+
+    columns:
+      - name: contract_event_id
+        description: |
+          {{ doc("stg_deel_public__contract_events__contract_event_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: admin_user_id
+        description: |
+          {{ doc("stg_deel_public__contract_events__admin_user_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__contract_events__contract_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__contract_events__profile_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__contract_events__public_id") }}
+
+      - name: email_address
+        description: |
+          {{ doc("stg_deel_public__contract_events__email_address") }}
+
+      - name: payload_type
+        description: |
+          {{ doc("stg_deel_public__contract_events__payload_type") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__contract_events__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__contract_events__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__contract_events__updated_at") }}

@@ -32,7 +32,8 @@ with final as (
         -- Prospects
         pp.peo_prospect_id,
         {{ dbt_utils.star(from=ref('int_peo_prospects'),
-                  except=['peo_prospect_id'],
+                  except=['peo_prospect_id', 'services_selected_at', 'ghq_started_at', 'ghq_submitted_at',
+                          'risk_underwriting_started_at', 'risk_under_writing_submitted_at'],
                           relation_alias = 'pp', prefix = 'PROSPECTS_') }}
 
     from {{ ref('int_peo_contracts') }} as contracts

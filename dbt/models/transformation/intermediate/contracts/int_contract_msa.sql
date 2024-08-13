@@ -73,8 +73,8 @@ gp_and_peo_msa as (
         null as msa_template_name,
         null as msa_has_attachment,
         c2.effective_date as msa_effective_date,
-        null as msa_deel_signed_at,
-        null as msa_client_signed_at,
+        c2.contractor_signed_at as msa_deel_signed_at,
+        c2.client_signed_at as msa_client_signed_at,
         null as is_offboarding_fee_required,
         c2.created_at as msa_created_at,
         c2.updated_at as msa_updated_at

@@ -156,7 +156,21 @@ email_invitation as (
 
     from {{ ref('stg_aws_emails') }}
     where email_template_name = 'PEO_EMPLOYEE_SIGNUP_INVITATION'
-    qualify row_number() over (partition by lower(email_address) order by email_created_at desc) = 1
+    qualify row_number() over (partition by lower(email_address) order by email_created_at) = 1
+),
+
+email_invitation_alt as ( -- Alternative CTE to retrieve email invitations in case the previous CTE doesn't work
+
+    select
+        contract_id,
+        min_by(email_address, created_at) as email_address,
+        min(created_at) as email_created_at
+    from {{ ref('stg_deel_public__contract_events') }}
+    where
+        type = 'EMAIL_SENT'
+        and payload_type = 'PEO_EMPLOYEE_SIGNUP_INVITATION'
+    group by 1
+
 ),
 
 compliance_documents as (
@@ -275,13 +289,41 @@ onboarding_steps as (
     select
         base_contracts.deel_contract_id,
         max(case when onboarding_steps.name = 'add_bank_details' then onboarding_steps.status end) as bank_details_status,
+        max(
+            case
+                when
+                    onboarding_steps.name = 'add_bank_details' and onboarding_steps.status = 'done'
+                    then coalesce(st.created_at, onboarding_steps.ended_at)
+            end
+        )
+            as step_bank_details_completed_at,
         max(case when onboarding_steps.name = 'additional_details' then onboarding_steps.status end) as additional_details_status,
-        max(case when onboarding_steps.name = 'upload_compliance_documents' then onboarding_steps.status end) as compliance_documents_status
+        max(
+            case
+                when
+                    onboarding_steps.name = 'additional_details' and onboarding_steps.status = 'done'
+                    then coalesce(st.created_at, onboarding_steps.ended_at)
+            end
+        )
+            as step_additional_details_completed_at,
+        max(case when onboarding_steps.name = 'upload_compliance_documents' then onboarding_steps.status end) as compliance_documents_status,
+        max(
+            case
+                when
+                    onboarding_steps.name = 'upload_compliance_documents' and onboarding_steps.status = 'done'
+                    then coalesce(st.created_at, onboarding_steps.ended_at)
+            end
+        )
+            as step_compliance_documents_completed_at
 
     from
         base_contracts
         left join {{ ref('stg_deel_public__employee_onboarding_steps') }} as onboarding_steps
             on base_contracts.deel_contract_id = onboarding_steps.contract_id
+        left join {{ ref('stg_deel_public__employee_onboarding_steps_statuses') }} as st
+            on
+                onboarding_steps.employee_onboarding_step_id = st.employee_onboarding_step_id
+                and st.status = 'done'
     group by 1
 ),
 
@@ -368,6 +410,19 @@ first_payroll as (
             on epe.payroll_event_id = pc.payroll_event_id
     where pc.expected_pay_date <= current_date
     group by 1
+
+),
+
+user_events_per_org as (
+
+    select
+        p.last_organization_id,
+        ue.*
+    from {{ ref('int_peo_user_events_pivoted') }} as ue
+        left join {{ ref('int_profile') }} as p
+            on ue.deel_profile_id = p.profile_id
+    where ue.prism_resource_request_id is null -- Only get per-client events that don't pertain to Prism Resource Requests
+    qualify row_number() over (partition by p.last_organization_id order by ue.services_selected_timestamp) = 1
 
 ),
 
@@ -468,7 +523,8 @@ final as (
         peo_employees.has_accepted_electronic_consent_fill,
         peo_employees.is_waiting_for_ssn,
 
-        iff(coalesce(email_invitation2.email_address, email_invitation.email_address) is not null, true, false) as is_employee_invited_to_deel,
+        coalesce(email_invitation2.email_address, email_invitation.email_address, email_invitation_alt.email_address) is not null
+            as is_employee_invited_to_deel,
         iff(onboarding_steps.additional_details_status = 'done', true, false) as has_additional_details_submitted,
         iff(onboarding_steps.bank_details_status = 'done', true, false) as has_bank_details_submitted,
 
@@ -531,7 +587,22 @@ final as (
 
         sfo.opportunity_close_date as client_salesforce_opportunity_close_date,
 
-        fp.first_payroll_issued_at
+        fp.first_payroll_issued_at,
+
+        msa.msa_client_signed_at as peo_csa_signed_at,
+
+        onboarding_steps.step_bank_details_completed_at,
+        onboarding_steps.step_additional_details_completed_at,
+        onboarding_steps.step_compliance_documents_completed_at,
+
+        least_ignore_nulls(email_invitation.email_created_at, email_invitation2.email_created_at, email_invitation_alt.email_created_at)
+            as invitation_email_sent_at,
+
+        coalesce(ue.services_selected_timestamp, pp.services_selected_at) as services_selected_timestamp,
+        coalesce(ue.ghq_started_timestamp, pp.ghq_started_at) as ghq_started_timestamp,
+        coalesce(ue.ghq_submitted_timestamp, pp.ghq_submitted_at) as ghq_submitted_timestamp,
+        coalesce(ue.ru_started_timestamp, pp.risk_underwriting_started_at) as ru_started_timestamp,
+        coalesce(ue.ru_submitted_timestamp, pp.risk_under_writing_submitted_at) as ru_submitted_timestamp
 
     from
         base_contracts
@@ -545,6 +616,8 @@ final as (
             on base_contracts.employee_email = email_invitation.email_address
         left join email_invitation as email_invitation2
             on base_contracts.invited_email = email_invitation2.email_address
+        left join email_invitation_alt
+            on base_contracts.deel_contract_id = email_invitation_alt.contract_id
         left join compliance_documents_agg
             on base_contracts.deel_contract_id = compliance_documents_agg.deel_contract_id
         left join peo_documents
@@ -569,6 +642,12 @@ final as (
             on base_contracts.deel_contract_oid = fp.contract_oid
         left join {{ ref('int_contract_milestone_dates') }} as mile
             on base_contracts.deel_contract_id = mile.contract_id
+        left join {{ ref('int_contract_msa') }} as msa
+            on base_contracts.deel_contract_id = msa.contract_id
+        left join user_events_per_org as ue
+            on base_contracts.organization_id = ue.last_organization_id
+        left join {{ ref('int_peo_prospects') }} as pp
+            on base_contracts.organization_id = pp.organization_id
 )
 
 select *
