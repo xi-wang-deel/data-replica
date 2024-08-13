@@ -14,6 +14,7 @@ with payment_request_parts as (
         external_id,
         method_uuid,
         method_chain_id,
+        manual_psp,
         automation_status,
         automation_result_message,
         automation_result_name,
@@ -100,7 +101,7 @@ select
     apc.assignee_per_country_user_id,
 
     -- Strings
-    prs.manual_psp,
+    prp.manual_psp,
     prs.legal_entity_name,
     prs.beneficiary_name,
     prs.beneficiary_type,
