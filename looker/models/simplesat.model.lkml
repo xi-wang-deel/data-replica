@@ -9,6 +9,8 @@ include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 include: "../views/dbt_contracts/*/dim_contracts.view.lkml"
+include: "../views/dbt_jira/*/fact_jira_issues.view.lkml"
+include: "../views/dbt_jira/*/+fact_jira_issues.view.lkml"
 include: "../views/dbt_zendesk/base/tickets.view.lkml"
 include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
 
@@ -67,6 +69,14 @@ explore: simplesat_hrx_nps_surveys {
     relationship: many_to_many
     sql_on:  ${account_owner_direct_manager.child_profile_work_email} = ${organization.account_owner_email};;
     fields: [custom_label_manager_email, custom_label_manager_name]
+  }
+
+  join: fact_jira_issues {
+    view_label: "Jira Issues Details"
+    type: left_outer
+    sql_on: ${simplesat_hrx_nps_surveys.issue_key} = ${fact_jira_issues.issue_key} ;;
+    relationship: one_to_one
+    fields: [fact_jira_issues.issues_view_pure_set*]
   }
 
 }
