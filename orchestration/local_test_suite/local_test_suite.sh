@@ -132,6 +132,7 @@ test_scripts=(
     "dbt_test/dbt_dir_test.py"
     "dbt_test/dbt_mandatory_tests_check.py"
     "dbt_test/dbt_schema_test.py"
+    "dbt_test/dbt_groups_check.py"
     # Add more test scripts here
 )
 

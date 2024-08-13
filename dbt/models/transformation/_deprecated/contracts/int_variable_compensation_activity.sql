@@ -33,7 +33,7 @@ last_work_statement_per_contract as (
             on c.contract_id = ws.contract_id
 
     -- filtering for the last work statement of a given contract
-    qualify row_number() over(partition by ws.contract_id order by ws.created_at desc) = 1
+    qualify row_number() over (partition by ws.contract_id order by ws.created_at desc) = 1
 
 ),
 
@@ -55,7 +55,7 @@ variable_compensation_info as (
 
             -- vc has status = 'ACTIVE' and the last workstatement for a given contract has no corresponding record in the vc-ws link table
             when vc.status = 'ACTIVE' and lws.work_statement_id is null then vc.updated_at
-         end as deactivated_at,
+        end as deactivated_at,
         min(ws.client_signed_at) as activated_at
     from {{ ref('stg_deel_public__contract_variable_compensations') }} as vc
         left join {{ ref('stg_deel_public__variable_compensations_work_statements') }} as vcw
@@ -70,7 +70,7 @@ variable_compensation_info as (
     -- removing variable compensation connected to contract tests
     where c.contract_id is not null
 
-    group by 1,2,3,4,5,6,7,8,9,10,11
+    group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
 
 ),
 

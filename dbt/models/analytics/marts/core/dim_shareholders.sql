@@ -17,8 +17,8 @@ with final as (
         s.is_blocked,
         p.created_at as profile_created_at
     from
-        {{ ref('stg_deel_public__shareholders') }} s
-        left join {{ ref('stg_deel_public__profile') }} p
+        {{ ref('stg_deel_public__shareholders') }} as s
+        left join {{ ref('stg_deel_public__profile') }} as p
             on s.identity_profile_id = p.profile_id
 )
 

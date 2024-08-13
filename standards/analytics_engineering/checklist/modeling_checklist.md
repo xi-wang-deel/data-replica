@@ -16,7 +16,7 @@ Let's dive into each step to ensure a seamless modeling experience.
 - [ ] Base models are named / stored by source schema
   - Base models should be developed in the `transformation/staging/base/[schema]` directory and named with the `base_[schema]__[entity]s.sql` convention
 - [ ] Materialize as a `view`
-- [ ] Model owner and descriptions need to be documented in a dedicated `[model_name].yml` file
+- [ ] Models' group assignment and descriptions need to be documented in a dedicated `[model_name].yml` file
 - [ ] Add testing for the Base model
   - **At a minimum, all models should test uniqueness.** We often see duplicate data from external systems, and even our product datasets
 
@@ -29,7 +29,7 @@ Let's dive into each step to ensure a seamless modeling experience.
   - Filter out `_fivetran_deleted` and `deleted_at`
   - Unpack semi-structured data to dedicated columns, and avoid passing semi-structured columns downstream
 - [ ] Add documentation for the Staging model and each column ingested from the source
-  - Model owner and descriptions need to be documented in a dedicated `[model_name].yml` file. We store all `.yml` files in a single `_model_descriptions` subdirectory.
+  - Models' group assignment and descriptions need to be documented in a dedicated `[model_name].yml` file. We store all `.yml` files in a single `_model_descriptions` subdirectory.
   - We create a single `[model_name].md` file per .sql model to store descriptions for source tables. We store all docs files for a schema in a `_field_descriptions` subdirectory
     - Utilize the [Quick Documentation](../documents/documentation_and_tests.md#field-descriptions) in PyCharm to carry over PostgreSQL descriptions
 - [ ] Add testing for the Staging model
@@ -44,7 +44,7 @@ Let's dive into each step to ensure a seamless modeling experience.
   - Reduce the number of `ref`s in your code, utilize `importing CTEs` to reference a model once and reference the CTE in continued usage
 - [ ] Document new fields in a `[model_name].md` file, store these files under the `intermediate/[domain]/_field_descriptions` directory
   - These field descriptions can then be referenced in downstream model `.ymls` that utilize them
-- [ ] Add model descriptions to unique `[model_name].yml` files and store them in the corresponding `_model_descriptions` subdirectory
+- [ ] Add group assignment and model descriptions to unique `[model_name].yml` files and store them in the corresponding `_model_descriptions` subdirectory
 - [ ] Add data validation as required
   - We utilize the Intermediate layer to perform JOINs and complex aggregations, so it's a best practice to at least test a primary key is unique and not_null.
   - In addition, we do transformation in the Intermediate layer that we want to re-use in other places. 
@@ -56,7 +56,7 @@ Let's dive into each step to ensure a seamless modeling experience.
   - Avoid passing semi-structured data objects from the source to downstream models
   - Reduce the number of `ref`s in your code, utilize `importing CTEs` to reference a model once and reference the CTE in continued usage
 - [ ] If you create a field in `ANALYTICS`, document new fields in a `[model_name].md` file in the `marts/[domain]/_field_descriptions` subdirectory 
-- [ ] Add model descriptions to a unique `[model_name].yml` in the `/_model_descriptions` subdirectory for the schema/directory
+- [ ] Add group assignment and model descriptions to a unique `[model_name].yml` in the `/_model_descriptions` subdirectory for the schema/directory
 - [ ] Add data validation as required
   - We utilize the Mart layer to perform JOINs, so it's a best practice to at least test a primary key is unique and not_null.
 
