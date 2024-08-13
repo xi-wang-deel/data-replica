@@ -25,6 +25,10 @@ include: "../views/dbt_contracts/base/*.view.lkml"
 ################
 
 explore: revenues {
+  fields: [ALL_FIELDS*,
+    -fact_invoices.days_paid_after_issue_and_review_cutoff
+  ]
+
   join: revenue_stream {
     from: dim_revenue_stream
     type: full_outer
@@ -200,11 +204,12 @@ explore: revenues {
     sql_on: ${revenues.contract_id} = ${revenue_contracts.contract_id} ;;
   }
 
-  join: dim_legal_entity {
+  join: contract_legal_entity {
+    from: dim_legal_entity
     view_label: "Contract Legal Entity"
     relationship: many_to_one
-    sql_on: ${revenue_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id};;
-    fields: [dim_legal_entity.legal_entity_id, dim_legal_entity.legal_entity_name]
+    sql_on: ${revenue_contracts.client_legal_entity_id} = ${contract_legal_entity.legal_entity_id};;
+    fields: [contract_legal_entity.legal_entity_id, contract_legal_entity.legal_entity_name]
   }
 
   join: contracts {
@@ -228,6 +233,19 @@ explore: revenues {
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.team_id} = ${saas_fees_details.team_id} ;;
+  }
+
+  join: fact_invoices {
+    view_label: "Invoices"
+    relationship: many_to_one
+    sql_on: ${revenues.invoice_id} = ${fact_invoices.invoice_id} ;;
+  }
+
+  join: invoice_recipient_legal_entity {
+    from: dim_legal_entity
+    view_label: "Invoice Recipient Legal Entity"
+    relationship: many_to_one
+    sql_on: ${fact_invoices.recipient_legal_entity_id} = ${invoice_recipient_legal_entity.legal_entity_id} ;;
   }
 
   join: profiles {
