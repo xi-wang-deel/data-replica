@@ -107,8 +107,8 @@ paygroup_organization as (
 child_invoice_total_amount as (
     select
         adjusted_parent_invoice_id as invoice_id,
-        sum(amount) + sum(deel_shield_fee_lc) as sum_child_invoice_amount,
-        sum(amount_usd) + sum(deel_shield_fee_usd) as sum_child_invoice_amount_usd
+        sum(amount) + coalesce(sum(deel_shield_fee_lc), 0) as sum_child_invoice_amount,
+        sum(amount_usd) + coalesce(sum(deel_shield_fee_usd), 0) as sum_child_invoice_amount_usd
     from
         {{ ref('int_fintech_child_invoices') }}
     group by 1
@@ -467,7 +467,7 @@ final as (
         end as fintech_cost_reconciliation,
         round(fintech_cost_reconciliation * tms_fx_rate, 2) as fintech_cost_reconciliation_usd,
         -- parent invoice amount - parent invoice FX shield revenue - child invoice amount (with the shield revenue)
-        i.amount_usd - coalesce(sr.fintech_fx_shield_revenue_usd, 0) - i.sum_child_invoice_amount_usd as parent_child_amount_diff,
+        i.amount_usd - coalesce(sr.fintech_fx_shield_revenue_usd, 0) - coalesce(i.sum_child_invoice_amount_usd, 0) as parent_child_amount_diff,
         -- Booleans
         i.is_parent_invoice,
         t.has_invoice_more_than_1_reconciliation,

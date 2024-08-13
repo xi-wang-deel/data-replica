@@ -1,3 +1,4 @@
+
 # int_fintech_child_invoices_shield
 
 {% docs int_fintech_child_invoices_shield__adjusted_parent_invoice_id %}
@@ -65,4 +66,19 @@ For shield invoices, amount in LC from hourly_report where type = 'service_fee'
 
 {% docs int_fintech_child_invoices_shield__total_shield_service_usd %}
 For shield invoices, amount in USD from hourly_report where type = 'service_fee'
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__extra_shield_source_contract_id %}
+For the old shield invoices (with parent_invoice_id), in some cases the shield management_fee from the hourly report is charged in a different invoice.  
+This is the contract_id corresponding to the amount being charged extra.
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__deel_shield_extra_fee_lc %}
+For the old shield invoices (with parent_invoice_id), in some cases the shield management_fee from the hourly report is charged in a different invoice.  
+This is the amount in LC corresponding to the amount being charged extra.
+{% enddocs %}
+
+{% docs int_fintech_child_invoices_shield__deel_shield_extra_fee_usd %}
+For the old shield invoices (with parent_invoice_id), in some cases the shield management_fee from the hourly report is charged in a different invoice.  
+This is the amount in USD corresponding to the amount being charged extra.
 {% enddocs %}

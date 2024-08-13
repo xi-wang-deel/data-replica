@@ -27,7 +27,9 @@ base_shield_hr_amount_new_logic as ( -- for each invoice and contract, split in 
         round(sum(iff(type in ('refund'), total_usd, 0)), 2) as total_shield_refund_usd,
         round(sum(iff(type in ('refund'), total, 0)), 2) as total_shield_refund_lc,
         round(sum(iff(type in ('management_fee'), total_usd, 0)), 2) as total_shield_management_fee_usd,
-        round(sum(iff(type in ('management_fee'), total, 0)), 2) as total_shield_management_fee_lc
+        round(sum(iff(type in ('management_fee'), total, 0)), 2) as total_shield_management_fee_lc,
+        count(*) as count_hr_report_id,
+        count_hr_report_id = 1 and total_shield_management_fee_usd > 0 as is_extra_management_fee
     from {{ ref('int_hourly_report') }}
     where
         invoice_id in (select invoice_id from base_shield_hr)
@@ -64,13 +66,16 @@ base_new_shield as ( --new shield design from 2023-10 where the internal invoice
         fi_shield.amount_usd as shield_amount_usd,
         fi_shield.payment_method as shield_payment_method,
         row_number() over (partition by fi_shield.invoice_id, fi.contract_id order by fi_shield.amount_usd desc) as shield_rn,
+        row_number() over (partition by fi_shield.invoice_id order by fi.amount_usd desc) as invoice_rn,
 
         sha.total_shield_service_usd,
         sha.total_shield_service_lc,
         sha.total_shield_deposit_usd,
         sha.total_shield_deposit_lc,
         sha.total_shield_refund_usd,
-        sha.total_shield_refund_lc
+        sha.total_shield_refund_lc,
+        sha.total_shield_management_fee_usd,
+        0 as extra_shield_source_contract_id
 
     from {{ ref('int_hourly_report') }} as hr
         left join {{ ref('base_invoices') }} as fi -- internal invoice
@@ -104,13 +109,16 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
         fi.amount_usd as shield_amount_usd,
         fi.payment_method as shield_payment_method,
         row_number() over (partition by fi.invoice_id, i.contract_id order by fi.amount_usd desc) as shield_rn,
+        row_number() over (partition by fi.invoice_id order by fi.amount_usd desc) as invoice_rn,
 
         coalesce(sha.total_shield_service_usd, 0) as total_shield_service_usd,
         coalesce(sha.total_shield_service_lc, 0) as total_shield_service_lc,
         coalesce(sha.total_shield_deposit_usd, 0) as total_shield_deposit_usd,
         coalesce(sha.total_shield_deposit_lc, 0) as total_shield_deposit_lc,
         coalesce(sha.total_shield_refund_usd, 0) as total_shield_refund_usd,
-        coalesce(sha.total_shield_refund_lc, 0) as total_shield_refund_lc
+        coalesce(sha.total_shield_refund_lc, 0) as total_shield_refund_lc,
+        coalesce(sha.total_shield_management_fee_usd, 0) as total_shield_management_fee_usd,
+        extra_sha.shield_source_contract_id as extra_shield_source_contract_id
 
     from {{ ref('base_invoices') }} as i --child internal invoice
         left join {{ ref('base_invoices') }} as p --parent internal invoice
@@ -123,6 +131,11 @@ base_old_shield as ( -- old shield logic (before 2023-10), using the shield_msa_
             on
                 i.invoice_id = sha.shield_source_invoice_id
                 and i.contract_id = sha.shield_source_contract_id
+        left join base_shield_hr_amount_new_logic as extra_sha
+            on
+                fi.invoice_id = extra_sha.invoice_id
+                and extra_sha.is_extra_management_fee = true
+                and extra_sha.shield_source_invoice_id is not null
     where
         i.is_parent_invoice = false
         and i.payment_method = 'internal'
@@ -161,6 +174,8 @@ final as (
         c.shield_parent_invoice_id,
         c.adjusted_parent_invoice_id,
         c.shield_contract_id,
+        iff(c.invoice_rn = 1, c.extra_shield_source_contract_id, null) as extra_shield_source_contract_id,
+
         -- Strings
         c.type,
         c.shield_payment_method,
@@ -177,6 +192,9 @@ final as (
         coalesce(sf.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
         coalesce(sf.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
         count(*) over (partition by c.shield_child_invoice_id) as count_shield_child_invoice,
+        coalesce(sf_extra.deel_shield_fee_lc, 0) as deel_shield_extra_fee_lc,
+        coalesce(sf_extra.deel_shield_fee_usd, 0) as deel_shield_extra_fee_usd,
+
         -- Booleans
         -- Dates
         -- Timestamps
@@ -191,6 +209,11 @@ final as (
                 c.shield_child_invoice_id = sf.invoice_id
                 and c.contract_id = sf.contract_id
                 and c.shield_rn = 1  --if invoice has many shield_child_invoice_id, revenue will be join with the highest amount
+        left join shield_revenue as sf_extra
+            on
+                c.shield_child_invoice_id = sf_extra.invoice_id
+                and c.extra_shield_source_contract_id = sf_extra.contract_id
+                and c.invoice_rn = 1  --if invoice has many shield_child_invoice_id, revenue will be join with the highest amount
     where
         fi.status in ('paid', 'processing')
 )

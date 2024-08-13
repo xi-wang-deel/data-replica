@@ -52,6 +52,8 @@ with final as (
         others_usd,
         deel_shield_fee_lc,
         deel_shield_fee_usd,
+        deel_shield_extra_fee_lc,
+        deel_shield_extra_fee_usd,
         contractor_saas_fees_revenue_lc,
         contractor_saas_fees_revenue_usd,
         contractor_service_fees_revenue_lc,

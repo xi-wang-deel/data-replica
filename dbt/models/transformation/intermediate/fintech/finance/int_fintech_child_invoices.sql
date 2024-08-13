@@ -231,7 +231,9 @@ base_invoices as ( --select child invoices
         sd.shield_payment_method,
         sd.deel_shield_fee_lc as deel_shield_fee_lc,
         sd.deel_shield_fee_usd as deel_shield_fee_usd,
-        sd.type as shield_type
+        sd.type as shield_type,
+        sd.deel_shield_extra_fee_lc,
+        sd.deel_shield_extra_fee_usd
 
     from {{ ref('base_invoices') }} as i
         left join base_parent as ibis
@@ -330,6 +332,8 @@ final as (
         -- revenue
         i.deel_shield_fee_lc,
         i.deel_shield_fee_usd,
+        i.deel_shield_extra_fee_lc,
+        i.deel_shield_extra_fee_usd,
         coalesce(r.contractor_saas_fees_revenue_lc, 0) as contractor_saas_fees_revenue_lc,
         coalesce(r.contractor_saas_fees_revenue_usd, 0) as contractor_saas_fees_revenue_usd,
         coalesce(r.contractor_service_fees_revenue_lc, 0) as contractor_service_fees_revenue_lc,

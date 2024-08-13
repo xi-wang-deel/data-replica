@@ -135,6 +135,14 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_lc") }}
 
+      - name: deel_shield_extra_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_extra_fee_lc") }}
+
+      - name: deel_shield_extra_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_extra_fee_usd") }}    
+
       - name: deel_shield_fee_usd
         description: |
           {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_usd") }}          

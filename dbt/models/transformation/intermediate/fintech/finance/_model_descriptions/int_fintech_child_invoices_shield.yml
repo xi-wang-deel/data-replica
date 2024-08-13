@@ -40,6 +40,10 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices_shield__shield_parent_invoice_id") }}
 
+      - name: extra_shield_source_contract_id
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__extra_shield_source_contract_id") }}          
+
       - name: count_shield_child_invoice
         description: |
           {{ doc("int_fintech_child_invoices_shield__count_shield_child_invoice") }}
@@ -83,6 +87,14 @@ models:
       - name: total_shield_service_usd
         description: |
           {{ doc("int_fintech_child_invoices_shield__total_shield_service_usd") }}
+
+      - name: deel_shield_extra_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_extra_fee_lc") }}
+
+      - name: deel_shield_extra_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_extra_fee_usd") }}          
 
       - name: type
         description: |
