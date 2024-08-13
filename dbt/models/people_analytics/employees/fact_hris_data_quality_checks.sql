@@ -133,7 +133,7 @@ For the columns that can have null values, be aware to use equal_null function i
 ("region", "region",""),
 ("sales_product_line", "sales_product_line",""),
 ("sales_region", "sales_region",""),
-("sales_sales_team", "sales_team",""),
+("sales_sales_team", "sales_team","not(equal_null(lower(trim(ssot_value)),lower(trim(hris_value))))"),
 ("sales_segment", "sales_segment",""),
 ("severance_amount", "hris_termination_severance_amount",""),
 ("ssn_tid", "ssn","not(equal_null(replace(trim(ssot_value),'-'),replace(trim(hris_value),'-')))"),
@@ -258,15 +258,15 @@ and
         (ssot_value is null) as is_ssot_null,
         (hris_value is null) as is_hris_null,
         (ssot_value is null) != (hris_value is null) as is_unique_null,
-        equal_null(trim(ssot_value), trim(hris_value)) as is_entry_equal,
-        
-          {%- if condition == '' %}
-          not(equal_null(trim(ssot_value) ,trim(hris_value)))
+        {%- if condition == '' %}
+          equal_null(trim(ssot_value) ,trim(hris_value))
         {%- else %}
-          {{condition}}
-        {%- endif %}
-        {%- if ssot_column not in can_be_null_columns and hris_column not in ('commission_currency', 'bonus_currency') %}
-        or (concat(ssot_value, hris_value) is null) 
+          not({{condition}})
+        {%- endif %} as is_entry_equal,
+        {%- if ssot_column in can_be_null_columns or hris_column in ('commission_currency', 'bonus_currency')%}
+        not(is_entry_equal)
+        {%- else %}
+        (not(is_entry_equal) or (concat(ssot_value, hris_value) is null))
         {%- endif %}
          as is_entry_wrong,
          {%- if ssot_column in can_be_null_columns %}
