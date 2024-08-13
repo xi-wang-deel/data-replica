@@ -126,14 +126,15 @@ jobs:
           CHANGED_DBT_FILES: ${{ env.CHANGED_DBT_FILES }}
         run: |
           uv pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt
-          dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-          dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+          cd airflow/dags/dbt
+          dbt clean
+          dbt deps
           if [ "${CHANGED_DBT_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
-            dbt compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-            dbt docs generate --no-compile --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+            dbt compile
+            dbt docs generate --no-compile
           else
             echo "Found no dbt files changed/added. Running dbt parse to generate the manifest..."
-            dbt parse --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+            dbt parse
           fi
           
       - name: dbt seed
