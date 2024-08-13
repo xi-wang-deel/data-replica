@@ -366,7 +366,7 @@ models:
 
       - name: start_date
         description: |
-          {{ doc("int_contract_milestone_dates__start_date") }}
+          {{ doc("int_contract_milestone_dates__first_work_date") }}
 
       - name: actual_end_date
         description: |

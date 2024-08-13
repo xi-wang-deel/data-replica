@@ -45,7 +45,7 @@ dimension: has_product {
   measure: count_contracts_ended {
     group_label: "Contracts"
     label: "# Contracts Ended"
-    description: "Count of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
+    description: "Count of contracts that ended (is_contract_ended = true) for an organization in given time period."
     type: number
     sql: ${contracts_ended} ;;
     drill_fields: [detail*, count_contracts_ended]

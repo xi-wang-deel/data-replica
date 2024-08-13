@@ -24,18 +24,24 @@ with date_base as (
     {% endif %}
 ),
 
--- Getting contract activation details
-contract_activation_details as (
+-- Getting contract milestone details
+contract_milestone_details as (
     select
         c.contract_oid,
         c.contract_id,
-        ad.activated_at,
-        ad.deactivated_at,
-        date(least_ignore_nulls(c.created_at, ad.activated_at)) as custom_start_date,
-        date(greatest_ignore_nulls(c.termination_end_date, coalesce(ad.deactivated_at, current_date()))) as custom_end_date
+        mile.created_at,
+        mile.worker_signed_at,
+        mile.client_signed_at,
+        mile.first_work_date,
+        mile.activated_at,
+        mile.deactivated_at,
+        mile.actual_end_date,
+        mile.end_date,
+        date(least_ignore_nulls(c.created_at, mile.activated_at)) as custom_start_date,
+        date(greatest_ignore_nulls(c.termination_end_date, coalesce(mile.deactivated_at, current_date()))) as custom_end_date
     from {{ ref('int_contracts') }} as c
-        left join {{ ref('int_contract_milestone_dates') }} as ad
-            on c.contract_oid = ad.contract_oid
+        left join {{ ref('int_contract_milestone_dates') }} as mile
+            on c.contract_oid = mile.contract_oid
     where c.contract_type_main is not null
 ),
 
@@ -155,11 +161,18 @@ final as (
         contracts.is_usp_embedded_contract,
 
         -- Contract Main Milestones
-        coalesce(contracts.start_date, contracts.effective_date) as start_date,
+        c.first_work_date,
         d.date = c.activated_at::date as is_new,
-        d.date = contracts.start_date as is_first_day_of_work,
-        d.date = contracts.end_date as is_last_day_of_work,
-        contracts.actual_end_date,
+        d.date = c.created_at::date as is_contract_created,
+        d.date = c.worker_signed_at::date as is_worker_signature_completed_on_date,
+        d.date = c.client_signed_at::date as is_client_signature_completed_on_date,
+        d.date = c.first_work_date::date as is_first_day_of_work,
+        d.date = c.end_date::date as is_contract_ended, -- Separate end_date and last_day_of_work. But latter is GP/HRIS only
+        c.created_at,
+        c.worker_signed_at,
+        c.client_signed_at,
+        c.actual_end_date,
+        c.end_date,
         c.activated_at,
         c.deactivated_at,
 
@@ -249,7 +262,7 @@ final as (
         d.date = contracts.termination_end_date as is_terminated,
         d.date = contracts.termination_end_date and contracts.is_termination_addressable = true as is_termination_addressable
     from date_base as d
-        inner join contract_activation_details as c
+        inner join contract_milestone_details as c
             on d.date between date(c.custom_start_date) and date(c.custom_end_date)
         inner join {{ ref('int_contracts') }} as contracts
             on c.contract_oid = contracts.contract_oid

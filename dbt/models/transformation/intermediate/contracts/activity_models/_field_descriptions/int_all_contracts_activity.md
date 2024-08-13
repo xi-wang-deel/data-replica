@@ -57,7 +57,7 @@ Boolean flag to identify if a contract is terminated on a given date. We utilize
 Boolean flag to identify if a contract began work on a given day. This field correlates to the start_date value associated with the contract.
 {% enddocs %}
 
-{% docs int_all_contracts_activity__is_last_day_of_work %}
+{% docs int_all_contracts_activity__is_contract_ended %}
 Boolean flag to identify if a contract stopped work on a given day. This field correlates to the end_date value associated with the contract.
 {% enddocs %}
 
@@ -83,4 +83,16 @@ Shows true if contract is eligible for deel advance. This is only available for 
 
 {% docs int_all_contracts_activity__worker_country %}
 The country which corresponds to the contract of the worker
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__is_contract_created %}
+Boolean indicating if the contract was created on a given date.
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__is_worker_signature_completed_on_date %}
+Boolean indicating if the contract was signed by the worker on a given date.
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__is_client_signature_completed_on_date %}
+Boolean indicating if the contract was signed by the client on a given date.
 {% enddocs %}

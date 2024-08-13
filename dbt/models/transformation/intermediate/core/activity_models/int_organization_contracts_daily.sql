@@ -27,7 +27,7 @@ final as ( -- aggregate and define KPIs for organization active contracts
         -- dont use count distinct - explodes run time
         count(iff(is_active = true, contract_id, null)) as contracts_active_daily,
         count(iff(is_new = true, contract_id, null)) as contracts_new,
-        count(iff(is_last_day_of_work = true, contract_id, null)) as contracts_ended,
+        count(iff(is_contract_ended = true, contract_id, null)) as contracts_ended,
         count(iff(is_terminated = true, contract_id, null)) as terminations_executed,
         count(iff(is_termination_addressable = true, contract_id, null)) as terminations_addressable_executed
     from active_contracts

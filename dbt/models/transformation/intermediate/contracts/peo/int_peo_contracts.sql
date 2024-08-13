@@ -545,7 +545,7 @@ final as (
 
         -- Dates
         base_contracts.birth_date,
-        mile.start_date,
+        mile.first_work_date as start_date,
         mile.expected_end_date,
         mile.actual_end_date,
         mile.end_date,
@@ -555,7 +555,9 @@ final as (
         base_contracts.prism_active_date,
 
         -- Timestamps
-        base_contracts.created_at,
+        mile.created_at,
+        mile.client_signed_at,
+        mile.worker_signed_at,
         base_contracts.updated_at,
         base_contracts.employee_profile_created_at,
         base_contracts.activated_at,

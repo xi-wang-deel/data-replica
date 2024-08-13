@@ -22,7 +22,7 @@ Distinct count of new contracts (activated) for an organization in a given time 
 {% enddocs %}
 
 {% docs int_organization_contracts_daily__contracts_ended %}
-Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period.
+Number of contracts that ended (is_contract_ended = true) for an organization in given time period.
 {% enddocs %}
 
 {% docs int_organization_contracts_daily__terminations_executed %}

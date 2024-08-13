@@ -47,9 +47,9 @@ models:
         description: |
           {{ doc("int_all_contracts_activity__date") }}
 
-      - name: start_date
+      - name: first_work_date
         description: |
-          {{ doc("int_contract_milestone_dates__start_date") }}
+          {{ doc("int_contract_milestone_dates__first_work_date") }}
 
       - name: is_month_last_day_or_now
         description: |
@@ -93,9 +93,9 @@ models:
         description: |
           {{ doc("int_all_contracts_activity__is_first_day_of_work") }}
 
-      - name: is_last_day_of_work
+      - name: is_contract_ended
         description: |
-          {{ doc("int_all_contracts_activity__is_last_day_of_work") }}          
+          {{ doc("int_all_contracts_activity__is_contract_ended") }}          
 
       - name: is_new
         description: |
@@ -168,3 +168,35 @@ models:
       - name: worker_country
         description: |
           {{ doc("int_all_contracts_activity__worker_country") }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__actual_end_date") }}       
+
+      - name: end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__end_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_contract_milestone_dates__created_at") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("int_contract_milestone_dates__client_signed_at") }}
+
+      - name: worker_signed_at
+        description: |
+          {{ doc("int_contract_milestone_dates__worker_signed_at") }}
+
+      - name: is_contract_created
+        description: |
+          {{ doc("int_contract_milestone_dates__is_contract_created") }}
+
+      - name: is_worker_signature_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_worker_signature_completed_on_date") }}
+
+      - name: is_client_signature_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_client_signature_completed_on_date") }}

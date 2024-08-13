@@ -42,7 +42,7 @@ contracts_monthly as (
         iac.compensation_rate_usd,
         iac.annualized_compensation_estimated_usd,
         iac.is_active,
-        iac.start_date,
+        iac.first_work_date as start_date,
         iac.activated_at as activated_at,
         iac.deactivated_at as deactivated_at,
         t.termination_end_date as termination_end_date,

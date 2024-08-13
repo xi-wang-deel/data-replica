@@ -13,13 +13,13 @@ with all_contracts as (
         c.contract_type_group,
         c.contract_type_main,
         c.status,
+        c.contractor_signed_at as worker_signed_at,
         c.client_signed_at,
-        c.contractor_signed_at,
         c.completion_date,
         c.completed_at,
         c.timezone,
         c.created_at,
-        et.start_date,
+        coalesce(et.start_date, c.effective_date) as first_work_date, -- Coalesce in case Employment Terms aren't available
         coalesce(et.expected_end_date, c.completion_date) as expected_end_date,
         coalesce(ct.termination_end_date, et.actual_end_date, c.completed_at) as actual_end_date,
         coalesce(
@@ -35,19 +35,43 @@ with all_contracts as (
             on c.contract_id = ct.contract_id
 ),
 
+status_timestamps as (
+    select
+        contract_id,
+        min(case when status = 'onboarded' then status_updated_at end) as status_onboarded_at
+    from {{ ref('int_contract_statuses_history') }}
+    group by 1
+),
+
+pivoted_onboarding_steps as (
+    select
+        eos.contract_id,
+        max(case when eos.name = 'sign_your_agreement' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
+            as step_sign_your_agreement_completed_at
+    from {{ ref('stg_deel_public__employee_onboarding_steps') }} as eos
+        left join {{ ref('stg_deel_public__employee_onboarding_steps_statuses') }} as st
+            on
+                eos.employee_onboarding_step_id = st.employee_onboarding_step_id
+                and st.status = 'done'
+    group by 1
+),
+
 ic_activation_deactivation as (
     select
         contract_oid,
         contract_id,
         contract_type_group,
         contract_type_main,
-        start_date,
+        created_at,
+        first_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
-        greatest(client_signed_at, contractor_signed_at) as activated_at, -- latest date when both signatures are completed
+        greatest(client_signed_at, worker_signed_at) as activated_at, -- latest date when both signatures are completed
         completed_at as deactivated_at,
-        iff(completed_at is null and client_signed_at is not null and contractor_signed_at is not null, true, false) as is_active_now
+        worker_signed_at,
+        client_signed_at,
+        iff(completed_at is null and client_signed_at is not null and worker_signed_at is not null, true, false) as is_active_now
     from all_contracts
     where
         contract_type_main = 'ic'
@@ -62,9 +86,10 @@ eor_activation_deactivation as (
         c.contract_id,
         c.contract_type_group,
         c.contract_type_main,
+        to_timestamp_ntz(least(bec.created_at, c.created_at, empc.created_at)) as created_at,
         -- For start date, coalesce: Start Date on Employment Terms, Late Start Date on SOW, and Raw Start Date on SOW
         coalesce(
-            c.start_date,
+            c.first_work_date,
             convert_timezone(
                 c.timezone,
                 es.late_start_date
@@ -73,7 +98,7 @@ eor_activation_deactivation as (
                 c.timezone,
                 coalesce(es.start_date, bec.start_date)
             )
-        ) as actual_start_date,
+        )::date as actual_start_date,
         c.expected_end_date,
         c.actual_end_date,
         c.end_date,
@@ -84,7 +109,7 @@ eor_activation_deactivation as (
                 and eors.is_deel = false
                 and (actual_start_date < coalesce(c.completion_date, c.completed_at) or coalesce(c.completion_date, c.completed_at) is null)
                 and c.client_signed_at is not null
-                and c.contractor_signed_at is not null
+                and c.worker_signed_at is not null
                 then to_timestamp_ntz(actual_start_date)
             when eors.is_affiliate = true or eors.is_deel = true
                 then empc.client_signed_at
@@ -96,7 +121,7 @@ eor_activation_deactivation as (
                 and eors.is_deel = false
                 and (actual_start_date < coalesce(c.completion_date, c.completed_at) or coalesce(c.completion_date, c.completed_at) is null)
                 and c.client_signed_at is not null
-                and c.contractor_signed_at is not null
+                and c.worker_signed_at is not null
                 and coalesce(c.completion_date, c.completed_at) <= current_timestamp()
                 then coalesce(c.completion_date, c.completed_at)
             when
@@ -104,6 +129,8 @@ eor_activation_deactivation as (
                 and (eors.is_affiliate = true or eors.is_deel = true)
                 then c.completion_date
         end as deactivated_at,
+        empc.worker_signed_at,
+        c.client_signed_at,
         iff(c.status = 'in_progress', true, false) as is_active_now
     from {{ ref('stg_deel_public__eor_contracts') }} as bec
         left join all_contracts as c
@@ -126,12 +153,15 @@ hris_activation_deactivation as (
         contract_id,
         contract_type_group,
         contract_type_main,
-        start_date,
+        created_at,
+        first_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
         created_at as activated_at, -- activation date when contract is loaded to the HR platform
         to_timestamp_ntz(case when completed_at <= current_timestamp() then completed_at end) as deactivated_at,
+        worker_signed_at,
+        client_signed_at,
         iff((completed_at is null or completed_at > current_timestamp()) and created_at is not null, true, false) as is_active_now
     from all_contracts
     where
@@ -144,12 +174,15 @@ cmod_activation_deactivation as (
         contract_id,
         contract_type_group,
         contract_type_main,
-        start_date,
+        created_at,
+        first_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
         created_at as activated_at, -- activation date when contract is loaded to the HR platform
         to_timestamp_ntz(case when completed_at <= current_timestamp() then completed_at end) as deactivated_at,
+        worker_signed_at,
+        client_signed_at,
         iff((completed_at is null or completed_at > current_timestamp()) and created_at is not null, true, false) as is_active_now
     from all_contracts
     where
@@ -162,16 +195,23 @@ gp_activation_deactivation as (
         c.contract_id,
         c.contract_type_group,
         c.contract_type_main,
-        c.start_date,
+        c.created_at,
+        c.first_work_date,
         c.expected_end_date,
         c.actual_end_date,
         c.end_date,
         to_timestamp_ntz(gp.first_cycle_start_date) as activated_at, -- activation date based on deel starts doing payroll
         to_timestamp_ntz(gp.last_cycle_end_date) as deactivated_at, -- deactivation date based on deel stops doing payroll
+        to_timestamp_ntz(pos.step_sign_your_agreement_completed_at) as worker_signed_at,
+        to_timestamp_ntz(msa.msa_client_signed_at) as client_signed_at,
         iff(current_timestamp() between gp.first_cycle_start_date and gp.last_cycle_end_date, true, false) as is_active_now
     from {{ ref('int_deel_employment_enriched') }} as gp
         left join all_contracts as c
             on gp.contract_oid = c.contract_oid
+        left join pivoted_onboarding_steps as pos
+            on gp.contract_id = pos.contract_id
+        left join {{ ref('int_contract_msa') }} as msa
+            on gp.contract_id = msa.contract_id
     where
         c.contract_type_main = 'gp'
 ),
@@ -182,16 +222,21 @@ peo_activation_deactivation as (
         c.contract_id,
         c.contract_type_group,
         c.contract_type_main,
-        coalesce(c.start_date, peo.peo_start_date) as start_date,
+        to_timestamp_ntz(least(peo.created_at, c.created_at)) as created_at,
+        coalesce(c.first_work_date, peo.peo_start_date) as first_work_date,
         c.expected_end_date,
         coalesce(c.actual_end_date, to_timestamp_ntz(peo.deactivated_at)) as peo_actual_end_date,
         coalesce(peo_actual_end_date, c.expected_end_date) as end_date,
         to_timestamp_ntz(peo.activated_at) as activated_at,
         to_timestamp_ntz(peo.deactivated_at) as deactivated_at,
+        to_timestamp_ntz(st.status_onboarded_at) as worker_signed_at,
+        c.client_signed_at,
         iff(peo.deactivated_at is null and peo.activated_at < current_timestamp, true, false) as is_active_now
     from {{ ref('stg_deel_peo__peo_contracts') }} as peo
         left join all_contracts as c
             on peo.deel_contract_oid = c.contract_oid
+        left join status_timestamps as st
+            on peo.deel_contract_id = st.contract_id
     where
         c.contract_type_main = 'peo'
 ),
@@ -203,12 +248,15 @@ final as (
         contract_id,
         contract_type_group,
         contract_type_main,
-        start_date,
+        created_at,
+        first_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
         activated_at,
         deactivated_at,
+        worker_signed_at,
+        client_signed_at,
         is_active_now
     from ic_activation_deactivation
 
@@ -219,12 +267,15 @@ final as (
         contract_id,
         contract_type_group,
         contract_type_main,
-        actual_start_date as start_date,
+        created_at,
+        actual_start_date as first_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
         activated_at,
         deactivated_at,
+        worker_signed_at,
+        client_signed_at,
         is_active_now
     from eor_activation_deactivation
 
@@ -235,12 +286,15 @@ final as (
         contract_id,
         contract_type_group,
         contract_type_main,
-        start_date,
+        created_at,
+        first_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
         activated_at,
         deactivated_at,
+        worker_signed_at,
+        client_signed_at,
         is_active_now
     from hris_activation_deactivation
 
@@ -251,12 +305,15 @@ final as (
         contract_id,
         contract_type_group,
         contract_type_main,
-        start_date,
+        created_at,
+        first_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
         activated_at,
         deactivated_at,
+        worker_signed_at,
+        client_signed_at,
         is_active_now
     from cmod_activation_deactivation
 
@@ -267,12 +324,15 @@ final as (
         contract_id,
         contract_type_group,
         contract_type_main,
-        start_date,
+        created_at,
+        first_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
         activated_at,
         deactivated_at,
+        worker_signed_at,
+        client_signed_at,
         is_active_now
     from gp_activation_deactivation
 
@@ -283,12 +343,15 @@ final as (
         contract_id,
         contract_type_group,
         contract_type_main,
-        start_date,
+        created_at,
+        first_work_date,
         expected_end_date,
         peo_actual_end_date as actual_end_date,
         end_date,
         activated_at,
         deactivated_at,
+        worker_signed_at,
+        client_signed_at,
         is_active_now
     from peo_activation_deactivation
 

@@ -188,7 +188,7 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     label: "# Ended Contracts"
     type: sum
     sql: ${TABLE}."CONTRACTS_ENDED" ;;
-    description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period."
+    description: "Number of contracts that ended (is_contract_ended = true) for an organization in given time period."
   }
 
   measure: contracts_new {

@@ -44,7 +44,7 @@ Timestamp where the contract becomes deactive (deactivation logic is different f
 Boolean showing whether the contract is currently active or not
 {% enddocs %}
 
-{% docs int_contract_milestone_dates__start_date %} 
+{% docs int_contract_milestone_dates__first_work_date %} 
 Date when the employment starts
 {% enddocs %}
 
@@ -58,4 +58,16 @@ Date when the employment ends
 
 {% docs int_contract_milestone_dates__end_date %} 
 Date when the employment ends. In case of missing the end date, the expected end date will be stored
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__created_at %} 
+Date when contract was created.
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__worker_signed_at %} 
+Date when worker signed the contract.
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__client_signed_at %} 
+Date when client signed the contract.
 {% enddocs %}

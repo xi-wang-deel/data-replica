@@ -385,7 +385,7 @@ final as (
         end as eor_type_order,
 
         -- Creation/Modification Timestamps
-        ec.created_at,
+        mile.created_at,
         ec.updated_at as eor_contract_updated_at,
         coalesce(ec.quote_requested_at, ec.created_at, c.created_at) as quote_requested_at_final,
         ec.resubmitted_at,
@@ -460,7 +460,7 @@ final as (
             c.timezone,
             es.late_start_date
         ) as late_start_date,
-        mile.start_date as actual_start_date,
+        mile.first_work_date as actual_start_date,
         to_char(actual_start_date, 'DD-MM-YYYY') as actual_start_date_dd_mm_yyyy,
         coalesce(actual_start_date, c.effective_date) as benefit_effective_date,
 
@@ -476,8 +476,8 @@ final as (
 
         --Contract Signature Timestamps
         c.contractor_signed_at as deel_sign_sow_at,
-        c.client_signed_at as client_sign_sow_at,
-        empc.contractor_signed_at as employee_sign_ea_at,
+        mile.client_signed_at as client_sign_sow_at, -- Same value as c.client_signed_at
+        mile.worker_signed_at as employee_sign_ea_at, -- Same value as empc.contractor_signed_at
         empc.client_signed_at as deel_countersign_ea_at,
         iff(
             c.client_signed_at is not null

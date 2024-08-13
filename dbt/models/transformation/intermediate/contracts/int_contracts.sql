@@ -82,8 +82,6 @@ with contracts as (
         c.signed_completion_date,
 
         -- Timestamps
-        c.client_signed_at,
-        c.contractor_signed_at,
         null as eor_signed_sow_at,
         null as eor_signed_ea_at,
         c.additional_information_reviewed_at,
@@ -172,8 +170,6 @@ with contracts as (
         signed_completion_date,
 
         -- Timestamps
-        client_signed_at,
-        contractor_signed_at,
         eor_signed_sow_at,
         eor_signed_ea_at,
         additional_information_reviewed_at,
@@ -488,7 +484,7 @@ final as (
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
-        contracts.created_at,
+        milestones.created_at,
         case
             when datediff('day', contracts.created_at, current_date()) > 30 then ' 30 days +'
             else to_char(contracts.created_at, 'yyyy-mm-dd')
@@ -497,7 +493,7 @@ final as (
         contracts.time_to_countersign,
         milestones.activated_at,
         milestones.deactivated_at,
-        milestones.start_date,
+        milestones.first_work_date as start_date, -- To-Do: Change final naming to first_work_date
         contracts.effective_date,
         contracts.days_to_start as days_to_effective,
         contracts.days_to_start_bucket as days_to_effective_bucket,
@@ -631,7 +627,7 @@ final as (
         contracts.invited_contractor_email as invited_worker_email,
         invitation_sent_at.contractor_invited_at as ic_contractor_invited_at,
         contracts.contractor_signature as worker_signature,
-        contracts.contractor_signed_at as worker_signed_at,
+        milestones.worker_signed_at,
         worker_profiles.created_at as worker_created_at,
         worker_profiles.email_onboarded_at as worker_email_onboarded_at,
         worker_profiles.last_login as worker_last_login_at,
@@ -652,7 +648,7 @@ final as (
         client_profiles.kyc as client_kyc,
         contracts.client_signature,
         contracts.eor_signature_on_ea,
-        contracts.client_signed_at,
+        milestones.client_signed_at,
         invitation_sent_at.client_invited_at as ic_client_invited_at,
         contracts.invited_client_email,
         client_profiles.created_at as client_created_at,

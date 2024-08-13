@@ -166,7 +166,7 @@ view: fact_organization_product_monthly {
     group_label: "Contract Dimensions"
     type: number
     sql: ${TABLE}.contracts_ended ;;
-    description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period.                    "
+    description: "Number of contracts that ended (is_contract_ended = true) for an organization in given time period.                    "
   }
 
   dimension: terminations_executed_dim {
@@ -725,7 +725,7 @@ view: fact_organization_product_monthly {
     hidden: yes
     type: sum
     sql: ${TABLE}.contracts_ended ;;
-    description: "Number of contracts that ended (is_last_day_of_work = true) for an organization in given time period.                    "
+    description: "Number of contracts that ended (is_contract_ended = true) for an organization in given time period.                    "
   }
 
   measure: terminations_executed {

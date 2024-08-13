@@ -66,9 +66,9 @@ models:
         description: |
           {{ doc("int_contract_milestone_dates__is_active_now") }}
           
-      - name: start_date
+      - name: first_work_date
         description: |
-          {{ doc("int_contract_milestone_dates__start_date") }}
+          {{ doc("int_contract_milestone_dates__first_work_date") }}
 
       - name: actual_end_date
         description: |
@@ -81,3 +81,15 @@ models:
       - name: end_date
         description: |
           {{ doc("int_contract_milestone_dates__end_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_contract_milestone_dates__created_at") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("int_contract_milestone_dates__client_signed_at") }}
+
+      - name: worker_signed_at
+        description: |
+          {{ doc("int_contract_milestone_dates__worker_signed_at") }}
