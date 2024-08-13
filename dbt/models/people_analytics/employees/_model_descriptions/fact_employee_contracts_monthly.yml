@@ -3,8 +3,9 @@ version: 2
 models:
   
   - name: fact_employee_contracts_monthly
+    config:
+      group: people
     description: |
-      Data Owner: Marlon Moro
       Table containing contract information in a monthly based manner
 
     columns:
@@ -134,9 +135,3 @@ models:
       - name: is_key_hire
         description: |
           {{ doc("fact_employee_contracts_monthly__is_key_hire") }}
-      
-
-
-
-
-

@@ -3,9 +3,9 @@ version: 2
 models:
 
   - name: deel_pto_requests
+    config:
+      group: people
     description: |
-      Data Owner: Marlon Moro
-
       This model is for storing PTO data at the request granularity for Deel employees.
 
     columns:

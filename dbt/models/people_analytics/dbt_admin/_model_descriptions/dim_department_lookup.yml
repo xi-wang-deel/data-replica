@@ -3,8 +3,9 @@ version: 2
 models:
 
   - name: dim_department_lookup
+    config:
+      group: people
     description: |
-      Data Owner: Marlon Moro
       Temporary look up table of Department x Control Mapping 
 
     columns:

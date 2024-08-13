@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: dim_deel_employees_hris
+    config:
+      group: people
     description: |
-      Data Owner: Marlon Moro
       Table of all Deel Employees pulling from Deel HRIS system
 
     columns:

@@ -70,3 +70,8 @@ groups:
     owner:
       name: Ops Analytics
       slack_group_id: S077LMHE6UT
+
+  - name: people
+    owner:
+      name: People Analytics
+      slack_group_id: TBD

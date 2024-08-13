@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: deel_pto_logs
+    config:
+      group: people
     description: |
-      Data Owner: Marlon Moro
-
       This model is for storing PTO data at day / profile_id level for Deel employees.
 
     columns:
