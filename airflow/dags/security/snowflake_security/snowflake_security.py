@@ -45,6 +45,13 @@ with DAG(
         snowflake_conn_id="snowflake_load_conn",
     )
 
+    create_wh_configs = SnowflakeOperator(
+        task_id="create_wh_configs",
+        dag=dag,
+        sql="ddl/warehouse_configurations.sql",
+        snowflake_conn_id="snowflake_load_conn",
+    )
+
     group_list = []
     for grant_type in [
         "users",
@@ -78,4 +85,4 @@ with DAG(
                 read_data >> load_data
             group_list.append(tg)
 
-    chain(create_schema, group_list)
+    chain(create_schema, create_wh_configs, group_list)
