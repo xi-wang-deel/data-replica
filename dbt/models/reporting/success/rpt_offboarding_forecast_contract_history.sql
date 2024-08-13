@@ -62,12 +62,15 @@ agg_contract_end_and_churn as ( -- Gets all contracts
         c.contract_oid,
         c.effective_date::date as contract_effective_date,
         c.deactivated_at::date as contract_deactivated_date,
+        ec.termination_requested_at::date as contract_termination_requested_date,
         dateadd('month', -1, rc.analysed_month) as revenue_churn_month -- Takes first day of previous month given we take 2 months to assign revenue based churn
     from dim_contracts as c
         left join revenue_churn as rc
             on
                 c.contract_id = rc.contract_id
                 and c.organization_id = rc.organization_id
+        left join dim_eor_contracts as ec
+            on c.contract_id = ec.contract_id
     where
         c.contract_type_main in ('ic', 'eor')
         and c.organization_id is not null
@@ -79,6 +82,7 @@ target_label as ( -- Assigns the offboarding date for each contract
         contract_id,
         contract_oid,
         contract_effective_date,
+        contract_termination_requested_date,
         iff(
             contract_deactivated_date is null or revenue_churn_month is null,
             coalesce(contract_deactivated_date, revenue_churn_month),
@@ -93,7 +97,14 @@ spine as ( -- Joins contracts to a weekly spine from effective date until offboa
         t.organization_id,
         t.contract_id,
         t.contract_oid,
-        coalesce((date_trunc('week', t.offboarding_date) between analyzed_week and dateadd('day', 27, analyzed_week)), false) as is_offboarded
+        coalesce(
+            (date_trunc('week', t.offboarding_date) between analyzed_week and dateadd('day', 27, analyzed_week)),
+            false
+        ) as is_offboarded,
+        coalesce(
+            (date_trunc('week', t.contract_termination_requested_date) between analyzed_week and dateadd('day', 27, analyzed_week)),
+            false
+        ) as is_terminated
     from target_label as t
         inner join dim_date as d
     where
@@ -270,6 +281,8 @@ organization_attributes as ( -- Get organization specific attributes
     select
         organization_id,
         company_segment,
+        eor_contracts_count,
+        noneor_contracts_count,
         case
             when account_csm_segment ilike '%l1%' then 'L1'
             when account_csm_segment ilike '%l2%' then 'L2'
@@ -512,6 +525,7 @@ consolidated as ( -- Consolidates the final table with dimensions, label and fea
     select
         -- Label
         s.is_offboarded,
+        s.is_terminated,
         (s.is_offboarded::boolean and (row_number() over (partition by s.contract_id, s.is_offboarded order by s.analyzed_week) = 1))
             as is_first_true,
 
@@ -529,6 +543,8 @@ consolidated as ( -- Consolidates the final table with dimensions, label and fea
         c.job_title_group as contract_job_title_group,
         tr.termination_reason as contract_termination_reason,
         -- Organization
+        o.eor_contracts_count as organization_eor_contracts_count,
+        o.noneor_contracts_count as organization_noneor_contracts_count,
         o.billing_country_code as organization_country,
         o.company_segment as organization_size_segment,
         o.revenue_segment as organization_revenue_segment,
@@ -680,6 +696,7 @@ final as ( -- Reorder the model columns to match the spreadsheet order
 
         -- Label
         is_offboarded,
+        is_terminated,
         is_first_true,
 
         -- Dimensions
@@ -783,6 +800,8 @@ final as ( -- Reorder the model columns to match the spreadsheet order
         organization_size_segment,
         organization_revenue_segment,
         organization_industry,
+        organization_eor_contracts_count,
+        organization_noneor_contracts_count,
 
         -- Termination Related Events
         -- String
