@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: stg_intryc_deel__evaluations_questions_scores
+    config:
+      group: ops
+
+    description: |
+      Model Description: Table from  S3 Bucket with Intryc Customer Service QA scorecard questions data.
+
+    columns:
+      - name: evaluation_score_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__evaluation_score_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__evaluation_id") }}
+
+      - name: schedule_run_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__schedule_run_id") }}
+
+      - name: criterion_group
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__criterion_group") }}
+
+      - name: criterion_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__criterion_name") }}
+
+      - name: is_rating_skipped
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__is_rating_skipped") }}
+
+      - name: is_required
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__is_required") }}
+
+      - name: max_question_score
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__max_question_score") }}
+
+      - name: metadata_file_last_modified_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__metadata_file_last_modified_at") }}
+
+      - name: metadata_file_row_number
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__metadata_file_row_number") }}
+
+      - name: metadata_filename
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__metadata_filename") }}
+
+      - name: question_comment
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__question_comment") }}
+
+      - name: question_mode
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__question_mode") }}
+
+      - name: question_score
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__question_score") }}
+
+      - name: run_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__run_at") }}
+
+      - name: selected_rating_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations_questions_scores__selected_rating_name") }}
+
+

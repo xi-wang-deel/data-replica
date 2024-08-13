@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: api
+    database: RAW
+    tables:
+      - name: t_getsentify_evaluations
+      - name: t_getsentify_evaluation_scores

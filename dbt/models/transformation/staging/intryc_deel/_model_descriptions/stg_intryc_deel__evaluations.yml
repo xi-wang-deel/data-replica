@@ -1,0 +1,110 @@
+version: 2
+
+models:
+  - name: stg_intryc_deel__evaluations
+    config:
+      group: ops
+
+    description: |
+      Model Description: Table from  S3 Bucket with Intryc Customer Service QA evaluations data.
+
+    columns:
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluation_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: intryc_ticket_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__intryc_ticket_id") }}
+
+      - name: schedule_run_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__schedule_run_id") }}
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__zendesk_ticket_id") }}
+
+      - name: evaluation_comment
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluation_comment") }}
+
+      - name: evaluation_status
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluation_status") }}
+
+      - name: evaluator_email
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_email") }}
+
+      - name: evaluator_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_name") }}
+
+      - name: is_passed
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__is_passed") }}
+
+      - name: metadata_file_last_modified_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__metadata_file_last_modified_at") }}
+
+      - name: metadata_file_row_number
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__metadata_file_row_number") }}
+
+      - name: metadata_filename
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__metadata_filename") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__reason") }}
+
+      - name: reviewee_email
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__reviewee_email") }}
+
+      - name: reviewee_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__reviewee_name") }}
+
+      - name: run_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__run_at") }}
+
+      - name: score
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__score") }}
+
+      - name: scorecard_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__scorecard_name") }}
+
+      - name: scorecard_pass_rate
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__scorecard_pass_rate") }}
+
+      - name: workload_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__workload_name") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__created_at") }}
+
+      - name: last_edited_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__last_edited_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__updated_at") }}
+
