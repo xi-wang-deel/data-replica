@@ -1,5 +1,5 @@
-include: "/looker/views/dbt_marketing/base/tmp_salesforce_activities.view.lkml"
-view: +tmp_salesforce_activities {
+include: "/looker/views/dbt_marketing/base/salesforce_activities.view.lkml"
+view: +salesforce_activities {
 
 #######################
 #   CUSTOM MEASURES   #

@@ -1,7 +1,7 @@
-view: tmp_salesforce_activities {
+view: salesforce_activities {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.tmp_salesforce_activities
-    -- if prod -- analytics.dbt_marketing.tmp_salesforce_activities
+    -- if dev -- dev_analytics.dbt_salesforce.salesforce_activities
+    -- if prod -- analytics.dbt_salesforce.salesforce_activities
     ;;
 
 ##################
@@ -15,6 +15,14 @@ view: tmp_salesforce_activities {
     primary_key: yes
     sql: ${TABLE}.activity_id ;;
     description: "Identifier for an event or a task"
+    link: {
+      label: "View Task in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Task/{{ value }}/view"
+    }
+    link: {
+      label: "View Event in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Event/{{ value }}/view"
+    }
   }
 
   dimension: activity_owner_id {
@@ -168,6 +176,11 @@ view: tmp_salesforce_activities {
     description: "The number of minutes since the previous activity on the same account"
   }
 
+  dimension: has_contact {
+    type: yesno
+    sql: ${TABLE}.has_contact ;;
+  }
+
   dimension: days_since_last_activity_date {
     type: number
     sql: ${TABLE}.days_since_last_activity_date ;;
@@ -183,7 +196,23 @@ view: tmp_salesforce_activities {
   dimension: contact_id {
     type: string
     sql: ${TABLE}.contact_id ;;
-    description: "The number of Salesforce contacts that have been contacted in relation to any event or task"
+    description: "ID of the contact listed as who_id on the activity"
+    link: {
+      label: "View Contact in Salesforce"
+      url: "https://deel.my.salesforce.com/{{ value }}"
+    }
+  }
+
+  dimension: lead_id {
+    type: string
+    sql: ${TABLE}.lead_id ;;
+    description: "ID of the lead listed as who_id on the activity"
+  }
+
+  dimension: opportunity_id {
+    type: string
+    sql: ${TABLE}.opportunity_id ;;
+    description: "ID of the opportunity listed as what_id on the activity"
   }
 
 

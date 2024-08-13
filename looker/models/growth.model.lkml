@@ -550,19 +550,19 @@ explore: salesforce_campaigns {}
 
 explore: resource_downloads {}
 
-explore: tmp_salesforce_activities {
+explore: salesforce_activities {
   description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_marketing/base/explore_salesforce_activities.md"
   join: salesforce_accounts {
     type: full_outer
     relationship: many_to_one
-    sql_on: ${tmp_salesforce_activities.account_id} = ${salesforce_accounts.account_id} ;;
+    sql_on: ${salesforce_activities.account_id} = ${salesforce_accounts.account_id} ;;
   }
 
   join: activity_owner {
     view_label: "Users"
     from: salesforce_users
     relationship: many_to_one
-    sql_on: ${tmp_salesforce_activities.activity_owner_id} = ${activity_owner.user_id} ;;
+    sql_on: ${salesforce_activities.activity_owner_id} = ${activity_owner.user_id} ;;
   }
 
   join: account_owner {
@@ -584,8 +584,16 @@ explore: tmp_salesforce_activities {
     fields: [contacts.prospect_dims*]
     from: salesforce_prospects
     relationship: many_to_one
-    sql_on: ${tmp_salesforce_activities.contact_id} = ${contacts.contact_id} ;;
+    sql_on: ${salesforce_activities.contact_id} = ${contacts.contact_id} ;;
   }
+
+  join: salesforce_opportunities {
+    view_label: "Opportunities"
+    fields: [salesforce_opportunities.opportunities_dimensions*]
+    relationship: many_to_one
+    sql_on: ${salesforce_activities.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  }
+
   join: contact_sdr_owner {
     from: salesforce_users
     fields: [contact_sdr_owner.name]
