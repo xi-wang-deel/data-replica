@@ -31,7 +31,8 @@ view: dim_gp_entities {
       first_parallel_payroll_approved_at_date,
       first_regular_payroll_submitted_at_date,
       first_regular_payroll_cycle_end_at_date,
-      time_to_onboard_entity_days
+      time_to_onboard_entity_days,
+      dim_gp_employments.count_contracts
     ]
   }
 

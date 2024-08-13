@@ -47,6 +47,14 @@ view: +dim_gp_entities {
     description: "Avg number of business days to onboard the entity"
   }
 
+  measure: median_entity_onboarding_time {
+    group_label: "Time metrics"
+    type: number
+    value_format_name: decimal_1
+    sql: median(${time_to_onboard_entity_days}) ;;
+    description: "Median number of business days to onboard the entity"
+  }
+
   measure: average_time_since_first_payroll_cycle_days {
     group_label: "Time metrics"
     description: "Average time since first payroll cycle generated"
