@@ -93,30 +93,7 @@ final as (
                 or su.role like any ('Team Lead, %', 'Manager, %', ' Director, %')
             )
                 then 'Both' -- this needed as there are roles that should not be credited at all e.g. Sales Engineer
-        end as crediting_role,
-        case
-            when su.segment in ('ENT', 'STRATEGIC', 'ENT;MM;SMB', 'ALL')
-                then 180
-            when su.segment in ('MM', 'MM;SMB')
-                then 120
-            when
-                su.segment = 'SMB'
-                and upper(su.team) in (
-                    'SALES NAM',
-                    'SALES UKI',
-                    'SALES DACH',
-                    'SALES NORDICS',
-                    'SALES FRANCE',
-                    'SALES ISRAEL & UAE',
-                    'SALES KOREA',
-                    'SALES CHINA',
-                    'SALES HONG KONG',
-                    'SALES ANZ'
-                )
-                then 60
-            when su.segment in ('SMB', 'Scale')
-                then 90
-        end as crediting_window_length_days
+        end as crediting_role
     from current_user_assignment as su
         left join deelhr_static as m
             on su.email = m.work_email

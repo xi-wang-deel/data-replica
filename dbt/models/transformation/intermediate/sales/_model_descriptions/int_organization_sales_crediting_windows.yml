@@ -1,0 +1,11 @@
+version: 2
+models:
+  - name: int_organization_sales_crediting_windows
+    config:
+      group: sales
+    columns:
+      - name: organization_id
+        description: ""
+        tests:
+          - unique
+          - not_null

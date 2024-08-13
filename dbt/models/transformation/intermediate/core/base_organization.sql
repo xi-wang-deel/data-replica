@@ -6,16 +6,6 @@
     tags = ['hourly'],
 ) }}
 
---setting the invoice types that can be used to define the credit window start date
-{% set crediting_window_invoice_types = ('BENEFITS_ADMIN_FEE',
-    'DEEL_PERCENTAGE_FEE', 'ENTITY_SETUP_SERVICE', 'EOR_DEPOSIT',
-    'EOR_FIRST_PAYMENT', 'EOR_MANAGEMENT_FEE', 'GLOBAL_PAYROLL_FEES',
-    'LEGAL_CONSULTING', 'LEGAL_EQUITY', 'MISSING_SAAS_FEE',
-    'MOBILITY_OFFCYCLE', 'OFFICE_SOLUTION_SERVICE', 'PAYMENT', 'PEO', 'SHIELD_DEPOSIT',
-    'SHIELD_PERCENTAGE_MANAGEMENT_FEE', 'SHIELD_STANDALONE_MANAGEMENT_FEE', 'US_PAYROLL',
-    'US_PAYROLL_FEE')
-    %}
-
 --------- First Date CTEs --------------- todo: move this logic to transformation, blocked by lack contracts int_ file with organization
 with first_date_for_organization_profiles_input as ( -- noqa: PRS
     select
@@ -215,7 +205,7 @@ poc_default as ( -- if no POC is assigned, use the organization admin
     from {{ ref('stg_deel_public__organization_profiles') }} as org_profiles
         inner join {{ ref('stg_deel_public__profile') }} as profile
             on
-                profile.profile_id = org_profiles.profile_id
+                org_profiles.profile_id = profile.profile_id
                 and profile.archived_at is null
     -- only consider organization admins
     where org_profiles.role_id = -2
@@ -445,40 +435,13 @@ engage_active_apps as (
     group by 1
 ),
 
-org_payments as ( --This CTE will group by month the first and last payment made for a given org. The lag will show the last payment of the previous month
+org_credit_window as ( --This CTE will group by month the first and last payment made for a given org. The lag will show the last payment of the previous month
     select
         organization_id,
-        date_trunc('month', paid_at::date) as paid_month,
-        min(paid_at) as first_payment_or_deposit,
-        max(paid_at) as last_payment_or_deposit,
-        lag(last_payment_or_deposit) over (partition by organization_id order by paid_month) as lag_payment_or_deposit
-    from {{ ref('base_invoices') }}
-    where
+        crediting_window_start,
+        crediting_window_end
+    from {{ ref('int_organization_sales_crediting_windows') }}
 
-        type in {{ crediting_window_invoice_types }}
-        and paid_at is not null
-        and status != 'failed'
-        and is_parent_invoice = false
-    group by 1, 2
-),
-
-org_credit_window as (--Here we'll define how many days since last payment/deposit, we'll use as a credit window start date the first payment
-    --of a given org or the first payment when a org returns to pay after 180 days since the last payment
-    select
-        organization_id,
-        first_payment_or_deposit,
-        datediff(
-            'day',
-            lag_payment_or_deposit,
-            first_payment_or_deposit
-        ) as days_since_last_payment_or_deposit
-
-    from org_payments
-    having
-        days_since_last_payment_or_deposit >= 180
-        or days_since_last_payment_or_deposit is null -- it will be null if a company never got a period of 180 days without payment
-    --Some companies has more than one window with 180 days without any payment. For cases like this, we are adding this qualify to bring the most recent one
-    qualify row_number() over (partition by organization_id order by first_payment_or_deposit desc) = 1
 ),
 
 credit_control_actions as (
@@ -708,7 +671,8 @@ final as (
         org.eor_early_invoice_enabled_at,
         coalesce(first_date_for_organization.first_org_date, org.created_at) as created_at,
         org.created_at as platform_created_at, -- do not transform this column, needs to be a 1:1 with product
-        ow.first_payment_or_deposit as crediting_window_start_date,
+        ow.crediting_window_start,
+        ow.crediting_window_end,
         aopt.netx_terms_created_at,
 
         -- Timestamps - Product Activation

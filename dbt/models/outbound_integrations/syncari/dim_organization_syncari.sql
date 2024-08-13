@@ -34,7 +34,8 @@ select
     is_churn,
 
     -- DATEs
-    crediting_window_start_date,
+    crediting_window_start,
+    crediting_window_end,
     first_payment_date,
     last_payment_date,
     first_payment_date_including_deposits,

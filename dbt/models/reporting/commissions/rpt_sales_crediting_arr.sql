@@ -104,6 +104,7 @@ pre_audit as ( -- Adds crediting window exception rules
         coalesce((o.ae_territory_designation is null or o.ae_territory_designation = 'Primary Territory'), false) as is_primary_territory,
         o.snapshot_date,
         o.is_live,
+        o.is_admin_synced,
         case
             when e.exception_days is null
                 then false
@@ -143,14 +144,7 @@ audit_overrides as (
         la.crediting_value_rule,
         la.revenue_stream_id,
         la.crediting_window_start,
-        coalesce(
-            la.crediting_window_end,
-            dateadd(
-                day,
-                om.crediting_window_length_days,
-                la.crediting_window_start
-            )
-        ) as crediting_window_end_adjusted,
+        la.crediting_window_end as crediting_window_end_adjusted,
         la.credit_at,
         la.credited_mrr,
         la.credited_mrr * 12 as credited_arr,
@@ -179,6 +173,7 @@ audit_overrides as (
         la.is_primary_territory,
         current_date as snapshot_date,
         true as is_live,
+        true as is_admin_synced,
         false as is_window_exception,
         null as requested_exception_days,
         true as is_audit_override,

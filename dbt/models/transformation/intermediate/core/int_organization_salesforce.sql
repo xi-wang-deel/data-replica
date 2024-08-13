@@ -65,6 +65,7 @@ final as (
         account_owners.region as account_owner_region,
         account_owners.sub_region as account_owner_sub_region,
         account_owners.segment as account_owner_segment,
+        account_owners.team as account_owner_team,
         onboarding_managers.name as sf_onboarding_manager_name,
         csm.name as csm,
         csm.email as csm_email,

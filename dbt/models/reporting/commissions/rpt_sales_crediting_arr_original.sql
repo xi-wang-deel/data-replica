@@ -872,16 +872,8 @@ original as (
         u.contract_category,
         u.crediting_value_rule,
         u.revenue_stream_id,
-        iff(
-            om.crediting_role != 'Expansion',
-            ad.restarted_crediting_window_start_date,
-            ad.first_crediting_window_start_date
-        ) as crediting_window_start,
-        dateadd(
-            day,
-            om.crediting_window_length_days,
-            crediting_window_start
-        ) as crediting_window_end,
+        do.crediting_window_start,
+        do.crediting_window_end,
         u.credit_at::date as credit_at,
         u.credited_mrr,
         u.credited_mrr * 12 as credited_arr,
@@ -895,15 +887,17 @@ original as (
         om.owner_current_manager_email_deelhr as credited_owner_manager_email_deelhr,
         om.credited_owner_job_title,
         case
-            when original_credited_owner_id is not null and crediting_window_start is null
+            when original_credited_owner_id is not null and do.crediting_window_start is null
                 then 'New' -- When crediting window haven't started yet - applicable for HRIS
-            when crediting_window_end is null
+            when do.crediting_window_end is null
                 then null
-            when u.credit_at::date <= crediting_window_end
+            when u.credit_at::date <= do.crediting_window_end
                 then 'New'
             else 'Expansion'
         end as credit_status,
-        ad.ae_territory_designation
+        ad.ae_territory_designation,
+        (ad.account_id is not null) as is_admin_synced
+
     from unified as u
         left join rpt_account_attribution_daily as ad
             on
@@ -913,6 +907,9 @@ original as (
             on
                 ad.account_owner_id = om.user_id
                 and u.credit_at::date = om.partition_date
+
+        left join dim_organization as do
+            on u.organization_id = do.organization_id
 
 
 )
