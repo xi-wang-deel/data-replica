@@ -13,6 +13,7 @@ with final as (
         owner_id as activity_owner_id,
         account_id,
         who_id,
+        what_id,
 
         -- Strings
         'Task' as activity_category,

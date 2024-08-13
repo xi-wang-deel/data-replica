@@ -27,7 +27,7 @@ ramp_schedule as (
 ),
 
 salesforce_activities as (
-    select * from {{ ref('tmp_salesforce_activities') }}
+    select * from {{ ref('salesforce_activities') }}
 ),
 
 users_daily_enhanced as ( -- Add manual role mapping and ramp timing to each user x headcount month

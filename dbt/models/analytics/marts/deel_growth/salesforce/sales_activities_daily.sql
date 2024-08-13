@@ -45,7 +45,7 @@ opportunities_daily as (
 ),
 
 activities as (
-    select * from {{ ref('tmp_salesforce_activities') }}
+    select * from {{ ref('salesforce_activities') }}
 ),
 
 line_items_products as (

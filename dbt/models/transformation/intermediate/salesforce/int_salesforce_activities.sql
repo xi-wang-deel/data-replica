@@ -1,10 +1,10 @@
--- tmp_salesforce_activities
+-- salesforce_activities
 
 {{ config(
-    schema = 'marketing',
+    schema = 'salesforce',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['salesforce'],
-    materialized = 'table',
+    materialized = 'view',
 ) }}
 
 with activities as (
@@ -17,10 +17,22 @@ contacts as (
     select * from {{ ref('stg_salesforce_deel__contacts') }}
 ),
 
+leads as (
+    select * from {{ ref('stg_salesforce_deel__leads') }}
+),
+
+opportunities as (
+    select * from {{ ref('stg_salesforce_deel__opportunities') }}
+),
+
 final as (
     select
         activities.*,
         contacts.contact_id,
+        leads.lead_id,
+        opportunities.opportunity_id,
+        contacts.contact_id is not null as has_contact,
+
         lag(activities.completed_at)
             over (
                 partition by activities.activity_owner_id, activities.account_id
@@ -38,6 +50,10 @@ final as (
         activities
         left join contacts
             on activities.who_id = contacts.contact_id
+        left join leads
+            on activities.who_id = leads.lead_id
+        left join opportunities
+            on activities.what_id = opportunities.opportunity_id
 )
 
 select * from final
