@@ -15,7 +15,12 @@ with employment_term_base as (
         contract_oid,
         organization_id,
         job_title,
-        job_title_group,
+        job_title_clean,
+        job_title_clean_grouped,
+        seniority_level_clean,
+        is_seniority_level_reliable,
+        is_seniority_level_extracted,
+        is_job_title_extracted,
         is_active_employment_term,
         is_hourly_compensation,
         compensation_currency,
@@ -24,6 +29,8 @@ with employment_term_base as (
         compensation_rate_usd,
         annualized_compensation_estimated,
         annualized_compensation_estimated_usd,
+        annualized_earnings,
+        annualized_earnings_usd,
         min(employment_term_effective_date) as effective_from
     from {{ ref('int_employment_terms') }}
     where
@@ -49,7 +56,12 @@ final as (
         base.contract_oid,
         base.organization_id,
         base.job_title,
-        base.job_title_group,
+        base.job_title_clean,
+        base.job_title_clean_grouped,
+        base.seniority_level_clean,
+        base.is_seniority_level_reliable,
+        base.is_job_title_extracted,
+        base.is_seniority_level_extracted,
         base.is_active_employment_term,
         base.is_hourly_compensation,
         base.compensation_currency,
@@ -59,6 +71,8 @@ final as (
         base.annualized_compensation_estimated,
         base.annualized_compensation_estimated_usd,
         base.effective_from,
+        base.annualized_earnings,
+        base.annualized_earnings_usd,
         case
             when base.is_active_employment_term then current_date
             else

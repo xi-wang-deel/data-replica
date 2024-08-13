@@ -45,10 +45,6 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__admin_dash_link") }}
 
-      - name: annualized_compensation_estimated_usd
-        description: |
-          {{ doc("fact_contracts_activity__annualized_compensation_estimated_usd") }}
-
       - name: client_country
         description: |
           {{ doc("stg_deel_public__profile__country") }}
@@ -153,10 +149,6 @@ models:
         description: |
           {{ doc("int_contracts__has_work_visa") }}
 
-      - name: is_hourly_compensation
-        description: |
-          {{ doc("fact_contracts_activity__is_hourly_compensation") }}    
-
       - name: job_title
         description: |
           {{ doc("stg_deel_public__profile__job_title") }}
@@ -220,10 +212,6 @@ models:
       - name: payment_cycle_scale
         description: |
           {{ doc("int_contracts__payment_cycle_scale") }}
-
-      - name: compensation_scale
-        description: |
-          {{ doc("fact_contracts_activity__compensation_scale") }}
 
       - name: last_payment_at
         description: |
@@ -327,3 +315,63 @@ models:
       - name: ic_is_eligible_for_advance
         description: |
           {{ doc("int_all_contracts_activity__ic_is_eligible_for_advance") }}
+
+      - name: job_title
+        description: |
+          {{ doc("int_employment_terms__job_title") }}
+
+      - name: job_title_clean
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean") }}
+
+      - name: job_title_group
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean_grouped") }}          
+
+      - name: seniority_level_clean
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__seniority_level_clean") }}
+
+      - name: is_seniority_level_reliable
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__is_seniority_level_reliable") }}          
+
+      - name: is_seniority_level_extracted
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__is_seniority_level_extracted") }}
+
+      - name: is_job_title_extracted
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__is_job_title_extracted") }}
+
+      - name: compensation_currency
+        description: |
+          {{ doc("int_employment_terms__compensation_currency") }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc("int_employment_terms__compensation_rate") }}
+
+      - name: compensation_rate_usd
+        description: |
+          {{ doc("int_employment_terms__compensation_rate_usd") }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc("int_employment_terms__compensation_scale") }}
+
+      - name: annualized_compensation_estimated
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated") }}
+
+      - name: annualized_compensation_estimated_usd
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated_usd") }}
+
+      - name: annualized_earnings
+        description: |
+          {{ doc("int_employment_terms__annualized_earnings") }}        
+
+      - name: annualized_earnings_usd
+        description: |
+          {{ doc("int_employment_terms__annualized_earnings_usd") }}

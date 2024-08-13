@@ -1060,10 +1060,6 @@ models:
         description: |
           {{ doc("int_contracts__has_termination_details") }}
 
-      - name: job_title_group
-        description: |
-          {{ doc("int_employment_terms__job_title_group") }}
-
       - name: is_contract_payable_current_month
         description: |
           {{ doc("dim_contracts__is_contract_payable_current_month") }}
@@ -1143,3 +1139,16 @@ models:
       - name: eor_has_mobility_management_fee_revenue
         description: |
           {{ doc("int_contracts__eor_has_mobility_management_fee_revenue") }}
+
+      - name: job_title_clean
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean") }}
+
+      - name: job_title_clean_grouped
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean_grouped") }}          
+
+      - name: seniority_level_clean
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__seniority_level_clean") }}
+

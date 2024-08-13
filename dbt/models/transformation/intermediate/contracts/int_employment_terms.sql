@@ -431,7 +431,6 @@ final as (
         employment_terms.name,
         employment_terms.job_title,
         cjc.job_title_clean,
-        {{ generate_job_title_group('employment_terms.job_title') }} as job_title_group, -- field used by AI team
         cjc.job_title_clean_grouped,
         cjc.seniority_level_clean,
         employment_terms.scope,

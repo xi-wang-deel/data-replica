@@ -169,6 +169,66 @@ models:
         description: |
           {{ doc("int_all_contracts_activity__worker_country") }}
 
+      - name: job_title
+        description: |
+          {{ doc("int_employment_terms__job_title") }}
+
+      - name: job_title_clean
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean") }}
+
+      - name: job_title_clean_grouped
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean_grouped") }}          
+
+      - name: seniority_level_clean
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__seniority_level_clean") }}
+
+      - name: is_seniority_level_reliable
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__is_seniority_level_reliable") }}          
+
+      - name: is_seniority_level_extracted
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__is_seniority_level_extracted") }}
+
+      - name: is_job_title_extracted
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__is_job_title_extracted") }}
+
+      - name: compensation_currency
+        description: |
+          {{ doc("int_employment_terms__compensation_currency") }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc("int_employment_terms__compensation_rate") }}
+
+      - name: compensation_rate_usd
+        description: |
+          {{ doc("int_employment_terms__compensation_rate_usd") }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc("int_employment_terms__compensation_scale") }}
+
+      - name: annualized_compensation_estimated
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated") }}
+
+      - name: annualized_compensation_estimated_usd
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated_usd") }}
+
+      - name: annualized_earnings
+        description: |
+          {{ doc("int_employment_terms__annualized_earnings") }}        
+
+      - name: annualized_earnings_usd
+        description: |
+          {{ doc("int_employment_terms__annualized_earnings_usd") }}
+
       - name: actual_end_date
         description: |
           {{ doc("int_contract_milestone_dates__actual_end_date") }}       

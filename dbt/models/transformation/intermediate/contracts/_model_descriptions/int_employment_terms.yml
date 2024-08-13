@@ -117,10 +117,6 @@ models:
         description: |
           {{ doc("int_employment_terms__job_title") }}
 
-      - name: job_title_group
-        description: |
-          {{ doc("int_employment_terms__job_title_group") }}
-
       - name: scope
         description: |
           {{ doc("int_employment_terms__scope") }}

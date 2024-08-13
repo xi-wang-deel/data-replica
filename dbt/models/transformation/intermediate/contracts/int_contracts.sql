@@ -579,7 +579,9 @@ final as (
         end as annualized_compensation_estimated_usd,
         coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
         et.job_title,
-        et.job_title_group, -- field used by AI team
+        et.job_title_clean,
+        et.seniority_level_clean,
+        et.job_title_clean_grouped, -- field used by AI team
         et.employment_term_effective_date,
 
         -- Payments and Invoices

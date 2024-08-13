@@ -1,4 +1,3 @@
-
 # int_employment_terms
 
 {% docs int_employment_terms__client_legal_entity_id %}
@@ -108,10 +107,6 @@ Indicates if the employment is the primary one
 
 {% docs int_employment_terms__job_title %}
 Employment job title
-{% enddocs %}
-
-{% docs int_employment_terms__job_title_group %}
-Grouping of the job title family for ai team
 {% enddocs %}
 
 {% docs int_employment_terms__name %}

@@ -19,9 +19,9 @@ with date_base as (
     from {{ ref('dim_date') }}
     where
         date <= current_date()
-    {% if is_incremental() %}
+        {% if is_incremental() %} --noqa
         and date >= (select coalesce(max(date) - interval '1 day', '2015-01-01') from {{ this }})  --noqa
-    {% endif %}
+        {% endif %} --noqa
 ),
 
 -- Getting contract milestone details
@@ -50,13 +50,21 @@ employment_terms as (
     select
         contract_id,
         job_title,
-        job_title_group,
+        job_title_clean,
+        job_title_clean_grouped,
+        seniority_level_clean,
+        is_seniority_level_reliable,
+        is_seniority_level_extracted,
+        is_job_title_extracted,
         is_hourly_compensation,
+        compensation_currency,
         compensation_scale,
         compensation_rate,
         compensation_rate_usd,
         annualized_compensation_estimated,
         annualized_compensation_estimated_usd,
+        annualized_earnings,
+        annualized_earnings_usd,
         effective_from,
         effective_to
     from {{ ref('int_employment_terms_scd') }}
@@ -153,7 +161,6 @@ final as (
         contracts.job_title_name,
         contracts.country,
         contracts.state,
-        contracts.compensation_currency,
         contracts.business_unit,
         contracts.primary_product_code,
         iff(d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date()), true, false) as is_active,
@@ -209,13 +216,21 @@ final as (
 
         -- Employment Terms
         emp_terms.job_title,
-        emp_terms.job_title_group, -- field used by AI team
+        emp_terms.job_title_clean,
+        emp_terms.job_title_clean_grouped,
+        emp_terms.seniority_level_clean,
+        emp_terms.is_seniority_level_reliable,
+        emp_terms.is_seniority_level_extracted,
+        emp_terms.is_job_title_extracted,
         emp_terms.is_hourly_compensation,
+        emp_terms.compensation_currency,
         emp_terms.compensation_scale,
         emp_terms.compensation_rate,
         emp_terms.compensation_rate_usd,
         emp_terms.annualized_compensation_estimated,
         emp_terms.annualized_compensation_estimated_usd,
+        emp_terms.annualized_earnings,
+        emp_terms.annualized_earnings_usd,
 
         -- Payments and Invoices
         contracts.payment_cycle_scale, --todo: pull from payment sources as these are only showing the current scale for all dates

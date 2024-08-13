@@ -53,7 +53,6 @@ final as (
         aca.job_title_name,
         aca.country,
         aca.state,
-        aca.compensation_currency as currency, --todo: change naming
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
@@ -98,10 +97,21 @@ final as (
         -- Employment Terms
         -- Fields related to compensation data of the contract.
         aca.job_title,
-        aca.job_title_group,
-        aca.compensation_scale,
-        aca.annualized_compensation_estimated_usd,
+        aca.job_title_clean,
+        aca.job_title_clean_grouped as job_title_group,
+        aca.seniority_level_clean,
+        aca.is_job_title_extracted,
+        aca.is_seniority_level_reliable,
+        aca.is_seniority_level_extracted,
         aca.is_hourly_compensation,
+        aca.compensation_currency,
+        aca.compensation_scale,
+        aca.compensation_rate,
+        aca.compensation_rate_usd,
+        aca.annualized_compensation_estimated,
+        aca.annualized_compensation_estimated_usd,
+        aca.annualized_earnings,
+        aca.annualized_earnings_usd,
 
         -- Payments and Invoices
         -- Fields for payments and invoices that the contract have.
