@@ -50,6 +50,12 @@ view: rpt_false_positive_reconciliations {
     description: "Unique identifier of each TMS financial account"
   }
 
+  dimension: financial_transaction_id {
+    type: number
+    sql: ${TABLE}.financial_transaction_id ;;
+    description: "Unique identifier of each TMS financial transaction"
+  }
+
   dimension: id_type {
     type: string
     sql: ${TABLE}.id_type ;;

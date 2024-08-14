@@ -255,7 +255,7 @@ explore: rpt_false_positive_reconciliations {
     view_label: "Treasury Transactions"
     relationship: one_to_one
     type: full_outer
-    sql_on: ${rpt_false_positive_reconciliations.id} = ${all_transactions.financial_transaction_id} ;;
+    sql_on: ${rpt_false_positive_reconciliations.financial_transaction_id} = ${all_transactions.financial_transaction_id} ;;
   }
 
   join: reconciliations {
