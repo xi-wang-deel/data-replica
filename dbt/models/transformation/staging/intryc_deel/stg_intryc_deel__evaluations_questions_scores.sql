@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'intryc_deel',
-    tags = ['intryc'],
+    tags = ['daily'],
     unique_key = 'evaluation_score_id'
 ) }}
 

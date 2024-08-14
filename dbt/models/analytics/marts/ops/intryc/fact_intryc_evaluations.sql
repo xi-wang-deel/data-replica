@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'intryc',
-    tags = ['intryc']
+    tags = ['daily']
 ) }}
 
 with zd_users as (--CTE to get users details
