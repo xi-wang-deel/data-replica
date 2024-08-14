@@ -20,7 +20,7 @@ with date_base as (
     where
         date <= current_date()
         {% if is_incremental() %} --noqa
-        and date >= (select coalesce(max(date) - interval '1 day', '2015-01-01') from {{ this }})  --noqa
+        and date >= (select coalesce(max(date) - interval '2 day', '2015-01-01') from {{ this }})  --noqa
         {% endif %} --noqa
 ),
 

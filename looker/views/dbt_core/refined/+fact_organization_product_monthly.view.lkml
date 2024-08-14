@@ -33,6 +33,15 @@ dimension: has_product {
     drill_fields: [detail*, count_contracts_active_monthly]
   }
 
+  measure: count_contracts_active_eom {
+    group_label: "Contracts"
+    label: "# Contracts Active EOM"
+    description: "Distinct count of contracts active for an organization at the end of a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
+    type: number
+    sql: ${contracts_active_eom} ;;
+    drill_fields: [detail*, count_contracts_active_eom]
+  }
+
   measure: count_contracts_new {
     group_label: "Contracts"
     label: "# Contracts New"

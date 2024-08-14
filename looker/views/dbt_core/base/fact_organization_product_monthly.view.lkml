@@ -151,6 +151,15 @@ view: fact_organization_product_monthly {
     description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
   }
 
+  dimension: contracts_active_eom_dim {
+    hidden: yes
+    label: "Contracts Active EOM"
+    group_label: "Contract Dimensions"
+    type: number
+    sql: ${TABLE}.contracts_active_eom ;;
+    description: "Distinct count of contracts active for an organization at the end of a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
+  }
+
   dimension: contracts_new_dim {
     hidden: yes
     label: "Contracts New"
@@ -710,6 +719,14 @@ view: fact_organization_product_monthly {
     type: sum
     sql: ${TABLE}.contracts_active_monthly ;;
     description: "Distinct count of contracts active for an organization in a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
+  }
+
+  measure: contracts_active_eom {
+    label: "Contracts Active EOM"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}.contracts_active_eom ;;
+    description: "Distinct count of contracts active for an organization at the end of a given month. This is captured across all contract types and based on a contracts activation and deactivation dates."
   }
 
   measure: contracts_new {
