@@ -72,6 +72,10 @@ with final as (
         wework_access_fee_revenue_usd,
         hofy_equipment_revenue_lc,
         hofy_equipment_revenue_usd,
+        premium_revenue_lc,
+        premium_revenue_usd,
+        backgroup_checks_revenue_lc,
+        backgroup_checks_revenue_usd,
         amount_diff_lc,
         amount_diff_usd,
         -- Booleans

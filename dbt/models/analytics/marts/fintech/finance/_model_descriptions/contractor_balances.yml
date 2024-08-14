@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: contractor_balances
+    config:
+      group: fintech
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-
-      Slack Channel ID: C05BE04PLTF
-
       Description: Mart table for tracking contractor balances. Each row is either a pay-in or pay-out transaction.
 
     columns:

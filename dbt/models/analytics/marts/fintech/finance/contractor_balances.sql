@@ -483,9 +483,10 @@ final as (
             when cb.transaction_type = 'pay_out' and re.transaction_id = true then 'payout client refund'
             when cb.transaction_type = 'pay_in' and cb.invoice_id is not null then 'pay_in invoice'
             when cb.transaction_type = 'pay_in' and bc.transaction_id is not null then 'pay_in deel cards'
-            when cb.transaction_type = 'pay_in' and r.deel_platform_id is not null then 'pay_in funding transaction'
+            when cb.transaction_type = 'pay_in' and (r.deel_platform_id is not null or cb.contract_id = -231) then 'pay_in funding transaction'
             when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
             when cb.transaction_type = 'pay_in' and cb.is_cross_border_refund then 'pay_in cross border refund'
+            when cb.transaction_type = 'pay_in' and cb.contract_id = -216 then 'pay_in refund to contractor'
             when cb.is_deel_advance = true then ba.transaction_subtype
         end as transaction_subtype,
         -- Numerics
@@ -504,7 +505,7 @@ final as (
             when cb.is_deel_advance = true then ba.advance_amount_diff
             when re.transaction_id is not null then cb.amount_local_currency - re.amount --client_refund
             when bc.transaction_id is not null then cb.amount_local_currency - bc.transaction_amount --payin_card
-            when r.deel_platform_id is not null then cb.amount_usd - r.usd_amount --funding_transaction
+            when r.deel_platform_id is not null then cb.amount_usd - (r.usd_amount + r.fee) --funding_transaction
             when br.transaction_id is not null then cb.amount_usd + br.revenue_usd --early payout rev
             when cb.payment_method = 'internal' then cb.amount_local_currency - cb.invoice_amount --shield invoices
             when cb.is_cross_border_refund then cb.amount_local_currency - cwb.provider_cross_border_revenue -- cross border refund

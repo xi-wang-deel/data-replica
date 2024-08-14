@@ -135,3 +135,24 @@ Total (LC) from invoice hourly report, types in ('hofyEquipment')
 {% docs int_fintech_child_invoices__hofy_equipment_revenue_usd %}
 Total (USD) from invoice hourly report, types in ('hofyEquipment')
 {% enddocs %}
+
+{% docs int_fintech_child_invoices__premium_revenue_lc %}
+Total (LC) from invoice hourly report, types in ('Premium') contractor SaaS subscription
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__premium_revenue_usd %}
+Total (USD) from invoice hourly report, types in ('Premium') contractor SaaS subscription
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__backgroup_checks_revenue_lc %}
+Total (LC) from invoice hourly report, types in ('Background Checks Fee')
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__backgroup_checks_revenue_usd %}
+Total (USD) from invoice hourly report, types in ('Background Checks Fee')
+{% enddocs %}
+
+        
+        
+        
+        
