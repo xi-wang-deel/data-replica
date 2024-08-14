@@ -74,7 +74,13 @@ explore: dim_country {
   description: "This explore just contains country details from 'dim_country' and can be used in merged queries"
 }
 
+explore: compensation_report {
+  view_label: "» Compensation Report"
 
+# default to having internal deel eors excluded.
+  sql_always_where: ${compensation_report.eor_is_internal} is null or ${compensation_report.eor_is_internal} = false;;
+  from: compensation_report
+  }
 
 explore: contracts_activity {
 
