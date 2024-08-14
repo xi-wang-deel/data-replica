@@ -34,7 +34,7 @@ models:
         tests:
           - not_null
 
-      - name: submission_application_id
+      - name: survey_application_id
         description: |
           {{ doc("int_augmented_application_survey_submissions__submission_application_id") }}
 

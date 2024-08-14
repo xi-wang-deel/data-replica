@@ -19,17 +19,15 @@ with final as (
         variant,
 
         -- Numerics
-
         -- Booleans
-
         -- Dates
-
         -- Timestamps
         created_at,
+
         -- Semi-structured data
         apps as apps_survey_data
     from {{ source('deel_integrations', 'survey_submissions') }}
-    where not _fivetran_deleted
+    where _fivetran_deleted = false
 )
 
 select *

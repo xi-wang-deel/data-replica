@@ -19,17 +19,14 @@ with final as (
         category,
 
         -- Numerics
-        tier,
+        tier
 
         -- Booleans
-        _fivetran_deleted as is_postgres_deleted
-
         -- Dates
-
         -- Timestamps
-
         -- Semi-structured data
     from {{ source('deel_integrations', 'survey_applications') }}
+    where _fivetran_deleted = false
 )
 
 select *
