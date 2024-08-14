@@ -516,9 +516,9 @@ view: fact_payment_requests {
 
   measure: count_paid_manually {
     type: count_distinct
-    description: "Distinct count of request id where is_payment_executed_via_api is no"
+    description: "Distinct count of request id where manual_psp is not null, marked as Paid by Ops"
     sql: ${request_id}  ;;
-    filters: [is_payment_executed_via_api: "no"]
+    filters: [manual_psp: "-NULL"]
   }
 
   measure: count_packages_executed_via_api {
@@ -526,6 +526,13 @@ view: fact_payment_requests {
     description: "Distinct count of package id where is_package_executed_via_api is yes"
     sql: ${package_id}  ;;
     filters: [is_package_executed_via_api: "yes"]
+  }
+
+  measure: count_packages_paid_manually {
+    type: count_distinct
+    description: "Distinct count of package id where manual_psp is not null, marked as Paid by Ops"
+    sql: ${package_id}  ;;
+    filters: [manual_psp: "-NULL"]
   }
 
   measure: count_retried_packages {
