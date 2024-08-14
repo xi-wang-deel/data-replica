@@ -1,0 +1,39 @@
+version: 2
+
+models:
+
+  - name: stg_deel_employment__deel_liabilities_reports
+    config:
+      group: payroll
+    description:  |
+        
+        Staging model replicating the postgres table employment.deel_liabilities_reports with light transformation to be consumed downstream.
+        Stores the information of all the liability reports created by Deel for each payroll version, regardless of whether Deel or the client is responsible for paying the liabilities
+
+    columns:
+      - name: deel_liability_report_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_reports__deel_liability_report_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_reports__payroll_event_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_reports__payroll_package_id") }}
+
+      - name: payroll_event_version
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_reports__payroll_event_version") }}
+
+      - name: liability_report_created_at
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_reports__liability_report_created_at") }}
+
+      - name: liability_report_updated_at
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_reports__liability_report_updated_at") }}

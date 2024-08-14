@@ -35,3 +35,5 @@ sources:
       - name: payroll_event_bulk_update_log
       - name: payroll_report_configurations
       - name: employment_payroll_settings
+      - name: deel_liabilities_reports
+      - name: deel_liabilities_report_items

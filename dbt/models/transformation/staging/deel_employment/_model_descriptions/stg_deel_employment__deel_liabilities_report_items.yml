@@ -1,0 +1,63 @@
+version: 2
+
+models:
+
+  - name: stg_deel_employment__deel_liabilities_report_items
+    config:
+      group: payroll
+    description:  |
+        
+        Staging model replicating the postgres table employment.deel_liabilities_report_items with light transformation to be consumed downstream.
+        Stores the data for items for every liability report created by Deel
+
+    columns:
+      - name: deel_liability_report_item_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__deel_liability_report_item_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: deel_liability_report_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__deel_liability_report_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__third_party_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__amount") }}
+
+      - name: beneficiary_reference
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__beneficiary_reference") }}
+
+      - name: reference1
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__reference1") }}
+
+      - name: reference2
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__reference2") }}
+
+      - name: third_party_name
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__third_party_name") }}
+
+      - name: third_party_payer
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__third_party_payer") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__created_at") }}
+
+      - name: liability_item_due_date
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__liability_item_due_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_employment__deel_liabilities_report_items__updated_at") }}
