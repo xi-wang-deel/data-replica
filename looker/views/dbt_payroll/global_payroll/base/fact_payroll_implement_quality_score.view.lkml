@@ -17,6 +17,14 @@ view: fact_payroll_implement_quality_score {
       from DBT_SUCCESS.CSAT_TYPEFORM
       where ( question_category = 'Onboarding Rating' or  question_id = 'aJNqxMVmOb2F')
       ),
+      handover as (
+      select legal_entity_id,
+             handover_file_link,
+             handover_status,
+             handover_outcome
+      from DBT_POSTGRES_RDS.DIM_LEGAL_ENTITY
+      where handover_status is not null
+      ),
       merge_query as (
       select f.*,
              case when c.first_payroll_submitted_at is null or c.first_payroll_approved_at is null then 1 else 0 end as payroll_platform_adoption,
@@ -25,6 +33,9 @@ view: fact_payroll_implement_quality_score {
              case when c.has_gl_generation_error = true then 1 else 0 end as gl_implementation_issue,
              case when f.count_qa_flag >= 2 then 1 else 0 end as entity_g2n_issue,
              case when p.first_parallel_not_approved is not null then 1 else 0 end as parallel_payroll_issue,
+             h.handover_file_link,
+             h.handover_status,
+             h.handover_outcome,
              coalesce(g.pim_1_email,g.pim_2_email) as pim_email,
              coalesce(csat_q.unique_record_id,csat_bu.unique_record_id) as csat_id
        from DBT_PAYROLL.RPT_PAYROLL_CYCLE_QUALITY_FRAMEWORK f
@@ -43,6 +54,8 @@ view: fact_payroll_implement_quality_score {
       left join csat as csat_bu
         on csat_bu.entity_id = f.payroll_legal_entity_id
         and csat_bu.question_category = 'Onboarding Rating'
+      left join handover h
+        on h.legal_entity_id = f.payroll_legal_entity_id
 
       where f.experience_type = 'GP'
       and f.is_first_cycle = true
@@ -453,6 +466,40 @@ view: fact_payroll_implement_quality_score {
     else null
     end
      ;;
+  }
+
+  dimension: handover_file_link {
+    type: string
+    sql: ${TABLE}.handover_file_link ;;
+    description: "Link to the audit file in the Deel app when we audit a GP implementation"
+  }
+
+  dimension: handover_status {
+    type: string
+    sql: ${TABLE}.handover_status ;;
+    description: "The status of when we execute audit for GP implementation"
+  }
+
+  dimension: handover_outcome {
+    type: string
+    sql: ${TABLE}.handover_outcome ;;
+    description: "The outcome of when we execute audit for GP implementation. E.g, Successful or Unsuccessful"
+  }
+
+  dimension: final_implementation_quality {
+    type: string
+    group_label: "Implementation Quality Score"
+    description: "The final implementation status based on quality and the implementation audit"
+    sql: case
+          when ${fact_payroll_implement_quality_score.implementation_quality} = 'Successful' and handover_outcome is null then 'Successful'
+          when ${fact_payroll_implement_quality_score.implementation_quality} = 'Successful' and handover_outcome = 'Successful' then 'Successful'
+          when ${fact_payroll_implement_quality_score.implementation_quality} = 'Successful' and handover_outcome = 'Unsuccessful' then 'Unsuccessful'
+          when ${fact_payroll_implement_quality_score.implementation_quality} = 'Potential Issues' and handover_outcome = 'Successful' then 'Successful'
+          when ${fact_payroll_implement_quality_score.implementation_quality} = 'Potential Issues' and handover_outcome = 'Unsuccessful' then 'Unsuccessful'
+          when ${fact_payroll_implement_quality_score.implementation_quality} = 'Potential Issues' and handover_outcome is null then null
+          else null
+          end
+           ;;
   }
 
   measure: count_entities {
