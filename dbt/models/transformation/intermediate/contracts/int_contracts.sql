@@ -54,6 +54,8 @@ with contracts as (
         c.pdf,
         c.attachment,
         c.contractor_signature,
+        c.client_signed_at,
+        c.contractor_signed_at,
         null as eor_signature_on_sow,
         c.national_register_number,
         c.termination_notice_days_group,
@@ -142,6 +144,8 @@ with contracts as (
         pdf,
         attachment,
         contractor_signature,
+        client_signed_at,
+        contractor_signed_at,
         eor_signature_on_sow,
         national_register_number,
         termination_notice_days_group,
@@ -484,7 +488,7 @@ final as (
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
-        milestones.created_at,
+        coalesce(milestones.created_at, contracts.created_at) as created_at,
         case
             when datediff('day', contracts.created_at, current_date()) > 30 then ' 30 days +'
             else to_char(contracts.created_at, 'yyyy-mm-dd')
@@ -629,7 +633,7 @@ final as (
         contracts.invited_contractor_email as invited_worker_email,
         invitation_sent_at.contractor_invited_at as ic_contractor_invited_at,
         contracts.contractor_signature as worker_signature,
-        milestones.worker_signed_at,
+        coalesce(milestones.worker_signed_at, contracts.contractor_signed_at) as worker_signed_at,
         worker_profiles.created_at as worker_created_at,
         worker_profiles.email_onboarded_at as worker_email_onboarded_at,
         worker_profiles.last_login as worker_last_login_at,
@@ -650,7 +654,7 @@ final as (
         client_profiles.kyc as client_kyc,
         contracts.client_signature,
         contracts.eor_signature_on_ea,
-        milestones.client_signed_at,
+        coalesce(milestones.client_signed_at, contracts.client_signed_at) as client_signed_at,
         invitation_sent_at.client_invited_at as ic_client_invited_at,
         contracts.invited_client_email,
         client_profiles.created_at as client_created_at,
