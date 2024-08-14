@@ -7,68 +7,32 @@ models:
         Slack Channel ID: C05B5SLE8CX
         Dev Owner: None
         
-        This table contains the CS onboarding steps for each organization for Deel Engage.
+        This table contains the CS onboarding steps for each organization for Deel Engage
 
     columns:
-      - name: organization_id
+      - name: unique_key
         description: |
-          {{ doc("dim_deel_engage_cs_onboarding_organizations__organization_id") }}
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__unique_key") }}
         tests:
           - unique
           - not_null
 
-      - name: organization_created_step_date
+      - name: organization_id
         description: |
-          {{ doc("dim_deel_engage_cs_onboarding_organizations__organization_created_step_date") }}
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__organization_id") }}
 
-      - name: sf_onboarding_date
+      - name: onboarding_step
         description: |
-          {{ doc("dim_deel_engage_cs_onboarding_organizations__sf_onboarding_date") }}
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__onboarding_step") }}
 
-      - name: project_created_in_gs_date
+      - name: onboarding_step_completed_date
         description: |
-          {{ doc("dim_deel_engage_cs_onboarding_organizations__project_created_in_gs_date") }}
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__onboarding_step_completed_date") }}
 
-      - name: kick_off_call_date
+      - name: previous_onboarding_step_completed_date
         description: |
-          {{ doc("dim_deel_engage_cs_onboarding_organizations__kick_off_call_date") }}
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__previous_onboarding_step_completed_date") }}
 
-      - name: engage_enabled_date
+      - name: days_spent_in_step
         description: |
-          {{ doc("dim_deel_engage_cs_onboarding_organizations__engage_enabled_date") }}
-
-      - name: module_closed_date
-        description: |
-          {{ doc("dim_deel_engage_cs_onboarding_organizations__module_closed_date") }}
-
-      - name: onboarding_completed_date
-        description: |
-          {{ doc("dim_deel_engage_cs_onboarding_organizations__onboarding_completed_date") }}
-
-      - name: days_to_sf_onboarding
-        description: |
-          {{ doc('dim_deel_engage_cs_onboarding_organizations__days_to_sf_onboarding') }}
-
-      - name: days_to_project_created_in_gs
-        description: |
-          {{ doc('dim_deel_engage_cs_onboarding_organizations__days_to_project_created_in_gs') }}
-
-      - name: days_to_kick_off_call
-        description: |
-          {{ doc('dim_deel_engage_cs_onboarding_organizations__days_to_kick_off_call') }}
-
-      - name: days_to_engage_enabled
-        description: |
-          {{ doc('dim_deel_engage_cs_onboarding_organizations__days_to_engage_enabled') }}
-
-      - name: days_to_module_closed
-        description: |
-          {{ doc('dim_deel_engage_cs_onboarding_organizations__days_to_module_closed') }}
-
-      - name: days_to_onboarding_completed
-        description: |
-          {{ doc('dim_deel_engage_cs_onboarding_organizations__days_to_onboarding_completed') }}
-
-      - name: onboarding_project_created_date
-        description: |
-          {{ doc('stg_gainsight_deel__success_plan__onboarding_project_created_date') }}
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__days_spent_in_step") }}
