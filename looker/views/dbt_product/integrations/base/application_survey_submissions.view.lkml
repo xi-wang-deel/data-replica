@@ -1,7 +1,7 @@
 view: application_survey_submissions {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_integrations.application_survey_submissions
-    -- if prod -- analytics.dbt_deel_integrations.application_survey_submissions
+    -- if dev -- dev_analytics.connectivity.application_survey_submissions
+    -- if prod -- analytics.connectivity.application_survey_submissions
     ;;
 
 ##################
@@ -10,10 +10,10 @@ view: application_survey_submissions {
 
 #{
 
-## Owner:'BOHDAN_KARASOV' ;;
+## Owner:'MARCO_MONG' ;;
 ## Created date:10/18/23;;
-## Updated date:10/18/23;;
-## Description:'Data Owner: Aaron Hockey, Connectivity & Fintech\n\nSlack Channel ID: C05BE04PLTF\n\nDEV Owner: Connectivity - API\n\nThis model is a joined version of survey submissions with survey applications data.\n\nThe grain of this model is 1 row per app submitted.\n';;
+## Updated date:08/14/24;;
+## Description:'This model is a joined version of survey submissions with survey applications data. The grain of this model is 1 row per app submitted';;
 
 #}
 
