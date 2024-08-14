@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: gainsight_call_to_action
+    config:
+      group: customer_success
     description: |
-      Data Owner: CS Analytics Engineering      
-
       This model contains the production ready data for Gainsight CTAs.
 
     columns:

@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: stg_gainsight_deel__user
+    config:
+      group: customer_success
     description: |
-      Data Owner: CS Analytics Engineering      
-
-      DEV Owner: N/A
-
       This model is for staging the gainsight_customer_success.user source.
 
     columns:

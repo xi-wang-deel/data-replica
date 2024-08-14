@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: cs_leaderboard
+    config:
+      group: customer_success
     description: |
-      Data Owner: CS Analytics Engineering      
-            
       This model is designed to surface the CS leaderboard records for BI consumption. This will provide a record per OBM and CSM assignment, as well as any notes and taks that an OBM or CSM has associated with them.
 
       This model is designed to provide metrics captured at the account level, as well as the individual note and task level.

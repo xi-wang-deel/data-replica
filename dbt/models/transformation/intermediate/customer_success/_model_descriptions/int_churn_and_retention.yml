@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: int_churn_and_retention
+    config:
+      group: customer_success
     description: |
-      Data Owner: CS Analytics Engineering      
-
       This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model account for SaaS revenues where a contract_id is present (unless it's a Deel Plugins or PEO Revenues) then contract id is replaced with default value). A row in this table represent a contract per organization per month.
     columns:
       - name: unique_key

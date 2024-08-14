@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: gainsight_activity_timeline
+    config:
+      group: customer_success
     description: |
-      Data Owner: CS Analytics Engineering      
-
       This model contains production ready data for Gainsight Activity Timelines.
 
     columns:

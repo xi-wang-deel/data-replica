@@ -2,17 +2,18 @@ version: 2
 
 models:
   - name: stg_vitally_deel__users
+    config:
+      group: customer_success
     description: |
-      Data Owner: CS Analytics Engineering      
-
-      DEV Owner: N/A
-
       This model is for staging the data from the Vitally API table for Users.
 
     columns:
       - name: vitally_user_id
         description: |
           {{ doc("stg_vitally_deel_users__vitally_user_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: profile_id
         description: |

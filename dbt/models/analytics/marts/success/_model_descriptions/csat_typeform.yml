@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: csat_typeform
-    description: |
-      Data Owner: CS Analytics Engineering      
-            
+    config:
+      group: customer_success
+    description: |     
       This model is for surfacing our typeform response data for BI consumption. A row in this model represents an answer per survey.
 
     columns:

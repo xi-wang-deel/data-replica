@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: vitally_notes_api
+    config:
+      group: customer_success
     description: |
-      Data Owner: CS Analytics Engineering      
-
-      DEV Owner: N/A
-
       This model is for presenting the vitally notes data in the analytics database.
 
     columns:

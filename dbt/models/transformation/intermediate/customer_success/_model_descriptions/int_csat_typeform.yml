@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: int_csat_typeform
+    config:
+      group: customer_success
     description: |
-      Data Owner: CS Analytics Engineering      
-            
       This model is for joining our typeform response data to our internally defined questions file. A row in this model represents an answer per survey.
     columns:
       - name: unique_record_id

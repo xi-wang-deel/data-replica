@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: churn_and_retention
-    description: |
-      Data Owner: CS Analytics Engineering      
-            
+    config:
+      group: customer_success
+    description: |   
       This is the production/analytics version of the Churn Model, which is utilized in the Looker Churn and Return explore. 
 
       This model is designed to compare month over month activity to output a churn labeling system for both the contract and organization level. This model will only account for SaaS revenues where a contract_id is present. A row in this table represent a contract per organization per month.

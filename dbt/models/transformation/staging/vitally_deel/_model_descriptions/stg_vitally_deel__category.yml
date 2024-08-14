@@ -2,18 +2,19 @@ version: 2
 
 models:
   - name: stg_vitally_deel__category
+    config:
+      group: customer_success
     description: |
-      Data Owner: CS Analytics Engineering      
-
-      DEV Owner: N/A
-
       This model is for staging the data from the Vitally API table for Category.
 
     columns:
       - name: category_id
         description: |
           {{ doc("stg_vitally_deel_category__category_id") }}
-
+        tests:
+          - unique
+          - not_null
+          
       - name: name
         description: |
           {{ doc("stg_vitally_deel_category__name") }}

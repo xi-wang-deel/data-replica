@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: stg_typeform_deel__api_data
+    config:
+      group: customer_success
     description: |
-      Data Owner: CS Analytics Engineering      
-
-      DEV Owner: N/A
-
       This model is for staging the CS typeform data for further downstream transformations.
 
     columns:
