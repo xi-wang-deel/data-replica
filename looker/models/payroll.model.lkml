@@ -1451,5 +1451,10 @@ explore: dim_payroll_settings {
     relationship: many_to_one
     sql_on: ${dim_payroll_settings.organization_id} = ${dim_organization.organization_id} ;;
   }
+}
 
+explore: fact_deel_liability_report_items {
+  label: "Deel Liability Reports"
+  view_label: "» Deel Liability Reports"
+  description: "Explore with information about Deel Liability Report and their items"
 }
