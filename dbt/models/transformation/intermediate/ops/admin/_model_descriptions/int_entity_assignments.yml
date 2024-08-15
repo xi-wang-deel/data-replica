@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_entity_assignments
+    config:
+      group: ops
     description:  |
         Data Owner: Hannah Webb [Central Ops]
 

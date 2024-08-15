@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: dim_country_assignments
+    config:
+      group: ops
     description:  |
         Data Owner: Hannah Webb
         
