@@ -278,6 +278,10 @@ jobs:
         run: |
           python3 orchestration/dbt_test/dbt_groups_check.py              
 
+      - name: test model reference
+        run: |
+          python3 orchestration/dbt_test/dbt_model_reference_test.py
+
       # - name: Cancel Workflow on Failure
       #   if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
       #   uses: ./.github/actions/cancel-workflow

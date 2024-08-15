@@ -104,6 +104,17 @@ source → (snapshot) → (base) → staging → (intermediate) → mart → (ex
 ```
 *Note that snapshots are an extension of the source, rather than a basis for modeling.*
 
+# Model Referencing Standards
+To maintain consistency and ensure that models are referenced correctly within the dbt project, the following guidelines must be adhered to when referencing models across different directories and databases:
+
+* `TRANSFORMATION` models can reference models within both the Transformation and Raw databases. This ensures that transformations are based on raw data and other processed data within the same scope.
+* `ANALYTICS` models can reference models within the Analytics and Transformation databases. This allows analytics to be built on top of processed data or further refined analytics.
+* `REPORTING` models are permitted to reference models within the Analytics and Transformation databases. Reporting models should NOT be referenced outside the reporting directory.
+* `OUTBOUND_INTEGRATIONS` models can reference models within the Outbound Integrations, Analytics, and Transformation databases. We do NOT want to reference these models back in our analytics modeling.
+* `PEOPLE_ANALYTICS` models can reference models within the People Analytics, Analytics, and Transformation databases. 
+
+Note: If a model needs to be moved between directories, ensure that all references to this model are updated accordingly to avoid broken dependencies.
+
 # Directory and Schema Structure
 We store our dbt models in a primary directory: `staging`, `intermediate`, `marts`. Within these directories, we store models by either the source schema or the business domain that the analytics covers. 
 
