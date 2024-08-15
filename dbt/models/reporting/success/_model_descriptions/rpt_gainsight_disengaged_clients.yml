@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: rpt_gainsight_disengaged_clients
+    description: |
+      Data Owner: CS Analytics
+
+      Table monthly SF account classification for disengaged clients as per Gainsight definition
+
+    columns:
+      - name: id
+        description: |
+          Unique key representing a SF Account per month.
+        tests:
+          - unique
+          - not_null
