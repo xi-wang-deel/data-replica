@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_slack_deel__user_groups
+    config:
+      group: ops
+    description: |
+      Data Owner: Hannah Webb
+      
+      Staging model containing the Slack User group details. One row per user group.
+
+    columns:
+      - name: slack_team_id
+        description: |
+          {{ doc("stg_slack_deel__user_groups__slack_team_id") }}
+
+      - name: user_group_id
+        description: |
+          {{ doc("stg_slack_deel__user_groups__user_group_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: user_group_created_by_id
+        description: |
+          {{ doc("stg_slack_deel__user_groups__user_group_created_by_id") }}
+
+      - name: user_group_updated_by_id
+        description: |
+          {{ doc("stg_slack_deel__user_groups__user_group_updated_by_id") }}
+
+      - name: is_external
+        description: |
+          {{ doc("stg_slack_deel__user_groups__is_external") }}
+
+      - name: is_user_group
+        description: |
+          {{ doc("stg_slack_deel__user_groups__is_user_group") }}
+
+      - name: user_group_description
+        description: |
+          {{ doc("stg_slack_deel__user_groups__user_group_description") }}
+
+      - name: user_group_handle
+        description: |
+          {{ doc("stg_slack_deel__user_groups__user_group_handle") }}
+
+      - name: user_group_name
+        description: |
+          {{ doc("stg_slack_deel__user_groups__user_group_name") }}
+
+      - name: users_in_group_count
+        description: |
+          {{ doc("stg_slack_deel__user_groups__users_in_group_count") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_slack_deel__user_groups__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_slack_deel__user_groups__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_slack_deel__user_groups__updated_at") }}

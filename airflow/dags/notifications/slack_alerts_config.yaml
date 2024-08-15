@@ -484,3 +484,33 @@
     Contracts Activity QC Check
   query_path: alert_queries/contracts_activity_qc_comparison.sql
 
+- name: no_compliance_issue_for_country_ever
+  owner: Hannah Webb
+  type: send_query_results_loop
+  schedule_interval: '0 8 */15 * 1' # every other Monday?
+  channel: C067SSVKKJ6
+  message: |
+    :bell: Weekly Compliance Reminder:
+    
+    We have not received a compliance issue _ever_ for this country.
+    
+    Please submit updates to: <https://letsdeel.atlassian.net/servicedesk/customer/portal/1106/group/1369/create/2316|"Deels Compliance Service Desk">
+
+  query_path: alert_queries/ops/no_compliance_issue_for_country_ever.sql
+  slack_users_column: user_group_id
+
+- name: no_compliance_issue_for_country_in_last_8_weeks
+  owner: Hannah Webb
+  type: send_query_results_loop
+  schedule_interval: '0 8 * * 1'
+  channel: C067SSVKKJ6
+  message: |
+    :bell: Weekly Compliance Reminder:
+    
+    We have not received a compliance issue for this country in the last 8 weeks. See below for the last issue submitted.
+    
+    Please submit updates to: <https://letsdeel.atlassian.net/servicedesk/customer/portal/1106/group/1369/create/2316|"Deels Compliance Service Desk">
+
+  query_path: alert_queries/ops/no_compliance_issue_for_country_in_last_8_weeks.sql
+  slack_users_column: user_group_id
+
