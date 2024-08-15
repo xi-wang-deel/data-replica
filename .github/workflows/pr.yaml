@@ -139,42 +139,12 @@ jobs:
           echo "$DBT_RUN_CMD"
           eval "$DBT_RUN_CMD"
 
-      - name: get-targets
-        working-directory: ${{ github.workspace }}/dbt
-        run: |
-          result_array=()
-
-          phrases_and_keywords=(
-              "/dim_contracts.sql:contract"
-              "/fact_revenues.sql:revenue"
-              "/attribution.sql:marketing"
-              "/fact_organization_product_monthly.sql:core_monthly"          
-          )
-
-          for file in ${CHANGED_MODELS[@]}; do
-              for phrase_keyword_pair in "${phrases_and_keywords[@]}"; do
-                  IFS=':' read -r phrase keyword <<< "$phrase_keyword_pair"
-                  if [[ $file == *"$phrase"* ]]; then
-                      result_array+=("$keyword")
-                  fi
-              done
-          done        
-
-          echo "targets=${result_array[@]}" >> $GITHUB_ENV
-          echo ${result_array[@]}
-
-      - name: run-impact-analysis
-        if: ${{ env.targets != '' }}
-        working-directory: ${{ github.workspace }}/dbt
+      - name: run core metrics test
         env:
           GITHUB_PULL_REQUEST: ${{ github.event.number }}
-          TARGETS: ${{ env.targets }}
+          CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
         run: |
-          echo "Result Array: ${TARGETS}"                    
-
-          for target in ${TARGETS[@]}; do          
-              dbt run-operation impact_analysis --args "{object_type: $target, pr_number: "${{ env.GITHUB_PULL_REQUEST }}"}"
-          done
+          python3 orchestration/dbt_test/dbt_core_metrics_test.py
 
   code_lint:
     runs-on: [global-general]

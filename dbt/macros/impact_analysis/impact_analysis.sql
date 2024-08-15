@@ -10,12 +10,11 @@
         ('revenue','analytics', 'dbt_revenue', 'fact_revenues'),
         ('contract','analytics', 'dbt_contracts', 'dim_contracts'),
         ('marketing','analytics', 'dbt_marketing', 'attribution'),
-        ('core_monthly','analytics', 'dbt_core', 'fact_organization_product_monthly')
     ] %}
 
     -- Run check on object_type argument, provide error message with argument options
-    {% if not object_type in ['contract', 'revenue', 'marketing', 'core_monthly'] %}
-        {{ print('\033[31m[FAILED]\033[0m Something is wrong, please check your macro arguments. We accept \033[33mrevenue\033[0m, \033[33mmarketing\033[0m, \033[33mcontract\033[0m, and \033[33mcore_monthly\033[0m as arguments.') }}
+    {% if not object_type in ['contract', 'revenue', 'marketing'] %}
+        {{ print('\033[31m[FAILED]\033[0m Something is wrong, please check your macro arguments. We accept \033[33mrevenue\033[0m, \033[33mmarketing\033[0m, and \033[33mcontract\033[0m as arguments.') }}
     {% endif %}
 
     -- ----------------------------------
@@ -66,11 +65,6 @@
         ('revenue', 'organization_id', 'contract_id', 'account_owner_id'),
         ('contract', 'organization_id', 'team_id', 'worker_profile_id'),
         ('marketing', 'prospect_id', 'touchpoint_id', 'utm_medium')
-    ] %}
-
-    {% set core_macro_arguments = [
-        ('core_monthly', 'date_comparison_monthly', 'month'),
-        ('core_monthly', 'dimension_comparison', 'business_unit')
     ] %}
 
     -- ----------------------------------
@@ -140,27 +134,6 @@
 
                 {% endif %}
 
-            {% endfor %}
-
-            -- ----------------------------------
-            -- Run core comparison helper macro
-            -- ----------------------------------
-            {% for core_argument in core_macro_arguments %}
-
-                {% if object_type == core_argument.0 %}
-
-                    {% set core_model_comparison_results = core_model_comparison(original_relation.0, tested_relation.0, core_argument.1, core_argument.2) %}
-
-                    {% if core_model_comparison_results|length > 0 %} -- check if output contains difference
-                        {{ print('\033[33m[WARNING]\033[0m There are differences in some [' ~ core_argument.2 ~ '] aggregations for our [' ~ target.3 ~ '] modeling.\n') }}
-                        {% do core_model_comparison_results.print_table(max_rows = none, max_columns = none, max_column_width = 100) %}
-                    {% else %}
-                        {{ print('\033[32m[SUCCESS]\033[0m All [' ~ core_argument.2 ~'] aggregations align for [' ~ target.3 ~ '] modeling!') }}
-                    {% endif %}
-
-                    {% do print('\n') %}
-
-                {% endif %}
             {% endfor %}
 
         {% endif %}
