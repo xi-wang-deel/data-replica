@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: shield_driver_tree
+    config:
+      group: revenue
     description: |
       Owner: Kevyn Borges
 

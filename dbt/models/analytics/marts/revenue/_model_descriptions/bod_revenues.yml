@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: bod_revenues
+    config:
+      group: revenue
     description: |
-      Owner: Piotr Rosiak
-
-      Dataset contains only realised revenue shared with BoD (Board of Directors).
+        Dataset contains only realised revenue shared with BoD (Board of Directors).
     columns:
       - name: pkey
         description: "Primary key, generated based on month + category"

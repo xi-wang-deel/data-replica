@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: rev_gp
+    config:
+      group: revenue
     columns:
       - name: report_id
         tests:

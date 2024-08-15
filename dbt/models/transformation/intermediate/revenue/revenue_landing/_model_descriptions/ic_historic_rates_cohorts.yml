@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: ic_historic_rates_cohorts
+    config:
+      group: revenue
     description: |
-      Data Owner: Kevyn Borges, GTM Analytics team
-      Slack Channel ID: C04SEHYPA85
-      
       Gets the total number of contracts into their cohort classification and whether or not they generated revenue in the given month. 
       The revenues generated at ic_revenue_windows feeds this model with revenue amounts.
     columns:

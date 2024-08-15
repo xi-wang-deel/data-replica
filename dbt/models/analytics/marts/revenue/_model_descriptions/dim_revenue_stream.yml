@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: dim_revenue_stream
+    config:
+      group: revenue
     description: |
-      Owner: Piotr Rosiak
-
       Dictionary of all possible revenue streams and their category.
     columns:
       - name: revenue_stream_id

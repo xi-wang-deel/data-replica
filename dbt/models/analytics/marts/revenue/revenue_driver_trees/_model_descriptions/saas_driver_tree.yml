@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: saas_driver_tree
+    config:
+      group: revenue
     description: |
-      Owner: Piotr Rosiak
-
       Dashboard: https://deel.cloud.looker.com/dashboards/498?Analysed+Month=2022-06
 
       Description: SaaS is one of the most important revenue streams. Every month we get a lot of questions like:

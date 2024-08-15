@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: rev_hofy_equipment_service_report
+    config:
+      group: revenue
     columns:
       - name: unique_key
         tests:

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: rev_third_party_transactions
+    config:
+      group: revenue
     columns:
       - name: transaction_id
         tests:

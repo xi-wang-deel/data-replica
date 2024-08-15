@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: rev_wework_passes_non_eor
+    config:
+      group: revenue
     columns:
       - name: report_id
         tests:

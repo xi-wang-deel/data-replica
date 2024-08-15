@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: rev_eor_benefit_service_reports
+    config:
+      group: revenue
     columns:
       - name: report_id
         tests:

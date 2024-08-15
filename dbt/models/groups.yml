@@ -54,7 +54,7 @@ groups:
   - name: revenue
     owner:
       name: Revenue Analytics
-      slack_group_id: TBD
+      slack_group_id: S058VBDJGQG
 
   - name: marketing
     owner:

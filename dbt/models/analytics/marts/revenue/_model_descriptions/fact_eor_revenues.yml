@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: fact_eor_revenues
+    config:
+      group: revenue
     description: ""
     columns:
       - name: invoice_id

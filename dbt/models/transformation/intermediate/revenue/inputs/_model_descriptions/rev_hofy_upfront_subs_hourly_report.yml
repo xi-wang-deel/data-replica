@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: rev_hofy_upfront_subs_hourly_report
+    config:
+      group: revenue
     columns:
       - name: unique_key
         tests:

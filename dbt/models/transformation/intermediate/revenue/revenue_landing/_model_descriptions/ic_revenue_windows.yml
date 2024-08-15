@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: ic_revenue_windows
+    config:
+      group: revenue
     description: |
-      Data Owner: Kevyn Borges, GTM Analytics team
-      Slack Channel ID: C04SEHYPA85
-      
       Model created to store lags including the past revenues to identify if the contract had revenue 
       generated for each contract in the past 3 months.
     columns:

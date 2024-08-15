@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_revenue_union
+    config:
+      group: revenue
     columns:
       - name: revenue_key
         tests:

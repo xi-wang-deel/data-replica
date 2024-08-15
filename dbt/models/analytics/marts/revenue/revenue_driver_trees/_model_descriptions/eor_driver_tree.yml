@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: eor_driver_tree
+    config:
+      group: revenue
     description: |
-      Owner: Kevyn Borges
-
       Dashboard: https://deel.cloud.looker.com/dashboards/123?Analysed%20Month%20(only%20for%20driver%20tree)=2022-06
 
       Description: EOR is one of the most important revenue streams. Every month we get a lot of questions like:

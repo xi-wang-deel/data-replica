@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: fact_revenues_base
+    config:
+      group: revenue
     description: Base revenue records
     columns:
       - name: revenue_key

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: rev_service_fees
+    config:
+      group: revenue
     columns:
       - name: unique_key
         tests:

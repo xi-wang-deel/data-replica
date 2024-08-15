@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: rev_fx_pay_out
+    config:
+      group: revenue
     columns:
       - name: unique_key
         tests:

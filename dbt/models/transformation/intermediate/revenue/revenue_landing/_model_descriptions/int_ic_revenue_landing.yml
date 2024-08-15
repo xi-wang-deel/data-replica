@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_ic_revenue_landing
-    description: |
-      Data Owner: Kevyn Borges, GTM Analytics team
-      Slack Channel ID: C04SEHYPA85
-      
+    config:
+      group: revenue
+    description: | 
       On this model, we have the int layer where we cross the revenue windows, cohorts and curves to have 
       the final amount of revenue expected for a given month in a contract level for ic revenues.
     columns:

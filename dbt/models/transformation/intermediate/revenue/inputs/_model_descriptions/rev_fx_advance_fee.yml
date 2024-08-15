@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: rev_fx_advance_fee
+    config:
+      group: revenue
     columns:
       - name: transaction_id
         tests:

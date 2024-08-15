@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: fintech_driver_tree
+    config:
+      group: revenue
     description: |
-      Owner: Kevyn Borges
-
-      Dashboard: 
-
-      Description: Fintech Driver Tree is focused on FX Payin Spread revenue stream once is the most representing one inside
+      Fintech Driver Tree is focused on FX Payin Spread revenue stream once is the most representing one inside
       of Fintech Invoice. When the currency we invoice the client with is different than the currency the client wants to pay 
       the contractor with, Deel charges the client with an fx spread.
     columns:

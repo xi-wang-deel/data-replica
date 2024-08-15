@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: rev_refunded_card_transactions
+    config:
+      group: revenue
     columns:
       - name: card_transaction_id
         tests:

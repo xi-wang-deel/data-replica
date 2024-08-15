@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: dim_customer_lifetime_value
+    config:
+      group: revenue
     description: |
-      Owner: Anthony Li
       Table which uses existing customers (organizations) to derive the average expected return from each customer
         after 12, 24, and 36 months.
     columns:

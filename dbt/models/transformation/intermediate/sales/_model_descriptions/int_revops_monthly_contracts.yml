@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_revops_monthly_contracts
+    config:
+      group: revenue
     columns:
       - name: unique_key
         description: ""
