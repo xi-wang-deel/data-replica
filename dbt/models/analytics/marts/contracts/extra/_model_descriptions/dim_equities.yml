@@ -1,0 +1,135 @@
+version: 2
+
+models:
+  - name: dim_equities
+    config:
+      group: contractors
+    description: |
+
+      Dev Owner: Egor Yatsuk, Extra Team
+
+      Final model storing main information for equity feature including equities tracked on the platform and eor equity service.
+
+    columns:
+      - name: equity_id
+        description: |
+          {{ doc("stg_deel_public__equities__equity_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: equity_grant_type_id
+        description: |
+          {{ doc("stg_deel_public__equities__equity_grant_type_id") }}
+
+      - name: equity_type_id
+        description: |
+          {{ doc("stg_deel_public__equities__equity_type_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__equities__hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__equities__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__equities__public_id") }}
+
+      - name: additional_grant_requirements_and_restrictions
+        description: |
+          {{ doc("stg_deel_public__equities__additional_grant_requirements_and_restrictions") }}
+
+      - name: cliff_period
+        description: |
+          {{ doc("stg_deel_public__equities__cliff_period") }}
+
+      - name: exercise_price
+        description: |
+          {{ doc("stg_deel_public__equities__exercise_price") }}
+
+      - name: exercise_price_currency
+        description: |
+          {{ doc("stg_deel_public__equities__exercise_price_currency") }}
+
+      - name: grant_name
+        description: |
+          {{ doc("stg_deel_public__equities__grant_name") }}
+
+      - name: grant_status
+        description: |
+          {{ doc("stg_deel_public__equities__grant_status") }}
+
+      - name: option_expiration
+        description: |
+          {{ doc("stg_deel_public__equities__option_expiration") }}
+
+      - name: other_information
+        description: |
+          {{ doc("stg_deel_public__equities__other_information") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stg_deel_public__equities__quantity") }}
+
+      - name: tranches
+        description: |
+          {{ doc("stg_deel_public__equities__tranches") }}
+
+      - name: value
+        description: |
+          {{ doc("stg_deel_public__equities__value") }}
+
+      - name: value_currency
+        description: |
+          {{ doc("stg_deel_public__equities__value_currency") }}
+
+      - name: vesting_length
+        description: |
+          {{ doc("stg_deel_public__equities__vesting_length") }}
+
+      - name: vesting_start_date
+        description: |
+          {{ doc("stg_deel_public__equities__vesting_start_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__equities__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__equities__deleted_at") }}
+
+      - name: grant_date
+        description: |
+          {{ doc("stg_deel_public__equities__grant_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__equities__updated_at") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_deel_public__equities__source") }}
+
+      - name: is_equity_grant_given_before_contract_activation
+        description: |
+          {{ doc("dim_equities__is_equity_grant_given_before_contract_activation") }}
+
+      - name: primary_contract_type
+        description: |
+          {{ doc("dim_equities__primary_contract_type") }}
+
+      - name: primary_contract_id
+        description: |
+          {{ doc("dim_equities__primary_contract_id") }}
+
+      - name: primary_contract_activated_at
+        description: |
+          {{ doc("dim_equities__primary_contract_activated_at") }}
+
+      - name: has_hris_profile_no_active_contract
+        description: |
+          {{ doc("dim_equities__has_hris_profile_no_active_contract") }}
