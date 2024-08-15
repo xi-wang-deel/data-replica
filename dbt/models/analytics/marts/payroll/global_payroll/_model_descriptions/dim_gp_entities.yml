@@ -120,3 +120,8 @@ models:
       - name: count_cost_centers
         description: |
           Number of all time cost centers created
+      
+      - name: alivere_screening_status
+        description: |
+          The status of US Payroll entity's alivere screening
+

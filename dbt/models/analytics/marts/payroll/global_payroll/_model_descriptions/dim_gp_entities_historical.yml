@@ -16,3 +16,8 @@ models:
         tests:
           - unique
           - not_null
+
+      - name: alivere_screening_status
+        description: |
+          The status of US Payroll entity's alivere screening
+

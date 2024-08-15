@@ -207,6 +207,13 @@ gainsight_projects as (
     group by all
 ),
 
+alivere_screening as (
+    select
+        legal_entity_id,
+        status
+    from {{ ref('stg_deel_payroll_processing_api__sub_ledger_account') }}
+),
+
 final as (
     select
         -- IDs
@@ -221,6 +228,7 @@ final as (
         entities.country_code,
         entities.payment_method,
         icp.name as icp_name,
+        alivere.status as alivere_screening_status,
 
         -- Booleans
         gp_pricing.legal_entity_id is not null as has_pricing_set,
@@ -388,6 +396,8 @@ final as (
             on settings.payroll_legal_entity_id = eelc.payroll_legal_entity_id
         left join gainsight_projects as gain
             on entities.organization_id = gain.organization_id
+        left join alivere_screening as alivere
+            on settings.payroll_legal_entity_id = alivere.legal_entity_id
 )
 
 select * exclude row_num
