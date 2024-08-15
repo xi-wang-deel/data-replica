@@ -331,6 +331,17 @@ explore: fact_ops_workbench_tasks {
   }
 }
 
+explore: rpt_gainsight_disengaged_clients {
+  label: "Gainsight Disengaged Clients"
+  view_label: "Gainsight Disengaged Clients"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_gainsight_disengaged_clients.sf_account_id} = ${dim_organization.account_id};;
+  }
+}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
