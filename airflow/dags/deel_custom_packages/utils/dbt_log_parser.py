@@ -26,8 +26,9 @@ RUN_RESULTS_FILE_PATH = "../../../../dbt/target/run_results.json"
 
 # Class to process data from imported Manifest class
 class ManifestProcessor:
-    def __init__(self, data):
+    def __init__(self, data, groups):
         self.data = data
+        self.groups = groups
 
     def process_manifest(self):
         # Create a DataFrame from the data
@@ -37,11 +38,15 @@ class ManifestProcessor:
         description_split = df["description"].str.split("\n", expand=True)
 
         # Extract the 'Data owner' and 'Slack ID' values from the split 'description' column
-        data_owner_split = description_split[0].str.split(": ", expand=True)
         slack_id_split = description_split[1].str.split(": ", expand=True)
+        team_groups = {}
+        for group in self.groups:
+            slack_group_id = group["owner"]["slack_group_id"]
+            slack_id = None if slack_group_id == "TBD" else f"<!subteam^{slack_group_id}>"
+            team_groups[group["name"]] = slack_id
 
         # Assign the extracted values to new columns in the DataFrame
-        df["model_owner"] = data_owner_split[1]
+        df["model_owner"] = df["group"].map(team_groups).fillna(df["group"])
         df["slack_id"] = slack_id_split[1]
         df["depends_on"] = df["depends_on"].apply(
             lambda x: x[0] if len(x) > 0 else None
@@ -167,10 +172,20 @@ class DBTLogParser:
                 "path": n.path,
                 "unique_id": n.unique_id,
                 "depends_on": n.depends_on.nodes,
+                "group": n.group,
             }
             for node, n in m.nodes.items()
         ]
-        processor = ManifestProcessor(m2)
+
+        groups = [
+            {
+                "name": n.name,
+                "owner": n.owner,
+            }
+            for n in m.groups.values()
+        ]
+
+        processor = ManifestProcessor(m2, groups)
         manifest_result = processor.process_manifest()
         lookup_result = processor.lookup_related_node_for_tests(manifest_result)
         manifest_result = processor.merge_slack_ids(lookup_result)

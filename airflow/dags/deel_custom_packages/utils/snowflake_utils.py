@@ -445,6 +445,7 @@ def write_dbt_build_log_parser_snowflake(data, context):
     # need to make the column names uppercase because of snowflake.
     data.columns = [col.upper() for col in data.columns]
     raw_db = "RAW" if Variable.get("is_prod") == "true" else "DEV_RAW"
+    warehouse = "LOADING" if Variable.get("is_prod") == "true" else "DEV"
     schema = "AIRFLOW"
     table_name = "DBT_LOG_PARSER"
     logging.info(f"Preparing to insert on: {raw_db}.{schema}.{table_name}...")
@@ -458,7 +459,7 @@ def write_dbt_build_log_parser_snowflake(data, context):
     data["DAG_EXECUTION_AT"] = context["dag_run"].execution_date
 
     with snowflake_connection() as conn:
-        conn.cursor().execute("use warehouse loading;")
+        conn.cursor().execute(f"use warehouse {warehouse};")
         conn.cursor().execute(f"use schema {raw_db}.{schema};")
         conn.cursor().execute("use ROLE LOADER;")
         res = conn.cursor().execute("select current_role();")

@@ -2,6 +2,7 @@ from typing import Dict, List, Optional
 from enum import Enum
 from pydantic import BaseModel, validator
 import networkx as nx
+from typing import Any
 
 
 # data struct for dbt_resource_type field
@@ -13,6 +14,7 @@ class DbtResourceType(str, Enum):
     seed = "seed"
     source = "source"
     snapshot = "snapshot"
+    group = "group"
 
 
 # data struct for dbt_materialization_type field
@@ -45,12 +47,20 @@ class Node(BaseModel):
     description: str
     depends_on: Optional[NodeDeps] = None
     config: NodeConfig
+    group: Any = None
+
+
+class Group(BaseModel):
+    name: str
+    owner: Dict = None
+    resource_type: Optional[DbtResourceType] = None
 
 
 # create base class for Manifest, along with validator decoration
 class Manifest(BaseModel):
     nodes: Dict["str", Node]
     sources: Dict["str", Node]
+    groups: Dict["str", Group]
 
     @validator("nodes", "sources")
     def filter(cls, val):

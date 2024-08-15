@@ -233,7 +233,7 @@ class SlackMessages:
         for slack_channel in set(data["slack_id"]):
             filtered_df = data.loc[
                 data["slack_id"] == slack_channel,
-                ["model_owner", "path", "status", "models_skipped", "depends_on", "message",],
+                ["path", "status", "models_skipped", "depends_on", "message", "model_owner",],
             ]
             table = filtered_df.to_markdown(tablefmt="grid", index=False)
             final_msg = msg.format(table=table, url=context.get("task_instance").log_url,
