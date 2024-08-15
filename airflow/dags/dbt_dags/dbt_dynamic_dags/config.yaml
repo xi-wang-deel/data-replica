@@ -129,6 +129,7 @@
   schedule_interval: "0 */4 * * *"
   dbt_models_tags: legalpad
   description: "DAG for legalpad models"
+  connector_id: unframed_conformity
 
 - name: project_evaluator
   owner: Data Platform
