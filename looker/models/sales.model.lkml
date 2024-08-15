@@ -10,10 +10,13 @@ include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_revops/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_sales/base/*.view.lkml"
+include: "../views/dbt_sales/refined/*.view.lkml"
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
 include: "../views/dbt_marketing/*/*.view.lkml"
 include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
 include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
+
 
 ##############
 #---ACCESS---#
@@ -188,6 +191,65 @@ explore: RevOps_DP_rev {
   }
 
 }
+
+
+
+
+
+###################
+#---ORDER FORMS---#
+###################
+
+explore: order_form_line_items {
+  from: rpt_order_form_line_items
+  view_label: "» Order Form Line Items"
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${order_form_line_items.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: salesforce_opportunities {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${order_form_line_items.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  }
+}
+
+explore: order_form_line_items_monthly {
+  from: rpt_order_form_line_items_monthly
+  view_label: "» Order Form Line Items Monthly"
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${order_form_line_items_monthly.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: salesforce_opportunities {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${order_form_line_items_monthly.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  }
+}
+
+explore: order_form_revenue_comparison_monthly {
+  from: rpt_order_form_revenue_comparison_monthly
+  view_label: "» Order Form Revenue Comparison Monthly"
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${order_form_revenue_comparison_monthly.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
+
+
 
 # VALUE FORMATS
 
