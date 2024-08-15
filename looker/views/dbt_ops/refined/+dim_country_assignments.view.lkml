@@ -51,7 +51,19 @@ view: +dim_country_assignments {
   measure: count_distinct_countries {
     type: count_distinct
     sql: ${country_code} ;;
+    drill_fields: [country_code]
+
   }
+
+  measure: count_distinct_assigned_prms {
+    type: count_distinct
+    group_label: "Assignee counts"
+    description: "Unique count of assigned PRMs"
+    sql: ${admin_profile_id} ;;
+    filters: [assigned_role: "PRM"]
+    drill_fields: [admin_profile_id, country_code, assigned_role, assigned_email, assigned_full_name]
+  }
+
 #}
 
 #########################################

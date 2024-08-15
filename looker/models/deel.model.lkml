@@ -49,6 +49,7 @@ include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
 include: "../views/dbt_core/*/*.view.lkml"
 include: "../views/dbt_core/*/*.view.lkml"
+include: "../views/dbt_ops/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -153,6 +154,15 @@ explore: contracts_activity {
     sql_on: ${core_ops_country_owner.country_code}::text = ${dim_eor_contracts.employment_country} ;;
     relationship: one_to_many
   }
+
+  join: dim_country_assignments {
+    from: dim_country_assignments
+    view_label: "Country Teams"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_country_assignments.country_code} = ${contracts_activity.country} ;;
+  }
+
 }
 
 explore: contractor_balances {
