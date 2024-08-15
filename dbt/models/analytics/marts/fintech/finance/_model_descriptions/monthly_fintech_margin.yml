@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: monthly_fintech_margin
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-
-      Slack Channel ID: None
-
-      Dev Owner: None
 
       Working to combine inter-company transactions and contractor margins to get fintech monthly margin
 

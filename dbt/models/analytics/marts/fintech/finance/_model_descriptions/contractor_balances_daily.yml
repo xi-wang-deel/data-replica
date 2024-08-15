@@ -2,12 +2,11 @@ version: 2
 
 models:
   - name: contractor_balances_daily
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
 
-      Slack Channel ID: C05BE04PLTF
-
-      Description: Mart table for tracking contractor balances daily. Each row is the contractors end of day balance
+      Mart table for tracking contractor balances daily. Each row is the contractors end of day balance
 
     columns:
       - name: contractor_balances_daily_id

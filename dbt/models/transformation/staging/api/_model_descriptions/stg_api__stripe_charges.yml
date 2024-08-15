@@ -2,14 +2,10 @@ version: 2
 
 models:
   - name: stg_api__stripe_charges
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
 
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: 
-
-      Model Description:
       Staging model for api.stripe_charges_api_data source.
       This model is meant to augment stripe data in the psps schema. 
       More work needs to be on this model to map fields 1:1 with the psps schema charges model.

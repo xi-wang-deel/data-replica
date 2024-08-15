@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_fee_balance_transactions
-    description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: 
+    config:
+      group: payments
+    description: | 
 
       This model is for surfacing the fee balance transactions data in the Analytics database. 
 

@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_payment_cycle
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
 
       Table of payment cycles when each payment is due which are based on the contract terms.
       Most common are monthly and bimonthly (2 weekly) payment cycles.

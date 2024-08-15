@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__pro_rata_payments
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
 
       This model is for staging the records from the deel_public.pro_rata_payments source.
       Commonly first and last payments of a contract

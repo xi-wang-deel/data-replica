@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_treasury_transactions
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-
-      Description: Table with all TMS transactions
+      
+      Table with all TMS transactions
 
     columns:
       - name: financial_transaction_id

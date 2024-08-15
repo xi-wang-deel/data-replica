@@ -3,8 +3,8 @@ version: 2
 models:
   - name: test_dim_invoice_child_invoices
     config:
-      group: fintech
-    description:  |
+      group: payments
+    description: |
     
       This invoicing model is focused on child invoice granularity. Each line in the table represents information relevant to 1 child invoice
 

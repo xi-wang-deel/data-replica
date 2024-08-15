@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_payments
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-out
 
       This model is for storing transformed payments data.
 

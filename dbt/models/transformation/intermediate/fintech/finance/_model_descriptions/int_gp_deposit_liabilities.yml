@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_gp_deposit_liabilities
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-      Dev Owner: Sefi Litmanovich, Global Payroll EMEA 
 
       Captures both deposits and refunds for global payroll
 

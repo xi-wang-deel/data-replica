@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__auto_billing_configurations
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-In
 
       This model is for staging the records from the deel_public.auto_billing_configurations source, which stores auto billing configurations.
 

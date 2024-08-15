@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__advance_eligibility_intervals
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C058D578R51
-
-      DEV Owner: Elia Cogodi, Back-End Engineer
 
       This model is for storing information about contractors eligibility checks. 
       The table allows for multiple rows per contractor_id, each one represents an interval of past or present eligibility.

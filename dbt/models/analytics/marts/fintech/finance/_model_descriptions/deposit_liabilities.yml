@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: deposit_liabilities
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-      Dev Owner: Otavio Bonder, EOR Active Contracts & Terminations
 
       A list of all deposits and refunds, for EOR, GP and SHIELD
 

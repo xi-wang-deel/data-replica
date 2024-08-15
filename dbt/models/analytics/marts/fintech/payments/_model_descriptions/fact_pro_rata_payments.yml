@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_pro_rata_payments
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
 
       Table of all pro rated payments, commonly first and last payments of a contract.
 

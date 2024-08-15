@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_reconciliation_transaction_tags
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-
-      Description: Table with tag associated to each TMS reconciliation transaction
+      
+      Table with tag associated to each TMS reconciliation transaction
 
     columns:
       - name: reconciliation_transaction_tag_id

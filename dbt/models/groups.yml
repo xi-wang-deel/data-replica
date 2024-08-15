@@ -26,10 +26,15 @@ groups:
       name: EOR Analytics
       slack_group_id: TBD
 
-  - name: fintech
+  - name: finance
     owner:
-      name: Fintech Analytics
-      slack_group_id: TBD
+      name: Finance Analytics
+      slack_group_id: S06BV5PJZ55
+
+  - name: payments
+    owner:
+      name: Payments Analytics
+      slack_group_id: S0585H3FYSF
 
   - name: platform
     owner:

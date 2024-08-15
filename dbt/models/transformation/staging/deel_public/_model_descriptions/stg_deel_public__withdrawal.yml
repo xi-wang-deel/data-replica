@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__withdrawal
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-out
 
       This model is for staging the records from the deel_public.withdrawal source. Light transformations are performed here to make the data ready for further data modeling.
 

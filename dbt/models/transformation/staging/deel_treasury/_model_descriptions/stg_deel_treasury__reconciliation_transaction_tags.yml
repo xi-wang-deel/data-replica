@@ -2,14 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_treasury__reconciliation_transaction_tags
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-
-      Slack Channel ID: C05BE04PLTF  
-
-      DEV Owner: Felix Weizman, R&D - Engineering 
-
-      Description:
 
     columns:
       - name: reconciliation_transaction_tag_id

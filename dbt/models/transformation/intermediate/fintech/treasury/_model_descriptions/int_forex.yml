@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: int_forex
+    config:
+      group: finance
     description: |
-      Data Owner: Bilal Muhammad
 
       Calculates daily average currency exchange rates based on timestamp-level records.
 

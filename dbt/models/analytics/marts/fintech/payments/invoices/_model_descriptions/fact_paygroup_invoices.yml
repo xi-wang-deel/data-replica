@@ -3,13 +3,9 @@ version: 2
 models:
 
   - name: fact_paygroup_invoices
-
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Maksim Kobozev, Invoices Team
 
       Paygroup migrated their invoices from Xero to Deel. As a crucial step in this transition, each invoice generated through Deel must be imported into Xero to generate a tax report. This model helps to streamline this shift in Paygroup's invoicing process to Deel.
 

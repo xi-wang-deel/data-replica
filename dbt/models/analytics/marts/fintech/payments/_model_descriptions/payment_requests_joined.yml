@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: payment_requests_joined
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-In
 
       This model joins payment requests and bts payment requests.
 

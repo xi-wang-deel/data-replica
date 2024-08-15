@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: share_authorizations
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-in
 
       This model is for surfacing the share authorizations data in the Analytics database. 
       This dataset is used to power the Looker share authorizations explore.

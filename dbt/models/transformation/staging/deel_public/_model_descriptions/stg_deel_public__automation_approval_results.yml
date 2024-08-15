@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__automation_approval_results
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-in
 
       This model is for storing the records for the deel_public.automation_approval_results source. 
       Light transformations are performed here to make the data ready for further data modeling.

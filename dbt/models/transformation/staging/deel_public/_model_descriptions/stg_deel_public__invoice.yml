@@ -2,14 +2,11 @@ version: 2
 
 models:
   - name: stg_deel_public__invoice
+    config:
+      group: payments
     description: |
-      Data Owner: Trevor Pahigian, Elijah Evans, Aaron Hockey, Analytics Engineering
-
-      Slack Channel ID: C04SEHYPA85
-
-      DEV Owner: 
-
-      Model Description: Staging model for deel_public.invoice source.
+      
+      Staging model for deel_public.invoice source.
 
     columns:
       - name: invoice_id

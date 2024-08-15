@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: int_treasury_reconciliations
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-
-      Description: Table with each reconciliation for the financial transactions in TMS
+      
+      Table with each reconciliation for the financial transactions in TMS
 
     columns:
       - name: reconciliation_id

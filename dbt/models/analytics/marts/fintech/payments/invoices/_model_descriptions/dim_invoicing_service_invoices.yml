@@ -2,13 +2,9 @@ version: 2
 
 models:
   - name: dim_invoicing_service_invoices
-
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Maksim Kobozev, Invoices Team
 
       This model saves relation between invoices created in Backend DB and Invoicing DB.
 

@@ -2,11 +2,10 @@ version: 2
 
 models:
   - name: fintech_margin_all_payin
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-
-      Description: 
+      
         This table has an invoice (paid, processing and refunds) granularity.
         It compiles all pay-in fintech revenue in one data model
 

@@ -2,13 +2,9 @@ version: 2
 
 models:
   - name: int_credit_control
-
+    config:
+      group: payments
     description: |
-      Data Owner: Bohdan Karasov, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Benji Winkler, Credit Control Team
       
       Intermediate table for credit control logic. This table replicates the existing logic of overdue invoices recognition from admin Credit Control dashboard for the following products: EOR, GP, PEO, and US Payroll.
 

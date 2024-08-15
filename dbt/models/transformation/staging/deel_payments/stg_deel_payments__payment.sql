@@ -1,4 +1,4 @@
--- stg_deel_payments__payment.sql
+-- stg_deel_payments__payment
 
 {{
   config(

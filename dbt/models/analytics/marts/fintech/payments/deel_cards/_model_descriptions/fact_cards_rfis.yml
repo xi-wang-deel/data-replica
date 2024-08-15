@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_cards_rfis
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Deel Cards
 
       Table storing Deel Card Request for Informations (RFIs) which are required by payment providers on some transactions.
 

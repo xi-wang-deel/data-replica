@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_client_balance_prefunding_transactions
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
 
       This tables calculates the pre-funding (ONE_OFF_FUNDING) balance for each client, to calculate potential earning in notional pooling accounts.
       The calculation is an approximation and has many assumptions, as in the same balance many transactions other than pre-funding are processed
@@ -55,5 +54,3 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_deel_public__client_balance_transactions__created_at") }}
-            
-            

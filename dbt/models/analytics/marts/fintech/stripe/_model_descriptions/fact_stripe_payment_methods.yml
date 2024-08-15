@@ -2,14 +2,10 @@ version: 2
 
 models:
   - name: fact_stripe_payment_methods
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
-
-      Model Description:
+      
       Table of stripe charges pulled from the Stripe API.
 
     columns:

@@ -2,14 +2,11 @@ version: 2
 
 models:
   - name: stg_deel_treasury__funding_account_mappings
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-
-      Slack Channel ID: C05BE04PLTF  
-
-      DEV Owner: Felix Weizman, R&D - Engineering 
-
-      Description:  Contains the information about TMS fundable accounts
+      
+      Contains the information about TMS fundable accounts
 
     columns:
       - name: funding_account_mappings_id

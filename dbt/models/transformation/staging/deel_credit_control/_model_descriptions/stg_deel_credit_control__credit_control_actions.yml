@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_credit_control__credit_control_actions
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C076B31ADK3
-
-      DEV Owner: Credit Control Team
 
       Staging model for the deel_credit_control.credit_control_actions source.
 

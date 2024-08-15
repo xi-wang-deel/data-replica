@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: int_ops_workbench_tasks
+    config:
+      group: connectivity
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
 
       This model is for joining data relating to ops workbench tasks.
 
@@ -150,4 +147,3 @@ models:
       - name: team_id
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations___team_id") }}
-        

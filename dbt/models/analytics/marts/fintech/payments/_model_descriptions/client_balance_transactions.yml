@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: client_balance_transactions
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-in
 
       This model is for surfacing the client balance transaction data in the Analytics database.
 

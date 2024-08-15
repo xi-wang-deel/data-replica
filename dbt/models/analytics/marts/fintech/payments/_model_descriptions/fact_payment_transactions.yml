@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_payment_transactions
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: 
 
       Model Description:
       Table of payment transactions which makes up all Deel payments for transactions between client and Deel accounts (and vise versa)

@@ -3,9 +3,10 @@ version: 2
 models:
   - name: int_fintech_child_invoices
     config:
-      group: fintech
+      group: finance
     description: |
-      Description: A table that summarizes child invoices calculation
+      
+      table that summarizes child invoices calculation
 
     columns:
       - name: invoice_id
@@ -270,19 +271,3 @@ models:
       - name: hofy_equipment__revenue_usd
         description: |
           {{ doc("int_fintech_child_invoices__hofy_equipment_revenue_lc") }}          
-
-      - name: premium_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__premium_revenue_lc") }}
-
-      - name: premium_revenue_usd
-        description: |
-          {{ doc("int_fintech_child_invoices__premium_revenue_usd") }}
-
-      - name: backgroup_checks_revenue_lc
-        description: |
-          {{ doc("int_fintech_child_invoices__backgroup_checks_revenue_lc") }}
-
-      - name: backgroup_checks_revenue_usd
-        description: |
-          {{ doc("int_fintech_child_invoices__backgroup_checks_revenue_usd") }}

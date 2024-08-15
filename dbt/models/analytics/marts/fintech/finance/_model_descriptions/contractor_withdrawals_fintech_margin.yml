@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: contractor_withdrawals_fintech_margin
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
 
-      Description: This model calculates the Finance/Business Control margin checks for contractors paid withdrawals . More info in ("https://www.notion.so/deel/Fintech-Margin-Finance-Analytics-3ba798bce7cb484098040ea3b6ed83b6#b3a51c9e4d7d445c923b72a070ce5678")
+      This model calculates the Finance/Business Control margin checks for contractors paid withdrawals. More info in ("https://www.notion.so/deel/Fintech-Margin-Finance-Analytics-3ba798bce7cb484098040ea3b6ed83b6#b3a51c9e4d7d445c923b72a070ce5678")
 
     columns:
       - name: unique_key

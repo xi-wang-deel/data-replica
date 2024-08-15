@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: monthly_cards_costs
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Deel Cards
 
       Table storing monthly card costs, as they are invoiced to Deel we can pull them from the invoice table.
       The grain of this table is 1 row per month per contractor id

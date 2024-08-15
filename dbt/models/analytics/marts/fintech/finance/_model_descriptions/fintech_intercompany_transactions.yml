@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fintech_intercompany_transactions
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-
-      Description: Capturing the movement of money between deel owned entities
+      
+      Capturing the movement of money between deel owned entities
 
     columns:
       - name: intercompany_transaction_id

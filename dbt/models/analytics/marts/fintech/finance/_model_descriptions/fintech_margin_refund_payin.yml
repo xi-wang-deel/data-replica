@@ -2,14 +2,11 @@ version: 2
 
 models:
   - name: fintech_margin_refund_payin
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-
-      Slack Channel ID: C03Q130KANL
-
-      Dev Owner: Felix Weizman
-
-      Table description: Capturing cost margins for refund
+      
+      Capturing cost margins for refund
 
     columns:
       - name: payin_refund_id

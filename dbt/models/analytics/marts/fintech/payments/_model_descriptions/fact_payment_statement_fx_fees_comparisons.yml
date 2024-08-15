@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_payment_statement_fx_fees_comparisons
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Alejo Acevedo, Pay Ins Team
 
       This model stores the comparison between the old and new, increased, FX fees, so we able to: 
       - calculate the difference

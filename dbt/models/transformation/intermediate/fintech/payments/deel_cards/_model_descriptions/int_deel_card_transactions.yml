@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: int_deel_card_transactions
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Deel Cards
 
       This table represents prod Deel Cards transactions (i.e. that have valid prod users attached to them),
       decorated (i.e. joined) with cards, users, and card mcc code data.

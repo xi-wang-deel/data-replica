@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_deel_advances
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      DEV Owner: Deel Advance
 
       This table stores Deel Advances transactional data decorated with supplementary information from other models.
 

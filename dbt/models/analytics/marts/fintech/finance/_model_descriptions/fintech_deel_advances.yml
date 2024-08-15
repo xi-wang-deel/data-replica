@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: fintech_deel_advances
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-      Description: 
+      
         A table that summarizes fintech deel advances (platform + revenue) calculation
         It filters only deel advances with revenue - status in ('active', 'overdue', 'lost', 'paid').
 

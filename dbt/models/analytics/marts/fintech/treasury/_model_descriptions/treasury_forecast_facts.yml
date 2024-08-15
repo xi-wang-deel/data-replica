@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: treasury_forecast_facts
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-
-      Description: Table with Historical TMS Forecasts
+      
+      Table with Historical TMS Forecasts
 
     columns:
       - name: forecast_fact_id

@@ -3,7 +3,7 @@ version: 2
 models:
   - name: test_dim_invoice_refund_statements
     config:
-      group: fintech
+      group: payments
     description: |
       
       This invoicing model is focused on refund statements. Each line in the table represents information relevant to 1 refund statement which is a refund on a payment statement to a client

@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__invoice_payments_transactions
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
 
       Staging file for the deel_public.invoice_payments_transactions source.
       This table maps invoices to payments transactions.

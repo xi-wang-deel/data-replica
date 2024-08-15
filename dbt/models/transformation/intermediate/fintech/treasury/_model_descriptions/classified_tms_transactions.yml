@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: classified_tms_transactions
+    config:
+      group: finance
     description: |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: none
         
         Table description: classification of tms financial transactions 
 

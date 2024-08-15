@@ -2,14 +2,11 @@ version: 2
 
 models:
   - name: fact_withdrawal_notifications
-    description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
+    config:
+      group: payments
+      description: |
 
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-out
-
-      This model is for storing transformed withdrawal notifications data.
+        This model is for storing transformed withdrawal notifications data.
 
     columns:
       - name: withdrawal_notification_id

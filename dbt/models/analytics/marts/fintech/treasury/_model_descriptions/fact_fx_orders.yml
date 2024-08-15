@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_fx_orders
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-
-      Description: Table with FX orders created in TMS
+      
+      Table with FX orders created in TMS
 
     columns:
       - name: fx_orders_id

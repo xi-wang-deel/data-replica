@@ -2,9 +2,12 @@ version: 2
 
 models:
   - name: dim_client_method
+    config:
+      group: payments
     description: |
-      Owner: Anthony Li
+      
       Table which stores saved client payment methods, this is also where the eor deposit is refunded.
+
     columns:
       - name: client_method_id
         description: "Primary key"

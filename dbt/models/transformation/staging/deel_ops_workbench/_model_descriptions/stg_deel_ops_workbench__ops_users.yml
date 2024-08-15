@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_ops_workbench__ops_users
+    config:
+      group: connectivity
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
 
       This model is for storing data about ops workbench users from the ops_workbench.ops_users source.
 

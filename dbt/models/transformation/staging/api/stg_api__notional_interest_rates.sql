@@ -10,6 +10,7 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['currency', 'date']) }} as unique_key,
         currency,
         credit_base_rate,
         debit_base_rate,

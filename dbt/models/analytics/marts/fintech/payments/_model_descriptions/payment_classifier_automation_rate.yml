@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: payment_classifier_automation_rate
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
-
+      
       This model is used for analytics of the automation rate of payment classifications per month.
       The grain of the table is 1 row per payment type per month
 
@@ -22,6 +19,13 @@ models:
       - name: payment_type
         description: |
           {{ doc("payment_classifier_automation_rate__payment_type") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        tests:
+          - unique
+          - not_null
 
       - name: total_events
         description: |

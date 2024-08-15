@@ -2,9 +2,12 @@ version: 2
 
 models:
   - name: dim_automation_rule
+    config:
+      group: payments
     description: |
-      Owner: Anthony Li
+      
       Table of automation rules. Negative ids are manual rules.
+
     columns:
       - name: automation_rule_id
         description: "Primary key"

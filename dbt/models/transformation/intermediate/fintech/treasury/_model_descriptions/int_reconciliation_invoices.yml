@@ -2,11 +2,10 @@ version: 2
 
 models:
   - name: int_reconciliation_invoices
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-            
-      Description: Joins TMS reconciliations with invoices. This model has only pay-in financial transactions, it can be both incoming or outgoing.
+      Joins TMS reconciliations with invoices. This model has only pay-in financial transactions, it can be both incoming or outgoing.
 
     columns:
       - name: reconciliation_invoice_id

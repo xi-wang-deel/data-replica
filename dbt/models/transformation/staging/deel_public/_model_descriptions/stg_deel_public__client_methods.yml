@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__client_methods
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: TBD
 
       This model is for storing the records for the deel_public.client_methods source.
 

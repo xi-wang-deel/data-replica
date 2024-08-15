@@ -50,7 +50,7 @@ aggregate_per_month_and_type as (
 final as (
     select
         -- IDs
-
+        {{ dbt_utils.generate_surrogate_key(['payment_type', 'total_events', 'month']) }} as unique_key,
         -- Strings
         payment_type,
 

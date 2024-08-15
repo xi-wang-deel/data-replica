@@ -3,9 +3,10 @@ version: 2
 models:
   - name: contractor_balances
     config:
-      group: fintech
+      group: finance
     description: |
-      Description: Mart table for tracking contractor balances. Each row is either a pay-in or pay-out transaction.
+
+      Mart table for tracking contractor balances. Each row is either a pay-in or pay-out transaction.
 
     columns:
       - name: transaction_id

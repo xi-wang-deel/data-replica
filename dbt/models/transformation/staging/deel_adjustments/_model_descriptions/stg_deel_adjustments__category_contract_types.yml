@@ -2,13 +2,11 @@ version: 2
 
 models:
   - name: stg_deel_adjustments__category_contract_types
+    config:
+      group: payments
     description: |
-              Data Owner: Aaron Hockey, Connectivity & Fintech
-              Slack Channel ID: C05BE04PLTF
 
-              DEV Owner: |
-
-              Table which stores all Deel adjustments related to contract type of expense
+        Table which stores all Deel adjustments related to contract type of expense
 
     columns:
       - name: adjustment_category_id

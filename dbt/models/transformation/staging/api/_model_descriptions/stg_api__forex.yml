@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_api__forex
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
 
       Storing exchange rate data directly from the source on a timestamp-level.
 
@@ -13,6 +12,13 @@ models:
       - name: effective_at
         description: |
           {{ doc("api_forex__effective_at") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        tests:
+          - unique
+          - not_null
 
       - name: from_currency
         description: |

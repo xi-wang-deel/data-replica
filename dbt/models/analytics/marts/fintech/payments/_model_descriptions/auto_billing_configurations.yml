@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: auto_billing_configurations
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-In
 
       This model is for surfacing the auto billing configuration data in the Analytics database. 
       This dataset is used to power the Looker Auto Billing Configurations explore.

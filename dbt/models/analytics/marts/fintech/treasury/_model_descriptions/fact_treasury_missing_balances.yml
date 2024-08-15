@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_treasury_missing_balances
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-
-      Description: Capture missing financial account balances as a metric of operational capacity and quality
+      
+      Capture missing financial account balances as a metric of operational capacity and quality
 
     columns:
       - name: missing_balance_id

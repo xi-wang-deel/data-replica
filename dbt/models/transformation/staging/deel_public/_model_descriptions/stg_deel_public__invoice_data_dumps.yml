@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__invoice_data_dumps
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
 
       Staging file for the deel_public.invoicedatadumps source.
 

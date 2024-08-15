@@ -1,4 +1,4 @@
--- stg_deel_payments__withdrawal_notification.sql
+-- stg_deel_payments__withdrawal_notification
 
 {{
   config(

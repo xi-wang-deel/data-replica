@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__share_authorizations
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-in
 
       Staging table to store share authorizations for resources that we want share with 3rd party.
 

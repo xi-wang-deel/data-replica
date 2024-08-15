@@ -3,12 +3,9 @@ version: 2
 models:
 
   - name: fact_cards
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Deel Cards
 
       Table which stores all Deel card transactions.
 

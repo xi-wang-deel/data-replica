@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: deel_billing_credits
+    config:
+      group: payments
     description: |
-      Data Owner: Dennis Luo & Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      Dev Owner: Dennis Luo & Aaron Hockey
 
       Marts model used in looker to show deel billing credit stats. Billing credits are currently only issued by CSMs
 

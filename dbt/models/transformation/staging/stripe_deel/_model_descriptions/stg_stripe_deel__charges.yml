@@ -2,14 +2,10 @@ version: 2
 
 models:
   - name: stg_stripe_deel__charges
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
-
-      Model Description:
+      
       Table of stripe charges pulled from the Stripe API.
 
     columns:

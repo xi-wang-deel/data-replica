@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: int_client_balance_transactions
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-in
 
       The table stores client balances. Each row is a contribution (either negative or positive) to the clients balance.
 

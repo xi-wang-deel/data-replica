@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_ops_workbench_daily_user_status
+    config:
+      group: connectivity
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-      
-      Slack Channel ID: C05BE04PLTF
-      
-      DEV Owner:
       
       This model is for tracking daily user status (i.e. online/offline) durations.
       The grain of this model is 1 row per day per user.

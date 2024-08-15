@@ -2,13 +2,9 @@ version: 2
 
 models:
   - name: int_transactions
+    config:
+      group: payments
     description: |
-
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: TBD
 
       This table is for joining our transaction data to invoice and contract datasets.
 

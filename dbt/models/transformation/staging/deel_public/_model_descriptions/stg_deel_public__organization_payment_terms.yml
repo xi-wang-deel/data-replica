@@ -2,14 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_public__organization_payment_terms
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
 
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-in
-
-      Model Description:
       Staging model for deel_public.organization_payment_terms
       Tracking the changes of the organization payment terms allowing to receive a payment from them days after the money is released to their contractors.
       Note, there is a uniqueness constraint on organization_id + status for status = 'ACTIVE'.

@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: base_deel_payments_admin__payment_requests
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
 
       A table for payment requests transformations on payment requests snapshot
 

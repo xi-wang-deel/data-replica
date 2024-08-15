@@ -2,12 +2,11 @@ version: 2
 
 models:
   - name: test_int_refund_statements
+    config:
+      group: payments
     description: |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: Maksim Kobozev, Invoicing Team Lead
-        
-        Description: This invoicing model is focused on refund statements. Each line in the table represents information relevant to 1 refund statement which is a refund on a payment statement to a client
+      
+      This invoicing model is focused on refund statements. Each line in the table represents information relevant to 1 refund statement which is a refund on a payment statement to a client
 
     columns:
       - name: actual_amount_paid
@@ -49,6 +48,9 @@ models:
       - name: invoice_id
         description: |
           {{ doc("test_int_refund_statements__invoice_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: invoice_oid
         description: |

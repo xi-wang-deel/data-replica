@@ -3,7 +3,7 @@ version: 2
 models:
   - name: test_dim_invoice_payment_statements
     config:
-      group: fintech
+      group: payments
     description: |
       
       This invoicing model is focused on payment statements. Each line in the table represents information relevant to 1 payment statement which is a client payment

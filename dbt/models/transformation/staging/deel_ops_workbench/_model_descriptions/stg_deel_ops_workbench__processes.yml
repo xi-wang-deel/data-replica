@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_ops_workbench__processes
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: None
+    config:
+      group: connectivity
+    description: |
         
         Stores the processes from ops workbench
 

@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__prepaid_billing_client_contracts
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
 
       This table stores an agreement between Deel and the client where it is defined they will pay an amount which will be used to pay Deel Fees.
       As a reward, Deel agrees to give the client an extra amount of credit only to pay Deel Fees. 
@@ -87,4 +84,3 @@ models:
       - name: creation_method
         description: |
           {{ doc("stg_deel_public__creation_method") }}
-          

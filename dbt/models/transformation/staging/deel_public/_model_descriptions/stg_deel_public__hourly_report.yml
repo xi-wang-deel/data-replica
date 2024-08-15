@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__hourly_report
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: 
 
       Staging model for deel_public.hourly_report source.
       These records are line items for invoices

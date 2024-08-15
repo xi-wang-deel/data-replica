@@ -3,7 +3,7 @@ version: 2
 models:
   - name: test_dim_invoice_credit_notes
     config:
-      group: fintech
+      group: payments
     description: |
       
       This invoicing model is focused on credit notes which are refunds on child invoices. Each line in the table represents information relevant to 1 credit note or credit statement

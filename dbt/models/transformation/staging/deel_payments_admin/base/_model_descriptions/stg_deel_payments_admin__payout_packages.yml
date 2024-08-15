@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_payments_admin__payout_packages
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay Outs: EOR and GP
 
       Model Description:
       This staging file is for preparing the deel_payments_admin.payout_packages data for downstream data modeling.

@@ -2,13 +2,10 @@ version: 2
 
 models:
   - name: invoice_event_log
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-in
-
+      
       This table creates an invoice event log for changes to a subset of fields on an invoice.
 
     columns:

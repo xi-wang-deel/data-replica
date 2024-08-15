@@ -71,3 +71,7 @@ The version number of a record.
 {% docs common_fields__reporting_month %}
 The month of reporting.
 {% enddocs %}
+
+{% docs common_fields__unique_key %}
+Surrogate key with unique combination of fields 
+{% enddocs %}

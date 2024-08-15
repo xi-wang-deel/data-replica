@@ -2,13 +2,9 @@ version: 2
 
 models:
   - name: deel_card_replacement_cards
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Deel Cards
-
       Deel Card replacements.
 
     columns:

@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__advances
-    description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:       
+    config:
+      group: payments
+    description: |  
 
       This model is for staging the records from the deel_public.advances source.
 

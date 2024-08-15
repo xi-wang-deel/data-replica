@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__fee_balance_transactions
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: 
 
       Staging model for public.fee_balance_transactions source.
 

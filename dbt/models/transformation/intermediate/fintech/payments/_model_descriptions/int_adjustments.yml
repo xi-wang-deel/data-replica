@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: int_adjustments
+    config:
+      group: payments
     description: |
-        Data Owner: Aaron Hockey, Fintech Team
-        Slack Channel ID: C05BE04PLTF
         
         Table surfacing expense adjustments made on an invoice
 

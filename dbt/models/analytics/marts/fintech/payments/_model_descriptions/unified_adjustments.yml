@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: unified_adjustments
-    description:  |
-        Data Owner: Aaron Hockey, Fintech Team
-        Slack Channel ID: C05BE04PLTF
+    config:
+      group: payments
+    description: |
         
         Table surfacing expense adjustments made on an invoice along with organization and team information
 

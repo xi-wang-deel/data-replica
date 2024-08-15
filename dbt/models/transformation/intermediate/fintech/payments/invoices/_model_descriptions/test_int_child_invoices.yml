@@ -2,12 +2,11 @@ version: 2
 
 models:
   - name: test_int_child_invoices
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: Maksim Kobozev, Invoicing Team Lead
+    config:
+      group: payments
+    description: |
         
-        Description: This invoicing model is focused on child invoice granularity. Each line in the table represents information relevant to 1 child invoice
+        This invoicing model is focused on child invoice granularity. Each line in the table represents information relevant to 1 child invoice
 
     columns:
       - name: actual_amount_paid
@@ -49,6 +48,9 @@ models:
       - name: invoice_id
         description: |
           {{ doc("test_int_child_invoices__invoice_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: invoice_oid
         description: |

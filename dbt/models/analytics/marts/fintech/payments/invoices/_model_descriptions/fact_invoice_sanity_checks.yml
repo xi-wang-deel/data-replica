@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_invoice_sanity_checks
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Maksim Kobozev, Invoices Team
 
       Final model for storing results from the sanity check comparing data between Backend DB and Invoicing DB.
 

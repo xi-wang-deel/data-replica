@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__invoicing_service_invoices
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Maksim Kobozev, Invoices Team
 
       Staging file for the deel_public.invoicing_service_invoices source.
       Table maps relation between invoices created in Backend DB and Invoicing DB.

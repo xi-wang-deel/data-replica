@@ -2,13 +2,11 @@ version: 2
 
 models:
   - name: test_int_credit_notes
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: Maksim Kobozev, Invoicing Team Lead
-        
-        Description: This invoicing model is focused on credit notes which are refunds on child invoices. Each line in the table represents information relevant to 1 credit note or credit statement
-
+    config:
+      group: payments
+    description: |
+      
+      This invoicing model is focused on credit notes which are refunds on child invoices. Each line in the table represents information relevant to 1 credit note or credit statement
 
     columns:
       - name: actual_amount_paid
@@ -50,6 +48,9 @@ models:
       - name: invoice_id
         description: |
           {{ doc("test_int_credit_notes__invoice_id") }}
+        tests:
+          - unique
+          - not_null
 
       - name: invoice_oid
         description: |

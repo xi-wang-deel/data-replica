@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_fx_exposure
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-
-      Description: Calculation to see the current FX Exposure in each currency. Table links many-to-many days and currencies and therefore has no primary key.
+      
+      Calculation to see the current FX Exposure in each currency. Table links many-to-many days and currencies and therefore has no primary key.
 
     columns:
       - name: currency

@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_payments__provider_settings
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-out
 
       This staging table is for surfacing the data from the deel_payments.provider_settings source.
       Data for settings of payment providers, such as SLAs, Cut Offs, etc.

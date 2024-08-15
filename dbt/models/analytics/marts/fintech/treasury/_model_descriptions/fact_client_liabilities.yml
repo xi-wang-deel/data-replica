@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: fact_client_liabilities
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-
-      Description: Calculates the Client Liabilities Aggregation to show later the FX Exposure
+      
+      Calculates the Client Liabilities Aggregation to show later the FX Exposure
 
     columns:
       - name: currency

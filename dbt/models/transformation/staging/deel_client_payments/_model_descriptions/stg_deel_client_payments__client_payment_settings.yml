@@ -2,14 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_client_payments__client_payment_settings
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay Ins Team
-
-      Model Description: 
+      
       Staging model for the deel_client_payments.client_payment_settings source.
       This table stores client payment settings.
 

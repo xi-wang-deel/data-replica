@@ -2,14 +2,11 @@ version: 2
 
 models:
   - name: stg_deel_treasury__transfers
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-
-      Slack Channel ID: C05BE04PLTF  
-
-      DEV Owner: Felix Weizman, R&D - Engineering 
-
-      Description: Contains the information about the funding transfers between financial accounts
+      
+      Contains the information about the funding transfers between financial accounts
 
     columns:
       - name: transfers_id
@@ -78,4 +75,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_treasury__transfers__updated_at") }}
-

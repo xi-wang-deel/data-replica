@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: payout_packages
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: ...
 
       This model is for surfacing the payout packages data in the Analytics database. 
       This dataset is used to power the Looker payout packages explore.

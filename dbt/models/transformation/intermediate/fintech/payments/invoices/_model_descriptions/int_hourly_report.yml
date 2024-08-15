@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: int_hourly_report
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: 
 
       Intermediate model for hourly report data.
       These records are line items for invoices

@@ -1,4 +1,4 @@
--- stg_deel_payments__method_validations.sql
+-- stg_deel_payments__method_validations
 
 {{
   config(

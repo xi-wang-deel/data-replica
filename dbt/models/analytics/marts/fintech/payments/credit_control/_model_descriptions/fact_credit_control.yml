@@ -2,13 +2,9 @@ version: 2
 
 models:
   - name: fact_credit_control
-
+    config:
+      group: payments
     description: |
-      Data Owner: Bohdan Karasov, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Benji Winkler, Credit Control Team
       
       Table for data about storing overdue invoices.
 

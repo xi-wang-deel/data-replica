@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: int_payment_requests
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: ...
 
       This model is for storing transformed payment requests data.
 

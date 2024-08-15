@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: int_payments_method
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-out
 
       This model is for adding profile_id to each method that is depends on client_type.
 

@@ -2,13 +2,9 @@ version: 2
 
 models:
   - name: int_invoice_summary_reports
-
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Maksim Kobozev, Invoices Team
       
       Table for storing comparison between invoice summary report data from the platform and
       invoice platform data.

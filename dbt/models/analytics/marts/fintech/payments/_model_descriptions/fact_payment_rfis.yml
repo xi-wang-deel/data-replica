@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_payment_rfis
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner:
 
       Table for RFIs (Request for informations) loaded from google sheets https://docs.google.com/spreadsheets/d/1P8ZqEci9veva1ut0w7spK7xwo-uGkB9oEXKZHOQ-Ucw/edit#gid=0.
 

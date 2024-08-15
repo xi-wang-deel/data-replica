@@ -2,14 +2,11 @@ version: 2
 
 models:
   - name: int_ops_workbench__team_roles
+    config:
+      group: connectivity
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Felipe Martinez Piazuelo, Ops-Workbench Team
       
-      Model description: Team and role information for workbench
+      Team and role information for workbench
 
     columns:
       - name: role_id

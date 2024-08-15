@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: int_fintech_child_invoices_shield
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-      Slack Channel ID: C05BE04PLTF
-      Description: 
+      
         A table that summarizes shield child invoices calculation.
         For the same transaction, there will be 2 shield invoices (One for the client and one for the contractor)
         This model will join these invoices. 

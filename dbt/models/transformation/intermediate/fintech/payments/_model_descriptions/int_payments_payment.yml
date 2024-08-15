@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: int_payments_payment
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-out
 
       This table is for payments from payments.payment that are not treasury transfer payments
 

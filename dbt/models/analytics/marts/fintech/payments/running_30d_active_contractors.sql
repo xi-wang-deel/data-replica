@@ -21,8 +21,9 @@ with daily_contractors as (
 ),
 
 
-final as (
+transform as (
     select
+
         dateadd('day', -29, dd.date) as window_start_date,
         dd.date as window_end_date,
         count(distinct dc.contractor_id) as running_30d_active_contractors
@@ -34,6 +35,15 @@ final as (
         true
         and dd.date <= current_date
     group by 1, 2
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['window_start_date', 'window_end_date','running_30d_active_contractors']) }} as unique_key,
+        window_start_date,
+        window_end_date,
+        running_30d_active_contractors
+    from transform
 )
 
 select *

@@ -2,12 +2,11 @@ version: 2
 
 models:
   - name: stg_google_sheets_deel__manual_margins_fintech_monthly
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: None
-        
-        Table description: Manually ingested cost and revenue data for fintech monthly margin models
+    config:
+      group: finance
+    description: |
+      
+      Manually ingested cost and revenue data for fintech monthly margin models
 
     columns:
       - name: transaction_id

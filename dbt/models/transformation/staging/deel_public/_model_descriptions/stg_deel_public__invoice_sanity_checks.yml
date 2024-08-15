@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__invoice_sanity_checks
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Maksim Kobozev, Invoices Team
 
       Staging file for the deel_public.invoice_sanity_checks source
       Table to save results from the sanity check comparing data between Backend DB and Invoicing DB.

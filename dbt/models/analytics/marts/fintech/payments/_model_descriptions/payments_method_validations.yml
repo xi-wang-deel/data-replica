@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: payments_method_validations
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-out
 
       Table for storing the payment method validation outcomes.
 

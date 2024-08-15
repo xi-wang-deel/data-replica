@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: int_invoice_status_history
+    config:
+      group: payments
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
-
-      Dev Owner: N/A
 
       This incremental model calculates an invoice's earliest processing and pending status. 
 

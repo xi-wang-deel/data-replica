@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_cards_balances
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Deel Cards
 
       Running total of all card balances.
 

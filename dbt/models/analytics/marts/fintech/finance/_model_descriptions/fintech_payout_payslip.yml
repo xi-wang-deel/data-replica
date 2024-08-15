@@ -2,14 +2,11 @@ version: 2
 
 models:
   - name: fintech_payout_payslip
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
-
-      Slack Channel ID: C03Q130KANL
-
-      Dev Owner: Felix Weizman
-
-      Table description: Capturing the financial transaction for payslips payouts
+      
+      Capturing the financial transaction for payslips payouts
 
     columns:
       - name: payout_payslip_id

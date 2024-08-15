@@ -2,12 +2,11 @@ version: 2
 
 models:
   - name: tms_cash_classified
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        Dev Owner: none
-        
-        Table description: classification of tms financial transactions by cash burn classification
+    config:
+      group: finance
+    description: |
+      
+      classification of tms financial transactions by cash burn classification
 
     columns:
       - name: financial_transaction_id

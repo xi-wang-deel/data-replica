@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: dim_provider_settings
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay Out
 
       Table of payment provider settings, such as SLAs, Cut-Offs, etc.
 

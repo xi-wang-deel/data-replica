@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: payments_method
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-out
 
       This model is for storing actual PSPs to perform the actual money movement out of deel - given country, currency and the chosen method
 

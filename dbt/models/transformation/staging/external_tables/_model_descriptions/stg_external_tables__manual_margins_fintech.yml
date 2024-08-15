@@ -2,11 +2,11 @@ version: 2
 
 models:
   - name: stg_external_tables__manual_margins_fintech
-    description:  |
-        Data Owner: Aaron Hockey, Connectivity & Fintech Team
-        Slack Channel ID: C05BE04PLTF
-        
-        Table description: Manually ingested cost and revenue data for fintech monthly margin models
+    config:
+      group: finance
+    description: |
+      
+      Manually ingested cost and revenue data for fintech monthly margin models
 
     columns:
       - name: unique_key
@@ -63,4 +63,3 @@ models:
       - name: updated_date
         description: |
           {{ doc("stg_external_tables__manual_margins_fintech__updated_date") }}
-

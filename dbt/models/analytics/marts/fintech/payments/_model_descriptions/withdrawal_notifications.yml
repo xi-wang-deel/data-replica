@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: withdrawal_notifications
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Pay-out
 
       This model is for surfacing the withdrawal notifications data in the Analytics database. 
       This dataset is used to power the Looker withdrawal notifications explore.

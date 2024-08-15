@@ -2,14 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_fx_rate_mesh__exchange_rates
+    config:
+      group: finance
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech Team
 
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: Felix Weizman, R&D - Engineering
-
-      Description: 
         Exchange rate for a source/destination currency pair for a date (day)
         It has a date | currency | provider granularity
         The source of this data is treasury

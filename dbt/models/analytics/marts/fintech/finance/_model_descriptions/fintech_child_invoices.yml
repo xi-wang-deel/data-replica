@@ -3,9 +3,10 @@ version: 2
 models:
   - name: fintech_child_invoices
     config:
-      group: fintech
+      group: finance
     description: |
-      Description: A table that summarizes child invoices calculation
+      
+      A table that summarizes child invoices calculation
 
     columns:
       - name: invoice_id

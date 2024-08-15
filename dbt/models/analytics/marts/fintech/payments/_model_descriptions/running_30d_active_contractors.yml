@@ -2,9 +2,19 @@ version: 2
 
 models:
   - name: running_30d_active_contractors
+    config:
+      group: payments
     description: |
+      
       Running number of active contractors (last 30 days) measure for specific OKR-related data models.
 
     columns:
       - name: running_30d_active_contractors
         description: "The number of unique active contractors in the last 30 days"
+
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        tests:
+          - unique
+          - not_null

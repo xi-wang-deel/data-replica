@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: fact_bts_payment_requests
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
-      DEV Owner: 
 
       Table for payment requests to the BTS (Bank transfer service), which is a separate schema to payments.
 

@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_deel_advances_repaid_by_failed_invoices
+    config:
+      group: payments
     description: |
-      Data Owner: Aaron Hockey, Connectivity & Fintech
-
-      DEV Owner: Deel Advance
 
       This table stores Deel Advances that were (at least partly) settled by invoices that later failed.
       It means that these advances were not really settled in reality, however, in our system we considered these fully paid.
