@@ -291,14 +291,6 @@ explore: deel_hr_hris_profiles{
     sql_on: ${organizations.billing_country_code} = ${organization_country.alpha_2} ;;
   }
 
-  join: equity_organization_agreements {
-    view_label: "Equity Organization Agreements"
-    from:  equity_organization_agreements
-    type:  left_outer
-    relationship: many_to_many
-    sql_on: ${deel_hr_hris_profiles.hris_profile_id} = ${equity_organization_agreements.hris_profile_id} ;;
-  }
-
   join: contractor_country {
     from: dim_country
     view_label: "Contractor Country"

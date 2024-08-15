@@ -1198,14 +1198,6 @@ explore: equities {
     sql_on: ${equities.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
   }
 
-  join: equity_organization_agreements {
-    view_label: "Equity Organization agreements"
-    from:  equity_organization_agreements
-    type:  left_outer
-    relationship: many_to_many
-    sql_on: ${equities.hris_profile_id} = ${equity_organization_agreements.hris_profile_id} ;;
-  }
-
   join: contractor_country {
     from: dim_country
     relationship: many_to_one
@@ -1230,31 +1222,12 @@ explore: equities {
 explore: equity_organization_agreements {
   description: "Organization equity agreements and documents relating to equity service"
   view_label: "» Equity Organization agreements"
-  join: equities {
-    view_label: "Equities info"
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${equity_organization_agreements.hris_profile_id} = ${equities.hris_profile_id} ;;
-  }
   join: organizations {
     from:  dim_organization
     view_label: "Organizations"
     type:  left_outer
     relationship: many_to_one
     sql_on: ${equity_organization_agreements.organization_id} = ${organizations.organization_id} ;;
-  }
-  join: hris_profiles {
-    view_label: "Deel HR HRIS Profiles"
-    from:  deel_hr_hris_profiles
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${equity_organization_agreements.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
-  }
-  join: equities_count_per_hris_profile{
-    view_label: "Average Equity Count per HRIS Profile"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
   }
 }
 
