@@ -67,7 +67,7 @@ ic_activation_deactivation as (
         expected_end_date,
         actual_end_date,
         end_date,
-        greatest(client_signed_at, worker_signed_at) as activated_at, -- latest date when both signatures are completed
+        greatest_ignore_nulls(client_signed_at, worker_signed_at) as activated_at, -- latest date when both signatures are completed
         completed_at as deactivated_at,
         worker_signed_at,
         client_signed_at,
@@ -79,14 +79,16 @@ ic_activation_deactivation as (
 ),
 
 
+-- Full Outer Join in case contracts are missing from either EOR or Contracts data sources.
+-- Contracts should not be missing in theory, but this acts as a safeguard.
 -- note that this model doesn't exclude the internal deel eors. To exclude them, use is_internal = false in fact_contracts
 eor_activation_deactivation as (
     select
         c.contract_oid,
-        c.contract_id,
+        coalesce(c.contract_id, bec.contract_id) as contract_id,
         c.contract_type_group,
         c.contract_type_main,
-        to_timestamp_ntz(least(bec.created_at, c.created_at, empc.created_at)) as created_at,
+        to_timestamp_ntz(least_ignore_nulls(bec.created_at, c.created_at, empc.created_at)) as created_at,
         -- For start date, coalesce: Start Date on Employment Terms, Late Start Date on SOW, and Raw Start Date on SOW
         coalesce(
             c.first_work_date,
@@ -133,7 +135,7 @@ eor_activation_deactivation as (
         c.client_signed_at,
         iff(c.status = 'in_progress', true, false) as is_active_now
     from {{ ref('stg_deel_public__eor_contracts') }} as bec
-        left join all_contracts as c
+        full outer join all_contracts as c
             on bec.contract_id = c.contract_id
         left join all_contracts as empc
             on bec.employee_contract_id = empc.contract_id
@@ -202,7 +204,8 @@ gp_activation_deactivation as (
         c.end_date,
         to_timestamp_ntz(gp.first_cycle_start_date) as activated_at, -- activation date based on deel starts doing payroll
         to_timestamp_ntz(gp.last_cycle_end_date) as deactivated_at, -- deactivation date based on deel stops doing payroll
-        to_timestamp_ntz(pos.step_sign_your_agreement_completed_at) as worker_signed_at,
+        -- Coalesce worker_signed_at date because either source may be null due to data capture issues. In theory, both have the same value.
+        to_timestamp_ntz(coalesce(pos.step_sign_your_agreement_completed_at, c.worker_signed_at)) as worker_signed_at,
         to_timestamp_ntz(msa.msa_client_signed_at) as client_signed_at,
         iff(current_timestamp() between gp.first_cycle_start_date and gp.last_cycle_end_date, true, false) as is_active_now
     from {{ ref('int_deel_employment_enriched') }} as gp
@@ -216,13 +219,16 @@ gp_activation_deactivation as (
         c.contract_type_main = 'gp'
 ),
 
+-- Full Outer Join in case contracts are missing from either PEO or Contracts data sources.
+-- There are 19 cases of missing PEO contracts from Oct 2023.
+-- Contracts should not be missing in theory since then, but this acts as a safeguard.
 peo_activation_deactivation as (
     select
-        peo.deel_contract_oid as contract_oid,
-        c.contract_id,
+        coalesce(c.contract_oid, peo.deel_contract_oid) as contract_oid,
+        coalesce(c.contract_id, peo.deel_contract_id) as contract_id,
         c.contract_type_group,
         c.contract_type_main,
-        to_timestamp_ntz(least(peo.created_at, c.created_at)) as created_at,
+        to_timestamp_ntz(least_ignore_nulls(peo.created_at, c.created_at)) as created_at,
         coalesce(c.first_work_date, peo.peo_start_date) as first_work_date,
         c.expected_end_date,
         coalesce(c.actual_end_date, to_timestamp_ntz(peo.deactivated_at)) as peo_actual_end_date,
@@ -233,7 +239,7 @@ peo_activation_deactivation as (
         c.client_signed_at,
         iff(peo.deactivated_at is null and peo.activated_at < current_timestamp, true, false) as is_active_now
     from {{ ref('stg_deel_peo__peo_contracts') }} as peo
-        left join all_contracts as c
+        full outer join all_contracts as c
             on peo.deel_contract_oid = c.contract_oid
         left join status_timestamps as st
             on peo.deel_contract_id = st.contract_id
