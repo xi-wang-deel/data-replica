@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: payroll_packages
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
 
       SOT table with information about payroll package for GP, EOR and PEO at payroll package ID granularity.
       This table is at the payroll package ID granularity, so other tables can contain payroll package information at other granularity.

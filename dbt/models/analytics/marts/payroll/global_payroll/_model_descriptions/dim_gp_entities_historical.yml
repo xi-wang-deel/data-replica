@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: dim_gp_entities_historical
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll Analytics
-
-      Slack Channel ID: C05BGTUMZ9Q
 
       Dim model for GP entities, counting the entire history of entities, whether active or inactive. 
       Therefore, this database does not contain uniqueness in the entity ID

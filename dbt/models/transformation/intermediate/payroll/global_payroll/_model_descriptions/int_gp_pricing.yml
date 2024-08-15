@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_gp_pricing
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
 
       Intermediate model with gp pricing per entity
 

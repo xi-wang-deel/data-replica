@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_payroll_processing_api__payslip_item_templates
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
+    config:
+      group: payroll
+    description: |
         Dev Owner: Juliano Bosco
         
         This table stores payslip item templates 

@@ -2,13 +2,13 @@ version: 2
 
 models:
   - name: dim_prm_cfm_countries
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
 
       Dim model with most updated data for countries assigned to PRMs, backup PRMs and CFMs
       Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0
+      WIP: model deprecation
 
     columns:
       - name: unique_key

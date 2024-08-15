@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: dim_gp_general_ledger
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: GP experience
 
       Dim model with information from general ledger templates created by entities
 

@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_employment__payroll_adjustments
+    config:
+      group: payroll
     description: |
-      Data Owner: Lam Dinh, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
 
       This table stores detailed information about each payroll adjustment made, including relevant details.
 

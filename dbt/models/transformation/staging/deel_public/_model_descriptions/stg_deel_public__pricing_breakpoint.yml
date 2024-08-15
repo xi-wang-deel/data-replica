@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__pricing_breakpoint
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner:
 
       Staging model to store the fees for a breakpoint based pricing
 

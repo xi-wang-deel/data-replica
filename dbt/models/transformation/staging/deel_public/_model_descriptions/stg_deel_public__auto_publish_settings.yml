@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__auto_publish_settings
+    config:
+      group: payroll
     description: |
-      Data Owner: Lam Dinh, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
 
       Table Description: This table records events related to auto-publishing settings for payroll packages on a payroll cycle granular level.
 

@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_g2n_report_items_flattened
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         This template enriches stg_deel_public__g2n_report_items model flattening the 'data' json field and cleans up the data, formatting it in the appropriate format, ready for use in downstream models.
 

@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_pcc_tasks
+    config:
+      group: payroll
     description: |
-      Data Owner: Lam Dinh, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
 
       This table records tasks in Payroll Control Center, by payroll event id and by tasks.
 

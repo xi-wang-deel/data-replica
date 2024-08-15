@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_payroll_cycles
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
 
       SOT fact table with payroll cycles data for GP, EOR and PEO payroll. 
       Some dimensions are specific to each type of payroll and are explicitly identified by name. 

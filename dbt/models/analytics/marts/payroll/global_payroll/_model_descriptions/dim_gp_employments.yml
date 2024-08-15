@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: dim_gp_employments
+    config:
+      group: payroll
     description: |
-      Owner: Joao Ducatti, Payroll Analytics
-      Slack Channel ID: C05BGTUMZ9Q
 
       Employment level table storing current state of all gp employments (ie a contract)
 

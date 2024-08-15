@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_payroll_event_steps_mapped
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
 
       Intermediate model aggregating main first and last payroll events steps per GP and PEO payroll cycle
 

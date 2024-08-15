@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: dim_gp_expenses
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll Analytics
-
-      Slack Channel ID: C05BGTUMZ9Q
 
       Dim model for GP expenses
 

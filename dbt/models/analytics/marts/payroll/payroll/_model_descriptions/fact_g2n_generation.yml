@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_g2n_generation
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Fact table with all attempt records for Deel G2N generation, which can be successful or not 
 

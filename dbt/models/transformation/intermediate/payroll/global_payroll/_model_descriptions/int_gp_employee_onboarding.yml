@@ -3,10 +3,9 @@ version: 2
 
 models:
  - name: int_gp_employee_onboarding
-   description:  |
-       Data Owner: Joao Ducatti, Payroll
-       Slack Channel ID: C05BGTUMZ9Q
-       Dev Owner: None
+   config:
+     group: payroll
+   description: |
       
        Intermediate model with GP employee (worker) onboarding metrics to be consumed downstream
 

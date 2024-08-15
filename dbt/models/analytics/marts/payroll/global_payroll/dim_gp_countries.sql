@@ -1,4 +1,4 @@
--- dim_gp_countries.sql
+-- dim_gp_countries
 
 {{ config(
     materialized = 'table',

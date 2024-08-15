@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: int_deel_employment_enriched
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll Team
-      Slack Channel ID: C05BGTUMZ9Q
-
+      
       Dev Owner: GP & EOR
 
       Model storing fist/last payroll cycle dates and employment data for EOR, GP and PEO contract types

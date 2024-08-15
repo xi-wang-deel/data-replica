@@ -3,10 +3,9 @@ version: 2
 models:
 
   - name: fact_payout_request_changelogs
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Analytics table that stores the change log of all payout requests, including excluded ones
 

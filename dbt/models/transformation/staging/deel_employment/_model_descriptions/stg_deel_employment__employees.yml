@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_employment__employees
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll Team Slack 
-
-      Channel ID: C05BGTUMZ9Q
-
-      DEV Owner:
 
       This staging file is for preparing the employees data for downstream data modeling.
 

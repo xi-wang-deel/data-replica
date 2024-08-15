@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__payslips
-    description: |
-      Data Owner: Joao Ducatti, Payroll Team
-
-      Slack Channel ID: C05BGTUMZ9Q
-
-      Dev Owner: 
+    config:
+      group: payroll
+    description: | 
 
       This model contains payslip data for EOR, GP, HRIS and PEO contracts
 

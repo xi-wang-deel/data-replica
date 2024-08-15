@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__prm_mappings
-    description: |
-      Data Owner: Kamau Waiharo, Payroll Data Team
-
-      Slack Channel ID: C05BGTUMZ9Q
-      DEV Owner: 
+    config:
+      group: payroll
+    description: | 
       This staging file is for preparing the prm mapping data for downstream data modeling.
     columns:
       - name: prm_mappings_id

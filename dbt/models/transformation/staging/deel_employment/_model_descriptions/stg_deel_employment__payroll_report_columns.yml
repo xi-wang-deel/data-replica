@@ -2,11 +2,12 @@ version: 2
 
 models:
   - name: stg_deel_employment__payroll_report_columns
+    config:
+      group: payroll
     description: |
-      Data Owner:
-      Slack Channel ID: C05BGTUMZ9Q
-
-      DEV Owner: N/A
+      
+      Staging model with G2N items for payroll report. It includes global, country specific and entity specific columns
+      The model reflects the following admin link: https://admin.deel.network/payroll/settings/entity_g2n_items
 
     columns:
       - name: payroll_report_column_id

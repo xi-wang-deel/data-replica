@@ -3,10 +3,9 @@ version: 2
 models:
 
   - name: int_payout_request_changelogs_enriched
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Intermediate table with payout request changelogs enriched with PRM and CFM data
 

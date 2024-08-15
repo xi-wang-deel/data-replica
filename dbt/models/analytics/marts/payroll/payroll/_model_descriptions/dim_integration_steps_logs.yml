@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: dim_integration_steps_logs
-    description: |
-      Data Owner: Joao Ducatti, Payroll Analytics
-
-      Slack Channel ID: C05BGTUMZ9Q
-
-      DEV Owner: 
+    config:
+      group: payroll
+    description: | 
 
       Dim model of integration steps logs. Shows the integration steps of onboarding process
 

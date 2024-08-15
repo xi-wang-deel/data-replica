@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_payroll_control_center__payroll_tracking_tasks
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
+    config:
+      group: payroll
+    description: |
         Dev Owner: Vladislav Sokolovsky
         
         This model is for storing the source records for payroll control center's tasks and related information 

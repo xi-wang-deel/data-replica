@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: gross_to_net_payroll_report_items
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll Data
-      Slack Channel ID: C05BGTUMZ9Q
-      DEV Owner: -
 
       This model is for surfacing the Gross to Net Payroll Report Items in the Analytics database
 

@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: dim_gp_report_template_rows
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: Global Payroll - Experience
+    config:
+      group: payroll
+    description: |
         
         Dim model with GP (global payroll) report item templates and templates rows dimensions. Cliend could download the template to bulk edit payroll report
 

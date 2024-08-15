@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_prm_cfm_countries
-    description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None 
+    config:
+      group: payroll
+    description: | 
 
       Intermediate model with historical data for countries assigned to PRMs, backup PRMs and CFMs
       Gsheets data source: https://docs.google.com/spreadsheets/d/1knwkxapT0FExpBw4S66R_CeGOn7BDrOYyCHASeXEVU8/edit#gid=0

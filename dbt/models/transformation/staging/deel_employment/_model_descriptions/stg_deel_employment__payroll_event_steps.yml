@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_employment__payroll_event_steps
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll Analytics
-      Slack Channel ID: C05BGTUMZ9Q
-
-      DEV Owner: N/A
 
       This staging file is for preparing the payroll_event_steps data for downstream data modeling.
 

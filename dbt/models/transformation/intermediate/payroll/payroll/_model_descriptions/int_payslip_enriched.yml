@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_payslip_enriched
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         SSOT model for public.payslip database enriched with useful information to complement the payslip data source.
 

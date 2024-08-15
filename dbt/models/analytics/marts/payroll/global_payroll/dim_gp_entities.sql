@@ -1,4 +1,4 @@
--- dim_gp_entities.sql
+-- dim_gp_entities
 
 {{ config(
     materialized = 'view',

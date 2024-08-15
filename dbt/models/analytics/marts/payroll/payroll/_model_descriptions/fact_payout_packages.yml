@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_payout_packages
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Fact model with payout packages for EOR, GP and PEO payroll cycles with test packages removed from database. 
         A payout package is a collection of payment requests, the last of which is an instruction to pay a specific amount to a specific employee or worker contract

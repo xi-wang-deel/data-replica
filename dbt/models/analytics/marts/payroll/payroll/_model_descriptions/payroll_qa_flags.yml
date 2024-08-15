@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: payroll_qa_flags
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll and GP Team
-
-      Slack Channel ID: C05BGTUMZ9Q
-
-      Dev Owner: TBD
 
       This model is for storing the source records for the deel_payroll_qa flags database
 

@@ -2,9 +2,10 @@ version: 2
 
 models:
   - name: dim_gp_smoke_test_logs
+    config:
+      group: payroll
     description: |
-      Data Owner: Elijah Evans, Payroll Analytics
-      Slack Channel ID: C05BGTUMZ9Q
+      
       Model disabled. Dim model for GP Smoke Tests
     columns:
       - name: unique_key

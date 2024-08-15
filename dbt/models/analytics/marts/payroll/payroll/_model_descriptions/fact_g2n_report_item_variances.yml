@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_g2n_report_item_variances
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         This table stores all g2n report items variances and their reasons. 
 

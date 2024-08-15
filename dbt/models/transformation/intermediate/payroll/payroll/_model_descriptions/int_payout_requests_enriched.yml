@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_payout_requests_enriched
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Payment request table enriched with date for different statuses in the payment request process.
         A payment request is an instruction to make a payment to a specific employee or third party

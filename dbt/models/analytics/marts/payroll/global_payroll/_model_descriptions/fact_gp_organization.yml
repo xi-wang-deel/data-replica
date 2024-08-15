@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: fact_gp_organization
+    config:
+      group: payroll
     description: |
-      Owner: Joao Ducatti, Payroll Analytics
-      Slack Channel ID: C05BGTUMZ9Q
 
       Fact table for Global Payroll organizations
 

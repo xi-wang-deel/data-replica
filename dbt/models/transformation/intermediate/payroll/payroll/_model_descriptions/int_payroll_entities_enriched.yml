@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_payroll_entities_enriched
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Intermediate table centralizing all main payroll information at entity level
 

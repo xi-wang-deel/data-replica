@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: fact_payroll_entities_activity
-    description: |
-      Data Owner: Joao Ducatti
-      Slack Channel ID: C05BGTUMZ9Q
-
-      Dev Owner: 
+    config:
+      group: payroll
+    description: | 
 
       Table with count of active entities per day.
 

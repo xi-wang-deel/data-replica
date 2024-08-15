@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__payroll_support_requests
+    config:
+      group: payroll
     description: |
-      Data Owner: Elijah Evans, Payroll Data Team
-
-      Slack Channel ID: C05BGTUMZ9Q      
-
-      DEV Owner:
 
       Staging model of the public.payroll_support_requests source in Postgres
 

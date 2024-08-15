@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_payout_requests
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Analytical table that stores all payout requests, including excluded ones 
 

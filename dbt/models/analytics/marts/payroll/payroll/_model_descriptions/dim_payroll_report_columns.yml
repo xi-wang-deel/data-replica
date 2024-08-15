@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: dim_payroll_report_columns
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Table with payroll report column dimensions
 

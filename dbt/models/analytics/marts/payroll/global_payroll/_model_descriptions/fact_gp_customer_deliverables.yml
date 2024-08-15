@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_gp_customer_deliverables
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: Global Payroll EMEA
 
       Analytics table with all the payroll customer deliverables documents per country and per entity for GP clients
 

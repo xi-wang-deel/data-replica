@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: payroll_settings_and_schedules
+    config:
+      group: payroll
     description: |
-      Data Owner: Maciej Szturo
-      Slack Channel ID: C05BGTUMZ9Q
-
-      Dev Owner: GP & EOR
 
       Table contains information about payroll settings and schedules per each ICP.
 

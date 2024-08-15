@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_gp_payroll_cycles
+    config:
+      group: payroll
     description: |
-      Owner: Joao Ducatti, Payroll Analytics
-
-      Slack Channel ID: C05BGTUMZ9Q
 
       Payroll event level table storing expected dates and actual dates of each payroll event (cycle)
     columns:

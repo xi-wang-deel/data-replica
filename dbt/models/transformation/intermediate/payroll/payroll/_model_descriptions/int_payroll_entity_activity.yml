@@ -2,6 +2,12 @@ version: 2
 
 models:
   - name: int_payroll_entity_activity
+    config:
+      group: payroll
+    description: |
+      
+      THIS MODEL WILL BE DEPRECATED
+
     columns:
       - name: unique_key
         tests:

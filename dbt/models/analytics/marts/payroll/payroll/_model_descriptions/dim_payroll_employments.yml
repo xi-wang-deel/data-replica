@@ -3,11 +3,9 @@ version: 2
 models:
 
   - name: dim_payroll_employments
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll Team
-      Slack Channel ID: C05BGTUMZ9Q
-
-      Dev Owner: GP & EOR
 
       Employment level table storing current state of all gp employees
 

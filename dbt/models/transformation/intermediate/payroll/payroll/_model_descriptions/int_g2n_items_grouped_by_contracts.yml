@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_g2n_items_grouped_by_contracts
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         SOT model for G2N employee earnings, deductions, gross pay, net pay and employer contributions data per payroll cycle 
 

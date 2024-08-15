@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_payroll_processing
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         This table centralizes the main information related to the payroll cycle at contract level from various data sources. 
         The table contains data on gross to net (G2N) reports, payment requests, payslips and payroll cycle dimensions.

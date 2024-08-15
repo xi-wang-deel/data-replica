@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_g2n_report_items_variance
-    description:  |
-        Data Owner: Joao Ducatt, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Intermediate model with all g2n report items variances and their reasons. 
 

@@ -2,9 +2,10 @@ version: 2
 
 models:
   - name: fact_employee_us_saving_contributions
-    description:  |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
+    config:
+      group: payroll
+    description: |
+      
         Dev Owner: Juliano Bosco
         
         This table stores all contributions to FHA, HSA, 401k from US Payroll employees

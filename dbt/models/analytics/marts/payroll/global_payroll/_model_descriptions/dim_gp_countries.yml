@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: dim_gp_countries
+    config:
+      group: payroll
+    description: |
+
+      Country level dimension table for GP
+    columns:
+      - name: alpha_2
+        description: |
+          {{ doc("dim_gp_countries__alpha_2") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: country_name
+        description: |
+          {{ doc("dim_gp_countries__country_name") }}
+
+      - name: gp_country_status
+        description: |
+          {{ doc("dim_gp_countries__gp_country_status") }}
+
+      - name: gp_enabled_at
+        description: |
+          {{ doc("dim_gp_countries__gp_enabled_at") }}

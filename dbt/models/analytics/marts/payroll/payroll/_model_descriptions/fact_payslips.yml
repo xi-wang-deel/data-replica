@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_payslips
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Analytics model for public.payslip database enriched with useful information to complement the payslip data source.
 

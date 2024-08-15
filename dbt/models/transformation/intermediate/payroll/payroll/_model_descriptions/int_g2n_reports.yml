@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: int_g2n_reports
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
 
       Intermediate model with g2n report data
 

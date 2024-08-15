@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_gp_offcycle_payroll_requests
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll Analytics
-
-      Slack Channel ID: C05BGTUMZ9Q
 
       Fact model with facts about each GP offcycle payroll request.
 

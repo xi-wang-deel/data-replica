@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_employment__payout_request_changelogs
-    description: |
-      Data Owner: Joao Ducatti, Payroll Analytics
-      Slack Channel ID: C05BGTUMZ9Q
-
-      DEV Owner: 
+    config:
+      group: payroll
+    description: | 
 
       This staging file is for preparing the payout_request_changelogs data for downstream data modeling.
 

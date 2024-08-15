@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_payroll_entity_roles_permission
+    config:
+      group: payroll
     description: |
-        Data Owner: Lam Dinh, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
         
         This model stores data on entity-level role permissions, with each record representing an entity profile composed of profile and role data.
     columns:

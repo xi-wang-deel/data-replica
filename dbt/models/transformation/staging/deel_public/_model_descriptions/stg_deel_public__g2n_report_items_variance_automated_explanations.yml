@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__g2n_report_items_variance_automated_explanations
-    description:  |
-        Data Owner: Aleksandra Plentsova, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         This table presents just automated variance explanation. They are not final, for final explanations please see at stg_deel_public__g2n_report_items_variance_explanations.    
 

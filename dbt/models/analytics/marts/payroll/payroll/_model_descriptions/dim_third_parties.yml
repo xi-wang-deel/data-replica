@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: dim_third_parties
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll
-      Slack Channel ID: C05BGTUMZ9Q
-      Dev Owner: None
 
       Dim model with records of third party ID per country and entity. When entity ID is null, it means that all entities in that country use the third party default
 

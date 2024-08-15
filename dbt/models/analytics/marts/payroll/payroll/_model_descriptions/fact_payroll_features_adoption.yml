@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: fact_payroll_features_adoption
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
+    config:
+      group: payroll
+    description: |
         
         Table to register daily adoption rate for selected GP features. 
         The table identifies the feature, users of the feature, name of the metric and the metric itself per day 

@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: dim_gp_entities
+    config:
+      group: payroll
     description: |
-      Data Owner: Joao Ducatti, Payroll Analytics
-
-      Slack Channel ID: C05BGTUMZ9Q
 
       Dim model for GP entities
 
@@ -15,6 +14,7 @@ models:
           Table PK. It is the ID of the entity
         tests:
           - not_null
+          - unique
 
       - name: icp_id
         description: |
