@@ -44,6 +44,7 @@ with final as (
         product_category,
         invoice_category,
         status,
+        domain,
         shield_shielded_status,
         currency,
         payment_currency,

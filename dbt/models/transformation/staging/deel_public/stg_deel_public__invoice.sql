@@ -98,7 +98,7 @@ with final as (
             when payment_method in {{ pull_payment_methods }} then 'pull'
             when payment_method in {{ push_payment_methods }} then 'push'
         end as payment_method_type,
-
+        domain,
         -- Numerics
         shield_exchange_fee,
         sub_total,

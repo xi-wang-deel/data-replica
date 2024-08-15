@@ -382,3 +382,7 @@ Represents the reconciliation status of the payment statement
 {% docs stg_deel_public__invoice__reconciled_amount %}
 Real reconciled amount of the payment statement, sum of all the related payment transactions.
 {% enddocs %}
+
+{% docs stg_deel_public__invoice__domain %}
+Invoice Domain - invoice attribution to a product
+{% enddocs %}

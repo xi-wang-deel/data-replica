@@ -583,4 +583,8 @@ models:
 
       - name: is_contract_shielded
         description: |
-          {{ doc("base_invoices__is_contract_shielded") }}    
+          {{ doc("base_invoices__is_contract_shielded") }}   
+
+      - name: domain
+        description: |
+          {{ doc("stg_deel_public__invoice__domain") }}

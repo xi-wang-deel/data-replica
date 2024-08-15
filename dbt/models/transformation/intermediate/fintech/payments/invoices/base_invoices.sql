@@ -522,6 +522,7 @@ final as (
             coalesce(ic.invoice_category, 'Deel Fee'), 'Unknown'
         ) as invoice_category,
         i.status,
+        i.domain,
         i.reconciliation_status,
         i.shield_shielded_status,
         gp_one_off_invoice.reason as gp_one_off_invoice_reason,
@@ -945,6 +946,7 @@ select
     product_category,
     invoice_category,
     status,
+    domain,
     shield_shielded_status,
     currency,
     payment_currency,

@@ -371,3 +371,7 @@ models:
       - name: reconciled_amount
         description: |
           {{ doc("stg_deel_public__invoice__reconciled_amount") }}
+
+      - name: domain
+        description: |
+          {{ doc("stg_deel_public__invoice__domain") }}
