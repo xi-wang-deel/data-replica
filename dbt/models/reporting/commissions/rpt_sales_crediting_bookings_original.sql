@@ -8,34 +8,72 @@
 ) }}
 
 -- Importing CTEs Section
-with
-fact_invoices as (select * from {{ ref('fact_invoices') }}),
+with fact_invoices as (
+    select *
+    from {{ ref('base_invoices') }}
+),
 
-fact_revenues as (select * from {{ ref('fact_revenues') }}),
+salesforce_opportunity as (
+    select *
+    from {{ ref('salesforce_opportunities') }}
+),
 
-salesforce_opportunity as (select * from {{ ref('salesforce_opportunities') }}),
+salesforce_accounts as (
+    select *
+    from {{ ref('salesforce_accounts') }}
+),
 
-salesforce_accounts as (select * from {{ ref('salesforce_accounts') }}),
+dim_organization as (
+    select *
+    from {{ ref('dim_organization') }}
+),
 
-dim_organization as (select * from {{ ref('dim_organization') }}),
+dim_profile as (
+    select *
+    from {{ ref('dim_profile') }}
+),
 
-dim_profile as (select * from {{ ref('dim_profile') }}),
+stg_salesforce_deel__opportunities_daily as (
+    select *
+    from {{ ref('stg_salesforce_deel__opportunities_daily') }}
+),
 
-stg_salesforce_deel__opportunities_daily as (select * from {{ ref('stg_salesforce_deel__opportunities_daily') }}),
+prepaid_billing_client_contracts as (
+    select *
+    from {{ source('deel_public','prepaid_billing_client_contracts') }}
+),
 
-prepaid_billing_client_contracts as (select * from {{ source('deel_public','prepaid_billing_client_contracts') }}),
-
-prepaid_billing_periods as (select * from {{ source('deel_public','prepaid_billing_periods') }}),
+prepaid_billing_periods as (
+    select *
+    from {{ source('deel_public','prepaid_billing_periods') }}
+),
 
 raw_salesforce_opportunity as (select * from {{ source('salesforce','opportunity') }}),
 
-salesforce_quote as (select * from {{ source('salesforce','quote') }}),
+salesforce_quote as (
+    select *
+    from {{ source('salesforce','quote') }}
+),
 
-salesforce_quote_line_item as (select * from {{ source('salesforce','quote_line_item') }}),
+salesforce_quote_line_item as (
+    select *
+    from {{ source('salesforce','quote_line_item') }}
+),
 
-salesforce_product_2 as (select * from {{ source('salesforce','product_2') }}),
+salesforce_product_2 as (
+    select *
+    from {{ source('salesforce','product_2') }}
+),
 
-rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta_daily') }}),
+rpt_credit_owner_meta as (
+    select *
+    from {{ ref('rpt_credit_owner_meta_daily') }}
+),
+
+int_existing_products as (
+    select *
+    from {{ ref('int_organization_existing_products_monthly') }}
+),
 
 sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallback
     select
@@ -231,6 +269,7 @@ sfdc_opp_pivot_year as ( -- Aggregates SFDC OFs on opportunity and product level
         closed_won_date,
         signed_at,
         min(product_start_date) as product_first_start_date,
+        product_code,
         product_name_sfdc,
         product_category_comp,
         is_product_credit_eligible,
@@ -245,68 +284,6 @@ sfdc_opp_pivot_year as ( -- Aggregates SFDC OFs on opportunity and product level
         sum(iff(year = 5, total_price, 0)) + iff(quote_agreement_term_years >= 5, year_0_split, 0) as year_5
     from sfdc_of_line_items
     group by all
-),
-
-existing_product_fees as ( -- Gets the monthly past payments for all product categories
-    select
-        fr.organization_id,
-        case
-            when fr.revenue_stream_id = 115 then 'ENGAGE'
-            when fr.revenue_stream_id = 111 then 'ENTITY_SETUP'
-            when fr.revenue_stream_id = 9 then 'EOR'
-            when fr.revenue_stream_id = 42 then 'EQUITY'
-            when fr.revenue_stream_id in (36, 45, 46, 50, 51, 54, 78, 79, 80) then 'GP'
-            when fr.revenue_stream_id = 28 then 'CONTRACTOR'
-            when fr.revenue_stream_id = 73 then 'PEO'
-            when fr.revenue_stream_id = 34 then 'PREMIUM'
-            when fr.revenue_stream_id = 5 then 'SHIELD'
-            when fr.revenue_stream_id in (63, 64) then 'US_PAYROLL'
-            when fr.revenue_stream_id = 113 then 'CONSULTING'
-        end as product_category_comp,
-        date_trunc(month, fi.paid_at::date) as paid_month,
-        max(fi.paid_at::date) as latest_paid_at
-    from fact_revenues as fr
-        left join fact_invoices as fi
-            on fr.invoice_id = fi.invoice_id
-    where
-        fi.paid_at is not null
-        and fi.status not in ('failed', 'refunded')
-        and product_category_comp is not null
-    group by all
-),
-
-existing_product_spine as ( -- Creates a monthly spine per org and existing product category
-    select
-        products.organization_id,
-        dd.date as month,
-        products.product_category_comp
-    from analytics.dbt.dim_date as dd,
-        lateral (select distinct
-            organization_id,
-            product_category_comp
-        from existing_product_fees) as products
-    where
-        dd.day = 1
-        and dd.date between '2023-06-01' and current_date
-),
-
-existing_products as ( -- Defines if a product category should be classified as existing (<= 6 months since last payment)
-    select
-        sp.organization_id,
-        sp.month,
-        sp.product_category_comp,
-        max(pf.latest_paid_at)
-            over (partition by sp.organization_id, sp.product_category_comp order by sp.month rows between unbounded preceding and 1 preceding)
-            as last_paid_date,
-        datediff('month', date_trunc('month', last_paid_date), sp.month) as months_since_last_fee_payment,
-        coalesce(months_since_last_fee_payment, 100) <= 6 as is_existing_product
-    from existing_product_spine as sp
-        left join existing_product_fees as pf
-            on
-                sp.month = pf.paid_month
-                and sp.product_category_comp = pf.product_category_comp
-                and sp.organization_id = pf.organization_id
-    qualify sp.month >= '2024-01-01'
 ),
 
 sfdc_admin as ( -- Joins admin to SFDC OFs data
@@ -382,11 +359,11 @@ sfdc_admin as ( -- Joins admin to SFDC OFs data
             on
                 sfdc.opportunity_id = admin.opportunity_id
                 and do.organization_id = admin.organization_id
-        left join existing_products as ep
+        left join int_existing_products as ep
             on
                 do.organization_id = ep.organization_id
-                and sfdc.product_category_comp = ep.product_category_comp
-                and existing_product_base_month = ep.month
+                and sfdc.product_code = ep.product_code
+                and existing_product_base_month = ep.interval_month
         left join salesforce_accounts as sa
             on sfdc.account_id = sa.account_id
         left join admin_orgs_per_opp as ao

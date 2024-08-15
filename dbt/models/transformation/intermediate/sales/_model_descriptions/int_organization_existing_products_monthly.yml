@@ -1,0 +1,31 @@
+version: 2
+models:
+  - name: int_organization_existing_products_monthly
+    config:
+      group: sales
+    columns:
+      - name: unique_key
+        description: ""
+        tests:
+          - unique
+          - not_null
+      - name: organization_id
+      - name: account_id
+      - name: product_category_comp
+        description: |
+          {{ doc("int_organization_existing_products_monthly__product_category_comp") }}
+      - name: product_code
+      - name: product_name_id
+        description: |
+          {{ doc("int_organization_existing_products_monthly__product_name_id") }}
+      - name: is_existing_product
+        description: |
+          {{ doc("int_organization_existing_products_monthly__is_existing_product") }}
+      - name: interval_month
+        description: |
+          {{ doc("int_organization_existing_products_monthly__interval_month") }}
+      - name: last_paid_date
+        description: |
+          {{ doc("int_organization_existing_products_monthly_last_paid_date") }}
+
+
