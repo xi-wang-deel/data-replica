@@ -59,6 +59,8 @@ with_alerts as (
 )
 
 select
+    {{ dbt_utils.generate_surrogate_key(['run_date', 'model']) }} as unique_key,
+
     -- Dates
     run_date,
 

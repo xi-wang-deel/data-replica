@@ -10,10 +10,17 @@ models:
       Slack / email to highlight that the team responsible for the model should investigate and
       possibly optimise it
     columns:
+      - name: unique_key
+        tests:
+          - unique
+          - not_null
+
       - name: run_date
         description: |
           {{ doc("dbt_monitoring_alerts__run_date") }}
+        tests:
           - not_null
+
       - name: model
         description: |
           {{ doc("fact_dbt_model_executions__model") }}
