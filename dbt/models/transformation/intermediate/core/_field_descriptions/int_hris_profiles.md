@@ -1,0 +1,46 @@
+# int_hris_profiles
+
+{% docs int_hris_profiles__is_hris_profile_active %}
+Boolean retuns true if hris profile has at least 1 active contract attach to it
+{% enddocs %}
+
+{% docs int_hris_profiles__is_hris_profile_misclass_assesment_eligible %}
+Boolean returns true if hris profile has at least 1 active IC contract attach to it doesn't have shield or premium
+{% enddocs %}
+
+{% docs int_hris_profiles__has_misclassification_assessment %}
+Boolean returns true if hris profile has a misclassification_assessment
+{% enddocs %}
+
+{% docs int_hris_profiles__eor_equity_enabled_as_type %}
+Type of grant that the profile is enabled to Equity service. (Deel or direct grant)
+{% enddocs %}
+
+{% docs int_hris_profiles__has_active_eor_contract %}
+True if the hris profile has at least 1 active eor contract
+{% enddocs %}
+
+{% docs int_hris_profiles__has_multiple_active_eor_contracts %}
+True if the hris profile has more than 1 active eor contract
+{% enddocs %}
+
+{% docs int_hris_profiles__has_active_non_eor_contracts %}
+True if the hris profile has active contracts other than eor
+{% enddocs %}
+
+{% docs int_hris_profiles__has_active_contracts_from_multiple_countries %}
+True if the hris profile has active contracts from multiple countries
+{% enddocs %}
+
+{% docs int_hris_profiles__is_hris_profile_eor_equity_enabled %}
+True if the hris profile is enabled for eor equity service
+{% enddocs %}
+
+{% docs int_hris_profiles__is_hris_profile_equity_eligible %}
+True if the hris profile is equity eligible. 
+Profiles are not eligible if any of the below is met:
+- only has active shield contract
+- has active eor contract but the hris profile is not enabled for eor equity service
+{% enddocs %}
+
+

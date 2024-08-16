@@ -1,0 +1,58 @@
+-- dim_hris_profiles.sql
+
+{{
+  config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'core',
+    unique_key = 'hris_profile_id',
+    tags = ['daily', 'core']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        hris_profile_id,
+        organization_id,
+        hris_profile_oid,
+        user_id,
+        address_id,
+        slack_user_id,
+
+        -- Strings
+        first_name,
+        middle_name,
+        last_name,
+        country,
+        state,
+        email,
+        work_email,
+        nationality,
+        eor_equity_enabled_as_type,
+        missclassification_status,
+        misclassification_assessment_result,
+
+        -- Booleans
+        is_hris_profile_active,
+        has_active_eor_contract,
+        has_multiple_active_eor_contracts,
+        has_active_non_eor_contracts,
+        has_active_contracts_from_multiple_countries,
+        is_hris_profile_equity_eligible,
+        is_hris_profile_eor_equity_enabled,
+        is_hris_profile_misclass_assesment_eligible,
+        has_misclassification_assessment,
+
+        -- Dates
+        date_of_birth,
+        start_date,
+
+        -- Timestamps
+        created_at,
+        updated_at
+    from {{ ref('int_hris_profiles') }}
+)
+
+select *
+from final
