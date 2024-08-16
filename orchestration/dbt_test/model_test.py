@@ -47,7 +47,7 @@ def main():
 
     if seed_files:
         seed_str = " ".join(seed_files)
-        dbt_cmd += f"dbt seed --full-refresh -s {seed_str};\n"
+        dbt_cmd += f"dbt seed --full-refresh -s {seed_str}; "
 
     if models_str or snapshots_str:
         # first we need to clone all incremental models
@@ -66,7 +66,7 @@ def main():
             ]
         )
         dbt_clone = f"dbt clone -s {models_clone} {snapshots_clone} --resource-types model --state {prod_manifest};"
-        dbt_cmd += f"dbt build -s {snapshots_str} {models_str}  --defer --state {prod_manifest};\n"
+        dbt_cmd += f"dbt build -s {snapshots_str} {models_str}  --defer --state {prod_manifest}; "
 
     with open(os.getenv("GITHUB_ENV"), "a") as f:
         f.write(f"DBT_CLONE_CMD={dbt_clone}\n")

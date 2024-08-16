@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: dim_product_features
+    config:
+      group: data_platform
+    description: |
+      This model is a dimension table with one row per product feature name
+    columns:
+      - name: feature_name
+        description: |
+          {{ doc("int_organization_product_usage_daily__feature_name") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: is_recommendable
+        description: |
+          {{ doc("dim_product_features__is_recommendable") }}
