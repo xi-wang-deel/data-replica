@@ -12,8 +12,8 @@ with final as (
         id as click_id,
         user_id,
         external_user_id,
-        campaign_id,
-        campaign_name,
+        coalesce(campaign_id, canvas_id) as campaign_id,
+        coalesce(campaign_name, canvas_name) as campaign_name,
         time::timestamp_tz(9) as click_time
     from
         {{ source('braze_currents', 'users_messages_email_click') }}

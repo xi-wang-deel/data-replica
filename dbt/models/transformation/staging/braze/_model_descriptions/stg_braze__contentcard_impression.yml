@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_braze__contentcard_impression
+    config:
+      group: marketing
     description: |
       Data Owner: Gavin Friel
 

@@ -12,8 +12,8 @@ with final as (
         id as dismiss_id,
         user_id,
         external_user_id,
-        campaign_id,
-        campaign_name,
+        coalesce(campaign_id, canvas_id) as campaign_id,
+        coalesce(campaign_name, canvas_name) as campaign_name,
         time::timestamp_tz(9) as dismiss_time
     from
         {{ source('braze_currents', 'users_messages_contentcard_dismiss') }}
