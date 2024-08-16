@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: dim_organization_all_document_status
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
-
       This model is for storing all document statuses for an organization, including those that are requested but not submitted
 
     tests:
@@ -18,3 +16,11 @@ models:
             - legal_entity_country
           config:
             severity: warn
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("dim_organization_all_document_status__unique_key") }}
+        tests:
+          - not_null
+          - unique

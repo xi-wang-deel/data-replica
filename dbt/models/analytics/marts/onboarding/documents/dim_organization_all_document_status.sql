@@ -162,6 +162,7 @@ submitted_docs as (
             on ds.legal_entity_id = dle.legal_entity_id
         left join {{ ref("base_organization") }} as dor
             on dle.organization_id = dor.organization_id
+    where ds.archived_at is null
 ),
 
 union_cte as (
@@ -188,7 +189,9 @@ entities as (
 final as (
     select
         uc.*,
-        e.created_at as entity_created_at
+        e.created_at as entity_created_at,
+        {{ dbt_utils.generate_surrogate_key(['uc.organization_id', 'uc.legal_entity_id', 'uc.document_name', 'uc.document_compliance_status']) }}
+            as unique_key
     from union_cte as uc
         left join entities as e on uc.legal_entity_id = e.legal_entity_id
     -- this filters out instances where the same document has multiple submission datetimes
