@@ -84,10 +84,6 @@ models:
         description: |
           {{ doc("stg_intryc_deel__evaluations__updated_at") }}
 
-      - name: support_team_lead
-        description: |
-          {{ doc("zendesk_support_deel_users__support_team_lead") }}
-
       - name: pod_affiliation
         description: |
           {{ doc("zendesk_support_deel_users__pod_affiliation") }}
@@ -99,3 +95,15 @@ models:
       - name: agent_cohort
         description: |
           {{ doc("zendesk_support_deel_users__agent_cohort") }}
+
+      - name: reviewee_department
+        description: |
+          {{ doc("int_deel_engage_deel_org_chart__department") }}
+
+      - name: reviewee_direct_manager_email
+        description: |
+          {{ doc("int_deel_engage_deel_org_chart__deel_work_email") }}
+
+      - name: reviewee_direct_manager_name
+        description: |
+          {{ doc("int_deel_engage_deel_org_chart__name") }}

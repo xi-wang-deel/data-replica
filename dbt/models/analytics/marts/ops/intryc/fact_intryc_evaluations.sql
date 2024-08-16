@@ -13,6 +13,12 @@ with zd_users as (--CTE to get users details
         {{ ref('int_zendesk_support_deel__users') }}
 ),
 
+org_chart_relationships as (--CTE to get users TLs details
+    select *
+    from
+        {{ ref('int_deel_engage_deel_org_chart') }}
+),
+
 final as (
     select
     --Primary Key
@@ -32,7 +38,9 @@ final as (
         ev.evaluator_email,
         ev.reviewee_name,
         ev.reviewee_email,
-        zdu.support_team_lead,
+        org.department as reviewee_department,
+        org.manager_deel_work_email as reviewee_direct_manager_email,
+        org.manager_name as reviewee_direct_manager_name,
         zdu.pod_affiliation,
         zdu.user_age as agent_age,
         zdu.agent_cohort,
@@ -57,6 +65,8 @@ final as (
         {{ ref('stg_intryc_deel__evaluations') }} as ev
         left join zd_users as zdu
             on ev.reviewee_email = zdu.email
+        left join org_chart_relationships as org
+            on ev.reviewee_email = org.deel_work_email
 )
 
 select *
