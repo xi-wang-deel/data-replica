@@ -103,11 +103,25 @@ view: fact_intryc_evaluations {
     description: "Email address of the agent who was reviewed. This field is used to identify which agent's performance was evaluated."
   }
 
-  dimension: support_team_lead {
-    label: "Reviewee Team"
+  dimension: reviewee_department {
+    label: "Reviewee Department"
     type: string
-    sql: ${TABLE}.support_team_lead ;;
-    description: "Agents current support team lead assigned."
+    sql: ${TABLE}.reviewee_department ;;
+    description: "Agents current  team assigned."
+  }
+
+  dimension: reviewee_direct_manager_email {
+    label: "Reviewee Manager Email"
+    type: string
+    sql: ${TABLE}.reviewee_direct_manager_email ;;
+    description: "Agents current managers' email assigned."
+  }
+
+  dimension: reviewee_direct_manager_name {
+    label: "Reviewee Manager Name"
+    type: string
+    sql: ${TABLE}.reviewee_direct_manager_name ;;
+    description: "Agents current  managers; name assigned."
   }
 
   dimension: pod_affiliation {
