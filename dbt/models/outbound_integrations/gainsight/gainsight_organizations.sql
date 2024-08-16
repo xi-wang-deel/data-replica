@@ -142,6 +142,19 @@ final as (
         count_days_eor_outstanding,
         count_invoices_eor_outstanding,
         total_amount_usd_invoices_eor_outstanding,
+        count_days_peo_outstanding,
+        count_invoices_peo_outstanding,
+        total_amount_usd_invoices_peo_outstanding,
+        count_days_gp_outstanding,
+        count_invoices_gp_outstanding,
+        total_amount_usd_invoices_gp_outstanding,
+        count_invoices_gp_pending,
+        total_amount_usd_invoices_gp_pending,
+        count_invoices_ic_pending,
+        total_amount_usd_invoices_ic_pending,
+        count_days_ic_outstanding,
+        count_invoices_ic_outstanding,
+        total_amount_usd_invoices_ic_outstanding,
 
         -- Booleans
         has_early_invoice_processing,
@@ -162,6 +175,11 @@ final as (
         min_integration_date,
         max_churn_month,
         deel_hr_first_adoption_date,
+        min_invoice_peo_outstanding_date,
+        min_invoice_gp_outstanding_date,
+        min_invoice_gp_pending_date,
+        min_invoice_ic_outstanding_date,
+        min_invoice_ic_pending_date,
 
         -- Timestamps
         min_invoice_eor_outstanding_at,

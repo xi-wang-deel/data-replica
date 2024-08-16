@@ -187,3 +187,75 @@ The maximum SaaS ARR amount a client had in a month over their lifetime with Dee
 {% docs export_gainsight_organizations__is_deel_engage_activated %}
 Deel Engage is considered activated if there is a timestamp in any of its modules (performance, learning, or career).
 {% enddocs %}
+
+{% docs export_gainsight_organizations__total_amount_usd_invoices_peo_outstanding %}
+Total amount in USD for overdue invoices on PEO contracts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__min_invoice_peo_outstanding_date %}
+Earliest due_date across current overdue invoices for PEO contacts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_invoices_peo_outstanding %}
+Total number of overdue invoices for PEO contracts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_days_peo_outstanding %}
+The highest number of days between the due date and current date, pulled from the oldest outstanding invoice.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__total_amount_usd_invoices_gp_outstanding %}
+Total amount in USD for overdue invoices on GP contracts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__min_invoice_gp_outstanding_date %}
+Earliest due_date across current overdue invoices for GP contacts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_invoices_gp_outstanding %}
+Total number of overdue invoices for GP contracts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_days_gp_outstanding %}
+The highest number of days between the due date and current date, pulled from the oldest outstanding invoice.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__total_amount_usd_invoices_ic_outstanding %}
+Total amount in USD for overdue invoices on IC contracts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__min_invoice_ic_outstanding_date %}
+Earliest due_date across current overdue invoices for IC contacts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_invoices_ic_outstanding %}
+Total number of overdue invoices for IC contracts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_days_ic_outstanding %}
+The highest number of days between the due date and current date, pulled from the oldest outstanding invoice.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__total_amount_usd_invoices_gp_pending %}
+Total amount in USD for pending invoices on GP contracts. That does not include outstanding invoices with status = pending.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__min_invoice_gp_pending_date %}
+Earliest due_date across current pending invoices for GP contacts. That does not include outstanding invoices with status = pending.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_invoices_gp_pending  %}
+Total number of pending invoices for GP contracts. That does not include outstanding invoices with status = pending.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__total_amount_usd_invoices_ic_pending %}
+Total amount in USD for pending invoices on IC contracts. That does not include outstanding invoices with status = pending.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__min_invoice_ic_pending_date %}
+Earliest due_date across current pending invoices for IC contacts. That does not include outstanding invoices with status = pending.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_invoices_ic_pending  %}
+Total number of pending invoices for IC contracts. That does not include outstanding invoices with status = pending.
+{% enddocs %}

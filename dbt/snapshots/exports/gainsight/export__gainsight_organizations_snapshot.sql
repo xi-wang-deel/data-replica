@@ -230,6 +230,112 @@
         from max_contracts_by_org_and_product
         group by 1
     ),
+
+    --------- Import Invoices ---------
+    invoices as (
+        select
+            i.organization_id,
+            i.invoice_id,
+            i.product_category,
+            i.status,
+            i.amount_usd,
+            c.contract_type_main,
+            dateadd('day', coalesce(org.count_netx_days_until_payment_due, 0), i.due_date)::date as modified_due_date,
+            i.money_received_at
+        from {{ ref('base_invoices') }} as i
+            left join organizations as org
+                on i.organization_id = org.organization_id
+            left join {{ ref('int_contracts') }} as c
+                on i.contract_id = c.contract_id
+        where 
+            i.amount > 0
+            and lower(i.invoice_category) != 'deposit'
+            and i.status in ('paid', 'pending', 'processing')
+    ),
+
+    credit_control as (
+        select
+            cc.organization_id,
+            cc.invoice_id,
+            cc.amount_usd,
+            cc.product_category,
+            cc.current_overdue_days_cnt,
+            cc.modified_due_date
+        from {{ ref('int_credit_control') }} as cc
+            left join invoices as i
+                on cc.invoice_id = i.invoice_id
+        where
+            cc.is_current_state = true -- select current values from the history table
+            and i.money_received_at is null -- in 'push' payment method the money can be received after the invoice status is updated to paid, thus we want to ensure that the invoice has actually been paid under these conditions
+            and lower(cc.invoice_category) != 'deposit' -- deposits are excluded
+            and lower(cc.product_category) in ('peo', 'global payroll')
+    ),
+
+    peo_overdue as (
+        select
+            organization_id,
+            count(invoice_id) as count_invoices_peo_outstanding,
+            sum(amount_usd) as total_amount_usd_invoices_peo_outstanding,
+            max(current_overdue_days_cnt) as count_days_peo_outstanding,
+            min(modified_due_date) as min_invoice_peo_outstanding_date
+        from credit_control
+        where lower(product_category) = 'peo'
+        group by 1
+    ),
+
+    gp_overdue as (
+        select
+            organization_id,
+            count(invoice_id) as count_invoices_gp_outstanding,
+            sum(amount_usd) as total_amount_usd_invoices_gp_outstanding,
+            max(current_overdue_days_cnt) as count_days_gp_outstanding,
+            min(modified_due_date) as min_invoice_gp_outstanding_date
+        from credit_control
+        where lower(product_category) = 'global payroll'
+        group by 1
+    ),
+
+    gp_pending as (
+        select
+            organization_id,
+            count(invoice_id) as count_invoices_gp_pending,
+            sum(amount_usd) as total_amount_usd_invoices_gp_pending,
+            min(modified_due_date) as min_invoice_gp_pending_date
+        from invoices
+        where
+            lower(product_category) = 'global payroll'
+            and status = 'pending'
+            and (modified_due_date > current_date or modified_due_date is null) -- exclude overdue invoices with status = pending
+        group by 1
+    ),
+
+    ic_overdue as (
+        select
+            organization_id,
+            count(invoice_id) as count_invoices_ic_outstanding,
+            sum(amount_usd) as total_amount_usd_invoices_ic_outstanding,
+            min(modified_due_date) as min_invoice_ic_outstanding_date
+        from invoices
+        where
+            money_received_at is null
+            and contract_type_main = 'ic'
+            and modified_due_date < current_date
+        group by 1
+    ),
+
+    ic_pending as (
+        select
+            organization_id,
+            count(invoice_id) as count_invoices_ic_pending,
+            sum(amount_usd) as total_amount_usd_invoices_ic_pending,
+            min(modified_due_date) as min_invoice_ic_pending_date
+        from invoices
+        where
+            status = 'pending'
+            and contract_type_main = 'ic'
+            and (modified_due_date > current_date or modified_due_date is null) -- exclude overdue invoices with status = pending
+        group by 1
+    ),
     --------- Import further CTEs ---------
 
     golden_deel as ( -- pull in the golden deel data
@@ -461,6 +567,19 @@
             datediff(day, o.min_eor_overdue_invoice_due_at::date, current_date) as count_days_eor_outstanding,
             o.count_eor_overdue_invoices as count_invoices_eor_outstanding,
             o.total_eor_overdue_invoices_amount as total_amount_usd_invoices_eor_outstanding,
+            peo_overdue.count_days_peo_outstanding,
+            peo_overdue.count_invoices_peo_outstanding,
+            peo_overdue.total_amount_usd_invoices_peo_outstanding,
+            gp_overdue.count_days_gp_outstanding,
+            gp_overdue.count_invoices_gp_outstanding,
+            gp_overdue.total_amount_usd_invoices_gp_outstanding, 
+            gp_pending.count_invoices_gp_pending,
+            gp_pending.total_amount_usd_invoices_gp_pending,
+            ic_pending.count_invoices_ic_pending,
+            ic_pending.total_amount_usd_invoices_ic_pending,
+            datediff(day, ic_overdue.min_invoice_ic_outstanding_date::date, current_date) as count_days_ic_outstanding,
+            ic_overdue.count_invoices_ic_outstanding,
+            ic_overdue.total_amount_usd_invoices_ic_outstanding,
 
             -- Booleans
             o.has_early_invoice_processing,
@@ -481,6 +600,11 @@
             o.min_integration_date,
             o.max_churn_month,
             gd.deel_hr_first_adoption_date,
+            peo_overdue.min_invoice_peo_outstanding_date,
+            gp_overdue.min_invoice_gp_outstanding_date,
+            gp_pending.min_invoice_gp_pending_date,
+            ic_overdue.min_invoice_ic_outstanding_date,
+            ic_pending.min_invoice_ic_pending_date,
 
             -- Timestamps
             o.min_eor_overdue_invoice_due_at as min_invoice_eor_outstanding_at,
@@ -518,7 +642,16 @@
                 on o.organization_id = ma.organization_id
             left join deel_engage_activation as deel_engage
                 on o.organization_id = deel_engage.organization_id
-
+            left join peo_overdue
+                on o.organization_id = peo_overdue.organization_id
+            left join gp_overdue
+                on o.organization_id = gp_overdue.organization_id
+            left join gp_pending
+                on o.organization_id = gp_pending.organization_id
+            left join ic_overdue
+                on o.organization_id = ic_overdue.organization_id
+            left join ic_pending
+                on o.organization_id = ic_pending.organization_id
     )
 
     select *
