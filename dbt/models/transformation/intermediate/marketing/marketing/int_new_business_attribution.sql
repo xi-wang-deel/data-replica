@@ -28,6 +28,7 @@ contacts as (
 touchpoints as (
     select *
     from {{ ref('int_attribution_touchpoints') }}
+    where touchpoint_source != 'braze'
 ),
 
 account_opportunities as (

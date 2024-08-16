@@ -17,6 +17,14 @@ with prospects as (
     from {{ ref('int_salesforce_prospects') }}
 ),
 
+email_lookup as (
+    select
+        user_id,
+        normalized_email
+    from
+        {{ ref('stg_deel_public__users') }}
+),
+
 sf_touches as (
     select
         campaign_id as salesforce_campaign_id,
@@ -32,7 +40,10 @@ sf_touches as (
         lead_id as lead_id,
         max(contact_id is not null) over (partition by lead_id) as has_contact
     from {{ ref('stg_salesforce_deel__campaign_members') }}
-    where created_at >= '2023-01-01'
+    where
+        created_at >= '2023-01-01'
+        and
+        utm_source != 'braze' /* filter out braze to avoid double counting of touchpoints */
 ),
 
 sf_campaigns as (
@@ -64,6 +75,71 @@ website_sessions as (
             when utm_term ilike '%peo%' then 'incubation'
         end as utm_term_business_unit
     from {{ ref('int_website_sessions') }}
+    where utm_source != 'braze' /* filter out braze to avoid double counting of touchpoints */
+),
+
+braze_email_touchpoints as (
+    select
+        prospects.prospect_id,
+        prospects.contact_id,
+        prospects.account_id,
+        null as salesforce_campaign_id,
+        'braze' as touchpoint_source,
+        'braze' as utm_source,
+        'email' as utm_medium,
+        email_clicks.campaign_name as utm_campaign,
+        null as utm_content,
+        null as utm_term,
+        null as utm_place,
+        null as referrer,
+        null as utm_term_product,
+        null as utm_term_business_unit,
+        email_clicks.click_time as touched_at,
+        null as salesforce_campaign_name,
+        null as downloads,
+        null as demo_signups
+    from
+        prospects
+        inner join email_lookup
+            on prospects.prospect_email = email_lookup.normalized_email
+        inner join {{ ref('stg_braze__email_click') }} as email_clicks
+            on email_lookup.user_id = email_clicks.external_user_id
+    where
+        not (lower(email_clicks.campaign_name) like any ('%ops%', '%partner%')) /* filter out non-lifecycle campaigns */
+    group by
+        all
+),
+
+braze_banner_touchpoints as (
+    select
+        prospects.prospect_id,
+        prospects.contact_id,
+        prospects.account_id,
+        null as salesforce_campaign_id,
+        'braze' as touchpoint_source,
+        'braze' as utm_source,
+        'banner' as utm_medium,
+        banner_clicks.campaign_name as utm_campaign,
+        null as utm_content,
+        null as utm_term,
+        null as utm_place,
+        null as referrer,
+        null as utm_term_product,
+        null as utm_term_business_unit,
+        banner_clicks.click_time as touched_at,
+        null as salesforce_campaign_name,
+        null as downloads,
+        null as demo_signups
+    from
+        prospects
+        inner join email_lookup
+            on prospects.prospect_email = email_lookup.normalized_email
+        inner join {{ ref('stg_braze__contentcard_click') }} as banner_clicks
+            on email_lookup.user_id = banner_clicks.external_user_id
+    where
+        not (lower(banner_clicks.campaign_name) like any ('%ops%', '%partner%')) /* filter out non-lifecycle campaigns */
+    group by
+        all
 ),
 
 website_touchpoints as (
@@ -147,6 +223,10 @@ unioned as (
     select * from campaign_touchpoints
     union
     select * from website_touchpoints
+    union
+    select * from braze_email_touchpoints
+    union
+    select * from braze_banner_touchpoints
 ),
 
 with_key as (

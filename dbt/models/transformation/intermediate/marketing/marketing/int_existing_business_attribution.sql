@@ -24,7 +24,7 @@ opportunity_line_items as (
 touchpoints as (
     select *
     from {{ ref('int_attribution_touchpoints') }}
-    where touchpoint_source = 'salesforce'
+    where touchpoint_source in ('salesforce', 'braze')
 ),
 
 -- Pick out opportunity fields
