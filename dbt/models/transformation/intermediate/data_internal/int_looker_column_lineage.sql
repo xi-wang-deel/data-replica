@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'data_internal',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with recursive extracted_values_from_field_sql as (-- Recursive CTE to get all fields references in the lookml sql
@@ -18,7 +18,8 @@ with recursive extracted_values_from_field_sql as (-- Recursive CTE to get all f
         field_name,
         field_sql as original_sql,
         regexp_substr(field_sql, '\\${([^}]+)}', 1, 1, 'i', 1) as extracted_value,
-        regexp_replace(field_sql, '\\${([^}]+)}', '', 1, 1, 'i') as remaining_sql
+        regexp_replace(field_sql, '\\${([^}]+)}', '', 1, 1, 'i') as remaining_sql,
+        1 as recursion_depth
     from {{ ref('int_looker_model_explores_views_fields') }}
     where position('${' in field_sql) > 0
 
@@ -35,9 +36,12 @@ with recursive extracted_values_from_field_sql as (-- Recursive CTE to get all f
         field_name,
         remaining_sql as original_sql,
         regexp_substr(remaining_sql, '\\${([^}]+)}', 1, 1, 'i', 1) as extracted_value,
-        regexp_replace(remaining_sql, '\\${([^}]+)}', '', 1, 1, 'i') as remaining_sql
+        regexp_replace(remaining_sql, '\\${([^}]+)}', '', 1, 1, 'i') as remaining_sql,
+        recursion_depth + 1 as recursion_depth
     from extracted_values_from_field_sql
-    where position('${' in remaining_sql) > 0
+    where
+        position('${' in remaining_sql) > 0
+        and recursion_depth < 100 -- limit to 100 iterations
 ),
 
 unnested_values as (-- CTE to unnest into rows and clean all the extracted values
