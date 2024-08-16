@@ -209,9 +209,12 @@ gainsight_projects as (
 
 alivere_screening as (
     select
-        legal_entity_id,
-        status
-    from {{ ref('stg_deel_payroll_processing_api__sub_ledger_account') }}
+        a.legal_entity_id,
+        a.status,
+        f.created_at as alivere_screening_submitted_at
+    from {{ ref('stg_deel_payroll_processing_api__sub_ledger_account') }} as a
+        left join {{ ref('stg_deel_fin_account_factory__accounts') }} as f
+            on a.legal_entity_id = f.legal_entity_id
 ),
 
 final as (
@@ -306,6 +309,7 @@ final as (
         fpce.first_parallel_payroll_cycle_completed_at,
         fpce.first_parallel_payroll_submitted_at,
         fpce.first_parallel_payroll_approved_at,
+        alivere.alivere_screening_submitted_at,
         case
             when mrc.most_recent_approved_cycle_start_date is null then null
             when

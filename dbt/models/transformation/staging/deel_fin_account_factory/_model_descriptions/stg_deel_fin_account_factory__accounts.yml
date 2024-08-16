@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_deel_fin_account_factory__accounts
+    config:
+      group: payroll
+    description: |
+        Dev Owner: Cezar Manea
+        
+        Staging table that stores the US payroll client accounts we send to Alviere for screening 
+
+    columns:
+      - name: fin_account_id
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__fin_account_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__legal_entity_id") }}
+
+      - name: provider_account_id
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__provider_account_id") }}
+
+      - name: provider_business_id
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__provider_business_id") }}
+
+      - name: provider_wallet_id
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__provider_wallet_id") }}
+
+      - name: account_type
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__account_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__currency") }}
+
+      - name: provider
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__provider") }}
+
+      - name: provider_account_number
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__provider_account_number") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status") }}
+
+      - name: status_reason
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status_reason") }}
+
+      - name: status_reason_data
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status_reason_data") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__updated_at") }}
