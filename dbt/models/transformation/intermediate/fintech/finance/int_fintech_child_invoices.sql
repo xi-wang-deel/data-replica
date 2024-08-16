@@ -61,7 +61,9 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
                 'gp_offcycle_modifications_or_rerun_fee', 'gp_payroll_offboarding_fee', 'gp_add_on_fee',
                 'gp_payroll_entity_setup_fee', 'gp_parallel_run_fee', 'foreign_currency_contract_fee',
                 'anytime_payroll_fee', 'off_boarding_fee', 'wework_access', 'hofy_equipment_monthly_subscription_fee',
-                'health_insurance_fee', 'hofy_equipment_termination_fee', 'gp_yearly_closing_fee', 'pension_fee'
+                'health_insurance_fee', 'hofy_equipment_termination_fee', 'gp_yearly_closing_fee', 'pension_fee',
+                'local_collection_fee', 'hofy_equipment_semiannual_subscription_fee', 'life_insurance_fee',
+                'travel_insurance_monthly_subscription_fee'
             )
             or description in ('Extra management fee for local payment'),
             false
