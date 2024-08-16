@@ -282,6 +282,17 @@
             and lower(user_type) != 'support_user'
             and feedback_score = 1
     ),
+
+    client_moving_to_own_entity as (
+        select
+            organization_id,
+            (organization_id || replace(created_at::date,'-'))::int as tech_id,
+            signal_id,
+            signal_name,
+            created_at
+        from {{ ref('eor_product_signals') }}
+        where lower(signal_name) = 'temporary eor quote requested while client opens entity'
+    ),
     -----------------------
     -----------------------
 
@@ -804,6 +815,22 @@
                 'Feedback Score', feedback_score
             ) as meta_data
         from deel_ai_1_star_rating
+
+        union all
+
+        select
+            signal_name as event,
+            created_at::timestamp_tz as timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
+            object_construct(
+                'Signal Id', signal_id,
+                'Signal Name', signal_name
+            ) as meta_data
+        from client_moving_to_own_entity
     )
 
     select
