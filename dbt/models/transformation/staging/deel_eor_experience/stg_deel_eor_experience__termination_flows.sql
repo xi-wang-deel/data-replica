@@ -67,6 +67,7 @@ with final as (
         ]::varchar as request_step__additional_reason,
         request_data['reasonDetail']::string as request_step__reason_detail,
         request_data['severanceType']::string as request_step__severance_type,
+        strip_null_value(client_sign_off_data['documentSharingMethodOnCountry'])::string as client_document_sharing_method_on_country,
 
         --numerics
         severance_amount,
@@ -128,6 +129,8 @@ with final as (
         ) as has_client_provided_consent_to_get_hired,
         strip_null_value(client_sign_off_data['documentsSentOffline'])::boolean as client_documents_sent_offline,
         strip_null_value(employee_sign_off_data['documentsSentOffline'])::boolean as employee_documents_sent_offline,
+
+        strip_null_value(employee_sign_off_data['isEmployeeSignOffEnabledOnCountry'])::boolean as is_employee_sign_off_enabled_on_country,
 
         --dates
         desired_end_date,

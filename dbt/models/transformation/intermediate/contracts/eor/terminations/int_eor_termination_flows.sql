@@ -136,6 +136,7 @@ base_termination_flows as (
             when
                 termination_statuses.current_statuses_array::text ilike '%Unenrollment%' then 'AWAITING_UNENROLLMENT_CONFIRMATION'
         end as hrx_actionable_step,
+        termination_flows.client_document_sharing_method_on_country,
 
         --numerics
         termination_flows.severance_amount,
@@ -157,6 +158,7 @@ base_termination_flows as (
         termination_flows.client_documents_sent_offline,
         termination_flows.employee_documents_sent_offline,
         termination_flows.is_deel_pto_confirmed,
+        termination_flows.is_employee_sign_off_enabled_on_country,
 
         --dates
         termination_flows.desired_end_date,
@@ -821,8 +823,16 @@ final as (
         and employee_experience_processing_time_business_hours > 72 as is_termination_ex_duration_excluding_weekends_sla_breached,
         base_termination_flows.type = 'RESIGNATION'
         and employee_experience_processing_time_business_hours > 48 as is_resignation_ex_duration_excluding_weekends_sla_breached,
-        base_termination_flows.client_documents_sent_offline,
-        base_termination_flows.employee_documents_sent_offline,
+        case
+            when base_termination_flows.client_document_sharing_method_on_country in ('ON_PLATFORM_EMPLOYEE_COMMUNICATION', 'ON_PLATFORM')
+                then coalesce(base_termination_flows.client_documents_sent_offline, false)
+            when base_termination_flows.client_document_sharing_method_on_country = 'OFFLINE' then true
+        end as client_documents_sent_offline,
+        case
+            when base_termination_flows.is_employee_sign_off_enabled_on_country = true
+                then coalesce(base_termination_flows.employee_documents_sent_offline, false)
+            when base_termination_flows.is_employee_sign_off_enabled_on_country = false then true
+        end as employee_documents_sent_offline,
         base_termination_flows.is_deel_pto_confirmed,
 
         --dates
