@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: fact_hris_profile_monthly
+    config:
+      group: data_platform
+    description: |
+      Monthly activity model showing hris profile metrics historically. SSOT table for hris profiles.
+
+    columns:
+      - name: unique_key
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("deel_public_hris_profiles__hris_profile_id") }}
+
+      - name: hris_profile_oid
+        description: |
+          {{ doc("deel_public_hris_profiles__oid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_hris_profiles__organization_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("deel_public_hris_profiles__user_id") }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc("deel_public_hris_profiles__slack_user_id") }}
+
+      - name: has_active_contract_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__has_active_contract_on_date") }}
+
+      - name: has_active_eor_contract_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__has_active_eor_contract_on_date") }}
+
+      - name: has_active_non_eor_contracts_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__has_active_non_eor_contracts_on_date") }}
+
+      - name: has_multiple_active_eor_contracts_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__has_multiple_active_eor_contracts_on_date") }}
+
+      - name: is_hris_profile_eor_equity_enabled_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__is_hris_profile_eor_equity_enabled_on_date") }}
+
+      - name: is_hris_profile_equity_eligible_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__is_hris_profile_equity_eligible_on_date") }}
+
+      - name: latest_contract_deactivated_at
+        description: |
+          {{ doc("int_hris_profile_monthly__latest_contract_deactivated_at") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_hris_profile_monthly__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_hris_profile_monthly__deactivated_at") }}
+
+      - name: total_number_of_equity_grants
+        description: |
+          {{ doc("int_hris_profile_monthly__total_number_of_equity_grants") }}
+
+      - name: number_of_equity_grants_added_on_platform
+        description: |
+          {{ doc("int_hris_profile_monthly__number_of_equity_grants_added_on_platform") }}
+
+      - name: number_of_equity_grants_from_third_party
+        description: |
+          {{ doc("int_hris_profile_monthly__number_of_equity_grants_from_third_party") }}
