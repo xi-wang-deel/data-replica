@@ -19,7 +19,7 @@ with date_base as (
     where
         date <= current_date()
         {% if is_incremental() %} --noqa
-        and date >= (select max(date) - interval '1 month' from {{ this }})  --noqa
+        and date >= (select max(month) - interval '1 month' from {{ this }})  --noqa
         {% endif %} --noqa
 ),
 
