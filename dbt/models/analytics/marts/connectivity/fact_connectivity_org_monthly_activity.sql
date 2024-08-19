@@ -79,7 +79,9 @@ api_activity as (
         'Deel API' as product_segment_agg,
         true as has_active_api
     from {{ ref('fact_api_org_monthly_activity') }}
-    where has_active_api_usage = true
+    where
+        has_active_api_usage = true
+        and request_type in ('direct', 'indirect')
 
 ),
 

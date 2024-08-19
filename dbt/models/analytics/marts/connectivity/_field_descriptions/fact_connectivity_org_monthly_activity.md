@@ -17,7 +17,7 @@ Count of the distinct product names used by the organization.
 {% enddocs %}
 
 {% docs fact_connectivity_org_monthly_activity__has_active_api_usage %}
-Flag whether the organization has active usage of Deel API.
+Flag whether the organization has active usage of Deel API. This means the organization is directly or indirectly using API or webhook.
 {% enddocs %}
 
 {% docs fact_connectivity_org_monthly_activity__has_active_deel_integration %}
