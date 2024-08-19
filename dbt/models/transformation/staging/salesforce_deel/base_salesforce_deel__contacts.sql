@@ -21,7 +21,8 @@ final as (
         accounts.frontier_score,
         accounts.account_industry,
         accounts.account_name,
-        accounts.account_website
+        accounts.account_website,
+        accounts.bda_account_status
     from
         contacts
         left join accounts

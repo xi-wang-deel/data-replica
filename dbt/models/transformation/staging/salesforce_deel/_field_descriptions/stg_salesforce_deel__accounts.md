@@ -142,11 +142,11 @@ Time when the account was created
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__bda_account_status %}
-The date when the BDA status was changed 
+BDA Status defining if the account is qualified or disqualified 
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__bda_account_status_date %}
-BDA Status defining if the account is qualified or disqualified
+The date when the BDA status was changed
 {% enddocs %}
 
 {% docs stg_salesforce_deel_accounts__owned_entities %}
