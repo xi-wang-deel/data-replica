@@ -8,6 +8,7 @@
 
 with final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['to_date(month)', 'sub_region', 'segment', 'horseman', 'product']) }} as unique_key,
         -- Timestamps
         to_date(month) as target_month,
         -- Strings
@@ -21,7 +22,7 @@ with final as (
         mrr_target
     from --raw.google_sheets.horseman_subregion_sqo_targets
         {{ source('google_sheets', 'horseman_subregion_sqo_targets') }}
-    where plan_version = '2024-05-01'
+    where plan_version = '2024-08-01'
 )
 
 select *

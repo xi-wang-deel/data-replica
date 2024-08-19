@@ -1,5 +1,9 @@
 # stg_google_sheets_deel__horseman_subregion_sqo_targets
 
+{% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__unique_key %}
+Unique key
+{% enddocs %}
+
 {% docs stg_google_sheets_deel__horseman_subregion_sqo_targets__target_month %}
 Calendar month of target
 {% enddocs %}
