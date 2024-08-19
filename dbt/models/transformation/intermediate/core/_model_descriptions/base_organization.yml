@@ -54,6 +54,10 @@ models:
         description: |
           {{ doc("base_organization__sf_onboarding_manager_id") }}
 
+      - name: slack_channel_id
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_channel_id") }}
+
       - name: account_csm_segment
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
@@ -155,6 +159,14 @@ models:
       - name: sdr_owner_email
         description: |
           {{ doc("int_organization_salesforce__sdr_owner_email") }}
+
+      - name: slack_channel_name
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_channel_name") }}
+
+      - name: is_support_enabled
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}
 
       - name: is_deel_hr_enabled
         description: |

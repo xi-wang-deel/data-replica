@@ -49,6 +49,10 @@ models:
       - name: organization_payment_terms_id
         description: ""
 
+      - name: slack_channel_id
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_channel_id") }}
+
       - name: name
         description: |
           {{ doc("deel_public_organization__name") }}
@@ -207,6 +211,15 @@ models:
 
       - name: sf_onboarding_status
         description: ""
+
+      - name: slack_channel_name
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_channel_name") }}
+
+      - name: is_support_enabled
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}
+
 
       - name: is_trading_company
         description: |

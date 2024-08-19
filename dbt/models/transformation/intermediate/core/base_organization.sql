@@ -76,11 +76,20 @@ first_date_for_organization as (
     order by 1 desc
 ),
 
+organization_slack_settings as (
+    select
+        organization_id,
+        slack_channel_id,
+        slack_channel_name,
+        is_support_enabled
+    from {{ ref('stg_deel_public__organization_slack_settings') }}
+),
+
 org_admins as (
     select
         organization_id,
         listagg(distinct email, ', ') as organization_admin_emails
-    from {{ ref('dim_organization_profiles') }}
+    from {{ ref('int_organization_profiles') }}
     where role = 'ORGANIZATION_ADMIN'
     group by 1
 ),
@@ -89,7 +98,7 @@ org_team_managers as (
     select
         organization_id,
         listagg(distinct email, ', ') as team_manager_emails
-    from {{ ref('dim_team_profiles') }}
+    from {{ ref('int_team_profiles') }}
     group by 1
 ),
 
@@ -347,11 +356,11 @@ ea_redlining_enabled_date as (
 
 msa_first_client_signature_date as (
     select
-        dim_team.organization_id,
+        base_team.organization_id,
         min(a.client_signed_at) as msa_client_first_signature_timestamp
     from {{ ref('stg_deel_public_eor__eor_addons') }} as a
-        left join {{ ref('dim_team') }}
-            on a.client_team_id = dim_team.team_id
+        left join {{ ref('base_team') }}
+            on a.client_team_id = base_team.team_id
     where
         a.addon_type = 'MSA'
         and a.client_signed_at is not null
@@ -492,6 +501,7 @@ final as (
         salesforce_accounts.sdr_owner_id,
         salesforce_accounts.sf_onboarding_manager_id, -- OBM field CS
         salesforce_accounts.sf_main_poc_id,
+        oss.slack_channel_id,
 
         -- Strings
         org.name,
@@ -552,6 +562,8 @@ final as (
         org.eor_early_invoice_currency,
         eaa.engage_apps_active_list,
         org.screening_status,
+        oss.slack_channel_name,
+
 
         -- Numbers
         lepo.count_entities,
@@ -600,6 +612,7 @@ final as (
         iff(tfrt.organization_id is not null, true, false) as is_tfour_release,
         coalesce(tc.organization_id is not null, false) as is_trading_company,
         dd_settings.is_daily_digest_active,
+        oss.is_support_enabled,
 
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
@@ -779,6 +792,8 @@ final as (
             on org.organization_id = usp.organization_id
         left join csm_journey_gainsight as gs
             on org.organization_id = gs.organization_id
+        left join organization_slack_settings as oss
+            on org.organization_id = oss.organization_id
 )
 
 select *

@@ -255,6 +255,7 @@ final as (
         base_organization.sf_onboarding_manager_id, -- OBM field CS
         base_organization.sf_main_poc_id,
         base_organization.organization_payment_terms_id,
+        base_organization.slack_channel_id,
 
         -- Strings
         base_organization.name,
@@ -309,6 +310,7 @@ final as (
         base_organization.engage_apps_active_list,
         base_organization.screening_status,
         gp_entities.active_gp_country_codes_list,
+        base_organization.slack_channel_name,
 
         -- Numbers
         base_organization.count_entities,
@@ -430,6 +432,7 @@ final as (
         base_organization.is_hris_disability_status_field_enabled,
         base_organization.is_hris_direct_employee_payroll_data_collection_enabled,
         base_organization.is_daily_digest_active,
+        base_organization.is_support_enabled,
 
         -- Booleans - Product Activation
         base_organization.has_api_enabled,

@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_deel_public__organization_slack_settings
+    config:
+      group: data_platform
+    description:  |
+      Table storing slack settings tied to a Deel organization. This information is represented on the Organization profile on Deel Admin in a slack channel modal. 
+      
+      The development team owning this data object is platform core, managed by Evgeniy Osipov.
+    columns:
+      - name: organization_slack_settings_id
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__organization_slack_settings_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__organization_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: slack_channel_id
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_channel_id") }}
+
+      - name: is_support_enabled
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}
+
+      - name: slack_channel_name
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_channel_name") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__updated_at") }}
+
+      - name: node
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__node") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings___fivetran_synced") }}

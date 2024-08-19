@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: int_organization_profiles
+    config:
+      group: data_platform
+    columns:
+      - name: organization_profile_id
+        tests:
+          - unique
+          - not_null

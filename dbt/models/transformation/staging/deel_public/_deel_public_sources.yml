@@ -322,6 +322,4 @@ sources:
       - name: contract_premium_event
       - name: employees_files
       - name: hr_suite_organization_configurations
-
-
-
+      - name: organization_slack_settings
