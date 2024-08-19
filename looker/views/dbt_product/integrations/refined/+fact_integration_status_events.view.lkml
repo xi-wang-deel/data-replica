@@ -112,6 +112,24 @@ view: +fact_integration_status_events {
     drill_fields: [detail*]
   }
 
+  measure: avg_time_auth_required_to_restored_in_min {
+    type: average
+    group_label: "Time Metrics"
+    description: "Average Time in mins from `auth_required` to `auth_restored`."
+    value_format_name: decimal_1
+    sql: ${time_auth_required_to_restored_in_sec}/60 ;;
+    drill_fields: [detail*]
+  }
+
+  measure: avg_time_auth_required_to_deleted_in_min {
+    type: average
+    group_label: "Time Metrics"
+    description: "Average Time in mins from `auth_required` to `auth_deleted`."
+    sql: ${time_auth_required_to_deleted_in_sec}/60 ;;
+    value_format_name: decimal_1
+    drill_fields: [detail*]
+  }
+
   measure: avg_time_still_in_auth_required_in_min {
     type: average
     group_label: "Time Metrics"
@@ -134,6 +152,22 @@ view: +fact_integration_status_events {
     group_label: "Time Metrics"
     description: "Median Time in seconds from `auth_required` to `auth_deleted`."
     sql: ${time_auth_required_to_deleted_in_sec} ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_time_auth_required_to_restored_in_min {
+    type: median
+    group_label: "Time Metrics"
+    description: "Median Time in mins from `auth_required` to `auth_restored`."
+    sql: ${time_auth_required_to_restored_in_sec}/60 ;;
+    drill_fields: [detail*]
+  }
+
+  measure: median_time_auth_required_to_deleted_in_min {
+    type: median
+    group_label: "Time Metrics"
+    description: "Median Time in mins from `auth_required` to `auth_deleted`."
+    sql: ${time_auth_required_to_deleted_in_sec}/60 ;;
     drill_fields: [detail*]
   }
 
