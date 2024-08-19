@@ -89,6 +89,13 @@ view: dim_organization {
     sql: ${TABLE}."ORGANIZATION_PAYMENT_TERMS_ID" ;;
   }
 
+  dimension: slack_channel_id {
+    group_label: "1) Organization Dimensions"
+    description: "Slack channel id with client, this comes directly from the product, located in the admin organization profile page"
+    type: number
+    sql: ${TABLE}.slack_channel_id ;;
+  }
+
 #}
 
 ##################
@@ -410,6 +417,13 @@ view: dim_organization {
     description: "Indicates the screening result of the organization"
     type: string
     sql: ${TABLE}."SCREENING_STATUS" ;;
+  }
+
+  dimension: slack_channel_name {
+    group_label: "1) Organization Dimensions"
+    description: "Slack Channel Name associated with the organization's Slack Channel ID"
+    type: string
+    sql: ${TABLE}.slack_channel_name ;;
   }
 
 #}
@@ -1372,6 +1386,13 @@ view: dim_organization {
     type: yesno
     sql: ${TABLE}.is_written_off ;;
     description: "To indicate if organisation is written-off"
+  }
+
+  dimension: is_support_enabled {
+    group_label: "1) Organization Dimensions"
+    description: "Returns True if support is enabled in the organization's specified Slack Channel"
+    type: yesno
+    sql: ${TABLE}.is_support_enabled ;;
   }
 #}
 
