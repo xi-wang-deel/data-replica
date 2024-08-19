@@ -161,11 +161,21 @@ view: equipment_activity {
     description: "Contract type attached provided or Hofy equipment"
   }
 
-  dimension: date {
-    type: number
+  dimension_group: date {
+    type: time
     group_label: "Date Base"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    convert_tz: no
+    datatype: date
+    description: "Any day from 2022-01-01 until current date. Should be used to check the activity date concerned."
     sql: ${TABLE}.date ;;
-    description: "Any day from 2022-01-01 until current date"
   }
 
   dimension_group: delivered_at {
