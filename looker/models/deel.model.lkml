@@ -163,6 +163,14 @@ explore: contracts_activity {
     sql_on: ${dim_country_assignments.country_code} = ${contracts_activity.country} ;;
   }
 
+  join: prm_capacity {
+    from: derived_prms_capacity
+    view_label: "PRM Capacity"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_country_assignments.admin_profile_id} = ${prm_capacity.admin_profile_id} ;;
+  }
+
 }
 
 explore: contractor_balances {
