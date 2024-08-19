@@ -554,6 +554,28 @@ view: dim_gp_entities {
     sql: CAST(${TABLE}."MOST_RECENT_APPROVED_CYCLE_START_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: alivere_screening_submitted_at {
+    group_label: "Date Fields"
+    description: "The timestamp of when the alivere screening is submitted for a US Payroll (USP) entity"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.alivere_screening_submitted_at ;;
+  }
+
+  dimension: alivere_screening_status {
+    group_label: "Entity Information"
+    description: "The status of US Payroll entity's alivere screening"
+    type: string
+    sql: ${TABLE}.alivere_screening_status ;;
+  }
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
