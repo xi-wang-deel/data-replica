@@ -72,7 +72,7 @@ view: fact_connectivity_org_monthly_activity {
   dimension: has_active_api_usage {
     type: yesno
     sql: ${TABLE}.has_active_api_usage ;;
-    description: "Flag whether the organization has active usage of Deel API."
+    description: "Flag whether the organization has active usage of Deel API. This means the organization is directly or indirectly using API or webhook."
   }
 
   dimension: has_active_connectivity_usage {

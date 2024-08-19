@@ -88,6 +88,15 @@ view: fact_webhook_subscriptions_daily {
     description: "Space separated list of webhooks events."
   }
 
+  dimension: webhook_type {
+    type: string
+    sql: ${TABLE}.webhook_type ;;
+    description: "Type of the webhook. Can be one of:
+    'internal': subscription URL contains deel.com, used by internal teams.
+    'indirect': subscription URL contains zapier.com.
+    'direct': proxy for the rest"
+  }
+
   dimension: webhook_description {
     type: string
     sql: ${TABLE}.webhook_description ;;

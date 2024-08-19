@@ -78,7 +78,7 @@ view: fact_api_org_daily_activity {
     description: "Type of API request. Can be one of:
 direct: request made without an OAuth client id,
 indirect: request made with an OAuth client id,
-internal: request having the internal header or internal endpoint"
+internal: request made to internal or engage endpoint"
   }
 
   dimension: pk {
