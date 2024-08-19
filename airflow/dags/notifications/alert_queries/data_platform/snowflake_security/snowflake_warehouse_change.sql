@@ -37,6 +37,7 @@ with current_wh_state as (select *
                           from raw.security_monitoring.t_account_usage_query_history_archive
                           where (start_time::date = current_date - 1 or end_time::date = current_date - 1)
                             and query_text ilike '%alter warehouse%'
+                            and lower(query_type) not in ('select')
                           group by user_name),
      summary_alter_wh_queries
          as (select listagg(coalesce(user_name, '') || ' (' || query_count || ') ') as summary_message
