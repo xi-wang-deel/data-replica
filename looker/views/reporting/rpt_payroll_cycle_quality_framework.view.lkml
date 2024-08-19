@@ -584,6 +584,26 @@ view: rpt_payroll_cycle_quality_framework {
     description: "count of ontime generated payout packages"
   }
 
+  measure: count_rejected_payroll_cycles {
+    type: count_distinct
+    sql: case when ${was_rejected} then ${TABLE}.payroll_event_id else null end  ;;
+    group_label: "Payroll Performance Metrics"
+    description: "count rejected payroll cycles"
+    drill_fields: [detail*]
+
+  }
+
+  measure: cycle_rejection_rate {
+    type: number
+    sql: ${count_rejected_payroll_cycles} / ${count_payroll_cycles} * 100  ;;
+    group_label: "Payroll Performance Metrics"
+    description: "% rejected payroll cycles"
+    value_format: "0.00\%"
+    drill_fields: [detail*]
+
+  }
+
+
 #}
 
 }
