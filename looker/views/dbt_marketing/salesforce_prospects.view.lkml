@@ -230,6 +230,12 @@ view: salesforce_prospects {
     sql: LOWER(${TABLE}."PROSPECT_TITLE") REGEXP '.*(ceo|cfo|director|vp|manager|chief|coo|chairman|founder|cto|lead|head).*' ;;
   }
 
+  dimension: bda_account_status {
+    type: string
+    description: "BDA Status defining if the account is qualified or disqualified "
+    sql: ${TABLE}."BDA_ACCOUNT_STATUS" ;;
+  }
+
   ################
   #--TIMESTAMPS--#
   ################
