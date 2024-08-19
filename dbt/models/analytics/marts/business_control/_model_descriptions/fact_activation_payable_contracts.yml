@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: fact_activation_payable_contracts
+    config:
+      group: revenue
     description: |
-      Data Owner: Kevyn Borges
       This model is responsible for concentrating the activation/deactivation of payable_contracts
     columns:
       - name: payable_activation_key

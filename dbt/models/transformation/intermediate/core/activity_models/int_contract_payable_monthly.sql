@@ -8,7 +8,13 @@
   )
 }}
 
-with saas_fees as (
+with dim_date as (
+    select distinct date_trunc('month', date)::date as reporting_month
+    from {{ ref('dim_date') }}
+    where date_trunc('month', date) <= date_trunc(month, current_date())
+),
+
+saas_fees as (
     select
         parent_invoice_id,
         transformed_contract_oid,
@@ -21,7 +27,7 @@ with saas_fees as (
 
 ),
 
-base as (
+payable_invoice_base as (
     select
         i.invoice_id,
         c.contract_id,
@@ -47,7 +53,7 @@ base as (
         i.amount_usd,
         date_trunc(month, i.issued_at) as issued_month,
         case
-            --request made by business controls to keep the payable status aligned with how we recognize revenue from those streams[
+            --request made by business controls to keep the payable status aligned with how we recognize revenue from those streams
             when c.contract_type_main = 'ic' and i.status in ('processing', 'paid') then true
             when c.contract_type_main = 'gp' and i.status in ('pending', 'preprocessing', 'processing', 'paid') then true
             when c.contract_type_main not in ('gp', 'ic') and i.status in ('pending', 'preprocessing', 'processing', 'paid', 'open') then true
@@ -72,11 +78,10 @@ base as (
 
 ),
 
-final as (
+payable_aggregation as (
     select
         {{ dbt_utils.generate_surrogate_key(['contract_id', 'issued_month', 'organization_id', 'primary_product_code']) }} as unique_key,
         issued_month as reporting_month,
-        issued_month,
         contract_id,
         organization_id,
         business_unit,
@@ -87,8 +92,68 @@ final as (
         ic_is_premium_active,
         count(distinct invoice_id) as invoices_payable,
         round(sum(amount_usd), 2) as amount_usd_payable
-    from base
+    from payable_invoice_base
     group by all
+),
+
+payable_contract_ranges as (
+    select
+        contract_id,
+        organization_id,
+        business_unit,
+        primary_product_code,
+        min(reporting_month)::date as min_payable_month,
+        max(reporting_month)::date as max_payable_month
+    from payable_aggregation
+    where invoices_payable > 0
+    group by all
+),
+
+payable_contract_date_spine as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['p.contract_id', 'd.reporting_month', 'p.organization_id', 'p.primary_product_code']) }} as unique_key,
+        d.reporting_month,
+        p.contract_id,
+        p.organization_id,
+        p.business_unit,
+        p.primary_product_code
+    from dim_date as d
+        left join payable_contract_ranges as p
+            on d.reporting_month between p.min_payable_month and p.max_payable_month
+),
+
+final as (
+    select
+        spine.unique_key,
+        spine.reporting_month,
+        spine.contract_id,
+        spine.organization_id,
+        spine.business_unit,
+        spine.primary_product_code,
+        agg.contract_type,
+        coalesce(agg.contract_id, false) as is_payable,
+        -- lag to bring the previous month status regarding if it's payable
+        coalesce(lag(is_payable, 1) over (partition by spine.contract_id order by spine.reporting_month asc), false)
+            as previous_payable_cont,
+        -- if contract is payable on month & not in previous, will classify contract activated payable for actual month
+        coalesce(
+            previous_payable_cont = false
+            and is_payable = true, false
+        ) as is_payable_activated,
+        coalesce(
+            previous_payable_cont = true
+            and is_payable = false, false
+        ) as is_payable_deactivated,
+        agg.is_new_contract,
+        agg.is_shielded,
+        agg.ic_is_premium_active,
+        agg.invoices_payable,
+        agg.amount_usd_payable
+    from payable_contract_date_spine as spine
+        left join payable_aggregation as agg
+            on
+                spine.contract_id = agg.contract_id
+                and spine.reporting_month = agg.reporting_month
 )
 
 select *

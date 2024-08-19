@@ -166,7 +166,7 @@ final as (
         left join {{ ref('int_contract_payable_monthly') }} as cpm
             on
                 contracts.contract_id = cpm.contract_id
-                and date_trunc('month', current_date) = cpm.issued_month
+                and date_trunc('month', current_date) = cpm.reporting_month
 )
 
 select *

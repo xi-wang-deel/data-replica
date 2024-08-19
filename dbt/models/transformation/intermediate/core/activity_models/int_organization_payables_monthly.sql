@@ -73,8 +73,10 @@ contracts_payable_metrics as (
         organization_id::text as organization_id,
         business_unit,
         primary_product_code,
-        count(distinct contract_id) as contracts_payable,
-        count(distinct case when is_new_contract = true then contract_id end) as contracts_payable_new,
+        count(distinct case when is_payable = true then contract_id end) as contracts_payable,
+        count(distinct case when is_payable = true and is_new_contract = true then contract_id end) as contracts_payable_new,
+        count(distinct case when is_payable_activated = true then contract_id end) as contracts_payable_activated,
+        count(distinct case when is_payable_deactivated = true then contract_id end) as contracts_payable_deactivated,
         contracts_payable > 0 as has_contracts_payable_monthly,
         contracts_payable_new > 0 as has_contracts_payable_new_monthly
     from {{ ref('int_contract_payable_monthly') }}
@@ -149,6 +151,8 @@ final as ( -- combine invoice KPIs and date spine
         iim.is_organization_payable_monthly,
         cpm.contracts_payable,
         cpm.contracts_payable_new,
+        cpm.contracts_payable_activated,
+        cpm.contracts_payable_deactivated,
         cpm.has_contracts_payable_monthly,
         cpm.has_contracts_payable_new_monthly
 

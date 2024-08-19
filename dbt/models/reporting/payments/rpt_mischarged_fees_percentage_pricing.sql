@@ -122,7 +122,9 @@ base as (
         left join {{ ref('int_contract_payable_monthly') }} as cp
             on
                 c.contract_id = cp.contract_id
-                and cp.issued_month between date_trunc('month', dateadd('month', -1, current_date)) and last_day(dateadd('month', -1, current_date))
+                and cp.reporting_month between date_trunc('month', dateadd('month', -1, current_date)) and last_day(
+                    dateadd('month', -1, current_date)
+                )
         left join previous_month_revenues_per_legal_entity as r
             on c.client_legal_entity_id = r.legal_entity_id
         left join compensation_previous_month as comp

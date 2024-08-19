@@ -175,6 +175,8 @@ final as ( -- join all aggregations together and use date spine to represent all
         -- organization payable metrics
         opm.contracts_payable,
         opm.contracts_payable_new,
+        opm.contracts_payable_activated,
+        opm.contracts_payable_deactivated,
         opm.has_contracts_payable_monthly,
         opm.has_contracts_payable_new_monthly,
         opm.is_organization_payable_monthly,

@@ -16,6 +16,14 @@ Unique ID for the organization, related to dim_organization
 Total number of contracts with paid/issued invoices in a given month paid by the organization
 {% enddocs %}
 
+{% docs int_organization_payables_monthly__contracts_payable_activated %}
+Total number of contracts that became payable in a given month, but weren't payable in the previous month
+{% enddocs %}
+
+{% docs int_organization_payables_monthly__contracts_payable_deactivated %}
+Total number of contracts that aren't payable in a given month, but were payable in the previous month
+{% enddocs %}
+
 {% docs int_organization_payables_monthly__has_contracts_payable_monthly %}
 Returns TRUE for organizations that have at least one contract with an issued/payable invoice in a given month. 
 {% enddocs %}

@@ -184,7 +184,7 @@ final as (
         c.deactivated_at,
 
         -- Contract IC specific info
-        iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month, -- todo: add ic prefix
+        iff(cpm.contract_id is not null and cpm.is_payable = true, true, false) as is_contract_payable_current_month, -- todo: add ic prefix
         coalesce(
             contracts.contract_type_main = 'ic' and d.date > dateadd(month, 4, cp.last_payment_at) and not cp.is_parent_invoice,
             false
@@ -317,7 +317,7 @@ final as (
         left join {{ ref('int_contract_payable_monthly') }} as cpm
             on
                 c.contract_id = cpm.contract_id
-                and date_trunc('month', d.date) = cpm.issued_month
+                and date_trunc('month', d.date) = cpm.reporting_month
         left join background_checks as bc
             on
                 c.contract_oid = bc.contract_oid

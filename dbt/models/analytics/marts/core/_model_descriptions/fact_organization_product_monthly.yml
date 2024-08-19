@@ -115,6 +115,14 @@ models:
         description: |
           {{ doc("int_organization_payables_monthly__contracts_payable_new") }}
 
+      - name: contracts_payable_activated
+        description: |
+          {{ doc("int_organization_payables_monthly__contracts_payable_activated") }}
+
+      - name: contracts_payable_deactivated
+        description: |
+          {{ doc("int_organization_payables_monthly__contracts_payable_deactivated") }}
+
       - name: has_contracts_payable_monthly
         description: |
           {{ doc("int_organization_payables_monthly__has_contracts_payable_monthly") }}

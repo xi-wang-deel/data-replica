@@ -20,7 +20,7 @@ with contract_flags as (
 
 payable_contracts as (
     select distinct
-        issued_month,
+        reporting_month,
         organization_id,
         contract_id,
         contract_type
@@ -36,7 +36,9 @@ base_contracts as (--on fact_org_activity, we don't have contract info for premi
         --new contracts
         count(
             case
-                when active_flags.ic_is_premium_active = true and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_id
+                when
+                    active_flags.ic_is_premium_active = true and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at)
+                    then aca.contract_id
             end
         ) as new_premium_contracts,
         count(
@@ -73,7 +75,7 @@ base_contracts as (--on fact_org_activity, we don't have contract info for premi
         left join payable_contracts as pc
             on
                 aca.contract_id = pc.contract_id
-                and pc.issued_month = date_trunc('month', aca.date)
+                and pc.reporting_month = date_trunc('month', aca.date)
         left join contract_flags as active_flags
             on aca.contract_id = active_flags.contract_id
         left join contract_flags as payable_flags
