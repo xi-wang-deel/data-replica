@@ -10,10 +10,12 @@ with
 
 /*
  Import CTEs below
- - base_zendesk_support_deel__tickets to get the current status, and created date
+ - int_zendesk_support_deel__tickets to get the current status, and created date and various features of the ticket
  - int_zendesk_support_deel__slas to get the SLA metrics on a ticket and the agent assigned at the time
- - int_zendesk_support_deel__tickets_field_history_rf to capture the slowly changing dimensions
+ - int_zendesk_support_deel__events_history to capture the slowly changing dimensions
     eg. status, assignee, group and timestamps for solved tickets
+    and handling details
+ - int_zendesk_support_deel__tickets_base_conversation to get the comment count for tickets
  */
 
 tickets_base as (
@@ -64,7 +66,7 @@ ticket_sla_count as ( -- aggregates SLA breach count on a ticket x assignee x da
     select
         ticket_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(sla_breach_assignee_id, 'no_user_attributed') as sla_breach_assignee_id,
+        coalesce(nullif(sla_breach_assignee_id, '-1'), 'no_user_attributed') as sla_breach_assignee_id,
         date_trunc('day', sla_breached_at) as sla_breach_date,
         count(iff(instance_id = 1 and metric = 'reply_time', true, null)) as first_reply_breach_count,
         count(iff(instance_id > 1 and metric = 'reply_time', true, null)) as next_reply_breach_count,
@@ -94,15 +96,18 @@ solved_tickets as ( -- aggregates solved ticket counts and flags on a ticket x a
     select
         ticket_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(event_assigned_agent_id, 'no_user_attributed') as assigned_user_id,
+        coalesce(nullif(event_assigned_agent_id, '-1'), 'no_user_attributed') as assigned_user_id,
         date_trunc('day', event_started_at) as solved_date,
         boolor_agg(event_starting_value_activity_rank_asc = 1) as was_first_solved_by_agent, -- first time the ticket was solved
-        boolor_agg(event_starting_value_activity_rank_desc = 1) as was_finally_solved_by_agent, -- last time the ticket was solved
+        boolor_agg(event_starting_value_activity_rank_desc = 1 and next_non_closed_field_value is null) as was_finally_solved_by_agent, -- last time the ticket was solved, and was not reopened
         count(event_starting_value_activity_rank_asc is not null) as times_solved_by_agent
     from
         tickets_status_history
 
-    where event_starting_value_name = 'solved'
+    where
+        event_starting_value_name = 'solved'
+        -- captures tickets that are moved straight to 'closed' and skip 'solved'
+    --         or (previous_field_value != 'solved' and event_starting_value_name = 'closed')
 
     group by all
 ),
@@ -111,7 +116,7 @@ ticket_comment_count as (
     select
         ticket_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(user_id::string, 'no_user_attributed') as commenter_user_id,
+        coalesce(nullif(user_id::string, '-1'), 'no_user_attributed') as commenter_user_id,
         date_trunc('day', created) as comment_created_date,
         count(iff(is_public = true, ticket_id, null)) as count_public_comments,
         count(iff(is_public = false, ticket_id, null)) as count_internal_comments
@@ -138,19 +143,21 @@ tickets as ( -- gets some basic information about the ticket, including the star
     select
         tickets_base.ticket_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(tickets_base.first_escalation_assignee_id, 'no_user_attributed') as first_escalation_assignee_id,
-        coalesce(tickets_base.no_activity_for_3_days_assignee_id, 'no_user_attributed') as no_activity_for_3_days_assignee_id,
+        coalesce(nullif(tickets_base.first_escalation_assignee_id, '-1'), 'no_user_attributed') as first_escalation_assignee_id,
+        coalesce(nullif(tickets_base.no_activity_for_3_days_assignee_id, '-1'), 'no_user_attributed') as no_activity_for_3_days_assignee_id,
+        coalesce(nullif(tickets_base.csat_owner_agent_id, '-1'), 'no_user_attributed') as csat_user_id,
         tickets_base.ticket_linked_organization_id,
-        tickets_base.first_escalated_at,
         date_trunc('day', tickets_base.first_escalated_at) as first_escalated_date,
         date_trunc('day', tickets_base.tagged_no_activity_for_3_days_at) as tagged_no_activity_for_3_days_date,
         date_trunc('day', tickets_base.created_at) as created_date,
+        date_trunc('day', tickets_base.csat_inserted_at) as csat_inserted_date,
         created_date as custom_start_date,
         coalesce(end_date.ticket_closed_date, current_date) as custom_end_date,
         tickets_base.status,
         tickets_base.business_unit,
         tickets_base.primary_product_code,
-        tickets_base.custom_product_team
+        tickets_base.custom_product_team,
+        tickets_base.agent_csat_score
     from
         tickets_base
         left join end_date
@@ -179,7 +186,7 @@ last_daily_updates as ( -- gets the state of the ticket at the end of the day in
 ticket_activity_joined as ( -- creates a ticket x user x date spine for the days that an "action" happened
     select
         ticket_id,
-        assigned_user_id as user_id,
+        assigned_user_id::string as user_id,
         assigned_date as date
     from
         assigned_users
@@ -207,10 +214,18 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
     union
     select
         ticket_id,
-        no_activity_for_3_days_assignee_id as user_id,
+        no_activity_for_3_days_assignee_id::string as user_id,
         tagged_no_activity_for_3_days_date as date
     from
         tickets -- to be migrated to int_tickets_daily
+    union
+    select
+        ticket_id,
+        csat_user_id::string as user_id,
+        csat_inserted_date as date
+    from
+        tickets -- to be migrated to int_tickets_daily
+    where agent_csat_score is not null
     union
     select
         ticket_id,
@@ -230,7 +245,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['date_spine.date', 't.ticket_id']) }} as ticket_day_key,
         {{ dbt_utils.generate_surrogate_key(['date_spine.date', 'ta.user_id']) }} as agent_day_key,
         t.ticket_id,
-        coalesce(ta.user_id, 'no_user_attributed') as agent_user_id,
+        coalesce(ta.user_id, 'no_user_attributed') as agent_user_id, --
         daily_update.assigned_user_id as eod_assigned_agent_id,
         daily_update.assigned_group_id as eod_group_id,
         t.ticket_linked_organization_id,
@@ -261,6 +276,10 @@ final as (
         coalesce(assigned.times_handled_by_agent, 0) as times_handled_by_agent,
         coalesce(comments.count_public_comments, 0) as public_comment_count_by_agent,
         coalesce(comments.count_internal_comments, 0) as internal_comment_count_by_agent,
+        iff(
+            t.csat_inserted_date = date_spine.date and t.csat_user_id = ta.user_id,
+            t.agent_csat_score, null
+        ) as ticket_csat_score_for_agent,
 
         -- Booleans
         (t.created_date = date_spine.date) as is_ticket_created,

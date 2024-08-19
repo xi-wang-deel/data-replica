@@ -70,7 +70,7 @@ final as (
         ticket_field_history.field_updated_at,
         ticket_field_history.field_value_valid_to,
 
-        ticket_field_history.is_update_active,
+        iff(ticket_field_history.field_value_valid_to is null, true, false) as is_update_active,
         iff(ticket_field_history.field_sequence_order_asc = 1, true, false) as is_field_first_activity,
         iff(ticket_field_history.field_sequence_order_desc = 1, true, false) as is_field_last_activity
 

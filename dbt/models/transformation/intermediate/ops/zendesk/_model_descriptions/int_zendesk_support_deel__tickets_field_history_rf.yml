@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: int_zendesk_support_deel__tickets_field_history_rf
+    config:
+      group: ops
     description: |
-      Data Owner: Hannah Webb
       
       Int model built on top of the base_tickets_field_history. 
       Adds additional window function calculations to surface some assignee and group details at the time of the field update. 

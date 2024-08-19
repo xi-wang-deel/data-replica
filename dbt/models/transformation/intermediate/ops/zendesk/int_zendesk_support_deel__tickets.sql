@@ -20,6 +20,11 @@ mapped_tagged_events as (
     from {{ ref('base_int_zendesk_support_deel__tags_events') }}
 ),
 
+satisfaction_ratings as (
+    select *
+    from {{ ref('int_zendesk_support_deel__satisfaction_rating') }}
+),
+
 group_positions as (
     select
         ticket_id,
@@ -100,7 +105,14 @@ ticket_features_still_active as (
         max(iff(field_name = 'Link to OpenDeel article used', user_id, null)) as agent_filling_article_link_user_id,
         max(iff(field_name = 'Was screen sharing used?', user_id, null)) as agent_filling_screensharing_user_id,
         max(iff(field_name = 'Incident Type', assigned_user_id, null)) as agent_assigned_atm_incident_raised_user_id,
-        max(iff(field_name = 'Falcon reported', field_value_raw, null)) as falcon_reported
+        max(iff(field_name = 'Falcon reported', field_value_raw, null)) as falcon_reported,
+        max(iff(field_name = 'Agent CSAT Score', assigned_group_category, null)) as csat_group_assigned_category,
+        max(iff(field_name = 'Agent CSAT Score', assigned_user_id, null)) as csat_owner_agent_id,
+        max(iff(field_name = 'Agent CSAT Score', field_updated_at, null)) as csat_created_at,
+        max(iff(field_name = 'Agent CSAT Score', field_value, null)) as csat_score,
+        max(iff(field_name = 'Agent CSAT Followup', field_value_raw, null)) as csat_agent_csat_followup,
+        max(iff(field_name = 'CSAT Issue Type', field_value, null)) as csat_reason,
+        max(iff(field_name = 'Negative CSAT', field_value, null)) as is_negative_csat
     from
         zd_tickets_field_history
     where
@@ -118,8 +130,14 @@ ticket_features_still_active as (
             'Link to OpenDeel article used',
             'Was screen sharing used?',
             'Incident Type',
-            'Falcon reported'
+            'Falcon reported',
+            -- below field names relate to Agent CSATs
+            'Agent CSAT Score',
+            'Agent CSAT Followup',
+            'CSAT Issue Type',
+            'Negative CSAT'
         )
+        and field_value_raw != ''
         and is_update_active = true
     group by 1
 ),
@@ -298,16 +316,35 @@ final as (
         t.what_is_your_request_or_inquiry_related_to,
         t.what_is_the_target_pod,
         t.why_did_the_user_reach_out,
-        t.csat_owner_agent_id,
+
+        -- CSAT details
+        coalesce(csat.csat_source, 'Zendesk') as csat_source,
+        csat.csat_agent_email,
+        active_features.csat_group_assigned_category,
+        coalesce(csat.csat_owner_agent_id, active_features.csat_owner_agent_id::string, t.csat_owner_agent_id::string) as csat_owner_agent_id,
         t.csat_owner_agent_name,
-        t.csat_reason,
+        coalesce(csat.csat_reason, active_features.csat_reason, t.csat_reason) as csat_reason,
         t.agent_resolution,
-        t.other_feedback,
-        t.agent_csat_followup,
-        t.agent_csat_score,
+        coalesce(csat.csat_other_feedback, t.other_feedback) as other_feedback,
+        coalesce(csat.csat_followup_answer, active_features.csat_agent_csat_followup, t.agent_csat_followup) as agent_csat_followup,
+        coalesce(csat.csat_score, active_features.csat_score, t.agent_csat_score) as agent_csat_score,
+        iff(
+            coalesce(csat.csat_score, active_features.csat_score, t.agent_csat_score) is not null,
+            true, false
+        ) as has_csat_score,
         t.csat_answer1,
         t.csat_answer2,
         t.csat_additional_feedback,
+        csat.channel as csat_channel,
+        csat.enduser_profile_type as csat_enduser_type,
+        iff(
+            has_csat_score = true,
+            coalesce(csat.csat_inserted_at, active_features.csat_created_at, t.created_at),
+            null
+        ) as csat_inserted_at,
+        active_features.is_negative_csat,
+
+        -- Custom fields
         t.custom_domain, --will update name later
         t.custom_product_team, --will update name later
         t.business_unit, -- used for core modeling
@@ -667,6 +704,8 @@ final as (
             on t.ticket_id = proactive_call_assignee.ticket_id
         left join paygroup_admin_tags as admin_tags
             on tg.ticket_linked_organization_id = admin_tags.organization_id
+        left join satisfaction_ratings as csat
+            on t.ticket_id = csat.ticket_id
 )
 
 select *

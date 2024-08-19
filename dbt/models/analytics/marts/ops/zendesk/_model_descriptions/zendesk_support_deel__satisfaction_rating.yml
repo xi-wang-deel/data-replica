@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: zendesk_support_deel__satisfaction_rating
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa
       
       This table stores all customer satisfaction feedback. The feedback comes from different sources, such as Zendesk or chatbot providers Cohere & Zowie. The table combines all these sources and assigns one satisfaction score (CSAT) per ticket ID. Additionally, the table tracks if customer satisfaction was offered to the customer, even if they haven't replied. This model assumes that each ticket can have only one L1 and only one L2 score and that the table keeps track of the last satisfaction score inserted for each ticket. If in the future you want to extend the model to allow multiple satisfaction scores per ticket, you would need to modify the table structure accordingly.
     columns:

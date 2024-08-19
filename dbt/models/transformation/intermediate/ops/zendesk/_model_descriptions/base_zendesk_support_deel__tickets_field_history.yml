@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: base_zendesk_support_deel__tickets_field_history
+    config:
+      group: ops
     description: |
-      Data Owner: Hannah Webb
       
       Incremental Base Table to track changes to fields on ZD tickets, as well as the user who triggered the update. 
       It surfaces the fields from 'stg_zendesk_support_deel__tickets_field_history', as well as a more readable field value by bringing in other staging models such as group and user names.

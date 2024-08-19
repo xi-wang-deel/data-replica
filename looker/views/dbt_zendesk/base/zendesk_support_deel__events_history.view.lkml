@@ -160,7 +160,7 @@ view: zendesk_support_deel__events_history {
 
   dimension: event_category_activity_rank {
     type: number
-    sql: ${TABLE}.event_category_activity_rank ;;
+    sql: ${TABLE}.event_category_activity_rank_asc ;;
     description: "Indicates the position of this event activity in ascending order from the starting event to the ending event"
   }
 

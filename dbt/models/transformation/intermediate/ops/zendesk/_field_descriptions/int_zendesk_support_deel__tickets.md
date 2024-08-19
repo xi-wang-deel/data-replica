@@ -251,3 +251,7 @@ Timestamp of most recent pod tag added
 {% docs int_zendesk_support_deel__tickets__num_days_flagged_by_falcon %}
 Number of days that the ticket has been flagged by Falcon. This means that the ticket has been unactioned for this many days, despite being raised in Falcon.
 {% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets__csat_group_assigned_category %}
+Group assigned at the time the CSAT was submitted
+{% enddocs %}

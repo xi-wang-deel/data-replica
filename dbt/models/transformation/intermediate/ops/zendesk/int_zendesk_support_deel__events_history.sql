@@ -58,6 +58,9 @@ ticket_field_events as (
                 then 'reopened'
             when field_value = 'open' and count_open_ticket = 1
                 then 'first_opened'
+            -- sometimes tickets are moved straight to closed, instead of via solved, but these should still be counted as solved
+            when field_value = 'closed' and previous_field_value in ('open', 'pending')
+                then 'solved'
             else field_value
         end as event_starting_value_name,
         lead(event_starting_value_name) over (partition by ticket_id, event_category order by field_updated_at) as event_ending_value_name,
@@ -251,7 +254,5 @@ final as (
     {{ dbt_utils.group_by(n=30) }}
 )
 
-select
-    *
-    exclude previous_field_value
+select *
 from final

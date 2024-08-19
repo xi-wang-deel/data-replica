@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: int_zendesk_support_deel__tickets
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa [Central Ops]
       
       Intermediate model on a ticket id granularity (one row per ticket).
       This model uses 
@@ -22,6 +23,38 @@ models:
       - name: csat_owner_agent_id
         description: |
           {{ doc("zendesk_support_deel_tickets__csat_owner_agent_id") }}
+
+      - name: csat_source
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_source") }}
+
+      - name: csat_agent_email
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_agent_email") }}
+
+      - name: csat_group_assigned_category
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets__csat_group_assigned_category") }}
+
+      - name: csat_reason
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_reason") }}
+
+      - name: other_feedback
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_other_feedback") }}
+
+      - name: agent_csat_followup
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_followup_answer") }}
+
+      - name: agent_csat_score
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_score") }}
+
+      - name: csat_inserted_at
+        description: |
+          {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_inserted_at") }}
 
       - name: escalated_from_ticket_id
         description: |

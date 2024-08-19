@@ -74,7 +74,7 @@ with ticket_field_history as (
     {% if is_incremental() %} --noqa
         -- this filter will only be applied on an incremental run
         -- (uses >= to include records arriving later on the same day as the last run of this model)
-        and updated >= (select dateadd(day, -7, max(field_updated_at)) from {{ this }})
+            and updated >= (select dateadd(day, -7, max(field_updated_at)) from {{ this }})
 
     {% endif %} -- noqa
 ),
@@ -125,9 +125,7 @@ final as (
         updated_by_user.name as updated_by_user_name,
         updated_by_user.role as updated_by_user_role,
 
-        ticket_field_history.updated as field_updated_at,
-
-        ticket_field_history.is_update_active
+        ticket_field_history.updated as field_updated_at
 
     from ticket_field_history
         left join custom_fields
