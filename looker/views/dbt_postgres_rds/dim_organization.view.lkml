@@ -92,7 +92,7 @@ view: dim_organization {
   dimension: slack_channel_id {
     group_label: "1) Organization Dimensions"
     description: "Slack channel id with client, this comes directly from the product, located in the admin organization profile page"
-    type: number
+    type: string
     sql: ${TABLE}.slack_channel_id ;;
   }
 
