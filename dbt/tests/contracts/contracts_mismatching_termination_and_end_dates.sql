@@ -1,0 +1,49 @@
+
+{{ config(
+    severity = 'warn',
+    enabled = False
+) }}
+
+-- Return all instances where End Date != Termination Date even when the latter is available
+
+select
+    contract_id,
+    'dim_contracts' as source,
+    termination_end_date::date as termination_end_date,
+    end_date::date as end_date
+from {{ ref('dim_contracts') }}
+where termination_end_date is not null
+and termination_end_date::date != end_date::date
+
+union all
+
+select
+    contract_id,
+    'dim_eor_contracts' as source,
+    termination_end_date::date as termination_end_date,
+    end_date::date as end_date
+from {{ ref('dim_eor_contracts') }}
+where termination_end_date is not null
+and termination_end_date::date != end_date::date
+
+union all
+
+select
+    deel_contract_id as contract_id,
+    'peo_contracts' as source,
+    termination_end_date::date as termination_end_date,
+    end_date::date as end_date
+from {{ ref('peo_contracts') }}
+where termination_end_date is not null
+and termination_end_date::date != end_date::date
+
+union all
+
+select distinct
+    contract_id as contract_id,
+    'int_all_contracts_activity' as source,
+    date as termination_end_date,
+    end_date::date as end_date
+from {{ ref('int_all_contracts_activity') }}
+where is_terminated = true
+and end_date::date != date

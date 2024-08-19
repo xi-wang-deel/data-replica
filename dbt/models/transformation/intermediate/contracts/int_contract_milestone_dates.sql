@@ -193,8 +193,8 @@ cmod_activation_deactivation as (
 
 gp_activation_deactivation as (
     select
-        c.contract_oid,
-        c.contract_id,
+        coalesce(gp.contract_oid, c.contract_oid) as contract_oid,
+        coalesce(gp.contract_id, c.contract_id) as contract_id,
         c.contract_type_group,
         c.contract_type_main,
         c.created_at,
@@ -209,7 +209,7 @@ gp_activation_deactivation as (
         to_timestamp_ntz(msa.msa_client_signed_at) as client_signed_at,
         iff(current_timestamp() between gp.first_cycle_start_date and gp.last_cycle_end_date, true, false) as is_active_now
     from {{ ref('int_deel_employment_enriched') }} as gp
-        left join all_contracts as c
+        full outer join all_contracts as c
             on gp.contract_oid = c.contract_oid
         left join pivoted_onboarding_steps as pos
             on gp.contract_id = pos.contract_id

@@ -11,7 +11,8 @@ with contracts_activity_dates as (
 
     select
         date as client_signed_at,
-        contract_id
+        contract_id,
+        contract_type_main
     from {{ ref('int_all_contracts_activity') }}
     where is_client_signature_completed_on_date = true
 
@@ -30,6 +31,11 @@ contracts_filtered as (
 
 select
     coalesce(c.contract_id, act.contract_id, eor.contract_id, peo.deel_contract_id) as contract_id,
+    coalesce(
+        c.contract_type_main, act.contract_type_main,
+        case when eor.contract_id is not null then 'eor' end,
+        case when peo.deel_contract_id is not null then 'peo' end
+    ) as contract_type_main,
     c.client_signed_at,
     act.client_signed_at,
     eor.client_sign_sow_at,
@@ -49,8 +55,8 @@ where array_size(
                  iff(c.client_signed_at between c.created_at::date
                         and least_ignore_nulls(c.termination_end_date, c.deactivated_at, current_date),
                         coalesce(act.client_signed_at, '2100-01-01'), null),
-                 iff(c.contract_type_main = 'eor', coalesce(eor.client_sign_sow_at::date, '2100-01-01'), null),
-                 iff(c.contract_type_main = 'peo', coalesce(peo.client_signed_at::date, '2100-01-01'), null)
+                 iff(c.contract_type_main = 'eor' or eor.contract_id is not null, coalesce(eor.client_sign_sow_at::date, '2100-01-01'), null),
+                 iff(c.contract_type_main = 'peo' or peo.deel_contract_id is not null, coalesce(peo.client_signed_at::date, '2100-01-01'), null)
                  ]
             )
         )

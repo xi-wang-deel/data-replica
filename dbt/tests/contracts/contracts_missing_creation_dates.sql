@@ -1,0 +1,37 @@
+
+{{ config(
+    severity = 'warn',
+    enabled = False
+) }}
+
+-- Return all instances where the Contract Creation date is missing
+
+select
+    contract_id,
+    'dim_contracts' as source
+from {{ ref('dim_contracts') }}
+where created_at is null
+
+union all
+
+select
+    contract_id,
+    'dim_eor_contracts' as source
+from {{ ref('dim_eor_contracts') }}
+where created_at is null
+
+union all
+
+select
+    deel_contract_id as contract_id,
+    'peo_contracts' as source
+from {{ ref('peo_contracts') }}
+where created_at is null
+
+union all
+
+select distinct
+    contract_id as contract_id,
+    'int_all_contracts_activity' as source
+from {{ ref('int_all_contracts_activity') }}
+where created_at is null

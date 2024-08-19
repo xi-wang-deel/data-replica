@@ -808,7 +808,7 @@ final as (
             on
                 ec.eor_contract_id = es.eor_contract_id
                 and es.status = 'active'
-        left join {{ ref('stg_deel_public__contract') }} as c
+        inner join {{ ref('stg_deel_public__contract') }} as c
             on ec.contract_id = c.contract_id
         left join {{ ref('stg_deel_public__contract') }} as empc
             on ec.employee_contract_id = empc.contract_id
