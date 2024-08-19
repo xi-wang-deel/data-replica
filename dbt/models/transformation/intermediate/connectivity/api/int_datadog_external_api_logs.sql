@@ -16,7 +16,7 @@ with api_logs as (
         regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) as worker_id,
 
         case
-            when base_url = '/rest/v1/internal' or contains(raw_endpoint, '/internal/people') then 'internal'
+            when base_url in ('/rest/v1/internal', '/rest/v2/internal') or contains(raw_endpoint, '/internal/') then 'internal'
             when base_url = '/rest/v1/managers' or contains(raw_endpoint, 'managers') then 'managers'
             when contains(raw_endpoint, 'invoice-adjustments') then 'invoice-adjustments' -- invoice-adjustments takes precedent as it might overlaps with accounting
             when contains(raw_endpoint, '/rest/v2/adjustments') then 'adjustments'
@@ -33,7 +33,7 @@ with api_logs as (
                 or (base_url in ('/rest/v1/people', '/rest/v2/people') and contains(raw_endpoint, 'eor'))
                 or contains(raw_endpoint, '/rest/v1/people') then 'people'  -- 'people' prioritised over 'eor'
 
-            when base_url = '/rest/v1/engage' or contains(raw_endpoint, '/engage') then 'engage'
+            when base_url in ('/rest/v1/engage', '/rest/v2/engage') or contains(raw_endpoint, '/engage') then 'engage'
             when base_url = '/scim/v2' or contains(raw_endpoint, '/scim/v2') then 'scim'
             when base_url = '/rest/v1/candidates' or contains(raw_endpoint, '/rest/v1/candidates') then 'onboarding'
             when base_url = '/rest/v1/gp/workers' or contains(raw_endpoint, '/gp') then 'gp'
@@ -71,7 +71,7 @@ with api_logs as (
         end as hris_profile_id,
 
         case
-            when api_resource = 'internal' then 'internal'
+            when api_resource in ('internal', 'engage') then 'internal'
             when oauth_client_id is null then 'direct'
             when oauth_client_id is not null then 'indirect'
         end as request_type,

@@ -39,3 +39,10 @@ Space separated list of webhooks events.
 {% docs deel_oauth2__webhooks__webhook_status %}
 Status of the webhook. Can be `enabled` or `disabled`.
 {% enddocs %}
+
+{% docs stg_deel_oauth2__webhooks__webhook_type %}
+Type of the webhook. Can be one of:
+- `internal`: subscription URL contains deel.com, used by internal teams
+- `indirect`: subscription URL contains zapier.com
+- `direct`: proxy for the rest
+{% enddocs %}

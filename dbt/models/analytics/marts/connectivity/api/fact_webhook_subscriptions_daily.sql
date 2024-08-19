@@ -33,6 +33,7 @@ final as (
 
         webhooks.webhook_name,
         webhooks.api_version,
+        webhooks.webhook_type,
         webhooks.webhook_url,
         webhooks.webhook_events,
         webhooks.webhook_description,

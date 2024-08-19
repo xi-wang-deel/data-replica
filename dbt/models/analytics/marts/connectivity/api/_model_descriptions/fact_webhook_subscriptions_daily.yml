@@ -35,6 +35,10 @@ models:
         description: |
           {{ doc("deel_oauth2__webhooks__api_version") }}
 
+      - name: webhook_type
+        description: |
+          {{ doc("stg_deel_oauth2__webhooks__webhook_type") }}
+
       - name: webhook_url
         description: |
           {{ doc("deel_oauth2__webhooks__webhook_url") }}

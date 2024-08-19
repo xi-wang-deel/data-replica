@@ -18,6 +18,7 @@ with final as (
         webhook_description,
         webhook_url,
         webhook_events,
+        webhook_type,
         api_version,
 
         is_internal,

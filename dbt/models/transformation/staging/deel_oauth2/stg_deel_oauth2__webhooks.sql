@@ -19,6 +19,11 @@ with final as (
         status as webhook_status,
         name as webhook_name,
         api_version,
+        case
+            when internal = true then 'internal'
+            when contains(url, 'zapier.com') then 'indirect'
+            else 'direct'
+        end as webhook_type,
         url as webhook_url,
         events as webhook_events,
         {{ nullify('description') }} as webhook_description,

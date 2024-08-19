@@ -51,6 +51,7 @@ enabled_webhooks as (
 
     select
         organization_id,
+        webhook_type,
         valid_from,
         valid_to
     from {{ ref('stg_deel_oauth2__webhooks') }}
@@ -64,17 +65,14 @@ active_orgs_webhooks_monthly as (
     select
         all_months.activity_month,
         webhooks.organization_id,
-        true as is_org_subscribed_to_webhook,
-
-        -- webhook activity is mapped to direct as proxy
-        'direct' as request_type
+        webhooks.webhook_type as request_type,
+        true as is_org_subscribed_to_webhook
     from all_months
         left join enabled_webhooks as webhooks
             on
                 all_months.activity_month >= date_trunc('month', webhooks.valid_from)
                 and all_months.activity_month < date_trunc('month', webhooks.valid_to)
-
-    group by 1, 2
+    group by 1, 2, 3
 
 ),
 
@@ -92,6 +90,7 @@ api_activity as (
             on
                 api.activity_month = webhook.activity_month
                 and api.organization_id = webhook.organization_id
+                and api.request_type = webhook.request_type
 
 ),
 

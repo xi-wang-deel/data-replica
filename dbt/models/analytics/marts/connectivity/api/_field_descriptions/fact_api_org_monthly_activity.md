@@ -14,3 +14,10 @@ Active subscription implies that the webhook status must be enabled and not dele
 Flag whether the organization has actively used GP endpoint in a given month.  
 Active usage implies that organization making at least 1 post, patch, put or delete gp request or 4 get gp request in a given month.
 {% enddocs %}
+
+{% docs fact_api_org_monthly_activity__request_type %}
+Type of API usage activity, can be from Deel API requests or webhook subscriptions.
+- `direct`: request made without an OAuth client id
+- `indirect`: request made with an OAuth client id or webhook subscription URL contains zapier.com
+- `internal`: request made to internal or engage endpoint or webhook subscription URL contains deel.com
+{% enddocs %}

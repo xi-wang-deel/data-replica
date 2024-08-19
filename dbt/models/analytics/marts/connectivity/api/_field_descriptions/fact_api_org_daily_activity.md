@@ -74,5 +74,5 @@ count monthly distinct worker id; worker id is defined as the first string betwe
 Type of API request. Can be one of:
 - `direct`: request made without an OAuth client id
 - `indirect`: request made with an OAuth client id
-- `internal`: request having the internal header or internal endpoint
+- `internal`: request made to internal or engage endpoint
 {% enddocs %}
