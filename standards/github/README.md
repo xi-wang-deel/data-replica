@@ -107,18 +107,26 @@ It is important to apply and fill out the proper PR template for your dbt and Lo
 On the creation of a Pull Request, we run a Github Action for the PR Workflow.
 
 During this workflow, we execute a suite of dbt related tests during the CI Job `dbt-file-and-schema-test`. Within this Job we run:
-1. `test dbt docs`: we execute [`dbt_docs_test.py`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_docs_test.py) - to validate that ALL staging models have a corresponding `.yml` and `.md` file in their respective directories. 
-2. `test dbt directories`: we execute [`dbt_dir_test.py`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_dir_test.py) to validate that ALL files are located in a permitted directory. Permitted directories are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
-3. `test mandatory model tests`: we execute [`dbt_mandatory_tests_check.py`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_mandatory_tests_check.py) to validate that ALL staging models, and models with a `join` clause contain at least one `unique` and `not_null` test.
-4. `test schema`: we execute [`dbt_schema_test.py`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) to validate that all directory and schema combinations align with our permitted combinations. Permitted combinations are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
-5. `test group assignment`: we execute [`dbt_groups_check.py.py`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_groups_check.py) to validate that all files have an assigned `dbt group`
-6. `test schema`: we execute [`dbt_schema_test.py`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) to validate that all directory and schema combinations align with our permitted combinations. Permitted combinations are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
-7. `test model reference`: we execute [`dbt_model_reference_test.py`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_model_reference_test.py) to validate the following referential constraint:
-   1. `transformation` can reference `transformation` and `raw`
-   2. `analytics` can reference `analytics` and `transformation`
-   3. `outbound_integrations` can reference `outbound_integrations`, `analytics`, and `transformation`
-   4. `reporting` can reference `reporting`, `analytics`, and `transformation`
-   5. `people_analytics` can reference `people_analytics`, `analytics`, and `transformation`
+1. `test dbt docs` | [dbt_docs_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_docs_test.py)
+   1. ALL staging models have a corresponding `.yml` and `.md` file in their respective directories. 
+   2. All `intermediate` and `marts` files have a corresponding `.yml` file.
+2. `test dbt directories` | [dbt_dir_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_dir_test.py) 
+   1. ALL files are located in a permitted directory. Permitted directories are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
+3. `test mandatory model tests` | [dbt_mandatory_tests_check.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_mandatory_tests_check.py) 
+   1. ALL staging models, and models with a `join` clause contain at least one `unique` and `not_null` test.
+4. `test schema` | [dbt_schema_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) 
+   1. All directory and schema combinations align with our permitted combinations. Permitted combinations are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
+5. `test group assignment` | [dbt_groups_check.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_groups_check.py)
+   1. All files have an assigned `dbt group`
+6. `test schema` | [dbt_schema_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) 
+   1. All directory and schema combinations align with our permitted combinations. Permitted combinations are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
+7. `test model reference` | [dbt_model_reference_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_model_reference_test.py) 
+   1. Validate the following referential constraint:
+      1. `transformation` can reference `transformation` and `raw`
+      2. `analytics` can reference `analytics` and `transformation`
+      3. `outbound_integrations` can reference `outbound_integrations`, `analytics`, and `transformation`
+      4. `reporting` can reference `reporting`, `analytics`, and `transformation`
+      5. `people_analytics` can reference `people_analytics`, `analytics`, and `transformation`
 
 ## Merging
 * When merging your branch back to master, make sure to `squash & merge`. 

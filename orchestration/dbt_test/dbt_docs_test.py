@@ -8,6 +8,7 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
     """
     Tests that
         - for every .sql file in data/dbt/models/transformation/staging, there exists a .md and .yml file.
+        - for every .sql file in analytics/marts or transformation/intermediate, there exists a .yml file.
         - all md files are in _field_descriptions folder.
         - all yml files are in _model_descriptions folder.
         - There is a corresponding sql file for all md or yml files.
@@ -16,6 +17,9 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
     missing_models = []
     wrong_path_doc = []
     staging_path = "dbt/models/transformation/staging"
+    intermediate_path = "dbt/models/transformation/intermediate"
+    marts_path = "dbt/models/analytics/marts"
+    target_paths = [staging_path, intermediate_path, marts_path]
     dbt_model_path = "dbt/models/"
     excluded_suffix_patterns = [
         "sources.yaml",
@@ -43,16 +47,26 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
 
     for file in changed_files:
         if not (file.startswith(tuple(excluded_prefix_patterns)) or file.endswith(tuple(excluded_suffix_patterns))):
-            if file.endswith(".sql") and file.startswith(staging_path):
+            if file.endswith(".sql") and file.startswith(tuple(target_paths)):
                 base_name = os.path.basename(file).replace(".sql", "")
                 dir_name = os.path.dirname(file)
-                md_file = os.path.join(dir_name, "_field_descriptions", f"{base_name}.md")
-                yml_file = os.path.join(dir_name, "_model_descriptions", f"{base_name}.yml")
+                print(base_name)
+                if file.startswith(staging_path):
+                    # Check for both .md and .yml files in the staging path
+                    md_file = os.path.join(dir_name, "_field_descriptions", f"{base_name}.md")
+                    yml_file = os.path.join(dir_name, "_model_descriptions", f"{base_name}.yml")
 
-                if not os.path.isfile(md_file):
-                    missing_docs.append(md_file)
-                if not os.path.isfile(yml_file):
-                    missing_docs.append(yml_file)
+                    if not os.path.isfile(md_file):
+                        missing_docs.append(md_file)
+                    if not os.path.isfile(yml_file):
+                        missing_docs.append(yml_file)
+
+                elif file.startswith(intermediate_path) or file.startswith(marts_path):
+                    # Check for .yml file in intermediate and marts paths
+                    yml_file = os.path.join(dir_name, "_model_descriptions", f"{base_name}.yml")
+
+                    if not os.path.isfile(yml_file):
+                        missing_docs.append(yml_file)
 
             elif file.endswith(".md") and file.startswith(dbt_model_path):
                 check_doc_files(file=file, expected_parent_dir="_field_descriptions")
