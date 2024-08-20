@@ -18,7 +18,7 @@ include: "../views/dbt_jira/*/*.view.lkml"
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
-include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
+include: "../views/dbt_deel_hr/*.view.lkml"
 include: "../views/dbt_contracts/*/*.view.lkml"
 include: "../views/dbt_core/*/*.view.lkml"
 include: "../views/dbt_core/*/*.view.lkml"
@@ -569,9 +569,17 @@ explore:  deel_mobility_visa_applicants {
     sql_on: ${contract.organization_id} = ${organization.id};;
   }
 
+  join: dim_organization_settings {
+    from: dim_organization_settings
+    view_label: "SP Organization Settings"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_organization_settings.organization_id} = ${organization.id};;
+  }
+
   join: metrics_platform__product_org_daily {
     view_label: "SP Product Adoption"
-    type:  left_outer
+    type:  full_outer
     relationship: one_to_many
     sql_on:  ${dim_organization.id} = ${metrics_platform__product_org_daily.organization_id};;
   }
