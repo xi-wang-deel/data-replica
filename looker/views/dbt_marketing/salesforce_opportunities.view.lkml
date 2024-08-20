@@ -440,6 +440,11 @@ view: salesforce_opportunities {
     sql: ${TABLE}."PARTNER_LEAD_SOURCE" ;;
   }
 
+  dimension: deal_room_status {
+    type: string
+    sql: ${TABLE}."DEAL_ROOM_STATUS" ;;
+  }
+
   dimension: ai_notes_closed_lost_reason_category {
     group_label: "Loss Reason/Details"
     description: "AI notes about loss reason"
@@ -1488,6 +1493,7 @@ view: salesforce_opportunities {
       qualifying_source_category_cleaned,
       partner_lead_source,
       qualifying_horsemen,
+      deal_room_status,
       lost_reason,
       is_created_from_prospect,
       lost_sub_reason,
