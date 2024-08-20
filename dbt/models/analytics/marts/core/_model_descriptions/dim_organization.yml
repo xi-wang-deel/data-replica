@@ -885,3 +885,7 @@ models:
       - name: has_enabled_payg_due_date_reminder
         description: |
           {{ doc("deel_public__ic_organization_settings__has_enabled_payg_due_date_reminder") }} 
+
+      - name: netx_fee
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__netx_fee") }}

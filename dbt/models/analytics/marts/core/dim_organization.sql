@@ -326,6 +326,7 @@ final as (
         base_organization.payment_settings_late_payment_fee,
         ios.milestone_reminder_due_days,
         ios.payg_reminder_due_days,
+        base_organization.netx_fee,
 
         -- Invoices
         base_organization.count_eor_overdue_invoices,

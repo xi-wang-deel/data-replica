@@ -21,6 +21,7 @@ with final as (
 
         -- Numerics
         days_until_payment_due as netx_days_until_payment_due,
+        fee as netx_fee,
 
         -- Booleans
 

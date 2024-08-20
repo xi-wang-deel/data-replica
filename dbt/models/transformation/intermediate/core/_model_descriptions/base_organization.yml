@@ -622,3 +622,7 @@ models:
       - name: whitelabel_enabled_at
         description: |
           {{ doc("deel_public_organization__whitelabel_enabled_at") }}
+
+      - name: netx_fee
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__netx_fee") }}

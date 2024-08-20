@@ -388,7 +388,14 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."NETX_TYPE" ;;
-    description: "To indicate the type of payment terms set,"
+    description: "To indicate the type of payment terms set."
+  }
+
+  dimension: netx_fee {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}."NETX_FEE" ;;
+    description: "Fee (percentage) of the applied payment term."
   }
 
   dimension: churn_predicted_probability {

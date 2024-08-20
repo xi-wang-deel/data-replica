@@ -110,7 +110,8 @@ active_organization_payment_terms as (
         netx_description,
         netx_type,
         netx_status,
-        netx_days_until_payment_due
+        netx_days_until_payment_due,
+        netx_fee
     from {{ ref('stg_deel_public__organization_payment_terms') }}
     where netx_status = 'ACTIVE'
 ),
@@ -583,6 +584,7 @@ final as (
         salesforce_accounts.total_workforce_apac,
         org.credit_score_probability,
         org.credit_score,
+        aopt.netx_fee,
 
         -- Booleans
         vitally.is_organization_churned_vitally,

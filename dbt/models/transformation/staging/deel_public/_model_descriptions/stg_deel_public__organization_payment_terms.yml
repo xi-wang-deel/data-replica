@@ -50,3 +50,8 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__organization_payment_terms__updated_at") }}
+
+      - name: netx_fee
+        description: |
+          {{ doc("stg_deel_public__organization_payment_terms__netx_fee") }}
+          

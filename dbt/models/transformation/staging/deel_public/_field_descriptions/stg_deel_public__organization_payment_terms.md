@@ -33,3 +33,7 @@ Timestamp when the organization payment terms record was created
 {% docs stg_deel_public__organization_payment_terms__updated_at %}
 Timestamp when the organization payment terms record was last updated
 {% enddocs %}
+
+{% docs stg_deel_public__organization_payment_terms__netx_fee %}
+Fee (percentage) of the applied payment term.
+{% enddocs %}
