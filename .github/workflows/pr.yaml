@@ -15,6 +15,27 @@ env:
     SNOWFLAKE_PEOPLE_ANALYTICS_DB: PR${{ github.event.number }}_PEOPLE_ANALYTICS
     PYTHONPATH: ${{ github.workspace }}
 jobs:
+  check-pr-title:
+    runs-on: [ global-general ]
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.10.8
+      - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/get-secrets
+      - name: install requirements
+        run: |
+          uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
+      - name: Validate PR Title
+        env:
+          GITHUB_PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          python3 orchestration/pr_title_check/pr_title_check.py
+
   get_changed_files:
     runs-on: [global-general]
     outputs:

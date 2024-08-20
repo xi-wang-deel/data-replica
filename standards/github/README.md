@@ -65,7 +65,7 @@ PR Title Format: `<prefix>: <JIRA-ticket-number> <summary>`
 * The prefix must be followed by a colon `:` and a space. 
 * The JIRA ticket number should start with the uppercase abbreviation of the JIRA project. 
 * A brief summary should follow the ticket number. 
-* The PR title should be between 17 and 80 characters.
+* The PR title should be greater than 17 characters.
 
 A valid example is `feat: DP-748 Add PR title validator`
 
