@@ -226,6 +226,13 @@ explore: deel_hr_activation {
     relationship: one_to_many
     sql_on: ${dim_organization.organization_id} = ${dim_organization_settings.organization_id} ;;
   }
+
+  join: deel_hr_user_segmentation {
+    view_label: "Deel HR User Segmentation"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${deel_hr_activation.organization_id} = ${deel_hr_user_segmentation.organization_id} ;;
+  }
 }
 
 explore: deel_hr_mass_edit_usage {
