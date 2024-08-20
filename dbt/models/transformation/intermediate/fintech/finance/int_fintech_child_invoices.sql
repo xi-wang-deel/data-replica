@@ -49,6 +49,19 @@ with base_revenue as ( -- child invoice IC and EOR revenue
     group by all
 ),
 
+eor_partner_management_fee_revenue as ( -- % of the eor management fee between deel and eor partner
+    select
+        invoice_id,
+        -- weighted avearge of the eor_management_commission per invoice
+        -- a few cases when there's more than 1 management fee per invoice
+        div0(sum(eor_management_commission * management_fee), sum(management_fee)) as eor_management_commission
+    from {{ ref('rev_eor_revenues') }}
+    where
+        (amount_usd > 0 or (amount_usd = 0 and mobility_revenue_usd = 0))
+        and has_management_line_item = true
+    group by all
+),
+
 base_hourly_report as ( -- invoice amount detail using invoice hourly report. This CTE categorize the most relevant hourly report type
     select
         invoice_id,
@@ -128,15 +141,19 @@ base_parent as ( -- select only paid parent invoices. This will be inner joined 
 
 base_contracts as ( -- product per contract
     select
-        contract_id,
-        contract_type_main,
+        ic.contract_id,
+        ic.contract_type_main,
         case
-            when contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
-            when contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
-            when contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
+            when ic.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
+            when ic.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
+            when ic.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
             else 'others'
-        end as contract_aggregation --definition from revenue dashboard
-    from {{ ref('int_contracts') }}
+        end as contract_aggregation, --definition from revenue dashboard
+        ec.eor_type
+    from {{ ref('int_contracts') }} as ic
+        left join {{ ref('int_eor_contracts') }} as ec
+            on ic.contract_id = ec.contract_id
+
     group by all
 ),
 
@@ -240,7 +257,8 @@ base_invoices as ( --select child invoices
         sd.deel_shield_fee_usd as deel_shield_fee_usd,
         sd.type as shield_type,
         sd.deel_shield_extra_fee_lc,
-        sd.deel_shield_extra_fee_usd
+        sd.deel_shield_extra_fee_usd,
+        coalesce(bc.eor_type = 'partner', false) as is_eor_contract_partner
 
     from {{ ref('base_invoices') }} as i
         left join base_parent as ibis
@@ -333,20 +351,28 @@ final as (
         i.deposit_usd,
         i.others_lc,
         i.others_usd,
-        i.to_contractor_balance_usd,
-        i.to_contractor_balance_lc,
+        coalesce(i.to_contractor_balance_usd, 0) as to_contractor_balance_usd,
+        coalesce(i.to_contractor_balance_lc, 0) as to_contractor_balance_lc,
 
         -- revenue
-        i.deel_shield_fee_lc,
-        i.deel_shield_fee_usd,
-        i.deel_shield_extra_fee_lc,
-        i.deel_shield_extra_fee_usd,
+        coalesce(i.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
+        coalesce(i.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
+        coalesce(i.deel_shield_extra_fee_lc, 0) as deel_shield_extra_fee_lc,
+        coalesce(i.deel_shield_extra_fee_usd, 0) as deel_shield_extra_fee_usd,
         coalesce(r.contractor_saas_fees_revenue_lc, 0) as contractor_saas_fees_revenue_lc,
         coalesce(r.contractor_saas_fees_revenue_usd, 0) as contractor_saas_fees_revenue_usd,
         coalesce(r.contractor_service_fees_revenue_lc, 0) as contractor_service_fees_revenue_lc,
         coalesce(r.contractor_service_fees_revenue_usd, 0) as contractor_service_fees_revenue_usd,
         coalesce(r.eor_management_fee_lc, 0) as eor_management_fee_lc,
         coalesce(r.eor_management_fee_usd, 0) as eor_management_fee_usd,
+        -- when eor_type = 'partner', there's a revenue share with the partner.
+        -- it's calculated using the eor_management_commission
+        coalesce(
+            iff(i.is_eor_contract_partner, r.eor_management_fee_lc * div0((1 - er.eor_management_commission), er.eor_management_commission), 0), 0
+        ) as eor_partner_fee_lc,
+        coalesce(
+            iff(i.is_eor_contract_partner, r.eor_management_fee_usd * div0((1 - er.eor_management_commission), er.eor_management_commission), 0), 0
+        ) as eor_partner_fee_usd,
         coalesce(r.other_eor_revenue_lc, 0) as other_eor_revenue_lc,
         coalesce(r.other_eor_revenue_usd, 0) as other_eor_revenue_usd,
         coalesce(r.eor_immigration_services_lc, 0) as eor_immigration_services_lc,
@@ -384,6 +410,7 @@ final as (
                         - coalesce(i.revenue_lc, 0)
                         + coalesce(
                             r.eor_management_fee_lc
+                            + eor_partner_fee_lc
                             + r.other_eor_revenue_lc
                             + r.travel_insurance_revenue_lc
                             + r.wework_access_fee_revenue_lc
@@ -423,6 +450,7 @@ final as (
                         - coalesce(i.revenue_usd, 0)
                         + coalesce(
                             r.eor_management_fee_usd
+                            + eor_partner_fee_usd
                             + r.other_eor_revenue_usd
                             + r.travel_insurance_revenue_usd
                             + r.wework_access_fee_revenue_usd
@@ -446,6 +474,7 @@ final as (
         coalesce(abs(amount_diff_lc) < 1, false) as is_amount_lc_consistent,
         coalesce(abs(amount_diff_usd) < 1, false) as is_amount_usd_consistent,
         i.is_contractor_balances_invoice,
+        i.is_eor_contract_partner,
         -- Dates
         -- Timestamps
         i.issued_at,
@@ -456,6 +485,8 @@ final as (
         base_invoices as i
         left join base_revenue as r
             on i.invoice_id = r.invoice_id
+        left join eor_partner_management_fee_revenue as er
+            on i.invoice_id = er.invoice_id
         left join base_tms as tms
             on i.parent_invoice_id = tms.invoice_id
 )

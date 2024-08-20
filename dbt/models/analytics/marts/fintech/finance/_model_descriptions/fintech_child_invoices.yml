@@ -176,6 +176,10 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__is_contractor_balances_invoice") }}
 
+      - name: is_eor_contract_partner
+        description: |
+          {{ doc("int_fintech_child_invoices__is_eor_contract_partner") }}
+
       - name: employer_cost_lc
         description: |
           {{ doc("int_fintech_child_invoices__employer_cost_lc") }}
@@ -199,6 +203,14 @@ models:
       - name: eor_management_fee_usd
         description: |
           {{ doc("int_fintech_child_invoices__eor_management_fee_usd") }}
+
+      - name: eor_partner_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_partner_fee_lc") }}
+
+      - name: eor_partner_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_partner_fee_usd") }}
 
       - name: other_eor_revenue_lc
         description: |

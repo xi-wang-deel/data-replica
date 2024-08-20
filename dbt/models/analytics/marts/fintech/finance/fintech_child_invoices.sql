@@ -60,6 +60,8 @@ with final as (
         contractor_service_fees_revenue_usd,
         eor_management_fee_lc,
         eor_management_fee_usd,
+        eor_partner_fee_lc,
+        eor_partner_fee_usd,
         other_eor_revenue_lc,
         other_eor_revenue_usd,
         eor_immigration_services_lc,
@@ -82,6 +84,7 @@ with final as (
         is_amount_lc_consistent,
         is_amount_usd_consistent,
         is_contractor_balances_invoice,
+        is_eor_contract_partner,
         -- Dates
         -- Timestamps
         issued_at,

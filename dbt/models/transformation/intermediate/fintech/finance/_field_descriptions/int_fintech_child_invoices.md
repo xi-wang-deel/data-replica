@@ -152,7 +152,18 @@ Total (LC) from invoice hourly report, types in ('Background Checks Fee')
 Total (USD) from invoice hourly report, types in ('Background Checks Fee')
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__eor_partner_fee_lc %}
+When eor_type = 'Partner', there's a revenue share between deel and the partner.
+This is not considered deel's revenue, but it's considered in the invoice amount.
+The formula to calculate this is following: eor_management_fee_lc * (1 - eor_management_commission) / (eor_management_commission)
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_partner_fee_usd %}
+When eor_type = 'Partner', there's a revenue share between deel and the partner.
+This is not considered deel's revenue, but it's considered in the invoice amount.
+The formula to calculate this is following: eor_management_fee_usd * (1 - eor_management_commission) / (eor_management_commission)
+{% enddocs %}
         
-        
-        
-        
+{% docs int_fintech_child_invoices__is_eor_contract_partner %}
+When eor_type = 'Partner' there's a revenue share between deel and the partner.
+{% enddocs %}
