@@ -19,6 +19,7 @@ with final as (
         new_event_value,
         payment_transaction_id,
         transaction_id,
+        withdrawal_id,
         created_at,
         updated_at,
         case

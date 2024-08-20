@@ -20,6 +20,7 @@ with final as (
         payload:paymentsTransactionId::int as payment_transaction_id,
         payload:current::varchar as current_step,
         payload:transactionId::int as transaction_id,
+        payload:withdrawalId::int as withdrawal_id,
         createdat as created_at,
         updatedat as updated_at,
         null as deleted_at,

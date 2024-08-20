@@ -2,18 +2,80 @@ version: 2
 
 models:
   - name: stg_deel_public__profile_events
+    config:
+      group: data_platform
     description: |
-      Data Owner: Elijah Evans, Platform Team
-
-      Slack Channel ID: C053J8H89K2
-
-      DEV Owner: Platform Engineering      
-
-      Staging file containing source data from deel_public.profileevents
+        
+        Table of profile events, usually triggered on Deel admin.
 
     columns:
+      - name: actor_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__actor_id") }}
+
+      - name: payment_transaction_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__payment_transaction_id") }}
+
       - name: profile_event_id
-        description: ""
+        description: |
+          {{ doc("stg_deel_public__profile_events__profile_event_id") }}
         tests:
           - unique
           - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__profile_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__transaction_id") }}
+
+      - name: actor_type
+        description: |
+          {{ doc("stg_deel_public__profile_events__actor_type") }}
+
+      - name: current_step
+        description: |
+          {{ doc("stg_deel_public__profile_events__current_step") }}
+
+      - name: new_event_value
+        description: |
+          {{ doc("stg_deel_public__profile_events__new_event_value") }}
+
+      - name: payload
+        description: |
+          {{ doc("stg_deel_public__profile_events__payload") }}
+
+      - name: previous_event_value
+        description: |
+          {{ doc("stg_deel_public__profile_events__previous_event_value") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__profile_events__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__profile_events__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__profile_events__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__profile_events__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__profile_events___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__profile_events___fivetran_synced") }}
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("stg_deel_public__profile_events__withdrawal_id") }}

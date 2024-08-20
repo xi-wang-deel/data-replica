@@ -1,0 +1,69 @@
+# stg_deel_public__profile_events
+
+{% docs stg_deel_public__profile_events__actor_id %}
+Link to user table of who made the change
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__payment_transaction_id %}
+References payments.transaction.id
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__profile_event_id %}
+profile event id
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__profile_id %}
+Link to profile table 
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__transaction_id %}
+References public.transaction.id
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__withdrawal_id %}
+References public.withdrawal.id
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__actor_type %}
+'AdminAgent' (admin) or 'Profile' (external)
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__current_step %}
+current step of profile event 
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__new_event_value %}
+new event value derived from payload; present
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__payload %}
+event payload
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__previous_event_value %}
+event value derived from payload; present
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__type %}
+Type of the change
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__created_at %}
+created at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__deleted_at %}
+deleted at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__updated_at %}
+updated at timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events___fivetran_deleted %}
+fivetran deleted timestamp
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events___fivetran_synced %}
+fivetran synced timestamp
+{% enddocs %}
