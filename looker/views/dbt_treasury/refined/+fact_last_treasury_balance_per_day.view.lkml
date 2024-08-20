@@ -284,12 +284,12 @@ view: +fact_last_treasury_balance_per_day {
          end;;
   }
 
-  measure: uyu_currency_usd_amount {
+  measure: cop_currency_usd_amount {
     type: sum
-    label: "UYU USD Amount"
+    label: "COP USD Amount"
     value_format_name: currency_value_format
     sql:case
-         when  ${currency} in ('UYU') and ${balance_monthly_phase} in ('Last')
+         when  ${currency} in ('COP') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
          else 0
          end;;
@@ -312,6 +312,50 @@ view: +fact_last_treasury_balance_per_day {
     value_format_name: currency_value_format
     sql:case
          when  ${currency} in ('ARS') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: brl_currency_usd_amount {
+    type: sum
+    label: "BRL USD Amount"
+    value_format_name: currency_value_format
+    sql:case
+         when  ${currency} in ('BRL') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: rub_currency_usd_amount {
+    type: sum
+    label: "RUB USD Amount"
+    value_format_name: currency_value_format
+    sql:case
+         when  ${currency} in ('RUB') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: cny_currency_usd_amount {
+    type: sum
+    label: "CNY USD Amount"
+    value_format_name: currency_value_format
+    sql:case
+         when  ${currency} in ('CNY') and ${balance_monthly_phase} in ('Last')
+               then (${balance_usd})
+         else 0
+         end;;
+  }
+
+  measure: uah_currency_usd_amount {
+    type: sum
+    label: "UAH USD Amount"
+    value_format_name: currency_value_format
+    sql:case
+         when  ${currency} in ('UAH') and ${balance_monthly_phase} in ('Last')
                then (${balance_usd})
          else 0
          end;;

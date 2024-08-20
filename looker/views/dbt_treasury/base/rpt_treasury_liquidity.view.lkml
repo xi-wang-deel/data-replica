@@ -50,7 +50,7 @@ view: rpt_treasury_liquidity {
     value_format_name: usd
     sql: ${TABLE}.exotic_currency_accounts ;;
     description: "Sum usd balance amounts for specified exotic currencies
-    'AMD','ALL','BAM','INR','IDR','PHP','IDR','TWD','KRW','RWF','UYU','BOB','ARS'"
+    'AMD','ALL','BAM','INR','IDR','PHP','IDR','TWD','KRW','RWF','BOB','ARS','COP','BRL','RUB','CNY','UAH'"
   }
 
   dimension: notional_pool_accounts {
