@@ -10,11 +10,17 @@ models:
           - unique
           - not_null
       - name: organization_id
+        description: |
+          {{ doc("int_organization_existing_products_monthly__organization_id") }}
       - name: account_id
+        description: |
+          {{ doc("int_organization_existing_products_monthly__account_id") }}
       - name: product_category_comp
         description: |
           {{ doc("int_organization_existing_products_monthly__product_category_comp") }}
       - name: product_code
+        description: |
+          {{ doc("int_organization_existing_products_monthly__product_code") }}
       - name: product_name_id
         description: |
           {{ doc("int_organization_existing_products_monthly__product_name_id") }}

@@ -121,15 +121,15 @@ products as (
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['ep.interval_month', 'ep.organization_id', 'pr.product_code']) }} as unique_key,
         ep.organization_id,
         ep.account_id,
-        ep.interval_month,
         ep.product_category_comp,
         pr.product_code,
         pr.product_name_id,
         ep.is_existing_product,
-        ep.last_paid_date,
-        concat(ep.interval_month, ep.organization_id, pr.product_code) as unique_key
+        ep.interval_month,
+        ep.last_paid_date
 
     from existing_products as ep
 

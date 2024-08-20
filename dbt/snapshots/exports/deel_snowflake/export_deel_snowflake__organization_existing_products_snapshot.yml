@@ -1,0 +1,32 @@
+version: 2
+
+snapshots:
+  - name: export_deel_snowflake__organization_existing_products_snapshot
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering
+
+      DEV Owner: Rev-Ops
+
+      This snapshot is for tracking updated records for accoutns and product usage. 
+
+      This table utilizes a snapshot to track the timestamp of the latest change per record. Using this timestamp - we can incrmentally import records to the external tools using the table.
+
+      Notes:
+      * We only store active records, as a way to reduce the size of the table.
+      * We invalidate records that no longer appear on the source table, organization_existing_products.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("export_deel_snowflake__organization_existing_products_snapshot__unique_key") }}
+        tests:
+          - unique:
+              where: "dbt_valid_to is null"
+          - not_null
+      - name: organization_id
+      - name: account_id
+      - name: product_category_comp
+      - name: product_code
+      - name: is_existing_product
+      - name: last_paid_date
