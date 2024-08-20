@@ -4,8 +4,82 @@ models:
   - name: rev_fx_pay_in_spread
     config:
       group: revenue
+    description: |
+      Input model responsible for bringing the revenue stream id 16 - Payin spread. This revenue stream is produced 
+      when we have a payment currency different than the currency from the invoice, so Deel will collect a fee called 
+      Exchange Fee that will be the source of this revenue.
     columns:
       - name: unique_key
+        description: |
+          {{ doc("rev_fx_pay_in_spread__unique_key") }}
         tests:
           - unique
           - not_null
+
+      - name: line_item_id
+        description: |
+          {{ doc("rev_fx_pay_in_spread__line_item_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("rev_fx_pay_in_spread__transaction_id") }}
+
+      - name: line_item_id
+        description: |
+          {{ doc("rev_fx_pay_in_spread__line_item_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_fx_pay_in_spread__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_fx_pay_in_spread__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_fx_pay_in_spread__organization_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rev_fx_pay_in_spread__revenue_stream_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_fx_pay_in_spread__currency") }}
+
+      - name: line_item_type
+        description: |
+          {{ doc("rev_fx_pay_in_spread__line_item_type") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rev_fx_pay_in_spread__invoice_status") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("rev_fx_pay_in_spread__payment_method") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_fx_pay_in_spread__fx_rate") }}
+
+      - name: amount_in_local_currency
+        description: |
+          {{ doc("rev_fx_pay_in_spread__amount_in_local_currency") }}
+        tests:
+          - not_null
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("rev_fx_pay_in_spread__revenue_in_usd") }}
+        tests:
+          - not_null
+
+      - name: revenue_date
+        description: |
+          {{ doc("rev_fx_pay_in_spread__revenue_date") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("rev_fx_pay_in_spread__sales_revenue_date") }}

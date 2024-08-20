@@ -1,4 +1,4 @@
--- rev_fx_pay_in_spread
+-- rev_fx_pay_in_spread.sq
 
 {{ config(
     materialized = 'table',
@@ -8,6 +8,7 @@
 
 -- 16
 with conversion as (
+    --Bring forex to transform revenue to USD
     select
         conversion_date,
         from_currency,
@@ -16,8 +17,79 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
+transactions as (
+    --Bring transactions data to enrich the data available
+    select
+        transaction_id,
+        team_id,
+        created_at,
+        profile_id,
+        abs(amount) as amount,
+        currency
+    from {{ ref('int_transactions') }}
+),
+
+fx_spread_invoices as (
+    --Here we bring the source of FX Payin spread revenues coming directly from payment statements/parent invoices
+    select
+        invoice_id,
+        invoice_oid,
+        transaction_id,
+        team_id,
+        organization_id,
+        paid_at,
+        paid_at::date as paid_date,
+        payment_currency as currency,
+        exchange_fee,
+        currency_rates,
+        created_at,
+        status as invoice_status,
+        payment_method
+    from {{ ref('stg_deel_public__invoice') }}
+    --For rules of recognition, we use paid invoices or invoices in status processing or refunded where we have a paid_at filled
+    --We are recognizing refunded because we keep the fx revenues and just refund the original amount of the invoice to the client
+    where
+        (
+            is_paid = true
+            or (
+                invoice_status in ('processing', 'refunded')
+                and paid_at is not null
+            )
+            or (processed_at is not null)
+        )
+        and root_invoice_id is null
+),
+
+contract_attribution as (
+    --Once the source of fx revenues is the payment statements/parent invoices and by standard they don't have the attribution by contract_id
+    --We use this CTE to calculate the % attribution between the invoices that contributes to the Payin Spread.
+    select
+        root_invoice_id,
+        contract_id,
+        sum(amount) as root_and_contract_total,
+        sum(root_and_contract_total) over (partition by root_invoice_id) as root_total,
+        div0null(root_and_contract_total, root_total) as perc_attribution
+    from {{ ref('stg_deel_public__invoice') }}
+
+    where
+        --The invoices that contributes to the Payin Spread is when the payment currency is different from the invoice currency
+        payment_currency != currency
+        and root_invoice_id is not null
+        and contract_id > 0
+        and (
+            is_paid = true
+            or (
+                status in ('processing', 'refunded')
+                and paid_at is not null
+            )
+            or (processed_at is not null)
+        )
+    group by 1, 2
+),
+
 spread as (
     select
+        --Join together the transactions, fx spread invoices, contract attributions and forex conversion
         tr.transaction_id,
         inv.invoice_id,
         inv.invoice_oid,
@@ -25,66 +97,61 @@ spread as (
         tr.profile_id,
         coalesce(tr.team_id, inv.team_id) as team_id,
         inv.organization_id,
-        inv.paid_at,
-        inv.payment_currency as currency,
+        inv.paid_at::date as paid_date,
+        inv.currency,
+        tr.amount,
         inv.exchange_fee,
-        abs(tr.amount) as amount,
         coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
         iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
         c.fx_rate_from_forex,
-        inv.currency_rates['risks'][inv.payment_currency]::numeric(38, 8) as fx_risks,
+        inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-        case
-            when inv.created_at < '2020-09-09' and coalesce(inv.exchange_fee, 0) = 0 and inv.currency != inv.payment_currency then 'v1'
-            when inv.created_at >= '2020-08-17' and inv.exchange_fee > 0 then 'v2'
-        end as version
+        coalesce(att.perc_attribution, 1) as perc_attribution,
+        att.contract_id,
+        inv.invoice_status,
+        inv.payment_method
     from
-        {{ ref('int_transactions') }} as tr
-        inner join {{ ref('stg_deel_public__invoice') }} as inv
+        transactions as tr
+        left join fx_spread_invoices as inv
             on tr.transaction_id = inv.transaction_id
+        left join contract_attribution as att
+            on inv.invoice_id = att.root_invoice_id
         left join conversion as c
             on
                 tr.currency = c.to_currency
-                and inv.paid_at::date = c.conversion_date
-    where
-        (
-            inv.is_paid = true
-            or (
-                inv.status in ('processing', 'refunded')
-                and inv.paid_at is not null
-            )
-            or (inv.processed_at is not null)
-        )
-        and inv.root_invoice_id is null
+                and inv.paid_date = c.conversion_date
 ),
 
 final as (
     select
-       {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id']) }} as unique_key,
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id', 'contract_id']) }} as unique_key,
+        null as line_item_id,
         transaction_id,
         invoice_id,
-        invoice_oid,
-        created_at,
-        profile_id,
-        team_id,
+        contract_id,
         organization_id,
-        paid_at,
+        16 as revenue_stream_id,
+
+        -- Strings
         currency,
-        exchange_fee,
-        fx_rate_from_forex,
+        null as line_item_type,
+        invoice_status,
+        payment_method,
+
+        -- Numbers
         fx_rate,
-        fx_risks,
-        fx_risk,
-        version,
-        case version
-            when 'v1' then amount * coalesce(fx_risks, fx_risk, 0)
-            when 'v2' then exchange_fee
-        end as rev_amount,
-        rev_amount / fx_rate as amount_usd
+        exchange_fee * perc_attribution as amount_in_local_currency,
+        amount_in_local_currency / fx_rate as revenue_in_usd,
+
+        -- Timestamps
+        paid_date as revenue_date,
+        paid_date as sales_revenue_date
+
     from spread
     where
-        version is not null
-        and (amount != 0 or exchange_fee != 0)
+        exchange_fee
+        and organization_id not in (3536, 18019, 24217) --removing deel orgs, we don't charge employees for payin spread
 )
 
 select *
