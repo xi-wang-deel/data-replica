@@ -80,7 +80,6 @@ hris_employees as ( -- Get all HRIS employments for Deel HRIS Profiles + add add
         c.data['additionalInfo']['socialSecurity']::text as ssn,
         c.data['additionalInfo']['passportNumber']::text as passport_number,
 
-
         a.street,
         coalesce(a.state, a.province) as state_province,
         a.city,
@@ -129,22 +128,22 @@ org_structure as ( -- Get Org Chart fields from HRIS for Deelers
         hp.last_name,
         p.role_id,
         p.created_at as position_created_at,
-        max(case when ht.id = p.hris_team_id then ht.name end) as department_org,
-        max(case when ht.id = p.hris_team_id then ht.name_route end) as department_route,
+        max(case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name end) as department_org,
+        max(case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name_route end) as department_route,
         trim(split_part(department_route, '/', 1)) as department_top_level
-    from raw.deel_public.hris_teams as ht
-        inner join raw.deel_public.hris_org_structures as org
-            on ht.hris_org_structure_id = org.id
-        left join raw.deel_public.hris_positions as p
-            on ht.id = p.hris_team_id
+    from {{ ref('stg_deel_public__hris_teams') }} as ht
+        inner join {{ ref('stg_deel_public__hris_org_structures') }} as org
+            on ht.hris_org_structure_id = org.hris_org_structure_id
+        left join {{ ref('stg_deel_public__hris_positions') }} as p
+            on ht.hris_team_id = p.hris_team_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on p.hris_profile_id = hp.hris_profile_oid
-        left join raw.deel_public.hris_teams as parent_ht
-            on ht.parent_id = parent_ht.id
+        left join {{ ref('stg_deel_public__hris_teams') }} as parent_ht
+            on ht.parent_id = parent_ht.hris_team_id
     where
         org.organization_id = 3536
-        and p.id is not null
-        and org.name = 'Org Department'
+        and p.hris_position_id is not null
+        and org.org_structure_name = 'Org Department'
     group by all
     qualify row_number() over (partition by hp.hris_profile_id order by p.created_at desc) = 1
 ),
@@ -203,6 +202,7 @@ custom_fields as ( -- CTE to get custom field data for 3 key fields
         max(case when f.custom_field_id = 320783 then cf.value end) as sales_team,
         max(case when f.custom_field_id = 252741 then cf.value end) as teams
 
+
     from {{ ref('stg_deel_public__hris_profile_custom_fields') }} as cf
         left join {{ ref('stg_deel_public__custom_fields') }} as f on cf.custom_field_id = f.custom_field_id
     where
@@ -223,7 +223,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
         cvc.effective_date,
         cvc.currency,
         cvc.status,
-        cvc.conditions
+        cvc.updated_at
     from {{ ref('stg_deel_public__contract_variable_compensations') }} as cvc
         inner join {{ ref('stg_deel_public__variable_compensations_work_statements') }} as vcws
             on cvc.variable_compensation_id = vcws.variable_compensation_id
@@ -234,6 +234,27 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
         inner join {{ ref('stg_deel_public__hris_profiles') }} as hp
             on c.hris_profile_id = hp.hris_profile_id
     where hp.organization_id = 3536
+
+    union all
+
+    select
+        c.hris_profile_id,
+        c.contract_oid,
+        vc.title,
+        vc.type,
+        vc.timeline as frequency,
+        vc.amount as compensation_amount,
+        vc.effective_date,
+        c.currency,
+        e_sow.status, -- the vc status is determined by the SOW status
+        vc.updated_at
+    from
+        {{ ref('stg_deel_eor_experience__variable_compensations') }} as vc
+        left join {{ ref('int_eor_sow') }} as e_sow on vc.eor_sow_id = e_sow.eor_sow_id
+        left join {{ ref('dim_eor_contracts') }} as e_con on e_sow.eor_contract_id = e_con.eor_contract_id
+        left join {{ ref('stg_deel_public__contract') }} as c on e_con.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp on c.hris_profile_id = hp.hris_profile_id
+    where hp.organization_id = 3536 and e_sow.status = 'ACTIVE'
 ),
 
 bonuses as ( -- CTE to extract out just Bonuses from variable compensation base and apply transformations
@@ -249,10 +270,11 @@ bonuses as ( -- CTE to extract out just Bonuses from variable compensation base 
             else compensation_amount
         end as target_bonus_annual_amount,
         currency,
-        effective_date
+        effective_date,
+        updated_at
     from variable_compensation_base
     where title = 'Bonus'
-    qualify row_number() over (partition by hris_profile_id order by effective_date desc) = 1
+    qualify row_number() over (partition by hris_profile_id order by effective_date desc, updated_at desc) = 1
 ),
 
 commission as ( -- CTE to extract out just Commissions from variable compensation base and apply transformations
@@ -264,10 +286,11 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
         type,
         compensation_amount as target_commission_amount,
         currency,
-        effective_date
+        effective_date,
+        updated_at
     from variable_compensation_base
     where title = 'Commission'
-    qualify row_number() over (partition by hris_profile_id order by effective_date desc) = 1
+    qualify row_number() over (partition by hris_profile_id order by effective_date asc, updated_at desc) = 1
 ),
 
 direct_report_count as ( -- Counts the number of direct reports per Manager

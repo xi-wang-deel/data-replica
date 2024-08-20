@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__hris_org_structures
+    config:
+      group: deelhr_engage_onboarding
     description:  |
-        Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
         Staging model for deel_public.hris_org_structures source
 
     columns:

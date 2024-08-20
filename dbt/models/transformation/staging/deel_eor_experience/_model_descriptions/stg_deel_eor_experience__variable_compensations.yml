@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__variable_compensations
+    config:
+      group: eor
+    description: |
+      Table bringing information about variable compensations regarding EOR contract type
+
+    columns:
+      - name: variable_compensation_id
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__variable_compensation_id') }}
+        tests:
+          - unique
+          - not_null
+
+      - name: eor_sow_id
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__eor_sow_id') }}
+
+      - name: parent_id
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__parent_id') }}
+
+      - name: amendment_flow_id
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__amendment_flow_id') }}
+
+      - name: title
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__title') }}
+
+      - name: type
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__type') }}
+
+      - name: timeline
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__timeline') }}
+
+      - name: incentive_plan_employee_signature
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__incentive_plan_employee_signature') }}
+
+      - name: incentive_plan_details
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__incentive_plan_details') }}
+
+      - name: amount
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__amount') }}
+
+      - name: has_incentive_plan
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__has_incentive_plan') }}
+
+      - name: effective_date
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__effective_date') }}
+
+      - name: created_at
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__created_at') }}
+
+      - name: incentive_plan_employee_signed_at
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__incentive_plan_employee_signed_at') }}
+
+      - name: updated_at
+        description: |
+          {{ doc('stg_deel_eor_experience__variable_compensations__updated_at') }}

@@ -8,11 +8,12 @@ include: "../views/dbt_admin/*.view.lkml"
 # # and define the joins that connect them together.
 #
 explore: dim_deel_employees_ssot {
-  label: "Deel Employee Data"
-  description: "This contains Deel employee information for the People team. This pulls directly from Deel HR."
+  view_label: "Deel Worker Data"
+  label: "Deel Worker Data"
+  description: "This contains Deel Worker information for the People team. This pulls directly from Deel HR."
 
   join: deel_pto_requests {
-    view_label: "Deel Employee PTO Requests"
+    view_label: "Deel Worker PTO Requests"
     relationship: one_to_many
     type: left_outer
     sql_on: ${dim_deel_employees_ssot.work_email} = ${deel_pto_requests.deel_work_email};;
@@ -41,8 +42,8 @@ explore: dim_deel_employees_ssot {
 }
 
 explore: fact_employee_contracts_monthly {
-  view_label: "Employee Contract Activity"
-  label: "Employee Contract Activity"
+  view_label: "Worker Contract Activity"
+  label: "Worker Contract Activity"
 
   join: dim_terminations {
     view_label: "Contract Terminations"

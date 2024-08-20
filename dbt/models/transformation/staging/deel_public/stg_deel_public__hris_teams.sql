@@ -19,6 +19,7 @@ with final as (
 
         -- Strings
         name as hris_team_name,
+        name_route as hris_team_name_route,
 
         -- Numerics
 

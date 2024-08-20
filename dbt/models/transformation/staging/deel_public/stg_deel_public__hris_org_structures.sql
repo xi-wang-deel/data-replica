@@ -1,4 +1,4 @@
--- stg_deel_public_hris_positions.sql
+-- stg_deel_public__hris_org_structures.sql
 
 {{
   config(

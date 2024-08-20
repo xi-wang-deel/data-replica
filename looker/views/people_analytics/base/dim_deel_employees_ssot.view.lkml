@@ -43,7 +43,7 @@ view: dim_deel_employees_ssot {
 #{
 
   dimension: hris_profile_id {
-    type: string
+    type: number
     primary_key: yes
     sql: ${TABLE}.hris_profile_id ;;
     description: "The profile id of a worker on Deel HRIS."
@@ -56,13 +56,13 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: client_legal_entity_id {
-    type: string
+    type: number
     sql: ${TABLE}.client_legal_entity_id ;;
     description: "Reference to the client legal entity"
   }
 
   dimension: team_id {
-    type: string
+    type: number
     sql: ${TABLE}.team_id ;;
     description: "Reference to Team"
   }
@@ -80,7 +80,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: worker_id {
-    type: string
+    type: number
     sql: ${TABLE}.worker_id ;;
     description: "Worker ID of the hris profile"
   }
@@ -493,7 +493,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: manager_hris_profile_id {
-    type: string
+    type: number
     sql: ${TABLE}.manager_hris_profile_id ;;
     description: "The hris profile id of the worker manager"
   }
@@ -523,7 +523,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: manager_worker_id {
-    type: string
+    type: number
     sql: ${TABLE}.manager_worker_id ;;
     description: "The worker id the worker manager"
   }
