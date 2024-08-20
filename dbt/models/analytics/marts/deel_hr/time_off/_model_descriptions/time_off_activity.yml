@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: time_off_activity
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
-
       An organizational activity model for Time Off
 
     columns:

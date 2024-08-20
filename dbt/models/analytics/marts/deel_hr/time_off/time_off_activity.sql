@@ -35,10 +35,10 @@ cross_join as (
     select
         db.date,
         dhr.organization_id,
-        ct.value as contract_type
+        ct.value::varchar as contract_type
     from date_base as db
         cross join deel_hr_orgs as dhr
-        cross join lateral flatten(input => array_construct('ic', 'gp')) as ct
+        cross join lateral flatten(input => array_construct('eor', 'gp')) as ct
 ),
 
 orgs_with_integrations as ( -- in order to exclude all orgs who have had a time off sync in the last 3 months
@@ -74,9 +74,10 @@ final as (
             on
                 db.organization_id = time_offs.organization_id
                 and time_offs.created_at::date = db.date
-                and db.contract_type = iff(
+                and db.contract_type
+                = iff(
                     time_offs.contract_type = 'global_payroll', 'gp',
-                    iff(time_offs.contract_type = 'employee', 'ic', time_offs.contract_type)
+                    iff(time_offs.contract_type = 'employee', 'eor', time_offs.contract_type)
                 )
         left join {{ ref('base_organization') }} as org
             on time_offs.organization_id = org.organization_id
