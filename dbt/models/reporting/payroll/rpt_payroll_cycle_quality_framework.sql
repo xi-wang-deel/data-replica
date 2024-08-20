@@ -70,6 +70,7 @@ payroll_cycles as (
     select
         pc.payroll_event_id,
         pc.payroll_cycle_reference,
+        pc.payroll_legal_entity_id,
         le.country_code,
         pc.cycle_start_date,
         pc.cycle_end_date,
@@ -322,6 +323,7 @@ quality as (
     select
         -- Payroll Cycle Dimensions
         pc.payroll_event_id,
+        pc.payroll_legal_entity_id,
         pc.payroll_cycle_reference,
         pc.cycle_start_date,
         pc.cycle_end_date,
@@ -707,8 +709,7 @@ quality_join as (
         er.last_chat_load_root_cause as contacted_root_cause,
         pcc.last_chat_load_root_cause as contacted_general_inquiry,
         qa.qa_type,
-        qa.flag_type,
-        row_number() over (partition by pc.payroll_legal_entity_id order by rpt.cycle_start_date asc) as cycle_order
+        qa.flag_type
 
     from quality as rpt
         left join payroll_process_status as p
@@ -741,6 +742,13 @@ quality_join as (
         and pc.experience_type = 'GP'
 ),
 
+rank_cycle as (
+    select
+        *,
+        row_number() over (partition by payroll_legal_entity_id order by cycle_start_date asc) as cycle_order
+    from quality_join
+),
+
 final as (
     select
         q.*,
@@ -758,7 +766,7 @@ final as (
         p.completed_by_title,
         coalesce(q.cycle_order >= 3, false) as is_entity_mature,
         coalesce(q.cycle_order = 1, false) as is_first_cycle
-    from quality_join as q
+    from rank_cycle as q
         left join {{ ref('payroll_quality_drivers_mapping') }} as d
             on q.key_driver = d.key_driver
         left join pcc_prm as p
