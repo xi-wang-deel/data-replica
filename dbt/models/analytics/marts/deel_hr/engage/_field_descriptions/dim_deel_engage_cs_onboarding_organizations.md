@@ -23,3 +23,8 @@ The completion date of the previous onboarding step for the organization
 {% docs dim_deel_engage_cs_onboarding_organizations__days_spent_in_step %}
 The number of days the organization spent in the respective onboarding step
 {% enddocs %}
+
+{% docs dim_deel_engage_cs_onboarding_organizations__start_of_onboarding_date %}
+Identifies the earliest non-null `onboarding_step_completed_date` where the `onboarding_step` is marked as 'project_created_in_gs', representing the actual start of the onboarding process for an organization
+{% enddocs %}
+

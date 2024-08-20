@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: dim_deel_engage_cs_onboarding_organizations
+    config:
+      group: deelhr_engage_onboarding
     description:  |
-        Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
         This table contains the CS onboarding steps for each organization for Deel Engage
 
     columns:
@@ -36,3 +34,7 @@ models:
       - name: days_spent_in_step
         description: |
           {{ doc("dim_deel_engage_cs_onboarding_organizations__days_spent_in_step") }}
+
+      - name: start_of_onboarding_date
+        description: |
+          {{ doc("dim_deel_engage_cs_onboarding_organizations__start_of_onboarding_date") }}

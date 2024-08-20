@@ -149,9 +149,20 @@ final as (
         lag(onboarding_step_completed_date)
             over (partition by organization_id order by onboarding_step_completed_date)
             as previous_onboarding_step_completed_date,
-        coalesce(datediff(day, previous_onboarding_step_completed_date, onboarding_step_completed_date), 0) as days_spent_in_step
+        coalesce(datediff(day, previous_onboarding_step_completed_date, onboarding_step_completed_date), 0) as days_spent_in_step,
+        first_value(
+            case
+                when onboarding_step = 'project_created_in_gs'
+                    then onboarding_step_completed_date
+            end ignore nulls
+        ) over (
+            partition by organization_id
+            order by onboarding_step_completed_date
+        ) as start_of_onboarding_date
     from union_cte
     where onboarding_step_completed_date is not null
+
 )
 
-select * from final
+select *
+from final
