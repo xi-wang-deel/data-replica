@@ -14,7 +14,9 @@ with cash_base as (
         sum(bal.usd_balance) as total_cash,
         sum(
             case
-                when bal.currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'TWD', 'KRW', 'RWF', 'UYU', 'BOB', 'ARS') then bal.usd_balance
+                when
+                    bal.currency in ('AMD', 'ALL', 'BAM', 'INR', 'IDR', 'PHP', 'TWD', 'KRW', 'RWF', 'COP', 'BOB', 'ARS', 'BRL', 'RUB', 'CNY', 'UAY')
+                    then bal.usd_balance
             end
         ) as exotic_currency_accounts,
 
