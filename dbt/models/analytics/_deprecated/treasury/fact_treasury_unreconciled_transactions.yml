@@ -12,7 +12,7 @@ models:
       - name: surrogate_key
         description: |
           {{ doc("treasury_fact_treasury_unreconciled_transactions__surrogate_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

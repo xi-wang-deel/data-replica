@@ -11,5 +11,5 @@ models:
       - name: unique_key
         description: |
           Table PK
-        tests:
+        data_tests:
           - not_null

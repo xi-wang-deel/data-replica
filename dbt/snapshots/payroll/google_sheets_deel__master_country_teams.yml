@@ -14,7 +14,7 @@ snapshots:
       - name: country_code
         description: |
           {{ doc("google_sheets_deel__master_country_teams_snapshot__country_code") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
 

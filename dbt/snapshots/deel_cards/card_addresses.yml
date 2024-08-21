@@ -3,7 +3,7 @@ version: 2
 snapshots:
   - name: card_addresses_snapshot
     description: ""
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - address_id

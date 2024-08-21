@@ -14,7 +14,7 @@ models:
       - name: legal_entity_id
         description: |
           {{ doc("rpt_mischarged_fees_percentage_pricing__legal_entity_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

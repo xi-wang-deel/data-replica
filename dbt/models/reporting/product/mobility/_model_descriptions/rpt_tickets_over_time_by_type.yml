@@ -12,13 +12,13 @@ models:
     columns:
       - name: unique_key
         description: "Unique Key for each row"
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: id
         description: "Id related to object"
-        tests:
+        data_tests:
           - not_null
 
       - name: type

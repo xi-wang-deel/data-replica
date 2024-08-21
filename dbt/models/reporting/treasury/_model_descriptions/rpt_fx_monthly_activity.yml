@@ -15,7 +15,7 @@ models:
       - name: fx_monthly_activity_id
         description: |
           {{ doc("rpt_fx_monthly_activity__fx_monthly_activity_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

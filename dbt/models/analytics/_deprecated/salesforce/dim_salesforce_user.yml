@@ -13,7 +13,7 @@ models:
       - name: user_id
         description: |
           {{ doc("stg_salesforce_deel_users__user_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

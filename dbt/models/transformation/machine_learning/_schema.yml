@@ -23,7 +23,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - not_null
 
   - name: fincrime_profile_risk_scoring_features
@@ -34,7 +34,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -47,7 +47,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -59,7 +59,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -71,7 +71,7 @@ models:
     columns:
       - name: organization_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -83,7 +83,7 @@ models:
     columns:
       - name: organization_id
         description: "Primary key"
-        tests:
+        data_tests:
           - not_null
 
   - name: org_history
@@ -97,20 +97,20 @@ models:
       - name: id
         description: |
           Unique key representing an organization per month.
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
           Organization for which those features were computed.
-        tests:
+        data_tests:
           - not_null
 
       - name: analysed_month
         description: |
           Month for which those features were computed.
-        tests:
+        data_tests:
           - not_null
 
       - name: churned_short
@@ -137,7 +137,7 @@ models:
       - name: ticket_id
         description: |
           Note that it is NOT UNIQUE in this table by definition.
-        tests:
+        data_tests:
           - not_null
 
       - name: profile_id

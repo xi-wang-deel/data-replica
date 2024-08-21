@@ -15,7 +15,7 @@ snapshots:
       - name: id
         description: |
           {{ doc("stg_deel_public__ba_contract_benefits__ba_contract_benefit_id") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null

@@ -11,6 +11,6 @@ models:
       - name: id
         description: |
           Unique key representing an organization & contract id per week.
-        tests:
+        data_tests:
           - unique
           - not_null

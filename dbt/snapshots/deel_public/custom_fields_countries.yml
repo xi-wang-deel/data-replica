@@ -14,7 +14,7 @@ snapshots:
       - name: id
         description: |
           {{ doc("custom_fields_countries__id") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null

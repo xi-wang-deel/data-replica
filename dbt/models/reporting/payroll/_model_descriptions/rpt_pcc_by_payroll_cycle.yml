@@ -12,7 +12,7 @@ models:
       - name: payroll_event_id
         description: |
           {{ doc("rpt_pcc_by_payroll_cycle__payroll_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -115,11 +115,3 @@ models:
       - name: cycle_overdue
         description: |
           {{ doc("rpt_pcc_by_payroll_cycle__cycle_overdue") }}
-
-      
-
-
-
-
-
-      

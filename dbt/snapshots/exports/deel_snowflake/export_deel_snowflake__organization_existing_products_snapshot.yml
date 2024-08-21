@@ -20,7 +20,7 @@ snapshots:
       - name: unique_key
         description: |
           {{ doc("export_deel_snowflake__organization_existing_products_snapshot__unique_key") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null

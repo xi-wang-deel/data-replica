@@ -10,7 +10,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -22,7 +22,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - not_null
 
   - name: fincrime_risk_scoring_eor
@@ -34,7 +34,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -46,7 +46,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - not_null
 
   - name: fincrime_risk_scoring_client
@@ -58,7 +58,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -70,7 +70,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - not_null
 
   - name: fincrime_risk_scoring_organization
@@ -82,7 +82,7 @@ models:
     columns:
       - name: organization_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -94,7 +94,7 @@ models:
     columns:
       - name: organization_id
         description: "Primary key"
-        tests:
+        data_tests:
           - not_null
 
   - name: fincrime_aml_scoring
@@ -106,11 +106,11 @@ models:
     columns:
       - name: contractor_profile_id
         description: "Composite primary key"
-        tests:
+        data_tests:
           - not_null
       - name: client_profile_id
         description: "Composite primary key"
-        tests:
+        data_tests:
           - not_null
 
   - name: fincrime_account_takeover_scoring
@@ -122,11 +122,11 @@ models:
     columns:
       - name: contractor_profile_id
         description: "Composite primary key"
-        tests:
+        data_tests:
           - not_null
       - name: client_profile_id
         description: "Composite primary key"
-        tests:
+        data_tests:
           - not_null
 
   - name: fincrime_chargeback_scoring
@@ -138,9 +138,9 @@ models:
     columns:
       - name: contractor_profile_id
         description: "Composite primary key"
-        tests:
+        data_tests:
           - not_null
       - name: client_profile_id
         description: "Composite primary key"
-        tests:
+        data_tests:
           - not_null

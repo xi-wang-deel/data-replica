@@ -7,7 +7,7 @@ snapshots:
     columns:
       - name: deposit_refund_id
         description: Technical ID
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
 

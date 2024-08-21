@@ -7,6 +7,6 @@ snapshots:
     columns:
       - name: contract_id
         description: Natural key
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

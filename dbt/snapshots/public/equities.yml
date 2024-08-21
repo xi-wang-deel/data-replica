@@ -7,6 +7,6 @@ snapshots:
     columns:
       - name: equity_id
         description: ""
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

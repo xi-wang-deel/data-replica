@@ -16,7 +16,7 @@ models:
     columns:
       - name: journal_entry_key
         description: Unique Surrogate identifier of each JE
-        tests:
+        data_tests:
           - not_null
 
       - name: je_event_type
@@ -90,7 +90,7 @@ models:
     columns:
       - name: journal_entry_key
         description: Unique Surrogate identifier of each JE
-        tests:
+        data_tests:
           - not_null
 
       - name: journal_entry_id

@@ -12,7 +12,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("fact_hris_data_quality_checks__unique_key") }}
-        tests:
+        data_tests:
           - unique:
               config:
                 severity: warn

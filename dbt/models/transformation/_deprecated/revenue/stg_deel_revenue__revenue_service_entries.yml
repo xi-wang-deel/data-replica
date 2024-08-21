@@ -14,38 +14,38 @@ models:
       - name: revenue_entry_id
         description: |
           {{ doc("deel_revenue__revenue_entry_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: revenue_key
         description: |
           {{ doc("deel_revenue__revenue_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: currency
         description: |
           {{ doc("deel_revenue__currency") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: recognition_type
         description: |
           {{ doc("deel_revenue__recognition_type") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: revenue_in_local_currency
         description: |
           {{ doc("deel_revenue__revenue_in_local_currency") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: revenue_in_usd
         description: |
           {{ doc("deel_revenue__revenue_in_usd") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: finance_recognition_date
@@ -59,7 +59,7 @@ models:
       - name: created_at
         description: |
           {{ doc("deel_revenue__created_at") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: organization_id

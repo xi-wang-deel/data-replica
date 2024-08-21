@@ -12,14 +12,14 @@ models:
       - name: revenue_unique_key
         description: |
           {{ doc('int_revenue_service_parallel_check__revenue_unique_key') }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: revenue_stream_id
         description: |
           {{ doc('int_revenue_service_parallel_check__revenue_stream_id') }}
-        tests:
+        data_tests:
           - not_null
 
       - name: invoice_id

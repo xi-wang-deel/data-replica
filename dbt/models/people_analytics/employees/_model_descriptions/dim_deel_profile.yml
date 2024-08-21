@@ -11,7 +11,7 @@ models:
       - name: profile_id
         description: |
           {{ doc("stg_deel_public__profile__profile_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -50,7 +50,7 @@ models:
       - name: domain_type
         description: |
           {{ doc("stg_deel_public__profile__domain_type") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["private_domain", "professional_domain"]
 
@@ -157,14 +157,14 @@ models:
       - name: team_status
         description: |
           {{ doc("int_profile__team_status") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["team_member", "no_team", "team_owner"]
 
       - name: org_status
         description: |
           {{ doc("int_profile__org_status") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["org_member", "org_owner", "no_org"]
 
@@ -227,7 +227,7 @@ models:
       - name: advance_user_type
         description: |
           {{ doc("int_profile__advance_user_type") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["no advances", "repeat", "one-time"]
 
@@ -246,7 +246,7 @@ models:
       - name: user_source_type
         description: |
           {{ doc("int_profile__user_source_type") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["referral", "firstbase"]
 

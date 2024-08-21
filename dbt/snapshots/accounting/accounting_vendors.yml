@@ -7,6 +7,6 @@ snapshots:
     columns:
       - name: vendor_id
         description: Technical id for the vendor
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

@@ -12,7 +12,7 @@ models:
       - name: deel_pto_request_id
         description: |
           {{ doc('deel_pto_requests__deel_pto_request_id') }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

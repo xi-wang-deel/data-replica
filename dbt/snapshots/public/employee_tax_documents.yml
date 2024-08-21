@@ -7,6 +7,6 @@ snapshots:
     columns:
       - name: id
         description: The id of each row
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

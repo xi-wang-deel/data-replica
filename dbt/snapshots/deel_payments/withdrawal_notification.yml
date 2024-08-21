@@ -13,7 +13,7 @@ snapshots:
       - name: id
         description: |
           {{ doc("deel_payments_withdrawal_notification__id") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null

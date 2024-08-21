@@ -13,7 +13,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("rpt_unrealized_vs_realized_revenue_monthly__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

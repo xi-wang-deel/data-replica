@@ -14,7 +14,7 @@ models:
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -29,7 +29,7 @@ models:
       - name: organization_name
         description: |
           {{ doc("deel_public_organization__name") }}
-        tests:
+        data_tests:
           - not_null:
               where: "deleted_at is null"
 

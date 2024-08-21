@@ -11,6 +11,6 @@ models:
     columns:
       - name: invoice_id
         description: "Unique Key for each row"
-        tests:
+        data_tests:
           - unique
           - not_null

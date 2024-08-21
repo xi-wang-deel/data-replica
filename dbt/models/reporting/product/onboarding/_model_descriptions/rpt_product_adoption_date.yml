@@ -13,7 +13,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("rpt_product_adoption_date__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

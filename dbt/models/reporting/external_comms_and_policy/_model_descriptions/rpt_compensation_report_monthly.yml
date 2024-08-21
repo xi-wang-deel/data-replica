@@ -15,7 +15,7 @@ models:
       - name: month
         description: |
           {{ doc("rpt_compensation_report_monthly__month") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: job_title

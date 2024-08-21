@@ -16,7 +16,7 @@ models:
       - name: prefunding_balance_id
         description: |
           {{ doc("rpt_client_balance_prefunding_daily_balance__prefunding_balance_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

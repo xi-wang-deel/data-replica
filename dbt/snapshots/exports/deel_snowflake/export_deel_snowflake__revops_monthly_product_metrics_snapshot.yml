@@ -6,7 +6,7 @@ snapshots:
     columns:
       - name: revops_monthly_product_metrics_id
         description: "Primary Key - surrogate key from organization_id, revenue_category, and month columns."
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null

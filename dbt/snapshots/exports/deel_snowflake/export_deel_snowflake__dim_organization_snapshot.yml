@@ -17,7 +17,7 @@ snapshots:
     columns:
       - name: organization_id
         description: "Primary Key - organization_id from dim_organization."
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null

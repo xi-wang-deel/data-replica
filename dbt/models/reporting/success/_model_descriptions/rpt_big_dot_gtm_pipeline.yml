@@ -13,7 +13,7 @@ models:
       - name: unique_course_id
         description: |
           {{ doc("stg_google_sheets_deel___big_dot_course__unique_course_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

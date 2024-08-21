@@ -13,7 +13,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("rpt_product_recommendation_ab_test__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

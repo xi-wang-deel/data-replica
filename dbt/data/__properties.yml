@@ -23,7 +23,7 @@ seeds:
       - name: version_id
         description: |
           {{ doc("dbt_seed__inc_versions__version_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -69,7 +69,7 @@ seeds:
       - name: entity_id
         description: |
           Entity identification. FK for entity models
-        tests:
+        data_tests:
           - unique
           - not_null
 

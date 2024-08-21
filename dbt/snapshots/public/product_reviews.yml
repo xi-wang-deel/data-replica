@@ -4,6 +4,6 @@ snapshots:
   - name: product_reviews_snapshot
     columns:
       - name: review_id
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

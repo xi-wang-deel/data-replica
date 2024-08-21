@@ -11,6 +11,6 @@ models:
       - name: id
         description: |
           Unique key representing a SF Account per month.
-        tests:
+        data_tests:
           - unique
           - not_null

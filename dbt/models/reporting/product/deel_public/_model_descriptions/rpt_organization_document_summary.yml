@@ -13,7 +13,7 @@ models:
       - name: organization_id
         description: |
           {{ doc("rpt_organization_document_summary__organization_id")}}
-        tests:
+        data_tests:
           - unique
           - not_null
 

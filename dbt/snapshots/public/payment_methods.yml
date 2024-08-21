@@ -4,6 +4,6 @@ snapshots:
   - name: deel_payment_methods_snapshot
     columns:
       - name: method_id
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

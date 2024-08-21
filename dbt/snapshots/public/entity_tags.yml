@@ -7,6 +7,6 @@ snapshots:
     columns:
       - name: id
         description: The id of the usage of the tags
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

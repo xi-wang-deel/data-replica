@@ -15,7 +15,7 @@ models:
       - name: contract_change_request_id
         description: |
           {{ doc("deel_eor_experience_contract_change_requests__contract_change_request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

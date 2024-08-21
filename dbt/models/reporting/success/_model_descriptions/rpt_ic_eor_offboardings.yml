@@ -33,7 +33,7 @@ models:
       - name: contract_oid
         description: |
           {{ doc("stg_deel_public__contract__contract_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: eor_contract_id

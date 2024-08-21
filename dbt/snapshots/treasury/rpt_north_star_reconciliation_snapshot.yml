@@ -29,7 +29,7 @@ snapshots:
       - name: date
         description: |
           {{ doc("rpt_north_star_reconciliation_snapshot__date") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null

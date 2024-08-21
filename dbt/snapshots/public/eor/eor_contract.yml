@@ -7,7 +7,7 @@ snapshots:
     columns:
       - name: eor_contract_id
         description: EOR Contract ID
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
 

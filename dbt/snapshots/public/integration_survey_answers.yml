@@ -11,6 +11,6 @@ snapshots:
     columns:
       - name: answer_id
         description: "Every unique answer for the Supercharge product (integration_survey)"
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

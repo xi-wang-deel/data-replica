@@ -7,6 +7,6 @@ snapshots:
     columns:
       - name: card_id
         description: Technical ID of the card fees
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

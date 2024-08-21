@@ -13,7 +13,7 @@ models:
       - name: missing_balance_backlog_id
         description: |
           {{ doc("rpt_financial_account_missing_balances_backlog__missing_balance_backlog_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

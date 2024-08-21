@@ -9,7 +9,7 @@ models:
 
       This table returns orgs that are using HR workflow actions as an integration (for Slack and Jira).
 
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - organization_id

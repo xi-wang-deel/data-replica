@@ -6,12 +6,12 @@ models:
     columns:
       - name: lead_email
         description: Email of a person who applied for demo
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: lead_id
         description: Unique identifier of lead
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -20,7 +20,7 @@ models:
     columns:
       - name: opportunity_id
         description: Unique identifier of opportunity
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -29,7 +29,7 @@ models:
     columns:
       - name: account_id
         description: Unique identifier of account
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -38,7 +38,7 @@ models:
     columns:
       - name: contact_id
         description: Unique identifier of contact
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -47,7 +47,7 @@ models:
     columns:
       - name: user_id
         description: Unique identifier of execution
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -56,7 +56,7 @@ models:
     columns:
       - name: opportunity_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -65,7 +65,7 @@ models:
     columns:
       - name: account_id
         description: "Primary key"
-        tests:
+        data_tests:
           - not_null
 
   - name: sf_opportunity_team_member
@@ -73,5 +73,5 @@ models:
     columns:
       - name: opportunity_id
         description: "Primary key"
-        tests:
+        data_tests:
           - not_null

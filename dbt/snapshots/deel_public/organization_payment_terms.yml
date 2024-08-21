@@ -19,7 +19,7 @@ snapshots:
       - name: id
         description: |
           {{ doc("deel_public_organization_payment_terms__id") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null
@@ -31,7 +31,7 @@ snapshots:
       - name: organization_id
         description: |
           {{ doc("deel_public_organization_payment_terms__organization_id") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null and status = 'ACTIVE'"
           - not_null

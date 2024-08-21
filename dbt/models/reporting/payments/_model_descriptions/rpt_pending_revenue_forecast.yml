@@ -13,7 +13,7 @@ models:
       - name: month
         description: |
           {{ doc("rpt_pending_revenue_forecast__month") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

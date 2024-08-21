@@ -10,5 +10,5 @@ models:
 
     columns:
       - name: uid
-        tests:
+        data_tests:
           - unique

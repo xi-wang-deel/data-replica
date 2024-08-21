@@ -13,7 +13,7 @@ models:
       - name: false_positive_reconciliation_id
         description: |
           {{ doc("rpt_false_positive_reconciliations__false_positive_reconciliation_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -15,7 +15,7 @@ models:
       - name: currency_balance_daily_id
         description: |
           {{ doc("rpt_currency_balance_daily__currency_balance_daily_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

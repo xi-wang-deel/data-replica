@@ -23,7 +23,7 @@ models:
     columns:
       - name: daily_active_profile_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -41,7 +41,7 @@ models:
     columns:
       - name: zd_support_ticket_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -60,7 +60,7 @@ models:
     columns:
       - name: daily_normalized_support_ticket_rate_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -80,6 +80,6 @@ models:
     columns:
       - name: daily_alert_id
         description: "Primary key"
-        tests:
+        data_tests:
           - unique
           - not_null

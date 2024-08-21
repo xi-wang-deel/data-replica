@@ -13,7 +13,7 @@ models:
       - name: financial_account_id
         description: |
           {{ doc("rpt_treasury_financial_accounts__financial_account_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

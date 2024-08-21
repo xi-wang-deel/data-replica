@@ -7,7 +7,7 @@ snapshots:
     columns:
       - name: deposit_accrual_id
         description: Technical ID
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
 
@@ -28,6 +28,6 @@ snapshots:
 
       - name: status
         description: Active, cancelled, or pending
-        # tests:
+        # data_tests:
         #   - accepted_values:
         #       values: ['active', 'cancelled', 'pending']

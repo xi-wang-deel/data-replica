@@ -7,6 +7,6 @@ snapshots:
     columns:
       - name: guarantees_id
         description: Id for guarantees unique
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

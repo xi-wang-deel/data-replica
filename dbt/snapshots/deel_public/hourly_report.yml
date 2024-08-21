@@ -20,7 +20,7 @@ snapshots:
       - name: id
         description: |
           {{ doc("deel_public_hourly_report__id") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null

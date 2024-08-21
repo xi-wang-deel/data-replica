@@ -7,7 +7,7 @@ snapshots:
     columns:
       - name: withdrawal_notification_id
         description: ""
-        tests:
+        data_tests:
           - not_null
           - unique:
               where: "dbt_valid_to is null"
@@ -23,7 +23,7 @@ snapshots:
           Before the payment is COMPLETED this column references to the an external payment reference.
 
           After the withdrawal is COMPLETED it references the same payment_id row in Payments table
-        tests:
+        data_tests:
           - not_null
 
       - name: notification_type
@@ -31,7 +31,7 @@ snapshots:
           The withdrawal notification type:
           * UPDATE - Payment provider submitted a payment update, usually the status.
           * RFI - Payment provider is requesting additional documents from the recipient to execute the payout.
-        tests:
+        data_tests:
           - accepted_values:
               values:
                 [
@@ -52,7 +52,7 @@ snapshots:
           * IN_PROGRESS - The notification being investigated by fintech ops.
           * COMPLETED - The notification was handled by fintech ops.
           * SKIPPED - The notification was skipped by fintech ops
-        tests:
+        data_tests:
           - accepted_values:
               values: ["PENDING", "IN_PROGRESS", "COMPLETED", "SKIPPED"]
               config:

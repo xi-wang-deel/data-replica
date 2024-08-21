@@ -12,7 +12,7 @@ models:
       - name: department_hr
         description: |
           {{ doc('dim_department_lookup__department_hr')}}
-        tests:
+        data_tests:
           - unique
           - not_null
 

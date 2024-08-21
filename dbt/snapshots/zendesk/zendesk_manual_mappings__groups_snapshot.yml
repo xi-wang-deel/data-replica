@@ -14,7 +14,7 @@ snapshots:
       - name: group_id
         description: |
           {{ doc("zendesk_support_deel_groups__group_id") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null

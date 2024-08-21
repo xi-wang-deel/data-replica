@@ -6,18 +6,18 @@ models:
     columns:
       - name: conversion_id
         description: Unique ID of each form submissions
-        tests:
+        data_tests:
           - not_null
           - unique
       - name: contact_id
         description: ID of user who submitted form
-        tests:
+        data_tests:
           - not_null
       - name: gated_asset
         description: Info what exactly was downloaded
-        tests:
+        data_tests:
           - not_null
       - name: language_variant
         description: what was the language variant of the domain while downloading
-        tests:
+        data_tests:
           - not_null

@@ -7,7 +7,7 @@ snapshots:
     columns:
       - name: request_id
         description: Standard auto incrementing ID (actually a realiased version of `PaymentRequests.id` and is not `PaymentRequests.request_id`)
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
 

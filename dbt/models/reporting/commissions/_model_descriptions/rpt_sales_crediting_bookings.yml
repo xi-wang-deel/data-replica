@@ -13,7 +13,7 @@ models:
       - name: id
         description: |
             {{ doc("rpt_sales_crediting_bookings__id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: crediting_month

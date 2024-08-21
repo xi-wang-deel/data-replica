@@ -13,7 +13,7 @@ models:
     columns:
       - name: contract_id
         description: "ID of a main contract (foreign key to fact_contracts table)."
-        tests:
+        data_tests:
           - not_null
 
       - name: organization_id

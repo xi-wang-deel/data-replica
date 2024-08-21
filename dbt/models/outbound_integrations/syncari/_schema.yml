@@ -54,7 +54,7 @@ models:
       - name: renewing_active_contracts
         description: |
           {{ doc("revops_monthly_product_metrics__renewing_active_contracts") }}
-        tests:
+        data_tests:
           - warn_if_value_has_negatives
 
       - name: total_payable_contracts
@@ -80,7 +80,7 @@ models:
       - name: renewing_revenue
         description: |
           {{ doc("revops_monthly_product_metrics__renewing_revenue_usd") }}
-        tests:
+        data_tests:
           - warn_if_value_has_negatives
 
       - name: parent_external_id
@@ -99,7 +99,7 @@ models:
     columns:
       - name: unique_key
         description: ""
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -152,7 +152,7 @@ models:
     columns:
       - name: unique_key
         description: ""
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -163,7 +163,7 @@ models:
     columns:
       - name: unique_key
         description: ""
-        tests:
+        data_tests:
           - unique
           - not_null
 

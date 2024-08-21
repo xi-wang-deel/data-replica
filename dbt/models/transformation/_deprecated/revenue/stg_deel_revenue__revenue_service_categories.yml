@@ -14,24 +14,24 @@ models:
       - name: revenue_stream_category_id
         description: |
           {{ doc("deel_revenue__revenue_stream_category_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: revenue_category
         description: |
           {{ doc("deel_revenue__revenue_category") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: created_at
         description: |
           {{ doc("deel_revenue__created_at") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: updated_at
         description: |
           {{ doc("deel_revenue__updated_at") }}
-        tests:
+        data_tests:
           - not_null

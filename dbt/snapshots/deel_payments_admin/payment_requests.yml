@@ -20,7 +20,7 @@ snapshots:
       - name: request_id
         description: |
           {{ doc("deel_payments_admin_payment_requests__request_id") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null

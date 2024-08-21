@@ -7,6 +7,6 @@ snapshots:
     columns:
       - name: employee_bank_info_id
         description: ""
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"

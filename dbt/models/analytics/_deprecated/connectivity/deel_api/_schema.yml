@@ -58,7 +58,7 @@ models:
       - name: access_token_id
         description: |
           {{ doc("deel_oauth2__data_access_tokens_compliance__access_token_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -104,7 +104,7 @@ models:
       - name: client_id
         description: |
           {{ doc("deel_oauth2__data_clients_compliance__client_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

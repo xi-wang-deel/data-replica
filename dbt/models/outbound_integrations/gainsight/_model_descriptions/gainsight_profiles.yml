@@ -16,7 +16,7 @@ models:
       - name: profile_key
         description: |
           {{ doc("export_gainsight_profiles__profile_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -39,7 +39,7 @@ models:
       - name: organization_name
         description: |
           {{ doc("export_gainsight_profiles__organization_name") }}
-        tests:
+        data_tests:
           - not_null:
               where: "deleted_at is null"
 
@@ -54,7 +54,7 @@ models:
       - name: email
         description: |
           {{ doc("export_gainsight_profiles__email") }}
-        tests:
+        data_tests:
           - not_null:
               where: "deleted_at is null"
 

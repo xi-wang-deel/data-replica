@@ -12,7 +12,7 @@ models:
       - name: payroll_event_id
         description: |
           {{ doc("rpt_eor_payroll_cycle_quality__payroll_event_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
