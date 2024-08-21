@@ -9,10 +9,11 @@
 
 with final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['date(start_time)', 'warehouse_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['date(start_time)', 'warehouse_id', 'account_name']) }} as unique_key,
         date(start_time) as date,
         warehouse_id,
         warehouse_name,
+        account_name,
         sum(credits_used) as credits_used,
         sum(credits_used_compute) as credits_used_compute,
         sum(credits_used_cloud_services) as credits_used_cloud_services,
