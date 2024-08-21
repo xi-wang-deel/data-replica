@@ -5,7 +5,7 @@ models:
     config:
       group: people
     description: |
-      This model is for storing PTO data at day / profile_id level for Deel employees.
+      This model is for storing PTO data at day / profile_id level for Deel workers.
 
     columns:
       - name: engage_ninja_pto_day_id
@@ -27,9 +27,9 @@ models:
         description: |
           {{ doc('roots_engage_ninja__pto_request_profile_id') }}
 
-      - name: employee_deel_email
+      - name: worker_deel_email
         description: |
-          {{ doc('deel_pto_logs__employee_deel_email') }}
+          {{ doc('deel_pto_logs__worker_deel_email') }}
 
       - name: name
         description: |

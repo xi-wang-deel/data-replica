@@ -10,7 +10,7 @@
 }}
 
 with final as (
-    select *
+    select * rename employee_deel_email as worker_deel_email
     from {{ ref('int_deel_engage_pto_pto_logs') }}
 )
 

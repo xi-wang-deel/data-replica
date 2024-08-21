@@ -21,7 +21,7 @@ with profile_ids as ( -- union distinct profile_ids from deel pto data and inter
 ),
 
 final as (
-    select ip.* --noqa
+    select ip.* rename is_employee as is_worker --noqa
     from {{ ref('int_profile') }} as ip
     where ip.profile_id in (select pi.profile_id from profile_ids as pi)
 )

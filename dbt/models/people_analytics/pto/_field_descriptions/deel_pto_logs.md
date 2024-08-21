@@ -12,6 +12,6 @@ ID related to the engage ninja profile
 ID related to the PTO request
 {% enddocs %}
 
-{% docs deel_pto_logs__employee_deel_email %}
+{% docs deel_pto_logs__worker_deel_email %}
 The worker email
 {% enddocs %}

@@ -6,7 +6,7 @@ models:
     config:
       group: people
     description: |
-      This model is for storing PTO data at the request granularity for Deel employees.
+      This model is for storing PTO data at the request granularity for Deel workers.
 
     columns:
       - name: deel_pto_request_id

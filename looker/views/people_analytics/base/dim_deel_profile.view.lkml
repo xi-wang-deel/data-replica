@@ -1,16 +1,19 @@
 view: dim_deel_profile {
-  sql_table_name: dbt_employees.dim_deel_profile ;;
+  sql_table_name: 
+   -- if dev -- people_dev_analytics.dbt_employees.dim_deel_profile
+   -- if prod -- people_analytics.dbt_employees.dim_deel_profile
+   ;;
 
 ##################
 #---VIEW ADMIN---#
 ##################
-
+    
 #{
 
-## Owner:'ELIJAH_EVANS' ;;
+## Owner:'MARLON_MORO' ;;
 ## Created date:03/18/24;;
-## Updated date:03/18/24;;
-## Description:'';;
+## Updated date:08/20/24;;
+## Description:'Table with dimensions for the Deel Profiles regarding Deel Internal Workers. One user can have multiple profiles. Profiles are typically clients, contractors, EOR, direct_employee.';;
 
 #}
 
@@ -30,29 +33,32 @@ view: dim_deel_profile {
 ##################
 #---DIMENSIONS---#
 ##################
-
+    
 #{
 
   dimension: profile_id {
-    type: string
+    type: number
+    primary_key: yes
     sql: ${TABLE}.profile_id ;;
-    description: "Primary key"
+    description: "The id associated with one of the users' profiles which can only be associated 
+with a single user_id. This id is only used in the back-end of the app"
   }
 
   dimension: profile_uuid {
     type: string
     sql: ${TABLE}.profile_uuid ;;
-    description: ""
+    description: "Front-end id used in the app for user profiles, that uniquely corresponds to a profile_id 
+which is used in the back-end"
   }
 
   dimension: user_id {
-    type: string
+    type: number
     sql: ${TABLE}.user_id ;;
     description: ""
   }
 
   dimension: team_id {
-    type: string
+    type: number
     sql: ${TABLE}.team_id ;;
     description: ""
   }
@@ -63,10 +69,10 @@ view: dim_deel_profile {
     description: ""
   }
 
-  dimension: is_employee {
+  dimension: is_worker {
     type: yesno
-    sql: ${TABLE}.is_employee ;;
-    description: ""
+    sql: ${TABLE}.is_worker ;;
+    description: "Boolean indicating if the profile is from a worker"
   }
 
   dimension_group: created_at {
@@ -87,7 +93,7 @@ view: dim_deel_profile {
   dimension: email {
     type: string
     sql: ${TABLE}.email ;;
-    description: ""
+    description: "user email address (not being used anymore)"
   }
 
   dimension: domain {
@@ -105,13 +111,13 @@ view: dim_deel_profile {
   dimension: name {
     type: string
     sql: ${TABLE}.name ;;
-    description: ""
+    description: "generated full name"
   }
 
   dimension: country {
     type: string
     sql: ${TABLE}.country ;;
-    description: ""
+    description: "The user's country"
   }
 
   dimension: kyc {
@@ -129,7 +135,7 @@ view: dim_deel_profile {
   dimension: is_compliance_review_confirmed {
     type: yesno
     sql: ${TABLE}.is_compliance_review_confirmed ;;
-    description: ""
+    description: "indicates if the profile has been reviewed by compliance team and approved/rejected"
   }
 
   dimension: first_time_invoice_review_status {
@@ -159,19 +165,19 @@ view: dim_deel_profile {
   dimension: first_name {
     type: string
     sql: ${TABLE}.first_name ;;
-    description: ""
+    description: "First name"
   }
 
   dimension: middle_name {
     type: string
     sql: ${TABLE}.middle_name ;;
-    description: ""
+    description: "Middle name"
   }
 
   dimension: last_name {
     type: string
     sql: ${TABLE}.last_name ;;
-    description: ""
+    description: "Last name/ surname / family name"
   }
 
   dimension: username {
@@ -192,7 +198,7 @@ view: dim_deel_profile {
       year
     ]
     sql: ${TABLE}.birth_date ;;
-    description: ""
+    description: "Date of birth"
   }
 
   dimension: age {
@@ -240,7 +246,7 @@ view: dim_deel_profile {
   dimension: city {
     type: string
     sql: ${TABLE}.city ;;
-    description: ""
+    description: "The user's city"
   }
 
   dimension: street {
@@ -258,7 +264,7 @@ view: dim_deel_profile {
   dimension: phone_number {
     type: string
     sql: ${TABLE}.phone_number ;;
-    description: ""
+    description: "phone number"
   }
 
   dimension: legal_company_name {
@@ -333,6 +339,12 @@ view: dim_deel_profile {
     description: ""
   }
 
+  dimension: is_auto_withdraw_enabled {
+    type: yesno
+    sql: ${TABLE}.is_auto_withdraw_enabled ;;
+    description: "when true - we will automatically send money to this user when he is getting paid by a client, so he does not need to explicitly withdraw his funds"
+  }
+
   dimension: last_saas_revenue_date {
     type: date
     sql: ${TABLE}.last_saas_revenue_date ;;
@@ -342,7 +354,7 @@ view: dim_deel_profile {
   dimension: is_churn {
     type: yesno
     sql: ${TABLE}.is_churn ;;
-    description: ""
+    description: "True/False - if its a client profile and the last payment was made more than 2 months ago then it is considered churned"
   }
 
   dimension_group: last_paid_invoice {
@@ -357,25 +369,25 @@ view: dim_deel_profile {
       year
     ]
     sql: ${TABLE}.last_paid_invoice ;;
-    description: ""
+    description: "Timestamp of the last paid invoice (only consider type PAYMENT)"
   }
 
   dimension: last_sf_contact_id {
     type: string
     sql: ${TABLE}.last_sf_contact_id ;;
-    description: ""
+    description: "Last salesforce contract id"
   }
 
   dimension: team_status {
     type: string
     sql: ${TABLE}.team_status ;;
-    description: ""
+    description: "The status of the team belonging. Accepted values are team_member, no_team, team_owner (manager)"
   }
 
   dimension: org_status {
     type: string
     sql: ${TABLE}.org_status ;;
-    description: ""
+    description: "The status of the organization belonging. Accepted values are org_member, org_owner, no_org"
   }
 
   dimension: team_role_latest {
@@ -387,7 +399,7 @@ view: dim_deel_profile {
   dimension: org_role_latest {
     type: string
     sql: ${TABLE}.org_role_latest ;;
-    description: ""
+    description: "Dimension that identifies the organization role assigned to an user profile based on the latest role held (both 'Normal' and 'Organization_Admin' items)"
   }
 
   dimension_group: last_login {
@@ -402,7 +414,7 @@ view: dim_deel_profile {
       year
     ]
     sql: ${TABLE}.last_login ;;
-    description: ""
+    description: "timestamp of last login attempt"
   }
 
   dimension: is_opportunity_with_that_domain {
@@ -414,13 +426,13 @@ view: dim_deel_profile {
   dimension: is_first_profile_with_domain {
     type: yesno
     sql: ${TABLE}.is_first_profile_with_domain ;;
-    description: ""
+    description: "True/False - checks if this is the first profile for this domain"
   }
 
   dimension: is_self_signup {
     type: yesno
     sql: ${TABLE}.is_self_signup ;;
-    description: ""
+    description: "True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions domain_type = 'professional_domain' and team_status in ('no_team', 'team_owner') and org_status in ('no_org', 'org_owner') and is_opportunity_with_that_domain = false and is_first_profile_with_domain = true"
   }
 
   dimension: days_from_dispute_to_cdd1_approval {
@@ -456,7 +468,7 @@ view: dim_deel_profile {
       year
     ]
     sql: ${TABLE}.first_client_invoice_at ;;
-    description: ""
+    description: "The first instance when the user pays or gets paid through Deel"
   }
 
   dimension_group: last_email_login_at {
@@ -471,7 +483,7 @@ view: dim_deel_profile {
       year
     ]
     sql: ${TABLE}.last_email_login_at ;;
-    description: ""
+    description: "Last login date per email"
   }
 
   dimension_group: email_onboarded_at {
@@ -486,25 +498,25 @@ view: dim_deel_profile {
       year
     ]
     sql: ${TABLE}.email_onboarded_at ;;
-    description: ""
+    description: "Date when an email started to use the platform or was deemed Onboarded"
   }
 
   dimension: onboarding_status {
     type: string
     sql: ${TABLE}.onboarding_status ;;
-    description: ""
+    description: "The onboarding status of each user profile."
   }
 
   dimension: card_user_id {
     type: number
     sql: ${TABLE}.card_user_id ;;
-    description: ""
+    description: "Deel card user id"
   }
 
   dimension: is_deel_card_user {
     type: yesno
     sql: ${TABLE}.is_deel_card_user ;;
-    description: ""
+    description: "Is the profile using a Deel card"
   }
 
   dimension_group: got_deel_card_at {
@@ -519,55 +531,55 @@ view: dim_deel_profile {
       year
     ]
     sql: ${TABLE}.got_deel_card_at ;;
-    description: ""
+    description: "Timestamp of when the profile got its Deel card"
   }
 
   dimension: has_active_deel_card {
     type: yesno
     sql: ${TABLE}.has_active_deel_card ;;
-    description: ""
+    description: "Does the profile have a Deel card and have at least one active Deel card"
   }
 
   dimension: is_active_deel_card_user {
     type: yesno
     sql: ${TABLE}.is_active_deel_card_user ;;
-    description: ""
+    description: "Does the profile have a Deel card, have at least one active Deel card, and at least one card transaction is approved"
   }
 
   dimension: total_advances {
     type: number
     sql: ${TABLE}.total_advances ;;
-    description: ""
+    description: "Total number of received advances for the profile"
   }
 
   dimension: advance_user_type {
     type: string
     sql: ${TABLE}.advance_user_type ;;
-    description: ""
+    description: "Type of the advance usage. Accepted values are : no advances, repeat (when multiple advances), one-time (got advance only once)"
   }
 
   dimension: preferred_withdrawal_method {
     type: string
     sql: ${TABLE}.preferred_withdrawal_method ;;
-    description: ""
+    description: "The preferred method of withdrawal. Only for contractors"
   }
 
   dimension: preferred_withdrawal_currency {
     type: string
     sql: ${TABLE}.preferred_withdrawal_currency ;;
-    description: ""
+    description: "The currency of the preferred withdrawal. Only for contractors"
   }
 
   dimension: total_contractor_uploaded_files {
     type: number
     sql: ${TABLE}.total_contractor_uploaded_files ;;
-    description: ""
+    description: "Total number of uploaded files per contractor. Only for contractors"
   }
 
   dimension: user_source_type {
     type: string
     sql: ${TABLE}.user_source_type ;;
-    description: ""
+    description: "Source of the user. Currently the source might be : referral and firstbase"
   }
 
   dimension: is_contractor_blocked {
@@ -621,19 +633,25 @@ view: dim_deel_profile {
   dimension: is_deel_hr_enabled {
     type: yesno
     sql: ${TABLE}.is_deel_hr_enabled ;;
-    description: ""
+    description: "If the organization has Deel HR active or not"
   }
 
   dimension: is_global_payroll_enabled {
     type: yesno
     sql: ${TABLE}.is_global_payroll_enabled ;;
-    description: ""
+    description: "If the organization has Global Payroll active or not"
   }
 
   dimension: is_eligible_for_advance {
     type: yesno
     sql: ${TABLE}.is_eligible_for_advance ;;
-    description: ""
+    description: "True if contractor is eligible for deel advance"
+  }
+
+  dimension: profile_current_admin_tags {
+    type: string
+    sql: ${TABLE}.profile_current_admin_tags ;;
+    description: "Array with all current tags the profile has in admin"
   }
 
 #}
