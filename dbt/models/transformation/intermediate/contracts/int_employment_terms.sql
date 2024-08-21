@@ -16,6 +16,7 @@
 /* MAIN SOURCE WITH ACTIVE EMPLOYMENT TERM FOR ALL CONTRACTS: HRIS, PEO, GP, IC AND EOR */
 with base_hris_employments as ( --one row per contract / hris_employment_id
     select
+        s_hc.hris_compensation_id,
         s_he.hris_employment_id,
         s_he.hris_profile_id,
         s_he.contract_oid,
@@ -36,6 +37,9 @@ with base_hris_employments as ( --one row per contract / hris_employment_id
     from {{ ref('stg_deel_public__hris_employments') }} as s_he
         left join {{ ref('stg_deel_public__hris_compensations') }} as s_hc
             on s_he.hris_employment_id = s_hc.hris_employment_id
+    where
+        s_he.hris_employment_id = '9761aaf8-1006-4f5b-bb0f-8659f64fadba'
+        and s_hc.compensation_type = 'MAIN'
 ),
 
 contracts as (
@@ -345,7 +349,7 @@ union_annualized_comp as (
  */
 
 compensation_local_and_usd as (
-    select
+    select distinct
         e.unique_key,
         e.contract_type,
         e.compensation_rate,
@@ -397,7 +401,7 @@ avg_invoices as (
 ),
 
 annualized_earnings as (
-    select
+    select distinct
         e.unique_key,
         /* getting the monthly avg invoice based in the avg of all invoices in the contract's last three months */
         invoices.avg_paid_invoice / 3 as avg_paid_invoice,
