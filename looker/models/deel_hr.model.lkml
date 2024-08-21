@@ -367,6 +367,14 @@ explore: deel_time_tracking_new {
     relationship: many_to_one
     sql_on: ${deel_time_tracking_new.contract_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
+  join: dim_eor_contracts {
+    view_label: "EOR Contracts"
+    type: left_outer
+    relationship: many_to_one
+    fields: [dim_eor_contracts.eor_legal_entity_name]
+    sql_on: ${deel_time_tracking_new.contract_oid} = ${dim_eor_contracts.contract_oid} ;;
+  }
 }
 
 explore: fact_zavvy_assignments {
