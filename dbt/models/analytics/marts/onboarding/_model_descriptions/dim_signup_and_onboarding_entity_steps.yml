@@ -18,7 +18,7 @@ models:
       - name: onboarding_step_id
         description: |
           {{ doc("dim_signup_and_onboarding_entity_steps__onboarding_step_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

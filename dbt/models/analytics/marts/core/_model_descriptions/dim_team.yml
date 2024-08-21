@@ -11,7 +11,7 @@ models:
     columns:
       - name: team_id
         description: "Primary key - the id of every team"
-        tests:
+        data_tests:
           - unique
           - not_null
 

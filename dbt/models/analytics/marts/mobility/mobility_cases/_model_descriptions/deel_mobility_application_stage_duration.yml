@@ -13,7 +13,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("deel_mobility_application_stage_duration__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

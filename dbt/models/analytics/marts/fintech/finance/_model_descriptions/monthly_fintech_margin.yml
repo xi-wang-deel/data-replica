@@ -12,7 +12,7 @@ models:
       - name: monthly_fintech_margin_id
         description: |
           {{ doc("monthly_fintech_margin__monthly_fintech_margin_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

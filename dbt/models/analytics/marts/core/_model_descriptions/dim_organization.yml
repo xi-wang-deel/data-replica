@@ -10,7 +10,7 @@ models:
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -116,7 +116,7 @@ models:
 
       - name: company_size_segment
         description: "Company FTE size. Data coming from Salesforce"
-        tests:
+        data_tests:
           - accepted_values:
               values:
                 [

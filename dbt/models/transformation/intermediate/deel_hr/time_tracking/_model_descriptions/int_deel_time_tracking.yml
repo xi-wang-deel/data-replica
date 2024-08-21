@@ -14,14 +14,14 @@ models:
       - name: deel_time_tracking_id
         description: |
           {{ doc("int_deel_time_tracking__deel_time_tracking_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: contract_oid
         description: |
           {{ doc("int_deel_time_tracking__contract_oid") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: shift_id

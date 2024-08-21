@@ -15,7 +15,7 @@ models:
       - name: unique_pk_id
         description: |
           {{ doc("base_jira_deel_field_history__unique_pk_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

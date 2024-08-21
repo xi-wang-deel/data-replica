@@ -11,7 +11,7 @@ models:
       - name: issue_id
         description: |
           {{ doc("jira_deel_issue__issue_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

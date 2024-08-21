@@ -12,7 +12,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("fact_contracts_payroll_calculations__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -12,7 +12,7 @@ models:
       - name: invoice_id
         description: |
           {{ doc("stg_deel_public__invoicing_service_invoices__invoice_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

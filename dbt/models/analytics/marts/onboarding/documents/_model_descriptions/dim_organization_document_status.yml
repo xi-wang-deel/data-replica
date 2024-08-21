@@ -13,7 +13,7 @@ models:
       - name: dim_organization_document_status_id
         description: |
           {{ doc("dim_organization_document_status__dim_organization_document_status_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

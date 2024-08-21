@@ -9,14 +9,14 @@ models:
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: account_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: account_owner_region

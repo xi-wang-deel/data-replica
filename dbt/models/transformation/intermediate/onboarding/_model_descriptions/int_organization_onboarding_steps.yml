@@ -13,7 +13,7 @@ models:
       - name: onboarding_step_id
         description: |
           {{ doc("int_organization_onboarding_steps__onboarding_step_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -24,7 +24,7 @@ models:
       - name: checklist_type
         description: |
           {{ doc("int_organization_onboarding_steps__checklist_type") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: cs_customer_tier

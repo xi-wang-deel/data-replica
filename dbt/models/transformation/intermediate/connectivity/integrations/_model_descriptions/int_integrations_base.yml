@@ -10,7 +10,7 @@ models:
     columns:
       - name: integration_base_id
         description: '{{ doc("stg_deel_integrations__integrations_base__integration_base_id") }}'
-        tests:
+        data_tests:
           - unique
           - not_null
 

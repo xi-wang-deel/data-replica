@@ -142,7 +142,7 @@ models:
     columns:
       - name: health_plan_id
         description: "Unique ID of a health plan."
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -179,7 +179,7 @@ models:
     columns:
       - name: health_plan_group_id
         description: "Unique health plan group ID."
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -207,7 +207,7 @@ models:
     columns:
       - name: health_provider_id
         description: "Unique health provider ID."
-        tests:
+        data_tests:
           - unique
           - not_null
 

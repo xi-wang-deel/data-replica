@@ -12,7 +12,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_adjustments__adjuster_unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

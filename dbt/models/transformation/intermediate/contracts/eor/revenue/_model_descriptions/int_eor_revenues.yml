@@ -15,6 +15,6 @@ models:
           {{ doc("stg_deel_public__invoice__invoice_id") }}
 
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null

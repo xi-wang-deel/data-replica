@@ -16,7 +16,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_contract_payment_aggregates__contract_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

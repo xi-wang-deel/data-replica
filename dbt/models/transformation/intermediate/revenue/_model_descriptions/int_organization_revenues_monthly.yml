@@ -11,7 +11,6 @@ models:
     columns:
       - name: organization_revenues_monthly_id
         description: "Unique surrogate key."
-        tests:
+        data_tests:
           - unique
           - not_null
- 

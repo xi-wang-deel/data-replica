@@ -18,7 +18,7 @@ models:
       - name: prospect_id
         description: |
           {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: lead_id
@@ -166,7 +166,7 @@ models:
 
       - name: prospect_created_at
         description: Whichever is earliest of lead_created_at and contact_created_at
-        tests:
+        data_tests:
           - not_null
 
       - name: opportunity_created_at
@@ -192,5 +192,3 @@ models:
       - name: is_demandbase_lifecycle_abm_account
         description: |
           {{ doc("salesforce_accounts__is_demandbase_lifecycle_abm_account") }}
-          
-          

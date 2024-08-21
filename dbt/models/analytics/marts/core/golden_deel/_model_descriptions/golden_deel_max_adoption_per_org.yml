@@ -10,7 +10,7 @@ models:
       - name: organization_id
         description: |
           {{ doc("int_golden_deel__golden_deel_history_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

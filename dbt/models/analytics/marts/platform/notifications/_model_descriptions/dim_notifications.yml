@@ -17,7 +17,7 @@ models:
       - name: notification_id
         description: |
           {{ doc("dim_notifications__notification_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

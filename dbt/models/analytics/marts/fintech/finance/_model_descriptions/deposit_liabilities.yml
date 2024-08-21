@@ -12,7 +12,7 @@ models:
       - name: deposits_liability_key
         description: |
           {{ doc("deposit_liabilities__deposits_liability_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -20,7 +20,7 @@ models:
       - name: financial_transaction_id
         description: |
           {{ doc("classified_tms_transactions__financial_transaction_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

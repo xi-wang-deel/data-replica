@@ -16,7 +16,7 @@ models:
       - name: session_date_id
         description: |
           {{ doc("int_amplitude_sessions__session_date_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: utm_source

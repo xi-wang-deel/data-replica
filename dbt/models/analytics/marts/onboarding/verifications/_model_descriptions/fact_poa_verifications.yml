@@ -16,14 +16,14 @@ models:
       - name: poa_verification_id
         description: |
           {{ doc("fact_poa_verifications__poa_verification_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: profile_id
         description: |
           {{ doc("fact_poa_verifications__profile_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: status

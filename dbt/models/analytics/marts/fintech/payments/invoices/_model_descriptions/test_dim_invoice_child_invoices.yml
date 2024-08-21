@@ -48,7 +48,7 @@ models:
       - name: invoice_id
         description: |
           {{ doc("test_dim_invoice_child_invoices__invoice_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

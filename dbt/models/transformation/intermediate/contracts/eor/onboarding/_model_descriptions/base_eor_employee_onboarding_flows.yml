@@ -13,12 +13,12 @@ models:
     columns:
       - name: onboarding_id
         description: ""
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: eor_contract_id
         description: ""
-        tests:
+        data_tests:
           - unique
           - not_null

@@ -14,7 +14,7 @@ models:
       - name: legal_entity_id
         description: |
           {{ doc("dim_ba_benefit_providers_per_country__legal_entity_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

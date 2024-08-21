@@ -10,7 +10,7 @@ models:
     columns:
       - name: deposit_refund_id
         description: "Unique ID of a deposit refund."
-        tests:
+        data_tests:
           - unique
           - not_null
 

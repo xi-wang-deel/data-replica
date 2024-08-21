@@ -11,7 +11,7 @@ models:
       - name: ticket_id
         description: |
           {{ doc("zendesk_support_deel__tickets_history_fact__ticket_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

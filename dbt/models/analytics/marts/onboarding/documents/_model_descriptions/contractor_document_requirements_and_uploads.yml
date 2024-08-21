@@ -12,6 +12,6 @@ models:
     columns:
       - name: unique_key
         description: "Unique identifier of each row"
-        tests:
+        data_tests:
           - unique
           - not_null

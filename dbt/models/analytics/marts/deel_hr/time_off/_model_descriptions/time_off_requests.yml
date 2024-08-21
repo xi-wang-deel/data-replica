@@ -12,7 +12,7 @@ models:
     columns:
       - name: time_off_id
         description: "Unique key for model"
-        tests:
+        data_tests:
           - unique
           - not_null
 

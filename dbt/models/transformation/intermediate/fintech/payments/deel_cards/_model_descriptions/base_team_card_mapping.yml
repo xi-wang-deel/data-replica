@@ -4,6 +4,6 @@ models:
   - name: base_team_card_mapping
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null

@@ -4,6 +4,6 @@ models:
   - name: int_salesforce_opportunity_revenue
     columns:
       - name: opportunity_id
-        tests:
+        data_tests:
           - unique
           - not_null

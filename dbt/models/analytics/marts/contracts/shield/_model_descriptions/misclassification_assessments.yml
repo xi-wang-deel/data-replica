@@ -16,7 +16,7 @@ models:
       - name: misclassification_assessment_id
         description: |
           {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

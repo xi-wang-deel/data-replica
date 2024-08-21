@@ -9,7 +9,7 @@ models:
       the final amount of revenue expected for a given month in a contract level for ic revenues.
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null
 

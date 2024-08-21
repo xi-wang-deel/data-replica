@@ -9,7 +9,7 @@ models:
     columns:
       - name: revenue_stream_id
         description: '{{ doc("revenue_stream_id") }}'
-        tests:
+        data_tests:
           - unique
           - not_null
 

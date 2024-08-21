@@ -12,7 +12,7 @@ models:
     columns:
       - name: balance_diff_id
         description: surrogate unique key generated from financial_account_id and date
-        tests:
+        data_tests:
           - unique
           - not_null
 

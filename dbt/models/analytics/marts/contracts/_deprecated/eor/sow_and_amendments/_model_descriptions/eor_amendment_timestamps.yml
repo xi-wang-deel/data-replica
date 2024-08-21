@@ -16,7 +16,7 @@ models:
       - name: eor_sow_id
         description: |
           Unique SOW (amendment) ID
-        tests:
+        data_tests:
           - unique
           - not_null
 

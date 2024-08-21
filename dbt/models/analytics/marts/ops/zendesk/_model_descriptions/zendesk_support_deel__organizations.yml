@@ -18,7 +18,7 @@ models:
       - name: organization_id
         description: |
           {{ doc("zendesk_support_deel_organizations__organization_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

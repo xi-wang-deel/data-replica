@@ -13,7 +13,7 @@ models:
       - name: ticket_id
         description: |
           {{ doc("int_deel_mobility__application_status_timestamps__ticket_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

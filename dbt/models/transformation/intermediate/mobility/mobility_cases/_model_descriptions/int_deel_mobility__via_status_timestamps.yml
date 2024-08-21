@@ -13,6 +13,6 @@ models:
     columns:
       - name: ticket_id
         description: "Unique Key"
-        tests:
+        data_tests:
           - unique
           - not_null

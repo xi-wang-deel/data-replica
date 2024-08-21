@@ -15,7 +15,7 @@ models:
       - name: cta_id
         description: |
           {{ doc("stg_gainsight_deel__call_to_action__cta_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

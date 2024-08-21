@@ -18,7 +18,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("fact_daily_digest_content__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -15,7 +15,7 @@ models:
       Important to mention that this revenue driver tree just works with the revenue stream eorRevenues as requested per business.
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -28,7 +28,7 @@ models:
           - 1) Negative
           - 2) Positive
           - 3) The same
-        tests:
+        data_tests:
           - accepted_values:
               values: ["1) Negative", "2) Positive", "3) The same"]
 

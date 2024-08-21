@@ -14,7 +14,7 @@ models:
       - name: scope_of_work_id
         description: |
           {{ doc("stg_deel_public__scopes__scope_of_work_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

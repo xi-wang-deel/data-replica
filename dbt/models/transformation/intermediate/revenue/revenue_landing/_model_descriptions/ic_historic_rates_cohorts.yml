@@ -9,7 +9,7 @@ models:
       The revenues generated at ic_revenue_windows feeds this model with revenue amounts.
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null
 

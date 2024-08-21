@@ -9,7 +9,7 @@ models:
     columns:
       - name: referrals_id
         description: "Primary key - the unique identifier for every invitee"
-        tests:
+        data_tests:
           - unique
           - not_null
 

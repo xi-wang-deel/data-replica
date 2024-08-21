@@ -38,7 +38,7 @@ models:
       - name: contract_oid
         description: |
           {{ doc("int_contract_milestone_dates__contract_oid") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

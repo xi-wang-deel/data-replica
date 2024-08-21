@@ -48,7 +48,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("base_zendesk_support_deel__slas__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -12,7 +12,7 @@ models:
 
     columns:
       - name: contract_id
-        tests:
+        data_tests:
           - not_null
 
       - name: shield_msa_datum_id
@@ -22,7 +22,7 @@ models:
       - name: shield_sow_id
         description: |
           {{ doc("deel_public_shield_sow__shield_sow_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

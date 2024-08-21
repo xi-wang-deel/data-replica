@@ -11,7 +11,7 @@ models:
     columns:
       - name: legal_entity_id
         description: "Primary key - The id of each legal entity in deal"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -23,7 +23,7 @@ models:
 
       - name: legal_type
         description: "The legal type of the entity. Accepted values currently are individual and company"
-        tests:
+        data_tests:
           - accepted_values:
               values: ["individual", "company"]
 

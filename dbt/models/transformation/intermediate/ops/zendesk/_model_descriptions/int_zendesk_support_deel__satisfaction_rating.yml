@@ -17,7 +17,7 @@ models:
       - name: ticket_id
         description: |
           {{ doc("zendesk_support_deel_tickets__ticket_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -56,4 +56,3 @@ models:
       - name: csat_inserted_at
         description: |
           {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_inserted_at") }}
-

@@ -13,7 +13,7 @@ models:
       - name: contract_id
         description: |
           {{ doc("int_deel_mobility__contract_visas__contract_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

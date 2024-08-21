@@ -13,7 +13,7 @@ models:
       - name: msa_unique_key
         description: |
           {{ doc("int_contract_msa__msa_unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

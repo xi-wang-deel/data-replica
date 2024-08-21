@@ -28,7 +28,7 @@ models:
       - name: cs_leaderboard_id
         description: |
           {{ doc("cs_leaderboard__cs_leaderboard_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

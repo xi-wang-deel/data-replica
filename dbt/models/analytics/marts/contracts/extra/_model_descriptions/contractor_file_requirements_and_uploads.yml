@@ -11,7 +11,7 @@ models:
     columns:
       - name: unique_key
         description: |
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -15,20 +15,20 @@ models:
       - name: unique_key
         description: |
           {{ doc("fact_ba_benefit_enrollment_history__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: ba_contract_benefit_id
         description: |
           {{ doc("fact_ba_benefit_enrollment_history__ba_contract_benefit_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: month
         description: |
           {{ doc("fact_ba_benefit_enrollment_history__month") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: ba_benefit_provider_id

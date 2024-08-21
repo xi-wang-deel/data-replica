@@ -14,7 +14,7 @@ models:
       - name: channel_month_id
         description: |
           {{ doc("marketing_deel_paid_channels_targets__channel_month_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

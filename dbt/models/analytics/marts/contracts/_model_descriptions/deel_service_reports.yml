@@ -14,7 +14,7 @@ models:
       - name: servicereports_id
         description: |
           {{ doc("stg_deel_public_service_reports__servicereports_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: profile_id

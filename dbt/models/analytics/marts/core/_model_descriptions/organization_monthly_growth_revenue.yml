@@ -11,7 +11,7 @@ models:
     columns:
       - name: organization_monthly_growth_revenue_id
         description: "Unique key for each record"
-        tests:
+        data_tests:
           - unique
           - not_null
 

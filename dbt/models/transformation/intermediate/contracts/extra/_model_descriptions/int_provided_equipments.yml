@@ -14,7 +14,7 @@ models:
       - name: equipment_id
         description: |
           {{ doc("deel_public_equipments__equipment_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

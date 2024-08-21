@@ -10,7 +10,7 @@ models:
     columns:
       - name: company_size_segment
         description: "Primary key, size of the company as populated by the AE in Salesforce"
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -12,7 +12,7 @@ models:
       - name: currency
         description: |
           {{ doc("treasury_fact_fx_exposure__currency") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

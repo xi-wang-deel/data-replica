@@ -16,7 +16,7 @@ models:
       - name: card_balance_id
         description: |
           {{ doc("stg_deel_cards__balances__card_balance_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -4,6 +4,6 @@ models:
   - name: int_salesforce_account_products
     columns:
       - name: account_product_id
-        tests:
+        data_tests:
           - unique
           - not_null

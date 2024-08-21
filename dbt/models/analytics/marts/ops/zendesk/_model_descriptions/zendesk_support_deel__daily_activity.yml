@@ -9,6 +9,6 @@ models:
     columns:
       - name: key
         description: 'Primary Key'
-        tests:
+        data_tests:
           - unique
           - not_null

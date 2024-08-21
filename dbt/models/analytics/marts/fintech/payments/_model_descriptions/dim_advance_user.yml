@@ -12,7 +12,7 @@ models:
       - name: contractor_id
         description: |
           {{ doc("dim_advance_user__contractor_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
     columns:

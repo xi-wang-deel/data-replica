@@ -12,7 +12,7 @@ models:
     columns:
       - name: unique_key
         description: "Unique Key"
-        tests:
+        data_tests:
           - unique
           - not_null
 

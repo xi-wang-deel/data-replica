@@ -10,7 +10,7 @@ models:
       - name: feature_name
         description: |
           {{ doc("int_organization_product_usage_daily__feature_name") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

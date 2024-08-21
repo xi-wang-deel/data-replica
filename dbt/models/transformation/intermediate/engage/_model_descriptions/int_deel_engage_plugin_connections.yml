@@ -13,6 +13,6 @@ models:
       - name: plugin_installation_id
         description: |
           {{ doc("int_deel_engage_plugin_connections__plugin_installation_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null

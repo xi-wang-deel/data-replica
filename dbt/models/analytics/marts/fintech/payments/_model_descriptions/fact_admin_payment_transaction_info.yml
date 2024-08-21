@@ -12,7 +12,7 @@ models:
       - name: payments_transaction_id
         description: |
           {{ doc("stg_deel_admin__payments_transaction_info__payments_transaction_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

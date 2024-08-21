@@ -10,7 +10,7 @@ models:
       - name: organization_id
         description: |
           {{ doc("base_organization__organization_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -626,4 +626,3 @@ models:
       - name: netx_fee
         description: |
           {{ doc("stg_deel_public__organization_payment_terms__netx_fee") }}
-

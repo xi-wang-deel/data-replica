@@ -10,20 +10,20 @@ models:
 
     columns:
       - name: missing_balance_id
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: financial_account_id
         description: |
           {{ doc("treasury_fact_treasury_missing_balances__financial_account_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: balance_id
         description: |
           {{ doc("treasury_fact_treasury_missing_balances__balance_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: balance_creation_status

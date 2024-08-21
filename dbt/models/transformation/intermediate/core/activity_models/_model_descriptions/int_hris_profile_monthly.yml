@@ -10,7 +10,7 @@ models:
         - We utilize incremental modeling to fetch records from the staging layer. This means that we update the current and last completed month on each run. On Wednesdays and Sundays, we execute a full-refresh on this table.
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -81,8 +81,3 @@ models:
       - name: number_of_equity_grants_from_third_party
         description: |
           {{ doc("int_hris_profile_monthly__number_of_equity_grants_from_third_party") }}
-
-
-
-
-

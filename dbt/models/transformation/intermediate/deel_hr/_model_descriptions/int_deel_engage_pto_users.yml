@@ -10,6 +10,6 @@ models:
     columns:
       - name: engage_ninja_profile_id
         description: "Id for each row and profile"
-        tests:
+        data_tests:
           - unique
           - not_null

@@ -6,6 +6,6 @@ models:
       group: data_platform
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - not_null
           - unique

@@ -13,7 +13,7 @@ models:
       - name: contract_id
         description: |
           {{ doc("int_contract_terminations__contract_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -188,4 +188,3 @@ models:
       - name: is_termination_executed
         description: |
           {{ doc("int_contract_terminations__is_termination_executed") }}
-

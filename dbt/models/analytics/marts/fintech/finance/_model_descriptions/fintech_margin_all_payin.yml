@@ -12,7 +12,7 @@ models:
     columns:
       - name: invoice_id
         description: unique invoice id {{ doc("deel_invoicing_line_item__invoice_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -12,7 +12,7 @@ models:
       - name: card_id
         description: |
           {{ doc("stg_deel_cards__cards__card_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

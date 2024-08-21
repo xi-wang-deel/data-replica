@@ -13,7 +13,7 @@ models:
 
       - name: country_code
         description: "Country code (ISO Alpha-2 code)."
-        tests:
+        data_tests:
           - unique
           - not_null
 

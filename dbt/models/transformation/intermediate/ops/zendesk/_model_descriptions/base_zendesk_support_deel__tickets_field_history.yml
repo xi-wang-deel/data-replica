@@ -13,7 +13,7 @@ models:
       - name: ticket_id
         description: |
           {{ doc("zendesk_support_deel_tickets__ticket_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: user_id
@@ -23,7 +23,7 @@ models:
       - name: tickets_field_history_unique_id
         description: |
           {{ doc("base_zendesk_support_deel_tickets_field_history__tickets_field_history_unique_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

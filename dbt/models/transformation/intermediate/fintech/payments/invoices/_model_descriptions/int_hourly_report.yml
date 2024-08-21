@@ -13,7 +13,7 @@ models:
       - name: hourly_report_id
         description: |
           {{ doc("stg_deel_public__hourly_report__hourly_report_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

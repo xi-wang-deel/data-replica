@@ -9,7 +9,7 @@ models:
 
       N/A
 
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - hris_trigger_type_id

@@ -13,7 +13,7 @@ models:
       - name: _session_id
         description: |
           {{ doc("heap_cohere_deel__chatbot_deflection___session_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

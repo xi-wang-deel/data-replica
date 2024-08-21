@@ -6,11 +6,11 @@ models:
       group: revenue
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: currency
-        tests:
+        data_tests:
           - accepted_values:
               values: ["USD"]

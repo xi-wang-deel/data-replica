@@ -10,7 +10,7 @@ models:
       - name: unique_record_id
         description: |
           {{ doc("stg_typeform_deel_api_data__unique_record_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -16,7 +16,7 @@ models:
       - name: misclassification_signal_id
         description: |
           {{ doc("stg_deel_public__misclassification_signals__signal_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

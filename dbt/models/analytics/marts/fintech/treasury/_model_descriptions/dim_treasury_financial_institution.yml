@@ -12,7 +12,7 @@ models:
       - name: financial_institution_id
         description: |
           {{ doc("treasury_dim_treasury_financial_institution__financial_institution_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

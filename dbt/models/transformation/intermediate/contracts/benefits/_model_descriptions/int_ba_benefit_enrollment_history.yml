@@ -4,6 +4,6 @@ models:
   - name: int_ba_benefit_enrollment_history
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null

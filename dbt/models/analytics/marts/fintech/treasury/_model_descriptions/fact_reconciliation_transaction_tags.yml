@@ -12,7 +12,7 @@ models:
       - name: reconciliation_transaction_tag_id
         description: |
           {{ doc("treasury_fact_reconciliation_transaction_tags__reconciliation_transaction_tag_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -11,7 +11,7 @@ models:
       - name: braze_performance_unique_key
         description: |
           {{ doc('braze_performance__braze_performance_unique_key') }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -66,4 +66,3 @@ models:
       - name: banner_dismissals
         description: |
           {{ doc('braze_performance__banner_dismissals') }}
-

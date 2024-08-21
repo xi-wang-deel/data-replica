@@ -9,7 +9,7 @@ models:
     columns:
       - name: success_plan_id
         description: ""
-        tests:
+        data_tests:
           - unique
           - not_null
 

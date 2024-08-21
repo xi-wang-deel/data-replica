@@ -10,7 +10,7 @@ models:
     columns:
       - name: unique_key
         description: "Unique composite key."
-        tests:
+        data_tests:
           - unique
           - not_null
 

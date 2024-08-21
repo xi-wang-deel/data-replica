@@ -13,7 +13,7 @@ models:
       - name: contract_oid
         description: |
           {{ doc("deel_employment_employments__contract_oid") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

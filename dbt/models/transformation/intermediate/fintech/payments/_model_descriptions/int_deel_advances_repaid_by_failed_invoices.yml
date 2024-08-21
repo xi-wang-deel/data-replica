@@ -14,7 +14,7 @@ models:
       - name: advance_id
         description: |
           {{ doc("int_deel_advances_repaid_by_failed_invoices__advance_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

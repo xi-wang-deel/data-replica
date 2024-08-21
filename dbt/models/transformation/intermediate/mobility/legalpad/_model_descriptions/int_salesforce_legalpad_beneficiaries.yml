@@ -11,7 +11,7 @@ models:
       - name: beneficiary_id
         description: |
           {{ doc("beneficiary_id_lp") }}
-        tests:
+        data_tests:
           - unique
           - not_null:
               config:

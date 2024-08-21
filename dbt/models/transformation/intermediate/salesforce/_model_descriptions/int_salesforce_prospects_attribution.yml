@@ -14,7 +14,7 @@ models:
       - name: touchpoint_id
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -86,4 +86,3 @@ models:
       - name: products_of_interest
         description: |
           {{ doc("deel_marketing_sales_prospects__products_of_interest") }}
-          

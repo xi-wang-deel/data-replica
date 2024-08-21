@@ -11,7 +11,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_region_gtm_monthly__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

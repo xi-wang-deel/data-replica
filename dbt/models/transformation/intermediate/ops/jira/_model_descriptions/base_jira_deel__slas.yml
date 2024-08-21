@@ -15,13 +15,13 @@ models:
       - name: issue_id
         description: |
           {{ doc("jira_deel_issue__issue_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: unique_key
         description: |
           {{ doc("base_jira_deel_slas__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

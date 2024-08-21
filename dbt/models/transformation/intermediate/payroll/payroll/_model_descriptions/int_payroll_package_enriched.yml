@@ -12,7 +12,7 @@ models:
       - name: payroll_package_id
         description: |
           {{ doc("stg_deel_public__payroll_packages__payroll_package_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

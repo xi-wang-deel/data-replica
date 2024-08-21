@@ -10,7 +10,7 @@ models:
       - name: date
         description: |
           {{ doc("dim_date__date") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

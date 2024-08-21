@@ -17,13 +17,13 @@ models:
       - name: unique_key
         description: |
           {{ doc("eor_amendment_settings_changelog_snapshot__unique_key") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: amendment_settings_item_id
         description: |
           {{ doc("deel_eor_experience__amendment_settings_items__amendment_settings_item_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

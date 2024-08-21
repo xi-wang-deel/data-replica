@@ -9,7 +9,7 @@ models:
       This model is used for analytics of the automation rate of payment classifications per month.
       The grain of the table is 1 row per payment type per month
 
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - month
@@ -23,7 +23,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("common_fields__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -46,5 +46,5 @@ models:
       - name: month
         description: |
           {{ doc("payment_classifier_automation_rate__month") }}
-        tests:
+        data_tests:
           - not_null

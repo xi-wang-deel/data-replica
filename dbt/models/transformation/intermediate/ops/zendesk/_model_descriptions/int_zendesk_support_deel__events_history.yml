@@ -17,7 +17,7 @@ models:
       - name: ticket_id
         description: |
           {{ doc("zendesk_support_deel_tickets__ticket_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: author_user_id
@@ -27,7 +27,7 @@ models:
       - name: event_history_unique_id
         description: |
           {{ doc("int_zendesk_support_deel_events_history__event_history_unique_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

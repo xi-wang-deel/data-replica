@@ -10,7 +10,7 @@ models:
     columns:
       - name: employee_contract_id
         description: "Employee contract ID - can be joined to fact_contracts where contract_type = 'employee'."
-        tests:
+        data_tests:
           - unique
           - not_null
 

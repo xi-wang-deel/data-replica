@@ -13,7 +13,7 @@ models:
      - name: employment_id
        description: |
          {{ doc("int_gp_employee_onboarding__employment_id") }}
-       tests:
+       data_tests:
          - not_null
          - unique
 

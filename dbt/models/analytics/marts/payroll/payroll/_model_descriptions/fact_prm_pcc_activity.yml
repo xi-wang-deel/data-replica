@@ -12,7 +12,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("fact_prm_pcc_activity__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

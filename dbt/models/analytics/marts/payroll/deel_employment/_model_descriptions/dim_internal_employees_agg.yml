@@ -13,7 +13,7 @@ models:
       - name: month
         description: |
           {{ doc("dim_internal_employees_agg__month") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

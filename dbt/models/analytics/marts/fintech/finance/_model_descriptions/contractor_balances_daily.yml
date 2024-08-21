@@ -12,7 +12,7 @@ models:
       - name: contractor_balances_daily_id
         description: |
           {{ doc("contractor_balances_daily__contractor_balances_daily_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

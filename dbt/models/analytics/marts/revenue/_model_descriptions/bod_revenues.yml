@@ -9,7 +9,7 @@ models:
     columns:
       - name: pkey
         description: "Primary key, generated based on month + category"
-        tests:
+        data_tests:
           - unique
           - not_null
 

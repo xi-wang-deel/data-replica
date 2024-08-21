@@ -12,7 +12,7 @@ models:
       - name: g2n_report_item_id
         description: |
           {{ doc("gross_to_net_payroll_report_items__g2n_report_item_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

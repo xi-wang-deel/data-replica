@@ -20,7 +20,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("sales_product_signals__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

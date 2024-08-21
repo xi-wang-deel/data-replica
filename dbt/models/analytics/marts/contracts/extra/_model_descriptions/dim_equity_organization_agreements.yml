@@ -14,7 +14,7 @@ models:
       - name: equity_organization_agreement_id
         description: |
           {{ doc("stg_deel_public__equity_organization_agreements__equity_organization_agreement_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

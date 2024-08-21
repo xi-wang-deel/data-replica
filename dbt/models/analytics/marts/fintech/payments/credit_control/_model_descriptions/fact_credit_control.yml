@@ -11,7 +11,7 @@ models:
     columns:
       - name: primary_key
         description: "Unique key per each record based on date and invoice_id"
-        tests:
+        data_tests:
           - unique
           - not_null
 

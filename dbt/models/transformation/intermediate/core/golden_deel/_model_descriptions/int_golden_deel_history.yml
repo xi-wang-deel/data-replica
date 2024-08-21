@@ -12,14 +12,14 @@ models:
       - name: golden_deel_history_id
         description: |
           {{ doc("int_golden_deel__golden_deel_history_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: legal_company_name_clean

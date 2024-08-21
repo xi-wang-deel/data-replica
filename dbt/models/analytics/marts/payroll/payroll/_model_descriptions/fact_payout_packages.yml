@@ -13,7 +13,7 @@ models:
       - name: payout_package_id
         description: |
           {{ doc("fact_payout_packages__payout_package_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

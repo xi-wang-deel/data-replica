@@ -13,14 +13,14 @@ models:
       - name: company_user_id
         description: |
           {{ doc("stg_zavvy__company_users__company_user_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: user_id
         description: |
           {{ doc("stg_zavvy__company_users__user_id") }}
-        tests:
+        data_tests:
           - relationships:
               to: ref('stg_zavvy__users')
               field: user_id      

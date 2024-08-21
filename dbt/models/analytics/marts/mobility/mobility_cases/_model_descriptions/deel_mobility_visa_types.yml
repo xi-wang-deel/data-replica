@@ -10,7 +10,7 @@ models:
 
     columns:
       - name: id
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -9,7 +9,7 @@ models:
     columns:
       - name: screening_id
         description: "Primary key - unique id of the screening CDD1"
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -10,6 +10,6 @@ models:
     columns:
       - name: engage_ninja_pto_day_id
         description: "Id for each row and day of PTO"
-        tests:
+        data_tests:
           - unique
           - not_null

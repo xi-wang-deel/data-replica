@@ -11,7 +11,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("fact_payroll_entity_roles_permission__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

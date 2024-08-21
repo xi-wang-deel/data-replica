@@ -12,7 +12,7 @@ models:
       - name: ba_contract_benefit_id
         description: |
           {{ doc("int_ba_benefits__ba_contract_benefit_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

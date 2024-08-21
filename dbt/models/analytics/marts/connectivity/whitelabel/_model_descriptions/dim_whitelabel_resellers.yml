@@ -11,14 +11,14 @@ models:
       - name: pk
         description: |
           {{ doc("common_fields__pk") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: organization_name

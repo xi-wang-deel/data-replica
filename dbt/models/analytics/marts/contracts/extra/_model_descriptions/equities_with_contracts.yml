@@ -14,7 +14,7 @@ models:
       - name: equity_id
         description: |
           {{ doc("stg_deel_public__equities__equity_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: hris_profile_id

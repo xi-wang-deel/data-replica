@@ -8,7 +8,7 @@ models:
       Table has all revenue transaction aggregated by unique identifier (without team split) - Used to compare revenue with Netsuite
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null
 

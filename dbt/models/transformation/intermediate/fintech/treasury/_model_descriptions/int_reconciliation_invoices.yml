@@ -10,7 +10,7 @@ models:
     columns:
       - name: reconciliation_invoice_id
         description: "Primary Key created from 'deel_platform_id','financial_account_id','invoice_id', 'reconciliation_id'"
-        tests:
+        data_tests:
           - unique
           - not_null
 

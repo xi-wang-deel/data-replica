@@ -10,6 +10,6 @@ models:
 
     columns:
       - name: adjustment_request_id
-        tests:
+        data_tests:
           - unique
           - not_null

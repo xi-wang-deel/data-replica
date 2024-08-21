@@ -10,7 +10,7 @@ models:
     columns:
       - name: unique_key
         description: "Unique key - technical."
-        tests:
+        data_tests:
           - unique:
               config:
                 severity: warn

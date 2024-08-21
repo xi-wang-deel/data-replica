@@ -11,7 +11,7 @@ models:
     columns:
       - name: profile_email_id
         description: Primary key, hash of profile id and email address (leads don't have profile_id)
-        tests:
+        data_tests:
           - unique
           - not_null
 

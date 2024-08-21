@@ -12,7 +12,7 @@ models:
     columns:
       - name: contract_action_event_id
         description: The primary key of the table
-        tests:
+        data_tests:
           - unique
           - not_null
 

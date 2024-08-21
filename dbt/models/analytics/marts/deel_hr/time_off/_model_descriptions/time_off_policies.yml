@@ -11,6 +11,6 @@ models:
     columns:
       - name: time_off_policies_id
         description: "Unique key for model"
-        tests:
+        data_tests:
           - unique
           - not_null

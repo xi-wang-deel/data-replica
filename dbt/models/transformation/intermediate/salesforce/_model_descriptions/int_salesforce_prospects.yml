@@ -17,7 +17,7 @@ models:
       - name: prospect_id
         description: |
           {{ doc("deel_marketing_int_salesforce_prospects__prospect_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -200,7 +200,7 @@ models:
       - name: prospect_created_at
         description: |
           {{ doc("deel_marketing_int_salesforce_prospects__prospect_created_at") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: opportunity_created_at

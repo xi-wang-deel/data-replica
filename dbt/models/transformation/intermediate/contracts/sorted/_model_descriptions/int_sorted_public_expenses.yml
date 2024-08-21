@@ -14,7 +14,7 @@ models:
       - name: expense_id
         description: |
           {{ doc("sorted_public__expense_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

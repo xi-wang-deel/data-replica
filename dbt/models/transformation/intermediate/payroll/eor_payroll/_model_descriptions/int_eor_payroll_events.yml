@@ -12,6 +12,6 @@ models:
 
     columns:
       - name: payroll_event_id
-        tests:
+        data_tests:
           - not_null
           - unique

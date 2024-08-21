@@ -10,7 +10,7 @@ models:
       - name: look_id
         description: |
           {{ doc("stg_looker_deel__dashboard_elements__look_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

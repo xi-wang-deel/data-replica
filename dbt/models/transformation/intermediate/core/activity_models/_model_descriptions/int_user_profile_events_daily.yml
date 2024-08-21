@@ -31,7 +31,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_user_profile_events_daily__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

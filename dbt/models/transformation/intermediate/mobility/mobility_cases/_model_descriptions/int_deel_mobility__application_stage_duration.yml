@@ -13,7 +13,7 @@ models:
       - name: id
         description: |
           {{ doc("int_deel_mobility__application_stage_duration__id") }}
-        tests:
+        data_tests:
           - not_null
           - unique:
               where: 'clean_valid_to is null'

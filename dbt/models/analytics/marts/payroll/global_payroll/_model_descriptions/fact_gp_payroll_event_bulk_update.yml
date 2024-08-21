@@ -14,7 +14,7 @@ models:
       - name: payroll_event_bulk_update_log_id
         description: |
           {{ doc("fact_gp_payroll_event_bulk_update__payroll_event_bulk_update_log_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

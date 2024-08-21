@@ -13,7 +13,7 @@ models:
       - name: withdrawal_notification_id
         description: |
           {{ doc("stg_deel_payments__withdrawal_notification__withdrawal_notification_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -32,7 +32,7 @@ models:
       - name: notification_type
         description: |
           {{ doc("stg_deel_payments__withdrawal_notification__notification_type") }}
-        tests:
+        data_tests:
           - accepted_values:
               values:
                 [
@@ -49,7 +49,7 @@ models:
       - name: ops_review_status
         description: |
           {{ doc("stg_deel_payments__withdrawal_notification__ops_review_status") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["PENDING", "IN_PROGRESS", "COMPLETED", "SKIPPED"]
               config:

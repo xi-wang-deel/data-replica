@@ -13,14 +13,14 @@ models:
       - name: eor_contract_id
         description: |
           {{ doc("eor_onboarding_obstacle_flags__eor_contract_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: onboarding_flow_id
         description: |
           {{ doc("eor_onboarding_obstacle_flags__onboarding_flow_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -12,7 +12,7 @@ models:
       - name: page_feedback_id
         description: |
           {{ doc("stg_deel_wiki__page_views__page_view_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -47,4 +47,3 @@ models:
       - name: page_feedback_submitter_name
         description: |
           {{ doc("stg_deel_wiki__users__user_name") }}
-

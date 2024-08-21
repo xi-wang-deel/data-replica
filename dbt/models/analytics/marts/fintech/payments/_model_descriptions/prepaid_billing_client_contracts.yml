@@ -14,7 +14,7 @@ models:
       - name: prepaid_billing_client_contract_id
         description: |
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__prepaid_billing_client_contract_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -37,7 +37,7 @@ models:
       - name: status
         description: |
           {{ doc("stg_deel_public__prepaid_billing_client_contracts__status") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["ACTIVE", "NOT_STARTED", "CANCELLED", "COMPLETED", "TERMINATED"]
 

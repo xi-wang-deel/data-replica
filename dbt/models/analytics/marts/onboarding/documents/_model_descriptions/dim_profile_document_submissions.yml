@@ -13,7 +13,7 @@ models:
       - name: profile_document_submissions_id
         description: |
           {{ doc("dim_profile_document_submissions__profile_document_submissions_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

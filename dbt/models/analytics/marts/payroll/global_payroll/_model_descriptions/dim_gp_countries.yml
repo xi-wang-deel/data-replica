@@ -11,7 +11,7 @@ models:
       - name: alpha_2
         description: |
           {{ doc("dim_gp_countries__alpha_2") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

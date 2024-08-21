@@ -13,6 +13,6 @@ models:
     columns:
       - name: hris_relationship_id
         description: ""
-        tests:
+        data_tests:
           - unique
           - not_null

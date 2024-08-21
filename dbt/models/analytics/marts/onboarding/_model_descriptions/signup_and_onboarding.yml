@@ -10,7 +10,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key - The profile id of the profile - eor, contractor, client"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -19,7 +19,7 @@ models:
 
       - name: profile_type
         description: "The profile type of the user"
-        tests:
+        data_tests:
           - accepted_values:
               values: ["eor", "contractor", "client", "hris", "global_payroll"]
 

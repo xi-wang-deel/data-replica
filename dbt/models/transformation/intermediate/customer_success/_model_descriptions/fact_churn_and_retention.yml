@@ -12,7 +12,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_churn_and_retention__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

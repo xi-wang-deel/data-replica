@@ -17,7 +17,7 @@ models:
       - name: document_review_ai_id
         description: |
           {{ doc("deel_mobility_ai_document_reviews__document_review_ai_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

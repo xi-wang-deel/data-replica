@@ -14,7 +14,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_employment_terms__unique_key") }}
-        tests:
+        data_tests:
             - not_null
             - unique
 
@@ -101,4 +101,3 @@ models:
       - name: seniority_level_clean
         description: |
           {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__seniority_level_clean") }}
-

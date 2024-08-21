@@ -12,7 +12,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("dim_gp_pricing__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

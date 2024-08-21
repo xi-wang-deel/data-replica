@@ -10,7 +10,7 @@ models:
       - name: pk
         description: |
           {{ doc("stg_data_observability__looker_query_history__looker_history_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

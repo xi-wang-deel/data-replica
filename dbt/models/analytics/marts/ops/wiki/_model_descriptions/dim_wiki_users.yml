@@ -13,7 +13,7 @@ models:
       - name: user_id
         description: |
           {{ doc("stg_deel_wiki__users__user_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

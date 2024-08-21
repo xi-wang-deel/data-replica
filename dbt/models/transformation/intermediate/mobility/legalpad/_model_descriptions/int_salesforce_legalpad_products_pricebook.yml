@@ -11,6 +11,6 @@ models:
       - name: product_id
         description: |
           {{ doc("product_id_lp") }}
-        tests:
+        data_tests:
           - unique
           - not_null

@@ -10,18 +10,18 @@ models:
     columns:
       - name: eor_id
         description: "ID of an EOR."
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: eor_profile_id
         description: "Profile ID of an EOR - can be used to join dim_profile table."
-        tests:
+        data_tests:
           - not_null
 
       - name: team_id
         description: "Team ID of an EOR - can be used to join dim_team table."
-        tests:
+        data_tests:
           - not_null
 
       - name: eor_taxdata_id
@@ -35,7 +35,7 @@ models:
 
       - name: legal_entity_id
         description: "ID of a EOR legal entity - can be used to join dim_legal_entity table."
-        tests:
+        data_tests:
           - not_null
 
       - name: billing_legal_entity_id
@@ -43,7 +43,7 @@ models:
 
       - name: country
         description: "Country where EOR operates / is registered."
-        tests:
+        data_tests:
           - not_null
 
       - name: original_eor_management_commission
@@ -51,22 +51,22 @@ models:
 
       - name: is_deel
         description: "Flag - is EOR a Deel entity."
-        tests:
+        data_tests:
           - not_null
 
       - name: is_affiliate
         description: "Flag - is EOR an affiliate."
-        tests:
+        data_tests:
           - not_null
 
       - name: eor_type
         description: "Type of an EOR - deel, partner or affiliate."
-        tests:
+        data_tests:
           - not_null
 
       - name: is_enabled
         description: "Flag indicates if EOR is currently active - can be used to hire employees."
-        tests:
+        data_tests:
           - not_null
 
       - name: has_health_insurance
@@ -86,7 +86,7 @@ models:
 
       - name: is_internal
         description: "Is it EOR for hiring internal Deel employees?"
-        tests:
+        data_tests:
           - not_null
 
       - name: first_payroll_lock
@@ -100,7 +100,7 @@ models:
 
       - name: payroll_cycle_type
         description: "Payroll cycle type - monthly or bimonthly."
-        tests:
+        data_tests:
           - not_null
 
       - name: is_invoice_breakdown_enabled
@@ -108,7 +108,7 @@ models:
 
       - name: pay_day_type
         description: "Type of a pay day - fixed or offset."
-        tests:
+        data_tests:
           - not_null
 
       - name: pay_day
@@ -119,7 +119,7 @@ models:
 
       - name: eor_email
         description: "EOR email."
-        tests:
+        data_tests:
           - not_null
 
       - name: eor_legal_name

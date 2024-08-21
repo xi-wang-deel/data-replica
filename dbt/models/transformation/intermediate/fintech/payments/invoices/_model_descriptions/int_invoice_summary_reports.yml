@@ -13,7 +13,7 @@ models:
       - name: invoice_summary_report_id
         description: |
           {{ doc("stg_external_tables__invoice_summary_reports__invoice_summary_report_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

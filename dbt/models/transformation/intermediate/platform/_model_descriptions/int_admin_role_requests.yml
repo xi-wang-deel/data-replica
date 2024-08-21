@@ -16,7 +16,7 @@ models:
       - name: admin_role_request_id
         description: |
           {{ doc("stg_deel_public__admin_role_requests__admin_role_request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

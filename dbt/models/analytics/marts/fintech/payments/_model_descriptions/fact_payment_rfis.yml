@@ -12,7 +12,7 @@ models:
       - name: rfi_id
         description: |
           {{ doc("fact_payment_rfis__rfi_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

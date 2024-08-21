@@ -15,7 +15,7 @@ models:
       - name: eor_contract_id
         description: |
               {{ doc("stg_deel_public__eor_contracts__eor_contract_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -5,6 +5,6 @@ models:
     description: Base eor compliance document table
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null

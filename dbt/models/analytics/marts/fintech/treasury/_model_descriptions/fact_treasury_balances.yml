@@ -12,7 +12,7 @@ models:
       - name: balance_id
         description: |
           {{ doc("treasury_fact_treasury_balances__balance_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

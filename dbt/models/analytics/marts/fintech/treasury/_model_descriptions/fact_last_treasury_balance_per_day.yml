@@ -12,25 +12,25 @@ models:
       - name: date
         description: |
           {{ doc("treasury_fact_last_treasury_balance_per_day__date") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: created_at
         description: |
           {{ doc("treasury_fact_last_treasury_balance_per_day__created_at") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: balance_id
         description: |
           {{ doc("treasury_fact_last_treasury_balance_per_day__balance_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: creator_type
         description: |
           {{ doc("treasury_fact_last_treasury_balance_per_day__creator_type") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["Admin", "System"]
 
@@ -45,7 +45,7 @@ models:
       - name: balance
         description: |
           {{ doc("treasury_fact_last_treasury_balance_per_day__balance") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: provider
@@ -59,7 +59,7 @@ models:
       - name: currency
         description: |
           {{ doc("treasury_fact_last_treasury_balance_per_day__currency") }}
-        tests:
+        data_tests:
           - not_null:
               config:
                 severity: warn
@@ -75,6 +75,6 @@ models:
       - name: balance_monthly_phase
         description: |
           {{ doc("treasury_fact_last_treasury_balance_per_day__balance_monthly_phase") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["First", "Last", "null"]

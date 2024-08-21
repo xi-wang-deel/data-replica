@@ -39,7 +39,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_all_contracts_activity__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -58,7 +58,7 @@ models:
       - name: contract_oid
         description: |
           {{ doc("int_contract_milestone_dates__contract_oid") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: client_profile_id

@@ -12,7 +12,7 @@ models:
       - name: async_task_id
         description: |
           {{ doc("fact_g2n_generation__async_task_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

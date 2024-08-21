@@ -7,6 +7,6 @@ models:
     description: Profile to org mapping
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null

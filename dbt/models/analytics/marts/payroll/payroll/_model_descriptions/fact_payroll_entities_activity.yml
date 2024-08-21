@@ -12,6 +12,6 @@ models:
       - name: unique_key
         description: |
           Primary key. Concatenation of payroll_event_id and calendar date
-        tests:
+        data_tests:
           - unique
           - not_null

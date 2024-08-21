@@ -11,6 +11,6 @@ models:
       - name: opportunity_line_item_id
         description: |
           {{ doc("opportunity_line_item_id_lp") }}
-        tests:
+        data_tests:
           - unique
           - not_null

@@ -25,7 +25,7 @@ models:
       - name: process_document_submission_id
         description: |
           {{ doc("deel_mobility_process_document_submissions__process_document_submission_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

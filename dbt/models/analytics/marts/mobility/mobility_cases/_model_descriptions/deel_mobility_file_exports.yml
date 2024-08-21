@@ -14,7 +14,7 @@ models:
       - name: file_export_id
         description: |
           {{ doc("deel_mobility_file_exports__file_export_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -49,4 +49,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("deel_mobility_file_exports__updated_at") }}
-

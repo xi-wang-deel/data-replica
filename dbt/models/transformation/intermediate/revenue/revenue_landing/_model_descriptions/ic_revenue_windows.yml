@@ -9,7 +9,7 @@ models:
       generated for each contract in the past 3 months.
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -48,4 +48,3 @@ models:
       - name: has_m3_revenue
         description: |
           {{ doc("ic_revenue_windows__has_m3_revenue") }}
- 

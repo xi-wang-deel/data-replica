@@ -9,7 +9,7 @@ models:
     columns:
       - name: unique_key
         description: "Primary key"
-        tests:
+        data_tests:
           - not_null
           - unique
 

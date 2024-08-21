@@ -10,5 +10,5 @@ models:
     columns:
       - name: accounting_period
         description: Month the expenses were recognized
-        tests:
+        data_tests:
           - not_null

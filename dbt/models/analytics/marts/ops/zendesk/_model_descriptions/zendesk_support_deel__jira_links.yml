@@ -9,7 +9,7 @@ models:
       Table links many-to-many ZD tickets & JIRA Issues and therefore has no primary key.
     columns:
       - name: link_id
-        tests:
+        data_tests:
           - not_null
           - unique
 

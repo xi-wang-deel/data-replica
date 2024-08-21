@@ -12,14 +12,14 @@ models:
     columns:
       - name: deel_hr_custom_usage_id
         description: "Unique identifier of each row"
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: custom_field_id
         description: |
           {{ doc("deel_public_custom_fields__custom_field_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: default_value

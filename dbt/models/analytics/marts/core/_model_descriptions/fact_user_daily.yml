@@ -10,7 +10,7 @@ models:
       - name: unique_id
         description: |
           {{ doc("fact_user_daily__unique_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

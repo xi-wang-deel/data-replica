@@ -7,7 +7,7 @@ models:
     description: |
       This model is for storing all document statuses for an organization, including those that are requested but not submitted
 
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - organization_id
@@ -21,6 +21,6 @@ models:
       - name: unique_key
         description: |
           {{ doc("dim_organization_all_document_status__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique

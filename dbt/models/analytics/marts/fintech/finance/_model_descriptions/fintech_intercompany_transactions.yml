@@ -12,7 +12,7 @@ models:
       - name: intercompany_transaction_id
         description: |
           {{ doc("treasury_intercompany_transactions__intercompany_transaction_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

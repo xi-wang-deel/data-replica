@@ -9,7 +9,7 @@ models:
       Payroll event level table storing expected dates and actual dates of each payroll event (cycle)
     columns:
       - name: payroll_event_id
-        tests:
+        data_tests:
           - not_null
           - unique
 

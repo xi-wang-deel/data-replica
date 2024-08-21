@@ -16,7 +16,7 @@ models:
       - name: onboarding_case_id
         description: |
           {{ doc("int_front_deel_messages__onboarding_case_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

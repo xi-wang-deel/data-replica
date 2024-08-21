@@ -14,7 +14,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_gp_customer_deliverables__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

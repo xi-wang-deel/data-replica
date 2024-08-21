@@ -4,6 +4,6 @@ models:
   - name: int_partnership_managers
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null

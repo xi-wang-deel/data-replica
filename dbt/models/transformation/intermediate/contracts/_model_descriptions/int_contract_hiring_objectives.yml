@@ -4,6 +4,6 @@ models:
   - name: int_contract_hiring_objectives
     columns:
       - name: contract_id
-        tests:
+        data_tests:
           - unique
           - not_null

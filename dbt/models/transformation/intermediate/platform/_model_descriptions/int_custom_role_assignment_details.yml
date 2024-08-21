@@ -11,7 +11,7 @@ models:
       - name: organization_audit_event_id
         description: |
           {{ doc("int_custom_role_assignment_details__organization_audit_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

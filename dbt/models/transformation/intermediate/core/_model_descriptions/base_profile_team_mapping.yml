@@ -5,7 +5,7 @@ models:
     config:
       group: data_platform
     description: Profile to team mapping per day
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - date

@@ -6,7 +6,7 @@ models:
       group: connectivity
     description: |
       This model returns API requests (calls) to Deel API, with one row per request.
-    tests:
+    data_tests:
       - dbt_utils.equal_rowcount: # to check if incremental run is correct
             compare_model: ref('int_datadog_external_api_logs')
             config:
@@ -16,7 +16,7 @@ models:
       - name: request_id
         description: |
           {{ doc("stg_api__raw_datadog_logs__request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

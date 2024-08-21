@@ -12,7 +12,7 @@ models:
       - name: payment_method_validation_id
         description: |
           {{ doc("stg_deel_payments__method_validations__payment_method_validation_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

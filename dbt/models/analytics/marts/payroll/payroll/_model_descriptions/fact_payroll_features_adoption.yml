@@ -13,7 +13,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("fact_payroll_features_adoption__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

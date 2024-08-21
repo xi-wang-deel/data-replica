@@ -6,6 +6,6 @@ models:
     columns:
       - name: account_id
         description: account identifier in Salesforce
-        tests:
+        data_tests:
           - not_null
           - unique

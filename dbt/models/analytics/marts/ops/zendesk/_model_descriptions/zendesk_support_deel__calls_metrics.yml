@@ -8,6 +8,6 @@ models:
       Model Description: Call metrics aggregates and structures data related to call metrics, providing various identifiers, string attributes, numeric values, and timestamps relevant to each call.
     columns:
       - name: call_metric_id
-        tests:
+        data_tests:
           - not_null
           - unique

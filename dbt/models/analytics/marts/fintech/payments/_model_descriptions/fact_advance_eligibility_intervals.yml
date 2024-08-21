@@ -13,7 +13,7 @@ models:
       - name: eligibility_check_id
         description: |
           {{ doc("stg_deel_public__advance_eligibility_intervals__eligibility_check_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

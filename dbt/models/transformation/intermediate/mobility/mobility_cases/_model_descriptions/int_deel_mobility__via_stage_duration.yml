@@ -11,7 +11,7 @@ models:
       - name: id
         description: |
           {{ doc("deel_mobility_visa_immigration_assessments__id") }}
-        tests:
+        data_tests:
           - not_null
           - unique:
               where: "clean_valid_to is null"
@@ -19,7 +19,7 @@ models:
       - name: status
         description: |
           {{ doc("deel_mobility_visa_immigration_assessments__status") }}
-        tests:
+        data_tests:
           - accepted_values:
               config:
                 severity: warn
@@ -41,6 +41,6 @@ models:
       - name: is_last_stage
         description: |
           {{ doc("int_deel_mobility_via_stage_duration__is_last_stage") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ['TRUE', 'FALSE']

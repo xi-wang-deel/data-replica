@@ -13,7 +13,7 @@ models:
 
     columns:
       - name: partner_relationship_id
-        tests:
+        data_tests:
           - not_null
           - unique
         description: |
@@ -82,4 +82,3 @@ models:
       - name: partner_account_name
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_name") }}  
-

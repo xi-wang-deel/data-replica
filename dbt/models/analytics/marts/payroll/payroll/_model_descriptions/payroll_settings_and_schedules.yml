@@ -12,7 +12,7 @@ models:
       - name: payroll_settings_id
         description: |
           {{ doc("deel_employment__payroll_settings__payroll_settings_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -10,19 +10,19 @@ models:
     columns:
       - name: onboarding_id
         description: "Unique Onboarding ID."
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: eor_contract_id
         description: "EOR contract ID that allows to join to fact_eor_contracts table."
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: current_step
         description: "Currently active step."
-        tests:
+        data_tests:
           - not_null
 
       - name: is_completed

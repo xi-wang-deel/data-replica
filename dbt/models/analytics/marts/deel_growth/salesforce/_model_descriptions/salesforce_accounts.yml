@@ -14,7 +14,7 @@ models:
       - name: account_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

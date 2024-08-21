@@ -13,7 +13,7 @@ models:
       - name: primary_key
         description: |
           {{ doc("monthly_cards_costs__primary_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

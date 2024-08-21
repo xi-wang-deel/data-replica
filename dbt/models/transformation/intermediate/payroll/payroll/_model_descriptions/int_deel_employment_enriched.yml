@@ -14,7 +14,7 @@ models:
       - name: employment_id
         description: |
           {{ doc("int_deel_employment_enriched__employment_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

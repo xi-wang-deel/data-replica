@@ -9,7 +9,7 @@ models:
 
       This table contains the actions that are part of a workflow
 
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - hris_workflow_id

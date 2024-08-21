@@ -14,7 +14,7 @@ models:
       - name: status_id
         description: |
           {{ doc("jira_deel_status__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

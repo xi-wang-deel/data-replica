@@ -15,7 +15,7 @@ models:
       - name: peo_organization_application_id
         description: |
           {{ doc("stg_deel_peo__peo_organization_applications__peo_organization_application_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -26,7 +26,7 @@ models:
       - name: organization_id
         description: |
           {{ doc("stg_deel_peo__peo_organization_applications__organization_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

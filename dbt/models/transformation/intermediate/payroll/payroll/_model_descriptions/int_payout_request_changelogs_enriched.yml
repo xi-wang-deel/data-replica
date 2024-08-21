@@ -13,7 +13,7 @@ models:
       - name: payout_request_changelogs_id
         description: |
           {{ doc("int_payout_request_changelogs_enriched__payout_request_changelogs_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

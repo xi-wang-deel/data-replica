@@ -10,6 +10,6 @@ models:
     columns:
       - name: deel_pto_request_id
         description: "Id for each row and PTO request"
-        tests:
+        data_tests:
           - unique
           - not_null

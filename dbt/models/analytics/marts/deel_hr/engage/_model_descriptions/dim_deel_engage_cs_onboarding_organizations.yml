@@ -11,7 +11,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("dim_deel_engage_cs_onboarding_organizations__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

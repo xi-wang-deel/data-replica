@@ -14,14 +14,14 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_contract_requirements__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: contract_requirement_id
         description: |
           {{ doc("deel_public_contract_requirements__contract_requirement_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: deel_fillable_template_id

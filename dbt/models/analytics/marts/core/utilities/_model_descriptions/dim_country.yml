@@ -10,7 +10,7 @@ models:
       - name: alpha_2
         description: |
           {{ doc("int_country__alpha_2") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

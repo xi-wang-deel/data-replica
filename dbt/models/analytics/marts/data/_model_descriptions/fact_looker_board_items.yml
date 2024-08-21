@@ -18,7 +18,7 @@ models:
       - name: board_item_id
         description: |
           {{ doc("stg_looker_deel__board_items__board_item_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

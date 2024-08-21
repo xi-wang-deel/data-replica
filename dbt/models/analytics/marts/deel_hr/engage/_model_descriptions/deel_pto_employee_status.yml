@@ -15,14 +15,14 @@ models:
       - name: profile_id
         description: |
           {{ doc("stg_deel_public__profile__profile_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: employee_deel_email
         description: |
           {{ doc("roots_engage_ninja_users__email") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

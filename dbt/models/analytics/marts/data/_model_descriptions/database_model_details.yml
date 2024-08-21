@@ -9,7 +9,7 @@ models:
     columns:
       - name: unique_key
         description: "Unique key created from table_id and table_db"
-        tests:
+        data_tests:
           - unique
           - not_null
 

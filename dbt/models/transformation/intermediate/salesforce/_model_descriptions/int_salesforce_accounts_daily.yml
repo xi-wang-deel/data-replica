@@ -12,7 +12,7 @@ models:
       - name: account_date_id
         description: |
           {{ doc("int_salesforce_accounts_daily__account_date_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: partition_date

@@ -12,7 +12,7 @@ models:
       - name: provider_settings_id
         description: |
           {{ doc("stg_deel_payments__provider_settings__provider_settings_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

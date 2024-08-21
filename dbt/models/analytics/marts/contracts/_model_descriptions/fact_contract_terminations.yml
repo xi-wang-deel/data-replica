@@ -13,7 +13,7 @@ models:
       - name: contract_id
         description: |
           {{ doc("int_contract_terminations__contract_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -12,7 +12,7 @@ models:
       - name: user_id
         description: |
           {{ doc("stg_looker_deel_users__user_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

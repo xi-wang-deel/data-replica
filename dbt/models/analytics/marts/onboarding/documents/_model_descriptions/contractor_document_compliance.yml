@@ -12,6 +12,6 @@ models:
     columns:
       - name: contractor_profile_id
         description: "Unique identifier of each row and of the Contractor"
-        tests:
+        data_tests:
           - unique
           - not_null

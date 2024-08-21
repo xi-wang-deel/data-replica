@@ -7,7 +7,7 @@ models:
 
       This model stores event data from Amplitude. 
 
-    tests:
+    data_tests:
       - dbt_utils.recency:
           field: event_at
           datepart: day
@@ -18,6 +18,6 @@ models:
       - name: event_uuid
         description: |
           {{ doc("stg_amplitude_events__event_uuid") }}
-        tests:
+        data_tests:
           - unique
           - not_null

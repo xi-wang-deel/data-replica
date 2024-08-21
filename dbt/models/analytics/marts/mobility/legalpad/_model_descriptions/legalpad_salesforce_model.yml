@@ -11,6 +11,6 @@ models:
       - name: sf_model_surrogate_key
         description: |
           {{ doc("sf_model_surrogate_key_lp") }}
-        tests:
+        data_tests:
           - unique
           - not_null

@@ -14,7 +14,7 @@ models:
       - name: payroll_event_id
         description: |
           {{ doc("fact_payroll_cycles__payroll_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

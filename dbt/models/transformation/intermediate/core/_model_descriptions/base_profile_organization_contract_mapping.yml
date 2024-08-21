@@ -5,7 +5,7 @@ models:
     config:
       group: data_platform
     description: Profile to org mapping, including contracts
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - profile_id

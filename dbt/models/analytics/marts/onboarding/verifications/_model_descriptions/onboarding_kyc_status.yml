@@ -13,7 +13,7 @@ models:
       - name: signup_profile_id
         description: |
           {{ doc("onboarding_kyc_status__signup_profile_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

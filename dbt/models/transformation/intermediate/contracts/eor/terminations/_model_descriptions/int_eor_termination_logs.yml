@@ -14,5 +14,5 @@ models:
       - name: transition_log_id
         description: |
           {{ doc("stg_deel_eor_experience__termination_transition_logs_transition_log_id") }}
-        tests:
+        data_tests:
           - not_null

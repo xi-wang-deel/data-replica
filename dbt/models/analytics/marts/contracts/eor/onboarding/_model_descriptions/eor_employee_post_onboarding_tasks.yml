@@ -14,13 +14,13 @@ models:
       - name: eor_contract_id
         description: |
           {{ doc("stg_deel_public__eor_contracts__eor_contract_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: unique_key
         description: |
           Unique key based on eor_contract_id and task_name
-        tests:
+        data_tests:
           - unique
           - not_null
 

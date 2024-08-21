@@ -14,14 +14,14 @@ models:
       - name: eor_deposit_unique_id
         description: |
           {{ doc("organization_eor_deposit_rules__eor_deposit_unique_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
           {{ doc("stg_deel_public__organization_eor_deposit_rules__organization_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: organization_name

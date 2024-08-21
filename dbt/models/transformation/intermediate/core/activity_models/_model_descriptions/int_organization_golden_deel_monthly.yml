@@ -10,7 +10,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_organization_golden_deel_monthly__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -12,7 +12,7 @@ models:
       - name: transaction_diff_id
         description: |
           {{ doc("deel_treasury__financial_account_balances_transaction_diffs__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

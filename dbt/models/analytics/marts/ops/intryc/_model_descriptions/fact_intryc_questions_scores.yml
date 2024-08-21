@@ -12,7 +12,7 @@ models:
       - name: evaluation_score_id
         description: |
           {{ doc("stg_intryc_deel__evaluations_questions_scores__evaluation_score_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

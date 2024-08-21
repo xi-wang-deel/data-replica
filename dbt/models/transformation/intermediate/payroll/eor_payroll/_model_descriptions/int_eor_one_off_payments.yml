@@ -12,6 +12,6 @@ models:
 
     columns:
       - name: one_off_payment_id
-        tests:
+        data_tests:
           - not_null
           - unique

@@ -14,7 +14,7 @@ models:
       - name: legal_entity_id
         description: |
           {{ doc("dim_signup_and_onboarding_entities__legal_entity_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -11,7 +11,7 @@ models:
       - name: sync_id
         description: |
           {{ doc("fact_integration_syncs__sync_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

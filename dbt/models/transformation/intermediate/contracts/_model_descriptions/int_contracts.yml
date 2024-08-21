@@ -12,7 +12,7 @@ models:
       - name: contract_id
         description: |
           {{ doc("stg_deel_public__contract__contract_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -1151,4 +1151,3 @@ models:
       - name: seniority_level_clean
         description: |
           {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__seniority_level_clean") }}
-

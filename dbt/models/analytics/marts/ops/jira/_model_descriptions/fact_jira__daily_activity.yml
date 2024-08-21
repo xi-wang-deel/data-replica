@@ -11,7 +11,7 @@ models:
       - name: key
         description: |
           {{ doc("int_jira_deel__agent_issues_daily_activity__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

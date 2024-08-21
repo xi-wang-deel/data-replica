@@ -11,7 +11,7 @@ models:
       - name: time_off_activity_id
         description: |
           {{ doc("time_off_activity__time_off_activity_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

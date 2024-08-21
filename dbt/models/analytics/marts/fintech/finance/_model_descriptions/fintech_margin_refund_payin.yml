@@ -11,7 +11,7 @@ models:
     columns:
       - name: payin_refund_id
         description: model unique key
-        tests:
+        data_tests:
           - not_null
           - unique
 

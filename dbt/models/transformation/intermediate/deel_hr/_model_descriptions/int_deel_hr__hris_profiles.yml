@@ -15,7 +15,7 @@ models:
       - name: hris_profile_id
         description: |
           {{ doc("deel_public_hris_profiles__hris_profile_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

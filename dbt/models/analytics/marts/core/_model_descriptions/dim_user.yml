@@ -11,7 +11,7 @@ models:
     columns:
       - name: user_id
         description: "Primary key - Unique id for each user"
-        tests:
+        data_tests:
           - unique
           - not_null
 

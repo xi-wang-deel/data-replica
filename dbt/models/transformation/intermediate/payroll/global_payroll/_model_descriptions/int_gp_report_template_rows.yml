@@ -12,7 +12,7 @@ models:
       - name: payroll_report_item_template_row_id
         description: |
           {{ doc("int_gp_report_template_rows__payroll_report_item_template_row_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

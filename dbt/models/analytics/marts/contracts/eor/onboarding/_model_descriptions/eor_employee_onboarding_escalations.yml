@@ -14,7 +14,7 @@ models:
     - name: escalation_event_id
       description: |
         {{ doc("deel_eor_experience__onboarding_escalations__escalation_event_id") }}
-      tests:
+      data_tests:
         - unique
         - not_null
 

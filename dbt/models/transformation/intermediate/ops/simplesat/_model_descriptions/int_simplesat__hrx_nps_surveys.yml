@@ -15,7 +15,7 @@ models:
       - name: id
         description: |
           {{ doc("stg_simplesat_simplesat__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

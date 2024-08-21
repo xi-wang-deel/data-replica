@@ -101,7 +101,7 @@ models:
       - name: ticket_agent_day_key
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ticket_agent_day_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

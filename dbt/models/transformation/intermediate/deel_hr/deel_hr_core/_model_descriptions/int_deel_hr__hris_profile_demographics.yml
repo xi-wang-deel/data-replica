@@ -15,7 +15,7 @@ models:
       - name: unique_record_id
         description: |
           {{ doc("int_deel_hr__unique_record_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

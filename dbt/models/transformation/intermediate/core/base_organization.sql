@@ -1,4 +1,4 @@
--- base_organization
+-- base_organization.sql
 
 {{ config(
     materialized = 'table',

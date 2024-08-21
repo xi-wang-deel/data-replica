@@ -7,7 +7,7 @@ models:
       - name: engage_org_profile_id
         description: |
           {{ doc("int_deel_engage_deel_org_chart__engage_org_profile_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

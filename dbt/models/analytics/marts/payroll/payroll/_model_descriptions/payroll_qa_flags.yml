@@ -12,7 +12,7 @@ models:
       - name: unique_key
         description: |
           Unique Key generated using dbt_utils.generate_surrogate_key macro with fields calendar_date and flag_id
-        tests:
+        data_tests:
           - unique
           - not_null
 

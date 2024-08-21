@@ -11,7 +11,7 @@ models:
       - name: pk
         description: |
           {{ doc("fact_looker_dashboard_element_fields__pk") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

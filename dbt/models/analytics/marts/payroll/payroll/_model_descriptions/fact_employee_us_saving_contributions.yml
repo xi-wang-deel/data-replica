@@ -14,7 +14,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("fact_employee_us_saving_contributions__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
     

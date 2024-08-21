@@ -12,7 +12,7 @@ models:
       - name: reconciliation_id
         description: |
           {{ doc("treasury_int_treasury_reconciliations__reconciliation_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

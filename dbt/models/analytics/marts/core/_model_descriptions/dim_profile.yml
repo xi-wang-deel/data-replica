@@ -9,7 +9,7 @@ models:
     columns:
       - name: profile_id
         description: "Primary key - Id of the profile. It has to be unique"
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -42,7 +42,7 @@ models:
 
       - name: domain_type
         description: "Is the domain professional of private."
-        tests:
+        data_tests:
           - accepted_values:
               values: ["private_domain", "professional_domain"]
 
@@ -115,13 +115,13 @@ models:
 
       - name: team_status
         description: "The status of the team belonging. Accepted values are team_member, no_team, team_owner (manager)"
-        tests:
+        data_tests:
           - accepted_values:
               values: ["team_member", "no_team", "team_owner"]
 
       - name: org_status
         description: "The status of the organization belonging. Accepted values are org_member, org_owner, no_org"
-        tests:
+        data_tests:
           - accepted_values:
               values: ["org_member", "org_owner", "no_org"]
 
@@ -165,7 +165,7 @@ models:
 
       - name: advance_user_type
         description: "Type of the advance usage. Accepted values are : no advances, repeat (when multiple advances), one-time (got advance only once)"
-        tests:
+        data_tests:
           - accepted_values:
               values: ["no advances", "repeat", "one-time"]
 
@@ -180,7 +180,7 @@ models:
 
       - name: user_source_type
         description: "Source of the user. Currently the source might be : referral and firstbase"
-        tests:
+        data_tests:
           - accepted_values:
               values: ["referral", "firstbase"]
 

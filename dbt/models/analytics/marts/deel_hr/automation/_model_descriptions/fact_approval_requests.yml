@@ -13,7 +13,7 @@ models:
       - name: approval_request_id
         description: |
           {{ doc("int_approval_requests__approval_request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

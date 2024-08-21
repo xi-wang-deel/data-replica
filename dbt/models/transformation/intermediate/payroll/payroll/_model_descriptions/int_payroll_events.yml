@@ -12,7 +12,7 @@ models:
       - name: payroll_event_id
         description: |
           {{ doc("int_payroll_events__payroll_event_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -10,7 +10,7 @@ models:
     columns:
       - name: unique_key
         description: Surrogate key generated with the fields "activity_date" and "contract_oid"
-        tests:
+        data_tests:
           - not_null
           - unique
 

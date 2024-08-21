@@ -16,7 +16,7 @@ models:
       - name: balance_transaction_id
         description: |
           {{ doc("int_deel_billing_credits_in__balance_transaction_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: organization_id

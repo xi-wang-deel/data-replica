@@ -4,6 +4,6 @@ models:
   - name: int_salesforce_opportunity_line_items
     columns:
       - name: line_item_id
-        tests:
+        data_tests:
           - unique
           - not_null

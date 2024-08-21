@@ -19,7 +19,7 @@ models:
       - name: integration_uuid
         description: |
           {{ doc("stg_deel_integrations__integrations__integration_uuid") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

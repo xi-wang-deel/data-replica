@@ -12,12 +12,12 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_deel_mobility_via_stage_duration__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: id
         description: |
           {{ doc("deel_mobility_visa_immigration_assessments__id") }}
-        tests:
+        data_tests:
           - not_null

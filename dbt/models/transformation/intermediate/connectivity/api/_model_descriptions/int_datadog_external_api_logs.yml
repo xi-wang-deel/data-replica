@@ -11,7 +11,7 @@ models:
       - name: request_id
         description: |
           {{ doc("stg_api__raw_datadog_logs__request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

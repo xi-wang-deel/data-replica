@@ -14,7 +14,7 @@ models:
       - name: contract_id
         description: |
 
-        tests:
+        data_tests:
           - not_null
 
       - name: shield_msa_datum_id

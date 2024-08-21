@@ -15,7 +15,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("deel_marketing_int_attribution__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: touchpoint_id

@@ -13,7 +13,7 @@ models:
       - name: employment_payroll_event_id
         description: |
           {{ doc("fact_payroll_processing__employment_payroll_event_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

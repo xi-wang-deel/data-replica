@@ -4,6 +4,6 @@ models:
   - name: int_contract_addresses
     columns:
       - name: contract_address_id
-        tests:
+        data_tests:
           - unique
           - not_null

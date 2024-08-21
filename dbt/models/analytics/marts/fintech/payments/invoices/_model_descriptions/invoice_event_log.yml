@@ -12,7 +12,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("invoice_event_log__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -13,7 +13,7 @@ models:
       - name: webhook_id
         description: |
           {{ doc("deel_oauth2__webhooks__webhook_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

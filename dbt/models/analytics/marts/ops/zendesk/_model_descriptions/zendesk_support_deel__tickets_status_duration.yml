@@ -10,7 +10,7 @@ models:
     columns:
       - name: ticket_id
         description: PK
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: closed_status_duration_hours

@@ -8,7 +8,7 @@ models:
     columns:
       - name: revenue_key
         description: Revenue surrogate key
-        tests:
+        data_tests:
           - unique:
               config:
                 severity: warn

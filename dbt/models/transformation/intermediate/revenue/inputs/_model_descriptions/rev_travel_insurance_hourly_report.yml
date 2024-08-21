@@ -4,6 +4,6 @@ models:
   - name: rev_travel_insurance_hourly_report
     columns:
       - name: report_id
-        tests:
+        data_tests:
           - unique
           - not_null

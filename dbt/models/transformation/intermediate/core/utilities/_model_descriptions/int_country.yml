@@ -6,6 +6,6 @@ models:
       group: data_platform
     columns:
       - name: alpha_2
-        tests:
+        data_tests:
           - unique
           - not_null

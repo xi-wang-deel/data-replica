@@ -13,7 +13,7 @@ models:
       - name: profile_step_id
         description: |
           {{ doc("dim_signup_and_onboarding_profile_steps__profile_step_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

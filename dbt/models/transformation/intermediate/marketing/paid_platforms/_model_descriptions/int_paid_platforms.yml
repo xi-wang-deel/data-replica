@@ -12,6 +12,6 @@ models:
       - name: date_campaign_country_id
         description: |
           {{ doc("int_paid_platforms__date_campaign_country_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null

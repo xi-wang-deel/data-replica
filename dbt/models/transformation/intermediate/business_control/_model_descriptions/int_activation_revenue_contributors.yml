@@ -7,6 +7,6 @@ models:
       This model flags the months that each contract contract was a revenue contributor and their activation/deactivation.
     columns:
       - name: revenue_activation_key
-        tests:
+        data_tests:
           - unique
           - not_null

@@ -11,7 +11,7 @@ models:
     columns:
       - name: background_checks_retention_id
         description: "Unique key for each record"
-        tests:
+        data_tests:
           - unique
           - not_null
 

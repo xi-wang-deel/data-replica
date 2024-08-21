@@ -12,7 +12,7 @@ models:
       - name: payment_id
         description: |
           {{ doc("stg_deel_payments__payment__payment_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -51,7 +51,7 @@ models:
       - name: status
         description: |
           {{ doc("stg_deel_payments__payment__status") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["NEW", "PENDING", "PROCESSING", "FAILED", "SUCCEEDED"]
               config:

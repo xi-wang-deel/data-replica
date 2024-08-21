@@ -12,6 +12,6 @@ models:
       - name: vitally_object_id
         description: |
           {{ doc("int_vitally_objects__vitally_object_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null

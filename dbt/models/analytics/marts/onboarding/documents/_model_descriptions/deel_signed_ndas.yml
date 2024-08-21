@@ -4,6 +4,6 @@ models:
   - name: deel_signed_ndas
     columns:
       - name: hris_profile_id
-        tests:
+        data_tests:
           - unique
           - not_null

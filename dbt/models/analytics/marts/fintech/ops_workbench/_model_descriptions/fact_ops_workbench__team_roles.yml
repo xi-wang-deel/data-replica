@@ -20,7 +20,7 @@ models:
       - name: team_user_id
         description: |
           {{ doc("fact_ops_workbench__team_roles__team_user_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

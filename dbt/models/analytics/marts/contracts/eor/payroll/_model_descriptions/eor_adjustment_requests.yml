@@ -11,6 +11,6 @@ models:
     columns:
       - name: adjustment_request_id
         description: Unique key to identify single adjustment request
-        tests:
+        data_tests:
           - unique
           - not_null

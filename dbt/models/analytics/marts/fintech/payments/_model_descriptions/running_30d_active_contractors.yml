@@ -15,6 +15,6 @@ models:
       - name: unique_key
         description: |
           {{ doc("common_fields__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null

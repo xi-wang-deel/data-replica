@@ -13,7 +13,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("fact_zavvy_assignments__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -12,7 +12,7 @@ models:
       - name: automation_approval_result_id
         description: |
           {{ doc("stg_deel_public__automation_approval_results__automation_approval_result_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

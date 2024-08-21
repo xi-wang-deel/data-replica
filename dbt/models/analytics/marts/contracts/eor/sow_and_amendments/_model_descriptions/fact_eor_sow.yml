@@ -11,13 +11,13 @@ models:
     columns:
       - name: eor_sow_id
         description: "Unique EOR SOW ID"
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: eor_contract_id
         description: "EOR contract ID that allows to join to fact_eor_contracts table."
-        tests:
+        data_tests:
           - not_null
 
       - name: employee_template_id
@@ -37,7 +37,7 @@ models:
 
       - name: created_at
         description: "Timestamp when SOW record was created."
-        tests:
+        data_tests:
           - not_null
 
       - name: updated_at

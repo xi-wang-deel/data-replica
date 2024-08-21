@@ -11,14 +11,14 @@ models:
       possibly optimise it
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: run_date
         description: |
           {{ doc("dbt_monitoring_alerts__run_date") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: model

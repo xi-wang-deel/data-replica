@@ -9,7 +9,7 @@ models:
       we are able to have an idea about the probability of payments in a given day.
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null
 

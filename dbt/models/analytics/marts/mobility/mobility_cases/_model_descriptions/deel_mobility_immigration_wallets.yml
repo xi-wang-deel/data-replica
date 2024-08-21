@@ -25,7 +25,7 @@ models:
       - name: immigration_wallet_id
         description: |
           {{ doc("deel_mobility_immigration_wallets__immigration_wallet_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

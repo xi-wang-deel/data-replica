@@ -13,7 +13,7 @@ models:
       - name: auto_billing_configuration_id
         description: |
           {{ doc("stg_deel_public__auto_billing_configurations__auto_billing_configuration_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -15,14 +15,14 @@ models:
       - name: unique_key
         description: |
           {{ doc("eor_redline_requests__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: redline_request_id
         description: |
           {{ doc("deel_eor_experience__contract_redline_request__redline_request_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: redline_request_status
@@ -56,7 +56,7 @@ models:
       - name: redline_request_item_id
         description: |
           {{ doc("deel_eor_experience__contract_redline_request_item__redline_request_item_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: redline_request_item_settings_id

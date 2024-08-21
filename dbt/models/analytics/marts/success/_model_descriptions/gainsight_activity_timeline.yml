@@ -11,7 +11,7 @@ models:
       - name: activity_timeline_id
         description: |
           {{ doc("stg_gainsight_deel__activity_timeline__activity_timeline_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

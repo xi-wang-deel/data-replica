@@ -13,7 +13,7 @@ models:
       - name: month
         description: |
           {{ doc("manual_screenings_per_active_contractor__month") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

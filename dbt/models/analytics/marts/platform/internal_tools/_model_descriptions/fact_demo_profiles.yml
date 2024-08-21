@@ -13,7 +13,7 @@ models:
       - name: demo_profile_id
         description: |
           {{ doc("fact_demo_profiles__demo_profile_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

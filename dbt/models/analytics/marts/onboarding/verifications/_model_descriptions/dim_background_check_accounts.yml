@@ -13,7 +13,7 @@ models:
         - name: background_check_account_id
           description: |
             {{ doc("dim_background_check_accounts__background_check_account_id") }}
-          tests:
+          data_tests:
             - unique
             - not_null
 

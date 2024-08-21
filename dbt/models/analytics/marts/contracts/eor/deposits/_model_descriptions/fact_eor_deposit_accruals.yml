@@ -10,7 +10,7 @@ models:
     columns:
       - name: deposit_accrual_id
         description: "Unique ID of a deposit accrual."
-        tests:
+        data_tests:
           - unique
           - not_null
 

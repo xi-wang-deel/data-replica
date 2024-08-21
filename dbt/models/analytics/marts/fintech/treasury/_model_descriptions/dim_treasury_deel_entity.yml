@@ -12,7 +12,7 @@ models:
       - name: treasury_legal_entity_id
         description: |
           {{ doc("treasury_dim_treasury_deel_entity__treasury_legal_entity_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

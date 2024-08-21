@@ -10,7 +10,7 @@ models:
     - name: country_ticket_id
       description: |
         {{ doc("zendesk_support_deel__country_tickets__country_ticket_id") }}
-      tests:
+      data_tests:
         - unique
         - not_null
 
@@ -49,4 +49,3 @@ models:
     - name: zendesk_employee_country
       description: |
         {{ doc("zendesk_support_deel__country_tickets__zendesk_employee_country") }}
-

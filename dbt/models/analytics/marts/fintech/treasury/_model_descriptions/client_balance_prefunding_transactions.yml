@@ -14,7 +14,7 @@ models:
       - name: client_balance_transaction_id
         description: |
           {{ doc("stg_deel_public__client_balance_transactions__client_balance_transaction_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

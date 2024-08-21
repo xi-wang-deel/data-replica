@@ -14,7 +14,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("deel_hr_hris_change_requests__change_request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

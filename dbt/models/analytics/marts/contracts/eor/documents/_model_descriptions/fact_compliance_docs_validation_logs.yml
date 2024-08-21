@@ -15,7 +15,7 @@ models:
       - name: compliance_doc_validation_id
         description: |
           {{ doc("stg_deel_public__compliance_docs_validation_logs__compliance_doc_validation_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

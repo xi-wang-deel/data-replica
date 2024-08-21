@@ -13,7 +13,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_front_deel_conversation_tag_history__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

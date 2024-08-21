@@ -4,6 +4,6 @@ models:
   - name: int_employee_contract_additional_info
     columns:
       - name: employee_contract_id
-        tests:
+        data_tests:
           - unique
           - not_null

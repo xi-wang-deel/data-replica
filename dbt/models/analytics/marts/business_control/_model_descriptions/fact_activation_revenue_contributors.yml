@@ -9,7 +9,7 @@ models:
       - name: revenue_activation_key
         description: |
           {{ doc("fact_activation_revenue_contributors__revenue_activation_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

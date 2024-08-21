@@ -7,7 +7,7 @@ models:
     columns:
       - name: contract_id
         description: Technical ID
-        tests:
+        data_tests:
           - not_null
 
       - name: admin_dash_link

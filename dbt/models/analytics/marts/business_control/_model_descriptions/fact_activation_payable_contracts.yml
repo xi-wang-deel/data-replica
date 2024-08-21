@@ -10,7 +10,7 @@ models:
       - name: payable_activation_key
         description: | 
           {{ doc("fact_activation_payable_contracts__payable_activation_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

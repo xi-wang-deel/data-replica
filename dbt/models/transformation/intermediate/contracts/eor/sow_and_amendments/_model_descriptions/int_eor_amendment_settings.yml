@@ -14,6 +14,6 @@ models:
       - name: amendment_settings_item_id
         description: |
           {{ doc("deel_eor_experience__amendment_settings_items__amendment_settings_item_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
