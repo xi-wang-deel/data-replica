@@ -62,7 +62,7 @@ existing_product_spine as ( -- Creates a monthly spine per org and existing prod
         from existing_product_fees) as products
     where
         dd.day = 1
-        and dd.date between '2023-06-01' and current_date
+        and dd.date between '2022-06-01' and current_date
 ),
 
 existing_products as ( -- Defines if a product category should be classified as existing (<= 6 months since last payment)
@@ -84,7 +84,7 @@ existing_products as ( -- Defines if a product category should be classified as 
                 sp.interval_month = pf.paid_month
                 and sp.product_category_comp = pf.product_category_comp
                 and sp.organization_id = pf.organization_id
-    qualify sp.interval_month >= '2024-01-01'
+    qualify sp.interval_month >= '2023-01-01'
 ),
 
 products as (

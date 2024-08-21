@@ -9,6 +9,7 @@
 
 with final as (
     select
+        unique_key,
         organization_id,
         account_id,
         product_name_id,
