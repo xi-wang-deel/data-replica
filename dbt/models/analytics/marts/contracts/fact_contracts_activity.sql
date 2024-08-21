@@ -126,6 +126,8 @@ final as (
         aca.worker_name as contractor_name,
         aca.worker_email as contractor_email,
         aca.worker_country as contractor_country,
+        aca.worker_date_of_birth,
+        aca.worker_nationality,
 
         -- Client fields
         -- Fields related to the information about the client profile of the contract.
@@ -137,6 +139,7 @@ final as (
         -- Fields related to the organization that the contract is arranged with.
         aca.company_name,
         aca.hiring_country,
+        aca.organization_country_code,
         aca.company_size_segment,
         aca.company_segment,
         aca.industry,

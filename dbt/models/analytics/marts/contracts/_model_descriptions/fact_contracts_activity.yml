@@ -375,3 +375,15 @@ models:
       - name: annualized_earnings_usd
         description: |
           {{ doc("int_employment_terms__annualized_earnings_usd") }}
+
+      - name: organization_country_code
+        description: |
+          {{ doc("int_contracts__organization_country_code") }}
+
+      - name: worker_date_of_birth
+        description: |
+          {{ doc('deel_hr__hris_profiles__date_of_birth') }}
+
+      - name: worker_nationality
+        description: |
+          {{ doc("deel_public_hris_profiles__nationality") }}

@@ -243,6 +243,8 @@ final as (
         contracts.worker_name,
         contracts.worker_email,
         contracts.worker_country,
+        hris.date_of_birth as worker_date_of_birth,
+        hris.nationality as worker_nationality,
 
         -- Client fields
         contracts.client_name,
@@ -256,6 +258,7 @@ final as (
             iff(contracts.legal_entity_country_code = 'Unknown', null, contracts.legal_entity_country_code),
             contracts.country
         ) as hiring_country,
+        contracts.organization_country_code,
         contracts.company_size_segment,
         contracts.company_segment,
         contracts.industry,
@@ -323,6 +326,8 @@ final as (
                 c.contract_oid = bc.contract_oid
                 and d.date >= bc.created_at
                 and contracts.status not in ('completed', 'user_cancelled', 'cancelled')
+        left join {{ ref('int_hris_profiles') }} as hris
+            on contracts.hris_profile_id = hris.hris_profile_id
     where d.date <= current_date
 )
 
