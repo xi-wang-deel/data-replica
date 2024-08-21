@@ -1,4 +1,4 @@
--- rpt_gainsight_disengaged_clients.sql
+-- rpt_gainsight_disengaged_clients
 
 {{ config(
     materialized = 'table',

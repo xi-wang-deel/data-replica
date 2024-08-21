@@ -125,6 +125,7 @@ jobs:
       DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
       DBT_TARGET_DIR: ${{ github.workspace }}/dbt/target
       CHANGED_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
@@ -160,10 +161,13 @@ jobs:
           echo "$DBT_RUN_CMD"
           eval "$DBT_RUN_CMD"
 
+      - name: dbt runtime check
+        run: |
+          python3 orchestration/dbt_test/dbt_model_runtime_check.py
+
       - name: run core metrics test
         env:
           GITHUB_PULL_REQUEST: ${{ github.event.number }}
-          CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
         run: |
           python3 orchestration/dbt_test/dbt_core_metrics_test.py
 

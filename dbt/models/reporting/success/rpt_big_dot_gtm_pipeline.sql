@@ -1,4 +1,4 @@
--- rpt_big_dot_gtm_pipeline_old.sql
+-- rpt_big_dot_gtm_pipeline_old
 
 {{ config(
     materialized = 'table',
