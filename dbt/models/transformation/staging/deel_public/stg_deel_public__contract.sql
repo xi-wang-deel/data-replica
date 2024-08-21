@@ -128,7 +128,7 @@ with final as (
         additional_information_reviewed_at,
         to_timestamp_ntz(created_at) as created_at,
         to_timestamp_ntz(updated_at) as updated_at,
-
+        _fivetran_synced,
         -- Variant
         data
 

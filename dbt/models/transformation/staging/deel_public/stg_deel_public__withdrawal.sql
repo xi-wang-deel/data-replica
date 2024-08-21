@@ -92,7 +92,7 @@ with final as (
         paid_at,
         created_at,
         updated_at,
-
+        _fivetran_synced,
         -- Semi-structured data
         payload,
         rates

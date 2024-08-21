@@ -158,6 +158,7 @@ with final as (
         created_at,
         updated_at,
         archived_at,
+        _fivetran_synced,
 
         -- Semi-structured data
         dashboard,

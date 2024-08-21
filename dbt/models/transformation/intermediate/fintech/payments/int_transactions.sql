@@ -1,11 +1,12 @@
--- int_transactions.sql
+-- int_transactions
 
 {{
   config(
-    materialized = 'table',
-    schema = 'fintech',
+    materialized = 'incremental',
     unique_key = 'transaction_id',
-    tags = ['hourly']
+    incremental_strategy = 'merge',
+    schema = 'fintech',
+    tags = ['hourly','weekly_full_refresh']
   )
 }}
 
@@ -42,7 +43,8 @@ invoices as (
         team_id,
         contract_id,
         currency_rates,
-        payment_method
+        payment_method,
+        _fivetran_synced
     from {{ ref('stg_deel_public__invoice') }}
 ),
 
@@ -50,7 +52,8 @@ contracts as (
     select
         contract_id,
         team_id,
-        country
+        country,
+        _fivetran_synced
     from {{ ref('stg_deel_public__contract') }}
 ),
 
@@ -108,7 +111,9 @@ joined_cte as (
         t.created_at,
         t.updated_at,
         t.deleted_at,
-        t._fivetran_synced
+        greatest_ignore_nulls(
+            t._fivetran_synced, c._fivetran_synced, i._fivetran_synced, wi._fivetran_synced, wm._fivetran_synced, p._fivetran_synced
+        ) as _fivetran_synced
     from
         transactions as t
         left join invoices as i
@@ -169,12 +174,12 @@ final as (
     from joined_cte as t
         left join team as bt
             on t.team_id = bt.team_id
-    where {{ filter_out_test_data(profile_id_field = 't.profile_id',
-                                contract_id_field = 't.contract_id',
-                                team_id_field = 't.team_id') }}
-
 
 )
 
 select *
 from final
+
+{% if is_incremental() %}
+    where _fivetran_synced >= (select max(_fivetran_synced)::date from {{ this }})
+{% endif %}

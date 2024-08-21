@@ -165,7 +165,7 @@ final as (
                 i.payment_currency = fx2.to_currency
                 and coalesce(i.paid_at, i.updated_at)::date = fx2.conversion_date
     {% if is_incremental() %}
-    where _fivetran_synced >= '{{ max_date }}' -- noqa
+    where i._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}
 
 )
