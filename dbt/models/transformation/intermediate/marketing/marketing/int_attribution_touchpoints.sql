@@ -43,7 +43,7 @@ sf_touches as (
     where
         created_at >= '2023-01-01'
         and
-        utm_source != 'braze' /* filter out braze to avoid double counting of touchpoints */
+        (utm_source != 'braze' or utm_source is null) /* filter out braze to avoid double counting of touchpoints */
 ),
 
 sf_campaigns as (
