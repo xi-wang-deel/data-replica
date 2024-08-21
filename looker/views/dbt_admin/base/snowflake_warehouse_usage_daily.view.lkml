@@ -71,6 +71,12 @@ view: snowflake_warehouse_usage_daily {
     description: ""
   }
 
+  dimension: account_name {
+    type: string
+    sql: ${TABLE}.account_name ;;
+    description: ""
+  }
+
   dimension: credits_used {
     type: number
     sql: ${TABLE}.credits_used ;;
