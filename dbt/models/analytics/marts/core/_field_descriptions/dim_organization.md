@@ -224,11 +224,19 @@ Name of the alliance account's manager, if one exists
 {% enddocs %}
 
 {% docs dim_organization__is_org_equity_enabled %}
-Boolean retuns true if org is an equity enabled org. This is only required for eor employees
+Boolean retuns true if org is an eor equity service enabled org. This is only required for eor employees
+{% enddocs %}
+
+{% docs dim_organization__is_org_enabled_as_deel_grant %}
+Returns true if the org is enabled for deel grant for eor equity service
+{% enddocs %}
+
+{% docs dim_organization__is_org_enabled_as_direct_grant %}
+Returns true if the org is enabled for direct grant for eor equity service
 {% enddocs %}
 
 {% docs dim_organization__org_equity_enabled_at %}
-Timestamp when the org became equity enabled. This is only required for eor employees
+Timestamp when the org became eor equity service enabled. This is only required for eor employees
 {% enddocs %}
 
 {% docs dim_organization__onboarding_check_list_completed_at %}
@@ -258,3 +266,11 @@ Number of GP entities with a payment receipt milestones overdue. An active GP en
 {% docs dim_organization__active_gp_country_codes_list %}
 A list of active GP entities country codes.
 {% enddocs %}
+
+{% docs dim_organization__count_profiles_eligible_for_equity %}
+Number of hris profiles that are equity eligible.
+Profiles are not eligible if any of the below is met:
+- only has active shield contract
+- has active eor contract but the hris profile is not enabled for eor equity service
+{% enddocs %}
+

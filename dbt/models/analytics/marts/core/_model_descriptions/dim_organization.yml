@@ -889,6 +889,42 @@ models:
         description: |
           {{ doc("deel_public__ic_organization_settings__has_enabled_payg_due_date_reminder") }} 
 
+      - name: count_equities
+        description: |
+          {{ doc("base_organization__count_equities") }}
+
+      - name: count_profiles_w_equity
+        description: |
+          {{ doc("base_organization__count_equities") }}
+
+      - name: has_equity
+        description: |
+          {{ doc("base_organization__has_equity") }}
+
+      - name: first_equity_at
+        description: |
+          {{ doc("base_organization__first_equity_enabled_at") }}
+
+      - name: count_profiles_eligible_for_equity
+        description: |
+          {{ doc("dim_organization__count_profiles_eligible_for_equity") }}
+
+      - name: is_org_equity_enabled
+        description: |
+          {{ doc("dim_organization__is_org_equity_enabled") }}
+
+      - name: is_org_enabled_as_deel_grant
+        description: |
+          {{ doc("dim_organization__is_org_enabled_as_deel_grant") }}
+
+      - name: is_org_enabled_as_direct_grant
+        description: |
+          {{ doc("dim_organization__is_org_enabled_as_direct_grant") }}
+
+      - name: org_equity_enabled_at
+        description: |
+          {{ doc("dim_organization__org_equity_enabled_at") }}
+
       - name: netx_fee
         description: |
           {{ doc("stg_deel_public__organization_payment_terms__netx_fee") }}

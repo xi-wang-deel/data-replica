@@ -208,6 +208,16 @@ org_ent_nam as (
         country_code in ('US', 'CA')
 ),
 
+-- Number of workers that are equity eligible
+equity_eligible_workers as (
+    select
+        organization_id,
+        count(distinct hris_profile_id) as count_profiles_eligible_for_equity
+    from {{ ref('int_hris_profiles') }}
+    where is_hris_profile_equity_eligible = true
+    group by 1
+),
+
 --------- Payroll and Payment Milestones -------------
 payroll_payment_milestones as (
     select
@@ -345,6 +355,7 @@ final as (
         -- Equity Counts
         base_organization.count_equities,
         base_organization.count_profiles_w_equity,
+        equity_eligible_workers.count_profiles_eligible_for_equity,
 
         -- Active Contracts Stats
         active_contract_stats.count_total_contracts_active,
@@ -456,9 +467,11 @@ final as (
         base_organization.is_deel_shield_enabled,
         base_organization.is_usp_enabled,
         base_organization.has_equity,
+        eeo.is_enabled as is_org_equity_enabled, -- enabling is only necessary for eor employees
+        coalesce(eeo.is_enabled_as_deel_grant, null) as is_org_enabled_as_deel_grant,
+        coalesce(eeo.is_enabled_as_direct_grant, null) as is_org_enabled_as_direct_grant,
         base_organization.is_eor_early_invoice_enabled,
         base_organization.is_whitelabel_enabled,
-        eeo.is_enabled as is_org_equity_enabled, -- enabling is only necessary for eor employees
         ios.has_enabled_milestone_due_date_reminder,
         ios.has_enabled_payg_due_date_reminder,
 
@@ -573,6 +586,8 @@ final as (
             on base_organization.organization_id = ccebo.organization_id
         left join {{ ref('stg_deel_public__equity_enabled_organizations') }} as eeo
             on base_organization.organization_id = eeo.organization_id
+        left join equity_eligible_workers as equity_eligible_workers
+            on base_organization.organization_id = equity_eligible_workers.organization_id
         left join organization_onboarding as oo
             on base_organization.organization_id = oo.organization_id
         left join payroll_payment_milestones as ppm

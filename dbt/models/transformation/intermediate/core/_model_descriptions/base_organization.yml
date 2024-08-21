@@ -121,18 +121,6 @@ models:
         description: |
           {{ doc("int_golden_deel__company_size_segment") }}
 
-      - name: count_entities
-        description: |
-          {{ doc("base_organization__count_entities") }}
-
-      - name: count_equities
-        description: |
-          {{ doc("base_organization__count_equities") }}
-
-      - name: count_profiles_w_equity
-        description: |
-          {{ doc("base_organization__count_profiles_w_equity") }}
-
       - name: credit_control_email
         description: |
           {{ doc("base_organization__credit_control_email") }}
@@ -290,10 +278,6 @@ models:
       - name: is_hris_direct_employee_payroll_data_collection_enabled
         description: |
           {{ doc("deel_public_organization__is_hris_direct_employee_payroll_data_collection_enabled") }}
-
-      - name: is_equity_enabled
-        description: |
-          {{ doc("base_organization__is_equity_enabled") }}
 
       - name: is_global_payroll_enabled
         description: |
@@ -511,10 +495,6 @@ models:
         description: |
           {{ doc("base_organization__first_due_date") }}
 
-      - name: first_equity_enabled_at
-        description: |
-          {{ doc("base_organization__first_equity_enabled_at") }}
-
       - name: first_payment_date
         description: |
           {{ doc("base_organization__first_payment_date") }}
@@ -623,6 +603,27 @@ models:
         description: |
           {{ doc("deel_public_organization__whitelabel_enabled_at") }}
 
+      - name: count_entities
+        description: |
+          {{ doc("base_organization__count_entities") }}
+
+      - name: count_profiles_w_equity
+        description: |
+          {{ doc("base_organization__count_profiles_w_equity") }} 
+
+      - name: is_equity_enabled
+        description: |
+          {{ doc("base_organization__is_equity_enabled") }}
+
+      - name: first_equity_at
+        description: |
+          {{ doc("base_organization__first_equity_enabled_at") }}           
+
+      - name: has_equity
+        description: |
+          {{ doc("base_organization__has_equity") }}
+
       - name: netx_fee
         description: |
           {{ doc("stg_deel_public__organization_payment_terms__netx_fee") }}
+

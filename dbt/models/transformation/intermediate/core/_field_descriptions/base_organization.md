@@ -67,6 +67,10 @@ Equity count
 Profile count with equities
 {% enddocs %}
 
+{% docs base_organization__has_equity %}
+Indicates whether any worker of the organization has any equity grant
+{% enddocs %}
+
 {% docs base_organization__credit_control_email %}
 ""
 {% enddocs %}

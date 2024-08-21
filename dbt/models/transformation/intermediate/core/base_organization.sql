@@ -369,6 +369,7 @@ msa_first_client_signature_date as (
     group by 1
 ),
 
+-- Number of workers that has equity grant
 equity_by_org as (
     select
         organization_id,
@@ -376,7 +377,7 @@ equity_by_org as (
         count(distinct hris_profile_id) as count_profiles_w_equity,
         coalesce(count(distinct equity_id) > 1, false) as has_equity,
         min(created_at) as first_equity_at
-    from {{ ref('int_equities') }}
+    from {{ ref('stg_deel_public__equities') }}
     group by 1
 ),
 
