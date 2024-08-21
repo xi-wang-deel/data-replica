@@ -14,7 +14,7 @@ with upsell_check as (
     select
         opportunity_id,
         rank() over (partition by account_id order by close_date asc) as deal_num,
-        coalesce(deal_num > 1, false) as is_upsell_deal
+        deal_num > 1 as is_upsell_deal
     from {{ ref("stg_salesforce_legalpad__opportunity") }}
     where stage_name = 'Closed Won'
 ),

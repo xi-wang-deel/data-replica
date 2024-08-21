@@ -10,7 +10,7 @@
   )
 }}
 
-with subs_and_cases as (
+with final as (
     select
         submissions.submission_id,
         submissions.sub_name,
@@ -36,6 +36,4 @@ with subs_and_cases as (
             on cases.sf_case_id = submissions.case_id
 )
 
-select *
-from subs_and_cases
-order by subs_and_cases.sub_name asc
+select * from final

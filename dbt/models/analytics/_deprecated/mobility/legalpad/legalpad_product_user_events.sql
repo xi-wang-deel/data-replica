@@ -5,6 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'product_legalpad',
+    enabled = false,
     tags = ['legalpad_product']
   )
 }}

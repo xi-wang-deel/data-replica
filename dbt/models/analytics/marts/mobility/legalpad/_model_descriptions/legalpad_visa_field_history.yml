@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: legalpad_visa_field_history
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model is for storing transformed field visa history
+
+    columns:
+      - name: case_history_record_id
+        description: 'unique key'
+        tests:
+          - unique
+          - not_null

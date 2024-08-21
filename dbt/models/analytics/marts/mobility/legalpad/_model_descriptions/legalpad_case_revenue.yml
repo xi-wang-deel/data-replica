@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: legalpad_case_revenue
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
-
-      DEV Owner: 
-
       This model is for storing transformed data from Legalpad Salesforce that includes two records for each case. One record for 75% case completion, and one record for case final decision.
 
     columns:

@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: legalpad_opportunities_with_product_line_items
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans
-
-      DEV Owner: Elijah Evans
-
       This model is for storing Legalpad Sales opportunity with product line item data from Salesforce.
 
     columns:

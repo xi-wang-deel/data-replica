@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: legalpad_salesforce_contacts
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans
-
-      DEV Owner: Elijah Evans
-
       This model is for storing Legalpad Sales contact data from Salesforce.
 
     columns:
