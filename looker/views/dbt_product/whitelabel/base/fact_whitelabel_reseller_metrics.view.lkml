@@ -37,13 +37,15 @@ view: fact_whitelabel_reseller_metrics {
     description: "The id of each organization in the Deel platform"
   }
 
-  dimension_group: reporting_month {
+  dimension_group: reporting {
     type: time
     timeframes: [
-      month
-    ]
+      month,
+      quarter,
+      year
+     ]
     sql: ${TABLE}.reporting_month ;;
-    description: "The month of reporting."
+    description: "The reporting month / quarter / year."
   }
 
   dimension: revenue_usd {
