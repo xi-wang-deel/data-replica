@@ -23,7 +23,6 @@ view: fact_payroll_implement_quality_score {
              handover_status,
              handover_outcome
       from DBT_POSTGRES_RDS.DIM_LEGAL_ENTITY
-      where handover_status is not null
       ),
       merge_query as (
       select f.*,
