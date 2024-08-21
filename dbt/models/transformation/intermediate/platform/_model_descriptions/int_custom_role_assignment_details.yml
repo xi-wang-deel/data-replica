@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: int_custom_role_assignment_details
+    config:
+      group: deelhr_engage_onboarding
     description:  |
-        Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
-        
         This table contains the details of custom role assignments and creations
 
     columns:
