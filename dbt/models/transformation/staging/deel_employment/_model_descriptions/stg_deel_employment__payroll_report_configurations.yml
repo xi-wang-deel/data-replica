@@ -12,7 +12,7 @@ models:
       - name: payroll_report_configurations_id
         description: |
           {{ doc("stg_deel_employment__payroll_report_configurations__payroll_report_configurations_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

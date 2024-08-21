@@ -14,14 +14,14 @@ models:
       - name: draft_quote_id
         description: |
           {{ doc("stg_deel_public__draft_quotes__draft_quote_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: contract_id
         description: |
           {{ doc("stg_deel_public__draft_quotes__contract_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: created_by_profile_id

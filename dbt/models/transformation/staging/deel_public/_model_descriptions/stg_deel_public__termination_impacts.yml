@@ -12,7 +12,7 @@ models:
       - name: termination_impact_id
         description: |
           {{ doc("stg_deel_public__termination_impacts__termination_impact_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

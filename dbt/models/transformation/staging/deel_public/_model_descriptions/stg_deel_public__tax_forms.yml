@@ -14,7 +14,7 @@ models:
       - name: tax_form_id
         description: |
           {{ doc("deel_public_tax_forms__tax_form_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -14,7 +14,7 @@ models:
       - name: transition_log_id
         description: |
           {{ doc("deel_eor_experience__amendment_transition_logs__transition_log_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

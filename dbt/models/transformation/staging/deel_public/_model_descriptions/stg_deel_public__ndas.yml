@@ -12,7 +12,7 @@ models:
       - name: nda_id
         description: |
           {{ doc("deel_public_ndas__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

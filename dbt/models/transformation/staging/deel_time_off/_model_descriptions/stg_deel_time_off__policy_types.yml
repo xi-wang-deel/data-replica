@@ -14,7 +14,7 @@ models:
       - name: policy_type_id
         description: |
           {{ doc("deel_time_off_policy_type__policy_type_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

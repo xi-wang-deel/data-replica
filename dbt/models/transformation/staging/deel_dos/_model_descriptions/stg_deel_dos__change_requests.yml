@@ -12,6 +12,6 @@ models:
     columns:
       - name: change_request_id
         description: "unique key"
-        tests:
+        data_tests:
           - unique
           - not_null

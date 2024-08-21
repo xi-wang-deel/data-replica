@@ -14,7 +14,7 @@ models:
       - name: ready_report_template_id
         description: |
           {{ doc("stg_deel_public__ready_reports_templates__ready_report_template_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

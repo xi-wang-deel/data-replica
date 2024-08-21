@@ -140,6 +140,6 @@ models:
       - name: audit_history_key
         description: |
           {{ doc("api_zendesk_support_deel__ticket_audit_event_history__audit_history_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null

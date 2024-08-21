@@ -12,7 +12,7 @@ models:
       - name: gp_gl_chart_account_id
         description: |
           {{ doc("stg_deel_employment__global_ledger_chart_accounts__gp_gl_chart_account_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

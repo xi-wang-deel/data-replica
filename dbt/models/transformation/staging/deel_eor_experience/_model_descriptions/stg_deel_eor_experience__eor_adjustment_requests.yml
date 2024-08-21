@@ -13,6 +13,6 @@ models:
     columns:
       - name: adjustment_request_id
         description: "Unique id for each row"
-        tests:
+        data_tests:
           - unique
           - not_null

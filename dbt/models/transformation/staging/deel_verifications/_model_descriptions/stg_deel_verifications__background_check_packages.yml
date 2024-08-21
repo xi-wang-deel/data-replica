@@ -14,7 +14,7 @@ models:
       - name: package_id
         description: |
           {{ doc("stg_deel_verifications__background_check_packages__package_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

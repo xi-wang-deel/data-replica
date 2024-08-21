@@ -14,7 +14,7 @@ models:
       - name: candidate_offer_id
         description: |
             {{ doc("stg_deel_vms__candidate_offers__candidate_offer_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

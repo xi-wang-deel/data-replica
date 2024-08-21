@@ -12,14 +12,14 @@ models:
       - name: data_dump_id
         description: |
           {{ doc("stg_deel_public__invoice_data_dumps__data_dump_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: invoice_id
         description: |
           {{ doc("stg_deel_public__invoice_data_dumps__invoice_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

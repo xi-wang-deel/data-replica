@@ -15,14 +15,14 @@ models:
       - name: organization_payment_terms_id
         description: |
           {{ doc("stg_deel_public__organization_payment_terms__organization_payment_terms_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
           {{ doc("stg_deel_public__organization_payment_terms__organization_id") }}
-        tests:
+        data_tests:
           - unique:
               where: "netx_status = 'ACTIVE'"
           - not_null
@@ -54,4 +54,3 @@ models:
       - name: netx_fee
         description: |
           {{ doc("stg_deel_public__organization_payment_terms__netx_fee") }}
-          

@@ -14,7 +14,7 @@ models:
       - name: pricing_ic_contract_id
         description: |
           {{ doc("deel_public_pricing_ic_contract__pricing_ic_contract_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

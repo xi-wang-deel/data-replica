@@ -10,7 +10,7 @@ models:
       - name: reconciliation_id
         description: |
           {{ doc("deel_treasury__treasury__reconciliations__reconciliation_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

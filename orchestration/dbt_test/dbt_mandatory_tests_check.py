@@ -59,7 +59,7 @@ def check_mandatory_test(changed_files: list, is_ci: bool):
                 has_tests = False
                 for model in model_config.get('models', []):
                     for column in model.get('columns', []):
-                        tests = column.get('tests', [])
+                        tests = column.get('data_tests', [])
                         # For instances where we add an 'where' clause, we treat as dict
                         unique_test = any(
                             test == "unique" or (isinstance(test, dict) and "unique" in test) for test in tests)

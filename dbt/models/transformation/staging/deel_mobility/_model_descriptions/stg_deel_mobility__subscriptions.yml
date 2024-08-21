@@ -11,10 +11,10 @@ models:
       Table storing Deel Mobility subscription data
     columns:
       - name: subscription_id
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: contract_oid
-        tests:
+        data_tests:
           - not_null

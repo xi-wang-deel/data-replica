@@ -12,7 +12,7 @@ models:
       - name: global_ledger_log_id
         description: |
           {{ doc("stg_deel_employment__global_ledger_logs__global_ledger_log_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

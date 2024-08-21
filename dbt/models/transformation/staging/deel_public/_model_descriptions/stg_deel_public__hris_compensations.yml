@@ -14,7 +14,7 @@ models:
       - name: hris_compensation_id
         description: |
           {{ doc("stg_deel_public__hris_compensations__hris_compensation_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -10,7 +10,7 @@ models:
       - name: financial_institution_id
         description: |
           {{ doc("deel_treasury__institutions__financial_institution_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

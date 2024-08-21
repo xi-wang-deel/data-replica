@@ -14,7 +14,7 @@ models:
       - name: domain_product_name
         description: |
           {{ doc("stg_google_sheets_deel__map_primary_product__domain_product_name") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

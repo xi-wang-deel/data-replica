@@ -12,18 +12,18 @@ models:
 
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: termination_status_id
         description: |
           {{ doc("stg_deel_eor_experience__termination_flow_status_termination_status_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: termination_flow_id
         description: |
           {{ doc("stg_deel_eor_experience__termination_flow_status_termination_flow_id") }}
-        tests:
+        data_tests:
           - not_null

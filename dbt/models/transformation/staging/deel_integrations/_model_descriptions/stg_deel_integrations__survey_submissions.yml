@@ -12,20 +12,20 @@ models:
       - name: survey_submission_id
         description: |
           {{ doc("stg_deel_integrations__survey_submissions__survey_submission_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
           {{ doc("stg_deel_integrations__survey_submissions__organization_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: user_id
         description: |
           {{ doc("stg_deel_integrations__survey_submissions__user_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: variant

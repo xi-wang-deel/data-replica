@@ -14,7 +14,7 @@ models:
       - name: equity_organization_agreement_id
         description: |
           {{ doc("stg_deel_public__equity_organization_agreements_hris_profiles__equity_organization_agreement_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: hris_profile_id
@@ -22,6 +22,6 @@ models:
           {{ doc("stg_deel_public__equity_organization_agreements_hris_profiles__hris_profile_id") }}
 
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null

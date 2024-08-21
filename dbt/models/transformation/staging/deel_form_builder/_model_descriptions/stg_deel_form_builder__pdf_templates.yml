@@ -13,7 +13,7 @@ models:
       - name: pdf_template_id
         description: |
           {{ doc("stg_deel_form_builder__pdf_templates__pdf_template_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: creator_profile_public_id

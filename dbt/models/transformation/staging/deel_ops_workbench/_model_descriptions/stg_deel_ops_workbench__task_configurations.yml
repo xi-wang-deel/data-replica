@@ -12,7 +12,7 @@ models:
       - name: task_configuration_id
         description: |
           {{ doc("stg_deel_ops_workbench__task_configurations__task_configuration_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

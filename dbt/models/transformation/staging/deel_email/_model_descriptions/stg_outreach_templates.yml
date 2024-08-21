@@ -4,6 +4,6 @@ models:
   - name: stg_outreach_templates
     columns:
       - name: template_id
-        tests:
+        data_tests:
           - unique
           - not_null

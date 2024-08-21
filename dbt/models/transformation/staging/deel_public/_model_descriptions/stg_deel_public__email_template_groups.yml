@@ -12,7 +12,7 @@ models:
       - name: email_template_group_id
         description: |
           {{ doc("stg_deel_public__email_template_groups__email_template_group_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

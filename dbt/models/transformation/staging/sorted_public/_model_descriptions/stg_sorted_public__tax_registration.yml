@@ -14,7 +14,7 @@ models:
       - name: tax_registration_id
         description: |
           {{ doc("sorted_public__tax_registration_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

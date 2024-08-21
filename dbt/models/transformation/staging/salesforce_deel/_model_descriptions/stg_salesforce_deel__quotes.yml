@@ -17,7 +17,7 @@ models:
       - name: opportunity_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

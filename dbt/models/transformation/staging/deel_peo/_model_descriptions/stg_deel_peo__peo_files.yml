@@ -13,7 +13,7 @@ models:
       - name: peo_file_id
         description: |
           {{ doc("stg_deel_peo__peo_files__peo_file_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

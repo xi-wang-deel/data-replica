@@ -11,36 +11,36 @@ models:
       - name: id
         description: |
           {{ doc("machine_learning_deel__client_scoring_predictions_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
           {{ doc("machine_learning_deel__client_scoring_predictions_organization_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: month
         description: |
           {{ doc("machine_learning_deel__client_scoring_predictions_month") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: prediction
         description: |
           {{ doc("machine_learning_deel__client_scoring_predictions_prediction") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: probability
         description: |
           {{ doc("machine_learning_deel__client_scoring_predictions_probability") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: saved_at
         description: |
           {{ doc("machine_learning_deel__client_scoring_predictions_saved_at") }}
-        tests:
+        data_tests:
           - not_null

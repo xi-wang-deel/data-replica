@@ -15,7 +15,7 @@ models:
       - name: pk
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__pk") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -10,7 +10,7 @@ models:
       - name: folder_id
         description: |
           {{ doc("stg_looker_deel__folders__folder_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -117,4 +117,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_looker_deel__folders___fivetran_synced") }}
-

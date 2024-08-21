@@ -14,7 +14,7 @@ models:
       - name: equity_grant_type_id
         description: |
           {{ doc("deel_public_equity_grant_types__equity_grant_type_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -15,7 +15,7 @@ models:
       - name: sub_ledger_account_id
         description: |
           {{ doc("stg_deel_payroll_processing_api__sub_ledger_account__sub_ledger_account_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -42,5 +42,3 @@ models:
       - name: status
         description: |
           {{ doc("stg_deel_payroll_processing_api__sub_ledger_account__status") }}
-
-

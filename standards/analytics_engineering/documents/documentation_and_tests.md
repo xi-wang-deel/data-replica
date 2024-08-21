@@ -131,7 +131,7 @@ seeds:
       - name: country_code
         description: |
           {{ doc("country_codes__country_code") }}
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: country_name
@@ -164,7 +164,7 @@ snapshots:
       - name: id
         description: |
           {{ doc("deel_mobility_applications__id") }}
-        tests:
+        data_tests:
           - unique:
               where: "dbt_valid_to is null"
           - not_null
@@ -191,7 +191,7 @@ Example test from `withdrawal_notification.yml`:
           The withdrawal notification type:
           * UPDATE - Payment provider submitted a payment update, usually the status.
           * RFI - Payment provider is requesting additional documents from the recipient to execute the payout.
-        tests:
+        data_tests:
           - accepted_values:
               values: ['UPDATE', 'RFI']
               config:
@@ -220,15 +220,15 @@ models:
   - name: orders
     columns:
       - name: order_id
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: status
-        tests:
+        data_tests:
           - accepted_values:
               values: ['placed', 'shipped', 'completed', 'returned']
       - name: customer_id
-        tests:
+        data_tests:
           - relationships:
               to: ref('customers')
               field: id
@@ -294,7 +294,7 @@ To add this test to a column, you can simply specify the name of the test under 
 - name: rate
   description: |
     {{ doc("api_forex__rate") }}
-  tests:
+  data_tests:
     - warn_if_value_has_negatives
 ```
 </details>

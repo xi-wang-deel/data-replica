@@ -12,7 +12,7 @@ models:
       - name: custom_value_id
         description: |
           {{ doc("stg_deel_ops_workbench__custom_field_values__custom_value_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

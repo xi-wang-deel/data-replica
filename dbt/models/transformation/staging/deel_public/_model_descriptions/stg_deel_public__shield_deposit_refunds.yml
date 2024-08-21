@@ -14,7 +14,7 @@ models:
       - name: shield_deposit_refund_id
         description: |
           {{ doc("deel_public__shield_deposit_refunds__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

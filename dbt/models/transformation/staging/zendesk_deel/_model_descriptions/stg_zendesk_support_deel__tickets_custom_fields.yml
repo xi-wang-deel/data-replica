@@ -16,7 +16,7 @@ models:
       - name: custom_field_id
         description: |
           {{ doc("zendesk_support_deel__tickets_custom_fields__custom_field_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

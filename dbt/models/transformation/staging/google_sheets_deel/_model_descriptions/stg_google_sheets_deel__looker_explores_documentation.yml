@@ -12,7 +12,7 @@ models:
       - name: pk
         description: |
           {{ doc("stg_google_sheets_deel__looker_explores_documentation__pk") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -63,4 +63,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_google_sheets_deel__looker_explores_documentation___fivetran_synced") }}
-

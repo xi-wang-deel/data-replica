@@ -13,7 +13,7 @@ models:
       - name: subscription_id
         description: |
           {{ doc("stripe_sorted__subscription_history_subscription_id") }}
-        tests:
+        data_tests:
           - unique:
               where: "valid_to is null"
           - not_null

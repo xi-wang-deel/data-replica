@@ -165,6 +165,6 @@ models:
       - name: distinct_key_column
         description: |
           {{ doc("stg_playvox_deel_evaluations__distinct_key_column") }}
-        tests:
+        data_tests:
           - unique
           - not_null

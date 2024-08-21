@@ -11,7 +11,7 @@ models:
 
     columns:
       - name: product_name_id
-        tests:
+        data_tests:
           - not_null
           - unique
         description: |

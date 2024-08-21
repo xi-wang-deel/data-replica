@@ -12,7 +12,7 @@ models:
       - name: comparison_id
         description: |
           {{ doc("stg_deel_client_payments__payment_statement_fx_fees_comparisons__comparison_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

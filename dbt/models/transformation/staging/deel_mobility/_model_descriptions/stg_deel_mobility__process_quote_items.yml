@@ -17,7 +17,7 @@ models:
       - name: quote_item_id
         description: |
           {{ doc("stg_deel_mobility__process_quote_items__quote_item_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -48,4 +48,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_mobility__process_quote_items___fivetran_synced") }}
-

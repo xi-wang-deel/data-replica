@@ -13,7 +13,7 @@ models:
     columns:
       - name: id
         description: "Primary key for table"
-        tests:
+        data_tests:
           - unique
           - not_null
 

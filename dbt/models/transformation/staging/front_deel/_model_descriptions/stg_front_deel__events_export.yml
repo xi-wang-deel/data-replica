@@ -16,7 +16,7 @@ models:
       - name: event_inbox_unique_id
         description: |
           {{ doc("stg_front_deel_events_export__event_inbox_unique_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

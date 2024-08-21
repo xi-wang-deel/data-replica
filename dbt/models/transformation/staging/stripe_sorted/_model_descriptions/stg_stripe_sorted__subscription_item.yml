@@ -12,7 +12,7 @@ models:
       - name: subscription_item_id
         description: |
           {{ doc("stripe_sorted__subscription_item_subscription_item_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

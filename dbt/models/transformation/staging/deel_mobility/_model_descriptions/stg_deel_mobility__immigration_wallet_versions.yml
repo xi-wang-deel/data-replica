@@ -29,7 +29,7 @@ models:
       - name: immigration_wallet_version_id
         description: |
           {{ doc("stg_deel_mobility__immigration_wallet_versions__immigration_wallet_version_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

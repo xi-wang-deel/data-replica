@@ -16,7 +16,7 @@ models:
       - name: message_id
         description: |
           {{ doc("stg_front_deel_message__message_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

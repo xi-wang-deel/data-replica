@@ -13,7 +13,7 @@ models:
       - name: peo_user_event_id
         description: |
           {{ doc("stg_deel_peo__peo_user_events__peo_user_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -14,14 +14,14 @@ models:
       - name: company_id
         description: |
           {{ doc("deel_mobility_companies_company_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
           {{ doc("deel_mobility_companies_organization_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: company_name

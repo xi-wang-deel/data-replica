@@ -13,7 +13,7 @@ models:
       - name: payment_id
         description: |
           {{ doc("stg_deel_public__pro_rata_payments__payment_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

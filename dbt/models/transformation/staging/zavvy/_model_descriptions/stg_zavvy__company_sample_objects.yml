@@ -13,7 +13,7 @@ models:
       - name: sample_object_id
         description: |
           {{ doc("stg_zavvy__company_sample_objects__sample_object_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

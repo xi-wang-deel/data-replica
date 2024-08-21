@@ -15,7 +15,7 @@ models:
       - name: service_desk_id
         description: |
           {{ doc("jira_deel_service__service_desk_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

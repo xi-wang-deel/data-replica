@@ -14,7 +14,7 @@ models:
       - name: deposit_accrual_id
         description: |
           {{ doc("deel_public_eor__deposit_accruals_deposit_accrual_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

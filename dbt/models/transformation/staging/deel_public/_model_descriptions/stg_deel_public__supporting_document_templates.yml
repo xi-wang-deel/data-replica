@@ -14,7 +14,7 @@ models:
       - name: supporting_document_template_id
         description: |
           {{ doc("stg_deel_public__supporting_document_templates__supporting_document_template_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

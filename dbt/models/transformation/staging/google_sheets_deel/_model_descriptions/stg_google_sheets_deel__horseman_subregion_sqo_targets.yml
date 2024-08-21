@@ -10,7 +10,7 @@ models:
       Ingestion of this sheet, owned by mario.benitez@deel.com : 
       https://docs.google.com/spreadsheets/d/1EZdxRz_X_RICbB1ZTvNx9maj9mfzQaLCiQeWNYHdGbw/edit#gid=0
 
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - target_month
@@ -24,7 +24,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("stg_google_sheets_deel__horseman_subregion_sqo_targets__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

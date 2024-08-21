@@ -11,7 +11,7 @@ models:
       - name: session_id
         description: |
           {{ doc("stg_simplesat__custom_attributes__session_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -16,7 +16,6 @@ models:
       - name: country_criterion_id
         description: |
           {{ doc("stg_paid_platforms_google_geo_target__country_criterion_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
-

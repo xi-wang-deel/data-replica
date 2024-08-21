@@ -13,7 +13,7 @@ models:
       - name: default_step_id
         description: |
           {{ doc("stg_deel_onboarding__default_steps__default_step_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

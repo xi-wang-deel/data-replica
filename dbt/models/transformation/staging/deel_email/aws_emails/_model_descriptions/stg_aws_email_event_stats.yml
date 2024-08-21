@@ -4,6 +4,6 @@ models:
   - name: stg_aws_email_event_stats
     columns:
       - name: email_id
-        tests:
+        data_tests:
           - unique
           - not_null

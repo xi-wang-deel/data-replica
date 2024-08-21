@@ -13,7 +13,7 @@ models:
       - name: employee_onboarding_step_status_id
         description: |
           {{ doc("stg_deel_public__employee_onboarding_steps_statuses__employee_onboarding_step_status_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -17,7 +17,7 @@ models:
       - name: misc_company_administrative_infos_id
         description: |
           {{ doc("stg_zavvy__misc_company_administrative_infos__misc_company_administrative_infos_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -15,7 +15,7 @@ models:
       - name: tax_form_summary_id
         description: |
           {{ doc("deel_public_tax_form_summaries__tax_form_summary_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

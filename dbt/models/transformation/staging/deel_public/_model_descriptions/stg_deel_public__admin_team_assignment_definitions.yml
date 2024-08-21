@@ -11,7 +11,7 @@ models:
       - name: assignment_id
         description: |
           {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

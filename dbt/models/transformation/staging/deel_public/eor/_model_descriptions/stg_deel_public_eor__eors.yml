@@ -14,7 +14,7 @@ models:
       - name: eor_id
         description: |
           {{ doc("stg_deel_public_eor__eors__eor_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

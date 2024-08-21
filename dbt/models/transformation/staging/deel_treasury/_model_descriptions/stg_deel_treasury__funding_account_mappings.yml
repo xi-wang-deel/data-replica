@@ -12,7 +12,7 @@ models:
       - name: funding_account_mappings_id
         description: |
           {{ doc("deel_treasury__funding_account_mappings__funding_account_mappings_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

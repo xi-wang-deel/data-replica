@@ -11,7 +11,7 @@ models:
       - name: survey_application_id
         description: |
           {{ doc("stg_deel_integrations__survey_applications__survey_application_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

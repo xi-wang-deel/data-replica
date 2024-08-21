@@ -14,7 +14,7 @@ models:
       - name: screening_id
         description: |
           {{ doc("stg_deel_public__cdd2_screenings__screening_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

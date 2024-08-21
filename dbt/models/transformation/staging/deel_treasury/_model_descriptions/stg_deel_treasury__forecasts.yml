@@ -10,7 +10,7 @@ models:
       - name: forecast_id
         description: |
           {{ doc("deel_treasury__forecasts__forecast_fact_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

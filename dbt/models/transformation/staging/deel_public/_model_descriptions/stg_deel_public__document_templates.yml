@@ -14,7 +14,7 @@ models:
       - name: document_template_id
         description: |
           {{ doc("deel_public_document_templates__document_template_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -31,6 +31,6 @@ models:
       - name: unique_key
         description: |
           {{ doc("stg_zendesk_support_deel__tickets_field_sf_customer_tier__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique

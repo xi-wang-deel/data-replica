@@ -14,7 +14,7 @@ models:
       - name: time_off_event_id
         description: |
           {{ doc("deel_time_off_events__time_off_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

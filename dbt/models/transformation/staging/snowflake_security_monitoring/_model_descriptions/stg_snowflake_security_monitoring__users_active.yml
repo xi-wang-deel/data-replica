@@ -11,6 +11,6 @@ models:
       - name: name
         description: |
           {{ doc("stg_snowflake_security_monitoring__user_name") }}
-        tests:
+        data_tests:
           - not_null
           - unique

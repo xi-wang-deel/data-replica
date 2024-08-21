@@ -15,7 +15,7 @@ models:
     - name: document_signature_id
       description: |
        {{ doc("stg_deel_public__document_signatures__document_signature_id") }}
-      tests:
+      data_tests:
         - unique
         - not_null
 
@@ -54,4 +54,3 @@ models:
     - name: signed_at
       description: |
         {{ doc("stg_deel_public__document_signatures__signed_at") }}
-

@@ -17,7 +17,7 @@ models:
       - name: user_group_id
         description: |
           {{ doc("stg_slack_deel__user_groups__user_group_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

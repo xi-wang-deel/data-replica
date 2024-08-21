@@ -16,7 +16,7 @@ models:
       - name: brand_id
         description: |
           {{ doc("zendesk_support_deel_brands__brand_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

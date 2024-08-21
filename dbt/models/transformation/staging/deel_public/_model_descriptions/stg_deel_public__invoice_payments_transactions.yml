@@ -13,14 +13,14 @@ models:
       - name: unique_key
         description: |
           {{ doc("stg_deel_public__invoice_payments_transactions__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: invoice_id
         description: |
           {{ doc("stg_deel_public__invoice_payments_transactions__invoice_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: payments_transaction_id

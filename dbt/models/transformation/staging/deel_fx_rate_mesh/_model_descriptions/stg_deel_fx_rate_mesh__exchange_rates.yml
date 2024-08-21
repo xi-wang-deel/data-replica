@@ -14,7 +14,7 @@ models:
       - name: exchange_rates_id
         description: |
           {{ doc("deel_fx_rate__exchange_rates__exchange_rates_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -11,11 +11,11 @@ models:
       - name: comment_id
         description: |
           {{ doc("comment_id_lp") }}
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: user_id
         description: |
           {{ doc("user_id_lp") }}
-        tests:
+        data_tests:
           - not_null

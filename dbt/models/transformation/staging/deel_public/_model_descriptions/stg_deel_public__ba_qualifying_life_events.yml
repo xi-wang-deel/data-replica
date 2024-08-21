@@ -15,7 +15,7 @@ models:
       - name: ba_qualifying_life_event_id
         description: |
           {{ doc("stg_deel_public__ba_qualifying_life_events__ba_qualifying_life_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

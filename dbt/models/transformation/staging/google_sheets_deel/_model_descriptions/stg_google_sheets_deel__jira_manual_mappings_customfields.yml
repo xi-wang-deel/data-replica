@@ -14,7 +14,7 @@ models:
       - name: customfield_id
         description: |
           {{ doc("stg_google_sheets_deel_jira_manual_mappings_customfields__customfield_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

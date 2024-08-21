@@ -13,6 +13,6 @@ models:
     columns:
       - name: internal_static_id
         description: "Internal unique key"
-        tests:
+        data_tests:
           - unique
           - not_null

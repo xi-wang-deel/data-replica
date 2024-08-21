@@ -11,7 +11,7 @@ models:
       - name: gs_user_id
         description: |
           {{ doc("stg_gainsight_deel__user__user_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -22,5 +22,5 @@ models:
       - name: sf_user_id
         description: |
           {{ doc("stg_gainsight_deel__user__sf_user_id") }}
-        tests:
+        data_tests:
           - unique

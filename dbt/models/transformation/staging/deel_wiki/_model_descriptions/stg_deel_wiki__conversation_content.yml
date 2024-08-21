@@ -12,7 +12,7 @@ models:
       - name: conversation_content_id
         description: |
           {{ doc("deel_wiki_conversation_content__conversation_content_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
@@ -47,7 +47,7 @@ models:
       - name: status
         description: |
           {{ doc("deel_wiki_conversation_content__status") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ['DISMISSED', 'IN_PROGRESS', 'OPEN', 'PENDING', 'RESOLVED']
               config:
@@ -68,7 +68,7 @@ models:
       - name: feedback_score
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_score") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: [1, 2, 3, 4]
               config:

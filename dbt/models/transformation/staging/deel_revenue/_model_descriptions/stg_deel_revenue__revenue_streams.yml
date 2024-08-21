@@ -16,14 +16,14 @@ models:
       - name: revenue_stream_id
         description: |
           {{ doc("stg_deel_revenue__revenue_stream_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: revenue_stream
         description: |
           {{ doc("stg_deel_revenue__revenue_stream") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -82,5 +82,5 @@ models:
       - name: is_manual
         description: |
           {{ doc("stg_deel_revenue__is_manual") }}
-        tests:
+        data_tests:
           - not_null

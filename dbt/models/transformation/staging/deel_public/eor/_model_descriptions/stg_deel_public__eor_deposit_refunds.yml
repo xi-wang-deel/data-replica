@@ -13,6 +13,6 @@ models:
     columns:
       - name: deposit_refund_id
         description: ""
-        tests:
+        data_tests:
           - unique
           - not_null

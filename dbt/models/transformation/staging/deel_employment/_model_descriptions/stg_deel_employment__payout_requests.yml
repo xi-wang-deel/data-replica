@@ -12,7 +12,7 @@ models:
       - name: payout_request_id
         description: |
           {{ doc("stg_deel_employment__payout_requests__payout_request_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

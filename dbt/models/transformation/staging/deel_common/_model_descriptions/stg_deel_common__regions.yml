@@ -14,7 +14,7 @@ models:
       - name: region_id
         description: |
           {{ doc("stg_deel_common__regions__region_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -29,5 +29,3 @@ models:
       - name: region_name
         description: |
           {{ doc("stg_deel_common__regions__region_name") }}
-
-

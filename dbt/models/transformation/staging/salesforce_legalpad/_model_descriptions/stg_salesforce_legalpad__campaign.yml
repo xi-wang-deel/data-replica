@@ -11,6 +11,6 @@ models:
       - name: campaign_id
         description: |
           {{ doc("campaign_id_lp") }}
-        tests:
+        data_tests:
           - unique
           - not_null

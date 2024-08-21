@@ -10,13 +10,13 @@ models:
     columns:
       - name: integration_base_id
         description: '{{ doc("stg_deel_integrations__integrations_base__integration_base_id") }}'
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: integration_id
         description: '{{ doc("stg_deel_integrations__integrations__integration_uuid") }}'
-        tests:
+        data_tests:
           - unique
 
       - name: organization_uuid
@@ -24,7 +24,7 @@ models:
 
       - name: integration_name
         description: '{{ doc("stg_deel_integrations__integration_schemas__integration_name") }}'
-        tests:
+        data_tests:
           - relationships:
               to: ref('integration_categories')
               field: integration_name

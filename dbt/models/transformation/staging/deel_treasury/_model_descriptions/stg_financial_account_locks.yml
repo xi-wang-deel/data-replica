@@ -10,7 +10,7 @@ models:
       - name: id
         description: |
           {{ doc("deel_treasury__financial_account_locks__id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

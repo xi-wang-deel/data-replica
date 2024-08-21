@@ -10,7 +10,7 @@ models:
       - name: look_id
         description: |
           {{ doc("stg_looker_deel__looks__look_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -113,5 +113,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_looker_deel__looks___fivetran_synced") }}
-
-

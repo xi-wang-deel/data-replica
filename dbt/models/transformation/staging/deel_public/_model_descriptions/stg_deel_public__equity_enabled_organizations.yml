@@ -14,7 +14,7 @@ models:
       - name: equity_enabled_organization_id
         description: |
           {{ doc("stg_deel_public__equity_enabled_organizations__equity_enabled_organization_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

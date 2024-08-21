@@ -14,7 +14,7 @@ models:
       - name: notification_id
         description: |
           {{ doc("deel_mobility_notification_log__notification_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

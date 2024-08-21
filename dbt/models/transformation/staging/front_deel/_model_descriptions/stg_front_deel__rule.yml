@@ -16,7 +16,7 @@ models:
       - name: rule_id
         description: |
           {{ doc("stg_front_deel_rule__rule_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: rule_name

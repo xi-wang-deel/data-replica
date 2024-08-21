@@ -13,7 +13,7 @@ models:
       - name: peo_risk_underwriting_id
         description: |
           {{ doc("stg_deel_peo__peo_risk_underwritings__peo_risk_underwriting_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

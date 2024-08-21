@@ -13,7 +13,7 @@ models:
       - name: wework_id
         description: |
           {{ doc("deel_public_wework_access__wework_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

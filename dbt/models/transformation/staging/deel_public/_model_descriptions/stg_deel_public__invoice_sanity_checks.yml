@@ -13,7 +13,7 @@ models:
       - name: sanity_check_id
         description: |
           {{ doc("stg_deel_public__invoice_sanity_checks__sanity_check_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

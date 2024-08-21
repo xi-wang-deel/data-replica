@@ -12,7 +12,7 @@ models:
       - name: payroll_tax_id
         description: |
           {{ doc("stg_deel_employment__payroll_taxes__payroll_tax_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

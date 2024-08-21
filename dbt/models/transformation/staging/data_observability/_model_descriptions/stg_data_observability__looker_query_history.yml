@@ -15,7 +15,7 @@ models:
       - name: looker_history_id
         description: |
 
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -14,7 +14,7 @@ models:
       - name: contract_requirement_product_type_id
         description: |
           {{ doc("stg_deel_public__contract_requirement_product_types__contract_requirement_product_type_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

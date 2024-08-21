@@ -17,7 +17,7 @@ models:
       - name: country_requirement_process_id
         description: |
           {{ doc("stg_deel_mobility__country_requirement_processes__country_requirement_process_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -36,4 +36,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_mobility__country_requirement_processes___fivetran_synced") }}
-

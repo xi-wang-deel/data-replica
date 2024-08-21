@@ -15,7 +15,7 @@ models:
       - name: integration_id
         description: |
           {{ doc("stg_data_team__hr_integrations_map__integration_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

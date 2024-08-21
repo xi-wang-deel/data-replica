@@ -12,7 +12,7 @@ models:
       - name: g2n_report_validation_id
         description: |
           {{ doc("stg_deel_public__g2n_report_validations__g2n_report_validation_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

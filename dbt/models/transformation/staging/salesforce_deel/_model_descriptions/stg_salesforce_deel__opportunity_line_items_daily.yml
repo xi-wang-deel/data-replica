@@ -16,7 +16,7 @@ models:
       - name: id
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_id") }}
-        tests:
+        data_tests:
           - unique:
               where: "partition_date = current_date - 1"
           - not_null:

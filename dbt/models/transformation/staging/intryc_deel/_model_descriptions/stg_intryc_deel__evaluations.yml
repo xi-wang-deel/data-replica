@@ -12,7 +12,7 @@ models:
       - name: evaluation_id
         description: |
           {{ doc("stg_intryc_deel__evaluations__evaluation_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -107,4 +107,3 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_intryc_deel__evaluations__updated_at") }}
-

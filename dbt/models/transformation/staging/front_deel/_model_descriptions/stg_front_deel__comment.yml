@@ -16,7 +16,7 @@ models:
       - name: comment_id
         description: |
           {{ doc("stg_front_deel_comment__comment_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -14,7 +14,7 @@ models:
       - name: language_locale_id
         description: |
           {{ doc("stg_deel_common__language_locales__language_locale_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -29,7 +29,3 @@ models:
       - name: locale
         description: |
           {{ doc("stg_deel_common__language_locales__locale") }}
-
-
-
-

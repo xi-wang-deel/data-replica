@@ -13,7 +13,7 @@ models:
 
     columns:
       - name: partner_relationship_id
-        tests:
+        data_tests:
           - not_null
           - unique
         description: |

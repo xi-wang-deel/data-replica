@@ -13,6 +13,6 @@ models:
     columns:
       - name: unique_course_id
         description: "Unique row identifier in BigDOT google sheet"
-        tests:
+        data_tests:
           - unique
           - not_null

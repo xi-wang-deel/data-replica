@@ -15,7 +15,7 @@ models:
       - name: fixed_adjustment_id
         description: |
           {{ doc("deel_eor_experience__fixed_adjustments__fixed_adjustment_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

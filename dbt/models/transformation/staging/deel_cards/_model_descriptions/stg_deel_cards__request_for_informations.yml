@@ -12,7 +12,7 @@ models:
       - name: card_rfi_id
         description: |
           {{ doc("stg_deel_cards__request_for_informations__card_rfi_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

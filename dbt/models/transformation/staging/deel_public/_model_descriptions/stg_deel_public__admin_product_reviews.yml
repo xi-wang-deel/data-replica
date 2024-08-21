@@ -13,7 +13,7 @@ models:
       - name: admin_product_review_id
         description: |
           {{ doc("stg_deel_public__admin_product_reviews__admin_product_review_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

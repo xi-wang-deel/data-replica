@@ -12,7 +12,7 @@ models:
       - name: bts_request_id
         description: |
           {{ doc("stg_deel_bts__payment_requests__bts_request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

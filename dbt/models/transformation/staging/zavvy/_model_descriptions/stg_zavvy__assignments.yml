@@ -13,7 +13,7 @@ models:
       - name: assignment_id
         description: |
           {{ doc("stg_zavvy__assignments__assignment_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

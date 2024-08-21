@@ -13,6 +13,6 @@ models:
     columns:
       - name: tax_form_extras_id
         description: "Unique key"
-        tests:
+        data_tests:
           - unique
           - not_null

@@ -12,7 +12,7 @@ models:
       - name: contract_premium_event_id
         description: |
           {{ doc("deel_public_contract_premium_event__contract_premium_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

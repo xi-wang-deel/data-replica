@@ -14,7 +14,7 @@ models:
       - name: id
         description: |
           {{ doc("deel_time_off_types__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

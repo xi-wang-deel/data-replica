@@ -15,7 +15,7 @@ models:
       - name: dismiss_id
         description: |
           {{ doc('stg_braze__dismiss_id') }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -38,4 +38,3 @@ models:
       - name: campaign_name
         description: |
           {{ doc('stg_braze__campaign_name') }}
-

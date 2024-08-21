@@ -14,7 +14,7 @@ models:
       - name: equity_id
         description: |
           {{ doc("stg_deel_public__equities__equity_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -15,7 +15,7 @@ models:
       - name: id
         description: |
           {{ doc("jira_deel_project_category__id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

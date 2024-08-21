@@ -13,14 +13,14 @@ models:
       - name: id
         description: |
           {{ doc("machine_learning_deel__org_churn_prediction_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
           {{ doc("machine_learning_deel__org_churn_prediction_organization_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: churn_predicted_probability

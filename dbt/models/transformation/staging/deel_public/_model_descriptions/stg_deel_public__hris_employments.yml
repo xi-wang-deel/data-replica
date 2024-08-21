@@ -14,7 +14,7 @@ models:
       - name: hris_employment_id
         description: |
           {{ doc("stg_deel_public__hris_employments__hris_employment_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

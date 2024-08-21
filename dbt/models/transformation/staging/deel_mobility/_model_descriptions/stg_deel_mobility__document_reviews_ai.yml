@@ -18,7 +18,7 @@ models:
       - name: document_review_ai_id
         description: |
           {{ doc("stg_deel_mobility__document_reviews_ai__document_review_ai_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

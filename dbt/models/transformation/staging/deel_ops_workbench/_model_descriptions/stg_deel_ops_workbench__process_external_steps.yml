@@ -12,7 +12,7 @@ models:
       - name: process_external_step_id
         description: |
           {{ doc("stg_deel_ops_workbench__process_external_steps__process_external_step_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

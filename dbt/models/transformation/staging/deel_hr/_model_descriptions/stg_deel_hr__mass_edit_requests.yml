@@ -12,7 +12,7 @@ models:
       - name: mass_edit_request_id
         description: |
           {{ doc("deel_hr__mass_edit_requests__mass_edit_request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

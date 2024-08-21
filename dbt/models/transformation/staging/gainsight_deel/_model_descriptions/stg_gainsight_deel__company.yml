@@ -11,14 +11,14 @@ models:
       - name: gs_company_id
         description: |
           {{ doc("stg_gainsight_deel__company__gs_company_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
           {{ doc("stg_gainsight_deel__company__organization_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: finance_sponsor_score_gc

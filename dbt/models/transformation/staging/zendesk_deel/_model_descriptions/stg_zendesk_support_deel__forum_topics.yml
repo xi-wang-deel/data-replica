@@ -16,7 +16,7 @@ models:
       - name: forum_topic_id
         description: |
           {{ doc("zendesk_support_deel_forum_topics__forum_topic_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

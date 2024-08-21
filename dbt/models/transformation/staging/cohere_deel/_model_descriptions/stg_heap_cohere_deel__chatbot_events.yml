@@ -18,6 +18,6 @@ models:
           {{ doc("stg_heap_cohere_deel__chatbot_events__session_id") }}
 
       - name: event_id
-        tests:
+        data_tests:
           - unique
           - not_null

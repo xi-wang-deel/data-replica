@@ -13,7 +13,7 @@ models:
       - name: billing_id
         description: |
           {{ doc("stg_roots_engage__company_billing_info__billing_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

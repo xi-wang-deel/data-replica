@@ -15,7 +15,7 @@ models:
       - name: termination_reason_id
         description: |
           {{ doc("deel_public__hris_termination_reasons_termination_reason_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

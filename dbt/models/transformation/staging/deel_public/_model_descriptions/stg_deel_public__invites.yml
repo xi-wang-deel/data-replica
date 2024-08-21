@@ -15,7 +15,7 @@ models:
       - name: invite_id
         description: |
           {{ doc("deel_public_invites__invite_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

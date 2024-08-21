@@ -12,7 +12,7 @@ models:
       - name: funding_tasks_id
         description: |
           {{ doc("deel_treasury__funding_tasks__funding_tasks_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -11,6 +11,6 @@ models:
     columns:
       - name: pcc_payroll_tracking_phase_task_id
         description: "Unique key"
-        tests:
+        data_tests:
           - unique
           - not_null

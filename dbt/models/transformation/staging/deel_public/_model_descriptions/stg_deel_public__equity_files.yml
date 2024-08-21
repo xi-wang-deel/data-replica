@@ -14,7 +14,7 @@ models:
       - name: file_id
         description: |
           {{ doc("deel_public_equity_files__file_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

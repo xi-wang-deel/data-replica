@@ -12,7 +12,7 @@ models:
       - name: g2n_report_item_variance_id
         description: |
           {{ doc("stg_deel_public__g2n_report_items_variances__g2n_report_item_variance_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

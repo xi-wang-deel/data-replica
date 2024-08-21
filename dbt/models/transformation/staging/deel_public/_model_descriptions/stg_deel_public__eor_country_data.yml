@@ -13,7 +13,7 @@ models:
       - name: country_data_id
         description: |
           {{ doc("stg_deel_public__eor_country_data__country_data_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

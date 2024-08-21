@@ -14,7 +14,7 @@ models:
       - name: contract_file_id
         description: |
           {{ doc("deel_public_contract_files__contract_file_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

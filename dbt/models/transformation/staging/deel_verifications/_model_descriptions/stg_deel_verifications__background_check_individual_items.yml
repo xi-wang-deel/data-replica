@@ -15,7 +15,7 @@ models:
       - name: check_individual_item_id
         description: |
           {{ doc("stg_deel_verifications__background_check_individual_items__check_individual_item_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

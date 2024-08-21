@@ -21,7 +21,7 @@ models:
       - name: form_requirement_id
         description: |
           {{ doc("stg_deel_mobility__form_requirements__form_requirement_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

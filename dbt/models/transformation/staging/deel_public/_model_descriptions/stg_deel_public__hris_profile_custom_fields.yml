@@ -14,7 +14,7 @@ models:
       - name: hris_profile_custom_field_id
         description: |
           {{ doc("hris_profiles_custom_fields__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

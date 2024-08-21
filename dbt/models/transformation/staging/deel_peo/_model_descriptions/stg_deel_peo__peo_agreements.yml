@@ -13,7 +13,7 @@ models:
       - name: peo_agreement_id
         description: |
           {{ doc("deel_peo_agreements__peo_agreement_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

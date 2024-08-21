@@ -13,7 +13,7 @@ models:
       - name: rule_output_definition_id
         description: |
           {{ doc("stg_deel_engine__rule_output_definitions__rule_output_definition_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

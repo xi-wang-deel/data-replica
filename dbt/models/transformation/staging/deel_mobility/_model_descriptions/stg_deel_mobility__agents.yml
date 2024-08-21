@@ -14,14 +14,14 @@ models:
       - name: agent_id
         description: |
           {{ doc("deel_mobility_agents__agent_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: profile_id
         description: |
           {{ doc("deel_mobility_agents__profile_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -23,7 +23,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("jira_deel_sla__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

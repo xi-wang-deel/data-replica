@@ -14,7 +14,7 @@ models:
       - name: wav_review_request_id
         description: |
           {{ doc("deel_public_wav_review_requests__wav_review_request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -15,7 +15,7 @@ models:
       - name: country_id
         description: |
           {{ doc("stg_deel_public__employement_cost_countries__country_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

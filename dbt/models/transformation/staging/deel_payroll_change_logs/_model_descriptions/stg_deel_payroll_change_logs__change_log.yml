@@ -12,7 +12,7 @@ models:
       - name: change_log_id
         description: |
           {{ doc("stg_deel_payroll_change_logs_change_log__change_log_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

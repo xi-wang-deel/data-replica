@@ -12,7 +12,7 @@ models:
     columns:
       - name: request_id
         description: surrogate primary key based on request_id and response_at combination
-        tests:
+        data_tests:
           - unique
           - not_null
 

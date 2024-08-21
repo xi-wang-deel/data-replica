@@ -14,7 +14,7 @@ models:
       - name: work_statement_id
         description: |
           {{ doc("deel_public_work_statements__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

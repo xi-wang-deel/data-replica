@@ -14,7 +14,7 @@ models:
       - name: custom_field_country_id
         description: |
           {{ doc("custom_fields_countries__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

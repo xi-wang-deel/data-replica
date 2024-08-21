@@ -14,7 +14,7 @@ models:
       - name: engage_ninja_profile_id
         description: |
           {{ doc("roots_engage_ninja__profile_engage_ninja_profile_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

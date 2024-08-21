@@ -15,7 +15,7 @@ models:
       - name: employee_bank_info_id
         description: |
           {{ doc("deel_public__employee_bank_info_employee_bank_info_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

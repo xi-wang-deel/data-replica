@@ -10,6 +10,6 @@ models:
 
     columns:
       - name: payroll_report_item_id
-        tests:
+        data_tests:
           - unique
           - not_null

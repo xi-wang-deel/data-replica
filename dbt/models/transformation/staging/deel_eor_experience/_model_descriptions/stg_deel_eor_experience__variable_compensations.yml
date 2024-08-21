@@ -11,7 +11,7 @@ models:
       - name: variable_compensation_id
         description: |
           {{ doc('stg_deel_eor_experience__variable_compensations__variable_compensation_id') }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

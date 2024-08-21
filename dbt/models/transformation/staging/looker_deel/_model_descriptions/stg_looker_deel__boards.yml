@@ -10,7 +10,7 @@ models:
       - name: board_id
         description: |
           {{ doc("stg_looker_deel__boards__board_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -57,5 +57,3 @@ models:
       - name: inserted_at
         description: |
           {{ doc("stg_looker_deel__boards__inserted_at") }}
-
-

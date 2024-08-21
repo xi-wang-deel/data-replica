@@ -13,7 +13,7 @@ models:
       - name: task_action_id
         description: |
           {{ doc("stg_deel_payroll_control_center__tracking_task_actions__task_action_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

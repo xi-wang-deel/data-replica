@@ -12,7 +12,7 @@ models:
       - name: email_campaign_id
         description: |
           {{ doc("stg_deel_email_sendgrid_email_campaigns__email_campaign_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

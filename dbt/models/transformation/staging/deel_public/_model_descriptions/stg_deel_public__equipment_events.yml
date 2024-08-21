@@ -18,7 +18,7 @@ models:
       - name: equipment_event_id
         description: |
           {{ doc("stg_deel_public__equipment_events__equipment_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

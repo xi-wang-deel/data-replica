@@ -14,7 +14,7 @@ models:
     columns:
       - name: hris_profile_demographic_id
         description: '{{ doc("stg_deel_hr__hris_profile_demographic_id") }}'
-        tests:
+        data_tests:
           - unique
           - not_null
 

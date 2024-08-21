@@ -14,7 +14,7 @@ models:
       - name: status_id
         description: |
           {{ doc("stg_deel_eor_experience__termination_statuses_status_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

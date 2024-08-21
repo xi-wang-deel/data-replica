@@ -12,6 +12,6 @@ models:
 
     columns:
       - name: plugin_installation_id
-        tests:
+        data_tests:
           - unique
           - not_null

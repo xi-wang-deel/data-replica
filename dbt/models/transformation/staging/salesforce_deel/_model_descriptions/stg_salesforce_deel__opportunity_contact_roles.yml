@@ -12,18 +12,18 @@ models:
 
     columns:
       - name: opportunity_contact_role_id
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: opportunity_id
-        tests:
+        data_tests:
           - not_null
         description: |
           {{ doc("stg_salesforce_deel_opportunity_contact_roles__opportunity_id") }}
 
       - name: contact_id
-        tests:
+        data_tests:
           - not_null
         description: |
           {{ doc("stg_salesforce_deel_opportunity_contact_roles__contact_id") }}

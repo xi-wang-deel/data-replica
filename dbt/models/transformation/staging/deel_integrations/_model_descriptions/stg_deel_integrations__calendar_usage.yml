@@ -12,7 +12,7 @@ models:
       - name: calendar_usage_id
         description: |
           {{ doc("stg_deel_integrations__calendar_usage__calendar_usage_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

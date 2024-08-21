@@ -14,14 +14,14 @@ models:
       - name: tax_reduction_id
         description: |
           {{ doc("stg_deel_eor_experience_tax_reduction__tax_reduction_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: eor_contract_id
         description: |
           {{ doc("stg_deel_eor_experience_tax_reduction__eor_contract_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

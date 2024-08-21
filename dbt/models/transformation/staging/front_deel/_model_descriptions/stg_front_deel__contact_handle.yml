@@ -16,14 +16,14 @@ models:
       - name: unique_key
         description: |
           {{ doc("stg_front_deel_contact_handle__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: contact_id
         description: |
           {{ doc("stg_front_deel_contact__contact_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: contact_account

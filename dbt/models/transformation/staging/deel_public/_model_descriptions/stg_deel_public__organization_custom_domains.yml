@@ -9,16 +9,16 @@ models:
 
     columns:
       - name: dbt_scd_id
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: custom_domain_id
-        tests:
+        data_tests:
           - not_null
 
       - name: organization_id
-        tests:
+        data_tests:
           - not_null
 
       - name: sso_type

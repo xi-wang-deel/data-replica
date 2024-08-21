@@ -11,6 +11,6 @@ models:
       - name: user_id
         description: |
           {{ doc("sf_user_id_lp") }}
-        tests:
+        data_tests:
           - not_null
           - unique

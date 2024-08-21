@@ -10,7 +10,7 @@ models:
       - name: lp_product_event_id
         description: |
           {{ doc("lp_product_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: lp_user_id

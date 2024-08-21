@@ -16,7 +16,7 @@ models:
       - name: contract_type_id
         description: |
           {{ doc("stg_deel_adjustments__category_contract_types__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

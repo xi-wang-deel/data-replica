@@ -15,7 +15,7 @@ models:
       - name: sprint_id
         description: |
           {{ doc("jira_deel_sprint__sprint_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -15,7 +15,7 @@ models:
       - name: request_id
         description: |
           {{ doc("jira_deel_request_type__request_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

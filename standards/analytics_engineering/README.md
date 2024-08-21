@@ -42,7 +42,7 @@ Discover how we utilize tags and materializations to enhance the functionality a
 
 ## [Documentation & Tests](documents/documentation_and_tests.md)
 Learn about the crucial aspects of documenting and testing dbt models. Understand the practices that ensure clarity, traceability, and reliability in our analytics outputs. 
-* Documenting models in a `_schema.yml`
+* Documenting models in a dedicated '.yml' file
 * Documenting individual fields, utilizing `doc blocks`
 * Setting up testing on each model/field
   * How do we get alerted to test failures/warnings?

@@ -12,7 +12,7 @@ models:
       - name: ops_role_id
         description: |
           {{ doc("stg_deel_ops_workbench__ops_roles__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

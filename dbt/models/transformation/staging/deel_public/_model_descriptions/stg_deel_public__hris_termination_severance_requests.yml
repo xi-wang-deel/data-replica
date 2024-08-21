@@ -15,7 +15,7 @@ models:
       - name: hris_termination_severance_request_id
         description: |
           {{ doc("deel_public__hris_termination_severance_requests_hris_termination_severance_request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

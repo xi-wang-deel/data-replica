@@ -12,14 +12,14 @@ models:
       - name: payroll_event_id
         description: |
           {{ doc("stg_deel_public__auto_publish_settings__payroll_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: id
         description: |
           {{ doc("stg_deel_public__auto_publish_settings__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

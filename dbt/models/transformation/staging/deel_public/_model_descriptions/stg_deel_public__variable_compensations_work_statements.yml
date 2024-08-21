@@ -14,7 +14,7 @@ models:
       - name: variable_compensation_work_statement_id
         description: |
           {{ doc("deel_public_variable_compensations_work_statements__variable_compensation_work_statement_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

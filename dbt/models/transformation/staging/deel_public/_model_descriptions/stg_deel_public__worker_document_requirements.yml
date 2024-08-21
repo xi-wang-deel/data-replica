@@ -14,7 +14,7 @@ models:
       - name: worker_document_requirement_id
         description: |
           {{ doc("deel_public_worker_document_requirements__worker_document_requirement_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

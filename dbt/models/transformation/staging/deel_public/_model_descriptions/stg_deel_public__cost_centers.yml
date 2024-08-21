@@ -13,7 +13,7 @@ models:
       - name: cost_centers_id
         description: |
           {{ doc("stg_deel_public__cost_centers__cost_centers_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

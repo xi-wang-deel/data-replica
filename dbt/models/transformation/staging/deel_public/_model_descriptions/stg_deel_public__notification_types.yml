@@ -12,7 +12,7 @@ models:
       - name: notification_type_id
         description: |
           {{ doc("stg_deel_public__notification_types__notification_type_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

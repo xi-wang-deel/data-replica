@@ -52,7 +52,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("stg_google_sheets_deel__manual_margins_fintech_monthly__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

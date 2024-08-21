@@ -14,7 +14,7 @@ models:
       - name: quote_category_id
         description: |
           {{ doc("deel_mobility_quote_category__quote_category_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

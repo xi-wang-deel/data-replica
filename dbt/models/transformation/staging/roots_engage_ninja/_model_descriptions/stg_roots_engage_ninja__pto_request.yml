@@ -14,7 +14,7 @@ models:
       - name: engage_ninja_pto_request_id
         description: |
           {{ doc("roots_engage_ninja__pto_request_engage_ninja_pto_request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

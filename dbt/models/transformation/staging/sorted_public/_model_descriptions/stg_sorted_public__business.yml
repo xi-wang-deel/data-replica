@@ -15,7 +15,7 @@ models:
       - name: business_id
         description: |
           {{ doc("sorted_public__business_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

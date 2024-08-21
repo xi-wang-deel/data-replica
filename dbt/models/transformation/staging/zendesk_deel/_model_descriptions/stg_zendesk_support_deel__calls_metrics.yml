@@ -16,7 +16,7 @@ models:
       - name: call_metric_id
         description: |
           {{ doc("zendesk_support_deel_calls_metrics__call_metric_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

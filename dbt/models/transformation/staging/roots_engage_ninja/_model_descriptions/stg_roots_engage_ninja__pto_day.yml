@@ -14,7 +14,7 @@ models:
       - name: engage_ninja_pto_day_id
         description: |
           {{ doc("roots_engage_ninja__pto_day_engage_ninja_pto_day_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

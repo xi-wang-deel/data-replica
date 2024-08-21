@@ -12,7 +12,7 @@ models:
       - name: request_id
         description: |
           {{ doc("stg_api__raw_datadog_logs__request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -51,7 +51,7 @@ models:
       - name: method
         description: |
           {{ doc("stg_api__raw_datadog_logs__method") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["delete", "get", "patch", "post", "put"]
               config:
@@ -80,7 +80,7 @@ models:
       - name: requested_at
         description: |
           {{ doc("stg_api__raw_datadog_logs__requested_at") }}
-        tests:
+        data_tests:
           - not_null:
               config:
                 severity: warn

@@ -16,7 +16,7 @@ models:
       - name: channel_id
         description: |
           {{ doc("stg_front_deel_channel__channel_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

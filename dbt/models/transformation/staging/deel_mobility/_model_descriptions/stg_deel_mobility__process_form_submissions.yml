@@ -21,7 +21,7 @@ models:
       - name: process_form_submission_id
         description: |
           {{ doc("stg_deel_mobility__process_form_submissions__process_form_submission_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

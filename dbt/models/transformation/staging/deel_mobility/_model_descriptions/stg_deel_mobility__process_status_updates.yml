@@ -26,7 +26,7 @@ models:
       - name: process_status_update_id
         description: |
           {{ doc("stg_deel_mobility__process_status_updates__process_status_update_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

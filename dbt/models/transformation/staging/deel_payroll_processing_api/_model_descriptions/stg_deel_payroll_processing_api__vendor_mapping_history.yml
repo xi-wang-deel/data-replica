@@ -13,7 +13,7 @@ models:
       - name: vendor_mapping_history_id
         description: |
           {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor_mapping_history_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

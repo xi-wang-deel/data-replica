@@ -4,6 +4,6 @@ models:
   - name: stg_github_deel__github_label
     columns:
       - name: label_id
-        tests:
+        data_tests:
           - unique
           - not_null

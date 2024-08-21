@@ -15,7 +15,7 @@ models:
       - name: rule_type_id
         description: |
           {{ doc("stg_deel_engine__rule_types__rule_type_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -14,7 +14,7 @@ models:
       - name: item_id
         description: |
           {{ doc("deel_public_eor__amendment_items_item_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

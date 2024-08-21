@@ -12,7 +12,7 @@ models:
       - name: tag_id
         description: |
           {{ doc("stg_deel_wiki__tags__tag_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -43,5 +43,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_wiki__tags___fivetran_synced") }}
-
-

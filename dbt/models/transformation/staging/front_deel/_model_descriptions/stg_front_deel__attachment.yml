@@ -16,14 +16,14 @@ models:
       - name: unique_key
         description: |
           {{ doc("stg_front_deel_attachment__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: message_id
         description: |
           {{ doc("stg_front_deel_attachment__message_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: attachment_file_name

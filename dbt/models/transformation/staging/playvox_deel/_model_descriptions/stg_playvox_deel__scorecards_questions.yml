@@ -61,6 +61,6 @@ models:
       - name: scorecard_question_key
         description: |
           {{ doc("stg_playvox_deel_scorecards_questions__scorecard_question_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null

@@ -14,7 +14,7 @@ models:
       - name: qes_db_id
         description: |
           {{ doc("stg_deel_public__eor_sow_qes__qes_db_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

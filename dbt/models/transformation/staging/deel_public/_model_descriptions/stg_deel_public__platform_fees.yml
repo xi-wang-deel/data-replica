@@ -15,7 +15,7 @@ models:
       - name: platform_fee_id
         description: |
           {{ doc("stg_deel_public__platform_fees__platform_fee_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -1,4 +1,4 @@
--- stg_deel_public__organizations.sql
+-- stg_deel_public__organizations
 
 {{
   config(

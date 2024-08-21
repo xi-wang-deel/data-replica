@@ -12,7 +12,7 @@ models:
       - name: third_party_setting_id
         description: |
           {{ doc("stg_deel_employment__third_parties_settings__third_party_setting_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

@@ -15,7 +15,7 @@ models:
       - name: resource_uuid
         description: |
           '{{ doc("stg_deel_integrations__resources__resource_uuid") }}'
-        tests:
+        data_tests:
           - unique
           - not_null
 

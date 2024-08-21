@@ -14,7 +14,7 @@ models:
       - name: template_id
         description: |
           {{ doc("stg_deel_eor_experience__eor_employee_agreement_template_details__template_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

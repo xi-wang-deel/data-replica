@@ -14,7 +14,7 @@ models:
       - name: status_id
         description: |
           {{ doc("deel_eor_experience__amendment_statuses__status_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

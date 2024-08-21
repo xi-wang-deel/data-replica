@@ -16,14 +16,14 @@ models:
       - name: unique_key
         description: |
           {{ doc("stg_front_deel_comment_mention__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: comment_id
         description: |
           {{ doc("stg_front_deel_comment_mention__comment_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: teammate_id

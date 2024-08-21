@@ -14,7 +14,7 @@ models:
       - name: payroll_verification_detail_id
         description: |
           {{ doc("deel_eor_experience_payroll_verification_details__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -10,7 +10,7 @@ models:
       - name: dashboard_id
         description: |
           {{ doc("stg_looker_deel__dashboards__dashboard_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -109,5 +109,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_looker_deel__dashboards___fivetran_synced") }}
-
-

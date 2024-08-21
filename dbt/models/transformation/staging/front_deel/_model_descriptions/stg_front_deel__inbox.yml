@@ -16,7 +16,7 @@ models:
       - name: inbox_id
         description: |
           {{ doc("stg_front_deel_inbox__inbox_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

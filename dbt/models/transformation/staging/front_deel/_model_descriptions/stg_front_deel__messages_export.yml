@@ -16,7 +16,7 @@ models:
       - name: message_inbox_unique_id
         description: |
           {{ doc("stg_front_deel_messages_export__message_inbox_unique_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

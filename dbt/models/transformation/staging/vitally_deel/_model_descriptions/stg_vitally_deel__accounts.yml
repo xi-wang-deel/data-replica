@@ -11,13 +11,13 @@ models:
       - name: organization_id
         description: |
           {{ doc("stg_vitally_deel_accounts__organization_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: account_id
         description: |
           {{ doc("stg_vitally_deel_accounts__account_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -124,7 +124,7 @@ models:
       - name: pts_target_active_contracts
         description: |
           {{ doc("stg_vitally_deel_accounts__pts_target_active_contracts") }}
-        tests:
+        data_tests:
           - not_null:
               config:
                 severity: warn

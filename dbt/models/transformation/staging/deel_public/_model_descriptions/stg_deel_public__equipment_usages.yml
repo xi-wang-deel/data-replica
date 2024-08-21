@@ -14,7 +14,7 @@ models:
       - name: equipment_usage_id
         description: |
           {{ doc("stg_deel_public__equipment_usages__equipment_usage_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

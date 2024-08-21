@@ -13,7 +13,7 @@ models:
       - name: plan_id
         description: |
           {{ doc("stripe_sorted__plan_plan_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

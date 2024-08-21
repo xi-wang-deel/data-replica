@@ -13,7 +13,7 @@ models:
       - name: deposit_id
         description: |
           {{ doc("deel_public__deposits_deposit_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -14,7 +14,7 @@ models:
       - name: organization_vendor_id
         description: |
           {{ doc("stg_deel_vms__organization_vendors__organization_vendor_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

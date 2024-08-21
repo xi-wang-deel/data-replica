@@ -12,7 +12,7 @@ models:
       - name: fx_orders_id
         description: |
           {{ doc("deel_treasury__fx_orders__fx_orders_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

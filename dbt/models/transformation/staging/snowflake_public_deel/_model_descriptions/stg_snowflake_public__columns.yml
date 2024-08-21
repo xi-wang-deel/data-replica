@@ -10,6 +10,6 @@ models:
     columns:
       - name: unique_key
         description: "unique key for each row"
-        tests:
+        data_tests:
           - unique
           - not_null

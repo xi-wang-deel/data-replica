@@ -15,7 +15,7 @@ models:
       - name: time_sheet_internal_id
         description: |
           {{ doc("stg_deel_time_tracking__time_sheets__time_sheet_internal_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -13,7 +13,7 @@ models:
 
     columns:
       - name: campaign_member_id
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -27,7 +27,7 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_campaign_members__contact_id") }}
       - name: campaign_id
-        tests:
+        data_tests:
           - not_null
         description: |
           {{ doc("stg_salesforce_deel_campaign_members__campaign_id") }}

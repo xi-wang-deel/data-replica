@@ -15,7 +15,7 @@ models:
       - name: ba_benefit_provider_plan_id
         description: |
           {{ doc("stg_deel_public__ba_benefit_provider_plans__ba_benefit_provider_plan_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

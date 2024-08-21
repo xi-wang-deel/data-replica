@@ -14,7 +14,7 @@ models:
       - name: hofy_equipment_id
         description: |
           {{ doc("deel_public_hofy_equipment__hofy_equipment_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -14,7 +14,7 @@ models:
       - name: one_off_payment_id
         description: |
           {{ doc("deel_eor_experience_one_off_payments__one_off_payment_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

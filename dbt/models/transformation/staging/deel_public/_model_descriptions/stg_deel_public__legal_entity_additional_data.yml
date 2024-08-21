@@ -14,6 +14,6 @@ models:
     columns:
       - name: legal_entity_additional_data_id
         description: ""
-        tests:
+        data_tests:
           - unique
           - not_null

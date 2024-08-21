@@ -12,7 +12,7 @@ models:
       - name: flag_changelog_id
         description: |
           {{ doc("stg_deel_payroll_qa__flags_changelog__flag_changelog_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

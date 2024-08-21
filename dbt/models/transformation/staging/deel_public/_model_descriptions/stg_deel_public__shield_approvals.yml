@@ -14,7 +14,7 @@ models:
       - name: shield_approval_id
         description: |
           {{ doc("deel_public_shield_approvals__shield_agreement_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

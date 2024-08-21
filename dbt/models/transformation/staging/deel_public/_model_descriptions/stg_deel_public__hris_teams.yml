@@ -11,7 +11,7 @@ models:
       - name: hris_team_id
         description: |
           {{ doc("stg_deel_public__hris_teams__hris_team_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

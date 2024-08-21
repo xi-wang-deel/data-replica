@@ -11,7 +11,7 @@ models:
       - name: employment_payroll_event_id
         description: |
           {{ doc("deel_employment_employment_payroll_events__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

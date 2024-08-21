@@ -16,14 +16,14 @@ models:
       - name: unique_key
         description: |
           {{ doc("common_fields__unique_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: from_currency
         description: |
           {{ doc("api_forex__from_currency") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ["USD"]
 
@@ -34,7 +34,7 @@ models:
       - name: rate
         description: |
           {{ doc("api_forex__rate") }}
-        tests:
+        data_tests:
           - warn_if_value_has_negatives
 
       - name: inserted_at

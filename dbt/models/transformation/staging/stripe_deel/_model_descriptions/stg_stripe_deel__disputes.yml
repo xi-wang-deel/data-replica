@@ -12,7 +12,7 @@ models:
       - name: stripe_dispute_id
         description: |
           {{ doc("stg_stripe_deel__disputes__stripe_dispute_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

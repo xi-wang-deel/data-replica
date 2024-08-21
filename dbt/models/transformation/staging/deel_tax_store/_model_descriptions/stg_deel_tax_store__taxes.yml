@@ -13,7 +13,7 @@ models:
       - name: tax_id
         description: |
           {{ doc("stg_deel_tax_store__taxes__tax_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

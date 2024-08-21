@@ -13,7 +13,7 @@ models:
       - name: id
         description: |
           {{ doc("deel_peo_employee_profiles__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

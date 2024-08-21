@@ -11,6 +11,6 @@ models:
       - name: pricebook_id
         description: |
           {{ doc("pricebook_id_lp") }}
-        tests:
+        data_tests:
           - not_null
           - unique

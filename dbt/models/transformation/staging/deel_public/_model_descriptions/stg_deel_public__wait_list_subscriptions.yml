@@ -16,7 +16,7 @@ models:
       - name: wait_list_event_id
         description: |
           {{ doc("deel_public__wait_list_subscriptions__wait_list_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

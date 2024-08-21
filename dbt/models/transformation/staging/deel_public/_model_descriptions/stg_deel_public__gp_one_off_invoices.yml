@@ -13,14 +13,14 @@ models:
       - name: gp_one_off_invoice_id
         description: |
           {{ doc("stg_deel_public_gp_one_off_invoices__gp_one_off_invoice_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: invoice_id
         description: |
           {{ doc("stg_deel_public_gp_one_off_invoices__invoice_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: reason

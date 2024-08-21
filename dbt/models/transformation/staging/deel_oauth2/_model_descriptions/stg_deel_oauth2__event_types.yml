@@ -11,7 +11,7 @@ models:
       - name: event_type_id
         description: |
           {{ doc("stg_deel_oauth2__event_types__event_type_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

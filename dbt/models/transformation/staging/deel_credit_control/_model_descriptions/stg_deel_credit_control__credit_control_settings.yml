@@ -12,7 +12,7 @@ models:
       - name: settings_id
         description: |
           {{ doc("stg_deel_credit_control__credit_control_settings__settings_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: legal_entity_id

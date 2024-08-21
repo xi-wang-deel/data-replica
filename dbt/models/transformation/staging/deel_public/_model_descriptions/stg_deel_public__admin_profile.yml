@@ -11,7 +11,7 @@ models:
       - name: admin_profile_id
         description: |
           {{ doc("stg_deel_public__admin_profile__admin_profile_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

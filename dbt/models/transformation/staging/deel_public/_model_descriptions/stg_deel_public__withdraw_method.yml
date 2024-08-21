@@ -12,7 +12,7 @@ models:
       - name: withdraw_method_id
         description: |
           {{ doc("stg_deel_public__withdraw_method__withdraw_method_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

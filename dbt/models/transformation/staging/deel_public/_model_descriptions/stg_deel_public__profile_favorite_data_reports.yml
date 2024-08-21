@@ -2,7 +2,7 @@ version: 2
 
 models:
   - name: stg_deel_public__profile_favorite_data_reports
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - profile_id

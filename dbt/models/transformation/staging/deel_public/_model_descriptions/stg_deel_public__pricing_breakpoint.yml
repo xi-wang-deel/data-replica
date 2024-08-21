@@ -12,7 +12,7 @@ models:
       - name: pricing_breakpoint_id
         description: |
           {{ doc("stg_deel_public__pricing_breakpoint__pricing_breakpoint_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

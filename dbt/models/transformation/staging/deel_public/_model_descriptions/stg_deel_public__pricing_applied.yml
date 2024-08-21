@@ -12,7 +12,7 @@ models:
       - name: pricing_applied_id
         description: |
           {{ doc("stg_deel_public__pricing_applied__pricing_applied_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

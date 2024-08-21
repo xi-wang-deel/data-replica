@@ -11,7 +11,7 @@ models:
     columns:
       - name: name
         description: "Snowflake username"
-        tests:
+        data_tests:
           - not_null
           - unique:
               config:

@@ -15,7 +15,7 @@ models:
       - name: unique_key
         description: |
           {{ doc("jira_deel_request__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

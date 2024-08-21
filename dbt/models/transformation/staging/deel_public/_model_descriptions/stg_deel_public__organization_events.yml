@@ -15,14 +15,14 @@ models:
       - name: event_id
         description: |
           {{ doc("stg_deel_public__organization_events__event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: organization_id
         description: |
           {{ doc("stg_deel_public__organization_events__organization_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: onboarding_step

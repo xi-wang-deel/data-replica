@@ -13,6 +13,6 @@ models:
 
     columns:
       - name: hourly_report_id
-        tests:
+        data_tests:
           - not_null
           - unique

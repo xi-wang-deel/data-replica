@@ -13,6 +13,6 @@ models:
     columns:
       - name: icp_country_id
         description: "Unique key"
-        tests:
+        data_tests:
           - unique
           - not_null

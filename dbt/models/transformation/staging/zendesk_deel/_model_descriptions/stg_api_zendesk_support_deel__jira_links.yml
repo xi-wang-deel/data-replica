@@ -13,7 +13,7 @@ models:
       - name: link_id
         description: |
           {{ doc("stg_zendesk_support_deel_jira_links__link_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

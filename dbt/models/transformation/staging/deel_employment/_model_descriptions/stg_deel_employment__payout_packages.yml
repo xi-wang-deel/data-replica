@@ -12,7 +12,7 @@ models:
       - name: payout_package_id
         description: |
           {{ doc("deel_employment_payout_packages__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

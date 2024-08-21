@@ -14,7 +14,7 @@ models:
       - name: document_id
         description: |
           {{ doc("stg_deel_mobility__documents__document_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -14,7 +14,7 @@ models:
       - name: case_type_id
         description: |
           {{ doc("stg_deel_mobility__case_types__case_type_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

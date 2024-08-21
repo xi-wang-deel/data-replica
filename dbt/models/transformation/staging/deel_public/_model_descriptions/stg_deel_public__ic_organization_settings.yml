@@ -14,7 +14,7 @@ models:
       - name: ic_organization_settings_id
         description: |
           {{ doc("deel_public__ic_organization_settings__ic_organization_settings_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

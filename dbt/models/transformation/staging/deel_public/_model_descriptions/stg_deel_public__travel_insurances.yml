@@ -14,7 +14,7 @@ models:
       - name: travel_insurance_id
         description: |
           {{ doc("deel_public_travel_insurances__travel_insurance_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

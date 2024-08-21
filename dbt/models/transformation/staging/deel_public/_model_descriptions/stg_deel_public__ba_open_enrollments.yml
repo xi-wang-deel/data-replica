@@ -15,14 +15,14 @@ models:
       - name: open_enrollment_id
         description: |
           {{ doc("stg_deel_public__ba_open_enrollments__open_enrollment_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: benefit_provider_id
         description: |
           {{ doc("stg_deel_public__ba_open_enrollments__benefit_provider_id") }}
-        tests:
+        data_tests:
           - unique
 
       - name: email_reminder_custom_message

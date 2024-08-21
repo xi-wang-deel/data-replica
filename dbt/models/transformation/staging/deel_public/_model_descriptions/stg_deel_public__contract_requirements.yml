@@ -14,7 +14,7 @@ models:
       - name: contract_requirement_id
         description: |
           {{ doc("deel_public_contract_requirements__contract_requirement_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

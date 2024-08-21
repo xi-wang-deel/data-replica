@@ -11,7 +11,7 @@ models:
       - name: conversation_id
         description: |
           {{ doc("deel_wiki_conversations__conversation_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
@@ -42,7 +42,7 @@ models:
       - name: profile_type
         description: |
           {{ doc("deel_wiki_conversations__profile_type") }}
-        tests:
+        data_tests:
           - accepted_values:
               values: ['client', 'deel', 'direct_employee', 'employee', 'peo_employee', 'contractor']
               config:

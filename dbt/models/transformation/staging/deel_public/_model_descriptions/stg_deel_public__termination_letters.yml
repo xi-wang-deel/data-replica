@@ -17,7 +17,7 @@ models:
       - name: termination_letter_id
         description: |
           {{ doc("stg_deel_public__termination_letters__termination_letter_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -14,7 +14,7 @@ models:
       - name: equity_type_id
         description: |
           {{ doc("deel_public_equity_types__equity_type_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

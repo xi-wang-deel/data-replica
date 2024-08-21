@@ -14,7 +14,7 @@ models:
       - name: hourly_report_root_preset_id
         description: |
           {{ doc("deel_public__hourly_report_root_presets__hourly_report_root_preset_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

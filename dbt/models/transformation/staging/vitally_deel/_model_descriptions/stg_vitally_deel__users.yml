@@ -11,7 +11,7 @@ models:
       - name: vitally_user_id
         description: |
           {{ doc("stg_vitally_deel_users__vitally_user_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

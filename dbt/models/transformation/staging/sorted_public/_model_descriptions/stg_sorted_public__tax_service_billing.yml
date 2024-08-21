@@ -14,7 +14,7 @@ models:
       - name: tax_service_billing_id
         description: |
           {{ doc("sorted_public__tax_service_billing_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

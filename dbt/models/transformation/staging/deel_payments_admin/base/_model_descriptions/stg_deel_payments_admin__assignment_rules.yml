@@ -12,7 +12,7 @@ models:
       - name: assignment_rule_id
         description: |
           {{ doc("stg_deel_payments_admin__assignment_rules__assignment_rule_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

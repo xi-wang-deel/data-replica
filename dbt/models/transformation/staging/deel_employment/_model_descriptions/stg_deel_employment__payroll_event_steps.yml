@@ -10,6 +10,6 @@ models:
 
     columns:
       - name: payroll_event_step_id
-        tests:
+        data_tests:
           - unique
           - not_null

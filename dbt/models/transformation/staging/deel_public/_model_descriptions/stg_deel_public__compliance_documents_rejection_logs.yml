@@ -14,6 +14,6 @@ models:
     columns:
       - name: compliance_document_rejection_id
         description: "Unique key"
-        tests:
+        data_tests:
           - unique
           - not_null

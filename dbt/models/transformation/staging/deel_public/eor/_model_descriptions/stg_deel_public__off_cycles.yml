@@ -13,6 +13,6 @@ models:
     columns:
       - name: eor_off_cycle_id
         description: ""
-        tests:
+        data_tests:
           - unique
           - not_null

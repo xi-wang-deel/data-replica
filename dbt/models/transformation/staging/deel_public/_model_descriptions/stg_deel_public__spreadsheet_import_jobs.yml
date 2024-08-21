@@ -16,14 +16,14 @@ models:
       - name: id
         description: |
           {{ doc("deel_public__spreadsheet_import_jobs__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: oid
         description: |
           {{ doc("deel_public__spreadsheet_import_jobs__oid") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

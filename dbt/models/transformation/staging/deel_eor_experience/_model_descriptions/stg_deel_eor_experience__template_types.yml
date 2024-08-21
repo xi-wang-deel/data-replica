@@ -13,7 +13,7 @@ models:
       - name: template_type_id
         description: |
           {{ doc("stg_deel_eor_experience__template_types__template_type_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

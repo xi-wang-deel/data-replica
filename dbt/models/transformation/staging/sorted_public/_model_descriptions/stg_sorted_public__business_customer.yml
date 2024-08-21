@@ -14,7 +14,7 @@ models:
       - name: business_customer_id
         description: |
           {{ doc("sorted_public__business_customer_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

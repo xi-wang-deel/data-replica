@@ -23,7 +23,7 @@ models:
       - name: legal_entity_id
         description: |
           {{ doc("stg_deel_public__legal_entities__legal_entity_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

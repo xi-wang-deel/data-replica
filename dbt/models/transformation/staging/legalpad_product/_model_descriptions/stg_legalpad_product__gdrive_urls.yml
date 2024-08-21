@@ -11,13 +11,13 @@ models:
       - name: gdrive_url_id
         description: |
           {{ doc("gdrive_url_id_lp") }}
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: case_id
         description: |
           {{ doc("case_id_lp") }}
-        tests:
+        data_tests:
           - not_null:
               config:
                 severity: warn

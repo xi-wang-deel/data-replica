@@ -12,18 +12,18 @@ models:
 
     columns:
       - name: account_team_member_id
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: account_id
-        tests:
+        data_tests:
           - not_null
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_id") }}
 
       - name: user_id
-        tests:
+        data_tests:
           - not_null
         description: |
           {{ doc("stg_salesforce_deel_account_team_members__user_id") }}

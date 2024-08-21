@@ -14,7 +14,7 @@ models:
       - name: template_event_id
         description: |
           {{ doc("stg_deel_eor_experience__template_events__template_event_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

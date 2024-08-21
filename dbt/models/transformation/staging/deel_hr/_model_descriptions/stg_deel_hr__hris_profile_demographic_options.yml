@@ -14,7 +14,7 @@ models:
     columns:
       - name: demographic_option_id
         description: '{{ doc("stg_deel_hr__demographic_option_id") }}'
-        tests:
+        data_tests:
           - unique
           - not_null
 

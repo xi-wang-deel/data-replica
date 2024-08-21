@@ -14,7 +14,7 @@ models:
       - name: deel_liability_report_id
         description: |
           {{ doc("stg_deel_employment__deel_liabilities_reports__deel_liability_report_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

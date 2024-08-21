@@ -15,7 +15,7 @@ models:
       - name: ba_benefit_dependent_id
         description: |
           {{ doc("stg_deel_public__ba_contract_benefit_dependents__dependent_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

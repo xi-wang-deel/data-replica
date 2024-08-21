@@ -12,7 +12,7 @@ models:
       - name: category_group_id
         description: |
           {{ doc("stg_deel_adjustments__category_groups__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

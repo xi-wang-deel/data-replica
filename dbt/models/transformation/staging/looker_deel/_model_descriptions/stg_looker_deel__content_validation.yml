@@ -8,7 +8,7 @@ models:
       This table stores all Looker Content Validation from the Looker API endpoint: ContentValidation (https://developers.looker.com/api/explorer/4.0/types/Content/ContentValidation?sdk=py&s=content)
     columns:
       - name: unique_key
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -45,6 +45,6 @@ models:
       - name: scorecard_section_key
         description: |
           {{ doc("stg_playvox_deel_scorecards_sections__scorecard_section_key") }}
-        tests:
+        data_tests:
           - unique
           - not_null

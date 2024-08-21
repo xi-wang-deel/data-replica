@@ -12,7 +12,7 @@ models:
       - name: flag_id
         description: |
           {{ doc("deel_payroll_qa_flags__flag_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

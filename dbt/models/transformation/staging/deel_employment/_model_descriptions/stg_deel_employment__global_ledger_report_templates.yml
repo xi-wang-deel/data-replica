@@ -12,7 +12,7 @@ models:
       - name: gp_gl_template_id
         description: |
           {{ doc("stg_deel_employment__global_ledger_report_templates__gp_gl_template_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -12,7 +12,7 @@ models:
       - name: synced_entity_id
         description: |
           {{ doc("deel_gp_integration_synced_entities__synced_entity_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

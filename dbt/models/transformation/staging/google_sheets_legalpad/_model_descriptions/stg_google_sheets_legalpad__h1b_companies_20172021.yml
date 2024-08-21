@@ -10,6 +10,6 @@ models:
       - name: h1b_company_record_id
         description: |
           {{ doc("h1b_company_record_id_lp") }}
-        tests:
+        data_tests:
           - unique
           - not_null

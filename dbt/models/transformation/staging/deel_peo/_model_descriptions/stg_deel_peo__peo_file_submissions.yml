@@ -13,7 +13,7 @@ models:
       - name: peo_file_submission_id
         description: |
           {{ doc("deel_peo_file_submissions__peo_file_submission_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -4,6 +4,6 @@ models:
   - name: stg_sendgrid_email_event_stats
     columns:
       - name: sg_message_id
-        tests:
+        data_tests:
           - unique
           - not_null

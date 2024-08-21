@@ -16,14 +16,14 @@ models:
       - name: unique_key
         description: |
           {{ doc("stg_front_deel_rule_action__unique_key") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: rule_id
         description: |
           {{ doc("stg_front_deel_rule__rule_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: rule_action

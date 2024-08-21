@@ -11,14 +11,14 @@ models:
       - name: payroll_id
         description: |
           {{ doc("deel_public__payrolls_payroll_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: eor_contract_id
         description: |
           {{ doc("deel_public__payrolls_eor_contract_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: payment_cycle_id

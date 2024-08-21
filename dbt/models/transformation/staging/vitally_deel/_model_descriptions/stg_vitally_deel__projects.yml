@@ -11,7 +11,7 @@ models:
       - name: project_id
         description: |
           {{ doc("stg_vitally_deel_projects__project_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

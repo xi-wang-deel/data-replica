@@ -10,7 +10,7 @@ models:
       - name: user_id
         description: |
           {{ doc("deel_treasury__treasury_users__user_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

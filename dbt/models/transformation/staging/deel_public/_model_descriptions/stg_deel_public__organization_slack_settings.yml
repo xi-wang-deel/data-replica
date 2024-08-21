@@ -12,14 +12,14 @@ models:
       - name: organization_slack_settings_id
         description: |
           {{ doc("stg_deel_public__organization_slack_settings__organization_slack_settings_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
       - name: organization_id
         description: |
           {{ doc("stg_deel_public__organization_slack_settings__organization_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

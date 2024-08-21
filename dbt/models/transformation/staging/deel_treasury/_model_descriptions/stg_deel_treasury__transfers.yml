@@ -12,7 +12,7 @@ models:
       - name: transfers_id
         description: |
           {{ doc("deel_treasury__transfers__transfers_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

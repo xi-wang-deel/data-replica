@@ -11,7 +11,7 @@ models:
       - name: category_id
         description: |
           {{ doc("stg_vitally_deel_category__category_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
           

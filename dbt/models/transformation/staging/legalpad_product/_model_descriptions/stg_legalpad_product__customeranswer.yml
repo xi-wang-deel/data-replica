@@ -11,27 +11,27 @@ models:
       - name: answer_id
         description: |
           {{ doc("answer_id_lp") }}
-        tests:
+        data_tests:
           - unique
           - not_null
       - name: case_id
         description: |
           {{ doc("case_id_lp") }}
-        tests:
+        data_tests:
           - not_null:
               config:
                 severity: warn
       - name: user_id
         description: |
           {{ doc("user_id_lp") }}
-        tests:
+        data_tests:
           - not_null:
               config:
                 severity: warn
       - name: question_id
         description: |
           {{ doc("question_id_lp") }}
-        tests:
+        data_tests:
           - not_null:
               config:
                 severity: warn

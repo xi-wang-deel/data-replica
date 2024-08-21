@@ -15,7 +15,7 @@ models:
       - name: document_id
         description: |
           {{ doc("stg_deel_public__employee_document_data__document_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

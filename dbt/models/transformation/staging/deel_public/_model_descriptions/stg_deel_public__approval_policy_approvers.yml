@@ -13,7 +13,7 @@ models:
       - name: approval_policy_approver_id
         description: |
           {{ doc("stg_deel_public__approval_policy_approvers__approval_policy_approver_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

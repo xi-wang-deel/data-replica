@@ -12,7 +12,7 @@ models:
 
     columns:
       - name: contact_id
-        tests:
+        data_tests:
           - unique
           - not_null
         description: |

@@ -14,20 +14,20 @@ models:
       - name: payment_request_part_id
         description: |
           {{ doc("stg_deel_payments_admin__payment_request_parts__payment_request_part_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: payment_request_id
         description: |
           {{ doc("stg_deel_payments_admin__payment_request_parts__payment_request_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: request_id
         description: |
           {{ doc("stg_deel_payments_admin__payment_request_parts__request_id") }}
-        tests:
+        data_tests:
           - not_null
 
       - name: external_id
@@ -53,7 +53,7 @@ models:
       - name: status
         description: |
           {{ doc("stg_deel_payments_admin__payment_request_parts__status") }}
-        tests:
+        data_tests:
           - not_null
           - accepted_values:
               values:

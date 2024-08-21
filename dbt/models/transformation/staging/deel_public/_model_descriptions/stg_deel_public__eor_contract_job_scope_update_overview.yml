@@ -13,7 +13,7 @@ models:
       - name: job_scope_update_id
         description: |
           {{ doc("stg_deel_public__eor_contract_job_scope_update_overview__job_scope_update_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

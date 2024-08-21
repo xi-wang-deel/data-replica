@@ -14,7 +14,7 @@ models:
       - name: worker_document_views_id
         description: |
           {{ doc("deel_public_worker_document_views__worker_document_views_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

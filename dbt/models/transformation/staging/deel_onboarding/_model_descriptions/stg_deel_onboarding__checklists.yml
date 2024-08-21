@@ -13,7 +13,7 @@ models:
       - name: checklist_id
         description: |
           {{ doc("stg_deel_onboarding__checklists__checklist_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

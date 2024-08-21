@@ -14,7 +14,7 @@ models:
       - name: dpa_agreement_id
         description: |
           {{ doc("deel_public_dpa_agreements__dpa_agreement_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

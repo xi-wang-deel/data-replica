@@ -10,7 +10,7 @@ models:
       - name: financial_transaction_id
         description: |
           {{ doc("deel_treasury__financial_transactions__financial_transaction_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

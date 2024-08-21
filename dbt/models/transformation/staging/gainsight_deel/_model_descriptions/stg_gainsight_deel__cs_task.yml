@@ -11,6 +11,6 @@ models:
       - name: task_id
         description: |
           {{ doc("stg_gainsight_deel__cs_task__task_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null

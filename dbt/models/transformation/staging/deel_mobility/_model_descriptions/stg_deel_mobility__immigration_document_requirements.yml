@@ -17,7 +17,7 @@ models:
       - name: immigration_document_requirement_id
         description: |
           {{ doc("stg_deel_mobility__immigration_document_requirements__immigration_document_requirement_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -44,4 +44,3 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_mobility__immigration_document_requirements___fivetran_synced") }}
-

@@ -14,7 +14,7 @@ models:
       - name: id
         description: |
           {{ doc("deel_mobility_support_requests__id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

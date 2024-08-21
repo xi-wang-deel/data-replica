@@ -12,7 +12,7 @@ models:
       - name: log_id
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_task_logs__log_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

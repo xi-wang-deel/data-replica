@@ -14,7 +14,7 @@ models:
       - name: benefit_id
         description: |
           {{ doc("deel_public_eor__benefits_benefit_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

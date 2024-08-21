@@ -22,7 +22,7 @@ models:
         - name: background_check_id
           description: |
             {{ doc("stg_deel_verifications__background_checks__background_check_id") }}
-          tests:
+          data_tests:
             - unique
             - not_null
 

@@ -14,7 +14,7 @@ models:
       - name: request_id
         description: |
           {{ doc("stg_deel_payments_admin__payment_requests__request_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

@@ -15,7 +15,7 @@ models:
       - name: employment_payroll_settings_id
         description: |
           {{ doc("stg_deel_employment__employment_payroll_settings__employment_payroll_settings_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

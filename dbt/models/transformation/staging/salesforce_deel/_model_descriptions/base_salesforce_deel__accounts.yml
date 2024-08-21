@@ -4,6 +4,6 @@ models:
   - name: base_salesforce_deel__accounts
     columns:
       - name: account_id
-        tests:
+        data_tests:
           - unique
           - not_null

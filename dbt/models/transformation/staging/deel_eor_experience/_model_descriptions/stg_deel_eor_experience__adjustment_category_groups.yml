@@ -14,7 +14,7 @@ models:
       - name: adjustment_category_group_id
         description: |
           {{ doc("deel_eor_experience_adjustment_category_groups__adjustment_category_group_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

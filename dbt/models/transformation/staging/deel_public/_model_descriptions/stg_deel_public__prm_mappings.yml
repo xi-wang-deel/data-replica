@@ -9,6 +9,6 @@ models:
     columns:
       - name: prm_mappings_id
         description: "Unique key"
-        tests:
+        data_tests:
           - unique
           - not_null

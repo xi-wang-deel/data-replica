@@ -1,4 +1,4 @@
--- fact_api_requests.sql
+-- fact_api_requests
 
 {{ config(
     materialized = 'incremental',

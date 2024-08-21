@@ -10,7 +10,7 @@ models:
       Ingestion of this sheet, owned by ramazan.basaran@deel.com : 
       https://docs.google.com/spreadsheets/d/1z9Ul7Ehnz_QvR0-BuJwAEC5PuSHr3evPG7E3TxjMAOM/edit?pli=1#gid=0
 
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - target_month

@@ -14,7 +14,7 @@ models:
       - name: tax_form_1099_id
         description: |
           {{ doc("deel_public_tax_form_1099__tax_form_1099_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

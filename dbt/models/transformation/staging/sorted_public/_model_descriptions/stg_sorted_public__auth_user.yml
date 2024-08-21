@@ -14,7 +14,7 @@ models:
       - name: auth_user_id
         description: |
           {{ doc("sorted_public__auth_user_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

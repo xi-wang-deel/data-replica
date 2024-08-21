@@ -13,13 +13,13 @@ models:
 
     columns:
       - name: opportunity_id
-        tests:
+        data_tests:
           - not_null
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__opportunity_id") }}
 
       - name: line_item_id
-        tests:
+        data_tests:
           - unique
           - not_null
         description: |
@@ -96,4 +96,3 @@ models:
       - name: expected_mrr
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_end_date") }}
-          

@@ -15,14 +15,14 @@ models:
       - name: internal_contract_id
         description: |
           {{ doc("stg_deel_time_tracking__contracts__internal_contract_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: contract_oid
         description: |
           {{ doc("stg_deel_time_tracking__contracts__contract_oid") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

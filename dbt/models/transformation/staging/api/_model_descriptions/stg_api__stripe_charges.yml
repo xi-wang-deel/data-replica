@@ -16,7 +16,7 @@ models:
       - name: stripe_charge_id
         description: |
           {{ doc("stg_api__stripe_charges__stripe_charge_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

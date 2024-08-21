@@ -15,7 +15,7 @@ models:
       - name: custom_termination_reason_id
         description: |
           {{ doc("deel_public_custom_termination_reasons__custom_termination_reason_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

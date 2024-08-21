@@ -10,7 +10,7 @@ models:
       - name: pk
         description: |
           {{ doc("stg_data_observability_looker_model_explore_joins__pk") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

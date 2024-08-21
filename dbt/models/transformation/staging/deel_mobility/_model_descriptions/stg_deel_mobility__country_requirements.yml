@@ -13,7 +13,7 @@ models:
       - name: country_requirement_id
         description: |
           {{ doc("stg_deel_mobility__country_requirements__country_requirement_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

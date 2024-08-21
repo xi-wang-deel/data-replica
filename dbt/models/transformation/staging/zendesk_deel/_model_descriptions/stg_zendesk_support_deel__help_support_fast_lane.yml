@@ -16,7 +16,7 @@ models:
       - name: id_row
         description: |
           {{ doc("gsheet_deel_help_support_fast_lane__id_row") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

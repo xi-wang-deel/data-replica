@@ -12,6 +12,6 @@ models:
     columns:
       - name: query_id
         description: "unique key for each row"
-        tests:
+        data_tests:
           - unique
           - not_null

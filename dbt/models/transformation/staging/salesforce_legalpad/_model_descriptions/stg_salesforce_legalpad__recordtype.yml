@@ -11,6 +11,6 @@ models:
       - name: record_type_id
         description: |
           {{ doc("record_type_id_lp") }}
-        tests:
+        data_tests:
           - not_null
           - unique

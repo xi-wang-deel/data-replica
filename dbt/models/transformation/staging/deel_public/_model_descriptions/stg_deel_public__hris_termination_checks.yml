@@ -15,7 +15,7 @@ models:
       - name: termination_details_id
         description: |
           {{ doc("deel_public__hris_termination_checks_termination_details_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

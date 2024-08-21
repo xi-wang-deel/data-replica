@@ -4,6 +4,6 @@ models:
   - name: stg_sendgrid_emails
     columns:
       - name: email_id
-        tests:
+        data_tests:
           - unique
           - not_null

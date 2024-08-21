@@ -12,7 +12,7 @@ models:
       - name: data_point_id
         description: |
           {{ doc("stg_deel_payroll_change_logs_data_points__data_point_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -31,5 +31,5 @@ models:
       - name: data_point_name
         description: |
           {{ doc("stg_deel_payroll_change_logs_data_points__data_point_name") }}
-        tests:
+        data_tests:
           - not_null

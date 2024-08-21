@@ -11,7 +11,7 @@ models:
       - name: unique_record_id
         description: |
           {{ doc("stg_typeform_deel_api_data__unique_record_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -54,7 +54,7 @@ models:
       - name: answer_type
         description: |
           {{ doc("stg_typeform_deel_api_data__answer_type") }}
-        tests:
+        data_tests:
           - not_null:
               config:
                 severity: warn
@@ -62,7 +62,7 @@ models:
       - name: survey_type
         description: |
           {{ doc("stg_typeform_deel_api_data__survey_type") }}
-        tests:
+        data_tests:
           - accepted_values:
               values:
                 [

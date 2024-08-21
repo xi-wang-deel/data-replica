@@ -13,7 +13,7 @@ models:
       - name: pcc_task_id
         description: |
           {{ doc("stg_deel_payroll_control_center__payroll_tracking_tasks__pcc_task_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

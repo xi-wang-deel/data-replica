@@ -10,7 +10,7 @@ models:
 
       This model is for storing the active snapshot of contract_custom_fields from deel.public.
 
-    tests:
+    data_tests:
       - dbt_utils.unique_combination_of_columns:
           combination_of_columns:
             - contract_id

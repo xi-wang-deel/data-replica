@@ -13,7 +13,7 @@ models:
       - name: client_payment_settings_id
         description: |
           {{ doc("stg_deel_client_payments__client_payment_settings__client_payment_settings_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
@@ -24,7 +24,7 @@ models:
       - name: organization_uuid
         description: |
           {{ doc("stg_deel_client_payments__client_payment_settings__organization_uuid") }}
-        tests:
+        data_tests:
           - unique
 
       - name: late_payment_fee

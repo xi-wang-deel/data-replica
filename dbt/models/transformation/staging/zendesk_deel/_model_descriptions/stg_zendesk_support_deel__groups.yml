@@ -16,7 +16,7 @@ models:
       - name: group_id
         description: |
           {{ doc("zendesk_support_deel_groups__group_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

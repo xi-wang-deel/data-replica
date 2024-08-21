@@ -14,14 +14,14 @@ models:
       - name: peo_employee_termination_id
         description: |
           {{ doc("stg_deel_peo__peo_employee_terminations__peo_employee_termination_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 
       - name: peo_contract_id
         description: |
           {{ doc("stg_deel_peo__peo_employee_terminations__peo_contract_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

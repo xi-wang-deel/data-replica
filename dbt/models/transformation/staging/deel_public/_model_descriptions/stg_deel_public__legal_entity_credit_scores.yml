@@ -13,7 +13,7 @@ models:
       - name: legal_entity_score_id
         description: |
           {{ doc("stg_deel_public__legal_entity_credit_scores__legal_entity_score_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

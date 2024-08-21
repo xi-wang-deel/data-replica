@@ -11,6 +11,6 @@ models:
       - name: picklist_id
         description: |
           {{ doc("stg_gainsight_deel__da_picklist__picklist_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
