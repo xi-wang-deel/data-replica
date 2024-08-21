@@ -160,6 +160,7 @@ last_hris_compensation as ( -- Get the most recent HRIS compensation record for 
     from {{ ref('stg_deel_public__hris_compensations') }} as hc
         inner join hris_employees as he
             on hc.hris_employment_id = he.hris_employment_id
+    where hc.compensation_type = 'MAIN'
     qualify row_number() over (partition by he.hris_employment_id order by hc.created_at desc) = 1
 ),
 
