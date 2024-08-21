@@ -945,6 +945,13 @@ view: dim_organization {
 ##################
 #{
 
+  dimension: was_organization_payable_last_month {
+    group_label: "2) Organization Booleans"
+    description: "Returns TRUE when an organization is considered payable in the previous completed month."
+    type: yesno
+    sql: ${TABLE}."WAS_ORGANIZATION_PAYABLE_LAST_MONTH" ;;
+  }
+
   dimension: is_deel_inc {
     group_label: "2) Organization Booleans"
     type: yesno
@@ -1895,6 +1902,14 @@ view: dim_organization {
 #----General----#
 ##################
 #{
+
+  measure: counts_orgs_payable_last_month {
+    group_label: "L1 Organization Measures"
+    type: count_distinct
+    sql: ${id} ;;
+    filters: [was_organization_payable_last_month: "yes"]
+    drill_fields: [standard_organization_drill*]
+  }
 
   measure: sum_expected_contractors {
     type: sum
