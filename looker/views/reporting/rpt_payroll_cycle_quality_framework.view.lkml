@@ -428,6 +428,15 @@ view: rpt_payroll_cycle_quality_framework {
     description: "count of total g2n reports"
   }
 
+  measure: avg_g2n_count {
+    type: average
+    value_format: "0.00"
+    sql: ${TABLE}.count_g2n ;;
+    group_label: "Payroll Quality Metrics"
+    description: "avg g2n reports generated"
+  }
+
+
   measure: count_rejection {
     type: sum
     sql: ${TABLE}.count_rejection ;;

@@ -240,6 +240,15 @@ view: rpt_eor_payroll_cycle_quality {
     description: "Count how many versions of G2N were uploaded successfully"
   }
 
+  measure: avg_g2n_count {
+    type: average
+    value_format: "0.00"
+    sql: ${TABLE}.count_g2n_completed_version ;;
+    group_label: "Payroll Quality Metrics"
+    description: "avg g2n reports generated"
+  }
+
+
   measure: count_payslips {
     type: sum
     sql: ${TABLE}.count_payslips ;;
