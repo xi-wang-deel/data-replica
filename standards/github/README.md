@@ -116,8 +116,9 @@ During this workflow, we execute a suite of dbt related tests during the CI Job 
    1. ALL staging models, and models with a `join` clause contain at least one `unique` and `not_null` test.
 4. `test schema` | [dbt_schema_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) 
    1. All directory and schema combinations align with our permitted combinations. Permitted combinations are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
-5. `test group assignment` | [dbt_groups_check.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_groups_check.py)
+5. `test dbt configs` | [dbt_configs_check.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_configs_check.py)
    1. All files have an assigned `dbt group`
+   2. All incremental models have a `transient = false` configuration set
 6. `test schema` | [dbt_schema_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) 
    1. All directory and schema combinations align with our permitted combinations. Permitted combinations are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
 7. `test model reference` | [dbt_model_reference_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_model_reference_test.py) 

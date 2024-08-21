@@ -5,14 +5,27 @@ from orchestration.utils.logging_utils import log
 from orchestration.utils.github_utils import comment_on_pr
 
 
-def check_group_test(changed_files: list, is_ci: bool):
+def check_config_test(changed_files: list, is_ci: bool):
     """
-    Tests that
-     - ALL models in `staging`, `intermediate`, and `marts` directory have a `group` assigned
+    Validates configuration for models within the changed models (CI or local) based on the following criteria:
+
+    1. Group Assignment:
+       - Ensures that all models located in the `staging`, `intermediate`, and `marts` directories
+       have a `group` assigned in their configuration.
+       - If any model within these directories is missing a `group` assignment, it logs an error
+       and reports the missing configuration.
+
+    2. Incremental Models Configuration:
+       - Identifies all models with incremental materialization.
+       - Among these incremental models, it checks for the `transient` configuration.
+       - If an incremental model lacks a `transient = false` configuration, it logs an error and
+       reports the missing configuration.
+
+    Parameters:
+    - changed_files (list): A list of file paths that have been modified, typically provided by the CI system.
+    - is_ci (bool): A flag indicating if the function is running in a continuous integration (CI) environment.
     """
-    missing_groups = []
     manifest_path = "dbt/target/manifest.json"
-    manifest_model_group = {}
     file_paths = [
         "dbt/models/transformation/staging",
         "dbt/models/transformation/intermediate",
@@ -33,7 +46,12 @@ def check_group_test(changed_files: list, is_ci: bool):
     with open(manifest_path, "r") as file:
         manifest = json.load(file)
 
+    manifest_model_group = {}
+    incremental_models = []
+    incremental_models_configured = []
+
     for node in manifest["nodes"].values():
+        # Check and store models with groups
         group_key = node['config'].get('group')
         if group_key:
             model_group_key = f"group.snowflake.{group_key}"
@@ -41,8 +59,21 @@ def check_group_test(changed_files: list, is_ci: bool):
                 model_group = manifest['groups'][model_group_key]['name']
                 manifest_model_group[node["name"]] = model_group
 
-    processed_files = []  # Add processed files to avoid duplicates in message
+        # Check and store models with incremental materialization
+        materialization = node['config'].get('materialized')
+        if materialization == 'incremental':
+            incremental_models.append(node["name"])  # add to the list of incremental models
+            transient = node['config'].get('transient', 'not set')
+            if transient is False:
+                incremental_models_configured.append(
+                    node["name"])  # add to the list of non-transient incremental models (consider these "configured")
 
+    missing_groups = []
+    processed_files = []  # Add processed files to avoid duplicates in message (only for group check)
+
+    missing_transient_config = []
+
+    # for specified model paths, check for group config
     for file in changed_files:
         if (
             file.startswith(tuple(file_paths))
@@ -69,6 +100,14 @@ def check_group_test(changed_files: list, is_ci: bool):
                 missing_groups.append(model_file)
                 processed_files.append(base_name)
 
+        # applied to al file paths, check if changed model is incremental and missing transient flag
+        if file.endswith(".sql"):
+            model_file = file
+            base_name = os.path.basename(model_file).replace(".sql", "")
+
+            if base_name in incremental_models and base_name not in incremental_models_configured:
+                missing_transient_config.append(model_file)
+
     if missing_groups:
         missing_groups.sort()
         missing_groups_str = "\n    - ".join(missing_groups)
@@ -80,12 +119,23 @@ def check_group_test(changed_files: list, is_ci: bool):
         log.error(mmt_message)
         message += mmt_message
 
-    if missing_groups:
+    if missing_transient_config:
+        missing_transient_config.sort()
+        missing_transient_config_str = "\n    - ".join(missing_transient_config)
+        my_message = (
+            "\n\nBased on the modifications, we need a `transient = false` configuration on the following files;"
+            f"\n```\n    - {missing_transient_config_str}"
+            "\n```"
+        )
+        log.error(my_message)
+        message += my_message
+
+    if missing_groups or missing_transient_config:
         if is_ci:
             comment_on_pr(comment_body=message)
         sys.exit(1)
     else:
-        log.info("Found group assignment on all necessary files.")
+        log.info("No dbt configuration issues found.")
 
 
 if __name__ == "__main__":
@@ -96,7 +146,7 @@ if __name__ == "__main__":
     if changed_files_str:
         changed_files = changed_files_str.split()
         is_ci = os.environ.get("CI", "false").lower() == "true"
-        check_group_test(changed_files=changed_files, is_ci=is_ci)
+        check_config_test(changed_files=changed_files, is_ci=is_ci)
     else:
         log.error(
             "No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument.")

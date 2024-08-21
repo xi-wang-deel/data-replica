@@ -295,9 +295,9 @@ jobs:
         run: |
           python3 orchestration/dbt_test/dbt_schema_test.py
 
-      - name: test group assignment
+      - name: test dbt configs
         run: |
-          python3 orchestration/dbt_test/dbt_groups_check.py              
+          python3 orchestration/dbt_test/dbt_configs_check.py              
 
       - name: test model reference
         run: |
