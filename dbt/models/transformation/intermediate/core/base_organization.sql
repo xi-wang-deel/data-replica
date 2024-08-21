@@ -796,6 +796,7 @@ final as (
             on org.organization_id = gs.organization_id
         left join organization_slack_settings as oss
             on org.organization_id = oss.organization_id
+
 )
 
 select *

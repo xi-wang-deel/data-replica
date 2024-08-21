@@ -242,6 +242,16 @@ gp_entities as ( -- get a list of the active gp country codes
     group by 1
 ),
 
+organization_payable_metric as (
+    select distinct
+        organization_id,
+        coalesce(is_organization_payable_monthly = true, false) as was_organization_payable_last_month
+    from {{ ref('int_organization_payables_monthly') }}
+    where
+        reporting_month = date_trunc(month, current_date)::date - interval '1 month'
+        and is_organization_payable_monthly = true
+),
+
 final as (
     select distinct
 
@@ -400,6 +410,7 @@ final as (
         base_organization.credit_score,
 
         -- Boolean
+        coalesce(org_payable_metric.was_organization_payable_last_month, false) as was_organization_payable_last_month,
         base_organization.deel_hr_enabled,
         base_organization.has_early_invoice_processing,
         base_organization.is_ea_redlining_allowed,
@@ -576,6 +587,8 @@ final as (
             on base_organization.organization_id = amplitude_orgs.organization_id
         left join gp_entities
             on base_organization.organization_id = gp_entities.organization_id
+        left join organization_payable_metric as org_payable_metric
+            on base_organization.organization_id = org_payable_metric.organization_id
 ----
 )
 

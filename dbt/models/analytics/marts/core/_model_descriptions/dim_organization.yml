@@ -218,8 +218,11 @@ models:
 
       - name: is_support_enabled
         description: |
-          {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}
+          {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}=
 
+      - name: was_organization_payable_last_month
+        description: |
+          {{ doc("int_organization_payables_monthly__is_organization_payable_monthly") }}
 
       - name: is_trading_company
         description: |
