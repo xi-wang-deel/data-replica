@@ -1,0 +1,47 @@
+-- dim_vendors.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_extra',
+    tags = ['daily'],
+) }}
+
+with final as (
+    select
+        -- IDs
+        v.vendor_id,
+        v.public_id,
+        v.organization_id,
+
+        -- Strings
+        v.vendor_name,
+        v.vendor_status,
+        ov.organization_vendor_status,
+        v.website_url,
+        v.linkedin_url,
+        v.logo_url,
+        v.public_email,
+        v.notification_email,
+        v.vendor_description,
+
+        -- Booleans
+        max(iff(c.candidate_id is not null, true, false)) as has_submitted_any_candidate,
+
+        -- Timestamps
+        v.created_at,
+        v.updated_at,
+        ov.status_updated_at as organization_vendor_status_updated_at
+
+    from {{ ref('stg_deel_vms__vendors') }} as v
+        left join {{ ref('stg_deel_vms__organization_vendors') }} as ov
+            on v.vendor_id = ov.vendor_id
+        left join {{ ref('stg_deel_vms__vendor_requisitions') }} as vr
+            on v.vendor_id = vr.vendor_id
+        left join {{ ref('stg_deel_vms__candidates') }} as c
+            on vr.vendor_requisition_id = c.vendor_requisition_id
+    group by all
+)
+
+select *
+from final

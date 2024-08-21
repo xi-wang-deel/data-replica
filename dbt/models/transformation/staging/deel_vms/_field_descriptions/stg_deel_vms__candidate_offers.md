@@ -85,7 +85,7 @@ Offer work mode
 {% enddocs %}
 
 {% docs stg_deel_vms__candidate_offers__approved_at %}
-Date when candidate offer was approved
+Date when candidate offer was approved by the vendor (this happens after the client approves the candidate and creates an offer)
 {% enddocs %}
 
 {% docs stg_deel_vms__candidate_offers__created_at %}
@@ -97,7 +97,7 @@ Timestamp when contract potentially will end
 {% enddocs %}
 
 {% docs stg_deel_vms__candidate_offers__rejected_at %}
-Date when candidate offer was rejected
+Date when candidate offer was rejected by the vendor (this happens after the client approves the candidate and creates an offer)
 {% enddocs %}
 
 {% docs stg_deel_vms__candidate_offers__start_date %}

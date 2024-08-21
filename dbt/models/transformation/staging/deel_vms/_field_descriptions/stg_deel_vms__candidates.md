@@ -96,7 +96,7 @@ Candidate year of experience
 {% enddocs %}
 
 {% docs stg_deel_vms__candidates__approved_at %}
-Date when candidate was approved
+Date when candidate was approved by the client
 {% enddocs %}
 
 {% docs stg_deel_vms__candidates__created_at %}
@@ -104,7 +104,7 @@ Timestamp when the record was created
 {% enddocs %}
 
 {% docs stg_deel_vms__candidates__rejected_at %}
-Date when candidate was rejected
+Date when candidate was rejected by the client
 {% enddocs %}
 
 {% docs stg_deel_vms__candidates__status_updated_at %}

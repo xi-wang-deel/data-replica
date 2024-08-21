@@ -11,20 +11,20 @@ models:
       Staging model for the deel_vsm.vendors source. Stores vendor profile information.
 
     columns:
-      - name: organization_id
+      - name: vendor_id
         description: |
-          {{ doc("stg_deel_vms__vendors__organization_id") }}
+          {{ doc("stg_deel_vms__vendors__vendor_id") }}
         tests:
           - unique
           - not_null
 
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_vms__vendors__organization_id") }}
+
       - name: public_id
         description: |
           {{ doc("stg_deel_vms__vendors__public_id") }}
-
-      - name: vendor_id
-        description: |
-          {{ doc("stg_deel_vms__vendors__vendor_id") }}
 
       - name: linkedin_url
         description: |
