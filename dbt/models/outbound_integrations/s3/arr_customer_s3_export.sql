@@ -15,11 +15,13 @@ with cte_total as (
 )
 
 select
+    row_number()
+        over (order by organization_id desc) as row_num,
     organization_id,
     case
-        when arr_in_usd > 1000000 then round(arr_in_usd / 1000000, 2) || 'M'
-        when arr_in_usd > 1000 then round(arr_in_usd / 1000, 2) || 'K'
-        else arr_in_usd::text
+        when arr_in_usd > 1000000 then '$' || round(arr_in_usd / 1000000, 2) || 'M'
+        when arr_in_usd > 1000 then '$' || round(arr_in_usd / 1000, 2) || 'K'
+        else '$' || arr_in_usd::text
     end as arr_in_usd
 
 from cte_total
