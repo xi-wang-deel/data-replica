@@ -9,6 +9,7 @@
   )
 }}
 
+
 with daily_organization_spine as ( -- import date / organization_id values for date spine
     select
         reporting_date,
@@ -1005,6 +1006,7 @@ final as ( -- Join daily_contract_spine to the contract features union cte
             on
                 spine.reporting_date::date = metrics.date::date
                 and spine.organization_id = metrics.organization_id
+    where metrics.feature_name is not null
 )
 
 select *
