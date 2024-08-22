@@ -53,7 +53,11 @@ with current_wh_state as (select *
                             ': ' || nullif(summary_message, '')) as message
              from summary_alter_wh_queries
              where nullif(summary_message, '') is not null
-             group by summary_message)
-select listagg(nullif(message, '') || chr(13)) as message
-from final_summary
-where nullif(message, '') is not null
+             group by summary_message),
+     final_summary_message as
+         (select listagg(nullif(message, '')) as message
+          from final_summary
+          where nullif(message, '') is not null)
+select *
+from final_summary_message
+where nullif(trim(message), '') is not null
