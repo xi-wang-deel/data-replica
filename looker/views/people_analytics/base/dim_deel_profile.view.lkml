@@ -1,6 +1,6 @@
 view: dim_deel_profile {
   sql_table_name: 
-   -- if dev -- people_dev_analytics.dbt_employees.dim_deel_profile
+   -- if dev -- dev_people_analytics.dbt_employees.dim_deel_profile
    -- if prod -- people_analytics.dbt_employees.dim_deel_profile
    ;;
 

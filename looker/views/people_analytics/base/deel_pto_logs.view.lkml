@@ -1,6 +1,6 @@
 view: deel_pto_logs {
   sql_table_name: 
-   -- if dev -- people_dev_analytics.dbt_deel_pto.deel_pto_logs
+   -- if dev -- dev_people_analytics.dbt_deel_pto.deel_pto_logs
    -- if prod -- people_analytics.dbt_deel_pto.deel_pto_logs
    ;;
 
@@ -82,7 +82,7 @@ view: deel_pto_logs {
   }
 
   dimension: hours {
-    type: string
+    type: number
     sql: ${TABLE}.hours ;;
     description: "Number of hours for each day"
   }

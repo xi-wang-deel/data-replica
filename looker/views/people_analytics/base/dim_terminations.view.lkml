@@ -1,6 +1,6 @@
 view: dim_terminations {
   sql_table_name: 
-   -- if dev -- people_dev_analytics.dbt_employees.dim_terminations
+   -- if dev -- dev_people_analytics.dbt_employees.dim_terminations
    -- if prod -- people_analytics.dbt_employees.dim_terminations
    ;;
 
