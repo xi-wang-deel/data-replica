@@ -426,6 +426,26 @@ explore: revenue_summary {
   }
 }
 
+explore: fact_revenue_landing  {
+  label: "Revenue Landing"
+  view_label: "» Revenue Landing"
+
+  join: dim_contracts {
+    view_label: "Contract"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_revenue_landing.contract_id} = ${dim_contracts.contract_id} ;;
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_contracts.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
