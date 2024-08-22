@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: fact_success_plan_daily
+    config:
+      group: customer_success
+    description: |
+      This model is utilized to track gainsight success plan activity by day. For each succes plan in Gainsight, we will present a record for each day between the creation and close date.
+    columns:
+      - name: unique_key
+        description: "Primary Key"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: success_plan_id
+        description: ""
+        
+      - name: is_open
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_open") }}
+
+      - name: is_created
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_created") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__created_date") }}
+
+      - name: closed_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__closed_date") }}
+
+      - name: due_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__due_date") }}
+
+      - name: owner_email
+        description: |
+          {{ doc("int_gainsight_success_plan__owner_email") }}
+
+      - name: sf_owner_id
+        description: |
+          {{ doc("stg_gainsight_deel__user__sf_user_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_gainsight_deel__company__organization_id") }}
+
+      - name: success_plan_type
+        description: |
+          {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
+
+      - name: entity_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__entity_id") }}
+
+      - name: is_cancelled
+        description: |
+          {{ doc("int_gainsight_success_plan__is_cancelled") }}
+
+      - name: cancelled_date
+        description: |
+          {{ doc("int_gainsight_success_plan__cancelled_date") }}
+
+      - name: is_due
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_due") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_overdue") }}
+
+      - name: is_closed
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_closed") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("dim_date__is_month_last_day_or_now") }}
+
+      - name: date
+        description: |
+          {{ doc("dim_date__date") }}
