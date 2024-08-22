@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_salesforce_deel__campaign_members
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 
@@ -46,6 +48,9 @@ models:
       - name: utm_term
         description: |
           {{ doc("stg_salesforce_deel_campaign_members__utm_term") }}
+      - name: utm_place
+        description: |
+          {{ doc("stg_salesforce_deel_campaign_members__utm_place") }}
       - name: utm_campaign
         description: |
           {{ doc("stg_salesforce_deel_campaign_members__utm_campaign") }}

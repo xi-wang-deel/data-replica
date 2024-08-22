@@ -38,6 +38,10 @@ UTM Term sent for the campaign member, from Hubspot
 UTM Campaign sent for the campaign member, from Hubspot (campaign name for paid traffic)
 {% enddocs %}
 
+{% docs stg_salesforce_deel_campaign_members__utm_place %}
+UTM Place sent for the campaign member, from Hubspot
+{% enddocs %}
+
 {% docs stg_salesforce_deel_campaign_members__created_at %}
 The time the user became a member of the campaign
 {% enddocs %}

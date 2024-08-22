@@ -19,6 +19,7 @@ with final as (
         utm_content_c as utm_content,
         utm_term_c as utm_term,
         utm_campaign_c as utm_campaign,
+        utm_place_c as utm_place,
         created_date as created_at,
         last_modified_date as last_modified_at,
         event_date_c as event_date
