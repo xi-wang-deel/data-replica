@@ -1,0 +1,137 @@
+version: 2
+
+models:
+  - name: int_vendor_payments
+    config:
+      group: finance
+    description: |
+      
+      pulling together a central table for vendor payments and link to vendor bills or vendor credits
+
+    columns:
+      - name: ap_mapping_id
+        description: |
+          {{ doc("int_vendor_payments__ap_mapping_id") }}
+
+      - name: authorizer_id
+        description: |
+          {{ doc("int_vendor_payments__authorizer_id") }}
+
+      - name: beneficiary_vendor_bank_account_id
+        description: |
+          {{ doc("int_vendor_payments__beneficiary_vendor_bank_account_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("int_vendor_payments__creator_id") }}
+
+      - name: debtor_financial_account_id
+        description: |
+          {{ doc("int_vendor_payments__debtor_financial_account_id") }}
+
+      - name: deel_legal_entity_id
+        description: |
+          {{ doc("int_vendor_payments__deel_legal_entity_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("int_vendor_payments__financial_transaction_id") }}
+
+      - name: netsuite_id
+        description: |
+          {{ doc("int_vendor_payments__netsuite_id") }}
+
+      - name: vendor_bill_id
+        description: |
+          {{ doc("int_vendor_payments__vendor_bill_id") }}
+
+      - name: vendor_credit_id
+        description: |
+          {{ doc("int_vendor_payments__vendor_credit_id") }}
+
+      - name: vendor_id
+        description: |
+          {{ doc("int_vendor_payments__vendor_id") }}
+
+      - name: vendor_payment_id
+        description: |
+          {{ doc("int_vendor_payments__vendor_payment_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: amount_total_from_bills
+        description: |
+          {{ doc("int_vendor_payments__amount_total_from_bills") }}
+
+      - name: amount_total_from_credits
+        description: |
+          {{ doc("int_vendor_payments__amount_total_from_credits") }}
+
+      - name: bill_amount_total
+        description: |
+          {{ doc("int_vendor_payments__bill_amount_total") }}
+
+      - name: client_ref
+        description: |
+          {{ doc("int_vendor_payments__client_ref") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("int_vendor_payments__creator_type") }}
+
+      - name: credit_amount_total
+        description: |
+          {{ doc("int_vendor_payments__credit_amount_total") }}
+
+      - name: credit_amount_unapplied_total
+        description: |
+          {{ doc("int_vendor_payments__credit_amount_unapplied_total") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_vendor_payments__currency") }}
+
+      - name: deny_reason
+        description: |
+          {{ doc("int_vendor_payments__deny_reason") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("int_vendor_payments__exchange_rate") }}
+
+      - name: memo
+        description: |
+          {{ doc("int_vendor_payments__memo") }}
+
+      - name: operation_result
+        description: |
+          {{ doc("int_vendor_payments__operation_result") }}
+
+      - name: payment_type
+        description: |
+          {{ doc("int_vendor_payments__payment_type") }}
+
+      - name: result
+        description: |
+          {{ doc("int_vendor_payments__result") }}
+
+      - name: status
+        description: |
+          {{ doc("int_vendor_payments__status") }}
+
+      - name: authorized_at
+        description: |
+          {{ doc("int_vendor_payments__authorized_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("int_vendor_payments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_vendor_payments__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("int_vendor_payments___fivetran_synced") }}

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__vendor_deel_legal_entity_relationships
+    config:
+      group: finance
+    description: |
+      
+      Vendor Deel Legal Entity Relationship
+
+    columns:
+      - name: deel_legal_entity_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_deel_legal_entity_relationships__deel_legal_entity_id") }}
+
+      - name: vendor_entity_relationship_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_deel_legal_entity_relationships__vendor_entity_relationship_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: netsuite_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_deel_legal_entity_relationships__netsuite_id") }}
+
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_deel_legal_entity_relationships__vendor_id") }}
+
+      - name: is_primary
+        description: |
+          {{ doc("stg_deel_treasury__vendor_deel_legal_entity_relationships__is_primary") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_deel_legal_entity_relationships__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_deel_legal_entity_relationships__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_treasury__vendor_deel_legal_entity_relationships___fivetran_synced") }}

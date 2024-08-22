@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__vendor_payments
+    config:
+      group: finance
+    description: |
+      
+      Vendor Payments - payments for multiple Vendor Bills that can include multiple Vendor Credits
+
+    columns:
+      - name: ap_mapping_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__ap_mapping_id") }}
+
+      - name: authorizer_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__authorizer_id") }}
+
+      - name: beneficiary_vendor_bank_account_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__beneficiary_vendor_bank_account_id") }}
+
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__creator_id") }}
+
+      - name: debtor_financial_account_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__debtor_financial_account_id") }}
+
+      - name: deel_legal_entity_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__deel_legal_entity_id") }}
+
+      - name: financial_transaction_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__financial_transaction_id") }}
+
+      - name: vendor_payment_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__vendor_payment_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: netsuite_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__netsuite_id") }}
+
+      - name: vendor_id
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__vendor_id") }}
+
+      - name: amount_total_from_bills
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__amount_total_from_bills") }}
+
+      - name: amount_total_from_credits
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__amount_total_from_credits") }}
+
+      - name: client_ref
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__client_ref") }}
+
+      - name: creator_type
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__creator_type") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__currency") }}
+
+      - name: deny_reason
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__deny_reason") }}
+
+      - name: exchange_rate
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__exchange_rate") }}
+
+      - name: memo
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__memo") }}
+
+      - name: operation_result
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__operation_result") }}
+
+      - name: result
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__result") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__status") }}
+
+      - name: authorized_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__authorized_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_treasury__vendor_payments___fivetran_synced") }}

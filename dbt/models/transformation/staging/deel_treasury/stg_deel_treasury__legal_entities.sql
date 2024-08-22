@@ -12,6 +12,7 @@ with final as (
     select
         -- IDs
         id as treasury_legal_entity_id,
+        netsuite_id,
         ownedby as owner_user_id,
         platform_legal_entity_id as legal_entity_id,
         vatid as vat_id,

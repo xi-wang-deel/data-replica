@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_treasury__ap_mappings
+    config:
+      group: finance
+    description: |
+      
+      Accounts Payable mappings between Vendor Deel Entities and Financial Accounts
+
+    columns:
+      - name: creator_id
+        description: |
+          {{ doc("stg_deel_treasury__ap_mappings__creator_id") }}
+
+      - name: deel_legal_entity_id
+        description: |
+          {{ doc("stg_deel_treasury__ap_mappings__deel_legal_entity_id") }}
+
+      - name: financial_account_id
+        description: |
+          {{ doc("stg_deel_treasury__ap_mappings__financial_account_id") }}
+
+      - name: ap_mapping_id
+        description: |
+          {{ doc("stg_deel_treasury__ap_mappings__ap_mapping_id") }}
+        tests:
+          - not_null
+          - unique
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_treasury__ap_mappings__currency") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_treasury__ap_mappings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_treasury__ap_mappings__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_treasury__ap_mappings___fivetran_synced") }}
