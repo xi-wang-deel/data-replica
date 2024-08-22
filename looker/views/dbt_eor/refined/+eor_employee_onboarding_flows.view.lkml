@@ -103,7 +103,7 @@ view: +dim_eor_contracts {
 #{
 
   dimension_group: duration_addition_details_approved_to_ea_sent {
-    group_label: "Funnel Duration"
+    group_label: "Onboarding Durations"
     type: duration
     intervals: [minute,hour,day]
     sql_start: ${onboarding_ex_approved_additonal_info_timestamp_time} ;;
@@ -112,6 +112,7 @@ view: +dim_eor_contracts {
   }
 
   dimension: duration_hour_additional_info_submitted_to_approved {
+    group_label: "Onboarding Durations"
     type: number
     sql: datediff(minute, ${onboarding_employee_provided_additional_info_timestamp_first_attempt_time}, ${onboarding_ex_approved_additonal_info_timestamp_time}) / 60 ;;
     value_format_name: duration_hours
@@ -125,7 +126,7 @@ view: +dim_eor_contracts {
 
   dimension: dynamic_timeframe_deel_countersigned_ea {
     type: string
-    group_label: "Dynamic timeframes"
+    group_label: "Contract Milestones"
     sql:
     CASE
     WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${onboarding_deel_countersigned_ea_timestamp_date})
@@ -136,7 +137,7 @@ view: +dim_eor_contracts {
 
   dimension: dynamic_timeframe_created {
     type: string
-    group_label: "Dynamic timeframes"
+    group_label: "Contract Milestones"
     sql:
     CASE
     WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${onboarding_created_at_date})
@@ -147,7 +148,7 @@ view: +dim_eor_contracts {
 
   dimension: dynamic_timeframe_updated {
     type: string
-    group_label: "Dynamic timeframes"
+    group_label: "Created/Updated Timestamps"
     sql:
     CASE
     WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${onboarding_updated_at_date})
@@ -178,6 +179,7 @@ view: +dim_eor_contracts {
   }
 
   measure: count_countersigned {
+    group_label: "Contract Counts"
     type: count
     filters: [onboarding_is_ea_countersigned: "Yes"]
     drill_fields: [detail*]
@@ -185,12 +187,14 @@ view: +dim_eor_contracts {
 
   measure: count_post_active_actionable {
     type: count
+    group_label: "Onboarding Counts and %"
     filters: [onboarding_is_active_actionable_by_deel: "Yes"]
     link: {label: "Deel actionable - HRX Daily Tasks - detailed list"  url: "{{ active_since_oldest_event_actionable_by_deel_details._link }}&sorts=eor_employee_onboarding_flows.active_duration_business_hours_since_oldest_event_actionable_by_deel+desc"}
   }
 
   measure: count_onboardings_above_x_days {
     type: count
+    group_label: "Onboarding Counts and %"
     label: "Count onboardings completed exceeding 10d"
     filters: [is_duration_above_x_days: "Yes", onboarding_is_ea_countersigned: "Yes"]
     drill_fields: [detail*]
@@ -198,6 +202,7 @@ view: +dim_eor_contracts {
 
   measure: count_onboardings_with_delayed_start_date {
     type: count
+    group_label: "Onboarding Counts and %"
     label: "Count onboardings with delayed start date"
     filters: [eor_sow.is_start_date_delayed_without_amendment: "Yes", onboarding_is_ea_countersigned: "Yes"]
     drill_fields: [detail*]
@@ -206,7 +211,7 @@ view: +dim_eor_contracts {
   measure: median_onboaring_duration_days {
     type: number
     label: "Median onboarding duration [days]."
-    group_label: "Processing times"
+    group_label: "Onboarding Durations"
     sql: median(${onboarding_onboarding_duration_days}) ;;
     value_format_name: duration_days
     drill_fields: [detail*]
@@ -216,7 +221,7 @@ view: +dim_eor_contracts {
   measure: avg_onboaring_duration_days {
     type: average
     label: "AVG onboarding duration [days]."
-    group_label: "Processing times"
+    group_label: "Onboarding Durations"
     sql: ${onboarding_onboarding_duration_days} ;;
     value_format_name: duration_days
     drill_fields: [detail*]
@@ -225,6 +230,7 @@ view: +dim_eor_contracts {
 
   measure: pct_onboaring_duration_above_x_days {
     type: number
+    group_label: "Onboarding Counts and %"
     label: "% onboarded in above 10 days"
     sql: ${count_onboardings_above_x_days} / nullif(${count_countersigned}, 0) ;;
     value_format_name: percent_1
@@ -234,6 +240,7 @@ view: +dim_eor_contracts {
 
   measure: pct_onboaring_with_delayed_start_date {
     type: number
+    group_label: "Onboarding Counts and %"
     label: "% onboarded with delayed start date"
     sql: ${count_onboardings_with_delayed_start_date} / nullif(${count_countersigned}, 0) ;;
     value_format_name: percent_1
@@ -249,7 +256,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_employee_provided_additional_info_last_attempt {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_hours_since_employee_provided_additional_info_last_attempt}  ;;
     value_format_name: duration_hours
     description: "AVG duration in hours between employee provided additional info and current timestamp."
@@ -258,7 +265,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_employee_provided_employee_provided_compliance_docs_last_attempt {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_hours_since_employee_provided_compliance_docs_last_attempt}  ;;
     value_format_name: duration_hours
     description: "AVG duration in hours between employee provided compliance docs and current timestamp."
@@ -267,7 +274,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_employee_provided_employee_provided_payroll_compliance_details_last_attempt {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_hours_since_employee_provided_payroll_compliance_details_last_attempt}  ;;
     value_format_name: duration_hours
     description: "AVG duration in hours between employee provided payroll compliance details and current timestamp."
@@ -276,7 +283,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_employee_provided_employee_provided_work_eligibility_details_last_attempt {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_hours_since_employee_provided_work_eligibility_details_last_attempt}  ;;
     value_format_name: duration_hours
     description: "AVG duration in hours between employee provided work eligibility details and current timestamp."
@@ -285,7 +292,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_awaiting_to_send_employee_agreement_last_attempt {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_hours_since_awaiting_to_send_employee_agreement_last_attempt}  ;;
     value_format_name: duration_hours
     description: "AVG duration in hours between EA is ready to be sent and current timestamp."
@@ -294,7 +301,7 @@ view: +dim_eor_contracts {
 
   measure: avg_business_hours_since_employee_provided_additional_info_last_attempt {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_business_hours_since_employee_provided_additional_info_last_attempt}  ;;
     value_format_name: duration_hours
     description: "AVG duration in business hours (excluding weekends) between employee provided additional info and current timestamp."
@@ -303,7 +310,7 @@ view: +dim_eor_contracts {
 
   measure: avg_business_hours_since_employee_provided_employee_provided_compliance_docs_last_attempt {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_business_hours_since_employee_provided_compliance_docs_last_attempt}  ;;
     value_format_name: duration_hours
     description: "AVG duration in  business hours (excluding weekends)  between employee provided compliance docs and current timestamp."
@@ -312,7 +319,7 @@ view: +dim_eor_contracts {
 
   measure: avg_business_hours_since_employee_provided_employee_provided_payroll_compliance_details_last_attempt {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_business_hours_since_employee_provided_payroll_compliance_details_last_attempt}  ;;
     value_format_name: duration_hours
     description: "AVG duration in  business hours (excluding weekends)  between employee provided payroll compliance details and current timestamp."
@@ -321,7 +328,7 @@ view: +dim_eor_contracts {
 
   measure: avg_business_hours_since_employee_provided_employee_provided_work_eligibility_details_last_attempt {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_business_hours_since_employee_provided_work_eligibility_details_last_attempt}  ;;
     value_format_name: duration_hours
     description: "AVG duration in  business hours (excluding weekends)  between employee provided work eligibility details and current timestamp."
@@ -330,7 +337,7 @@ view: +dim_eor_contracts {
 
   measure: avg_business_hours_since_awaiting_to_send_employee_agreement_last_attempt {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_business_hours_since_awaiting_to_send_employee_agreement_last_attempt}  ;;
     value_format_name: duration_hours
     description: "AVG duration in  business hours (excluding weekends)  between EA is ready to be sent and current timestamp."
@@ -339,7 +346,7 @@ view: +dim_eor_contracts {
 
   measure: avg_business_hours_since_since_oldest_event_actionable_by_deel {
     type: average
-    group_label: "Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_duration_business_hours_since_oldest_event_actionable_by_deel}  ;;
     value_format_name: duration_hours
     description: "AVG duration in  business hours (excluding weekends)  since oldest event actionable by Deel."
@@ -348,7 +355,7 @@ view: +dim_eor_contracts {
 
   measure: avg_active_business_hours_since_since_oldest_event_actionable_by_deel {
     type: average
-    group_label: "Post-active - Duration since last employee action - actionable by Deel"
+    group_label: "Onboarding Durations - Deel Actionable"
     sql: ${onboarding_active_duration_business_hours_since_oldest_event_actionable_by_deel}  ;;
     value_format_name: duration_hours
     description: "AVG duration in  business hours (excluding weekends) since oldest event actionable by Deel - for post active tasks."
@@ -435,7 +442,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_welcome_email_sent {
     type: average
-    group_label: "Duration since last Deel action - actionable by employee"
+    group_label: "Onboarding Durations - Employee Actionable"
     sql: ${onboarding_duration_hours_since_welcome_email_sent}  ;;
     value_format_name: duration_hours
     drill_fields: [detail*, onboarding_duration_hours_since_welcome_email_sent]
@@ -444,7 +451,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_ex_sent_ea_last_attempt {
     type: average
-    group_label: "Duration since last Deel action - actionable by employee"
+    group_label: "Onboarding Durations - Employee Actionable"
     sql: ${onboarding_duration_hours_since_ex_sent_ea_last_attempt}  ;;
     value_format_name: duration_hours
     drill_fields: [detail*, onboarding_duration_hours_since_ex_sent_ea_last_attempt]
@@ -453,7 +460,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_awaiting_additional_info_submit {
     type: average
-    group_label: "Duration since last Deel action - actionable by employee"
+    group_label: "Onboarding Durations - Employee Actionable"
     sql: ${onboarding_duration_hours_since_awaiting_additional_info_submit}  ;;
     value_format_name: duration_hours
     drill_fields: [detail*, onboarding_duration_hours_since_awaiting_additional_info_submit]
@@ -462,7 +469,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_awaiting_compliance_docs_submit {
     type: average
-    group_label: "Duration since last Deel action - actionable by employee"
+    group_label: "Onboarding Durations - Employee Actionable"
     sql: ${onboarding_duration_hours_since_awaiting_compliance_docs_submit}  ;;
     value_format_name: duration_hours
     drill_fields: [detail*, onboarding_duration_hours_since_awaiting_compliance_docs_submit]
@@ -471,7 +478,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_awaiting_payroll_and_compliance_details_submit{
     type: average
-    group_label: "Duration since last Deel action - actionable by employee"
+    group_label: "Onboarding Durations - Employee Actionable"
     sql: ${onboarding_duration_hours_since_awaiting_payroll_and_compliance_details_submit}  ;;
     value_format_name: duration_hours
     drill_fields: [detail*, onboarding_duration_hours_since_awaiting_payroll_and_compliance_details_submit]
@@ -480,7 +487,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_awaiting_work_eligibility_submit {
     type: average
-    group_label: "Duration since last Deel action - actionable by employee"
+    group_label: "Onboarding Durations - Employee Actionable"
     sql: ${onboarding_duration_hours_since_awaiting_work_eligibility_submit}  ;;
     value_format_name: duration_hours
     drill_fields: [detail*, onboarding_duration_hours_since_awaiting_work_eligibility_submit]
@@ -489,7 +496,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_additional_info_rejected {
     type: average
-    group_label: "Duration since last Deel action - actionable by employee"
+    group_label: "Onboarding Durations - Employee Actionable"
     sql: ${onboarding_duration_hours_since_additional_info_rejected}  ;;
     value_format_name: duration_hours
     drill_fields: [detail*, onboarding_duration_hours_since_additional_info_rejected]
@@ -498,7 +505,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_compliance_docs_rejected {
     type: average
-    group_label: "Duration since last Deel action - actionable by employee"
+    group_label: "Onboarding Durations - Employee Actionable"
     sql: ${onboarding_duration_hours_since_compliance_docs_rejected}  ;;
     value_format_name: duration_hours
     drill_fields: [detail*, onboarding_duration_hours_since_compliance_docs_rejected]
@@ -507,7 +514,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_payroll_and_compliance_details_rejected {
     type: average
-    group_label: "Duration since last Deel action - actionable by employee"
+    group_label: "Onboarding Durations - Employee Actionable"
     sql: ${onboarding_duration_hours_since_payroll_and_compliance_details_rejected}  ;;
     value_format_name: duration_hours
     drill_fields: [detail*, onboarding_duration_hours_since_payroll_and_compliance_details_rejected]
@@ -516,7 +523,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_work_eligibility_rejected {
     type: average
-    group_label: "Duration since last Deel action - actionable by employee"
+    group_label: "Onboarding Durations - Employee Actionable"
     sql: ${onboarding_duration_hours_since_work_eligibility_rejected}  ;;
     value_format_name: duration_hours
     drill_fields: [detail*, onboarding_duration_hours_since_work_eligibility_rejected]
@@ -528,7 +535,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_hours_since_work_eligibility_put_onhold {
     type: average
-    group_label: "Duration since last Deel action - onhold or paused"
+    group_label: "Onboarding Durations - Onhold/Paused"
     sql: ${onboarding_duration_hours_since_work_eligibility_put_onhold}  ;;
     value_format_name: duration_hours
     description: "AVG duration in hours between work eligibility put onhold and current timestamp."
@@ -537,7 +544,7 @@ view: +dim_eor_contracts {
 
   measure: avg_hours_since_ea_signing_paused {
     type: average
-    group_label: "Duration since last Deel action - onhold or paused"
+    group_label: "Onboarding Durations - Onhold/Paused"
     sql: ${onboarding_duration_hours_since_ea_signing_paused}  ;;
     value_format_name: duration_hours
     description: "AVG duration in hours between EA signing paused and current timestamp."

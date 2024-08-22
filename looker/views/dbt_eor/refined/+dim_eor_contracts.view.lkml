@@ -198,7 +198,7 @@ view: +dim_eor_contracts {
             -1
           {% endif %}
         end;;
-    group_label: "Cost details"
+    group_label: "Contract Core Info"
   }
 
   dimension: salary {
@@ -213,7 +213,7 @@ view: +dim_eor_contracts {
             -1
           {% endif %}
         end;;
-    group_label: "Contract details"
+    group_label: "Contract Core Info"
   }
 
   dimension: salary_usd {
@@ -228,7 +228,7 @@ view: +dim_eor_contracts {
             -1
           {% endif %}
         end;;
-    group_label: "Contract details"
+    group_label: "Contract Core Info"
   }
 
   dimension: ammendments_count_tier {
@@ -250,6 +250,7 @@ view: +dim_eor_contracts {
   # }
 
   dimension: dynamic_timeframe_quote_requested {
+    group_label: "Quote Timestamps"
     type: string
     sql:
     CASE
@@ -261,6 +262,7 @@ view: +dim_eor_contracts {
 
   dimension: dynamic_timeframe_contract_created {
     type: string
+    group_label: "Created/Updated Timestamps"
     description: "Dynamic timeframe of contract creation - adjusted using 'Timeframe picker'"
     sql:
     case
@@ -272,6 +274,7 @@ view: +dim_eor_contracts {
 
   dimension: dynamic_timeframe_invitation_sent {
     type: string
+    group_label: "Contract Milestones"
     description: "Dynamic timeframe of invitation sent at - adjusted using 'Timeframe picker'"
     sql:
     case
@@ -284,6 +287,7 @@ view: +dim_eor_contracts {
 
   dimension: dynamic_timeframe_actual_start_date {
     type: string
+    group_label: "Contract Milestones"
     sql:
     CASE
     WHEN {% parameter timeframe_picker %} = 'Date' THEN ${actual_start_date}
@@ -310,15 +314,18 @@ view: +dim_eor_contracts {
       <div style="color: black; font-size:100%; text-align:center">{{ rendered_value }}</div>
       {% endif %}
     ;;
+    group_label: "Mobility"
   }
 
   dimension: mobility_proof_of_work_days_until_expiry {
     type: number
+    group_label: "Mobility"
     sql: datediff(day, current_date(), ${proof_of_work_expiration_date});;
   }
 
   dimension: mobility_proof_of_work_expiration_category {
     type: string
+    group_label: "Mobility"
     sql: case
             when ${mobility_proof_of_work_days_until_expiry} <= 0 then 'PoW Expired'
             when ${mobility_proof_of_work_days_until_expiry} <= 30 and ${mobility_proof_of_work_days_until_expiry} > 0 then '1-30 days until expiry'
@@ -331,7 +338,7 @@ view: +dim_eor_contracts {
   }
 
   dimension: tier_tenure {
-    group_label: "Tenure"
+    group_label: "Contract Core Info"
     type: tier
     tiers: [0,3,6,9,12,15,18]
     style: integer
@@ -340,6 +347,7 @@ view: +dim_eor_contracts {
 
   dimension: dynamic_timeframe_eor_anticipated_or_realized_end_date {
     type: string
+    group_label: "Contract Milestones"
     sql:
     CASE
     WHEN {% parameter timeframe_picker %} = 'Date' THEN ${contract_anticipated_or_realized_end_date_date}
@@ -374,13 +382,13 @@ view: +dim_eor_contracts {
   }
 
   dimension: start_end_updated_date_dd_mm_yyyy {
-    group_label: "dd-mm-yyyy"
+    group_label: "Created/Updated Timestamps"
     type: string
     sql: concat(split_part(${start_end_date_updated_at_date}, '-', 3), '-', split_part(${start_end_date_updated_at_date}, '-', 2), '-', split_part(${start_end_date_updated_at_date}, '-', 1));;
   }
 
   dimension: health_plan_enrolled_date_dd_mm_yyyy {
-    group_label: "dd-mm-yyyy"
+    group_label: "Benefit Info"
     type: string
     sql: concat(split_part(${health_plan_enrolled_at_date}, '-', 3), '-', split_part(${health_plan_enrolled_at_date}, '-', 2), '-', split_part(${health_plan_enrolled_at_date}, '-', 1));;
   }
@@ -429,7 +437,7 @@ view: +dim_eor_contracts {
 
   dimension: bimonthly_before_10th {
     type: yesno
-    group_label: "Payroll report filters"
+    group_label: "Payroll Info"
     sql: case
           when day({% parameter date_selector %}) < 10 and ${eor_payroll_cycle_type} != 'BIMONTHLY' then 'false'
           else 'true'
@@ -438,7 +446,7 @@ view: +dim_eor_contracts {
 
   dimension: eor_internal_in_payroll {
     type: yesno
-    group_label: "Payroll report filters"
+    group_label: "Payroll Info"
     sql:  case
             when ${is_internal} is null or ${is_internal} = 'false' or
               (${is_internal} = 'true' and ${employment_country} not in ('IL', 'US', 'DE', 'GB'))
@@ -449,12 +457,14 @@ view: +dim_eor_contracts {
   }
 
   dimension: days_between_requested_termination_and_contract_end_date {
+    group_label: "Termination Durations"
     type: number
     sql: datediff(days, ${end_date}, ${requested_termination_timezone_date});;
     description: "Difference in days between requested termination date and contract end date"
   }
 
   dimension: premature_termination {
+    group_label: "Termination Flags"
     type: string
     sql: case when ${days_between_requested_termination_and_contract_end_date}<0 then 'Yes'
       when ${days_between_requested_termination_and_contract_end_date} is null then 'n/a' else 'No' end;;
@@ -462,20 +472,21 @@ view: +dim_eor_contracts {
   }
 
   dimension: is_quote_rejected {
+    group_label: "Quote Info"
     type: yesno
     sql:  IFF(${TABLE}."QUOTE_REJECTION_REASON" IS NOT NULL, TRUE, FALSE) ;;
     description: "Whether the quote has been rejected"
   }
 
   dimension: is_quote_sitting {
-    group_label: "EOR Pricing Experiment"
+    group_label: "Quote Info"
     description: "If the quote has been sitting for more than 4 days without the SOW being signed by the client"
     type: yesno
     sql: iff(datediff('day', ${TABLE}."CREATED_AT", current_date) >= 4 AND ${client_sign_sow_at_date} IS null, true, false) ;;
   }
 
   dimension: quote_sitting_period {
-    group_label: "EOR Pricing Experiment"
+    group_label: "Quote Info"
     description: "How long the quote has been sitting for where is_quote_sitting dimension is true i.e. has been sitting for more than 4 days"
     type: number
     sql: iff(${is_quote_sitting} = TRUE, datediff('day', ${TABLE}."CREATED_AT", current_date), null) ;;
@@ -483,12 +494,14 @@ view: +dim_eor_contracts {
 
   dimension: is_onboarding_solved {
     type: yesno
+    group_label: "Onboarding flags"
     label: "Is Onboarded"
     sql: ${TABLE}.is_onboarding_solved ;;
   }
 
   dimension: is_termination_solved {
     type: yesno
+    group_label: "Termination Flags"
     label: "Is Terminated"
     sql:  case when ${termination_status} = 'COMPLETED'
       then true else false  end;;
@@ -510,7 +523,7 @@ view: +dim_eor_contracts {
   # }
 
   dimension_group: duration_from_start_to_end_date_or_now {
-    group_label: "Tenure"
+    group_label: "Contract Durations"
     type: duration
     intervals: [day, week, month]
     sql_start: ${actual_start_date}::timestamp ;;
@@ -522,11 +535,12 @@ view: +dim_eor_contracts {
     sql_start: ${created_at_time};;
     sql_end: ${client_sign_sow_at_time} ;;
     intervals: [day, hour]
+    group_label: "Contract Durations"
   }
 
   dimension: is_quote_resubmitted {
     type: yesno
-    group_label: "EOR"
+    group_label: "Quote Info"
     description: "Boolean field to determine if quote was resubmitted."
     sql:  case when ${resubmitted_at_date} is not null
       then true else false end ;;
@@ -534,7 +548,7 @@ view: +dim_eor_contracts {
 
   dimension: is_vip {
     type: yesno
-    group_label: "EOR"
+    group_label: "Contract Core Info"
     description: "Boolean field to determine if contract belongs to VIP."
     sql:  case when ARRAY_CONTAINS('vip eor'::VARIANT,${current_tags}) = true
       then true else false end ;;
@@ -542,7 +556,7 @@ view: +dim_eor_contracts {
 
   dimension: is_on_site {
     type: yesno
-    group_label: "EOR"
+    group_label: "Onboarding flags"
     description: "Boolean field to determine if contract belongs to onsite worker"
     sql:  case when ARRAY_CONTAINS('on site'::VARIANT,${current_tags}) = true
       then true else false end ;;
@@ -550,7 +564,7 @@ view: +dim_eor_contracts {
 
   dimension: is_expedite {
     type: yesno
-    group_label: "EOR"
+    group_label: "Onboarding flags"
     description: "Boolean field to determine if expedite onboarding was requested during quote creation"
     sql:  case when ARRAY_CONTAINS('expedite'::VARIANT,${current_tags}) = true
       then true else false end ;;
@@ -571,6 +585,7 @@ view: +dim_eor_contracts {
 
   measure: avg_quote_ammendments {
     type: average
+    group_label: "Contract Features"
     precision: 2
     value_format: "0.00"
     sql: ${ammendments_count} ;;
@@ -580,6 +595,7 @@ view: +dim_eor_contracts {
   measure: sum_quote_ammendments {
     type: sum
     precision: 2
+    group_label: "Contract Features"
     value_format: "0.00"
     sql: ${ammendments_count} ;;
     drill_fields: [detail*]
@@ -589,6 +605,7 @@ view: +dim_eor_contracts {
     type: count
     filters: [is_ea_review_enabled: "true"]
     drill_fields: [detail*]
+    group_label: "Contract Counts"
     description: "Number of contracts where reviewing the EA before sending to the employee is allowed or not"
   }
 
@@ -597,24 +614,28 @@ view: +dim_eor_contracts {
     filters: [is_fx_contract: "true"]
     drill_fields: [detail*]
     description: "Number of FX contracts"
+    group_label: "Contract Counts"
   }
 
   measure: count_contracts_w_mobility_rev {
     type: count
     filters: [has_mobility_revenue: "true"]
     drill_fields: [detail*]
+    group_label: "Contract Counts"
   }
 
   measure: count_contracts_w_mobility_mgmt_fee {
     type: count
     filters: [has_mobility_management_fee_revenue: "true"]
     drill_fields: [detail*]
+    group_label: "Contract Counts"
   }
 
   measure: count_contracts_w_mobility_mgmt_fee_subscription {
     type: count
     filters: [has_mobility_management_fee_subscription: "true"]
     drill_fields: [detail*]
+    group_label: "Contract Counts"
   }
 
   measure: count_percent {
@@ -625,6 +646,7 @@ view: +dim_eor_contracts {
 
   measure: count_and_percentage_hovering {
     type: count
+    group_label: "Contract Counts"
     drill_fields: [contract.admin_dash_link,employee_legal_name, employment_country]
     html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
   }
@@ -636,6 +658,7 @@ view: +dim_eor_contracts {
             ELSE 0
          END;;
     drill_fields: [detail*]
+    group_label: "Contract Counts"
   }
 
   measure: count_non_deel {
@@ -645,6 +668,7 @@ view: +dim_eor_contracts {
             ELSE 0
          END;;
     drill_fields: [detail*]
+    group_label: "Contract Counts"
   }
 
   measure: count_missing_bank_details {
@@ -654,11 +678,12 @@ view: +dim_eor_contracts {
       value: "no"
     }
     drill_fields: [detail*]
+    group_label: "Contract Counts"
   }
 
   measure: count_healthcare_benefit_offered {
     type: count
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     filters: {
       field: is_healthcare_benefit_offered
       value: "yes"
@@ -669,7 +694,7 @@ view: +dim_eor_contracts {
 
   measure: count_pension_benefit_offered {
     type: count
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     filters: {
       field: is_pension_benefit_offered
       value: "yes"
@@ -680,7 +705,7 @@ view: +dim_eor_contracts {
 
   measure: count_life_benefit_offered {
     type: count
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     filters: {
       field: is_life_benefit_offered
       value: "yes"
@@ -691,7 +716,7 @@ view: +dim_eor_contracts {
 
   measure: count_meal_voucher_benefit_offered {
     type: count
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     filters: {
       field: is_meal_voucher_benefit_offered
       value: "yes"
@@ -702,7 +727,7 @@ view: +dim_eor_contracts {
 
   measure: count_healthcare_benefit_enrolled {
     type: count
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     filters: {
       field: is_enrolled_to_healthcare_benefit
       value: "yes"
@@ -713,7 +738,7 @@ view: +dim_eor_contracts {
 
   measure: count_pension_benefit_enrolled {
     type: count
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     filters: {
       field: is_enrolled_to_pension_benefit
       value: "yes"
@@ -724,7 +749,7 @@ view: +dim_eor_contracts {
 
   measure: count_life_benefit_enrolled {
     type: count
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     filters: {
       field: is_enrolled_to_life_benefit
       value: "yes"
@@ -735,7 +760,7 @@ view: +dim_eor_contracts {
 
   measure: count_meal_voucher_benefit_enrolled {
     type: count
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     filters: {
       field: is_enrolled_to_meal_voucher_benefit
       value: "yes"
@@ -747,7 +772,7 @@ view: +dim_eor_contracts {
   measure: pct_healthcare_benefit_offered {
     type: number
     label: "% Contracts with healthcare offered"
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     sql: ${count_healthcare_benefit_offered} / ${count};;
     drill_fields: [detail*]
     value_format_name: percent_2
@@ -757,7 +782,7 @@ view: +dim_eor_contracts {
   measure: pct_pension_benefit_offered {
     type: number
     label: "% Contracts with pension offered"
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     sql: ${count_pension_benefit_offered} / ${count};;
     drill_fields: [detail*]
     value_format_name: percent_2
@@ -767,7 +792,7 @@ view: +dim_eor_contracts {
   measure: pct_life_benefit_offered {
     type: number
     label: "% Contracts with life insurance offered"
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     sql: ${count_life_benefit_offered} / ${count};;
     drill_fields: [detail*]
     value_format_name: percent_2
@@ -777,7 +802,7 @@ view: +dim_eor_contracts {
   measure: pct_meal_voucher_benefit_offered {
     type: number
     label: "% Contracts with meal voucher offered"
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     sql: ${count_meal_voucher_benefit_offered} / ${count};;
     drill_fields: [detail*]
     value_format_name: percent_2
@@ -787,7 +812,7 @@ view: +dim_eor_contracts {
   measure: pct_healthcare_benefit_enrolled {
     type: number
     label: "% Contracts enrolled to healthcare"
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     sql: ${count_healthcare_benefit_enrolled} / ${count};;
     drill_fields: [detail*]
     value_format_name: percent_2
@@ -797,7 +822,7 @@ view: +dim_eor_contracts {
   measure: pct_pension_benefit_enrolled {
     type: number
     label: "% Contracts enrolled to pension"
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     sql: ${count_pension_benefit_enrolled} / ${count};;
     drill_fields: [detail*]
     value_format_name: percent_2
@@ -807,7 +832,7 @@ view: +dim_eor_contracts {
   measure: pct_life_benefit_enrolled {
     type: number
     label: "% Contracts enrolled to life insurance"
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     sql: ${count_life_benefit_enrolled} / ${count};;
     drill_fields: [detail*]
     value_format_name: percent_2
@@ -817,7 +842,7 @@ view: +dim_eor_contracts {
   measure: pct_meal_voucher_benefit_enrolled {
     type: number
     label: "% Contracts enrolled to meal voucher"
-    group_label: "Benefit measures"
+    group_label: "Benefit"
     sql: ${count_meal_voucher_benefit_enrolled} / ${count};;
     drill_fields: [detail*]
     value_format_name: percent_2
@@ -832,30 +857,35 @@ view: +dim_eor_contracts {
       value: "yes"
     }
     drill_fields: [employee_legal_name, employment_country, total_non_optional_missing_files, total_non_optional_requirements]
+    group_label: "Contract Requirements"
   }
 
   measure: sum_nonoptional_contract_requirements {
     type: sum
     sql: ${total_non_optional_requirements};;
     drill_fields: [detail*]
+    group_label: "Contract Requirements"
   }
 
   measure: sum_total_active_payslips {
     type: sum
     sql: ${total_active_payslips};;
     drill_fields: [detail*]
+    group_label: "Payroll"
   }
 
   measure: sum_total_active_payslips_pending_approval {
     type: sum
     sql: ${total_active_payslips_pending_approval};;
     drill_fields: [detail*]
+    group_label: "Payroll"
   }
 
   measure: sum_total_active_payslips_approved {
     type: sum
     sql: ${total_active_payslips_approved};;
     drill_fields: [detail*]
+    group_label: "Payroll"
   }
 
   measure: total_invoices_after_15th {
@@ -865,6 +895,7 @@ view: +dim_eor_contracts {
             ELSE 0
          END;;
     drill_fields: [detail*]
+    group_label: "Payments and Invoices"
   }
 
   measure: total_invoices_before_15th {
@@ -874,26 +905,31 @@ view: +dim_eor_contracts {
             ELSE 0
          END;;
     drill_fields: [detail*]
+    group_label: "Payments and Invoices"
   }
 
   measure: min_salary {
     type: min
     sql: ${salary} ;;
+    group_label: "Salary"
   }
 
   measure: max_salary {
     type: max
     sql: ${salary} ;;
+    group_label: "Salary"
   }
 
   measure: median_salary {
     type: median
     sql: ${salary} ;;
+    group_label: "Salary"
   }
 
   measure: avg_health_allowance {
     type: average
     sql: ${health_allowance} ;;
+    group_label: "Benefit"
   }
 
   measure: sum_management_fee_usd {
@@ -902,6 +938,7 @@ view: +dim_eor_contracts {
     sql: ${management_fee_usd} ;;
     drill_fields: [detail*, management_fee_usd]
     value_format_name: usd
+    group_label: "Fees and Revenue"
   }
 
   measure: sum_revenue_usd {
@@ -910,19 +947,23 @@ view: +dim_eor_contracts {
     sql: ${management_fee_usd} * ${eor_management_commission} ;;
     description: "= Management fee USD * management commission"
     drill_fields: [detail*, management_fee_usd, eor_management_commission]
+    group_label: "Fees and Revenue"
   }
 
   measure: count_distinct_employment_country {
     type: count_distinct
+    group_label: "Counts"
     sql: ${employment_country};;
+
   }
 
   measure: count_contracts_redline_requests {
-    group_label: "Redline Requests"
+    # group_label: "Redline Requests"
     type: count
     filters: [has_redline_request: "True"]
     drill_fields: [detail*]
     description: "Number of contracts with redline requests"
+    group_label: "Contract Counts"
   }
 
   measure: redlines_requested {
@@ -936,8 +977,8 @@ view: +dim_eor_contracts {
   measure: quote_responded_time_p10 {
     type: percentile
     percentile: 10
-    label: "p10"
-    group_label: "Time to quote responded [minutes]"
+    label: "p10 Quote Responded Minutes"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
@@ -945,16 +986,16 @@ view: +dim_eor_contracts {
   measure: quote_responded_time_p25 {
     type: percentile
     percentile: 25
-    label: "p25"
-    group_label: "Time to quote responded [minutes]"
+    label: "p25 Quote Responded Minutes"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
 
   measure: quote_responded_time_median {
     type: median
-    label: "p50 (median)"
-    group_label: "Time to quote responded [minutes]"
+    label: "Median Quote Responded Minutes"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
@@ -962,8 +1003,8 @@ view: +dim_eor_contracts {
   measure: quote_responded_time_p75 {
     type: percentile
     percentile: 75
-    label: "p75"
-    group_label: "Time to quote responded [minutes]"
+    label: "p75 Quote Responded Minutes"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
@@ -971,61 +1012,61 @@ view: +dim_eor_contracts {
   measure: quote_responded_time_p90 {
     type: percentile
     percentile: 90
-    label: "p90"
-    group_label: "Time to quote responded [minutes]"
+    label: "p90 Quote Responded Minutes"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
 
   measure: quote_responded_time_AVG {
     type: average
-    label: "AVG"
+    label: "AVG Quote Responded Minutes"
     value_format_name: decimal_2
-    group_label: "Time to quote responded [minutes]"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_to_quote_responded_minutes ;;
     drill_fields: [detail*]
   }
 
   measure: time_to_onboard_employee_median_days {
     type: median
-    label: "p50 (median) days"
-    group_label: "Time to onboard employee [days]"
+    label: "Median Days to Onboard Employee"
+    group_label: "Onboarding Durations"
     sql: ${TABLE}.time_to_onboard_employee_days ;;
   }
 
   measure: time_to_onboard_employee_median {
     type: median
-    label: "p50 (median) days"
-    group_label: "Time to onboard employee [hours]"
+    label: "Median Hours to Onboard Employee"
+    group_label: "Onboarding Durations"
     sql: ${TABLE}.time_to_onboard_employee_hours ;;
   }
 
   measure: time_to_onboard_employee_average {
     type: average
-    label: "AVG hours"
-    group_label: "Time to onboard employee [hours]"
+    label: "AVG Hours to Onboard Employee"
+    group_label: "Onboarding Durations"
     sql: ${TABLE}.time_to_onboard_employee_hours ;;
   }
 
   measure: time_to_onboard_employee_average_days {
     type: average
-    label: "AVG days"
-    group_label: "Time to onboard employee [days]"
+    label: "AVG Days to Onboard Employee"
+    group_label: "Onboarding Durations"
     sql: ${TABLE}.time_to_onboard_employee_days ;;
   }
 
   measure: time_quote_responded_to_client_signs_msa_median {
     type: median
-    label: "p50 (median)"
-    group_label: "Time from quote responded to client signs MSA [hours]"
+    label: "Median Hours Quote Response to Client Sign MSA"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
 
   measure: time_quote_responded_to_client_signs_msa_avg {
     type: average
-    label: "AVG"
-    group_label: "Time from quote responded to client signs MSA [hours]"
+    label: "Avg Hours Quote Response to Client Sign MSA"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
@@ -1033,8 +1074,8 @@ view: +dim_eor_contracts {
   measure: time_quote_responded_to_client_signs_msa_p10 {
     type: percentile
     percentile: 10
-    label: "p10"
-    group_label: "Time from quote responded to client signs MSA [hours]"
+    label: "p10 Hours Quote Response to Client Sign MSA"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
@@ -1042,8 +1083,8 @@ view: +dim_eor_contracts {
   measure: time_quote_responded_to_client_signs_msa_p25 {
     type: percentile
     percentile: 25
-    label: "p25"
-    group_label: "Time from quote responded to client signs MSA [hours]"
+    label: "p25 Hours Quote Response to Client Sign MSA"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
@@ -1051,8 +1092,8 @@ view: +dim_eor_contracts {
   measure: time_quote_responded_to_client_signs_msa_p75 {
     type: percentile
     percentile: 75
-    label: "p75"
-    group_label: "Time from quote responded to client signs MSA [hours]"
+    label: "p75 Hours Quote Response to Client Sign MSA"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
@@ -1060,8 +1101,8 @@ view: +dim_eor_contracts {
   measure: time_quote_responded_to_client_signs_msa_p90 {
     type: percentile
     percentile: 90
-    label: "p90"
-    group_label: "Time from quote responded to client signs MSA [hours]"
+    label: "p90 Hours Quote Response to Client Sign MSA"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_quote_responded_to_client_signs_msa_hours ;;
     drill_fields: [detail*]
   }
@@ -1069,8 +1110,8 @@ view: +dim_eor_contracts {
   measure: time_from_quote_request_to_quote_send_to_client_ {
     type: median
     description: "Median time (parameter selection) from the time a quote has been requested to it being sent back to the client"
-    label: "Median p50"
-    group_label: "Time from quote request to quote send"
+    label: "Median Minutes Quote Request to Sent to Client"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_from_quote_request_to_quote_send_to_client_minutes ;;
     drill_fields: [detail*]
   }
@@ -1078,31 +1119,33 @@ view: +dim_eor_contracts {
   measure: time_from_quote_request_to_quote_send_to_client_avg {
     type: average
     description: "Average time (parameter selection) from the time a quote has been requested to it being sent back to the client"
-    label: "Average"
-    group_label: "Time from quote request to quote send"
+    label: "Average Minutes Quote Request to Sent to Client"
+    group_label: "Quote Durations"
     sql: ${TABLE}.time_from_quote_request_to_quote_send_to_client_minutes ;;
     drill_fields: [detail*]
   }
 
   measure: median_time_from_quote_request_to_sow_sign {
     type: median
+    label: "Median Hours Quote Request to SOW Sign"
     description: "Median time in hours from quote request to SOW sign"
-    group_label: "Time from quote request to SOW sign"
+    group_label: "Quote Durations"
     sql: ${hours_dif_to_sign_sow} ;;
   }
 
   measure: average_time_from_quote_request_to_sow_sign {
     type: average
     description: "Average time in hours from quote request to SOW sign"
-    group_label: "Time from quote request to SOW sign"
+    group_label: "Contract Sign Durations"
+    label: "Average Hours Quote Request to SOW Sign"
     sql: ${hours_dif_to_sign_sow} ;;
   }
 
   measure: time_from_employee_signup_to_ea_countersigned_median {
     type: median
     description: "Median time (parameter selection) from the time an employee signs up to when the EA is countersigned"
-    label: "Median p50"
-    group_label: "Time from employee signup to EA signed by both parties"
+    label: "Median Time Employee Signup to EA Countersign"
+    group_label: "Contract Sign Durations"
     sql: datediff({% parameter timeframe_picker %}, ${employee_signup_at_time}, ${ea_client_reviewed_at_time})   ;;
     drill_fields: [detail*]
   }
@@ -1110,24 +1153,24 @@ view: +dim_eor_contracts {
   measure: time_from_employee_signup_to_ea_countersigned_average {
     type: average
     description: "Average time (parameter selection) from the time an employee signs up to when the EA is countersigned"
-    label: "Average"
-    group_label: "Time from employee signup to EA signed by both parties"
+    label: "Average Time Employee Signup to EA Countersign"
+    group_label: "Contract Sign Durations"
     sql: datediff({% parameter timeframe_picker %}, ${employee_signup_at_time}, ${ea_client_reviewed_at_time})   ;;
     drill_fields: [detail*]
   }
 
   measure: time_client_signs_msa_to_deposit_paid_median {
     type: median
-    label: "p50 (median)"
-    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    label: "Median Minutes Client MSA Sign to Deposit Paid"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
 
   measure: time_client_signs_msa_to_deposit_paid_avg {
     type: average
-    label: "AVG"
-    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    label: "Average Minutes Client MSA Sign to Deposit Paid"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
@@ -1135,8 +1178,8 @@ view: +dim_eor_contracts {
   measure: time_client_signs_msa_to_deposit_paid_p10 {
     type: percentile
     percentile: 10
-    label: "p10"
-    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    label: "p10 Minutes Client MSA Sign to Deposit Paid"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
@@ -1144,8 +1187,8 @@ view: +dim_eor_contracts {
   measure: time_client_signs_msa_to_deposit_paid_p25 {
     type: percentile
     percentile: 25
-    label: "p25"
-    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    label: "p25 Minutes Client MSA Sign to Deposit Paid"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
@@ -1153,8 +1196,8 @@ view: +dim_eor_contracts {
   measure: time_client_signs_msa_to_deposit_paid_p75 {
     type: percentile
     percentile: 75
-    label: "p75"
-    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    label: "p75 Minutes Client MSA Sign to Deposit Paid"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
@@ -1162,24 +1205,24 @@ view: +dim_eor_contracts {
   measure: time_client_signs_msa_to_deposit_paid_p90 {
     type: percentile
     percentile: 90
-    label: "p90"
-    group_label: "Time from client signs MSA to deposit paid [minutes]"
+    label: "p90 Minutes Client MSA Sign to Deposit Paid"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_client_signs_msa_to_deposit_paid_minutes ;;
     drill_fields: [detail*]
   }
 
   measure: time_employee_signs_ea_to_client_signs_ea_median {
     type: median
-    label: "p50 (median)"
-    group_label: "Time from employee signs EA to Deel signs EA [hours]"
+    label: "Median Minutes Employee EA Sign to Deel EA Sign"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
 
   measure: time_employee_signs_ea_to_client_signs_ea_avg {
     type: average
-    label: "AVG"
-    group_label: "Time from employee signs EA to Deel signs EA [minutes]"
+    label: "Average Minutes Employee EA Sign to Deel EA Sign"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
@@ -1187,8 +1230,8 @@ view: +dim_eor_contracts {
   measure: time_employee_signs_ea_to_client_signs_ea_p10 {
     type: percentile
     percentile: 10
-    label: "p10"
-    group_label: "Time from employee signs EA to Deel signs EA [minutes]"
+    label: "p10 Minutes Employee EA Sign to Deel EA Sign"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
@@ -1196,8 +1239,8 @@ view: +dim_eor_contracts {
   measure: time_employee_signs_ea_to_client_signs_ea_p25 {
     type: percentile
     percentile: 25
-    label: "p25"
-    group_label: "Time from employee signs EA to Deel signs EA [minutes]"
+    label: "p25 Minutes Employee EA Sign to Deel EA Sign"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
@@ -1205,8 +1248,8 @@ view: +dim_eor_contracts {
   measure: time_employee_signs_ea_to_client_signs_ea_p75 {
     type: percentile
     percentile: 75
-    label: "p75"
-    group_label: "Time from employee signs EA to Deel signs EA [minutes]"
+    label: "p75 Minutes Employee EA Sign to Deel EA Sign"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
@@ -1214,32 +1257,32 @@ view: +dim_eor_contracts {
   measure: time_employee_signs_ea_to_client_signs_ea_p90 {
     type: percentile
     percentile: 90
-    label: "p90"
-    group_label: "Time from employee signs EA to Deel signs EA [minutes]"
+    label: "p90 Minutes Employee EA Sign to Deel EA Sign"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_employee_signs_ea_to_client_signs_ea_minutes ;;
     drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_ea_sign_by_both_parties_median_days {
     type: median
-    label: "p50 (median) days"
-    group_label: "Time from quote requested to EA signed by both parties"
-    sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours  ;;
+    label: "Median Days Quote Requested to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
+    sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours/24  ;;
     drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_ea_sign_by_both_parties_median {
     type: median
-    label: "p50 (median) hours"
-    group_label: "Time from quote requested to EA signed by both parties"
+    label: "Median Hours Quote Requested to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_ea_sign_by_both_parties_avg {
     type: average
-    label: "AVG"
-    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    label: "Average Hours Quote Requested to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
@@ -1247,8 +1290,8 @@ view: +dim_eor_contracts {
   measure: time_quote_requested_to_ea_sign_by_both_parties_p10 {
     type: percentile
     percentile: 10
-    label: "p10"
-    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    label: "p10 Hours Quote Requested to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
@@ -1256,8 +1299,8 @@ view: +dim_eor_contracts {
   measure: time_quote_requested_to_ea_sign_by_both_parties_p25 {
     type: percentile
     percentile: 25
-    label: "p25"
-    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    label: "p25 Hours Quote Requested to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
@@ -1265,8 +1308,8 @@ view: +dim_eor_contracts {
   measure: time_quote_requested_to_ea_sign_by_both_parties_p75 {
     type: percentile
     percentile: 75
-    label: "p75"
-    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    label: "p75 Hours Quote Requested to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
@@ -1274,24 +1317,24 @@ view: +dim_eor_contracts {
   measure: time_quote_requested_to_ea_sign_by_both_parties_p90 {
     type: percentile
     percentile: 90
-    label: "p90"
-    group_label: "Time from quote requested to EA signed by both parties [hours]"
+    label: "p90 Hours Quote Requested to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_quote_requested_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
   measure: time_deposit_paid_to_ea_sign_by_both_parties_median {
     type: median
-    label: "p50 (median)"
-    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    label: "Median Hours Deposit Paid to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
   measure: time_deposit_paid_to_ea_sign_by_both_parties_avg {
     type: average
-    label: "AVG"
-    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    label: "Average Hours Deposit Paid to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
@@ -1299,8 +1342,8 @@ view: +dim_eor_contracts {
   measure: time_deposit_paid_to_ea_sign_by_both_parties_p10 {
     type: percentile
     percentile: 10
-    label: "p10"
-    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    label: "p10 Hours Deposit Paid to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
@@ -1308,8 +1351,8 @@ view: +dim_eor_contracts {
   measure: time_deposit_paid_to_ea_sign_by_both_parties_p25 {
     type: percentile
     percentile: 25
-    label: "p25"
-    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    label: "p25 Hours Deposit Paid to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
@@ -1317,8 +1360,8 @@ view: +dim_eor_contracts {
   measure: time_deposit_paid_to_ea_sign_by_both_parties_p75 {
     type: percentile
     percentile: 75
-    label: "p75"
-    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    label: "p75 Hours Deposit Paid to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
@@ -1326,16 +1369,16 @@ view: +dim_eor_contracts {
   measure: time_deposit_paid_to_ea_sign_by_both_parties_p90 {
     type: percentile
     percentile: 90
-    label: "p90"
-    group_label: "Time from deposit_paid to EA signed by both parties [hours]"
+    label: "p90 Hours Deposit Paid to EA Signed by Both Parties"
+    group_label: "Contract Sign Durations"
     sql: ${TABLE}.time_deposit_paid_to_ea_sign_by_both_parties_hours ;;
     drill_fields: [detail*]
   }
 
   measure: time_quote_requested_to_deposit_created_median {
     type: median
-    label: "p50 (median)"
-    group_label: "Time from quote requested to deposit created [hours]"
+    label: "Median Hours Quote Requested to Deposit Created"
+    group_label: "Quote Durations"
     sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
@@ -1344,8 +1387,8 @@ view: +dim_eor_contracts {
 
   measure: time_quote_requested_to_deposit_created_avg {
     type: average
-    label: "AVG"
-    group_label: "Time from quote requested to deposit created [hours]"
+    label: "Average Hours Quote Requested to Deposit Created"
+    group_label: "Quote Durations"
     sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
@@ -1355,8 +1398,8 @@ view: +dim_eor_contracts {
   measure: time_quote_requested_to_deposit_created_p10 {
     type: percentile
     percentile: 10
-    label: "p10"
-    group_label: "Time from quote requested to deposit created [hours]"
+    label: "p10 Hours Quote Requested to Deposit Created"
+    group_label: "Quote Durations"
     sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
@@ -1366,8 +1409,8 @@ view: +dim_eor_contracts {
   measure: time_quote_requested_to_deposit_created_p25 {
     type: percentile
     percentile: 25
-    label: "p25"
-    group_label: "Time from quote requested to deposit created [hours]"
+    label: "p25 Hours Quote Requested to Deposit Created"
+    group_label: "Quote Durations"
     sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
@@ -1377,8 +1420,8 @@ view: +dim_eor_contracts {
   measure: time_quote_requested_to_deposit_created_p75 {
     type: percentile
     percentile: 75
-    label: "p75"
-    group_label: "Time from quote requested to deposit created [hours]"
+    label: "p75 Hours Quote Requested to Deposit Created"
+    group_label: "Quote Durations"
     sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
@@ -1388,8 +1431,8 @@ view: +dim_eor_contracts {
   measure: time_quote_requested_to_deposit_created_p90 {
     type: percentile
     percentile: 90
-    label: "p90"
-    group_label: "Time from quote requested to deposit created [hours]"
+    label: "p90 Hours Quote Requested to Deposit Created"
+    group_label: "Quote Durations"
     sql: case when datediff(millisecond, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time}) >= 0 then
                    datediff(hour, coalesce(${quote_requested_at_time},${created_at_time}), ${first_deposit_created_at_time})
               end;;
@@ -1410,6 +1453,7 @@ view: +dim_eor_contracts {
       employee_email,
       organization.company_name
     ]
+    group_label: "Counts"
   }
 
   measure: count_onboarded {
@@ -1418,6 +1462,7 @@ view: +dim_eor_contracts {
       field: is_onboarding_solved
       value: "Yes"
     }
+    group_label: "Contract Counts"
     sql: ${contract_id};;
     drill_fields: [
       contract_id,
@@ -1436,6 +1481,7 @@ view: +dim_eor_contracts {
     type: number
     value_format: "0.0%"
     sql: ${count_onboarded}* 1.0 /NULLIF(${count},0) ;;
+    group_label: "Onboarding Counts and %"
   }
 
   measure: count_terminated {
@@ -1444,6 +1490,7 @@ view: +dim_eor_contracts {
       field: is_termination_solved
       value: "Yes"
     }
+    group_label: "Contract Counts"
     sql: ${contract_id};;
     drill_fields: [
       contract_id,
@@ -1459,6 +1506,7 @@ view: +dim_eor_contracts {
   }
 
   measure: termination_rate {
+    group_label: "Termination Counts and %"
     type: number
     value_format: "0.0%"
     sql: ${count_terminated}* 1.0 /NULLIF(${count},0) ;;
@@ -1470,7 +1518,7 @@ view: +dim_eor_contracts {
           iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${client_sign_sow_at_raw})
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
-    group_label: "EX - Month to date measures"
+    group_label: "EX - Month to date"
   }
 
   measure: count_additional_info_reviewed_mtd {
@@ -1479,7 +1527,7 @@ view: +dim_eor_contracts {
           iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${additional_information_reviewed_at_raw})
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
-    group_label: "EX - Month to date measures"
+    group_label: "EX - Month to date"
   }
 
   measure: count_signed_by_employee_mtd {
@@ -1488,7 +1536,7 @@ view: +dim_eor_contracts {
           iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${employee_sign_ea_at_raw})
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
-    group_label: "EX - Month to date measures"
+    group_label: "EX - Month to date"
   }
 
   measure: count_signed_by_deel_mtd {
@@ -1497,7 +1545,7 @@ view: +dim_eor_contracts {
           iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${client_sign_sow_at_raw})
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
-    group_label: "EX - Month to date measures"
+    group_label: "EX - Month to date"
   }
 
   measure: count_contract_started_mtd {
@@ -1507,7 +1555,7 @@ view: +dim_eor_contracts {
           AND ${actual_start_date} <= CURRENT_DATE
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
-    group_label: "EX - Month to date measures"
+    group_label: "EX - Month to date"
   }
 
   measure: count_contract_start_in_future_mtd {
@@ -1517,7 +1565,7 @@ view: +dim_eor_contracts {
           AND ${actual_start_date} > CURRENT_DATE
           THEN 1 END ;;
     drill_fields: [detail_funnel*]
-    group_label: "EX - Month to date measures"
+    group_label: "EX - Month to date"
   }
 
   measure: count_contract_ended_mtd {
@@ -1528,7 +1576,7 @@ view: +dim_eor_contracts {
         AND ${contract_anticipated_or_realized_end_date_date} <= CURRENT_DATE
     THEN 1 END ;;
     drill_fields: [detail_funnel*]
-    group_label: "EX - Month to date measures"
+    group_label: "EX - Month to date"
   }
 
   measure: count_contract_end_in_future_mtd {
@@ -1539,7 +1587,7 @@ view: +dim_eor_contracts {
         AND ${contract_anticipated_or_realized_end_date_date} > CURRENT_DATE
   THEN 1 END ;;
     drill_fields: [detail_funnel*]
-    group_label: "EX - Month to date measures"
+    group_label: "EX - Month to date"
   }
 
 
@@ -1548,7 +1596,7 @@ view: +dim_eor_contracts {
     sql: case when ${created_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
     label: "1) Count requested quotes"
-    group_label:  "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: count_signed_by_client {
@@ -1556,7 +1604,7 @@ view: +dim_eor_contracts {
     sql: case when ${client_sign_sow_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
     label: "2) Count signed by client"
-    group_label: "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: count_employee_signed_up {
@@ -1564,7 +1612,7 @@ view: +dim_eor_contracts {
     sql: case when ${employee_signup_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
     label: "3) Count employee signed up"
-    group_label: "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: count_additional_info_reviewed {
@@ -1572,7 +1620,7 @@ view: +dim_eor_contracts {
     sql: case when ${additional_information_reviewed_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
     label: "4) Count additional info reviewed"
-    group_label: "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: count_signed_by_employee {
@@ -1580,7 +1628,7 @@ view: +dim_eor_contracts {
     sql: case when ${employee_sign_ea_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
     label: "5) Count signed by employee"
-    group_label: "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: count_signed_by_deel {
@@ -1588,7 +1636,7 @@ view: +dim_eor_contracts {
     sql: case when ${deel_countersign_ea_at_raw} is not null then 1 end;;
     drill_fields: [detail_funnel*]
     label: "6) Count signed by Deel"
-    group_label: "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: count_contract_started {
@@ -1596,7 +1644,7 @@ view: +dim_eor_contracts {
     sql: case when ${actual_start_raw} <= CURRENT_TIMESTAMP AND ${is_fully_countersigned} = true then 1 end;;
     drill_fields: [detail_funnel*]
     label: "7) Count contract started"
-    group_label: "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: count_contract_start_in_future {
@@ -1604,7 +1652,7 @@ view: +dim_eor_contracts {
     sql: case when ${actual_start_raw} > CURRENT_TIMESTAMP AND ${is_fully_countersigned} = true then 1 end;;
     drill_fields: [detail_funnel*]
     label: "8) Count contract starts in future"
-    group_label: "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: count_contract_ended {
@@ -1612,7 +1660,7 @@ view: +dim_eor_contracts {
     sql: case when ${contract_anticipated_or_realized_end_date_date} <= CURRENT_DATE AND ${is_fully_countersigned} = true then 1 end;;
     drill_fields: [detail_funnel*]
     label: "9) Count contract ended"
-    group_label: "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: count_during_onboarding {
@@ -1622,7 +1670,7 @@ view: +dim_eor_contracts {
       end;;
     drill_fields: [detail_funnel*]
     label: "0) Count during onboarding"
-    group_label: "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: count_contract_active {
@@ -1630,17 +1678,17 @@ view: +dim_eor_contracts {
     sql: case when ${is_active_now} = true then 1 end;;
     drill_fields: [detail_funnel*]
     label: "10) Count contract active"
-    group_label: "EX - Funnel measures"
+    group_label:  "Funnel Stage Counts"
   }
 
   measure: avg_tenure {
-    group_label: "Tenure"
+    group_label: "Contract Features"
     type: average
     sql: ${months_duration_from_start_to_end_date_or_now} ;;
   }
 
   measure: median_tenure {
-    group_label: "Tenure"
+    group_label: "Contract Features"
     type: median
     sql: ${months_duration_from_start_to_end_date_or_now} ;;
   }
@@ -1679,7 +1727,7 @@ view: +dim_eor_contracts {
       iff({% parameter month_to_date %} = 'Current Day - MTD', date_part('day', CURRENT_TIMESTAMP), iff({% parameter month_to_date %} = 'End of the month', '31', {% parameter month_to_date %})) >= date_part('day', ${created_at_raw})
       THEN 1 END ;;
     drill_fields: [detail_funnel*]
-    group_label:  "EX - Month to date measures"
+    group_label:  "EX - Month to date"
   }
 
 

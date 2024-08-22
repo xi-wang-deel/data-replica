@@ -36,6 +36,13 @@ explore: eor_contracts_base {
   from: dim_eor_contracts
   view_name: eor_contracts_base
   view_label: "» EOR Contracts"
+  always_filter: {
+    filters: [
+              is_probable_fake_quote: "No",
+              is_internal: "No",
+              eor_type: "deel, affiliate"
+            ]
+  }
 
   # join: dim_eor_contracts {
   #   view_label: "EOR Contracts Consolidated"
