@@ -50,6 +50,13 @@ view: fact_profile_events {
     sql: ${TABLE}."TRANSACTION_ID" ;;
   }
 
+  dimension: withdrawal_id {
+    type: string
+    description: "References public.withdrawal.id"
+    sql: ${TABLE}."WITHDRAWAL_ID" ;;
+  }
+
+
   dimension: previous_event_value {
     type: string
     sql: ${TABLE}."PREVIOUS_EVENT_VALUE" ;;
