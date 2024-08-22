@@ -1458,3 +1458,24 @@ explore: fact_deel_liability_report_items {
   view_label: "» Deel Liability Reports"
   description: "Explore with information about Deel Liability Report and their items"
 }
+
+explore: derived_third_parties_missing_by_entity {
+  label: "Third Parties Missing by Entity"
+  view_label: "» Third Parties Missing by Entity"
+  description: "Explore with information about missing third parties by entity by country"
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${derived_third_parties_missing_by_entity.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_organization  {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+}
