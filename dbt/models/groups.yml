@@ -59,17 +59,17 @@ groups:
   - name: marketing
     owner:
       name: Marketing Analytics
-      slack_group_id: C04SEHYPA85
+      slack_group_id: S07J11LA9L3
 
   - name: sales
     owner:
       name: Sales Analytics
-      slack_group_id: C04SEHYPA85
+      slack_group_id: S07J0SCKYDA
 
   - name: customer_success
     owner:
       name: Customer Success Analytics
-      slack_group_id: C04SEHYPA85
+      slack_group_id: S07FXJ5D6QY
 
   - name: ops
     owner:
@@ -80,3 +80,8 @@ groups:
     owner:
       name: People Analytics
       slack_group_id: TBD
+
+  - name: data_science
+    owner:
+      name: Data Science
+      slack_group_id: S057Z4R67V4
