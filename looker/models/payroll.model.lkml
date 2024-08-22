@@ -1478,4 +1478,11 @@ explore: derived_third_parties_missing_by_entity {
     sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
   }
 
+  join: dim_payroll_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${derived_third_parties_missing_by_entity.legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
+
 }
