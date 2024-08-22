@@ -18,9 +18,6 @@ view: +dim_deel_engage_cs_onboarding_organizations {
 #---PARAMETERS---#
 ##################
 
-#{
-#}
-
 ############
 #---SETS---#
 ############
@@ -38,56 +35,35 @@ view: +dim_deel_engage_cs_onboarding_organizations {
 #---CUSTOM DIMENSIONS---#
 #########################
 
-#{
+dimension: ordered_onboarding_step {
+  type: string
+  sql: CASE WHEN ${TABLE}.onboarding_step = 'organization_created' THEN '1. organization_created'
+            WHEN ${TABLE}.onboarding_step = 'sf_onboarded' THEN '2. sf_onboarded'
+            WHEN ${TABLE}.onboarding_step = 'project_created_in_gs' THEN '3. project_created_in_gs'
+            WHEN ${TABLE}.onboarding_step = 'engage_enabled' THEN '4. engage_enabled'
+            WHEN ${TABLE}.onboarding_step = 'kick_off_call' THEN '5. kick_off_call'
+            WHEN ${TABLE}.onboarding_step = 'module_closed' THEN '6. modules_closed'
+            WHEN ${TABLE}.onboarding_step = 'success_handoff' THEN '7. success_handoff'
+            WHEN ${TABLE}.onboarding_step = 'onboarding_completed' THEN '8. onboarding_completed' ELSE NULL END;;
+  description: "Onboarding steps in correct funnel order"
+}
 
-
-
-#}
 
 #################
 #--- MEASURES ---#
 #################
 
-measure: avg_days_to_onboarding_completed {
+measure: avg_days_spent_in_step {
   type: average
-  sql: ${TABLE}.days_to_onboarding_completed ;;
-  drill_fields: [detail*]
-  description: "The average number of days between the module closed date and the onboarding completed date"
+  value_format_name: decimal_1
+  sql: ${TABLE}.days_spent_in_step ;;
+  description: "The average number of days spent in an onboarding step"
 }
 
-measure: avg_days_to_module_closed {
-  type: average
-  sql: ${TABLE}.days_to_module_closed ;;
-  drill_fields: [detail*]
-  description: "The average number of days between the Engage features enabled date and the module closed date"
-}
-
-measure: avg_days_spent_in_onboarding {
-  type: number
-  sql: ${TABLE}.days_spent_in_onboarding ;;
-  drill_fields: [detail*]
-  description: "The average number of days between the organization created date and the onboarding complete date"
-}
-
-measure: avg_days_to_engage_enabled {
-  type: number
-  sql: ${TABLE}.days_to_engage_enabled ;;
-  drill_fields: [detail*]
-  description: "The average number of days between the kickoff call date and the earliest date any Engage feature was enabled"
-}
-
-measure: avg_days_to_project_created_in_gs {
-  type: number
-  sql: ${TABLE}.days_to_project_created_in_gs ;;
-  drill_fields: [detail*]
-  description: "The average number of days between the Salesforce onboarding project creation date and the project creation date in Gainsight"
-}
-
-measure: avg_days_to_sf_onboarding {
-  type: number
-  sql: ${TABLE}.days_to_sf_onboarding ;;
-  drill_fields: [detail*]
-  description: "The average number of days between the organization creation date and the Salesforce onboarding project creation date"
+measure: count_of_orgs_in_onboarding_funnel {
+  type: count_distinct
+  sql: ${TABLE}.organization_id ;;
+  description: "The distinct number of organizations going through the onboarding funnel"
 }
 
 #########################################

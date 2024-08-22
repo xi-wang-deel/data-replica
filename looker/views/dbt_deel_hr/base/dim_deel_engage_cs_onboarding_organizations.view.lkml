@@ -11,9 +11,10 @@ view: dim_deel_engage_cs_onboarding_organizations {
 #{
 
 ## Owner:'NANA_ABRAMPAH' ;;
-## Created date:07/31/24;;
-## Updated date:07/31/24;;
+## Created date:08/15/24;;
+## Updated date:08/15/24;;
 ## Description:'';;
+
 
 #}
 
@@ -21,18 +22,17 @@ view: dim_deel_engage_cs_onboarding_organizations {
 #---PARAMETERS---#
 ##################
 
-  set: details {
-    fields: [
-      organization_id,
-      organization_created_step_date,
-      sf_onboarding_date,
-      project_created_in_gs_date,
-      kick_off_call_date,
-      engage_enabled_date,
-      onboarding_completed_date,
-      module_closed_date
-    ]
+  parameter: timeframe_picker {
+    label: "Date Aggregation"
+    description: "This allows you to set a dynamic timeframe that is choosable in a filter on Dashboard"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
   }
+
 
 ##################
 #---DIMENSIONS---#
@@ -40,106 +40,96 @@ view: dim_deel_engage_cs_onboarding_organizations {
 
 #{
 
+  dimension: unique_key {
+    type: string
+    primary_key: yes
+    sql: ${TABLE}.unique_key ;;
+    description: "Unique key"
+  }
+
   dimension: organization_id {
     type: number
     sql: ${TABLE}.organization_id ;;
-    primary_key: yes
-    description: "unique key"
+    description: "The unique identifier for the organization being onboarded"
   }
 
-  dimension: organization_created_step_date {
-    type: date
-    sql: ${TABLE}.organization_created_step_date ;;
-    description: "salesforce Onboarding"
+  dimension: onboarding_step {
+    type:  string
+    sql: ${TABLE}.onboarding_step ;;
+    description: "The specific step within the onboarding process that the organization is currently in or has completed"
   }
 
-  dimension: sf_onboarding_date {
-    type: date
-    sql: ${TABLE}.sf_onboarding_date ;;
-    description: "project created in Gainsight"
-  }
-
-  dimension: project_created_in_gs_date {
-    type: date
-    sql: ${TABLE}.project_created_in_gs_date ;;
-    description: "account created - time when the org was created"
-  }
-
-  dimension: kick_off_call_date {
-    type: date
-    sql: ${TABLE}.kick_off_call_date ;;
-    description: "kick off call"
-  }
-
-  dimension: engage_enabled_date {
-    type: date
-    sql: ${TABLE}.engage_enabled_date ;;
-    description: "engage enabled"
-  }
-
-  dimension: module_closed_date {
-    type: date
-    sql: ${TABLE}.module_closed_date ;;
-    description: "ending with each module"
-  }
-
-  dimension: onboarding_completed_date {
-    type: date
-    sql: ${TABLE}.onboarding_completed_date ;;
-    description: "onboarding completed"
-  }
-
-  dimension: days_to_sf_onboarding {
+  dimension: days_spent_in_step {
     type: number
-    sql: ${TABLE}.days_to_sf_onboarding ;;
-    description: "The number of days between the organization creation date and the Salesforce onboarding project creation date"
+    sql: ${TABLE}.days_spent_in_step  ;;
+    description: "The number of days the organization spent in the respective onboarding step"
   }
 
-  dimension: days_to_project_created_in_gs {
-    type: number
-    sql: ${TABLE}.days_to_project_created_in_gs ;;
-    description: "The number of days between the Salesforce onboarding project creation date and the project creation date in Gainsight"
+  dimension_group: onboarding_step_completed_date {
+    group_label: "Onboarding Step Completed Date"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.onboarding_step_completed_date ;;
+    description: "The date on which the organization completed the respective onboarding step"
   }
 
-  dimension: days_to_kick_off_call {
-    type: number
-    sql: ${TABLE}.days_to_kick_off_call ;;
-    description: "The number of days between the Gainsight project creation date and the kickoff call date"
+  dimension_group: previous_onboarding_step_completed_date {
+    group_label: "Previous Onboarding Step Completed Date"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.previous_onboarding_step_completed_date ;;
+    description: "The completion date of the previous onboarding step for the organization"
   }
 
-  dimension: days_to_engage_enabled {
-    type: number
-    sql: ${TABLE}.days_to_engage_enabled ;;
-    description: "The number of days between the kickoff call date and the earliest date any Engage feature was enabled"
+  dimension_group: start_of_onboarding_date {
+    group_label: "Start Of Onboarding"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.start_of_onboarding_date ;;
+    description: "The date on which the organization started the onboarding funnel"
   }
 
-  dimension: days_to_module_closed {
-    type: number
-    sql: ${TABLE}.days_to_module_closed ;;
-    description: "The number of days between the Engage features enabled date and the module closed date"
-  }
 
-  dimension: days_to_onboarding_completed {
-    type: number
-    sql: ${TABLE}.days_to_onboarding_completed ;;
-    description: "The number of days between the module closed date and the onboarding completed date"
-  }
-
-  dimension: days_spent_in_onboarding {
-    type: number
-    sql: ${TABLE}.days_spent_in_onboarding ;;
-    description: "The number of days between the organization created date and the onboarding complete date"
+  dimension: dynamic_timeframe_created {
+    group_label: "Dynamic timeframes"
+    type: string
+    sql:
+    case
+      when {% parameter timeframe_picker %} = 'Date' then ${onboarding_step_completed_date_date}
+      when {% parameter timeframe_picker %} = 'Week' then ${onboarding_step_completed_date_week}
+      when {% parameter timeframe_picker %} = 'Month' then ${onboarding_step_completed_date_month}
+      when {% parameter timeframe_picker %} = 'Quarter' then ${onboarding_step_completed_date_quarter}
+    end ;;
   }
 
 ##################
-#--- MEASURES ---#
+#---MEASURES---#
 ##################
 
-  measure: count {
-    description: "Count of organizations"
-    type: count
-    drill_fields: [details*]
-  }
 
 #}
 
