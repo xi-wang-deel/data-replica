@@ -143,8 +143,7 @@ final as (
         least(
             coalesce(cast(lead_created_at as timestamp), current_timestamp),
             coalesce(cast(contact_created_at as timestamp), current_timestamp)
-        ) as prospect_created_at,
-        lead_source_category
+        ) as prospect_created_at
     from lead_contact
     qualify row_number() over (
         partition by coalesce(contact_id, lead_id)

@@ -48,11 +48,9 @@ with final as (
         split_part(split_part(ai_notes_c, '*Prospects Pain Points:*', 2), '*', 1) as ai_notes_prospects_pain_points,
         split_part(split_part(ai_notes_c, '*Existing Systems:*', 2), '*', 1) as ai_notes_existing_systems,
         lead_source_category_v_2_c as opportunity_lead_source_category,
-        case
-            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c != 'Inbound-Deel-Website'
-                then 'Marketing'
-            else lead_source_v_2_c
-        end as opportunity_lead_source,
+        lead_source_v_2_c as opportunity_lead_source,
+        lead_source_asset_v_2_c as opportunity_lead_source_asset,
+        lead_source_detail_v_2_c as opportunity_lead_source_detail,
         potential_to_close_c as forecasting_category,
         onboarding_journey_types_c as onboarding_journey_types,
         partner_lead_source_c as partner_lead_source,
@@ -100,8 +98,7 @@ with final as (
         close_date as opportunity_close_date,
         coalesce(qualified_meeting_date_c, sales_qualified_date_c) as qualified_meeting_date
 
-    from -- raw.salesforce.opportunity
-        {{ source('salesforce', 'opportunity') }}
+    from {{ source('salesforce', 'opportunity') }}
 
     where
         not is_deleted

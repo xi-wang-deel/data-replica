@@ -130,12 +130,19 @@ Name of the competitor we lost the opportunity to
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__opportunity_lead_source %}
-Set as 'Marketing' if lead source category is 'Inbound-Marketing' and lead source is 'Inbound-Deel-Website', otherwise
-lead_source_v_2_c
+Lead source of main poc of opportunity. Used for identifying inbound vs outbound leads, with some detail
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__opportunity_lead_source_category %}
-The main source category for the opportunity, based on lead_source_category_v_2_c
+Lead source category of main poc of opportunity. Higher level lead source info, e.g. Inbound-Marketing
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_lead_source_assets %}
+Lead source asset of main poc of opportunity. Third level details of lead source
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__opportunity_lead_source_details %}
+Lead source detail of main poc of opportunity
 {% enddocs %}
 
 {% docs stg_salesforce_deel_opportunities__partner_lead_source %}

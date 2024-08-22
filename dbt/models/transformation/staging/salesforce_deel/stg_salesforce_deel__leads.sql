@@ -40,17 +40,9 @@ with final as (
         unqualified_sub_reason_c as sub_status,
         lead_status_details_c as status_details,
         lead_source_category_v_2_c as lead_source_category,
-        case
-            when lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_v_2_c != 'Inbound-Deel-Website'
-                then 'Marketing'
-            else lead_source_v_2_c
-        end as lead_source,
-        iff(
-            lead_source_category_v_2_c = 'Inbound-Marketing' and lead_source_asset_v_2_c not in ('Demo', 'Content Download'),
-            null,
-            lead_source_asset_v_2_c
-        ) as lead_source_assets,
-        iff(lead_source_category_v_2_c = 'Inbound-Marketing', null, lead_source_detail_v_2_c) as lead_source_details,
+        lead_source_v_2_c as lead_source,
+        lead_source_asset_v_2_c as lead_source_assets,
+        lead_source_detail_v_2_c as lead_source_details,
         case
             when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'Self-Sign-Up' then 'self-signup'
             when lead_source_category_v_2_c = 'Inbound-Product' and lead_source_v_2_c = 'In-App' then 'in-app'

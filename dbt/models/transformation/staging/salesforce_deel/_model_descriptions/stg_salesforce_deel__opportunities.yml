@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_salesforce_deel__opportunities
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 
@@ -100,6 +102,14 @@ models:
       - name: opportunity_lead_source_category
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source_category") }}
+
+      - name: opportunity_lead_source_asset
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source_assets") }}
+
+      - name: opportunity_lead_source_detail
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_lead_source_details") }}
 
       - name: main_value
         description: |
