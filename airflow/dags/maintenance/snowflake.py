@@ -5,9 +5,7 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 
-from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
-from deel_custom_packages.operators.sql_test import SQLTestOperator
 from deel_custom_packages.utils.dbt_utils import get_manifest
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.aws_utils import aws_secret
@@ -19,7 +17,6 @@ from deel_custom_packages.utils.airflow_utils import make_request
 
 EXTERNAL_TABLES = ["EXT_INVOICE_SUMMARY_REPORTS", "ext_manual_margins_fintech"]
 
-DBS = Variable.get("snowflake_dev_dbs")
 DB_EXCEPTIONS = Variable.get("snowflake_drop_db_exceptions", "")
 default_args = {
     "owner": get_owner("data_platform"),
@@ -204,97 +201,6 @@ drop_obsolete_databases = PythonOperator(
 #     task_id="create_clone_databases", dag=dag, python_callable=clone_db_generator
 # )
 
-set_vars = """
-    set db = '{db}';
-    set prefix = '{prefix}';
-    set dev_env = $prefix || $db;
-"""
-
-dev_sql = """
-    use role cloner;
-    use warehouse dev;
-    create or replace database IDENTIFIER($dev_env) clone IDENTIFIER($db);
-"""
-
-dev_stage = """
-    set api_schema = $dev_env || '.api';
-    use role cloner;
-    use warehouse dev;
-    create database if not exists IDENTIFIER($dev_env);
-    grant ownership on database IDENTIFIER($dev_env) to role cloner revoke current grants;
-    grant ownership on all schemas in database IDENTIFIER($dev_env) to role cloner revoke current grants;
-    create schema if not exists IDENTIFIER($api_schema) clone {db}.api;
-"""
-
-developer_grants = """
-    grant usage on database IDENTIFIER($dev_env) to role {role};
-    grant create schema on database IDENTIFIER($dev_env) to role {role};
-    grant ownership on all schemas in database IDENTIFIER($dev_env) to role {role} revoke current grants;
-    grant ownership on all tables in database IDENTIFIER($dev_env) to role {role} revoke current grants;
-    grant ownership on all views in database IDENTIFIER($dev_env) to role {role} revoke current grants;
-    grant ownership on all functions in database IDENTIFIER($dev_env) to role {role} revoke current grants;
-
-    --future grants (to avoid PLATFORM_DEVELOPER conflicts)
-    revoke ownership on future schemas in database IDENTIFIER($dev_env) from role {role};
-    revoke ownership on future tables in database IDENTIFIER($dev_env) from role {role};
-    revoke ownership on future functions in database IDENTIFIER($dev_env) from role {role};
-    revoke ownership on future views in database IDENTIFIER($dev_env) from role {role};
-
-    grant ownership on future schemas in database IDENTIFIER($dev_env) to role {role};
-    grant ownership on future tables in database IDENTIFIER($dev_env) to role {role};
-    grant ownership on future functions in database IDENTIFIER($dev_env) to role {role};
-    grant ownership on future views in database IDENTIFIER($dev_env) to role {role};
-"""
-reporter_grants = """
-    grant usage on database IDENTIFIER($dev_env) to role reporter;
-
-    grant usage on all schemas in database IDENTIFIER($dev_env) to role reporter;
-    grant select on all tables in database IDENTIFIER($dev_env) to role reporter;
-    grant select on all views in database IDENTIFIER($dev_env) to role reporter;
-
-    -- future grants
-    grant usage on future schemas in database IDENTIFIER($dev_env) to role reporter;
-    grant select on future tables in database IDENTIFIER($dev_env) to role reporter;
-    grant select on future views in database IDENTIFIER($dev_env) to role reporter;
-    """
-# TODO: Remove these permissions once the sales commissions on Deel admin panel integration is done.
-deel_admin_panel_role_grants = """
-    grant usage on database dev_analytics to role deel_admin_panel_integration;
-    grant usage on schema DEV_ANALYTICS.dbt_commissions to role deel_admin_panel_integration;
-    grant select, delete, update, insert on all tables in schema DEV_ANALYTICS.dbt_commissions
-    to role deel_admin_panel_integration;
-
-    grant select, delete, update, insert on future tables in schema DEV_ANALYTICS.dbt_commissions
-    to role deel_admin_panel_integration
-"""
-db_tasks = []
-drop_obsolete_tables
-for db in DBS.split(","):
-    role = "developer"
-    if db.lower() == "raw":
-        sql = set_vars + dev_stage + developer_grants + reporter_grants
-    elif db.lower() == "people_analytics":
-        role = "people_analytics_developer"
-        sql = set_vars + dev_sql + developer_grants
-    else:
-        sql = set_vars + dev_sql + developer_grants + reporter_grants
-    db_tasks.append(
-        SnowflakeOperator(
-            task_id="refresh_dev_" + db,
-            dag=dag,
-            snowflake_conn_id="snowflake_conn",
-            sql=sql.format(db=db, prefix="dev_", role=role),
-        )
-    )
-
-
-grant_admin_panel = SnowflakeOperator(
-    task_id="deel_admin_panel_role_grants",
-    dag=dag,
-    sql=deel_admin_panel_role_grants,
-    snowflake_conn_id="snowflake_conn",
-)
-drop_obsolete_tables >> db_tasks >> grant_admin_panel
 
 refresh_ext_tables = PythonOperator.partial(
     dag=dag,
@@ -304,8 +210,6 @@ refresh_ext_tables = PythonOperator.partial(
     op_args=[[table] for table in EXTERNAL_TABLES]
 )  # The input has to be a list of lists.
 
-refresh_ext_tables
-SQLTestOperator(dag=dag, task_id="data_quality_tests", test_folders="daily")
 
 # SQLTestOperator(
 #     dag=dag,
@@ -315,3 +219,5 @@ SQLTestOperator(dag=dag, task_id="data_quality_tests", test_folders="daily")
 #     msg_header="Campaigns which {filename}\n As of {date}",
 #     slack_conn="slack_growth_campaign_notifications_conn",
 # )
+
+[drop_obsolete_tables, refresh_ext_tables, drop_obsolete_databases]
