@@ -3,6 +3,9 @@ on:
   pull_request:
     branches:
       - master
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   id-token: write
   contents: read
@@ -155,7 +158,7 @@ jobs:
         run: |
           echo "running dbt test commands"
           cd dbt
-          # the env variables below are created in orchestration/dbt_test/model_test.py in the step above
+          # The env variables below are created in orchestration/dbt_test/model_test.py in the step above
           echo "$DBT_CLONE_CMD"
           eval "$DBT_CLONE_CMD"
           echo "$DBT_RUN_CMD"
@@ -257,6 +260,7 @@ jobs:
   dbt-file-and-schema-test:
     runs-on: [global-general]
     needs: get_changed_files
+    if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
     defaults:
       run:
         working-directory: ${{ github.workspace }}
