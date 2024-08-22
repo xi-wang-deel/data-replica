@@ -588,3 +588,19 @@ models:
       - name: domain
         description: |
           {{ doc("stg_deel_public__invoice__domain") }}
+
+      - name: billing_type
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__billing_type") }}
+
+      - name: billing_service_cycle_identifier
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__cycle_identifier") }}
+
+      - name: billing_service_scope
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__scope") }}
+
+      - name: is_issued_via_billing_service
+        description: |
+          {{ doc("base_invoices__is_issued_via_billing_service") }} 

@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_deel_billing__fee_billing_invoices
+    config:
+      group: payments
+    description: |
+
+      Staging model for the deel_billing.fee_billing_invoices source.
+
+    columns:
+      - name: sequence_id
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__sequence_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_oid
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__invoice_oid") }}
+
+      - name: fee_billing_setting_id
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__fee_billing_setting_id") }}
+
+      - name: cycle_identifier
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__cycle_identifier") }}
+
+      - name: billing_type
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__billing_type") }}
+
+      - name: invoice_issue_date
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__invoice_issue_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__updated_at") }}
+
+      - name: billed_at
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__billed_at") }}          
+
+      - name: exchange_rates
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_invoices__exchange_rates") }}

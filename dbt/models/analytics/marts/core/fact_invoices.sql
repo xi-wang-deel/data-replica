@@ -68,6 +68,9 @@ with final as (
         receivable_status,
         reconciliation_status,
         saas_fees_contract_type,
+        billing_type,
+        billing_service_cycle_identifier,
+        billing_service_scope,
 
         -- Numerics
         amount,
@@ -131,6 +134,7 @@ with final as (
         is_overdue,
         does_credit_note_amount_match_severance_accrual,
         does_credit_note_amount_match_mgmt_fee,
+        is_issued_via_billing_service,
 
         -- Dates
         released_by_date,

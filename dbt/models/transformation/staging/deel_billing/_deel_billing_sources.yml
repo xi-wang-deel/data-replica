@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: deel_billing
+    database: RAW
+    tables:
+      - name: fee_billing_inputs
+      - name: fee_billing_invoices
+      - name: fee_billing_periods
+      - name: fee_billing_settings
+

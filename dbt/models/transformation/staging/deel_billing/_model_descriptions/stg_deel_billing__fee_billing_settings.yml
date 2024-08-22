@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_deel_billing__fee_billing_settings
+    config:
+      group: payments
+    description: |
+
+      Staging model for the deel_billing.fee_billing_settings source.
+
+    columns:
+      - name: billing_setting_id
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__billing_setting_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_recipient_legal_entity_public_id
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__invoice_recipient_legal_entity_public_id") }}
+
+      - name: legal_entity_public_id
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__legal_entity_public_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__contract_oid") }}
+
+      - name: billing_grouping_key
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__billing_grouping_key") }}
+
+      - name: team_public_id
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__team_public_id") }}
+
+      - name: invoice_currency
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__invoice_currency") }}
+
+      - name: scope
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__scope") }}
+
+      - name: billing_schedule
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__billing_schedule") }}
+
+      - name: vat_percentage
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__vat_percentage") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_billing__fee_billing_settings__updated_at") }}

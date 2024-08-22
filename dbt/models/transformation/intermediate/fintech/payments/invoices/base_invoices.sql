@@ -449,6 +449,18 @@ most_recent_sequencing_books as (
     group by 1
 ),
 
+-- this cte introduces billing service data to track Pricing&Billing OKRs
+billing_service as (
+    select
+        invoices.invoice_oid,
+        invoices.billing_type,
+        invoices.cycle_identifier,
+        settings.scope
+    from {{ ref('stg_deel_billing__fee_billing_invoices') }} as invoices
+        left join {{ ref('stg_deel_billing__fee_billing_settings') }} as settings
+            on invoices.fee_billing_setting_id = settings.billing_setting_id
+),
+
 final as (
     select
         i.invoice_id,
@@ -587,6 +599,12 @@ final as (
         i.created_at,
         i.updated_at,
         ootisp.one_off_tool_invoice_service_period_date,
+
+        -- Billing service fields
+        billing_service.billing_type,
+        billing_service.cycle_identifier as billing_service_cycle_identifier,
+        billing_service.scope as billing_service_scope,
+        billing_service.invoice_oid is not null as is_issued_via_billing_service,
 
         -- Flags for Line Items on Invoice
         lic.is_severance_accrual,
@@ -903,6 +921,10 @@ final as (
             on
                 i.type = pc2.contract_type
                 and i.is_parent_invoice = false
+
+        -- Billing service data to identify which invoices were issued via billing service
+        left join billing_service
+            on i.invoice_oid = billing_service.invoice_oid
 )
 
 select
@@ -975,6 +997,9 @@ select
     receivable_status,
     reconciliation_status,
     saas_fees_contract_type,
+    billing_type,
+    billing_service_cycle_identifier,
+    billing_service_scope,
 
     -- Numerics
     shield_exchange_fee,
@@ -1049,6 +1074,7 @@ select
     is_overdue,
     does_credit_note_amount_match_severance_accrual,
     does_credit_note_amount_match_mgmt_fee,
+    is_issued_via_billing_service,
 
     -- Dates
     released_by_date,

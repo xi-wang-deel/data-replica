@@ -328,3 +328,7 @@ Modified child invoice due date which takes into account NetX payment terms
 {% docs base_invoices__is_contract_shielded %}
 True if contract is shielded
 {% enddocs %}
+
+{% docs base_invoices__is_issued_via_billing_service %}
+True if invoice is issued via billing service
+{% enddocs %}
