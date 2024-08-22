@@ -36,7 +36,8 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
     deel_profile_id: profile_id,
     is_organization_churned: is_churn,
     global_payroll_enabled: is_global_payroll_enabled,
-    is_deel_card_user: is_deel_card_user
+    is_deel_card_user: is_deel_card_user,
+    cs_customer_tier: cs_customer_tier
 }
 {% enddocs %}
 

@@ -8,7 +8,7 @@
     schema = 'amplitude',
     tags = ['daily']
 ) }}
-
+ -- noqa: disable=LT02
 with profiles as (
     select *
     from {{ ref('dim_profile') }}
@@ -145,7 +145,8 @@ final as (
             'deel_profile_id', profiles.profile_id,
             'is_organization_churned', organizations.is_churn,
             'global_payroll_enabled', profiles.is_global_payroll_enabled,
-            'is_deel_card_user', profiles.is_deel_card_user
+            'is_deel_card_user', profiles.is_deel_card_user,
+            'cs_customer_tier', organizations.cs_customer_tier
         ) as group_properties,
         current_timestamp as updated_at
     from
