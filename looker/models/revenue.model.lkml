@@ -136,6 +136,7 @@ explore: revenues {
   join: employment_country {
     from:  dim_country
     type: full_outer
+    view_label: "EOR Employment Country"
     relationship: many_to_one
     sql_on: ${dim_eor_contracts.eor_country_code} = ${employment_country.alpha_2} ;;
   }
@@ -191,10 +192,11 @@ explore: revenues {
 
   join: dim_eor_contracts {
     from: dim_eor_contracts
-    fields: [dim_eor_contracts.health_plan_enrolled_at_month, dim_eor_contracts.health_insurance_plan_status, dim_eor_contracts.end_month, dim_eor_contracts.has_mobility_revenue, dim_eor_contracts.has_mobility_management_fee_revenue]
+    fields: [dim_eor_contracts.health_plan_enrolled_at_month, dim_eor_contracts.health_insurance_plan_status,
+              dim_eor_contracts.end_month, dim_eor_contracts.has_mobility_revenue, dim_eor_contracts.has_mobility_management_fee_revenue, dim_eor_contracts.eor_type]
     type: left_outer
     relationship: many_to_one
-    sql_on: ${eor_revenue_details.contract_id} = ${dim_eor_contracts.contract_id} ;;
+    sql_on: ${revenues.contract_id} = ${dim_eor_contracts.contract_id} ;;
   }
   join: revenue_contracts {
     from: dim_contracts

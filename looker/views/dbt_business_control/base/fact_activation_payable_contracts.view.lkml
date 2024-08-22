@@ -34,15 +34,14 @@ view: fact_activation_payable_contracts {
     label: "Surrogate key using date_month and contract_id as to have a primary key avoiding duplicates"
   }
 
-  dimension_group: contribution {
-    group_label: "Payable Issue Date"
+  dimension_group: payable_issue {
     type: time
     timeframes: [
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.date_month ;;
+    sql: ${TABLE}.reporting_month ;;
     description: "Month of payable based on the issue date of an invoice"
   }
 

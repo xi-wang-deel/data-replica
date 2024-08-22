@@ -8,7 +8,7 @@ view: +fact_activation_payable_contracts {
   #{
   set: drill_details {
     fields: [
-      contribution_month,
+      payable_issue_month,
       contract_id,
       is_payable
     ]
