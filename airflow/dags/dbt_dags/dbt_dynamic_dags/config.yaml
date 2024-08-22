@@ -5,11 +5,11 @@
   description: "Runs models twice per day at 1200 UTC and 0000 UTC"
 
 - name: deel_databases_quick_sync
-  owner: Data Platform
+  owner: Finance Analytics
   schedule_interval: "*/30 * * * *"
   dbt_models_tags: quicksync
   description: "Extract and load from deel databases quicksync tables"
-  sla_time_minutes: 10
+  sla_time_minutes: 30
   connector_id: equip_severely
 
 - name: front

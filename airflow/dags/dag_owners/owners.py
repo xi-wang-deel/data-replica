@@ -1,22 +1,28 @@
+import yaml
+
+
 def get_owner(owner_name) -> str:
     """
     Get a DAG owner full name and team
     """
-    owner = dag_owners[owner_name]
-    return f"{owner['name']}"
+    for group in dag_owners["groups"]:
+        if group["name"] == owner_name:
+            return group["owner"]["name"]
+
+    raise KeyError(f"The name {owner_name} not found in dbt/models/groups.yml")
 
 
-dag_owners = {
-    "data_platform": {
-        "name": "Data Platform",
-        "slack_id": "S06H6R3UG7K",
-        },
-    "onboarding_analytics": {
-        "name": "HR Engage & Onboarding Analytics",
-        "slack_id": "S0585GWCPM1",
-        },
-    "data_science": {
-        "name": "Data Science",
-        "slack_id": "S057Z4R67V4",
-        },
-}
+def get_owner_slack_id(owner_name) -> str:
+    """
+    Get a DAG owner Slack ID
+    """
+    for group in dag_owners["groups"]:
+        if group["owner"]["name"] == owner_name:
+            slack_id = group["owner"]["slack_group_id"]
+            return slack_id if slack_id != "TBD" else None
+
+    return None
+
+
+with open("dbt/models/groups.yml") as file:
+    dag_owners = yaml.safe_load(file)

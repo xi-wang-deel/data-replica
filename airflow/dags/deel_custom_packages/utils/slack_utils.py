@@ -3,6 +3,7 @@ from airflow.models import DagRun, Variable
 from airflow.utils.state import DagRunState
 from airflow.models.taskinstance import TaskInstance
 from airflow.providers.slack.operators.slack import SlackAPIPostOperator
+from dag_owners.owners import get_owner_slack_id
 from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.aws_utils import aws_secret
 from deel_custom_packages.utils.dbt_utils import parse_dbt_run_log
@@ -42,6 +43,16 @@ class SlackMessages:
             **kwargs,
         )
         slack_msg.execute(context=context)
+
+    def dag_owner_slack_id(self, context: Dict[str, Any]) -> str:
+        """
+        Gets DAG owner slack ID and formats it
+        """
+        dag_owner = context.get("dag").owner
+        owner_id = get_owner_slack_id(owner_name=dag_owner)
+        dag_owner_slack_id = SlackFormatter.format_slack_id(owner_id) if owner_id else ""
+
+        return dag_owner_slack_id
 
     def send_task_failure_alert(self, context: Dict[str, Any]):
         """
@@ -108,6 +119,7 @@ class SlackMessages:
         Sends a failure alert message for a dag. To be used as a DAG `on_failure_callback` method
         """
         dag_id = context.get("task_instance").dag_id
+        owner_slack_id = self.dag_owner_slack_id(context)
         scalate_config = Variable.get(f"{dag_id}_escalate", {}, deserialize_json=True)
         scalate = self.needs_escalation(dag_id, scalate_config.get("threshold"))
         missing_config = (
@@ -124,7 +136,7 @@ class SlackMessages:
             )
 
         slack_msg = """
-            :poop: The *{dag}* dag failed! {emoji}
+            :poop: Hi {owner_slack_id}, the *{dag}* dag failed! {emoji}
             *Task*: {task}
             *Execution Time*: {exec_date}
             :scroll: {log_url}
@@ -134,6 +146,7 @@ class SlackMessages:
                 exec_date="{0:%Y-%m-%d %H:%M:%S}".format(context.get("data_interval_start")),
                 log_url=f'<{context.get("task_instance").log_url}|*Task logs*>',
                 emoji=":arrow_up_small:" if scalate_config else "",
+                owner_slack_id=owner_slack_id,
             )
 
         if scalate_config and missing_config:
@@ -157,13 +170,14 @@ class SlackMessages:
         blocking_task_list: str,
         slas: List[Tuple],
         blocking_tis: List[TaskInstance],
+        context: Dict[str, Any],
     ) -> None:
         """Send SLA missed alert to Slack"""
-
+        owner_slack_id = self.dag_owner_slack_id(context)
         task_instance: TaskInstance = blocking_tis[0]
         blocking_task_list = blocking_task_list.replace("\n", "\n\t\t")
         slack_msg = f"""
-            :clock1: The *{dag.dag_id}* dag missed its SLA!
+            :clock1: Hi {owner_slack_id}, the *{dag.dag_id}* dag missed its SLA!
             *Task*: {task_instance.task_id}
             *Execution Time*: {task_instance.execution_date.strftime("%Y-%m-%d %H:%M:%S")}
             *SLA Time*: {task_instance.task.sla}

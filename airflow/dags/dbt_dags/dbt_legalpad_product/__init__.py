@@ -11,7 +11,7 @@ from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 
 default_args = {
-    "owner": get_owner("onboarding_analytics"),
+    "owner": get_owner("deelhr_engage_onboarding"),
     "depends_on_past": False,
     "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
