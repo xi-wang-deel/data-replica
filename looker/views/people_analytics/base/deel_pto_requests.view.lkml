@@ -83,7 +83,7 @@ view: deel_pto_requests {
     sql: ${TABLE}.pto_status ;;
     description: "Status of PTO request"
   }
-  dimension_group: start_date {
+  dimension_group: start {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
@@ -92,7 +92,7 @@ view: deel_pto_requests {
     description: "Start date of request"
   }
 
-  dimension_group: end_date {
+  dimension_group: end {
     type: time
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
