@@ -1,4 +1,5 @@
 from deel_custom_packages.utils.airflow_utils import is_prod
+from deel_custom_packages.utils.dbt_utils import DBT_HOME
 import yaml
 
 
@@ -25,6 +26,6 @@ def get_owner_slack_id(owner_name) -> str:
     return None
 
 
-owners_file = "airflow/dags/dbt/models/groups.yml" if is_prod() else "dbt/models/groups.yml"
+owners_file = f"{DBT_HOME}/models/groups.yml" if is_prod() else "dbt/models/groups.yml"
 with open(owners_file) as file:
     dag_owners = yaml.safe_load(file)
