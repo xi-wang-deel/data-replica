@@ -924,6 +924,14 @@ measure: count_cs_dev_tickets {
       description: "Count Distinct Dates for the aggregated JIRA Issues"
     }
 
+  measure: count_distinct_assignees {
+    label: "Count Distinct Assignees"
+    type: count_distinct
+    sql: ${assignee_name} ;;
+    drill_fields: [assignee_name, count ]
+    description: "Count Distinct Assignees for the aggregated JIRA Issues"
+  }
+
     measure: count {
       type: count
       drill_fields: [issue_detail*]
@@ -1750,6 +1758,14 @@ measure: count_cs_dev_tickets {
     sql: ${number_of_questions_in_questionnaire};;
     drill_fields: [issue_detail*, number_of_questions_in_questionnaire]
     description: "Displays the Total Sum of questions in questionnaire for the aggregated JIRA Issues"
+  }
+
+  measure: sum_number_of_questions_escalated {
+    type: sum
+    label: "Sum Number of Questions Escalated"
+    sql: ${customfield_15142_number_of_questions_escalated};;
+    drill_fields: [issue_detail*, customfield_15142_number_of_questions_escalated]
+    description: "Displays the Total Sum of questions Escalated for the aggregated JIRA Issues"
   }
 
 

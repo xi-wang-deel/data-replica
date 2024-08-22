@@ -59,10 +59,10 @@ view: +tickets {
 
 
   set: tickets_view_pure_set {
-    fields: [created_date, created_month, priority, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, is_resolution_sla_breached, is_requester_wait_time_sla_breached, is_first_reply_sla_breached,
-      is_resolution_or_frt_breached, is_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
+    fields: [created_date, created_month, priority, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, was_resolution_sla_breached, was_requester_wait_time_sla_breached, was_first_reply_sla_breached,
+      was_resolution_or_frt_breached, was_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
       group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
-      last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_comment, last_employee_experience_comment_created_at_raw, last_payroll_comment_created_at_raw, last_customer_support_comment_created_at_raw, last_ex_or_payroll_comment_created_at_raw, number_of_comments, number_of_ex_comments, times_reopened, times_l2_escalated,
+      last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_public_comment, last_hrx_public_comment_created_at_raw, last_payroll_public_comment_created_at_raw, last_cx_public_comment_created_at_raw, last_hrx_or_payroll_public_comment_created_at_raw, number_of_public_comments, number_of_hrx_public_comments, times_reopened, times_l2_escalated,
       is_hold, is_pending, is_new, is_open, is_closed , is_deleted, deel_advance_decision, poa_decision, eor_quote_decision, is_deel_advance_approved, is_poa_approved, is_eor_quote_approved, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_poa_tag, has_advance_tag, has_eor_quote_tag, has_eor_amendment_tag, has_eor_quote_or_amendment_tag, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
       first_assignee_age, count_incorrectly_escalated, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, has_tags_l2_misescalated, has_tags_l2_confirmed, has_tags_frt_is_breached, incorrect_level_raise_reason, was_incorrectly_escalated, has_incorrect_level_raise_reason,
       count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker
@@ -103,9 +103,9 @@ view: +tickets {
       groups.name,
       status,
       times_reopened,
-      number_of_comments,
-      hours_since_last_agent_comment,
-      hours_since_last_requester_comment,
+      number_of_public_comments,
+      hours_since_last_agent_public_comment,
+      hours_since_last_requester_public_comment,
       time_from_created_to_now_hours,
       time_from_created_to_now_business_hours
     ]
@@ -348,6 +348,13 @@ view: +tickets {
   }
 
 
+  parameter: date_selector {
+    group_label: "Parameters"
+    type: date_time
+    description: "Use this field to select a date to filter results by."
+  }
+
+
   parameter: cohort_value_type {
     group_label: "Parameters"
     type: unquoted
@@ -552,15 +559,17 @@ view: +tickets {
     description: "Hs since Next Reply Time SLA breach Timestamp occured"
   }
 
-  dimension: unreplied_tickets{
+  dimension: is_unreplied_ticket{
+    group_label: "Comments - Public"
+    label: "Agent - Is Ticket Unreplied?"
     type: yesno
     sql: case when ${tickets_history_fact.first_response_raw} is null then true end  ;;
     description: "True if a ticket has no response/comments"
   }
 
-  dimension: is_resolution_or_frt_breached {
+  dimension: was_resolution_or_frt_breached {
     type: yesno
-    sql: ${is_resolution_sla_breached} = 'Yes' or ${is_first_reply_sla_breached} = 'Yes' ;;
+    sql: ${was_resolution_sla_breached} = 'Yes' or ${was_first_reply_sla_breached} = 'Yes' ;;
     description: "True if First Reply Time or Resolution Time was breached at least once."
   }
 
@@ -643,76 +652,78 @@ view: +tickets {
     description: "Descriptive information about statuses with organized numerical order."
   }
 
-  dimension_group: last_comment_created_at {
-    type: time
-    datatype: timestamp
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    description: "Timestamp when the last comment was left"
-    sql: least(${last_agent_comment_created_at_raw}, ${last_requester_comment_created_at_raw}) ;;
-  }
+  ### ### ### TIME SINCE LAST COMMENTS  ### ### ###
 
-  ### TIME SINCE LAST
-
-  dimension: hours_since_last_agent_comment {
-    group_label: "Time since last Agent Comment"
-    group_item_label: "Hour"
+  dimension: hours_since_last_agent_public_comment {
+    group_label: "Comments - Public"
+    group_item_label: "Agent - Hs since Last Public Comment"
     type: number
-    sql: datediff(minute, ${last_agent_comment_created_at_time}, current_timestamp()) / 60  ;;
+    sql: datediff(minute, ${last_agent_public_comment_created_at_time}, current_timestamp()) / 60  ;;
     value_format_name: duration_hours
-    description: "Hs between last Agent Comment and current timestamp"
+    description: "Hs elapsed between the last agent public comment and the current timestamp. This dimension helps measure the time gap since the most recent public comment made by an agent."
   }
 
-  dimension: hours_since_last_requester_comment {
-    group_label: "Time since last Requester Comment"
-    group_item_label: "Hour"
+  dimension: hours_since_last_requester_public_comment {
+    group_label: "Comments - Public"
+    group_item_label: "Requester - Hs since Last Public Comment"
     type: number
-    sql: datediff(minute, ${last_requester_comment_created_at_time}, current_timestamp()) / 60  ;;
+    sql: datediff(minute, ${last_requester_public_comment_created_at_time}, current_timestamp()) / 60  ;;
     value_format_name: duration_hours
-    description: "Hs between Requester Comment and current timestamp"
+    description: "Hs elapsed between the last requester public comment and the current timestamp. This dimension helps measure the time gap since the most recent public comment made by an requester."
   }
 
-  dimension: hours_since_last_comment {
-    group_label: "Time since last Comment"
-    group_item_label: "Hour"
+  dimension: hours_since_last_public_comment {
+    group_label: "Comments - Public"
+    group_item_label: "All UserTypes - Hs since Last Public Comment"
     type: number
-    sql: datediff(minute, ${last_comment_created_at_raw}, current_timestamp()) / 60  ;;
+    sql: datediff(minute, ${last_public_comment_created_at_raw}, current_timestamp()) / 60  ;;
     value_format_name: duration_hours
-    description: "Hs between Comment and current timestamp"
+    description: "Hs elapsed between the last public comment and the current timestamp. This dimension helps measure the time gap since the most recent public comment made by an any user type."
   }
 
-  dimension: days_since_last_agent_comment {
-    group_label: "Time since last Agent Comment"
-    group_item_label: "Day"
+  dimension: days_since_last_agent_public_comment {
+    group_label: "Comments - Public"
+    group_item_label: "Agent - Days since Last Public Comment"
     type: number
-    sql: ${hours_since_last_agent_comment} / 24  ;;
+    sql: ${hours_since_last_agent_public_comment} / 24  ;;
     value_format_name: duration_days
-    description: "Days between Agent Comment and current timestamp"
+    description: "Days elapsed between the last agent public comment and the current timestamp. This dimension helps measure the time gap since the most recent public comment made by an agent."
   }
 
   dimension: days_since_last_requester_comment {
-    group_label: "Time since last Requester Comment"
-    group_item_label: "Day"
+    group_label: "Comments - Public"
+    group_item_label: "Requester - Days since Last Public Comment"
     type: number
-    sql: ${hours_since_last_requester_comment} / 24  ;;
+    sql: ${hours_since_last_requester_public_comment} / 24  ;;
     value_format_name: duration_days
-    description: "Days between Requester Comment and current timestamp"
+    description: "Days elapsed between the last requester public comment and the current timestamp. This dimension helps measure the time gap since the most recent public comment made by an requester."
+  }
+
+  dimension: days_since_last_public_comment {
+    group_label: "Comments - Public"
+    group_item_label: "All UserTypes - Days since Last Public Comment"
+    type: number
+    sql: ${hours_since_last_public_comment} / 24  ;;
+    value_format_name: duration_days
+    description: "Days elapsed between the last public comment and the current timestamp. This dimension helps measure the time gap since the most recent public comment made by an any user type."
+  }
+
+  dimension: hours_since_last_comment {
+    group_label: "Comments - All(Public/Internal)"
+    group_item_label: "All UserTypes - Hours since Last Comment"
+    type: number
+    sql: datediff(minute, ${last_comment_created_at_raw}, current_timestamp()) / 60  ;;
+    value_format_name: duration_hours
+    description: "Hs elapsed between the last Comment by any User Type (Agent or Requester) on the ticket, whether internal or public and the current timestamp. This dimension helps measure the time gap since the most recent comment made by an any user type."
   }
 
   dimension: days_since_last_comment {
-    group_label: "Time since last Comment"
-    group_item_label: "Day"
+    group_label: "Comments - All(Public/Internal)"
+    group_item_label: "All UserTypes - Days since Last Comment"
     type: number
     sql: ${hours_since_last_comment} / 24  ;;
     value_format_name: duration_days
-    description: "Days between Requester Comment and current timestamp"
+    description: "Days elapsed between the last Comment by any User Type (Agent or Requester) on the ticket, whether internal or public and the current timestamp. This dimension helps measure the time gap since the most recent comment made by an any user type."
   }
 
   #### TIME TO X fields ####
@@ -976,12 +987,6 @@ view: +tickets {
     sql: ${status} = 'deleted' ;;
     drill_fields: [ticket_detail*]
     description: "True if ticket is in 'deleted' status"
-  }
-
-  dimension: is_responded_to {
-    type: yesno
-    sql: ${minutes_to_first_response} is not null ;;
-    description: "True if ticket has at least one comment or response"
   }
 
   dimension: is_zd_norah_resolved {
@@ -1414,7 +1419,7 @@ view: +tickets {
     type: average
     sql: ${csm_minutes_to_first_response} ;;
     value_format_name: decimal_2
-    filters: [is_responded_to: "Yes", is_submitter_agent: "No"]
+    filters: [is_unreplied_ticket: "No", is_submitter_agent: "No"]
     drill_fields: [csm_response_detail*]
   }
 
@@ -1905,8 +1910,8 @@ view: +tickets {
     label: "Count tickets with Resolution SLA breached"
     type: count
     drill_fields: [breached_at_detail*]
-    filters: [is_resolution_sla_breached: "Yes"]
-    description: "Count Tickets with 'agent work time' SLA breached"
+    filters: [was_resolution_sla_breached: "Yes"]
+    description: "Count Tickets with 'agent work time' SLA breached at least once"
   }
 
   measure: count_is_requester_wait_time_sla_breached {
@@ -1914,8 +1919,8 @@ view: +tickets {
     label: "Count tickets with Requester Wait Time SLA breached"
     type: count
     drill_fields: [breached_at_detail*]
-    filters: [is_requester_wait_time_sla_breached: "Yes"]
-    description: "Count Tickets with 'requester wait time' SLA breached"
+    filters: [was_requester_wait_time_sla_breached: "Yes"]
+    description: "Count Tickets with 'requester wait time' SLA breached at least once"
   }
 
   measure: count_first_reply_sla_breached {
@@ -1923,8 +1928,8 @@ view: +tickets {
     label: "Count tickets with 1st Reply SLA breached"
     type: count
     drill_fields: [breached_at_detail*]
-    filters: [is_first_reply_sla_breached: "Yes"]
-    description: "Count Tickets with 'first reply time' SLA breached"
+    filters: [was_first_reply_sla_breached: "Yes"]
+    description: "Count Tickets with 'first reply time' SLA breached at least once"
   }
 
   measure: count_next_reply_sla_breached {
@@ -1932,8 +1937,8 @@ view: +tickets {
     label: "Count tickets with Next Reply SLA breached"
     type: count
     drill_fields: [breached_at_detail*]
-    filters: [is_next_reply_sla_breached: "Yes"]
-    description: "Count Tickets with 'next reply time' SLA breached"
+    filters: [was_next_reply_sla_breached: "Yes"]
+    description: "Count Tickets with 'next reply time' SLA breached at least once"
   }
 
   ######### SLA by Responses ############
@@ -2668,8 +2673,8 @@ view: +tickets {
     sql: coalesce(${minutes_to_first_assigment}/60, 0) ;;
     value_format_name: decimal_2
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail*]
     description: "Average hours from created to initially assigned"
@@ -2680,8 +2685,8 @@ view: +tickets {
     sql: coalesce(${minutes_to_first_assigment}/60, 0) ;;
     value_format_name: decimal_2
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail2*]
     description: "median hours from created to initially assigned"
@@ -2692,8 +2697,8 @@ view: +tickets {
     sql: ${minutes_to_first_assigment} ;;
     value_format_name: decimal_2
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail*]
     description: "Average minutes from created to initially assigned"
@@ -2704,8 +2709,8 @@ view: +tickets {
     sql: ${minutes_to_first_assigment} ;;
     value_format_name: decimal_2
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail2*]
     description: "Median minutes from created to initially assigned"
@@ -2716,8 +2721,8 @@ view: +tickets {
     sql: ${minutes_seconds_to_first_assigment} ;;
     value_format: "[hh]:mm:ss"
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail2*]
     description: "Median created from created to initially assigned"
@@ -2728,8 +2733,8 @@ view: +tickets {
     sql: ${seconds_to_first_assigment} ;;
     value_format: "0.00"
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail2*]
     description: "Median seconds from created to initially assigned"
@@ -2738,7 +2743,7 @@ view: +tickets {
   measure: calculated_minutes_to_first_assigment_responded {
     type: number
     hidden:  yes
-    sql: case when ${is_responded_to} = true then ((${seconds_to_first_assigment})/60) end;;
+    sql: case when ${is_unreplied_ticket} = false then ((${seconds_to_first_assigment})/60) end;;
     value_format: "0.00"
     drill_fields: [response_detail*]
   }
@@ -2756,8 +2761,8 @@ view: +tickets {
     sql: ${minutes_to_first_response} ;;
     value_format_name: decimal_2
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail*]
     description: "Average minutes from created to first response"
@@ -2768,8 +2773,8 @@ view: +tickets {
     sql: ${minutes_between_first_assigment_and_first_response} ;;
     value_format_name: decimal_2
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail*]
     description: "Average minutes from assigned to first response"
@@ -2780,8 +2785,8 @@ view: +tickets {
     sql: ${minutes_between_first_assigment_and_first_response} ;;
     value_format_name: decimal_2
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail*]
     description: "Median minutes from assigned to first response"
@@ -2792,8 +2797,8 @@ view: +tickets {
     sql: ${seconds_between_first_assigment_and_first_response} ;;
     value_format_name: decimal_2
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail*]
     description: "Median time from assigned to first response"
@@ -2802,7 +2807,7 @@ view: +tickets {
   measure: calculated_minutes_between_assigment_and_first_response_responded {
     type: number
     hidden:  yes
-    sql: case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end;;
+    sql: case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end;;
     value_format: "0.00"
     drill_fields: [response_detail*]
   }
@@ -2820,8 +2825,8 @@ view: +tickets {
     sql: ${minutes_seconds_between_first_assigment_and_first_response} ;;
     value_format: "[hh]:mm:ss"
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail2*]
     description: "Median time from assigned to first response"
@@ -2840,8 +2845,8 @@ view: +tickets {
     sql: ${minutes_to_first_response} ;;
     value_format_name: decimal_2
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail*]
     description: "Median minutes from created to first response"
@@ -2852,8 +2857,8 @@ view: +tickets {
     sql: ${minutes_seconds_to_first_response} ;;
     value_format: "[hh]:mm:ss"
     filters: {
-      field: is_responded_to
-      value: "Yes"
+      field: is_unreplied_ticket
+      value: "No"
     }
     drill_fields: [response_detail2*]
     description: "Median time from created to first response"
@@ -3182,7 +3187,7 @@ view: +tickets {
     group_label: "CX measures"
     type: yesno
     hidden: yes
-    sql: case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then true else false end;;
+    sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then true else false end;;
   }
 
   measure: count_chats_breach_higher_1m {
@@ -3202,7 +3207,7 @@ view: +tickets {
     group_label: "CX Breach measures"
     value_format: "0.00\%"
     sql:
-    coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    coalesce(sum(case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
     description: "Percentage of chats where speed of answer was higher than 1 minute"
   }
@@ -3211,7 +3216,7 @@ view: +tickets {
     group_label: "CX measures"
     type: yesno
     hidden: yes
-    sql: case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then true else false end;;
+    sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then true else false end;;
   }
 
   measure: count_email_breach_higher_8hs {
@@ -3231,7 +3236,7 @@ view: +tickets {
     group_label: "CX Breach measures"
     value_format: "0.00\%"
     sql:
-    coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    coalesce(sum(case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
     description: "Percentage of emails where speed of answer was higher than 8 hours"
   }
@@ -3240,7 +3245,7 @@ view: +tickets {
     group_label: "CX measures"
     type: yesno
     hidden: yes
-    sql: case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>2 then true else false end;;
+    sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>2 then true else false end;;
   }
 
   measure: count_chats_breach_higher_2m {
@@ -3260,7 +3265,7 @@ view: +tickets {
     group_label: "CX Breach measures"
     value_format: "0.00\%"
     sql:
-    coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>2 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    coalesce(sum(case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>2 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
     description: "Percentage of chats where speed of answer was higher than 2 minutes"
   }
@@ -3269,7 +3274,7 @@ view: +tickets {
     group_label: "CX measures"
     type: yesno
     #hidden: yes
-    sql: case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>480 then true else false end;;
+    sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>480 then true else false end;;
     description: "True if email first response was after 8 hours"
   }
 
@@ -3290,7 +3295,7 @@ view: +tickets {
     group_label: "CX Breach measures"
     value_format: "0.00\%"
     sql:
-    coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    coalesce(sum(case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
     description: "Percentage of emails where first response was higher than 8 hours"
   }
@@ -3300,7 +3305,7 @@ view: +tickets {
     label: "Is FRT More than 24hs"
     type: yesno
     hidden: yes
-    sql: case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>1440 and (${minutes_to_first_status_update})>1440 then true else false end;;
+    sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>1440 and (${minutes_to_first_status_update})>1440 then true else false end;;
   }
 
   measure: count_frt_breach_higher_24hs {
@@ -3320,7 +3325,7 @@ view: +tickets {
     group_label: "CX SOP Breach measures"
     value_format: "0.00\%"
     sql:
-    coalesce(sum(case when(case when ${is_responded_to} = true then ((${seconds_to_first_response})/60) end)>1440 and (${minutes_to_first_status_update})>1440 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    coalesce(sum(case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>1440 and (${minutes_to_first_status_update})>1440 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail4*]
     description: "Percentage of tickets where first response was higher than 24 hours"
   }
@@ -3493,7 +3498,7 @@ view: +tickets {
   measure: ex_avg_days_from_last_comment_or_update_to_now {
     group_label: "HRX measures"
     type: average
-    sql: ${ex_days_from_last_comment_or_update_to_now} ;;
+    sql: ${ex_days_from_last_public_comment_or_update_to_now} ;;
     value_format_name: duration_days
     drill_fields: [response_detail*]
     description: "AVG Time in hours from last comment or update to now."
@@ -4048,7 +4053,7 @@ view: +tickets {
  dimension: ex_is_one_touch_solved {
    group_label: "HRX dimensions"
    type: yesno
-   sql: coalesce(${tickets.number_of_ex_comments}, 0) = 1 and ${is_solved} = true;;
+   sql: coalesce(${tickets.number_of_hrx_public_comments}, 0) = 1 and ${is_solved} = true;;
    description: "Ticket is solved after only one response from EX specialist."
  }
 
@@ -4117,43 +4122,31 @@ view: +tickets {
     value_format_name: duration_hours
   }
 
- # dimension: ex_hours_from_last_comment_to_now {
- #   group_label: "HRX dimensions"
- #   type: number
- #   sql: datediff(minute, ${tickets_escalations_to_emp_exp.last_comment_created_raw}, current_timestamp())/60 ;;
- #   description: "Time in hours from last comment to now."
- #   value_format_name: duration_hours
- # }
-
-  dimension: ex_hours_from_last_comment_or_update_to_now {
+  dimension: ex_hours_from_last_public_comment_or_update_to_now {
     group_label: "HRX dimensions"
     type: number
-    sql: datediff(minute, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/60 ;;
-    description: "Time in hours from last EX comment or update to now."
+    sql: datediff(minute, coalesce(${last_hrx_or_payroll_public_comment_created_at_time}, ${updated_raw}), current_timestamp())/60 ;;
+    description: "Time in hours from last HRX Public comment or update to now."
     value_format_name: duration_hours
   }
 
-  dimension: ex_days_from_last_comment_or_update_to_now {
+  dimension: ex_days_from_last_public_comment_or_update_to_now {
     group_label: "HRX dimensions"
     type: number
-    sql: datediff(hour, coalesce(${last_ex_or_payroll_comment_created_at_time}, ${updated_raw}), current_timestamp())/24 ;;
-    description: "Time in days from last EX comment or update to now."
+    sql: datediff(hour, coalesce(${last_hrx_or_payroll_public_comment_created_at_time}, ${updated_raw}), current_timestamp())/24 ;;
+    description: "Time in days from last HRX Public comment or update to now."
     value_format_name: duration_days
   }
 
-  dimension: hours_from_last_agent_comment_or_update_to_now {
+  dimension: hours_from_last_agent_public_comment_or_update_to_now {
+    group_label: "HRX dimensions"
     type: number
-    sql: datediff(minute, coalesce(${last_agent_comment_created_at_time}, ${updated_raw}), current_timestamp())/60 ;;
-    description: "Time in hours from last agent comment or update to now."
+    sql: datediff(minute, coalesce(${last_agent_public_comment_created_at_time}, ${updated_raw}), current_timestamp())/60 ;;
+    description: "Time in hours from last agent Public comment or update to now."
     value_format_name: duration_hours
   }
 
   ############################### CX Reporting Filters for Specific Dashes #######################################################
-
-  parameter: date_selector {
-    type: date_time
-    description: "Use this field to select a date to filter results by."
-  }
 
   dimension: is_created_last_2_days {
     type: yesno

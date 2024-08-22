@@ -51,6 +51,7 @@ view: tickets{
   }
 
   dimension: brand_id {
+    group_label: "Brand"
     type: number
     # hidden: yes
     sql: ${TABLE}.brand_id ;;
@@ -540,39 +541,74 @@ view: tickets{
     description: "Extendedly Breach Timestamp"
   }
 
-  dimension: is_resolution_sla_breached {
+  dimension: was_resolution_sla_breached {
     type: yesno
     group_label: "SLA Breach flags"
-    sql: ${TABLE}.is_resolution_sla_breached ;;
+    sql: ${TABLE}.was_resolution_sla_breached ;;
     description: "Is true if agent work time was breached at least once."
   }
 
-  dimension: is_requester_wait_time_sla_breached {
+  dimension: was_requester_wait_time_sla_breached {
     type: yesno
     group_label: "SLA Breach flags"
-    sql: ${TABLE}.is_requester_wait_time_sla_breached ;;
+    sql: ${TABLE}.was_requester_wait_time_sla_breached ;;
     description: "Is true if agent requester wait time was breached at least once."
   }
 
-  dimension: is_periodic_update_time_sla_breached {
+  dimension: was_periodic_update_time_sla_breached {
     type: yesno
     group_label: "SLA Breach flags"
-    sql: ${TABLE}.is_periodic_update_time_sla_breached ;;
+    sql: ${TABLE}.was_periodic_update_time_sla_breached ;;
     description: "Is true if periodic update time SLA was breached at least once."
   }
 
-  dimension: is_first_reply_sla_breached {
+  dimension: was_first_reply_sla_breached {
     type: yesno
     group_label: "SLA Breach flags"
-    sql: ${TABLE}.is_first_reply_sla_breached ;;
+    sql: ${TABLE}.was_first_reply_sla_breached ;;
     description: "Is true if First Reply Time was breached at least once."
   }
 
-  dimension: is_next_reply_sla_breached {
+  dimension: was_next_reply_sla_breached {
     type: yesno
     group_label: "SLA Breach flags"
-    sql: ${TABLE}.is_next_reply_sla_breached ;;
+    sql: ${TABLE}.was_next_reply_sla_breached ;;
     description: "Is true if Next Reply Time was breached at least once."
+  }
+
+  dimension: is_resolution_last_breach_still_unfulfilled {
+    type: yesno
+    group_label: "SLA Breach flags"
+    sql: ${TABLE}.is_resolution_last_breach_still_unfulfilled ;;
+    description: "Is true if Agent Work Time last breach is still active."
+  }
+
+  dimension: is_requester_wait_time_last_breach_still_unfulfilled {
+    type: yesno
+    group_label: "SLA Breach flags"
+    sql: ${TABLE}.is_requester_wait_time_last_breach_still_unfulfilled ;;
+    description: "Is true if Requester Wait Time last breach is still active."
+  }
+
+  dimension: is_first_reply_time_last_breach_still_unfulfilled {
+    type: yesno
+    group_label: "SLA Breach flags"
+    sql: ${TABLE}.is_first_reply_time_last_breach_still_unfulfilled ;;
+    description: "Is true if First Reply Time SLA last breach is still active."
+  }
+
+  dimension: is_next_reply_time_last_breach_still_unfulfilled {
+    type: yesno
+    group_label: "SLA Breach flags"
+    sql: ${TABLE}.is_next_reply_time_last_breach_still_unfulfilled ;;
+    description: "Is true if Next Reply Time last breach is still active."
+  }
+
+  dimension: is_periodic_update_time_last_breach_still_unfulfilled {
+    type: yesno
+    group_label: "SLA Breach flags"
+    sql: ${TABLE}.is_periodic_update_time_last_breach_still_unfulfilled ;;
+    description: "Is true if Periodic Update Time last breach is still active."
   }
 
   dimension: count_resolution_sla_breach {
@@ -990,12 +1026,6 @@ view: tickets{
     description: "Is true if a ticket has been marked as a problem, false otherwise"
   }
 
-  dimension: is_public {
-    type: yesno
-    sql: ${TABLE}.is_public ;;
-    description: "Is true if any comments are public, false otherwise"
-  }
-
   dimension_group: last_updated {
     type: time
     timeframes: [
@@ -1038,6 +1068,7 @@ view: tickets{
   }
 
   dimension: requester_id {
+    hidden: yes
     type: number
     sql: ${TABLE}.requester_id ;;
     description: "The ID of the user who requested the ticket"
@@ -1056,39 +1087,52 @@ view: tickets{
   }
 
   dimension: submitter_id {
+    group_label: "Submitter"
+    label: "Submitter ID"
+    hidden: yes
     type: number
     sql: ${TABLE}.submitter_id ;;
     description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
   }
 
   dimension: submitter_name {
+    group_label: "Submitter"
+    label: "Submitter Name"
     type: string
     sql: ${TABLE}.submitter_name ;;
     description: "The name of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
   }
 
   dimension: is_submitter_agent {
+    group_label: "Submitter"
+    label: "Is Submitter an Agent?"
     type: yesno
     sql: ${TABLE}.is_submitter_agent ;;
-    description: "The ID of the user who submitted the ticket. The submitter always becomes the author of the first comment on the ticket"
+    description: "True if the ticket submitter is also a Deel Agent"
   }
 
   dimension: submitter_team_lead {
+    group_label: "Submitter"
+    label: "Submitter TL"
     type: string
     sql: ${TABLE}.submitter_team_lead ;;
-    description: "The Team of the internal user who raised the ticket"
+    description: "The Team of the user who raised the ticket if applicable"
   }
 
   dimension: submitter_pod {
+    group_label: "Submitter"
+    label: "Submitter POD"
     type: string
     sql: ${TABLE}.submitter_pod ;;
     description: "The POD of the internal user who raised the ticket."
   }
 
   dimension: submitter_category {
+    group_label: "Submitter"
+    label: "Submitter Category"
     type: string
     sql: ${TABLE}.submitter_category ;;
-    description: "Indicates if Submitter is internal or customer."
+    description: "Indicates if Submitter is an internal Deel member or a Customer."
   }
 
   dimension: internal_help_requester_team_lead {
@@ -1306,7 +1350,43 @@ view: tickets{
     description: "Custom field to identify the reason for credit control"
   }
 
-  dimension_group: last_agent_comment_created_at {
+  ########## COMMENTS ##### #####
+
+  dimension: number_of_public_comments {
+    group_label: "Comments - Public"
+    label: "All UserTypes - # Public Comments"
+    type: number
+    sql: ${TABLE}.number_of_public_comments;;
+    description: "The total number of public comments in the ticket, including those made by agents, requesters, and submitters. This metric accounts for all publicly visible interactions within a ticket."
+  }
+
+  dimension: number_of_agent_public_comments {
+    group_label: "Comments - Public"
+    label: "Agent - # Public Comments"
+    type: number
+    sql: ${TABLE}.number_of_agent_public_comments;;
+    description: "The total number of public comments left on the ticket by an agent. This metric includes only the publicly visible comments made by agents handling the ticket."
+  }
+
+  dimension: number_of_requester_public_comments {
+    group_label: "Comments - Public"
+    label: "Requester - # Public Comments"
+    type: number
+    sql: ${TABLE}.number_of_requester_public_comments;;
+    description: "The total number of public comments left on the ticket by the requester. This metric counts only the publicly visible comments made by the individual who is indicated as requester of the ticket."
+  }
+
+  dimension: number_of_hrx_public_comments {
+    group_label: "Comments - Public"
+    label: "Team - # HRX Public Comments"
+    type: number
+    sql: ${TABLE}.number_of_hrx_public_comments ;;
+    description: "The total number of public comments left on the ticket by the HRX team. This metric counts a comment as an HRX public comment only when the comment body contains specific keywords such as 'employee' or 'experience' and is publicly visible."
+  }
+
+  dimension_group: last_agent_public_comment_created_at {
+    group_label: "Comments - Public"
+    label: "Agent - Last Public Comment At"
     type: time
     datatype: timestamp
     timeframes: [
@@ -1314,11 +1394,13 @@ view: tickets{
       date,
       time
     ]
-    sql: ${TABLE}.last_agent_comment_created_at ;;
-    description: "Timestamp for last Agent Comment"
+    sql: ${TABLE}.last_agent_public_comment_created_at ;;
+    description: "Timestamp for the last public comment made by an agent on the ticket. This metric captures the creation time of the most recent agent comment in the ticket."
   }
 
-  dimension_group: last_requester_comment_created_at {
+  dimension_group: last_requester_public_comment_created_at {
+    group_label: "Comments - Public"
+    label: "Requester - Last Public Comment At"
     type: time
     datatype: timestamp
     timeframes: [
@@ -1326,11 +1408,13 @@ view: tickets{
       date,
       time
     ]
-    sql: ${TABLE}.last_requestor_comment_created_at ;;
-    description: "Timestamp for last Requester Comment"
+    sql: ${TABLE}.last_requester_public_comment_created_at ;;
+    description: "Timestamp for the last public comment made by the requester on the ticket. This metric captures the creation time of the most recent comment from the ticket requester."
   }
 
-  dimension_group: last_employee_experience_comment_created_at {
+  dimension_group: last_public_comment_created_at {
+    group_label: "Comments - Public"
+    label: "All UserTypes - Last Public Comment At"
     type: time
     datatype: timestamp
     timeframes: [
@@ -1338,11 +1422,13 @@ view: tickets{
       date,
       time
     ]
-    sql: ${TABLE}.last_employee_experience_comment_created_at ;;
-    description: "Timestamp for last HRX Agent Comment"
+    sql: ${TABLE}.last_public_comment_created_at ;;
+    description: "Timestamp for the last public comment made by any user type on the ticket. This metric captures the creation time of the most recent public comment from the ticket."
   }
 
-  dimension_group: last_payroll_comment_created_at {
+  dimension_group: last_cx_public_comment_created_at {
+    group_label: "Comments - Public"
+    label: "Team - CX Agent Last Public Comment At"
     type: time
     datatype: timestamp
     timeframes: [
@@ -1350,11 +1436,13 @@ view: tickets{
       date,
       time
     ]
-    sql: ${TABLE}.last_payroll_comment_created_at ;;
-    description: "Timestamp for last Payroll Agent Comment"
+    sql: ${TABLE}.last_cx_public_comment_created_at ;;
+    description: "Timestamp of the last public comment created by a customer support agent on the ticket. A customer support agent is defined as one belonging to a group mapped under either 'Support L1' or 'Support L2' group categories in Zendesk."
   }
 
-  dimension_group: last_customer_support_comment_created_at {
+  dimension_group: last_hrx_public_comment_created_at {
+    group_label: "Comments - Public"
+    label: "Team - HRX Agent Last Public Comment At"
     type: time
     datatype: timestamp
     timeframes: [
@@ -1362,11 +1450,27 @@ view: tickets{
       date,
       time
     ]
-    sql: ${TABLE}.last_customer_support_comment_created_at ;;
-    description: "Timestamp for last CX Agent Comment"
+    sql: ${TABLE}.last_hrx_public_comment_created_at ;;
+    description: "Timestamp of the last public comment created by an HRX agent on the ticket. A HRX agent is defined as one belonging to a group mapped under either 'HR Experience' group categories in Zendesk."
   }
 
-  dimension_group: last_ex_or_payroll_comment_created_at {
+  dimension_group: last_payroll_public_comment_created_at {
+    group_label: "Comments - Public"
+    label: "Team - Payroll Agent Last Public Comment At"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_payroll_public_comment_created_at ;;
+    description: "Timestamp of the last public comment created by a Payroll agent on the ticket. A Payroll agent is defined as one belonging to a group mapped under either 'Payroll' group categories in Zendesk."
+  }
+
+  dimension_group: last_hrx_or_payroll_public_comment_created_at {
+    group_label: "Comments - Public"
+    label: "Team - HRX or Payroll Agent Last Public Comment At"
     type: time
     datatype: timestamp
     timeframes: [
@@ -1376,37 +1480,83 @@ view: tickets{
     ]
 
     sql: case
-            when greatest(coalesce(${TABLE}.last_employee_experience_comment_created_at, '1901-01-01'::timestamp_ntz), coalesce(${TABLE}.last_payroll_comment_created_at, '1901-01-01'::timestamp_ntz)) = '1901-01-01'
+            when greatest(coalesce(${last_hrx_public_comment_created_at_raw}, '1901-01-01'::timestamp_ntz), coalesce(${last_payroll_public_comment_created_at_raw}, '1901-01-01'::timestamp_ntz)) = '1901-01-01'
             then null
-            else greatest(coalesce(${TABLE}.last_employee_experience_comment_created_at, '1901-01-01'::timestamp_ntz), coalesce(${TABLE}.last_payroll_comment_created_at, '1901-01-01'::timestamp_ntz))
+            else greatest(coalesce(${last_hrx_public_comment_created_at_raw}, '1901-01-01'::timestamp_ntz), coalesce(${last_payroll_public_comment_created_at_raw}, '1901-01-01'::timestamp_ntz))
         end
             ;;
-    description: "Timestamp for last HRX or Payroll Agent Comment"
+    description: "The timestamp for the last public comment created by either an HRX team member or a payroll team member on the ticket. An HRX team member is defined as one belonging to a group categorized under 'HR Experience' while a payroll team member is defined as one belonging to a group categorized under 'Payroll' in Zendesk. If neither an HRX nor a payroll comment exists, the result will be null. This field captures the most recent comment from these categories, considering the latest timestamp among them."
   }
 
-  dimension: number_of_comments {
-    type: number
-    sql: ${TABLE}.number_of_comments;;
-    description: "Total number of public comments in ticket"
+  dimension: agent_comments_list {
+    group_label: "Comments - All(Public/Internal)"
+    label: "Agent - Comments Aggregated "
+    type: string
+    sql: ${TABLE}.agent_comments_list ;;
+    description: "List of all comments (both Internal & Public) left on the ticket by agents. This dimension provides a comprehensive view of agent interactions and should be only used with a 'contains' filter to search for specific comments within the comments list."
   }
 
-  dimension: number_of_agent_comments {
-    type: number
-    sql: ${TABLE}.number_of_agent_comments;;
-    description: "Total number of public comments in ticket made by an agent"
+  dimension: requester_comments_list {
+    group_label: "Comments - All(Public/Internal)"
+    label: "Requester - Comments Aggregated"
+    type: string
+    sql: ${TABLE}.requester_comments_list ;;
+    description: "List of all comments (both Internal & Public) left on the ticket by requesters. This dimension provides a comprehensive view of requesters interactions and should be only used with a 'contains' filter to search for specific comments within the comments list."
   }
 
-  dimension: number_of_end_user_comments {
-    type: number
-    sql: ${TABLE}.number_of_end_user_comments;;
-    description: "Total number of public comments in ticket made by an end user"
+  dimension_group: last_agent_comment_created_at {
+    group_label: "Comments - All(Public/Internal)"
+    label: "Agent - Last Comment At"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_agent_comment_created_at ;;
+    description: "Timestamp for the last comment made by an agent on the ticket, whether internal or public. This metric captures the creation time of the most recent agent comment  in the ticket."
   }
 
-  dimension: number_of_ex_comments {
-    type: number
-    sql: ${TABLE}.number_of_ex_comments ;;
-    description: "Total number of HRX public comments in ticket"
+  dimension_group: last_requester_comment_created_at {
+    group_label: "Comments - All(Public/Internal)"
+    label: "Requester - Last Comment At"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_requester_comment_created_at ;;
+    description: "Timestamp for the last comment made by the requester on the ticket, whether internal or public. This metric captures the creation time of the most recent comment from the ticket requester."
   }
+
+  dimension_group: last_comment_created_at {
+    group_label: "Comments - All(Public/Internal)"
+    label: "All UserTypes - Last Comment At"
+    type: time
+    datatype: timestamp
+    timeframes: [
+      raw,
+      date,
+      time
+    ]
+    sql: ${TABLE}.last_comment_created_at ;;
+    description: "Timestamp for the last comment made by any User Type (Agent or Requester) on the ticket, whether internal or public. This metric captures the creation time of the most recent comment in the ticket."
+  }
+
+  dimension: is_public {
+    group_label: "Comments - All(Public/Internal)"
+    label: "All UserTypes - Is Any Comment Public?"
+    type: yesno
+    sql: ${TABLE}.is_public ;;
+    description: "Is true if any comments are public, false otherwise"
+  }
+
+
+
+  #########################
 
   dimension: times_reopened {
     type: number
@@ -1905,18 +2055,23 @@ view: tickets{
   }
 
   dimension: ai_sentiment {
+    group_label: "AI"
+    label: "AI Sentiment"
     type: string
     sql: ${TABLE}.ai_sentiment ;;
     description: "AI assigns a sentiment to the customer messages in the conversation"
   }
 
   dimension: ai_sentiment_reasoning {
+    group_label: "AI"
+    label: "AI Sentiment Reasoning"
     type: string
     sql: ${TABLE}.ai_sentiment_reasoning ;;
     description: "AI assigns a reason for the sentiment it assigned to the customer messages in the conversation"
   }
 
   dimension: ai_summary {
+    group_label: "AI"
     label: "AI Summary"
     type: string
     sql: ${TABLE}.ai_summary ;;
@@ -1924,6 +2079,8 @@ view: tickets{
   }
 
   dimension: ai_sentiment_comment_count {
+    group_label: "AI"
+    label: "AI Sentiment Comment Count"
     type: number
     sql: ${TABLE}.ai_sentiment_comment_count ;;
     description: "Number of customer Comments the AI analyzed to assign a Sentiment to the conversation. "
@@ -1998,13 +2155,6 @@ view: tickets{
         "
   }
 
-  dimension: was_platform_tagged {
-    group_label: "CX dimensions"
-    type: yesno
-    sql: ${TABLE}.tag_platform_project_at is not null ;;
-    description: "True if ticket has platform tag: ''platform_project'"
-  }
-
   dimension: was_first_assigned_to_platform_and_internally_escalated {
     group_label: "CX dimensions"
     type: yesno
@@ -2020,27 +2170,55 @@ view: tickets{
   }
 
   dimension: brand_name {
+    group_label: "Brand"
     type: string
     sql: ${TABLE}.brand_name ;;
     description: "Brand Name indicated inside the ticket"
   }
 
   dimension: is_brand_active {
+    group_label: "Brand"
+    label: "Is Brand Active?"
     type: yesno
     sql: ${TABLE}.brand_is_active ;;
     description: "True if brand is active"
   }
 
   dimension: is_brand_default {
+    group_label: "Brand"
+    label: "Is Brand Default?"
     type: yesno
     sql: ${TABLE}.brand_is_default ;;
     description: "True if brand is default"
   }
 
+  dimension: admin_tag {
+    group_label: "Admin Tags"
+    type: string
+    sql: ${TABLE}.admin_tag ;;
+    description: "Admin category tag assigned in ticket"
+  }
   dimension: is_paygroup_tag_in_admin {
+    group_label: "Admin Tags"
     type: yesno
     sql: ${TABLE}.is_paygroup_tag_in_admin ;;
     description:  "Identifies tickets from organizations with paygroup tags in Admin ('paygroup', 'pay group customer')"
+  }
+
+  dimension: tags {
+    group_label: "Tags"
+    type: string
+    sql: ${TABLE}.all_tags_aggregated ;;
+    description: "All tickets tags aggregated"
+  }
+
+
+  dimension: was_platform_tagged {
+    group_label: "Tags"
+    label: "Is Platform Tagged?"
+    type: yesno
+    sql: ${TABLE}.tag_platform_project_at is not null ;;
+    description: "True if ticket has platform tag: ''platform_project'"
   }
 
   ##############################################################
@@ -2260,239 +2438,6 @@ view: tickets{
     description: "Identifier for Sunshine conversation"
   }
 
- #dimension: agent_csat_score {
- #  group_label: "CX CSAT"
- #  type: number
- #  sql: ${TABLE}.cx_csat_score ;;
- #  description: "Score given by customer to agent"
- #}
-
- #dimension: csat_source {
- #  group_label: "CX CSAT"
- #  type: string
- #  sql: ${TABLE}.csat_source ;;
- #  description: "Indicates the tool the score is coming from"
- #}
-
- #dimension: cohere_csat_status {
- #  group_label: "CX CSAT"
- #  type: string
- #  sql: ${TABLE}.cohere_csat_status ;;
- #  description: "Indicates the cohere status for the score"
- #}
-
- #dimension: cohere_channel {
- #  group_label: "CX CSAT"
- #  type: string
- #  sql: ${TABLE}.cohere_channel ;;
- #  description: "Indicates the cohere channel in the CSAT"
- #}
-
- #dimension: cohere_enduser_profile_type {
- #  group_label: "CX CSAT"
- #  type: string
- #  sql: ${TABLE}.cohere_enduser_profile_type ;;
- #  description: "Indicates the cohere enduser profile in the CSAT"
- #}
-
-# dimension: agent_csat_score_categories {
-#   group_label: "CX CSAT"
-#   type: number
-#   sql: case
-#           when ${TABLE}.cx_csat_score in ('1','2') then 'Negative'
-#           when ${TABLE}.cx_csat_score in ('3') then 'Neutral'
-#           when ${TABLE}.cx_csat_score in ('4','5') then 'Positive'
-#           end;;
-#   description: "Defines Negative, Neutral & Positive Categories for CSAT"
-# }
-
-# dimension: csat_reason {
-#   group_label: "CX CSAT"
-#   type: string
-#   sql: ${TABLE}.csat_reason ;;
-#   description: "Indicates reason behind CSAT score"
-# }
-
-# dimension: agent_resolution {
-#   group_label: "CX CSAT"
-#   type: string
-#   sql: ${TABLE}.agent_resolution ;;
-#   description: "Indicates deel agent resolution score"
-# }
-
-# dimension: csat_other_feedback {
-#   group_label: "CX CSAT"
-#   type: string
-#   sql: ${TABLE}.other_feedback ;;
-#   description: "Indicates csat other feedback"
-# }
-
-# dimension: agent_csat_followup {
-#   group_label: "CX CSAT"
-#   type: string
-#   sql: ${TABLE}.agent_csat_followup ;;
-#   description: "Indicates csat followup"
-# }
-
- #dimension: csat_resolved_question_seen {
- #  group_label: "CX CSAT"
- #  hidden: yes
- #  type: yesno
- #  sql: ${TABLE}.resolution_question1_seen ;;
- #  description: "Flags if the enduser sees the question 'Has the agent fully resolved your issue?'"
- #}
-
- #dimension: csat_resolved_question_answer {
- #  group_label: "CX CSAT"
- #  type: string
- #  sql: ${TABLE}.resolution_question1_answer ;;
- #  description: "Answer if the enduser answers the question 'Has the agent fully resolved your issue?'"
- #}
-
- #dimension: csat_reconnect_question_seen {
- #  group_label: "CX CSAT"
- #  hidden: yes
- #  type: yesno
- #  sql: ${TABLE}.resolution_question2_seen ;;
- #  description: "Flags if the enduser sees the question 'We're sorry to hear that. Would you like to chat with another agent?'"
- #}
-
- #dimension: csat_reconnect_question_answer {
- #  group_label: "CX CSAT"
- #  type: string
- #  sql: ${TABLE}.resolution_question2_answer ;;
- #  description: "Answer if the enduser answers the question 'We're sorry to hear that. Would you like to chat with another agent?'"
- #}
-
-# dimension: agent_owning_csat {
-#   group_label: "CX CSAT"
-#   type: string
-#   sql: ${TABLE}.agent_owning_csat ;;
-#   description: "Agent who received the CSAT score"
-# }
-
-# dimension: csat_agent_team_lead {
-#   group_label: "CX CSAT"
-#   type: string
-#   sql: ${TABLE}.csat_agent_team_lead ;;
-#   description: "Team who received the CSAT score"
-# }
-
-# dimension: csat_agent_pod {
-#   group_label: "CX CSAT"
-#   type: string
-#   sql: ${TABLE}.csat_agent_pod ;;
-#   description: "POD who received the CSAT score"
-# }
-
-# dimension: csat_agent_age {
-#   group_label: "CX CSAT"
-#   type: string
-#   sql: ${TABLE}.csat_agent_age ;;
-#   description: "Age of Agent who received the CSAT score"
-# }
-
-# dimension_group: csat_agent_cohort {
-#   group_label: "CX CSAT"
-#   type: time
-#   sql: ${TABLE}.csat_agent_cohort ;;
-#   description: "Cohort of Agent who received the CSAT score"
-# }
-
-# dimension_group: csat_cohort_starting_flag {
-#   group_label: "CX CSAT"
-#   type: time
-#   sql: ${TABLE}.csat_cohort_starting_flag ;;
-#   description: "Time when agents' cohort training period ends"
-# }
-
-# dimension: csat_agent_cohort_flag_created {
-#   group_label: "CX CSAT"
-#   type: yesno
-#   sql: ${TABLE}.csat_agent_cohort_flag ;;
-#   description: "Custom Filter to capture tickets handled by agent once the cohort training period ends. True if Cohort starting timestamp for agent who received the CSAT is before the ticket was created (3 weeks bandwith)"
-# }
-
-# dimension_group: cx_csat_inserted_at {
-#   label: "CX CSAT Inserted at"
-#   group_label: "CX CSAT"
-#   type: time
-#   datatype: timestamp
-#   timeframes: [
-#     raw,
-#     time,
-#     date,
-#     week,
-#     week_of_year,
-#     month,
-#     quarter,
-#     year,
-#     hour_of_day,
-#     day_of_week,
-#     day_of_month,
-#     month_name
-#   ]
-#   sql: ${TABLE}.cx_csat_inserted_at ;;
-#   description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
-# }
-
-  ###### HRX CSAT ########
-
-# dimension: l2_csat_score {
-#   group_label: "L2 CSAT"
-#   type: number
-#   sql: ${TABLE}.l2_csat_score ;;
-#   description: "L2 CSAT Score"
-# }
-
-# dimension: l2_agent_csat_score_categories {
-#   group_label: "L2 CSAT"
-#   type: string
-#   sql: case
-#           when ${l2_csat_score} in ('1','2') then 'Negative'
-#           when ${l2_csat_score} in ('3') then 'Neutral'
-#           when ${l2_csat_score} in ('4','5') then 'Positive'
-#           end;;
-#   description: "L2 CSAT Categories: Negative, Neutral & Positive"
-# }
-
-# dimension: l2_csat_agent_email {
-#   group_label: "L2 CSAT"
-#   type: string
-#   sql: ${TABLE}.l2_csat_agent_email ;;
-#   description: "Agent who received the L2 CSAT score"
-# }
-
-# dimension: l2_csat_follow_up_answer {
-#   group_label: "L2 CSAT"
-#   type: string
-#   sql: ${TABLE}.l2_csat_follow_up_answer ;;
-#   description: "L2 CSAT followup answer score"
-# }
-
-# dimension_group: l2_csat_inserted_at {
-#   label: "L2 CSAT Inserted at"
-#   group_label: "L2 CSAT"
-#   type: time
-#   datatype: timestamp
-#   timeframes: [
-#     raw,
-#     time,
-#     date,
-#     week,
-#     week_of_year,
-#     month,
-#     quarter,
-#     year,
-#     hour_of_day,
-#     day_of_week,
-#     day_of_month,
-#     month_name
-#   ]
-#   sql: ${TABLE}.l2_csat_inserted_at ;;
-#   description: "Timeframe dimension that indicates the moment the csat was given by the enduser"
-# }
-
   ##############
 
   dimension: escalator_name {
@@ -2581,18 +2526,6 @@ view: tickets{
     type: string
     sql: ${TABLE}.zd_profile_type ;;
     description: "Enduser profile tag assigned in ticket"
-  }
-
-  dimension: admin_tag {
-    type: string
-    sql: ${TABLE}.admin_tag ;;
-    description: "Admin category tag assigned in ticket"
-  }
-
-  dimension: tags {
-    type: string
-    sql: ${TABLE}.all_tags_aggregated ;;
-    description: "All tickets tags aggregated"
   }
 
   dimension: agent_who_first_solved {
@@ -3061,22 +2994,6 @@ view: tickets{
     type: yesno
     sql: ${TABLE}.is_call_successful ;;
     description: "Is true if a call was registered for this ticket"
-  }
-
-  dimension: agent_comments_list {
-    label: "Agent Comments Aggregated"
-    group_label: "Tickets Comments filter"
-    type: string
-    sql: ${TABLE}.agent_comments_list ;;
-    description: "List of all comments left on the ticket by an agent. Should only be used with 'contains' filter."
-  }
-
-  dimension: end_user_comments_list {
-    label: "End User Comments Aggregated"
-    group_label: "Tickets Comments filter"
-    type: string
-    sql: ${TABLE}.end_user_comments_list ;;
-    description: "List of all comments left on the ticket by an end user. Should only be used with 'contains' filter."
   }
 
   dimension: num_days_flagged_by_falcon {

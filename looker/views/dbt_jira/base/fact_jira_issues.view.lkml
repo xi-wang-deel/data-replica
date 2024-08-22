@@ -2195,6 +2195,16 @@ dimension_group: sla_starting_timer{
     Business Owner: abdur.siddiqui@deel.com"
   }
 
+  dimension: customfield_14900_gsc_rfp_root_cause {
+    type: string
+    label: "GSC RFP Root Cause"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_14900_gsc_rfp_root_cause ;;
+    description: "GSC Project: GSC RFP Root Cause -
+    Source: JIRA customfield_14900 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: customfield_15061_deal_desk_order_form_creation {
     type: string
     label: "Deal Desk Order Form Creation"
@@ -2202,6 +2212,16 @@ dimension_group: sla_starting_timer{
     sql: ${TABLE}.customfield_15061_deal_desk_order_form_creation ;;
     description: "COHD Project: Deal Desk - Order Form Creation -
     Source: JIRA customfield_15061 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: customfield_15361_deal_desk_order_form_solved {
+    type: string
+    label: "Deal Desk Order Form Solved"
+    group_label: "COHD"
+    sql: ${TABLE}.customfield_15361_deal_desk_order_form_solved ;;
+    description: "COHD Project: Deal Desk - Order Form Solved -
+    Source: JIRA customfield_15361 -
     Business Owner: abdur.siddiqui@deel.com"
   }
 
@@ -2910,6 +2930,16 @@ dimension_group: sla_starting_timer{
     description: "RSD Project: RFP - Number of questions in questionnaire -
     label: RFP - Number of questions in questionnaire
     Source: JIRA customfield_14901 -
+    Business Owner: abdur.siddiqui@deel.com."
+  }
+
+  dimension: customfield_15142_number_of_questions_escalated {
+    label: "RSD Project: RFP - Number of questions Escalated "
+    type: number
+    sql: ${TABLE}.customfield_15142_number_of_questions_escalated;;
+    description: "RSD Project: RFP - Number of questions Escalated -
+    label: RFP - Number of questions Escalated
+    Source: JIRA customfield_15142 -
     Business Owner: abdur.siddiqui@deel.com."
   }
 
@@ -3843,6 +3873,17 @@ dimension_group: sla_starting_timer{
     description: "Product Feedback Project: Cumulative ARR (from all linked PF tickets)-
     label: Cumulative ARR (from all linked PF tickets) -
     Source: JIRA  -customfield_12865 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_12995_current_workaround {
+    type: string
+    label: "Current workaround/solution"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_12995_current_workaround ;;
+    description: "Product Feedback Project: Current workaround/solution -
+    label: Current workaround/solution -
+    Source: JIRA  -customfield_12995 -
     Business Owner: mihir.vibhu@deel.com."
   }
 
