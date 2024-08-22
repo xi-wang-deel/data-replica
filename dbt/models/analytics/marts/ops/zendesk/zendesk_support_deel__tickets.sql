@@ -59,20 +59,30 @@ successful_calls as (
 
 comments_aggregated as (
     select
-        -- in most cases below we only want to consider "public" comments, except for the aggregated comments lists
+        -- consider "public" comments
         ticket_id,
-        max(case when role = 'agent' and is_public = true then created end) as last_agent_comment_created_at,
-        max(case when role = 'end-user' and is_public = true then created end) as last_requestor_comment_created_at,
-        max(case when is_employee_experience = true and is_public = true then created end) as last_employee_experience_comment_created_at,
-        max(case when is_payroll = true and is_public = true then created end) as last_payroll_comment_created_at,
-        max(case when is_customer_support = true and is_public = true then created end) as last_customer_support_comment_created_at,
-        min(case when is_public = true then created end) as first_comment_created_at,
-        count(case when is_public = true then created end) as number_of_comments,
-        count(case when is_public = true and role = 'agent' then ticket_id end) as number_of_agent_comments,
-        count(case when is_public = true and role = 'end-user' then ticket_id end) as number_of_end_user_comments,
-        count(case when body ilike any ('%employee%', '%experience%') and is_public = true then 1 end) as number_of_ex_comments,
+        min(case when is_public = true then created end) as first_public_comment_created_at,
+        min(case when role = 'agent' and is_public = true then created end) as first_agent_public_comment_created_at,
+        min(case when role = 'end-user' and is_public = true then created end) as first_requester_public_comment_created_at,
+        max(case when is_public = true then created end) as last_public_comment_created_at,
+        max(case when role = 'agent' and is_public = true then created end) as last_agent_public_comment_created_at,
+        max(case when role = 'end-user' and is_public = true then created end) as last_requester_public_comment_created_at,
+        max(case when is_customer_support = true and is_public = true then created end) as last_cx_public_comment_created_at,
+        max(case when is_employee_experience = true and is_public = true then created end) as last_hrx_public_comment_created_at,
+        max(case when is_payroll = true and is_public = true then created end) as last_payroll_public_comment_created_at,
+        count(case when is_public = true then created end) as number_of_public_comments,
+        count(case when is_public = true and role = 'agent' then ticket_id end) as number_of_agent_public_comments,
+        count(case when is_public = true and role = 'end-user' then ticket_id end) as number_of_requester_public_comments,
+        count(case when body ilike any ('%employee%', '%experience%') and is_public = true then 1 end) as number_of_hrx_public_comments,
+        -- consider all comments types
+        min(created) as first_comment_created_at,
+        min(case when role = 'agent' then created end) as first_agent_comment_created_at,
+        min(case when role = 'end-user' then created end) as first_requester_comment_created_at,
+        max(created) as last_comment_created_at,
+        max(case when role = 'agent' then created end) as last_agent_comment_created_at,
+        max(case when role = 'end-user' then created end) as last_requester_comment_created_at,
         listagg(iff(role = 'agent', body, null), ' | ') within group (order by created) as agent_comments_list,
-        listagg(iff(role = 'end-user', body, null), ' | ') within group (order by created) as end_user_comments_list
+        listagg(iff(role = 'end-user', body, null), ' | ') within group (order by created) as requester_comments_list
     from base_conversation
     group by 1
 ),
@@ -112,6 +122,16 @@ zd_all_metrics_events as (
         max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_breached_at end)
             as next_reply_time_breached_at,
         max(case when metric = 'periodic_update_time' and sla_breached_at is not null then sla_breached_at end) as periodic_update_time_breached_at,
+        max(coalesce(metric = 'agent_work_time' and sla_breached_at is not null and sla_fullfilled_at is null, false))
+            as is_agent_work_time_last_breach_still_unfulfilled,
+        max(coalesce(metric = 'requester_wait_time' and sla_breached_at is not null and sla_fullfilled_at is null, false))
+            as is_requester_wait_time_last_breach_still_unfulfilled,
+        max(coalesce(metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 and sla_fullfilled_at is null, false))
+            as is_first_reply_time_last_breach_still_unfulfilled,
+        max(coalesce(metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 and sla_fullfilled_at is null, false))
+            as is_next_reply_time_last_breach_still_unfulfilled,
+        max(coalesce(metric = 'periodic_update_time' and sla_breached_at is not null and sla_fullfilled_at is null, false))
+            as is_periodic_update_time_last_breach_still_unfulfilled,
         max(case when metric = 'agent_work_time' then sla_name end) as agent_work_time_sla_name,
         max(case when metric = 'requester_wait_time' then sla_name end) as requester_wait_time_sla_name,
         max(case when metric = 'reply_time' and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
@@ -409,10 +429,10 @@ select
     t.ai_sentiment_comment_count,
     tsd.hold_status_duration_hours,
     reopens.times_reopened,
-    comments_aggregated.number_of_comments,
-    comments_aggregated.number_of_agent_comments,
-    comments_aggregated.number_of_end_user_comments,
-    comments_aggregated.number_of_ex_comments,
+    comments_aggregated.number_of_public_comments,
+    comments_aggregated.number_of_agent_public_comments,
+    comments_aggregated.number_of_requester_public_comments,
+    comments_aggregated.number_of_hrx_public_comments,
     t.times_l2_escalated,
     ame.count_agent_work_time,
     ame.count_requester_wait_time,
@@ -523,11 +543,16 @@ select
             and iff(original_ticket.tags_deescalate_to_support = true or jira.was_incorrectly_escalated = 'true', true, false)
             then true
     end as original_ticket_was_incorrectly_escalated,
-    iff(ame.count_agent_work_time_breach > 0, true, false) as is_resolution_sla_breached,
-    iff(ame.count_requester_wait_time_breach > 0, true, false) as is_requester_wait_time_sla_breached,
-    iff(ame.count_first_reply_time_breach > 0, true, false) as is_first_reply_sla_breached,
-    iff(ame.count_next_reply_time_breach > 0, true, false) as is_next_reply_sla_breached,
-    iff(ame.count_periodic_update_time_breach > 0, true, false) as is_periodic_update_time_sla_breached,
+    iff(ame.count_agent_work_time_breach > 0, true, false) as was_resolution_sla_breached,
+    iff(ame.count_requester_wait_time_breach > 0, true, false) as was_requester_wait_time_sla_breached,
+    iff(ame.count_first_reply_time_breach > 0, true, false) as was_first_reply_sla_breached,
+    iff(ame.count_next_reply_time_breach > 0, true, false) as was_next_reply_sla_breached,
+    iff(ame.count_periodic_update_time_breach > 0, true, false) as was_periodic_update_time_sla_breached,
+    ame.is_agent_work_time_last_breach_still_unfulfilled as is_resolution_last_breach_still_unfulfilled,
+    ame.is_requester_wait_time_last_breach_still_unfulfilled,
+    ame.is_first_reply_time_last_breach_still_unfulfilled,
+    ame.is_next_reply_time_last_breach_still_unfulfilled,
+    ame.is_periodic_update_time_last_breach_still_unfulfilled,
     t.has_autoclosed_tag,
     t.has_ai_sentiment_tag,
     t.has_negative_sentiment_tag,
@@ -583,12 +608,21 @@ select
     t.tag_proactive_call_incident_at as proactive_call_incident_at,
     rpt.requester_previous_ticket_created_at,
     t.first_escalated_at,
-    comments_aggregated.last_agent_comment_created_at,
-    comments_aggregated.last_requestor_comment_created_at,
-    comments_aggregated.last_employee_experience_comment_created_at,
-    comments_aggregated.last_payroll_comment_created_at,
-    comments_aggregated.last_customer_support_comment_created_at,
+    comments_aggregated.first_public_comment_created_at,
+    comments_aggregated.last_public_comment_created_at,
+    comments_aggregated.first_agent_public_comment_created_at,
+    comments_aggregated.last_agent_public_comment_created_at,
+    comments_aggregated.first_requester_public_comment_created_at,
+    comments_aggregated.last_requester_public_comment_created_at,
+    comments_aggregated.last_cx_public_comment_created_at,
+    comments_aggregated.last_hrx_public_comment_created_at,
+    comments_aggregated.last_payroll_public_comment_created_at,
     comments_aggregated.first_comment_created_at,
+    comments_aggregated.last_comment_created_at,
+    comments_aggregated.first_agent_comment_created_at,
+    comments_aggregated.last_agent_comment_created_at,
+    comments_aggregated.first_requester_comment_created_at,
+    comments_aggregated.last_requester_comment_created_at,
     rci.last_root_cause_date,
     escalated_from_ticket.created_at as ticket_escalated_from_created_at,
     ame.agent_work_time_breached_at,
@@ -601,7 +635,7 @@ select
 
     -- Semi-structured data
     comments_aggregated.agent_comments_list,
-    comments_aggregated.end_user_comments_list
+    comments_aggregated.requester_comments_list
 
 
 

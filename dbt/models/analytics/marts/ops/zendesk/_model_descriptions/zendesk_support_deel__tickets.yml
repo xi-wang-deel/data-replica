@@ -2,8 +2,10 @@ version: 2
 
 models:
   - name: zendesk_support_deel__tickets
+    config:
+      group: ops
+
     description: |
-      Data Owner: Javier Gamboa [Central Ops]
       
       Main model for all ticket level information. Granularity is one row per ticket.
       Fields include features of the ticket, timestamps of certain events (such as breach times, escalation times), links to users at different points on the ticket lifecycle, and details of tags applied 
@@ -298,9 +300,9 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__employee_country") }}
 
-    - name: end_user_comments_list
+    - name: requester_comments_list
       description: |
-        {{ doc("zendesk_support_deel__tickets__end_user_comments_list") }}
+        {{ doc("zendesk_support_deel__tickets__requester_comments_list") }}
 
     - name: enduser_abandoned_after_5m_frt
       description: |
@@ -666,9 +668,9 @@ models:
       description: |
         {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_fastlane_declined") }}
 
-    - name: is_first_reply_sla_breached
+    - name: was_first_reply_sla_breached
       description: |
-        {{ doc("zendesk_support_deel__tickets__is_first_reply_sla_breached") }}
+        {{ doc("zendesk_support_deel__tickets__was_first_reply_sla_breached") }}
 
     - name: is_handoff_breached
       description: |
@@ -702,9 +704,9 @@ models:
       description: |
         {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_long_hold_exit") }}
 
-    - name: is_next_reply_sla_breached
+    - name: was_next_reply_sla_breached
       description: |
-        {{ doc("zendesk_support_deel__tickets__is_next_reply_sla_breached") }}
+        {{ doc("zendesk_support_deel__tickets__was_next_reply_sla_breached") }}
 
     - name: is_norah
       description: |
@@ -718,9 +720,9 @@ models:
       description: |
         {{ doc("int_zendesk_support_deel__tickets__is_paygroup_tag_in_admin") }}
 
-    - name: is_periodic_update_time_sla_breached
+    - name: was_periodic_update_time_sla_breached
       description: |
-        {{ doc("zendesk_support_deel__tickets__is_periodic_update_time_sla_breached") }}
+        {{ doc("zendesk_support_deel__tickets__was_periodic_update_time_sla_breached") }}
 
     - name: is_poa_approved
       description: |
@@ -730,17 +732,17 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__is_public") }}
 
-    - name: is_reopened_by_jira_update
+    - name: w_reopened_by_jira_update
       description: |
         {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_reopened_by_jira_update") }}
 
-    - name: is_requester_wait_time_sla_breached
+    - name: was_requester_wait_time_sla_breached
       description: |
-        {{ doc("zendesk_support_deel__tickets__is_requester_wait_time_sla_breached") }}
+        {{ doc("zendesk_support_deel__tickets__was_requester_wait_time_sla_breached") }}
 
-    - name: is_resolution_sla_breached
+    - name: was_resolution_sla_breached
       description: |
-        {{ doc("zendesk_support_deel__tickets__is_resolution_sla_breached") }}
+        {{ doc("zendesk_support_deel__tickets__was_resolution_sla_breached") }}
 
     - name: is_reviews_pod
       description: |
@@ -822,21 +824,21 @@ models:
       description: |
         {{ doc("zendesk_support_deel__tickets__next_reply_time_sla_name") }}
 
-    - name: number_of_agent_comments
+    - name: number_of_agent_public_comments
       description: |
-        {{ doc("zendesk_support_deel__tickets__number_of_agent_comments") }}
+        {{ doc("zendesk_support_deel__tickets__number_of_agent_public_comments") }}
 
-    - name: number_of_comments
+    - name: number_of_public_comments
       description: |
-        {{ doc("zendesk_support_deel__tickets__number_of_comments") }}
+        {{ doc("zendesk_support_deel__tickets__number_of_public_comments") }}
 
-    - name: number_of_end_user_comments
+    - name: number_of_requester_public_comments
       description: |
-        {{ doc("zendesk_support_deel__tickets__number_of_end_user_comments") }}
+        {{ doc("zendesk_support_deel__tickets__number_of_requester_public_comments") }}
 
-    - name: number_of_ex_comments
+    - name: number_of_hrx_public_comments
       description: |
-        {{ doc("zendesk_support_deel__tickets__number_of_ex_comments") }}
+        {{ doc("zendesk_support_deel__tickets__number_of_hrx_public_comments") }}
 
     - name: opening_team_identity
       description: |
@@ -1242,6 +1244,42 @@ models:
       description: |
         {{ doc("zendesk_support_deel__tickets__first_comment_created_at") }}
 
+    - name: first_agent_comment_created_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__first_agent_comment_created_at") }}
+
+    - name: first_requester_comment_created_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__first_requester_comment_created_at") }}
+
+    - name: first_public_comment_created_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__first_public_comment_created_at") }}
+
+    - name: first_agent_public_comment_created_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__first_agent_public_comment_created_at") }}
+
+    - name: first_requester_public_comment_created_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__first_requester_public_comment_created_at") }}
+
+    - name: last_public_comment_created_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__last_public_comment_created_at") }}
+
+    - name: last_comment_created_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__last_comment_created_at") }}
+
+    - name: last_agent_public_comment_created_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__last_agent_public_comment_created_at") }}
+
+    - name: last_requester_public_comment_created_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__last_requester_public_comment_created_at") }}
+
     - name: first_escalated_at
       description: |
         {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_cx_escalated_to_external_teams_min_at") }}
@@ -1266,13 +1304,13 @@ models:
       description: |
         {{ doc("zendesk_support_deel__tickets__last_agent_comment_created_at") }}
 
-    - name: last_customer_support_comment_created_at
+    - name: last_cx_comment_created_at
       description: |
-        {{ doc("zendesk_support_deel__tickets__last_customer_support_comment_created_at") }}
+        {{ doc("zendesk_support_deel__tickets__last_cx_public_comment_created_at") }}
 
-    - name: last_employee_experience_comment_created_at
+    - name: last_hrx_public_comment_created_at
       description: |
-        {{ doc("zendesk_support_deel__tickets__last_employee_experience_comment_created_at") }}
+        {{ doc("zendesk_support_deel__tickets__last_hrx_public_comment_created_at") }}
 
     - name: last_handoff_at
       description: |
@@ -1280,11 +1318,11 @@ models:
 
     - name: last_payroll_comment_created_at
       description: |
-        {{ doc("zendesk_support_deel__tickets__last_payroll_comment_created_at") }}
+        {{ doc("zendesk_support_deel__tickets__last_payroll_public_comment_created_at") }}
 
-    - name: last_requestor_comment_created_at
+    - name: last_requester_comment_created_at
       description: |
-        {{ doc("zendesk_support_deel__tickets__last_requestor_comment_created_at") }}
+        {{ doc("zendesk_support_deel__tickets__last_requester_comment_created_at") }}
 
     - name: last_root_cause_date
       description: |
@@ -1385,3 +1423,23 @@ models:
     - name: is_variance_reason_unclear
       description: |
         {{ doc("zendesk_support_deel__tickets__is_variance_reason_unclear") }}
+
+    - name: is_resolution_last_breach_still_unfulfilled
+      description: |
+        {{ doc("zendesk_support_deel__tickets__is_resolution_last_breach_still_unfulfilled") }}
+
+    - name: is_requester_wait_time_last_breach_still_unfulfilled
+      description: |
+        {{ doc("zendesk_support_deel__tickets__is_requester_wait_time_last_breach_still_unfulfilled") }}
+
+    - name: is_first_reply_time_last_breach_still_unfulfilled
+      description: |
+        {{ doc("zendesk_support_deel__tickets__is_first_reply_time_last_breach_still_unfulfilled") }}
+
+    - name: is_next_reply_time_last_breach_still_unfulfilled
+      description: |
+        {{ doc("zendesk_support_deel__tickets__is_next_reply_time_last_breach_still_unfulfilled") }}
+
+    - name: is_periodic_update_time_last_breach_still_unfulfilled
+      description: |
+        {{ doc("zendesk_support_deel__tickets__is_periodic_update_time_last_breach_still_unfulfilled") }}

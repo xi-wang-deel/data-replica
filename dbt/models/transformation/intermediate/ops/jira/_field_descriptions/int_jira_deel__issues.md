@@ -389,6 +389,13 @@ Source: JIRA customfield_14901 -
 Business Owner: abdur.siddiqui@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_15142_number_of_questions_escalated %}
+RSD Project: RFP - Number of questions Escalated -
+label: RFP - Number of questions Escalated
+Source: JIRA customfield_15142 -
+Business Owner: abdur.siddiqui@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gm_contract_id %}
 Contract ID for visa being serviced by Global Mobility.
 {% enddocs %}
@@ -1881,6 +1888,12 @@ Source: JIRA customfield_15078 -
 Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14900_gsc_rfp_root_cause %}
+GSC Project: GSC RFP Root Cause -
+Source: JIRA customfield_14900 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gsc_peo_preferred_go_live_date %}
 GSC Service Desk: Preferred Go-Live Date  - 
 label: Preferred Start Date - 
@@ -1898,6 +1911,12 @@ Business Owner: sebastian.johnson@deel.com
 {% docs int_jira_deel_issues__customfield_15061_deal_desk_order_form_creation %}
 COHD Project: Deal Desk - Order Form Creation -
 Source: JIRA customfield_15061 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15361_deal_desk_order_form_solved %}
+COHD Project: Deal Desk - Order Form Solved -
+Source: JIRA customfield_15361 -
 Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 

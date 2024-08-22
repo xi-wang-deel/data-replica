@@ -4,12 +4,20 @@
 List of all comments left on the ticket by an agent. This is primarily used for filtering in Looker.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__end_user_comments_list %}
-List of all comments left on the ticket by an end user. This is primarily used for filtering in Looker.
+{% docs zendesk_support_deel__tickets__requester_comments_list %}
+List of all public comments left on the ticket by an end user. This is primarily used for filtering in Looker.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__number_of_agent_comments %}
-Number of comments left on the ticket by an agent.
+{% docs zendesk_support_deel__tickets__number_of_agent_public_comments %}
+The total number of public comments left on the ticket by an agent. This metric includes only the publicly visible comments made by agents handling the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__number_of_requester_public_comments %}
+The total number of public comments left on the ticket by the requester. This metric counts only the publicly visible comments made by the individual who is indicated as requester of the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__number_of_hrx_public_comments %}
+The total number of public comments left on the ticket by the HRX team. This metric counts a comment as an HRX public comment only when the comment body contains specific keywords such as 'employee' or 'experience' and is publicly visible.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__proactive_call_incident_at %}
@@ -240,32 +248,32 @@ Indicates whether the EOR quote was approved.
 Indicates whether the ticket was escalated to JIRA Engineering Level 3 (Jira escalated tag applied)
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__is_first_reply_sla_breached %}
-Indicates whether the first reply SLA was breached.
+{% docs zendesk_support_deel__tickets__was_first_reply_sla_breached %}
+Indicates whether the first reply SLA was breached at least once.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__is_internal_help_ticket %}
 Indicates whether the ticket is a internal help ticket (ie. was triggered by a 'Support Internal requests')
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__is_next_reply_sla_breached %}
-Indicates whether the next reply SLA was breached.
+{% docs zendesk_support_deel__tickets__was_next_reply_sla_breached %}
+Indicates whether the next reply SLA was breached at least once.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__is_periodic_update_time_sla_breached %}
-Indicates whether the periodic update time SLA was breached.
+{% docs zendesk_support_deel__tickets__was_periodic_update_time_sla_breached %}
+Indicates whether the periodic update time SLA was breached at least once.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__is_poa_approved %}
 Indicates whether the POA has been approved.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__is_requester_wait_time_sla_breached %}
-Indicates whether the requester wait time SLA was breached.
+{% docs zendesk_support_deel__tickets__was_requester_wait_time_sla_breached %}
+Indicates whether the requester wait time SLA was breached at least once.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__is_resolution_sla_breached %}
-Indicates whether the resolution SLA was breached.
+{% docs zendesk_support_deel__tickets__was_resolution_sla_breached %}
+Indicates whether the resolution SLA was breached at least once.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__is_submitted_during_employee_onboarding %}
@@ -288,8 +296,8 @@ Root cause identified in the last chat load.
 Name of the SLA for the next reply time.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__number_of_comments %}
-Total number of comments on the ticket.
+{% docs zendesk_support_deel__tickets__number_of_public_comments %}
+The total number of public comments in the ticket, including those made by agents, requesters, and submitters. This metric accounts for all publicly visible interactions within a ticket.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__number_of_end_user_comments %}
@@ -297,7 +305,7 @@ Total number of comments made by the end user on the ticket.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__number_of_ex_comments %}
-Total number of Employee Experience comments on the ticket.
+Total number of Employee Experience public comments on the ticket.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__original_ticket_was_incorrectly_escalated %}
@@ -429,6 +437,51 @@ Timestamp of the first comment after a requester wait time breach.
 Timestamp of when the first comment was created.
 {% enddocs %}
 
+{% docs zendesk_support_deel__tickets__first_agent_comment_created_at %}
+Timestamp of when the first comment was created by an agent (both internal or public).
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_requester_comment_created_at %}
+Timestamp of when the first comment was created by the requester (both internal or public).
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_public_comment_created_at %}
+Timestamp of when the first public comment was created.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_agent_public_comment_created_at %}
+Timestamp of when the first public comment was created by an agent.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_requester_public_comment_created_at %}
+Timestamp of when the first public comment was created by the requester.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_comment_created_at %}
+Timestamp of when the last comment was created (both internal or public).
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_public_comment_created_at %}
+Timestamp for Last Public Comment in the ticket 
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_agent_comment_created_at %}
+Timestamp for the last comment made by an agent on the ticket, whether internal or public. This metric captures the creation time of the most recent agent comment in the ticket.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_agent_public_comment_created_at %}
+Timestamp for Agent Last Public Comment
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_requester_comment_created_at %}
+Timestamp for the last comment made by the requester on the ticket, whether internal or public. This metric captures the creation time of the most recent comment from the ticket requester.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_requester_public_comment_created_at %}
+Timestamp for Requester Last Public Comment
+{% enddocs %}
+
+
 {% docs zendesk_support_deel__tickets__first_reply_time_breached_at %}
 Timestamp when the first reply time was breached.
 {% enddocs %}
@@ -437,24 +490,16 @@ Timestamp when the first reply time was breached.
 Timestamp of the first status update after a requester wait time breach.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__last_agent_comment_created_at %}
-Timestamp of the last agent comment created.
+{% docs zendesk_support_deel__tickets__last_cx_public_comment_created_at %}
+Timestamp of the last public comment created by a customer support agent on the ticket. A customer support agent is defined as one belonging to a group mapped under either 'Support L1' or 'Support L2' group categories in Zendesk.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__last_customer_support_comment_created_at %}
-Timestamp of the last customer support comment created.
+{% docs zendesk_support_deel__tickets__last_hrx_public_comment_created_at %}
+Timestamp of the last public comment created by an HRX agent on the ticket. A HRX agent is defined as one belonging to a group mapped under either 'HR Experience' group categories in Zendesk.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__last_employee_experience_comment_created_at %}
-Timestamp of the last employee experience comment created.
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__last_payroll_comment_created_at %}
-Timestamp of the last payroll comment created.
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__last_requestor_comment_created_at %}
-Timestamp of the last requestor comment created.
+{% docs zendesk_support_deel__tickets__last_payroll_public_comment_created_at %}
+Timestamp of the last public comment created by a Payroll agent on the ticket. A Payroll agent is defined as one belonging to a group mapped under either 'Payroll' group categories in Zendesk.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__last_root_cause_date %}
@@ -487,4 +532,24 @@ Creation timestamp of the ticket that this one was escalated from
 
 {% docs zendesk_support_deel__tickets__is_variance_reason_unclear %}
 True if ticket is tagged as 'variance_used' and not tagged 'variance_reason_unclear', null if not tagged 'variance_used'
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_resolution_last_breach_still_unfulfilled %}
+Is true if Agent Work Time last breach is still active.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_requester_wait_time_last_breach_still_unfulfilled %}
+Is true if Requester Wait Time last breach is still active. 
+{% enddocs %}
+  
+{% docs zendesk_support_deel__tickets__is_first_reply_time_last_breach_still_unfulfilled %}
+Is true if First Reply Time SLA last breach is still active.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_next_reply_time_last_breach_still_unfulfilled %}
+Is true if Next Reply Time last breach is still active.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__is_periodic_update_time_last_breach_still_unfulfilled %}
+Is true if Periodic Update Time last breach is still active.
 {% enddocs %}

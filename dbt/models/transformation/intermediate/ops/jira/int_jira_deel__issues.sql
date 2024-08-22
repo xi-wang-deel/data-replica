@@ -523,6 +523,7 @@ final as ( -- final to combine all CTEs
         aifhf.gtm_release_impact_scale,
         try_to_number(aifhf.number_of_questions_processed) as number_of_questions_processed,
         try_to_number(aifhf.number_of_questions_in_questionnaire) as number_of_questions_in_questionnaire,
+        try_to_number(aifhf.customfield_15142_number_of_questions_escalated) as customfield_15142_number_of_questions_escalated,
 
         --global_mobility_project
         aifhf.gm_contract_id,
@@ -773,6 +774,7 @@ final as ( -- final to combine all CTEs
         aifhf.gsc_team,
         aifhf.customfield_15077_gsc_qc_final_decision,
         aifhf.customfield_15078_gsc_process,
+        aifhf.customfield_14900_gsc_rfp_root_cause,
         try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
         try_to_date(aifhf.gsc_peo_prospect_confirmation_date) as gsc_peo_prospect_confirmation_date,
         --GOISD_project
@@ -824,6 +826,7 @@ final as ( -- final to combine all CTEs
 
         -- cohd project
         aifhf.customfield_15061_deal_desk_order_form_creation,
+        aifhf.customfield_15361_deal_desk_order_form_solved,
         -----active_issue_field_history_fields
         aifhf.bug_discovered_on,
         aifhf.manual_redlines_ea_change_required,
