@@ -163,6 +163,25 @@ integrations__count_active_orgs as (
     group by all
 ),
 
+
+/*  one row per activity by organization
+    organization is considered to be active for the entire month by definition */
+api__count_active_orgs as (
+    select
+        reporting_month as start_date,
+        last_day(reporting_month) as end_date,  /* end of month is considered to be the last day of activity */
+        organization_id,
+        'api' as feature_category,
+        'api_requests' as feature_name,
+        'count_active_api_adopted_org' as metric_name,
+        1 as metric_result
+    from {{ ref('int_organization_api_monthly') }}
+    where
+        has_active_api_usage = true
+        and request_type in ('direct', 'indirect')
+    group by all
+),
+
 fintech__count_paid_invoices_w_billing_credits as (
     select
         created_at::date as start_date,
@@ -262,6 +281,11 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from integrations__count_active_orgs
+
+    union all
+
+    select *
+    from api__count_active_orgs
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

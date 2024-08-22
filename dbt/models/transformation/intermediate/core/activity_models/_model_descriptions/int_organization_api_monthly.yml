@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: int_organization_api_monthly
+    config:
+      group: connectivity
+    description: |
+      This table returns active months of organizations using API with one row per organization_id per month.
+      Active implies that organization is actively using Deel API or has a webhook subscription in a given month.
+
+    columns:
+      - name: unique_key
+        description: '{{ doc("common_fields__pk") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: '{{ doc("common_fields__reporting_month") }}'
+
+      - name: organization_id
+        description: '{{ doc("deel_public_organization__id") }}'
+
+      - name: request_type
+        description: '{{ doc("fact_api_org_monthly_activity__request_type") }}'
+
+      - name: has_active_api_usage
+        description: '{{ doc("fact_connectivity_org_monthly_activity__has_active_api_usage") }}'
+
+      - name: is_org_actively_using_api
+        description: '{{ doc("fact_api_org_monthly_activity__is_org_actively_using_api") }}'
+
+      - name: is_org_subscribed_to_webhook
+        description: '{{ doc("fact_api_org_monthly_activity__is_org_subscribed_to_webhook") }}'
+
+      - name: is_org_monthly_using_gp_endpoint
+        description: '{{ doc("fact_api_org_monthly_activity__is_org_monthly_using_gp_endpoint") }}'
+
+      - name: first_active_month
+        description: '{{ doc("common_fields__first_active_month") }}'
+
+      - name: last_active_month
+        description: '{{ doc("common_fields__last_active_month") }}'

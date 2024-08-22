@@ -690,6 +690,34 @@ integrations__integration_categories__count_active_orgs__cte1 as (
     where acc.total_contracts_active > 0
 ),
 
+api__api_requests__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'api' as feature_category,
+        'api_requests' as feature_name,
+        'count_active_api_adopted_org' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'pct_orgs_adopted_api' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when iofd.metric_result is not null then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(iofd.metric_result is not null, false) as is_adopted
+
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'api_requests'
+    where acc.total_contracts_active > 0
+    qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+),
+
 contracts__contracts_provided_equipment_cte1 as (
     select
         acc.date,
@@ -963,6 +991,10 @@ feature_metric_union as (
     union all
     select *
     from integrations__integration_categories__count_active_orgs__cte1
+
+    union all
+    select *
+    from api__api_requests__cte1
 
     union all
     select *
