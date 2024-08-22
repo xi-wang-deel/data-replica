@@ -358,6 +358,7 @@ final as (
         issues.pf_exception_triggered,
         issues.pf_impact_calculation,
         issues.pf_cumulative_arr,
+        issues.customfield_12995_current_workaround,
         issues.pci_interview_type,
         issues.pci_product_vertical,
         issues.pci_product_team_list,

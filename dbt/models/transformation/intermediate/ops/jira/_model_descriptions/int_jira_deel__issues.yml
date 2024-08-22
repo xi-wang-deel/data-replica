@@ -723,6 +723,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_cumulative_arr") }}
 
+      - name: customfield_12995_current_workaround
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_12995_current_workaround") }}
+
       - name: pf_times_duedate_updated
         description: |
           {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}

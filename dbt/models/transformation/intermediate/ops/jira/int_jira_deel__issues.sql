@@ -621,6 +621,7 @@ final as ( -- final to combine all CTEs
         aifhf.pf_exception_triggered,
         aifhf.pf_impact_calculation,
         aifhf.pf_cumulative_arr,
+        aifhf.customfield_12995_current_workaround,
         ijc_fields.pf_times_duedate_updated,
 
         --product_customer_interview_project

@@ -906,6 +906,13 @@ Source: JIRA  -customfield_12865 -
 Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_12995_current_workaround %}
+Product Feedback Project: Current workaround/solution -
+label: Current workaround/solution - 
+Source: JIRA  -customfield_12995 - 
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pf_times_duedate_updated %}
 Product Feedback Project: Total Times Due Date was Updated -
 label: Total Times Due Date was Updated - 
