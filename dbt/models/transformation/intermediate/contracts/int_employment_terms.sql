@@ -37,9 +37,7 @@ with base_hris_employments as ( --one row per contract / hris_employment_id
     from {{ ref('stg_deel_public__hris_employments') }} as s_he
         left join {{ ref('stg_deel_public__hris_compensations') }} as s_hc
             on s_he.hris_employment_id = s_hc.hris_employment_id
-    where
-        s_he.hris_employment_id = '9761aaf8-1006-4f5b-bb0f-8659f64fadba'
-        and s_hc.compensation_type = 'MAIN'
+    where s_hc.compensation_type = 'MAIN'
 ),
 
 contracts as (
