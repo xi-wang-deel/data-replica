@@ -1,17 +1,26 @@
 import datetime
 import logging
+import os
 from pathlib import Path
 from airflow import DAG
 from airflow.models import Variable
+from airflow.exceptions import AirflowException
 from airflow.operators.python import PythonOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.aws_utils import S3Interface
-from deel_custom_packages.utils.dbt_utils import DBT_HOME
+from deel_custom_packages.utils.aws_utils import S3Interface, log_output
 from deel_custom_packages.utils.os_utils import get_current_folder_name
+from deel_custom_packages.utils.airflow_utils import exe_cmd
 
 
 def main() -> str:
+
+    DBT_TARGET_PATH = os.getenv("DBT_TARGET_PATH")
+    return_code, output = exe_cmd("dbt docs generate")
+    log_output(output)
+    if return_code != 0:
+        raise AirflowException("dbt docs generate failed!")
+
     # Write docs to s3
     bucket_name = Variable.get("s3-bucket-dbt-docs")
     s3 = S3Interface(bucket_name)
@@ -20,7 +29,7 @@ def main() -> str:
 
     not_found = []
     for file_name in dbt_files:
-        file_path = Path(DBT_HOME + "/target/" + file_name)
+        file_path = Path(os.path.join(DBT_TARGET_PATH, file_name))
 
         if not file_path.exists():
             not_found.append(file_name)
