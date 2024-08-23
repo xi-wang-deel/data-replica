@@ -93,3 +93,8 @@ models:
       - name: worker_signed_at
         description: |
           {{ doc("int_contract_milestone_dates__worker_signed_at") }}
+
+      - name: last_work_date
+        description: |
+          {{ doc("int_contract_milestone_dates__last_work_date") }}
+

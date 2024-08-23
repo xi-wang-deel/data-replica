@@ -261,6 +261,22 @@ models:
         description: |
           {{ doc("int_contract_milestone_dates__is_client_signature_completed_on_date") }}
 
+      - name: last_work_date
+        description: |
+          {{ doc("int_contract_milestone_dates__last_work_date") }}
+
+      - name: last_login_date
+        description: |
+          {{ doc("int_all_contracts_activity__last_login_date") }}
+
+      - name: is_last_day_of_login
+        description: |
+          {{ doc("int_all_contracts_activity__is_last_day_of_login") }}
+
+      - name: is_last_day_of_work
+        description: |
+          {{ doc("int_all_contracts_activity__is_last_day_of_work") }}
+
       - name: organization_country_code
         description: |
           {{ doc("int_contracts__organization_country_code") }}
@@ -272,3 +288,4 @@ models:
       - name: worker_nationality
         description: |
           {{ doc("deel_public_hris_profiles__nationality") }}
+

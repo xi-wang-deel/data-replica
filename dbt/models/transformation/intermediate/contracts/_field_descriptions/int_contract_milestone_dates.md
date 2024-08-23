@@ -71,3 +71,8 @@ Date when worker signed the contract.
 {% docs int_contract_milestone_dates__client_signed_at %} 
 Date when client signed the contract.
 {% enddocs %}
+
+{% docs int_contract_milestone_dates__last_work_date %} 
+Date when the employment finsihes. Only available for hris and gp contracts.
+{% enddocs %}
+

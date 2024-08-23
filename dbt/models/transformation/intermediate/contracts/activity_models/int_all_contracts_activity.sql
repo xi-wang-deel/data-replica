@@ -33,6 +33,7 @@ contract_milestone_details as (
         mile.worker_signed_at,
         mile.client_signed_at,
         mile.first_work_date,
+        mile.last_work_date,
         mile.activated_at,
         mile.deactivated_at,
         mile.actual_end_date,
@@ -169,12 +170,16 @@ final as (
 
         -- Contract Main Milestones
         c.first_work_date,
+        c.last_work_date,
+        contracts.worker_last_login_at as last_login_date,
         d.date = c.activated_at::date as is_new,
         d.date = c.created_at::date as is_contract_created,
         d.date = c.worker_signed_at::date as is_worker_signature_completed_on_date,
         d.date = c.client_signed_at::date as is_client_signature_completed_on_date,
         d.date = c.first_work_date::date as is_first_day_of_work,
+        d.date = c.last_work_date::date as is_last_day_of_work,
         d.date = c.end_date::date as is_contract_ended, -- Separate end_date and last_day_of_work. But latter is GP/HRIS only
+        d.date = contracts.worker_last_login_at::date as is_last_day_of_login,
         c.created_at,
         c.worker_signed_at,
         c.client_signed_at,

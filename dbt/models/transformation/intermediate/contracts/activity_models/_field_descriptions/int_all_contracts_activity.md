@@ -96,3 +96,15 @@ Boolean indicating if the contract was signed by the worker on a given date.
 {% docs int_contract_milestone_dates__is_client_signature_completed_on_date %}
 Boolean indicating if the contract was signed by the client on a given date.
 {% enddocs %}
+
+{% docs int_all_contracts_activity__last_login_date %}
+Date when the worker last logs in to platform. 
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_last_day_of_login %}
+Boolean indicating if the worker has the last login to the platform on a given date.
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_last_day_of_work %}
+Boolean indicating if the last day of employment happens on a given date. This is only available for gp and hris contracts.
+{% enddocs %}

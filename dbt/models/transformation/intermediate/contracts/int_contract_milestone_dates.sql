@@ -25,7 +25,8 @@ with all_contracts as (
         coalesce(
             ct.termination_end_date, et.actual_end_date, c.completed_at, -- Logic for actual_end_date
             et.expected_end_date, c.completion_date) -- Logic for expected_end_date
-            as end_date
+            as end_date,
+        coalesce(ct.hris_termination_last_date_of_work, null) as last_work_date
     from {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('int_employment_terms') }} as et
             on
@@ -64,6 +65,7 @@ ic_activation_deactivation as (
         contract_type_main,
         created_at,
         first_work_date,
+        last_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
@@ -104,6 +106,7 @@ eor_activation_deactivation as (
         c.expected_end_date,
         c.actual_end_date,
         c.end_date,
+        c.last_work_date,
         -- for partner eors take actual_start_date and for the rest take the Deel countersignature date
         case
             when
@@ -151,23 +154,24 @@ eor_activation_deactivation as (
 
 hris_activation_deactivation as (
     select
-        contract_oid,
-        contract_id,
-        contract_type_group,
-        contract_type_main,
-        created_at,
-        first_work_date,
-        expected_end_date,
-        actual_end_date,
-        end_date,
-        created_at as activated_at, -- activation date when contract is loaded to the HR platform
-        to_timestamp_ntz(case when completed_at <= current_timestamp() then completed_at end) as deactivated_at,
-        worker_signed_at,
-        client_signed_at,
-        iff((completed_at is null or completed_at > current_timestamp()) and created_at is not null, true, false) as is_active_now
-    from all_contracts
+        c.contract_oid,
+        c.contract_id,
+        c.contract_type_group,
+        c.contract_type_main,
+        c.created_at,
+        c.first_work_date,
+        c.last_work_date,
+        c.expected_end_date,
+        c.actual_end_date,
+        c.end_date,
+        c.created_at as activated_at, -- activation date when contract is loaded to the HR platform
+        to_timestamp_ntz(case when c.completed_at <= current_timestamp() then c.completed_at end) as deactivated_at,
+        c.worker_signed_at,
+        c.client_signed_at,
+        iff((c.completed_at is null or c.completed_at > current_timestamp()) and c.created_at is not null, true, false) as is_active_now
+    from all_contracts as c
     where
-        contract_type_main = 'hris'
+        c.contract_type_main = 'hris'
 ),
 
 cmod_activation_deactivation as (
@@ -178,6 +182,7 @@ cmod_activation_deactivation as (
         contract_type_main,
         created_at,
         first_work_date,
+        last_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
@@ -199,6 +204,7 @@ gp_activation_deactivation as (
         c.contract_type_main,
         c.created_at,
         c.first_work_date,
+        c.last_work_date,
         c.expected_end_date,
         c.actual_end_date,
         c.end_date,
@@ -230,6 +236,7 @@ peo_activation_deactivation as (
         c.contract_type_main,
         to_timestamp_ntz(least_ignore_nulls(peo.created_at, c.created_at)) as created_at,
         coalesce(c.first_work_date, peo.peo_start_date) as first_work_date,
+        c.last_work_date,
         c.expected_end_date,
         coalesce(c.actual_end_date, to_timestamp_ntz(peo.deactivated_at)) as peo_actual_end_date,
         coalesce(peo_actual_end_date, c.expected_end_date) as end_date,
@@ -256,6 +263,7 @@ final as (
         contract_type_main,
         created_at,
         first_work_date,
+        last_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
@@ -275,6 +283,7 @@ final as (
         contract_type_main,
         created_at,
         actual_start_date as first_work_date,
+        last_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
@@ -294,6 +303,7 @@ final as (
         contract_type_main,
         created_at,
         first_work_date,
+        last_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
@@ -313,6 +323,7 @@ final as (
         contract_type_main,
         created_at,
         first_work_date,
+        last_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
@@ -332,6 +343,7 @@ final as (
         contract_type_main,
         created_at,
         first_work_date,
+        last_work_date,
         expected_end_date,
         actual_end_date,
         end_date,
@@ -351,6 +363,7 @@ final as (
         contract_type_main,
         created_at,
         first_work_date,
+        last_work_date,
         expected_end_date,
         peo_actual_end_date as actual_end_date,
         end_date,
