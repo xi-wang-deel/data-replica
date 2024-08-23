@@ -1043,6 +1043,14 @@ explore: fact_hofy_equipments {
     sql_on:  ${deel_service_reports.hofy_equipment_id}=${fact_hofy_equipments.hofy_equipment_id};;
   }
 
+  join: fact_invoices {
+    view_label: "Invoices"
+    fields: [fact_invoices.fx_rate]
+    type:  left_outer
+    relationship: many_to_one
+    sql_on:  ${deel_service_reports.invoice_id}=${fact_invoices.invoice_id};;
+  }
+
   join: hris_profiles {
     view_label: "Deel HR HRIS Profiles"
     from:  deel_hr_hris_profiles
@@ -1770,6 +1778,14 @@ explore: deel_service_reports {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_contracts.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: fact_invoices {
+    view_label: "Invoices"
+    fields: [fact_invoices.fx_rate]
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_service_reports.invoice_id} = ${fact_invoices.invoice_id} ;;
   }
 }
 

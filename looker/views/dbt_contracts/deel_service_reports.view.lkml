@@ -148,10 +148,18 @@ view: deel_service_reports {
   }
 
   measure: sum_amount {
-    description: "The sum of the amount"
-    value_format: "$0.0,\" K\""
+    label: "Sum Amount LC"
+    description: "The sum of the amount in local currency"
     type: sum
     sql: ${amount} ;;
+    drill_fields: [servicereports_id, created_raw, contract_id, description, deleted_raw]
+  }
+
+  measure: sum_amount_usd {
+    description: "The sum of the amount in USD"
+    type: sum
+    value_format_name: usd
+    sql: div0(${amount}, ${fact_invoices.fx_rate}) ;;
     drill_fields: [servicereports_id, created_raw, contract_id, description, deleted_raw]
   }
 
