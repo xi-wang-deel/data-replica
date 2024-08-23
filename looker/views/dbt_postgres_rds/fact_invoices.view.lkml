@@ -915,6 +915,34 @@ view: fact_invoices {
     description: "Custom invoice category based on invoice type. This field mimics logic outlined in the admin credit control dashboard."
   }
 
+  dimension: is_issued_via_billing_service {
+    group_label: "»Billing Service"
+    type: yesno
+    sql: ${TABLE}.is_issued_via_billing_service;;
+    description: "True if invoice is issued via billing service."
+  }
+
+  dimension: billing_type {
+    group_label: "»Billing Service"
+    type: string
+    sql: ${TABLE}.billing_type;;
+    description: "Cycle means several inputs will be sent over time for the same invoice, one off is a offcycle fee invoice usually issued right after submission."
+  }
+
+  dimension: billing_service_cycle_identifier {
+    group_label: "»Billing Service"
+    type: string
+    sql: ${TABLE}.billing_service_cycle_identifier;;
+    description: "Same cycle identifier implies that multiple inputs will be submitted over time for a particular cycle invoice using that identification. It applies to cycle invoices only."
+  }
+
+  dimension: billing_service_scope {
+    group_label: "»Billing Service"
+    type: string
+    sql: ${TABLE}.billing_service_scope;;
+    description: "Name of settings scope."
+  }
+
   dimension: is_contract_shielded {
     type: yesno
     sql: ${TABLE}.is_contract_shielded;;

@@ -1474,8 +1474,16 @@ explore: fact_invoices {
   }
 
   join: fact_hourly_report {
+    view_label: "Hourly Reports"
     type: left_outer
     sql_on: ${fact_invoices.invoice_id} = ${fact_hourly_report.invoice_id} ;;
+    relationship: one_to_many
+  }
+
+  join: deel_service_reports {
+    view_label: "Service Reports"
+    type: left_outer
+    sql_on: ${fact_invoices.invoice_id} = ${deel_service_reports.invoice_id} ;;
     relationship: one_to_many
   }
 
