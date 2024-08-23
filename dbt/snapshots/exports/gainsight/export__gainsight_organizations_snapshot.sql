@@ -254,6 +254,7 @@
             i.amount > 0
             and lower(i.invoice_category) != 'deposit'
             and i.status in ('paid', 'pending', 'processing')
+            and i.is_written_off = false
     ),
 
     credit_control as (
@@ -272,6 +273,7 @@
             and i.money_received_at is null -- in 'push' payment method the money can be received after the invoice status is updated to paid, thus we want to ensure that the invoice has actually been paid under these conditions
             and lower(cc.invoice_category) != 'deposit' -- deposits are excluded
             and lower(cc.product_category) in ('peo', 'global payroll')
+            and cc.is_written_off = false
     ),
 
     peo_overdue as (
