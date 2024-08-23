@@ -97,48 +97,6 @@ view: revenues {
     sql: ${organization_revenue_status_code} = 'new_business' ;;
   }
 
-  dimension: is_new_company {
-    type: yesno
-    group_label: "Is new company?"
-    sql: ${TABLE}."IS_NEW_COMPANY" = 1 ;;
-  }
-
-  dimension: is_new_company_1mth {
-    type: yesno
-    group_label: "Is new company?"
-    sql: ${TABLE}."IS_NEW_COMPANY_1MTH" = 1 ;;
-  }
-
-  dimension: is_new_company_2mths {
-    type: yesno
-    group_label: "Is new company?"
-    sql: ${TABLE}."IS_NEW_COMPANY_2MTHS" = 1 ;;
-  }
-
-  dimension: is_new_company_2mths_partnerships {
-    type: yesno
-    group_label: "Is new company?"
-    sql: ${TABLE}."IS_NEW_COMPANY_2MTHS_PARTNERSHIPS" = 1 ;;
-  }
-
-  dimension: is_new_company_4mths {
-    type: yesno
-    group_label: "Is new company?"
-    sql: ${TABLE}."IS_NEW_COMPANY_4MTHS" = 1 ;;
-  }
-
-  dimension: is_new_company_6mths {
-    type: yesno
-    group_label: "Is new company?"
-    sql: ${TABLE}."IS_NEW_COMPANY_6MTHS" = 1 ;;
-  }
-
-  dimension: is_new_company_12mths {
-    type: yesno
-    group_label: "Is new company?"
-    sql: ${TABLE}."IS_NEW_COMPANY_12MTHS" = 1 ;;
-  }
-
   dimension: is_new_contract {
     type: yesno
     sql: ${TABLE}."IS_NEW_CONTRACT" = 1 ;;
@@ -152,16 +110,6 @@ view: revenues {
   dimension: is_fake_account {
     type: yesno
     sql: ${TABLE}."IS_FAKE_ACCOUNT" = 1 ;;
-  }
-
-  dimension: revenue_activity_type {
-    type: string
-    sql: ${TABLE}."REVENUE_ACTIVITY_TYPE" ;;
-  }
-
-  dimension: company_description {
-    type: string
-    sql: ${TABLE}."COMPANY_DESCRIPTION" ;;
   }
 
   dimension_group: revenue {
