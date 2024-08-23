@@ -230,6 +230,21 @@ view: tickets{
     description: "Indicates the Ticket ID for the GP escalation"
   }
 
+  dimension: deel_ai_conversation_id {
+    label: "Deel AI Conversation ID"
+    type: string
+    sql: ${TABLE}.deel_ai_conversation_id ;;
+    html: <a href="https://wiki.deel.network/a/ai-conversations" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16>{{ value }}</a> ;;
+    description: "This field represents the unique identifier (ID) linking to the associated conversation in Deel AI for Zendesk tickets. It is used to track and reference specific conversations that have been taken place within the support process, ensuring that any related AI-driven interactions are correctly linked to the corresponding support ticket in Zendesk."
+  }
+
+  dimension: zowie_conversation_id {
+    type: string
+    sql: ${TABLE}.zowie_conversation_id ;;
+    html: <a href="https://deel.app.getzowie.com/e/9c2088c76c8e493781e99d1081755870/inbox/all/conversations/{{ value }}" target="_blank"><img src="https://www.svgrepo.com/show/361202/hubot.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "This field represents the unique identifier (ID) linking to the associated conversation in Zowie provider for Zendesk tickets. It is used to track and reference specific conversations that have been taken place within the support process, ensuring that any related Zowie interactions are correctly linked to the corresponding support ticket in Zendesk."
+  }
+
   dimension: escalated_side_ticket_id {
     type: string
     sql: ${TABLE}.escalated_side_ticket_id ;;

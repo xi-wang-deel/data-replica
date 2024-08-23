@@ -894,6 +894,50 @@ view: fact_jira_issues {
 
   }
 
+  dimension: customfield_10768_google_doc_link {
+    group_label: "SOP"
+    label: "URL to Google Documents"
+    type: string
+    sql: ${TABLE}.customfield_10768_google_doc_link ;;
+    description: "SOP Project: Please provide URL to Google Documents where you have the draft copy -
+    label: Please provide URL to Google Documents where you have the draft copy -
+    Source: JIRA  -customfield_10768 -
+    Business Owner: jaafar.altell@deel.com."
+  }
+
+  dimension: customfield_14047_opendeel_article {
+    group_label: "SOP"
+    label: "OpenDeel Article"
+    type: string
+    sql: ${TABLE}.customfield_14047_opendeel_article ;;
+    description: "SOP Project: OpenDeel Article-
+    label: OpenDeel Article -
+    Source: JIRA  -customfield_14047 -
+    Business Owner: jaafar.altell@deel.com."
+  }
+
+  dimension: customfield_14521_sop_tier {
+    group_label: "SOP"
+    label: "SOP Tier"
+    type: string
+    sql: ${TABLE}.customfield_14521_sop_tier ;;
+    description: "SOP Project: SOP Tier -
+    label: SOP Tier -
+    Source: JIRA  -customfield_14521 -
+    Business Owner: jaafar.altell@deel.com."
+  }
+
+  dimension: customfield_14534_sop_team_lead {
+    group_label: "SOP"
+    label: "SOP Team Lead"
+    type: string
+    sql: ${TABLE}.customfield_14534_sop_team_lead ;;
+    description: "SOP Project: SOP Team Lead -
+    label: SOP Team Lead -
+    Source: JIRA  -customfield_14534 -
+    Business Owner: jaafar.altell@deel.com."
+  }
+
   dimension: sop_team {
     label: "Team"
     type: string
@@ -3884,6 +3928,28 @@ dimension_group: sla_starting_timer{
     description: "Product Feedback Project: Current workaround/solution -
     label: Current workaround/solution -
     Source: JIRA  -customfield_12995 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_15127_count_votes {
+    type: number
+    label: "Count Votes "
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_15127_count_votes ;;
+    description: "Product Feedback Project: Count Votes -
+    label: Count Votes -
+    Source: JIRA  -customfield_15127 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_15690_cumulative_count_of_votes {
+    type: number
+    label: "Cumulative Count of Votes"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_15690_cumulative_count_of_votes ;;
+    description: "Product Feedback Project: Cumulative Count of Votes -
+    label: Cumulative Count of Votes -
+    Source: JIRA  -customfield_15690 -
     Business Owner: mihir.vibhu@deel.com."
   }
 
