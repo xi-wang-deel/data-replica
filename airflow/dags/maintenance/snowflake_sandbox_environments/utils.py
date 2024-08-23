@@ -136,18 +136,16 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
     sql = set_vars
     if original_prefix == "dev":
         if db.lower() == "raw":
-            sql += dev_stage + reporter_grants
-        elif db.lower() == "people_analytics":
-            sql += clone_sql
-        else:
-            sql += clone_sql + reporter_grants
-        sql += developer_grants + deel_admin_panel_role_grants
+            sql += dev_stage + developer_grants + reporter_grants
+        elif db.lower() in ("transformation", "people_analytics", "outbound_integrations"):
+            sql += clone_sql + developer_grants
+        elif db.lower() == "analytics":
+            sql += clone_sql + developer_grants + reporter_grants + deel_admin_panel_role_grants
 
     else:
         sql += clone_sql
         sql += developer_grants if clone_main_db else ""
-        if db.lower() == "analytics":
-            sql += reporter_grants
+        sql += reporter_grants if clone_main_db and db.lower() == "analytics" else ""
 
     query_list = [query for query in sql.split(";") if query]
 
