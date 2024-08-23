@@ -42,6 +42,7 @@ view: +fact_organization_product_usage_daily {
     allowed_value: {label: "Feature: EOR Termination Docs Signed in platform - client" value: "eor_termination_documents_signed_in_platform_client"}
     allowed_value: {label: "Feature: EOR Termination Docs Signed in platform - employee" value: "eor_termination_documents_signed_in_platform_employee"}
     allowed_value: {label: "Feature: Deel AI" value: "deel_ai"}
+    allowed_value: {label: "Feature: Deel API" value: "api_requests"}
     allowed_value: {label: "Feature: Client payment autopay" value: "client_payment_autopay"}
     allowed_value: {label: "Feature: Client payment billing credits" value: "client_payment_billing_credits"}
     allowed_value: {label: "Feature: Client payment prefunding" value: "client_payment_prefunding"}
@@ -147,6 +148,7 @@ view: +fact_organization_product_usage_daily {
           when ${output_metric_name} = 'pct_orgs_w_paid_netx_fee' then '% orgs with paid NetX fee'
           when ${output_metric_name} = 'pct_contracts_active_w_autopay_enabled' then '% active contracts with autopay enabled'
           when ${output_metric_name} = 'pct_orgs_has_deel_ai_conversation_last_30_days' then '% orgs has Deel AI conversation - last 30 days'
+          when ${output_metric_name} = 'pct_orgs_adopted_api' then '% orgs using Deel API'
           when ${output_metric_name} = 'pct_orgs_using_integrations_accounting' then '% orgs using Accounting Integrations'
           when ${output_metric_name} = 'pct_orgs_using_integrations_ats' then '% orgs using ATS Integrations'
           when ${output_metric_name} = 'pct_orgs_using_integrations_calendar' then '% orgs using Calendar Integrations'
