@@ -20,7 +20,7 @@ with final as (
         slack_channel_name,
 
         -- Numerics
-        node,
+        node as slack_node,
 
         -- Booleans
         is_support_enabled,

@@ -475,3 +475,15 @@ models:
       - name: count_invoices_ic_pending
         description: |
           {{ doc("export_gainsight_organizations__count_invoices_ic_pending") }}
+
+      - name: slack_node
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_node") }}
+
+      - name: slack_channel_name
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_channel_name") }}
+
+      - name: is_support_enabled
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}

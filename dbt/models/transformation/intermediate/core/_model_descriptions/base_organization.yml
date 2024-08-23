@@ -626,3 +626,8 @@ models:
       - name: netx_fee
         description: |
           {{ doc("stg_deel_public__organization_payment_terms__netx_fee") }}
+
+      - name: slack_node
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_node") }}
+

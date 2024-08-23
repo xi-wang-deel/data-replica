@@ -89,7 +89,10 @@
             max_discount_ic_end_at,
             onboarding_check_list_completed_at,
             churn_predicted_at,
-            created_date
+            created_date,
+            slack_channel_name,
+            slack_node,
+            is_support_enabled
         from {{ ref('dim_organization') }}
     ),
 
@@ -475,6 +478,7 @@
             o.engage_billing_status,
             o.engage_apps_active_list,
             o.active_gp_country_codes_list,
+            o.slack_channel_name,
 
             -- Numbers
             -- Misc
@@ -500,6 +504,7 @@
             l1_l2.csat_l2_support_score_last30d,
             l1_l2.csat_l2_support_num_responses_last30d,
             l1_l2.weighted_average_csat_l1_l2_last30d,
+            o.slack_node,
 
             -- Contracts
             o.count_total_contracts_active as count_contracts_active_total,
@@ -590,6 +595,7 @@
             o.is_deel_shield_enabled,
             gd.is_deel_hr_adopted,
             coalesce(deel_engage.learning_enabled_at, deel_engage.performance_enabled_at, deel_engage.career_enabled_at) is not null as is_deel_engage_activated,
+            o.is_support_enabled,
 
             -- Dates
             o.min_payment_date,

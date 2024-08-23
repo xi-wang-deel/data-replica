@@ -28,8 +28,11 @@ timestamp that the slack channel setting was created
 timestamp of last update for the slack channel setting
 {% enddocs %}
 
-{% docs stg_deel_public__organization_slack_settings__node %}
-Client node number, this value has highest priority in context of client slack support channel
+{% docs stg_deel_public__organization_slack_settings__slack_node %}
+Node is a categorization of clients based on tier/segment, designed to provide specialized slack support, i.e.
+Node 1: ENT L1/L2
+Node 2: MM/SMB L1
+Node 3: MM/SMB L2
 {% enddocs %}
 
 {% docs stg_deel_public__organization_slack_settings___fivetran_synced %}

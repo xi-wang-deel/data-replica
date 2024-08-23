@@ -81,6 +81,7 @@ organization_slack_settings as (
         organization_id,
         slack_channel_id,
         slack_channel_name,
+        slack_node,
         is_support_enabled
     from {{ ref('stg_deel_public__organization_slack_settings') }}
 ),
@@ -586,6 +587,7 @@ final as (
         org.credit_score_probability,
         org.credit_score,
         aopt.netx_fee,
+        oss.slack_node,
 
         -- Booleans
         vitally.is_organization_churned_vitally,

@@ -347,6 +347,7 @@ final as (
         ios.milestone_reminder_due_days,
         ios.payg_reminder_due_days,
         base_organization.netx_fee,
+        base_organization.slack_node,
 
         -- Invoices
         base_organization.count_eor_overdue_invoices,

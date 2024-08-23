@@ -60,6 +60,7 @@ final as (
         engage_billing_status,
         engage_apps_active_list,
         active_gp_country_codes_list,
+        slack_channel_name,
 
         -- Numbers
         -- Misc
@@ -85,6 +86,7 @@ final as (
         csat_l2_support_score_last30d,
         csat_l2_support_num_responses_last30d,
         weighted_average_csat_l1_l2_last30d,
+        slack_node,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,
@@ -165,6 +167,7 @@ final as (
         is_deel_shield_enabled,
         is_deel_hr_adopted,
         is_deel_engage_activated,
+        is_support_enabled,
 
         -- Dates
         min_payment_date,

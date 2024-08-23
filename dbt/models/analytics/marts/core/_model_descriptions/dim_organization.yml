@@ -218,7 +218,7 @@ models:
 
       - name: is_support_enabled
         description: |
-          {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}=
+          {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}
 
       - name: was_organization_payable_last_month
         description: |
@@ -928,3 +928,7 @@ models:
       - name: netx_fee
         description: |
           {{ doc("stg_deel_public__organization_payment_terms__netx_fee") }}
+
+      - name: slack_node
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_node") }}

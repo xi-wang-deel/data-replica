@@ -43,9 +43,9 @@ models:
         description: |
           {{ doc("stg_deel_public__organization_slack_settings__updated_at") }}
 
-      - name: node
+      - name: slack_node
         description: |
-          {{ doc("stg_deel_public__organization_slack_settings__node") }}
+          {{ doc("stg_deel_public__organization_slack_settings__slack_node") }}
 
       - name: _fivetran_synced
         description: |
