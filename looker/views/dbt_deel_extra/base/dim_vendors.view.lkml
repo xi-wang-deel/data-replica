@@ -1,0 +1,168 @@
+view: dim_vendors {
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_deel_extra.dim_vendors
+   -- if prod -- analytics.dbt_deel_extra.dim_vendors
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JONNY_DRODGE' ;;
+## Created date:08/23/24;;
+## Updated date:08/23/24;;
+## Description:'This view contains vendor data for the VMS product';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: vendor_id {
+    primary_key: yes
+    group_label: "IDs"
+    type: number
+    sql: ${TABLE}.vendor_id ;;
+    description: "Pk of the table"
+  }
+
+  dimension: public_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}.public_id ;;
+    description: "System public id"
+  }
+
+  dimension: organization_id {
+    group_label: "IDs"
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "Reference to the Organization entity"
+  }
+
+  dimension: vendor_name {
+    group_label: "Vendor data"
+    type: string
+    sql: ${TABLE}.vendor_name ;;
+    description: "The displayable name of vendor"
+  }
+
+  dimension: vendor_status {
+    group_label: "Vendor data"
+    type: string
+    sql: ${TABLE}.vendor_status ;;
+    description: "Status of vendor§"
+  }
+
+  dimension: organization_vendor_status {
+    group_label: "Organization data"
+    type: string
+    sql: ${TABLE}.organization_vendor_status ;;
+    description: "Status of organization to vendor connection"
+  }
+
+  dimension: website_url {
+    group_label: "Vendor data"
+    type: string
+    sql: ${TABLE}.website_url ;;
+    description: "Url of vendor website"
+  }
+
+  dimension: linkedin_url {
+    group_label: "Vendor data"
+    type: string
+    sql: ${TABLE}.linkedin_url ;;
+    description: "Url of vendor linkedin account"
+  }
+
+  dimension: logo_url {
+    group_label: "Vendor data"
+    type: string
+    sql: ${TABLE}.logo_url ;;
+    description: "Vendor public logo url"
+  }
+
+  dimension: public_email {
+    group_label: "Vendor data"
+    type: string
+    sql: ${TABLE}.public_email ;;
+    description: "Public email address"
+  }
+
+  dimension: notification_email {
+    group_label: "Vendor data"
+    type: string
+    sql: ${TABLE}.notification_email ;;
+    description: "Email address for system notifications"
+  }
+
+  dimension: vendor_description {
+    group_label: "Vendor data"
+    type: string
+    sql: ${TABLE}.vendor_description ;;
+    description: "Vendor description"
+  }
+
+  dimension: has_submitted_any_candidate {
+    group_label: "Vendor data"
+    type: yesno
+    sql: ${TABLE}.has_submitted_any_candidate ;;
+    description: "Returns true if this vendor has submitted one or more candidates so far."
+  }
+
+  dimension_group: created_at {
+    group_label: "Vendor dates"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "Timestamp of vendor creation"
+  }
+
+  dimension_group: updated_at {
+    group_label: "Vendor dates"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.updated_at ;;
+    description: "Timestamp of update"
+  }
+
+  dimension_group: organization_vendor_status_updated_at {
+    group_label: "Vendor dates"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.organization_vendor_status_updated_at ;;
+    description: "Timestamp when the record is updated"
+  }
+
+#}
+
+}
