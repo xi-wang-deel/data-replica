@@ -118,6 +118,22 @@ contracts_travel_insurance__count_travel_insurances as ( -- CTE for the count_tr
     group by all
 ),
 
+contracts_wework__count_wework_passes as ( -- CTE for the count_wework_passes metric.
+    select
+        activated_at::date as start_date,
+        coalesce(cancelled_at::date, current_date) as end_date,
+        contract_id,
+        'contracts' as feature_category,
+        'contracts_wework' as feature_name,
+        'count_wework_passes' as metric_name,
+        count(distinct wework_id) as metric_result
+    from {{ ref('stg_deel_public__wework_access') }}
+    where
+        activated_at is not null
+        and contract_id is not null
+    group by all
+),
+
 client_payment_autopay__is_autopay_enabled as (
     select
         contracts.activated_at::date as start_date,
@@ -163,6 +179,11 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
 
     select *
     from contracts_travel_insurance__count_travel_insurances
+
+    union all
+
+    select *
+    from contracts_wework__count_wework_passes
 
     union all
 

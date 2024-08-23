@@ -139,7 +139,8 @@ final as (
         -- Timestamps
         hp.activated_at,
         hp.deactivated_at,
-        hp.latest_contract_deactivated_at
+        hp.latest_contract_deactivated_at,
+        min(equity.created_at) as first_equity_grant_at
 
     from date_base as d
         inner join hris_profiles_activation_dates as hp
@@ -150,6 +151,8 @@ final as (
                 and hp.hris_profile_id = eep.hris_profile_id
         left join equity_grants as e
             on hp.hris_profile_id = e.hris_profile_id
+        left join {{ ref('stg_deel_public__equities') }} as equity
+            on hp.hris_profile_id = equity.hris_profile_id
     group by all
 
 )
