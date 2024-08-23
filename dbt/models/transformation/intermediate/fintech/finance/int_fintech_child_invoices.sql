@@ -76,7 +76,8 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
                 'anytime_payroll_fee', 'off_boarding_fee', 'wework_access', 'hofy_equipment_monthly_subscription_fee',
                 'health_insurance_fee', 'hofy_equipment_termination_fee', 'gp_yearly_closing_fee', 'pension_fee',
                 'local_collection_fee', 'hofy_equipment_semiannual_subscription_fee', 'life_insurance_fee',
-                'travel_insurance_monthly_subscription_fee'
+                'travel_insurance_monthly_subscription_fee', 'mobility_immigration_processing_fee',
+                'pension'
             )
             or description in ('Extra management fee for local payment'),
             false
@@ -84,7 +85,7 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
         coalesce(type in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement'), false)
             as is_employee_funding,
         coalesce(type in ('work'), false) as is_salary,
-        coalesce(type in ('employer_cost', 'pension', 'signing_bonus_employer_cost'), false) as is_employer_cost,
+        coalesce(type in ('employer_cost', 'signing_bonus_employer_cost'), false) as is_employer_cost,
         coalesce(type in ('gp_deposit', 'deposit'), false) as is_deposit
     from {{ ref('int_hourly_report') }}
 ),
@@ -389,87 +390,52 @@ final as (
         coalesce(r.premium_revenue_usd, 0) as premium_revenue_usd,
         coalesce(r.backgroup_checks_revenue_lc, 0) as backgroup_checks_revenue_lc,
         coalesce(r.backgroup_checks_revenue_usd, 0) as backgroup_checks_revenue_usd,
-        -- checks
-        case
-            -- if it's a negative contract_id, invoice amount should be all revenue
-            when i.contract_id < 0 then i.amount - r.total_revenue_lc
-            when
-                i.contract_aggregation = 'gp' and i.type = 'GP_FUNDING_STATEMENT'
-                -- invoice_amount - (hourly report amount - hourly report revenue + dbt revenue)
-                then i.amount - (coalesce(i.total_amount_lc, 0) - coalesce(i.revenue_lc, 0) + coalesce(r.total_gp_revenue_lc, 0))
-            when i.contract_aggregation = 'gp' then i.amount - coalesce(r.total_gp_revenue_lc, 0)
-            when
-                i.contract_aggregation = 'eor' and i.type in ('EOR_DEPOSIT')
-                then i.amount - i.deposit_lc --always true
-            when
-                i.contract_aggregation = 'eor'
-                then
-                    i.amount
-                    - (
-                        coalesce(i.total_amount_lc, 0)
-                        - coalesce(i.revenue_lc, 0)
-                        + coalesce(
-                            r.eor_management_fee_lc
-                            + eor_partner_fee_lc
-                            + r.other_eor_revenue_lc
-                            + r.travel_insurance_revenue_lc
-                            + r.wework_access_fee_revenue_lc
-                            + r.hofy_equipment_revenue_lc,
-                            0
-                        )
-                    )
-            when
-                i.contract_aggregation = 'ic'
-                then
-                    i.amount
-                    - (
-                        coalesce(i.salary_lc, 0)
-                        + coalesce(i.others_lc, 0)
-                        + coalesce(i.to_contractor_balance_lc, 0)
-                        + coalesce(i.deposit_lc, 0)
-                        + coalesce(r.total_contractor_fees_revenue_lc, 0)
-                    )
-        end as amount_diff_lc,
-        case
-            -- if it's a negative contract_id, invoice amount should be all revenue
-            when i.contract_id < 0 then i.amount_usd - r.total_revenue_usd
-            when
-                i.contract_aggregation = 'gp' and i.type = 'GP_FUNDING_STATEMENT'
-                -- invoice_amount - (hourly report amount - hourly report revenue + dbt revenue)
-                then i.amount_usd - (coalesce(i.total_amount_usd, 0) - coalesce(i.revenue_usd, 0) + coalesce(r.total_gp_revenue_usd, 0))
-            when i.contract_aggregation = 'gp' then i.amount_usd - coalesce(r.total_gp_revenue_usd, 0)
-            when
-                i.contract_aggregation = 'eor' and i.type in ('EOR_DEPOSIT')
-                then i.amount_usd - i.deposit_usd --always true
-            when
-                i.contract_aggregation = 'eor'
-                then
-                    i.amount_usd
-                    - (
-                        coalesce(i.total_amount_usd, 0)
-                        - coalesce(i.revenue_usd, 0)
-                        + coalesce(
-                            r.eor_management_fee_usd
-                            + eor_partner_fee_usd
-                            + r.other_eor_revenue_usd
-                            + r.travel_insurance_revenue_usd
-                            + r.wework_access_fee_revenue_usd
-                            + r.hofy_equipment_revenue_usd,
-                            0
-                        )
-                    )
-            when
-                i.contract_aggregation = 'ic'
-                then
-                    i.amount_usd
-                    - (
-                        coalesce(i.salary_usd, 0)
-                        + coalesce(i.others_usd, 0)
-                        + coalesce(i.to_contractor_balance_usd, 0)
-                        + coalesce(i.deposit_usd, 0)
-                        + coalesce(r.total_contractor_fees_revenue_usd, 0)
-                    )
-        end as amount_diff_usd,
+        i.amount - (
+            -- hourly report
+            coalesce(i.employee_funding_lc, 0)
+            + coalesce(i.salary_lc, 0)
+            + coalesce(i.employer_cost_lc, 0)
+            + coalesce(i.deposit_lc, 0)
+            + coalesce(i.to_contractor_balance_lc, 0)
+            + coalesce(i.others_lc, 0)
+
+            -- revenue
+            + coalesce(eor_partner_fee_lc, 0)
+            + coalesce(r.contractor_saas_fees_revenue_lc, 0)
+            + coalesce(r.contractor_service_fees_revenue_lc, 0)
+            + coalesce(r.eor_management_fee_lc, 0)
+            + coalesce(r.other_eor_revenue_lc, 0)
+            + coalesce(r.eor_immigration_services_lc, 0)
+            + coalesce(r.total_gp_revenue_lc, 0)
+            + coalesce(r.travel_insurance_revenue_lc, 0)
+            + coalesce(r.wework_access_fee_revenue_lc, 0)
+            + coalesce(r.hofy_equipment_revenue_lc, 0)
+            + coalesce(r.premium_revenue_lc, 0)
+            + coalesce(r.backgroup_checks_revenue_lc, 0)
+        ) as amount_diff_lc,
+        i.amount_usd - (
+            -- hourly report
+            coalesce(i.employee_funding_usd, 0)
+            + coalesce(i.salary_usd, 0)
+            + coalesce(i.employer_cost_usd, 0)
+            + coalesce(i.deposit_usd, 0)
+            + coalesce(i.to_contractor_balance_usd, 0)
+            + coalesce(i.others_usd, 0)
+
+            -- revenue
+            + coalesce(eor_partner_fee_usd, 0)
+            + coalesce(r.contractor_saas_fees_revenue_usd, 0)
+            + coalesce(r.contractor_service_fees_revenue_usd, 0)
+            + coalesce(r.eor_management_fee_usd, 0)
+            + coalesce(r.other_eor_revenue_usd, 0)
+            + coalesce(r.eor_immigration_services_usd, 0)
+            + coalesce(r.total_gp_revenue_usd, 0)
+            + coalesce(r.travel_insurance_revenue_usd, 0)
+            + coalesce(r.wework_access_fee_revenue_usd, 0)
+            + coalesce(r.hofy_equipment_revenue_usd, 0)
+            + coalesce(r.premium_revenue_usd, 0)
+            + coalesce(r.backgroup_checks_revenue_usd, 0)
+        ) as amount_diff_usd,
         -- Booleans
         coalesce(abs(amount_diff_lc) < 1, false) as is_amount_lc_consistent,
         coalesce(abs(amount_diff_usd) < 1, false) as is_amount_usd_consistent,
