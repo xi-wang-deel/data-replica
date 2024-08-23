@@ -62,6 +62,7 @@ final as (
         i.company_personal_id_type,
         i.company_personal_id,
         i.is_auto_withdraw_enabled,
+        i.is_deel_employee, -- DO NOT bring this field to Looker (Elijah)
 
         -- Clients
         i.last_saas_revenue_date,

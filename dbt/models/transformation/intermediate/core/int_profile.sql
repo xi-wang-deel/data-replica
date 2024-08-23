@@ -294,8 +294,20 @@ personal_info as (
     from {{ ref('int_contract_personal_information') }}
     group by 1
 
-)
+),
 
+internal_employees as (
+    select c.worker_profile_id as profile_id
+    from transformation.deel_public.stg_deel_public__hris_profiles as hp
+        left join transformation.deel_public.stg_deel_public__hris_employments as he
+            on hp.hris_profile_id = he.hris_profile_id
+        left join transformation.contracts.int_contracts as c
+            on he.contract_oid = c.contract_oid
+    where
+        hp.organization_id = 3536
+        and c.is_active_now = true
+        and c.worker_profile_id is not null
+)
 
 select distinct
     bp.profile_id,
@@ -351,6 +363,8 @@ select distinct
     bp.company_personal_id_type,
     bp.company_personal_id,
     bp.is_auto_withdraw_enabled,
+    coalesce(int_emp.profile_id is not null, false) as is_deel_employee,
+
     -- Clients
     ci.last_saas_revenue_date,
     case
@@ -475,3 +489,5 @@ from
         on bp.profile_id = tg.profile_id
     left join personal_info as pi
         on bp.profile_id = pi.employee_id
+    left join internal_employees as int_emp
+        on bp.profile_id = int_emp.profile_id
