@@ -462,6 +462,10 @@ final as ( -- final to combine all CTEs
         aifhf.oshd_subcategory as oshd_subcategory,
         aifhf.issue_domain,
         aifhf.l2_and_l3_main_or_sub_category,
+        aifhf.customfield_10768_google_doc_link,
+        aifhf.customfield_14047_opendeel_article,
+        aifhf.customfield_14521_sop_tier,
+        aifhf.customfield_14534_sop_team_lead,
         ---go_to_market_project
         ijc_fields.first_release_date,
         aifhf.current_release_date,
@@ -622,6 +626,8 @@ final as ( -- final to combine all CTEs
         aifhf.pf_impact_calculation,
         aifhf.pf_cumulative_arr,
         aifhf.customfield_12995_current_workaround,
+        aifhf.customfield_15127_count_votes,
+        aifhf.customfield_15690_cumulative_count_of_votes,
         ijc_fields.pf_times_duedate_updated,
 
         --product_customer_interview_project

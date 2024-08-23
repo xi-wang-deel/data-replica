@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: base_zendesk_support_deel__tickets
+    config:
+      group: ops
     description: |
       Data Owner: Hannah Webb [Central Ops]
       

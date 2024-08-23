@@ -268,6 +268,8 @@ final as (
         t.escalated_side_ticket_id,
         t.escalator_user_id,
         t.side_ticket_id,
+        t.deel_ai_conversation_id,
+        t.zowie_conversation_id,
         coalesce(
             active_features.agent_filling_difficulty_user_id,
             active_features.agent_filling_feedback_user_id,

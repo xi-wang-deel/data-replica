@@ -32,6 +32,34 @@ Issue Domain - Inherited from Zendesk escalated Ticket or Manual Input
 Earliest Active SubCategory field inserted within ('customfield_10777', 'customfield_12443', 'customfield_10627', 'customfield_11213', 'customfield_12413', 'customfield_10779', 'customfield_10883', 'customfield_10980', 'customfield_10460', 'customfield_10461', 'customfield_10463', 'customfield_10675', 'customfield_10441', 'customfield_10788', 'customfield_10787', 'customfield_10438', 'customfield_10444', 'customfield_10442', 'customfield_10453', 'customfield_10454', 'customfield_10615', 'customfield_12456', 'customfield_10937', 'customfield_10611')
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_10768_google_doc_link %}
+SOP Project: Please provide URL to Google Documents where you have the draft copy -
+label: Please provide URL to Google Documents where you have the draft copy - 
+Source: JIRA  -customfield_10768 - 
+Business Owner: jaafar.altell@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_14047_opendeel_article %}
+SOP Project: OpenDeel Article-
+label: OpenDeel Article - 
+Source: JIRA  -customfield_14047 - 
+Business Owner: jaafar.altell@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_14521_sop_tier %}
+SOP Project: SOP Tier -
+label: SOP Tier - 
+Source: JIRA  -customfield_14521 - 
+Business Owner: jaafar.altell@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_14534_sop_team_lead %}
+SOP Project: SOP Team Lead -
+label: SOP Team Lead - 
+Source: JIRA  -customfield_14534 - 
+Business Owner: jaafar.altell@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__first_release_date %}
 GTM First original Release Date - JIRA Project Customfield
 {% enddocs %}
@@ -910,6 +938,20 @@ Business Owner: mihir.vibhu@deel.com.
 Product Feedback Project: Current workaround/solution -
 label: Current workaround/solution - 
 Source: JIRA  -customfield_12995 - 
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15127_count_votes %}
+Product Feedback Project: Count Votes -
+label: Count Votes - 
+Source: JIRA  -customfield_15127 - 
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15690_cumulative_count_of_votes %}
+Product Feedback Project: Cumulative Count of Votes -
+label: Cumulative Count of Votes - 
+Source: JIRA  -customfield_15690 - 
 Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 

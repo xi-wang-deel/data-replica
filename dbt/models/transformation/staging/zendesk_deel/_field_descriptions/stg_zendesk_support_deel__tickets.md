@@ -252,6 +252,14 @@ Shows the global payroll escalated side ticket id
 Shows the escalated side ticket id
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__deel_ai_conversation_id %} 
+This field represents the unique identifier (ID) linking to the associated conversation in Deel AI for Zendesk tickets. It is used to track and reference specific conversations that have been taken place within the support process, ensuring that any related AI-driven interactions are correctly linked to the corresponding support ticket in Zendesk.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__zowie_conversation_id %} 
+This field represents the unique identifier (ID) linking to the associated conversation in Zowie provider for Zendesk tickets. It is used to track and reference specific conversations that have been taken place within the support process, ensuring that any related Zowie interactions are correctly linked to the corresponding support ticket in Zendesk.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__escalator_user_id %} 
 Shows the user id of the agent who escalated the ticket
 {% enddocs %}

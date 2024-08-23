@@ -44,7 +44,15 @@ tickets_tags as ( --CTE to filter out the tags used to identify the custom chann
         ticket_id,
         listagg(tag, ', ') within group (order by tag) as tag
     from {{ ref('stg_zendesk_support_deel__tickets_tag') }}
-    where tag in ('phone_support_ticket', 'scheduled_call', 'client_node_slack_ticket', 'instant_calcom_call', 'client_pod_2_incoming_call', 'client_pod_1_incoming_call')
+    where
+        tag in (
+            'phone_support_ticket',
+            'scheduled_call',
+            'client_node_slack_ticket',
+            'instant_calcom_call',
+            'client_pod_2_incoming_call',
+            'client_pod_1_incoming_call'
+        )--noqa
     group by ticket_id
 ),
 
@@ -161,6 +169,8 @@ final as (
         tickets.global_payroll_escalated_ticket_id,
         tickets.escalator_user_id,
         tickets.side_ticket_id,
+        tickets.deel_ai_conversation_id,
+        tickets.zowie_conversation_id,
         tickets.escalated_side_ticket_id,
 
         -- Strings

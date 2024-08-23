@@ -258,6 +258,8 @@ select
     t.escalated_side_ticket_id,
     t.escalator_user_id,
     t.side_ticket_id,
+    t.deel_ai_conversation_id,
+    t.zowie_conversation_id,
     t.quote_contract_id,
     t.internal_request_original_ticket_id,
     t.csat_owner_agent_id,

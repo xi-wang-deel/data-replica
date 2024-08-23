@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: fact_jira_issues
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
 
@@ -154,6 +156,22 @@ models:
       - name: l2_and_l3_main_or_sub_category
         description: |
           {{ doc("int_jira_deel_issues__l2_and_l3_main_or_sub_category") }}
+
+      - name: customfield_10768_google_doc_link
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10768_google_doc_link") }}
+
+      - name: customfield_14047_opendeel_article
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14047_opendeel_article") }}
+
+      - name: customfield_14521_sop_tier
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14521_sop_tier") }}
+
+      - name: customfield_14534_sop_team_lead
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14534_sop_team_lead") }}
 
       - name: first_release_date
         description: |
@@ -714,6 +732,14 @@ models:
       - name: customfield_12995_current_workaround
         description: |
           {{ doc("int_jira_deel_issues__customfield_12995_current_workaround") }}
+
+      - name: customfield_15127_count_votes
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15127_count_votes") }}
+
+      - name: customfield_15127_count_votes
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15127_count_votes") }}
 
       - name: pf_times_duedate_updated
         description: |

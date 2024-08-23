@@ -144,6 +144,14 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__side_ticket_id") }}
 
+      - name: deel_ai_conversation_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__deel_ai_conversation_id") }}
+
+      - name: zowie_conversation_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__zowie_conversation_id") }}
+
       - name: submitter_id
         description: |
           {{ doc("zendesk_support_deel_tickets__submitter_id") }}

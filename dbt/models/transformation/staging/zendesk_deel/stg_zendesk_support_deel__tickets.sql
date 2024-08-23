@@ -33,6 +33,8 @@ with final as (
         tic.custom_global_payroll_escalated_ticket as global_payroll_escalated_ticket_id,
         tic.custom_escalator_id as escalator_user_id,
         tic.custom_side_ticket_id as side_ticket_id,
+        tic.custom_deel_ai_conversation_id as deel_ai_conversation_id,
+        tic.custom_zowie_conversation_id as zowie_conversation_id,
 
         -- Strings
         tic.description,
