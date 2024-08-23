@@ -27,7 +27,7 @@ with all_tasks as (
         t.completed_by,
         a.action_source,
         pro.name as completed_by_name,
-        replace(lower(pro.email), '+prm', '') as completed_by_email,
+        replace(replace(lower(pro.email), '+prm', ''), '_archived', '') as completed_by_email,
         ide.job_title as completed_by_title,
         ide.department,
         coalesce(prm.deel_work_email is not null, false) as is_prm,
@@ -46,7 +46,7 @@ with all_tasks as (
             on pro.profile_id = ide.deel_profile_id
         left join {{ ref('int_prm_cfm_countries') }} as prm
             on
-                replace(lower(pro.email), '+prm', '') = prm.deel_work_email
+                replace(replace(lower(pro.email), '+prm', ''), '_archived', '') = prm.deel_work_email
                 and prm.manager_type ilike 'prm%'
     where t.cycle_version = c.cycle_current_version
 ),
