@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_legal_entity
+    database: RAW
+    tables:
+      - name: entity_registrations
+      - name: entity_registration_details

@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_legal_entity__entity_registrations
+    config:
+      group: payroll
+    description: |
+      This table stores tax registration details for each US payroll entity
+
+    columns:
+      - name: entity_registration_id
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registrations__entity_registration_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: agency_id
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registrations__agency_id") }}
+
+      - name: entity_registration_oid
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registrations__entity_registration_oid") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registrations__legal_entity_id") }}
+
+      - name: levying_agency_id
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registrations__levying_agency_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registrations__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registrations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registrations__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_legal_entity__entity_registrations___fivetran_synced") }}

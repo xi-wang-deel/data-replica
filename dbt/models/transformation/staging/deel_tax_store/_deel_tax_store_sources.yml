@@ -5,3 +5,5 @@ sources:
     database: RAW
     tables:
       - name: taxes
+      - name: tax_registration_agencies
+      - name: registration_output_fields

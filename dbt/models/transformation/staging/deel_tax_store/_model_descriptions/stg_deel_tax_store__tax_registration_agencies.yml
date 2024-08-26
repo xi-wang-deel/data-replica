@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_tax_store__tax_registration_agencies
+    config:
+      group: payroll
+    description: |
+      This staging table contains data on agencies responsible for processing US tax registrations
+      
+    columns:
+      - name: agency_id
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__agency_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: address_id
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__address_id") }}
+
+      - name: jurisdiction_id
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__jurisdiction_id") }}
+
+      - name: additional_details
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__additional_details") }}
+
+      - name: additional_phone_number
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__additional_phone_number") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__description") }}
+
+      - name: display_name
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__display_name") }}
+
+      - name: is_collection_agency
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__is_collection_agency") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__name") }}
+
+      - name: phone_number
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__phone_number") }}
+
+      - name: registration_name
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__registration_name") }}
+
+      - name: website
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__website") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_tax_store__tax_registration_agencies__updated_at") }}

@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: stg_deel_tax_store__registration_output_fields
+    config:
+      group: payroll
+    description: |
+      This staging table stores US Payroll tax registrations output fields
+
+    columns:
+      - name: registration_output_field_id
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__registration_output_field_id") }}
+        data_tests:
+          - not_null
+          - unique
+          
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__public_id") }}
+
+      - name: registration_id
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__registration_id") }}
+
+      - name: computed_from_fields
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__computed_from_fields") }}
+
+      - name: data_type
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__data_type") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__description") }}
+
+      - name: display_name
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__display_name") }}
+
+      - name: dropdown_values
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__dropdown_values") }}
+
+      - name: group_old
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__group_old") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__name") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_tax_store__registration_output_fields__updated_at") }}
