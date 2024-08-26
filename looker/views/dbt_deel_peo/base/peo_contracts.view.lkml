@@ -947,91 +947,6 @@ view: peo_contracts {
     description: "Current status of the prospect"
   }
 
-  dimension_group: prospects_risk_under_writing_submitted_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.prospects_risk_under_writing_submitted_at ;;
-    group_label: "Prospects Risk underwriting submitted at"
-    label: ""
-    description: "Timestamp when Risk under writing is submitted"
-  }
-
-  dimension_group: prospects_risk_underwriting_started_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.prospects_risk_underwriting_started_at ;;
-    group_label: "Prospects Risk underwriting started at"
-    label: ""
-    description: "Timestamp when Risk underwriting is started"
-  }
-
-  dimension_group: prospects_ghq_submitted_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.prospects_ghq_submitted_at ;;
-    group_label: "Prospects GHQ submitted at"
-    label: ""
-    description: "GHQ Submitted timestamp"
-  }
-
-  dimension_group: prospects_ghq_started_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.prospects_ghq_started_at ;;
-    group_label: "Prospects GHQ started at"
-    label: ""
-    description: "GHQ Updated timestamp"
-  }
-
-  dimension_group: prospects_services_selected_at {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.prospects_services_selected_at ;;
-    group_label: "Prospects Services selected at"
-    label: ""
-    description: "Services selected timestamp"
-  }
-
   dimension_group: prospects_entity_created_at {
     type: time
     timeframes: [
@@ -1308,6 +1223,42 @@ view: peo_contracts {
     sql: ${TABLE}.status_completed_at ;;
   }
 
+  dimension_group: step_additional_details_completed {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when step additional details is completed"
+    sql: ${TABLE}.step_additional_details_completed_at ;;
+  }
+
+  dimension_group: step_bank_details_completed {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when step bank details is completed"
+    sql: ${TABLE}.step_bank_details_completed_at ;;
+  }
+
+  dimension_group: step_compliance_documents_completed {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when step compliance documents is completed"
+    sql: ${TABLE}.step_compliance_documents_completed_at ;;
+  }
+
   dimension_group: first_payroll_issued_at {
     type: time
     timeframes: [
@@ -1320,6 +1271,17 @@ view: peo_contracts {
     sql: ${TABLE}.first_payroll_issued_at ;;
   }
 
+  dimension_group: services_selected {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    description: "Timestamp when services are selected for the PEO contract"
+    sql: ${TABLE}.services_selected_timestamp ;;
+  }
+  
   dimension_group: prism_contract_status_started_at {
     type: time
     timeframes: [
@@ -1330,6 +1292,78 @@ view: peo_contracts {
     group_label: "Status"
     description: "Timestamp when the PEO contract status was turned to 'STARTED' on Prism"
     sql: ${TABLE}.prism_contract_status_started_at ;;
+  }
+
+  dimension_group: ghq_started {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when GHQ is started for the PEO contract"
+    sql: ${TABLE}.ghq_started_timestamp ;;
+  }
+
+  dimension_group: ghq_submitted {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when GHQ is submitted for the PEO contract"
+    sql: ${TABLE}.ghq_submitted_timestamp ;;
+  }
+
+  dimension_group: ru_started {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when Risk Underwriting is started for the PEO contract"
+    sql: ${TABLE}.ru_started_timestamp ;;
+  }
+
+  dimension_group: ru_submitted {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when Risk Underwriting is submitted for the PEO contract"
+    sql: ${TABLE}.ru_submitted_timestamp ;;
+  }
+
+  dimension_group: peo_csa_signed {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when CSA is signed"
+    sql: ${TABLE}.peo_csa_signed_at ;;
+  }
+
+  dimension_group: invitation_email_sent {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when invitation email is sent for the PEO contract"
+    sql: ${TABLE}.invitation_email_sent_at ;;
   }
 
 }
