@@ -58,6 +58,7 @@ create table if not exists {{ evaluations_table }}
     completed_at varchar,
     last_edited_at varchar,
     scorecard_name varchar,
+    category_name varchar,
     workload_name varchar,
     scorecard_pass_rate varchar,
     value varchar,

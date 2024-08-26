@@ -97,7 +97,7 @@ jobs:
   dbt_tests:
     runs-on: [global-general]
     needs: get_changed_files
-    if: ${{ needs.get_changed_files.outputs.run_sql_checks == 'true' || needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
+    if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -199,7 +199,6 @@ jobs:
   validate_configs:
     runs-on: [global-general]
     needs: get_changed_files
-    if: ${{ needs.get_changed_files.outputs.run_dbt_checks == 'true' }}
     defaults:
       run:
         working-directory: ${{ github.workspace }}

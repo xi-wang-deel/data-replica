@@ -34,7 +34,7 @@ default_args = {
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
     "params": {
-        "date_from": pendulum.today(tz="UTC").subtract(days=10).strftime("%Y-%m-%d"),
+        "date_from": pendulum.today(tz="UTC").subtract(days=1).strftime("%Y-%m-%d"),
         "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
         "poke_interval": 3 * 60 * 60,  # every 3 hours
         "timeout": 25 * 60 * 60,  # 25 hours
