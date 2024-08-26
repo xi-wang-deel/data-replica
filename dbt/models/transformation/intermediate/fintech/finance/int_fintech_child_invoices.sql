@@ -77,7 +77,7 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
                 'health_insurance_fee', 'hofy_equipment_termination_fee', 'gp_yearly_closing_fee', 'pension_fee',
                 'local_collection_fee', 'hofy_equipment_semiannual_subscription_fee', 'life_insurance_fee',
                 'travel_insurance_monthly_subscription_fee', 'mobility_immigration_processing_fee',
-                'pension'
+                'pension', 'mobility_expense_government_fees'
             )
             or description in ('Extra management fee for local payment'),
             false
