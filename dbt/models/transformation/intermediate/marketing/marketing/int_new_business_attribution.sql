@@ -55,6 +55,7 @@ account_conversions as (
     select
         a.account_id,
         max(iff(c.marketing_qualified_at is not null, 1, 0)) as accounts_marketing_qualified,
+        max(iff(c.first_demo_occurred_date is not null, 1, 0)) as accounts_demo_occurred,
         max(iff(c.sales_ready_date is not null, 1, 0)) as accounts_sales_ready,
         max(iff(c.sales_working_at is not null, 1, 0)) as accounts_sales_working,
         min(c.contact_created_at) as first_contact_created_at,
@@ -103,6 +104,7 @@ touchpoints_conversions as (
 
         -- Numerics
         ta.accounts_marketing_qualified,
+        ta.accounts_demo_occurred,
         ta.accounts_sales_ready,
         ta.accounts_sales_working,
         ao.accounts_sales_qualified,

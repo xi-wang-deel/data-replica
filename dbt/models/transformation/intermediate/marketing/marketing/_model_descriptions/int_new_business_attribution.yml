@@ -68,7 +68,11 @@ models:
 
       - name: accounts_marketing_qualified
         description: |
-          {{ doc("int_new_business_attribution__accounts_marketing_qualified") }}           
+          {{ doc("int_new_business_attribution__accounts_marketing_qualified") }}
+
+      - name: accounts_demo_occurred
+        description: |
+          {{ doc("int_new_business_attribution__accounts_demo_occurred") }}
 
       - name: accounts_sales_ready
         description: |

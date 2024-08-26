@@ -6,6 +6,10 @@ Surrogate key of touchpoint_id, account_id and primary_product, unque identifier
 The number of accounts with at least one marketing qualified contact 
 {% enddocs %}
 
+{% docs int_new_business_attribution__accounts_demo_occurred %}
+The number of accounts with at least one demo occurred contact 
+{% enddocs %}
+
 {% docs int_new_business_attribution__accounts_sales_ready %}
 The number of accounts with at least one sales ready contact 
 {% enddocs %}
