@@ -64,9 +64,50 @@ explore: emails {
   }
 }
 
-explore: existing_business_attribution {}
+explore: existing_business_attribution {
+  join: marketing_campaigns {
+    relationship: many_to_one
+    sql_on: lower(${existing_business_attribution.utm_medium}) = lower(${marketing_campaigns.utm_medium})
+          AND lower(${existing_business_attribution.utm_source}) = lower(${marketing_campaigns.utm_source})
+          AND lower(${existing_business_attribution.utm_campaign}) = lower(${marketing_campaigns.campaign_join_key});;
+  }
 
-explore: new_business_attribution {}
+  join: salesforce_accounts {
+    relationship: many_to_one
+    fields: [salesforce_accounts.accounts_dimensions*]
+    sql_on: ${existing_business_attribution.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+
+  join: salesforce_opportunities {
+    relationship: many_to_one
+    sql_on: ${existing_business_attribution.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+    fields: [
+      salesforce_opportunities.opportunities_dimensions_attribution*
+    ]
+  }
+}
+
+explore: new_business_attribution {
+  join: salesforce_accounts {
+    relationship: many_to_one
+    fields: [salesforce_accounts.accounts_dimensions*]
+    sql_on: ${new_business_attribution.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+
+  join: dim_country {
+    view_label: "Account Billing Geo"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_billing_country_name} = ${dim_country.country} ;;
+  }
+
+  join: marketing_campaigns {
+    relationship: many_to_one
+    sql_on: lower(${new_business_attribution.utm_medium}) = lower(${marketing_campaigns.utm_medium})
+          AND lower(${new_business_attribution.utm_source}) = lower(${marketing_campaigns.utm_source})
+          AND lower(${new_business_attribution.utm_campaign}) = lower(${marketing_campaigns.campaign_join_key});;
+  }
+}
 
 explore: inbound_leads {
   join: lead_country {

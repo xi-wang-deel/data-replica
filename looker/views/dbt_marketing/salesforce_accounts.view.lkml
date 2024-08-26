@@ -422,4 +422,28 @@ view: salesforce_accounts {
     sql: ${TABLE}.total_workforce_apac ;;
 
   }
+
+  set: accounts_dimensions {
+    fields: [
+      account_id,
+      account_billing_country_name,
+      account_company_size,
+      account_company_size_segment,
+      account_created_raw,
+      account_created_date,
+      account_created_week,
+      account_created_month,
+      account_created_quarter,
+      account_created_year,
+      account_csm_segment,
+      account_industry,
+      account_name,
+      account_status,
+      account_type,
+      is_demandbase_paid_abm_account,
+      demandbase_journey_stage_status,
+      demandbase_pipeline_prediction_score_label,
+      demandbase_qualification_score_label
+    ]
+  }
 }

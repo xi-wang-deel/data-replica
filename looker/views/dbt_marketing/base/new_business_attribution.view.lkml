@@ -186,6 +186,14 @@ view: new_business_attribution {
     value_format_name: decimal_0
   }
 
+  measure: accounts_demo_occurred {
+    type: sum
+    group_label: "Conversions"
+    sql: ${TABLE}.accounts_demo_occurred * ${account_multiplier} * ${product_multiplier} ;;
+    description: "The number of accounts with at least one demo occurred contact    "
+    value_format_name: decimal_0
+  }
+
   measure: accounts_sales_ready {
     type: sum
     group_label: "Conversions"
