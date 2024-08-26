@@ -110,7 +110,9 @@ gp_invoices as (
 
     where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid')
-        and inv.type in ('GLOBAL_PAYROLL_FEES')
+        --it's possible to have gp revenues with the correct hourly reports but issued under
+        --USP or PEO invoice types once those products share the entities for GP.
+        and lower(inv.type) in ('global_payroll_fees', 'us_payroll_fee', 'peo')
 ),
 
 final as (
