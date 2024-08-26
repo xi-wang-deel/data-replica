@@ -96,9 +96,9 @@ view: deposit_liabilities {
     description: "Payment currency of the contract"
   }
 
-  dimension: invoice_amount {
+  dimension: amount {
     type: number
-    sql: ${TABLE}.invoice_amount ;;
+    sql: ${TABLE}.amount ;;
     description: "transactional value"
   }
 
@@ -132,12 +132,6 @@ view: deposit_liabilities {
     type: string
     sql: ${TABLE}.payment_currency ;;
     description: "currency that the payment was made in"
-  }
-
-  dimension: payment_amount  {
-    type: number
-    sql: ${TABLE}.payment_amount ;;
-    description: "transactional amount of payment"
   }
 
   dimension: fx_rate {
