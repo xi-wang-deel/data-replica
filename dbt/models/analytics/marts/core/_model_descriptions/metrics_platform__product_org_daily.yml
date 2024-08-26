@@ -3,7 +3,7 @@ version: 2
 models:
   - name: metrics_platform__product_org_daily
     config:
-      group: platform
+      group: connectivity
     description: |
       This table contains daily metrics for Platform features, at the daily level
     columns:

@@ -9,7 +9,7 @@ groups:
   - name: contracts
     owner:
       name: Contracts Analytics
-      slack_group_id: TBD
+      slack_group_id: S07JJP2LWUB
 
   - name: contractors
     owner:
@@ -24,7 +24,7 @@ groups:
   - name: eor
     owner:
       name: EOR Analytics
-      slack_group_id: TBD
+      slack_group_id: S05886EF2E8
 
   - name: finance
     owner:
@@ -35,11 +35,6 @@ groups:
     owner:
       name: Payments Analytics
       slack_group_id: S0585H3FYSF
-
-  - name: platform
-    owner:
-      name: Platform
-      slack_group_id: TBD
 
   - name: deelhr_engage_onboarding
     owner:
@@ -79,7 +74,7 @@ groups:
   - name: people
     owner:
       name: People Analytics
-      slack_group_id: TBD
+      slack_group_id: S07JHP57AQJ
 
   - name: data_science
     owner:
