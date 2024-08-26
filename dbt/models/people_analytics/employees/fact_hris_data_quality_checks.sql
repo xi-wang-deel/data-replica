@@ -114,7 +114,7 @@ For the columns that can have null values, be aware to use equal_null function i
 ("type","contract_type_main",ns.type_condition),
 ("date_of_birth","date_of_birth","to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD') != trim(hris.date_of_birth::varchar)"),
 ("city", "city",""),
-("department", "department",""),
+("org_department", "department",""),
 ("dietary_restrictions", "dietary_restrictions","not(equal_null(regexp_replace(ssot_value, '\\s+', ' '), regexp_replace(hris_value, '\\s+', ' ')))"),
 ("end_date", "termination_end_date","not(equal_null(to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD'), trim(hris_value::varchar)))"),
 ("full_address", "full_address",""),
