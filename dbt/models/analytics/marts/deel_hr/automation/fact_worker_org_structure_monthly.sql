@@ -6,7 +6,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_hr',
     tags = ['deel_hr', 'hourly']
-    )
+  )
 }}
 
 with date_base as (
@@ -59,9 +59,9 @@ relationships as (
 total_relationships as (
     select
         month,
-        count(distinct case when relationship_to_worker_ratio >= 0.5 then organization_id end) as orgs_with_50pct_assigned_managers,
-        avg(relationship_to_worker_ratio) as average_pct_workers_with_assigned_managers,
-        median(relationship_to_worker_ratio) as median_pct_workers_with_assigned_managers
+        count(distinct case when relationship_to_worker_ratio >= 0.5 then organization_id end) as count_orgs_with_worker_relations_setup,
+        avg(relationship_to_worker_ratio) as avg_pct_workers_with_assigned_worker_relation,
+        median(relationship_to_worker_ratio) as median_pct_workers_with_assigned_worker_relation
     from relationships
     group by month
 ),
@@ -115,16 +115,26 @@ workers_assigned_to_org_structure as (
 
 total_workers_assigned as (
     select
-        month,
-        count(distinct case when ratio_of_workers_with_structure_assigned >= 0.5 then organization_id end)
-            as count_orgs_with_50pct_workers_assigned_structure
-    from workers_assigned_to_org_structure
-    group by month
+        waos.month,
+        count(
+            distinct case
+                when
+                    waos.ratio_of_workers_with_structure_assigned >= 0.5 or relationships.relationship_to_worker_ratio >= 0.5
+                    then waos.organization_id
+            end
+        )
+            as count_orgs_with_org_structure_setup
+    from workers_assigned_to_org_structure as waos
+        left join relationships
+            on
+                waos.organization_id = relationships.organization_id
+                and waos.month = relationships.month
+    group by waos.month
 ),
 
 okr_criteria as (
     select
-        org_structs.organization_id,
+        profiles.organization_id,
         date_base.month,
         case
             when
@@ -152,33 +162,33 @@ okr_criteria as (
             on
                 profiles.hris_profile_id = relationships.parent_hris_profile_id
                 or profiles.hris_profile_id = relationships.child_hris_profile_id
-    where org_structs.organization_id is not null
+    -- where org_structs.organization_id is not null
     group by
-        org_structs.organization_id,
+        profiles.organization_id,
         date_base.month
 ),
 
 unique_okr_criteria as (
     select
         month,
-        sum(meets_okr_criteria) as orgs_which_meet_okr_criteria
+        sum(meets_okr_criteria) as count_orgs_with_org_structures
     from okr_criteria
     group by
         month
 ),
 
 final as (
-    select distinct
+    select
         total_relationships.month,
-        total_relationships.orgs_with_50pct_assigned_managers,
-        total_relationships.average_pct_workers_with_assigned_managers,
-        total_relationships.median_pct_workers_with_assigned_managers,
-        total_workers_assigned.count_orgs_with_50pct_workers_assigned_structure,
+        total_relationships.count_orgs_with_worker_relations_setup,
+        total_relationships.avg_pct_workers_with_assigned_worker_relation,
+        total_relationships.median_pct_workers_with_assigned_worker_relation,
+        total_workers_assigned.count_orgs_with_org_structure_setup,
         total_orgs.active_orgs_on_month,
-        coalesce(unique_okr_criteria.orgs_which_meet_okr_criteria, 0) as orgs_which_meet_okr_criteria,
-        div0(total_relationships.orgs_with_50pct_assigned_managers, total_orgs.active_orgs_on_month) as ratio_managers,
-        div0(total_workers_assigned.count_orgs_with_50pct_workers_assigned_structure, total_orgs.active_orgs_on_month) as ratio_workers_assigned,
-        div0(unique_okr_criteria.orgs_which_meet_okr_criteria, total_orgs.active_orgs_on_month) as ratio_okr_criteria
+        coalesce(unique_okr_criteria.count_orgs_with_org_structures, 0) as count_orgs_with_org_structures,
+        div0(total_relationships.count_orgs_with_worker_relations_setup, total_orgs.active_orgs_on_month) as ratio_orgs_with_worker_relations_setup,
+        div0(total_workers_assigned.count_orgs_with_org_structure_setup, total_orgs.active_orgs_on_month) as ratio_orgs_with_org_structure_setup,
+        div0(unique_okr_criteria.count_orgs_with_org_structures, total_orgs.active_orgs_on_month) as ratio_orgs_with_org_structures
     from total_relationships
         inner join total_orgs
             on total_relationships.month = total_orgs.month

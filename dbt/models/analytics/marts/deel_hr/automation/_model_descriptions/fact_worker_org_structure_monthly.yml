@@ -2,16 +2,51 @@ version: 2
 
 models:
   - name: fact_worker_org_structure_monthly
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
-
       This table is used to understand the org structure of workers
 
     columns:
       - name: month
-        description: "Month of the data"
+        description: |
+          {{ doc("fact_worker_org_structure_monthly__month") }}
         data_tests:
           - unique
           - not_null
+
+      - name: count_orgs_with_worker_relations_setup
+        description: |
+          {{ doc("fact_worker_org_structure_monthly__count_orgs_with_worker_relations_setup") }}
+
+      - name: avg_pct_workers_with_assigned_worker_relation
+        description: |
+          {{ doc("fact_worker_org_structure_monthly__avg_pct_workers_with_assigned_worker_relation") }}
+
+      - name: median_pct_workers_with_assigned_worker_relation
+        description: |
+          {{ doc("fact_worker_org_structure_monthly__median_pct_workers_with_assigned_worker_relation") }}
+
+      - name: count_orgs_with_org_structure_setup
+        description: |
+          {{ doc("fact_worker_org_structure_monthly__count_orgs_with_org_structure_setup") }}
+
+      - name: active_orgs_on_month
+        description: |
+          {{ doc("fact_worker_org_structure_monthly__active_orgs_on_month") }}
+
+      - name: count_orgs_with_org_structures
+        description: |
+          {{ doc("fact_worker_org_structure_monthly__count_orgs_with_org_structures") }}
+
+      - name: ratio_orgs_with_worker_relations_setup
+        description: |
+          {{ doc("fact_worker_org_structure_monthly__ratio_orgs_with_worker_relations_setup") }}
+
+      - name: ratio_orgs_with_org_structure_setup
+        description: |
+          {{ doc("fact_worker_org_structure_monthly__ratio_orgs_with_org_structure_setup") }}
+
+      - name: ratio_orgs_with_org_structures
+        description: |
+          {{ doc("fact_worker_org_structure_monthly__ratio_orgs_with_org_structures") }}
