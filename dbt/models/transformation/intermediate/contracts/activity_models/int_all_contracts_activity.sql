@@ -19,9 +19,9 @@ with date_base as (
     from {{ ref('dim_date') }}
     where
         date <= current_date()
-        {% if is_incremental() %} --noqa
-        and date >= (select coalesce(max(date) - interval '2 day', '2015-01-01') from {{ this }})  --noqa
-        {% endif %} --noqa
+        {% if is_incremental() %}
+            and date >= (select coalesce(max(date) - interval '2 day', '2015-01-01') from {{ this }})
+        {% endif %}
 ),
 
 -- Getting contract milestone details
