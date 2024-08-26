@@ -342,6 +342,24 @@ explore: rpt_gainsight_disengaged_clients {
   }
 }
 
+explore: fact_success_plan_daily {
+  label: "Gainsight Success Plans Daily"
+  view_label: "SP Daily"
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_success_plan_daily.organization_id} = ${dim_organization.organization_id};;
+  }
+  join: dim_salesforce_user_cta {
+    from: salesforce_users
+    view_label: "Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_success_plan_daily.sf_owner_id} = ${dim_salesforce_user_cta.user_id} ;;
+  }
+}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
