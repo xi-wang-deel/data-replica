@@ -1,0 +1,181 @@
+is_outsourced_customer,line_item_description,deel_revenue_stream,deel_revenue_stream_id
+TRUE,Monthly Per Payslip (Master New),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Monthly Per Payslip (Master),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Backdated Revenue,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Billing in Advance,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Monthly Per Payslip (Premier New),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Impl - Consulting,PYSP - Payroll Implementation,106
+TRUE,Tax Module Monthly Per Payslip (Master),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Impl - Projects - Go-Live,PYSP - Payroll Implementation,106
+TRUE,Monthly Per Payslip (Premier),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Training,PYSP - Learning and Education,105
+TRUE,PM Per Employee - Master (New),PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Monthly Per Employee (Master),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Monthly Per Payslip (Lite New),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Impl - Projects - Analysis & Design,PYSP - Payroll Implementation,106
+TRUE,Per User Analytics,PYSP - Payroll Platform Add-Ons,101
+TRUE,General Consulting,PYSP - Payroll Parallel Run Fee,108
+TRUE,OrgChart Base License,PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Impl - Projects - Parallel,PYSP - Payroll Implementation,106
+TRUE,Impl - T&M,PYSP - Payroll Implementation,106
+TRUE,Pacey (SA),PYSP - Payroll Platform Add-Ons,101
+TRUE,Performance Management Per Employee,PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Recruitment,PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Impl - HR - Performance Management,PYSP - HR Add-on Implementation,100
+TRUE,Impl - Projects - Project Management,PYSP - Payroll Implementation,106
+TRUE,Power BI,PYSP - Payroll Platform Add-Ons,101
+TRUE,Weekly Per Payslip (Premier New),PYSP - Serviced Payroll Platform - Master,104
+TRUE,-,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Weekly Per Payslip (Master New),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Impl - BI and Custom Reporting,PYSP - Payroll Implementation,106
+TRUE,Flat Fee,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Monthly Per Employee (Workday),PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Multi-Currency Monthly Per Payslip,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Subscription Fee,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Monthly Per Payslip (Lite),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Fortnightly Per Payslip (Premier New),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Tax Module Monthly Per Payslip (Premier),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Fortnightly Per Payslip (Master New),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Impl - Projects - Build,PYSP - Payroll Implementation,106
+TRUE,Weekly Per Payslip (Master),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Fortnightly Per Payslip (Master),PYSP - Serviced Payroll Platform - Master,104
+TRUE,PM Per Employee - Premier (New),PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Weekly Per Payslip (Lite New),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Workforce Planning - Master (New),PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Impl – Consulting (Support),PYSP - Payroll Implementation,106
+TRUE,Tax Module Monthly Per Payslip (Lite),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Pacey (ROA),PYSP - Payroll Platform Add-Ons,101
+TRUE,Impl - Mid & Year Submissions,PYSP - Payroll Year End Closing,109
+TRUE,Fortnightly Per Payslip (Lite New),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Statutory Report Prep,PYSP - Payroll Year End Closing,109
+TRUE,Workforce Planning,PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Sandbox Per Employee (Master),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Weekly Per Payslip (Premier),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Monthly Per Employee (Premier),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Development,PYSP - Payroll Implementation,106
+TRUE,Confidential Payslip Fee,PYSP - Payroll Platform Add-Ons,101
+TRUE,Mid & Year End Submissions,PYSP - Payroll Year End Closing,109
+TRUE,Fortnightly Per Payslip (Premier),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Implementation Fee,PYSP - Payroll Onboarding,107
+TRUE,Weekly Per Payslip (Lite),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Fortnightly Per Payslip (Lite),PYSP - Serviced Payroll Platform - Master,104
+TRUE,MFA,PYSP - Payroll Platform Add-Ons,101
+TRUE,Impl - HR - WFP,PYSP - HR Add-on Implementation,100
+TRUE,Impl - Projects - Migration,PYSP - Payroll Implementation,106
+TRUE,Per SMS,PYSP - Payroll Platform Add-Ons,101
+TRUE,Travel Km's,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Analytics Per User Once Off,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Take on Employee Without Payslip,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Tax Module Fortnightly Per Payslip (Master),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Multi-Currency Per Payslip,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Workforce Planning - Premier (New),PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Impl - HR - Recruitment,PYSP - HR Add-on Implementation,100
+TRUE,Courier Fee,PYSP - Payroll Platform Add-Ons,101
+TRUE,Fortnightly Per Employee (Lite),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Multi-Currency Fortnightly Per Payslip,PYSP - Serviced Payroll Platform - Master,104
+TRUE,OrgChart R/W User,PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Monthly Per Payslip Ancillary Fees,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Monthly Per Employee (Lite),PYSP - Serviced Payroll Platform - Master,104
+TRUE,Tax Module Weekly Per Payslip (Lite),PYSP - Serviced Payroll Platform - Master,104
+FALSE,Monthly Per Payslip (Master New),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Monthly Per Payslip (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Backdated Revenue,PYSP - Payroll Platform Subscription - Master,86
+FALSE,Billing in Advance,PYSP - Payroll Platform Subscription - Master,86
+FALSE,Monthly Per Payslip (Premier New),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Impl - Consulting,PYSP - Payroll Implementation,106
+FALSE,Tax Module Monthly Per Payslip (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Impl - Projects - Go-Live,PYSP - Payroll Implementation,106
+FALSE,Monthly Per Payslip (Premier),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Training,PYSP - Learning and Education,105
+FALSE,PM Per Employee - Master (New),PYSP - Payroll Platform HR Add-Ons,99
+FALSE,Monthly Per Employee (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Monthly Per Payslip (Lite New),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Impl - Projects - Analysis & Design,PYSP - Payroll Implementation,106
+FALSE,Per User Analytics,PYSP - Payroll Platform Add-Ons,101
+FALSE,General Consulting,PYSP - Professional Services,110
+FALSE,OrgChart Base License,PYSP - Payroll Platform HR Add-Ons,99
+FALSE,Impl - Projects - Parallel,PYSP - Payroll Implementation,106
+FALSE,Impl - T&M,PYSP - Payroll Implementation,106
+FALSE,Pacey (SA),PYSP - Payroll Platform Add-Ons,101
+FALSE,Performance Management Per Employee,PYSP - Payroll Platform HR Add-Ons,99
+FALSE,Recruitment,PYSP - Payroll Platform HR Add-Ons,99
+FALSE,Impl - HR - Performance Management,PYSP - HR Add-on Implementation,100
+FALSE,Impl - Projects - Project Management,PYSP - Payroll Implementation,106
+FALSE,Power BI,PYSP - Payroll Platform Add-Ons,101
+FALSE,Weekly Per Payslip (Premier New),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,-,PYSP - Payroll Platform Subscription - Master,86
+FALSE,Weekly Per Payslip (Master New),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Impl - BI and Custom Reporting,PYSP - Payroll Implementation,106
+FALSE,Flat Fee,PYSP - Professional Services,110
+FALSE,Monthly Per Employee (Workday),PYSP - Payroll Platform HR Add-Ons,99
+FALSE,Multi-Currency Monthly Per Payslip,PYSP - Payroll Platform Subscription - Master,86
+FALSE,Subscription Fee,PYSP - Payroll Platform Subscription - Master,86
+FALSE,Monthly Per Payslip (Lite),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Fortnightly Per Payslip (Premier New),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Tax Module Monthly Per Payslip (Premier),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Fortnightly Per Payslip (Master New),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Impl - Projects - Build,PYSP - Payroll Implementation,106
+FALSE,Weekly Per Payslip (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Fortnightly Per Payslip (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,PM Per Employee - Premier (New),PYSP - Payroll Platform HR Add-Ons,99
+FALSE,Weekly Per Payslip (Lite New),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Workforce Planning - Master (New),PYSP - Payroll Platform HR Add-Ons,99
+FALSE,Impl – Consulting (Support),PYSP - Payroll Implementation,106
+FALSE,Tax Module Monthly Per Payslip (Lite),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Pacey (ROA),PYSP - Payroll Platform Add-Ons,101
+FALSE,Impl - Mid & Year Submissions,PYSP - Payroll Year End Closing,109
+FALSE,Fortnightly Per Payslip (Lite New),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Statutory Report Prep,PYSP - Payroll Platform Add-Ons,101
+FALSE,Workforce Planning,PYSP - Payroll Platform HR Add-Ons,99
+FALSE,Sandbox Per Employee (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Weekly Per Payslip (Premier),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Monthly Per Employee (Premier),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Development,PYSP - Payroll Implementation,106
+FALSE,Confidential Payslip Fee,PYSP - Payroll Platform Add-Ons,101
+FALSE,Mid & Year End Submissions,PYSP - Payroll Year End Closing,109
+FALSE,Fortnightly Per Payslip (Premier),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Implementation Fee,PYSP - Payroll Implementation,106
+FALSE,Weekly Per Payslip (Lite),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Fortnightly Per Payslip (Lite),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,MFA,PYSP - Payroll Platform Add-Ons,101
+FALSE,Impl - HR - WFP,PYSP - HR Add-on Implementation,100
+FALSE,Impl - Projects - Migration,PYSP - Payroll Implementation,106
+FALSE,Per SMS,PYSP - Professional Services,110
+FALSE,Travel Km's,PYSP - Professional Services,110
+FALSE,Analytics Per User Once Off,PYSP - Payroll Platform Add-Ons,101
+FALSE,Take on Employee Without Payslip,PYSP - Professional Services,110
+FALSE,Tax Module Fortnightly Per Payslip (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Multi-Currency Per Payslip,PYSP - Payroll Platform Subscription - Master,86
+FALSE,Workforce Planning - Premier (New),PYSP - Payroll Platform HR Add-Ons,99
+FALSE,Impl - HR - Recruitment,PYSP - HR Add-on Implementation,100
+FALSE,Courier Fee,PYSP - Payroll Platform Add-Ons,101
+FALSE,Fortnightly Per Employee (Lite),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Multi-Currency Fortnightly Per Payslip,PYSP - Payroll Platform Subscription - Master,86
+FALSE,OrgChart R/W User,PYSP - Payroll Platform HR Add-Ons,99
+FALSE,Monthly Per Payslip Ancillary Fees,PYSP - Payroll Platform Subscription - Master,86
+FALSE,Monthly Per Employee (Lite),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Tax Module Weekly Per Payslip (Lite),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Monthly Per Payslip (Premier V2.0),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Monthly Per Payslip (Lite V2.0),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Monthly Per Payslip (Master V2.0),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Weekly Per Payslip (Lite V2.0),PYSP - Payroll Platform Subscription - Lite,102
+TRUE,Monthly Per Payslip (Master V2.0),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Weekly Per Payslip (Premier V2.0),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Fortnightly Per Payslip (Lite V2.0),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Fortnightly Per Payslip (Premier V2.0),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Weekly Per Payslip (Master V2.0),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Fortnightly Per Payslip (Master V2.0),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Power BI Per User Once Off,PYSP - Payroll Platform Add-Ons,101
+FALSE,Activation Fee,PYSP - Payroll Implementation,106
+TRUE,Fortnightly Per Payslip (Master V2.0),PYSP - Payroll Platform Subscription - Master,86
+,Monthly Per Payslip (Premier V2.0),PYSP - Payroll Platform Subscription - Premier,103
+TRUE,Power BI Per User Once Off,PYSP - Payroll Platform Add-Ons,101
+TRUE,Monthly Per Payslip (Premier V2.0),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Analytics Flat Fee,PYSP - Payroll Platform Add-Ons,101
+TRUE,Weekly Per Payslip (Master V2.0),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Impl - Projects - UAT,PYSP - Payroll Implementation,106
+TRUE,Monthly Per Payslip (Lite V2.0),PYSP - Payroll Platform Subscription - Lite,102
+TRUE,Activation Fee,PYSP - Payroll Implementation,106
+FALSE,Tax Module Weekly Per Payslip (Master),PYSP - Payroll Platform Add-Ons,101
+FALSE,Tax Module Fortnightly Per Payslip (Premier),PYSP - Payroll Platform Add-Ons,101
+FALSE,Impl - HR - Train/Skills/Quals,PYSP - Learning and Education,105

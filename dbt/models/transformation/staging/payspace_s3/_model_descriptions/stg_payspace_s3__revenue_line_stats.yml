@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: stg_payspace_s3__revenue_line_stats
+    config:
+      group: data_platform
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_payspace_s3__revenue_line_stats__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payspace_organization_id
+        description: |
+          {{ doc("stg_payspace_s3__revenue_line_stats__payspace_organization_id") }}
+
+      - name: payspace_entity_id
+        description: |
+          {{ doc("stg_payspace_s3__revenue_line_stats_payspace_entity_id") }}
+
+      - name: payspace_entity_name
+        description: |
+          {{ doc("stg_payspace_s3__revenue_line_stats__payspace_entity_name") }}
+
+      - name: line_item_description
+        description: |
+          {{ doc("stg_payspace_s3__revenue_line_stats__line_item_description") }}
+
+      - name: revenue_type
+        description: |
+          {{ doc("stg_payspace_s3__revenue_line_stats__revenue_type") }}
+
+      - name: amount_local
+        description: |
+          {{ doc("stg_payspace_s3__revenue_line_stats__amount_local") }}
+
+      - name: transaction_month
+        description: |
+          {{ doc("stg_payspace_s3__revenue_line_stats__transaction_month") }}
+
