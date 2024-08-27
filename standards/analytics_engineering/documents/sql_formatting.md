@@ -203,3 +203,87 @@ from final
 ```
 
 </details>
+
+<details>
+<summary> Use EXISTS for set membership checks </summary>
+
+* When checking whether a record exists in a set we use the EXISTS correlated subquery method.
+  * Create a separate CTE for the set to check against
+  * Alias the tables with a single character
+  * Reference the single character alias in the correlated subquery
+  * Use either `EXISTS` or `NOT EXISTS`
+  * More details: https://docs.snowflake.com/en/sql-reference/operators-subquery#not-exists
+
+* Good - Use EXISTS to check set membership
+
+ ```sql
+set_to_check as (
+
+    select id
+    from {{ ref('foo') }}
+
+),
+
+new_records as (
+
+    select id
+    from {{ ref('bar') }}
+
+)
+
+select n.id
+from new_records as n
+where not exists (
+    select 1
+    from set_to_check as s
+    where s.id = s.id
+)
+
+```
+
+* Bad - Using the IN operator can have high performance costs
+
+```sql
+set_to_check as (
+
+    select id
+    from {{ ref('foo') }}
+
+),
+
+new_records as (
+
+    select id
+    from {{ ref('bar') }}
+
+)
+
+select n.id
+from new_records as n
+where n.id not in (select id from set_to_check)
+```
+
+* Bad - Using JOIN filter has poor readability
+```sql
+set_to_check as (
+
+    select id
+    from {{ ref('foo') }}
+
+),
+
+new_records as (
+
+    select id
+    from {{ ref('bar') }}
+
+)
+
+select n.id
+from new_records as n
+left join set_to_check as s
+    on n.id = s.id
+where s.id is null
+```
+
+</details>
