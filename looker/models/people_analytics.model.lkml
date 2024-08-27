@@ -53,7 +53,7 @@ explore: fact_employee_contracts_monthly {
   }
 
   join: dim_deel_employees_ssot {
-    view_label: "Employee Dimensions"
+    view_label: "Worker Dimensions"
     relationship: many_to_one
     type: left_outer
     sql_on: ${fact_employee_contracts_monthly.contract_oid} = ${dim_deel_employees_ssot.contract_oid} ;;
