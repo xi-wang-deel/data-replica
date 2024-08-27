@@ -18,6 +18,10 @@ models:
         description: |
           {{ doc('braze_performance__traffic_date') }}
 
+      - name: minimum_campaign_traffic_date
+        description: |
+          {{ doc('braze_performance__minimum_campaign_traffic_date') }}
+
       - name: email_sends
         description: |
           {{ doc('braze_performance__email_sends') }}

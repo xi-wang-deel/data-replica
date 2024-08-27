@@ -42,6 +42,9 @@ banners as (
 combine_email_banner as (
     select
         coalesce(emails.traffic_date, banners.traffic_date) as traffic_date,
+        min(coalesce(emails.traffic_date, banners.traffic_date))
+            over (partition by coalesce(emails.campaign_id, banners.campaign_id))
+            as minimum_campaign_traffic_date,
         coalesce(emails.campaign_id, banners.campaign_id) as campaign_id,
         coalesce(emails.email_sends, 0) as email_sends,
         coalesce(emails.email_delivered, 0) as email_delivered,

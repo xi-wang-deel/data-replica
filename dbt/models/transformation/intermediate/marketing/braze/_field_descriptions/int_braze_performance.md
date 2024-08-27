@@ -8,7 +8,11 @@ The date of the email or banner event
 
 {% docs braze_performance__campaign_id %}
 API ID of the campaign an event belongs to
-{% enddocs %}
+{% enddocs %} 
+
+{% docs braze_performance__minimum_campaign_traffic_date %}
+The first send date associated with a campaign.
+{% enddocs %} 
 
 {% docs braze_performance__email_sends %}
 Number of email sends
