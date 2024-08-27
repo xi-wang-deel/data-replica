@@ -47,6 +47,7 @@ with final as (
             when
                 lower(user_type) = 'slack_community_user' then 'slack_community_user'
             when lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user', 'deel_user') then 'deel_internal'
+            when lower(user_type) = 'deel_people_slack' then 'internal_slack_ask_people'
             else 'unknown'
         end as user_category,
 
