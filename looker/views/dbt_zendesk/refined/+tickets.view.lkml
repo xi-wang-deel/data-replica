@@ -82,7 +82,7 @@ view: +tickets {
       organizations.name,
       organizations.id,
       tickets_comment.count,
-      zendesk_support_deel__events_history.count,
+      zendesk_support_deel__events_history_handling.count,
       tickets_tag.count,
       tickets_tag_history.count
     ]
@@ -563,7 +563,7 @@ view: +tickets {
     group_label: "Comments - Public"
     label: "Agent - Is Ticket Unreplied?"
     type: yesno
-    sql: case when ${tickets_history_fact.first_response_raw} is null then true end  ;;
+    sql: case when ${tickets_history_fact.first_response_raw} is null then true else false end  ;;
     description: "True if a ticket has no response/comments"
   }
 
@@ -2628,6 +2628,16 @@ view: +tickets {
     description: "Percentage of tickets that took less than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved over total solved tickets"
   }
 
+  measure: pct_tpt_breached_within_24hs {
+    label: "% TPT Breached within 24hs"
+    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
+    value_format: "0.00\%"
+    type: number
+    sql: 100 - (${count_less_than_24_hours_to_solve_excluding_pending_and_partial_inbetween_solved}/nullif(${count_solved_tickets},0) * 100) ;;
+    drill_fields: [response_detail*]
+    description: "Percentage of tickets that took longer than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved over total solved tickets"
+  }
+
   dimension: are_hours_to_solve_less_6 {
     label: "Is solved within 6hs ?"
     type: yesno
@@ -3244,7 +3254,7 @@ view: +tickets {
   dimension: is_chats_frt_breach_higher_2m {
     group_label: "CX measures"
     type: yesno
-    hidden: yes
+    #hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>2 then true else false end;;
   }
 
@@ -4220,8 +4230,8 @@ view: +tickets {
     type: yesno
     group_label: "CX report filters"
     sql: case
-          when ${zendesk_support_deel__events_history.event_started_at_raw} is not null
-            and ${zendesk_support_deel__events_history.event_started_at_raw} between date_trunc('day', {% parameter date_selector %})
+          when ${zendesk_support_deel__events_history_handling.event_started_at_raw} is not null
+            and ${zendesk_support_deel__events_history_handling.event_started_at_raw} between date_trunc('day', {% parameter date_selector %})
             and date_trunc('day', {% parameter date_selector %}) + interval '7 day'
             then 'true'
             else 'false'
@@ -4254,8 +4264,8 @@ view: +tickets {
     type: yesno
     group_label: "CX report filters"
     sql: case
-          when ${zendesk_support_deel__events_history.event_started_at_raw} is not null
-            and ${zendesk_support_deel__events_history.event_started_at_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
+          when ${zendesk_support_deel__events_history_handling.event_started_at_raw} is not null
+            and ${zendesk_support_deel__events_history_handling.event_started_at_raw} between date_trunc('week', {% parameter date_selector %}) - interval '6 week'
             and date_trunc('week', {% parameter date_selector %}) + interval '1 week'  then 'true'
             else 'false'
           end;;
@@ -4502,6 +4512,15 @@ view: +tickets {
     sql: ${total_minutes_requester_wait_time} ;;
     drill_fields: [breached_at_detail*]
     description: "Avg Minutes to complete 'Requester Wait Time' SLA."
+  }
+
+  measure: average_hours_requester_wait_time {
+    group_label: "CX measures"
+    type: average
+    value_format: "0.00"
+    sql: (${total_minutes_requester_wait_time}/24) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Hours to complete 'Requester Wait Time' SLA."
   }
 
   measure: average_minutes_periodic_update_time {

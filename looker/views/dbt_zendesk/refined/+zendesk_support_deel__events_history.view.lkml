@@ -22,7 +22,7 @@ view: +zendesk_support_deel__events_history {
 #{
 
   set: detail {
-    fields: [tickets.ticket_link, ticket_id, agent.name, event_started_at_time, event_ended_at_time, avg_hs_to_handle, response_at_time, avg_hs_to_response]
+    fields: [tickets.ticket_link, ticket_id, event_started_at_time, event_ended_at_time, avg_hs_to_handle, response_at_time, avg_hs_to_response]
   }
 
   set: cx_response_detail {
@@ -30,7 +30,6 @@ view: +zendesk_support_deel__events_history {
       tickets.ticket_link,
       event_started_at_time,
       event_assigned_agent_id,
-      agent.name,
       cx_ticket_status,
       response_at_time,
       event_ended_at_time,
@@ -50,6 +49,27 @@ view: +zendesk_support_deel__events_history {
   parameter: date_selector {
     type: date_time
     description: "Use this field to select a date to filter results by."
+  }
+
+  parameter: response_time_threshold_in_minutes {
+    type: number
+    group_label: "Response Time Thresholds"
+    label: "1 - Response Time Threshold (Minutes)"
+    description: "Enter the threshold for response time in minutes. Please input an integer value."
+  }
+
+  parameter: response_time_threshold_in_hours {
+    type: number
+    group_label: "Response Time Thresholds"
+    label: "2 - Response Time Threshold (Hours)"
+    description: "Enter the threshold for response time in hours. Please input an integer value."
+  }
+
+  parameter: response_time_threshold_in_days {
+    type: number
+    group_label: "Response Time Thresholds"
+    label: "3 - Response Time Threshold (Days)"
+    description: "Enter the threshold for response time in days. Please input an integer value."
   }
 
 #}
@@ -211,6 +231,13 @@ view: +zendesk_support_deel__events_history {
     description: "True if response time for CX Interaction is higher than 2 minutes"
   }
 
+  dimension: is_response_time_higher_than_threshold {
+    hidden: yes
+    type: yesno
+    sql: ${is_cx_volume} = true and (${action_time_in_minutes} > coalesce({% parameter response_time_threshold_in_minutes %}, {% parameter response_time_threshold_in_hours %}*60, {% parameter response_time_threshold_in_days %}*24*60)) ;;
+    description: "True if response time for CX Interaction is higher than threshold Parameter"
+  }
+
   dimension: is_cx_volume_rt_higher_8hs {
     hidden: yes
     type: yesno
@@ -235,13 +262,13 @@ view: +zendesk_support_deel__events_history {
     description: "Replicating previous ticket status logic. 'New' if the ticket was only just opened, otherwise 'reopened'"
   }
 
-  dimension_group: agent_cohort_week_number {
-    type: duration
-    intervals: [week]
-    sql_start: ${agent.agent_cohort_starting_flag_raw};;
-    sql_end: ${event_started_at_raw};;
-    description: "The week age between the Agent finished Oboarding and the tickets creation"
-  }
+  #dimension_group: agent_cohort_week_number {
+  #  type: duration
+  #  intervals: [week]
+  #  sql_start: ${agent.agent_cohort_starting_flag_raw};;
+  #  sql_end: ${event_started_at_raw};;
+  #  description: "The week age between the Agent finished Oboarding and the tickets creation"
+  #}
 #}
 
 ##################
@@ -331,6 +358,28 @@ view: +zendesk_support_deel__events_history {
     description: "Count new tickets where response time for CX Interaction is higher than 2 minutes"
   }
 
+  measure: count_tickets_breach_rt_threshold {
+    type: count_distinct
+    label: "Count Tickets Breach RT Threshold Parameter"
+    group_label: "CX measures"
+    filters:  [is_response_time_higher_than_threshold: "Yes"]
+    sql: ${ticket_id} ;;
+    drill_fields: [cx_response_detail*]
+    description: "Count tickets where response time for CX Interaction is higher than threshold Parameter"
+  }
+
+  measure: pct_tickets_breach_rt_threshold {
+    type: number
+    label: "% Tickets Breach RT Threshold Parameter "
+    group_label: "CX measures"
+    value_format_name: percent_2
+    sql: ${count_tickets_breach_rt_threshold}/nullif(${count_cx_volume},0);;
+    drill_fields: [cx_response_detail*]
+    description: "Percentage of tickets where response time for CX Interaction is higher than threshold Parameter"
+  }
+
+
+
   measure: count_new_tickets_rt_breach_higher_8hs {
     type: count_distinct
     label: "Count new Tickets Breach RT in Emails (More than 8hs) "
@@ -380,7 +429,7 @@ view: +zendesk_support_deel__events_history {
     type: average
     value_format: "[hh]:mm:ss"
     group_label: "Time to Response [hs]"
-    label: "Average hs to Reponse"
+    label: "Average hs to Response"
     sql: (${response_time_in_minutes_formatted});;
     drill_fields: [detail*]
     tags: ["Relevant KPI", "Time Processing"]

@@ -109,11 +109,22 @@ explore: tickets {
   sql_always_where: ${is_deleted} = FALSE;;
   #extension: required
 
-  join: zendesk_support_deel__events_history {
-    view_label: "Events History (Handlings)"
+ join: zendesk_support_deel__events_history_handling {
+  from: zendesk_support_deel__events_history
+   view_label: "Handling History"
+   type: left_outer
+   sql_on: ${tickets.id} = ${zendesk_support_deel__events_history_handling.ticket_id}
+           and ${zendesk_support_deel__events_history_handling.event_category} = 'handling';;
+    #fields: [ALL_FIELDS*, -is_cx_volume ......]
+   relationship: one_to_many
+ }
+
+  join: zendesk_support_deel__events_history_status {
+    from:  zendesk_support_deel__events_history
+    view_label: "Status History"
     type: left_outer
-    sql_on: ${tickets.id} = ${zendesk_support_deel__events_history.ticket_id}
-            and ${zendesk_support_deel__events_history.event_category} = 'handling';;
+    sql_on: ${tickets.id} = ${zendesk_support_deel__events_history_status.ticket_id}
+      and ${zendesk_support_deel__events_history_status.event_category} = 'status';;
     relationship: one_to_many
   }
 
@@ -194,12 +205,23 @@ explore: tickets {
 
   join: agent {
     from: users
-    view_label: "Events History (Handlings)"
+    view_label: "Handling History"
     type: left_outer
-    sql_on:${zendesk_support_deel__events_history.event_assigned_agent_id} = ${agent.id};;
+    sql_on:${zendesk_support_deel__events_history_handling.event_assigned_agent_id} = ${agent.id};;
     relationship: one_to_many
     fields: [agent.name, agent.support_team, agent.pod_affiliation, agent.user_age, agent.agent_cohort_week_date]
   }
+
+  join: agent_dim_status {
+    from: users
+    view_label: "Status History"
+    type: left_outer
+    sql_on:${zendesk_support_deel__events_history_status.event_assigned_agent_id} = ${agent_dim_status.id};;
+    relationship: one_to_many
+    fields: [agent_dim_status.name, agent_dim_status.support_team, agent_dim_status.pod_affiliation, agent_dim_status.user_age, agent_dim_status.agent_cohort_week_date]
+  }
+
+
 
   join: zd_jira_links {
     view_label: "Ι Linked Jira Tickets"
