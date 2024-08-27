@@ -32,7 +32,7 @@ with join_all as (
         left join {{ ref('stg_deel_tax_store__tax_registration_agencies') }} as a
             on e.agency_id = a.agency_id
         left join {{ ref('stg_deel_tax_store__registration_output_fields') }} as f
-            on e.entity_registration_id = f.registration_id
+            on a.agency_id = f.registration_id
         left join {{ ref('stg_deel_legal_entity__entity_registration_details') }} as d
             on f.registration_output_field_id = d.registration_output_field_id
 ),
