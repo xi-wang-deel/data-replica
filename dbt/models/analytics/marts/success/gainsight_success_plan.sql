@@ -35,6 +35,20 @@ final as (
         prm_2_email,
         pim_1_email,
         pim_2_email,
+        mutual_action_plan,
+        gp_discovery_link,
+        mass_termination_tracker,
+        us_payroll_onboarding_checklist_tracker,
+        pim_implementation_type,
+        client_integrations_list,
+        entity_services_required_for_onboarding,
+        payment_method,
+        onboarding_journey,
+        obm_pulse,
+        owner_email,
+        owner_name,
+        manager_email,
+        manager_name,
 
         -- Numbers
         objective_closed_won,
@@ -44,14 +58,23 @@ final as (
         task_open,
         task_closed,
         percent_complete,
-        employees_onboarded_gp,
-        employees_onboarded_eor,
-        employees_onboarded_hris,
-        employees_onboarded_ic,
-        employees_onboarded_shield,
-        employees_onboarded_peo,
-        employees_onboarded_usp,
         days_onboarding_delay,
+        days_onboarding_completion,
+        expected_total_mass_termination_contracts,
+
+        {% set product = ["gp", "eor", "hris", "ic", "shield", "peo", "usp"] %}
+        {% for field in product %}
+
+            employees_onboarded_{{ field }},
+            sales_expected_total_quantity_{{ field }},
+            sales_price_cpq_{{ field }},
+            sales_expected_first_pay_cycle_quantity_{{ field }},
+
+        {% endfor %}
+        /*
+         * The above iterates over a list of product codes and dynamically generates multiple field names
+         * for each product, appending the product code to the base names.
+         */
 
         -- Booleans
         is_created,
@@ -61,8 +84,12 @@ final as (
         is_cancelled,
         is_closed,
         is_onboarding_delayed,
+        has_payroll_parallel_run,
+        has_payroll_gl_configurations,
+        is_benefit_included,
+        is_high_potential_account,
 
-        -- Timestamps
+        -- Dates
         start_date,
         due_date,
         created_date,
@@ -70,6 +97,10 @@ final as (
         cancelled_date,
         actual_go_live_date,
         planned_go_live_date,
+        target_start_date,
+        target_first_payment_date,
+        expected_first_payroll_start_date,
+        onboarding_project_created_date,
 
         -- Timestamps
         created_at,

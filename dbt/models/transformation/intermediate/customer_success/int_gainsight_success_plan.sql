@@ -68,7 +68,7 @@ countries as (
     select
         name,
         alpha_2 as country_code
-    from {{ ref('dim_country') }}
+    from {{ ref('int_country') }}
 ),
 
 final as (
@@ -114,6 +114,14 @@ final as (
         pim.name as pim_name,
         pim_manager.user_email as pim_manager_email,
         pim_manager.name as pim_manager_name,
+        success_plan.mutual_action_plan,
+        success_plan.gp_discovery_link,
+        success_plan.mass_termination_tracker,
+        success_plan.us_payroll_onboarding_checklist_tracker,
+        success_plan.pim_implementation_type,
+        success_plan.client_integrations_list,
+        success_plan.entity_services_required_for_onboarding,
+        success_plan.payment_method,
 
         -- Numbers
         success_plan.objective_closed_won,
@@ -136,6 +144,7 @@ final as (
 
         success_plan.days_onboarding_delay,
         success_plan.days_onboarding_completion,
+        success_plan.expected_total_mass_termination_contracts,
 
         -- Booleans
         success_plan.is_created,
@@ -146,8 +155,11 @@ final as (
         success_plan.is_closed,
         success_plan.is_onboarding_delayed,
         sf_account.is_high_potential_account,
+        success_plan.has_payroll_parallel_run,
+        success_plan.has_payroll_gl_configurations,
+        success_plan.is_benefit_included,
 
-        -- Timestamps
+        -- Dates
         success_plan.start_date,
         success_plan.actual_start_date,
         success_plan.due_date,
@@ -158,6 +170,7 @@ final as (
         success_plan.planned_go_live_date,
         success_plan.target_first_payment_date,
         success_plan.expected_first_payroll_start_date,
+        success_plan.target_start_date,
 
         -- Timestamps
         success_plan.created_at,

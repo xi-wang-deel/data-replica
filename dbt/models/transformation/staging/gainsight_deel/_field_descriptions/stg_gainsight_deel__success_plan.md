@@ -307,5 +307,57 @@ Relationship identifier of gs to other objects.
 {% enddocs %}
 
 {% docs stg_gainsight_deel__success_plan__onboarding_project_created_date %}
-The date on which the opportunity was created in Salesforce
+The date on which the opportunity was created in Salesforce.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__expected_total_mass_termination_contracts %}
+Expected # of offboardings as confirmed by the OBM with the client at the commencement of mass termination.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__mutual_action_plan %}
+Link to Mutual Action Plan Slide Deck.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__gp_discovery_link %}
+This is an URL Field which purpose is to store discoveries in a scaleable way for GP projects.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__mass_termination_tracker %}
+This is an URL Field which purpose is to store Mass Termination Trackers.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__us_payroll_onboarding_checklist_tracker %}
+US Payroll Onboarding Checklist Tracker.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__pim_implementation_type %}
+This is defined as the type of implementation that a PIM will run. Dropdown options are: "Fully Managed", "Partially Managed" & "PRM Managed".
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__client_integrations_list %}
+List of all integrations that the client wants to implement. Collected by the OBM during the kickoff call.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__has_payroll_gl_configurations %}
+Whether General Ledger (GL) configuration is required. Collected by the OBM during the kickoff call.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__has_payroll_parallel_run %}
+Whether a Parallel Run is required. Collected by the OBM during the kickoff call.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__entity_services_required_for_onboarding %}
+Choose this if Entity Services (FER/NEP) are required for this GP Onboarding.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__payment_method %}
+This is a manual input to identify how the client will be paying. Deel - means deel pays. Client - means client pays.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__target_start_date %}
+Target start date as confirmed by the OBM with the client at the commencement of onboarding.
+{% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__is_benefit_included %}
+This is defined whether or not there are benefits for PEO.
 {% enddocs %}

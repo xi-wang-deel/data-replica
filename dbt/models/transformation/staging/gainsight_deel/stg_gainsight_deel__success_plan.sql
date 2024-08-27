@@ -34,6 +34,14 @@ with final as (
         pim_2_email_gc as pim_2_email,
         onboarding_journey_gc as onboarding_journey,
         obm_pulse_gc as obm_pulse,
+        mutual_action_plan_gc as mutual_action_plan,
+        gp_discovery_link_gc as gp_discovery_link,
+        mass_termination_tracker_gc as mass_termination_tracker,
+        us_payroll_onboarding_checklist_tracker_gc as us_payroll_onboarding_checklist_tracker,
+        pim_implementation_type_gc as pim_implementation_type,
+        integrations_gc as client_integrations_list,
+        entity_services_requred_gc as entity_services_required_for_onboarding,
+        pay_by_deel_vs_self_gc as payment_method,
 
         -- Numbers
         closed_won_objective_count as objective_closed_won,
@@ -60,7 +68,7 @@ with final as (
             expected_{{ key }}_first_pay_cycle_sales_gc as sales_expected_first_pay_cycle_quantity_{{ value }},
 
         {% endfor %}
-
+        expected_total_mass_termination_contracts_gc as expected_total_mass_termination_contracts,
         of_gp_gc as employees_onboarded_gp,
         of_eors_gc as employees_onboarded_eor,
         coalesce(of_hris_gc, expected_total_hris_first_pay_cycle_gc) as employees_onboarded_hris,
@@ -90,8 +98,11 @@ with final as (
         due_date::date < current_date() and closed_date is null as is_overdue,
         closed_date <= current_date() as is_closed,
         actual_go_live_date_gc::date > planned_go_live_date_gc::date as is_onboarding_delayed,
+        payroll_parallel_run_gc as has_payroll_parallel_run,
+        payroll_gl_configurations_gc as has_payroll_gl_configurations,
+        benefits_included_gc as is_benefit_included,
 
-        -- Timestamps
+        -- Dates
         start_date::date as start_date,
         actual_start_date_gc::date as actual_start_date,
         due_date::date as due_date,
@@ -102,6 +113,7 @@ with final as (
         target_first_payment_date_gc::date as target_first_payment_date,
         expected_first_payroll_start_date_gc::date as expected_first_payroll_start_date,
         onboarding_project_created_date_gc::date as onboarding_project_created_date,
+        target_start_date_gc as target_start_date,
 
         -- Timestamps
         created_date as created_at,

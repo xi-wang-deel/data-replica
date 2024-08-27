@@ -322,3 +322,55 @@ models:
       - name: onboarding_project_created_date
         description: |
           {{ doc("stg_gainsight_deel__success_plan__onboarding_project_created_date") }}
+
+      - name: expected_total_mass_termination_contracts
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__expected_total_mass_termination_contracts") }}
+
+      - name: mutual_action_plan
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__mutual_action_plan") }}
+
+      - name: gp_discovery_link
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__gp_discovery_link") }}
+
+      - name: mass_termination_tracker
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__mass_termination_tracker") }}
+
+      - name: us_payroll_onboarding_checklist_tracker
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__us_payroll_onboarding_checklist_tracker") }}
+
+      - name: pim_implementation_type
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__pim_implementation_type") }}
+
+      - name: client_integrations_list
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__client_integrations_list") }}
+
+      - name: has_payroll_gl_configurations
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__has_payroll_gl_configurations") }}
+
+      - name: has_payroll_parallel_run
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__has_payroll_parallel_run") }}
+
+      - name: entity_services_required_for_onboarding
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__entity_services_required_for_onboarding") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__payment_method") }}
+
+      - name: target_start_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__target_start_date") }}
+
+      - name: is_benefit_included
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__is_benefit_included") }}
