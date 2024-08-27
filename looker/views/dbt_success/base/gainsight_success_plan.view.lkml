@@ -10,10 +10,10 @@ view: gainsight_success_plan {
 
 #{
 
-## Owner:'TREVOR_PAHIGIAN' ;;
+## Owner:'MONIKA_PAVLOVA' ;;
 ## Created date:02/08/24;;
 ## Updated date:02/08/24;;
-## Description:'';;
+## Description:'This view contains the production ready data for Gainsight Success Plans';;
 
 #}
 
@@ -271,6 +271,160 @@ view: gainsight_success_plan {
     description: "Number of days between the planned and actual go-live date for a CS Success Plan Onboarding"
   }
 
+  dimension: days_onboarding_completion {
+    group_label: "SP Onboarding Dimensions"
+    type: number
+    sql: ${TABLE}.days_onboarding_completion ;;
+    description: "Number of days between the actual start date and closed date of a success plan"
+  }
+
+  dimension: is_high_potential_account {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_high_potential_account ;;
+    description: "A High Potential Account is an account that has been identified as having significant potential for growth and is therefore given special attention during onboarding and CS processes."
+  }
+
+  dimension: target_first_payment_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.target_first_payment_date ;;
+    description: "Target first payment date as confirmed by the OBM with the client at the commencement of onboarding"
+  }
+
+  dimension: expected_total_mass_termination_contracts {
+    group_label: "Success Plan Dimensions"
+    type: number
+    sql: ${TABLE}.expected_total_mass_termination_contracts ;;
+    description: "Expected # of offboardings as confirmed by the OBM with the client at the commencement of mass termination."
+  }
+
+  dimension: expected_first_payroll_start_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.expected_first_payroll_start_date ;;
+    description: "Expected start date coming from the opportunity product which is linked to the onboarding project"
+  }
+
+  dimension: mutual_action_plan {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.mutual_action_plan ;;
+    description: "Link to Mutual Action Plan Slide Deck."
+  }
+
+  dimension: gp_discovery_link {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.gp_discovery_link ;;
+    description: "This is an URL Field which purpose is to store discoveries in a scaleable way for GP projects."
+  }
+
+  dimension: mass_termination_tracker {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.mass_termination_tracker ;;
+    description: "This is an URL Field which purpose is to store Mass Termination Trackers."
+  }
+
+  dimension: us_payroll_onboarding_checklist_tracker {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.us_payroll_onboarding_checklist_tracker ;;
+    description: "US Payroll Onboarding Checklist Tracker."
+  }
+
+  dimension: pim_implementation_type {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.pim_implementation_type ;;
+    description: "This is defined as the type of implementation that a PIM will run. Dropdown options are: Fully Managed, Partially Managed & PRM Managed."
+  }
+
+  dimension: client_integrations_list {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.client_integrations_list ;;
+    description: "List of all integrations that the client wants to implement. Collected by the OBM during the kickoff call."
+  }
+
+  dimension: has_payroll_gl_configurations {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.has_payroll_gl_configurations ;;
+    description: "Whether General Ledger (GL) configuration is required. Collected by the OBM during the kickoff call."
+  }
+
+  dimension: has_payroll_parallel_run {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.has_payroll_parallel_run ;;
+    description: "Whether a Parallel Run is required. Collected by the OBM during the kickoff call."
+  }
+
+  dimension: is_benefit_included {
+    group_label: "Success Plan Booleans"
+    type: yesno
+    sql: ${TABLE}.is_benefit_included ;;
+    description: "This is defined whether or not there are benefits for PEO."
+  }
+
+  dimension: entity_services_required_for_onboarding {
+    group_label: "SP Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}.entity_services_required_for_onboarding ;;
+    description: "Choose this if Entity Services (FER/NEP) are required for this GP Onboarding."
+  }
+
+  dimension: onboarding_journey {
+    group_label: "SP Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}.onboarding_journey ;;
+    description: "Name of the onboarding journey."
+  }
+
+  dimension: obm_pulse {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.obm_pulse ;;
+    description: "OBM's most recent Pulse on how the onboarding is progressing"
+  }
+
+  dimension: obm_email {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.owner_email ;;
+    description: "Success plan owner email"
+  }
+
+  dimension: obm_name {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.owner_name ;;
+    description: "Success plan owner name"
+  }
+
+  dimension: manager_email {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.manager_email ;;
+    description: "Email of the manager of a success plan owner"
+  }
+
+  dimension: manager_name {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.manager_name ;;
+    description: "Name of the manager of a success plan owner"
+  }
+
+  dimension: payment_method {
+    group_label: "Success Plan Dimensions"
+    type: string
+    sql: ${TABLE}.payment_method ;;
+    description: "This is a manual input to identify how the client will be paying. Deel - means deel pays. Client - means client pays."
+  }
+
   dimension: is_overdue {
     group_label: "Success Plan Booleans"
     type: yesno
@@ -339,6 +493,13 @@ view: gainsight_success_plan {
     type: date
     sql: ${TABLE}.closed_date ;;
     description: "Date when success plan was closed"
+  }
+
+  dimension: target_start_date {
+    group_label: "Success Plan Dates"
+    type: date
+    sql: ${TABLE}.target_start_date ;;
+    description: "Target start date as confirmed by the OBM with the client at the commencement of onboarding."
   }
 
   dimension_group: actual_go_live {

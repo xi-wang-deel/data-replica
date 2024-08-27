@@ -358,6 +358,12 @@ explore: fact_success_plan_daily {
     relationship: many_to_one
     sql_on: ${fact_success_plan_daily.sf_owner_id} = ${dim_salesforce_user_cta.user_id} ;;
   }
+  join: gainsight_success_plan {
+    view_label: "Success Plan"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_success_plan_daily.success_plan_id} = ${gainsight_success_plan.success_plan_id} ;;
+  }
 }
 
 named_value_format: currency_value_format {

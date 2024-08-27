@@ -113,6 +113,13 @@ view: +gainsight_success_plan {
     description: "Number of PEOs onboarded"
   }
 
+  measure: sum_expected_total_mass_termination_contracts {
+    group_label: "SP Measures"
+    type: sum
+    sql: ${expected_total_mass_termination_contracts} ;;
+    description: "Number of expected # of offboardings as confirmed by the OBM with the client at the commencement of mass termination."
+  }
+
 #}
 
 
@@ -158,6 +165,13 @@ view: +gainsight_success_plan {
     value_format_name: percent_2
     sql: ${count_onboardings_gp_cancelled} / nullif(${count_onboardings_gp_total}, 0) ;;
     description: "The percent of success plans that were cancelled out of the total count of success plans"
+  }
+
+  measure: avg_days_onboarding_completion {
+    group_label: "SP Onboarding Measures"
+    type: average
+    sql: ${days_onboarding_completion} ;;
+    description: "AVG of the number of days between the actual start date and closed date of a success plan"
   }
 
   parameter: gp_onboarding_kpi_param {
