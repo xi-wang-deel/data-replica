@@ -13,6 +13,28 @@ passed_tests=0
 # Initialize an array to store names of failed tests
 failed_tests=()
 
+# Flag to run dbt parse
+run_dbt_parse=false
+dbt_dir=""
+
+# Parse command line options
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    -p|--parse)
+      run_dbt_parse=true
+      shift
+      ;;
+    --dbt-dir)
+      dbt_dir="$2"
+      shift 2
+      ;;
+    *)
+      echo "Unknown option: $1"
+      exit 1
+      ;;
+  esac
+done
+
 # Function to print colored output
 print_colored() {
     python3 -c "
@@ -25,6 +47,40 @@ colors = {'RED': Fore.RED, 'GREEN': Fore.GREEN, 'YELLOW': Fore.YELLOW, 'BLUE': F
 print(f'{colors[color]}{Style.BRIGHT}{message}{Style.RESET_ALL}')
     " "$@"
 }
+
+# Function to run dbt parse
+run_dbt_parse() {
+    if [ -z "$dbt_dir" ]; then
+        print_colored RED "Error: dbt directory not specified. Use --dbt-dir to specify the directory."
+        exit 1
+    fi
+
+    print_colored MAGENTA "Running dbt parse in $dbt_dir..."
+
+    # Save current directory
+    current_dir=$(pwd)
+
+    # Change to dbt directory
+    cd "$dbt_dir" || exit 1
+
+    if dbt parse; then
+        print_colored GREEN "dbt parse completed successfully."
+    else
+        print_colored RED "dbt parse failed. Exiting script."
+        # Change back to original directory before exiting
+        cd "$current_dir" || exit 1
+        exit 1
+    fi
+
+    # Change back to original directory
+    cd "$current_dir" || exit 1
+}
+
+# Run dbt parse if flag is set
+if $run_dbt_parse; then
+    run_dbt_parse
+fi
+
 
 # Function to run SQLFluff on a file
 run_sqlfluff() {

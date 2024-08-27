@@ -2,9 +2,30 @@
 import subprocess
 import os
 import sys
+import argparse
+
+
+def find_dbt_directory(start_dir):
+    """
+    Find the dbt directory by traversing up the directory tree.
+    """
+    current_dir = start_dir
+    while current_dir != '/':
+        dbt_dir = os.path.join(current_dir, 'dbt')
+        if os.path.isdir(dbt_dir):
+            return dbt_dir
+        current_dir = os.path.dirname(current_dir)
+    return None
 
 
 def main():
+    # Create an argument parser
+    parser = argparse.ArgumentParser(description="Run local tests with optional dbt parse.")
+    parser.add_argument('-p', '--parse', action='store_true', help="Run dbt parse before tests")
+
+    # Parse arguments
+    args = parser.parse_args()
+
     # Get the directory of this script
     script_dir = os.path.dirname(os.path.abspath(__file__))
 
@@ -15,16 +36,25 @@ def main():
         print(f"Error: Could not find local_test_suite.sh at {bash_script}")
         sys.exit(1)
 
-    # Change the working directory to the orchestration directory (parent of script_dir)
-    orchestration_dir = os.path.dirname(os.path.dirname(script_dir))
-    os.chdir(orchestration_dir)
+    # Find the dbt directory
+    dbt_dir = find_dbt_directory(script_dir)
+    if not dbt_dir:
+        print("Error: Could not find dbt directory")
+        sys.exit(1)
 
-    print(f"Running bash script: {bash_script}")
-    print(f"Current working directory: {os.getcwd()}")
+    # Prepare the command
+    command = ['bash', bash_script]
+
+    # Add the -p flag if --parse was specified
+    if args.parse:
+        command.append('-p')
+
+    # Add the path to the dbt directory
+    command.extend(['--dbt-dir', dbt_dir])
 
     try:
         # Run the bash script
-        subprocess.run(['bash', bash_script], check=True)
+        subprocess.run(command, check=True)
     except subprocess.CalledProcessError as e:
         print(f"Error running the bash script: {e}")
         sys.exit(1)
