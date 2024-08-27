@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_gong_data_cloud__call_recordings
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering      
+
+      DEV Owner: N/A
+
+      This model is for staging the data from the gong_data_cloud.call_recordings source.
+
+    columns:
+      - name: conversation_key
+        data_tests:
+          - unique
+          - not_null
+      - name: media_type
+        description: |
+          {{ doc("stg_gong_data_cloud__call_recordings__media_type") }}
+      - name: call_language
+        description: |
+          {{ doc("stg_gong_data_cloud__call_recordings__call_language") }}
+      - name: start_datetime
+        description: |
+          {{ doc("stg_gong_data_cloud__call_recordings__start_datetime") }}
+      - name: end_datetime
+        description: |
+          {{ doc("stg_gong_data_cloud__call_recordings__end_datetime") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_gong_data_cloud__call_recordings__updated_at") }}

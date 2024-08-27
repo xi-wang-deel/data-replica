@@ -1,0 +1,54 @@
+
+version: 2
+
+models:
+  - name: int_gong_call_speakers
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering
+
+      DEV Owner: N/A
+
+      Model Description: This model enriches the gong call data with speaker and user information 
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__call_transcripts__conversation_key") }}
+      - name: user_id
+        description: |
+          {{ doc("int_gong_call_speakers__user_id") }}
+      - name: email_address
+        description: |
+          {{ doc("stg_gong_data_cloud__users__email_address") }}
+      - name: first_name
+        description: |
+          {{ doc("stg_gong_data_cloud__users__first_name") }}
+      - name: last_name
+        description: |
+          {{ doc("stg_gong_data_cloud__users__last_name") }}
+      - name: job_title
+        description: |
+          {{ doc("stg_gong_data_cloud__users__job_title") }}
+      - name: sales_role
+        description: |
+          {{ doc("int_gong_call_speakers__sales_role") }}
+      - name: user_time_talking_seconds
+        description: |
+          {{ doc("int_gong_call_speakers__user_time_talking_seconds") }}
+      - name: call_duration_in_seconds
+        description: |
+          {{ doc("int_gong_call_speakers__call_duration_in_seconds") }}
+      - name: proportion_time_user_talking
+        description: |
+          {{ doc("int_gong_call_speakers__proportion_time_user_talking") }}
+      - name: role_mapping
+        description: |
+          {{ doc("int_gong_call_speakers__role_mapping") }}
+      - name: user_role_speaking_rank
+        description: |
+          {{ doc("int_gong_call_speakers__user_role_speaking_rank") }}

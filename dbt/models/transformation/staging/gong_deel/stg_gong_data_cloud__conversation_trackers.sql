@@ -15,7 +15,7 @@ with final as (
         workspace_id,
 
         -- Numbers
-        count as count_tracker,
+        count as tracker_count,
 
         -- Timestamps
         etl_modified_datetime as updated_at

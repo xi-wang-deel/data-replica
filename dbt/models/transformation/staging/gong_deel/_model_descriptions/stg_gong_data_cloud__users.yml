@@ -2,8 +2,10 @@ version: 2
 
 models:
   - name: stg_gong_data_cloud__users
+    config:
+      group: sales
     description: |
-      Data Owner: CS Analytics Engineering      
+      Data Owner: Sales Analytics Engineering      
 
       DEV Owner: N/A
 
@@ -15,3 +17,25 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: manager_id
+        description: |
+          {{ doc("stg_gong_data_cloud__users__manager_id") }}
+      - name: first_name
+        description: |
+          {{ doc("stg_gong_data_cloud__users__first_name") }}
+      - name: last_name
+        description: |
+          {{ doc("stg_gong_data_cloud__users__last_name") }}
+      - name: job_title
+        description: |
+          {{ doc("stg_gong_data_cloud__users__job_title") }}
+      - name: email_address
+        description: |
+          {{ doc("stg_gong_data_cloud__users__email_address") }}
+      - name: is_active
+        description: |
+          {{ doc("stg_gong_data_cloud__users__is_active") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_gong_data_cloud__users__updated_at") }}
+

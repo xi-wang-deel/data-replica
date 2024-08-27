@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: gong_calls
+    config:
+      group: sales
+    description: |
+      Data Owner: Sales Analytics Engineering
+      Model Description: dim table with information on all completed calls, the number of primary product mentions and the primary sales and non sales speaker 
+    columns:
+      - name: unique_key
+        description: ""
+        data_tests:
+          - unique
+          - not_null
+      - name: call_id
+        description: |
+          {{ doc("int_gong_call_product_enriched__call_id") }}
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__calls__conversation_key") }}
+      - name: opportunity_id
+        description: |
+          {{ doc("int_gong_call_product_enriched__opportunity_id") }}
+      - name: primary_sales_user_id
+        description: |
+          {{ doc("gong_calls__primary_sales_user_id") }}
+      - name: primary_non_sales_user_id
+        description: |
+          {{ doc("gong_calls__primary_non_sales_user_id") }}
+      - name: call_language
+      - name: min_stage_name
+        description: |
+          {{ doc("int_gong_call_product_enriched__min_stage_name") }}
+      - name: primary_product_code
+        description: |
+          {{ doc("int_gong_call_product_enriched__primary_product_code") }}
+      - name: total_call_duration
+        description: |
+          {{ doc("int_gong_call_product_enriched__total_call_duration") }}
+      - name: total_attendees
+        description: |
+          {{ doc("int_gong_call_product_enriched__total_attendees") }}
+      - name: total_deel_attendees
+        description: |
+          {{ doc("int_gong_call_product_enriched__total_deel_attendees") }}
+      - name: total_product_mentions
+        description: |
+          {{ doc("int_gong_call_product_enriched__total_product_mentions") }}
+      - name: primary_sales_user_email_address
+      - name: primary_non_sales_user_email_address
+      - name: primary_sales_user_job_title
+      - name: primary_non_sales_user_job_title
+      - name: primary_sales_user_proportion_time_talking
+        description: |
+          {{ doc("gong_calls__primary_sales_user_proportion_time_talking") }}
+      - name: primary_non_sales_user_proportion_time_talking
+        description: |
+          {{ doc("gong_calls__primary_non_sales_user_proportion_time_talking") }}
+      - name: call_start_date

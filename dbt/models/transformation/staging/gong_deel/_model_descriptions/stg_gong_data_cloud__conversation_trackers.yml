@@ -2,8 +2,10 @@ version: 2
 
 models:
   - name: stg_gong_data_cloud__conversation_trackers
+    config:
+      group: sales
     description: |
-      Data Owner: CS Analytics Engineering      
+      Data Owner: Sales Analytics Engineering      
 
       DEV Owner: N/A
 
@@ -15,3 +17,18 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: tracker_id
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_trackers__tracker_id") }}
+      - name: conversation_key
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_trackers__conversation_key") }}
+      - name: workspace_id
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_trackers__workspace_id") }}
+      - name: tracker_count
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_trackers__tracker_count") }}
+      - name: updated_at
+        description: |
+          {{ doc("stg_gong_data_cloud__conversation_trackers__updated_at") }}

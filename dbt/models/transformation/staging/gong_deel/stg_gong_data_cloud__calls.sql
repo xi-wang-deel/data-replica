@@ -18,10 +18,9 @@ with final as (
         status,
 
         -- Dates
-        effective_start_datetime::date as effective_start_date,
+        effective_start_datetime::date as call_start_date,
 
         -- Timestamps
-        effective_start_datetime as effective_start_at,
         etl_modified_datetime as updated_at
     from {{ source('gong_data_cloud', 'calls') }}
     where is_deleted = false

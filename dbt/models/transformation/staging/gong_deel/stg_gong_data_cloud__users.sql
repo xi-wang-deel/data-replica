@@ -15,7 +15,7 @@ with final as (
         -- Strings
         first_name,
         last_name,
-        title,
+        title as job_title,
         email_address,
 
         -- Booleans

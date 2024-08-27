@@ -58,7 +58,7 @@ course_call_opp_base as ( -- create base layer for courses, calls, keywords, and
         cwo.call_tracker_type,
         cwo.count_call_tracker,
         cwo.call_tracker_name = bdc.keyword and cwo.count_call_tracker > 0 as is_call_tracker_used,
-        cwo.call_started_date,
+        cwo.call_start_date,
 
         -- opps
         cwo.opportunity_id,
@@ -73,7 +73,7 @@ course_call_opp_base as ( -- create base layer for courses, calls, keywords, and
         left join gong_call_opp_conversion as cwo
             on
                 bdc.user_email_address = cwo.email_address
-                and bdc.enrollment_date <= cwo.call_started_date -- only include calls/opps where the call started after the class was enrolled
+                and bdc.enrollment_date <= cwo.call_start_date -- only include calls/opps where the call started after the class was enrolled
 ),
 
 -------------------------
