@@ -22,25 +22,25 @@ base_organization as (
     from {{ ref('base_organization') }}
 ),
 
-profiles as (
+customer_support_tickets_to_date as (
     select
         nps.customer_email,
-        iff(tp.role is not null, 'client', 'worker') as survey_profile_type,
-        max(iff(tp.role is not null, tp.organization_id, coalesce(aca.organization_id, p.last_organization_id))) as organization_id,
-        max(iff(tp.role is not null, tp.profile_id, p.profile_id)) as profile_id,
-        max(aca.contract_id) as contract_id
+        case
+            when (count(t.ticket_id) = 0) then '1 - No Support Interaction'
+            when (count(t.ticket_id) = 1) then '2 - Minimal Support Seekers'
+            when (count(t.ticket_id) in ('2', '3')) then '3 - Occasional Support Users'
+            when (count(t.ticket_id) in ('4', '5')) then '4 - Frequent Support Engagers'
+            when (count(t.ticket_id) >= 6) then '5 - High Support Interactors'
+        end as user_category_based_on_support_tickets_count_to_date
     from
         nps_surveys as nps
-        left join {{ ref('int_team_profiles') }} as tp
-            on nps.customer_email = lower(tp.email)
-        left join {{ ref('int_profile') }} as p
-            on nps.customer_email = lower(p.email)
-        left join {{ ref('int_all_contracts_activity') }} as aca
+        left join zd_users as u
+            on nps.customer_email = u.email
+        left join {{ ref('stg_zendesk_support_deel__tickets') }} as t
             on
-                p.profile_id = aca.contractor_profile_id
-                and nps.created::date = aca.date
-                and aca.is_active = true
-    {{ dbt_utils.group_by(n=2) }}
+                u.user_id = t.requester_id
+                and nps.created >= t.created_at
+    group by 1
 ),
 
 jira_nps_promoters_to_filter_out as (
@@ -73,9 +73,9 @@ final as (
         s.survey_id,
         s.session,
         s.customer_id,
-        p.profile_id,
-        p.organization_id,
-        p.contract_id,
+        s.profile_id,
+        s.organization_id,
+        s.contract_id,
         zdu.user_id as zd_user_id,
 
         -- Strings
@@ -96,10 +96,10 @@ final as (
         s.follow_up_answer_comment,
         s.follow_up_answer_question_title,
         s.follow_up_answer_question_type,
-        s.user_category_based_on_support_tickets_count_to_date,
+        t.user_category_based_on_support_tickets_count_to_date,
         s.survey_cohort as survey_cohort_month,
         s.cohort_category,
-        p.survey_profile_type,
+        s.survey_profile_type,
         bo.name as organization_name,
 
         -- Numerics
@@ -127,14 +127,14 @@ final as (
 
     from
         nps_surveys as s
-        left join profiles as p
-            on s.customer_email = p.customer_email
         left join jira_nps_promoters_to_filter_out as n
             on s.id = n.simplesat_survey_id
         left join base_organization as bo
-            on p.organization_id = bo.organization_id
+            on s.organization_id = bo.organization_id
         left join zd_users as zdu
             on s.customer_email = zdu.email
+        left join customer_support_tickets_to_date as t
+            on s.customer_email = t.customer_email
 )
 
 select *

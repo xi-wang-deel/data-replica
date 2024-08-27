@@ -91,6 +91,22 @@ models:
         description: |
           {{ doc("int_organization_zd_tickets_daily__zd_tickets_first_escalated") }}   
 
+      - name: nps_questions_answered_bad
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_questions_answered_bad") }}
+
+      - name: nps_questions_answered_good
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_questions_answered_good") }}
+
+      - name: nps_questions_answered_neutral
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_questions_answered_neutral") }}
+
+      - name: nps_rating_total
+        description: |
+          {{ doc("int_organization_nps_monthly__nps_rating_total") }}
+
       - name: csat_reviews_submitted
         description: |
           {{ doc("int_organization_csat_daily__csat_reviews_submitted") }}

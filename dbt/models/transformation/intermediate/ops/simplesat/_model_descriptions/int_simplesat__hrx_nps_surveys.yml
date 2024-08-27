@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: int_simplesat__hrx_nps_surveys
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa
-
-      Slack Channel ID:
-
       OPS Owner: Albert Luque
 
       Model Description: Intermediate Table with OPS Customer NPS Surveys events.
@@ -30,6 +28,26 @@ models:
       - name: survey_id
         description: |
           {{ doc("stg_simplesat_simplesat__survey_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__organization_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__contract_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_simplesat__hrx_nps_surveys__primary_product_code") }}
 
       - name: session
         description: |
@@ -57,11 +75,11 @@ models:
 
       - name: previous_customer_session
         description: |
-          {{ doc("stg_simplesat_simplesat__session") }}
+          {{ doc("int_simplesat__hrx_nps_surveys__previous_customer_session") }}
 
       - name: previous_customer_sentiment
         description: |
-          {{ doc("stg_simplesat_simplesat__sentiment") }}
+          {{ doc("int_simplesat__hrx_nps_surveys__previous_customer_sentiment") }}
 
       - name: channel
         description: |
@@ -106,10 +124,6 @@ models:
       - name: follow_up_answer_question_type
         description: |
           {{ doc("stg_simplesat_simplesat__follow_up_answer_question_type") }}
-
-      - name: user_category_based_on_support_tickets_count_to_date
-        description: |
-          {{ doc("int_simplesat_hrx_nps_surveys__user_category_based_on_support_tickets_count_to_date") }}
 
       - name: survey_cohort
         description: |

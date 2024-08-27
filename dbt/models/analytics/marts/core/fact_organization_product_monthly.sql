@@ -115,6 +115,14 @@ organization_zd_tickets_monthly as (
     {% endif %}
 ),
 
+organization_nps_monthly as (
+    select *
+    from {{ ref('int_organization_nps_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
 organization_closed_won_monthly as (
     select *
     from {{ ref('int_opportunity_closed_won_organization_product_monthly') }}
@@ -165,6 +173,13 @@ final as ( -- join all aggregations together and use date spine to represent all
         -- count zd tickets
         oztm.zd_tickets_created,
         oztm.zd_tickets_first_escalated,
+
+        -- nps scores
+        onm.nps_rating_total,
+        onm.nps_questions_answered,
+        onm.nps_questions_answered_good,
+        onm.nps_questions_answered_bad,
+        onm.nps_questions_answered_neutral,
 
         -- csat ratings
         ocsatm.csat_reviews_submitted,
@@ -250,6 +265,8 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = oztm.unique_key
         left join organization_closed_won_monthly as ocwm
             on acods.unique_key = ocwm.unique_key
+        left join organization_nps_monthly as onm
+            on acods.unique_key = onm.unique_key
 )
 
 select *

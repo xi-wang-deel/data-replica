@@ -46,6 +46,7 @@ ticket_daily_metrics as ( -- retrieves all ticket day level metrics
         is_ticket_created,
         eod_status,
         eod_group_name,
+        eod_group_id,
         eod_group_category,
         eod_assigned_agent_name,
         max(rolling_requester_wait_time_breach_count) as rolling_requester_wait_time_breach_count,
@@ -53,7 +54,9 @@ ticket_daily_metrics as ( -- retrieves all ticket day level metrics
         max(total_assignee_changes_to_date) as total_assignee_changes_to_date,
         max(total_handlings_to_date) as total_handlings_to_date,
         boolor_agg(first_reply_breach_count_by_agent > 0) as is_frt_breached,
-        boolor_agg(next_reply_breach_count_by_agent > 0) as is_nrt_breached
+        boolor_agg(next_reply_breach_count_by_agent > 0) as is_nrt_breached,
+        boolor_agg(requester_wait_time_breach_count_by_agent > 0) as is_tpt_breached,
+        max(ticket_times_reopened) as times_reopened
 
     from
         agent_ticket_activity
@@ -70,6 +73,7 @@ final as (
         -- IDs
         ticket_id,
         try_cast(eod_assigned_agent_id as number) as assigned_agent_id,
+        eod_group_id as assigned_group_id,
 
         -- Strings
         eod_status as status,
@@ -88,19 +92,50 @@ final as (
             over (
                 partition by ticket_id order by d_date rows between unbounded preceding and current row
             ) as total_distinct_assignees_to_date,
+        times_reopened as times_reopened_today,
 
 
         -- Booleans
-        iff(rolling_requester_wait_time_breach_count > 0, true, false) as is_tpt_sla_breached,
+        iff(rolling_requester_wait_time_breach_count > 0, true, false) as has_tpt_sla_breach,
         is_ticket_created as is_created,
         iff(
-            lag(status) over (partition by ticket_id order by d_date asc) in ('closed', 'solved', 'deleted'),
+            eod_status not in ('closed', 'solved', 'deleted')
+            and lag(status) over (partition by ticket_id order by d_date asc) in ('closed', 'solved', 'deleted'),
             true, false
-        ) as is_reopened,
+        ) as is_reopened_today,
         iff(eod_status not in ('closed', 'solved', 'deleted'), true, false) as is_backlog,
-        iff(eod_status in ('closed', 'solved', 'deleted'), true, false) as is_solved,
+        iff(eod_status in ('closed', 'solved', 'deleted'), true, false) as is_closed,
+        iff(
+            eod_status in ('closed', 'solved', 'deleted')
+            and (
+                lag(status) over (partition by ticket_id order by d_date asc) not in ('closed', 'solved', 'deleted')
+                or is_ticket_created -- tickets that are created and solved on the same day
+            ),
+            true, false
+        ) as is_solved_today,
         is_frt_breached,
         is_nrt_breached,
+        is_tpt_breached,
+        iff(
+            eod_group_id != lag(eod_group_id) over (partition by ticket_id order by d_date asc),
+            true,
+            false
+        ) as has_been_transferred_from_another_group,
+        iff(
+            eod_group_category != lag(eod_group_category) over (partition by ticket_id order by d_date asc),
+            true,
+            false
+        ) as has_been_transferred_from_another_group_category,
+        iff(
+            eod_group_id != lead(eod_group_id) over (partition by ticket_id order by d_date asc),
+            true,
+            false
+        ) as is_transferred_to_another_group_tomorrow,
+        iff(
+            eod_group_category != lead(eod_group_category) over (partition by ticket_id order by d_date asc),
+            true,
+            false
+        ) as is_transferred_to_another_group_category_tomorrow,
 
 
         -- Dates

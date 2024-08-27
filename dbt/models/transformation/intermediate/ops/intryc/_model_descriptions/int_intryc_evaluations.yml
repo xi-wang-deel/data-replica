@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: int_intryc_evaluations
+    config:
+      group: ops
+
+    description: |
+      Model Description: Table from  with Intryc Customer Service QA evaluations data.
+
+    columns:
+      - name: evaluation_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluation_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: intryc_ticket_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__intryc_ticket_id") }}
+
+      - name: zendesk_ticket_id
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__zendesk_ticket_id") }}
+
+      - name: reviewee_zendesk_user_id
+        description: |
+          {{ doc("int_intryc_evaluations__reviewee_zendesk_user_id") }}
+
+      - name: evaluation_comment
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluation_comment") }}
+
+      - name: evaluation_status
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluation_status") }}
+
+      - name: evaluator_email
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_email") }}
+
+      - name: evaluator_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluator_name") }}
+
+      - name: is_passed
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__is_passed") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__reason") }}
+
+      - name: reviewee_email
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__reviewee_email") }}
+
+      - name: reviewee_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__reviewee_name") }}
+
+      - name: score
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__score") }}
+
+      - name: scorecard_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__scorecard_name") }}
+
+      - name: scorecard_pass_rate
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__scorecard_pass_rate") }}
+
+      - name: workload_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__workload_name") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__updated_at") }}
+
+      - name: support_team_lead
+        description: |
+          {{ doc("zendesk_support_deel_users__support_team_lead") }}
+
+      - name: pod_affiliation
+        description: |
+          {{ doc("zendesk_support_deel_users__pod_affiliation") }}
+
+      - name: agent_age
+        description: |
+          {{ doc("zendesk_support_deel_users__user_age") }}
+
+      - name: agent_cohort
+        description: |
+          {{ doc("zendesk_support_deel_users__agent_cohort") }}

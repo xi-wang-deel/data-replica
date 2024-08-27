@@ -44,6 +44,13 @@ ticket_comments as (
     where role = 'agent'
 ),
 
+intryc_qa_evaluations as (
+    select *
+    from {{ ref('int_intryc_evaluations') }}
+    -- qualify to deduplicate ZD tickets
+    qualify row_number() over (partition by zendesk_ticket_id order by score asc, created_at desc) = 1
+),
+
 date_spine as (
     select *
     from {{ ref('dim_date') }}
@@ -106,8 +113,20 @@ solved_tickets as ( -- aggregates solved ticket counts and flags on a ticket x a
 
     where
         event_starting_value_name = 'solved'
-        -- captures tickets that are moved straight to 'closed' and skip 'solved'
-    --         or (previous_field_value != 'solved' and event_starting_value_name = 'closed')
+
+    group by all
+),
+
+reopened_tickets as ( -- aggregates reopened ticket counts and flags on a ticket x day level
+    select
+        ticket_id,
+        date_trunc('day', event_started_at) as reopened_date,
+        count(event_starting_value_activity_rank_asc is not null) as times_reopened
+    from
+        tickets_status_history
+
+    where
+        event_starting_value_name = 'reopened'
 
     group by all
 ),
@@ -123,6 +142,18 @@ ticket_comment_count as (
     from
         ticket_comments
     group by all
+),
+
+ticket_qa_scores as ( -- gets ticket QA evaluation scores for agent
+    select
+        zendesk_ticket_id as ticket_id,
+        reviewee_zendesk_user_id,
+        date_trunc('day', completed_at) as qa_completed_date,
+        is_passed as is_qa_passed,
+        score as qa_score
+
+    from
+        intryc_qa_evaluations
 ),
 
 end_date as ( -- assigns an "end date" to a ticket.
@@ -233,6 +264,13 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         comment_created_date as date
     from
         ticket_comment_count
+    union
+    select
+        ticket_id,
+        reviewee_zendesk_user_id::string as user_id,
+        qa_completed_date as date
+    from
+        ticket_qa_scores
 ),
 
 final as (
@@ -268,6 +306,7 @@ final as (
         iff(date_spine.date >= t.first_escalated_date, datediff('days', t.first_escalated_date, date_spine.date), null) as days_since_first_escalated, -- to be migrated to int_tickets_daily
         iff(date_spine.date >= t.tagged_no_activity_for_3_days_date, datediff('days', t.tagged_no_activity_for_3_days_date, date_spine.date), null)
             as days_since_first_tagged_no_activity_for_3_days,-- to be migrated to int_tickets_daily
+        coalesce(r.times_reopened, 0) as ticket_times_reopened,
         coalesce(sla.first_reply_breach_count, 0) as first_reply_breach_count_by_agent,
         coalesce(sla.next_reply_breach_count, 0) as next_reply_breach_count_by_agent,
         coalesce(sla.requester_wait_time_breach_count, 0) as requester_wait_time_breach_count_by_agent,
@@ -280,6 +319,7 @@ final as (
             t.csat_inserted_date = date_spine.date and t.csat_user_id = ta.user_id,
             t.agent_csat_score, null
         ) as ticket_csat_score_for_agent,
+        qa.qa_score as agent_qa_score,
 
         -- Booleans
         (t.created_date = date_spine.date) as is_ticket_created,
@@ -288,13 +328,20 @@ final as (
         iff(
             t.first_escalated_date = date_spine.date and t.first_escalation_assignee_id = ta.user_id,
             true, false
-        ) as is_first_escalated_by_agent
+        ) as is_first_escalated_by_agent,
+        (qa.ticket_id is not null) as has_qa,
+        qa.is_qa_passed
 
     from
         date_spine
         -- ensures that ticket ids are only joined on the days between the start and end date
         left join tickets as t
             on date_spine.date between date(t.custom_start_date) and date(t.custom_end_date)
+        -- joins the ticket reopenings on the days when it happened
+        left join reopened_tickets as r
+            on
+                t.ticket_id = r.ticket_id
+                and date_spine.date = r.reopened_date
         -- joins the user ids onto the tickets on the days when an activity for that user has happened
         left join ticket_activity_joined as ta
             on
@@ -324,6 +371,12 @@ final as (
                 t.ticket_id = comments.ticket_id
                 and date_spine.date = comments.comment_created_date
                 and ta.user_id = comments.commenter_user_id
+        -- joins QA scores for each ticket x user on the day that it happened
+        left join ticket_qa_scores as qa
+            on
+                t.ticket_id = qa.ticket_id
+                and date_spine.date = qa.qa_completed_date
+                and ta.user_id = qa.reviewee_zendesk_user_id
         -- joins the ticket state EOD for each day that its active (between the valid from and valid to dates)
         left join last_daily_updates as daily_update
             on

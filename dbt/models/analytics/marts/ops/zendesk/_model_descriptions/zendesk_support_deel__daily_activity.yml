@@ -1,14 +1,137 @@
 version: 2
 
 models:
-  - name: zendesk_support_deel__daily_activity
-    description: |
-      Data Owner: Javier Gamboa [Central Ops]
 
-      Model Description:
+  - name: zendesk_support_deel__daily_activity
+    config:
+      group: ops
+    description:  |
+        
+        Ticket Daily Activity model on a ticket x day granularity.
+        This model aggregates actions on a ticket on the day that they happened, as well as tracking the status, assignee and group at the end of each day.
+
     columns:
+      - name: assigned_agent_id
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_assigned_agent_id") }}
+
+      - name: assigned_group_id
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_id") }}
+
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+
+      - name: assigned_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_assigned_agent_name") }}
+
+      - name: d_day_number
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__d_day_number") }}
+
+      - name: days_since_created
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_created") }}
+
+      - name: days_since_first_escalated
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_escalated") }}
+
+      - name: days_since_first_tagged_no_activity_for_3_days
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_tagged_no_activity_for_3_days") }}
+
+      - name: group_assigned
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_name") }}
+
+      - name: group_assigned_category
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_category") }}
+
+      - name: has_been_transferred_from_another_group
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__has_been_transferred_from_another_group") }}
+
+      - name: has_been_transferred_from_another_group_category
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__has_been_transferred_from_another_group_category") }}
+
+      - name: has_tpt_sla_breach
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__has_tpt_sla_breach") }}
+
+      - name: is_backlog
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__is_backlog") }}
+
+      - name: is_closed
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__is_closed") }}
+
+      - name: is_created
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__is_ticket_created") }}
+
+      - name: is_frt_breached
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__is_frt_breached") }}
+
+      - name: is_nrt_breached
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__is_nrt_breached") }}
+
+      - name: is_reopened_today
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__is_reopened_today") }}
+
+      - name: is_solved_today
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__is_solved_today") }}
+
+      - name: is_tpt_breached
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__is_tpt_breached") }}
+
+      - name: is_transferred_to_another_group_category_tomorrow
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__is_transferred_to_another_group_category_tomorrow") }}
+
+      - name: is_transferred_to_another_group_tomorrow
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__is_transferred_to_another_group_tomorrow") }}
+
       - name: key
-        description: 'Primary Key'
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__key") }}
         data_tests:
-          - unique
           - not_null
+          - unique
+
+      - name: status
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_status") }}
+
+      - name: times_reopened_today
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__times_reopened_today") }}
+
+      - name: d_date
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__d_date") }}
+
+
+      - name: total_assignee_changes_to_date
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__total_assignee_changes_to_date") }}
+
+      - name: total_distinct_assignees_to_date
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__total_distinct_assignees_to_date") }}
+
+      - name: total_handlings_to_date
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__total_handlings_to_date") }}
+

@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: simplesat_hrx_nps_surveys
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
-
-      Slack Channel ID:
 
       OPS Owner: Albert Luque
 
@@ -41,15 +41,15 @@ models:
 
       - name: profile_id
         description: |
-          {{ doc("simplesat_simplesat__profile_id") }}
+          {{ doc("int_simplesat__hrx_nps_surveys__profile_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("simplesat_simplesat__organization_id") }}
+          {{ doc("int_simplesat__hrx_nps_surveys__organization_id") }}
 
       - name: contract_id
         description: |
-          {{ doc("simplesat_simplesat__contract_id") }}
+          {{ doc("int_simplesat__hrx_nps_surveys__contract_id") }}
 
       - name: zd_user_id
         description: |
@@ -73,11 +73,11 @@ models:
 
       - name: previous_customer_session
         description: |
-          {{ doc("stg_simplesat_simplesat__session") }}
+          {{ doc("int_simplesat__hrx_nps_surveys__previous_customer_session") }}
 
       - name: previous_customer_sentiment
         description: |
-          {{ doc("stg_simplesat_simplesat__sentiment") }}
+          {{ doc("int_simplesat__hrx_nps_surveys__previous_customer_sentiment") }}
 
       - name: channel
         description: |
@@ -137,7 +137,7 @@ models:
 
       - name: survey_profile_type
         description: |
-          {{ doc("simplesat_hrx_nps_surveys__survey_profile_type") }}
+          {{ doc("int_simplesat__hrx_nps_surveys__survey_profile_type") }}
 
       - name: organization_name
         description: |

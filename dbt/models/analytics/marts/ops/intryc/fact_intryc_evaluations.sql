@@ -7,10 +7,10 @@
     tags = ['daily']
 ) }}
 
-with zd_users as (--CTE to get users details
+with intryc_evaluations as (--CTE to get users details
     select *
     from
-        {{ ref('int_zendesk_support_deel__users') }}
+        {{ ref('int_intryc_evaluations') }}
 ),
 
 org_chart_relationships as (--CTE to get users TLs details
@@ -41,9 +41,9 @@ final as (
         org.department as reviewee_department,
         org.manager_deel_work_email as reviewee_direct_manager_email,
         org.manager_name as reviewee_direct_manager_name,
-        zdu.pod_affiliation,
-        zdu.user_age as agent_age,
-        zdu.agent_cohort,
+        ev.pod_affiliation,
+        ev.agent_age,
+        ev.agent_cohort,
 
         -- Numerics
         ev.scorecard_pass_rate,
@@ -62,9 +62,7 @@ final as (
     -- Semi-structured data
 
     from
-        {{ ref('stg_intryc_deel__evaluations') }} as ev
-        left join zd_users as zdu
-            on ev.reviewee_email = zdu.email
+        intryc_evaluations as ev
         left join org_chart_relationships as org
             on ev.reviewee_email = org.deel_work_email
 )
