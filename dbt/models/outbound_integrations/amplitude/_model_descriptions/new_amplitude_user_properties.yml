@@ -19,10 +19,10 @@ models:
     columns:
       - name: user_id
         description: |
-          {{ doc("new_amplitude_users__user_uuid") }}
+          {{ doc("new_amplitude_user_properties__user_uuid") }}
         data_tests:
           - not_null
 
       - name: user_properties
         description: |
-          {{ doc("new_amplitude_users__user_properties") }}
+          {{ doc("new_amplitude_user_properties__user_properties") }}

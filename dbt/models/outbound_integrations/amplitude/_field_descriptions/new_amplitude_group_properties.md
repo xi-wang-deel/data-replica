@@ -1,20 +1,20 @@
 # new_amplitude_group_properties
 
-{% docs new_amplitude_users__profile_uuid %}
+{% docs new_amplitude_group_properties__profile_uuid %}
 Front-end id used in the app for user profiles, that uniquely corresponds to a profile_id 
 which is used in the back-end, in models like the dim_profile.
 The change from profile_id to profile_uuid happened on December 6, 2023.
 {% enddocs %}
 
-{% docs new_amplitude_users__profile_type %}
+{% docs new_amplitude_group_properties__profile_type %}
 The worker type (employee, contractor, client, etc) of a specific profile under an user account
 {% enddocs %}
 
-{% docs new_amplitude_users__is_employee %}
+{% docs new_amplitude_group_properties__is_employee %}
 If a specific worker profile is of the employee type or not.
 {% enddocs %}
 
-{% docs new_amplitude_users__group_properties %}
+{% docs new_amplitude_group_properties__group_properties %}
 A dictionary to map status to value, based on dim_profile, dim_organization and fact_contracts data:
 {
     team_status: team_status,
@@ -37,21 +37,7 @@ A dictionary to map status to value, based on dim_profile, dim_organization and 
     is_organization_churned: is_churn,
     global_payroll_enabled: is_global_payroll_enabled,
     is_deel_card_user: is_deel_card_user,
-    cs_customer_tier: cs_customer_tier
-}
-{% enddocs %}
-
-# new_amplitude_user_properties
-
-{% docs new_amplitude_users__user_uuid %}
-Front-end id used in the app for user accounts, that uniquely corresponds to a user_id 
-which is used in the back-end,in models like the dim_user.
-The change from user_id to user_uuid happened on December 6, 2023.
-{% enddocs %}
-
-{% docs new_amplitude_users__user_properties %}
-A dictionary to map status to value, based on dim_user:
-{
-    hashed_email: hashed_email
+    cs_customer_tier: cs_customer_tier,
+    is_deel_employee: is_deel_employee
 }
 {% enddocs %}

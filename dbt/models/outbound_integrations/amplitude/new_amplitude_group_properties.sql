@@ -146,7 +146,8 @@ final as (
             'is_organization_churned', organizations.is_churn,
             'global_payroll_enabled', profiles.is_global_payroll_enabled,
             'is_deel_card_user', profiles.is_deel_card_user,
-            'cs_customer_tier', organizations.cs_customer_tier
+            'cs_customer_tier', organizations.cs_customer_tier,
+            'is_deel_employee', profiles.is_deel_employee
         ) as group_properties,
         current_timestamp as updated_at
     from

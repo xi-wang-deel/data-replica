@@ -18,19 +18,19 @@ models:
     columns:
       - name: profile_type
         description: |
-          {{ doc("new_amplitude_users__profile_type") }}
+          {{ doc("new_amplitude_group_properties__profile_type") }}
 
       - name: profile_id
         description: |
-          {{ doc("new_amplitude_users__profile_uuid") }}
+          {{ doc("new_amplitude_group_properties__profile_uuid") }}
         data_tests:
           - unique
           - not_null
 
       - name: is_employee
         description: |
-          {{ doc("new_amplitude_users__is_employee") }}
+          {{ doc("new_amplitude_group_properties__is_employee") }}
 
       - name: group_properties
         description: |
-          {{ doc("new_amplitude_users__group_properties") }}
+          {{ doc("new_amplitude_group_properties__group_properties") }}
