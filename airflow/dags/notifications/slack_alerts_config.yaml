@@ -484,6 +484,15 @@
     Contracts Activity QC Check
   query_path: alert_queries/contracts_activity_qc_comparison.sql
 
+- name: contracts_activity_is_month_last_day_or_now
+  owner: Isin Pesch
+  type: send_query_results
+  schedule_interval: '10 11 * * *'
+  channel: C06H94K2XQW
+  message: |
+    Contracts Activity is_month_last_day_or_now check
+  query_path: alert_queries/contracts_activity_is_month_last_day_or_now.sql
+
 - name: no_compliance_issue_for_country_ever
   owner: Hannah Webb
   type: send_query_results_loop
