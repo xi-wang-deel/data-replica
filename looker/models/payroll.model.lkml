@@ -1507,3 +1507,25 @@ explore: fact_us_tax_registrations {
   }
 
 }
+
+explore: fact_payroll_processing {
+  label: "Contracts Level Payroll Processing"
+  view_label: "» Contracts Level Payroll Processing"
+  description: "This table centralizes the main information related to the payroll cycle at contract level from various data sources. The table contains data on gross to net (G2N) reports, payment requests, payslips and payroll cycle dimensions."
+
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_processing.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_organization  {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+}
