@@ -79,7 +79,7 @@ dag = DAG(
 )
 
 start_task = DummyOperator(task_id='start_task', dag=dag)
-end_task = DummyOperator(task_id='end_task', dag=dag, trigger_rule="one_success")
+end_task = DummyOperator(task_id='end_task', dag=dag, trigger_rule="none_failed")
 
 download_manifest = PythonOperator(
     dag=dag,
@@ -134,4 +134,4 @@ anonymize_tables = AnonymizationOperator.partial(
 ).expand(table=get_anon_tables.output)
 
 start_task >> download_manifest >> deel_trigger >> dbt_build >> [contract_changes, delete_dups] >> end_task
-start_task >> deel_trigger >> get_anon_tables >> anonymize_tables >> end_task
+deel_trigger >> get_anon_tables >> anonymize_tables >> end_task

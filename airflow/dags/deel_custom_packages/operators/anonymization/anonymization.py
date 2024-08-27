@@ -91,14 +91,14 @@ class AnonymizationOperator(BaseOperator):
         self.primary_keys = json.loads(table["PRIMARY_KEYS"])
         self.cols_with_policy_list = json.loads(table["COLUMN_POLICIES"])
         self.cols_with_policy = []
-        self.cols_with_policy_rid = []
+        self.cols_with_policy_unhashed = []
         self.secure_policies = ("pii", "uii")
         for col in self.cols_with_policy_list:
             column_name = list(col.keys())[0]
             self.cols_with_policy.append(column_name)
             policy = list(col.values())[0]
             if policy in self.secure_policies:
-                self.cols_with_policy_rid.append(f"{column_name}_RID")
+                self.cols_with_policy_unhashed.append(f"{column_name}_UNHASHED")
         self.table_col_names = list(
             get_table_column_names(
                 warehouse=WAREHOUSE,
@@ -108,7 +108,7 @@ class AnonymizationOperator(BaseOperator):
             )
         )
         self.mapping_audit_cols = ["_mapping_created_at", "retention_valid_to"]
-        self.mapping_table_col_names = self.table_col_names + self.cols_with_policy_rid + self.mapping_audit_cols
+        self.mapping_table_col_names = self.table_col_names + self.cols_with_policy_unhashed + self.mapping_audit_cols
         self.analytics_rid_mapping = f"{ANALYTICS_DB}.security.rid_mapping"
         self.analytics_rid_mapping_cols = {
             "rid": "varchar",
@@ -133,16 +133,16 @@ class AnonymizationOperator(BaseOperator):
         for col in self.custom_columns:
             if col["policy"] in self.secure_policies:
                 self.cols_with_policy.append(col["name"])
-                self.cols_with_policy_rid.append(f"{col['name']}_RID")
+                self.cols_with_policy_unhashed.append(f"{col['name']}_UNHASHED")
                 self.cols_with_policy_list.append({col["name"].upper(): col["policy"]})
         self.custom_column_dict = {col["name"]: col["sql"] for col in self.custom_columns}
         self.mapping_table_col_names = (
             self.table_col_names +
-            self.cols_with_policy_rid +
+            self.cols_with_policy_unhashed +
             self.mapping_audit_cols +
             list(self.custom_column_dict.keys())
         )
-        self.anon_table_col_names = self.table_col_names + self.cols_with_policy_rid
+        self.anon_table_col_names = self.table_col_names
 
     def execute(self, context):
         ds = context['ds']
@@ -175,7 +175,7 @@ class AnonymizationOperator(BaseOperator):
         )
         new_cols = list(set(self.table_col_names) - new_mapping_cols)
         extended_dict = {
-            col: "VARCHAR" for col in self.cols_with_policy_rid + new_cols + list(self.custom_column_dict.keys())
+            col: "VARCHAR" for col in self.cols_with_policy_unhashed + new_cols + list(self.custom_column_dict.keys())
         }
         mapping_cols.update(extended_dict)
         for col, data_type in mapping_cols.items():
@@ -218,18 +218,19 @@ class AnonymizationOperator(BaseOperator):
             col_name = list(col.keys())[0]
             policy = list(col.values())[0]
             if policy in self.secure_policies:
-                data[f"{col_name}_RID"] = data[col_name].apply(
+                data[f"{col_name}_UNHASHED"] = data[col_name]
+                data[f"{col_name}"] = data[col_name].apply(
                     hash_data,
                     args=([get_or_create_table_salt(table_name=self.full_table_name)])
                 )
-        log.info(f"_rid columns for {self.full_table_name} successfully created")
+        log.info(f"hashed columns for {self.full_table_name} successfully created")
 
         log.info(f"copying data to {self.table_mapping_temp_df}")
         try:
-            with snowflake_connection(database="DEV_RAW") as con:
+            with snowflake_connection(database=RAW_DB) as con:
                 cursor = con.cursor()
                 cursor.execute(f"USE WAREHOUSE {WAREHOUSE}")
-                cursor.execute("USE DATABASE DEV_RAW")
+                cursor.execute(f"USE DATABASE {RAW_DB}")
                 cursor.execute(f"drop table if exists {self.table_mapping_temp_df}")
                 write_pandas(
                     conn=con,
@@ -357,8 +358,8 @@ class AnonymizationOperator(BaseOperator):
                 merge into {self.analytics_rid_mapping} as rid_mapping
                 using (
                     select
-                        {col}_rid as rid,
-                        {col} as unhashed_value,
+                        {col} as rid,
+                        {col}_unhashed as unhashed_value,
                         upper('{self.table_mapping}') as source_table,
                         upper('{col}') as source_column
                     from {self.table_mapping}
@@ -376,7 +377,7 @@ class AnonymizationOperator(BaseOperator):
             f"""
             create or replace table {self.anaytics_table_mapping} as (
                 select
-                    {", ".join(self.primary_keys + self.cols_with_policy + self.cols_with_policy_rid)}
+                    {", ".join(self.primary_keys + self.cols_with_policy + self.cols_with_policy_unhashed)}
                 from {self.table_mapping}
                 where retention_valid_to IS NULL
             )
@@ -405,14 +406,9 @@ class AnonymizationOperator(BaseOperator):
         )
         new_cols = list(set(self.table_col_names) - anon_cols)
 
-        for col in self.cols_with_policy_rid + new_cols:
-            queries.append(f"alter table {self.table_anon} add column if not exists {col} VARCHAR")
-        if drop_pii:
-            log.info(f"creating anon table for {self.full_table_name.lower()} - dropiing pii columns")
-            for col in self.cols_with_policy:
-                queries.append(f"alter table {self.table_anon}  drop column if exists {col}")
-                self.anon_table_col_names = list(set(self.anon_table_col_names) - set(self.cols_with_policy))
-
+        if new_cols:
+            for col in new_cols:
+                queries.append(f"alter table {self.table_anon} add column if not exists {col} VARCHAR")
         execute_query(queries, warehouse=WAREHOUSE)
         log.info(f"creating anon table for {self.full_table_name.lower()} successful")
 
@@ -420,8 +416,7 @@ class AnonymizationOperator(BaseOperator):
         """
         loads _anon table from the _mapping table
         """
-        execute_query(
-            f"""
+        merge_query = f"""
             merge into {self.table_anon} as anon
             using {self.table_mapping} mapping
             on
@@ -433,9 +428,8 @@ class AnonymizationOperator(BaseOperator):
             when not matched then
                 insert ({", ".join(self.anon_table_col_names)})
                 values ({", ".join(["mapping." + col for col in self.anon_table_col_names])})
-            """,
-            warehouse=WAREHOUSE
-        )
+            """
+        execute_query(merge_query, warehouse=WAREHOUSE)
 
     def _test_anonymization(self, ds) -> None:
         """

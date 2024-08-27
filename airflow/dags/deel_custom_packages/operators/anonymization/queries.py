@@ -182,9 +182,9 @@ class AnonQueries():
                 {% for col in cols_with_policy %}
                     select
                     '{{ col }}' as column_name,
-                    count(distinct {{ col ~ '_rid' }}) as unique_records
+                    count(distinct {{ col }}) as unique_records
                 from {{ table_anon }}
-                where {{ col ~ '_rid' }} is not null
+                where {{ col }} is not null
                 {% if not loop.last %} union all {% endif %}
                 {% endfor %}
             )
@@ -233,7 +233,7 @@ class AnonQueries():
         )
         queries.append(
             {
-                "query_name": "check uniqueness of RID in the analytics_rid_mapping table",
+                "query_name": "check uniqueness of RID in the analytics rid_mapping table",
                 "query": rendered_unique_rid_mapping
             }
         )
