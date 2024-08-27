@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: fact_us_tax_registrations
+    config:
+      group: payroll
+    description: |
+      This fact tables is storing US tax registration and the data associated with each field of each registration.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_us_tax_registrations__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: agency_id
+        description: |
+          {{ doc("fact_us_tax_registrations__agency_id") }}
+
+      - name: entity_registration_id
+        description: |
+          {{ doc("fact_us_tax_registrations__entity_registration_id") }}
+
+      - name: field_id
+        description: |
+          {{ doc("fact_us_tax_registrations__field_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_us_tax_registrations__legal_entity_id") }}
+
+      - name: agency_name
+        description: |
+          {{ doc("fact_us_tax_registrations__agency_name") }}
+
+      - name: data_type
+        description: |
+          {{ doc("fact_us_tax_registrations__data_type") }}
+
+      - name: field_description
+        description: |
+          {{ doc("fact_us_tax_registrations__field_description") }}
+
+      - name: field_name
+        description: |
+          {{ doc("fact_us_tax_registrations__field_name") }}
+
+      - name: field_value
+        description: |
+          {{ doc("fact_us_tax_registrations__field_value") }}
+
+      - name: registration_status
+        description: |
+          {{ doc("fact_us_tax_registrations__registration_status") }}
+
+      - name: last_value_input_at
+        description: |
+          {{ doc("fact_us_tax_registrations__last_value_input_at") }}
+
+      - name: registration_created_at
+        description: |
+          {{ doc("fact_us_tax_registrations__registration_created_at") }}
+
+      - name: tax_registration_state
+        description: |
+          {{ doc("fact_us_tax_registrations__tax_registration_state") }}
+
+      - name: days_since_first_cycle
+        description: |
+          {{ doc("fact_us_tax_registrations__days_since_first_cycle") }}
+
+      - name: count_current_active_contracts
+        description: |
+          {{ doc("fact_us_tax_registrations__count_current_active_contracts") }}
+
+      - name: count_total_contracts_alltime
+        description: |
+          {{ doc("fact_us_tax_registrations__count_total_contracts_alltime") }}
+
