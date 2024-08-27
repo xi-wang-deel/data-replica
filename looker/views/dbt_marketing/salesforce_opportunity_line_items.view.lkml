@@ -253,7 +253,9 @@ view: salesforce_opportunity_line_items {
 
   dimension: product_code_grouped {
     type: string
-    sql: case when ${product_code} in ('GP', 'EOR', 'IC', 'SHD') then ${product_code} else 'OTHER' end ;;
+    sql: case when ${product_code} in ('MOB-EOR', 'MOB-SA') then 'MOB'
+              when ${product_code} in ('GP', 'EOR', 'IC', 'SHD') then ${product_code}
+        else 'OTHER' end ;;
   }
 
   measure: num_line_items {
