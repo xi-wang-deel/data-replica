@@ -13,7 +13,9 @@ with emails as (
         sum(number_of_sends) as email_sends,
         sum(number_of_deliveries) as email_delivered,
         sum(number_of_opens) as email_opens,
+        sum(unique_email_opens_in_campaign_all_time) as unique_email_opens_in_campaign_all_time,
         sum(number_of_clicks) as email_clicks,
+        sum(unique_email_clicks_in_campaign_all_time) as unique_email_clicks_in_campaign_all_time,
         sum(number_of_unsubscribes) as email_unsubscribes
     from
         {{ ref('int_braze_emails') }}
@@ -44,7 +46,9 @@ combine_email_banner as (
         coalesce(emails.email_sends, 0) as email_sends,
         coalesce(emails.email_delivered, 0) as email_delivered,
         coalesce(emails.email_opens, 0) as email_opens,
+        coalesce(emails.unique_email_opens_in_campaign_all_time, 0) as unique_email_opens_in_campaign_all_time,
         coalesce(emails.email_clicks, 0) as email_clicks,
+        coalesce(emails.unique_email_clicks_in_campaign_all_time, 0) as unique_email_clicks_in_campaign_all_time,
         coalesce(emails.email_unsubscribes, 0) as email_unsubscribes,
         coalesce(banners.banner_sends, 0) as banner_sends,
         coalesce(banners.banner_impressions, 0) as banner_impressions,

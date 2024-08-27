@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: braze_performance
+    config:
+      group: marketing
     description: |
       Data Owner: Gavin Friel
       
@@ -28,9 +30,17 @@ models:
         description: |
           {{ doc('braze_performance__email_opens') }}
 
+      - name: unique_email_opens_in_campaign_all_time
+        description: |
+          {{ doc('int_braze_email__unique_email_opens_in_campaign_all_time') }}
+
       - name: email_clicks
         description: |
           {{ doc('braze_performance__email_clicks') }}
+
+      - name: unique_email_clicks_in_campaign_all_time
+        description: |
+          {{ doc('int_braze_email__unique_email_clicks_in_campaign_all_time') }}
 
       - name: email_unsubscribes
         description: |
