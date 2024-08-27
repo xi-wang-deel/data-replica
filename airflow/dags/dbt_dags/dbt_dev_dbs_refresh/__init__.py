@@ -77,8 +77,8 @@ def main():
         s3_bucket = Variable.get("s3_bucket")
         s3 = S3Interface()
         latest_version = get_latest_manifest_version(s3_bucket, prefix, file_name)
-        version_id = Variable.get("s3_manifest_version_id", latest_version)
-        extra_args = {"VersionId": version_id}
+        version_id = Variable.get("s3_manifest_version_id")
+        extra_args = {"VersionId": version_id if version_id else latest_version}
         dbt_command = ["build", "--select", "state:modified", "--state", dest_dir]
 
         set_environment_variables()
