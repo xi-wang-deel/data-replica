@@ -10,6 +10,7 @@
 with final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['p.vendor_payment_id', 'b.vendor_bill_id','c.vendor_credit_id','p.created_at']) }} as unique_key,
         p.vendor_payment_id,
         b.vendor_bill_id,
         c.vendor_credit_id,

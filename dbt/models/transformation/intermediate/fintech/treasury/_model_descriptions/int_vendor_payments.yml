@@ -9,6 +9,13 @@ models:
       pulling together a central table for vendor payments and link to vendor bills or vendor credits
 
     columns:
+      - name: unique_key
+        description: |
+            {{ doc("int_vendor_payments__unique_key") }}
+        data_tests:
+            - unique
+            - not_null
+
       - name: ap_mapping_id
         description: |
           {{ doc("int_vendor_payments__ap_mapping_id") }}
@@ -56,9 +63,6 @@ models:
       - name: vendor_payment_id
         description: |
           {{ doc("int_vendor_payments__vendor_payment_id") }}
-        tests:
-          - unique
-          - not_null
 
       - name: amount_total_from_bills
         description: |

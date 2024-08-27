@@ -123,3 +123,7 @@ The timestamp when the row was updated
 {% docs int_vendor_payments___fivetran_synced %}
 The UTC timestamp when Fivetran last successfully synced the row.
 {% enddocs %}
+
+{% docs int_vendor_payments__unique_key %}
+surrogate key for vendor_payment_id , bill_id and credit_id
+{% enddocs %}

@@ -12,6 +12,8 @@
 
 with final as (
     select
+        --IDs
+        unique_key,
         vendor_payment_id,
         vendor_bill_id,
         vendor_credit_id,
