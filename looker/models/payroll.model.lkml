@@ -1486,3 +1486,24 @@ explore: derived_third_parties_missing_by_entity {
   }
 
 }
+
+explore: fact_us_tax_registrations {
+  label: "US Tax Registrations"
+  view_label: "» US Tax Registrations"
+  description: "Explore with information about US tax registration and the data associated with each field of each registration."
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_us_tax_registrations.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_organization  {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+}
