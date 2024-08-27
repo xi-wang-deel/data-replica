@@ -79,7 +79,7 @@ base_contracts as (
         contract.job_title_name as job_title,
         b_team.organization_id,
         lower(emp_profile.email) as employee_email,
-        lower(contract.invited_client_email) as invited_email,
+        -- For PEO, invited_client_email actually refers to the invited worker email
         emp_profile.created_at as employee_profile_created_at,
         contract.contractor_profile_id is not null as is_employee_profile_created,
         peo_contracts.prism_employee_id is not null as is_prism_employee_profile_created,
@@ -147,30 +147,6 @@ i9_section2 as (
         updated_at as i9section2_updated_at
 
     from {{ ref('stg_deel_public__i9_sections_2') }}
-),
-
-email_invitation as (
-    select
-        lower(email_address) as email_address,
-        email_created_at
-
-    from {{ ref('stg_aws_emails') }}
-    where email_template_name = 'PEO_EMPLOYEE_SIGNUP_INVITATION'
-    qualify row_number() over (partition by lower(email_address) order by email_created_at) = 1
-),
-
-email_invitation_alt as ( -- Alternative CTE to retrieve email invitations in case the previous CTE doesn't work
-
-    select
-        contract_id,
-        min_by(email_address, created_at) as email_address,
-        min(created_at) as email_created_at
-    from {{ ref('stg_deel_public__contract_events') }}
-    where
-        type = 'EMAIL_SENT'
-        and payload_type = 'PEO_EMPLOYEE_SIGNUP_INVITATION'
-    group by 1
-
 ),
 
 compliance_documents as (
@@ -283,48 +259,6 @@ vitally_accounts as (
         {{ ref('stg_vitally_deel__accounts') }} as accounts
         left join {{ ref('stg_deel_public__profile') }} as profile
             on accounts.poc_profile_id = profile.profile_id
-),
-
-onboarding_steps as (
-    select
-        base_contracts.deel_contract_id,
-        max(case when onboarding_steps.name = 'add_bank_details' then onboarding_steps.status end) as bank_details_status,
-        max(
-            case
-                when
-                    onboarding_steps.name = 'add_bank_details' and onboarding_steps.status = 'done'
-                    then coalesce(st.created_at, onboarding_steps.ended_at)
-            end
-        )
-            as step_bank_details_completed_at,
-        max(case when onboarding_steps.name = 'additional_details' then onboarding_steps.status end) as additional_details_status,
-        max(
-            case
-                when
-                    onboarding_steps.name = 'additional_details' and onboarding_steps.status = 'done'
-                    then coalesce(st.created_at, onboarding_steps.ended_at)
-            end
-        )
-            as step_additional_details_completed_at,
-        max(case when onboarding_steps.name = 'upload_compliance_documents' then onboarding_steps.status end) as compliance_documents_status,
-        max(
-            case
-                when
-                    onboarding_steps.name = 'upload_compliance_documents' and onboarding_steps.status = 'done'
-                    then coalesce(st.created_at, onboarding_steps.ended_at)
-            end
-        )
-            as step_compliance_documents_completed_at
-
-    from
-        base_contracts
-        left join {{ ref('stg_deel_public__employee_onboarding_steps') }} as onboarding_steps
-            on base_contracts.deel_contract_id = onboarding_steps.contract_id
-        left join {{ ref('stg_deel_public__employee_onboarding_steps_statuses') }} as st
-            on
-                onboarding_steps.employee_onboarding_step_id = st.employee_onboarding_step_id
-                and st.status = 'done'
-    group by 1
 ),
 
 peo_contract_history as (
@@ -474,7 +408,6 @@ final as (
         base_contracts.admin_contract_status,
         base_contracts.job_title,
         base_contracts.employee_email,
-        base_contracts.invited_email,
         base_contracts.client_name,
 
         peo_employees.employee_emergency_contact_phone,
@@ -512,6 +445,8 @@ final as (
 
         pfua.previous_address,
 
+        inv.invited_worker_email as invited_email,
+
         -- Numerics
 
         -- Booleans
@@ -523,8 +458,7 @@ final as (
         peo_employees.has_accepted_electronic_consent_fill,
         peo_employees.is_waiting_for_ssn,
 
-        coalesce(email_invitation2.email_address, email_invitation.email_address, email_invitation_alt.email_address) is not null
-            as is_employee_invited_to_deel,
+        inv.invited_worker_email is not null as is_employee_invited_to_deel,
         iff(onboarding_steps.additional_details_status = 'done', true, false) as has_additional_details_submitted,
         iff(onboarding_steps.bank_details_status = 'done', true, false) as has_bank_details_submitted,
 
@@ -593,12 +527,12 @@ final as (
 
         msa.msa_client_signed_at as peo_csa_signed_at,
 
-        onboarding_steps.step_bank_details_completed_at,
-        onboarding_steps.step_additional_details_completed_at,
-        onboarding_steps.step_compliance_documents_completed_at,
+        onboarding_steps.sign_up_completed_at as step_sign_up_completed_at,
+        onboarding_steps.bank_details_completed_at as step_bank_details_completed_at,
+        onboarding_steps.additional_details_completed_at as step_additional_details_completed_at,
+        onboarding_steps.compliance_docs_completed_at as step_compliance_docs_completed_at,
 
-        least_ignore_nulls(email_invitation.email_created_at, email_invitation2.email_created_at, email_invitation_alt.email_created_at)
-            as invitation_email_sent_at,
+        inv.worker_invited_at as invitation_email_sent_at,
 
         coalesce(ue.services_selected_timestamp, pp.services_selected_at) as services_selected_timestamp,
         coalesce(ue.ghq_started_timestamp, pp.ghq_started_at) as ghq_started_timestamp,
@@ -614,12 +548,6 @@ final as (
             on base_contracts.deel_contract_id = i9sec1.contract_id
         left join i9_section2 as i9sec2
             on base_contracts.deel_contract_id = i9sec2.contract_id
-        left join email_invitation
-            on base_contracts.employee_email = email_invitation.email_address
-        left join email_invitation as email_invitation2
-            on base_contracts.invited_email = email_invitation2.email_address
-        left join email_invitation_alt
-            on base_contracts.deel_contract_id = email_invitation_alt.contract_id
         left join compliance_documents_agg
             on base_contracts.deel_contract_id = compliance_documents_agg.deel_contract_id
         left join peo_documents
@@ -628,8 +556,8 @@ final as (
             on base_contracts.organization_id = organization.organization_id
         left join vitally_accounts
             on organization.organization_id = vitally_accounts.organization_id
-        left join onboarding_steps
-            on base_contracts.deel_contract_id = onboarding_steps.deel_contract_id
+        left join {{ ref('int_contract_onboarding_steps') }} as onboarding_steps
+            on base_contracts.deel_contract_id = onboarding_steps.contract_id
         left join {{ ref('stg_deel_public__i9_representative_invitations') }} as i9ri
             on base_contracts.deel_contract_id = i9ri.contract_id
         left join peo_fields_updated_at as pfua
@@ -650,6 +578,8 @@ final as (
             on base_contracts.organization_id = ue.last_organization_id
         left join {{ ref('int_peo_prospects') }} as pp
             on base_contracts.organization_id = pp.organization_id
+        left join {{ ref('int_contract_email_invitations') }} as inv
+            on base_contracts.deel_contract_id = inv.contract_id
 )
 
 select *

@@ -147,43 +147,6 @@ contract_action_events as (
     group by 1
 ),
 
-pivoted_onboarding_steps as (
-    select
-        eos.eor_contract_id,
-        max(case when eos.name = 'additional_details' then eos.status end) as step_additional_details,
-        max(case when eos.name = 'additional_details' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
-            as step_additional_details_completed_at,
-        max(case when eos.name = 'bank_details' then eos.status end) as step_bank_details,
-        max(case when eos.name = 'bank_details' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
-            as step_bank_details_completed_at,
-        max(case when eos.name = 'compliance_docs' then eos.status end) as step_compliance_docs,
-        max(case when eos.name = 'compliance_docs' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
-            as step_compliance_docs_completed_at,
-        max(case when eos.name = 'deposit' then eos.status end) as step_deposit,
-        max(case when eos.name = 'deposit' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end) as step_deposit_completed_at,
-        max(case when eos.name = 'sexual_harassment_training' then eos.status end) as step_sexual_harassment_training,
-        max(case when eos.name = 'sexual_harassment_training' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
-            as step_sexual_harassment_training_completed_at,
-        max(case when eos.name = 'sign_contract' then eos.status end) as step_sign_contract,
-        max(case when eos.name = 'sign_contract' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
-            as step_sign_contract_completed_at,
-        max(case when eos.name = 'sign_up' then eos.status end) as step_sign_up,
-        min(case when eos.name = 'sign_up' and eos.status = 'done' then eos.created_at end) as step_signup_at,
-        max(case when eos.name = 'sign_up' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end) as step_sign_up_completed_at,
-        max(case when eos.name = 'signing_bonus' then eos.status end) as step_signing_bonus,
-        max(case when eos.name = 'signing_bonus' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
-            as step_signing_bonus_completed_at,
-        max(case when eos.name = 'verify_your_identity' then eos.status end) as step_verify_your_identity,
-        max(case when eos.name = 'verify_your_identity' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
-            as step_verify_your_identity_completed_at
-    from {{ ref('stg_deel_public__employee_onboarding_steps') }} as eos
-        left join {{ ref('stg_deel_public__employee_onboarding_steps_statuses') }} as st
-            on
-                eos.employee_onboarding_step_id = st.employee_onboarding_step_id
-                and st.status = 'done'
-    group by 1
-),
-
 has_uptodate_bank_info as (
     select
         employee_profile_id,
@@ -554,7 +517,7 @@ final as (
 
         ec.is_early_invoice_enabled,
         tt.is_hourly,
-        empc.data['invitationSentDate']::datetime as invitation_sent_at,
+        mile.invitation_date as invitation_sent_at,
 
         -- SOW Data
         es.effective_date as sow_effective_date,
@@ -618,26 +581,26 @@ final as (
         end as time_quote_responded_to_client_signs_msa_hours,
 
         -- Employee Onboarding Steps
-        pos.step_additional_details,
-        pos.step_bank_details,
-        pos.step_compliance_docs,
-        pos.step_deposit,
-        pos.step_sexual_harassment_training,
-        pos.step_sign_contract,
-        pos.step_sign_up,
-        pos.step_signup_at,
-        pos.step_signing_bonus,
-        pos.step_verify_your_identity,
+        onb.additional_details_status as step_additional_details,
+        onb.bank_details_status as step_bank_details,
+        onb.compliance_docs_status as step_compliance_docs,
+        onb.deposit_status as step_deposit,
+        onb.sexual_harassment_training_status as step_sexual_harassment_training,
+        onb.sign_contract_status as step_sign_contract,
+        onb.sign_up_status as step_sign_up,
+        onb.sign_up_completed_at as step_signup_at,
+        onb.signing_bonus_status as step_signing_bonus,
+        onb.verify_your_identity_status as step_verify_your_identity,
 
-        pos.step_additional_details_completed_at,
-        pos.step_bank_details_completed_at,
-        pos.step_compliance_docs_completed_at,
-        pos.step_deposit_completed_at,
-        pos.step_sexual_harassment_training_completed_at,
-        pos.step_sign_contract_completed_at,
-        pos.step_sign_up_completed_at,
-        pos.step_signing_bonus_completed_at,
-        pos.step_verify_your_identity_completed_at,
+        onb.additional_details_completed_at as step_additional_details_completed_at,
+        onb.bank_details_completed_at as step_bank_details_completed_at,
+        onb.compliance_docs_completed_at as step_compliance_docs_completed_at,
+        onb.deposit_completed_at as step_deposit_completed_at,
+        onb.sexual_harassment_training_completed_at as step_sexual_harassment_training_completed_at,
+        onb.sign_contract_completed_at as step_sign_contract_completed_at,
+        onb.sign_up_completed_at as step_sign_up_completed_at,
+        onb.signing_bonus_completed_at as step_signing_bonus_completed_at,
+        onb.verify_your_identity_completed_at as step_verify_your_identity_completed_at,
 
         -- Adjustment Requests
         iff(eoradj.adjustments_needing_approval > 0, true, false) as has_adjs_to_approve,
@@ -850,8 +813,8 @@ final as (
             on ec.eor_id = epd.eor_id
         left join termination_end_date as ted
             on ec.eor_contract_id = ted.eor_contract_id
-        left join pivoted_onboarding_steps as pos
-            on ec.eor_contract_id = pos.eor_contract_id
+        left join {{ ref('int_contract_onboarding_steps') }} as onb
+            on ec.eor_contract_id = onb.eor_contract_id
         left join eor_adjustments as eoradj
             on ec.eor_contract_id = eoradj.eor_contract_id
         left join contract_requirements_summary as crs
@@ -897,7 +860,7 @@ final as (
         left join {{ ref('stg_deel_public__draft_quotes') }} as dq
             on ec.contract_id = dq.contract_id
         left join {{ ref('int_contract_milestone_dates') }} as mile
-            on c.contract_id = mile.contract_id
+            on ec.contract_id = mile.contract_id
         where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
         and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
 

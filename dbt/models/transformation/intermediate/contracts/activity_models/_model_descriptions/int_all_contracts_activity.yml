@@ -249,6 +249,26 @@ models:
         description: |
           {{ doc("int_contract_milestone_dates__worker_signed_at") }}
 
+      - name: invitation_date
+        description: |
+          {{ doc("int_contract_milestone_dates__invitation_date") }}
+
+      - name: sign_up_date
+        description: |
+          {{ doc("int_contract_milestone_dates__sign_up_date") }}
+
+      - name: additional_docs_submitted_date
+        description: |
+          {{ doc("int_contract_milestone_dates__additional_docs_submitted_date") }}
+
+      - name: compliance_docs_submitted_date
+        description: |
+          {{ doc("int_contract_milestone_dates__compliance_docs_submitted_date") }}
+
+      - name: bank_details_completed_date
+        description: |
+          {{ doc("int_contract_milestone_dates__bank_details_completed_date") }}
+
       - name: is_contract_created
         description: |
           {{ doc("int_contract_milestone_dates__is_contract_created") }}
@@ -260,6 +280,26 @@ models:
       - name: is_client_signature_completed_on_date
         description: |
           {{ doc("int_contract_milestone_dates__is_client_signature_completed_on_date") }}
+
+      - name: is_worker_invited_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_worker_invited_on_date") }}
+
+      - name: is_sign_up_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_sign_up_completed_on_date") }}
+
+      - name: is_additional_docs_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_additional_docs_completed_on_date") }}
+
+      - name: is_compliance_docs_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_compliance_docs_completed_on_date") }}
+
+      - name: is_bank_details_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_bank_details_completed_on_date") }}
 
       - name: last_work_date
         description: |
@@ -288,4 +328,3 @@ models:
       - name: worker_nationality
         description: |
           {{ doc("deel_public_hris_profiles__nationality") }}
-

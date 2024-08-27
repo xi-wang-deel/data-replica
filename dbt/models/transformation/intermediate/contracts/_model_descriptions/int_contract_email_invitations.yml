@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_contract_email_invitations
+    config:
+      group: contracts
+    description: |
+
+      Table consolidating dates wherein contracts were invited to Deel via Email. 
+      For contracts that received multiple invites, this table consolidates only the first invites sent per contract.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_email_invitations__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invited_worker_email
+        description: |
+          {{ doc("int_contract_email_invitations__invited_worker_email") }}
+
+      - name: invited_client_email
+        description: |
+          {{ doc("int_contract_email_invitations__invited_client_email") }}
+
+      - name: worker_invited_at
+        description: |
+          {{ doc("int_contract_email_invitations__worker_invited_at") }}
+
+      - name: client_invited_at
+        description: |
+          {{ doc("int_contract_email_invitations__client_invited_at") }}

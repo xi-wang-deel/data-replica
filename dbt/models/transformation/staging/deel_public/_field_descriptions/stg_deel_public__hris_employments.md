@@ -71,3 +71,11 @@ Date when the employment starts
 {% docs stg_deel_public__hris_employments__updated_at %}
 Date when the entry was last updated
 {% enddocs %}
+
+{% docs stg_deel_public__hris_employments__invitation_status %}
+Status of email invitation to worker
+{% enddocs %}
+
+{% docs stg_deel_public__hris_employments__invitation_send_at %}
+Timestamp when email invitation was sent or is scheduled to be sent to worker
+{% enddocs %}

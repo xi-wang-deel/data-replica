@@ -26,6 +26,12 @@ with all_contracts as (
             ct.termination_end_date, et.actual_end_date, c.completed_at, -- Logic for actual_end_date
             et.expected_end_date, c.completion_date) -- Logic for expected_end_date
             as end_date,
+        inv.worker_invited_at as invitation_date,
+        onb.sign_up_completed_at as sign_up_date,
+        onb.additional_details_completed_at as additional_docs_submitted_date,
+        onb.compliance_docs_completed_at as compliance_docs_submitted_date,
+        onb.bank_details_completed_at as bank_details_completed_date,
+        onb.sign_your_agreement_completed_at, -- Used for GP later on
         coalesce(ct.hris_termination_last_date_of_work, null) as last_work_date
     from {{ ref('stg_deel_public__contract') }} as c
         left join {{ ref('int_employment_terms') }} as et
@@ -34,6 +40,10 @@ with all_contracts as (
                 and et.is_active_employment_term
         left join {{ ref('int_contract_terminations') }} as ct
             on c.contract_id = ct.contract_id
+        left join {{ ref('int_contract_email_invitations') }} as inv
+            on c.contract_id = inv.contract_id
+        left join {{ ref('int_contract_onboarding_steps') }} as onb
+            on c.contract_id = onb.contract_id
 ),
 
 status_timestamps as (
@@ -41,19 +51,6 @@ status_timestamps as (
         contract_id,
         min(case when status = 'onboarded' then status_updated_at end) as status_onboarded_at
     from {{ ref('int_contract_statuses_history') }}
-    group by 1
-),
-
-pivoted_onboarding_steps as (
-    select
-        eos.contract_id,
-        max(case when eos.name = 'sign_your_agreement' and eos.status = 'done' then coalesce(st.created_at, eos.ended_at) end)
-            as step_sign_your_agreement_completed_at
-    from {{ ref('stg_deel_public__employee_onboarding_steps') }} as eos
-        left join {{ ref('stg_deel_public__employee_onboarding_steps_statuses') }} as st
-            on
-                eos.employee_onboarding_step_id = st.employee_onboarding_step_id
-                and st.status = 'done'
     group by 1
 ),
 
@@ -73,6 +70,11 @@ ic_activation_deactivation as (
         completed_at as deactivated_at,
         worker_signed_at,
         client_signed_at,
+        invitation_date,
+        sign_up_date,
+        additional_docs_submitted_date,
+        compliance_docs_submitted_date,
+        bank_details_completed_date,
         iff(completed_at is null and client_signed_at is not null and worker_signed_at is not null, true, false) as is_active_now
     from all_contracts
     where
@@ -136,6 +138,11 @@ eor_activation_deactivation as (
         end as deactivated_at,
         empc.worker_signed_at,
         c.client_signed_at,
+        c.invitation_date,
+        c.sign_up_date,
+        c.additional_docs_submitted_date,
+        c.compliance_docs_submitted_date,
+        c.bank_details_completed_date,
         iff(c.status = 'in_progress', true, false) as is_active_now
     from {{ ref('stg_deel_public__eor_contracts') }} as bec
         full outer join all_contracts as c
@@ -168,6 +175,11 @@ hris_activation_deactivation as (
         to_timestamp_ntz(case when c.completed_at <= current_timestamp() then c.completed_at end) as deactivated_at,
         c.worker_signed_at,
         c.client_signed_at,
+        c.invitation_date,
+        c.sign_up_date,
+        c.additional_docs_submitted_date,
+        c.compliance_docs_submitted_date,
+        c.bank_details_completed_date,
         iff((c.completed_at is null or c.completed_at > current_timestamp()) and c.created_at is not null, true, false) as is_active_now
     from all_contracts as c
     where
@@ -190,6 +202,11 @@ cmod_activation_deactivation as (
         to_timestamp_ntz(case when completed_at <= current_timestamp() then completed_at end) as deactivated_at,
         worker_signed_at,
         client_signed_at,
+        invitation_date,
+        sign_up_date,
+        additional_docs_submitted_date,
+        compliance_docs_submitted_date,
+        bank_details_completed_date,
         iff((completed_at is null or completed_at > current_timestamp()) and created_at is not null, true, false) as is_active_now
     from all_contracts
     where
@@ -211,16 +228,19 @@ gp_activation_deactivation as (
         to_timestamp_ntz(gp.first_cycle_start_date) as activated_at, -- activation date based on deel starts doing payroll
         to_timestamp_ntz(gp.last_cycle_end_date) as deactivated_at, -- deactivation date based on deel stops doing payroll
         -- Coalesce worker_signed_at date because either source may be null due to data capture issues. In theory, both have the same value.
-        to_timestamp_ntz(coalesce(pos.step_sign_your_agreement_completed_at, c.worker_signed_at)) as worker_signed_at,
+        to_timestamp_ntz(coalesce(c.sign_your_agreement_completed_at, c.worker_signed_at)) as worker_signed_at,
         to_timestamp_ntz(msa.msa_client_signed_at) as client_signed_at,
+        c.invitation_date,
+        c.sign_up_date,
+        c.additional_docs_submitted_date,
+        c.compliance_docs_submitted_date,
+        c.bank_details_completed_date,
         iff(current_timestamp() between gp.first_cycle_start_date and gp.last_cycle_end_date, true, false) as is_active_now
     from {{ ref('int_deel_employment_enriched') }} as gp
         full outer join all_contracts as c
             on gp.contract_oid = c.contract_oid
-        left join pivoted_onboarding_steps as pos
-            on gp.contract_id = pos.contract_id
         left join {{ ref('int_contract_msa') }} as msa
-            on gp.contract_id = msa.contract_id
+            on c.contract_id = msa.contract_id
     where
         c.contract_type_main = 'gp'
 ),
@@ -244,6 +264,11 @@ peo_activation_deactivation as (
         to_timestamp_ntz(peo.deactivated_at) as deactivated_at,
         to_timestamp_ntz(st.status_onboarded_at) as worker_signed_at,
         c.client_signed_at,
+        c.invitation_date,
+        c.sign_up_date,
+        c.additional_docs_submitted_date,
+        c.compliance_docs_submitted_date,
+        c.bank_details_completed_date,
         iff(peo.deactivated_at is null and peo.activated_at < current_timestamp, true, false) as is_active_now
     from {{ ref('stg_deel_peo__peo_contracts') }} as peo
         full outer join all_contracts as c
@@ -271,6 +296,11 @@ final as (
         deactivated_at,
         worker_signed_at,
         client_signed_at,
+        invitation_date,
+        sign_up_date,
+        additional_docs_submitted_date,
+        compliance_docs_submitted_date,
+        bank_details_completed_date,
         is_active_now
     from ic_activation_deactivation
 
@@ -291,6 +321,11 @@ final as (
         deactivated_at,
         worker_signed_at,
         client_signed_at,
+        invitation_date,
+        sign_up_date,
+        additional_docs_submitted_date,
+        compliance_docs_submitted_date,
+        bank_details_completed_date,
         is_active_now
     from eor_activation_deactivation
 
@@ -311,6 +346,11 @@ final as (
         deactivated_at,
         worker_signed_at,
         client_signed_at,
+        invitation_date,
+        sign_up_date,
+        additional_docs_submitted_date,
+        compliance_docs_submitted_date,
+        bank_details_completed_date,
         is_active_now
     from hris_activation_deactivation
 
@@ -331,6 +371,11 @@ final as (
         deactivated_at,
         worker_signed_at,
         client_signed_at,
+        invitation_date,
+        sign_up_date,
+        additional_docs_submitted_date,
+        compliance_docs_submitted_date,
+        bank_details_completed_date,
         is_active_now
     from cmod_activation_deactivation
 
@@ -351,6 +396,11 @@ final as (
         deactivated_at,
         worker_signed_at,
         client_signed_at,
+        invitation_date,
+        sign_up_date,
+        additional_docs_submitted_date,
+        compliance_docs_submitted_date,
+        bank_details_completed_date,
         is_active_now
     from gp_activation_deactivation
 
@@ -371,6 +421,11 @@ final as (
         deactivated_at,
         worker_signed_at,
         client_signed_at,
+        invitation_date,
+        sign_up_date,
+        additional_docs_submitted_date,
+        compliance_docs_submitted_date,
+        bank_details_completed_date,
         is_active_now
     from peo_activation_deactivation
 

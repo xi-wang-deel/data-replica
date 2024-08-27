@@ -70,6 +70,15 @@ models:
         description: |
           {{ doc("stg_deel_public__hris_employments__state") }}
 
+      - name: invitation_status
+        description: |
+          {{ doc("stg_deel_public__hris_employments__invitation_status") }}
+
+      - name: invitation_send_at
+        description: |
+          {{ doc("stg_deel_public__hris_employments__invitation_send_at") }}
+        
+
       - name: completion_date
         description: |
           {{ doc("stg_deel_public__hris_employments__completion_date") }}

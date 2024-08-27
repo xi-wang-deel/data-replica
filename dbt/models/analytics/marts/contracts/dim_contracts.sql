@@ -96,6 +96,11 @@ with final as (
         contracts.expected_end_date,
         contracts.actual_end_date,
         contracts.end_date,
+        contracts.invitation_date,
+        contracts.sign_up_date,
+        contracts.additional_docs_submitted_date,
+        contracts.compliance_docs_submitted_date,
+        contracts.bank_details_completed_date,
         contracts.updated_at,
 
         -- Contract IC specific info
@@ -196,7 +201,7 @@ with final as (
         contracts.worker_kyc,
         contracts.is_worker_invited,
         contracts.invited_worker_email,
-        contracts.ic_contractor_invited_at,
+        contracts.worker_invited_at,
         contracts.worker_signature,
         contracts.worker_signed_at,
         contracts.worker_created_at,

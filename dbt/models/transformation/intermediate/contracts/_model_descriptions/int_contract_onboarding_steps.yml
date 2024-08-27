@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: int_contract_onboarding_steps
+    config:
+      group: contracts
+    description: |
+
+      Table consolidating statuses and completion dates pertaining to onboarding steps for each contract
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_contract_onboarding_steps__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("int_contract_onboarding_steps__eor_contract_id") }}
+
+      - name: additional_details_status
+        description: |
+          {{ doc("int_contract_onboarding_steps__additional_details_status") }}
+
+      - name: bank_details_status
+        description: |
+          {{ doc("int_contract_onboarding_steps__bank_details_status") }}
+
+      - name: compliance_docs_status
+        description: |
+          {{ doc("int_contract_onboarding_steps__compliance_docs_status") }}
+
+      - name: deposit_status
+        description: |
+          {{ doc("int_contract_onboarding_steps__deposit_status") }}
+
+      - name: sexual_harassment_training_status
+        description: |
+          {{ doc("int_contract_onboarding_steps__sexual_harassment_training_status") }}
+
+      - name: sign_contract_status
+        description: |
+          {{ doc("int_contract_onboarding_steps__sign_contract_status") }}
+
+      - name: sign_up_status
+        description: |
+          {{ doc("int_contract_onboarding_steps__sign_up_status") }}
+
+      - name: sign_your_agreement_status
+        description: |
+          {{ doc("int_contract_onboarding_steps__sign_your_agreement_status") }}
+
+      - name: signing_bonus_status
+        description: |
+          {{ doc("int_contract_onboarding_steps__signing_bonus_status") }}
+
+      - name: verify_your_identity_status
+        description: |
+          {{ doc("int_contract_onboarding_steps__verify_your_identity_status") }}
+
+      - name: additional_details_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_steps__additional_details_completed_at") }}
+
+      - name: bank_details_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_steps__bank_details_completed_at") }}
+
+      - name: compliance_docs_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_steps__compliance_docs_completed_at") }}
+
+      - name: deposit_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_steps__deposit_completed_at") }}
+
+      - name: sexual_harassment_training_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_steps__sexual_harassment_training_completed_at") }}
+
+      - name: sign_contract_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_steps__sign_contract_completed_at") }}
+
+      - name: sign_up_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_steps__sign_up_completed_at") }}
+
+      - name: sign_your_agreement_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_steps__sign_your_agreement_completed_at") }}
+
+      - name: signing_bonus_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_steps__signing_bonus_completed_at") }}
+
+      - name: verify_your_identity_completed_at
+        description: |
+          {{ doc("int_contract_onboarding_steps__verify_your_identity_completed_at") }}

@@ -1151,3 +1151,23 @@ models:
       - name: seniority_level_clean
         description: |
           {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__seniority_level_clean") }}
+
+      - name: invitation_date
+        description: |
+          {{ doc("int_contract_milestone_dates__invitation_date") }}
+
+      - name: sign_up_date
+        description: |
+          {{ doc("int_contract_milestone_dates__sign_up_date") }}
+
+      - name: additional_docs_submitted_date
+        description: |
+          {{ doc("int_contract_milestone_dates__additional_docs_submitted_date") }}
+
+      - name: compliance_docs_submitted_date
+        description: |
+          {{ doc("int_contract_milestone_dates__compliance_docs_submitted_date") }}
+
+      - name: bank_details_completed_date
+        description: |
+          {{ doc("int_contract_milestone_dates__bank_details_completed_date") }}

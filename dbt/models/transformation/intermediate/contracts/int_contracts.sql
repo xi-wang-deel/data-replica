@@ -212,29 +212,6 @@ payg_work_submitted as (
         and type not in ('deduction', 'time_off')
 ),
 
--- this is the timestamp of the last invitation sent by the creator of the ic contract (i.e. client or contractor)
--- to the other signing party (i.e. client or contractor)
-invitation_sent_at as (
-    select
-        contract_id,
-
-        -- taking the last invitation in case of multiple invitations sent
-        max(case
-            when invited_contractor_email is not null
-                then created_at
-        end) as contractor_invited_at,
-        max(case
-            when invited_client_email is not null
-                then created_at
-        end) as client_invited_at
-
-    from {{ ref('int_contract_action_events') }}
-
-    -- INVITE_CONTRACT can refer both to the invitation sent to the contractor or the invitation sent to the client
-    where event_action = 'INVITE_CONTRACTOR'
-    group by 1
-),
-
 has_benefit_flag as (
     select distinct contract_id
     from {{ ref('stg_deel_public__ba_contract_benefits') }}
@@ -504,6 +481,11 @@ final as (
         milestones.expected_end_date,
         milestones.actual_end_date,
         milestones.end_date,
+        milestones.invitation_date,
+        milestones.sign_up_date,
+        milestones.additional_docs_submitted_date,
+        milestones.compliance_docs_submitted_date,
+        milestones.bank_details_completed_date,
         contracts.updated_at,
 
         -- Contract IC specific info
@@ -629,9 +611,9 @@ final as (
         worker_profiles.domain as worker_domain,
         worker_profiles.job_title as worker_job_title,
         worker_profiles.kyc as worker_kyc,
-        contracts.invited_contractor_email is not null as is_worker_invited,
-        contracts.invited_contractor_email as invited_worker_email,
-        invitation_sent_at.contractor_invited_at as ic_contractor_invited_at,
+        coalesce(inv.invited_worker_email, contracts.invited_contractor_email) is not null as is_worker_invited,
+        coalesce(inv.invited_worker_email, contracts.invited_contractor_email) as invited_worker_email,
+        inv.worker_invited_at,
         contracts.contractor_signature as worker_signature,
         coalesce(milestones.worker_signed_at, contracts.contractor_signed_at) as worker_signed_at,
         worker_profiles.created_at as worker_created_at,
@@ -655,8 +637,8 @@ final as (
         contracts.client_signature,
         contracts.eor_signature_on_ea,
         coalesce(milestones.client_signed_at, contracts.client_signed_at) as client_signed_at,
-        invitation_sent_at.client_invited_at as ic_client_invited_at,
-        contracts.invited_client_email,
+        inv.client_invited_at as ic_client_invited_at,
+        coalesce(inv.invited_client_email, contracts.invited_client_email) as invited_client_email,
         client_profiles.created_at as client_created_at,
         client_profiles.email_onboarded_at as client_email_onboarded_at,
         client_profiles.last_login as client_last_login_at,
@@ -833,8 +815,6 @@ final as (
             on contracts.contract_id = tags.contract_id
         left join payg_work_submitted
             on contracts.contract_id = payg_work_submitted.contract_id
-        left join invitation_sent_at
-            on contracts.contract_id = invitation_sent_at.contract_id
         left join has_benefit_flag
             on contracts.contract_id = has_benefit_flag.contract_id
         left join was_mass_upload_contract_flag as was_mass_upload
@@ -898,6 +878,8 @@ final as (
             on client_profiles.country = client_country.alpha_2
         left join {{ ref('countries') }} as worker_country
             on worker_profiles.country = worker_country.alpha_2
+        left join {{ ref('int_contract_email_invitations') }} as inv
+            on contracts.contract_id = inv.contract_id
 )
 
 select *

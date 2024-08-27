@@ -30,7 +30,7 @@ with final as (
         -- Timestamps
         e.created_at as equity_created_at,
         i.effective_date,
-        i.ic_contractor_invited_at,
+        i.worker_invited_at as ic_contractor_invited_at,
         i.ic_client_invited_at,
         i.activated_at,
         i.deactivated_at

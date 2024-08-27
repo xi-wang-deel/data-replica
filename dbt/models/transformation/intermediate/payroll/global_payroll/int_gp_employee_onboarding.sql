@@ -78,23 +78,6 @@ gp_employees_via_mass_upload_flag as (
     where max_window.max_window > 5
 ),
 
-onboarding_step_timestamps as (
-    select
-        e.contract_id,
-        max(case when e.name = 'compliance_docs' then e.updated_at end) as compliance_docs_completed_at,
-        max(case when e.name = 'additional_details' then e.updated_at end) as additional_details_completed_at,
-        max(case when e.name = 'bank_details' then e.updated_at end) as bank_details_completed_at
-    from
-        {{ ref('stg_deel_public__employee_onboarding_steps') }} as e
-        inner join gp_employments as gp
-            on e.contract_id = gp.contract_id
-    where
-        e.status = 'done'
-        and e.eor_contract_id is null
-        and e.name in ('compliance_docs', 'additional_details', 'bank_details')
-    group by e.contract_id
-),
-
 final as (
     select
         gp.employment_id,
@@ -128,7 +111,7 @@ final as (
             on
                 gp.employment_id = gpm.employment_id
                 and coalesce(gpi.contract_id is not null, false) != true
-        left join onboarding_step_timestamps as ost
+        left join {{ ref('int_contract_onboarding_steps') }} as ost
             on gp.contract_id = ost.contract_id
         left join gp_user_dimensions as user
             on gp.employment_id = user.employment_id
