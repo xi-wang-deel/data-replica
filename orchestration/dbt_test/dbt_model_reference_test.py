@@ -56,13 +56,16 @@ def dbt_model_reference_test(changed_files: list, is_ci: bool):
     Returns:
         None
     """
-    model_db_referencing_map = {
+    valid_model_db_referencing_map = {
         # the key is the dbt folder and the value is a list of all DBs model in the folder can ref
-        "transformation": ["transformation", "raw"],
         "analytics": ["transformation", "analytics"],
         "reporting": ["transformation", "analytics"],
         "outbound_integrations": ["outbound_integrations", "analytics", "transformation"],
         "people_analytics": ["people_analytics", "analytics", "transformation"],
+    }
+    invalid_model_db_referencing_map = {
+        # the key is the dbt folder and the value is a list of all DBs model in the folder cannot ref
+        "transformation": ["analytics", "reporting", "people_analytics", "outbound_integrations"],
     }
     model_dir_referencing_map = {
         # the key is the target folder inside dbt folder and value is a list of all dbt folders models can ref
@@ -75,7 +78,8 @@ def dbt_model_reference_test(changed_files: list, is_ci: bool):
         if file.startswith("dbt/models") and file.endswith(".sql"):
             parts = file.split(os.sep)
             file_path_db = os.sep.join(parts[2:3])
-            allowed_db_refs = model_db_referencing_map.get(file_path_db, [])
+            allowed_db_refs = valid_model_db_referencing_map.get(file_path_db, [])
+            invalid_db_refs = invalid_model_db_referencing_map.get(file_path_db, [])
             allowed_dir_refs = model_dir_referencing_map.get(file_path_db, [])
             node_dtl = get_db_and_dir()
             wrong_refs = []
@@ -88,7 +92,12 @@ def dbt_model_reference_test(changed_files: list, is_ci: bool):
                         if ref_dir in model_dir_referencing_map and ref_dir not in allowed_dir_refs:
                             wrong_refs.append(f"{ref.split('.')[-1]} - comes from {ref_dir.upper()} folder\n")
                             continue
-                        if node_dtl[ref]["db"] not in allowed_db_refs:
+                        ref_db = node_dtl[ref]["db"]
+                        if (
+                            file_path_db in valid_model_db_referencing_map and ref_db not in allowed_db_refs
+                        ) or (
+                            file_path_db in invalid_model_db_referencing_map and ref_db in invalid_db_refs
+                        ):
                             wrong_refs.append(f"{ref.split('.')[-1]} - comes from {node_dtl[ref]['db'].upper()} DB\n")
 
             if wrong_refs:
