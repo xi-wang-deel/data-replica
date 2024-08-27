@@ -136,13 +136,14 @@ class AnonymizationOperator(BaseOperator):
                 self.cols_with_policy_unhashed.append(f"{col['name']}_UNHASHED")
                 self.cols_with_policy_list.append({col["name"].upper(): col["policy"]})
         self.custom_column_dict = {col["name"]: col["sql"] for col in self.custom_columns}
+        self.custom_column_list = [col["name"] for col in self.custom_columns]
         self.mapping_table_col_names = (
             self.table_col_names +
             self.cols_with_policy_unhashed +
             self.mapping_audit_cols +
             list(self.custom_column_dict.keys())
         )
-        self.anon_table_col_names = self.table_col_names
+        self.anon_table_col_names = self.table_col_names + self.custom_column_list
 
     def execute(self, context):
         ds = context['ds']
@@ -389,7 +390,7 @@ class AnonymizationOperator(BaseOperator):
             role=ANALYTICS_DB_ROLE,
         )
 
-    def _create_anon_table(self, drop_pii: bool = True) -> None:
+    def _create_anon_table(self) -> None:
         """
         creates _anon table
         """
@@ -409,6 +410,11 @@ class AnonymizationOperator(BaseOperator):
         if new_cols:
             for col in new_cols:
                 queries.append(f"alter table {self.table_anon} add column if not exists {col} VARCHAR")
+
+        if self.custom_column_list:
+            for col in self.custom_column_list:
+                queries.append(f"alter table {self.table_anon} add column if not exists {col} VARCHAR")
+
         execute_query(queries, warehouse=WAREHOUSE)
         log.info(f"creating anon table for {self.full_table_name.lower()} successful")
 
