@@ -119,16 +119,44 @@ models:
 
       - name: first_eor_msa_signed_at
         description: |
-          {{ doc("dim_legal_entity__first_eor_msa_signed_at") }}
+          {{ doc("int_legal_entity__first_eor_msa_signed_at") }}
       
       - name: handover_file_link
         description: |
-          {{ doc("dim_legal_entity__handover_file_link") }}
+          {{ doc("int_legal_entity__handover_file_link") }}
 
       - name: handover_status
         description: |
-          {{ doc("dim_legal_entity__handover_status") }}
+          {{ doc("int_legal_entity__handover_status") }}
 
       - name: handover_outcome
         description: |
-          {{ doc("dim_legal_entity__handover_outcome") }}
+          {{ doc("int_legal_entity__handover_outcome") }}
+
+      - name: services_selected_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__services_selected_timestamp") }}
+
+      - name: ghq_started_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ghq_started_timestamp") }}
+
+      - name: ghq_submitted_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ghq_submitted_timestamp") }}
+
+      - name: ru_started_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ru_started_timestamp") }}
+
+      - name: ru_submitted_timestamp
+        description: |
+          {{ doc("int_peo_user_events_pivoted__ru_submitted_timestamp") }}
+
+      - name: first_peo_csa_signed_at
+        description: |
+          {{ doc("int_peo_contracts__peo_csa_signed_at") }}
+
+      - name: client_added_to_peo_prospect_tracker_timestamp
+        description: |
+          {{ doc("int_legal_entity__client_added_to_peo_prospect_tracker_timestamp") }}

@@ -78,6 +78,7 @@ base_contracts as (
         contract.status as admin_contract_status,
         contract.job_title_name as job_title,
         b_team.organization_id,
+        contract.client_legal_entity_id,
         lower(emp_profile.email) as employee_email,
         -- For PEO, invited_client_email actually refers to the invited worker email
         emp_profile.created_at as employee_profile_created_at,
@@ -347,19 +348,6 @@ first_payroll as (
 
 ),
 
-user_events_per_org as (
-
-    select
-        p.last_organization_id,
-        ue.*
-    from {{ ref('int_peo_user_events_pivoted') }} as ue
-        left join {{ ref('int_profile') }} as p
-            on ue.deel_profile_id = p.profile_id
-    where ue.prism_resource_request_id is null -- Only get per-client events that don't pertain to Prism Resource Requests
-    qualify row_number() over (partition by p.last_organization_id order by ue.services_selected_timestamp) = 1
-
-),
-
 final as (
     select
 
@@ -373,6 +361,7 @@ final as (
         base_contracts.peo_employee_profile_id,
         base_contracts.organization_id,
         base_contracts.peo_client_id,
+        base_contracts.client_legal_entity_id as peo_client_legal_entity_id,
 
         -- Strings
         base_contracts.i9_alien_registration_number,
@@ -534,11 +523,11 @@ final as (
 
         inv.worker_invited_at as invitation_email_sent_at,
 
-        coalesce(ue.services_selected_timestamp, pp.services_selected_at) as services_selected_timestamp,
-        coalesce(ue.ghq_started_timestamp, pp.ghq_started_at) as ghq_started_timestamp,
-        coalesce(ue.ghq_submitted_timestamp, pp.ghq_submitted_at) as ghq_submitted_timestamp,
-        coalesce(ue.ru_started_timestamp, pp.risk_underwriting_started_at) as ru_started_timestamp,
-        coalesce(ue.ru_submitted_timestamp, pp.risk_under_writing_submitted_at) as ru_submitted_timestamp
+        le.services_selected_timestamp,
+        le.ghq_started_timestamp,
+        le.ghq_submitted_timestamp,
+        le.ru_started_timestamp,
+        le.ru_submitted_timestamp
 
     from
         base_contracts
@@ -574,10 +563,8 @@ final as (
             on base_contracts.deel_contract_id = mile.contract_id
         left join {{ ref('int_contract_msa') }} as msa
             on base_contracts.deel_contract_id = msa.contract_id
-        left join user_events_per_org as ue
-            on base_contracts.organization_id = ue.last_organization_id
-        left join {{ ref('int_peo_prospects') }} as pp
-            on base_contracts.organization_id = pp.organization_id
+        left join {{ ref('int_legal_entity') }} as le
+            on base_contracts.client_legal_entity_id = le.legal_entity_id
         left join {{ ref('int_contract_email_invitations') }} as inv
             on base_contracts.deel_contract_id = inv.contract_id
 )
