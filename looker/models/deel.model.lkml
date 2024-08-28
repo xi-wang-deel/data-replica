@@ -699,6 +699,15 @@ explore: withdrawals {
     sql_on:  ${withdrawals.last_payin_organization_id}=${dim_organization.id};;
   }
 
+  join: dim_contracts {
+    view_label: "Last Payin Organization Contracts"
+    fields: [dim_contracts.contract_oid, dim_contracts.is_active_now, dim_contracts.count]
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${payments_method.profile_id} = ${dim_contracts.worker_profile_id}
+      and ${withdrawals.last_payin_organization_id}=${dim_contracts.organization_id};;
+  }
+
   join: fact_profile_events {
     from: fact_profile_events
     view_label: "Profile Events"
