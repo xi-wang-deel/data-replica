@@ -57,9 +57,12 @@ view: +fact_organization_product_usage_daily {
     allowed_value: {label: "Integrations: Internal" value: "integrations_internal"}
     allowed_value: {label: "Integrations: SSO" value: "integrations_sso"}
     allowed_value: {label: "Feature: Provided Equipment" value: "contracts_provided_equipment"}
-    allowed_value: {label: "Feature: Equity" value: "contracts_equity"}
     allowed_value: {label: "Feature: Travel Insurance" value: "contracts_travel_insurance"}
     allowed_value: {label: "Feature: Hofy Equipment" value: "contracts_hofy_equipment"}
+    allowed_value: {label: "Feature: Equity Grants" value: "equity_grants"}
+    allowed_value: {label: "Feature: EOR Equity Service" value: "eor_equity_service"}
+    allowed_value: {label: "Feature: WeWork" value: "contracts_wework"}
+    allowed_value: {label: "Feature: Misclassification Assessment" value: "misclassification_assessment"}
     allowed_value: {label: "All features" value: "all"}
     description: "Use this parameter to select a product item to track."
   }
@@ -122,6 +125,54 @@ view: +fact_organization_product_usage_daily {
                     - Month - you will see a monthly snapshot data from last day of each month or last available date for current month"
   }
 
+  dimension: feature_name_clean {
+    type: string
+    group_label: "Output metric dimensions"
+    sql:
+        case
+          when ${feature_name} = 'eor_contracts' then 'Product: EOR Contracts'
+          when ${feature_name} = 'eor_hourly_contracts' then 'Product: EOR Hourly Contracts'
+          when ${feature_name} = 'eor_mobility_contracts' then 'Product: EOR Contracts with mobility'
+          when ${feature_name} = 'gp_contracts' then 'Product: GP Contracts'
+          when ${feature_name} = 'ic_contracts' then 'Product: IC Contracts'
+          when ${feature_name} = 'ic_shielded_contracts' then 'Product: IC Shielded Contracts'
+          when ${feature_name} = 'peo_contracts' then 'Product: PEO Contracts'
+          when ${feature_name} = 'hris_contracts' then 'Product: HRIS Contracts'
+          when ${feature_name} = 'cmod_contracts' then 'Product: CMOD Contracts'
+          when ${feature_name} = 'eor_expenses' then 'Feature: EOR Expenses'
+          when ${feature_name} = 'eor_benefits' then 'Feature: EOR Benefits'
+          when ${feature_name} = 'eor_early_invoicing' then 'Feature: EOR Early Invoicing'
+          when ${feature_name} = 'eor_onboarding_job_templates' then 'Feature: EOR Onboarding Job Templates'
+          when ${feature_name} = 'eor_onboarding_quote_automation' then 'Feature: EOR Onboarding Quote Automation'
+          when ${feature_name} = 'eor_termination_documents_signed_in_platform_client' then 'Feature: EOR Termination Docs Signed in platform - client'
+          when ${feature_name} = 'eor_termination_documents_signed_in_platform_employee' then 'Feature: EOR Termination Docs Signed in platform - employee'
+          when ${feature_name} = 'deel_ai' then 'Feature: Deel AI'
+          when ${feature_name} = 'api_requests' then 'Feature: Deel API'
+          when ${feature_name} = 'client_payment_autopay' then 'Feature: Client payment autopay'
+          when ${feature_name} = 'client_payment_billing_credits' then 'Feature: Client payment billing credits'
+          when ${feature_name} = 'client_payment_prefunding' then 'Feature: Client payment prefunding'
+          when ${feature_name} = 'client_payment_netx_fee' then 'Feature: Client payment NetX fee'
+          when ${feature_name} = 'integrations_accounting' then 'Integrations: Accounting'
+          when ${feature_name} = 'integrations_ats' then 'Integrations: ATS'
+          when ${feature_name} = 'integrations_calendar' then 'Integrations: Calendar'
+          when ${feature_name} = 'integrations_company_communications' then 'Integrations: Company Comms'
+          when ${feature_name} = 'integrations_equity' then 'Integrations: Equity'
+          when ${feature_name} = 'integrations_expense_management' then 'Integrations: Expense Management'
+          when ${feature_name} = 'integrations_hris' then 'Integrations: HRIS'
+          when ${feature_name} = 'integrations_internal' then 'Integrations: Internal'
+          when ${feature_name} = 'integrations_sso' then 'Integrations: SSO'
+          when ${feature_name} = 'contracts_provided_equipment' then 'Feature: Provided Equipment'
+          when ${feature_name} = 'contracts_travel_insurance' then 'Feature: Travel Insurance'
+          when ${feature_name} = 'contracts_hofy_equipment' then 'Feature: Hofy Equipment'
+          when ${feature_name} = 'equity_grants' then 'Feature: Equity Grants'
+          when ${feature_name} = 'eor_equity_service' then 'Feature: EOR Equity Service'
+          when ${feature_name} = 'contracts_wework' then 'Feature: WeWork'
+          when ${feature_name} = 'misclassification_assessment' then 'Feature: Misclassification Assessment'
+          else ${feature_name}
+        end ;;
+    description: "Clean version of an feature name with indication whether it is feature, product or integration."
+  }
+
   dimension: output_metric_name_clean {
     type: string
     group_label: "Output metric dimensions"
@@ -159,9 +210,12 @@ view: +fact_organization_product_usage_daily {
           when ${output_metric_name} = 'pct_orgs_using_integrations_internal' then '% orgs using Internal (Deel-owned) Integrations'
           when ${output_metric_name} = 'pct_orgs_using_integrations_sso' then '% orgs using SSO Integrations'
           when ${output_metric_name} = 'pct_active_contracts_with_provided_equipment' then '% active contracts with provided equipment'
-          when ${output_metric_name} = 'pct_active_contracts_with_equity' then '% active contracts with equity'
           when ${output_metric_name} = 'pct_active_contracts_with_hofy_equipment' then '% active contracts with hofy equipment'
           when ${output_metric_name} = 'pct_active_contracts_with_travel_insurance' then '% active contracts with travel insurance'
+          when ${output_metric_name} = 'pct_active_contracts_with_wework' then '% active contracts with WeWork'
+          when ${output_metric_name} = 'pct_active_hris_profiles_w_equity' then '% active HRIS profiles with equity grant'
+          when ${output_metric_name} = 'pct_active_hris_profiles_eor_equity_enabled' then '% active HRIS profiles with EOR equity enabled'
+          when ${output_metric_name} = 'pct_hris_profiles_w_misclassification_assessment_365d' then '% active HRIS profiles with misclassification assessment - last 365 days'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
