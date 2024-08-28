@@ -32,8 +32,8 @@ one_off_payments,FALSE
 upgrade_contract_from_ic_to_shield,FALSE
 upgrade_contract_from_ic_to_premium,FALSE
 contracts_provided_equipment,TRUE
-contracts_equity,TRUE
-contracts_eor_equity_service,FALSE
+equity_grants,TRUE
+eor_equity_service,FALSE
 contracts_hofy_equipment,TRUE
 contracts_sorted,FALSE
 contracts_travel_insurance,TRUE
@@ -271,3 +271,4 @@ gp_contracts,TRUE
 hris_contracts,TRUE
 cmod_contracts,FALSE
 peo_autopayroll,FALSE
+misclassification_assessment,TRUE

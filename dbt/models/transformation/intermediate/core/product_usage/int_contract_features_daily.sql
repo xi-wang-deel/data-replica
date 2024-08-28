@@ -56,22 +56,6 @@ eor_benefits__is_enrolled_in_benefits as ( -- CTE for the is_enrolled_in_benefit
     group by all
 ),
 
-contracts_equity__count_equities as ( -- CTE for the count_equities metric
-    select
-        min(equity_created_at::date) as start_date,
-        max(coalesce(deactivated_at::date, current_date)) as end_date,
-        contract_id,
-        'contracts' as feature_category,
-        'contracts_equity' as feature_name,
-        'count_equities' as metric_name,
-        count(distinct equity_id) as metric_result
-    from {{ ref('int_equities_with_contracts') }}
-    where
-        contract_type_main is not null
-        and activated_at is not null
-    group by all
-),
-
 contracts_provided_equipment__count_provided_equipments as ( -- CTE for the count_provided_equipments metric.
     select
         min(equipment_usage_created_at::date) as start_date,
@@ -159,11 +143,6 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
 
     select *
     from eor_benefits__is_enrolled_in_benefits
-
-    union all
-
-    select *
-    from contracts_equity__count_equities
 
     union all
 

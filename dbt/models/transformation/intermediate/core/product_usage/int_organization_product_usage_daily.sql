@@ -51,7 +51,10 @@ active_contract_counts as ( -- CTE for daily count of active contracts per org
         count_if(ac.contract_type_main = 'ic' and ac.is_shielded and ac.is_active_on_date = true) as ic_shielded_contracts_active,
         count_if(ac.contract_type_main = 'peo' and ac.is_active_on_date = true) as peo_contracts_active,
         count_if(ac.contract_type_main = 'hris' and ac.is_active_on_date = true) as hris_contracts_active,
-        count_if(ac.contract_type_main = 'cmod' and ac.is_active_on_date = true) as cmod_contracts_active
+        count_if(ac.contract_type_main = 'cmod' and ac.is_active_on_date = true) as cmod_contracts_active,
+         -- HRIS profiles active
+        count(distinct case when ac.contract_type_main = 'ic' and ac.is_active_on_date = true then ac.hris_profile_id end)
+            as hris_profiles_with_ic_contracts_active
     from {{ ref('int_all_contracts_activity') }} as ac
     group by all
 ),
@@ -970,7 +973,35 @@ equity__eor_equity_service_cte2 as (
     from equity__eor_equity_service_cte1
 ),
 
-
+ai__misclassification_assessments_cte as ( -- final calculation for AI Misclassification Assessments CTE
+    select
+        acc.date,
+        acc.organization_id,
+        'ai' as feature_category,
+        'misclassification_assessment' as feature_name,
+        'count_hris_profiles_w_misclassification_assessment_365d' as input_metric_1_name,
+        'hris_profiles_w_ic_contracts_active' as input_metric_2_name,
+        'pct_hris_profiles_w_misclassification_assessment_365d' as output_metric_name,
+        coalesce(count(distinct ihpfd.hris_profile_id), 0) as input_metric_1,
+        max(acc.hris_profiles_with_ic_contracts_active) as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .10 then 'early_adoption'
+            when output_metric >= .10 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_hris_profile_features_daily') }} as ihpfd
+            on
+                ihpfd.reporting_date between acc.date - 365 and acc.date
+                and acc.organization_id = ihpfd.organization_id
+                and ihpfd.feature_name = 'misclassification_assessment'
+                and ihpfd.metric_result > 0 -- Only HRIS Profiles with misclassification assessments
+    where
+        acc.hris_profiles_with_ic_contracts_active > 0
+    group by all
+),
 
 feature_metric_union as (
     select *
@@ -1107,6 +1138,10 @@ feature_metric_union as (
     union all
     select *
     from equity__eor_equity_service_cte2
+
+    union all
+    select *
+    from ai__misclassification_assessments_cte
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
