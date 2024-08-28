@@ -41,13 +41,17 @@ braze_email_campaigns as (
     select
         'braze' as utm_source,
         'email' as utm_medium,
-        campaign_id,
-        campaign_name,
-        campaign_id as campaign_join_key,
-        min(send_time) as created_at,
-        max(send_time) as last_seen_at,
+        email_sends.campaign_id,
+        campaign_name.campaign_name,
+        email_sends.campaign_id as campaign_join_key,
+        min(email_sends.send_time) as created_at,
+        max(email_sends.send_time) as last_seen_at,
         1 as priority
-    from {{ ref('stg_braze__email_send') }}
+    from {{ ref('stg_braze__email_send') }} as email_sends
+        left join
+            {{ ref('stg_braze__campaign_names') }} as campaign_name
+            on
+                email_sends.campaign_id = campaign_name.campaign_id
     group by all
 ),
 
@@ -55,13 +59,17 @@ braze_banner_campaigns as (
     select
         'braze' as utm_source,
         'banner' as utm_medium,
-        campaign_id,
-        campaign_name,
-        campaign_id as campaign_join_key,
-        min(send_time) as created_at,
-        max(send_time) as last_seen_at,
+        banner_sends.campaign_id,
+        campaign_name.campaign_name,
+        banner_sends.campaign_id as campaign_join_key,
+        min(banner_sends.send_time) as created_at,
+        max(banner_sends.send_time) as last_seen_at,
         1 as priority
-    from {{ ref('stg_braze__contentcard_send') }}
+    from {{ ref('stg_braze__contentcard_send') }} as banner_sends
+        left join
+            {{ ref('stg_braze__campaign_names') }} as campaign_name
+            on
+                banner_sends.campaign_id = campaign_name.campaign_id
     group by all
 ),
 

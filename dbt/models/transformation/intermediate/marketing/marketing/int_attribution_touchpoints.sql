@@ -88,7 +88,7 @@ braze_email_touchpoints as (
         'braze' as touchpoint_source,
         'braze' as utm_source,
         'email' as utm_medium,
-        email_clicks.campaign_name as utm_campaign,
+        campaign_name.campaign_name as utm_campaign,
         null as utm_content,
         null as utm_term,
         null as utm_place,
@@ -105,8 +105,12 @@ braze_email_touchpoints as (
             on prospects.prospect_email = email_lookup.normalized_email
         inner join {{ ref('stg_braze__email_click') }} as email_clicks
             on email_lookup.user_id = email_clicks.external_user_id
+        left join
+            {{ ref('stg_braze__campaign_names') }} as campaign_name
+            on
+                email_clicks.campaign_id = campaign_name.campaign_id
     where
-        not (lower(email_clicks.campaign_name) like any ('%ops%', '%partner%')) /* filter out non-lifecycle campaigns */
+        not (lower(campaign_name.campaign_name) like any ('%ops%', '%partner%')) /* filter out non-lifecycle campaigns */
     group by
         all
 ),
@@ -120,7 +124,7 @@ braze_banner_touchpoints as (
         'braze' as touchpoint_source,
         'braze' as utm_source,
         'banner' as utm_medium,
-        banner_clicks.campaign_name as utm_campaign,
+        campaign_name.campaign_name as utm_campaign,
         null as utm_content,
         null as utm_term,
         null as utm_place,
@@ -137,8 +141,12 @@ braze_banner_touchpoints as (
             on prospects.prospect_email = email_lookup.normalized_email
         inner join {{ ref('stg_braze__contentcard_click') }} as banner_clicks
             on email_lookup.user_id = banner_clicks.external_user_id
+        left join
+            {{ ref('stg_braze__campaign_names') }} as campaign_name
+            on
+                banner_clicks.campaign_id = campaign_name.campaign_id
     where
-        not (lower(banner_clicks.campaign_name) like any ('%ops%', '%partner%')) /* filter out non-lifecycle campaigns */
+        not (lower(campaign_name.campaign_name) like any ('%ops%', '%partner%')) /* filter out non-lifecycle campaigns */
     group by
         all
 ),

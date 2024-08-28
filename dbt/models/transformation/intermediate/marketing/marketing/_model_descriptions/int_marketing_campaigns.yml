@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_marketing_campaigns
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg
 

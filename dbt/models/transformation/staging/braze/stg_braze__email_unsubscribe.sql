@@ -13,10 +13,9 @@ with final as (
         user_id,
         external_user_id,
         coalesce(campaign_id, canvas_id) as campaign_id,
-        coalesce(campaign_name, canvas_name) as campaign_name,
         time::timestamp_tz(9) as unsubscribe_time
     from
-        {{ source('braze_currents', 'users_messages_email_unsubscribe') }}
+        {{ source('datalake_sharing', 'users_messages_email_unsubscribe_shared') }}
 )
 
 select * from final

@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: base_braze__campaign_names
+    config:
+      group: marketing
+    description: |
+      This model is for filtering braze campaign names to get a clean list of current campaign names
+
+    columns:
+      - name: id
+        description: ''
+        data_tests:
+          - unique
+          - not_null
+

@@ -13,10 +13,9 @@ with final as (
         user_id,
         external_user_id,
         coalesce(campaign_id, canvas_id) as campaign_id,
-        coalesce(campaign_name, canvas_name) as campaign_name,
         time::timestamp_tz(9) as send_time
     from
-        {{ source('braze_currents', 'users_messages_contentcard_send') }}
+        {{ source('datalake_sharing', 'users_messages_contentcard_send_shared') }}
 )
 
 select * from final
