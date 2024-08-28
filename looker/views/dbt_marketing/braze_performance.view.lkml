@@ -35,6 +35,13 @@ view: braze_performance {
     description: "The ID of the campaign."
   }
 
+  dimension_group: campaign_start {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    sql: ${TABLE}.minimum_campaign_traffic_date ;;
+    description: "The first send date associated with campaign."
+  }
+
 #}
 
 #################
