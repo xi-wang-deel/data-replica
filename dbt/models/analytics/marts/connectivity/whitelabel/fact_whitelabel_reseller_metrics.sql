@@ -30,7 +30,7 @@ contracts_monthly as (
     from {{ ref('int_all_contracts_activity') }}
     where
         organization_id is not null
-        and is_active = true
+        and is_active_on_date = true
         and date >= '{{ cutoff_date }}'
     group by 1, 2, 3
 

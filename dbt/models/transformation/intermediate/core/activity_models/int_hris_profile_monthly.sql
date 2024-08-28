@@ -57,7 +57,7 @@ active_hris_profiles as (
     from hris_profiles_activation_dates as hp
         inner join {{ ref('int_all_contracts_activity') }} as i
             on hp.hris_profile_id = i.hris_profile_id
-    where i.is_active = true
+    where i.is_active_on_date = true
     group by 1, 2
 ),
 

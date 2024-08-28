@@ -204,7 +204,7 @@ view: fact_contracts_activity {
     dimension: is_contract_payable_current_month {
       type: yesno
       group_label: "Contract fields"
-      sql: ${TABLE}.is_contract_payable_current_month ;;
+      sql: ${TABLE}.ic_is_contract_payable_current_month ;;
       description: "Booelan flag for showing whether the contract is payable at this month.
       A contract is payable if it has any invoice issued in a given month (open, pending, processing, paid)."
     }
@@ -353,7 +353,7 @@ view: fact_contracts_activity {
     dimension: ic_is_premium_active {
       type: yesno
       group_label: "Addon/Feature"
-      sql: ${TABLE}.ic_is_premium_active ;;
+      sql: ${TABLE}.ic_is_premium_active_on_date ;;
       description: "Shows true if contract has premium active"
     }
 
@@ -402,7 +402,7 @@ view: fact_contracts_activity {
     dimension: contractor_profile_id {
       type: number
       group_label: "Contractor/Employee fields"
-      sql: ${TABLE}.contractor_profile_id ;;
+      sql: ${TABLE}.worker_profile_id ;;
       description: "Contractor profile ID"
     }
 
@@ -676,14 +676,14 @@ view: fact_contracts_activity {
   dimension: is_abandoned_ic_contract {
     type: yesno
     group_label: "Contract fields"
-    sql: ${TABLE}.is_abandoned_ic_contract ;;
+    sql: ${TABLE}.is_abandoned_ic_contract_on_date ;;
     description: "Returns true if it has been more than 4 months since last invoice submission for that ic contract for the given date"
   }
 
   dimension: ic_is_eligible_for_advance {
     type: yesno
     group_label: "Addon/Feature"
-    sql: ${TABLE}.ic_is_eligible_for_advance ;;
+    sql: ${TABLE}.ic_is_eligible_for_advance_on_date ;;
     description: "Shows true if contract is eligible for deel advance. This is only available for ic"
   }
 

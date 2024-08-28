@@ -188,7 +188,7 @@ monthly_active_contracts as (
         date_trunc(month, date) as month,
         contract_id
     from {{ ref('int_all_contracts_activity') }}
-    where is_active = true
+    where is_active_on_date = true
 
 ),
 

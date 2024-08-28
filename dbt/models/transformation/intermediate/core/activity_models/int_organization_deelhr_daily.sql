@@ -216,7 +216,7 @@ hris_direct_employees as ( -- calculating the number of hris direct employees ac
     from {{ ref('int_all_contracts_activity') }} as contracts_activity
     where
         contracts_activity.contract_type_group = 'hris'
-        and contracts_activity.is_active = true
+        and contracts_activity.is_active_on_date = true
     group by contracts_activity.organization_id, contracts_activity.date
 ),
 

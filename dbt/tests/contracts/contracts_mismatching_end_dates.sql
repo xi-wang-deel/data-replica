@@ -14,7 +14,7 @@ with contracts_activity_dates as (
         contract_id,
         contract_type_main
     from {{ ref('int_all_contracts_activity') }}
-    where is_contract_ended = true
+    where is_contract_ended_on_date = true
 
 ),
 

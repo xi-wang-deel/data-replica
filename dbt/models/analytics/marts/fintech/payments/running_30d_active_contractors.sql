@@ -12,11 +12,11 @@
 with daily_contractors as (
     select distinct
         date as day,
-        contractor_profile_id as contractor_id
+        worker_profile_id as contractor_id
     from {{ ref('int_all_contracts_activity') }}
     where
-        contractor_profile_id is not null
-        and is_active = true
+        worker_profile_id is not null
+        and is_active_on_date = true
         and count_total_invoices_paid_at_per_worker > 0
 ),
 

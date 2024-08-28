@@ -63,8 +63,8 @@ active_contracts_with_bgc_agg as (-- aggregating the number of active cases with
     select
         cont_act.date,
         cont_act.organization_id,
-        count(distinct case when cont_act.is_active then cont_act.contract_id end) as active_contracts,
-        count(distinct case when cont_act.is_active and background_checks.background_check_id is not null then cont_act.contract_id end)
+        count(distinct case when cont_act.is_active_on_date then cont_act.contract_id end) as active_contracts,
+        count(distinct case when cont_act.is_active_on_date and background_checks.background_check_id is not null then cont_act.contract_id end)
             as active_contracts_with_bgc
     from
         {{ ref('int_all_contracts_activity') }} as cont_act

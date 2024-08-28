@@ -501,7 +501,7 @@ contracts_active_agg as (
         count(distinct iff(contract_type_main = 'gp', contract_oid, null)) > 0 as has_active_gp_contracts,
         count(distinct iff(contract_type_main = 'hris', contract_oid, null)) > 0 as has_active_hris_contracts
     from contracts_activity
-    where is_active = true
+    where is_active_on_date = true
     group by 1, 2, 3
 ),
 

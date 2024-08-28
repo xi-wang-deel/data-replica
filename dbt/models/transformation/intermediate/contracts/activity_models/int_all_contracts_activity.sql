@@ -152,7 +152,7 @@ final as (
         c.contract_id,
         contracts.client_profile_id,
         contracts.client_legal_entity_id,
-        contracts.worker_profile_id as contractor_profile_id, --todo: keep worker_profile_id naming
+        contracts.worker_profile_id,
         contracts.organization_id,
         contracts.team_id,
         contracts.hris_profile_id,
@@ -169,27 +169,11 @@ final as (
         contracts.state,
         contracts.business_unit,
         contracts.primary_product_code,
-        iff(d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date()), true, false) as is_active,
+        iff(d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date()), true, false) as is_active_on_date,
         iff(contracts.effective_date <= d.date, true, false) as is_effective, -- todo: change logic
         contracts.is_usp_embedded_contract,
 
         -- Contract Main Milestones
-        c.first_work_date,
-        c.last_work_date,
-        contracts.worker_last_login_at as last_login_date,
-        d.date = c.activated_at::date as is_new,
-        d.date = c.invitation_date::date as is_worker_invited_on_date,
-        d.date = c.sign_up_date::date as is_sign_up_completed_on_date,
-        d.date = c.additional_docs_submitted_date::date as is_additional_docs_completed_on_date,
-        d.date = c.compliance_docs_submitted_date::date as is_compliance_docs_completed_on_date,
-        d.date = c.bank_details_completed_date::date as is_bank_details_completed_on_date,
-        d.date = c.created_at::date as is_contract_created,
-        d.date = c.worker_signed_at::date as is_worker_signature_completed_on_date,
-        d.date = c.client_signed_at::date as is_client_signature_completed_on_date,
-        d.date = c.first_work_date::date as is_first_day_of_work,
-        d.date = c.last_work_date::date as is_last_day_of_work,
-        d.date = c.end_date::date as is_contract_ended, -- Separate end_date and last_day_of_work. But latter is GP/HRIS only
-        d.date = contracts.worker_last_login_at::date as is_last_day_of_login,
         c.created_at,
         c.invitation_date,
         c.sign_up_date,
@@ -198,17 +182,33 @@ final as (
         c.bank_details_completed_date,
         c.worker_signed_at,
         c.client_signed_at,
+        c.first_work_date,
+        c.last_work_date,
+        contracts.worker_last_login_at as last_login_date,
         c.actual_end_date,
         c.end_date,
         c.activated_at,
         c.deactivated_at,
+        d.date = c.created_at::date as is_contract_created_on_date,
+        d.date = c.activated_at::date as is_new_on_date,
+        d.date = c.invitation_date::date as is_worker_invited_on_date,
+        d.date = c.sign_up_date::date as is_sign_up_completed_on_date,
+        d.date = c.additional_docs_submitted_date::date as is_additional_docs_completed_on_date,
+        d.date = c.compliance_docs_submitted_date::date as is_compliance_docs_completed_on_date,
+        d.date = c.bank_details_completed_date::date as is_bank_details_completed_on_date,
+        d.date = c.worker_signed_at::date as is_worker_signature_completed_on_date,
+        d.date = c.client_signed_at::date as is_client_signature_completed_on_date,
+        d.date = c.first_work_date::date as is_first_day_of_work,
+        d.date = c.last_work_date::date as is_last_day_of_work,
+        d.date = contracts.worker_last_login_at::date as is_last_day_of_login,
+        d.date = c.end_date::date as is_contract_ended_on_date, -- Separate end_date and last_day_of_work. But latter is GP/HRIS only
 
         -- Contract IC specific info
-        iff(cpm.contract_id is not null and cpm.is_payable = true, true, false) as is_contract_payable_current_month, -- todo: add ic prefix
+        iff(cpm.contract_id is not null and cpm.is_payable = true, true, false) as ic_is_contract_payable_current_month,
         coalesce(
             contracts.contract_type_main = 'ic' and d.date > dateadd(month, 4, cp.last_payment_at) and not cp.is_parent_invoice,
             false
-        ) as is_abandoned_ic_contract,
+        ) as is_abandoned_ic_contract_on_date,
         contracts.ic_has_misclassification_signal,
         contracts.ic_is_paid_outside_of_deel,
         coalesce(ci.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at_per_worker,
@@ -225,14 +225,14 @@ final as (
 
         -- Contract Addons/Features
         contracts.is_shielded,
-        iff(premium.contract_id is not null, true, false) as ic_is_premium_active,
+        iff(premium.contract_id is not null, true, false) as ic_is_premium_active_on_date,
         contracts.has_mobility_management_fee_subscription,
         contracts.has_background_check,
         iff(
             advance_eligibility.contractor_id is null,
             null,
             iff(contracts.contract_type_main = 'ic' and advance_eligibility.contractor_id is not null, true, false)
-        ) as ic_is_eligible_for_advance,
+        ) as ic_is_eligible_for_advance_on_date,
 
         -- Employment Terms
         emp_terms.job_title,

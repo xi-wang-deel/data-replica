@@ -19,11 +19,11 @@ with active_organizations as (
 active_contractors as (
     select
         date_trunc('month', date) as month,
-        count(distinct contractor_profile_id) as active_contractors
+        count(distinct worker_profile_id) as active_contractors
     from {{ ref('int_all_contracts_activity') }}
     where
-        contractor_profile_id is not null
-        and is_active = true
+        worker_profile_id is not null
+        and is_active_on_date = true
         and count_total_invoices_paid_at_per_worker > 0
     group by 1
 ),
@@ -56,7 +56,7 @@ active_contracts as (
     from {{ ref('int_all_contracts_activity') }}
     where
         is_month_last_day_or_now = 1
-        and is_active
+        and is_active_on_date
     group by 1
 ),
 

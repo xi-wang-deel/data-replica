@@ -28,7 +28,7 @@ active_workers as (
     select
         organization_id as organization_id,
         date_trunc(month, date) as activated_month,
-        count(distinct contractor_profile_id) as active_count
+        count(distinct worker_profile_id) as active_count
     from
         {{ ref('int_all_contracts_activity') }}
     where organization_id is not null

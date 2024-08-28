@@ -247,7 +247,7 @@ contract_payable as ( -- Defines wether a contract is payable at that given time
         select
             contract_id,
             date_trunc('month', date) as contract_month,
-            boolor_agg(is_contract_payable_current_month) as is_payable
+            boolor_agg(ic_is_contract_payable_current_month) as is_payable
         from fact_contracts_activity
         group by all
     )
@@ -366,7 +366,7 @@ organization_non_payable_contracts as ( -- gets number of non-payable IC contrac
         count(distinct contract_id) as non_payable_contracts
     from fact_contracts_activity
     where
-        not is_contract_payable_current_month
+        not ic_is_contract_payable_current_month
         and contract_type_main = 'ic'
     group by all
 ),

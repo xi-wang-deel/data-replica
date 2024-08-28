@@ -759,7 +759,7 @@ active_contracts_input as (
             on ca.organization_id = fao.organization_id
     where
         ca.is_month_last_day_or_now = 1
-        and ca.is_active
+        and ca.is_active_on_date
     group by 1, 2, 3
     order by 1, 2
 ),

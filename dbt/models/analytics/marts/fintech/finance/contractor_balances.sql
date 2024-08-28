@@ -12,12 +12,12 @@
 
 with contractor_profiles as (
     select
-        contracts.contractor_profile_id,
+        contracts.worker_profile_id as contractor_profile_id,
         max(contractors_client.client_profile_id) is not null as is_contractor_client
 
     from {{ ref('fact_contracts_activity') }} as contracts --to be referenced to transformation when refactored
         left join {{ ref('stg_deel_public__contract') }} as contractors_client
-            on contracts.contractor_profile_id = contractors_client.client_profile_id
+            on contracts.worker_profile_id = contractors_client.client_profile_id
     where
         contracts.contract_type_main = 'ic'
     group by all

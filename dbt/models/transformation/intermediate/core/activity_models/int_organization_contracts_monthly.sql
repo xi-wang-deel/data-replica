@@ -118,8 +118,8 @@ org_active_contracts_monthly as ( -- aggregate and define KPIs for organization 
         primary_product_code,
         {{ dbt_utils.generate_surrogate_key(['date_c', 'organization_id_c', 'business_unit', 'primary_product_code']) }}
             as unique_key,
-        count(distinct iff(is_active = true, contract_id, null)) as contracts_active_monthly,
-        count(distinct iff(is_active = true and is_month_last_day_or_now = 1, contract_id, null)) as contracts_active_eom
+        count(distinct iff(is_active_on_date = true, contract_id, null)) as contracts_active_monthly,
+        count(distinct iff(is_active_on_date = true and is_month_last_day_or_now = 1, contract_id, null)) as contracts_active_eom
     from active_contracts
     group by 1, 2, 3, 4, 5
 ),

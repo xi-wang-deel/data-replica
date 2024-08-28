@@ -14,7 +14,7 @@
 with daily_profile_spine as ( -- import date / profile_id values for date spine
     select
         iac.date::date as date,
-        iac.contractor_profile_id as profile_id,
+        iac.worker_profile_id as profile_id,
         iac.organization_id,
 
         -- Example Flags that might be helpful
@@ -27,10 +27,10 @@ with daily_profile_spine as ( -- import date / profile_id values for date spine
         ip.profile_blocked_at
     from {{ ref('int_all_contracts_activity') }} as iac
         left join {{ ref('int_profile') }} as ip
-            on iac.contractor_profile_id = ip.profile_id
+            on iac.worker_profile_id = ip.profile_id
     where
         iac.contract_type_main = 'ic'
-        and iac.contractor_profile_id is not null
+        and iac.worker_profile_id is not null
         and iac.organization_id is not null
     group by all
 ),

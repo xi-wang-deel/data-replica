@@ -37,7 +37,7 @@ with final as (
             on all_contracts_activity.contract_oid = int_contract_milestone_dates.contract_oid
         inner join {{ ref('int_contracts') }} as fact_contracts
             on all_contracts_activity.contract_id = fact_contracts.contract_id
-    where all_contracts_activity.is_active = true
+    where all_contracts_activity.is_active_on_date = true
     group by
         all_contracts_activity.organization_id,
         fact_contracts.country,

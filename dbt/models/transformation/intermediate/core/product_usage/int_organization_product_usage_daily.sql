@@ -41,17 +41,17 @@ active_contract_counts as ( -- CTE for daily count of active contracts per org
     select
         ac.date,
         ac.organization_id::string as organization_id,
-        count_if(ac.is_active = true) as total_contracts_active,
-        count_if(ac.contract_type_main = 'gp' and ac.is_active = true) as gp_contracts_active,
-        count_if(ac.contract_type_main = 'eor' and ac.is_active = true) as eor_contracts_active,
-        count_if(ac.contract_type_main = 'eor' and ac.is_hourly_compensation and ac.is_active = true) as eor_hourly_contracts_active,
-        count_if(ac.contract_type_main = 'eor' and ac.has_mobility_management_fee_subscription and ac.is_active = true)
+        count_if(ac.is_active_on_date = true) as total_contracts_active,
+        count_if(ac.contract_type_main = 'gp' and ac.is_active_on_date = true) as gp_contracts_active,
+        count_if(ac.contract_type_main = 'eor' and ac.is_active_on_date = true) as eor_contracts_active,
+        count_if(ac.contract_type_main = 'eor' and ac.is_hourly_compensation and ac.is_active_on_date = true) as eor_hourly_contracts_active,
+        count_if(ac.contract_type_main = 'eor' and ac.has_mobility_management_fee_subscription and ac.is_active_on_date = true)
             as eor_mobility_contracts_active,
-        count_if(ac.contract_type_main = 'ic' and ac.is_active = true) as ic_contracts_active,
-        count_if(ac.contract_type_main = 'ic' and ac.is_shielded and ac.is_active = true) as ic_shielded_contracts_active,
-        count_if(ac.contract_type_main = 'peo' and ac.is_active = true) as peo_contracts_active,
-        count_if(ac.contract_type_main = 'hris' and ac.is_active = true) as hris_contracts_active,
-        count_if(ac.contract_type_main = 'cmod' and ac.is_active = true) as cmod_contracts_active
+        count_if(ac.contract_type_main = 'ic' and ac.is_active_on_date = true) as ic_contracts_active,
+        count_if(ac.contract_type_main = 'ic' and ac.is_shielded and ac.is_active_on_date = true) as ic_shielded_contracts_active,
+        count_if(ac.contract_type_main = 'peo' and ac.is_active_on_date = true) as peo_contracts_active,
+        count_if(ac.contract_type_main = 'hris' and ac.is_active_on_date = true) as hris_contracts_active,
+        count_if(ac.contract_type_main = 'cmod' and ac.is_active_on_date = true) as cmod_contracts_active
     from {{ ref('int_all_contracts_activity') }} as ac
     group by all
 ),

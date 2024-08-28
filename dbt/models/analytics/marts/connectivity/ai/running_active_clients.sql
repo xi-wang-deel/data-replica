@@ -21,7 +21,7 @@ with daily_clients as (
             on a.organization_id = b.organization_id
     where
         a.client_profile_id is not null
-        and a.is_active = true
+        and a.is_active_on_date = true
 ),
 
 dim_date as (

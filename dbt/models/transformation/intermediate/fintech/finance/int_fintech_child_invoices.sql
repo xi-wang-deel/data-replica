@@ -160,17 +160,17 @@ base_contracts as ( -- product per contract
 
 base_ic_contractor_profiles as ( -- ideally it would be a join with contractor_balances. but it's only in analytics. This CTE will create the same logic used in the contractor_balances table
     select
-        aca.contractor_profile_id,
+        aca.worker_profile_id as contractor_profile_id,
         -- remove contractor_profile_id that also are clients, the goal is to have only contractors in the model
         max(pc.client_profile_id) is not null as is_contractor_client
     from {{ ref('int_all_contracts_activity') }} as aca
         left join {{ ref('int_contracts') }} as c
             on aca.contract_oid = c.contract_oid
         left join {{ ref('stg_deel_public__contract') }} as pc
-            on aca.contractor_profile_id = pc.client_profile_id
+            on aca.worker_profile_id = pc.client_profile_id
     where
         aca.contract_id > 0
-        and aca.is_active = true
+        and aca.is_active_on_date = true
         and c.contract_type_main = 'ic'
     group by all
     having

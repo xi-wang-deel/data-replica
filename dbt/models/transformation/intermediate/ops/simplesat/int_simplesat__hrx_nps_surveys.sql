@@ -35,9 +35,9 @@ profiles as (
             on nps.customer_email = lower(p.email)
         left join {{ ref('int_all_contracts_activity') }} as aca
             on
-                p.profile_id = aca.contractor_profile_id
+                p.profile_id = aca.worker_profile_id
                 and nps.created::date = aca.date
-                and aca.is_active = true
+                and aca.is_active_on_date = true
     group by 1, 2
 ),
 

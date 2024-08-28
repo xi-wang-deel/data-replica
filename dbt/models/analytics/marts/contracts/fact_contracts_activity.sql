@@ -37,7 +37,7 @@ final as (
         aca.contract_id,
         aca.contract_oid,
         aca.client_profile_id,
-        aca.contractor_profile_id,
+        aca.worker_profile_id,
         aca.organization_id,
         aca.hris_profile_id,
         aca.team_id,
@@ -56,7 +56,7 @@ final as (
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
-        aca.is_new as is_new_contract,
+        aca.is_new_on_date as is_new_contract,
         aca.created_at,
         aca.first_work_date,
         aca.actual_end_date,
@@ -65,8 +65,8 @@ final as (
 
         -- Contract IC specific info
         -- Fields related to the contract itself and specific to IC contracts
-        aca.is_contract_payable_current_month,
-        aca.is_abandoned_ic_contract,
+        aca.ic_is_contract_payable_current_month,
+        aca.is_abandoned_ic_contract_on_date,
         aca.ic_has_misclassification_signal as has_misclassification_signal,
         aca.ic_is_paid_outside_of_deel as is_paid_outside_of_deel,
         aca.count_total_invoices_paid_at_per_worker,
@@ -83,10 +83,10 @@ final as (
 
         -- Addon/Feature
         aca.is_shielded,
-        aca.ic_is_premium_active,
+        aca.ic_is_premium_active_on_date,
         aca.has_mobility_management_fee_subscription,
         aca.has_background_check,
-        aca.ic_is_eligible_for_advance,
+        aca.ic_is_eligible_for_advance_on_date,
         coalesce(addons.has_nda_active, false) as has_nda_active,
         coalesce(addons.has_dpa_active, false) as has_dpa_active,
         coalesce(addons.has_hofy_active, false) as has_hofy_active,
@@ -166,7 +166,7 @@ final as (
                 and aca.date = addons.reporting_date
     where
         aca.contract_id > 0
-        and aca.is_active = true
+        and aca.is_active_on_date = true
 )
 
 select *

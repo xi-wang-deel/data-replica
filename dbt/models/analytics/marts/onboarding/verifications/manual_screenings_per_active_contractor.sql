@@ -23,11 +23,11 @@ with screenings as (
 active_contractors_and_eor as (
     select
         date_trunc('month', date) as month,
-        count(distinct contractor_profile_id) as total_active_contractors
+        count(distinct worker_profile_id) as total_active_contractors
     from {{ ref('int_all_contracts_activity') }}
     where
-        contractor_profile_id is not null
-        and is_active = true
+        worker_profile_id is not null
+        and is_active_on_date = true
         and count_total_invoices_paid_at_per_worker > 0
         and date <= current_date
     group by 1
