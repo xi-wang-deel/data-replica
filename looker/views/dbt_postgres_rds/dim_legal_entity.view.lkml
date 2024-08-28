@@ -226,6 +226,90 @@ view: dim_legal_entity {
     sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: services_selected_at {
+    type: time
+    description: "Timestamp when services were selected"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."SERVICES_SELECTED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ghq_started_at {
+    type: time
+    description: "Timestamp when GHQ (Group Health Questionnaire) was started"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GHQ_STARTED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ghq_submitted_at {
+    type: time
+    description: "Timestamp when GHQ (Group Health Questionnaire) was submitted"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."GHQ_SUBMITTED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ru_started_at {
+    type: time
+    description: "Timestamp when RU (Risk Underwriting Questionnaire) was started"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."RU_STARTED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: ru_submitted_at {
+    type: time
+    description: "Timestamp when RU (Risk Underwriting Questionnaire) was submitted"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."RU_SUBMITTED_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: client_added_to_peo_prospect_tracker_at {
+    type: time
+    description: "Timestamp when client was added to PEO Prospect tracker"
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CLIENT_ADDED_TO_PEO_PROSPECT_TRACKER_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
+  }
+
   dimension: sequence_number_of_entity_per_org {
     type: number
     sql: ${TABLE}."SEQUENCE_NUMBER_OF_ENTITY_PER_ORG" ;;
