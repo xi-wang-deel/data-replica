@@ -519,7 +519,7 @@ final as (
         onboarding_steps.sign_up_completed_at as step_sign_up_completed_at,
         onboarding_steps.bank_details_completed_at as step_bank_details_completed_at,
         onboarding_steps.additional_details_completed_at as step_additional_details_completed_at,
-        onboarding_steps.compliance_docs_completed_at as step_compliance_docs_completed_at,
+        onboarding_steps.compliance_docs_completed_at as step_compliance_documents_completed_at,
 
         inv.worker_invited_at as invitation_email_sent_at,
 
