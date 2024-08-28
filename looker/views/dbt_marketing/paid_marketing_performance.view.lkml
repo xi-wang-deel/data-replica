@@ -200,6 +200,102 @@ view: paid_marketing_performance {
         end ;;
   }
 
+#dynamic_period_over_period_comparison
+  parameter: period_comparison_selector {
+    group_label: "Parameter"
+    label: "Period-over-Period: Selector"
+    description: "Select pre-set period-over-period dimensions. (Used together with Current vs Previous Period (Period-over-Period)."
+    type: string
+    allowed_value: {
+      label: "Last 30 Days vs Previous 30 Days"
+      value: "Last 30 Days vs Previous 30 Days"
+    }
+    allowed_value: {
+      label: "Current Month vs Last Month (MTD)"
+      value: "Current Month vs Last Month (MTD)"
+    }
+    allowed_value: {
+      label: "Current Month vs Last Month (Complete)"
+      value: "Current Month vs Last Month (Complete)"
+    }
+    allowed_value: {
+      label: "Last Month vs Previous Month"
+      value: "Last Month vs Previous Month"
+    }
+    allowed_value: {
+      label: "Current Quarter vs Last Quarter (QTD)"
+      value: "Current Quarter vs Last Quarter (QTD)"
+    }
+    allowed_value: {
+      label: "Current Quarter vs Last Quarter (Complete)"
+      value: "Current Quarter vs Last Quarter (Complete)"
+    }
+    allowed_value: {
+      label: "Last Quarter vs Previous Quarter"
+      value: "Last Quarter vs Previous Quarter"
+    }
+  }
+
+  dimension: current_vs_previous_period_advanced {
+    group_label: "Period-over-Period"
+    label: "Current vs Previous Period"
+    description: "Dimension which segments the data into 2 distinctive periods for easy comparison of KPIs. (Used together with Period-over-Period: Selector (Parameter)."
+    type: string
+    sql:
+      case
+      --Last 30 days vs previous 30 days
+          when {% parameter period_comparison_selector %} = 'Last 30 Days vs Previous 30 Days'
+              and ${TABLE}."TRAFFIC_DATE" between dateadd(day, -30, current_date) and dateadd(day, -1, current_date)
+            then ' Last 30 Days'
+          when {% parameter period_comparison_selector %} = 'Last 30 Days vs Previous 30 Days'
+              and ${TABLE}."TRAFFIC_DATE" between dateadd(day, -60, current_date) and dateadd(day, -31, current_date)
+            then 'Previous 30 Days'
+      --Current Month vs Last Month (MTD)
+          when {% parameter period_comparison_selector %} = 'Current Month vs Last Month (MTD)'
+              and ${TABLE}."TRAFFIC_DATE" between date_trunc(month, current_date) and current_date()
+            then ' Current Month'
+          when {% parameter period_comparison_selector %} = 'Current Month vs Last Month (MTD)'
+              and ${TABLE}."TRAFFIC_DATE" between date_trunc(month, dateadd(month, -1, current_date())) and dateadd(month, -1, current_date())
+            then 'Last Month (MTD)'
+      --Current Month vs Last Month (Complete)
+          when {% parameter period_comparison_selector %} = 'Current Month vs Last Month (Complete)'
+              and ${TABLE}."TRAFFIC_DATE" between date_trunc(month, current_date) and current_date()
+            then ' Current Month'
+          when {% parameter period_comparison_selector %} = 'Current Month vs Last Month (Complete)'
+              and date_trunc(month, ${TABLE}."TRAFFIC_DATE") = date_trunc(month, dateadd(month, -1, current_date))
+            then 'Last Month (Complete)'
+      --Last Month vs Previous Month (Complete)
+          when {% parameter period_comparison_selector %} = 'Last Month vs Previous Month'
+              and date_trunc(month, ${TABLE}."TRAFFIC_DATE") = date_trunc(month, dateadd(month, -1, current_date))
+            then ' Last Month'
+          when {% parameter period_comparison_selector %} = 'Last Month vs Previous Month'
+              and date_trunc(month, ${TABLE}."TRAFFIC_DATE") = date_trunc(month, dateadd(month, -2, current_date))
+            then 'Previous Month'
+            --Current Quarter vs Last Quarter (MTD)
+          when {% parameter period_comparison_selector %} = 'Current Quarter vs Last Quarter (QTD)'
+              and date_trunc(quarter,${TABLE}."TRAFFIC_DATE") = date_trunc(quarter, current_date)
+            then ' Current Quarter'
+          when {% parameter period_comparison_selector %} = 'Current Quarter vs Last Quarter (QTD)'
+              and ${TABLE}."TRAFFIC_DATE" between date_trunc(quarter, dateadd(quarter, -1, current_date())) and dateadd(quarter, -1, current_date())
+            then 'Last Quarter (QTD)'
+      --Current Quarter vs Last Quarter (Complete)
+          when {% parameter period_comparison_selector %} = 'Current Quarter vs Last Quarter (Complete)'
+              and date_trunc(quarter,${TABLE}."TRAFFIC_DATE") = date_trunc(quarter, current_date)
+            then ' Current Quarter'
+          when {% parameter period_comparison_selector %} = 'Current Quarter vs Last Quarter (Complete)'
+              and date_trunc(quarter, ${TABLE}."TRAFFIC_DATE") = date_trunc(quarter, dateadd(quarter, -1, current_date))
+            then 'Last Quarter (Complete)'
+      --Last Quarter vs Previous Quarter (Complete)
+          when {% parameter period_comparison_selector %} = 'Last Quarter vs Previous Quarter'
+              and date_trunc(quarter, ${TABLE}."TRAFFIC_DATE") = date_trunc(quarter, dateadd(quarter, -1, current_date))
+            then ' Last Quarter'
+          when {% parameter period_comparison_selector %} = 'Last Quarter vs Previous Quarter'
+              and date_trunc(quarter, ${TABLE}."TRAFFIC_DATE") = date_trunc(quarter, dateadd(quarter, -2, current_date))
+            then 'Previous Quarter'
+      end;;
+  }
+
+
 #flags_parameters_dynamic_dimensions{
   dimension: mtd_flag  {
     type: yesno
@@ -1048,6 +1144,16 @@ view: paid_marketing_performance {
     value_format_name: percent_0
   }
 
+## est_arr_per_metrics
+  measure: est_arr_per_sqo {
+    group_label: "Revenue per Metrics"
+    label: "Est. ARR per SQO [$]"
+    type:  number
+    sql: ${d_estimated_sqo_arr_forecast} / NULLIF(${d_num_sales_qualified},0) ;;
+    value_format_name: usd_0
+  }
+
+
 #cost_per_metrics
 
   measure: CPC {
@@ -1153,6 +1259,7 @@ view: paid_marketing_performance {
     value_format: "$#,##0.0"
   }
 #}
+
 
 #ratios{
   measure: CTR {
