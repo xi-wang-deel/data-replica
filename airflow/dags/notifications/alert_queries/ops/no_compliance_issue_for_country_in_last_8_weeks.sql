@@ -4,7 +4,7 @@ slack_user_groups as ( -- get the slack group information for country team slack
         user_group_id,
         lower(split(user_group_name, ' Country Team')[0]) as country,
         replace(country, ' ') as country_formatted
-    from transformation.slack_deel.stg_slack_deel__user_groups
+    from transformation.stg_slack_deel.stg_slack_deel__user_groups
 
     where user_group_handle ilike '%-country-team'
 ),

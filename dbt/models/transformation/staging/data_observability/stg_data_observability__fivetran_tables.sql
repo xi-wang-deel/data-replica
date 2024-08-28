@@ -1,4 +1,4 @@
--- stg_data_observability__fivetran_tables
+-- stg_data_observability__fivetran_tables.sql
 
 {{ config(
     materialized = 'view',

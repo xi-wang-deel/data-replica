@@ -47,7 +47,7 @@
                 macro_field_group_label,
                 iff(is_field_primary_key = true, 'yes', '') as is_field_primary_key,
                 iff(is_field_hidden = true, 'yes', '') as is_field_hidden
-                from transformation.data_team.stg_data_observability__looker_data_dictionary
+                from transformation.stg_data_team.stg_data_observability__looker_data_dictionary
                 where field_category = 'Dimension'
                 and original_view = '" ~ table_name ~ "'
                 and lookml_link like '%2Fbase%'" %}

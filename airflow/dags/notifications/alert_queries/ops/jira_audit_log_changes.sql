@@ -8,7 +8,7 @@ select
     changedvalues
 from
 RAW.API.JIRA_AUDIT_LOGS as l
-left join TRANSFORMATION.JIRA_DEEL.STG_JIRA_DEEL__USER as u
+left join TRANSFORMATION.STG_JIRA_DEEL.STG_JIRA_DEEL__USER as u
     on u.id = l.AUTHORACCOUNTID
 where category in (
     'projects',

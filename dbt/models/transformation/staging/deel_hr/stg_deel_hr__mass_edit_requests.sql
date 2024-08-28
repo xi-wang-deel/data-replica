@@ -1,4 +1,4 @@
--- stg_deel_hr__mass_edit_requests.sql
+-- stg_deel_hr__mass_edit_requests
 
 {{
   config(

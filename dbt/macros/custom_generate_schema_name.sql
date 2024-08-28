@@ -13,7 +13,7 @@ For the cases below, we have altered this to EXCLUDE the default dbt_ prefix:
     {%- if custom_schema_name is none -%}
         {{ default_schema }}
     {%- elif 'transformation/staging' in node.path -%}
-        {{ custom_schema_name | trim }}
+        stg_{{ custom_schema_name | trim }}
     {%- elif 'transformation/intermediate' in node.path -%}
         {{ custom_schema_name | trim }}
     {%- else -%}

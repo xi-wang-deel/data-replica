@@ -8,7 +8,7 @@ with dag_stats as ( -- get dag stats for last completed week
         count_if(state = 'success') as dag_successes,
         count(*) as dag_runs,
         round(round(count_if(state = 'success') / nullif(count(*), 0), 2) * 100, 0) || '%' as success_rate
-    from transformation.dbt_internal_metrics.airflow_logs
+    from transformation.stg_dbt_internal_metrics.airflow_logs
     where
         date_trunc('week', execution_date) = date_trunc('week', current_date)
         and dag_id in ('dbt_core_midnight', 'dbt_core_deel_databases')

@@ -2,13 +2,13 @@
 
 with zd_payroll_groups as (
     select group_id
-    from transformation.zendesk_support.stg_zendesk_support_deel__groups
+    from transformation.stg_zendesk_support.stg_zendesk_support_deel__groups
     where group_category = 'Payroll' and group_status = 'active'
 ),
 
 zd_user_subset as (
     select user_id
-    from transformation.zendesk_support.stg_zendesk_support_deel__groups_members as gm
+    from transformation.stg_zendesk_support.stg_zendesk_support_deel__groups_members as gm
         inner join zd_payroll_groups as g on gm.group_id = g.group_id
 ),
 

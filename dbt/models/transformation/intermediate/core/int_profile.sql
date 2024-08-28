@@ -298,10 +298,10 @@ personal_info as (
 
 internal_employees as (
     select c.worker_profile_id as profile_id
-    from transformation.deel_public.stg_deel_public__hris_profiles as hp
-        left join transformation.deel_public.stg_deel_public__hris_employments as he
+    from {{ ref('stg_deel_public__hris_profiles') }} as hp
+        left join {{ ref('stg_deel_public__hris_employments') }} as he
             on hp.hris_profile_id = he.hris_profile_id
-        left join transformation.contracts.int_contracts as c
+        left join {{ ref('int_contracts') }} as c
             on he.contract_oid = c.contract_oid
     where
         hp.organization_id = 3536

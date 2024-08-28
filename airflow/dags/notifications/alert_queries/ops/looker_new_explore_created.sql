@@ -4,7 +4,7 @@ with documented_explores as (
         explore_label,
         explore_model
     from
-        transformation.google_sheets_deel.stg_google_sheets_deel__looker_explores_documentation
+        transformation.stg_google_sheets_deel.stg_google_sheets_deel__looker_explores_documentation
 ),
 
 production_looker_explores as (
