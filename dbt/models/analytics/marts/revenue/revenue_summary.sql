@@ -60,7 +60,7 @@ eor_contracts_input as (
         where
             date > date_trunc('month', current_timestamp - interval '3 months')
             and contract_type_main = 'eor'
-            and is_active
+            and is_active_on_date
             and is_month_last_day_or_now = 1
         group by 1
     )
