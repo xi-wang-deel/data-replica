@@ -64,11 +64,25 @@ view: braze_performance {
     description: "The number of emails opened."
   }
 
+  measure: email_unique_opens {
+    label: "# Unique Email Opens"
+    type: sum
+    sql: ${TABLE}.unique_email_opens_in_campaign_all_time ;;
+    description: "The number of unique email opens over the lifetime of the campaign. Aligns with Braze UI. Should not be viewed using a time dimension."
+  }
+
   measure: email_clicks {
     label: "# Email Clicks"
     type: sum
     sql: ${TABLE}.email_clicks ;;
     description: "The number of email clicks."
+  }
+
+  measure: email_unique_clicks {
+    label: "# Unique Email Clicks"
+    type: sum
+    sql: ${TABLE}.unique_email_clicks_in_campaign_all_time ;;
+    description: "The number of unique email clicks over the lifetime of the campaign. Aligns with Braze UI. Should not be viewed using a time dimension."
   }
 
   measure: email_unsubscribes {
@@ -128,12 +142,28 @@ view: braze_performance {
     description: "The percentage of sent emails that were opened."
   }
 
+  measure: email_unique_open_rate_pct {
+    label: "% Email Unique Open Rate"
+    type: number
+    value_format_name: percent_2
+    sql: ${email_unique_opens}/NULLIF(${email_sends}, 0) ;;
+    description: "The percentage of users who opened an email that was sent to them. Aligns with Braze UI. Should not be viewed using a time dimension."
+  }
+
   measure: email_click_rate_pct {
     label: "% Email Click Rate"
     type: number
     value_format_name: percent_2
     sql: ${email_clicks}/NULLIF(${email_sends}, 0) ;;
     description: "The percentage of sent emails that were clicked."
+  }
+
+  measure: email_unique_click_rate_pct {
+    label: "% Email Unique Click Rate"
+    type: number
+    value_format_name: percent_2
+    sql: ${email_unique_clicks}/NULLIF(${email_sends}, 0) ;;
+    description: "The percentage of users who clicked an email that was sent to them. Aligns with Braze UI. Should not be viewed using a time dimension."
   }
 
   measure: email_unsubscribe_rate_pct {
