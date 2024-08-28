@@ -69,6 +69,8 @@ with final as (
     where
         is_treasury_transfer_payment = false
         and is_payment_request_part_payment = false
+        -- hotfix 2024-08-28: filtering out payments with client_ref that are not numeric to avoid errors
+        and try_to_numeric(client_ref) is not null
 )
 
 select *
