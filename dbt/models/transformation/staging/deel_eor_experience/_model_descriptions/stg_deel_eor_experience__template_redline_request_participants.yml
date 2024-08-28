@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__template_redline_request_participants
+    config:
+      group: eor
+    description: |
+      
+      Model containing data about redline request participants
+
+    columns:
+      - name: template_redline_request_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__template_redline_request_id") }}
+
+      - name: template_redline_request_participant_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_participants__template_redline_request_participant_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: is_creator
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_participants__is_creator") }}
+
+      - name: requestor_email
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_participants__requestor_email") }}
+
+      - name: requestor_full_name
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_participants__requestor_full_name") }}
+
+      - name: requestor_title
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_participants__requestor_title") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_participants__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_participants__updated_at") }}

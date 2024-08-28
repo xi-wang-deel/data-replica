@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: eor_template_redline_requests
+    config:
+      group: eor
+    description: |
+      
+      Table containing data of each template redline request and its associated items. One row per redline request x item
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_eor_template_redline_requests__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: creator_organization_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__creator_organization_id") }}
+
+      - name: creator_profile_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__creator_profile_id") }}
+
+      - name: template_redline_request_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__template_redline_request_id") }}
+
+      - name: template_redline_request_item_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_items__template_redline_request_item_id") }}
+
+      - name: template_redline_request_item_settings_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__template_redline_request_item_settings_id") }}
+
+      - name: creator_email
+        description: |
+          {{ doc("int_eor_template_redline_requests__creator_email") }}
+
+      - name: creator_name
+        description: |
+          {{ doc("int_eor_template_redline_requests__creator_name") }}
+
+      - name: current_step
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__current_step") }}
+
+      - name: custom_redline_request_reason_type
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_items__custom_redline_request_reason_type") }}
+
+      - name: is_advanced
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__is_advanced") }}
+
+      - name: is_completed
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__is_completed") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__is_enabled") }}
+
+      - name: jira_issue_key
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__jira_issue_key") }}
+
+      - name: redline_request_reason_type
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_items__redline_request_reason_type") }}
+
+      - name: redline_request_type
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__redline_request_type") }}
+
+      - name: template_redline_request_item_status
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_items__status") }}
+
+      - name: template_redline_request_status
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__status") }}
+
+      - name: cancellation_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__cancellation_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__created_at") }}
+
+      - name: resolution_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__resolution_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__updated_at") }}

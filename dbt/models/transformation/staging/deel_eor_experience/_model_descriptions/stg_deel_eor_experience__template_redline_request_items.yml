@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__template_redline_request_items
+    config:
+      group: eor
+    description: |
+      
+      Model containing data about Redline request items
+
+    columns:
+      - name: template_redline_request_item_settings_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_item_settings__template_redline_request_item_settings_id") }}
+
+      - name: template_redline_request_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__template_redline_request_id") }}
+
+      - name: template_redline_request_item_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_items__template_redline_request_item_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: custom_redline_request_reason_type
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_items__custom_redline_request_reason_type") }}
+
+      - name: redline_request_reason_type
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_items__redline_request_reason_type") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_items__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_items__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_request_items__updated_at") }}

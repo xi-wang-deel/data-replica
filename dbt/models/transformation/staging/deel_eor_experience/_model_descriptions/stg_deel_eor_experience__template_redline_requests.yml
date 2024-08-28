@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__template_redline_requests
+    config:
+      group: eor
+    description: |
+      
+      Table description 
+
+    columns:
+      - name: cancelled_by_profile_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__cancelled_by_profile_id") }}
+
+      - name: creator_organization_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__creator_organization_id") }}
+
+      - name: creator_profile_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__creator_profile_id") }}
+
+      - name: refined_document_google_drive_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__refined_document_google_drive_id") }}
+
+      - name: refined_template_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__refined_template_id") }}
+
+      - name: template_redline_request_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__template_redline_request_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: template_to_refine_id
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__template_to_refine_id") }}
+
+      - name: comments_from_deel
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__comments_from_deel") }}
+
+      - name: current_step
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__current_step") }}
+
+      - name: is_completed
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__is_completed") }}
+
+      - name: jira_issue_key
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__jira_issue_key") }}
+
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__rejection_reason") }}
+
+      - name: should_pause_em
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__should_pause_em") }}
+
+      - name: template_redline_request_status
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__status") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__cancellation_at") }}
+
+      - name: confirmed_completed_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__confirmed_completed_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__created_at") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__resolution_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__template_redline_requests__updated_at") }}
