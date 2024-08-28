@@ -353,6 +353,18 @@ explore: rpt_client_balance_prefunding_daily_balance {
       Each row is the organization_id | currency end of day balance.
       The main goal of this table is to calculate projected balance revenue to assess Pre-funding Pay-Ins"
 }
+
+explore: treasury_vendor_payments {
+  description: "pulling together a central table for vendor payments and link to vendor bills or vendor credits"
+  label: "Treasury Vendor Payments"
+  view_label: "» Treasury Vendor Payments"
+  join: treasury_vendors {
+    from: treasury_vendors
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${treasury_vendor_payments.vendor_id} = ${treasury_vendors.vendor_id} ;;
+  }
+}
 #
 
 #######################
