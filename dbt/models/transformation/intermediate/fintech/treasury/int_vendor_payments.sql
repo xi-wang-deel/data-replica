@@ -26,9 +26,6 @@ with final as (
         -- Strings
         p.memo,
         p.currency,
-        b.amount_total as bill_amount_total,
-        c.amount_total as credit_amount_total,
-        c.amount_unapplied as credit_amount_unapplied_total,
         p.status,
         case when b.vendor_bill_id is not null then 'bill' when c.vendor_credit_id is not null then 'credit'
         end as payment_type,
@@ -39,8 +36,16 @@ with final as (
         p.client_ref,
         -- Numerics
         p.exchange_rate,
-        p.amount_total_from_bills,
-        p.amount_total_from_credits,
+        b.amount_total as bill_amount_total_lc,
+        b.amount_total * b.exchange_rate as bill_amount_total_usd,
+        c.amount_total as credit_amount_total_lc,
+        c.amount_total * c.exchange_rate as credit_amount_total_usd,
+        c.amount_unapplied as credit_amount_unapplied_total_lc,
+        c.amount_unapplied * c.exchange_rate as credit_amount_unapplied_total_usd, --needs reviewing, there's zero datapoints to review if conversion is correct
+        p.amount_total_from_bills as amount_total_from_bills_lc,
+        p.amount_total_from_bills / p.exchange_rate as amount_total_from_bills_usd,
+        p.amount_total_from_credits as amount_total_from_credits_lc,
+        p.amount_total_from_credits / p.exchange_rate as amount_total_from_credits_usd, --needs reviewing, there's zero datapoints to review if conversion is correct
         -- Booleans
         -- Dates
         p.authorized_at,

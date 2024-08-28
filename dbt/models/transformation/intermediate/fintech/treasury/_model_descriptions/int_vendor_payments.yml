@@ -64,17 +64,29 @@ models:
         description: |
           {{ doc("int_vendor_payments__vendor_payment_id") }}
 
-      - name: amount_total_from_bills
+      - name: amount_total_from_bills_lc
         description: |
-          {{ doc("int_vendor_payments__amount_total_from_bills") }}
+          {{ doc("int_vendor_payments__amount_total_from_bills_lc") }}
 
-      - name: amount_total_from_credits
+      - name: amount_total_from_bills_usd
         description: |
-          {{ doc("int_vendor_payments__amount_total_from_credits") }}
+          {{ doc("int_vendor_payments__amount_total_from_bills_usd") }}          
 
-      - name: bill_amount_total
+      - name: amount_total_from_credits_lc
         description: |
-          {{ doc("int_vendor_payments__bill_amount_total") }}
+          {{ doc("int_vendor_payments__amount_total_from_credits_lc") }}     
+
+      - name: amount_total_from_credits_usd
+        description: |
+          {{ doc("int_vendor_payments__amount_total_from_credits_usd") }}               
+
+      - name: bill_amount_total_lc
+        description: |
+          {{ doc("int_vendor_payments__bill_amount_total_lc") }}
+
+      - name: bill_amount_total_usd
+        description: |
+          {{ doc("int_vendor_payments__bill_amount_total_usd") }}          
 
       - name: client_ref
         description: |
@@ -84,13 +96,21 @@ models:
         description: |
           {{ doc("int_vendor_payments__creator_type") }}
 
-      - name: credit_amount_total
+      - name: credit_amount_total_lc
         description: |
-          {{ doc("int_vendor_payments__credit_amount_total") }}
+          {{ doc("int_vendor_payments__credit_amount_total_lc") }}
 
-      - name: credit_amount_unapplied_total
+      - name: credit_amount_total_usd
         description: |
-          {{ doc("int_vendor_payments__credit_amount_unapplied_total") }}
+          {{ doc("int_vendor_payments__credit_amount_total_usd") }}
+
+      - name: credit_amount_unapplied_total_lc
+        description: |
+          {{ doc("int_vendor_payments__credit_amount_unapplied_total_lc") }}
+
+      - name: credit_amount_unapplied_total_usd
+        description: |
+          {{ doc("int_vendor_payments__credit_amount_unapplied_total_usd") }}          
 
       - name: currency
         description: |

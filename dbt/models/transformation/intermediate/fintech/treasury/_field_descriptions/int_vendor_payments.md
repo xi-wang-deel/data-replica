@@ -48,16 +48,28 @@ Reference to Vendor
 Reference to Vendor Payment
 {% enddocs %}
 
-{% docs int_vendor_payments__amount_total_from_bills %}
-Total amount of the Vendor Bills.
+{% docs int_vendor_payments__amount_total_from_bills_lc %}
+Total amount of the Vendor Bills, in local currency
 {% enddocs %}
 
-{% docs int_vendor_payments__amount_total_from_credits %}
-Total amount of the Vendor Credits.
+{% docs int_vendor_payments__amount_total_from_bills_usd %}
+Total amount of the Vendor Bills, in USD
 {% enddocs %}
 
-{% docs int_vendor_payments__bill_amount_total %}
-amount total of bill
+{% docs int_vendor_payments__amount_total_from_credits_lc %}
+Total amount of the Vendor Credits, in local currency
+{% enddocs %}
+
+{% docs int_vendor_payments__amount_total_from_credits_usd %}
+Total amount of the Vendor Credits, in local currency
+{% enddocs %}
+
+{% docs int_vendor_payments__bill_amount_total_lc %}
+amount total of bill, in local currency
+{% enddocs %}
+
+{% docs int_vendor_payments__bill_amount_total_usd %}
+amount total of bill, in USD
 {% enddocs %}
 
 {% docs int_vendor_payments__client_ref %}
@@ -68,12 +80,20 @@ Unique, client reference of the payment, sent to payment provider and stored in 
 Added by type
 {% enddocs %}
 
-{% docs int_vendor_payments__credit_amount_total %}
-amount total of credit
+{% docs int_vendor_payments__credit_amount_total_lc %}
+amount total of credit, in local currency
 {% enddocs %}
 
-{% docs int_vendor_payments__credit_amount_unapplied_total %}
-unapplied amount total of credit 
+{% docs int_vendor_payments__credit_amount_total_usd %}
+amount total of credit, in USD
+{% enddocs %}
+
+{% docs int_vendor_payments__credit_amount_unapplied_total_lc %}
+unapplied amount total of credit, in local currency
+{% enddocs %}
+
+{% docs int_vendor_payments__credit_amount_unapplied_total_usd %}
+unapplied amount total of credit, in USD 
 {% enddocs %}
 
 {% docs int_vendor_payments__currency %}

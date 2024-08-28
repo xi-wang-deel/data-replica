@@ -4,8 +4,8 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'finance',
-    unique_key = 'vendor_payment_id',
+    schema = 'treasury',
+    unique_key = 'unique_key',
     tags = ['hourly']
   )
 }}
@@ -29,9 +29,6 @@ with final as (
         -- Strings
         memo,
         currency,
-        bill_amount_total,
-        credit_amount_total,
-        credit_amount_unapplied_total,
         status,
         payment_type,
         creator_type,
@@ -41,8 +38,16 @@ with final as (
         client_ref,
         -- Numerics
         exchange_rate,
-        amount_total_from_bills,
-        amount_total_from_credits,
+        bill_amount_total_lc,
+        bill_amount_total_usd,
+        credit_amount_total_lc,
+        credit_amount_total_usd,
+        credit_amount_unapplied_total_lc,
+        credit_amount_unapplied_total_usd,
+        amount_total_from_bills_lc,
+        amount_total_from_bills_usd,
+        amount_total_from_credits_lc,
+        amount_total_from_credits_usd,
         -- Booleans
         -- Dates
         authorized_at,

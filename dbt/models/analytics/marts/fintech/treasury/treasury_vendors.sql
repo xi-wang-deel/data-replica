@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'finance',
+    schema = 'treasury',
     unique_key = 'vendor_id',
     tags = ['hourly']
   )
