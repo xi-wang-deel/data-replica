@@ -79,6 +79,33 @@ def check_unique_name(alert_configs: List[Dict[str, str]]):
     return True
 
 
+def check_dag_owner(alert_configs: List[Dict[str, str]]):
+    def get_owner(owner_name) -> str:
+        """
+        Get a DAG owner full name and team
+        """
+        for group in dag_owners["groups"]:
+            if group["name"] == owner_name:
+                return group["owner"]["name"]
+
+        raise KeyError(f"The name {owner_name} not found in dbt/models/groups.yml")
+
+    owners_file = "dbt/models/groups.yml"
+    with open(owners_file) as file:
+        dag_owners = yaml.safe_load(file)
+
+    invalid_owners = set()
+    for alert in alert_configs:
+        try:
+            get_owner(alert["owner"])
+        except KeyError:
+            invalid_owners.add(alert["owner"])
+    if invalid_owners:
+        logging.info(f"The following DAG owners are invalid. Ensure they exists in dbt/groups.yml: {invalid_owners}")
+        return False
+    return True
+
+
 def validate_alert_configs(
     alert_configs: List[Dict[str, str]], schema: JsonType
 ) -> bool:
@@ -106,7 +133,8 @@ def main() -> None:
     schema = define_schema()
     valid = validate_alert_configs(alert_configs, schema)
     valid_alert_name = check_unique_name(alert_configs)
-    if not valid or not valid_alert_name:
+    valid_owner = check_dag_owner(alert_configs)
+    if not valid or not valid_alert_name or not valid_owner:
         sys.exit(1)
 
 

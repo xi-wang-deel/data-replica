@@ -1,6 +1,7 @@
 from airflow.decorators import dag, task
 from airflow.operators.python_operator import BranchPythonOperator
 from airflow.utils.dag_parsing_context import get_parsing_context
+from dag_owners.owners import get_owner
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -26,7 +27,7 @@ for alert in alert_configs:
     if current_dag_id is not None and current_dag_id != dag_id:
         continue
     default_args = {
-        "owner": alert["owner"],
+        "owner": get_owner(alert["owner"]),
         "depends_on_past": False,
         "start_date": datetime(2024, 1, 1),
         "retries": 1,

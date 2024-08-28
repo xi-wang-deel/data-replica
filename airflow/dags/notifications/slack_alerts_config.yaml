@@ -1,5 +1,5 @@
 - name: test_send_query_results
-  owner: Martin Wanjiru
+  owner: data_platform
   type: send_query_results_loop
   schedule_interval: '@weekly'
   channel: U0665F70PL0
@@ -8,7 +8,7 @@
   slack_users_column: slack_user_id
 
 - name: test_send_if_true
-  owner: Martin Wanjiru
+  owner: data_platform
   type: send_if_true
   schedule_interval: '5 4 * * Mon-Fri'
   channel: U0665F70PL0
@@ -19,7 +19,7 @@
   query_path: alert_queries/examples/send_if_true.sql
 
 - name: test_query_output_to_message
-  owner: Martin Wanjiru
+  owner: data_platform
   type: query_output_to_message
   schedule_interval: '@weekly'
   channel: C06E8Q1SF1R
@@ -27,7 +27,7 @@
   query_path: alert_queries/examples/query_output_to_message.sql
 
 - name: gp_missing_price
-  owner: Leonardo Correia Henriques
+  owner: data_platform
   type: send_query_results
   schedule_interval: '0 0 * * *'
   channel: C060NDGGN7M
@@ -37,7 +37,7 @@
   query_path: alert_queries/gp_missing_price_query.sql
 
 - name: high_volume_payouts
-  owner: Leonardo Correia Henriques
+  owner: data_platform
   type: send_query_results
   schedule_interval: '0 */2 * * *'
   channel: C05D7EYDFNH
@@ -45,7 +45,7 @@
   query_path: alert_queries/high_volume_payouts_query.sql
 
 - name: risky_payment
-  owner: Leonardo Correia Henriques
+  owner: data_platform
   type: send_query_results
   schedule_interval: '0 1 * * *'
   channel: C05LP08MY2E
@@ -56,7 +56,7 @@
   dbt_command: "dbt --use-experimental-parser build -s tag:risky_payments"
 
 - name: wf_new_payroll_entity
-  owner: Leonardo Correia Henriques
+  owner: data_platform
   type: send_query_results
   schedule_interval: '0 9 * * *'
   channel: C05FR1B6220
@@ -64,7 +64,7 @@
   query_path: alert_queries/wf_new_payroll_entity_query.sql
 
 - name: dbt_worst_performers
-  owner: Trevor Pahigian
+  owner: data_platform
   type: send_query_results
   schedule_interval: '0 10 * * 1'
   channel: C06FPFFQKS9
@@ -74,7 +74,7 @@
   query_path: alert_queries/data_platform/dbt_worst_performers.sql
 
 - name: fivetran_mar_delta_over_25_perc
-  owner: Trevor Pahigian
+  owner: data_platform
   type: send_query_results
   schedule_interval: '0 8 * * *'
   channel: C06FPFFQKS9
@@ -84,7 +84,7 @@
   query_path: alert_queries/data_platform/fivetran_mar_delta_over_25_perc.sql
 
 - name: dbt_model_freshness
-  owner: Trevor Pahigian
+  owner: data_platform
   type: send_query_results
   schedule_interval: '0 8 * * *'
   channel: U03800LM7QD
@@ -94,7 +94,7 @@
   query_path: alert_queries/data_platform/dbt_model_freshness.sql
 
 - name: dbt_model_freshness_today
-  owner: Trevor Pahigian
+  owner: data_platform
   type: send_if_true
   schedule_interval: '0 */3 * * 1-5'
   channel: U03800LM7QD
@@ -103,7 +103,7 @@
   query_path: alert_queries/data_platform/dbt_model_freshness_today.sql
 
 - name: empty_utm_mediums
-  owner: Petter Premberg
+  owner: marketing
   type: send_if_true
   schedule_interval: '0 6 * * *'
   channel: C04SEHYPA85
@@ -117,7 +117,7 @@
   dbt_command: "dbt --use-experimental-parser build --select empty_utm_mediums"
 
 - name: zd_audit_log_changes
-  owner: Javier Gamboa
+  owner: ops
   type: send_query_results
   schedule_interval: '0 6 * * *'
   channel: C06DZ6CTCDQ
@@ -135,7 +135,7 @@
   query_path: alert_queries/ops/zendesk_audit_log_changes.sql
 
 - name: jira_audit_log_changes
-  owner: Javier Gamboa
+  owner: ops
   type: send_query_results
   schedule_interval: '0 6 * * *'
   channel: C06DZ6CTCDQ
@@ -152,7 +152,7 @@
   query_path: alert_queries/ops/jira_audit_log_changes.sql
 
 - name: eor_overlapping_contracts
-  owner: Mikael Alafriz
+  owner: eor
   type: send_query_results
   schedule_interval: '@daily'
   channel: U05LV7MKGKT
@@ -165,7 +165,7 @@
   query_path: alert_queries/eor_overlapping_contracts_query.sql
 
 - name: contract_parity
-  owner: Mikael Alafriz
+  owner: eor
   type: send_query_results
   schedule_interval: '0 */6 * * *'
   channel: U05LV7MKGKT
@@ -174,7 +174,7 @@
   query_path: alert_queries/contract_parity_query.sql
 
 - name: payroll_zd_agent_pto
-  owner: Elijah Evans
+  owner: data_platform
   type: send_query_results
   schedule_interval: '@daily'
   channel: C06RWBMPFGD
@@ -183,7 +183,7 @@
   query_path: alert_queries/payroll_zd_agent_pto.sql
 
 - name: cs_gainsight_null_churn_reasons
-  owner: Monika Pavlova
+  owner: customer_success
   type: send_query_results
   schedule_interval: '0 8 * * 1'
   channel: U06R38CLCP7
@@ -192,7 +192,7 @@
   query_path: alert_queries/cs_gainsight_null_churn_reasons.sql
 
 - name: cs_eor_active_contracts_without_csm
-  owner: Monika Pavlova
+  owner: customer_success
   type: send_query_results
   schedule_interval: '0 11 * * 1'
   channel: C06U1FVDHTP
@@ -201,7 +201,7 @@
   query_path: alert_queries/cs_eor_active_contracts_without_csm.sql
 
 - name: cs_incorrect_segment_assigned_scale_pooled
-  owner: Monika Pavlova
+  owner: customer_success
   type: send_query_results
   schedule_interval: '0 11 * * 1'
   channel: C06U1FVDHTP
@@ -210,7 +210,7 @@
   query_path: alert_queries/cs_incorrect_segment_assigned_scale_pooled.sql
 
 - name: zendesk_no_chats_in_last_hour
-  owner: Javier Gamboa
+  owner: ops
   type: send_if_true
   schedule_interval: '30 * * * *'
   channel: C05JUCFC5U0
@@ -222,7 +222,7 @@
   query_path: alert_queries/ops/zendesk_no_chats_in_the_last_hour.sql
 
 - name: zendesk_no_emails_in_last_hour
-  owner: Javier Gamboa
+  owner: ops
   type: send_if_true
   schedule_interval: '30 * * * *'
   channel: C05JUCFC5U0
@@ -234,7 +234,7 @@
   query_path: alert_queries/ops/zendesk_no_emails_in_the_last_hour.sql
 
 - name: parallel_payroll_not_approved_last_15_days
-  owner: Lam Dinh
+  owner: payroll
   type: send_query_results
   schedule_interval: '@daily'
   channel: C071H168V9T
@@ -244,7 +244,7 @@
   query_path: alert_queries/parallel_payroll_not_approved_last_15_days.sql
 
 - name: on_call_weekly_summary
-  owner: Trevor Pahigian
+  owner: data_platform
   type: query_output_to_message
   schedule_interval: '0 11 * * 0'
   channel: C06BXR86VJ7
@@ -253,7 +253,7 @@
   dbt_command: "dbt seed --full-refresh -s ae_pipeline_schedule"
 
 - name: cs_eor_unescalated_termination
-  owner: Monika Pavlova
+  owner: customer_success
   type: send_query_results_loop
   schedule_interval: '0 13 * * *'
   channel: C06GFRKDJ2H
@@ -271,7 +271,7 @@
   slack_users_column: slack_user_id
 
 - name: eor_contracts_sweden_in_old_entity
-  owner: Lam Dinh
+  owner: payroll
   type: send_query_results
   schedule_interval: '@daily'
   channel: C0724SRDAMS
@@ -281,7 +281,7 @@
   query_path: alert_queries/eor_contracts_sweden_in_old_entity.sql
 
 - name: cs_peo_active_contracts_without_csm
-  owner: Monika Pavlova
+  owner: customer_success
   type: send_query_results
   schedule_interval: '0 11 * * 1'
   channel: C06U1FVDHTP
@@ -290,7 +290,7 @@
   query_path: alert_queries/cs_peo_active_contracts_without_csm.sql
 
 - name: cs_shield_active_contracts_without_csm
-  owner: Monika Pavlova
+  owner: customer_success
   type: send_query_results
   schedule_interval: '0 11 * * 1'
   channel: C06U1FVDHTP
@@ -299,7 +299,7 @@
   query_path: alert_queries/cs_shield_active_contracts_without_csm.sql
 
 - name: cs_usp_active_contracts_without_csm
-  owner: Monika Pavlova
+  owner: customer_success
   type: send_query_results
   schedule_interval: '0 11 * * 1'
   channel: C06U1FVDHTP
@@ -308,7 +308,7 @@
   query_path: alert_queries/cs_usp_active_contracts_without_csm.sql
 
 - name: core_revenue_qc_comparison
-  owner: Trevor Pahigian
+  owner: data_platform
   type: send_query_results
   schedule_interval: '10 11 * * *'
   channel: C06FPFFQKS9
@@ -317,7 +317,7 @@
   query_path: alert_queries/data_platform/core_revenue_qc_comparison.sql
 
 - name: core_segment_region_revenue_change_over_50_perc
-  owner: Trevor Pahigian
+  owner: data_platform
   type: send_query_results
   schedule_interval: '0 8 5 * *'
   channel: U03800LM7QD
@@ -326,7 +326,7 @@
   query_path: alert_queries/data_platform/core_segment_region_revenue_change_over_50_perc.sql
 
 - name: mischarged_orgs_with_percentage_based_pricing
-  owner: Isin Pesch
+  owner: contractors
   type: send_query_results
   schedule_interval: '0 1 20 * *'
   channel: C07965X7W2W
@@ -336,7 +336,7 @@
   dbt_command: "dbt --use-experimental-parser build -s tag:mischarging_alerts"
 
 - name: looker_content_validation_error
-  owner: Javier Gamboa
+  owner: ops
   type: send_query_results_loop
   schedule_interval: '0 1 * * 1'
   channel: C07GRSXL9JL
@@ -353,7 +353,7 @@
   slack_users_column: slack_users_column
 
 - name: looker_new_explore_created
-  owner: Javier Gamboa
+  owner: ops
   type: send_query_results
   schedule_interval: '0 0 * * 5'
   channel: C07GRSXL9JL
@@ -364,7 +364,7 @@
   query_path: alert_queries/ops/looker_new_explore_created.sql
 
 - name: looker_content_validation_error_weekly_report
-  owner: Javier Gamboa
+  owner: ops
   type: send_query_results
   schedule_interval: '0 1 * * 1'
   channel: C05M9E5KXDK
@@ -378,7 +378,7 @@
   query_path: alert_queries/ops/looker_content_validation_errors_weekly_report.sql
 
 - name: core_checksum_daily_to_month
-  owner: Trevor Pahigian
+  owner: data_platform
   type: send_query_results
   schedule_interval: '0 11 * * *'
   channel: C06FPFFQKS9
@@ -387,7 +387,7 @@
   query_path: alert_queries/data_platform/core_checksum_daily_to_month.sql
 
 - name: fintech_team_meeting_assignment
-  owner: Aaron Hockey
+  owner: finance
   type: query_output_to_message
   schedule_interval: '0 7 * * 1'
   channel: C060QRBS3PC
@@ -396,7 +396,7 @@
   dbt_command: "dbt seed --full-refresh -s fintech_team_meeting_schedule"
 
 - name: test_send_query_results_dm
-  owner: Martin Wanjiru
+  owner: data_platform
   type: send_query_results_dm
   schedule_interval: '@weekly'
   channel: None
@@ -405,7 +405,7 @@
   slack_users_column: slack_user_id
 
 - name: zendesk_unused_macros_cleanup
-  owner: Javier Gamboa
+  owner: ops
   type: send_query_results
   schedule_interval: '0 7 15 *  *'
   channel: C07GRSXL9JL
@@ -417,7 +417,7 @@
   query_path: alert_queries/ops/zendesk_unused_macros_cleanup.sql
 
 - name: looker_team_meeting_agenda_reminder
-  owner: Javier Gamboa
+  owner: ops
   type: send_if_true
   schedule_interval: '@daily'
   channel: C05M9E5KXDK
@@ -431,7 +431,7 @@
   query_path: alert_queries/ops/looker_team_meeting_agenda_reminder.sql
 
 - name: cs_shield_unescalated_termination
-  owner: Monika Pavlova
+  owner: customer_success
   type: send_query_results_loop
   schedule_interval: '0 13 * * *'
   channel: C06GFRKDJ2H
@@ -449,7 +449,7 @@
   slack_users_column: slack_user_id
 
 - name: hrx_india_eors_rejoining_in_same_month
-  owner: Javier Gamboa
+  owner: ops
   type: send_query_results
   schedule_interval: '@weekly'
   channel: C06E8Q1SF1R
@@ -460,7 +460,7 @@
   query_path: alert_queries/ops/hrx_india_eors_rejoining_in_same_month.sql
 
 - name: test_snowflake_admin_usage
-  owner: Data Platform
+  owner: data_platform
   type: query_output_to_message
   schedule_interval: '0 1 * * *'
   channel: C06FPFFQKS9
@@ -468,7 +468,7 @@
   query_path: alert_queries/data_platform/snowflake_security/snowflake_admin_usage.sql
 
 - name: test_snowflake_warehouse_change
-  owner: Data Platform
+  owner: data_platform
   type: query_output_to_message
   schedule_interval: '0 1 * * *'
   channel: C06FPFFQKS9
@@ -476,7 +476,7 @@
   query_path: alert_queries/data_platform/snowflake_security/snowflake_warehouse_change.sql
 
 - name: contracts_activity_qc_comparison
-  owner: Isin Pesch
+  owner: contractors
   type: send_query_results
   schedule_interval: '10 11 * * *'
   channel: U051QDM762V
@@ -485,7 +485,7 @@
   query_path: alert_queries/contracts_activity_qc_comparison.sql
 
 - name: contracts_activity_is_month_last_day_or_now
-  owner: Isin Pesch
+  owner: contractors
   type: send_query_results
   schedule_interval: '10 11 * * *'
   channel: C06H94K2XQW
@@ -494,7 +494,7 @@
   query_path: alert_queries/contracts_activity_is_month_last_day_or_now.sql
 
 - name: no_compliance_issue_for_country_ever
-  owner: Hannah Webb
+  owner: ops
   type: send_query_results_loop
   schedule_interval: '0 8 */15 * 1' # every other Monday?
   channel: C067SSVKKJ6
@@ -509,7 +509,7 @@
   slack_users_column: user_group_id
 
 - name: no_compliance_issue_for_country_in_last_8_weeks
-  owner: Hannah Webb
+  owner: ops
   type: send_query_results_loop
   schedule_interval: '0 8 * * 1'
   channel: C067SSVKKJ6
