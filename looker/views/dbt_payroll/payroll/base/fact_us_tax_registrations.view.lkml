@@ -130,6 +130,7 @@ view: fact_us_tax_registrations {
     type: count_distinct
     sql: ${TABLE}.field_id ;;
     description: "Count distinct fields in tax registration"
+    drill_fields: [agency_name, field_id, field_name, field_description, field_value]
   }
 
   measure: count_filled_fields {
@@ -137,6 +138,7 @@ view: fact_us_tax_registrations {
     sql: ${TABLE}.field_id ;;
     description: "Count distinct fields with value in tax registration"
     filters: [field_value: "-NULL"]
+    drill_fields: [agency_name, field_id, field_name, field_description, field_value]
   }
 
   measure: count_empty_fields {
@@ -144,6 +146,7 @@ view: fact_us_tax_registrations {
     sql: ${TABLE}.field_id ;;
     description: "Count distinct fields with no value in tax registration"
     filters: [field_value: "NULL"]
+    drill_fields: [agency_name, field_id, field_name, field_description, field_value]
   }
 
   measure: fields_completion_rate {
