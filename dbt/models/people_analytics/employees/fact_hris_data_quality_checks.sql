@@ -112,7 +112,6 @@ For the columns that can have null values, be aware to use equal_null function i
 ("referred_by","referred_by","(not(equal_null(trim(ssot_value), trim(hris_value))) and ssot_value != '#N/A ()') or (ssot_value = '#N/A ()' and hris_value is not null)"),
 ("status","status",ns.status_condition),
 ("type","contract_type_main",ns.type_condition),
-("date_of_birth","date_of_birth","to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD') != trim(hris.date_of_birth::varchar)"),
 ("city", "city",""),
 ("org_department", "department",""),
 ("dietary_restrictions", "dietary_restrictions","not(equal_null(regexp_replace(ssot_value, '\\s+', ' '), regexp_replace(hris_value, '\\s+', ' ')))"),
