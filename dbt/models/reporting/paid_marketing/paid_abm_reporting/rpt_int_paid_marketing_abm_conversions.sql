@@ -46,8 +46,8 @@ aggregated as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['touched_date',
-                                    'utm_medium',
                                     'utm_source',
+                                    'utm_medium',
                                     'utm_campaign',
                                     'prospect_company'
                                     ]
