@@ -10,7 +10,7 @@
 with segmentation_data as (
     select
         act.organization_id,
-        act.company_size_segment,
+        org.company_size_segment,
         date_trunc('month', act.habit_date) as habit_month,
         date_trunc('month', met.reporting_date) as reporting_month,
         datediff('month', habit_month, reporting_month) as month_diff,
@@ -31,16 +31,13 @@ with segmentation_data as (
             + met.count_time_offs
             + met.count_workflows_used
         ) as sum_total_actions
-    from
-        {{ ref('int_organization_deelhr_daily') }} as met
-        inner join
-            {{ ref('deel_hr_activation') }} as act
-            on
-                met.organization_id = act.organization_id
-    where
-        met.reporting_date >= act.habit_date
-    group by
-        1, 2, 3, 4, 5, 6
+    from {{ ref('int_organization_deelhr_daily') }} as met
+        inner join {{ ref('deel_hr_activation') }} as act
+            on met.organization_id = act.organization_id
+        inner join {{ ref('base_organization') }} as org
+            on met.organization_id = org.organization_id
+    where met.reporting_date >= act.habit_date
+    group by all
 ),
 
 cohorts as (
@@ -57,10 +54,7 @@ cohorts as (
         percentile_cont(0.75) within group (order by count_features_used) as p75_features_used
     from
         segmentation_data
-    group by
-        1, 2
-    order by
-        1 asc
+    group by all
 ),
 
 final as (

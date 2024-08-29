@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: deel_hr_user_segmentation
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Guillermo Garcia, Deel HR Team
-      Slack Channel ID: C053J8H89K2
-
-      Dev Owner: TBD
-
       Mart model for Deel HR user segmentation data.
 
     columns:
