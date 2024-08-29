@@ -148,3 +148,8 @@ Boolean indicating if the worker has the last login to the platform on a given d
 {% docs int_all_contracts_activity__is_last_day_of_work %}
 Boolean indicating if the last day of employment happens on a given date. This is only available for gp and hris contracts.
 {% enddocs %}
+
+{% docs int_all_contracts_activity__annualized_earnings_usd_365d_ago %}
+It is the annualized amount, in USD, for the contract's earnings based in the paid invoices for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd). Amount from last 365 days in order to create cohort analysis on compensation data.
+{% enddocs %}
+

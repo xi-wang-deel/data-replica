@@ -112,6 +112,7 @@ final as (
         aca.annualized_compensation_estimated_usd,
         aca.annualized_earnings,
         aca.annualized_earnings_usd,
+        aca.annualized_earnings_usd_365d_ago,
 
         -- Payments and Invoices
         -- Fields for payments and invoices that the contract have.

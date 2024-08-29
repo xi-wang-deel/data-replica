@@ -229,6 +229,10 @@ models:
         description: |
           {{ doc("int_employment_terms__annualized_earnings_usd") }}
 
+      - name: annualized_earnings_usd_365d_ago
+        description: |
+          {{ doc("int_all_contracts_activity__annualized_earnings_usd_365d_ago") }}
+
       - name: actual_end_date
         description: |
           {{ doc("int_contract_milestone_dates__actual_end_date") }}       
