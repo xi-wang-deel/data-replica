@@ -22,6 +22,7 @@ include: "../views/dbt_zendesk/base/tickets.view.lkml"
 include: "../views/dbt_zendesk/base/zendesk_support_deel__events_history.view.lkml"
 include: "../views/dbt_zendesk/refined/+zendesk_support_deel__events_history.view.lkml"
 include: "../views/dbt_ops/base/*.view.lkml"
+include: "../views/dbt_success/base/*.view.lkml"
 
 
 
@@ -929,6 +930,13 @@ explore: fact_payroll_cycles {
       rpt_payroll_cycle_quality_framework.count_payroll_cycles,
       rpt_payroll_cycle_quality_framework.count_perfect_cycles
     ]
+  }
+
+  join: gainsight_success_plan {
+    view_label: "Payroll Entities Onboarding"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_legal_entity.legal_entity_id} = TRY_CAST(${gainsight_success_plan.entity_id} as INTEGER)  ;;
   }
 
 }
