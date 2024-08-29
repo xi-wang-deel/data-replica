@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'sales'
+    schema = 'sales',
+    tags = ['salesforce']
 ) }}
 
 with calls_enriched as (
