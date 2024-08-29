@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: rpt_paid_marketing_abm_performance
+    config:
+      group: marketing
+    description: |
+      Data Owner: Max Schlafli, Revenue & Growth
+
+      Aggregated model which combines cost / click / impression data from paid platforms related to ABM marketing.
+      Data model is on a date / campaign / company level. This model will be updated to include ABM data from other
+      marketing channels, as well as attributed conversion data relevant to ABM marketing efforts.
+
+    columns:
+      - name: date_campaign_company_id
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__date_campaign_company_id") }}
+        tests:
+          - unique
+          - not_null
+
+      - name: traffic_date
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__traffic_date") }}
+
+      - name: campaign_name
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__campaign_name") }}
+
+      - name: platform_source
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__platform_source") }}
+
+      - name: platform_medium
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__platform_medium") }}
+
+      - name: company_name
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__company_name") }}
+
+      - name: num_clicks
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_clicks") }}
+
+      - name: num_impressions
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_impressions") }}
+
+      - name: cost
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__cost") }}

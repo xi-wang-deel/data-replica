@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: rpt_int_paid_marketing_abm_conversions
+    config:
+      group: marketing
+    description: |
+      Data Owner: Max Schlafli
+
+      This model stores conversions from our paid channels, to be joined into paid_marketing_performance to calculate ROI
+
+    columns:
+      - name: date_campaign_company_id
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__date_campaign_company_id") }}
+        data_tests:
+          - unique
+          - not_null
