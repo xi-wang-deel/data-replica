@@ -2,15 +2,13 @@ version: 2
 
 models:
   - name: int_contract_payment_aggregates
-    description:  |
-        Data Owner: Joao Ducatti, Payroll
-        Slack Channel ID: C05BGTUMZ9Q
-        Dev Owner: None
-        
-        Intermediate model with payment fields per contract and per payroll or payment cycle.
+    config:
+      group: payroll
+    description: |
+      
+        Intermediate model with payment fields per contract and per payroll or payment cycle
         There are old aggregated payment related fields data at contract level for workers that is consumed downstream in contracts models.
         The invoice and hourly report fields are only filled by EOR and IC contracts.
-        PEO contracts and GP contracts for cycles that client owns the employee payment don't have data in this model
 
     columns:
       - name: unique_key
@@ -95,3 +93,7 @@ models:
       - name: paid_at
         description: |
           {{ doc("int_contract_payment_aggregates__paid_at") }}
+
+      - name: is_offcycle
+        description: |
+          {{ doc("int_contract_payment_aggregates__is_offcycle") }}

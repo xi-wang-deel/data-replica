@@ -93,3 +93,7 @@ It is the expected pay date for the next cycle for GP worker contracts and the d
 {% docs int_contract_payment_aggregates__paid_at %}
 Timestamp of when the employee was paid for each cycle
 {% enddocs %}
+
+{% docs int_contract_payment_aggregates__is_offcycle %}
+TRUE when the payment cycle (EOR and IC) or payroll event cycle (PEO and GP) is an offcycle
+{% enddocs %}

@@ -55,7 +55,8 @@ payment_cycles as (
         pc.due_at,
         pc.status as payment_cycle_status,
         pc.start_at as payment_cycle_start_at,
-        pc.end_at as payment_cycle_end_at
+        pc.end_at as payment_cycle_end_at,
+        false as is_offcycle
     from {{ ref('stg_deel_public__payment_cycle') }} as pc
         left join invoice_payment_cycles as ipc
             on pc.payment_cycle_id = ipc.payment_cycle_id
@@ -74,7 +75,8 @@ payment_off_cycles as (
         due as due_at,
         status as payment_cycle_status,
         created_at as payment_cycle_start_at,
-        created_at as payment_cycle_end_at
+        created_at as payment_cycle_end_at,
+        true as is_offcycle
     from {{ ref('stg_deel_public__off_cycles') }}
     where deleted_at is null
 ),
@@ -108,7 +110,8 @@ payroll_cycle as (
         lead(csm.expected_pay_date, 1) over (partition by pej.contract_oid order by pej.cycle_start_date) as next_payment_due_at,
         pej.payroll_event_id,
         pej.cycle_start_date as payroll_cycle_start_date,
-        pej.cycle_end_date as payroll_cycle_end_date
+        pej.cycle_end_date as payroll_cycle_end_date,
+        pej.payroll_event_type = 'OFFCYCLE' as is_offcycle
     from {{ ref('int_deel_employment_payroll_events_joined') }} as pej
         left join {{ ref('int_payroll_calendar_steps_mapped') }} as csm
             on pej.payroll_event_id = csm.payroll_event_id
@@ -252,6 +255,7 @@ final as (
             part of records are null for IC and EOR (cycles without invoice)
          */
         i.is_parent_invoice,
+        coalesce(eor_ic_cycles.is_offcycle, payroll.is_offcycle) as is_offcycle,
 
         -- Dates
 
