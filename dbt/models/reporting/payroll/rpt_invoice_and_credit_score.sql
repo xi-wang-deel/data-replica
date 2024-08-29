@@ -17,7 +17,7 @@ with deposit_held_entity as (
         dl.legal_entity_id,
         round(sum(dl.invoice_amount_usd_todays_fx_rate), 2) as sum_deposit_held_usd_entity
     from {{ ref('deposit_liabilities') }} as dl
-        left join {{ ref('fact_invoices') }} as i
+        left join {{ ref('base_invoices') }} as i
             on dl.invoice_id = i.invoice_id
     where dl.type = 'eor'
     group by i.organization_id, dl.legal_entity_id
@@ -28,7 +28,7 @@ deposit_held_org as (
         i.organization_id,
         round(sum(dl.invoice_amount_usd_todays_fx_rate), 2) as sum_deposit_held_usd_org
     from {{ ref('deposit_liabilities') }} as dl
-        left join {{ ref('fact_invoices') }} as i
+        left join {{ ref('base_invoices') }} as i
             on dl.invoice_id = i.invoice_id
     where dl.type = 'eor'
     group by i.organization_id
@@ -43,8 +43,8 @@ avg_pay_date_per_invoice as (
         child.recipient_legal_entity_id,
         child.invoice_id as child_invoice_id,
         round(datediff('hour', child.issued_at, coalesce(child.paid_at, child.processed_at)) / 24, 1) as day_diff
-    from {{ ref('fact_invoices') }} as child
-        left join {{ ref('fact_invoices') }} as parent
+    from {{ ref('base_invoices') }} as child
+        left join {{ ref('base_invoices') }} as parent
             on child.parent_invoice_id = parent.invoice_id
     where
         parent.is_paid = true
@@ -85,8 +85,8 @@ prep_invoice_overdue_entity as (
         coalesce(child.paid_at, child.processed_at) is null as is_overdue_now,
         coalesce(child.paid_at, child.processed_at) > child.due_date as has_been_overdue,
         round(datediff('hour', child.due_date, coalesce(child.paid_at, child.processed_at)) / 24, 1) as overdue_day_diff
-    from {{ ref('fact_invoices') }} as child
-        left join {{ ref('fact_invoices') }} as parent
+    from {{ ref('base_invoices') }} as child
+        left join {{ ref('base_invoices') }} as parent
             on child.parent_invoice_id = parent.invoice_id
     where
         child.is_parent_invoice = false
@@ -125,7 +125,7 @@ monthly_payroll_entity as (
         i.organization_id,
         i.recipient_legal_entity_id,
         count(distinct iff(hr.deleted_at is null, hr.payment_cycle_id, null)) as count_payroll_entity
-    from {{ ref('fact_invoices') }} as i
+    from {{ ref('base_invoices') }} as i
         left join {{ ref('fact_hourly_report') }} as hr
             on i.invoice_id = hr.invoice_id
         left join {{ ref('fact_payment_cycle') }} as pc
@@ -139,7 +139,7 @@ monthly_payroll_org as (
     select
         i.organization_id,
         count(distinct iff(hr.deleted_at is null, hr.payment_cycle_id, null)) as count_payroll_org
-    from {{ ref('fact_invoices') }} as i
+    from {{ ref('base_invoices') }} as i
         left join {{ ref('fact_hourly_report') }} as hr
             on i.invoice_id = hr.invoice_id
         left join {{ ref('fact_payment_cycle') }} as pc

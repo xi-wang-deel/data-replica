@@ -21,7 +21,7 @@ dim_eor_contracts as (select * from {{ ref('dim_eor_contracts') }}),
 
 int_amplitude_events as (select * from {{ ref('int_amplitude_events') }}),
 
-fact_invoices as (select * from {{ ref('fact_invoices') }}),
+fact_invoices as (select * from {{ ref('base_invoices') }}),
 
 fact_revenue as (select * from {{ ref('fact_revenues') }}),
 

@@ -23,7 +23,7 @@ time_off_requests as (
 
 invoices as (
     select distinct organization_id
-    from {{ ref('fact_invoices') }}
+    from {{ ref('base_invoices') }}
     where is_paid
 ),
 

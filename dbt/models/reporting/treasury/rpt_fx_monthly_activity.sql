@@ -9,7 +9,7 @@
 
 with distinct_currencies as ( -- all distinct currencies
     select distinct currency
-    from {{ ref('fact_invoices') }}
+    from {{ ref('base_invoices') }}
 ),
 
 base_contracts as ( -- product per contract
@@ -51,7 +51,7 @@ base_invoices_currency as ( -- Invoice currency amount
         round(sum(i.amount), 1) as sum_amount_,
         round(sum(i.amount_usd), 1) as sum_amount_usd_
 
-    from {{ ref('fact_invoices') }} as i
+    from {{ ref('base_invoices') }} as i
         left join base_contracts as bc
             on i.contract_id = bc.contract_id
     where

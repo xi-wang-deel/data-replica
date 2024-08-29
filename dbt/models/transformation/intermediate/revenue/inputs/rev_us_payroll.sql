@@ -44,15 +44,14 @@ payroll_invoices as (
         sum(iff(sr.type = 'us_payroll_franchise_registration_setup_fee', sr.amount, 0)) as us_payroll_franchise_registration_setup_fee
 
     from
-        {{ ref('fact_invoices') }} as inv
+        {{ ref('base_invoices') }} as inv
         inner join {{ ref('stg_deel_public__service_reports') }} as sr
             on inv.invoice_id = sr.invoice_id
     where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid')
         and inv.type in ('US_PAYROLL')
         and sr.type in ('us_payroll_platform_fee', 'us_payroll_payroll_registration_setup_fee', 'us_payroll_franchise_registration_setup_fee')
-
-    {{ dbt_utils.group_by(22) }}
+    group by all
 )
 
 select

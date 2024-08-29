@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: fact_fintech_invoice_checks
+    config:
+      group: revenue
+    description: |
+
+    columns:
+      - name: parent_invoice_id
+        data_tests:
+          - unique
+          - not_null

@@ -14,7 +14,7 @@ with pending_last_month as (
         trim(split_part(inv.description, 'for contract ', 2)) as contract_oid,
         inv.organization_id,
         round(sum(inv.amount_usd)) as pending_rev_previous_month
-    from {{ ref('fact_invoices') }} as inv
+    from {{ ref('base_invoices') }} as inv
     where
         to_char(inv.issued_at, 'YYYY') = to_char(current_date(), 'YYYY')
         and inv.contract_id = -208
@@ -28,7 +28,7 @@ paid_1_mth_ago as (
         trim(split_part(inv.description, 'for contract ', 2)) as contract_oid,
         inv.organization_id,
         round(sum(inv.amount_usd)) as paid_rev_1_month_ago
-    from {{ ref('fact_invoices') }} as inv
+    from {{ ref('base_invoices') }} as inv
     where
         to_char(inv.issued_at, 'YYYY-MM') = to_char(current_date() - interval '2 months', 'YYYY-MM')
         and inv.contract_id = -208
@@ -42,7 +42,7 @@ paid_2_mths_ago as (
         trim(split_part(inv.description, 'for contract ', 2)) as contract_oid,
         inv.organization_id,
         round(sum(inv.amount_usd)) as paid_rev_2_months_ago
-    from {{ ref('fact_invoices') }} as inv
+    from {{ ref('base_invoices') }} as inv
     where
         to_char(inv.issued_at, 'YYYY-MM') = to_char(current_date() - interval '3 months', 'YYYY-MM')
         and inv.contract_id = -208

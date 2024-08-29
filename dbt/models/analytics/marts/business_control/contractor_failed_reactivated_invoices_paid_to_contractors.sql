@@ -57,8 +57,8 @@ reactivated_invoices as (
         fact_contracts.contract_type_group
 
     from
-        {{ ref('fact_invoices') }} as child_invoices
-        full outer join {{ ref('fact_invoices') }} as parent_invoices
+        {{ ref('base_invoices') }} as child_invoices
+        full outer join {{ ref('base_invoices') }} as parent_invoices
             on (child_invoices.parent_invoice_id) = (parent_invoices.invoice_id)
         left join {{ ref('dim_team') }} as team
             on (child_invoices.team_id) = (team.team_id)
@@ -91,7 +91,7 @@ child_invoices as (
         status,
         reactivated_invoice_id
     from
-        {{ ref('fact_invoices') }}
+        {{ ref('base_invoices') }}
 ),
 
 fact_contracts as (

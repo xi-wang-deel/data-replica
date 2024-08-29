@@ -68,7 +68,7 @@ compensation_previous_month as (
     from teams_with_percentange_pricing as t
         inner join {{ ref('int_contracts') }} as c
             on t.team_id = c.team_id
-        inner join {{ ref('fact_invoices') }} as i
+        inner join {{ ref('base_invoices') }} as i
             on
                 c.contract_id = i.contract_id
                 and i.issued_at between date_trunc('month', dateadd('month', -1, current_date)) and last_day(dateadd('month', -1, current_date))
@@ -77,7 +77,7 @@ compensation_previous_month as (
                 c.contract_id = sr.contract_id
                 and sr.type = 'saas_per_contract'
                 and sr.period_id = to_char(date_trunc('month', dateadd('month', -1, current_date)), 'YYYY-MM')
-        inner join {{ ref('fact_invoices') }} as saas_i
+        inner join {{ ref('base_invoices') }} as saas_i
             on sr.invoice_id = saas_i.invoice_id
     where i.status = 'paid'
     group by 1

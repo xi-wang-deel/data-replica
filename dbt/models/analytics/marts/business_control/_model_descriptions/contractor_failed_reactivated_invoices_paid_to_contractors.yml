@@ -2,8 +2,10 @@ version: 2
 
 models:
   - name: contractor_failed_reactivated_invoices_paid_to_contractors
+    config:
+      group: finance
     description: |
-      Data Owner: Henrique Akio
+      
       The finance team uses this model to have visibility of the invoices paid to the contractor, but with an error in the pay-in by the customer.
     columns:
       - name: profile_id

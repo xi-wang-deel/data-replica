@@ -116,7 +116,7 @@ invoice_info as (
         sum(case when oc.invoice_id is not null and i.amount_usd > 7000 then 1 else 0 end) as number_of_large_offcycles,
         min(case when i.status = 'paid' then i.issued_at end) as first_successfull_payment
     from
-        {{ ref('fact_invoices') }} as i
+        {{ ref('base_invoices') }} as i
         left join
             {{ ref('stg_deel_public__off_cycles') }} as oc
             on i.invoice_id = oc.invoice_id
@@ -130,7 +130,7 @@ monthly_invoice_info as (
         to_char(issued_at, 'YYYY-MM') as year_month,
         count(case when status = 'paid' then 1 end) as monthly_number_of_success_payments
     from
-        {{ ref('fact_invoices') }}
+        {{ ref('base_invoices') }}
     where
         issued_at > dateadd(month, -4, current_date())
     group by

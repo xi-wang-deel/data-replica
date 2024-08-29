@@ -24,7 +24,7 @@ dim_organization as (select * from {{ ref('dim_organization') }}),
 
 fact_revenues as (select * from {{ ref('fact_revenues') }}),
 
-fact_invoices as (select * from {{ ref('fact_invoices') }}),
+fact_invoices as (select * from {{ ref('base_invoices') }}),
 
 deel_hr_usage as (select * from {{ ref('deel_hr_usage') }}),
 

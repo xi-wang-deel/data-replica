@@ -14,9 +14,9 @@ with events as (
     select
         event_id,
         process_id,
-        e.details['status']::string as status,
+        details['status']::string as status,
         created_at as status_changed_at
-    from {{ ref('stg_deel_mobility__event_log') }} as e
+    from {{ ref('stg_deel_mobility__event_log') }}
     where type = 'STATUS'
 ),
 
@@ -30,7 +30,7 @@ wav_via_events as (
     from
         {{ ref('stg_deel_mobility__work_authorization_verifications') }} as wav
         left join events as e
-            on e.process_id = wav.id
+            on wav.id = e.process_id
 
     union
 
@@ -43,7 +43,7 @@ wav_via_events as (
     from
         {{ ref('stg_deel_mobility__visa_immigration_assessments') }} as via
         left join events as e
-            on e.process_id = via.id
+            on via.id = e.process_id
 ),
 
 status_on_quote_creation as (
@@ -56,13 +56,14 @@ status_on_quote_creation as (
     from
         {{ ref('stg_deel_mobility__quote') }} as q
         left join {{ ref('stg_deel_mobility__contracts') }} as c
-            on c.id = q.contract_id
+            on q.contract_id = c.id
         left join {{ ref('stg_deel_mobility__visa_applicants') }} as a
-            on a.id = c.applicant_id
+            on c.applicant_id = a.id
         left join wav_via_events as wve
-            on wve.applicant_id = a.id
-            and wve.process_type = q.process_type
-            and (wve.status_changed_at <= q.created_at or wve.status_changed_at is null)
+            on
+                a.id = wve.applicant_id
+                and q.process_type = wve.process_type
+                and (q.created_at >= wve.status_changed_at or wve.status_changed_at is null)
     qualify row_number() over (partition by q.quote_id order by wve.status_changed_at desc nulls last) = 1
 ),
 
@@ -91,13 +92,13 @@ final as (
     from
         {{ ref('stg_deel_mobility__quote') }} as q
         left join {{ ref('stg_deel_mobility__contracts') }} as c
-            on c.id = q.contract_id
+            on q.contract_id = c.id
         left join {{ ref('stg_deel_public__contract') }} as stg_c
-            on stg_c.contract_oid = c.contract_oid
+            on c.contract_oid = stg_c.contract_oid
         left join status_on_quote_creation as sqc
-            on sqc.quote_id = q.quote_id
-        left join {{ ref('fact_invoices') }} as fi
-            on fi.invoice_id = q.invoice_id
+            on q.quote_id = sqc.quote_id
+        left join {{ ref('base_invoices') }} as fi
+            on q.invoice_id = fi.invoice_id
 
 )
 
