@@ -22,6 +22,7 @@ prospects as (
 
 touchpoints as (
     select * from {{ ref('int_attribution_touchpoints') }}
+    where touchpoint_source != 'braze'
 ),
 
 touchpoints_prospects as (

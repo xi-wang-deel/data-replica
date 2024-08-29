@@ -8,7 +8,6 @@
 
 with prospects as (
     select * from {{ ref('int_salesforce_prospects_attribution') }}
-    where touchpoint_source != 'braze'
 ),
 
 opportunities as (

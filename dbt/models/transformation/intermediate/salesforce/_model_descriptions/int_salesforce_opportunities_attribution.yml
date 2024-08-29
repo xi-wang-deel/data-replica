@@ -14,6 +14,8 @@ models:
       - name: touchpoint_id
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
+        data_tests:
+          - not_null
 
       - name: prospect_id
         description: |
