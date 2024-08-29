@@ -18,7 +18,9 @@ with final as (
         main_poc_c as opportunity_main_poc_contact_id,
         synced_quote_id as quote_id,
         global_payroll_account_owner_c as global_payroll_account_owner_id,
+        global_payroll_solution_engineer_user_c as global_payroll_solution_engineer_user_id,
         deel_hr_account_owner_c as opportunity_hr_solutions_consultant_id,
+        peo_solutions_consultant_c as peo_solutions_consultant_id,
 
         -- Strings
         name as opportunity_name,
@@ -78,6 +80,7 @@ with final as (
         missing_product_features_detail_c as missing_product_features_detail,
         deal_room_status_c as deal_room_status,
         sale_type_c as payspace_sale_type,
+        superseding_quote_c as superseding_quote,
 
         -- Booleans
         is_won,
@@ -96,7 +99,8 @@ with final as (
         first_demo_date_c as first_demo_date,
         sales_qualified_date_c as sales_qualified_date,
         close_date as opportunity_close_date,
-        coalesce(qualified_meeting_date_c, sales_qualified_date_c) as qualified_meeting_date
+        coalesce(qualified_meeting_date_c, sales_qualified_date_c) as qualified_meeting_date,
+        signed_contract_date_c as order_form_signed_date
 
     from {{ source('salesforce', 'opportunity') }}
 

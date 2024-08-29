@@ -20,7 +20,7 @@ rpt_sales_crediting_bookings_original_daily as (select * from {{ ref('rpt_sales_
 
 rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta_daily') }}),
 
-override_mapped_audit_log_bookings as (select * from {{ source('google_sheets','override_mapped_audit_log_bookings') }}),
+override_mapped_audit_log_bookings as (select * from {{ ref('stg_google_sheets_deel__override_mapped_audit_log_bookings') }}),
 
 sales_crediting_bookings_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
     select
@@ -46,6 +46,7 @@ post_cancelled_deals as ( -- Gets a list of the delas credited in past months th
     from rpt_sales_crediting_bookings_original
     where
         not has_valid_contract
+        and not is_superseded
         and credit_at >= '2024-06-01'
         and opportunity_id in (select distinct opportunity_id from sales_crediting_bookings_frozen where is_credited)
 ),
@@ -75,6 +76,7 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
     select
         uid,
         coalesce(is_credited, true) as is_credited,
+        is_superseding,
         is_product_credit_eligible,
         is_signed,
         is_closed_won,
@@ -108,6 +110,9 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
         year_3,
         year_4,
         year_5,
+        total_commitment_usd,
+        prior_commitment_usd,
+        incremental_commitment_usd,
         segment,
         region,
         sub_region,
@@ -128,6 +133,7 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
     select
         uid,
         is_credited,
+        is_superseding,
         is_product_credit_eligible,
         is_signed,
         is_closed_won,
@@ -161,6 +167,9 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
         year_3,
         year_4,
         year_5,
+        total_commitment_usd,
+        prior_commitment_usd,
+        incremental_commitment_usd,
         segment,
         region,
         sub_region,
@@ -188,8 +197,9 @@ pre_audit as (
 
 audit_overrides as (
     select
-        {{ dbt_utils.generate_surrogate_key(['la.organization_id', 'la.prepaid_contract', 'la.product', 'la._row']) }} as uid,
+        la.uid,
         coalesce(la.is_credited, true) as is_credited,
+        null as is_superseding,
         null as is_product_credit_eligible,
         null as is_signed,
         null as is_closed_won,
@@ -223,6 +233,9 @@ audit_overrides as (
         la.year_3,
         la.year_4,
         la.year_5,
+        null as total_commitment_usd,
+        null as prior_commitment_usd,
+        null as incremental_commitment_usd,
 
         om.segment,
         om.region,
@@ -237,7 +250,7 @@ audit_overrides as (
         current_date as snapshot_date,
         true as is_live,
         true as is_audit_override,
-        la._row as audit_file_row
+        la.sheet_row as audit_file_row
     from override_mapped_audit_log_bookings as la
         left join rpt_credit_owner_meta as om
             on
@@ -258,7 +271,7 @@ final as (
         *
     from unified
     where (
-        credit_at >= '2024-06-01' -- Show only May forward
+        credit_at >= '2024-06-01' -- Show only June forward
         or credit_at is null
     )
 )

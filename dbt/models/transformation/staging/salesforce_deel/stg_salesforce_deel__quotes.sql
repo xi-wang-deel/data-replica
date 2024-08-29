@@ -14,6 +14,7 @@ with final as (
         quote_number,
 
         -- Strings
+        name as quote_name,
         dh_quote_status_c as quote_status,
         agreement_term_c as quote_agreement_term,
         discount_justification_c as discount_justification,
@@ -23,7 +24,11 @@ with final as (
         dh_payment_term_c as quote_payment_term,
 
         -- Numerics
-        discount as quote_discount
+        discount as quote_discount,
+
+        -- Dates
+        start_date_c as quote_start_date,
+        end_date_c as quote_end_date
 
     from {{ source('salesforce', 'quote') }}
     where is_deleted = false and is_syncing = true

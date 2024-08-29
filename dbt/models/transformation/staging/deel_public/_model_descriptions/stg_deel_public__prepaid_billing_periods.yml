@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_public__prepaid_billing_periods
+    config:
+      group: payments
+    description: |
+
+      This table stores the installments of all prepaid billing agreements between Deel and the client where it is defined they will pay an amount which will be used to pay Deel Fees.
+
+    columns:
+      - name: prepaid_billing_period_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__prepaid_billing_period_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: prepaid_billing_client_contract_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__prepaid_billing_client_contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__invoice_id") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__end_date") }}
+
+      - name: invoice_issue_date
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__invoice_issue_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__updated_at") }}
+
+      - name: funded_at
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_periods__funded_at") }}

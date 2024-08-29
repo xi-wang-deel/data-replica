@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: stg_salesforce_deel__quotes
+    config:
+      group: sales
     description: |
-      Data Owner: Petter Premberg, Revenue & Growth
-
-      Slack Channel ID: C04SEHYPA85
+      Data Owner: GTM Analytics
 
       Staging model for Quotes from Dealhub in Salesforce
 

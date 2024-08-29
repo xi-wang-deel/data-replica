@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: stg_salesforce_deel__quote_line_items
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+
+      Staging model for Quotes Line Items from Dealhub in Salesforce
+
+    columns:
+      - name: quote_line_item_id
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__quote_line_item_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: quote_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_id") }}
+
+      - name: product_name_id
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__country") }}
+
+      - name: line_item_year
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__line_item_year") }}
+
+      - name: duration
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__duration") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__quantity") }}
+
+      - name: unit_price
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__unit_price") }}
+
+      - name: discount
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__discount") }}
+
+      - name: list_price
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__list_price") }}
+
+      - name: sales_price
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__sales_price") }}
+
+      - name: total_price
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__total_price") }}
+
+      - name: line_item_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__line_item_start_date") }}
+
+      - name: line_item_end_date
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__line_item_end_date") }}
+

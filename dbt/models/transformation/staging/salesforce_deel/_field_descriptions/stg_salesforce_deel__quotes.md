@@ -1,0 +1,57 @@
+
+# salesforce_deel__quotes
+
+{% docs stg_salesforce_deel_quotes__quote_id %}
+Identifier for a quote, coming from Dealhub
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_status %}
+Status of a quote, possible values:
+- Approved
+- Draft
+- Won
+- Archived
+- Recalled
+- Rejected
+- In Approval Process
+- Expired
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_agreement_term %}
+How long the quote is valid for, in years (e.g. "1 Year")
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__discount_justification %}
+Free text field to motivate why a specific discount was given
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__discount_rationale %}
+The reason a discount was given:
+- No discount offered
+- Competitive Pressure
+- Volume
+- Other
+- Locking in existing pricing (no additional discount)
+- Cross Sell
+- Partner Discount
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_payment_frequency %}
+Frequency of payments:
+- Monthly Upfront
+- Annual Upfront
+- Monthly in Arrears
+- Quarterly Upfront
+- Semi-Annual Upfront
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_payment_term %}
+Payment term:
+- 5 days
+- 15 days
+- 30 days
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_discount %}
+Total discount for a quote, in USD
+{% enddocs %}

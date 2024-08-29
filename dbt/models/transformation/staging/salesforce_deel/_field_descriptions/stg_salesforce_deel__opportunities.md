@@ -251,3 +251,19 @@ Customer's existing systems based on AI Notes from Gong call
 {% docs stg_salesforce_deel_opportunities__payspace_sale_type %}
 Type of sale classified by PaySpace
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__superseding_quote %}
+Defines is the order form is superseding the original one for the Account
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__order_form_signed_date %}
+Order Form signature date. Defined when DealRoom Status moves to `won`.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__global_payroll_solution_engineer_user_id %}
+User ID of the GP Solution Engineer for the opportunity; global_payroll_solution_engineer_user_c in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__peo_solutions_consultant_id %}
+User ID of the PEO Solution Consultant for the opportunity; peo_solutions_consultant_c in Salesforce
+{% enddocs %}

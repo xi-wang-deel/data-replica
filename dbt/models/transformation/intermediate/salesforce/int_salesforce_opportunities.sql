@@ -126,6 +126,8 @@ final as (
         quotes.quote_number,
         opportunities.global_payroll_account_owner_id,
         opportunities.opportunity_hr_solutions_consultant_id,
+        opportunities.global_payroll_solution_engineer_user_id,
+        opportunities.peo_solutions_consultant_id,
 
         -- Strings
         opportunities.opportunity_name,
@@ -176,6 +178,7 @@ final as (
         opportunities.is_no_show,
         opportunities.order_form,
         opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
+        opportunities.superseding_quote = 'Yes' as is_superseding_quote,
 
         -- Numeric
         opportunity_line_items.eor_quantity,
@@ -217,6 +220,7 @@ final as (
                 then opportunities.opportunity_close_date
         end as closed_won_date,
         opportunity_line_items.first_invoice_date,
+        opportunities.order_form_signed_date,
 
         -- Timestamps
         opportunities.opportunity_created_at

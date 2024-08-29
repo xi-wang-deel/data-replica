@@ -40,29 +40,27 @@ stg_salesforce_deel__opportunities_daily as (
 
 prepaid_billing_client_contracts as (
     select *
-    from {{ source('deel_public','prepaid_billing_client_contracts') }}
+    from {{ ref('stg_deel_public__prepaid_billing_client_contracts') }}
 ),
 
 prepaid_billing_periods as (
     select *
-    from {{ source('deel_public','prepaid_billing_periods') }}
+    from {{ ref('stg_deel_public__prepaid_billing_periods') }}
 ),
-
-raw_salesforce_opportunity as (select * from {{ source('salesforce','opportunity') }}),
 
 salesforce_quote as (
     select *
-    from {{ source('salesforce','quote') }}
+    from {{ ref('stg_salesforce_deel__quotes' ) }}
 ),
 
 salesforce_quote_line_item as (
     select *
-    from {{ source('salesforce','quote_line_item') }}
+    from {{ ref('stg_salesforce_deel__quote_line_items') }}
 ),
 
-salesforce_product_2 as (
+salesforce_product_info as (
     select *
-    from {{ source('salesforce','product_2') }}
+    from {{ ref('stg_salesforce_deel__product_info') }}
 ),
 
 rpt_credit_owner_meta as (
@@ -75,13 +73,18 @@ int_existing_products as (
     from {{ ref('int_organization_existing_products_monthly') }}
 ),
 
+dim_date as (
+    select distinct date_trunc('month', date) as reporting_month
+    from {{ ref('dim_date') }}
+),
+
 sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallback
     select
         od.id as opportunity_id,
-        coalesce(min(so.signed_contract_date_c), min(od.partition_date)) as signed_at
+        coalesce(min(so.order_form_signed_date), min(od.partition_date)) as signed_at
     from stg_salesforce_deel__opportunities_daily as od
-        left join raw_salesforce_opportunity as so
-            on od.id = so.id
+        left join salesforce_opportunity as so
+            on od.id = so.opportunity_id
     where od.deal_room_status_c = 'WON'
     group by 1
 ),
@@ -89,12 +92,12 @@ sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallba
 admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admin with their respective installments & invoices
     select
         cc.organization_id,
-        cc.id as prepaid_billing_client_contract_id,
+        cc.prepaid_billing_client_contract_id,
         cc.sync_reference,
-        bp.id as period_id,
+        bp.prepaid_billing_period_id as period_id,
         cc.status as contract_status,
         concat(
-            cc.id,
+            cc.prepaid_billing_client_contract_id,
             '(' || left(cc.status, 1) || ')'
         ) as contract_id_with_status,
         cc.billing_frequency,
@@ -103,80 +106,106 @@ admin_prepaid_contract_periods as ( -- Retrieves all prepaid contracts from admi
         cc.end_date::date as contract_end_date,
         datediff('year', cc.start_date, cc.end_date) as contract_lenth_years,
         floor(datediff('month', cc.start_date::date, bp.start_date::date) / 12 + 1) as year,
-        dense_rank() over (partition by cc.id order by bp.start_date) as period,
+        dense_rank() over (partition by cc.prepaid_billing_client_contract_id order by bp.start_date) as period,
         bp.start_date::date as period_start_date,
         bp.end_date::date as period_end_date,
         bp.invoice_id,
         fi.status as invoice_status,
         fi.issued_at as invoice_issued_at,
-        fi.paid_at as invoice_paid_at
+        fi.paid_at as invoice_paid_at,
+
+        convert_timezone('UTC', dp.timezone, cc.created_at::timestamp) as contract_created_at_local,
+        convert_timezone('UTC', dp.timezone, fi.paid_at::timestamp) as invoice_paid_at_local
 
     from prepaid_billing_client_contracts as cc
         left join prepaid_billing_periods as bp
             on
-                cc.id = bp.prepaid_billing_client_contract_id
-                and not bp._fivetran_deleted
+                cc.prepaid_billing_client_contract_id = bp.prepaid_billing_client_contract_id
         left join fact_invoices as fi
             on bp.invoice_id = fi.invoice_id
+        left join dim_organization as do
+            on cc.organization_id = do.organization_id
+        left join dim_profile as dp
+            on do.poc_profile_id = dp.profile_id
 ),
 
 admin_of_grouped as ( -- Groups admin contracts on opportunity level
     select
-        organization_id,
+        -- organization_id,
         sync_reference as opportunity_id,
         not booland_agg(contract_status in ('CANCELLED', 'TERMINATED')) as has_valid_contract,
         listagg(distinct contract_id_with_status, ', ') within group (order by contract_id_with_status) as prepaid_contract_ids,
+
+        array_agg(distinct organization_id) as organization_ids_array,
+        listagg(distinct organization_id, ', ') within group (order by organization_id) as organization_ids,
+
         min(contract_created_at)::timestamp as first_contract_created_at,
-        min(iff(invoice_status not in ('failed', 'refunded'), invoice_paid_at, null))::timestamp as first_payment_at
+        min(iff(invoice_status not in ('failed', 'refunded'), invoice_paid_at, null))::timestamp as first_payment_at,
+
+        min(contract_created_at_local)::timestamp as first_contract_created_at_local,
+        min(iff(invoice_status not in ('failed', 'refunded'), invoice_paid_at_local, null))::timestamp as first_payment_at_local
     from admin_prepaid_contract_periods
     group by all
 ),
 
-admin_orgs_per_opp as ( -- Evaluate a list of existing contract Orgs per Opportunity
-    select
-        opportunity_id,
-        array_agg(distinct organization_id) as organization_ids_array,
-        listagg(distinct organization_id, ', ') within group (order by organization_id) as organization_ids
-    from admin_of_grouped
-    group by all
-),
-
-sfdc_of_line_items as ( -- Gets the quote line items for all DH Won Committed Opportunities
+sfdc_order_forms as ( -- Joins SFDC and Admin on Order form level
     select
         so.account_id,
         so.opportunity_id,
         so.stage_name as opportunity_stage,
         so.opportunity_owner_id,
+        so.global_payroll_account_owner_id,
+        so.opportunity_hr_solutions_consultant_id,
+        so.global_payroll_solution_engineer_user_id,
+        so.peo_solutions_consultant_id,
         sq.quote_number,
-        sq.id as quote_id,
-        sq.name as quote_name,
-        sq.dh_quote_status_c as quote_status,
+        sq.quote_id,
+        sq.quote_name,
+        sq.quote_status,
         so.quote_agreement_term,
         regexp_replace(so.quote_agreement_term, '[^0-9]') as quote_agreement_term_years,
         so.quote_payment_frequency,
+        sq.quote_start_date,
+        sq.quote_end_date,
         so.closed_won_date,
         sd.signed_at,
-        case
-            when ql.year_c is not null
-                then regexp_replace(ql.year_c, '[^0-9]')
-            when
-                pr.product_code in (
-                    'ESU',
-                    'Parallel Payroll Fee',
-                    'PAY-SU',
-                    'PAY-SU-PC',
-                    'PAY-OB',
-                    'Managed HR',
-                    'MOB-SA',
-                    'Loyalty Credit',
-                    'PEO Implementation Fee',
-                    'GCS-2'
-                )
-                then 1
-            else 0
-        end as year,
+        coalesce(so.is_superseding_quote, false) as is_superseding,
+        admin.prepaid_contract_ids,
+        admin.first_contract_created_at,
+        admin.first_payment_at,
+        admin.first_contract_created_at_local,
+        admin.first_payment_at_local,
+        admin.has_valid_contract,
+        admin.organization_ids_array,
+        admin.organization_ids,
+
+        coalesce(admin.first_payment_at, sd.signed_at) as first_payment_or_signature_date,
+        row_number() over (partition by so.account_id order by first_payment_or_signature_date desc, sd.signed_at desc) as latest_quotes_seq,
+        boolor_agg(is_superseding) over (partition by so.account_id) as has_superseding_in_account,
+        (latest_quotes_seq > 1 and has_superseding_in_account) as is_superseded,
+        admin.first_payment_at is not null as is_paid
+
+    from salesforce_opportunity as so
+        left join salesforce_quote as sq
+            on so.quote_number = sq.quote_number
+        left join sfdc_sign_date as sd
+            on so.opportunity_id = sd.opportunity_id
+        left join admin_of_grouped as admin
+            on so.opportunity_id = admin.opportunity_id
+    where
+        so.deal_type = 'Committed'
+        and (
+            sq.quote_status = 'Won'
+            or admin.first_contract_created_at is not null
+        ) -- Take only DH Won or Synced Opps to account for offline admin contract creation
+),
+
+sfdc_of_line_items as ( -- Explodes Order Froms into line items to get Product details & dates
+    select
+        so.*,
+
         pr.product_code,
-        pr.name as product_name_sfdc,
+        pr.product_name as product_name_sfdc,
         case
             when pr.product_code in ('EOR', 'MOB-EOR')
                 then 'EOR'
@@ -202,7 +231,232 @@ sfdc_of_line_items as ( -- Gets the quote line items for all DH Won Committed Op
                 then 'CONSULTING'
             else 'OTHER'
         end as product_category_comp,
-        pr.product_code not in (
+        pr.product_code in ('GP End of the Year Report') as is_annual_product,
+
+        ql.line_item_start_date as product_start_date,
+        ql.line_item_end_date as product_end_date,
+
+        ql.country as line_item_country,
+
+        ql.duration as product_duration,
+        ql.quantity as prodct_quantity,
+        ql.total_price,
+        ql.sales_price,
+
+        date_trunc(
+            month,
+            case
+                when is_annual_product
+                    then date_from_parts(year(ql.line_item_start_date), 12, 1)
+                else coalesce(ql.line_item_start_date, so.quote_start_date)
+            end
+        ) as line_item_start_month,
+        date_trunc(
+            month,
+            case
+                when is_annual_product
+                    then line_item_start_month
+                when ql.line_item_end_date is not null
+                    {# then ql.line_item_end_date #}
+                    then dateadd('month', ql.duration - 1, line_item_start_month)
+                when ql.line_item_end_date is null and ql.line_item_start_date is not null
+                    then ql.line_item_start_date
+                else so.quote_start_date
+            end
+        ) as line_item_end_month,
+        datediff(month, line_item_start_month, line_item_end_month) + 1 as calculated_duration
+
+    from sfdc_order_forms as so
+        left join salesforce_quote_line_item as ql
+            on
+                so.quote_id = ql.quote_id
+        left join salesforce_product_info as pr
+            on ql.product_name_id = pr.product_name_id
+),
+
+monthly_line_items as ( -- Splits each OF line item into monthly based on the start and end dates
+    select
+        li.*,
+
+        dd.reporting_month,
+        li.total_price / ceil(li.calculated_duration) as committed_usd
+
+    from sfdc_of_line_items as li
+        left join dim_date as dd
+            on
+                li.line_item_start_month <= dd.reporting_month
+                and li.line_item_end_month >= dd.reporting_month
+),
+
+monthly_products as ( -- Aggregates monthly line items into monthly opportunity product level
+    select
+        account_id,
+        opportunity_id,
+        quote_start_date,
+        is_paid,
+        is_superseding,
+        latest_quotes_seq,
+        product_code,
+        product_name_sfdc,
+        product_category_comp,
+        reporting_month,
+        min(product_start_date) as product_first_start_date,
+        sum(committed_usd) as committed_usd
+    from monthly_line_items
+    group by all
+),
+
+account_opp_product_spine as ( -- Creates a spine where each opp can potentially have all months and product of the related account
+    select distinct
+        t1.account_id,
+        t2.opportunity_id,
+        t2.quote_start_date,
+        t2.is_superseding,
+        t2.latest_quotes_seq,
+        t1.product_code,
+        t1.product_name_sfdc,
+        t1.product_category_comp,
+        t1.reporting_month
+    from monthly_products as t1
+        left join monthly_products as t2
+            on t1.account_id = t2.account_id
+),
+
+monthly_incremental as ( -- Joins the current and past OFs to the spine to calculate incremental value in superseding OFs
+    select
+        sp.account_id,
+        sp.opportunity_id,
+        sp.is_superseding,
+        sp.product_code,
+        sp.product_name_sfdc,
+        sp.product_category_comp,
+        sp.reporting_month,
+        coalesce(curr.product_first_start_date, past.product_first_start_date) as product_first_start_date,
+        coalesce(curr.committed_usd, 0) as current_committed_usd,
+        coalesce(past.committed_usd, 0) as past_committed_usd,
+        current_committed_usd - past_committed_usd as incremental_committed_usd,
+
+        iff(
+            sp.is_superseding,
+            min(sp.reporting_month) over (partition by sp.opportunity_id, sp.product_category_comp),
+            least_ignore_nulls( -- There are cases where quote start is after than product start
+                sp.quote_start_date,
+                min(sp.reporting_month) over (partition by sp.opportunity_id)
+            )
+        ) as first_product_category_month,
+        datediff(month, first_product_category_month, sp.reporting_month) + 1 as product_month,
+        ceil(product_month / 12) as product_year
+
+    from account_opp_product_spine as sp
+        left join monthly_products as curr
+            on
+                sp.account_id = curr.account_id
+                and sp.product_code = curr.product_code
+                and sp.reporting_month = curr.reporting_month
+                and sp.latest_quotes_seq = curr.latest_quotes_seq
+        left join monthly_products as past
+            on
+                sp.account_id = past.account_id
+                and sp.product_code = past.product_code
+                and sp.reporting_month = past.reporting_month
+                and sp.latest_quotes_seq = past.latest_quotes_seq - 1
+                and sp.is_superseding
+                and past.is_paid
+    where coalesce(curr.committed_usd, past.committed_usd) is not null
+),
+
+pivoted_credits as ( -- Pivots the yearly values based on buckets of 12 months
+    select
+        account_id,
+        opportunity_id,
+        is_superseding,
+        product_code,
+        product_name_sfdc,
+        product_category_comp,
+        min(product_first_start_date) as product_first_start_date,
+
+        case
+            when is_superseding and sum(current_committed_usd) > 0 and sum(past_committed_usd) = 0
+                then 'added'
+            when is_superseding and sum(current_committed_usd) = 0 and sum(past_committed_usd) > 0
+                then 'removed'
+            when is_superseding and sum(current_committed_usd) = sum(past_committed_usd)
+                then 'flat'
+            when is_superseding and sum(current_committed_usd) > sum(past_committed_usd)
+                then 'expanded'
+            when is_superseding and sum(current_committed_usd) < sum(past_committed_usd)
+                then 'retracted'
+            when not is_superseding
+                then 'na'
+        end as superseding_product_type,
+
+        iff(
+            is_superseding,
+            sum(iff(product_year = 1, incremental_committed_usd, 0)),
+            sum(iff(product_year = 1, current_committed_usd, 0))
+        ) as year_1,
+        iff(
+            is_superseding,
+            sum(iff(product_year = 2, incremental_committed_usd, 0)),
+            sum(iff(product_year = 2, current_committed_usd, 0))
+        ) as year_2,
+        iff(
+            is_superseding,
+            sum(iff(product_year = 3, incremental_committed_usd, 0)),
+            sum(iff(product_year = 3, current_committed_usd, 0))
+        ) as year_3,
+        iff(
+            is_superseding,
+            sum(iff(product_year = 4, incremental_committed_usd, 0)),
+            sum(iff(product_year = 4, current_committed_usd, 0))
+        ) as year_4,
+        iff(
+            is_superseding,
+            sum(iff(product_year = 5, incremental_committed_usd, 0)),
+            sum(iff(product_year = 5, current_committed_usd, 0))
+        ) as year_5,
+
+        sum(current_committed_usd) as total_commitment_usd,
+        sum(iff(is_superseding, past_committed_usd, 0)) as prior_commitment_usd,
+        iff(
+            is_superseding,
+            sum(current_committed_usd) - sum(past_committed_usd),
+            0
+        ) as incremental_commitment_usd
+
+    from monthly_incremental
+    group by all
+),
+
+core_credits as ( -- Define the Core AE crediting lines and related OF attributes
+    select
+        do.organization_id,
+        coalesce(do.account_name, sa.account_name, do.name) as company_name,
+        pc.account_id,
+        pc.opportunity_id,
+        sof.opportunity_stage,
+        sof.opportunity_owner_id,
+        sof.global_payroll_account_owner_id,
+        sof.opportunity_hr_solutions_consultant_id,
+        sof.global_payroll_solution_engineer_user_id,
+        sof.peo_solutions_consultant_id,
+        sof.quote_number,
+        sof.quote_status,
+        sof.prepaid_contract_ids,
+        sof.quote_payment_frequency,
+        sof.quote_agreement_term,
+        date_trunc('month', pc.product_first_start_date) as product_first_start_month,
+        pc.product_name_sfdc,
+        pc.product_category_comp,
+        case
+            when ep.is_existing_product
+                then 'existing_product'
+            when pc.product_category_comp != 'OTHER'
+                then 'cross_sell'
+            else 'na'
+        end as product_credit_type,
+        pc.superseding_product_type,
+        pc.product_code not in (
             'GP End of the Year Report',
             'Loyalty Credit',
             'MOB-SA',
@@ -210,173 +464,66 @@ sfdc_of_line_items as ( -- Gets the quote line items for all DH Won Committed Op
             'Franchise Registration Setup & Service Fee',
             'Payroll Registration Setup & Service Fee'
         ) as is_product_credit_eligible,
-        {# pr.product_code in (
-            'ENG',
-            'ESU',
-            'EOR',
-            'ESU-L',
-            'EAS',
-            'GP',
-            'IC',
-            'Managed HR',
-            'PEO-T2',
-            'PEO-T1',
-            'IC-P',
-            'SHD',
-            'SHD-A',
-            'USP',
-            'GCS-2'
-        ) as is_cross_sell_elegible, #}
-        pr.product_code in ('ENG', 'GP', 'PEO-T1', 'PEO-T2', 'USP') as is_product_sor,
+        pc.product_code in ('ENG', 'GP', 'PEO-T1', 'PEO-T2', 'USP') as is_product_sor,
 
-        ql.start_date_c as product_start_date,
+        sof.closed_won_date::date as closed_won_date,
+        sof.signed_at::date as signed_date,
+        sof.first_contract_created_at_local::date as first_contract_created_date,
+        sof.first_payment_at_local::date as first_payment_date,
 
-        ql.country_c,
+        sof.first_contract_created_at,
+        sof.first_payment_at,
 
-        ql.dealhub_duration_c as duration,
-        ql.dealhub_quantity_c as quantity,
-        ql.item_net_price_c as total_price
+        pc.year_1,
+        pc.year_2,
+        pc.year_3,
+        pc.year_4,
+        pc.year_5,
+        pc.total_commitment_usd,
+        pc.prior_commitment_usd,
+        pc.incremental_commitment_usd,
 
+        pc.is_superseding,
+        sof.is_superseded,
+        coalesce(sof.has_valid_contract, false) as has_valid_contract,
+        (sof.signed_at is not null) as is_signed,
+        (sof.opportunity_stage = 'Closed Won') as is_closed_won,
+        (sof.first_contract_created_at is not null) as is_synced,
+        (sof.first_payment_at is not null) as is_payment_initiated,
 
-    from salesforce_opportunity as so
-        left join salesforce_quote as sq
-            on so.quote_number = sq.quote_number
-        left join salesforce_quote_line_item as ql
-            on
-                sq.id = ql.quote_id
-                and not ql.is_deleted
-        left join salesforce_product_2 as pr
-            on ql.product_2_id = pr.id
-        left join sfdc_sign_date as sd
-            on so.opportunity_id = sd.opportunity_id
-    where so.deal_type = 'Committed'
-    -- and sq.dh_quote_status_c = 'Won'
-),
-
-sfdc_opp_pivot_year as ( -- Aggregates SFDC OFs on opportunity and product level, pivoting year values
-    select
-        account_id,
-        opportunity_id,
-        opportunity_stage,
-        opportunity_owner_id,
-        quote_id,
-        quote_number,
-        quote_status,
-        quote_name,
-        quote_payment_frequency,
-        quote_agreement_term,
-        quote_agreement_term_years,
-        closed_won_date,
-        signed_at,
-        min(product_start_date) as product_first_start_date,
-        product_code,
-        product_name_sfdc,
-        product_category_comp,
-        is_product_credit_eligible,
-        {# is_cross_sell_elegible, #}
-        is_product_sor,
-
-        sum(iff(year = 0, total_price / quote_agreement_term_years, 0)) as year_0_split,
-        sum(iff(year = 1, total_price, 0)) + iff(quote_agreement_term_years >= 1, year_0_split, 0) as year_1,
-        sum(iff(year = 2, total_price, 0)) + iff(quote_agreement_term_years >= 2, year_0_split, 0) as year_2,
-        sum(iff(year = 3, total_price, 0)) + iff(quote_agreement_term_years >= 3, year_0_split, 0) as year_3,
-        sum(iff(year = 4, total_price, 0)) + iff(quote_agreement_term_years >= 4, year_0_split, 0) as year_4,
-        sum(iff(year = 5, total_price, 0)) + iff(quote_agreement_term_years >= 5, year_0_split, 0) as year_5
-    from sfdc_of_line_items
-    group by all
-),
-
-sfdc_admin as ( -- Joins admin to SFDC OFs data
-    select
-        do.organization_id,
-        coalesce(do.account_name, sa.account_name, do.name) as company_name,
-        sfdc.account_id,
-        sfdc.opportunity_id,
-        sfdc.opportunity_stage,
-        sfdc.opportunity_owner_id,
-        sfdc.quote_number,
-        sfdc.quote_status,
-        admin.prepaid_contract_ids,
-        sfdc.quote_payment_frequency,
-        sfdc.quote_agreement_term,
-        date_trunc('month', sfdc.product_first_start_date) as product_first_start_month,
-        sfdc.product_name_sfdc,
-        sfdc.product_category_comp,
         case
-            when ep.is_existing_product
-                then 'existing_product'
-            when sfdc.product_category_comp != 'OTHER'
-                {# when sfdc.is_cross_sell_elegible #}
-                then 'cross_sell'
-            else 'na'
-        end as product_credit_type,
-        sfdc.is_product_credit_eligible,
-        sfdc.is_product_sor,
-
-        sfdc.closed_won_date::date as closed_won_date,
-        sfdc.signed_at::date as signed_date,
-        convert_timezone('UTC', dp.timezone, admin.first_contract_created_at)::date as first_contract_created_date,
-        convert_timezone('UTC', dp.timezone, admin.first_payment_at)::date as first_payment_date,
-
-        admin.first_contract_created_at,
-        admin.first_payment_at,
-
-        sfdc.year_1,
-        sfdc.year_2,
-        sfdc.year_3,
-        sfdc.year_4,
-        sfdc.year_5,
-
-        coalesce(admin.has_valid_contract, false) as has_valid_contract,
-        (sfdc.signed_at is not null) as is_signed,
-        (sfdc.opportunity_stage = 'Closed Won') as is_closed_won,
-        (admin.first_contract_created_at is not null) as is_synced,
-        (admin.first_payment_at is not null) as is_payment_initiated,
-        case
-            when do.organization_id is null and ao.organization_ids_array is not null
+            when do.organization_id is null and sof.organization_ids_array is not null
                 then true
-            when do.organization_id is not null and ao.organization_ids_array is null
+            when do.organization_id is not null and sof.organization_ids_array is null
                 then false
-            else not array_contains(do.organization_id, ao.organization_ids_array)
+            else not array_contains(do.organization_id, sof.organization_ids_array)
         end as is_contract_in_other_org,
-
-        ao.organization_ids as org_ids_with_contracts,
+        sof.organization_ids as org_ids_with_contracts,
 
         date_trunc(
             'month',
             least_ignore_nulls(
                 product_first_start_month,
-                admin.first_payment_at::date,
-                sfdc.signed_at::date,
-                admin.first_contract_created_at::date
+                sof.first_payment_at::date,
+                sof.signed_at::date,
+                sof.first_contract_created_at::date
             )
         ) as existing_product_base_month -- Used to compare with the last fee payment for existing prod classification
 
-    from sfdc_opp_pivot_year as sfdc
+    from pivoted_credits as pc
+        left join sfdc_order_forms as sof
+            on pc.opportunity_id = sof.opportunity_id
         left join dim_organization as do
-            on sfdc.account_id = do.account_id
-        left join admin_of_grouped as admin
-            on
-                sfdc.opportunity_id = admin.opportunity_id
-                and do.organization_id = admin.organization_id
+            on pc.account_id = do.account_id
+        left join salesforce_accounts as sa
+            on pc.account_id = sa.account_id
         left join int_existing_products as ep
             on
                 do.organization_id = ep.organization_id
-                and sfdc.product_code = ep.product_code
+                and pc.product_code = ep.product_code
                 and existing_product_base_month = ep.interval_month
-        left join salesforce_accounts as sa
-            on sfdc.account_id = sa.account_id
-        left join admin_orgs_per_opp as ao
-            on sfdc.opportunity_id = ao.opportunity_id
-        left join dim_profile as dp
-            on do.poc_profile_id = dp.profile_id
 
-    where
-        (sfdc.year_1 + sfdc.year_2 + sfdc.year_3 + sfdc.year_4 + sfdc.year_5) != 0 -- Removes all null records
-        and (
-            sfdc.quote_status = 'Won'
-            or is_synced
-        ) -- Take only DH Won or Synced Opps to account for offline admin contract creation
+    where not (pc.total_commitment_usd = 0 and pc.prior_commitment_usd = 0)
 ),
 
 core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE crediting
@@ -384,7 +531,7 @@ core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE c
         'CORE' as crediting_owner_type,
         'CORE' as crediting_owner_subtype,
         *
-    from sfdc_admin
+    from core_credits
 
     union all
 
@@ -392,7 +539,7 @@ core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE c
         'SPECIALIST' as crediting_owner_type,
         'ACCOUNT_OWNER' as crediting_owner_subtype,
         *
-    from sfdc_admin
+    from core_credits
     where product_category_comp in ('GP', 'US_PAYROLL', 'ENGAGE')
 
     union all
@@ -401,7 +548,7 @@ core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE c
         'SPECIALIST' as crediting_owner_type,
         'SOLUTIONS_CONSULTANT' as crediting_owner_subtype,
         *
-    from sfdc_admin
+    from core_credits
     where product_category_comp in ('GP', 'US_PAYROLL', 'PEO')
 ),
 
@@ -416,7 +563,7 @@ original as ( -- Joins owner data and stipulates crediting rules
                     dc.is_product_credit_eligible
                     and dc.is_synced
                     and dc.is_payment_initiated
-                    and dc.has_valid_contract
+                    and (dc.has_valid_contract or dc.is_superseded)
                 )
             when dc.crediting_owner_type = 'SPECIALIST'
                 then (
@@ -424,6 +571,8 @@ original as ( -- Joins owner data and stipulates crediting rules
                     and dc.has_valid_contract
                 )
         end as is_credited,
+        dc.is_superseding,
+        dc.is_superseded,
         dc.is_product_credit_eligible,
         dc.is_signed,
         dc.is_closed_won,
@@ -458,13 +607,13 @@ original as ( -- Joins owner data and stipulates crediting rules
             when dc.crediting_owner_type = 'CORE'
                 then dc.opportunity_owner_id
             when dc.crediting_owner_subtype = 'ACCOUNT_OWNER' and dc.product_category_comp in ('GP', 'US_PAYROLL')
-                then so.global_payroll_account_owner_c
+                then dc.global_payroll_account_owner_id
             when dc.crediting_owner_subtype = 'SOLUTIONS_CONSULTANT' and dc.product_category_comp in ('GP', 'US_PAYROLL')
-                then so.global_payroll_solution_engineer_user_c
+                then dc.global_payroll_solution_engineer_user_id
             when dc.crediting_owner_type = 'SPECIALIST' and dc.product_category_comp = 'PEO'
-                then so.peo_solutions_consultant_c
+                then dc.peo_solutions_consultant_id
             when dc.crediting_owner_type = 'SPECIALIST' and dc.product_category_comp = 'ENGAGE'
-                then so.deel_hr_account_owner_c
+                then dc.opportunity_hr_solutions_consultant_id
         end as original_credited_owner_id,
         dc.quote_payment_frequency,
         dc.quote_agreement_term,
@@ -472,6 +621,7 @@ original as ( -- Joins owner data and stipulates crediting rules
         dc.product_name_sfdc,
         dc.product_category_comp,
         dc.product_credit_type,
+        dc.superseding_product_type,
         dc.is_product_sor,
 
         dc.closed_won_date,
@@ -500,6 +650,9 @@ original as ( -- Joins owner data and stipulates crediting rules
         dc.year_3,
         dc.year_4,
         dc.year_5,
+        dc.total_commitment_usd,
+        dc.prior_commitment_usd,
+        dc.incremental_commitment_usd,
 
         -- Fields for Owner meta
         om.segment,
@@ -513,8 +666,6 @@ original as ( -- Joins owner data and stipulates crediting rules
         om.credited_owner_job_title
 
     from core_specialist_double_credit as dc
-        left join raw_salesforce_opportunity as so
-            on dc.opportunity_id = so.id
         left join rpt_credit_owner_meta as om
             on
                 original_credited_owner_id = om.user_id
