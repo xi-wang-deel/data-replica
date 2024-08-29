@@ -163,7 +163,20 @@ When eor_type = 'Partner', there's a revenue share between deel and the partner.
 This is not considered deel's revenue, but it's considered in the invoice amount.
 The formula to calculate this is following: eor_management_fee_usd * (1 - eor_management_commission) / (eor_management_commission)
 {% enddocs %}
-        
+
+{% docs int_fintech_child_invoices__eor_exclusivity_fee_lc %}
+"exclusive" contracts will not get management fee revenue on them until the exclusivity ends. 
+This is why the management fee of invoices issued within the exclusivity period will not be in dbt_revenue.
+The eor_exclusivity_fee_lc is the management_fee in lc from the invoice hourly report
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_exclusivity_fee_usd %}
+"exclusive" contracts will not get management fee revenue on them until the exclusivity ends. 
+This is why the management fee of invoices issued within the exclusivity period will not be in dbt_revenue.
+The eor_exclusivity_fee_lc is the management_fee in USD from the invoice hourly report
+{% enddocs %}
+
+
 {% docs int_fintech_child_invoices__is_eor_contract_partner %}
 When eor_type = 'Partner' there's a revenue share between deel and the partner.
 {% enddocs %}

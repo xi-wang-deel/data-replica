@@ -82,6 +82,7 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
             or description in ('Extra management fee for local payment'),
             false
         ) as is_revenue,
+        coalesce(type in ('management_fee'), false) as is_revenue_management_fee,    -- extra, already in is_revenue. To calculate eor_exclusivity_fee
         coalesce(type in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement'), false)
             as is_employee_funding,
         coalesce(type in ('work'), false) as is_salary,
@@ -126,7 +127,11 @@ base_hourly_report_type_breakdown as ( -- aggregating per child invoice id the h
             )
         ) as others_usd,
         sum(total) as total_amount_lc,
-        sum(total_usd) as total_amount_usd
+        sum(total_usd) as total_amount_usd,
+
+        -- extra, already in revenue_lc/usd
+        sum(iff(is_revenue_management_fee, total, 0)) as management_fee_revenue_lc, -- to calculate eor_exclusivity_fee_lc
+        sum(iff(is_revenue_management_fee, total_usd, 0)) as management_fee_revenue_usd
 
     from base_hourly_report
     group by all
@@ -150,7 +155,8 @@ base_contracts as ( -- product per contract
             when ic.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
             else 'others'
         end as contract_aggregation, --definition from revenue dashboard
-        ec.eor_type
+        ec.eor_type,
+        ec.exclusivity_end as eor_contracts_exclusivity_end
     from {{ ref('int_contracts') }} as ic
         left join {{ ref('int_eor_contracts') }} as ec
             on ic.contract_id = ec.contract_id
@@ -213,6 +219,8 @@ base_invoices as ( --select child invoices
         i.type,
 
         bc.contract_aggregation,
+        bc.eor_contracts_exclusivity_end,
+
         sd.invoice_id is not null as is_shield_invoice,
 
         coalesce(cb.transaction_id is not null, false) as is_contractor_balances_invoice,
@@ -226,6 +234,12 @@ base_invoices as ( --select child invoices
         coalesce(h.employer_cost_usd, 0) as employer_cost_usd,
         coalesce(h.total_amount_lc, 0) as total_amount_lc,
         coalesce(h.total_amount_usd, 0) as total_amount_usd,
+
+        -- eor_exclusivity_fee is when deel will not charge the eor management fee from the client, so it won't be in the revenue tables.
+        -- but the management fee will be in the hourly report
+        case when i.issued_at <= bc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_lc, 0) else 0 end as eor_exclusivity_fee_lc,
+        case when i.issued_at <= bc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_usd, 0) else 0 end
+            as eor_exclusivity_fee_usd,
 
         case -- if it's a shield without parent_invoice_id, deposit amount is the sum of deposit and refund
             when sd.type = 'shield_without_parent_invoice_id' then (sd.total_shield_deposit_lc + sd.total_shield_refund_usd)
@@ -374,6 +388,8 @@ final as (
         coalesce(
             iff(i.is_eor_contract_partner, r.eor_management_fee_usd * div0((1 - er.eor_management_commission), er.eor_management_commission), 0), 0
         ) as eor_partner_fee_usd,
+        coalesce(i.eor_exclusivity_fee_lc, 0) as eor_exclusivity_fee_lc,
+        coalesce(i.eor_exclusivity_fee_usd, 0) as eor_exclusivity_fee_usd,
         coalesce(r.other_eor_revenue_lc, 0) as other_eor_revenue_lc,
         coalesce(r.other_eor_revenue_usd, 0) as other_eor_revenue_usd,
         coalesce(r.eor_immigration_services_lc, 0) as eor_immigration_services_lc,
@@ -390,6 +406,7 @@ final as (
         coalesce(r.premium_revenue_usd, 0) as premium_revenue_usd,
         coalesce(r.backgroup_checks_revenue_lc, 0) as backgroup_checks_revenue_lc,
         coalesce(r.backgroup_checks_revenue_usd, 0) as backgroup_checks_revenue_usd,
+
         i.amount - (
             -- hourly report
             coalesce(i.employee_funding_lc, 0)
@@ -401,6 +418,7 @@ final as (
 
             -- revenue
             + coalesce(eor_partner_fee_lc, 0)
+            + coalesce(i.eor_exclusivity_fee_lc, 0)
             + coalesce(r.contractor_saas_fees_revenue_lc, 0)
             + coalesce(r.contractor_service_fees_revenue_lc, 0)
             + coalesce(r.eor_management_fee_lc, 0)
@@ -424,6 +442,7 @@ final as (
 
             -- revenue
             + coalesce(eor_partner_fee_usd, 0)
+            + coalesce(i.eor_exclusivity_fee_usd, 0)
             + coalesce(r.contractor_saas_fees_revenue_usd, 0)
             + coalesce(r.contractor_service_fees_revenue_usd, 0)
             + coalesce(r.eor_management_fee_usd, 0)

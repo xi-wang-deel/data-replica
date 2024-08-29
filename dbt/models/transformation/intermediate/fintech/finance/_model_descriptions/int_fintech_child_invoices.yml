@@ -210,7 +210,15 @@ models:
 
       - name: eor_partner_fee_usd
         description: |
-          {{ doc("int_fintech_child_invoices__eor_partner_fee_usd") }}          
+          {{ doc("int_fintech_child_invoices__eor_partner_fee_usd") }}
+
+      - name: eor_exclusivity_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_exclusivity_fee_lc") }}
+
+      - name: eor_exclusivity_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_exclusivity_fee_usd") }}                    
 
       - name: other_eor_revenue_lc
         description: |
