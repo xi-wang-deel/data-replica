@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: rev_payspace_deferred
+    config:
+      group: revenue
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

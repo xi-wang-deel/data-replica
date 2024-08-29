@@ -166,7 +166,7 @@ FALSE,Fortnightly Per Payslip (Premier V2.0),PYSP - Payroll Platform Subscriptio
 FALSE,Weekly Per Payslip (Master V2.0),PYSP - Payroll Platform Subscription - Master,86
 FALSE,Fortnightly Per Payslip (Master V2.0),PYSP - Payroll Platform Subscription - Master,86
 FALSE,Power BI Per User Once Off,PYSP - Payroll Platform Add-Ons,101
-FALSE,Activation Fee,PYSP - Payroll Implementation,106
+FALSE,Activation Fee,PYSP - Payroll Platform Add-Ons,101
 TRUE,Fortnightly Per Payslip (Master V2.0),PYSP - Payroll Platform Subscription - Master,86
 ,Monthly Per Payslip (Premier V2.0),PYSP - Payroll Platform Subscription - Premier,103
 TRUE,Power BI Per User Once Off,PYSP - Payroll Platform Add-Ons,101
@@ -175,7 +175,7 @@ FALSE,Analytics Flat Fee,PYSP - Payroll Platform Add-Ons,101
 TRUE,Weekly Per Payslip (Master V2.0),PYSP - Payroll Platform Subscription - Master,86
 FALSE,Impl - Projects - UAT,PYSP - Payroll Implementation,106
 TRUE,Monthly Per Payslip (Lite V2.0),PYSP - Payroll Platform Subscription - Lite,102
-TRUE,Activation Fee,PYSP - Payroll Implementation,106
-FALSE,Tax Module Weekly Per Payslip (Master),PYSP - Payroll Platform Add-Ons,101
-FALSE,Tax Module Fortnightly Per Payslip (Premier),PYSP - Payroll Platform Add-Ons,101
-FALSE,Impl - HR - Train/Skills/Quals,PYSP - Learning and Education,105
+TRUE,Activation Fee,PYSP - Payroll Platform Add-Ons,101
+FALSE,Tax Module Weekly Per Payslip (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Tax Module Fortnightly Per Payslip (Premier),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Impl - HR - Train/Skills/Quals,PYSP - Payroll Implementation,106

@@ -1529,3 +1529,7 @@ explore: fact_payroll_processing {
   }
 
 }
+
+explore: fact_payspace_entity_metrics {
+  label: "Payspace Metrics by Entity / Country / Month / Revenue Type"
+}

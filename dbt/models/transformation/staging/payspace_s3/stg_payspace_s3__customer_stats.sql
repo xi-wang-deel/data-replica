@@ -47,7 +47,7 @@ final as (
             else revenuetype
         end as revenue_type,
         country,
-        left(billingcurrency, 3) as billing_currency,
+        upper(left(billingcurrency, 3)) as billing_currency,
         agency,
 
         -- Booleans
@@ -57,9 +57,9 @@ final as (
             when outsourcecustomer = '-' then true
         end as is_managed_payspace,
         case
-            when inactive = '0' then false
-            when inactive = '-1' then true
-            when inactive = '-' then false
+            when inactive = '0' then true
+            when inactive = '-1' then false
+            when inactive = '-' then true
         end as is_active,
 
         -- Numerics

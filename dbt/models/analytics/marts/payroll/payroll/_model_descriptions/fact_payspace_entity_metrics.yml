@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: fact_payspace_entity_metrics
+    config:
+      group: payroll
+    description: ""
+
+    columns:
+      - name: unique_key
+        description: "Primary key"
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payspace_organization_id
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__payspace_organization_id") }}
+
+      - name: payspace_entity_id
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__payspace_entity_id") }}
+
+      - name: payspace_entity_name
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__payspace_entity_name") }}
+
+      - name: revenue_type
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__revenue_type") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__country") }}
+
+      - name: billing_currency
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__billing_currency") }}
+
+      - name: agency
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__agency") }}
+
+      - name: is_managed_payspace
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__is_managed_payspace") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__is_active") }}
+
+      - name: employees_active
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__employees_active") }}
+
+      - name: amount_local
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__amount_local") }}
+
+      - name: payslips_billed
+        description: |
+          {{ doc("fact_payspace_entity_metrics__payslips_billed") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("fact_payspace_entity_metrics__revenue_usd") }}
+
+      - name: transaction_month
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__transaction_month") }}
