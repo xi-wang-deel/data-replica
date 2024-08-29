@@ -45,3 +45,5 @@ final as ( -- filter for countries where the last compliance issue is more than 
 
 select *
 from final
+-- this clause means that countries are only returned once every 8 weeks
+where mod(days_since_last_compliance_issue, 56) between 0 and 6

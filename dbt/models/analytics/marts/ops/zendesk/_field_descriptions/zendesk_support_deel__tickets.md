@@ -534,7 +534,7 @@ Creation timestamp of the ticket that this one was escalated from
 True if ticket is tagged as 'variance_used' and not tagged 'variance_reason_unclear', null if not tagged 'variance_used'
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__is_resolution_last_breach_still_unfulfilled %}
+{% docs  zendesk_support_deel__tickets__is_resolution_last_breach_still_unfulfilled %}
 Is true if Agent Work Time last breach is still active.
 {% enddocs %}
 
@@ -552,4 +552,8 @@ Is true if Next Reply Time last breach is still active.
 
 {% docs zendesk_support_deel__tickets__is_periodic_update_time_last_breach_still_unfulfilled %}
 Is true if Periodic Update Time last breach is still active.
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__first_calcom_booking_started_at %}
+Timestamp of the first calcom booking start linked to the ticket
 {% enddocs %}

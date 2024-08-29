@@ -58,3 +58,7 @@ models:
       - name: is_update_active
         description: |
           {{ doc("zendesk_support_deel_tickets_field_history__is_update_active") }}
+
+      - name: is_updated_by_automation_user
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__is_updated_by_automation_user") }}

@@ -57,6 +57,14 @@ successful_calls as (
     group by 1
 ),
 
+calcom_bookings as (
+    select
+        zendesk_ticket_id,
+        min(started_at) as first_booking_started_at
+    from {{ ref('int_calcom_bookings') }}
+    group by 1
+),
+
 comments_aggregated as (
     select
         -- consider "public" comments
@@ -634,6 +642,7 @@ select
     ame.periodic_update_time_breached_at,
     after_breach.first_status_update_after_breach_at,
     after_breach.first_comment_after_breach_at,
+    calcom.first_booking_started_at as first_calcom_booking_started_at,
 
     -- Semi-structured data
     comments_aggregated.agent_comments_list,
@@ -694,3 +703,5 @@ from
         on t.ticket_id = sc.ticket_id
     left join eor_onboarding_dimensions as eodi --Join for employee onboarding dashboard - inbound email
         on submitter.email = eodi.invited_employee_email and inbound_or_outbound = 'inbound'
+    left join calcom_bookings as calcom
+        on t.ticket_id = calcom.zendesk_ticket_id

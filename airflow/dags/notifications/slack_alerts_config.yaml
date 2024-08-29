@@ -496,7 +496,7 @@
 - name: no_compliance_issue_for_country_ever
   owner: ops
   type: send_query_results_loop
-  schedule_interval: '0 8 */15 * 1' # every other Monday?
+  schedule_interval: '0 8 1-7 * 1' # first monday of the month
   channel: C067SSVKKJ6
   message: |
     :bell: Weekly Compliance Reminder:

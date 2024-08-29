@@ -108,7 +108,7 @@ ticket_form as ( --Takes the first instance of the form. In most cases, the fiel
 final as (
     select
         ticket_field_history.ticket_id,
-        nullif(ticket_field_history.user_id, -1) as user_id,
+        ticket_field_history.user_id as user_id,
         ticket_field_history.unique_key as tickets_field_history_unique_id,
 
         ticket_field_history.field_name::string as field_name_raw,
@@ -124,6 +124,7 @@ final as (
         )::string as field_value,
         updated_by_user.name as updated_by_user_name,
         updated_by_user.role as updated_by_user_role,
+        updated_by_user.is_automation_user as is_updated_by_automation_user,
 
         ticket_field_history.updated as field_updated_at
 

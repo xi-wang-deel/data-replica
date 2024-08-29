@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_zendesk_support_deel__users
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa, CX Data
 
@@ -182,3 +184,7 @@ models:
       - name: agent_cohort_starting_flag
         description: |
           {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}
+
+      - name: is_automation_user
+        description: |
+          {{ doc("zendesk_support_deel_users__is_automation_user") }}

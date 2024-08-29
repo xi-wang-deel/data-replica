@@ -76,9 +76,10 @@ ticket_field_events as (
 
         -- Timestamps
         field_updated_at as event_started_at,
-        lead(event_started_at) over (partition by ticket_id, event_category order by event_started_at) as event_ended_at
+        lead(event_started_at) over (partition by ticket_id, event_category order by event_started_at) as event_ended_at,
 
         -- Booleans
+        is_updated_by_automation_user as is_automation_author
 
     from tickets_field_history_window_functions
 
@@ -120,9 +121,10 @@ custom_events as (
 
         -- Timestamps
         event_started_at,
-        lead(event_started_at) over (partition by ticket_id order by event_started_at) as event_ended_at
+        lead(event_started_at) over (partition by ticket_id order by event_started_at) as event_ended_at,
 
         -- Booleans
+        is_automation_author
 
     from ticket_field_events
 ),
@@ -190,6 +192,7 @@ final as (
         iff(ranked_activity.event_category_activity_rank_asc = 1, true, false) as is_event_category_first_activity,
         iff(ranked_activity.event_category_activity_rank_desc = 1, true, false) as is_event_category_last_activity,
         iff(agent_ooo.tag is not null, true, false) as is_agent_ooo,
+        ranked_activity.is_automation_author,
 
         ranked_activity.event_started_at,
         ranked_activity.event_ended_at,
@@ -205,10 +208,12 @@ final as (
         -- below field indicates whether a ticket moving to "open" should be counted towards CX volume
         -- false for all groups other than CX (L1 and L2 Support) and any status changes that aren't "open"
         -- false when the previous status was 'pending' (as this was recently included in reopening logic)
+        -- false when event category is not status
         iff(
             ranked_activity.event_starting_value_name not in ('reopened', 'first_opened')
             or ranked_activity.event_assigned_group_category not in ('L1 Support', 'L2 Support')
-            or ranked_activity.previous_field_value = 'pending',
+            or ranked_activity.previous_field_value = 'pending'
+            or ranked_activity.event_category != 'status',
             false,
             -- below case statement defaults to false unless the following cases are true
             case
@@ -251,7 +256,7 @@ final as (
                 -- filters only for tags added at the same time that the field was changed
                 and ranked_activity.event_started_at = agent_ooo.updated
 
-    {{ dbt_utils.group_by(n=30) }}
+    group by all
 )
 
 select *

@@ -28,3 +28,7 @@ Role of the user that has triggered the update. Linked by "user id"
 {% docs base_zendesk_support_deel_tickets_field_history__field_name_raw %} 
 Raw name of the field that has changed. This might be an ID field.
 {% enddocs %}
+
+{% docs base_zendesk_support_deel_tickets_field_history__is_updated_by_automation_user %} 
+Boolean to indicate if the field change was updated by a user that is flagged as an "automation user" this is .
+{% enddocs %}

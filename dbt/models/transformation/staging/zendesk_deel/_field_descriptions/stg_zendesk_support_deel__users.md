@@ -165,3 +165,15 @@ Agents official starting day after 3 weeks of onboarding. This flag is to consid
 {% docs zendesk_support_deel_users__iana_standard_timezone %}
 Timezone of the ZD user in the format "Country/City"
 {% enddocs %}
+
+{% docs zendesk_support_deel_users__is_automation_user %}
+Boolean to indicate if the user is one of the automation users that trigger actions in Zendesk
+System (user_id = -1)
+Deel Support (user_id = 9663047298449)
+Playlist Integration (user_id = 9673283190289)
+Deel Admin (user_id = 7751782023185)
+Zendesk integration (user_id = 387334646758)
+HelloSign (user_id = 190151025703)
+Automation for JIRA (user_id = 4957301690897)
+JIRA Admin (user_id = 384010408438)
+{% enddocs %}

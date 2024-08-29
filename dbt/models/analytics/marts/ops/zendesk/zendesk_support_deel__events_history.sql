@@ -49,6 +49,8 @@ with final as (
         is_event_category_first_activity,
         is_event_category_last_activity,
         is_cx_volume,
+        is_agent_ooo,
+        is_automation_author,
 
         -- Dates
 

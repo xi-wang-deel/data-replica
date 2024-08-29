@@ -99,6 +99,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel_tickets_field_history__is_field_last_activity") }}
 
+      - name: is_updated_by_automation_user
+        description: |
+          {{ doc("base_zendesk_support_deel_tickets_field_history__is_updated_by_automation_user") }}
+
       - name: field_sequence_order_asc
         description: |
           {{ doc("int_zendesk_support_deel_tickets_field_history__field_sequence_order_asc") }}

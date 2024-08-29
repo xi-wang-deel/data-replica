@@ -1451,3 +1451,7 @@ models:
     - name: is_periodic_update_time_last_breach_still_unfulfilled
       description: |
         {{ doc("zendesk_support_deel__tickets__is_periodic_update_time_last_breach_still_unfulfilled") }}
+
+    - name: first_calcom_booking_started_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__first_calcom_booking_started_at") }}
