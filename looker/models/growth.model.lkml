@@ -9,10 +9,6 @@ include: "../views/dbt_marketing/base/*.view.lkml"
 include: "../views/dbt_marketing/refined/*.view.lkml"
 include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
 
-include: "../views/dbt_revenue/organization_monthly_growth_revenue.view.lkml"
-include: "../views/dbt_revops/revops_sales_targets.view.lkml"
-include: "../views/dbt_revops/revops_new_logo_targets.view.lkml"
-
 ################
 #---EXPLORES---#
 ################
@@ -502,22 +498,6 @@ explore: sales_activities_daily {
   }
 }
 
-explore: gtm_funnel_action_date {
-  join: dim_client_country {
-    type: left_outer
-    from:  dim_country
-    relationship: many_to_one
-    sql_on: ${gtm_funnel_action_date.country_code} = ${dim_client_country.alpha_2} ;;
-  }
-
-  join: lead_owner {
-    from: salesforce_users
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${gtm_funnel_action_date.owner_id} = ${lead_owner.user_id} ;;
-  }
-}
-
 explore: salesforce_referrals {
   join: current_owner {
     view_label: "Users"
@@ -548,25 +528,10 @@ explore: salesforce_referrals {
   }
 }
 
-explore: multi_channel_overview_country_dashboard {}
-
-explore: paid_ads_performance {}
-
-explore: paid_performance {}
-
 explore: mailing_list {
   join: dim_country {
     relationship: many_to_one
     sql_on: ${mailing_list.country_code_iso2} = ${dim_country.alpha_2} ;;
-  }
-}
-
-explore: heap_website_sessions {
-    join: session_country {
-    type: left_outer
-    from:  dim_country
-    relationship: many_to_one
-    sql_on: ${heap_website_sessions.country} = ${session_country.country}  ;;
   }
 }
 
@@ -577,19 +542,9 @@ explore: salesforce_account_products {
   }
 }
 
-explore: revops_sales_targets {}
-
-explore: organization_monthly_growth_revenue {}
-
 explore: search_keywords {}
 
-explore: hubspot_email_campaigns {}
-
 explore: unsubscribe_list {}
-
-explore: salesforce_campaigns {}
-
-explore: resource_downloads {}
 
 explore: salesforce_activities {
   description: "https://deel.cloud.looker.com/projects/deel/files/looker/views/dbt_marketing/base/explore_salesforce_activities.md"

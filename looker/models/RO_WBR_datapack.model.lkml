@@ -22,11 +22,6 @@ week_start_day: sunday
 ################
 
 
-explore: paid_performance_weekly {
-  view_name: paid_performance
-}
-
-
 explore: api_tracking {
   sql_always_where: ${unique_record_id} is not null ;;
 }

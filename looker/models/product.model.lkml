@@ -375,42 +375,6 @@ explore: salary_insights {
   }
 }
 
-explore: fact_referral_invitations {
-  join: revenues {
-    from: revenues
-    relationship: one_to_many
-    sql_on: ${fact_referral_invitations.invitee_profile_id} = ${revenues.profile_id} ;;
-  }
-
-  join: revenue_stream {
-    from: dim_revenue_stream
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${revenues.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
-  }
-
-  join: contracts {
-    from: dim_contracts
-    relationship: one_to_many
-    sql_on: ${fact_referral_invitations.invitee_profile_id} = ${contracts.client_profile_id} ;;
-  }
-
-  join: invoices {
-    from: fact_invoices
-    relationship: one_to_many
-    sql_on: ${contracts.contract_id} = ${invoices.contract_id} ;;
-  }
-
-  join: team {
-    from: dim_team
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${invoices.team_id} = ${team.team_id} ;;
-  }
-}
-
-explore: fact_referral_emails {}
-
 explore: fact_csat_ratings {
   join: dim_csat_sub_flows {
     from: dim_csat_sub_flows

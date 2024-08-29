@@ -82,24 +82,24 @@ explore: fact_organization_activity {
 explore: revops_comission_calculation {}
 
 
-explore: base_sales_reporting {
-  required_access_grants: [can_access_crediting_data]
-  join: saas_fees_details {
-    from: fact_saas_fees
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${base_sales_reporting.team_id} = ${saas_fees_details.team_id} ;;
-  }
-}
+# explore: base_sales_reporting {
+#   required_access_grants: [can_access_crediting_data]
+#   join: saas_fees_details {
+#     from: fact_saas_fees
+#     type: left_outer
+#     relationship: many_to_one
+#     sql_on: ${base_sales_reporting.team_id} = ${saas_fees_details.team_id} ;;
+#   }
+# }
 
 
 explore: fact_quotas_attainment {
   required_access_grants: [can_access_crediting_data]
 }
 
-explore: dim_crediting_multipliers {
-  required_access_grants: [can_access_crediting_data]
-}
+# explore: dim_crediting_multipliers {
+#   required_access_grants: [can_access_crediting_data]
+# }
 
 explore: dim_sales_quotas {
   required_access_grants: [can_access_crediting_data]
