@@ -238,6 +238,7 @@ fact_withdrawals as (
         withdrawal_amount_usd as withdrawal_amount_usd,
         created_at,
         paid_at
+
     from {{ ref('fact_withdrawals') }} --to be referenced to transformation model
     where
         status = 'paid'
@@ -302,7 +303,19 @@ final as (
             when w.withdrawal_amount_usd is not null then w.withdrawal_amount_usd
             -- if initial withdrawal amount is null, use the settlement amount (2024-07: all null initial withdrawal amount null are settlement_currency = 'USD')
             when w.withdrawal_amount_usd is null and w.settlement_currency = 'USD' then w.settlement_amount
-        end as initial_withdrawal_amount_usd,
+        end as db_initial_withdrawal_amount_usd,
+        case
+            -- Cases when the live rate of the initial withdrawal and final withdrawal are different.
+            -- it happens for high amounts where there's a need for approval, and the approval takes more than 1 day
+            when
+                (
+                    final_withdrawal_currency = 'USD'
+                    and initial_withdrawal_currency != 'USD'
+                    and (initial_withdrawal_amount * p.fx_rate_currency) is not null
+                )
+                then initial_withdrawal_amount * p.fx_rate_currency
+            else db_initial_withdrawal_amount_usd
+        end as initial_withdrawal_amount_usd, --- recalculate new USD withdrawal amount at the time of payment
         iff(w.is_deel_card, 0, r.fx_payout_spread_revenue) as fx_payout_spread_revenue,
         iff(w.is_deel_card, 0, r.fx_payout_spread_revenue_usd) as fx_payout_spread_revenue_usd,
         iff(w.is_deel_card, 0, r.payout_exchange_fixed_revenue) as payout_exchange_fixed_revenue,
@@ -424,6 +437,16 @@ final as (
             coalesce(rcard.revenue_in_usd, 0),
             iff(r.revenue_usd > 0, coalesce(r.revenue_usd, 0), 0)
         ) as fintech_revenue_usd,
+        case
+            when
+                (
+                    final_withdrawal_currency = 'USD'
+                    and initial_withdrawal_currency != 'USD'
+                    and (fintech_revenue_usd * (p.fx_rate_currency * w.conversion_rate - 1)) is not null
+                )
+                then fintech_revenue_usd * (p.fx_rate_currency * w.conversion_rate - 1)
+            else 0
+        end as impact_revaluation_fintech_revenue_usd, ---(how much more/less revenue using payment rate instead of withdrawal rate)
         (
             coalesce(tms_provider_fixed_fee_usd, 0)
             + coalesce(tms_provider_tax_fee_usd, 0)
@@ -432,12 +455,16 @@ final as (
             + coalesce(impact_diff_rate_platform_vs_tms, 0)
         ) as fintech_cost_usd,
         (coalesce(fintech_revenue_usd, 0) - coalesce(fintech_cost_usd, 0)) as fintech_margin_usd,
-        round(coalesce(initial_withdrawal_amount_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_revenue_usd, 0), 2)
-            as fintech_revenue_reconciliation_usd,
+        round(coalesce(db_initial_withdrawal_amount_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_revenue_usd, 0), 2)
+            as db_fintech_revenue_reconciliation_usd,
+        round(
+            (initial_withdrawal_amount_usd - coalesce(final_withdrawal_amount_usd, 0))
+            - (fintech_revenue_usd + impact_revaluation_fintech_revenue_usd),
+            2
+        ) as fintech_revenue_reconciliation_usd,
         round(coalesce(total_cashout_usd, 0) - coalesce(final_withdrawal_amount_usd, 0) - coalesce(fintech_cost_usd, 0), 2)
             as fintech_cost_reconciliation_usd,
         round((fintech_revenue_reconciliation_usd + fintech_cost_reconciliation_usd), 2) as final_cash_gap_reconciliation_usd,
-
         -- Booleans
         t.is_reconciled as tms_is_reconciled,
         c.is_internal_deel_contractor,

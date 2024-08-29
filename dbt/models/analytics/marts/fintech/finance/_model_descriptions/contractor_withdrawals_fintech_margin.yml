@@ -74,6 +74,10 @@ models:
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__initial_withdrawal_amount") }}
 
+      - name: db_initial_withdrawal_amount_usd
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__db_initial_withdrawal_amount_usd") }}
+
       - name: initial_withdrawal_amount_usd
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__initial_withdrawal_amount_usd") }}
@@ -225,6 +229,10 @@ models:
       - name: fintech_revenue_usd
         description: |
           {{ doc("contractor_withdrawals_fintech_margin__fintech_revenue_usd") }}
+
+      - name: impact_revaluation_fintech_revenue_usd
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin__impact_revaluation_fintech_revenue_usd") }}
 
       - name: fintech_cost_usd
         description: |
