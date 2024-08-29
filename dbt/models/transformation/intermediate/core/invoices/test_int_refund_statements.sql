@@ -1,4 +1,4 @@
--- int_payment_statements
+-- int_refund_statements
 
 {{
   config(
@@ -6,7 +6,7 @@
     transient = false,
     unique_key = 'invoice_id',
     incremental_strategy = 'merge',
-    schema = 'fintech',
+    schema = 'core',
     on_schema_change = 'append_new_columns',
     tags = ['hourly'],
     post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
@@ -35,11 +35,11 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
--- imports payment statements which by definition is identified by contract_id = -223 and -200
-payment_statements as (
+-- imports refund statements which by definition is identified by contract_id = -218. These are refunds on the client payment statement
+refund_statements as (
     select *
     from {{ ref('stg_deel_public__invoice') }}
-    where contract_id in (-223, -200)
+    where contract_id in (-218)
 ),
 
 final as (
@@ -153,7 +153,7 @@ final as (
         i.payment_fees,
         i.exchange_fees,
         i.fx_fees_params
-    from payment_statements as i
+    from refund_statements as i
         left join {{ ref('stg_deel_public__contract') }} as c
             on i.contract_id = c.contract_id
         left join conversion as fx

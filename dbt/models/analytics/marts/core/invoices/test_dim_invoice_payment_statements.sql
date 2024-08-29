@@ -1,15 +1,15 @@
--- test_fact_invoice_child_invoices
+-- test_fact_invoice_payment_statements
 
 {{ config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'payments',
+    schema = 'core',
     tags = ['hourly']
 ) }}
 
-with child_invoices as (
+with payment_statements as (
     select *
-    from {{ ref('test_int_child_invoices') }}
+    from {{ ref('test_int_payment_statements') }}
 ),
 
 final as (
@@ -122,7 +122,7 @@ final as (
         payment_fees,
         exchange_fees,
         fx_fees_params
-    from child_invoices
+    from payment_statements
 )
 
 select *

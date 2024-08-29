@@ -1,4 +1,4 @@
--- int_child_invoices
+-- int_payment_statements
 
 {{
   config(
@@ -6,7 +6,7 @@
     transient = false,
     unique_key = 'invoice_id',
     incremental_strategy = 'merge',
-    schema = 'fintech',
+    schema = 'core',
     on_schema_change = 'append_new_columns',
     tags = ['hourly'],
     post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
@@ -35,13 +35,11 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
--- imports child invoices which by definition excludes payment statements (contracts -223 & -200), refund statements (contract -218), and is not a credit note or credit statement (as filtered by type)
-child_invoices as (
+-- imports payment statements which by definition is identified by contract_id = -223 and -200
+payment_statements as (
     select *
     from {{ ref('stg_deel_public__invoice') }}
-    where
-        type not in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
-        and contract_id not in (-223, -200, -218)
+    where contract_id in (-223, -200)
 ),
 
 final as (
@@ -155,7 +153,7 @@ final as (
         i.payment_fees,
         i.exchange_fees,
         i.fx_fees_params
-    from child_invoices as i
+    from payment_statements as i
         left join {{ ref('stg_deel_public__contract') }} as c
             on i.contract_id = c.contract_id
         left join conversion as fx
