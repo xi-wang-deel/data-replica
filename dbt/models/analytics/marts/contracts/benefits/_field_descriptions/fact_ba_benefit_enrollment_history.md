@@ -43,6 +43,10 @@ Note: The column name is a misnomer, as this includes both employee and client c
 Column name is kept as "employee" to remain consistent with existing Benefits data on Prod.
 {% enddocs %}
 
+{% docs fact_ba_benefit_enrollment_history__client_total_contribution %}
+Total contribution by client for the period.
+{% enddocs %}
+
 {% docs fact_ba_benefit_enrollment_history__month %}
 Month of the data snapshot
 {% enddocs %}

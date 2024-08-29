@@ -29,6 +29,7 @@ with final as (
 
         -- Numerics
         employee_period_contribution,
+        client_total_contribution,
         total_period_contribution,
         total_period_contribution_usd,
         premium_percent,

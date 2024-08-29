@@ -67,6 +67,10 @@ models:
         description: |
           {{ doc("fact_ba_benefit_enrollment_history__employee_period_contribution") }}
 
+      - name: client_total_contribution
+        description: |
+          {{ doc("fact_ba_benefit_enrollment_history__client_total_contribution") }}
+
       - name: premium_percent
         description: |
           {{ doc("fact_ba_benefit_enrollment_history__premium_percent") }}

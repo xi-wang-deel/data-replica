@@ -236,6 +236,7 @@ final as (
         client_selection_mapping.provider_id is not null as is_offered,
         act.contract_id is not null as is_active,
         m.employee_period_contribution,
+        m.client_total_contribution,
         case -- Exception: For US clients on Feb 2024, total contribution = total_period_contribution + client_total_contribution
             when
                 b.benefit_provider_name = 'UnitedHealthcare' and c.country = 'US' and k.month = '2024-02-01'
@@ -299,6 +300,7 @@ select
 
     -- Numerics
     employee_period_contribution,
+    client_total_contribution,
     total_period_contribution_final as total_period_contribution,
     total_period_contribution_usd,
     premium_percent,
