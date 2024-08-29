@@ -76,6 +76,16 @@ dimension: dynamic_timeframe_evaluation_completed {
 #---CUSTOM DIMENSIONS---#
 ########################
 
+#{
+
+  dimension_group: reviewee_cohort_week_number {
+    type: duration
+    intervals: [week]
+    sql_start: ${agent_cohort_starting_flag_raw};;
+    sql_end: ${created_at_time};;
+    description: "The week age between the Agent finished Onboarding and the tickets creation"
+  }
+
 
 #}
 

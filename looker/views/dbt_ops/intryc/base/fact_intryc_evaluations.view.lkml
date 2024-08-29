@@ -151,6 +151,12 @@ view: fact_intryc_evaluations {
     description: "Timestamp for agents starting day and assigned them to an specific cohort."
   }
 
+  dimension_group: agent_cohort_starting_flag {
+    type: time
+    sql: ${TABLE}.agent_cohort_starting_flag ;;
+    description: "4 weeks after the Agent cohort started"
+  }
+
   dimension: scorecard_pass_rate {
     type: number
     sql: ${TABLE}.scorecard_pass_rate ;;

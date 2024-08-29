@@ -2249,6 +2249,26 @@ dimension_group: sla_starting_timer{
     Business Owner: abdur.siddiqui@deel.com"
   }
 
+  dimension: customfield_15822_gsc_rfp_root_cause_2 {
+    type: string
+    label: "GSC RFP Root Cause 2"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_15822_gsc_rfp_root_cause_2 ;;
+    description: "GSC Project: GSC RFP Root Cause 2 -
+    Source: JIRA customfield_15822 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
+  dimension: customfield_15823_gsc_rfp_root_cause_3 {
+    type: string
+    label: "GSC RFP Root Cause 3"
+    group_label: "GSC"
+    sql: ${TABLE}.customfield_15823_gsc_rfp_root_cause_3 ;;
+    description: "GSC Project: GSC RFP Root Cause 3 -
+    Source: JIRA customfield_15823 -
+    Business Owner: abdur.siddiqui@deel.com"
+  }
+
   dimension: customfield_15061_deal_desk_order_form_creation {
     type: string
     label: "Deal Desk Order Form Creation"
@@ -4920,6 +4940,17 @@ dimension_group: sla_starting_timer{
     description: "OILPE Project: Issue Resolution Comment -
     label: Issue Resolution Comment
     Source: JIRA customfield_15080 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15726_competitor_escalation_outcome {
+    type: string
+    label: "Competitor Escalation Outcome"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15726_competitor_escalation_outcome ;;
+    description: "POST Project: Competitor Escalation Outcome -
+    label: Competitor Escalation Outcome
+    Source: JIRA customfield_15726 -
     Business Owner: marina.lima@deel.com"
   }
 

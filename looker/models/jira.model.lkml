@@ -221,7 +221,7 @@ explore: fact_jira_issues {
     view_label: "Dim Employment Country"
     from: dim_country
     type: left_outer
-    sql_on: ${fact_jira_issues.standardised_employment_country} = ${employment_country.country} ;;
+    sql_on: ${fact_jira_issues.employment_country} = ${employment_country.country} ;;
     relationship: many_to_one
   }
 
@@ -243,14 +243,14 @@ explore: fact_jira_issues {
   join: core_ops_country_owner {
     from: dim_core_ops_country_owner
     type: left_outer
-    sql_on: ${core_ops_country_owner.country}::text = ${fact_jira_issues.standardised_employment_country} ;;
+    sql_on: ${core_ops_country_owner.country}::text = ${fact_jira_issues.employment_country} ;;
     relationship: one_to_many
   }
 
   join: master_country_teams {
     from: master_country_teams
     type: left_outer
-    sql_on: ${fact_jira_issues.standardised_employment_country}::text = ${master_country_teams.country_name}::text ;;
+    sql_on: ${fact_jira_issues.employment_country}::text = ${master_country_teams.country_name}::text ;;
     relationship: many_to_one
   }
 
