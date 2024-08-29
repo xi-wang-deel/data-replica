@@ -567,6 +567,7 @@ with a single user_id. This id is only used in the back-end of the app"
       week,
       month,
       quarter,
+      week_of_year,
       year
     ]
     sql: ${TABLE}.activated_at ;;
@@ -580,6 +581,7 @@ with a single user_id. This id is only used in the back-end of the app"
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -602,6 +604,7 @@ with a single user_id. This id is only used in the back-end of the app"
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -630,6 +633,7 @@ with a single user_id. This id is only used in the back-end of the app"
     timeframes: [
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -644,6 +648,7 @@ with a single user_id. This id is only used in the back-end of the app"
     timeframes: [
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -658,6 +663,7 @@ with a single user_id. This id is only used in the back-end of the app"
     timeframes: [
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -673,6 +679,7 @@ with a single user_id. This id is only used in the back-end of the app"
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year
@@ -819,6 +826,7 @@ A contract is payable if it has any invoice issued in a given month (open, pendi
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.eor_signed_sow_at ;;
@@ -832,6 +840,7 @@ A contract is payable if it has any invoice issued in a given month (open, pendi
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.eor_signed_ea_at ;;
@@ -852,6 +861,7 @@ A contract is payable if it has any invoice issued in a given month (open, pendi
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.eor_employee_additional_information_reviewed_at ;;
@@ -1042,6 +1052,7 @@ status not in ('new', 'not_payable', 'declined') and type not in ('deduction', '
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter,
       year,
@@ -1058,6 +1069,7 @@ status not in ('new', 'not_payable', 'declined') and type not in ('deduction', '
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.last_payment_at ;;
@@ -1071,6 +1083,7 @@ status not in ('new', 'not_payable', 'declined') and type not in ('deduction', '
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.next_payment_due_at ;;
@@ -1098,6 +1111,7 @@ status not in ('new', 'not_payable', 'declined') and type not in ('deduction', '
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.latest_hourly_report_reported_at ;;
@@ -1284,6 +1298,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.worker_invited_at ;;
@@ -1305,6 +1320,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month,
       quarter
     ]
@@ -1319,6 +1335,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.worker_created_at ;;
@@ -1332,6 +1349,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.worker_email_onboarded_at ;;
@@ -1453,6 +1471,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.client_signed_at ;;
@@ -1483,6 +1502,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.client_created_at ;;
@@ -1808,6 +1828,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.termination_end_date ;;
@@ -1821,6 +1842,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.termination_desired_end_date ;;
@@ -1834,6 +1856,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.termination_created_at ;;
@@ -1847,6 +1870,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.termination_updated_at ;;
@@ -1941,6 +1965,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
       time,
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.msa_effective_date ;;
@@ -2192,6 +2217,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     timeframes: [
       date,
       week,
+      week_of_year,
       month
     ]
     sql: ${TABLE}.activated_at_next ;;
