@@ -1301,6 +1301,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_14900_gsc_rfp_root_cause") }}
 
+      - name: customfield_15822_gsc_rfp_root_cause_2
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15822_gsc_rfp_root_cause_2") }}
+
+      - name: customfield_15823_gsc_rfp_root_cause_3
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15823_gsc_rfp_root_cause_3") }}
+
       - name: customfield_15061_deal_desk_order_form_creation
         description: |
           {{ doc("int_jira_deel_issues__customfield_15061_deal_desk_order_form_creation") }}
@@ -1548,6 +1556,10 @@ models:
       - name: customfield_15080_issue_resolution_comment
         description: |
           {{ doc("int_jira_deel_issues__customfield_15080_issue_resolution_comment") }}
+
+      - name: customfield_15726_competitor_escalation_outcome
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15726_competitor_escalation_outcome") }}
 
       - name: psd_quality_label_reason
         description: |
@@ -2120,6 +2132,14 @@ models:
       - name: all_countries_multiselect
         description: |
           {{ doc("int_jira_deel_issues__all_countries_multiselect") }}
+
+      - name: all_countries_multiselect_1
+        description: |
+          {{ doc("int_jira_deel_issues__all_countries_multiselect_1") }}
+
+      - name: all_countries_multiselect_2
+        description: |
+          {{ doc("int_jira_deel_issues__all_countries_multiselect_2") }}
 
       - name: all_states_multiselect_1
         description: |

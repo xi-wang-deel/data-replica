@@ -184,7 +184,9 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
             acf.all_countries_multiselect_2 is not null,
             concat(acf.all_countries_multiselect_2, ', ', acf.all_countries_multiselect_1),
             acf.all_countries_multiselect_1
-        ) as all_countries_multiselect
+        ) as all_countries_multiselect,
+        acf.all_countries_multiselect_1,
+        acf.all_countries_multiselect_2
 
     from
         active_customfields as acf
@@ -782,6 +784,8 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15077_gsc_qc_final_decision,
         aifhf.customfield_15078_gsc_process,
         aifhf.customfield_14900_gsc_rfp_root_cause,
+        aifhf.customfield_15822_gsc_rfp_root_cause_2,
+        aifhf.customfield_15823_gsc_rfp_root_cause_3,
         try_to_date(aifhf.gsc_peo_preferred_go_live_date) as gsc_peo_preferred_go_live_date,
         try_to_date(aifhf.gsc_peo_prospect_confirmation_date) as gsc_peo_prospect_confirmation_date,
         --GOISD_project
@@ -929,7 +933,15 @@ final as ( -- final to combine all CTEs
         aifhf.fincrime_type_of_fraud_incident,
         aifhf.fincrime_accounts_count,
         aifhf.decline_reason,
-        aifhf.employment_country,
+        case
+            when aifhf.employment_country = 'Cyprus - Affiliate' then 'Cyprus'
+            when aifhf.employment_country = 'Czech Republic' then 'Czechia'
+            when aifhf.employment_country = 'South Korea' then 'Korea, Republic of'
+            when aifhf.employment_country = 'Taiwan' then 'Taiwan, Province of China'
+            when aifhf.employment_country = 'United States of America' then 'United States'
+            when aifhf.employment_country = 'Vietnam' then 'Viet Nam'
+            else aifhf.employment_country
+        end as employment_country,
         aifhf.oshd_country,
         aifhf.customer_size,
         aifhf.ec_team,
@@ -954,6 +966,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15073_metric_name,
         aifhf.customfield_15074_dashboard_link,
         aifhf.customfield_15080_issue_resolution_comment,
+        aifhf.customfield_15726_competitor_escalation_outcome,
 
         -----data_team_project
         aifhf.data_action_taken,
@@ -965,6 +978,8 @@ final as ( -- final to combine all CTEs
 
         ---Other projects
         aifhf.all_countries_multiselect,
+        aifhf.all_countries_multiselect_1,
+        aifhf.all_countries_multiselect_2,
         aifhf.all_states_multiselect_1,
         aifhf.all_states_multiselect_2,
         aifhf.embedded_payroll_root_cause,

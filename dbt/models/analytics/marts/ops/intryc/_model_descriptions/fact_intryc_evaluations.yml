@@ -96,6 +96,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_users__agent_cohort") }}
 
+      - name: agent_cohort_starting_flag
+        description: |
+          {{ doc("zendesk_support_deel_users__agent_cohort_starting_flag") }}
+
       - name: reviewee_department
         description: |
           {{ doc("int_deel_engage_deel_org_chart__department") }}

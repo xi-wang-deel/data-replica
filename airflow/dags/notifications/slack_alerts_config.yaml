@@ -408,7 +408,7 @@
   owner: ops
   type: send_query_results
   schedule_interval: '0 7 15 *  *'
-  channel: C07GRSXL9JL
+  channel: C07CUMDL7MY
   message: |
     :mag: <!here> These are the macros we currently have in our :zendesk: project, showing their usage in the last 30 days.
     

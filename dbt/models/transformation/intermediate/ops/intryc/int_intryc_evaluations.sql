@@ -41,6 +41,7 @@ final as (
         zdu.pod_affiliation,
         zdu.user_age as agent_age,
         zdu.agent_cohort,
+        zdu.agent_cohort_starting_flag,
 
         -- Numerics
         ev.scorecard_pass_rate,

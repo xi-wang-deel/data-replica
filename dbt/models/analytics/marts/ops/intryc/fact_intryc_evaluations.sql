@@ -44,6 +44,7 @@ final as (
         ev.pod_affiliation,
         ev.agent_age,
         ev.agent_cohort,
+        ev.agent_cohort_starting_flag,
 
         -- Numerics
         ev.scorecard_pass_rate,

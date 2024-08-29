@@ -1943,6 +1943,18 @@ Source: JIRA customfield_14900 -
 Business Owner: abdur.siddiqui@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_15822_gsc_rfp_root_cause_2 %}
+GSC Project: GSC RFP - Root Cause 2 -
+Source: JIRA customfield_15822 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15823_gsc_rfp_root_cause_3 %}
+GSC Project: GSC RFP - Root Cause 3 -
+Source: JIRA customfield_15823 -
+Business Owner: abdur.siddiqui@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__gsc_peo_preferred_go_live_date %}
 GSC Service Desk: Preferred Go-Live Date  - 
 label: Preferred Start Date - 
@@ -2816,6 +2828,20 @@ Source: JIRA  - 'customfield_10919', 'customfield_10920' -
 Business Owner: jaafar.altell@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__all_countries_multiselect_1 %}
+Service Desk: OSHD: All Countries Multiselect 1 - 
+label: All Countries Multiselect 1
+Source: JIRA  - 'customfield_10919' - 
+Business Owner: jaafar.altell@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__all_countries_multiselect_2 %}
+Service Desk: OSHD: All Countries Multiselect 2 - 
+label: All Countries Multiselect 2
+Source: JIRA  - 'customfield_10920' - 
+Business Owner: jaafar.altell@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__all_states_multiselect_1 %}
 Service Desk: All States - Multiselect - 1 
 label: All States - Multiselect - 1
@@ -2981,6 +3007,13 @@ Business Owner: marina.lima@deel.com
 OILPE Project: Issue Resolution Comment -
 label: Issue Resolution Comment
 Source: JIRA customfield_15080 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15726_competitor_escalation_outcome %}
+POST Project: Competitor Escalation Outcome -
+label: Competitor Escalation Outcome
+Source: JIRA customfield_15726 -
 Business Owner: marina.lima@deel.com
 {% enddocs %}
 
