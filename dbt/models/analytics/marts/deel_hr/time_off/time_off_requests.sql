@@ -22,7 +22,7 @@ with final as (
         coalesce(p.client_profile_id is not null, false) as is_client_profile,
         coalesce(p.hris_profile_id is not null, false) as is_hris_profile,
         ihr.name as hris_relationship,
-        p.country as worker_country,
+        hp.country as worker_country,
         pa.policy_country,
         bp.profile_type,
         pc.contract_type,
