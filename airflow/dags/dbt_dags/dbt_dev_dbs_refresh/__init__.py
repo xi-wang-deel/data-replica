@@ -3,7 +3,7 @@ import logging
 from airflow.models import Variable
 from airflow.decorators import dag, task
 from airflow.exceptions import AirflowException
-
+from dag_owners.owners import get_owner
 from dbt.cli.main import dbtRunner, dbtRunnerResult
 from datetime import datetime
 from deel_custom_packages.utils.slack_utils import slack
@@ -54,6 +54,11 @@ def set_environment_variables():
     os.environ["SNOWFLAKE_PEOPLE_ANALYTICS_DB"] = "DEV_PEOPLE_ANALYTICS"
 
 
+default_args = {
+    "owner": get_owner("data_platform"),
+}
+
+
 @dag(
     dag_id=get_current_folder_name(),
     schedule="12 * * * *",
@@ -62,6 +67,7 @@ def set_environment_variables():
     max_active_runs=1,
     catchup=False,
     description="Applies the most recent dbt changes to the development environment.",
+    default_args=default_args,
 )
 def main():
 
@@ -79,8 +85,16 @@ def main():
         latest_version = get_latest_manifest_version(s3_bucket, prefix, file_name)
         version_id = Variable.get("s3_manifest_version_id")
         extra_args = {"VersionId": version_id if version_id else latest_version}
-        dbt_command = ["build", "--select", "state:modified", "--state", dest_dir]
-
+        dbt_command = [
+            "action",
+            "--select",
+            "state:modified",
+            "--state",
+            dest_dir,
+            "--target",
+            "dev_refresh",
+        ]
+        dbt_actions = ["run", "seed", "snapshot"]
         set_environment_variables()
         create_directory(dest_dir)
         log.info(f"Latest Manifest version: {latest_version}")
@@ -88,11 +102,14 @@ def main():
         s3.get_conn().download_file(
             s3_bucket, prefix + file_name, dest_dir + file_name, ExtraArgs=extra_args
         )
-        try:
-            run_dbt(dbt_command)
-            Variable.set("s3_manifest_version_id", latest_version)
-        except Exception as e:
-            raise AirflowException(f"Error running dbt: {e}")
+        for action in dbt_actions:
+            try:
+                dbt_command[0] = action
+                log.info(f"Running: dbt {' '.join(dbt_command)} ...")
+                run_dbt(dbt_command)
+            except Exception as e:
+                raise AirflowException(f"Error running dbt: {e}")
+        Variable.set("s3_manifest_version_id", latest_version)
 
     refresh_modified_models_on_dev()
 

@@ -25,3 +25,7 @@ snowflake:
     customer_support:
       <<: *snowflake-common
       warehouse: CUSTOMER_SUPPORT
+    dev_refresh:
+      <<: *snowflake-common
+      role: PEOPLE_ANALYTICS_DEVELOPER
+      warehouse: DBT_DEV_REFRESH
