@@ -1,0 +1,43 @@
+-- dim_deelers_categorization.sql
+
+{{
+    config(
+        materialized = 'table',
+        database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+        schema = 'admin',
+        tags = ['daily']
+    )
+}}
+
+
+with final as (
+    select
+        hris_profile_id,
+        hris_employment_id,
+        worker_id,
+        preferred_first_name,
+        preferred_last_name,
+        preferred_name,
+        work_email,
+        start_date,
+        status,
+        is_worker_active,
+        department_top_level,
+        parent_department,
+        department,
+        department_route,
+        team_name,
+        manager_hris_profile_id,
+        manager_preferred_name,
+        manager_work_email,
+        manager_worker_id,
+        job_title,
+        timezone,
+        acquired_org,
+        region,
+        is_on_pto_now
+    from {{ ref('dim_deel_employees_hris') }}
+
+)
+
+select * from final

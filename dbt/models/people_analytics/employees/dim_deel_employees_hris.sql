@@ -201,14 +201,14 @@ custom_fields as ( -- CTE to get custom field data for 3 key fields
         max(case when f.custom_field_id = 320784 then cf.value end) as sales_segment,
         max(case when f.custom_field_id = 320785 then cf.value end) as sales_product_line,
         max(case when f.custom_field_id = 320783 then cf.value end) as sales_team,
-        max(case when f.custom_field_id = 252741 then cf.value end) as teams
+        max(case when f.custom_field_id = 330664 then cf.value end) as team_name
 
 
     from {{ ref('stg_deel_public__hris_profile_custom_fields') }} as cf
         left join {{ ref('stg_deel_public__custom_fields') }} as f on cf.custom_field_id = f.custom_field_id
     where
         f.custom_field_id in (
-            256677, 284999, 310034, 312161, 284966, 310351, 284969, 284967, 284963, 284968, 320781, 320784, 320785, 320783, 320782, 252741
+            256677, 284999, 310034, 312161, 284966, 310351, 284969, 284967, 284963, 284968, 320781, 320784, 320785, 320783, 320782, 330664
         )
     group by 1
 ),
@@ -340,6 +340,7 @@ final as (
         he.team_id,
         he.contract_oid,
         he.contract_id,
+        he.is_primary,
         he.worker_id,
         he.preferred_first_name,
         he.preferred_last_name,
@@ -407,7 +408,7 @@ final as (
         (
             he.start_date < current_date
             and (
-                coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) > current_date
+                coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) >= current_date
             )
         ) as is_worker_active,
         he.is_contract_active_now,
@@ -419,7 +420,8 @@ final as (
         org.department_top_level,
         org.department_route,
         ddl.control_mapping as business_control,
-        case when org.department_top_level is not null then org.department_org end as team_name, --will be deleted later, replaced by department_org column
+        ddl.hr_business_partner,
+        cf.team_name,
         he.people_list_group,
         coalesce(drc.count_direct_reports >= 1, false) as is_manager,
         drc.count_direct_reports,
@@ -429,7 +431,6 @@ final as (
         he.manager_last_name,
         he.manager_work_email,
         he.manager_worker_id,
-        cf.teams,
         cf.sales_region,
         cf.sales_subregion,
         cf.sales_segment,

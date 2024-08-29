@@ -1,0 +1,96 @@
+version: 2
+
+models:
+  - name: dim_deelers_categorization
+    config:
+      group: people
+    description: |
+      View that categorizes Deel internal worker. Each row is a worker inside Deel
+    
+    columns:
+      - name: hris_profile_id
+        description: |
+          {{ doc('dim_deelers_categorization__hris_profile_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_employment_id
+        description: |
+          {{ doc('dim_deelers_categorization__hris_employment_id') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('deel_hr__hris_profiles__worker_id') }}
+
+      - name: preferred_first_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_first_name') }}
+
+      - name: preferred_last_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_last_name') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('deel_employment_employees__preferred_name') }}
+
+      - name: work_email
+        description: |
+          {{ doc('deel_public_hris_profiles__work_email') }}
+
+      - name: start_date
+        description: |
+          {{ doc('deel_hr__hris_profiles__start_date') }}
+
+      - name: status
+        description: |
+          {{ doc('stg_deel_public__hris_employments__hiring_status') }}
+
+      - name: is_worker_active
+        description: |
+          {{ doc('dim_deelers_categorization__is_worker_active') }}
+
+      - name: department
+        description: |
+          {{ doc('dim_deelers_categorization__department') }}
+
+      - name: team_name
+        description: |
+          {{ doc('dim_deelers_categorization__team_name') }}
+
+      - name: manager_hris_profile_id
+        description: |
+          {{ doc('dim_deelers_categorization__manager_hris_profile_id') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('dim_deelers_categorization__manager_preferred_name') }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc('dim_deelers_categorization__manager_work_email') }}
+
+      - name: manager_worker_id
+        description: |
+          {{ doc('dim_deelers_categorization__manager_worker_id') }}
+
+      - name: job_title
+        description: |
+          {{ doc('stg_deel_public__hris_employments__job_title') }}
+
+      - name: timezone
+        description: |
+          {{ doc('dim_deelers_categorization__timezone') }}
+
+      - name: acquired_org
+        description: |
+          {{ doc('dim_deelers_categorization__acquired_org') }}
+
+      - name: region
+        description: |
+          {{ doc('dim_deelers_categorization__region') }}
+
+      - name: is_on_pto_now
+        description: |
+          {{ doc('dim_deelers_categorization__is_on_pto_now') }}
