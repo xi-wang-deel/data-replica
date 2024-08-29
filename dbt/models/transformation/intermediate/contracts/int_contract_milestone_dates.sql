@@ -10,6 +10,7 @@ with all_contracts as (
     select
         c.contract_id,
         c.contract_oid,
+        et.organization_id,
         c.contract_type_group,
         c.contract_type_main,
         c.status,
@@ -52,6 +53,21 @@ status_timestamps as (
         min(case when status = 'onboarded' then status_updated_at end) as status_onboarded_at
     from {{ ref('int_contract_statuses_history') }}
     group by 1
+),
+
+-- For GP, use the date that client uploaded the signed MSA file as a proxy for client_signed_at
+gp_client_signed_at as (
+
+    select
+        c.contract_id,
+        f.created_at as client_signed_at
+    from all_contracts as c
+        left join {{ ref('stg_deel_public__files') }} as f
+            on
+                lower(f.public_file_key) like 'msa/%'
+                and regexp_substr(f.public_file_key, 'msa/([0-9]+)_msa.pdf', 1, 1, 'e', 1) = c.organization_id
+    where c.contract_type_main = 'gp'
+
 ),
 
 ic_activation_deactivation as (
@@ -229,7 +245,7 @@ gp_activation_deactivation as (
         to_timestamp_ntz(gp.last_cycle_end_date) as deactivated_at, -- deactivation date based on deel stops doing payroll
         -- Coalesce worker_signed_at date because either source may be null due to data capture issues. In theory, both have the same value.
         to_timestamp_ntz(coalesce(c.sign_your_agreement_completed_at, c.worker_signed_at)) as worker_signed_at,
-        to_timestamp_ntz(msa.msa_client_signed_at) as client_signed_at,
+        to_timestamp_ntz(gpcsa.client_signed_at) as client_signed_at,
         c.invitation_date,
         c.sign_up_date,
         c.additional_docs_submitted_date,
@@ -239,8 +255,8 @@ gp_activation_deactivation as (
     from {{ ref('int_deel_employment_enriched') }} as gp
         full outer join all_contracts as c
             on gp.contract_oid = c.contract_oid
-        left join {{ ref('int_contract_msa') }} as msa
-            on c.contract_id = msa.contract_id
+        left join gp_client_signed_at as gpcsa
+            on c.contract_id = gpcsa.contract_id
     where
         c.contract_type_main = 'gp'
 ),
