@@ -173,11 +173,11 @@ view: fact_contracts_activity {
       description: "Country state (location) of the contract"
     }
 
-    dimension: currency {
+    dimension: compensation_currency {
       type: string
       group_label: "Contract fields"
-      sql: ${TABLE}.currency ;;
-      description: "Payment currency of the contract"
+      sql: ${TABLE}.compensation_currency ;;
+      description: "Currency chosen by the contract in the term of employment to receive the money"
     }
 
     dimension: is_hourly_compensation {
@@ -223,7 +223,7 @@ view: fact_contracts_activity {
       description: "Boolean flag to indicate that contractor is paid through external payment provider"
     }
 
-    dimension_group: start {
+    dimension_group: first_work_date {
       type: time
       group_label: "Contract fields"
       timeframes: [
@@ -235,8 +235,8 @@ view: fact_contracts_activity {
         quarter,
         year
       ]
-      sql: ${TABLE}.start_date ;;
-      description: "Start date of the employee/contractor"
+      sql: ${TABLE}.first_work_date ;;
+      description: "Date when the employment starts. Valid for all workers"
     }
 
     dimension_group: completed {
@@ -769,7 +769,7 @@ view: fact_contracts_activity {
   dimension: is_new {
     type: yesno
     group_label: "Contract fields"
-    sql: ${start_date} = ${date_date} ;;
+    sql: ${first_work_date_date} = ${date_date} ;;
   }
 
   dimension: is_ending {
