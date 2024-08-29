@@ -1,0 +1,51 @@
+version: 2
+models:
+  - name: int_my_sales_audit_requests
+    config:
+      group: sales
+    columns:
+      - name: group_id
+        description: |
+          {{ doc("int_my_sales_audit_requests__group_id") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: uid
+        description: |
+          {{ doc("int_my_sales_audit_requests__uid") }}
+
+      - name: topic
+        description: |
+          {{ doc("int_my_sales_audit_requests__topic") }}
+
+      - name: request_created_at
+        description: |
+          {{ doc("int_my_sales_audit_requests__request_created_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_my_sales_audit_requests__organization_id") }}
+
+      - name: credited_owner_email
+        description: |
+          {{ doc("int_my_sales_audit_requests__credited_owner_email") }}
+
+      - name: credited_arr
+        description: |
+          {{ doc("int_my_sales_audit_requests__credited_arr") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("int_my_sales_audit_requests__contract_category") }}
+
+      - name: crediting_month
+        description: |
+          {{ doc("int_my_sales_audit_requests__crediting_month") }}
+
+      - name: credit_at
+        description: |
+          {{ doc("int_my_sales_audit_requests__credit_at") }}
+
+      - name: crediting_status
+        description: |
+          {{ doc("int_my_sales_audit_requests__crediting_status") }}

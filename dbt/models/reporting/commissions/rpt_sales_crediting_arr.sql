@@ -14,7 +14,7 @@
 
 -- Importing CTEs Section
 with
-sale_exception_requests as (select * from {{ source('deel_public','sale_exception_requests') }}),
+sale_exception_requests as (select * from {{ ref('stg_deel_public__sales_exception_requests') }}),
 
 rpt_sales_crediting_arr_original as (select * from {{ ref('rpt_sales_crediting_arr_original') }}),
 
@@ -26,7 +26,9 @@ rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta_daily') }}
 
 dim_organization as (select * from {{ ref('dim_organization') }}),
 
-override_mapped_audit_log_adjustment as (select * from {{ source('google_sheets','override_mapped_audit_log_adjustment') }}),
+audit_requests_flow as (select * from {{ ref('rpt_sales_audit_flow_arr') }}),
+
+override_mapped_audit_log_adjustment as (select * from {{ ref('stg_google_sheets_deel__override_mapped_audit_log_adjustment') }}),
 
 sales_crediting_arr_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
     select
@@ -128,12 +130,54 @@ pre_audit as ( -- Adds crediting window exception rules
             on
                 credited_owner_id = om.user_id
                 and o.credit_at::date = om.partition_date
-
 ),
 
-audit_overrides as (
+audit_flow_adjustments as (
     select
-        {{ dbt_utils.generate_surrogate_key(['la.organization_id', 'la.crediting_value_rule', 'la.credit_at', 'la._row']) }} as uid,
+        pre.uid,
+        coalesce(post.crediting_month, pre.crediting_month) as crediting_month,
+        coalesce(post.account_id, pre.account_id) as account_id,
+        coalesce(post.company_name, pre.company_name) as company_name,
+        coalesce(post.credited_owner_id, pre.credited_owner_id) as credited_owner_id,
+        coalesce(post.organization_id, pre.organization_id) as organization_id,
+        pre.contract_id,
+        coalesce(post.contract_category, pre.contract_category) as contract_category,
+        pre.crediting_value_rule,
+        pre.revenue_stream_id,
+        pre.crediting_window_start,
+        pre.crediting_window_end,
+        coalesce(post.credit_at, pre.credit_at) as credit_at,
+        coalesce(post.credited_mrr, pre.credited_mrr) as credited_mrr,
+        coalesce(post.credited_arr, pre.credited_arr) as credited_arr,
+        pre.segment,
+        pre.region,
+        pre.sub_region,
+        pre.credited_owner_team,
+        coalesce(post.credited_owner_name, pre.credited_owner_name) as credited_owner_name,
+        coalesce(post.credited_owner_email, pre.credited_owner_email) as credited_owner_email,
+        coalesce(post.credited_owner_manager, pre.credited_owner_manager) as credited_owner_manager,
+        pre.credited_owner_current_manager_email_deelhr,
+        coalesce(post.crediting_role, pre.crediting_role) as crediting_role,
+        pre.credited_owner_job_title,
+        coalesce(post.crediting_status, pre.credit_status) as credit_status,
+        coalesce(post.is_primary_territory, pre.is_primary_territory) as is_primary_territory,
+        coalesce(pre.snapshot_date, current_date) as snapshot_date,
+        coalesce(pre.is_live, true) as is_live,
+        coalesce(pre.is_admin_synced, true) as is_admin_synced,
+        coalesce(pre.is_window_exception, false) as is_window_exception,
+        pre.requested_exception_days,
+        coalesce(post.is_audit_override, pre.is_audit_override) as is_audit_override,
+        null as audit_file_row -- keeping this in so we can track the rows added in the googlesheet e.g. 50:50 splits
+
+    from pre_audit as pre
+        full outer join audit_requests_flow as post
+            on pre.uid = post.uid
+    where post.adjustment_type in ('overwrite', 'addition') or post.adjustment_type is null
+),
+
+google_sheet_overrides as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['la.organization_id', 'la.crediting_value_rule', 'la.credit_at', 'la.uid']) }} as uid,
         la.crediting_month,
         la.account_id,
         coalesce(do.account_name, do.name) as company_name,
@@ -177,7 +221,7 @@ audit_overrides as (
         false as is_window_exception,
         null as requested_exception_days,
         true as is_audit_override,
-        la._row as audit_file_row
+        la.sheet_row as audit_file_row
     from override_mapped_audit_log_adjustment as la
         left join rpt_credit_owner_meta as om
             on
@@ -194,9 +238,9 @@ audit_overrides as (
 ),
 
 unified as (
-    select * from pre_audit
+    select * from audit_flow_adjustments
     union all
-    select * from audit_overrides
+    select * from google_sheet_overrides
 ),
 
 final as (

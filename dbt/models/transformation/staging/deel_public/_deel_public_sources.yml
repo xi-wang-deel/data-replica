@@ -89,6 +89,7 @@ sources:
       - name: invoicedatadumps
       - name: legalentities
       - name: legal_entity_setting
+      - name: my_sales_snowflake_audits
       - name: mass_edit_request_snapshots
       - name: ndas
       - name: off_cycles

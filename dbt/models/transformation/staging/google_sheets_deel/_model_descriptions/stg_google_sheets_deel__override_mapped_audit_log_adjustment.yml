@@ -1,0 +1,80 @@
+version: 2
+models:
+  - name: stg_google_sheets_deel__override_mapped_audit_log_adjustment
+    config:
+      group: sales
+    description: |
+      
+      Manually ingested comp audits from the googlsheet. This is needed to capture audits that aren't included in the audit flow through mysales.
+
+    columns:
+      - name: uid
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__uid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: sheet_row
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__sheet_row") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__organization_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__account_id") }}
+
+      - name: credited_owner_id
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__credited_owner_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__revenue_stream_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__contract_id") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__contract_category") }}
+
+      - name: crediting_value_rule
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__crediting_value_rule") }}
+
+      - name: crediting_status
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__crediting_status") }}
+
+      - name: credited_arr
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__credited_arr") }}
+
+      - name: credited_mrr
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__credited_mrr") }}
+
+      - name: is_primary_territory
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__is_primary_territory") }}
+
+      - name: crediting_month
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__crediting_month") }}
+
+      - name: credit_at
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__account_id") }}
+
+      - name: crediting_window_start
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+          {{ doc("stg_google_sheets_deel__override_mapped_audit_log_adjustment__crediting_window_end") }}
