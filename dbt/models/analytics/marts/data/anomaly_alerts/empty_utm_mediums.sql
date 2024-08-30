@@ -12,7 +12,7 @@ with source as (
     from {{ ref('attribution') }}
     where
         touched_at >= current_date - 8
-        and (utm_source != 'direct' or utm_source is null)
+        and (utm_source not in ('direct', 'Partner') or utm_source is null)
 ),
 
 -- Calculate the % of observations each day where the checked field is NULL
