@@ -480,6 +480,67 @@ view: +zendesk_support_deel__daily_activity {
     drill_fields: [detail*, is_tpt_sla_breached]
   }
 
+  measure: count_moved_from_another_group_category {
+    label: "Count From Another Group Category"
+    group_label: "Daily Flow"
+    type: sum
+    description: "Count Solved at the end of selected day, week or month.
+    In order to control this measure please use parameter 'count_type':
+    - Currently active: Solved at the end of previous day
+    - Current Day - MTD: Solved at the end of previous day and corresponding days of prior months
+    - End of the week: Solved at the end of previous day of current week and last day of prior weeks
+    - End of the month: Solved at the end of previous day of current month and last day of prior months
+    - All dates: Solved at any point in time - please use it with dimension active_date_date"
+    sql: CASE
+      WHEN
+      {% parameter count_type %} = 'Current Day - MTD' and
+      case when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number} then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}
+      when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1 and ${date_day_number} = 30 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+1
+      when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2 and ${date_day_number} = 29 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+2
+      when date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3 and ${date_day_number} = 28 and ${is_month_last_day_or_now} = 'Yes' then date_part('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${date_day_number}+3
+      end
+      THEN ${count_active}
+            WHEN
+      {% parameter count_type %} = 'End of the week' and ${is_week_last_day_or_now} = 'Yes'
+      THEN ${count_active}
+      WHEN
+      {% parameter count_type %} = 'End of the month' and ${is_month_last_day_or_now} = 'Yes'
+      THEN ${count_active}
+      WHEN
+      {% parameter count_type %} = 'Currently active' and date_trunc('day', dateadd(day, -1, CURRENT_TIMESTAMP)) = ${calendar_date_date}
+      THEN ${count_active}
+      WHEN
+      {% parameter count_type %} = 'All dates'
+      THEN ${count_active}
+      WHEN
+      {% parameter count_type %} = '31' and
+      case when 31 = ${date_day_number} then 31 = ${date_day_number}
+      when 31 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+1
+      when 31 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+2
+      when 31 = ${date_day_number}+3 and ${is_month_last_day_or_now} = 'Yes' then 31 = ${date_day_number}+3
+      end
+      THEN ${count_active}
+      WHEN
+      {% parameter count_type %} = '30' and
+      case when 30 = ${date_day_number} then 30 = ${date_day_number}
+      when 30 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+1
+      when 30 = ${date_day_number}+2 and ${is_month_last_day_or_now} = 'Yes' then 30 = ${date_day_number}+2
+      end
+      THEN ${count_active}
+      WHEN
+      {% parameter count_type %} = '29' and
+      case when 29 = ${date_day_number} then 29 = ${date_day_number}
+      when 29 = ${date_day_number}+1 and ${is_month_last_day_or_now} = 'Yes' then 29 = ${date_day_number}+1
+      end
+      THEN ${count_active}
+      WHEN
+      {% parameter count_type %} = ${date_day_number}::text
+      THEN ${count_active}
+      END ;;
+    filters: [has_been_transferred_from_another_group_category: "Yes"]
+    drill_fields: [detail*, is_tpt_sla_breached]
+  }
+
   measure: count_tpt_breached {
     label: "Count Backlog TPT Breached"
     group_label: "Breached"

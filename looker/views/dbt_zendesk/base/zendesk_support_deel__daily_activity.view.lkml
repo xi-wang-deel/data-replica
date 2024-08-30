@@ -143,7 +143,7 @@ view: zendesk_support_deel__daily_activity {
   dimension: is_reopened {
     type: yesno
     hidden: yes
-    sql: ${TABLE}.is_reopened ;;
+    sql: ${TABLE}.is_reopened_today ;;
     description: "True if Ticket is reopened at that point in Time."
   }
 
@@ -157,9 +157,38 @@ view: zendesk_support_deel__daily_activity {
   dimension: is_solved {
     type: yesno
     hidden: yes
-    sql: ${TABLE}.is_solved ;;
+    sql: ${TABLE}.is_solved_today ;;
     description: "True if Ticket is solved at that point in Time."
   }
+
+  dimension: has_been_transferred_from_another_group {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.has_been_transferred_from_another_group ;;
+    description: "True if Ticket has been transferred from another group since the day before"
+  }
+
+  dimension: has_been_transferred_from_another_group_category {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.has_been_transferred_from_another_group_category ;;
+    description: "True if Ticket has been transferred from another group category since the day before."
+  }
+
+  dimension: is_transferred_to_another_group_tomorrow {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.has_been_transferred_from_another_group_category ;;
+    description: "True if Ticket is transferring from this group to another tomorrow"
+  }
+
+  dimension: is_transferred_to_another_group_category_tomorrow {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_transferred_to_another_group_category_tomorrow ;;
+    description: "True if Ticket is transferring from this group category to another tomorrow"
+  }
+
 
 #}
   }

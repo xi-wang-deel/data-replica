@@ -11,6 +11,8 @@ include: "../views/dbt_ops/intryc/refined/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_zendesk/base/tickets.view.lkml"
 include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
+include: "../views/dbt_zendesk/base/users.view.lkml"
+include: "../views/dbt_zendesk/refined/+users.view.lkml"
 
 
 
@@ -49,8 +51,20 @@ explore: fact_intryc_evaluations {
     relationship: one_to_one
     fields: [tickets_view_pure_set*]
   }
+}
 
+explore: fact_ops_agent_activity_daily {
+  label: "Agent Daily Activity"
+  view_label: "» Agent Daily Activity"
 
+  join: users {
+    view_label: "Zendesk User"
+    sql_on: ${fact_ops_agent_activity_daily.zendesk_user_id} = ${users.id} ;;
+    relationship: many_to_one
+    fields: [users.active, users.agent_cohort_week_date, users.agent_direct_manager_email, users.agent_direct_manager_name,
+      users.is_agent, users.pod_affiliation, users.role, users.profile_type, users.support_agent_name, users.support_team,
+      users.standard_timezone, users.user_age]
+  }
 }
 
 
