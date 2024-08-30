@@ -135,7 +135,10 @@ pre_audit as ( -- Adds crediting window exception rules
 audit_flow_adjustments as (
     select
         pre.uid,
-        coalesce(post.crediting_month, pre.crediting_month) as crediting_month,
+        case
+            when post.adjustment_type = 'addition' then post.crediting_month
+            else pre.crediting_month
+        end as crediting_month,
         coalesce(post.account_id, pre.account_id) as account_id,
         coalesce(post.company_name, pre.company_name) as company_name,
         coalesce(post.credited_owner_id, pre.credited_owner_id) as credited_owner_id,
@@ -146,7 +149,10 @@ audit_flow_adjustments as (
         pre.revenue_stream_id,
         pre.crediting_window_start,
         pre.crediting_window_end,
-        coalesce(post.credit_at, pre.credit_at) as credit_at,
+        case
+            when post.adjustment_type = 'addition' then post.credit_at
+            else pre.credit_at
+        end as credit_at,
         coalesce(post.credited_mrr, pre.credited_mrr) as credited_mrr,
         coalesce(post.credited_arr, pre.credited_arr) as credited_arr,
         pre.segment,

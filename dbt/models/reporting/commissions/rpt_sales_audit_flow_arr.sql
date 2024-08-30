@@ -31,8 +31,8 @@ with final as (
             when pd.crediting_value_rule like 'shield_%' then 'shield'
             else 'organization'
         end as contract_category,
-        '2024-08-01' as crediting_month,
-        '2024-08-31' as credit_at,
+        to_date('2024-08-31') as credit_at,
+        '2024-08' as crediting_month,
         case
             when pd.crediting_status = 'new' then 'New'
             when pd.crediting_status = 'expansion' then 'Expansion'
