@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_salesforce_deel__accounts
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
 
@@ -200,3 +202,7 @@ models:
       - name: peo_obm_id
         description: |
           {{ doc("stg_salesforce_deel_accounts__peo_obm_id") }}
+
+      - name: crediting_window_exception_days
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__crediting_window_exception_days") }}

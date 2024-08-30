@@ -85,7 +85,8 @@ denormalized_accounts as (
         salesforce_accounts.vitally_target_first_payment_date as target_first_payment_date,
         salesforce_accounts.account_stage as sf_stage,
         partner_ref_codes.partner_ref_code,
-        salesforce_accounts.account_initial_mrr
+        salesforce_accounts.account_initial_mrr,
+        salesforce_accounts.crediting_window_exception_days
     from
         {{ ref('stg_deel_public__salesforce_accounts') }} as salesforce_accounts_platform
         left join {{ ref('base_salesforce_deel__accounts') }} as salesforce_accounts
@@ -169,7 +170,8 @@ final as (
         target_first_payment_date,
         sf_stage,
         partner_ref_code,
-        account_initial_mrr
+        account_initial_mrr,
+        crediting_window_exception_days
     from denormalized_accounts
 
     union all
@@ -216,7 +218,8 @@ final as (
         null as target_first_payment_date,
         null as sf_stage,
         null as partner_ref_code,
-        null as account_initial_mrr
+        null as account_initial_mrr,
+        null as crediting_window_exception_days
     from hofy_accounts
 
 )

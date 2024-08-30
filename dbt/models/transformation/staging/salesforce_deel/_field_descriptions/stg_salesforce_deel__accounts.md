@@ -220,3 +220,7 @@ Demandbase qualification score
 {% docs stg_salesforce_deel_accounts__account_domain %}
 Domain associated with the account, e.g. Product, Services
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__crediting_window_exception_days %}
+The number of crediting window exception days added to the account in Salesforce. This is handled by revops. These are days that aer added to extend the crediting window
+{% enddocs %}

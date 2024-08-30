@@ -79,6 +79,7 @@ with final as (
         enr_latam_employee_count_c as total_workforce_latam,
         enr_emea_employee_count_c as total_workforce_emea,
         enr_apac_employee_count_c as total_workforce_apac,
+        crediting_window_exception_integer_c as crediting_window_exception_days,
 
         -- Booleans
         is_reseller_c as is_reseller,

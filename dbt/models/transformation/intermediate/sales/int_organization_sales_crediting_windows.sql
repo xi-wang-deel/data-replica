@@ -118,12 +118,12 @@ salesforce_enrichment as (
             when account_owner_segment in ('SMB', 'Scale') and account_owner_team not like 'LATAM'
                 then 90 -- only extending the IC crediting window for smb & mm
             else 0
-        end as ic_crediting_window_length_days
+        end as ic_crediting_window_length_days,
+        crediting_window_exception_days as sf_crediting_window_exception_days
 
     from
         {{ ref('int_organization_salesforce') }}
 ),
-
 
 final as (
 
@@ -132,27 +132,28 @@ final as (
         se.account_id,
         se.account_owner_segment,
         se.account_owner_team,
-        se.standard_crediting_window_length_days,
-        se.ic_crediting_window_length_days,
+        se.sf_crediting_window_exception_days,
+        (se.standard_crediting_window_length_days + se.sf_crediting_window_exception_days) as st_window_length_days,
+        (se.ic_crediting_window_length_days + se.sf_crediting_window_exception_days) as ic_window_length_days,
         fpp.first_payment_or_deposit::date as all_crediting_window_start,
         fpp.ic_first_payment_or_deposit::date as ic_crediting_window_start,
         fpp.non_ic_first_payment_or_deposit::date as non_ic_crediting_window_start,
 
         dateadd(
             day,
-            se.standard_crediting_window_length_days,
+            st_window_length_days,
             all_crediting_window_start
         ) as all_crediting_window_end,
 
         dateadd(
             day,
-            se.ic_crediting_window_length_days,
+            ic_window_length_days,
             ic_crediting_window_start
         ) as ic_crediting_window_end,
 
         dateadd(
             day,
-            se.standard_crediting_window_length_days,
+            st_window_length_days,
             non_ic_crediting_window_start
         ) as non_ic_crediting_window_end,
 

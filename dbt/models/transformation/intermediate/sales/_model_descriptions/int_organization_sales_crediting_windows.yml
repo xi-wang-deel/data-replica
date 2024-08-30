@@ -5,7 +5,64 @@ models:
       group: sales
     columns:
       - name: organization_id
-        description: ""
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__organization_id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__account_id") }}
+
+      - name: account_owner_segment
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__account_owner_segment") }}
+
+      - name: account_owner_team
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__account_owner_team") }}
+
+      - name: st_window_length_days
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__st_window_length_days") }}
+
+      - name: ic_window_length_days
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__ic_window_length_days") }}
+
+      - name: sf_crediting_window_exception_days
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__sf_crediting_window_exception_days") }}
+
+      - name: all_crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__all_crediting_window_start") }}
+
+      - name: ic_crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__ic_crediting_window_start") }}
+
+      - name: non_ic_crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__non_ic_crediting_window_start") }}
+
+      - name: all_crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__all_crediting_window_end") }}
+
+      - name: ic_crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__ic_crediting_window_end") }}
+
+      - name: non_ic_crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__non_ic_crediting_window_end") }}
+
+      - name: crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end") }}
