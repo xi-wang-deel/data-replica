@@ -59,7 +59,7 @@ workflows_created as ( -- calculating the number of workflows created per organi
         inner join {{ ref('stg_deel_public__hris_workflow_histories') }} as workflow_histories
             on
                 hris_workflows.hris_workflow_id = workflow_histories.hris_workflow_id
-                and upper(workflow_histories.status) = 'success'
+                and lower(workflow_histories.status) = 'success'
 ),
 
 workflows_created_agg as ( -- calculating the number of workflows triggered per organization by date
@@ -72,13 +72,17 @@ workflows_created_agg as ( -- calculating the number of workflows triggered per 
 ),
 
 custom_fields_filter as (
-    select *
-    from {{ ref('deel_hr_custom_field_usage') }}
+    select
+        custom_field_id,
+        organization_id,
+        created_at,
+        updated_at
+    from {{ ref('stg_deel_public__custom_fields') }}
     where
         -- filtering out the custom fields created for testing purposes
-        not (created_at::date = '2023-10-17' and field_name in ('Seniority levels', 'Job Titles'))
-        and not (created_at::date = '2023-08-21' and field_name in ('Department'))
-        and not (created_at::date = '2023-09-18' and field_name in ('Job Titles'))
+        not (created_at::date = '2023-10-17' and name in ('Seniority levels', 'Job Titles'))
+        and not (created_at::date = '2023-08-21' and name in ('Department'))
+        and not (created_at::date = '2023-09-18' and name in ('Job Titles'))
 ),
 
 custom_fields as ( -- calculating the number of custom fields created for each organization by date

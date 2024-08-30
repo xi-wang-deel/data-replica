@@ -12,6 +12,7 @@ with final as (
         id as policy_id,
         origin_policy_id,
         policy_type_id,
+        policy_origin_type,
         organization_id,
         uid,
 

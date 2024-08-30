@@ -2,13 +2,11 @@ version: 2
 
 models:
   - name: stg_deel_time_off__policies
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
-
       Dev Owner: Gabriel Giancristofaro, Time Off Team
-
-      Table storing Deel Time Off policy data.
+      Table storing Deel Time Off policy data
 
     columns:
       - name: policy_id

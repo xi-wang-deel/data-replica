@@ -267,6 +267,7 @@ final as (
 
         -- IDs
         base_organization.organization_id,
+        base_organization.organization_uuid,
         base_organization.account_id,
         base_organization.creator_profile_id,
         base_organization.owner_id,

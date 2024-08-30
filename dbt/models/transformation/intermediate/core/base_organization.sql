@@ -496,6 +496,7 @@ final as (
     select
         -- IDs
         org.organization_id,
+        org.organization_uuid,
         org.creator_profile_id,
         aopt.organization_payment_terms_id,
         salesforce_accounts.account_id,
