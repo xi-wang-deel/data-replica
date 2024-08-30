@@ -904,6 +904,19 @@ explore: eor_amendment_settings_changelog_snapshot {
   view_label: "» EOR Amendment Settings Log"
 }
 
+explore: eor_template_redline_requests {
+  label: "EOR Template Redline Requests"
+  view_label: "» Template Redline Requests"
+
+  join: dim_organization {
+    view_label: "Creator Organization"
+    relationship: many_to_one
+    sql_on: ${eor_template_redline_requests.creator_organization_id} = ${dim_organization.organization_id};;
+    fields: [dim_organization.company_name, dim_organization.admin_org_link, dim_organization.eor_contracts_active,
+            dim_organization.total_eor_contracts_ever]
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
