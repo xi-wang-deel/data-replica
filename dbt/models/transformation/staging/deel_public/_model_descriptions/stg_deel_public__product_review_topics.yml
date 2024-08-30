@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_deel_public__product_review_topics
+    config:
+      group: eor
+    description: |
+
+      DEV Owner: Platform Engineering      
+
+      This model is for staging the records from the deel_public.product_review_topics source.
+      It lists all topics that a product review pertains to
+
+    columns:
+      - name: product_review_topic_id
+        description: |
+          {{ doc("stg_deel_public__product_review_topics__product_review_topic_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_review_id
+        description: |
+          {{ doc("stg_deel_public__product_review_topics__product_review_id") }}
+
+      - name: topic
+        description: |
+          {{ doc("stg_deel_public__product_review_topics__topic") }}

@@ -50,6 +50,10 @@ models:
         description: |
           {{ doc("fact_admin_csat_ratings__product_vertical") }}
 
+      - name: topics
+        description: |
+          {{ doc("fact_csat_ratings__topics") }}
+
       - name: open_replay_session_id
         description: "The session id for Open Replay"
 
