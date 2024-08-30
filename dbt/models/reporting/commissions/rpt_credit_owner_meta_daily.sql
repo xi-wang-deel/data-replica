@@ -8,9 +8,9 @@
 ) }}
 
 with
-hris_profiles as (select * from {{ source('deel_public','hris_profiles') }}),
+hris_profiles as (select * from {{ ref('stg_deel_public__hris_profiles') }}),
 
-hris_profile_static as (select * from {{ source('deel_public','hris_profile_static') }}),
+hris_profile_static as (select * from {{ ref('stg_deel_public__hris_profile_static') }}),
 
 salesforce_users as (select * from {{ ref('salesforce_users_daily') }}),
 
@@ -24,9 +24,9 @@ deelhr_static as (
         hps.job_title
     from hris_profiles as hp
         left join hris_profile_static as hps
-            on hp.id = hps.hris_profile_id
+            on hp.hris_profile_id = hps.hris_profile_id
         inner join hris_profiles as manager_information
-            on hps.direct_manager_id = manager_information.id
+            on hps.direct_manager_id = manager_information.hris_profile_id
     where
         hp.organization_id = 3536
         and hp.work_email is not null
@@ -90,7 +90,7 @@ final as (
             when su.role = 'Account Executive' then 'New Business'
             when (
                 su.role in ('Head of Sales', 'Account Executive (Hybrid)', 'Country Leader')
-                or su.role like any ('Team Lead, %', 'Manager, %', ' Director, %')
+                or su.role like any ('Team Lead, %', 'Manager, %', 'Director, %')
             )
                 then 'Both' -- this needed as there are roles that should not be credited at all e.g. Sales Engineer
         end as crediting_role
