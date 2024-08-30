@@ -30,6 +30,7 @@ final as (
         ot.is_public_holiday,
         ot.is_pto,
         pd.pto_date,
+        dayname(pd.pto_date) as day_name,
         pd.hours,
         pd.local_timezone
     from

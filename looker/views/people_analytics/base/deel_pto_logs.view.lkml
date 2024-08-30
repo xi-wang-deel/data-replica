@@ -12,7 +12,7 @@ view: deel_pto_logs {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:08/20/24;;
-## Updated date:08/20/24;;
+## Updated date:08/30/24;;
 ## Description:'';;
 
 #}
@@ -79,6 +79,12 @@ view: deel_pto_logs {
     datatype: date
     sql: ${TABLE}.pto_date ;;
     description: "Date of PTO"
+  }
+
+  dimension: day_name {
+    type: string
+    sql: ${TABLE}.day_name ;;
+    description: ""
   }
 
   dimension: hours {
