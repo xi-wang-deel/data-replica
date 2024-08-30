@@ -119,7 +119,7 @@ salesforce_enrichment as (
                 then 90 -- only extending the IC crediting window for smb & mm
             else 0
         end as ic_crediting_window_length_days,
-        crediting_window_exception_days as sf_crediting_window_exception_days
+        coalesce(crediting_window_exception_days, 0) as sf_crediting_window_exception_days
 
     from
         {{ ref('int_organization_salesforce') }}
