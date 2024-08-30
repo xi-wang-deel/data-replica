@@ -52,7 +52,7 @@ active_contract_counts as ( -- CTE for daily count of active contracts per org
         count_if(ac.contract_type_main = 'peo' and ac.is_active_on_date = true) as peo_contracts_active,
         count_if(ac.contract_type_main = 'hris' and ac.is_active_on_date = true) as hris_contracts_active,
         count_if(ac.contract_type_main = 'cmod' and ac.is_active_on_date = true) as cmod_contracts_active,
-         -- HRIS profiles active
+        -- HRIS profiles active
         count(distinct case when ac.contract_type_main = 'ic' and ac.is_active_on_date = true then ac.hris_profile_id end)
             as hris_profiles_with_ic_contracts_active
     from {{ ref('int_all_contracts_activity') }} as ac
@@ -507,6 +507,36 @@ eor__eor_termination_documents_signed_in_platform_employee__cte as (
                 and iofd.feature_name = 'eor_termination_documents_signed_in_platform_employee'
     where
         cc.total_terminated_eor_contracts_90d > 0
+    group by all
+),
+
+-- final calculation for EOR Contracts created through Cost Calculator
+eor__eor_cost_calculator__cte as (
+    select
+        acc.date,
+        acc.organization_id,
+        'eor' as feature_category,
+        'eor_cost_calculator' as feature_name,
+        'has_org_created_eor_contract_w_cost_calculator' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'has_org_created_eor_contract_w_cost_calculator' as output_metric_name,
+        iff(iofd.metric_result > 0, 1, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric = 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'eor_cost_calculator'
+    where
+        acc.date >= '2024-08-27' -- This is when data was made available for contract being created through cost calculator
+        and acc.eor_contracts_active > 0
     group by all
 ),
 
@@ -1066,6 +1096,11 @@ feature_metric_union as (
 
     select *
     from eor__eor_termination_documents_signed_in_platform_employee__cte
+
+    union all
+
+    select *
+    from eor__eor_cost_calculator__cte
 
     union all
 

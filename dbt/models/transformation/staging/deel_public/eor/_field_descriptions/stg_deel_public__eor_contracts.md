@@ -242,3 +242,7 @@ Timestamp when contract was resubmitted
 {% docs stg_deel_public__eor_contracts__seniority_date %}
 Applicable only to EORs that are transferred. Transfer settings must be enabled on Deel Engine for the respective country. The seniority date is the original start date.
 {% enddocs %}
+
+{% docs stg_deel_public__eor_contracts__origin %}
+Inidicates whether or not EOR Contract was created through the link in the EOR Cost Calculator.
+{% enddocs %}

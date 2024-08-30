@@ -512,6 +512,7 @@ final as (
         ec.payroll_eligible as is_payroll_eligible,
         ec.cancellation_reason,
         ec.cancellation_message,
+        ec.origin,
         ec.is_employee_onboarding_delayed,
         empc.contractor_signed_at is not null as is_onboarding_solved,
 
@@ -914,6 +915,7 @@ select
     ending_approval_status,
     cancellation_reason,
     cancellation_message,
+    origin,
     sow_status,
     sow_amendment_type,
     scope,

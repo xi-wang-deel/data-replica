@@ -145,6 +145,29 @@ eor_terminations___count_terminations_sign_off_in_platform_employee_90d as (
 
 ),
 
+-- CTE for the cum_count_contracts_created_w_cost_calculator metric
+-- Counts contracts created via the cost calculator through the org's history from 2024-08-27 (when data was made available) onwards
+eor_cost_calculator___cum_count_contracts_created_w_cost_calculator as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_cost_calculator' as feature_name,
+        'cum_count_contracts_created_w_cost_calculator' as metric_name,
+        count(distinct eor.eor_contract_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_eor_contracts') }} as eor
+            on
+                org.organization_id = eor.organization_id
+                and eor.created_at::date <= org.reporting_date::date
+                and eor.origin = 'COST_CALCULATOR'
+                and eor.created_at::date >= '2024-08-27' -- This is when data was made available for contract being created through cost calculator
+    group by all
+
+),
+
 /*  one row per activity by organization and integration_category
     organization is considered to be active for the entire month by definition */
 integrations__count_active_orgs as (
@@ -291,6 +314,11 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from eor_terminations___count_terminations_sign_off_in_platform_employee_90d
+
+    union all
+
+    select *
+    from eor_cost_calculator___cum_count_contracts_created_w_cost_calculator
 
     union all
 

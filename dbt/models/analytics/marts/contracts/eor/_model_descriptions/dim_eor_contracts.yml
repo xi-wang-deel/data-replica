@@ -3161,3 +3161,7 @@ models:
       - name: end_date
         description: |
           {{ doc("int_contract_milestone_dates__end_date") }}
+
+      - name: origin
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__origin") }}

@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_public__eor_contracts
+    config:
+      group: eor
     description: |
-      Data Owner: Charles Verrell, EOR Team
-
-      Slack Channel ID: C05C6K760TA
 
       This model is for staging the records of the EOR Contract source.
 
@@ -192,3 +191,7 @@ models:
       - name: resubmitted_at
         description: |
           {{ doc("stg_deel_public__eor_contracts__resubmitted_at") }}
+
+      - name: origin
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__origin") }}

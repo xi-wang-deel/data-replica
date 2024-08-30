@@ -65,6 +65,7 @@ with final as (
         data,
         cancellation_reason,
         cancellation_message,
+        origin,
         is_employee_onboarding_delayed,
         is_early_invoice_enabled,
         is_consultant_contract,
