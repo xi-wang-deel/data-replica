@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: stg_gainsight_deel__success_plan_history
+    config:
+      group: customer_success
+    description: |
+      This model is for building a historical view into gainsight success plan (sp) data by day. Each day we append a new record per sp, with a date field for the day or recording.
+
+    columns:
+      - name: unique_key
+        description: "Unique key"
+        data_tests:
+          - unique
+          - not_null
