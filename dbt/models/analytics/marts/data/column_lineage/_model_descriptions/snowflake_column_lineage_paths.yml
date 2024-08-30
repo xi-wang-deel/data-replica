@@ -7,12 +7,16 @@ models:
     description: |
       Table containing column lineages in the form of an edgelist. Each source column is a dependency of the target column.
     columns:
-      - name: node
+      - name: column_reference
         description: |
-          {{ doc("snowflake_column_lineage_paths__node") }}
+          {{ doc("snowflake_column_lineage_paths__column_reference") }}
         data_tests:
           - unique
           - not_null
+
+      - name: node
+        description: |
+          {{ doc("snowflake_column_lineage_paths__node") }}
 
       - name: table_reference
         description: |

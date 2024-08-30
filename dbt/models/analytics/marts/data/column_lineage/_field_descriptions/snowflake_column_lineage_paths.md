@@ -2,6 +2,10 @@
 
 # Snowflake Column Lineage Paths
 
+{% docs snowflake_column_lineage_paths__column_reference %}
+Full table name of the table concatenated with column name
+{% enddocs %}
+
 {% docs snowflake_column_lineage_paths__node %}
 Column identifier following the format {model_name}.{column_name}
 {% enddocs %}

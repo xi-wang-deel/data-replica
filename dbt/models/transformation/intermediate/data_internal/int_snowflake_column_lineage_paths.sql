@@ -54,6 +54,7 @@ network_cte as (
 -- If columns are created from 2 or more sources, consolidate all possible paths into a list
 final as (
     select
+        upper(table_reference || '.' || column_name) as column_reference,
         target as node,
         table_reference,
         column_name,

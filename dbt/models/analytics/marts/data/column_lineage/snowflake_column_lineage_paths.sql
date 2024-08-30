@@ -9,6 +9,7 @@
 
 with final as (
     select
+        column_reference,
         node,
         table_reference,
         column_name,
