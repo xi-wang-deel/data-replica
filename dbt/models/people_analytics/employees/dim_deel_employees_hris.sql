@@ -255,7 +255,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
         left join {{ ref('dim_eor_contracts') }} as e_con on e_sow.eor_contract_id = e_con.eor_contract_id
         left join {{ ref('stg_deel_public__contract') }} as c on e_con.contract_id = c.contract_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp on c.hris_profile_id = hp.hris_profile_id
-    where hp.organization_id = 3536 and e_sow.status = 'ACTIVE'
+    where hp.organization_id = 3536 and lower(e_sow.status) = 'active'
 ),
 
 bonuses as ( -- CTE to extract out just Bonuses from variable compensation base and apply transformations
@@ -291,7 +291,7 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
         updated_at
     from variable_compensation_base
     where title = 'Commission'
-    qualify row_number() over (partition by hris_profile_id order by effective_date asc, updated_at desc) = 1
+    qualify row_number() over (partition by hris_profile_id order by effective_date desc, updated_at desc) = 1
 ),
 
 direct_report_count as ( -- Counts the number of direct reports per Manager
