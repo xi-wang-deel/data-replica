@@ -12,7 +12,7 @@ view: dim_deel_employees_ssot {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:07/09/24;;
-## Updated date:07/24/24;;
+## Updated date:08/30/24;;
 ## Description:'';;
 
 #}
@@ -74,7 +74,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: contract_id {
-    type: string
+    type: number
     sql: ${TABLE}.contract_id ;;
     description: "The id of the contract"
   }
@@ -253,8 +253,17 @@ view: dim_deel_employees_ssot {
     description: "The base pay amount standardized as an annual payment"
   }
 
-  dimension: bonus_effective_date {
-    type: date
+  dimension_group: bonus_effective_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.bonus_effective_date ;;
     description: "The effective date of bonus variable compensation"
   }
@@ -301,8 +310,17 @@ view: dim_deel_employees_ssot {
     description: "The percentage that the bonus corresponds to the total compensation (base pay + bonus amount)"
   }
 
-  dimension: commission_effective_date {
-    type: date
+  dimension_group: commission_effective_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.commission_effective_date ;;
     description: "The effective date of commission variable compensation"
   }
@@ -441,7 +459,7 @@ view: dim_deel_employees_ssot {
   dimension: parent_department {
     type: string
     sql: ${TABLE}.parent_department ;;
-    description: ""
+    description: "Name of the Parent Deparment"
   }
 
   dimension: department {
@@ -450,10 +468,10 @@ view: dim_deel_employees_ssot {
     description: "The worker department"
   }
 
-  dimension: department_route {
+    dimension: department_route {
     type: string
     sql: ${TABLE}.department_route ;;
-    description: ""
+    description: "The hierarchy structure of the departments. Each entry in the department route is called tier, that can go to 1 to 6 tiers."
   }
 
   dimension: department_top_level {
@@ -466,6 +484,12 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.business_control ;;
     description: "Auxiliary temporary field to transitioning from one department to two departments"
+  }
+
+  dimension: hr_business_partner {
+    type: string
+    sql: ${TABLE}.hr_business_partner ;;
+    description: "The HR Business Partner (HRBP) assigned to the worker"
   }
 
   dimension: team_name {
@@ -526,12 +550,6 @@ view: dim_deel_employees_ssot {
     type: number
     sql: ${TABLE}.manager_worker_id ;;
     description: "The worker id the worker manager"
-  }
-
-  dimension: teams {
-    type: string
-    sql: ${TABLE}.teams ;;
-    description: "The worker teams"
   }
 
   dimension: sales_region {

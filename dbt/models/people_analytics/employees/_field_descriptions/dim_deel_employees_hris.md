@@ -371,3 +371,11 @@ The percentage that the commission corresponds to the base pay salary
 {% docs dim_deel_employees_hris__commission_pct_ote %}
 The percentage that the commission corresponds to the OTE (base pay + commissions)
 {% enddocs %}
+
+{% docs dim_deel_employees_hris__hr_business_partner %}
+The HR Business Partner (HRBP) assigned to the worker
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__department_route %}
+The hierarchy structure of the departments. Each entry in the department route is called tier, that can go to 1 to 6 tiers.
+{% enddocs %}

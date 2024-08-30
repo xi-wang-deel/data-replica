@@ -405,11 +405,11 @@ final as (
         null as original_start_date,
         he.completion_date,
         he.hiring_status as status,
-        (
+        coalesce(
             he.start_date < current_date
             and (
                 coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) >= current_date
-            )
+            ), false
         ) as is_worker_active,
         he.is_contract_active_now,
         he.contract_type_main,

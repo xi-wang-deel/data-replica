@@ -486,3 +486,15 @@ models:
       - name: commission_pct_ote
         description: |
           {{ doc('dim_deel_employees_hris__commission_pct_ote') }}
+
+      - name: hr_business_partner
+        description: |
+          {{ doc('dim_deel_employees_hris__hr_business_partner') }}
+
+      - name: department_route
+        description: |
+          {{ doc('dim_deel_employees_hris__department_route') }}
+
+      - name: parent_department
+        description: |
+          {{ doc('dim_department_lookup__parent_department') }}
