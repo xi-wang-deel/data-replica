@@ -77,7 +77,7 @@ signal_4_pre_cte as (
         organization_id,
         min(activated_at) as first_creation_date
     from {{ ref('int_all_contracts_activity') }}
-    where is_active = true
+    where is_active_on_date = true
     group by 1
 
 ),
@@ -96,7 +96,7 @@ signal_4 as (
                 and c.activated_at = pre.first_creation_date
     where
         datediff('day', c.activated_at, current_date) = 1
-        and c.is_active = true
+        and c.is_active_on_date = true
     group by 1, 2, 3
 ),
 
