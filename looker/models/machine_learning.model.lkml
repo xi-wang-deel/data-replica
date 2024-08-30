@@ -5,6 +5,8 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_machine_learning/*.view.lkml"
+include: "../views/dbt_core/base/fact_organization_product_usage_daily.view.lkml"
+include: "../views/dbt_core/refined/+fact_organization_product_usage_daily.view.lkml"
 
 
 ################
@@ -45,3 +47,15 @@ explore: client_scoring {}
 
 # Transaction Monitoring review dash
 explore: workbench_transaction_monitoring_rules_hit {}
+
+# Product recommendations
+explore: product_recommendations {
+  from: product_recommendations
+  view_label: "» Product Recommendations"
+  join: dim_organization {
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${product_recommendations.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}

@@ -206,6 +206,14 @@ for the last three months from the last paid invoice.        "
 for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd)"
   }
 
+  dimension: annualized_earnings_usd_365d_ago {
+    group_label: "Compensation fields"
+    type: string
+    sql: ${TABLE}.annualized_earnings_usd_365d_ago ;;
+    description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices
+    for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd). Amount from last 365 days in order to create cohort analysis on compensation data."
+  }
+
   dimension: company_size_segment {
     label: "Company Size Segment"
     group_label: "Organization fields"
@@ -220,6 +228,31 @@ for the last three months from the last paid invoice. The field is pulled from i
     type: string
     sql: ${TABLE}.industry ;;
     description: "The industry the account's company is in"
+  }
+
+  dimension: organization_country_code {
+    label: "Organization country code"
+    group_label: "Organization fields"
+    type: string
+    sql: ${TABLE}.organization_country_code ;;
+    description: "2 letter org country code"
+  }
+
+  dimension: worker_nationality {
+    label: "Worker nationality"
+    group_label: "Contract fields"
+    type: string
+    sql: ${TABLE}.worker_nationality ;;
+    description: "Worker nationality"
+  }
+
+  dimension: worker_date_of_birth {
+    label: "Worker date of birth"
+    hidden:  yes
+    group_label: "Contract fields"
+    type: date
+    sql: ${TABLE}.worker_date_of_birth ;;
+    description: "Worker date of birth"
   }
 
 #}
