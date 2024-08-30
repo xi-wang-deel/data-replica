@@ -71,6 +71,35 @@ signal_3 as (
     group by 1, 2, 3
 ),
 
+signal_4_pre_cte as (
+
+    select
+        organization_id,
+        min(activated_at) as first_creation_date
+    from {{ ref('int_all_contracts_activity') }}
+    where is_active = true
+    group by 1
+
+),
+
+signal_4 as (
+    select
+        c.organization_id,
+        'First contract created' as signal_name,
+        {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
+        count(distinct c.contract_id) as unit_ct,
+        listagg(distinct c.contract_oid, ', ') as unit_details
+    from {{ ref('int_all_contracts_activity') }} as c
+        inner join signal_4_pre_cte as pre
+            on
+                c.organization_id = pre.organization_id
+                and c.activated_at = pre.first_creation_date
+    where
+        datediff('day', c.activated_at, current_date) = 1
+        and c.is_active = true
+    group by 1, 2, 3
+),
+
 union_all_signal_results as (
     select *
     from signal_1
@@ -84,6 +113,11 @@ union_all_signal_results as (
 
     select *
     from signal_3
+
+    union all
+
+    select *
+    from signal_4
 ),
 
 final as (
