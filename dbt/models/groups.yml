@@ -80,3 +80,8 @@ groups:
     owner:
       name: Data Science
       slack_group_id: S057Z4R67V4
+
+  - name: deel_it
+    owner:
+      name: Deel IT
+      slack_group_id: S07K3ALA142

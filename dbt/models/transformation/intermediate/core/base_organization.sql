@@ -508,15 +508,9 @@ final as (
 
         -- Strings
         org.name,
-        org.extracted_legal_company_name as legal_company_name,
-        replace(
-            replace(
-                coalesce(org.extracted_legal_company_name, org.name), ',', ''
-            ),
-            '.',
-            ''
-        ) as legal_company_name_clean,
-        org.extracted_domain as domain,
+        org.legal_company_name,
+        org.legal_company_name_clean,
+        org.domain,
         org.type,
         org_admins.organization_admin_emails,
         org_team_managers.team_manager_emails,
@@ -649,9 +643,9 @@ final as (
 
         -- Booleans - Credit Control
 
-        coalesce(org.is_contractor_payout_blocked, false) as is_contractor_payout_blocked,
-        coalesce(org.is_deposit_refund_blocked, false) as is_deposit_refund_blocked,
-        coalesce(org.credit_score_prediction, false) as credit_score_prediction,
+        org.is_contractor_payout_blocked,
+        org.is_deposit_refund_blocked,
+        org.credit_score_prediction,
         coalesce(ccs.has_entities_w_gp_early_payouts_allowed, false) as has_entities_w_gp_early_payouts_allowed,
         coalesce(ccs.has_entities_w_gp_notifications_enabled, false) as has_entities_w_gp_notifications_enabled,
         coalesce(ccs.has_entities_w_eor_early_payouts_allowed, false) as has_entities_w_eor_early_payouts_allowed,
@@ -728,7 +722,7 @@ final as (
         end as default_insights_enabled_at
 
     from
-        {{ ref('stg_deel_public__organizations') }} as org
+        {{ ref('int_acquired_organizations_union') }} as org
         left join {{ ref('int_organization_salesforce') }} as salesforce_accounts
             on org.organization_id = salesforce_accounts.organization_id
         left join first_date_for_organization

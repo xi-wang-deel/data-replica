@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: hofy_s3
+    database: raw
+    schema: hofy_s3
+    tables:
+      - name: rpt_revenues
+      - name: dim_organizations
+    freshness:
+      warn_after: { count: 24, period: hour }
+

@@ -1793,6 +1793,32 @@ with revenue_union as (
     where
         issued_at >= '2024-02-01'
         and miscellaneous_fee_usd > 0
+
+    union all
+
+    select
+        null as report_id,
+        null as transaction_id,
+        null as invoice_id,
+        null as invoice_oid,
+        null as contract_id,
+        revenue_stream_id,
+        null as payment_method,
+        null as profile_id,
+        null as team_id,
+        organization_id,
+        false as is_card_transaction,
+        revenue_date,
+        revenue_date as sales_revenue_date,
+        type,
+        currency,
+        revenue_in_usd,
+        revenue_in_usd as amount_in_local_currency,
+        fx_rate,
+        null as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_deel_it') }}
+
 ),
 
 profiles_to_split_input as ( -- prevention in case base_profile_team_mapping will have refresh issues

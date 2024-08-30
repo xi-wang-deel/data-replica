@@ -36,7 +36,7 @@ partner_ref_codes as (
             on opportunities.opportunity_id = leads.opportunity_id
 ),
 
-final as (
+denormalized_accounts as (
     select
         salesforce_accounts_platform.organization_id,
         salesforce_accounts.account_id,
@@ -109,6 +109,117 @@ final as (
                 salesforce_accounts.sdr_owner_id = sdr.user_id
         left join partner_ref_codes
             on salesforce_accounts.account_id = partner_ref_codes.account_id
+),
+
+hofy_accounts as (
+
+    select
+        organization_id,
+        name,
+        created_at,
+        region,
+        sub_region,
+        account_company_size_segment
+    from {{ ref('base_hofy_organizations') }}
+    where match_type = 'unmatched'
+
+),
+
+final as (
+
+    select
+        organization_id,
+        account_id,
+        owner_id,
+        csm_id,
+        sdr_owner_id,
+        sf_onboarding_manager_id,
+        sf_main_poc_id,
+        account_name,
+        account_type,
+        website,
+        billing_country_code,
+        source,
+        company_segment,
+        company_size_segment,
+        account_csm_segment,
+        industry,
+        account_owner,
+        account_owner_email,
+        account_owner_region,
+        account_owner_sub_region,
+        account_owner_segment,
+        account_owner_team,
+        sf_onboarding_manager_name,
+        csm,
+        csm_email,
+        sdr_owner,
+        sdr_owner_email,
+        alliance_account_name,
+        total_workforce,
+        total_workforce_nam,
+        total_workforce_latam,
+        total_workforce_emea,
+        total_workforce_apac,
+        alliance_manager,
+        credit_control_email,
+        cs_customer_tier,
+        main_poc_territory,
+        sf_onboarding_status,
+        target_first_payment_date,
+        sf_stage,
+        partner_ref_code,
+        account_initial_mrr
+    from denormalized_accounts
+
+    union all
+
+    select
+        organization_id,
+        null as account_id,
+        null as owner_id,
+        null as csm_id,
+        null as sdr_owner_id,
+        null as sf_onboarding_manager_id,
+        null as sf_main_poc_id,
+        name as account_name,
+        null as account_type,
+        null as website,
+        null as billing_country_code,
+        null as source,
+        account_company_size_segment as company_segment,
+        account_company_size_segment as company_size_segment,
+        null as account_csm_segment,
+        null as industry,
+        null as account_owner,
+        null as account_owner_email,
+        region as account_owner_region,
+        sub_region as account_owner_sub_region,
+        null as account_owner_segment,
+        null as account_owner_team,
+        null as sf_onboarding_manager_name,
+        null as csm,
+        null as csm_email,
+        null as sdr_owner,
+        null as sdr_owner_email,
+        null as alliance_account_name,
+        null as total_workforce,
+        null as total_workforce_nam,
+        null as total_workforce_latam,
+        null as total_workforce_emea,
+        null as total_workforce_apac,
+        null as alliance_manager,
+        null as credit_control_email,
+        null as cs_customer_tier,
+        null as main_poc_territory,
+        null as sf_onboarding_status,
+        null as target_first_payment_date,
+        null as sf_stage,
+        null as partner_ref_code,
+        null as account_initial_mrr
+    from hofy_accounts
+
 )
+
 
 select * from final

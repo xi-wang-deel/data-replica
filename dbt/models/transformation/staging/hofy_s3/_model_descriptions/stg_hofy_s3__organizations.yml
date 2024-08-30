@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__organizations
+    config:
+      group: deel_it
+    description: |
+      Data Owner: Pete Owlett
+
+      Slack Channel ID: C07GASGF128
+
+      List of customer organizations that have an account on the Hofy platform.
+
+    columns:
+      - name: hofy_organization_id
+        description: |
+          {{ doc('stg_hofy_s3__hofy_organization_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hofy_salesforce_account_id
+        description: |
+          {{ doc('stg_hofy_s3__hofy_salesforce_account_id') }}
+
+      - name: organization_name
+        description: |
+          {{ doc('stg_hofy_s3__organization_name') }}
+
+      - name: cognism_id
+        description: |
+          {{ doc('stg_hofy_s3__cognism_id') }}
+
+      - name: company_headcount_salesforce
+        description: |
+          {{ doc('stg_hofy_s3__company_headcount_salesforce') }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc('stg_hofy_s3__company_size_segment') }}
+
+      - name: contract_signed_date
+        description: |
+          {{ doc('stg_hofy_s3__contract_signed_date') }}
+
+      - name: default_subsidiary_country_code
+        description: |
+          {{ doc('stg_hofy_s3__default_subsidiary_country_code') }}
+
+      - name: default_subsidiary_registered_company_number
+        description: |
+          {{ doc('stg_hofy_s3__default_subsidiary_registered_company_number') }}
+
+      - name: domain
+        description: |
+          {{ doc('stg_hofy_s3__domain') }}

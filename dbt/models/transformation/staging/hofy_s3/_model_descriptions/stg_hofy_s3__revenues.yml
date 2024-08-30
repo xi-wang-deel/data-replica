@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__revenues
+    config:
+      group: deel_it
+    description: |
+      Data Owner: Pete Owlett
+
+      Slack Channel ID: C07GASGF128
+
+      An aggregated table of Hofy / Deel IT revenue and ARR data as the grain of organization+revenue_stream+new_revenue_type+reporting_date. This table is shipped from Hofy's DBT instance where it exists as `reports.rpt_revenue_export`. It's loaded daily into Snowflake and then incorporated into Deels revenue reports.
+
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('stg_hofy_s3__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: hofy_organization_id
+        description: |
+          {{ doc('stg_hofy_s3__hofy_organization_id') }}
+        data_tests:
+          - not_null
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("stg_deel_revenue__revenue_stream_id") }}
+        data_tests:
+          - not_null
+
+      - name: business_unit
+        description: |
+          {{ doc("business_units__business_unit") }}        
+        data_tests:
+          - not_null
+
+      - name: new_revenue_type
+        description: |
+          {{ doc("stg_deel_revenue__new_revenue_type") }}
+        data_tests:
+          - not_null
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_units__primary_product_code") }}          
+        data_tests:
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc('stg_hofy_s3__reporting_date') }}
+        data_tests:
+          - not_null
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+        data_tests:
+          - not_null
+
+      - name: type
+        description: |
+          {{ doc("stg_hofy_s3__type") }}
+        data_tests:
+          - not_null
+
+      - name: currency
+        description: |
+          {{ doc("stg_hofy_s3__currency") }}
+        data_tests:
+          - not_null
+
+      - name: fx_rate
+        description: |
+          {{ doc("stg_hofy_s3__fx_rate") }}
+        data_tests:
+          - not_null
