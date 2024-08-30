@@ -232,6 +232,7 @@ sfdc_of_line_items as ( -- Explodes Order Froms into line items to get Product d
             else 'OTHER'
         end as product_category_comp,
         pr.product_code in ('GP End of the Year Report') as is_annual_product,
+        coalesce(ep.is_existing_product, false) as is_existing_product,
 
         ql.line_item_start_date as product_start_date,
         ql.line_item_end_date as product_end_date,
@@ -257,14 +258,24 @@ sfdc_of_line_items as ( -- Explodes Order Froms into line items to get Product d
                 when is_annual_product
                     then line_item_start_month
                 when ql.line_item_end_date is not null
-                    {# then ql.line_item_end_date #}
+
                     then dateadd('month', ql.duration - 1, line_item_start_month)
                 when ql.line_item_end_date is null and ql.line_item_start_date is not null
                     then ql.line_item_start_date
                 else so.quote_start_date
             end
         ) as line_item_end_month,
-        datediff(month, line_item_start_month, line_item_end_month) + 1 as calculated_duration
+        datediff(month, line_item_start_month, line_item_end_month) + 1 as calculated_duration,
+
+        date_trunc(
+            'month',
+            least_ignore_nulls(
+                line_item_start_month,
+                so.first_payment_at::date,
+                so.signed_at::date,
+                so.first_contract_created_at::date
+            )
+        ) as existing_product_base_month -- Used to compare with the last fee payment for existing prod classification
 
     from sfdc_order_forms as so
         left join salesforce_quote_line_item as ql
@@ -272,11 +283,24 @@ sfdc_of_line_items as ( -- Explodes Order Froms into line items to get Product d
                 so.quote_id = ql.quote_id
         left join salesforce_product_info as pr
             on ql.product_name_id = pr.product_name_id
+        left join int_existing_products as ep
+            on
+                so.account_id = ep.account_id
+                and pr.product_code = ep.product_code
+                and existing_product_base_month = ep.interval_month
 ),
 
 monthly_line_items as ( -- Splits each OF line item into monthly based on the start and end dates
     select
         li.*,
+
+        case
+            when coalesce(li.is_existing_product, false)
+                then 'existing_product'
+            when li.product_category_comp = 'OTHER'
+                then 'na'
+            else 'cross_sell'
+        end as product_credit_type,
 
         dd.reporting_month,
         li.total_price / ceil(li.calculated_duration) as committed_usd
@@ -299,6 +323,7 @@ monthly_products as ( -- Aggregates monthly line items into monthly opportunity 
         product_code,
         product_name_sfdc,
         product_category_comp,
+        product_credit_type,
         reporting_month,
         min(product_start_date) as product_first_start_date,
         sum(committed_usd) as committed_usd
@@ -330,21 +355,31 @@ monthly_incremental as ( -- Joins the current and past OFs to the spine to calcu
         sp.product_code,
         sp.product_name_sfdc,
         sp.product_category_comp,
+        coalesce(curr.product_credit_type, past.product_credit_type) as product_credit_type,
         sp.reporting_month,
         coalesce(curr.product_first_start_date, past.product_first_start_date) as product_first_start_date,
         coalesce(curr.committed_usd, 0) as current_committed_usd,
         coalesce(past.committed_usd, 0) as past_committed_usd,
         current_committed_usd - past_committed_usd as incremental_committed_usd,
 
-        iff(
-            sp.is_superseding,
-            min(sp.reporting_month) over (partition by sp.opportunity_id, sp.product_category_comp),
-            least_ignore_nulls( -- There are cases where quote start is after than product start
-                sp.quote_start_date,
-                min(sp.reporting_month) over (partition by sp.opportunity_id)
-            )
-        ) as first_product_category_month,
-        datediff(month, first_product_category_month, sp.reporting_month) + 1 as product_month,
+        date_trunc(
+            'month',
+            case
+                when not sp.is_superseding
+                    then least_ignore_nulls( -- There are cases where quote start is after than product start
+                        sp.quote_start_date,
+                        min(curr.product_first_start_date) over (partition by sp.opportunity_id, sp.product_category_comp)
+                    )
+                when curr.product_credit_type = 'cross_sell'
+                    then coalesce(
+                        min(curr.product_first_start_date) over (partition by sp.opportunity_id, sp.product_category_comp),
+                        min(past.product_first_start_date) over (partition by sp.opportunity_id, sp.product_category_comp)
+                    )
+                else coalesce(curr.quote_start_date, past.quote_start_date)
+            end
+        ) as starting_rollup_month,
+
+        datediff(month, starting_rollup_month, sp.reporting_month) + 1 as product_month,
         ceil(product_month / 12) as product_year
 
     from account_opp_product_spine as sp
@@ -373,6 +408,7 @@ pivoted_credits as ( -- Pivots the yearly values based on buckets of 12 months
         product_code,
         product_name_sfdc,
         product_category_comp,
+        product_credit_type,
         min(product_first_start_date) as product_first_start_date,
 
         case
@@ -448,13 +484,7 @@ core_credits as ( -- Define the Core AE crediting lines and related OF attribute
         date_trunc('month', pc.product_first_start_date) as product_first_start_month,
         pc.product_name_sfdc,
         pc.product_category_comp,
-        case
-            when ep.is_existing_product
-                then 'existing_product'
-            when pc.product_category_comp != 'OTHER'
-                then 'cross_sell'
-            else 'na'
-        end as product_credit_type,
+        pc.product_credit_type,
         pc.superseding_product_type,
         pc.product_code not in (
             'GP End of the Year Report',
@@ -498,17 +528,7 @@ core_credits as ( -- Define the Core AE crediting lines and related OF attribute
                 then false
             else not array_contains(do.organization_id, sof.organization_ids_array)
         end as is_contract_in_other_org,
-        sof.organization_ids as org_ids_with_contracts,
-
-        date_trunc(
-            'month',
-            least_ignore_nulls(
-                product_first_start_month,
-                sof.first_payment_at::date,
-                sof.signed_at::date,
-                sof.first_contract_created_at::date
-            )
-        ) as existing_product_base_month -- Used to compare with the last fee payment for existing prod classification
+        sof.organization_ids as org_ids_with_contracts
 
     from pivoted_credits as pc
         left join sfdc_order_forms as sof
@@ -517,11 +537,6 @@ core_credits as ( -- Define the Core AE crediting lines and related OF attribute
             on pc.account_id = do.account_id
         left join salesforce_accounts as sa
             on pc.account_id = sa.account_id
-        left join int_existing_products as ep
-            on
-                do.organization_id = ep.organization_id
-                and pc.product_code = ep.product_code
-                and existing_product_base_month = ep.interval_month
 
     where not (pc.total_commitment_usd = 0 and pc.prior_commitment_usd = 0)
 ),
@@ -554,7 +569,7 @@ core_specialist_double_credit as ( -- Duplicates the records for Speciliast AE c
 
 original as ( -- Joins owner data and stipulates crediting rules
     select
-        {{ dbt_utils.generate_surrogate_key(['dc.organization_id', 'dc.opportunity_id', 'dc.product_name_sfdc', 'dc.crediting_owner_subtype']) }} as uid, -- noqa
+        {{ dbt_utils.generate_surrogate_key(['dc.organization_id', 'dc.opportunity_id', 'dc.product_name_sfdc', 'dc.crediting_owner_subtype', 'dc.product_credit_type']) }} as uid, -- noqa
 
         -- Fields for Credit Audit
         case
