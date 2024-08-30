@@ -478,6 +478,23 @@ view: rpt_payroll_cycle_quality_framework {
     group_label: "Payroll Quality Metrics"
   }
 
+  measure: count_bad_cycles {
+    type: count_distinct
+    filters: [cycle_quality: "bad"]
+    sql: ${payroll_event_id} ;;
+    description: "Distinct count of bad cycles"
+    group_label: "Payroll Quality Metrics"
+  }
+
+  measure: count_satisfactory_cycles {
+    type: count_distinct
+    filters: [cycle_quality: "satisfactory"]
+    sql: ${payroll_event_id} ;;
+    description: "Distinct count of satisfactory cycles"
+    group_label: "Payroll Quality Metrics"
+  }
+
+
   measure: count_cycles_ontime {
     type: count_distinct
     sql: ${payroll_event_id} ;;
@@ -521,13 +538,31 @@ view: rpt_payroll_cycle_quality_framework {
     sql: nullif(${count_cycles_w_customer_contact}, 0) / nullif(${count_cycles}, 0) ;;
     value_format_name: percent_2
     group_label: "Payroll Quality Metrics"
+    description: "Percentage of cycles with customer contract out of all cycles"
   }
 
   measure: pct_cycles_perfect {
     type: number
-    sql: nullif(${count_perfect_cycles}, 0) / nullif(${count_cycles}, 0) ;;
+    sql: ${count_perfect_cycles} / nullif(${count_cycles}, 0) ;;
     value_format_name: percent_2
     group_label: "Payroll Quality Metrics"
+    description: "Percentage of perfect cycles out of all cycles"
+  }
+
+  measure: pct_cycles_bad{
+    type: number
+    sql: ${count_bad_cycles} / nullif(${count_cycles}, 0) ;;
+    value_format_name: percent_2
+    group_label: "Payroll Quality Metrics"
+    description: "Percentage of bad cycles out of all cycles"
+  }
+
+  measure: pct_cycles_satisfactory{
+    type: number
+    sql: ${count_satisfactory_cycles} / nullif(${count_cycles}, 0) ;;
+    value_format_name: percent_2
+    group_label: "Payroll Quality Metrics"
+    description: "Percentage of satisfactory cycles out of all cycles"
   }
 
   measure: count_contracts_no_payslips_created {
@@ -599,9 +634,7 @@ view: rpt_payroll_cycle_quality_framework {
     group_label: "Payroll Performance Metrics"
     description: "count rejected payroll cycles"
     drill_fields: [detail*]
-
   }
-
   measure: cycle_rejection_rate {
     type: number
     sql: ${count_rejected_payroll_cycles} / ${count_payroll_cycles} * 100  ;;
@@ -613,6 +646,6 @@ view: rpt_payroll_cycle_quality_framework {
   }
 
 
-#}
+# }
 
 }

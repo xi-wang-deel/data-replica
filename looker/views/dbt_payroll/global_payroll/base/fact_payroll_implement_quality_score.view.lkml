@@ -55,10 +55,10 @@ view: fact_payroll_implement_quality_score {
         and csat_bu.question_category = 'Onboarding Rating'
       left join handover h
         on h.legal_entity_id = f.payroll_legal_entity_id
-
       where f.experience_type = 'GP'
       and f.is_first_cycle = true
-      )
+      ),
+      all_other as (
       select m.*,
              c.answer_value,
              c.profile_id as csat_submitted_profile_id,
@@ -66,7 +66,24 @@ view: fact_payroll_implement_quality_score {
 
       from merge_query m
       left join csat c
-      on m.csat_id = c.unique_record_id;;
+      on m.csat_id = c.unique_record_id
+      ),
+      csat_agg as (
+      select payroll_legal_entity_id,
+      legal_entity_name,
+      avg(answer_value) as avg_csat_value
+      from all_other
+      group by 1,2
+      ),
+      final as (
+      select a.*,
+             c.avg_csat_value
+      from all_other a
+      left join csat_agg c
+      on a.payroll_legal_entity_id = c.payroll_legal_entity_id
+      )
+      select *
+      from final      ;;
   }
 
   measure: count {
@@ -454,17 +471,21 @@ view: fact_payroll_implement_quality_score {
     sql:  ${entity_g2n_issue}+${gl_implementation_issue}+${parallel_payroll_issue}+${payroll_discovery_issue}+${payroll_implement_issue}+${payroll_platform_adoption};;
   }
 
+  dimension: avg_csat_value {
+    type:  number
+    group_label: "Implementation Quality Score"
+    description: "The average of all CSAT values of a specific legal entity"
+    sql: ${TABLE}.avg_csat_value ;;
+  }
+
   dimension: implementation_quality {
     type: string
     group_label: "Implementation Quality Score"
     sql: case
-    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 0 then 'Successful'
-    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 1 then 'Successful'
-    when ${fact_payroll_implement_quality_score.implementation_quality_score} = 2 then 'Potential Issues'
-    when ${fact_payroll_implement_quality_score.implementation_quality_score} >= 3 then 'Potential Issues'
-    else null
-    end
-     ;;
+    when ${fact_payroll_implement_quality_score.implementation_quality_score} >= 2 and ${avg_csat_value} < 4 then 'Potential Issues'
+    else 'Successful'
+    end;;
+    description: "The implementation quality category before the handover, an implementation will only get a handover audit if the quality is Potential Issues"
   }
 
   dimension: handover_file_link {
@@ -557,6 +578,5 @@ view: fact_payroll_implement_quality_score {
   csat_submitted_profile_email
 ]
 
-  }
-
+}
 }
