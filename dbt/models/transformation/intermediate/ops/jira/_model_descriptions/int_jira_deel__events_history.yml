@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: int_jira_deel__events_history
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa
-
-      Slack Channel ID: 
-
-      DEV Owner: N/A
 
       Model Description: Intermediate Table to track key fields historical changes validity in JIRA and the user that triggered the update. Usecase: monitor and optimize the handling time, response time for resolving JIRA issues within a team by analyzing historical events recorded in the JIRA system to identify patterns and bottlenecks in the workflow.
 

@@ -1,0 +1,101 @@
+version: 2
+
+models:
+  - name: fact_ops_agent_activity_daily
+    config:
+      group: ops
+    description: |
+      Model to aggregate core Operations agent activity on an agent x daily level.
+      This bring metrics from Jira and Zendesk together
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: deel_user_id
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__deel_user_id") }}
+
+      - name: jira_user_id
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_user_id") }}
+
+      - name: zendesk_user_id
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zendesk_user_id") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__reporting_date") }}
+
+      - name: deel_work_email
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__deel_work_email") }}
+
+      - name: agent_department
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__agent_department") }}
+
+      - name: jira_handlings
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_handlings") }}
+
+      - name: jira_issues_assigned
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_assigned") }}
+
+      - name: jira_issues_finally_resolved
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__jira_issues_finally_resolved") }}
+
+      - name: agent_job_title
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__agent_job_title") }}
+
+      - name: agent_name
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__agent_name") }}
+
+      - name: zd_avg_csat_score
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_avg_csat_score") }}
+
+      - name: zd_avg_qa_score
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_avg_qa_score") }}
+
+      - name: zd_csat_total
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_csat_total") }}
+
+      - name: zd_handlings
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_handlings") }}
+
+      - name: zd_qa_score_total
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_qa_score_total") }}
+
+      - name: zd_tickets_assigned
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_assigned") }}
+
+      - name: zd_tickets_finally_solved
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_finally_solved") }}
+
+      - name: zd_tickets_with_csat
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_csat") }}
+
+      - name: zd_tickets_with_passed_qa
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_passed_qa") }}
+
+      - name: zd_tickets_with_qa
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_qa") }}

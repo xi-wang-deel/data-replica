@@ -18,7 +18,7 @@
 with
 issues_base as (
     select *
-    from {{ ref('base_jira_deel__issues') }}
+    from {{ ref('int_jira_deel__issues') }}
 ),
 
 slas as (
@@ -29,12 +29,17 @@ slas as (
         and is_sla_breached = true
 ),
 
-issue_field_history as (
+events_history as (
     select
         *,
-        lag(iff(field_name = 'Status', issue_status_category, null)) ignore nulls
-            over (partition by issue_id order by field_updated_at) as previous_status_category
-    from {{ ref('base_jira_deel__field_history') }}
+        lag(iff(event_category = 'Status', event_status_category, null)) ignore nulls
+            over (partition by issue_id order by event_started_at) as previous_status_category,
+        row_number()
+            over (partition by issue_id, date_trunc('day', event_started_at) order by event_started_at desc, unique_pk_id asc)
+            as daily_activity_order_desc
+    from {{ ref('int_jira_deel__events_history') }}
+
+    where event_category in ('Assignee', 'Status', 'Handling')
 ),
 
 issue_comments as (
@@ -53,17 +58,17 @@ issue_status_history as ( -- calculates some window functions on a subset of the
         *,
         -- assigns asc/desc order of activity for a field value eg indicates the 1st,2nd,3rd etc time that a issue was solved
         -- desc one partitions by previous status category to find the last date that the status was changed to Done
-        row_number() over (partition by issue_id, issue_status_category order by field_updated_at asc) as status_category_order_asc,
+        row_number() over (partition by issue_id, event_status_category order by event_started_at asc) as status_category_order_asc,
         row_number()
-            over (partition by issue_id, issue_status_category, previous_status_category order by field_updated_at desc)
+            over (partition by issue_id, event_status_category, previous_status_category order by event_started_at desc)
             as status_category_order_desc,
         -- looks for the next not 'Done' status on an issue. If there are no not 'Done' statuses in future, returns null
-        lead(iff(issue_status_category = 'Done', null, field_value_name)) ignore nulls
-            over (partition by issue_id order by field_updated_at) as next_non_done_field_value
+        lead(iff(event_status_category = 'Done', null, event_starting_value_name)) ignore nulls
+            over (partition by issue_id order by event_started_at) as next_non_done_field_value
     from
-        issue_field_history
+        events_history
 
-    where field_name = 'Status'
+    where event_category = 'Status'
 ),
 
 issue_sla_count as ( -- aggregates SLA breach count on a issue x assignee x day level
@@ -85,15 +90,15 @@ resolved_issues as ( -- aggregates resolved issue counts and flags on a issue x 
     select
         issue_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(assigned_user_id, 'no_user_attributed') as assigned_user_id,
-        date_trunc('day', field_updated_at) as resolved_date,
+        coalesce(event_assigned_user_id, 'no_user_attributed') as assigned_user_id,
+        date_trunc('day', event_started_at) as resolved_date,
         boolor_agg(status_category_order_asc = 1) as was_first_resolved_by_agent, -- first time the issue was solved
         boolor_agg(status_category_order_desc = 1 and previous_status_category != 'Done') as was_finally_resolved_by_agent, -- last time the issue was solved
         count(status_category_order_asc is not null) as times_resolved_by_agent
     from
         issue_status_history
 
-    where issue_status_category = 'Done'
+    where event_status_category = 'Done'
 
     group by all
 ),
@@ -111,89 +116,61 @@ issue_comment_count as (
     group by all
 ),
 
+assigned_users as (-- aggregates issue assignments x assignee x date
+    select
+        issue_id,
+        event_assigned_user_id as assigned_user_id,
+        date_trunc('day', event_started_at) as assigned_date,
+        count(case when event_category = 'Assignee' then 1 end) as times_assigned_to_agent,
+        count(case when event_category = 'Handling' then 1 end) as times_handled_by_agent
+    from
+        events_history
+
+    where
+        event_category in ('Assignee', 'Handling')
+
+    group by 1, 2, 3
+),
+
 escalations as (
     select
         issue_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
         coalesce(assigned_user_id, 'no_user_attributed') as assigned_user_id,
         date_trunc('day', field_updated_at) as first_escalated_date
-    from issue_field_history
+    from {{ ref('base_jira_deel__field_history') }} -- will update this to events history when tackling escalations
     where field_value_name = 'Escalated' or field_name = 'Escalated to'
     qualify
         row_number() over (partition by issue_id order by field_updated_at asc) = 1
-),
-
-end_date as ( -- assigns an "end date" to a issue.
--- issues are only considered Done if they do not move into a "non Done" status in the future
-    select
-        issue_id,
-        min(iff(issue_status_category = 'Done', field_updated_at, null)) as issue_end_at,
-        date_trunc('day', issue_end_at) as issue_closed_date
-    from issue_status_history
-    where next_non_done_field_value is null -- filters for status changes where the issue does not reopen in future
-    group by all
 ),
 
 issues as ( -- gets some basic information about the issue, including the start and end date
     select
         issues_base.issue_id,
         date_trunc('day', issues_base.created_at) as created_date,
+        date_trunc('day', issues_base.resolved_at) as resolved_date,
         created_date as custom_start_date,
-        coalesce(end_date.issue_closed_date, current_date) as custom_end_date,
-        date_trunc('day', issues_base.resolved_at) as marked_as_resolved_date
+        coalesce(resolved_date, current_date) as custom_end_date
     from
         issues_base
-        left join end_date
-            on issues_base.issue_id = end_date.issue_id
 ),
 
 last_daily_updates as ( -- gets the state of the issue at the end of the day including status, group and assignee
     select
         issue_id,
-        date_trunc('day', field_updated_at) as valid_from_date,
-        lead(field_updated_at) over (partition by issue_id order by field_updated_at asc) as valid_to,
+        date_trunc('day', event_started_at) as valid_from_date,
+        lead(event_started_at) over (partition by issue_id order by event_started_at asc) as valid_to,
         coalesce(dateadd(day, -1, date_trunc('day', valid_to)), current_date) as valid_to_date,
-        issue_status,
-        issue_status_category,
-        assigned_team_name,
-        assigned_user_name,
-        assigned_user_id,
-        case
-            when issue_type ilike '%TechOps%' and issue_type not in ('TechOps - Deposit Refunds')
-                then 'TechOps - Product Bug Reporting & Technical Operations Request'
-            when issue_type like any ('%EX%', '%HRX%')
-                then 'Employee Experience Service Desk'
-            when issue_type ilike '%Fintech%' and issue_type not ilike ('%FinTech - FinCrime%')
-                then 'Fintech Service Desk'
-            when issue_type ilike '%FinTech - FinCrime%'
-                then 'FinCrime Service Desk'
-            when issue_type ilike '%Core Operations%' or issue_type in ('TechOps - Deposit Refunds')
-                then 'Core Operations Service Desk'
-            when issue_type ilike '%Expansion Operations%'
-                then 'Expansion Operations Service Desk'
-            when issue_type ilike '%Legal - %' and issue_type != 'Legal - GDPR, Privacy and Compliance'
-                then 'Legal Service Desk'
-            when issue_type = 'Legal - GDPR, Privacy and Compliance'
-                then 'Data Privacy Service Desk'
-            when issue_type ilike '%Immigration and Mobility%'
-                then 'Immigration and Mobility Service Desk'
-            when issue_type = 'Mobility Sales'
-                then 'Mobility Sales Service Desk'
-            when issue_type ilike '%Customer Success %'
-                then 'Customer Success Service Desk'
-            when issue_type ilike '%Finance %'
-                then 'Finance Service Desk'
-            when issue_type ilike '%RevOps - %'
-                then 'RevOps Service Desk'
-            when issue_type ilike '%Legal Corp - %'
-                then 'Legal Corp Service Desk'
-            when issue_type = 'Credit Control - Credit Control'
-                then 'Credit Control Service Desk'
-        end as ops_sd_subcategory
+        event_status as issue_status,
+        event_status_category as issue_status_category,
+        event_assigned_team as assigned_team_name,
+        event_assignee as assigned_user_name,
+        event_assigned_user_id as assigned_user_id,
+        event_ops_sd_subcategory as ops_sd_subcategory
 
     from
-        issue_field_history
-    where is_last_activity_of_day -- filters for the last activity to happen on the issue on a day (one row per issue per day)
+        events_history
+    where daily_activity_order_desc = 1 -- filters for the last activity to happen on the issue on a day (one row per issue per day)
 
 ),
 
@@ -225,6 +202,13 @@ issue_activity_joined as ( -- creates an issue x user x date spine for the days 
         comment_created_date as date
     from
         issue_comment_count
+    union
+    select
+        issue_id,
+        assigned_user_id as user_id,
+        assigned_date as date
+    from
+        assigned_users
 ),
 
 final as (
@@ -260,6 +244,8 @@ final as (
         coalesce(resolved.times_resolved_by_agent, 0) as times_resolved_by_agent,
         coalesce(comments.count_public_comments, 0) as public_comment_count_by_agent,
         coalesce(comments.count_internal_comments, 0) as internal_comment_count_by_agent,
+        coalesce(assigned.times_assigned_to_agent, 0) as times_assigned_to_agent,
+        coalesce(assigned.times_handled_by_agent, 0) as times_handled_by_agent,
 
         -- Booleans
         (i.created_date = date_spine.date) as is_issue_created,
@@ -268,8 +254,7 @@ final as (
         iff(
             escalations.first_escalated_date = date_spine.date and escalations.assigned_user_id = ia.user_id,
             true, false
-        ) as is_first_escalated_by_agent,
-        (i.marked_as_resolved_date = date_spine.date) as was_marked_as_resolved
+        ) as is_first_escalated_by_agent
 
     from
         date_spine
@@ -305,6 +290,12 @@ final as (
                 i.issue_id = escalations.issue_id
                 and date_spine.date = escalations.first_escalated_date
                 and ia.user_id = escalations.assigned_user_id
+        -- joins assignment details each issue x user on the day that it happened
+        left join assigned_users as assigned
+            on
+                i.issue_id = assigned.issue_id
+                and date_spine.date = assigned.assigned_date
+                and ia.user_id = assigned.assigned_user_id
         -- joins the issue state EOD for each day that its active (between the valid from and valid to dates)
         left join last_daily_updates as daily_update
             on

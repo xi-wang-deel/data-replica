@@ -722,6 +722,7 @@ final as (
         -- Timestamps
         issues.created_at,
         issues.resolved_at,
+        issues.jira_display_resolved_at,
         issues.due_date,
         issues.ticket_start_date,
         issues.first_assigned_at,

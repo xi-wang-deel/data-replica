@@ -43,6 +43,10 @@ models:
 
       - name: resolved_at
         description: |
+          {{ doc("int_jira_deel_issues__resolved_at") }}
+
+      - name: jira_display_resolved_at
+        description: |
           {{ doc("jira_deel_issue__resolved") }}
 
       - name: due_date

@@ -5,6 +5,10 @@
 Custom category that classifies an issue by: Creation Date for the last 30days or 30 days +.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__resolved_at %}
+Calculated resolved date of the issue. This is the last time that the issue was moved to 'Done'
+{% enddocs %}
+
 {% docs int_jira_deel_issues__days_open %}
 Custom calculation for unresolved issues: days between creation until now.
 {% enddocs %}

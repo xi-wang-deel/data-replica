@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: base_jira_deel__field_history
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa
 
@@ -70,6 +72,10 @@ models:
       - name: issue_type
         description: |
           {{ doc("base_jira_deel__field_history__issue_type") }}
+
+      - name: ops_sd_subcategory
+        description: |
+          {{ doc("base_jira_deel__field_history__ops_sd_subcategory") }}
 
       - name: is_last_activity_of_day
         description: |

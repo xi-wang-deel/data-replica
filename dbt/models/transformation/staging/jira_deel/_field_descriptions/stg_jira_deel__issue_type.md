@@ -16,6 +16,10 @@ The description of the issue type.
 Whether this issue type is used to create subtasks.
 {% enddocs %}
 
+{% docs jira_deel_issue_type__ops_sd_subcategory %}
+Categorises issue type into Ops Service Desk subcategories
+{% enddocs %}
+
 {% docs jira_deel_issue_type___fivetran_synced %}
 Fivetran synced timestamp.
 {% enddocs %}

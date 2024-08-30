@@ -41,7 +41,7 @@ Project ID linked to the issue.
 {% enddocs %}
 
 {% docs jira_deel_issue__resolved %}
-Timestamp for resolution time.
+Timestamp for resolution time as displayed in the Jira UI. This is the timestamp when the issue was first resolved.
 {% enddocs %}
 
 {% docs jira_deel_issue__updated %}

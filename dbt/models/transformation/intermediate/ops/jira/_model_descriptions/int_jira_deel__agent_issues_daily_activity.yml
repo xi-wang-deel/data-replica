@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_jira_deel__agent_issues_daily_activity
+    config:
+      group: ops
     description:  |
         
         Intermediate model on a issue x agent x day granularity. 

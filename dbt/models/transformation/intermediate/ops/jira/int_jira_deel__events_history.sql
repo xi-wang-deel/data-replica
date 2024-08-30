@@ -7,28 +7,16 @@
 ) }}
 
 with changelogs as (
-    select
-        changelogs.*,
-        last_value(iff(changelogs.field_name = 'Status', changelogs.field_value_name, null) ignore nulls)
-            over (
-                partition by changelogs.issue_id order by changelogs.field_updated_at, changelogs.field_value_name
-                rows between unbounded preceding and current row
-            )
-            as event_status,
-        last_value(iff(changelogs.field_name = 'Assignee', changelogs.field_value_name, null) ignore nulls)
-            over (
-                partition by changelogs.issue_id order by changelogs.field_updated_at, changelogs.field_value_name
-                rows between unbounded preceding and current row
-            )
-            as event_assignee
-    from {{ ref('base_jira_deel__field_history') }} as changelogs
-    where changelogs.field_name in ('Status', 'Assignee', 'Number of Questions Processed')
+    select *
+    from {{ ref('base_jira_deel__field_history') }}
+    where
+        field_name in ('Status', 'Assignee', 'Number of Questions Processed')
 ),
 
 issues as (
     select *
     from
-        {{ ref('base_jira_deel__issues') }}
+        {{ ref('int_jira_deel__issues') }}
 ),
 
 comments as (
@@ -40,6 +28,7 @@ regular_events as (
     select
         changelogs.issue_id,
         changelogs.field_name as event_category,
+        changelogs.assigned_user_id as event_assigned_user_id,
         changelogs.author_name,
         changelogs.field_updated_at as event_started_at,
         lead(changelogs.field_updated_at)
@@ -53,8 +42,12 @@ regular_events as (
             over (partition by changelogs.issue_id order by changelogs.field_updated_at asc) as following_event_value,
         lead(changelogs.field_value_name)
             over (partition by changelogs.issue_id, changelogs.field_name order by changelogs.field_updated_at asc) as following_event_value_name,
-        changelogs.event_status,
-        changelogs.event_assignee
+        changelogs.issue_status as event_status,
+        changelogs.issue_status_category as event_status_category,
+        changelogs.assigned_user_name as event_assignee,
+        changelogs.assigned_team_name as event_assigned_team,
+        changelogs.issue_type as event_issue_type,
+        changelogs.ops_sd_subcategory as event_ops_sd_subcategory
 
     from
         changelogs as changelogs
@@ -64,6 +57,7 @@ custom_events as (
     select
         changelogs.issue_id,
         'Handling' as event_category,
+        changelogs.assigned_user_id as event_assigned_user_id,
         changelogs.author_name,
         changelogs.field_updated_at as event_started_at,
         lead(changelogs.field_updated_at)
@@ -77,8 +71,12 @@ custom_events as (
             over (partition by changelogs.issue_id order by changelogs.field_updated_at asc) as following_event_value,
         lead(changelogs.field_value_name)
             over (partition by changelogs.issue_id order by changelogs.field_updated_at asc) as following_event_value_name,
-        changelogs.event_status,
-        changelogs.event_assignee
+        changelogs.issue_status as event_status,
+        changelogs.issue_status_category as event_status_category,
+        changelogs.assigned_user_name as event_assignee,
+        changelogs.assigned_team_name as event_assigned_team,
+        changelogs.issue_type as event_issue_type,
+        changelogs.ops_sd_subcategory as event_ops_sd_subcategory
 
     from
         changelogs as changelogs
@@ -107,6 +105,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['m.issue_id', 'm.event_category', 'm.event_started_at',
             'm.event_ended_at', 'm.event_name', 'm.following_event_name']) }} as unique_pk_id,
         m.issue_id,
+        m.event_assigned_user_id,
 
         -- Strings
         m.event_category,
@@ -119,6 +118,10 @@ final as (
         m.following_event_value_name as event_ending_value_name,
         m.event_status,
         m.event_assignee,
+        m.event_status_category,
+        m.event_assigned_team,
+        m.event_issue_type,
+        m.event_ops_sd_subcategory,
 
         -- Numerics
 
@@ -151,12 +154,9 @@ final as (
                     and m.event_ended_at >= co.created
                 )
     where
-        (
-            m.event_name not in ('Status', 'Handling')
-            or (m.event_name in ('Status', 'Handling') and m.following_event_value_name is not null and m.event_ended_at is not null)
-        )
-        and (m.event_started_at <= (ji.resolved_at + interval '1 minute')) or ji.resolved_at is null
-    {{ dbt_utils.group_by(n=14) }}
+        -- remove all events that happened after the issue is resolved
+        (m.event_started_at <= (ji.resolved_at + interval '1 minute')) or ji.resolved_at is null
+    group by all
 )
 
 select

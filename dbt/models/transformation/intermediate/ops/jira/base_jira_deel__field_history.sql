@@ -68,7 +68,7 @@ joins as (
         iff(field_history.field_id = 'status', field_value_raw, null) as status_id_base,
         iff(field_history.field_id = 'assignee', field_value_name, null) as assignee_name_base,
         iff(field.field_name = 'Team owning the request', field_value_name, null) as assigned_team_base,
-        iff(field_history.field_id = 'issuetype', field_value_name, null) as issue_type_base,
+        iff(field_history.field_id = 'issuetype', field_value_raw, null) as issue_type_id_base,
 
         -- window functions to calculate active values at time of change
         last_value(assignee_id_base ignore nulls)
@@ -89,21 +89,30 @@ joins as (
                 order by field_history.field_updated_at asc, status_id_base asc rows between unbounded preceding and current row
             )
             as issue_status_id,
-        last_value(issue_type_base ignore nulls)
+        last_value(issue_type_id_base ignore nulls)
             over (
                 partition by field_history.issue_id
-                order by field_history.field_updated_at asc, issue_type_base asc rows between unbounded preceding and current row
+                order by field_history.field_updated_at asc, issue_type_id_base asc rows between unbounded preceding and current row
             )
-            as issue_type,
+            as issue_type_id,
         last_value(assigned_team_base ignore nulls)
             over (
                 partition by field_history.issue_id
                 order by field_history.field_updated_at asc, assigned_team_base asc rows between unbounded preceding and current row
             )
             as assigned_team_name,
-        row_number()
-            over (partition by field_history.issue_id, date_trunc('day', field_history.field_updated_at) order by field_history.field_updated_at desc)
-            as daily_activity_order_desc
+
+        -- window functions for field name and value order
+        rank()
+            over (
+                partition by field_history.issue_id, field_history.field_id
+                order by field_history.field_updated_at asc
+            ) as field_name_sequence_order_asc,
+        rank()
+            over (
+                partition by field_history.issue_id, field_history.field_id
+                order by field_history.field_updated_at desc
+            ) as field_name_sequence_order_desc
 
     from
         issue_field_history as field_history
@@ -145,13 +154,16 @@ final as (
         joins.assigned_user_name,
         status.status_category_name as issue_status_category,
         status.status_name as issue_status,
-        joins.issue_type,
+        issue_type.issue_type,
+        issue_type.ops_sd_subcategory,
         joins.assigned_team_name,
 
         -- Numerics
+        joins.field_name_sequence_order_asc,
+        joins.field_name_sequence_order_desc,
+
         -- Booleans
         joins.is_update_active,
-        iff(joins.daily_activity_order_desc = 1, true, false) as is_last_activity_of_day,
         -- Dates
         -- Timestamps
         joins.field_updated_at
@@ -161,6 +173,8 @@ final as (
         joins
         left join status
             on joins.issue_status_id::string = status.status_id::string
+        left join issue_type
+            on joins.issue_type_id::string = issue_type.id::string
 )
 
 select *

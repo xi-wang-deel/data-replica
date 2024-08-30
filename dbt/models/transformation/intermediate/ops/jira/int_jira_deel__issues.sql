@@ -21,11 +21,16 @@ int_jira_changelogs as (
         ch.*,
         iff(
             ch.field_name = 'Status' and i.created_at != ch.field_updated_at,
-            rank() over (partition by ch.issue_id, ch.field_name order by ch.field_updated_at asc),
+            ch.field_name_sequence_order_asc,
             null
         ) as status_update_order_asc,
-        iff(ch.field_name = 'Status', rank() over (partition by ch.issue_id, ch.field_name order by ch.field_updated_at desc), null)
-            as status_update_order_desc
+        iff(ch.field_name = 'Status', ch.field_name_sequence_order_desc, null)
+            as status_update_order_desc,
+        -- this field returns the next status category that is not "Done" (ie. To Do or In Progress).
+        -- If the issue does not enter To Do or In Progress category in the future, this will return null
+        -- we use this later on to calculate the resolution date of the issue by taking the minimum timestamp
+        lead(iff(ch.issue_status_category = 'Done', null, ch.field_value_name)) ignore nulls
+            over (partition by ch.issue_id order by ch.field_updated_at) as next_non_done_field_value
     from {{ ref('base_jira_deel__field_history') }} as ch
         left join issue as i
             on ch.issue_id = i.issue_id
@@ -423,6 +428,16 @@ first_response_time as (--retrieve aggregated custom FRT/comments after SLA was 
     group by 1, 2
 ),
 
+resolved_date as ( -- calculated the resolved date of the issue by taking the timestamp that the issue moves into 'Done' for the last time
+    select
+        issue_id,
+        min(iff(issue_status_category = 'Done', field_updated_at, null)) as resolved_at
+    from
+        int_jira_changelogs
+    where next_non_done_field_value is null
+    group by 1
+),
+
 final as ( -- final to combine all CTEs
     select
         ilspr.issue_id,
@@ -431,7 +446,8 @@ final as ( -- final to combine all CTEs
         ilspr.issue_summary,
         ilspr.issue_description,
         ilspr.resolution,
-        ilspr.resolved_at,
+        ilspr.resolved_at as jira_display_resolved_at,
+        coalesce(resolved.resolved_at, ilspr.resolved_at) as resolved_at,
         ilspr.due_date,
         ilspr.project_key,
         ilspr.project_name,
@@ -1193,6 +1209,8 @@ final as ( -- final to combine all CTEs
             on ilspr.issue_id = slast.issue_id
         left join jira_user as account_owner_manager
             on aifhf.opsf_account_owner_manager = account_owner_manager.id
+        left join resolved_date as resolved
+            on ilspr.issue_id = resolved.issue_id
 )
 
 select *

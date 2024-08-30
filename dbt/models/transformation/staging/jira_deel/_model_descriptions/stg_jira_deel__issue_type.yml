@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_jira_deel__issue_type
+    config:
+      group: ops
     description: |
       Data Owner: Data Team
 
@@ -30,6 +32,10 @@ models:
       - name: subtask
         description: |
           {{ doc("jira_deel_issue_type__subtask") }}
+
+      - name: ops_sd_subcategory
+        description: |
+          {{ doc("jira_deel_issue_type__ops_sd_subcategory") }}
 
       - name: _fivetran_synced
         description: |

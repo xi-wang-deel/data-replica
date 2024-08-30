@@ -20,6 +20,10 @@ The status category of the issue at the time of the field change.
 The type of the issue at the time of the field change.
 {% enddocs %}
 
+{% docs base_jira_deel__field_history__ops_sd_subcategory %}
+The Ops SD (Service Desk) Subcategory at the time of the field change.
+{% enddocs %}
+
 {% docs base_jira_deel__field_history__is_last_activity_of_day %}
 Boolean to indicate the last activity on an issue in a day.
 {% enddocs %}

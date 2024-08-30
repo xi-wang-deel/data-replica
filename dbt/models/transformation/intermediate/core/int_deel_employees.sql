@@ -67,6 +67,7 @@ final as ( -- joins together all tables with Deel Org chart as the spine
         org.name,
         org.job_title,
         org.department,
+        replace(split(org.department, ' - ')[1], '"', '') as team,
         org.manager_deel_work_email,
         org.manager_name,
         org.manager_job_title,
