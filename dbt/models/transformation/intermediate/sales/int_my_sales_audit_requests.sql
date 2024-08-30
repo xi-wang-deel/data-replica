@@ -44,7 +44,7 @@ final as (
         --  max(case when field_changed = 'crediting_month' then value_changed end) as crediting_month, -- will be added in later
         --  max(case when field_changed = 'credit_at' then value_changed end) as credit_at,
         max(case when field_changed = 'crediting_role' then value_changed end) as crediting_role,
-        max(case when field_changed = 'credit_status' then value_changed end) as crediting_status,
+        max(case when field_changed = 'crediting_status' then value_changed end) as crediting_status,
         max(case when field_changed = 'credited_owner_email' then value_changed end) as credited_owner_email
     from dedupe_overwrites
     where dedupe_row_number = 1 -- we're only taking the latest approved request
