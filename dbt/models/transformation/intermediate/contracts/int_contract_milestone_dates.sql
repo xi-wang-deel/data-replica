@@ -82,7 +82,7 @@ ic_activation_deactivation as (
         expected_end_date,
         actual_end_date,
         end_date,
-        greatest_ignore_nulls(client_signed_at, worker_signed_at) as activated_at, -- latest date when both signatures are completed
+        greatest(client_signed_at, worker_signed_at) as activated_at, -- latest date when both signatures are completed
         completed_at as deactivated_at,
         worker_signed_at,
         client_signed_at,
