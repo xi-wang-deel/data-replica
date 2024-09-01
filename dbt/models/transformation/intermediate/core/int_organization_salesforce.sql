@@ -53,9 +53,9 @@ denormalized_accounts as (
         salesforce_accounts.account_company_size_segment as company_segment,
         case
             when salesforce_accounts.account_company_size = '1-50' then '1. Lower SMB: 1-50'
-            when salesforce_accounts.account_company_size = '51-200' then '2. Upper SMB: 51-200'
-            when salesforce_accounts.account_company_size = '201-2000' then '3. MM: 201-2000'
-            when salesforce_accounts.account_company_size = '2000+' then '4. Ent: 2000+'
+            when salesforce_accounts.account_company_size in ('51-200', 'SMB') then '2. Upper SMB: 51-200'
+            when salesforce_accounts.account_company_size in ('201-2000', 'MM') then '3. MM: 201-2000'
+            when salesforce_accounts.account_company_size in ('2000+', 'ENT') then '4. Ent: 2000+'
             else 'No SF Data'
         end as company_size_segment,
         salesforce_accounts.account_csm_segment,

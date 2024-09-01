@@ -35,7 +35,7 @@ active_contractors_and_eor as (
 
 new_contractors_and_eor as ( -- we define the new ones as who finished the sign up process
     select
-        date_trunc(month, current_step_completed_at) as signup_completed_at,
+        date_trunc(month, current_step_completed_at)::date as signup_completed_at,
         count(profile_id) as new_contractors_and_eor
     from {{ ref('int_signup_and_onboarding_pivoted') }}
     where
@@ -47,12 +47,13 @@ new_contractors_and_eor as ( -- we define the new ones as who finished the sign 
 final as (
     select
         coalesce(sc.month, ac.month, nce.signup_completed_at) as month,
-        sc.total_screenings,
-        ac.total_active_contractors,
-        nce.new_contractors_and_eor
+        sum(sc.total_screenings) as total_screenings,
+        sum(ac.total_active_contractors) as total_active_contractors,
+        sum(nce.new_contractors_and_eor) as new_contractors_and_eor
     from active_contractors_and_eor as ac
         full outer join screenings as sc on ac.month = sc.month
         full outer join new_contractors_and_eor as nce on ac.month = nce.signup_completed_at
+    group by 1
 )
 
 select * from final
