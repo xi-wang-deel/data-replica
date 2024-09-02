@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'syncari',
     tags = ['daily'],
-    enabled = True
+    enabled = False
 ) }}
 
 select *

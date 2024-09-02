@@ -1,4 +1,7 @@
 
+{% docs unique_key %}
+PK for each row
+{% enddocs %}
 
 {% docs date %}
 The month for each row of facts.

@@ -3,9 +3,11 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'sales',
-    tags = ['hourly', 'revenue']
+    schema = 'business_control',
+    tags = ['weekly']
 ) }}
+
+-- DO NOT EDIT THIS MODEL. THIS IS A STATIC MODEL WE ARE MAINTAINING FOR BIZ CONTROL PURPOSES
 
 with account_owners as (
     select
@@ -878,5 +880,7 @@ final as (
                 and coalesce(ffo.account_owner_id, bipa.account_owner_id) = aci.account_owner_id
 )
 
-select *
+select
+    {{ dbt_utils.generate_surrogate_key(['date', 'organization_id']) }} as unique_key,
+    *
 from final
