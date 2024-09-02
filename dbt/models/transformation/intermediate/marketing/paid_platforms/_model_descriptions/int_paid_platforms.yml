@@ -15,3 +15,7 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: budget_team
+        description: |
+          {{ doc("int_paid_platforms__budget_team") }}

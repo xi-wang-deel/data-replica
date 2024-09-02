@@ -29,6 +29,7 @@ final as (
         c.campaign_name as campaign_join_key,
         'mvf-global' as platform_source,
         'paid-listicle' as platform_medium,
+        'paid' as budget_team,
         l.num_clicks,
         null as num_impressions,
         l.cost,

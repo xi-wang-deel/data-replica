@@ -25,6 +25,12 @@ final as (
         campaign_name as campaign_join_key,
         'na' as platform_source, -- TO DO: platform_source value must be defined
         'na' as platform_medium, -- TO DO: platform_medium value must be defined
+        case
+            when
+                split_part(campaign_name, '_', 4) in ('tshowsponsorship', 'tshowattendance', 'tshowsponsorship', 'event', 'hostedevent', 'webinar')
+                then 'event'
+            when split_part(campaign_name, '_', 4) in ('mngmtevents', 'strongoak', 'intevent', 'intwebinar') then 'international'
+        end as budget_team,
         null as num_clicks,
         null as num_impressions,
         coalesce(cost, 0) as cost,

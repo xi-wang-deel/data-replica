@@ -21,6 +21,7 @@ final as (
         campaign_name as campaign_join_key,
         'quora' as platform_source,
         'paid-social' as platform_medium,
+        'paid' as budget_team,
         num_clicks,
         num_impressions,
         cost,

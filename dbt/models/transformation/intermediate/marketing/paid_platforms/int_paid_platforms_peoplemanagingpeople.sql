@@ -29,6 +29,7 @@ final as (
         c.campaign_name as campaign_join_key,
         'peoplemanagingpeople' as platform_source,
         'paid-listicle' as platform_medium,
+        'paid' as budget_team,
         l.num_clicks,
         l.num_impressions,
         l.cost,

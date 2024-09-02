@@ -54,6 +54,10 @@ stackadapt as (
     select * from {{ ref('int_paid_platforms_stackadapt') }}
 ),
 
+salesforce_campaigns as (
+    select * from {{ ref('int_paid_platforms_salesforce_campaigns') }}
+),
+
 unioned as (
     select * from bing
     union all
@@ -78,6 +82,8 @@ unioned as (
     select * from mvfglobal
     union all
     select * from stackadapt
+    union all
+    select * from salesforce_campaigns
 ),
 
 aggregated as (
@@ -89,6 +95,7 @@ aggregated as (
         lower(campaign_join_key) as campaign_join_key,
         platform_source,
         platform_medium,
+        budget_team,
         max(campaign_id) as campaign_id,
         sum(num_clicks) as num_clicks,
         sum(num_impressions) as num_impressions,

@@ -21,6 +21,7 @@ final as (
         campaign_name as campaign_join_key,
         'capterra' as platform_source,
         'paid-company-listing' as platform_medium,
+        'paid' as budget_team,
         num_clicks,
         num_impressions,
         cost,

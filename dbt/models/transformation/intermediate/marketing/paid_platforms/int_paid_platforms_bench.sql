@@ -33,6 +33,7 @@ final as (
             when platform = 'The Trade Desk' then 'display'
             else 'other-paid'
         end as platform_medium,
+        'paid' as budget_team,
         num_clicks,
         num_impressions,
         cost,

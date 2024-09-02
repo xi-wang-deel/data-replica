@@ -28,6 +28,7 @@ final as (
             when sd.campaign_type = 'DisplayCampaign' then 'display'
             when sd.campaign_type = 'NativeCampaign' then 'native-ads'
         end as platform_medium,
+        'paid' as budget_team,
         sd.num_clicks,
         sd.num_impressions,
         sd.cost,

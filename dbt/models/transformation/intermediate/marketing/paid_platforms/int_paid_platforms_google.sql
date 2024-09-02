@@ -95,6 +95,7 @@ final as (
             when split_part(campaign_name, '_', 5) = 'dis' then 'display'
             else 'paid-search'
         end as platform_medium,
+        'paid' as budget_team,
         num_clicks,
         num_impressions,
         cost,

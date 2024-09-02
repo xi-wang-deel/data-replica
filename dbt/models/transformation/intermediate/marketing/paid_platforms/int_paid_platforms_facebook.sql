@@ -203,6 +203,7 @@ final as (
         campaign_name as campaign_join_key,
         'facebook' as platform_source,
         'paid-social' as platform_medium,
+        'paid' as budget_team,
         sum(num_clicks) as num_clicks,
         sum(num_impressions) as num_impressions,
         sum(cost) as cost,

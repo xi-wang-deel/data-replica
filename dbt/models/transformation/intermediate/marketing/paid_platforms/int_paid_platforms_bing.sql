@@ -34,6 +34,7 @@ final as (
         campaign_stats.campaign_id::varchar as campaign_join_key,
         'bing' as platform_source,
         'paid-search' as platform_medium,
+        'paid' as budget_team,
         campaign_stats.num_clicks,
         campaign_stats.num_impressions,
         campaign_stats.cost,

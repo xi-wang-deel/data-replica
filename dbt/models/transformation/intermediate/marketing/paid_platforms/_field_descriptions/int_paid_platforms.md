@@ -15,3 +15,7 @@ Identifier for an ad campaign where the concept exists. Special cases:
 Surrogate key of date, source, medium, campaign join key (name or ID), ad name and country, to test uniqueness of the 
 int_paid_platforms table 
 {% enddocs %}
+
+{% docs int_paid_platforms__budget_team %}
+Which marketing subteam owns the budget of channel or campaign. Values: paid, event, international, lifecycle
+{% enddocs %}

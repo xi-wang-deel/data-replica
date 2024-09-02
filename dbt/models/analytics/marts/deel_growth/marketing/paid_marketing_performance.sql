@@ -9,6 +9,7 @@
 
 with platform_stats as (
     select * from {{ ref('int_paid_platforms') }}
+    where budget_team = 'paid'
 ),
 
 conversions as (
