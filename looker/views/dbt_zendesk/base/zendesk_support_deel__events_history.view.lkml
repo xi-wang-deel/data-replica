@@ -198,6 +198,12 @@ view: zendesk_support_deel__events_history {
     description: "Boolean to indicate whether the 'agent ooo' tag was added to the ticket at the time of the event"
   }
 
+  dimension: is_automation_author {
+    type: yesno
+    sql: ${TABLE}.is_automation_author ;;
+    description: "Boolean to indicate if the field change was updated by a user that is flagged as an 'automation user'"
+  }
+
   dimension: is_cx_volume {
     type: yesno
     sql: ${TABLE}.is_cx_volume ;;

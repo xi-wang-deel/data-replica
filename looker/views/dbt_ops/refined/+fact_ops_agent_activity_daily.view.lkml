@@ -101,7 +101,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_zd_csat_total {
-    type: number
+    type: sum
     hidden: yes
     sql: ${zd_csat_total} ;;
     description: "Total of CSAT score for this agent"
@@ -109,7 +109,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_zd_qa_score_total {
-    type: number
+    type: sum
     sql: ${zd_qa_score_total} ;;
     hidden: yes
     description: "Total of QA scores for this agent"
@@ -145,7 +145,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_jira_handlings {
-    type: number
+    type: sum
     sql: ${jira_handlings} ;;
     description: "Number of times the agent handled Jira tickets"
     group_label: "Jira Actions"

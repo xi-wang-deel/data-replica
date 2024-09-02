@@ -737,7 +737,7 @@ view: +tickets {
             else ${created_raw}
         end;;
     hidden: yes
-    description: "TRT start timestamp. Normally this is the ticket created timestamp, but for scheduled calls this is timestamp the ticket is first opened."
+    description: "TRT start timestamp. Normally this is the ticket created timestamp, but for scheduled calls this is timestamp that the last (non cancelled) Calcom booking linked to the ticket started"
   }
 
   dimension: days_to_solve {

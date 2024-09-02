@@ -846,6 +846,34 @@ view: tickets{
     description: "First Comment Timestamp after Requester Wait Time SLA(TPT) breach took place. Only registered for tickets using Requester Wait Time SLA(TPT)."
   }
 
+  dimension_group: first_calcom_booking_started_at {
+    group_label: "Calcom Bookings"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.first_calcom_booking_started_at ;;
+    description: "Timestamp of the first calcom booking (not cancelled or rejected) start that is linked to the ticket"
+  }
+
+  dimension_group: last_calcom_booking_started_at {
+    group_label: "Calcom Bookings"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.last_calcom_booking_started_at ;;
+    description: "Timestamp of the last calcom booking (not cancelled or rejected) start that is linked to the ticket"
+  }
+
  #dimension: last_chat_load_root_cause {
  #  type: string
  #  sql: ${TABLE}.LAST_CHAT_LOAD_ROOT_CAUSE ;;
@@ -1345,6 +1373,27 @@ view: tickets{
     5. takeover
     6. escalation
     7. fast_lane"
+  }
+
+  dimension: internal_help_transfer_approvals_on_this_ticket {
+    type: number
+    sql: ${TABLE}.internal_help_transfer_approvals_on_this_ticket;;
+    group_label: "Internal Help from this ticket"
+    description: "Number of internal help requests triggered from this ticket of the type 'transfer_approval"
+  }
+
+  dimension: internal_help_escalations_on_this_ticket {
+    type: number
+    sql: ${TABLE}.internal_help_escalations_on_this_ticket;;
+    group_label: "Internal Help from this ticket"
+    description: "Number of internal help requests triggered from this ticket of the type 'escalations"
+  }
+
+  dimension: internal_help_assistance_requests_on_this_ticket {
+    type: number
+    sql: ${TABLE}.internal_help_assistance_requests_on_this_ticket;;
+    group_label: "Internal Help from this ticket"
+    description: "Number of internal help requests triggered from this ticket of the type 'assistance_request"
   }
 
   dimension: custom_role {
