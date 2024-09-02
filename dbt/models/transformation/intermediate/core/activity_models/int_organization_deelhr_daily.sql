@@ -452,7 +452,9 @@ custom_role_assignments as (
 ),
 
 organizations as ( -- import organization ids
-    select organization_id
+    select
+        organization_id,
+        company_segment
     from
         {{ ref('base_organization') }}
 ),
@@ -460,7 +462,8 @@ organizations as ( -- import organization ids
 cross_join as ( -- cross join date_spine with organization ids
     select
         date_base.date as date,
-        organizations.organization_id as organization_id,
+        organizations.organization_id,
+        organizations.company_segment,
         'hris_people_software' as business_unit,
         'dhr' as primary_product_code
     from date_base
@@ -477,6 +480,7 @@ aggregated_results as (
         cross_join.organization_id::varchar as organization_id,
         cross_join.business_unit,
         cross_join.primary_product_code,
+        cross_join.company_segment,
 
         -- auto enabled
         tfour_release.is_deel_hr_auto_enabled as is_deel_hr_auto_enabled,
@@ -588,11 +592,14 @@ aggregated_results as (
             order by cross_join.date
             rows between 4 preceding and current row
         ) as sum_features_used_5d,
-
-        conditional_true_event(deel_hr_usage.active_count >= salesforce_workforce_data.total_workforce)
-            over (partition by cross_join.organization_id order by cross_join.date)
-        > 0 as has_setup_moment_on_date,
-
+        -- 80% threshold for SMBs, otherwise 100%
+        conditional_true_event(
+            deel_hr_usage.active_count >= iff(
+                cross_join.company_segment = 'SMB',
+                salesforce_workforce_data.total_workforce * 0.8,
+                salesforce_workforce_data.total_workforce
+            )
+        ) over (partition by cross_join.organization_id order by cross_join.date) > 0 as has_setup_moment_on_date,
         case
             when has_setup_moment_on_date
                 then conditional_true_event(
