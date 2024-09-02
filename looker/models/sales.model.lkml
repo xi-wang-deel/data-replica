@@ -31,54 +31,6 @@ access_grant: can_access_crediting_data {
 #---EXPLORES---#
 ################
 
-explore: fact_organization_activity {
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_organization_activity.organization_id} ;;
-  }
-
-  join: account_owner {
-    from: salesforce_users
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${fact_organization_activity.account_owner_id} = ${account_owner.user_id} ;;
-  }
-
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
-
-  join: organization_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
-  }
-
-  join: legal_entity {
-    from:  dim_legal_entity
-    type: left_outer
-    relationship: one_to_many
-    sql_on: ${legal_entity.organization_id} = ${fact_organization_activity.organization_id}
-      and ${legal_entity.created_at_month} <= ${fact_organization_activity.activity_month};;
-  }
-
-  join: fact_admin_tags {
-    view_label: "Admin Tags"
-    from: fact_admin_tags
-    type: left_outer
-    relationship: many_to_many
-    sql_on: ${fact_organization_activity.organization_id} = ${fact_admin_tags.organization_id} ;;
-
-  }
-
-}
-
 explore: revops_comission_calculation {}
 
 

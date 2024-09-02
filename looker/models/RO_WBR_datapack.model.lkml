@@ -26,38 +26,6 @@ explore: api_tracking {
   sql_always_where: ${unique_record_id} is not null ;;
 }
 
-explore: organization_summary {
-  view_name: org_activity_extend
-  join: organization {
-    from: dim_organization
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.id} = ${org_activity_extend.organization_id} ;;
-  }
-
-  join: account_owner {
-    from: salesforce_users
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${org_activity_extend.account_owner_id} = ${account_owner.user_id} ;;
-  }
-
-  join: customer_success_manager {
-    from: customer_success_manager
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.csm_id} = ${customer_success_manager.user_id};;
-  }
-
-  join: organization_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organization.legal_entity_country_code} = ${organization_country.alpha_2} ;;
-  }
-  join: parameters_revops {view_label: "Parameters"}   ## RevOps parameter file hidden from this explore
-}
-
 
 explore: revenue {
   view_name: fact_revenue_ro_extend
