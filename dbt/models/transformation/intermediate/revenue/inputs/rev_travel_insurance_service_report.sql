@@ -6,16 +6,7 @@
     tags = ['hourly', 'revenue']
 ) }}
 
-with conversion as (
-    select
-        conversion_date,
-        from_currency,
-        to_currency,
-        fx_rate as fx_rate_from_forex
-    from {{ ref('int_forex') }}
-),
-
-service_reports as (
+with service_reports as (
     select
         servicereports_id as report_id,
         travel_insurance_id,
@@ -44,7 +35,7 @@ invoices as (
     from {{ ref('stg_deel_public__invoice') }}
     where
         status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
-        and contract_id in (-234, -235, -240)
+        and contract_id in (-234, -235, -240, -252)
         and type in ('EOR_MANAGEMENT_FEE', 'PAYMENT')
 ),
 
@@ -78,17 +69,14 @@ travel_insurance as (
         inv.issued_at,
         inv.status,
         'USD' as currency, --service reports just works in USD
-        coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
-        inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
+        1 as fx_rate,
         sr.travel_insurance_monthly_fee
     from
-       {{ ref('stg_deel_public__travel_insurances') }} as ti
+        {{ ref('stg_deel_public__travel_insurances') }} as ti
         inner join {{ ref('stg_deel_public__contract') }} as c
             on ti.contract_id = c.contract_id
             -- cleaning old mismatched contracts
-                and c.contract_id not in (526984, 536055)
+            and c.contract_id not in (526984, 536055)
         inner join service_reports as sr
             on ti.travel_insurance_id = sr.travel_insurance_id
         inner join invoices as inv
@@ -96,13 +84,13 @@ travel_insurance as (
         left join transactions as tr
             on try_to_number(tr.item_id) = inv.invoice_id
         inner join {{ ref('stg_deel_public__teams') }} as te
-            on coalesce(c.team_id, inv.team_id) = te.team_id
-                and te.organization_id != 34305
+            on
+                coalesce(c.team_id, inv.team_id) = te.team_id
 ),
 
 final as (
     select
-       {{ dbt_utils.generate_surrogate_key(['ti.report_id', 'ti.transaction_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['ti.report_id', 'ti.transaction_id']) }} as unique_key,
         ti.report_id,
         ti.transaction_id,
         ti.invoice_id,
@@ -120,20 +108,12 @@ final as (
         ti.status,
         ti.currency,
         'travel_insurance' as type,
+        ti.fx_rate,
         ti.travel_insurance_monthly_fee,
-        ti.rate,
-        ti.fx_risks,
-        ti.fx_risk,
-        ti._fx_rate,
-        c.fx_rate_from_forex,
-        iff(ti.currency not like 'USD%' and ti.rate = 1, c.fx_rate_from_forex, ti._fx_rate) as fx_rate,
-        ti.travel_insurance_monthly_fee / iff(ti.currency not like 'USD%' and ti.rate = 1, c.fx_rate_from_forex, ti._fx_rate) as travel_insurance_monthly_fee_usd
+        ti.travel_insurance_monthly_fee as travel_insurance_monthly_fee_usd
     from
         travel_insurance as ti
-        left join conversion c
-            on ti.currency = c.to_currency
-            and ti.paid_at::date = c.conversion_date
 )
 
-    select *
-    from final
+select *
+from final

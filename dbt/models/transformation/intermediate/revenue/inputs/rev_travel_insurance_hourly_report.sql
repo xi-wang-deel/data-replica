@@ -23,7 +23,7 @@ hourly_reports as (
         hr.invoice_id,
         hr.total as travel_insurance_monthly_fee
     from
-        {{ ref('stg_deel_public__hourly_report') }} hr
+        {{ ref('stg_deel_public__hourly_report') }} as hr
         left join {{ ref('stg_deel_public__service_reports') }} as sr
             on sr.servicereports_id = hr.service_report_id
     where
@@ -83,13 +83,13 @@ travel_insurance as (
         inv.issued_at,
         inv.status,
         c.currency,
-        coalesce(inv.currency_rates['rates'][c.currency],1)::numeric(38,8) as rate,
-        inv.currency_rates['risks'][c.currency]::numeric(38,8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38,8) as fx_risk,
+        coalesce(inv.currency_rates['rates'][c.currency], 1)::numeric(38, 8) as rate,
+        inv.currency_rates['risks'][c.currency]::numeric(38, 8) as fx_risks,
+        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
         sum(abs(hr.travel_insurance_monthly_fee)) as travel_insurance_monthly_fee
     from
-       {{ ref('stg_deel_public__travel_insurances') }} as ti
+        {{ ref('stg_deel_public__travel_insurances') }} as ti
         inner join {{ ref('stg_deel_public__contract') }} as c
             on ti.contract_id = c.contract_id
         inner join hourly_reports as hr
@@ -99,10 +99,8 @@ travel_insurance as (
         left join transactions as tr
             on try_to_number(tr.item_id) = inv.invoice_id
         inner join {{ ref('stg_deel_public__teams') }} as te
-             on coalesce(c.team_id, inv.team_id) = te.team_id
-                and te.organization_id != 34305
-
-    {{ dbt_utils.group_by(21) }}
+            on coalesce(c.team_id, inv.team_id) = te.team_id
+    group by all
 ),
 
 final as (
@@ -131,13 +129,17 @@ final as (
         ti._fx_rate,
         c.fx_rate_from_forex,
         iff(ti.currency not like 'USD%' and ti.rate = 1, c.fx_rate_from_forex, ti._fx_rate) as fx_rate,
-        ti.travel_insurance_monthly_fee / iff(ti.currency not like 'USD%' and ti.rate = 1, c.fx_rate_from_forex, ti._fx_rate) as travel_insurance_monthly_fee_usd
+        ti.travel_insurance_monthly_fee / iff(
+            ti.currency not like 'USD%' and ti.rate = 1,
+            c.fx_rate_from_forex, ti._fx_rate
+        ) as travel_insurance_monthly_fee_usd
     from
         travel_insurance as ti
         left join conversion as c
-            on ti.currency = c.to_currency
-            and ti.paid_at::date = c.conversion_date
+            on
+                ti.currency = c.to_currency
+                and ti.paid_at::date = c.conversion_date
 )
 
-    select *
-    from final
+select *
+from final

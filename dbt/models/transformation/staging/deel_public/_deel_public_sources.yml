@@ -324,3 +324,4 @@ sources:
       - name: employees_files
       - name: hr_suite_organization_configurations
       - name: organization_slack_settings
+      - name: coworking_accesses

@@ -1,4 +1,4 @@
--- rev_wework_passes
+-- rev_wework_passes.sql
 
 {{ config(
     materialized = 'table',
@@ -35,32 +35,36 @@ wework_fees as (
         inv.status,
         c.currency,
         abs(hr.total) as rev_amount,
-        coalesce(inv.currency_rates['rates'][c.currency],1)::numeric(38,8) as rate,
-        inv.currency_rates['risks'][c.currency]::numeric(38,8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38,8) as fx_risk,
+        coalesce(inv.currency_rates['rates'][c.currency], 1)::numeric(38, 8) as rate,
+        inv.currency_rates['risks'][c.currency]::numeric(38, 8) as fx_risks,
+        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate
     from
-        {{ ref('stg_deel_public__wework_access') }} ww
-        join {{ ref('stg_deel_public__contract') }} c
+        {{ ref('stg_deel_public__coworking_accesses') }} as ww
+        inner join {{ ref('stg_deel_public__contract') }} as c
             on ww.contract_id = c.contract_id
-        join {{ ref('stg_deel_public__service_reports') }} sr
-            on ww.wework_id = sr.wework_access_id
-        join {{ ref('stg_deel_public__hourly_report') }} hr
-            on sr.servicereports_id = hr.service_report_id
-            and hr.type = 'wework_access'
-            and hr.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
-        join {{ ref('stg_deel_public__invoice') }} inv
-            on hr.invoice_id = inv.invoice_id
-            and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
-        left join {{ ref('int_transactions') }} tr
-            on tr.invoice_id = inv.invoice_id
-            and (tr.transaction_type = 'pay_out'
-                or tr.transaction_type is null)
-        join {{ ref('stg_deel_public__teams') }} te
-            on coalesce(tr.team_id, inv.team_id) = te.team_id
-            and te.organization_id != 34305
-
-    {{ dbt_utils.group_by(21) }}
+        inner join {{ ref('stg_deel_public__service_reports') }} as sr
+            on ww.coworking_accesses_id = sr.wework_access_id
+        inner join {{ ref('stg_deel_public__hourly_report') }} as hr
+            on
+                sr.servicereports_id = hr.service_report_id
+                and hr.type = 'wework_access'
+                and hr.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+        inner join {{ ref('stg_deel_public__invoice') }} as inv
+            on
+                hr.invoice_id = inv.invoice_id
+                and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
+        left join {{ ref('int_transactions') }} as tr
+            on
+                tr.invoice_id = inv.invoice_id
+                and (
+                    tr.transaction_type = 'pay_out'
+                    or tr.transaction_type is null
+                )
+        inner join {{ ref('stg_deel_public__teams') }} as te
+            on
+                coalesce(tr.team_id, inv.team_id) = te.team_id
+    group by all
 ),
 
 final as (
@@ -91,10 +95,11 @@ final as (
         iff(wf.currency not like 'USD%' and wf.rate = 1, c.fx_rate_from_forex, wf._fx_rate) as fx_rate,
         wf.rev_amount / iff(wf.currency not like 'USD%' and wf.rate = 1, c.fx_rate_from_forex, wf._fx_rate) as amount_usd
     from
-        wework_fees wf
-        left join conversion c
-            on wf.currency = c.to_currency
-            and wf.paid_at::date = c.conversion_date
+        wework_fees as wf
+        left join conversion as c
+            on
+                wf.currency = c.to_currency
+                and wf.paid_at::date = c.conversion_date
 )
 
 select *

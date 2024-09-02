@@ -6,16 +6,7 @@
     tags = ['hourly', 'revenue']
 ) }}
 
-with conversion as (
-    select
-        conversion_date,
-        from_currency,
-        to_currency,
-        fx_rate as fx_rate_from_forex
-    from {{ ref('int_forex') }}
-),
-
-service_reports as (
+with service_reports as (
     select
         servicereports_id as report_id,
         hofy_equipment_id,
@@ -79,18 +70,18 @@ hofy_fees_non_eor as (
         inv.issued_at,
         inv.status,
         'USD' as currency, --service reports just works in USD
-        coalesce(inv.currency_rates['rates'][tr.currency],1)::numeric(38,8) as rate,
-        inv.currency_rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38,8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
+        1 as fx_risks,
+        1 as fx_risk,
         sr.hofy_monthly_fee,
-        sr.hofy_termination_fee
+        sr.hofy_termination_fee,
+        sr.hofy_monthly_fee as hofy_monthly_fee_usd,
+        sr.hofy_termination_fee as hofy_termination_fee_usd
     from
-       {{ ref('stg_deel_public__hofy_equipment') }} as he
+        {{ ref('stg_deel_public__hofy_equipment') }} as he
         inner join {{ ref('stg_deel_public__contract') }} as c
             on he.contract_id = c.contract_id
             -- cleaning old mismatched contracts
-                and c.contract_id not in (526984, 536055)
+            and c.contract_id not in (526984, 536055)
         inner join service_reports as sr
             on he.hofy_equipment_id = sr.hofy_equipment_id
         inner join invoices as inv
@@ -98,13 +89,13 @@ hofy_fees_non_eor as (
         left join transactions as tr
             on try_to_number(tr.item_id) = inv.invoice_id
         inner join {{ ref('stg_deel_public__teams') }} as te
-            on coalesce(c.team_id, inv.team_id) = te.team_id
-                and te.organization_id != 34305
+            on
+                coalesce(c.team_id, inv.team_id) = te.team_id
 ),
 
 final as (
     select
-       {{ dbt_utils.generate_surrogate_key(['hfne.report_id', 'hfne.transaction_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['hfne.report_id', 'hfne.transaction_id']) }} as unique_key,
         hfne.report_id,
         hfne.transaction_id,
         hfne.invoice_id,
@@ -124,20 +115,14 @@ final as (
         'hofy' as type,
         hfne.hofy_monthly_fee,
         hfne.hofy_termination_fee,
-        hfne.rate,
         hfne.fx_risks,
         hfne.fx_risk,
-        hfne._fx_rate,
-        c.fx_rate_from_forex,
-        iff(hfne.currency not like 'USD%' and hfne.rate = 1, c.fx_rate_from_forex, hfne._fx_rate) as fx_rate,
-        hfne.hofy_monthly_fee / iff(hfne.currency not like 'USD%' and hfne.rate = 1, c.fx_rate_from_forex, hfne._fx_rate) as hofy_monthly_fee_usd,
-        hfne.hofy_termination_fee / iff(hfne.currency not like 'USD%' and hfne.rate = 1, c.fx_rate_from_forex, hfne._fx_rate) as hofy_termination_fee_usd
+        1 as fx_rate,
+        hfne.hofy_monthly_fee_usd,
+        hfne.hofy_termination_fee_usd
     from
-        hofy_fees_non_eor hfne
-        left join conversion c
-            on hfne.currency = c.to_currency
-            and hfne.paid_at::date = c.conversion_date
+        hofy_fees_non_eor as hfne
 )
 
-    select *
-    from final
+select *
+from final
