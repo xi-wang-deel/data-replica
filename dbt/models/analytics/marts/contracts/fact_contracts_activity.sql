@@ -106,13 +106,34 @@ final as (
         aca.is_hourly_compensation,
         aca.compensation_currency,
         aca.compensation_scale,
-        aca.compensation_rate,
-        aca.compensation_rate_usd,
-        aca.annualized_compensation_estimated,
-        aca.annualized_compensation_estimated_usd,
-        aca.annualized_earnings,
-        aca.annualized_earnings_usd,
-        aca.annualized_earnings_usd_365d_ago,
+        case
+            when aca.organization_id = '3536' then null
+            else aca.compensation_rate
+        end as compensation_rate,
+        case
+            when aca.organization_id = '3536' then null
+            else aca.compensation_rate_usd
+        end as compensation_rate_usd,
+        case
+            when aca.organization_id = '3536' then null
+            else aca.annualized_compensation_estimated
+        end as annualized_compensation_estimated,
+        case
+            when aca.organization_id = '3536' then null
+            else aca.annualized_compensation_estimated_usd
+        end as annualized_compensation_estimated_usd,
+        case
+            when aca.organization_id = '3536' then null
+            else aca.annualized_earnings
+        end as annualized_earnings,
+        case
+            when aca.organization_id = '3536' then null
+            else aca.annualized_earnings_usd
+        end as annualized_earnings_usd,
+        case
+            when aca.organization_id = '3536' then null
+            else aca.annualized_earnings_usd_365d_ago
+        end as annualized_earnings_usd_365d_ago,
 
         -- Payments and Invoices
         -- Fields for payments and invoices that the contract have.
