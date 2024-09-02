@@ -8,6 +8,11 @@
   )
 }}
 
+/*
+Fetch the Hofy revenue. We explicitly only include revenue from AFTER the
+23th July 2024 as this was the date the Hofy acquisition was completed.
+Revenue from before this date is not included in core revenue reporting.
+*/
 with revenue as (
 
     select
@@ -20,6 +25,7 @@ with revenue as (
         currency,
         fx_rate
     from {{ ref('stg_hofy_s3__revenues') }}
+    where reporting_date > date('2024-07-23')  -- Hofy acquisition date
 
 ),
 

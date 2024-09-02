@@ -120,6 +120,7 @@ hofy_accounts as (
         created_at,
         region,
         sub_region,
+        account_company_segment,
         account_company_size_segment
     from {{ ref('base_hofy_organizations') }}
     where match_type = 'unmatched'
@@ -189,7 +190,7 @@ final as (
         null as website,
         null as billing_country_code,
         null as source,
-        account_company_size_segment as company_segment,
+        account_company_segment as company_segment,
         account_company_size_segment as company_size_segment,
         null as account_csm_segment,
         null as industry,

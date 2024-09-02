@@ -22,10 +22,9 @@ renamed as (
         "business_unit" as business_unit,
         "new_revenue_type" as new_revenue_type,
         "primary_product_code" as primary_product_code,
-        "reporting_date" as reporting_date,
+        "reporting_date"::date as reporting_date,
         "revenue_usd" as revenue_usd
     from source
-    where "reporting_date" >= date('2024-07-01')  -- Approximate date of Hofy acquisition
 
 ),
 

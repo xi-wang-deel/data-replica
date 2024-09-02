@@ -202,6 +202,13 @@ final as (
             when hofy_orgs.company_headcount_salesforce >= 1 and hofy_orgs.company_headcount_salesforce <= 200 then 'SMB'
             when hofy_orgs.company_headcount_salesforce >= 201 and hofy_orgs.company_headcount_salesforce <= 2000 then 'MM'
             when hofy_orgs.company_headcount_salesforce >= 2001 then 'ENT'
+        end as account_company_segment,
+        case
+            when hofy_orgs.company_headcount_salesforce >= 1 and hofy_orgs.company_headcount_salesforce <= 50 then '1. Lower SMB: 1-50'
+            when hofy_orgs.company_headcount_salesforce >= 51 and hofy_orgs.company_headcount_salesforce <= 200 then '2. Upper SMB: 51-200'
+            when hofy_orgs.company_headcount_salesforce >= 201 and hofy_orgs.company_headcount_salesforce <= 2000 then '3. MM: 201-2000'
+            when hofy_orgs.company_headcount_salesforce >= 2001 then '4. Ent: 2000+'
+            else 'No SF Data'
         end as account_company_size_segment
     from org_id_map
         left join deel_public_orgs
