@@ -7,6 +7,7 @@ include: "../views/dbt_postgres_rds/*.view.lkml"
 include: "../views/dbt_machine_learning/*.view.lkml"
 include: "../views/dbt_core/base/fact_organization_product_usage_daily.view.lkml"
 include: "../views/dbt_core/refined/+fact_organization_product_usage_daily.view.lkml"
+include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
 
 
 ################
@@ -54,8 +55,18 @@ explore: product_recommendations {
   view_label: "» Product Recommendations"
   join: dim_organization {
     from: dim_organization
+    view_label: "Organization"
     type: left_outer
     relationship: many_to_one
     sql_on: ${product_recommendations.organization_id} = ${dim_organization.organization_id} ;;
+  }
+
+  join: salesforce_users {
+    from: salesforce_users
+    view_label: "Customer Success Manager"
+    type: left_outer
+    relationship: many_to_one
+    fields: [salesforce_users.manager_name]
+    sql_on: ${dim_organization.csm_id} = ${salesforce_users.user_id} ;;
   }
 }

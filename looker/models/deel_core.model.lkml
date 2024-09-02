@@ -81,6 +81,15 @@ explore: fact_organization_product_usage_daily {
     relationship: many_to_one
     sql_on: ${fact_organization_product_usage_daily.organization_id} = to_char(${dim_organization.organization_id}) ;;
   }
+
+  join: salesforce_users {
+    from: salesforce_users
+    view_label: "Customer Success Manager"
+    type: left_outer
+    relationship: many_to_one
+    fields: [salesforce_users.manager_name]
+    sql_on: ${dim_organization.csm_id} = ${salesforce_users.user_id} ;;
+  }
 }
 
 
