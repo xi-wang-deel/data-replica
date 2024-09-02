@@ -2,11 +2,10 @@ version: 2
 
 models:
   - name: salesforce_accounts
+    config:
+      group: marketing
+
     description: |
-      Data Owner: Petter Premberg, Revenue & Growth
-
-      Slack Channel ID: C04SEHYPA85
-
       Model for Salesforce accounts; one row for each account. Account Owner is included both based on current value
       and the time when the account was created, Onboarding Manager is only included for account creation time.
 

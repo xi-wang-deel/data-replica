@@ -3,7 +3,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    enabled = false
 ) }}
 
 with opportunity_team as (

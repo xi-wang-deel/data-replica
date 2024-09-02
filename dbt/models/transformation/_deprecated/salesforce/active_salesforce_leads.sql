@@ -1,8 +1,8 @@
-{{ config({
-    "schema": "salesforce",
-    "tags": ["salesforce"]
-  }
-) }}
+{{ config(
+    schema = 'salesforce',
+    tags= ['salesforce'],
+    enabled = false
+  ) }}
 
 select
     l.id as lead_id,

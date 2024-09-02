@@ -1,7 +1,8 @@
-{{ config({
-    "schema": "salesforce",
-    "tags": ["salesforce"]
-  })
+{{ config(
+    schema = 'salesforce',
+    tags = ['salesforce'],
+    enabled = false
+  )
 }}
 
 with account_contact_opp_base as (

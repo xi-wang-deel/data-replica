@@ -23,10 +23,6 @@ accounts_daily as (
     select * from {{ ref('int_salesforce_accounts_daily') }}
 ),
 
-partnership_managers as (
-    select * from {{ ref('int_partnership_managers') }}
-),
-
 demandbase_abm_account as (
     select * from {{ ref('demandbase_abm_account_ids') }}
 ),
@@ -65,11 +61,6 @@ final as (
         accounts.record_type_id,
         accounts.csm_id,
         accounts.peo_obm_id,
-        partnership_managers.partnership_manager_id,
-        partnership_managers.partnership_team_opportunity_id,
-        partnership_managers.opportunity_team_partnership_manager_id,
-        partnership_managers.account_team_partnership_manager_id,
-        partnership_managers.true_partner_manager_id,
 
         -- Strings
         accounts.account_name,
@@ -81,7 +72,6 @@ final as (
         accounts.partner_type,
         accounts.partner_priority,
         accounts.bda_account_status,
-        partnership_managers.ref_code_partner_priority,
         accounts.account_company_size,
         accounts.partner_channel,
         accounts.account_company_size_segment,
@@ -132,8 +122,6 @@ final as (
             on
                 accounts.account_id = accounts_daily.account_id
                 and accounts.account_created_at::date = accounts_daily.partition_date
-        left join partnership_managers
-            on accounts.partner_account_id = partnership_managers.account_id
         left join account_contacts
             on accounts.account_id = account_contacts.account_id
         left join account_opportunities

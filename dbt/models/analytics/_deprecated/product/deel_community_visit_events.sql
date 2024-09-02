@@ -6,7 +6,8 @@
     unique_key = 'document_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'deel_community',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
   )
 }}
 

@@ -2,11 +2,10 @@ version: 2
 
 models:
   - name: salesforce_account_products
+    config:
+      group: marketing
+
     description: |
-      Data Owner: Petter Premberg, Revenue & Growth
-
-      Slack Channel ID: C04SEHYPA85
-
       Model for analyzing accounts' prospecting and sales funnels on product level. Each row represents one account + 
       product combination. 
       

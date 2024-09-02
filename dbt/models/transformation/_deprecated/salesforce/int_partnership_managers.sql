@@ -3,7 +3,8 @@
 {{ config(
     schema = 'salesforce',
     materialized = "view",
-    tags = ["salesforce"]
+    tags = ["salesforce"],
+    enabled = false
 ) }}
 
 with accounts as (

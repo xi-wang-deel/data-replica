@@ -1,8 +1,8 @@
-{{
-  config(
+{{ config(
     schema = 'salesforce',
-    tags = ['salesforce']
-) }}
+    tags= ['salesforce'],
+    enabled = false
+  ) }}
 
 with account_data as (
     select

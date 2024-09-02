@@ -27,9 +27,9 @@ vitally_admins as (
 
 salesforce_users as (
     select
-        user_email,
+        email as user_email,
         sub_department
-    from {{ ref('active_salesforce_users') }}
+    from {{ ref('stg_salesforce_deel__users') }}
 ),
 
 vitally_objects as ( -- bring in email to the objects table because we use email from admin again in final cte

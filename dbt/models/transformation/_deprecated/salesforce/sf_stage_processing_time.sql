@@ -1,7 +1,8 @@
 {{ config(
     materialized = 'table',
     schema = 'salesforce',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    enabled = false
   )
 }}
 

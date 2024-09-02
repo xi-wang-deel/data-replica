@@ -1,7 +1,8 @@
 {{
   config(
     schema = 'salesforce',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    enabled = false
 ) }}
 
 with final as (

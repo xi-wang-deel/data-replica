@@ -5,7 +5,8 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'sales',
-    tags = ['salesforce']
+    tags = ['salesforce'],
+    enabled = false
 ) }}
 
 with op_line_item as (
