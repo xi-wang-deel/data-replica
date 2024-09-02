@@ -2,14 +2,15 @@ version: 2
 
 models:
   - name: paid_search_keywords
-    description: >
-      Data Owner: Petter Premberg, Revenue & Growth
-
+    config:
+      group: marketing
+    description: |
       Paid keyword search data from Google and Bing, showing paid marketing kpis on a keyword, campaign, date level.
+
     columns:
-      - name: pk
+      - name: unique_key
         description: |
-          {{ doc("marketing_deel_paid_search_keywords__pk") }}
+          {{ doc("marketing_deel_paid_search_keywords__unique_key") }}
         data_tests:
           - unique
           - not_null

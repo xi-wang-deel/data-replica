@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: int_email_campaigns
+    config:
+      group: marketing
+
+    description: |
+      This is a dim model for email campaigns, including attributes of different campaigns, used in marketing_campaigns 
+
+    columns:
+      - name: campaign_join_key
+        data_tests:
+          - unique
+          - not_null

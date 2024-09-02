@@ -2,15 +2,16 @@ version: 2
 
 models:
   - name: int_utm_campaigns
-    description: |
-      Data Owner: Petter Premberg
+    config:
+      group: marketing
 
+    description: |
       This model stores campaigns being passed through amplitude, to be added to dbt_marketing.marketing_campaigns
 
     columns:
       - name: unique_key
         description: |
-          {{ doc("int_marketing_campaigns__unique_id") }}
+          {{ doc("int_marketing_campaigns__unique_key") }}
         data_tests:
           - unique
           - not_null

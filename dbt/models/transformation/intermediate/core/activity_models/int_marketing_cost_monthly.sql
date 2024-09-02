@@ -11,7 +11,7 @@ with paid_platforms as (
 ),
 
 paid_search_keywords as (
-    select * from {{ ref('paid_search_keywords') }}
+    select * from {{ ref('int_paid_search_keywords') }}
 ),
 
 marketing_campaigns as (

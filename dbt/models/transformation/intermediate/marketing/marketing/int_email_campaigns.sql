@@ -1,10 +1,9 @@
--- email_campaigns.sql
+-- int_email_campaigns.sql
 
 {{ config(
-    schema = "marketing",
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    materialized = "table",
-    tags = ["salesforce"]
+    schema = 'marketing',
+    materialized = 'table',
+    tags = ['salesforce']
 ) }}
 
 with sendgrid_raw_campaigns as (

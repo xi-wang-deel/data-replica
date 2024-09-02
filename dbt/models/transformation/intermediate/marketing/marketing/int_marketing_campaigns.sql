@@ -20,7 +20,7 @@ email_campaigns as (
         created_at,
         last_seen_at,
         1 as priority
-    from {{ ref('email_campaigns') }}
+    from {{ ref('int_email_campaigns') }}
 ),
 
 paid_platform_campaigns as (
@@ -117,7 +117,7 @@ with_extracted_fields as (
     select
         utm_source,
         utm_medium,
-        campaign_id,
+        try_to_numeric(campaign_id) as campaign_id,
         campaign_name,
         campaign_join_key,
         created_at,

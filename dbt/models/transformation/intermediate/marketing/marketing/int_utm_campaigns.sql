@@ -2,8 +2,8 @@
 
 {{ config(
     schema = 'marketing',
-    materialized = "view",
-    tags = ["salesforce"]
+    materialized = 'view',
+    tags = ['salesforce']
 ) }}
 
 with attribution as (
