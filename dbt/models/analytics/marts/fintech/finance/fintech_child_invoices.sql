@@ -62,6 +62,8 @@ with final as (
         eor_management_fee_usd,
         eor_partner_fee_lc,
         eor_partner_fee_usd,
+        eor_exclusivity_fee_lc,
+        eor_exclusivity_fee_usd,
         other_eor_revenue_lc,
         other_eor_revenue_usd,
         eor_immigration_services_lc,

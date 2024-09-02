@@ -71,10 +71,13 @@ transaction_history as ( --base fact_transaction table excluding amount = 0 and 
     from {{ ref('int_transactions') }} as t
         left join contractor_withdrawals_fintech_margin as c
             on t.transaction_id = c.transaction_id
+        left join {{ ref('withdrawals') }} as w
+            on t.transaction_id = w.transaction_id
     where
         true
         and t.profile_id > 0
         and abs(t.amount) != 0
+        and (not (t.contract_id = -201 and w.status in ('cancelled')) or w.status is null) --excluding cancelled transactions for contract_id -201
 ),
 
 transaction_history_with_cumulative_sums as (

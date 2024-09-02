@@ -70,23 +70,37 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
         total_usd,
         coalesce(
             type in (
-                'management_fee', 'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_onboarding_fee',
+                'management_fee', 'foreign_currency_contract_fee', 'anytime_payroll_fee', 'off_boarding_fee',
+                'wework_access', 'health_insurance_fee', 'local_collection_fee', 'life_insurance_fee',
+                'travel_insurance_monthly_subscription_fee', 'pension_fee',
+                -- gp
+                'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_onboarding_fee',
                 'gp_offcycle_modifications_or_rerun_fee', 'gp_payroll_offboarding_fee', 'gp_add_on_fee',
-                'gp_payroll_entity_setup_fee', 'gp_parallel_run_fee', 'foreign_currency_contract_fee',
-                'anytime_payroll_fee', 'off_boarding_fee', 'wework_access', 'hofy_equipment_monthly_subscription_fee',
-                'health_insurance_fee', 'hofy_equipment_termination_fee', 'gp_yearly_closing_fee', 'pension_fee',
-                'local_collection_fee', 'hofy_equipment_semiannual_subscription_fee', 'life_insurance_fee',
-                'travel_insurance_monthly_subscription_fee', 'mobility_immigration_processing_fee',
-                'pension', 'mobility_expense_government_fees'
+                'gp_payroll_entity_setup_fee', 'gp_parallel_run_fee', 'gp_yearly_closing_fee',
+                -- hofy
+                'hofy_equipment_termination_fee', 'hofy_equipment_semiannual_subscription_fee', 'hofy_equipment_monthly_subscription_fee',
+                -- mobility
+                'mobility_immigration_processing_fee', 'mobility_expense_government_fees', 'mobility_documentation_fee',
+                'mobility_government_statutory_legal_fee', 'mobility_business_visa_travel_letter',
+                'mobility_document_collection', 'mobility_document_preparation', 'mobility_expense_translation',
+                'mobility_immigration_dependant', 'mobility_immigration_employer_transfer', 'mobility_immigration_renewal_extension',
+                'mobility_immigration_work_permit', 'mobility_notification_change_of_employer', 'mobility_notification_general',
+                'mobility_document_issuance', 'mobility_immigration_dependant_renewal', 'mobility_immigration_fast_track'
             )
-            or description in ('Extra management fee for local payment'),
+            or description in ('Extra management fee for local payment')
+            --the pension fee is ~15 USD, it can change slightly. If above 16 USD it will be employer cost, but they have the same type
+            or type in ('pension') and total_usd <= 16,
             false
         ) as is_revenue,
         coalesce(type in ('management_fee'), false) as is_revenue_management_fee,    -- extra, already in is_revenue. To calculate eor_exclusivity_fee
         coalesce(type in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement'), false)
             as is_employee_funding,
         coalesce(type in ('work'), false) as is_salary,
-        coalesce(type in ('employer_cost', 'signing_bonus_employer_cost'), false) as is_employer_cost,
+        coalesce(
+            type in ('employer_cost', 'signing_bonus_employer_cost')
+            or type in ('pension') and total_usd > 16,
+            false
+        ) as is_employer_cost,
         coalesce(type in ('gp_deposit', 'deposit'), false) as is_deposit
     from {{ ref('int_hourly_report') }}
 ),
@@ -354,7 +368,8 @@ final as (
         i.fx_rate,
         i.fx_rate_payment,
         i.adjustment_vat,
-
+        i.revenue_lc,
+        i.revenue_usd,
         -- hourly report
         i.employee_funding_lc,
         i.employee_funding_usd,
