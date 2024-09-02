@@ -32,6 +32,11 @@ view: +dim_signup_and_onboarding_organizations {
     sql: datediff('days', ${organization_created_at_raw}, ${first_paid_invoice_at_raw}) ;;
   }
 
+  dimension: days_to_deel_hr {
+    type: number
+    sql: datediff('days', ${organization_created_at_raw}, ${deel_hr_onboarding_completed_at_raw}) ;;
+  }
+
 #}
 
 #######################
@@ -291,5 +296,27 @@ view: +dim_signup_and_onboarding_organizations {
     sql:  ${count_activated_60days_after_onboarding} / nullif(${count_onboarding_completions},0);;
   }
 
+  ##### DEEL HR METRICS #####
+
+
+## Base Metrics
+
+  measure: count_deel_hr_onboarding_completions {
+    label: "Count Deel HR Onboarding completions"
+    type: count_distinct
+    sql:  case when ${deel_hr_onboarding_completed_at_date} is not null then ${organization_id} end ;;
+  }
+
+  measure: AVG_days_to_deel_hr {
+    type: average
+    value_format: "0.00"
+    sql: ${days_to_deel_hr} ;;
+  }
+
+  measure: median_days_to_deel_hr {
+    type: median
+    value_format: "0.00"
+    sql: ${days_to_deel_hr} ;;
+  }
 
 }

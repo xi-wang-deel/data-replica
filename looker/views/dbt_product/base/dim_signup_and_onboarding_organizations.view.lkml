@@ -94,6 +94,21 @@ view: dim_signup_and_onboarding_organizations {
     description: "Timestamp of when the onboarding process was completed"
   }
 
+  dimension_group: deel_hr_onboarding_completed_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deel_hr_completed_at ;;
+    description: "Timestamp of when the deel hr onboarding process was completed"
+  }
+
   dimension_group: first_paid_invoice_at {
     type: time
     timeframes: [

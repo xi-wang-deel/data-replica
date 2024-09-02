@@ -29,8 +29,8 @@ view: +dim_signup_and_onboarding_entities {
 
   dimension: minutes_in_onboarding_entity {
     type: number
-    sql: datediff(minute,${entity_created_at_raw},${global_payroll_onboarding_completed_at_raw}) ;;
-    description: "How many minutes it took the organization to complete the gp onboarding of the entity since entity creation"
+    sql: datediff(minute,${activate_global_payroll_step_at_raw},${global_payroll_onboarding_completed_at_raw}) ;;
+    description: "How many minutes it took the organization to complete the gp onboarding of the entity since global payroll was activated"
   }
 
 #}
@@ -59,13 +59,13 @@ view: +dim_signup_and_onboarding_entities {
 ## Base Metrics
 
   measure: count_organization_gp_onboarding_completions {
-    label: "Count Onboarding completions"
+    label: "Count Organization Onboarding completions"
     type: count_distinct
     sql:  case when ${global_payroll_onboarding_completed_at_date} is not null then ${organization_id} end ;;
   }
 
   measure: count_entity_gp_onboarding_completions {
-    label: "Count Onboarding completions"
+    label: "Count Entity Onboarding completions"
     type: count_distinct
     sql:  case when ${global_payroll_onboarding_completed_at_date} is not null then ${entity_id} end ;;
   }

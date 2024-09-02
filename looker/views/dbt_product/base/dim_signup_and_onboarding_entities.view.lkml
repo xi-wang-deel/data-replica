@@ -39,7 +39,7 @@ view: dim_signup_and_onboarding_entities {
   dimension: entity_id {
     type: number
     primary_key: yes
-    sql: ${TABLE}.entity_id ;;
+    sql: ${TABLE}.legal_entity_id ;;
     description: "Entity id"
   }
 
@@ -108,7 +108,7 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.global_payroll_onboarding_completed_at ;;
+    sql: ${TABLE}.global_payroll_completed_at ;;
     description: "timestamp for the entity completing all steps of the onboarding process"
   }
 
@@ -123,7 +123,7 @@ view: dim_signup_and_onboarding_entities {
       quarter,
       year
     ]
-    sql: ${TABLE}.global_payroll_onboarding_started_at ;;
+    sql: ${TABLE}.earliest_global_payroll_step_completed_at ;;
     description: "timestamp for the enitity completing the first step of the process"
   }
 
