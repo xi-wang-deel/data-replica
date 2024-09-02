@@ -93,7 +93,7 @@ final as (
 
 
         -- Dates
-        users.agent_cohort as l1_csat_agent_cohort,
+        users.agent_cohort as csat_agent_cohort,
         users.agent_cohort_starting_flag
             as csat_agent_cohort_starting_flag,
 

@@ -3,6 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'ops',
+    tags = ['daily']
 ) }}
 
 /*

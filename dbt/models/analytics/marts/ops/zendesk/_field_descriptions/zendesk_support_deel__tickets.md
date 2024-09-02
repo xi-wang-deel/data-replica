@@ -405,7 +405,7 @@ Indicates whether internal help was requested on this ticket (ie. this ticket tr
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__type_of_internal_help_requested_on_this_ticket %}
-The type of internal help that was requested on this ticket (ie. the help that this ticket triggered someone to need)
+The type of internal help that was last requested on this ticket (ie. the help that this ticket triggered someone to need)
 One of:
 1. assistance_request
 2. transfer_approval
@@ -414,7 +414,21 @@ One of:
 5. takeover
 6. escalation
 7. fast_lane
+{% enddocs %}
 
+{% docs zendesk_support_deel__tickets__internal_help_assistance_requests_on_this_ticket %}
+The number of internal help assistance requests submitted from this ticket. 
+This is calculated by looking at the number of tickets with support_internal_request_type as 'assistance_request', that also have this ticket as the 'internal request original ticket'
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__internal_help_transfer_approvals_on_this_ticket %}
+The number of internal help assistance requests submitted from this ticket. 
+This is calculated by looking at the number of tickets with support_internal_request_type as 'transfer_approval', that also have this ticket as the 'internal request original ticket'
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__internal_help_escalations_on_this_ticket %}
+The number of internal help assistance requests submitted from this ticket. 
+This is calculated by looking at the number of tickets with support_internal_request_type as 'escalation', that also have this ticket as the 'internal request original ticket'
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__zd_on_hold_with_jira_escalated_already_closed %}
@@ -555,5 +569,9 @@ Is true if Periodic Update Time last breach is still active.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__first_calcom_booking_started_at %}
-Timestamp of the first calcom booking start linked to the ticket
+Timestamp of the first calcom booking (not cancelled or rejected) start that is linked to the ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__last_calcom_booking_started_at %}
+Timestamp of the first calcom booking (not cancelled or rejected) start that is linked to the ticket
 {% enddocs %}

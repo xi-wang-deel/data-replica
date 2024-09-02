@@ -1176,6 +1176,18 @@ models:
       description: |
         {{ doc("zendesk_support_deel__tickets__was_internal_help_requested_on_this_ticket") }}
 
+    - name: internal_help_assistance_requests_on_this_ticket
+      description: |
+        {{ doc("zendesk_support_deel__tickets__internal_help_assistance_requests_on_this_ticket") }}
+
+    - name: internal_help_transfer_approvals_on_this_ticket
+      description: |
+        {{ doc("zendesk_support_deel__tickets__internal_help_transfer_approvals_on_this_ticket") }}
+
+    - name: internal_help_escalations_on_this_ticket
+      description: |
+        {{ doc("zendesk_support_deel__tickets__internal_help_escalations_on_this_ticket") }}
+
     - name: type_of_internal_help_requested_on_this_ticket
       description: |
         {{ doc("zendesk_support_deel__tickets__type_of_internal_help_requested_on_this_ticket") }}
@@ -1455,3 +1467,7 @@ models:
     - name: first_calcom_booking_started_at
       description: |
         {{ doc("zendesk_support_deel__tickets__first_calcom_booking_started_at") }}
+
+    - name: last_calcom_booking_started_at
+      description: |
+        {{ doc("zendesk_support_deel__tickets__last_calcom_booking_started_at") }}

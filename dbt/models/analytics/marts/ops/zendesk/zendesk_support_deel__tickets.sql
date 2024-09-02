@@ -60,8 +60,10 @@ successful_calls as (
 calcom_bookings as (
     select
         zendesk_ticket_id,
-        min(started_at) as first_booking_started_at
+        min(started_at) as first_booking_started_at,
+        max(started_at) as last_booking_started_at
     from {{ ref('int_calcom_bookings') }}
+    where lower(status) not in ('cancelled', 'rejected')
     group by 1
 ),
 
@@ -184,6 +186,23 @@ count_reopens as (
     where is_cx_volume = true and event_category = 'status'
     group by 1
     having times_reopened > 0
+),
+
+internal_help_tickets as ( -- CTE to aggregate information about the type of internal help requested on the original ticket
+    select distinct
+        internal_request_original_ticket_id,
+        count_if(support_internal_help_request_type = 'assistance_request')
+            over (partition by internal_request_original_ticket_id) as internal_help_assistance_requests,
+        count_if(support_internal_help_request_type = 'transfer_approval')
+            over (partition by internal_request_original_ticket_id) as internal_help_transfer_approvals,
+        count_if(support_internal_help_request_type = 'escalation')
+            over (partition by internal_request_original_ticket_id) as internal_help_escalations,
+        first_value(support_internal_help_request_type)
+            over (partition by internal_request_original_ticket_id order by created_at desc) as latest_support_internal_help_request_type,
+        boolor_agg(form_name = 'Support Internal requests')
+            over (partition by internal_request_original_ticket_id) as was_internal_help_requested_on_this_ticket
+
+    from zd_tickets
 ),
 
 first_ever_assignee as (
@@ -455,6 +474,9 @@ select
     ame.count_next_reply_time_breach,
     ame.count_periodic_update_time_breach,
     t.num_days_flagged_by_falcon,
+    coalesce(internal_help.internal_help_assistance_requests, 0) as internal_help_assistance_requests_on_this_ticket,
+    coalesce(internal_help.internal_help_transfer_approvals, 0) as internal_help_transfer_approvals_on_this_ticket,
+    coalesce(internal_help.internal_help_escalations, 0) as internal_help_escalations_on_this_ticket,
 
     -- Booleans
     t.brand_is_active,
@@ -578,8 +600,8 @@ select
     iff(t.tags_variance_used, coalesce(t.tags_variance_reason_unclear, false), null) as is_variance_reason_unclear,
     rpt.requester_previous_ticket_has_autoclosed_tag,
     iff(sc.ticket_id is not null, true, false) as is_call_successful,
-    iff(side_ticket.form_name = 'Support Internal requests', true, false) as was_internal_help_requested_on_this_ticket,
-    side_ticket.support_internal_help_request_type as type_of_internal_help_requested_on_this_ticket,
+    internal_help.was_internal_help_requested_on_this_ticket,
+    internal_help.latest_support_internal_help_request_type as type_of_internal_help_requested_on_this_ticket,
     iff(t.form_name = 'Support Internal requests', true, false) as is_internal_help_ticket,
 
     -- Dates
@@ -643,6 +665,7 @@ select
     after_breach.first_status_update_after_breach_at,
     after_breach.first_comment_after_breach_at,
     calcom.first_booking_started_at as first_calcom_booking_started_at,
+    calcom.last_booking_started_at as last_calcom_booking_started_at,
 
     -- Semi-structured data
     comments_aggregated.agent_comments_list,
@@ -659,8 +682,8 @@ from
         on t.escalated_side_ticket_id = escalated_ticket.ticket_id
     left join zd_tickets as escalated_from_ticket
         on t.escalated_from_ticket_id = escalated_from_ticket.ticket_id
-    left join zd_tickets as side_ticket
-        on t.side_ticket_id = side_ticket.ticket_id
+    left join internal_help_tickets as internal_help
+        on t.ticket_id = internal_help.internal_request_original_ticket_id
     left join fintech_first_reply as ffr
         on t.ticket_id = ffr.ticket_id
     -- user table joins
