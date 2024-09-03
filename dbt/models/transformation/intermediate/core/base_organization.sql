@@ -646,6 +646,7 @@ final as (
 
         org.is_contractor_payout_blocked,
         org.is_deposit_refund_blocked,
+        org.is_blocked,
         org.credit_score_prediction,
         coalesce(ccs.has_entities_w_gp_early_payouts_allowed, false) as has_entities_w_gp_early_payouts_allowed,
         coalesce(ccs.has_entities_w_gp_notifications_enabled, false) as has_entities_w_gp_notifications_enabled,

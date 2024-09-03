@@ -502,6 +502,7 @@ final as (
         -- Booleans - Credit Control
         base_organization.is_contractor_payout_blocked,
         base_organization.is_deposit_refund_blocked,
+        base_organization.is_blocked,
         base_organization.credit_score_prediction,
         base_organization.has_entities_w_gp_early_payouts_allowed,
         base_organization.has_entities_w_gp_notifications_enabled,

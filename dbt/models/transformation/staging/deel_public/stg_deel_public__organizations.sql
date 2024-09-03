@@ -60,6 +60,7 @@ with final as (
         is_early_invoice_in_contract_currency,
         is_contractor_payout_blocked,
         is_deposit_refund_blocked,
+        is_blocked,
         credit_score_prediction,
 
         -- Dates

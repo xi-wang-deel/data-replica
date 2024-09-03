@@ -162,6 +162,10 @@ Indicates if contractor payouts are blocked
 Indicates if deposit refunds are blocked
 {% enddocs %}
 
+{% docs deel_public_organization__is_blocked %}
+Indicates if the organization is blocked. Mostly done by FinCrime for fraudulent activity​ or ​non-compliance​. Restricts access​ to all services and functionalities.
+{% enddocs %}
+
 {% docs deel_public_organization__credit_score_prediction %}
 Prediction whether an organization will not pay the invoice in the next 3 months. Is visible only for deel admins
 {% enddocs %}

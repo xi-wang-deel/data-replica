@@ -555,6 +555,10 @@ models:
         description: |
           {{ doc("deel_public_organization__is_deposit_refund_blocked") }}
 
+      - name: is_blocked
+        description: |
+          {{ doc("deel_public_organization__is_blocked") }}
+
       - name: credit_score_prediction
         description: |
           {{ doc("deel_public_organization__credit_score_prediction") }}
