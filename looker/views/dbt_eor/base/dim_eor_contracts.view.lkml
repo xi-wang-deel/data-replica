@@ -821,10 +821,9 @@ view: dim_eor_contracts {
   }
 
   dimension: is_ea_review_enabled {
-    hidden: yes
     type: yesno
     sql: ${TABLE}.is_ea_review_enabled ;;
-    description: ""
+    description: "Is employee agreement review flow enabled for this eor contract"
   }
 
   dimension: is_fx_contract {
