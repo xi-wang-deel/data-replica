@@ -59,8 +59,6 @@ org_new_biz_window as (--Here we'll define how many days since last payment/depo
     having
         days_since_last_payment_or_deposit >= 180
         or days_since_last_payment_or_deposit is null -- it will be null if a company never got a period of 180 days without payment
-    --Some companies has more than one window with 180 days without any payment. For cases like this, we are adding this qualify to bring the most recent one
-    qualify row_number() over (partition by organization_id order by first_payment_or_deposit desc) = 1
 ),
 
 first_prod_payments as ( -- used to identify the first invoice payments for IC and non IC products 
@@ -120,62 +118,105 @@ salesforce_enrichment as (
             else 0
         end as ic_crediting_window_length_days,
         coalesce(crediting_window_exception_days, 0) as sf_crediting_window_exception_days
-
     from
         {{ ref('int_organization_salesforce') }}
 ),
 
-final as (
+window_working as (
 
     select
         fpp.organization_id,
         se.account_id,
         se.account_owner_segment,
         se.account_owner_team,
+        sud.sales_role = 'GWC' as is_gwc,
         se.sf_crediting_window_exception_days,
+        se.standard_crediting_window_length_days,
+        se.ic_crediting_window_length_days,
+        fpp.first_payment_or_deposit,
+        first_value(fpp.first_payment_or_deposit)
+            over (partition by fpp.organization_id order by fpp.first_payment_or_deposit asc)
+            as first_payment_date,
+        first_value(fpp.ic_first_payment_or_deposit)
+            over (partition by fpp.organization_id order by fpp.ic_first_payment_or_deposit asc)
+            as first_ic_payment_date,
+        first_value(fpp.non_ic_first_payment_or_deposit)
+            over (partition by fpp.organization_id order by fpp.non_ic_first_payment_or_deposit asc)
+            as first_non_ic_payment_date,
+
+        iff(is_gwc, first_payment_date, fpp.first_payment_or_deposit)::date as all_crediting_window_start_date,
+        iff(is_gwc, first_ic_payment_date, fpp.ic_first_payment_or_deposit)::date as ic_crediting_window_start_date,
+        iff(is_gwc, first_non_ic_payment_date, fpp.non_ic_first_payment_or_deposit)::date as non_ic_crediting_window_start_date,
+
         (se.standard_crediting_window_length_days + se.sf_crediting_window_exception_days) as st_window_length_days,
         (se.ic_crediting_window_length_days + se.sf_crediting_window_exception_days) as ic_window_length_days,
-        fpp.first_payment_or_deposit::date as all_crediting_window_start,
-        fpp.ic_first_payment_or_deposit::date as ic_crediting_window_start,
-        fpp.non_ic_first_payment_or_deposit::date as non_ic_crediting_window_start,
-
         dateadd(
             day,
             st_window_length_days,
-            all_crediting_window_start
-        ) as all_crediting_window_end,
+            all_crediting_window_start_date
+        ) as all_crediting_window_end_date,
 
         dateadd(
             day,
             ic_window_length_days,
-            ic_crediting_window_start
-        ) as ic_crediting_window_end,
+            ic_crediting_window_start_date
+        ) as ic_crediting_window_end_date,
 
         dateadd(
             day,
             st_window_length_days,
-            non_ic_crediting_window_start
-        ) as non_ic_crediting_window_end,
-
-        case
-            when (all_crediting_window_start < '2024-08-01' or se.ic_crediting_window_length_days = 0) then all_crediting_window_start -- the extended IC crediting window kicks in from 1st aug 2024
-            when ic_crediting_window_start < non_ic_crediting_window_start then ic_crediting_window_start
-            when ic_crediting_window_start > non_ic_crediting_window_start then non_ic_crediting_window_start
-            when ic_crediting_window_start is not null then ic_crediting_window_start
-            else non_ic_crediting_window_start
-        end as crediting_window_start,
-
-        case -- this will have the extenion_days added to it once that field is available in salesforce 
-            when (all_crediting_window_start < '2024-08-01' or se.ic_crediting_window_length_days = 0) then all_crediting_window_end
-            when non_ic_crediting_window_start > ic_crediting_window_end or non_ic_crediting_window_start is null then ic_crediting_window_end
-            else non_ic_crediting_window_end
-        end as crediting_window_end
+            non_ic_crediting_window_start_date
+        ) as non_ic_crediting_window_end_date
 
 
     from first_prod_payments as fpp
 
         left join salesforce_enrichment as se
-            on fpp.organization_id = se.organization_id
+            on
+                fpp.organization_id = se.organization_id
+
+        left join {{ ref('int_salesforce_accounts_daily') }} as sad
+            on
+                se.account_id = sad.account_id
+                and fpp.first_payment_or_deposit::date = sad.partition_date
+        left join {{ ref('int_salesforce_users_daily') }} as sud
+            on
+                sad.account_owner_id = sud.user_id
+                and fpp.first_payment_or_deposit::date = sud.partition_date
+    -- this qualify is to remove the rows where an account has paid after not paying any invoice for 6 months
+    qualify row_number() over (partition by fpp.organization_id order by fpp.first_payment_or_deposit desc) = 1
+),
+
+final as (
+    select
+        organization_id,
+        account_id,
+        account_owner_segment,
+        account_owner_team,
+        sf_crediting_window_exception_days,
+        st_window_length_days,
+        ic_window_length_days,
+        all_crediting_window_start_date,
+        ic_crediting_window_start_date,
+        non_ic_crediting_window_start_date,
+
+        case
+            when (all_crediting_window_start_date < '2024-08-01' or ic_crediting_window_length_days = 0) then all_crediting_window_start_date -- the extended IC crediting window kicks in from 1st aug 2024
+            when ic_crediting_window_start_date < non_ic_crediting_window_start_date then ic_crediting_window_start_date
+            when ic_crediting_window_start_date > non_ic_crediting_window_start_date then non_ic_crediting_window_start_date
+            when ic_crediting_window_start_date is not null then ic_crediting_window_start_date
+            else non_ic_crediting_window_start_date
+        end as crediting_window_start,
+
+        case -- this will have the extenion_days added to it once that field is available in salesforce 
+            when (all_crediting_window_start_date < '2024-08-01' or ic_crediting_window_length_days = 0) then all_crediting_window_end_date
+            when
+                non_ic_crediting_window_start_date > ic_crediting_window_end_date or non_ic_crediting_window_start_date is null
+                then ic_crediting_window_end_date
+            else non_ic_crediting_window_end_date
+        end as crediting_window_end
+
+    from window_working
 )
 
 select * from final
