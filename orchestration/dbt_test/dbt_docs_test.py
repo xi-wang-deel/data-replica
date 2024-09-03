@@ -50,7 +50,7 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
             if file.endswith(".sql") and file.startswith(tuple(target_paths)):
                 base_name = os.path.basename(file).replace(".sql", "")
                 dir_name = os.path.dirname(file)
-                print(base_name)
+
                 if file.startswith(staging_path):
                     # Check for both .md and .yml files in the staging path
                     md_file = os.path.join(dir_name, "_field_descriptions", f"{base_name}.md")

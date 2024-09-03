@@ -5,7 +5,7 @@ models:
     config:
       group: customer_success
     description: |
-      This model aims to aggregate revenue activity by month and organization, and to establish the base metrics for churn and NRR calculation.
+      This model aggregates revenue activity by month and organization, and to establish the base metrics for churn and NRR calculation.
     columns:
       - name: unique_key
         description: |

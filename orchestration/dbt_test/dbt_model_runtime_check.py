@@ -34,6 +34,10 @@ def get_model_runtime(changed_files: list):
             model_name = os.path.basename(file).replace(ending_file_suffix, '')
             changed_model_names.append(model_name)
 
+    if not os.path.exists(run_results_path):
+        log.info("No run results file present.")
+        return
+
     with open(run_results_path, "r") as file:
         run_results = json.load(file)
 
