@@ -1,4 +1,4 @@
--- int_organization_salesforce
+-- int_organization_salesforce.sql
 
 {{ config(
     materialized = 'view',

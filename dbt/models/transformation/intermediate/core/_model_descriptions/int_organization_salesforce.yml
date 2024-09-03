@@ -30,3 +30,19 @@ models:
       - name: account_owner_segment
         description: |
           {{ doc("int_organization_salesforce__account_owner_segment") }}            
+
+      - name: company_size_segment
+        description: |
+          {{ doc("int_organization_salesforce__company_size_segment") }}
+        data_tests:
+          - accepted_values:
+              values:
+                [
+                  "1. Lower SMB: 1-50",
+                  "2. Upper SMB: 51-200",
+                  "3. MM: 201-2000",
+                  "4. Ent: 2000+",
+                  "No SF Data"
+                ]
+              config:
+                severity: warn

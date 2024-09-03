@@ -1,4 +1,4 @@
--- dim_organization.sql
+-- dim_organization
 
 {{ config(
     materialized = 'table',

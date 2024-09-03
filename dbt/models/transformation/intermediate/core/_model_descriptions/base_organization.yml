@@ -123,7 +123,7 @@ models:
 
       - name: company_size_segment
         description: |
-          {{ doc("int_golden_deel__company_size_segment") }}
+          {{ doc("int_organization_salesforce__company_size_segment") }}
 
       - name: credit_control_email
         description: |
@@ -638,4 +638,3 @@ models:
       - name: slack_node
         description: |
           {{ doc("stg_deel_public__organization_slack_settings__slack_node") }}
-
