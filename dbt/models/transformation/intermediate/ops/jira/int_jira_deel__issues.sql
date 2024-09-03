@@ -983,6 +983,12 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15074_dashboard_link,
         aifhf.customfield_15080_issue_resolution_comment,
         aifhf.customfield_15726_competitor_escalation_outcome,
+        aifhf.customfield_15624_contracts_products_consolidated,
+        try_to_number(aifhf.customfield_15625_total_number_of_contracts_at_stake) as customfield_15625_total_number_of_contracts_at_stake,
+        aifhf.customfield_15626_total_arr_value_of_upsell_cross_sell,
+        try_to_date(aifhf.customfield_15627_follow_up_reminder_date) as customfield_15627_follow_up_reminder_date,
+        aifhf.customfield_15628_reason_for_loss,
+        aifhf.customfield_15756_describe_reason_for_loss,
 
         -----data_team_project
         aifhf.data_action_taken,

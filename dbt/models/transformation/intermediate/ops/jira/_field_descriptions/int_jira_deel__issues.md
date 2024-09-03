@@ -3021,6 +3021,48 @@ Source: JIRA customfield_15726 -
 Business Owner: marina.lima@deel.com
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_15624_contracts_products_consolidated %}
+POST Project: Contract(s)/Product(s) Consolidated -
+label: Contract(s)/Product(s) Consolidated
+Source: JIRA customfield_15624 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15625_total_number_of_contracts_at_stake %}
+POST Project: Total Number of Contracts at Stake -
+label: Total Number of Contracts at Stake
+Source: JIRA customfield_15625 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15626_total_arr_value_of_upsell_cross_sell %}
+POST Project: Total ARR Value of Upsell / Cross-Sell -
+label: Total ARR Value of Upsell / Cross-Sell
+Source: JIRA customfield_15626 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15627_follow_up_reminder_date %}
+POST Project: Follow-Up Reminder Date -
+label: Follow-Up Reminder Date
+Source: JIRA customfield_15627 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15628_reason_for_loss %}
+POST Project: Reason for Loss -
+label: Reason for Loss
+Source: JIRA customfield_15628 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+          
+{% docs int_jira_deel_issues__customfield_15756_describe_reason_for_loss %}
+POST Project: If Other, please describe reason for loss here -
+label: If Other, please describe reason for loss here
+Source: JIRA customfield_15756 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__first_assigned_at %}
 Service Desk: First event where field_id = 'Assignee' -
 Source: JIRA  -assignee field first update from issue_field_history_fields - 

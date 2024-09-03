@@ -1565,6 +1565,30 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15726_competitor_escalation_outcome") }}
 
+      - name: customfield_15624_contracts_products_consolidated
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15624_contracts_products_consolidated") }}
+
+      - name: customfield_15625_total_number_of_contracts_at_stake
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15625_total_number_of_contracts_at_stake") }}
+
+      - name: customfield_15626_total_arr_value_of_upsell_cross_sell
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15626_total_arr_value_of_upsell_cross_sell") }}
+
+      - name: customfield_15627_follow_up_reminder_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15627_follow_up_reminder_date") }}
+
+      - name: customfield_15628_reason_for_loss
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15628_reason_for_loss") }}
+
+      - name: customfield_15756_describe_reason_for_loss
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15756_describe_reason_for_loss") }}
+
       - name: psd_quality_label_reason
         description: |
           {{ doc("int_jira_deel_issues__psd_quality_label_reason") }}
