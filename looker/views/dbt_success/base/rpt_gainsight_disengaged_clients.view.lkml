@@ -1,8 +1,8 @@
 view: rpt_gainsight_disengaged_clients {
   sql_table_name:
-  -- if dev -- dev_analytics.dbt_success.rpt_gainsight_disengaged_clients
-  -- if prod -- analytics.dbt_success.rpt_gainsight_disengaged_clients
-  ;;
+   -- if dev -- dev_analytics.dbt_success.rpt_gainsight_disengaged_clients
+   -- if prod -- analytics.dbt_success.rpt_gainsight_disengaged_clients
+   ;;
 
 ##################
 #---VIEW ADMIN---#
@@ -11,6 +11,9 @@ view: rpt_gainsight_disengaged_clients {
 #{
 
 ## Owner:'JULIANO_GARCIA' ;;
+## Created date:09/03/24;;
+## Updated date:09/03/24;;
+## Description:'';;
 
 #}
 
@@ -20,75 +23,84 @@ view: rpt_gainsight_disengaged_clients {
 
 #{
 
-  dimension: reporting_month {
-    type: date_month
-    sql: ${TABLE}.reporting_month ;;
-    description: "The month on which the metric is reported"
-  }
-
-  dimension: reporting_day {
-    type: date
-    sql: ${TABLE}.reporting_day ;;
-    description: "The day which the metric is reported for that month. Always the last day of the month"
-  }
-
-  dimension: sf_account_id {
+  dimension: id {
     type: string
     hidden: yes
-    sql: ${TABLE}.sf_account_id ;;
+    sql: ${TABLE}.id ;;
+    description: "Unique key representing a SF Account per month."
+  }
+
+  dimension: reporting_date {
+    type: date
+    hidden: yes
+    sql: ${TABLE}.reporting_date ;;
+    description: "The day which the metric is reported"
+  }
+
+  dimension: organization_id {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.organization_id ;;
+    description: "Deel Organization ID"
+  }
+
+  dimension: account_id {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.account_id ;;
     description: "Salesforce Account ID"
+  }
+
+  dimension: csm_segment {
+    type: string
+    hidden: yes
+    sql: ${TABLE}.csm_segment ;;
+    description: "CSM Segment defined in Salesforce"
+  }
+
+  dimension: last_month_saas_revenue {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.last_month_saas_revenue ;;
+    description: "Client's last month SaaS revenue"
   }
 
   dimension: last_activity_date {
     type: date
     sql: ${TABLE}.last_activity_date ;;
-    description: "The data taht the last engaged activity happened"
+    description: "Date of the last relevant activatity in Gainsight"
   }
 
   dimension: days_since_last_activity {
     type: number
-    value_format_name: decimal_0
     sql: ${TABLE}.days_since_last_activity ;;
-    description: "Number of days between the reporting date and the last engaged activity prior to that date"
+    description: "Number of days since the last relevant activity"
+  }
+
+  dimension: is_last_day_of_month_or_today {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_last_day_of_month_or_today ;;
+    description: "Flags if it's the last day of the month or today"
+  }
+
+  dimension: is_last_day_of_week_or_today {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_last_day_of_week_or_today ;;
+    description: "Flags if it's the last day of the week or today"
+  }
+
+  dimension: is_disengaged_30_days {
+    type: yesno
+    sql: ${TABLE}.is_disengaged_30_days ;;
+    description: "Flag is the client is clasisfied as disengaged with the 30 days definition"
   }
 
   dimension: is_disengaged {
     type: yesno
     sql: ${TABLE}.is_disengaged ;;
-    description: "Defines if that customer is considered as disengaged in the reporting month"
-  }
-
-#}
-
-##################
-#----MEASURES----#
-##################
-
-#{
-
-  measure: included_clients {
-    label: "# Active Clients"
-    description: "Number of Active clients in Gainsight. Conditions: Active in Gainsight, CSM Owned and Last month SaaS Revenue > 0"
-    sql:${sf_account_id} ;;
-    type: count_distinct
-    value_format_name: decimal_0
-  }
-
-  measure: disengaged_clients_num {
-    label: "# Disengaged Clients"
-    description: "Number of Disengaged Clients"
-    sql:${sf_account_id} ;;
-    filters: [is_disengaged : "yes"]
-    type: count_distinct
-    value_format_name: decimal_0
-  }
-
-  measure: disengaged_clients_perc {
-    label: "% Disengaged Clients"
-    description: "% of Disengaged Clients"
-    sql:${disengaged_clients_num} / nullif(${included_clients}, 0) ;;
-    type: number
-    value_format_name: percent_2
+    description: "Flag if the client is classified as disengaged with the new segment-based definiton"
   }
 
 #}
