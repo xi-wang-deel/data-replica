@@ -17,6 +17,14 @@ with pre_data as (
     from {{ ref('deel_hr_usage') }}
 ),
 
+current_workers as (
+    select
+        organization_id,
+        active_count as current_active_workers
+    from {{ ref('deel_hr_usage') }}
+    qualify row_number() over (partition by organization_id order by snapshot_date desc) = 1
+),
+
 habit_moments as ( -- This CTE is used to find the earliest setup, aha, and habit moments for each organization
     select
         organization_id,
@@ -137,6 +145,7 @@ final as (
     select
         org.organization_id,
         to_date(org.deel_hr_access_status_changed_at) as dhr_enabled_date,
+        current_workers.current_active_workers,
         habit_moments.setup_date,
         habit_moments.aha_date,
         habit_moments.habit_date,
@@ -188,6 +197,8 @@ final as (
             on org.organization_id = mud.organization_id
         left join habit_moments
             on org.organization_id = habit_moments.organization_id
+        left join current_workers
+            on org.organization_id = current_workers.organization_id
     where org.deel_hr_enabled
 )
 
