@@ -40,6 +40,7 @@ account_opportunities as (
         1 / iff(num_line_items = 0, 1, num_line_items) as product_account_multiplier,
         max(case when o.sales_qualified_date is not null then 1 else 0 end) as accounts_sales_qualified,
         max(case when o.closed_won_date is not null then 1 else 0 end) as accounts_closed_won,
+        min(o.sales_qualified_date) as first_sales_qualified_date,
         sum(oli.expected_mrr * 12) as pipeline_arr_generated,
         sum(o.sqo_closed_won_ratio_last_month * oli.expected_mrr * 12) as estimated_arr_forecast,
         sum(iff(o.stage_name = 'Closed Won', oli.expected_mrr * 12, 0)) as closed_won_arr
@@ -118,7 +119,8 @@ touchpoints_conversions as (
         -- Timestamps
         ta.touched_at,
         ta.first_contact_created_at,
-        ta.first_opportunity_created_at
+        ta.first_opportunity_created_at,
+        ao.first_sales_qualified_date
 
     from
         touchpoints_accounts as ta

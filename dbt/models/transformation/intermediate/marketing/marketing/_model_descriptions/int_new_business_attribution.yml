@@ -114,6 +114,10 @@ models:
         description: |
           {{ doc("int_new_business_attribution__first_opportunity_created_at") }}
 
+      - name: first_sales_qualified_date
+        description: |
+          {{ doc("int_new_business_attribution__first_sales_qualified_date") }}
+
       - name: account_multiplier
         description: |
           {{ doc("int_new_business_attribution__account_multiplier") }}

@@ -38,6 +38,10 @@ Timestamp when the account's first contact was created
 Timestamp when the account's first New Business opportunity was created 
 {% enddocs %}
 
+{% docs int_new_business_attribution__first_sales_qualified_date %}
+Timestamp when the account's first sales qualified opportunity was created
+{% enddocs %}
+
 {% docs int_new_business_attribution__product_account_multiplier %}
 1 / number of product line items for new business opportunities under the account in question, used to be able to sum 
 non-additive metrics in our account level attribution models
