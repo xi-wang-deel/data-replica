@@ -546,6 +546,15 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     value_format_name: usd_0
   }
 
+  measure: revenue_usd {
+    group_label: "Revenue"
+    label: "$ Revenue"
+    type: sum
+    sql: ${TABLE}."REVENUE_USD" ;;
+    description: "Total amount of revenue (SAAS + services) we receive from our customer, measured in USD."
+    value_format_name: usd_0
+  }
+
   measure: sdr_active {
     group_label: "Headcount"
     label: "# Active SDRs"
