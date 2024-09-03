@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_paid_marketing_conversions
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg
 

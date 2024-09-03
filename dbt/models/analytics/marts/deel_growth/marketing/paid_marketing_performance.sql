@@ -69,8 +69,8 @@ final as (
         conversions.pipeline_arr_open,
         conversions.closed_won_arr_forecast,
         conversions.realized_revenue,
-        conversions.estimated_sqo_arr_forecast
-
+        conversions.estimated_sqo_arr_forecast,
+        conversions.num_closed_won_d90
     from
         platform_stats
         full outer join conversions
