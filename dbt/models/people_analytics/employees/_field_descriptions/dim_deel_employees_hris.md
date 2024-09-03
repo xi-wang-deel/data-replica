@@ -379,3 +379,39 @@ The HR Business Partner (HRBP) assigned to the worker
 {% docs dim_deel_employees_hris__department_route %}
 The hierarchy structure of the departments. Each entry in the department route is called tier, that can go to 1 to 6 tiers.
 {% enddocs %}
+
+{% docs dim_deel_employees_hris__sfdc_user_id %}
+The Salesforce user ID of that worker
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__is_salesforce_user %}
+Boolean indicating if the worker is a Salesforce user
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__tenure_days %}
+How many completed days the worker is in Deel. If the worker was terminated, it indicates how many days the worker was in Deel from the start date until the termination date
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__tenure_months %}
+How many completed months the worker is in Deel. If the worker was terminated, it indicates how many months the worker was in Deel from the start date until the termination date
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__tenure_years %}
+How many completed years the worker is in Deel. If the worker was terminated, it indicates how many years the worker was in Deel from the start date until the termination date
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__finance_department %}
+In what Finance Department the worker belongs to
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__sfdc_team %}
+The Salesforce Team of the worker
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__sfdc_products %}
+The Salesforce Products of the worker
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__sfdc_sales_lead %}
+The Salesforce Sales Lead of the worker
+{% enddocs %}

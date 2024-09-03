@@ -23,14 +23,25 @@ with hris_profiles as ( -- Get spine of all HRIS profile related to Deel Org ID
         hp.first_name,
         hp.middle_name,
         hp.last_name,
-        hp.preferred_first_name,
-        hp.preferred_last_name,
-        hp.preferred_name,
+        coalesce(hp.preferred_first_name, hp.first_name) as preferred_first_name,
+        coalesce(hp.preferred_last_name, hp.last_name) as preferred_last_name,
+        coalesce(hp.preferred_name, concat(coalesce(hp.preferred_first_name, hp.first_name), ' ', coalesce(hp.preferred_last_name, hp.last_name)))
+            as preferred_name,
 
         hps.direct_manager_id as manager_hris_profile_id,
-        manager_information.preferred_name as manager_preferred_name,
-        manager_information.first_name as manager_first_name,
-        manager_information.last_name as manager_last_name,
+        coalesce(manager_information.preferred_first_name, manager_information.first_name) as manager_first_name,
+        coalesce(manager_information.preferred_last_name, manager_information.last_name) as manager_last_name,
+        coalesce(
+            manager_information.preferred_name,
+            concat(
+                coalesce(manager_information.preferred_first_name, manager_information.first_name),
+                ' ',
+                coalesce(manager_information.preferred_last_name, manager_information.last_name)
+            )
+        ) as manager_preferred_name,
+        -- manager_information.preferred_name as manager_preferred_name,
+        -- manager_information.first_name as manager_first_name,
+        -- manager_information.last_name as manager_last_name,
         manager_information.work_email as manager_work_email,
         manager_information.worker_id as manager_worker_id,
 
@@ -121,14 +132,16 @@ hris_employees as ( -- Get all HRIS employments for Deel HRIS Profiles + add add
 
 ),
 
-org_structure as ( -- Get Org Chart fields from HRIS for Deelers
+org_structure_base as (
     select
         hp.hris_profile_id,
         hp.first_name,
         hp.last_name,
         p.role_id,
-        p.created_at as position_created_at,
-        max(case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name end) as department_org,
+        max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Org Department' then ht.hris_team_name end)
+            as org_department,
+        max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Finance Department' then ht.hris_team_name end)
+            as finance_department,
         max(case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name_route end) as department_route,
         trim(split_part(department_route, '/', 1)) as department_top_level
     from {{ ref('stg_deel_public__hris_teams') }} as ht
@@ -143,9 +156,22 @@ org_structure as ( -- Get Org Chart fields from HRIS for Deelers
     where
         org.organization_id = 3536
         and p.hris_position_id is not null
-        and org.org_structure_name = 'Org Department'
+        and (org.org_structure_name = 'Org Department' or org.org_structure_name = 'Finance Department')
     group by all
-    qualify row_number() over (partition by hp.hris_profile_id order by p.created_at desc) = 1
+),
+
+org_structure as ( -- Get Org Chart fields from HRIS for Deelers
+    select
+        hris_profile_id,
+        first_name,
+        last_name,
+        role_id,
+        max(org_department) as org_department,
+        max(finance_department) as finance_department,
+        max(case when org_department is not null then department_route end) as department_route,
+        max(case when finance_department is not null then department_top_level end) as department_top_level
+    from org_structure_base
+    group by all
 ),
 
 last_hris_compensation as ( -- Get the most recent HRIS compensation record for each Deel HRIS Profile
@@ -332,6 +358,17 @@ countries as (
     from {{ ref('dim_country') }}
 ),
 
+salesforce as (
+    select
+        user_id as sfdc_user_id,
+        email,
+        sales_lead as sfdc_sales_lead,
+        team as sfdc_team,
+        products as sfdc_products
+    from {{ ref('salesforce_users') }}
+    qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
+),
+
 final as (
     select
         he.hris_profile_id,
@@ -342,6 +379,8 @@ final as (
         he.contract_id,
         he.is_primary,
         he.worker_id,
+        sf.sfdc_user_id,
+        (sf.sfdc_user_id is not null) as is_salesforce_user,
         he.preferred_first_name,
         he.preferred_last_name,
         concat(he.preferred_first_name, ' ', he.preferred_last_name) as preferred_name,
@@ -412,17 +451,36 @@ final as (
             ), false
         ) as is_worker_active,
         he.is_contract_active_now,
+        case
+            when he.start_date > current_date or he.start_date is null then 0
+            when ht.termination_end_date is null or ht.termination_end_date > current_date then datediff(day, he.start_date, current_date)
+            when ht.termination_end_date <= current_date then datediff(day, he.start_date, ht.termination_end_date)
+        end as tenure_days,
+        floor((case
+            when he.start_date > current_date or he.start_date is null then 0
+            when ht.termination_end_date is null or ht.termination_end_date > current_date then datediff(day, he.start_date, current_date)
+            when ht.termination_end_date <= current_date then datediff(day, he.start_date, ht.termination_end_date)
+        end) / 30) as tenure_months,
+        floor((case
+            when he.start_date > current_date or he.start_date is null then 0
+            when ht.termination_end_date is null or ht.termination_end_date > current_date then datediff(day, he.start_date, current_date)
+            when ht.termination_end_date <= current_date then datediff(day, he.start_date, ht.termination_end_date)
+        end) / 365) as tenure_years,
         he.contract_type_main,
         case when he.contract_type_main = 'ic' then 'contractor' else 'fte' end as type,
         null as overtime_exemption,
         ddl.parent_department,
-        org.department_org as department,
+        org.org_department as department,
+        org.finance_department,
         org.department_top_level,
         org.department_route,
         ddl.control_mapping as business_control,
         ddl.hr_business_partner,
         cf.team_name,
         he.people_list_group,
+        sf.sfdc_team,
+        sf.sfdc_products,
+        sf.sfdc_sales_lead,
         coalesce(drc.count_direct_reports >= 1, false) as is_manager,
         drc.count_direct_reports,
         he.manager_hris_profile_id,
@@ -499,7 +557,9 @@ final as (
         left join countries as coc
             on he.contract_country = coc.country_code
         left join {{ ref('dim_department_lookup') }} as ddl
-            on org.department_org = ddl.department_hr
+            on org.org_department = ddl.department_hr
+        left join salesforce as sf
+            on he.work_email = sf.email
     where he.is_primary = true
 )
 

@@ -498,3 +498,39 @@ models:
       - name: parent_department
         description: |
           {{ doc('dim_department_lookup__parent_department') }}
+
+      - name: is_salesforce_user
+        description: |
+          {{ doc('dim_deel_employees_hris__is_salesforce_user') }}
+
+      - name: tenure_days
+        description: |
+          {{ doc('dim_deel_employees_hris__tenure_days') }}
+
+      - name: sfdc_user_id
+        description: |
+          {{ doc('dim_deel_employees_hris__sfdc_user_id') }}
+
+      - name: tenure_months
+        description: |
+          {{ doc('dim_deel_employees_hris__tenure_months') }}
+
+      - name: tenure_years
+        description: |
+          {{ doc('dim_deel_employees_hris__tenure_years') }}
+
+      - name: finance_department
+        description: |
+          {{ doc('dim_deel_employees_hris__finance_department') }}
+
+      - name: sfdc_team
+        description: |
+          {{ doc('dim_deel_employees_hris__sfdc_team') }}
+
+      - name: sfdc_products
+        description: |
+          {{ doc('dim_deel_employees_hris__sfdc_products') }}
+
+      - name: sfdc_sales_lead
+        description: |
+          {{ doc('dim_deel_employees_hris__sfdc_sales_lead') }}

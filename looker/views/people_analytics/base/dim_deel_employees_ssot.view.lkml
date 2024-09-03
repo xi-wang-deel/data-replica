@@ -12,7 +12,7 @@ view: dim_deel_employees_ssot {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:07/09/24;;
-## Updated date:08/30/24;;
+## Updated date:09/03/24;;
 ## Description:'';;
 
 #}
@@ -79,10 +79,28 @@ view: dim_deel_employees_ssot {
     description: "The id of the contract"
   }
 
+  dimension: is_primary {
+    type: yesno
+    sql: ${TABLE}.is_primary ;;
+    description: ""
+  }
+
   dimension: worker_id {
     type: number
     sql: ${TABLE}.worker_id ;;
     description: "Worker ID of the hris profile"
+  }
+
+  dimension: sfdc_user_id {
+    type: string
+    sql: ${TABLE}.sfdc_user_id ;;
+    description: "The Salesforce user ID of that worker"
+  }
+
+  dimension: is_salesforce_user {
+    type: yesno
+    sql: ${TABLE}.is_salesforce_user ;;
+    description: "Boolean indicating if the worker is a Salesforce user"
   }
 
   dimension: preferred_first_name {
@@ -380,7 +398,7 @@ view: dim_deel_employees_ssot {
     description: "Start date of the person linked to the hris profile"
   }
 
-  dimension_group: contract_start_date {
+ dimension_group: contract_start_date {
     type: time
     timeframes: [
       date,
@@ -432,6 +450,24 @@ view: dim_deel_employees_ssot {
     description: "Boolean showing whether the contract is currently active or not"
   }
 
+  dimension: tenure_days {
+    type: number
+    sql: ${TABLE}.tenure_days ;;
+    description: "How many completed days the worker is in Deel. If the worker was terminated, it indicates how many days the worker was in Deel from the start date until the termination date"
+  }
+
+  dimension: tenure_months {
+    type: number
+    sql: ${TABLE}.tenure_months ;;
+    description: "How many completed months the worker is in Deel. If the worker was terminated, it indicates how many months the worker was in Deel from the start date until the termination date"
+  }
+
+  dimension: tenure_years {
+    type: number
+    sql: ${TABLE}.tenure_years ;;
+    description: "How many completed years the worker is in Deel. If the worker was terminated, it indicates how many years the worker was in Deel from the start date until the termination date"
+  }
+
   dimension: contract_type_main {
     type: string
     sql: ${TABLE}.contract_type_main ;;
@@ -468,16 +504,22 @@ view: dim_deel_employees_ssot {
     description: "The worker department"
   }
 
-    dimension: department_route {
+  dimension: finance_department {
     type: string
-    sql: ${TABLE}.department_route ;;
-    description: "The hierarchy structure of the departments. Each entry in the department route is called tier, that can go to 1 to 6 tiers."
+    sql: ${TABLE}.finance_department ;;
+    description: "In what Finance Department the worker belongs to"
   }
 
   dimension: department_top_level {
     type: string
     sql: ${TABLE}.department_top_level ;;
     description: ""
+  }
+
+  dimension: department_route {
+    type: string
+    sql: ${TABLE}.department_route ;;
+    description: "The hierarchy structure of the departments. Each entry in the department route is called tier, that can go to 1 to 6 tiers."
   }
 
   dimension: business_control {
@@ -502,6 +544,24 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.people_list_group ;;
     description: "Relates to the Group field on the people list module in Deel HR"
+  }
+
+  dimension: sfdc_team {
+    type: string
+    sql: ${TABLE}.sfdc_team ;;
+    description: "The Salesforce Team of the worker"
+  }
+
+  dimension: sfdc_products {
+    type: string
+    sql: ${TABLE}.sfdc_products ;;
+    description: "The Salesforce Products of the worker"
+  }
+
+  dimension: sfdc_sales_lead {
+    type: string
+    sql: ${TABLE}.sfdc_sales_lead ;;
+    description: "The Salesforce Sales Lead of the worker"
   }
 
   dimension: is_manager {
@@ -826,7 +886,7 @@ view: dim_deel_employees_ssot {
     type: count
     drill_fields: [detail*]
   }
-  
+
 #}
 
 }
