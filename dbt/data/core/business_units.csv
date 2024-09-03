@@ -2,11 +2,14 @@ business_unit,primary_product_code
 contractor,ic
 contractor,shd
 eor,eor
-hris_people_software,dhr
-hris_people_software,eng
-incubation,peo
+hris,eng
+peo,peo
 mobility,mob
 payroll,gp
 payroll,usp
 financial_services
 infrastructure_platform
+payroll,pysp
+payroll,payg
+deel_it,it
+hris,dhr

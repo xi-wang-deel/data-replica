@@ -9,30 +9,15 @@
     tags = ['daily', 'core']
   )
 }}
-with date_base as ( -- import month values for date spine
-    select distinct date_trunc(month, date) as date
-    from {{ ref('dim_date') }}
-    where date <= current_date()
-),
 
-region_segment_product_spine as (
+with date_spine as (
     select distinct
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment']) }} as unique_key,
+        reporting_month,
         region,
         sub_region,
         segment
-    from {{ ref('region_segment_product_values') }}
-),
-
-date_spine as (
-    select
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'rsps.region', 'rsps.sub_region', 'rsps.segment']) }} as unique_key,
-        d.date as reporting_month,
-        rsps.region,
-        rsps.sub_region,
-        rsps.segment
-    from
-        date_base as d,
-        region_segment_product_spine as rsps
+    from {{ ref('int_region_spine_monthly') }}
 ),
 
 organizations as ( -- get active organizations

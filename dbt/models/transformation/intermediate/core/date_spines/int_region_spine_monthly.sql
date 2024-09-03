@@ -10,37 +10,84 @@
 }}
 
 with organization_spine_monthly as (
-    select
-        reporting_month,
-        region,
-        sub_region,
-        segment,
-        business_unit,
-        primary_product_code
+    select distinct reporting_month
     from {{ ref('int_organization_spine_monthly') }}
-    group by all
 ),
 
-gtm_spine_monthly as (
-    select
-        reporting_month,
-        region,
-        sub_region,
-        segment,
-        business_unit,
-        primary_product_code
-    from {{ ref('int_gtm_region_product_monthly') }}
-    group by all
-),
-
-final as (
-    select *
-    from organization_spine_monthly
+regions as (
+    select distinct
+        deel_region as region,
+        sub_region
+    from {{ ref('int_country') }}
 
     union
 
-    select *
-    from gtm_spine_monthly
+    select distinct
+        deel_region as region,
+        'no_sub_region_attributed' as sub_region
+    from {{ ref('int_country') }}
+
+    union
+
+    select
+        'no_region_attributed' as region,
+        'no_sub_region_attributed' as sub_region
+    from {{ ref('int_country') }}
+),
+
+segments as (
+    select 'SMB' as segment
+    union
+    select 'MM' as segment
+    union
+    select 'ENT' as segment
+    union
+    select 'no_segment_attributed'
+),
+
+business_units as (
+    select distinct
+        business_unit,
+        primary_product_code as primary_product_code
+    from {{ ref('business_units') }}
+
+    union
+
+    select distinct
+        business_unit,
+        'no_primary_product_attributed' as primary_product_code
+    from {{ ref('business_units') }}
+
+    union
+
+    select
+        'no_business_unit_attributed' as business_unit,
+        'no_primary_product_attributed' as primary_product_code
+),
+
+distinct_combinations as (
+    select distinct
+        regions.region,
+        regions.sub_region,
+        segments.segment,
+        business_units.business_unit,
+        business_units.primary_product_code
+    from
+        regions,
+        segments,
+        business_units
+),
+
+final as (
+    select
+        oas.reporting_month,
+        dc.region,
+        dc.sub_region,
+        dc.segment,
+        dc.business_unit,
+        dc.primary_product_code
+    from organization_spine_monthly as oas
+        cross join distinct_combinations as dc
 )
 
 select

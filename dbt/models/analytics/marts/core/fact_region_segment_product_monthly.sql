@@ -10,29 +10,17 @@
   )
 }}
 
-with date_base as ( -- import month values for date spine
-    select distinct date_trunc(month, date) as date
-    from {{ ref('dim_date') }}
-    where date <= current_date()
-),
-
-region_segment_product_spine as (
-    select * from {{ ref('region_segment_product_values') }}
-),
-
-date_spine as (
+with date_spine as (
     select
-        {{ dbt_utils.generate_surrogate_key(['d.date', 'rsps.region', 'rsps.sub_region', 'rsps.segment',
-            'rsps.business_unit', 'rsps.primary_product_code']) }} as unique_key,
-        d.date,
-        rsps.region,
-        rsps.sub_region,
-        rsps.segment,
-        rsps.business_unit,
-        rsps.primary_product_code
-    from
-        date_base as d,
-        region_segment_product_spine as rsps
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment',
+            'business_unit', 'primary_product_code']) }} as unique_key,
+        reporting_month,
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code
+    from {{ ref('int_region_spine_monthly') }}
 ),
 
 -- Import CTEs
@@ -74,7 +62,7 @@ core_metrics_monthly_clean as ( -- this CTE coalesces the rollup dims and genera
 final as (
     select
         spine.unique_key,
-        spine.date as reporting_month,
+        spine.reporting_month,
         coalesce(spine.region, 'no_region_attributed') as region,
         coalesce(spine.sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(spine.segment, 'no_segment_attributed') as segment,

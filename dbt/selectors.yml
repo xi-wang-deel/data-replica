@@ -46,3 +46,14 @@ selectors:
       union:
         - method: path
           value: 'models/transformation/intermediate/core/activity_models'
+
+  - name: core_seeds
+    description: "This will run the core seeds in /dbt/data"
+    definition:
+      union:
+        - method: path
+          value: 'data/core'
+          children: true
+        - method: path
+          value: 'data/revenue_streams.csv'
+          children: true

@@ -16,10 +16,12 @@ with revenues as ( -- get all revenues records
             when frb.business_unit = 'Payroll' then 'payroll'
             when frb.business_unit = 'Mobility' then 'mobility'
             when frb.business_unit = 'Incubation' then 'incubation'
-            when frb.business_unit = 'HRIS/People Software' then 'hris_people_software'
+            when frb.business_unit = 'PEO' then 'peo'
+            when frb.business_unit = 'HRIS' then 'hris'
             when frb.business_unit = 'Financial Services' then 'financial_services'
             when frb.business_unit = 'EOR' then 'eor'
             when frb.business_unit = 'Contractor' then 'contractor'
+            when frb.business_unit = 'Deel IT' then 'deel_it'
             else 'no_business_unit_attributed'
         end as business_unit_custom,
         frb.organization_id::text as organization_id

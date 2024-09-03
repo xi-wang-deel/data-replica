@@ -5,15 +5,15 @@ IC-P,ic,contractor
 PYG-IC,ic,contractor
 SHD-A,shd,contractor
 EOR,eor,eor
-DHR,dhr,hris_people_software
-ENG,eng,hris_people_software
-DHR-P,dhr,hris_people_software
-Managed HR,dhr,hris_people_software
-HHS,dhr,hris_people_software
-Deel HR + Engage,dhr,hris_people_software
-PEO-T2,peo,incubation
-PEO-T1,peo,incubation
-PEO Implementation Fee,peo,incubation
+DHR,dhr,hris
+ENG,eng,hris
+DHR-P,dhr,hris
+Managed HR,dhr,hris
+HHS,eng,hris
+Deel HR + Engage,eng,hris
+PEO-T2,peo,peo
+PEO-T1,peo,peo
+PEO Implementation Fee,peo,peo
 MOB-EOR,mob,mobility
 MOB-SA,mob,mobility
 GP,gp,payroll
