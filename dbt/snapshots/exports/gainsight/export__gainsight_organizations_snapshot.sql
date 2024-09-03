@@ -88,7 +88,10 @@
             max_churn_month,
             max_discount_ic_end_at,
             onboarding_check_list_completed_at,
-            churn_predicted_at,
+            case
+                when churn_predicted_at::date between '1999-01-01' and '9999-01-01' then churn_predicted_at
+                else null
+            end as churn_predicted_at, --removes invalid timestamps
             created_date,
             slack_channel_name,
             slack_node,
