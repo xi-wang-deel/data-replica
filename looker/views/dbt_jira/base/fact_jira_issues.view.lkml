@@ -4954,6 +4954,73 @@ dimension_group: sla_starting_timer{
     Business Owner: marina.lima@deel.com"
   }
 
+  dimension: customfield_15624_contracts_products_consolidated {
+    type: string
+    label: "Contract(s)/Product(s) Consolidated"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15624_contracts_products_consolidated ;;
+    description: "POST Project: Contract(s)/Product(s) Consolidated -
+    label: Contract(s)/Product(s) Consolidated
+    Source: JIRA customfield_15624 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15625_total_number_of_contracts_at_stake {
+    type: number
+    label: "Total Number of Contracts at Stake"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15625_total_number_of_contracts_at_stake ;;
+    description: "POST Project: Total Number of Contracts at Stake -
+    label: Total Number of Contracts at Stake
+    Source: JIRA customfield_15625 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15626_total_arr_value_of_upsell_cross_sell {
+    type: string
+    label: "Total ARR Value of Upsell / Cross-Sell"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15626_total_arr_value_of_upsell_cross_sell ;;
+    description: "POST Project: Total ARR Value of Upsell / Cross-Sell -
+    label: Total ARR Value of Upsell / Cross-Sell
+    Source: JIRA customfield_15626 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15627_follow_up_reminder_date {
+    type: string
+    label: "Follow-Up Reminder Date"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15627_follow_up_reminder_date ;;
+    description: "POST Project: Follow-Up Reminder Date -
+    label: Follow-Up Reminder Date
+    Source: JIRA customfield_15627 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15628_reason_for_loss {
+    type: string
+    label: "Reason for Loss"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15628_reason_for_loss ;;
+    description: "POST Project: Reason for Loss -
+    label: Reason for Loss
+    Source: JIRA customfield_15628 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_15756_describe_reason_for_loss {
+    type: string
+    label: "If Other, please describe reason for loss here"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_15756_describe_reason_for_loss ;;
+    description: "POST Project: If Other, please describe reason for loss here -
+    label: If Other, please describe reason for loss here
+    Source: JIRA customfield_15756 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+
 
 #####################################
 #  Payroll Service Desk DIMENSIONS  #

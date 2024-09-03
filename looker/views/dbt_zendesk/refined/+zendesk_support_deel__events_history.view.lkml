@@ -22,7 +22,11 @@ view: +zendesk_support_deel__events_history {
 #{
 
   set: detail {
-    fields: [tickets.ticket_link, ticket_id, event_started_at_time, event_ended_at_time, avg_hs_to_handle, response_at_time, avg_hs_to_response]
+    fields: [tickets.ticket_link, ticket_id, event_started_at_time, event_starting_value_name, event_ended_at_time, event_ending_value_name,  avg_hs_to_handle, response_at_time, avg_hs_to_response]
+  }
+
+  set: detail2 {
+    fields: [tickets.ticket_link, event_starting_value_name]
   }
 
   set: cx_response_detail {
@@ -37,6 +41,38 @@ view: +zendesk_support_deel__events_history {
       action_time_in_minutes
     ]
   }
+
+
+ # set: all_fields_1 {
+ #   fields: [event_history_unique_id, ticket_id, event_assigned_agent_id, event_assigned_group_id,
+ #     tickets_field_history_unique_id, event_category, event_starting_name, event_starting_value_name,
+ #     event_ending_name, event_ending_value_name, author_name, author_role, event_assigned_group,
+ #     event_assigned_group_category, event_ticket_status, event_subcategory, event_category_activity_rank,
+ #     event_duration_in_seconds, response_time_in_seconds, is_event_category_first_activity,
+ #     is_event_category_last_activity, is_agent_ooo, is_cx_volume, event_started_at_raw, event_started_at_time, event_started_at_hour_of_day,
+ #     event_started_at_date, event_started_at_week, event_started_at_month, event_started_at_quarter, event_started_at_year,
+ #     event_ended_at_raw, event_ended_at_time, event_ended_at_date, event_ended_at_time, event_ended_at_week,
+ #     event_ended_at_month, event_ended_at_quarter, event_ended_at_year,
+ #     response_at_raw, response_at_time, response_at_date, response_at_week, response_at_month,
+ #     response_at_quarter, response_at_year,
+ #     count, date_selector, response_time_threshold_in_minutes, response_time_threshold_in_hours, response_time_threshold_in_days,
+ #     event_action_at_raw, event_action_at_time, event_action_at_date, event_action_at_week, event_action_at_month,
+ #     action_time_in_seconds, action_time_in_minutes, action_time_in_hours, is_responded_to,
+ #     event_duration_minutes_formatted, event_duration_in_minutes, event_duration_in_hours, event_duration_in_days,
+ #     response_time_in_minutes_formatted, response_time_in_minutes, response_time_in_hours, response_time_in_days,
+ #     cx_volume_status, is_cx_new_volume, is_cx_reopened_volume, is_cx_volume_rt_higher_2m, is_response_time_higher_than_threshold, is_cx_volume_rt_higher_8hs, is_cx_volume_rt_higher_24hs, cx_ticket_status, count_status_changes, count_assignee_changes, count_handlings, count_unique_reopened_tickets, count_cx_volume, count_cx_new_volume, count_cx_reopened_volume, count_new_tickets_rt_breach_higher_2m, count_tickets_breach_rt_threshold, pct_tickets_breach_rt_threshold, count_new_tickets_rt_breach_higher_8hs, count_reopened_tickets_rt_breach_higher_24hs, pct_new_tickets_breach_frt_higher_2m, pct_new_tickets_breach_frt_higher_8hs,
+ #     count_distinct_tickets, avg_minutes_to_handle, median_minutes_to_handle, avg_hs_to_handle, median_hs_to_handle,
+ #     avg_hs_to_response, median_hs_to_response,
+ #     avg_minutes_to_action, median_minutes_to_action, count_distinct_event_dates, count_distinct_agents, count_distinct_assigned_agents,
+ #     is_updated_following_7_days, is_updated_last_14_days, is_updated_last_7_weeks, is_updated_last_7_days, is_cx_updated_last_7_days, is_cx_updated_following_7_days, is_cx_updated_last_14_days, is_cx_updated_last_7_weeks
+#
+ #     ]
+ # }
+#
+ # set: status_specific_fields {
+ #   fields: [cx_volume_status, is_cx_new_volume, is_cx_reopened_volume, is_cx_volume_rt_higher_2m, is_response_time_higher_than_threshold, is_cx_volume_rt_higher_8hs, is_cx_volume_rt_higher_24hs, cx_ticket_status, count_status_changes, count_assignee_changes, count_unique_reopened_tickets, count_cx_volume, count_cx_new_volume, count_cx_reopened_volume, count_new_tickets_rt_breach_higher_2m, count_tickets_breach_rt_threshold, pct_tickets_breach_rt_threshold, count_new_tickets_rt_breach_higher_8hs, count_reopened_tickets_rt_breach_higher_24hs, pct_new_tickets_breach_frt_higher_2m, pct_new_tickets_breach_frt_higher_8hs
+ #     ]
+ # }
 
 #}
 
@@ -468,7 +504,7 @@ view: +zendesk_support_deel__events_history {
     type: number
     group_label: "Handling Metrics (only for 'handling' events)"
     label: "Median minutes to Handle"
-    sql: median(case when event_category = 'handling' then ${event_duration_in_minutes} end);;
+    sql: median(${event_duration_in_minutes});;
     drill_fields: [detail*]
     description: "Median minutes between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)"
     value_format_name: duration_minutes
@@ -528,23 +564,23 @@ view: +zendesk_support_deel__events_history {
     description: "Count distinct dates for the cases filtered"
   }
 
-  measure: count_distinct_agents {
-    label: "Count Distinct Agents"
-    type: count_distinct
-    sql: ${author_user_id} ;;
-    filters: {
-      field: author_role
-      value: "agent"
-    }
-    drill_fields: [tickets.ticket_detail*]
-    description: "Count distinct cases where user role is agent"
-  }
+ #measure: count_distinct_agents {
+ #  label: "Count Distinct Agents"
+ #  type: count_distinct
+ #  sql: ${author_user_id} ;;
+ #  filters: {
+ #    field: author_role
+ #    value: "agent"
+ #  }
+ #  drill_fields: [tickets.ticket_detail*]
+ #  description: "Count distinct cases where user role is agent"
+ #}
 
   measure: count_distinct_assigned_agents {
     label: "Count Distinct Assigned Agents"
     type: count_distinct
     sql: ${event_assigned_agent_id} ;;
-    drill_fields: [ticket_id , agent.name]
+    drill_fields: [detail2*]
     description: "Count distinct assigned agents"
   }
 

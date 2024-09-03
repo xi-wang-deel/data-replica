@@ -92,6 +92,10 @@ view: +tickets {
     fields: [ticket_link, created_date, status, via_channel, requester.name, subject, assignee.name, groups.name, custom_root_cause_support ]
   }
 
+  set: first_solved_detail_hs {
+    fields: [ticket_link , status, created_time, ex_hours_to_first_solve ]
+  }
+
   set: HRX_ticket_detail {
     fields: [
       ticket_link,
@@ -206,12 +210,6 @@ view: +tickets {
     ]
   }
 
- #set: l2_csat_score {
- #  fields: [
- #    ticket_link,created_date, status, via_channel, requester.name, subject, assignee.name, groups.name,
- #    l2_csat_score, l2_csat_follow_up_answer, l2_csat_agent_email
- #  ]
- #}
 
   #}
 
@@ -332,14 +330,14 @@ view: +tickets {
     description: "Dynamic timeframe allowing date agregation in filters - resolution date."
   }
 
-  parameter: name_select {
-    type: string
-  }
+ # parameter: name_select {
+ #   type: string
+ # }
 
-  dimension: sample_trigger {
-    sql: random();;
-    description: "Custom Randomizer to get a sample of tickets"
-  }
+ # dimension: sample_trigger {
+ #   sql: random();;
+ #   description: "Custom Randomizer to get a sample of tickets"
+ # }
 
   ########################## Cohort CX EndUser Ager - LifeCycle Tickets ###############
   dimension: months_since_user_created{
@@ -378,6 +376,28 @@ view: +tickets {
             NULL
           {% endif %} ;;
     value_format: "0"
+  }
+
+
+  parameter: first_solved_threshold_in_minutes {
+    type: number
+    group_label: "First Solved Thresholds"
+    label: "1 - First Solved Threshold (Minutes)"
+    description: "Enter the threshold for First Resolved in minutes. Please input an integer value."
+  }
+
+  parameter: first_solved_threshold_in_hours {
+    type: number
+    group_label: "First Solved Thresholds"
+    label: "2 - First Solved Threshold (Hours)"
+    description: "Enter the threshold for First Solved in hours. Please input an integer value."
+  }
+
+  parameter: first_solved_threshold_in_days {
+    type: number
+    group_label: "First Solved Thresholds"
+    label: "3 - First Solved Threshold (Days)"
+    description: "Enter the threshold for First Solved in days. Please input an integer value."
   }
 
 
@@ -989,37 +1009,6 @@ view: +tickets {
     description: "True if ticket is in 'deleted' status"
   }
 
-  dimension: is_zd_norah_resolved {
-    group_label: "CX dimensions"
-    type: yesno
-    hidden:  yes
-    sql: ${is_solved} = true and ${is_norah} = true and ${zd_jira_links.ticket_id} is null ;;
-    description: "Tickets Resolved in ZD (not Escalated). Tickets have 'norah' tag but no JIRA issues linked"
-  }
-
-  dimension: is_jira_norah_resolved {
-    group_label: "CX dimensions"
-    type: yesno
-    hidden:  yes
-    sql: ${is_solved} = true and ${is_norah} = true and ${zd_jira_links.ticket_id} is not null ;;
-    description: "Tickets Resolved in Jirah (Escalated). Tickets have 'norah' tag & have JIRA issues linked"
-  }
-
-  dimension: is_norah_first_touch_solved {
-    group_label: "CX dimensions"
-    type: yesno
-    sql: ${is_zd_norah_resolved} = true and ${tickets_history_fact.number_of_distinct_assignees} >= 2 ;;
-    description: "Ticket is solved after only one response from EX specialist. Tickest have 'norah' tag & only 1 agent responded before the ticket was solved"
-  }
-
- #dimension: is_l1_escalated_to_any_team {
- #  label: "Is L1 Escalated to any Team (CX Country Specs Or L2 External Teams)"
- #  group_label: "CX dimensions"
- #  type: yesno
- #  sql: ${has_tag_l1_escalated_to_l2_support} = 'Yes' or ${is_cx_escalated_l1_to_l2} = 'Yes';;
- #  description: "True if any CX tickets has any escalation tag . These tickets have any of the following tags: 'escalated_to_l2_support' or any external teams Escalation tag ('escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult',  'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx', 'escalate_to_emp_exp', 'sent_to_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', pop_request_dlocal')."
- #}
-
   dimension: hours_between_escalated_to_l2_support_and_first_solved {
     hidden: yes
     label: "Minutes between Ticket escalated to L2 Support and First Solved"
@@ -1503,7 +1492,8 @@ view: +tickets {
   }
 
   dimension_group: ex_first_resolution {
-    group_label: "HRX dimensions"
+    group_label: "First Solve"
+    label: "First Solved At"
     type: time
     datatype: timestamp
     timeframes: [
@@ -1516,7 +1506,7 @@ view: +tickets {
       year
     ]
     sql: coalesce(${tickets_history_fact.first_solved_raw},${tickets_history_fact.first_closed_raw}) ;;
-    description: "Date of ticket being solved or closed for the first time by EX team."
+    description: "Date of ticket being solved or closed for the first time."
   }
 
   dimension_group: ex_first_response {
@@ -1605,165 +1595,6 @@ view: +tickets {
     sql: convert_timezone(${assignee.standard_timezone}, ${tickets_history_fact.first_response_raw}) ;;
     description: "Time when the ticket was first responded to in the timezone of the current assignee"
   }
-
-# dimension_group: csat_cohort_week_number {
-#   group_label: "CX CSAT"
-#   type: duration
-#   intervals: [week]
-#   sql_start: ${csat_cohort_starting_flag_raw};;
-#   sql_end: ${created_raw};;
-#   description: "The week age between the Agent finished Oboarding and the tickets creation"
-# }
-
-# dimension: csat_agent_cohort_flag_solved {
-#   group_label: "CX CSAT"
-#   type: yesno
-#   sql:  ${TABLE}.csat_cohort_starting_flag > ${tickets_history_fact.solved_raw};;
-#   description: "True if Cohort starting timestamp for agent who received the CSAT is before the ticket was solved(3 weeks bandwith)"
-# }
-
-
-# measure: count_l2_csat_responses {
-#   group_label: "L2 CSAT"
-#   type: sum
-#   sql: case when ${l2_csat_score} is not null then 1 else 0 end ;;
-#   drill_fields: [l2_csat_score*]
-# }
-
-# measure: avg_l2_csat_score {
-#   group_label: "L2 CSAT"
-#   type: average
-#   sql: ${l2_csat_score} ;;
-#   value_format_name: decimal_1
-#   drill_fields: [l2_csat_score*]
-# }
-
-# measure: pct_l2_csat_responses {
-#   group_label: "L2 CSAT"
-#   label: "% L2 CSAT response rate"
-#   type: number
-#   sql: ${count_l2_csat_responses} / nullif(${count}, 0) ;;
-#   value_format_name: percent_1
-#   drill_fields: [l2_csat_score*]
-# }
-
-# dimension: is_l2_csat_score_1_or_2 {
-#   group_label: "L2 CSAT"
-#   type: yesno
-#   hidden: yes
-#   sql: ${l2_csat_score} in ('1','2');;
-#   drill_fields: [l2_csat_score*]
-#   description: "Flags if L2 Csat score is negative"
-# }
-
-# dimension: is_l2_csat_score_3 {
-#   group_label: "L2 CSAT"
-#   type: yesno
-#   hidden: yes
-#   sql: ${l2_csat_score} in ('3');;
-#   drill_fields: [l2_csat_score*]
-#   description: "Flags if L2 Csat score is neutral"
-# }
-
-
-# dimension: is_l2_csat_score_4_or_5 {
-#   group_label: "L23 CSAT"
-#   type: yesno
-#   hidden: yes
-#   sql: ${l2_csat_score} in ('4','5');;
-#   drill_fields: [l2_csat_score*]
-#   description: "Flags if L2 Csat score is positive"
-# }
-
-# dimension: is_l2_csat_non_positive {
-#   group_label: "L2 CSAT"
-#   type: yesno
-#   hidden: yes
-#   sql: ${l2_csat_score} in ('1', '2', '3');;
-#   drill_fields: [score_detail*]
-#   description: "Count tickets with CSAT score of 1, 2 or 3"
-# }
-
-# measure: count_l2_csat_score_1_or_2  {
-#   group_label: "L2 CSAT"
-#   label: "Count L2 w/Csat 1 or 2"
-#   type: count_distinct
-#   filters: {
-#     field: is_l2_csat_score_1_or_2
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [l2_csat_score*]
-#   description: "Counts if L2 Csat score is negative"
-# }
-
-# measure: count_l2_csat_score_3  {
-#   group_label: "L2 CSAT"
-#   label: "Count L2 w/Csat 3"
-#   type: count_distinct
-#   filters: {
-#     field: is_l2_csat_score_3
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [l2_csat_score*]
-#   description: "Counts if L2 Csat score is neutral"
-# }
-
-# measure: count_l2_csat_score_4_or_5  {
-#   group_label: "L2 CSAT"
-#   label: "Count L2 w/Csat 4 or 5"
-#   type: count_distinct
-#   filters: {
-#     field: is_l2_csat_score_4_or_5
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [l2_csat_score*]
-#   description: "Counts if L3 Csat score is positive"
-# }
-
-# measure: count_l2_csat_score_1_2_or_3  {
-#   group_label: "L2 CSAT"
-#   label: "Count L2 w/Csat Non-Positive (1,2,3)"
-#   type: count_distinct
-#   filters: {
-#     field: is_l2_csat_non_positive
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [score_detail*]
-#   description: "Count distinct tickets with CSAT score of 1, 2 or 3"
-# }
-
-
-# measure: avg_l2_csat_score_negative {
-#   group_label: "L2 CSAT"
-#   label: "Avg % L2 w/Csat 1 or 2"
-#   value_format_name: percent_1
-#   type: number
-#   sql: ${count_l2_csat_score_1_or_2}/nullif(${count_l2_csat_responses},0) ;;
-#   drill_fields: [l2_csat_score*]
-# }
-
-# measure: avg_l2_csat_score_neutral {
-#   group_label: "L2 CSAT"
-#   label: "Avg % L2 w/Csat 3"
-#   value_format_name: percent_1
-#   type: number
-#   sql: ${count_l2_csat_score_3}/nullif(${count_l2_csat_responses},0) ;;
-#   drill_fields: [l2_csat_score*]
-# }
-
-# measure: avg_l2_csat_score_positive {
-#   group_label: "L2 CSAT"
-#   label: "Avg % L2 w/Csat 4 or 5"
-#   value_format_name: percent_1
-#   type: number
-#   sql: ${count_l2_csat_score_4_or_5}/nullif(${count_l2_csat_responses},0) ;;
-#   drill_fields: [l2_csat_score*]
-# }
-
 
 
   ################################################################################################
@@ -2098,13 +1929,6 @@ view: +tickets {
   }
 
 ###############
-  #measure: escalation_rate {
-  #  group_label: "CX measures"
-  #  type: number
-  #  value_format: "0.00%"
-  #  sql: ${count_solved_escalated_tickets} / (${count_solved_escalated_tickets} + ${count_solved_not_escalated_tickets} + ${count_not_solved_tickets});;
-  #  drill_fields: [ticket_detail*]
-  #}
 
   measure: escalation_rate2 {
     label: "Escalation Rate (CX to L2)"
@@ -2665,18 +2489,18 @@ view: +tickets {
     description: "Percentage of tickets that took less than 24 hours from initially assigned to solved or closed "
   }
 
-  measure: my_avg_days_to_solve {
-    type: average
-    sql: CASE WHEN ${assignee.name} = {% parameter name_select %} THEN ${days_to_solve}
-      ELSE NULL END ;;
-    value_format_name: decimal_2
-    filters: {
-      field: is_solved
-      value: "Yes"
-    }
-    drill_fields: [response_detail*]
-    description: "Average days to solve for assignee name selected"
-  }
+  #measure: my_avg_days_to_solve {
+  #  type: average
+  #  sql: CASE WHEN ${assignee.name} = {% parameter name_select %} THEN ${days_to_solve}
+  #    ELSE NULL END ;;
+  #  value_format_name: decimal_2
+  #  filters: {
+  #    field: is_solved
+  #    value: "Yes"
+  #  }
+  #  drill_fields: [response_detail*]
+  #  description: "Average days to solve for assignee name selected"
+  #}
 
   measure: avg_hs_to_first_assigment {
     type: average
@@ -2946,143 +2770,7 @@ view: +tickets {
 ##############################################################
 #                         CX MEASURES                        #
 ##############################################################
-# measure: count_agent_csat_responses {
-#   type: count_distinct
-#   group_label: "CX CSAT"
-#   sql: case
-#           when ${agent_csat_score} is not null then ${id}
-#        end ;;
-#   drill_fields: [score_detail*]
-#   description: "Count tickets with CSAT score"
-# }
 
-# dimension: is_agent_csat_score_1_or_2 {
-#   group_label: "CX CSAT"
-#   type: yesno
-#   hidden: yes
-#   sql: ${agent_csat_score} in ('1','2');;
-#   drill_fields: [score_detail*]
-#   description: "Count tickets with CSAT score of 1 or 2"
-# }
-
-# dimension: is_agent_csat_score_3 {
-#   group_label: "CX CSAT"
-#   type: yesno
-#   hidden: yes
-#   sql: ${agent_csat_score} in ('3');;
-#   drill_fields: [score_detail*]
-#   description: "Count tickets with CSAT score of 3"
-# }
-
-# dimension: is_agent_csat_score_4_or_5 {
-#   group_label: "CX CSAT"
-#   type: yesno
-#   hidden: yes
-#   sql: ${agent_csat_score} in ('4','5');;
-#   drill_fields: [score_detail*]
-#   description: "Count tickets with CSAT score of 4 or 5"
-# }
-
-# dimension: is_agent_csat_non_positive {
-#   group_label: "CX CSAT"
-#   type: yesno
-#   hidden: yes
-#   sql: ${agent_csat_score} in ('1', '2', '3');;
-#   drill_fields: [score_detail*]
-#   description: "Count tickets with CSAT score of 1, 2 or 3"
-# }
-
-# measure: count_agent_csat_score_1_or_2  {
-#   group_label: "CX CSAT"
-#   label: "Count CX w/Csat 1 or 2"
-#   type: count_distinct
-#   filters: {
-#     field: is_agent_csat_score_1_or_2
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [score_detail*]
-#   description: "Count distinct tickets with CSAT score of 1 or 2"
-# }
-
-# measure: count_agent_csat_score_3  {
-#   group_label: "CX CSAT"
-#   label: "Count CX w/Csat 3"
-#   type: count_distinct
-#   filters: {
-#     field: is_agent_csat_score_3
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [score_detail*]
-#   description: "Count distinct tickets with CSAT score of 3"
-# }
-
-# measure: count_agent_csat_score_4_or_5  {
-#   group_label: "CX CSAT"
-#   label: "Count CX w/Csat 4 or 5"
-#   type: count_distinct
-#   filters: {
-#     field: is_agent_csat_score_4_or_5
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [score_detail*]
-#   description: "Count distinct tickets with CSAT score of 4 or 5"
-# }
-
-# measure: count_agent_csat_score_1_2_or_3  {
-#   group_label: "CX CSAT"
-#   label: "Count CX w/Csat Non-Positive (1,2,3)"
-#   type: count_distinct
-#   filters: {
-#     field: is_agent_csat_non_positive
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [score_detail*]
-#   description: "Count distinct tickets with CSAT score of 1, 2 or 3"
-# }
-
-# measure: avg_agent_csat_score_negative {
-#   group_label: "CX CSAT"
-#   label: "% CX w/Csat 1 or 2"
-#   value_format: "0.00\%"
-#   type: number
-#   sql: 1.00 * ${count_agent_csat_score_1_or_2}/nullif(${count_agent_csat_responses},0) * 100 ;;
-#   drill_fields: [score_detail*]
-#   description: "Percentage total tickets with CSAT score of 1 or 2"
-# }
-
-# measure: avg_agent_csat_score_neutral {
-#   group_label: "CX CSAT"
-#   label: "% CX w/Csat 3"
-#   value_format: "0.00\%"
-#   type: number
-#   sql: 1.00 * ${count_agent_csat_score_3}/nullif(${count_agent_csat_responses},0) * 100 ;;
-#   drill_fields: [score_detail*]
-#   description: "Percentage total tickets with CSAT score of 3"
-# }
-
-# measure: avg_agent_csat_score_positive {
-#   group_label: "CX CSAT"
-#   label: "% CX w/Csat 4 or 5"
-#   value_format: "0.00\%"
-#   type: number
-#   sql: 1.00 * ${count_agent_csat_score_4_or_5}/nullif(${count_agent_csat_responses},0) * 100 ;;
-#   drill_fields: [score_detail*]
-#   description: "Percentage total tickets with CSAT score of 4 or 5"
-# }
-
-# measure: avg_agent_csat_non_positive {
-#   group_label: "CX CSAT"
-#   label: "% CX w/Csat Non-Positive (1,2,3)"
-#   value_format: "0.00\%"
-#   type: number
-#   sql: 1.00 * ${count_agent_csat_score_1_2_or_3}/nullif(${count_agent_csat_responses},0) * 100 ;;
-#   drill_fields: [score_detail*]
-#   description: "Percentage total tickets with CSAT score of 1, 2 or 3"
-# }
 
   dimension: is_dts_difficult {
     group_label: "CX DTS"
@@ -3452,21 +3140,23 @@ view: +tickets {
   }
 
   measure: ex_avg_hours_to_first_solve {
-    group_label: "HRX measures"
+    group_label: "First Solve"
+    label: "Avg Hs to First Solved"
     type: average
     sql: ${ex_hours_to_first_solve} ;;
     value_format_name: duration_hours
     drill_fields: [response_detail*]
-    description: "AVG Time in hours from first response from EX to ticket being solved for the first time."
+    description: "AVG Time in hours from ticket created to ticket being solved for the first time."
   }
 
   measure: ex_median_hours_to_first_solve {
-    group_label: "HRX measures"
+    group_label: "First Solve"
+    label: "Median Hs to First Solved"
     type: number
     sql: median(${ex_hours_to_first_solve}) ;;
     value_format_name: duration_hours
     drill_fields: [response_detail*]
-    description: "Median Time in hours from first response from EX to ticket being solved for the first time."
+    description: "Median Time in hours from ticket created to ticket being solved for the first time."
   }
 
   measure: ex_median_hours_to_solve {
@@ -3827,8 +3517,8 @@ view: +tickets {
 
 # measures - first solved inside/outside SLA
   measure: ex_count_first_solved_inside_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct first solved inside SLA"
+    group_label: "First Solve"
+    label: "Count Distinct First Solved inside SLA (48hs)"
     type: count_distinct
     filters: {
       field: ex_is_first_solved_inside_sla
@@ -3840,8 +3530,8 @@ view: +tickets {
   }
 
   measure: ex_count_first_solved_outside_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct first solved outside SLA"
+    group_label: "First Solve"
+    label: "Count Distinct First Solved outside SLA (48hs)"
     type: count_distinct
     filters: {
       field: ex_is_first_solved_inside_sla
@@ -3853,8 +3543,8 @@ view: +tickets {
   }
 
   measure: ex_pct_first_solved_inside_sla {
-    group_label: "HRX measures"
-    label: "% first solved inside SLA"
+    group_label: "First Solve"
+    label: "% First Solved inside SLA(48hs)"
     type: number
     sql: 1.00 * ${ex_count_first_solved_inside_sla}/(coalesce(${ex_count_first_solved_inside_sla}, 0) + coalesce(${ex_count_first_solved_outside_sla},0)) ;;
     drill_fields: [ticket_detail*]
@@ -3862,12 +3552,32 @@ view: +tickets {
   }
 
   measure: ex_pct_first_solved_outside_sla {
-    group_label: "HRX measures"
-    label: "% first solved outside SLA"
+    group_label: "First Solve"
+    label: "% First Solved outside SLA(48hs)"
     type: number
     sql: 1.00 * ${ex_count_first_solved_outside_sla}/(coalesce(${ex_count_first_solved_inside_sla}, 0) + coalesce(${ex_count_first_solved_outside_sla},0)) ;;
     drill_fields: [ticket_detail*]
     value_format_name: percent_1
+  }
+
+  measure: count_tickets_breach_first_solved_threshold {
+    group_label: "First Solve"
+    label: "Count Tickets Breach First Solved Threshold Parameter"
+    type: count_distinct
+    filters:  [ex_is_first_solved_higher_than_threshold: "Yes"]
+    sql: ${ticket_link} ;;
+    drill_fields: [first_solved_detail_hs*]
+    description: "Count tickets where response time for CX Interaction is higher than threshold Parameter"
+  }
+
+  measure: pct_tickets_breach_first_solved_threshold {
+    group_label: "First Solve"
+    label: "% Tickets Breach First Solved Threshold Parameter "
+    type: number
+    value_format_name: percent_2
+    sql: ${count_tickets_breach_first_solved_threshold}/nullif(${count},0);;
+    drill_fields: [first_solved_detail_hs*]
+    description: "Percentage of tickets where First Solved is higher than threshold Parameter"
   }
 
 ### TIME FROM Incident TO INcident ASSIGNED ###
@@ -4053,11 +3763,21 @@ view: +tickets {
   }
 
   dimension: ex_hours_to_first_solve {
-    group_label: "HRX dimensions"
+    group_label: "First Solve"
+    label: "Hs to First Solve"
     type: number
     sql: datediff(minute, ${created_time}, ${ex_first_resolution_time}) / 60  ;;
     description: "Time in hours from ticket created to ticket being solved for the first time."
     value_format_name: duration_hours
+  }
+
+  dimension: ex_minutes_to_first_solve {
+    group_label: "First Solve"
+    label: "Minutes to First Solve"
+    type: number
+    sql: datediff(minute, ${created_time}, ${ex_first_resolution_time})  ;;
+    description: "Time in minutes from ticket created to ticket being solved for the first time."
+    value_format_name: duration_minutes
   }
 
  dimension: ex_is_one_touch_solved {
@@ -4110,10 +3830,18 @@ view: +tickets {
   }
 
   dimension: ex_is_first_solved_inside_sla {
-    group_label: "HRX dimensions"
+    group_label: "First Solve"
+    label: "Is First Solved below 48hs?"
     type: yesno
     sql: ${ex_hours_to_first_solve} <= 48;;
-    description: "EX ticket is solved for the first time within SLA (48h)."
+    description: " ticket is solved for the first time within SLA (48h)."
+  }
+
+  dimension: ex_is_first_solved_higher_than_threshold {
+    hidden: yes
+    type: yesno
+    sql:(${ex_minutes_to_first_solve} > coalesce({% parameter first_solved_threshold_in_minutes %}, {% parameter first_solved_threshold_in_hours %}*60, {% parameter first_solved_threshold_in_days %}*24*60)) ;;
+    description: "True if response time for First Solve is higher than threshold Parameter"
   }
 
   dimension: ex_hours_from_created_or_escalated_to_now {
@@ -4972,139 +4700,7 @@ view: +tickets {
     description: "Percentage of tickets with tags ('escalated_to_l2_support','escalated_to_payroll', 'escalated_to_employee_exp', 'jira_escalated', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult',  'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
   }
 
-  measure: count_zd_norah_resolved {
-    group_label: "CX measures"
-    label: "Count Norah tickets resolved in ZD"
-    type: count_distinct
-    filters: {
-      field: is_zd_norah_resolved
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count Norah tickets resolved in ZD"
-  }
 
-  measure: count_jira_norah_resolved {
-    group_label: "CX measures"
-    label: "Count Norah tickets resolved in JIRA"
-    type: count_distinct
-    filters: {
-      field: is_jira_norah_resolved
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count Norah tickets resolved in JIRA"
-  }
-
-
-  measure: norah_zd_resolution_rate {
-    group_label: "CX measures"
-    label: "% Norah Tickets Resolved in ZD"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_zd_norah_resolved}/nullif(${count_zd_norah_resolved}+ ${count_jira_norah_resolved},0) * 100 ;;
-    drill_fields: [ticket_detail*]
-  }
-
-###########   CSATS    ######################
-
-# measure: csat_resolved_question_answer_yes {
-#   group_label: "CX CSAT"
-#   type: count
-#   filters: [csat_resolved_question_answer: "Yes"]
-#   drill_fields: [score_detail*]
-# }
-
-# measure: csat_resolved_question_answer_no {
-#   group_label: "CX CSAT"
-#   type: count
-#   filters: [csat_resolved_question_answer: "No"]
-#   drill_fields: [score_detail*]
-# }
-
-# measure: csat_resolved_question_answer_offered {
-#   group_label: "CX CSAT"
-#   type: count
-#   filters: [csat_resolved_question_seen: "Yes"]
-#   drill_fields: [score_detail*]
-# }
-
-# measure: csat_resolved_rate {
-#   group_label: "CX CSAT"
-#   label: " CSAT Resolved Rate"
-#   value_format: "0.00\%"
-#   type: number
-#   sql:(${csat_resolved_question_answer_yes}+${csat_resolved_question_answer_no})/nullif(${csat_resolved_question_answer_offered},0) * 100 ;;
-#   drill_fields: [score_detail*]
-#   description: "Answered / Total Offered"
-# }
-
-# measure: csat_reconnect_question_answer_yes {
-#   group_label: "CX CSAT"
-#   type: count
-#   filters: [csat_reconnect_question_answer: "Yes"]
-#   drill_fields: [score_detail*]
-# }
-
-# measure: csat_reconnect_question_answer_no {
-#   group_label: "CX CSAT"
-#   type: count
-#   filters: [csat_reconnect_question_answer: "No"]
-#   drill_fields: [score_detail*]
-# }
-
-# measure: csat_reconnect_question_answer_offered {
-#   group_label: "CX CSAT"
-#   type: count
-#   filters: [csat_reconnect_question_seen: "Yes"]
-#   drill_fields: [score_detail*]
-# }
-
-# measure: csat_reconnect_rate {
-#   group_label: "CX CSAT"
-#   label: " CSAT reconnect Rate"
-#   value_format: "0.00\%"
-#   type: number
-#   sql:(${csat_reconnect_question_answer_yes}+${csat_reconnect_question_answer_no})/nullif(${csat_reconnect_question_answer_offered},0) * 100 ;;
-#   drill_fields: [score_detail*]
-#   description: "Answered / Total Offered"
-# }
-
-# measure: csat_cohere_offered {
-#   group_label: "CX CSAT"
-#   type: count
-#   filters: [cohere_csat_status: "Offered"]
-#   drill_fields: [score_detail*]
-# }
-
-# measure: csat_cohere_replied {
-#   group_label: "CX CSAT"
-#   type: count
-#   filters: [cohere_csat_status: "Replied"]
-#   drill_fields: [score_detail*]
-# }
-
-# measure: csat_cohere_repsonse_rate {
-#   group_label: "CX CSAT"
-#   label: "CSAT Cohere Response Rate"
-#   value_format: "0.00\%"
-#   type: number
-#   sql:(${csat_cohere_replied})/nullif(${csat_cohere_replied}+ ${csat_cohere_offered},0) * 100 ;;
-#   drill_fields: [score_detail*]
-#   description: "Answered / Total Offered"
-# }
-
-# measure: csat_overall_response_rate {
-#   group_label: "CX CSAT"
-#   label: " CSAT Overall Response Rate"
-#   value_format: "0.00\%"
-#   type: number
-#   sql:${csat_cohere_replied}/nullif(${csat_resolved_question_answer_offered}-${csat_reconnect_question_answer_yes},0) * 100 ;;
-#   drill_fields: [score_detail*]
-#   description: "CSAT Cohere Response Rate / ( CSAT Resolved Question Total Offered - CSAT Reconnect answered 'Yes') * 100"
-# }
 
   measure: avg_minutes_to_first_status_update {
     type: average

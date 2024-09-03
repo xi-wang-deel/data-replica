@@ -109,15 +109,15 @@ explore: tickets {
   sql_always_where: ${is_deleted} = FALSE;;
   #extension: required
 
- join: zendesk_support_deel__events_history_handling {
-  from: zendesk_support_deel__events_history
-   view_label: "Handling History"
-   type: left_outer
-   sql_on: ${tickets.id} = ${zendesk_support_deel__events_history_handling.ticket_id}
-           and ${zendesk_support_deel__events_history_handling.event_category} = 'handling';;
-    #fields: [ALL_FIELDS*, -is_cx_volume ......]
-   relationship: one_to_many
- }
+  join: zendesk_support_deel__events_history_handling {
+   from: zendesk_support_deel__events_history
+    view_label: "Handling History"
+    type: left_outer
+    sql_on: ${tickets.id} = ${zendesk_support_deel__events_history_handling.ticket_id}
+            and ${zendesk_support_deel__events_history_handling.event_category} = 'handling';;
+    relationship: one_to_many
+  # fields: [zendesk_support_deel__events_history_handling.all_fields_1*, -zendesk_support_deel__events_history_handling.status_specific_fields*]
+  }
 
   join: zendesk_support_deel__events_history_status {
     from:  zendesk_support_deel__events_history
