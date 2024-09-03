@@ -37,3 +37,5 @@ sources:
       - name: employment_payroll_settings
       - name: deel_liabilities_reports
       - name: deel_liabilities_report_items
+      - name: liabilities_calendars
+      - name: liabilities_calendar_items
