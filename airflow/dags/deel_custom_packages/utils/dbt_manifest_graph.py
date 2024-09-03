@@ -37,6 +37,7 @@ class NodeDeps(BaseModel):
 # create base class for node config
 class NodeConfig(BaseModel):
     materialized: Optional[DbtMaterializationType] = None
+    severity: str = None
 
 
 # create base class for Node model
@@ -48,6 +49,7 @@ class Node(BaseModel):
     depends_on: Optional[NodeDeps] = None
     config: NodeConfig
     group: Any = None
+    meta: Any = {}
 
 
 class Group(BaseModel):

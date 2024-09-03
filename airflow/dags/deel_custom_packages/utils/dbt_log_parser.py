@@ -34,11 +34,7 @@ class ManifestProcessor:
         # Create a DataFrame from the data
         df = pd.DataFrame(self.data)
 
-        # Split the 'description' column by newline characters into separate columns
-        description_split = df["description"].str.split("\n", expand=True)
-
-        # Extract the 'Data owner' and 'Slack ID' values from the split 'description' column
-        slack_id_split = description_split[1].str.split(": ", expand=True)
+        # Extract Data owners (Slack Group IDs) from group config
         team_groups = {}
         for group in self.groups:
             slack_group_id = group["owner"]["slack_group_id"]
@@ -47,7 +43,6 @@ class ManifestProcessor:
 
         # Assign the extracted values to new columns in the DataFrame
         df["model_owner"] = df["group"].map(team_groups).fillna(df["group"])
-        df["slack_id"] = slack_id_split[1]
         df["depends_on"] = df["depends_on"].apply(
             lambda x: x[0] if len(x) > 0 else None
         )
@@ -67,16 +62,6 @@ class ManifestProcessor:
                     df2.at[index, "slack_id_2"] = str(slack_id)
                 except IndexError:
                     pass
-        return df2
-
-    def merge_slack_ids(self, df2, default_value: str = "C06BXR86VJ7"):
-        # set value for all slack alerts to be the default value which is for data-pipeline-error-alerts channel
-        df2["slack_id"] = default_value
-
-        df2 = df2[
-            ["unique_id", "node", "model_owner", "slack_id", "path", "depends_on"]
-        ]
-
         return df2
 
 
@@ -100,7 +85,7 @@ class RunResultsProcessor:
                 "status": row["status"],
                 "timing": row["timing"],
                 "result": row["failures"],
-                "message": row["message"],
+                "message": row["message"]
             }
 
             # Add the row dictionary to the list
@@ -144,8 +129,23 @@ class JoinDf:
         self.df1 = df1
         self.df2 = df2
 
-    def join_dataframes(self):
+    # C06BXR86VJ7 refers to the Data Pipeline Error Alerts Channel
+    def send_failures_to_default_slack_id(self, df, default_slack_id: str = "C06BXR86VJ7"):
+
+        # Extract Slack Channel ID to send alert to
+        # Only specify Slack Channel ID for dbt tests with status = 'warn'.
+        # All other instances are routed to the Pipeline Error Alerts channel.
+        df["slack_id"] = df.apply(lambda row: row["slack_id"]
+                                  if row["status"] == 'warn' and row["slack_id"] is not None
+                                  else default_slack_id, axis=1)
+
+        return df
+
+    def join_dataframes(self, failures_to_default_slack_id: bool = True):
         df = pd.merge(self.df1, self.df2, left_on="node", right_on="unique_id")
+
+        if failures_to_default_slack_id:
+            df = self.send_failures_to_default_slack_id(df)
 
         df = df.iloc[:, [8, 14, 1, 3, 4, 5, 15, 12, 13, 9]]
 
@@ -173,6 +173,7 @@ class DBTLogParser:
                 "unique_id": n.unique_id,
                 "depends_on": n.depends_on.nodes,
                 "group": n.group,
+                "slack_id": n.meta.get('slack_channel_id', None)
             }
             for node, n in m.nodes.items()
         ]
@@ -188,14 +189,13 @@ class DBTLogParser:
         processor = ManifestProcessor(m2, groups)
         manifest_result = processor.process_manifest()
         lookup_result = processor.lookup_related_node_for_tests(manifest_result)
-        manifest_result = processor.merge_slack_ids(lookup_result)
 
         # run_results.json actions
         rr_processor = RunResultsProcessor(self.run_results_file_path)
         rr_result = rr_processor.process_data()
 
         # join run result df and manifest df
-        j = JoinDf(rr_result, manifest_result)
+        j = JoinDf(rr_result, lookup_result)
         final_df = j.join_dataframes()
 
         if final_df.empty:
