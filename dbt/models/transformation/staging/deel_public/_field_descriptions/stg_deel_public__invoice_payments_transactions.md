@@ -1,7 +1,7 @@
 # stg_deel_public__invoice_payments_transactions
 
-{% docs stg_deel_public__invoice_payments_transactions__unique_key %}
-Primary surrogate key, by combining invoice_id and payments_transaction_id
+{% docs stg_deel_public__invoice_payments_transactions__invoice_payments_transaction_id %}
+Unique id for invoice_payments_transactions
 {% enddocs %}
 
 {% docs stg_deel_public__invoice_payments_transactions__invoice_id %}

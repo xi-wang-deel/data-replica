@@ -10,9 +10,9 @@ models:
       This table maps invoices to payments transactions.
 
     columns:
-      - name: unique_key
+      - name: invoice_payments_transaction_id
         description: |
-          {{ doc("stg_deel_public__invoice_payments_transactions__unique_key") }}
+          {{ doc("stg_deel_public__invoice_payments_transactions__invoice_payments_transaction_id") }}
         data_tests:
           - unique
           - not_null

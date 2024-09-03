@@ -10,7 +10,7 @@
 with final as (
     select
         -- IDs
-        unique_key,
+        invoice_payments_transaction_id,
         invoice_id,
         payments_transaction_id
 
