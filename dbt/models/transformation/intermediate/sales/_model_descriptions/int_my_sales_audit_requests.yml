@@ -4,9 +4,9 @@ models:
     config:
       group: sales
     columns:
-      - name: group_id
+      - name: unique_key
         description: |
-          {{ doc("int_my_sales_audit_requests__group_id") }}
+          {{ doc("int_my_sales_audit_requests__unique_key") }}
         data_tests:
           - unique
           - not_null

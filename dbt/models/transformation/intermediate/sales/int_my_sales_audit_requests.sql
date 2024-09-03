@@ -26,6 +26,7 @@ dedupe_overwrites as (
 -- latest request as the one to use. Note that it is not valid for additions - any incorrect additions will be deleted and added again
     select
         *,
+        coalesce(uid::string, my_sales_snowflake_audit_id::string) as group_id,--needed downstream so we dont group all the additions into one row
         iff(adjustment_type = 'addition', 1, row_number() over (partition by uid, field_changed order by request_created_at desc))
             as dedupe_row_number
     from flattened_raw_audits
@@ -34,7 +35,7 @@ dedupe_overwrites as (
 final as (
     select
         uid,
-        coalesce(uid::string, my_sales_snowflake_audit_id::string) as group_id, --needed so we dont group all the additions into one row
+        {{ dbt_utils.generate_surrogate_key(['group_id']) }} as unique_key,
         topic,
         adjustment_type,
         max(request_created_at) as request_created_at,
@@ -44,10 +45,10 @@ final as (
         --  max(case when field_changed = 'crediting_month' then value_changed end) as crediting_month, -- will be added in later
         --  max(case when field_changed = 'credit_at' then value_changed end) as credit_at,
         max(case when field_changed = 'crediting_role' then value_changed end) as crediting_role,
-        max(case when field_changed = 'crediting_status' then value_changed end) as crediting_status,
+        max(case when field_changed in ('crediting_status', 'credit_status') then value_changed end) as crediting_status,
         max(case when field_changed = 'credited_owner_email' then value_changed end) as credited_owner_email
     from dedupe_overwrites
-    where dedupe_row_number = 1 -- we're only taking the latest approved request
+    where dedupe_row_number = 1 -- only taking the latest approved request
     group by all
 )
 

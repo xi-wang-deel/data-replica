@@ -1,7 +1,7 @@
 # int_my_sales_audit_requests
 
-{% docs int_my_sales_audit_requests__group_id %}
-A coalesce of the uid or the id of the credit row in the raw table. This is used to join all overwrite requetss for one uid into one row as well as any additional credits into one row.
+{% docs int_my_sales_audit_requests__unique_key %}
+A unique key generated using coalesce of the uid or the id of the credit row in the raw table. This is needed to create a identider that can be used to pivot the overwrites (there can be multiple on the same uid) and the additions (don't have a uid) into one row per uid/addition.
 {% enddocs %}
 
 {% docs int_my_sales_audit_requests__uid %}
