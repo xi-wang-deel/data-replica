@@ -164,7 +164,7 @@ explore: financial_account {
     from:  dim_country
     view_label: "16. Legal Entity Country"
     relationship: many_to_one
-    sql_on: ${legal_entity.country} = ${le_country.country} ;;
+    sql_on: ${legal_entity.country} = ${le_country.alpha_2} ;;
   }
   join: team {
     from: dim_team
