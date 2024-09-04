@@ -16,6 +16,10 @@ models:
           - not_null
           - unique
 
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__contract_id") }}
+
       - name: jira_ticket_id
         description: |
           {{ doc("stg_deel_public__coworking_accesses__jira_ticket_id") }}
@@ -47,7 +51,6 @@ models:
       - name: status
         description: |
           {{ doc("stg_deel_public__coworking_accesses__status") }}
-          
 
       - name: created_at
         description: |
@@ -60,7 +63,6 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__coworking_accesses__updated_at") }}
-          
 
       - name: cancelled_at
         description: |

@@ -64,7 +64,7 @@ we_work as (
         legal_ent.organization_id::string as organization_id,
         contract.contractor_profile_id::string as profile_id,
         contract.contract_oid,
-        wework.wework_id::string as product_id,
+        wework.coworking_accesses_id::string as product_id,
         'contract' as product_level,
         'contract_add_on' as product_category,
         'we_work' as product_type,
@@ -75,12 +75,14 @@ we_work as (
         null as was_migrated,
         null as migrated_at,
         null as migrated_to
-    from {{ ref('wework_accesses') }} as wework
+    from {{ ref('stg_deel_public__coworking_accesses') }} as wework
         left join {{ ref('stg_deel_public__contract') }} as contract
             on wework.contract_id = contract.contract_id
         left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent
             on contract.client_legal_entity_id = legal_ent.legal_entity_id
-    where wework.activated_at is not null
+    where
+        wework.activated_at is not null
+        and wework.vendor_type = 'WEWORK'
 ),
 
 ndas as (

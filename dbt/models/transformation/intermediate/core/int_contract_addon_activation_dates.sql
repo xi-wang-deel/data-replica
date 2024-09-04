@@ -8,23 +8,23 @@
   )
 }}
 
-with we_work as (
+with coworking_accesses as (
     select
         legal_ent.organization_id::string as organization_id,
         contract.contractor_profile_id::string as profile_id,
         contract.contract_id,
-        wework.wework_id::string as product_id,
-        'we_work' as product_type,
+        coworking.coworking_accesses_id::string as product_id,
+        'coworking_accesses' as product_type,
         'ongoing' as service_type,
-        coalesce(wework.cancelled_at is null, false) as is_active,
-        wework.activated_at::timestamp_ntz as activated_at,
-        wework.cancelled_at::timestamp_ntz as deactivated_at
-    from {{ ref('stg_deel_public__wework_access') }} as wework
+        coalesce(coworking.cancelled_at is null, false) as is_active,
+        coworking.activated_at::timestamp_ntz as activated_at,
+        coworking.cancelled_at::timestamp_ntz as deactivated_at
+    from {{ ref('stg_deel_public__coworking_accesses') }} as coworking
         left join {{ ref('stg_deel_public__contract') }} as contract
-            on wework.contract_id = contract.contract_id
+            on coworking.contract_id = contract.contract_id
         left join {{ ref('stg_deel_public__legal_entities') }} as legal_ent
             on contract.client_legal_entity_id = legal_ent.legal_entity_id
-    where wework.activated_at is not null
+    where coworking.activated_at is not null
 ),
 
 ndas as (
@@ -214,7 +214,7 @@ premium as (
 unioned_addons as (
 
     select *
-    from we_work
+    from coworking_accesses
 
     union all
 

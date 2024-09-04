@@ -1,7 +1,7 @@
 view: wework_activity {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_extra.wework_activity
-    -- if prod -- analytics.dbt_deel_extra.wework_activity
+    -- if dev -- dev_analytics.dbt_deel_extra.coworking_activity
+    -- if prod -- analytics.dbt_deel_extra.coworking_activity
     ;;
 
   set: details {
@@ -23,7 +23,7 @@ view: wework_activity {
 
   dimension: wework_id {
     type: number
-    sql: ${TABLE}."WEWORK_ID" ;;
+    sql: ${TABLE}."COWORKING_ACCESS_ID" ;;
   }
 
   dimension: organization_id {

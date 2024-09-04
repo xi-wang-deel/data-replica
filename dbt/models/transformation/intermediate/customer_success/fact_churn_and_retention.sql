@@ -75,7 +75,7 @@ wework_activity as (
     select
         date_trunc('month', date) as activity_month,
         organization_id
-    from {{ ref('int_wework_activity') }}
+    from {{ ref('int_coworking_activity') }}
     where is_month_last_day_or_now = true
     group by 1, 2
 ),

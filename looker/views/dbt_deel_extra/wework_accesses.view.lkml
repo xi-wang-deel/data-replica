@@ -1,7 +1,7 @@
 view: fact_wework_accesses {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_extra.wework_accesses
-    -- if prod -- analytics.dbt_deel_extra.wework_accesses
+    -- if dev -- dev_analytics.dbt_deel_extra.dim_coworking_accesses
+    -- if prod -- analytics.dbt_deel_extra.dim_coworking_accesses
     ;;
 
   drill_fields: [id]
@@ -10,7 +10,7 @@ view: fact_wework_accesses {
     label: "WeWork ID"
     primary_key: yes
     type: number
-    sql: ${TABLE}."WEWORK_ID" ;;
+    sql: ${TABLE}."COWORKING_ACCESS_ID" ;;
   }
 
   dimension: contract_id {
@@ -69,7 +69,7 @@ view: fact_wework_accesses {
   measure: count_wework_passes {
     label: "Count WeWork IDs"
     type: count_distinct
-    sql: ${TABLE}."WEWORK_ID" ;;
+    sql: ${TABLE}."COWORKING_ACCESS_ID" ;;
     drill_fields: [id]
   }
 

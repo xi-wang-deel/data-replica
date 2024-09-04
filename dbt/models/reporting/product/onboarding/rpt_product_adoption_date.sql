@@ -158,7 +158,7 @@ wework as (
         'wework' as contract_type_group,
         min(activated_at) as first_activation
     from
-        {{ ref('wework_activity') }}
+        {{ ref('coworking_activity') }}
     group by
         1, 2
 ),

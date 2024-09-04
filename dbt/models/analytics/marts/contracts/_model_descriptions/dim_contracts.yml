@@ -742,9 +742,9 @@ models:
         description: |
           {{ doc("int_contracts__has_travel_insurance_active") }}
 
-      - name: has_wework_active
+      - name: has_coworking_accesses_active
         description: |
-          {{ doc("int_contracts__has_wework_active") }}
+          {{ doc("int_contracts__has_coworking_accesses_active") }}
 
       - name: has_provided_equipment_active
         description: |

@@ -16,7 +16,7 @@ with addons_aggregated as (
         max(coalesce(product_type = 'dpa', false)) as has_dpa_active,
         max(coalesce(product_type = 'hofy', false)) as has_hofy_active,
         max(coalesce(product_type = 'travel_insurance', false)) as has_travel_insurance_active,
-        max(coalesce(product_type = 'we_work', false)) as has_wework_active,
+        max(coalesce(product_type = 'coworking_accesses', false)) as has_coworking_accesses_active,
         max(coalesce(product_type = 'provided_equipment', false)) as has_provided_equipment_active
     from
         {{ ref('int_contract_addon_daily') }}
@@ -91,7 +91,7 @@ final as (
         coalesce(addons.has_dpa_active, false) as has_dpa_active,
         coalesce(addons.has_hofy_active, false) as has_hofy_active,
         coalesce(addons.has_travel_insurance_active, false) as has_travel_insurance_active,
-        coalesce(addons.has_wework_active, false) as has_wework_active,
+        coalesce(addons.has_coworking_accesses_active, false) as has_coworking_accesses_active,
         coalesce(addons.has_provided_equipment_active, false) as has_provided_equipment_active,
 
         -- Employment Terms

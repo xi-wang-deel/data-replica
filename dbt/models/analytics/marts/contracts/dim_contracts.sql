@@ -144,7 +144,7 @@ with final as (
         contracts.has_hofy_active,
         contracts.has_provided_equipment_active,
         contracts.has_travel_insurance_active,
-        contracts.has_wework_active,
+        contracts.has_coworking_accesses_active,
 
         -- Employment Terms
         -- Fields related to compensation data of the contract.

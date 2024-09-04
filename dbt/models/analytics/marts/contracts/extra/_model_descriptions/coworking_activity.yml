@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: coworking_activity
+    config:
+      group: contractors
+    description: |
+
+      DEV Owner: Egor Yatsuk, Extra Team
+
+      Coworking activity table. Each row is: day + id of the Coworking access that was active on that day
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_nda_activity__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date
+        description: |
+          {{ doc("int_nda_activity__date") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_nda_activity__is_month_last_day_or_now") }}
+
+      - name: coworking_accesses_id
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__coworking_accesses_id") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__activated_at") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__cancelled_at") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__contract_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__coworking_accesses__created_at") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_nda_activity__organization_id") }}

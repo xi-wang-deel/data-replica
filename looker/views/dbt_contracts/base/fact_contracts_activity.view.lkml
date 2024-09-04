@@ -339,8 +339,8 @@ view: fact_contracts_activity {
     dimension: has_wework_active {
       type: yesno
       group_label: "Addon/Feature"
-      sql: ${TABLE}.has_wework_active ;;
-      description: "Shows whether there is any wework access active related to this contract"
+      sql: ${TABLE}.has_coworking_accesses_active ;;
+      description: "Shows whether there is any coworking access active related to this contract"
     }
 
     dimension: has_provided_equipment_active {

@@ -110,11 +110,12 @@ contracts_wework__count_wework_passes as ( -- CTE for the count_wework_passes me
         'contracts' as feature_category,
         'contracts_wework' as feature_name,
         'count_wework_passes' as metric_name,
-        count(distinct wework_id) as metric_result
-    from {{ ref('stg_deel_public__wework_access') }}
+        count(distinct coworking_accesses_id) as metric_result
+    from {{ ref('stg_deel_public__coworking_accesses') }}
     where
         activated_at is not null
         and contract_id is not null
+        and vendor_type = 'WEWORK'
     group by all
 ),
 

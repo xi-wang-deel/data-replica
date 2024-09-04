@@ -246,8 +246,8 @@ Shows whether there is any hofy equipment active related to this contract
 Shows whether there is any travel_insurance active related to this contract
 {% enddocs %}
 
-{% docs int_contracts__has_wework_active %}
-Shows whether there is any wework access active related to this contract
+{% docs int_contracts__has_coworking_accesses_active %}
+Shows whether there is any coworking access active related to this contract
 {% enddocs %}
 
 {% docs int_contracts__has_provided_equipment_active %}

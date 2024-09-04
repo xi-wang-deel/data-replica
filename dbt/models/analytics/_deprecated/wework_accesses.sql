@@ -5,7 +5,8 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = "deel_extra",
     tags = ["hourly"],
-    persist_docs = {"relation": true, "columns": true}
+    persist_docs = {"relation": true, "columns": true},
+    enabled = false
 ) }}
 
 select

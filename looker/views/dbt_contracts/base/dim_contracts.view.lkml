@@ -941,7 +941,7 @@ A contract is payable if it has any invoice issued in a given month (open, pendi
   dimension: has_wework_active {
     group_label: "Contract Addons/Features"
     type: yesno
-    sql: ${TABLE}.has_wework_active ;;
+    sql: ${TABLE}.has_coworking_accesses_active ;;
     description: "Shows whether there is any wework access active related to this contract"
   }
 

@@ -1,9 +1,11 @@
 --int_wework_access.sql
+
 {{ config(
     materialized = 'table',
     unique_key = 'unique_key',
     schema = 'contracts',
-    tags = ['wework', 'hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 
@@ -29,7 +31,7 @@ wework_accesses as (
         cancelled_at,
         contract_id,
         created_at
-    from {{ ref('stg_deel_public__wework_access') }}
+    from {{ ref('stg_deel_public__coworking_accesses') }}
 
 ),
 
@@ -59,11 +61,11 @@ final as (
         w.created_at,
 
         o.organization_id
-from date_base as d
-    left join wework_accesses as w
-        on d.date between date(w.activated_at) and coalesce(date(w.cancelled_at), current_date())
-    left join orgs as o
-        on w.contract_id = o.contract_id
+    from date_base as d
+        left join wework_accesses as w
+            on d.date between date(w.activated_at) and coalesce(date(w.cancelled_at), current_date())
+        left join orgs as o
+            on w.contract_id = o.contract_id
 )
 
 select *
