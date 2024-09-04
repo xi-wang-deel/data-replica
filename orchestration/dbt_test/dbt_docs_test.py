@@ -35,6 +35,7 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
         "sources.yml",
         "common_fields.md",
         "dbt/models/groups.yml",
+        "README.md",
     ]
     excluded_prefix_patterns = [
         "dbt/models/transformation/staging/paid_platforms",
