@@ -254,6 +254,46 @@ payin_shield as (
     group by 1, 2
 ),
 
+tms_stripe_costs as (
+    /*
+    stripe pay-in stripe costs come in a bulk sum +-2 days after the transaction, they are just costs transactions and are not reconciled
+    the only way to flag these transactions is using the financial transaction description
+    the date used is the date inside the financial transaction description
+     */
+    select
+        provider,
+        cast(regexp_substr(description, '\\d{4}-\\d{2}-\\d{2}') as date) as card_payment_date, --YYYY-MM-DD format. if it has a YYYY-MM-DD - YYYY-MM-DD string, it will
+        trim(regexp_substr(description, '^[^(]+')) as first_part,
+        ltrim(trim(regexp_substr(description, '\\):\\s*(.*)$'), ')'), ': ') as last_part,
+        date_trunc(month, card_payment_date) as card_payment_month,
+        iff(direction = 'INCOMING', usd_amount * -1, usd_amount) as usd_amount
+    from {{ ref('fact_treasury_transactions') }}
+    where
+        provider = 'stripe'
+        and (
+            description like 'Card payments%'
+            or description like 'Authorization Optimization%'
+            or description like 'Network Tokens%'
+            or description like 'Card Account Updater (CAU)%'
+        )
+),
+
+stripe_costs as (-- only as costs, the financial transaction volume and revenue is already counted in the payin cte
+    select
+        card_payment_month as month,
+        provider,
+        0 as total_volumes_usd,
+        0 as revenue_usd,
+        sum(usd_amount) as cost_usd,
+        0 as margin_usd,
+        0 as payment_exchange_fixed_revenue_usd,
+        0 as fx_final_usd_amount,
+        0 as count_transactions,
+        false as is_not_paid_revenue
+    from tms_stripe_costs
+    group by all
+),
+
 intercompany as (
     select
         date_trunc('month', receiver_created_at) as month,
@@ -472,6 +512,24 @@ unioned as (
     from payin
     where month is not null
 
+    union all
+
+    select
+        'payin_margin' as type,
+        'payin_margin' as sub_type,
+        month,
+        provider,
+        total_volumes_usd,
+        revenue_usd,
+        cost_usd,
+        margin_usd,
+        payment_exchange_fixed_revenue_usd,
+        fx_final_usd_amount,
+        count_transactions,
+        is_not_paid_revenue
+
+    from stripe_costs
+    where month is not null
 
     union all
 
