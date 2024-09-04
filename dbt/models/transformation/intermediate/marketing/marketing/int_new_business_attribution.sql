@@ -133,6 +133,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key([
             'touchpoint_id',
             'account_id',
+            'business_unit',
             'primary_product_code'
             ]
         ) }} as unique_key,
