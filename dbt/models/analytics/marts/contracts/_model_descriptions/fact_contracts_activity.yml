@@ -205,10 +205,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_industry") }}
 
-      - name: payment_cycle_status
-        description: |
-          {{ doc("int_contracts__payment_cycle_status") }}
-
       - name: payment_cycle_scale
         description: |
           {{ doc("int_contracts__payment_cycle_scale") }}
@@ -216,10 +212,6 @@ models:
       - name: last_payment_at
         description: |
           {{ doc("int_contracts__last_payment_at") }}
-
-      - name: next_payment_due_at
-        description: |
-          {{ doc("int_contracts__next_payment_due_at") }}
 
       - name: deel_hr_access_status_changed_at
         description: |

@@ -136,12 +136,10 @@ final as (
         end as annualized_earnings_usd_365d_ago,
 
         -- Payments and Invoices
-        -- Fields for payments and invoices that the contract have.
+        -- Fields for payments and invoices that the contract have. Shows the latest payment cycle details.
         aca.payment_cycle_scale,
-        aca.payment_cycle_status,
         aca.first_payment_at,
         aca.last_payment_at,
-        aca.next_payment_due_at,
 
         -- Worker Fields
         -- Fields related to the information about the worker profile of the contract.

@@ -618,12 +618,6 @@ view: fact_contracts_activity {
       description: "Contract compensation scale"
     }
 
-    dimension: payment_cycle_status {
-      type: string
-      group_label: "Payments/Salary"
-      sql: ${TABLE}.payment_cycle_status ;;
-      description: "Contract's payment cycle status"
-    }
 
     dimension_group: first_payment_at {
       type: time
@@ -657,21 +651,6 @@ view: fact_contracts_activity {
       description: "Last payment date for the contract"
     }
 
-    dimension_group: next_payment_due_at {
-      type: time
-      group_label: "Payments/Salary"
-      timeframes: [
-        raw,
-        time,
-        date,
-        week,
-        month,
-        quarter,
-        year
-      ]
-      sql: ${TABLE}.next_payment_due_at ;;
-      description: "Contract's next payment due date"
-    }
 
   dimension: is_abandoned_ic_contract {
     type: yesno
