@@ -39,7 +39,7 @@ select
     c.compliance_docs_submitted_date,
     act.compliance_docs_submitted_date,
     eor.step_compliance_docs_completed_at,
-    peo.step_compliance_docs_completed_at
+    peo.step_compliance_documents_completed_at
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
@@ -56,7 +56,7 @@ where array_size(
                     and least_ignore_nulls(c.termination_end_date, c.deactivated_at, current_date),
                     coalesce(act.compliance_docs_submitted_date::date, '2100-01-01'), null),
                  iff(c.contract_type_main = 'eor' or eor.contract_id is not null, coalesce(eor.step_compliance_docs_completed_at::date, '2100-01-01'), null),
-                 iff(c.contract_type_main = 'peo' or peo.deel_contract_id is not null, coalesce(peo.step_compliance_docs_completed_at::date, '2100-01-01'), null)
+                 iff(c.contract_type_main = 'peo' or peo.deel_contract_id is not null, coalesce(peo.step_compliance_documents_completed_at::date, '2100-01-01'), null)
                  ]
             )
         )
