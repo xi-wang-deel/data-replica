@@ -21,7 +21,7 @@ what is the status that followed the current one
 Name of the process status
 {% enddocs %}
 
-{% docs int_deel_mobility__process_stage_duration__unique_key %}
+{% docs int_deel_mobility__process_stage_duration__process_state_duration_id %}
 unique ID for the record
 {% enddocs %}
 

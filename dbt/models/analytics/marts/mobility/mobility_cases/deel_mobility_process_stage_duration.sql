@@ -5,14 +5,14 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'mobility',
-    unique_key = 'unique_key',
+    unique_key = 'process_state_duration_id',
     tags = ['hourly']
   )
 }}
 
 with final as (
     select
-        unique_key,
+        process_state_duration_id,
         process_id,
         process_status_name,
         is_last_stage,
