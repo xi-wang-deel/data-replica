@@ -1,7 +1,7 @@
 
 {{ config(
     severity = 'warn',
-    enabled = False
+    meta = {'slack_channel_id': 'C07K2U9SP2N'}
 ) }}
 
 -- Return all instances where the Contract Start date is different across multiple tables for a single contract
