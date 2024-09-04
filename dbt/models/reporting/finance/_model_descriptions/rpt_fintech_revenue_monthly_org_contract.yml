@@ -1,0 +1,128 @@
+version: 2
+
+models:
+  - name: rpt_fintech_revenue_monthly_org_contract
+    config:
+      group: finance
+    description: |
+
+      This reporting model aggregates per month, organization and contract typethe MoM change of the FX spread fintech invoice revenue
+      It explains the variation for the FX spread by analysing the invoice GMV, FX GMV and FX spread.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__organization_id") }}
+
+      - name: account_type
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__account_type") }}
+
+      - name: contract_aggregation
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__contract_aggregation") }}
+
+      - name: fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__fx_gmv_usd") }}
+
+      - name: fx_payin_spread_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__fx_payin_spread_usd") }}
+
+      - name: gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__gmv_usd") }}
+
+      - name: hypothetical_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__hypothetical_gmv_usd") }}
+
+      - name: fx_impact_fx_gmv_ratio_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__fx_impact_fx_gmv_ratio_usd") }}
+
+      - name: fx_impact_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__fx_impact_gmv_usd") }}
+
+      - name: fx_impact_revenue_fx_ratio_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__fx_impact_revenue_fx_ratio_usd") }}
+
+      - name: is_churn
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__is_churn") }}
+
+      - name: join_type
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__join_type") }}
+
+      - name: max_churn_month
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__max_churn_month") }}
+
+      - name: month
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__month") }}
+
+      - name: previous_fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__previous_fx_gmv_usd") }}
+
+      - name: previous_fx_payin_spread_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__previous_fx_payin_spread_usd") }}
+
+      - name: previous_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__previous_gmv_usd") }}
+
+      - name: previous_month
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__previous_month") }}
+
+      - name: previous_ratio_fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__previous_ratio_fx_gmv_usd") }}
+
+      - name: previous_ratio_fx_revenue_fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__previous_ratio_fx_revenue_fx_gmv_usd") }}
+
+      - name: ratio_fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__ratio_fx_gmv_usd") }}
+
+      - name: ratio_fx_revenue_fx_gmv_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__ratio_fx_revenue_fx_gmv_usd") }}
+
+      - name: fx_residual_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__fx_residual_usd") }}
+
+      - name: fx_revenue_diff_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__fx_revenue_diff_usd") }}
+
+      - name: revenue_type
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__revenue_type") }}
+
+      - name: first_due_date
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__first_due_date") }}
+
+      - name: first_payment_date
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__first_payment_date") }}
+
+      - name: last_saas_revenue_date
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_org_contract__last_saas_revenue_date") }}

@@ -220,7 +220,7 @@ gmv_bridge_diff as (
                     * (ref_ratio_fx_gmv_usd - previous_ratio_fx_gmv_usd),
                     2
                 )
-        end as fx_impact_fx_payment_ratio_usd,
+        end as fx_impact_fx_gmv_ratio_usd,
         case
             when previous_gmv_usd * previous_fx_gmv_usd * ref_gmv_usd * ref_fx_gmv_usd = 0
                 then 0
@@ -235,7 +235,7 @@ gmv_bridge_diff as (
         round(
             revenue_diff_usd
             - fx_impact_gmv_usd
-            - fx_impact_fx_payment_ratio_usd
+            - fx_impact_fx_gmv_ratio_usd
             - fx_impact_revenue_fx_ratio_usd, 2)
             as fx_residual_usd
     from base_fx_invoices_agg as ref
@@ -285,7 +285,7 @@ final as (
 
         g.hypothetical_ref_gmv_usd as hypothetical_gmv_usd,
         g.fx_impact_gmv_usd,
-        g.fx_impact_fx_payment_ratio_usd,
+        g.fx_impact_fx_gmv_ratio_usd,
         g.fx_impact_revenue_fx_ratio_usd,
         g.fx_residual_usd,
         -- Booleans
