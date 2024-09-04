@@ -1,4 +1,4 @@
--- fact_looker_dashboards.sql
+-- fact_looker_dashboards
 
 {{ config(
     materialized = 'table',
