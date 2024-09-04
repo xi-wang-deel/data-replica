@@ -27,7 +27,7 @@ with payments as (
 
         type in {{ crediting_window_invoice_types }}
         and paid_at is not null
-        and status != 'failed'
+        and status in ('paid', 'processing', 'pending')
         and is_parent_invoice = false
 
 ),
@@ -102,8 +102,6 @@ salesforce_enrichment as (
                     'SALES ISRAEL',
                     'SALES UAE',
                     'SALES KOREA',
-                    'SALES CHINA',
-                    'SALES HONG KONG',
                     'SALES ANZ'
                 )
                 then 60
