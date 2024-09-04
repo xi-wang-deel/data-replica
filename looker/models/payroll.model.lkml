@@ -422,6 +422,13 @@ explore: fact_payroll_entities_activity  {
     sql_on: ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_entities_activity.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+  }
+
   join: fact_admin_tags {
     view_label: "Organization Tag"
     type: left_outer
@@ -759,6 +766,15 @@ explore: fact_gp_employments_activity {
     sql_on: ${fact_gp_employments_activity.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
+  join: contracts {
+    view_label: "GP Contracts"
+    from: dim_contracts
+    type: left_outer
+    sql_on: ${fact_gp_employments_activity.contract_oid} = ${contracts.contract_oid} ;;
+    sql_where: ${contracts.contract_type_main} = 'gp' ;;
+    fields: [contracts.is_hourly_compensation]
+    relationship: many_to_one
+  }
 
 }
 
