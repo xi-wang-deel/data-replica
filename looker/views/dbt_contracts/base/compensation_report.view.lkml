@@ -31,6 +31,13 @@ view: compensation_report {
     description: "Unique key"
   }
 
+  dimension: contract_id {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.contract_id ;;
+    description: "Contract ID"
+  }
+
   dimension: date {
     group_label: "Dates"
     label: "Observed date"
@@ -178,21 +185,21 @@ view: compensation_report {
 
   dimension: annualized_compensation_estimated {
     group_label: "Compensation fields"
-    type: string
+    type: number
     sql: ${TABLE}.annualized_compensation_estimated ;;
     description: "Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
 
   dimension: annualized_compensation_estimated_usd {
     group_label: "Compensation fields"
-    type: string
+    type: number
     sql: ${TABLE}.annualized_compensation_estimated_usd ;;
     description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
 
   dimension: annualized_earnings {
     group_label: "Compensation fields"
-    type: string
+    type: number
     sql: ${TABLE}.annualized_earnings ;;
     description: "It is the annualized amount, in local currency, for the contract's earnings based in the paid invoices
 for the last three months from the last paid invoice.        "
@@ -200,7 +207,7 @@ for the last three months from the last paid invoice.        "
 
   dimension: annualized_earnings_usd {
     group_label: "Compensation fields"
-    type: string
+    type: number
     sql: ${TABLE}.annualized_earnings_usd ;;
     description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices
 for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd)"
@@ -208,7 +215,7 @@ for the last three months from the last paid invoice. The field is pulled from i
 
   dimension: annualized_earnings_usd_365d_ago {
     group_label: "Compensation fields"
-    type: string
+    type: number
     sql: ${TABLE}.annualized_earnings_usd_365d_ago ;;
     description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices
     for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd). Amount from last 365 days in order to create cohort analysis on compensation data."

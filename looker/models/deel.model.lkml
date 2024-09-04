@@ -81,7 +81,15 @@ explore: compensation_report {
 # default to having internal deel eors excluded.
   sql_always_where: ${compensation_report.eor_is_internal} is null or ${compensation_report.eor_is_internal} = false;;
   from: compensation_report
+  join: contract_personal_information {
+    from: contract_personal_information
+    view_label: "Contract Personal Information"
+    type: left_outer
+    sql_on: ${compensation_report.contract_id} = ${contract_personal_information.contract_id} ;;
+    relationship: many_to_one
+    fields: [gender]
   }
+}
 
 explore: contracts_activity {
 
