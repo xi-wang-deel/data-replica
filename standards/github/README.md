@@ -28,16 +28,14 @@ Commit messages should be descriptive. The more precise and descriptive commit m
   * Benefits to this process include the simplification to the review process in which changes are organized by layer. Additionally, this makes it easier to write descriptions for bigger PRs where you can more commonly forget each change made. 
 
 ## Local Tests
-Before you push your local commits to the remote branch in Github or open a Pull Request, you should run local tests. CI runs cost money which gets quite expensive as the team gets bigger, so please execute these tests before you push to your remote branch and open a PR
+Before you push your local commits to the remote branch and open a Pull Request, you should run local tests. CI runs cost money which gets quite expensive as the team gets bigger, so please execute these tests before you push to your remote branch and open a PR.
+
 * For DBT changes, you should **always** build changes locally with a dbt build command
 * After you validate your DBT changes, you should execute the local test suite
-  * To install the local test suite, follow these steps from your terminal
-    * Navigate to `/data`
-    * Run `pip install -e .`
-    * Now you can run `run_local_tests` from any directory
-  * This will run two types of tests
-    * Sqlfluff lint on your changed dbt files
-    * DBT CI checks (see CI section below)
+  * Run `run_local_tests --parse` from any directory to execute the local test suite
+
+For more details on installation and the different checks we include, [see here](../orchestration/local_test_suite/README.md).
+
 
 ## Pull Requests
 <details>

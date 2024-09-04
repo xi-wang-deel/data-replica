@@ -53,10 +53,10 @@ Name of the organization.
 ```
 ️❗ When we introduce a **new model** to a `docs.md` file, we should add the model name above the related columns as a **commented line** 
 
-In a downstream staging file where alias id as object_id, you can apply the same variable description to the `.yml` file as such:
+In a downstream staging file where alias `id` as `object_id`, you can apply the same variable description to the `.yml` file as such:
 ```
 columns:
-      - name: id
+      - name: object_id
         description: |
           {{ doc("[source]_[table]__id") }}
 ```

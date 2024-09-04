@@ -2,6 +2,16 @@
 
 Modeling is a meticulous process that requires attention to detail and adherence to best practices. To ensure consistency and accuracy throughout the development cycle, we've crafted a comprehensive modeling checklist. Whether you're adding a new data source or creating various types of models, following this checklist will streamline your workflow and maintain the integrity of your database. 
 
+Below we will highlight key steps for the following operations:
+1. Adding a new dbt **source**
+2. Adding a **base** model to combine or enhance similar sources
+3. Adding a **staging** model to prepare and lightly transform a source/base file
+4. Adding an **intermediate** model to enhance a model by introducing other data objects
+5. Adding a **mart** model to present a finalized data object intended to provide business insights
+6. **Iterating on an existing model** and adding documentation downstream
+7. Running **local test suite** prior to PR creation
+8. **Deprecating** a dbt model
+
 Let's dive into each step to ensure a seamless modeling experience.
 
 ## Adding a new source
@@ -59,6 +69,23 @@ Let's dive into each step to ensure a seamless modeling experience.
 - [ ] Add group assignment and model descriptions to a unique `[model_name].yml` in the `/_model_descriptions` subdirectory for the schema/directory
 - [ ] Add data validation as required
   - We utilize the Mart layer to perform JOINs, so it's a best practice to at least test a primary key is unique and not_null.
+
+## Iterating on an existing model
+- [ ] Isolate the given model that needs to be updated, and add the change to remove/add a new column or change logic
+- [ ] After executing the change, run the model locally to review changes and downstream impacts
+  - You can run the `dbt build -s [model_name]+1` command to ensure all child nodes (models and tests) build successfully
+- [ ] In the case that you are adding, removing, or modifying a column, we should add or reflect the changes in the field description
+  - Find the given model or an upstream model's `.md` file to add/apply the changes to existing field descriptions
+  - If you are adding or modifying the name of a **docs block**, then be sure to update the model and downstream `.yml` files with the new naming convention
+  - More details about **docs blocks and `.yml` implementation** can be found under [Field Descriptions](../documents/documentation_and_tests.md#field-descriptions)
+- [ ] Before pushing to the remote branch, ensure that you have completed all local testing, see next step for more details.
+
+## Running the local test suite
+- [ ] After you have finalized your dbt changes, it is time to run our custom validation checks
+  - On your local machine, execute `run_local_tests --parse` from any directory to run the local test suite
+  - Review the CLI for validation results and warnings about changes to make
+  - For more details on installation and the different checks we include, [see here](../orchestration/local_test_suite/README.md)
+- [ ] After all fixes are applied and local tests pass, then push to remote branch and open a PR.
 
 ## Deprecating a dbt model
 - [ ] Move the deprecated model to the `_deprecated` subdirectory within the transformation/analytics directory
