@@ -23,6 +23,7 @@ with final as (
         peo_solutions_consultant_c as peo_solutions_consultant_id,
 
         -- Strings
+        deal_type_c as deal_type,
         name as opportunity_name,
         sdr_owner_c as sdr_owner_email,
         type as opportunity_type,

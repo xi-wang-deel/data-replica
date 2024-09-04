@@ -2,7 +2,9 @@ version: 2
 
 models:
   - name: rpt_order_form_revenue_comparison_monthly
+    config:
+      group: sales
     description: |
-      Data Owner: Thomas Chan, GTM Analytics
+      Data Owner: GTM Analytics
 
       Description: For each expected revenue by primary product, compares revenue actuals each month.

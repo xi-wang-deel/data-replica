@@ -2,7 +2,9 @@ version: 2
 
 models:
   - name: rpt_order_form_line_items
+    config:
+      group: sales
     description: |
-      Data Owner: Thomas Chan, GTM Analytics
+      Data Owner: GTM Analytics
 
       Description: Every order form line item, which includes Salesforce line items and synthetic Admin-only order form line items.

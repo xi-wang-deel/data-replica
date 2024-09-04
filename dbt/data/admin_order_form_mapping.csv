@@ -1,0 +1,41 @@
+salesforce_product_code,admin_category,primary_product_code
+DCP,costAmountContractor,ic
+IC,costAmountContractor,ic
+EOR,costAmountEor,eor
+MOB-EOR,costAmountEor,eor
+GP,costAmountGlobalPayroll,gp
+GP End of the Year Report,costAmountGlobalPayroll,gp
+Managed HR,costAmountGlobalPayroll,gp
+Parallel Payroll Fee,costAmountGlobalPayroll,gp
+PAY-OB,costAmountGlobalPayroll,gp
+PAY-SU,costAmountGlobalPayroll,gp
+PAY-SU-PC,costAmountGlobalPayroll,gp
+PRC,costAmountGlobalPayroll,gp
+PTF,costAmountGlobalPayroll,gp
+BAM,costAmountOther,other
+BGC,costAmountOther,other
+Certificate of Good Standing,costAmountOther,other
+Deel HR + Engage,costAmountOther,other
+DHR,costAmountOther,other
+EAS,costAmountOther,other
+ENG,costAmountOther,other
+ESU,costAmountOther,other
+ESU-L,costAmountOther,other
+Franchise Registration State Filing Fee,costAmountOther,other
+MOB-SA,costAmountOther,other
+Mobility,costAmountOther,other
+Registered Agent (annual),costAmountOther,other
+PSP,costAmountPaySpace,pysp
+PEO Implementation Fee,costAmountPeo,peo
+PEO-T1,costAmountPeo,peo
+PEO-T2,costAmountPeo,peo
+PSP-AGLS,costAmountPaySpace,pysp
+PSP-CB,costAmountPaySpace,pysp
+PSP-CPR,costAmountPaySpace,pysp
+PSP-IMP,costAmountPaySpace,pysp
+IC-P,costAmountPremium,ic
+SHD,costAmountShield,shd
+SHD-A,costAmountShieldAssign,shd
+Franchise Registration Setup & Service Fee,costAmountUsPayroll,usp
+Payroll Registration Setup & Service Fee,costAmountUsPayroll,usp
+USP,costAmountUsPayroll,usp

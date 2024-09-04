@@ -19,7 +19,7 @@ with final as (
         -- Strings
         contract_pdf_url::varchar(1000) as contract_pdf_url,
         currency::varchar(4) as currency,
-        status as status,
+        status,
         billing_frequency,
         sync_reference,
         creation_method,
@@ -41,6 +41,7 @@ with final as (
 
         -- Semi structured data
     from {{ source('deel_public', 'prepaid_billing_client_contracts') }}
+    where not _fivetran_deleted
 )
 
 select *

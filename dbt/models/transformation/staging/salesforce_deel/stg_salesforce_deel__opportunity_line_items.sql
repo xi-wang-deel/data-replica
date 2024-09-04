@@ -12,6 +12,7 @@ with final as (
         -- IDs
         opportunity_id,
         id as line_item_id,
+        product_2_id as product_id,
 
         -- Strings
         product_code,
@@ -20,12 +21,14 @@ with final as (
         year_c as order_form_year,
 
         -- Numerics
+        dealhub_quantity_c as dealhub_quantity,
         quantity as line_item_quantity,
         quantity_first_pay_cycle_c as line_item_quantity_first_pay_cycle,
         unit_price as line_item_unit_price,
         list_price_cpq_c as line_item_list_price,
         net_price_per_unit_for_consumption_c as net_price,
         1 - net_price_per_unit_for_consumption_c / nullif(unit_price / nullif(dealhub_duration_c, 0), 0) as discount,
+        total_price,
         expected_mrr_currency_c as expected_mrr,
         minimum_payment_c as order_form_minimum_payment,
         dealhub_duration_c as order_form_duration,

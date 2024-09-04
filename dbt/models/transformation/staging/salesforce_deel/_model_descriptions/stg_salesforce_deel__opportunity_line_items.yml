@@ -2,10 +2,10 @@ version: 2
 
 models:
   - name: stg_salesforce_deel__opportunity_line_items
-
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg, Revenue & Growth
-
       Slack Channel ID: C04SEHYPA85
 
       Table that holds line items associated with an opportunity. Each line has a product type, eg EOR, and a 

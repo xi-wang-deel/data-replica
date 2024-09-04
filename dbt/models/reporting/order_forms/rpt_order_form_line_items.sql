@@ -11,26 +11,23 @@ with
 dim_organization as (select * from {{ ref('dim_organization') }}),
 
 prepaid_billing_client_contracts as (
-    select * from {{ source('deel_public', 'prepaid_billing_client_contracts') }}
+    select * from {{ ref('stg_deel_public__prepaid_billing_client_contracts') }}
     where
         organization_id is not null
-        and status in ('ACTIVE', 'NOT_STARTED', 'COMPLETED')
-        and not _fivetran_deleted
+        and status in ('ACTIVE', 'NOT_STARTED', 'COMPLETED', 'TERMINATED')
 ),
 
 prepaid_billing_order_cost as (
-    select * from {{ source('deel_public', 'prepaid_billing_order_cost') }}
-    where not _fivetran_deleted
+    select * from {{ ref('stg_deel_public__prepaid_billing_order_cost') }}
 ),
 
 salesforce_opportunity as (
-    select * from {{ source('salesforce', 'opportunity') }}
-    where not is_deleted and not _fivetran_deleted
+    select * from {{ ref('salesforce_opportunities') }}
 ),
 
 salesforce_opportunity_line_item as (
-    select * from {{ source('salesforce', 'opportunity_line_item') }}
-    where not is_deleted and not _fivetran_deleted
+    select * from {{ ref('stg_salesforce_deel__opportunity_line_items') }}
+
 ),
 
 salesforce_product2 as (
@@ -49,77 +46,8 @@ salesforce_user as (
     select * from {{ ref('stg_salesforce_deel__users') }}
 ),
 
-prepaid_billing_client_contracts_dedupe as (
-    -- select one Admin OF per sync_reference
-    -- arbitrary but select first ID based on start_date
-    select
-        *,
-        listagg(id::varchar, ',') within group (order by start_date asc) over (partition by sync_reference) as list_prepaid_contract_ids,
-        row_number() over (partition by sync_reference order by start_date asc) as row_num
-    from prepaid_billing_client_contracts
-    qualify row_num = 1
-),
-
-/*=============================================SFDC SOURCE============================================*/
-sfdc_of_line_items as (
-    select
-        'salesforce' as source,
-        case
-            when cc.sync_reference is not null then 'Synced'
-            else 'Salesforce only'
-        end as sync_status,
-        coalesce(do.organization_id, a.organization_id) as organization_id,
-        coalesce(do.name, a.account_name) as organization_name,
-        a.account_owner_id,
-        account_owner.name as account_owner_name,
-        account_owner.region as account_owner_region,
-        account_owner.sub_region as account_owner_sub_region,
-        account_owner.segment as account_owner_segment,
-        cc.id::varchar as prepaid_contract_id,
-        cc.list_prepaid_contract_ids,
-        cc.client_billing_entity_id,
-        oli.opportunity_id,
-        oli.id as line_item_id,
-        oli.product_code,
-        p2.product_name,
-        oli.start_date_c as product_start_date,
-        oli.end_date_c as product_end_date,
-        coalesce(regexp_replace(oli.year_c, '[^0-9]'), 1)::int as product_year, -- Assumes year 1 when year not assigned as product_year,
-        (max(product_year) over (partition by oli.opportunity_id))::int as order_form_duration_years,
-        oli.dealhub_duration_c as product_duration_months,
-        coalesce(datediff(month, product_start_date, product_end_date + interval '1 day'), 1) as calculated_product_duration_months,
-        oli.first_invoice_date_c as first_invoice_date,
-        oli.list_price_cpq_c as list_price,
-        oli.net_price_per_unit_for_consumption_c as net_price,
-        oli.dealhub_quantity_c as quantity,
-        coalesce(p.primary_product_code, 'other') as primary_product_code,
-        oli.total_price as total_amount
-
-    from salesforce_opportunity_line_item as oli
-        left join salesforce_opportunity as o
-            on oli.opportunity_id = o.id
-        left join product_mapping as p
-            on oli.product_code = p.domain_product_name
-        left join salesforce_product2 as p2
-            on oli.product_2_id = p2.product_name_id
-        left join salesforce_account as a
-            on o.account_id = a.account_id
-        left join prepaid_billing_client_contracts_dedupe as cc
-            on oli.opportunity_id = cc.sync_reference
-        left join dim_organization as do
-            on cc.organization_id = do.organization_id
-        left join salesforce_user as account_owner
-            on a.account_owner_id = account_owner.user_id
-
-    where
-        -- either the opp is already getting synced, or we have a closed won opp for an org with no OFs
-        -- this is to reduce double-counting unsynced OFs
-        cc.sync_reference is not null
-        or (
-            o.deal_type_c = 'Committed'
-            and o.stage_name = 'Closed Won'
-            and a.organization_id not in (select organization_id from prepaid_billing_client_contracts)
-        )
+admin_order_form_mapping as (
+    select * from {{ ref('admin_order_form_mapping') }}
 ),
 
 /*=============================================ADMIN SOURCE============================================*/
@@ -127,7 +55,7 @@ admin_prepaid_contracts as ( -- Retrieves prepaid contracts from admin not found
     select
         cc.organization_id,
         do.name as organization_name,
-        cc.id::varchar as prepaid_contract_id,
+        cc.prepaid_billing_client_contract_id::varchar as prepaid_contract_id,
         cc.client_billing_entity_id,
         cc.sync_reference as opportunity_id,
         cc.start_date::date as contract_start_date,
@@ -153,25 +81,24 @@ admin_prepaid_contracts as ( -- Retrieves prepaid contracts from admin not found
                 - coalesce(other, 0)
             )::number,
             0
-        ) as missing_product
+        ) as missing_product,
+
+        count(prepaid_contract_id) over (partition by opportunity_id) as count_opportunity_id_used
 
     from prepaid_billing_client_contracts as cc
         left join prepaid_billing_order_cost as oc
             on
-                cc.id = oc.prepaid_billing_client_contract_id
-                and not oc._fivetran_deleted
+                cc.prepaid_billing_client_contract_id = oc.prepaid_billing_client_contract_id
         left join dim_organization as do
             on cc.organization_id = do.organization_id
-    where
-        not cc._fivetran_deleted
-        and cc.id::varchar not in (select distinct prepaid_contract_id from sfdc_of_line_items where prepaid_contract_id is not null)
 ),
 
 admin_contracts_unpivot as ( -- Unpivot admin products
     select
         'admin' as source,
+        lower(primary_product_code) as primary_product_code,
         case
-            when primary_product = 'MISSING_PRODUCT' then 'Admin only - no products'
+            when primary_product_code = 'missing_product' then 'Admin only - no products'
             else 'Admin only'
         end as sync_status,
         organization_id,
@@ -179,7 +106,15 @@ admin_contracts_unpivot as ( -- Unpivot admin products
         prepaid_contract_id,
         client_billing_entity_id,
         opportunity_id,
-        primary_product,
+
+        -- used to allocate SF SKUs when multiple order forms use the same opportunity
+        case
+            -- no opportunity results in 100% percentage
+            when opportunity_id is null then total_amount
+            else sum(total_amount) over (partition by opportunity_id, primary_product_code)
+        end as opportunity_primary_product_total_amount,
+
+        total_amount / opportunity_primary_product_total_amount as primary_product_percentage,
 
         contract_start_date,
         contract_end_date,
@@ -187,7 +122,7 @@ admin_contracts_unpivot as ( -- Unpivot admin products
 
         contract_start_date as of_product_start_date,
         contract_end_date as of_product_end_date,
-        -- iff(primary_product = 'OTHER', contract_start_date, contract_end_date) as of_product_end_date, -- other products are assumed to be one-time
+        -- iff(primary_product_code = 'OTHER', contract_start_date, contract_end_date) as of_product_end_date, -- other products are assumed to be one-time
         greatest(datediff('month', of_product_start_date, of_product_end_date), 1) as of_product_duration_months, -- 1 month minimum duration for one-time products'
         ceil(of_product_duration_months / 12) as of_product_duration_years, -- 1 year minimum duration
 
@@ -195,7 +130,9 @@ admin_contracts_unpivot as ( -- Unpivot admin products
         total_amount / of_product_duration_months as monthly_amount
 
     from admin_prepaid_contracts
-        unpivot (total_amount for primary_product in (eor, ic, shd, peo, usp, gp, other, missing_product))
+    -- these primary_product_codes are actually admin categories, but differ slightly.
+        -- for simplicity they are treated as the same thing.
+        unpivot (total_amount for primary_product_code in (eor, ic, shd, peo, usp, gp, other, missing_product))
 ),
 
 years as (
@@ -213,14 +150,14 @@ admin_contracts_yearly as (
         a.prepaid_contract_id,
         a.client_billing_entity_id,
         a.opportunity_id,
-        concat(a.source, '-', a.prepaid_contract_id, '-', lower(a.primary_product), '-year-', y.year) as line_item_id,
+        concat(a.source, '-', a.prepaid_contract_id, '-', a.primary_product_code, '-year-', y.year) as line_item_id,
         dateadd(year, y.year - 1, a.of_product_start_date) as product_start_date,
         least(a.of_product_end_date, product_start_date + interval '1 year' - interval '1 day') as product_end_date,
         y.year as product_year,
         max(a.of_product_duration_years) over (partition by a.prepaid_contract_id) as order_form_duration_years,
         datediff('month', product_start_date, product_end_date + interval '1 day') as product_duration_months,
         product_duration_months as calculated_product_duration_months,
-        lower(a.primary_product) as primary_product_code,
+        a.primary_product_code,
         product_duration_months * a.monthly_amount as total_amount
 
     from admin_contracts_unpivot as a
@@ -239,7 +176,6 @@ admin_of_line_items as (
         account_owner.sub_region as account_owner_sub_region,
         account_owner.segment as account_owner_segment,
         acy.prepaid_contract_id,
-        acy.prepaid_contract_id as list_prepaid_contract_ids,
         acy.client_billing_entity_id,
         acy.opportunity_id,
         acy.line_item_id,
@@ -267,18 +203,116 @@ admin_of_line_items as (
             on a.account_owner_id = account_owner.user_id
 ),
 
+/*=============================================SFDC SOURCE============================================*/
+sfdc_of_line_items as (
+    select
+        'salesforce' as source,
+        case
+            when cc.opportunity_id is not null then 'Synced'
+            else 'Salesforce only'
+        end as sync_status,
+        coalesce(do.organization_id, a.organization_id) as organization_id,
+        coalesce(do.name, a.account_name) as organization_name,
+        a.account_owner_id,
+        account_owner.name as account_owner_name,
+        account_owner.region as account_owner_region,
+        account_owner.sub_region as account_owner_sub_region,
+        account_owner.segment as account_owner_segment,
+        cc.prepaid_contract_id,
+        cc.client_billing_entity_id,
+        oli.opportunity_id,
+        oli.line_item_id,
+        oli.product_code,
+        p2.product_name,
+        oli.order_form_start_date as product_start_date,
+        oli.order_form_end_date as product_end_date,
+        coalesce(regexp_replace(oli.order_form_year, '[^0-9]'), 1)::int as product_year, -- Assumes year 1 when year not assigned as product_year,
+        (max(product_year) over (partition by oli.opportunity_id))::int as order_form_duration_years,
+        oli.order_form_duration as product_duration_months,
+        coalesce(datediff(month, product_start_date, product_end_date + interval '1 day'), 1) as calculated_product_duration_months,
+        oli.first_invoice_date as first_invoice_date,
+        oli.line_item_list_price as list_price,
+        oli.net_price,
+
+        coalesce(cc.count_opportunity_id_used, 1) as count_opportunity_id_used_min_1,
+        ccli.primary_product_percentage,
+
+        /*
+        case 1: if only one admin OF is synced with this opportunity -> don't split
+        case 2: if we have a percent to allocate this primary product -> use it
+        case 3: if we search the entire opportunity_id and this primary product has no allocation for any admin order form
+                    -> naive equal split by the number of admin order forms
+        else: 0 (another order form uses this product)
+         */
+        case
+            when count_opportunity_id_used_min_1 = 1
+                then oli.dealhub_quantity
+            when ccli.primary_product_percentage is not null
+                then oli.dealhub_quantity * ccli.primary_product_percentage
+            when
+                sum(coalesce(ccli.primary_product_percentage, 0)) over (partition by cc.opportunity_id, coalesce(p.primary_product_code, 'other')) = 0
+                then oli.dealhub_quantity / count_opportunity_id_used_min_1
+            else 0
+        end as quantity,
+
+        coalesce(p.primary_product_code, 'other') as primary_product_code,
+
+        case
+            when count_opportunity_id_used_min_1 = 1
+                then oli.total_price
+            when ccli.primary_product_percentage is not null
+                then oli.total_price * ccli.primary_product_percentage
+            when
+                sum(coalesce(ccli.primary_product_percentage, 0)) over (partition by cc.opportunity_id, coalesce(p.primary_product_code, 'other')) = 0
+                then oli.total_price / count_opportunity_id_used_min_1
+            else 0
+        end as total_amount
+
+    from salesforce_opportunity_line_item as oli
+        left join salesforce_opportunity as o
+            on oli.opportunity_id = o.opportunity_id
+        left join product_mapping as p
+            on oli.product_code = p.domain_product_name
+        left join salesforce_product2 as p2
+            on oli.product_id = p2.product_name_id
+        left join salesforce_account as a
+            on o.account_id = a.account_id
+        left join admin_prepaid_contracts as cc
+            on oli.opportunity_id = cc.opportunity_id
+        left join admin_order_form_mapping as ofm
+            on oli.product_code = ofm.salesforce_product_code
+        left join admin_contracts_unpivot as ccli
+            on
+                cc.prepaid_contract_id = ccli.prepaid_contract_id
+                and ofm.primary_product_code = ccli.primary_product_code
+        left join dim_organization as do
+            on cc.organization_id = do.organization_id
+        left join salesforce_user as account_owner
+            on a.account_owner_id = account_owner.user_id
+
+    where
+        -- either the opp is already getting synced, or we have a closed won opp for an org with no OFs
+        -- this is to reduce double-counting unsynced OFs
+        cc.opportunity_id is not null
+        or (
+            o.deal_type = 'Committed'
+            and o.stage_name = 'Closed Won'
+            and a.organization_id not in (select organization_id from prepaid_billing_client_contracts)
+        )
+),
+
 union_sources as (
-    select * from sfdc_of_line_items
+    select * exclude (count_opportunity_id_used_min_1, primary_product_percentage) from sfdc_of_line_items
     union
     select * from admin_of_line_items
+    where prepaid_contract_id not in (select distinct prepaid_contract_id from sfdc_of_line_items where prepaid_contract_id is not null)
+
 ),
 
 /*=============================================CALCULATE METRICS============================================*/
 final as (
     select
         * exclude (total_amount, quantity),
-
-        prepaid_contract_id::varchar != list_prepaid_contract_ids as has_multiple_prepaid_contract_ids,
 
         quantity as expected_quantity,
 
