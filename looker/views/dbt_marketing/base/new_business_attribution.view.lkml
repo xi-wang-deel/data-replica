@@ -174,6 +174,19 @@ view: new_business_attribution {
     description: "Timestamp when the account's first New Business opportunity was created"
   }
 
+  dimension_group: first_sales_qualified {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_sales_qualified_date ;;
+    description: "Timestamp when the account's first New Business opportunity becomes sales qualified"
+  }
+
 ##################
 #----MEASURES----#
 ##################
