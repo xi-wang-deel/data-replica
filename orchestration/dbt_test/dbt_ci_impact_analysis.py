@@ -1,0 +1,320 @@
+import os
+import pandas as pd
+import json
+from jinja2 import Template
+from orchestration.utils.logging_utils import log
+from orchestration.utils.github_utils import comment_on_pr
+from orchestration.utils.snowflake_utils import execute_query
+
+
+def parse_ci_impact_analysis_config():
+    """
+    Parses the dbt manifest file to extract models containing the 'impact_analysis_arguments' configuration.
+
+    The function reads the dbt manifest file, identifies models with 'impact_analysis_arguments'
+    in their meta configuration, and returns a list of these models and their corresponding details.
+
+    Returns:
+    - models_w_args_list (list): A list of model names containing the 'impact_analysis_arguments'.
+    - models_impact_analysis_arguments (list): A list of dictionaries, each containing the model's
+      name, schema, database, and 'impact_analysis_arguments' configuration.
+    """
+    manifest_path = "dbt/target/manifest.json"
+
+    with open(manifest_path, "r") as file:
+        manifest = json.load(file)
+
+    models_impact_analysis_arguments = []
+    models_w_args_list = []
+
+    for node in manifest["nodes"].values():
+        meta = node['config'].get('meta', {})
+        model_info = {
+            "model": node["name"],
+            "schema": node["schema"],
+            "database": node["database"]
+        }
+
+        if 'impact_analysis_arguments' in meta:
+            model_info['impact_analysis_arguments'] = meta['impact_analysis_arguments']
+            models_impact_analysis_arguments.append(model_info)
+            models_w_args_list.append(node["name"])
+
+    return models_w_args_list, models_impact_analysis_arguments
+
+
+def execute_snowflake_query(query, return_type="dataframe"):
+    """
+    Executes a Snowflake SQL query and returns the results in the specified format.
+
+    Arguments:
+    query (str): The SQL query to be executed.
+    return_type (str, optional): Format of the result ("dataframe" or "array"). Default is "dataframe".
+    """
+    try:
+        df = pd.DataFrame(execute_query(query=query, returns_results=True))
+        if return_type == "array":
+            return df.values.flatten().tolist()  # converts to a list
+        else:
+            return df  # returns the DataFrame by default
+    except Exception as e:
+        log.error(f"Failed to execute query: {e}")
+        log.info(query)
+        raise
+
+
+def run_impact_analysis(changed_models: list, model_arguments: list):
+    """
+    Performs an impact analysis by testing core metrics between the original and modified versions
+    of the 'fact_organization_product_monthly' table in Snowflake. The function compares data across
+    matching columns in the tables and identifies significant differences.
+
+    Steps:
+    1. Retrieve the GitHub Pull Request number from the `GITHUB_PULL_REQUEST` environment variable.
+    2. Generate and execute a SQL query to compare the schema of the original and modified tables,
+       identifying matching columns with specific data types.
+    3. Use the matching columns to generate and execute a SQL query that compares aggregated data
+       between the original and modified tables over the last 6 months.
+    4. Analyze the results to identify columns with significant differences in their data.
+    5. Log the comparison results, including the number of matching columns and any significant differences.
+    6. Summarize the comparison results and post a comment on the pull request.
+
+    Raises:
+    ValueError: If the `GITHUB_PULL_REQUEST` environment variable is not set.
+    """
+    dynamic_db = os.getenv('GITHUB_PULL_REQUEST')
+    if not dynamic_db:
+        raise ValueError("GITHUB_PULL_REQUEST environment variable is not set.")
+    dynamic_db = f"PR{dynamic_db}"
+
+    for item in model_arguments:
+        model = item['model']
+        if model in changed_models:
+            database = item['database'].split('_', 1)[1]
+            schema = item['schema']
+            dimension = item['impact_analysis_arguments']['dimension']
+            date_field = item['impact_analysis_arguments']['date_field']
+            metrics = item['impact_analysis_arguments']['metrics']
+            # store string format for jinja IN statement
+            metrics_keys_str = ', '.join(f"'{key}'" for key in metrics.keys())
+
+            schema_comparison_query = Template(
+                """
+                with old_table as (
+                    select
+                        table_catalog as table_catalog_old,
+                        table_schema as table_schema_old,
+                        column_name as column_name_old,
+                        ordinal_position as ordinal_position_old,
+                        data_type as data_type_old
+                    from {{ database }}.information_schema.columns
+                    where table_name ilike '{{ model }}'
+                ),
+                new_table as (
+                    select
+                        table_catalog as table_catalog_new,
+                        table_schema as table_schema_new,
+                        column_name as column_name_new,
+                        ordinal_position as ordinal_position_new,
+                        data_type as data_type_new,
+                        concat(table_catalog_new, '.', table_schema_new, '.', column_name_new) as table_name_new
+                    from {{ dynamic_db }}_{{ database }}.information_schema.columns
+                    where table_name ilike '{{ model }}'
+                ),
+                joined_data as (
+                    select
+                        old_table.*,
+                        new_table.*
+                    from old_table
+                    full outer join new_table
+                        on old_table.column_name_old = new_table.column_name_new
+                ),
+                fields_with_testing_status as (
+                    select
+                        lower(coalesce(column_name_old, column_name_new)) as column_name_new,
+                        data_type_new,
+                        case
+                            when column_name_new = column_name_old and data_type_new = data_type_old
+                                then 'match_and_tested'
+                            else 'skipped'
+                        end as status
+                    from joined_data
+                    where column_name_new is not null
+                )
+                select column_name_new
+                from fields_with_testing_status
+                where
+                    {% if metrics_keys_str == "'all_numeric_columns'" %}
+                        lower(data_type_new) in ('number', 'float')
+                    {% else %}
+                        column_name_new in ({{ metrics_keys_str }})
+                    {% endif %}
+                    and status = 'match_and_tested';
+                """
+            )
+            rendered_schema_comparison_query = schema_comparison_query.render(
+                dynamic_db=dynamic_db,
+                model=model,
+                database=database,
+                metrics_keys_str=metrics_keys_str,
+            )
+            matching_column_names = execute_snowflake_query(rendered_schema_comparison_query, return_type="array")
+
+            if metrics_keys_str == "'all_numeric_columns'":
+                # use all matching columns with specified aggregation_type
+                processed_matching_column_names = [(key, 'sum') for key in matching_column_names]
+            else:
+                # use specified columns and aggregation if they appear in matching columns
+                processed_matching_column_names = [(key, value) for key, value in metrics.items() if
+                                                   key in matching_column_names]
+            aggregate_comparison_query = Template(
+                """
+                with old_table as (
+                    select
+                        coalesce({{ dimension }}, 'no_dimension_value') as {{ dimension }},
+                        {% for field in matching_column_names %}
+                            {% if field.1 == 'count_distinct' %}
+                                round(count(distinct {{ field.0 }}), 0) as old_{{ field.0 }}
+                            {% else %}
+                                round({{ field.1 }}({{ field.0 }}), 0) as old_{{ field.0 }}
+                            {% endif %}
+                            {% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    from {{ database }}.{{ schema }}.{{ model }}
+                    where
+                        {{ date_field }}::date >= date_trunc('month', current_date) - interval '7 months'
+                        and {{ date_field }}::date < date_trunc('month', current_date)
+                    group by 1
+                ),
+                new_table as (
+                    select
+                        coalesce({{ dimension }}, 'no_dimension_value') as {{ dimension }},
+                        {% for field in matching_column_names %}
+                            {% if field.1 == 'count_distinct' %}
+                                round(count(distinct {{ field.0 }}), 0) as new_{{ field.0 }}
+                            {% else %}
+                                round({{ field.1 }}({{ field.0 }}), 0) as new_{{ field.0 }}
+                            {% endif %}
+                            {% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    from {{ dynamic_db }}_{{ database }}.{{ schema }}.{{ model }}
+                    where
+                        {{ date_field }}::date >= date_trunc('month', current_date) - interval '7 months'
+                        and {{ date_field }}::date < date_trunc('month', current_date)
+                    group by 1
+                ),
+                join_and_compare as (
+                    select
+                        *,
+                        {% for field in matching_column_names %}
+                            round(coalesce(new_{{ field.0 }}, 0) - coalesce(old_{{ field.0 }}, 0), 0)
+                            as {{ field.0 }}_diff
+                        {% if not loop.last %}, {% endif %}
+                        {% endfor %}
+                    from
+                        old_table
+                        full outer join new_table
+                            using({{ dimension }})
+                )
+                select
+                    {{ dimension }},
+                    {% for field in matching_column_names %}
+                        {{ field.0 }}_diff
+                    {% if not loop.last %}, {% endif %}
+                    {% endfor %}
+                from join_and_compare
+                where
+                    (
+                        {% for field in matching_column_names %}
+                            abs({{ field.0 }}_diff) >= 0
+                        {% if not loop.last %} or {% endif %}
+                        {% endfor %}
+                    )
+                order by 1 desc
+                """
+            )
+            rendered_aggregate_comparison_query = aggregate_comparison_query.render(
+                matching_column_names=processed_matching_column_names,
+                dynamic_db=dynamic_db,
+                model=model,
+                database=database,
+                schema=schema,
+                dimension=dimension,
+                date_field=date_field,
+            )
+            aggregate_comparison_df = execute_snowflake_query(rendered_aggregate_comparison_query)
+
+            # analyze df output and create alerts/logs
+            columns_with_diff = []
+            columns_with_no_diff = []
+
+            for column in matching_column_names:
+                column_diff = f"{column.upper()}_DIFF"
+                if column_diff in aggregate_comparison_df.columns:
+                    filtered_results = aggregate_comparison_df[aggregate_comparison_df[column_diff].abs() > 1]
+                    (columns_with_diff if not filtered_results.empty else columns_with_no_diff).append(column)
+
+            # if no columns have differences, use the total count of matching columns
+            count_matched = len(columns_with_no_diff) if columns_with_diff else len(matching_column_names)
+            count_with_diff = len(columns_with_diff)
+
+            base_message = (
+                f"\nModels being compared:\n"
+                f" - Original: {database}.{schema}.{model}\n"
+                f" - Modified: {dynamic_db}_{database}.{schema}.{model}\n\n"
+                f"Total columns that match: {count_matched}\n"
+                f"Total columns with differences: {count_with_diff}\n"
+            )
+
+            log_message = base_message
+
+            for column in columns_with_diff:
+                column_diff = f"{column.upper()}_DIFF"
+                filtered_results = aggregate_comparison_df[aggregate_comparison_df[column_diff].abs() > 1]
+                if not filtered_results.empty:
+                    result_header = f"Results for {column_diff}:\n"
+                    result_table = (
+                        f"| {dimension:<20} | {column_diff:<20} |\n"
+                        "|----------------------|----------------------|\n"
+                    )
+                    result_rows = "\n".join(
+                        f"| {str(row[dimension.upper()])[:20]:<20} | "
+                        f"{str(row[column_diff])[:20]:<20} |"
+                        for _, row in filtered_results.iterrows()
+                    )
+                    log_message += f"\n{result_header}{result_table}{result_rows}\n\n"
+
+            log.info(log_message)
+
+            if columns_with_diff:
+                columns_with_diff.sort()
+                columns_with_diff_str = "\n    - ".join(columns_with_diff)
+                pr_message = (
+                    f"{base_message}"
+                    f"\nColumns with differences:\n```\n    - {columns_with_diff_str}\n```"
+                    "\nSee CI step `dbt_tests >> run core metrics test` for more details."
+                )
+            else:
+                pr_message = base_message
+
+            if pr_message:
+                comment_on_pr(comment_body=pr_message)
+
+
+if __name__ == "__main__":
+    changed_files_str = os.environ.get("CHANGED_FILES")
+    if changed_files_str:
+        changed_files = changed_files_str.split()
+        changed_sql_files = [path.split('/')[-1].replace('.sql', '') for path in changed_files if path.endswith('.sql')]
+
+        models_w_args_list, models_impact_analysis_arguments = parse_ci_impact_analysis_config()
+
+        filtered_sql_files = [model for model in changed_sql_files if model in models_w_args_list]
+        if filtered_sql_files:
+            run_impact_analysis(changed_models=filtered_sql_files, model_arguments=models_impact_analysis_arguments)
+        else:
+            log.info(
+                "No modified models qualify for Custom CI Testing.")
+    else:
+        log.info(
+            "No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument.")

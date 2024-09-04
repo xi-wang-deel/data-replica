@@ -341,3 +341,113 @@ We have set up Slack alerting for dbt test failures, providing a convenient way 
 With this functionality, we output messaging to the [#data-pipeline-error-alerts](https://letsdeel.slack.com/archives/C06BXR86VJ7) channel in Slack. We have an internal On-Call Schedule that dedicates Analytics Engineers to coverage of the channel for a dedicated period. You can refer [here](https://docs.google.com/document/d/1GTLvFEx-prymYkuUtSZDWG0tsN8Hpcnf8RKMK2ig3JU/edit) for more context to this system.
 
 <img width="974" alt="Screenshot 2024-03-14 at 7 35 18 AM" src="https://github.com/letsdeel/data/assets/102390158/5da8e353-e29c-4d9c-86a3-73472d6ed459">
+
+## Custom CI Impact Analysis
+We have a custom functionality to run aggregated testing during the development process. This means that we can automate comparisons between the production and PR databases that we build during the pull request process. Post dbt build, we can execute a query and flag changes / log results. 
+
+Below we will specify the configuration process and an example output. See `run impact analysis` step [here](../../../orchestration/dbt_test/README.md) for more details about the testing procedure.
+
+### Configuration
+To configure a model for the CI Impact Analysis, you need to navigate to a model.yml file and add the following property:
+```
+version: 2
+models:
+  - name: [model_name]
+    config:
+      group: [group_name]
+    meta:
+      impact_analysis_arguments: {
+        dimension: "[column_name]",
+        date_field: "[column_name]",
+        metrics: {
+          [column_name]: "[aggregation_type]"
+        }
+      }
+```
+* `dimension` - this column will be utilized to group the aggregated metrics and join between DB outputs
+  * There can only be a single dimension field entered
+* `date_field` - this column is used to truncate to month and filter for the last 6 completed months
+  * This field needs to handle casting to `::date`, this cannot be a string format
+* `metrics` - this is a dictionary of columns and aggregation, utilized with a for loop to aggregate key KPIs 
+  * For the metrics argument, you can specify `all_numeric_columns: "[aggregation_type]"` to apply a single aggregation type to all qualified columns of type `float` or `number`. See example below for more details on this approach.
+
+**Note, ALL columns used as arguments above, must exist on the `model.yml` file.** 
+
+### Example Implementation
+<details>
+<summary> Testing specific metrics on <code>fact_revenues_base</code> </summary><p></p>
+
+In this example, we want to test key metrics on the revenue table that feeds various other downstream models. In order to do this, we add the following `meta` arguments to the model's `.yml` file. In this process:
+1. We are defining `business_unit` as the column to group by
+2. We will loop through the metrics dictionary to aggregate `sum(revenue_in_usd)`, `count(distinct organization_id)`, and `count(distinct contract_id)`
+3. Finally the `revenue_date` field is used to filter down to only revenue records in the last 6 completed months.
+```
+version: 2
+models:
+  - name: fact_revenues_base
+    config:
+      group: revenue
+    meta:
+      impact_analysis_arguments: {
+        dimension: "business_unit",
+        date_field: "revenue_date",
+        metrics: {
+          revenue_in_usd: "sum",
+          organization_id: "count_distinct",
+          contract_id: "count_distinct",
+        }
+      }
+```
+
+The compiled version of the query is as follows:
+```
+select
+    coalesce(business_unit, 'no_dimension_value') as business_unit,
+    round(sum(revenue_in_usd), 0) as [old/new]_revenue_in_usd,
+    round(count(distinct organization_id), 0) as [old/new]_organization_id,
+    round(count(distinct contract_id), 0) as [old/new]_contract_id
+from [PR/production]_transformation.revenue.fact_revenues_base
+where 
+    revenue_date::date >= date_trunc('month', current_date) - interval '7 months'
+    and revenue_date::date < date_trunc('month', current_date)
+group by 1
+```
+
+This is queried against production and the current PR DB (old vs new) to then output a metric comparison in the case that there are difference.
+* A PR message is sent with the column summary
+  * <img width="852" alt="Screenshot 2024-09-04 at 4 14 38 PM" src="https://github.com/user-attachments/assets/08d1bdc3-5408-4bcd-a584-d63d4a8a1e61">
+
+* We also record a detailed log with value difference per column.
+  * <img width="554" alt="Screenshot 2024-09-04 at 3 56 39 PM" src="https://github.com/user-attachments/assets/6781fdcf-c290-44c6-98d7-7ea6c29bb5bc">
+
+</details>
+
+<details>
+<summary> Testing all qualified metrics on <code>fact_organization_product_monthly</code> </summary><p></p>
+
+In this process, we want to validate all existing KPIs on our widely utilize metrics model. For this case, we do not want to maintain a dictionary of a continuously growing metrics list, so instead we use a `all_numeric_columns` key within the metrics dictionary. This argument will then attempt to validate an aggregation for all matching columns with type `float` or `number`.
+```
+version: 2
+models:
+  - name: fact_organization_product_monthly
+    config:
+      group: data_platform
+    meta:
+      impact_analysis_arguments: {
+        dimension: "reporting_month",
+        date_field: "reporting_month",
+        metrics: {
+          all_numeric_columns: "sum",
+        }
+      }
+```
+With this configuration, we are running the same validation checks. The only difference is we can handle all columns of a certain type and apply a standard aggregation.
+* This example outputs a message summarizing all column comparisons
+  * <img width="853" alt="Screenshot 2024-09-04 at 4 14 53 PM" src="https://github.com/user-attachments/assets/261c64b3-336a-4301-b772-b85e9cebef4a">
+
+* The log results then display the value difference per column compared
+  * <img width="671" alt="Screenshot 2024-09-04 at 3 56 50 PM" src="https://github.com/user-attachments/assets/7a059070-ea71-4067-a5f1-7dcaee0dc33e">
+
+</details>
+
+If you have any questions about implementation or issues with the CI step,  please don't hesitate to reach out the @data-platform team.

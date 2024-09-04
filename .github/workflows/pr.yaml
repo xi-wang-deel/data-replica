@@ -146,11 +146,15 @@ jobs:
         run: |
           python3 orchestration/dbt_test/dbt_model_runtime_check.py
 
-      - name: run core metrics test
+      - name: validate impact analysis configs
+        run: |
+          python3 orchestration/dbt_test/dbt_ci_impact_analysis_config_test.py
+
+      - name: run impact analysis
         env:
           GITHUB_PULL_REQUEST: ${{ github.event.number }}
         run: |
-          python3 orchestration/dbt_test/dbt_core_metrics_test.py
+          python3 orchestration/dbt_test/dbt_ci_impact_analysis.py
 
   code_lint:
     runs-on: [global-general]

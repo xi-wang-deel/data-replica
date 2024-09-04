@@ -78,6 +78,51 @@ Specifically, we validate the following referential constraints:
 5. `people_analytics` can reference `people_analytics`, `analytics`, and `transformation`
 </details>
 
+<details>
+<summary> <code>validate impact analysis configs</code> | <a href ="https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_ci_impact_analysis_config_test.py"> dbt_ci_impact_analysis_config_test.py </a></a> </summary><p></p>
+
+Prior to executing the `dbt_ci_impact_analysis` script, we first need to validate the configurations entered into the `meta` argument for each model. This check is also included locally, but requires the `--parse` command.
+
+During the validation script, we are checking the following for modified files that contain the meta `impact_analysis_arguments` argument:
+1. Ensures that impact_analysis_arguments contains the required keys: dimension, date_field, and metrics. 
+2. Validates that the dimension and date_field values exist in the model's columns. 
+3. Validates the structure and operations in the metrics field. 
+4. Ensures that all operations are valid and that metric keys exist in the model's columns.
+
+* required_keys = {'dimension', 'date_field', 'metrics'}
+* valid_metrics_operations = {'sum', 'count_distinct', 'count', 'average', 'min', 'max', 'mean', 'median'}
+
+If any configuration is incorrect, we will fail the dbt test and omit a message with the error. This is why local testing is so IMPORTANT.
+</details>
+
+<details>
+<summary> <code>run impact analysis</code> | <a href ="https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_ci_impact_analysis.py"> dbt_ci_impact_analysis.py </a></a> </summary><p></p>
+
+The CI Impact Analysis check is not a validation of dbt standard, instead comparing SQL output between databases to warn about possible unintended changes. This test requires that a model have a `meta` property with a configured `impact_analysis_arguments` argument. We ONLY run impact analysis for specified arguments. 
+
+See [here](../../standards/analytics_engineering/documents/documentation_and_tests.md) for more info about how to configure models for testing.
+
+See below for detailed procedure:
+1. Parse models `impact_analysis_arguments` present and assign values to variables
+2. Execute a SQL query to validate information schema and column existence between production and PR DB
+   1. If the testing argument specifies columns and aggregation, we query to confirm those columns exist in both DBs 
+   2. If the argument is all_numeric_columns, we run validation for all columns with type number or float
+3. Post column validation, execute aggregate metric comparison
+   1. Build the aggregate query
+      1. Aggregate by dimension provided
+      2. Aggregate each metric by aggregation type provided
+      3. Filter by date_field provided for last 6 completed months
+   2. Build query for PR and production DB, then join and compare each metric value
+   3. Filter for metrics with _diff_ above 0
+4. Send a message to the PR with summary stats for metric differences
+5. Log details in CI, including value difference by dimension, per column showing a difference
+
+Notes:
+* We do not execute a full refresh in the CI, any testing on incremental table will only reflect changes on rows inserted/updated
+* We can see differences due to latency between build times, example being models on the `dbt_core_midnight` DAG can have changes when built midday
+* This test cannot be executed locally at the moment
+</details>
+
 ## dbt Test Feedback
 During the development process, you may find issues or possible improvements for the existing dbt CI Tests. If you have any feedback/suggestions to log, please do so on this [CI Check Feedback](https://docs.google.com/spreadsheets/d/1Vbs3v9BUFEOzLjAaxjRBnY_1ni_MLCWbE4cIWTm_0CA/edit?gid=0#gid=0) spreadsheet.
 1. Use the dropdown in the `ci_test_name` column to select a given test

@@ -4,6 +4,14 @@ models:
   - name: fact_organization_product_monthly
     config:
       group: data_platform
+    meta:
+      impact_analysis_arguments: {
+        dimension: "reporting_month",
+        date_field: "reporting_month",
+        metrics: {
+          all_numeric_columns: "sum",
+        }
+      }
     description: |      
       We have prepared a model at the granularity of month, organization, business unit, and primary product code. This modeling will aggregate many different data objects onto a single granularity for end-user consumption via our Looker Platform.
       
@@ -27,7 +35,7 @@ models:
         description: |
           {{ doc("int_organization_spine_monthly__organization_month_key") }} 
 
-      - name: date
+      - name: reporting_month
         description: |
           {{ doc("fact_organization_product_monthly__date") }} 
 

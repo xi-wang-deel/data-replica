@@ -4,6 +4,16 @@ models:
   - name: fact_revenues_base
     config:
       group: revenue
+    meta:
+      impact_analysis_arguments: {
+        dimension: "business_unit",
+        date_field: "revenue_date",
+        metrics: {
+          revenue_in_usd: "sum",
+          organization_id: "count_distinct",
+          contract_id: "count_distinct",
+        }
+      }
     description: Base revenue records
     columns:
       - name: revenue_key
@@ -14,3 +24,9 @@ models:
               config:
                 severity: warn
                 warn_if: ">1"
+
+      - name: organization_id
+      - name: contract_id
+      - name: business_unit
+      - name: revenue_in_usd
+      - name: revenue_date
