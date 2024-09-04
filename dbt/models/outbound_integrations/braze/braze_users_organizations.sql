@@ -21,7 +21,7 @@
     'survey_submission_list', 'product_of_interest_list', 'has_embedded_payroll_enabled', 'has_active_gp',
     'has_active_shield', 'has_active_peo', 'current_accounting_software', 'current_hris', 'current_contractor_eor_provider',
     'current_domestic_payroll_provider', 'is_in_onboarding', 'eor_hiring_objectives_list', 'is_churned',
-    'profile_country', 'job_title', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date'] %}
+    'profile_country', 'job_title', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'is_employee'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -33,6 +33,7 @@ with profiles as (
         last_name,
         profile_id,
         profile_type,
+        is_employee,
         country as profile_country,
         is_eligible_for_advance
     from {{ ref('dim_profile') }}
@@ -148,6 +149,7 @@ users_all_orgs as (
         coalesce(roles.role, '') as role,
         coalesce(roles.job_title, '') as job_title,
         coalesce(profiles.profile_type, '') as profile_type,
+        coalesce(profiles.is_employee, false) as is_employee,
         coalesce(profiles.profile_country, '') as profile_country,
         coalesce(organization_properties.has_multiple_entities, false) as has_multiple_entities,
         coalesce(profiles.is_eligible_for_advance, false) as is_eligible_for_advance,
@@ -277,7 +279,7 @@ final as (
             *,
             'New User' as change_type,
             {% for property in properties %}
-                False as {{ property }}_changed,
+                false as {{ property }}_changed,
             {% endfor %}
             current_timestamp as updated_at
         from

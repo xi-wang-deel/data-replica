@@ -10,7 +10,7 @@
 
 {% set profile_properties = [
     'first_name', 'last_name', 'role', 'profile_type', 'is_eligible_for_advance',
-    'num_active_contracts', 'profile_country', 'job_title'] %}
+    'num_active_contracts', 'profile_country', 'job_title', 'is_employee'] %}
 
 {% set organization_properties = [
     'salesforce_account_name', 'company_size',  'company_segment', 'account_csm_segment', 'owned_entities', 'csm_name',
