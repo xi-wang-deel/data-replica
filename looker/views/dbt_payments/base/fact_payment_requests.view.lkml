@@ -488,6 +488,21 @@ view: fact_payment_requests {
     description: "Indicates if the penny test is manual or automatized with the new flow, which means that the package id is null"
   }
 
+  ##### SETS #####
+
+  set: detail {
+    fields: [
+      package_name,
+      package_id,
+      employment_country,
+      is_package_executed_via_api,
+      product,
+      legal_entity_id,
+      legal_entity_name,
+      manual_psp
+    ]
+  }
+
 
   ##### MEASURES #####
 
@@ -519,6 +534,7 @@ view: fact_payment_requests {
     description: "Distinct count of request id where manual_psp is not null, marked as Paid by Ops"
     sql: ${request_id}  ;;
     filters: [manual_psp: "-NULL"]
+    drill_fields: [detail*]
   }
 
   measure: count_packages_executed_via_api {
@@ -533,6 +549,7 @@ view: fact_payment_requests {
     description: "Distinct count of package id where manual_psp is not null, marked as Paid by Ops"
     sql: ${package_id}  ;;
     filters: [manual_psp: "-NULL"]
+    drill_fields: [detail*]
   }
 
   measure: count_retried_packages {
