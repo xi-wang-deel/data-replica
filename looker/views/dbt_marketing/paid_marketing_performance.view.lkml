@@ -994,6 +994,39 @@ view: paid_marketing_performance {
       {% endif %};;
     value_format_name: decimal_1
   }
+
+  measure: num_closed_won_d90 {
+    hidden: yes
+    description: "Count of Closed Won Opportunities, within 90-Days of SQO Date"
+    type: sum
+    sql: ${TABLE}."NUM_CLOSED_WON_D90" ;;
+    value_format_name: decimal_1
+  }
+
+  measure: num_closed_won_d90_mtd {
+    hidden: yes
+    description: "Count of Closed Won Opportunities, within 90-Days of SQO Date - Month to Date"
+    type: sum
+    sql: ${TABLE}."NUM_CLOSED_WON_D90" ;;
+    filters: [mtd_flag: "yes"]
+    value_format_name: decimal_1
+  }
+
+  measure: d_num_closed_won_d90 {
+    label: "# Closed Won (D90)"
+    hidden: yes
+    type: number
+    group_label: "Conversions [Cohorted]"
+    description: "Dynamic count of closed won opportunities (D90). This measure is updated by Metric Aggregation Level parameter."
+    label_from_parameter: metric_aggregation_level
+    sql:
+      {% if metric_aggregation_level._parameter_value == 'MTD' %}
+        ${num_closed_won_d90_mtd}
+      {% else %}
+        ${num_closed_won_d90}
+      {% endif %};;
+    value_format_name: decimal_1
+  }
 #}
 
 #pipeline_arr_generated{
@@ -1383,6 +1416,15 @@ view: paid_marketing_performance {
     group_label: "Ratios"
     type: number
     sql: 1.0 * ${d_num_closed_won} / nullif(${d_num_sales_qualified}, 0) ;;
+    value_format_name: percent_2
+  }
+
+  measure: sqo_to_closed_won_d90 {
+    label: "% SQO to Closed Won (D90)"
+    group_label: "Ratios"
+    hidden: yes
+    type: number
+    sql: 1.0 * ${d_num_closed_won_d90} / nullif(${d_num_sales_qualified}, 0) ;;
     value_format_name: percent_2
   }
 
