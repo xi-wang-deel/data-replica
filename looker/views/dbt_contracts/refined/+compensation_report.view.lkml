@@ -28,7 +28,7 @@ view: +compensation_report {
     allowed_value: {label: "All contracts view" value: "all_contracts"}
     allowed_value: {label: "Cohort view (12 months)" value: "cohort"}
     description: "All contracts view - takes into acccount all contracts from a given date.
-                  Cohort view (12 months) - takes into account only contracts active for at least 12 months from a given date."
+    Cohort view (12 months) - takes into account only contracts active for at least 12 months from a given date."
     default_value: "all_contracts"
   }
 
@@ -103,7 +103,7 @@ view: +compensation_report {
             when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${unique_key}
           end;;
     drill_fields: [detail*]
-    filters: [date: "today"]
+    filters: [annualized_earnings_usd: "NOT NULL", date: "today"]
     description: "Count active contracts on the last available date (yesterday)."
   }
 
@@ -115,7 +115,7 @@ view: +compensation_report {
             when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${unique_key}
           end;;
     drill_fields: [detail*]
-    filters: [date: "365 days ago for 1 day"]
+    filters: [date: "365 days ago for 1 day", annualized_earnings_usd: "NOT NULL"]
     description: "Count active contracts on the corresponding day last year."
   }
 
@@ -127,6 +127,7 @@ view: +compensation_report {
             when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${unique_key}
           end;;
     drill_fields: [detail*]
+    filters: [annualized_earnings_usd: "NOT NULL"]
     description: "Count active contracts - please use date dimension to break down the data."
   }
 
@@ -138,7 +139,7 @@ view: +compensation_report {
     type: average
     label: "Average - now"
     group_label: "Annualized Earnings [USD]"
-     sql: case
+    sql: case
             when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then ${annualized_earnings_usd}
             when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${annualized_earnings_usd}
           end;;
@@ -153,7 +154,7 @@ view: +compensation_report {
     type: average
     label: "Average - last year"
     group_label: "Annualized Earnings [USD]"
-     sql: case
+    sql: case
             when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then ${annualized_earnings_usd}
             when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${annualized_earnings_usd}
           end;;
