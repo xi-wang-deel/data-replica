@@ -37,6 +37,8 @@ opportunity_line_items as ( -- Get line item info. Note - if an opportunity has 
         opportunity_id,
         min(lifecycle_opportunity_line_item_type) as lifecycle_opportunity_type,
         min(first_invoice_date) as first_invoice_date,
+        -- Filter out DHR line items for count of products on the opportunity
+        count(distinct case when primary_product_code != 'dhr' then primary_product_code end) as num_products,
         sum(case when primary_product_code = 'ic' then line_item_quantity end) as ic_quantity,
         sum(case when primary_product_code = 'eor' then line_item_quantity end) as eor_quantity,
         sum(case when primary_product_code = 'gp' then line_item_quantity end) as gp_quantity,
@@ -173,14 +175,8 @@ final as (
         quotes.quote_payment_term,
         opportunities.payspace_sale_type,
 
-        -- Booleans
-        opportunities.is_won,
-        opportunities.is_no_show,
-        opportunities.order_form,
-        opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
-        opportunities.superseding_quote = 'Yes' as is_superseding_quote,
-
         -- Numeric
+        opportunity_line_items.num_products,
         opportunity_line_items.eor_quantity,
         opportunity_line_items.ic_quantity,
         opportunity_line_items.gp_quantity,
@@ -209,6 +205,14 @@ final as (
             else 0.0
         end as win_probability,
         quotes.quote_discount,
+
+        -- Booleans
+        opportunities.is_won,
+        opportunities.is_no_show,
+        opportunities.order_form,
+        opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
+        opportunities.superseding_quote = 'Yes' as is_superseding_quote,
+        opportunity_line_items.num_products > 1 as is_multi_product,
 
         -- Dates
         opportunities.first_demo_date,

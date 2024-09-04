@@ -130,3 +130,11 @@ models:
       - name: peo_solutions_consultant_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__peo_solutions_consultant_id") }}  
+
+      - name: num_products
+        description: |
+          {{ doc("int_salesforce_opportunities__num_products") }}           
+
+      - name: is_multi_product
+        description: |
+          {{ doc("int_salesforce_opportunities__is_multi_product") }}

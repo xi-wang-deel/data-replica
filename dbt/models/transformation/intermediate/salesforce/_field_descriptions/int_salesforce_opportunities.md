@@ -33,3 +33,11 @@ Opportunity level information about what part of the customer's lifecycle the op
 {% docs int_salesforce_opportunities__is_superseding_quote %}
 Flags if the order form is superseding the original one for the Account
 {% enddocs %}
+
+{% docs int_salesforce_opportunities__num_products %}
+Number of primary products in total on all the opportunity's line items, excluding DHR
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__is_multi_product %}
+True if the opportunity's line items have more than one primary product, excluding DHR
+{% enddocs %}
