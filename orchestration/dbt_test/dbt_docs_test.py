@@ -110,7 +110,7 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
                     if not os.path.isfile(yml_file):
                         missing_docs.append(yml_file)
                     elif os.path.isfile(yml_file):
-                        check_yml_model_config(file=yml_file)
+                        check_yml_model_config(yml_file=yml_file)
 
                 elif file.startswith(intermediate_path) or file.startswith(marts_path):
                     # Check for .yml file in intermediate and marts paths
