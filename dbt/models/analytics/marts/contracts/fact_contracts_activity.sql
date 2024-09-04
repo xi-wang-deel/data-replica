@@ -132,7 +132,7 @@ final as (
         end as annualized_earnings_usd,
         case
             when aca.organization_id = '3536' then null
-            else aca.annualized_earnings_usd_365d_ago
+            else lag(aca.annualized_earnings_usd, 365, null) over (partition by aca.contract_id order by aca.date)
         end as annualized_earnings_usd_365d_ago,
 
         -- Payments and Invoices

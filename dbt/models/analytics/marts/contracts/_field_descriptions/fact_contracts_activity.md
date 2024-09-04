@@ -45,3 +45,7 @@ Start date of the employee/contractor
 {% docs fact_contracts_activity__compensation_scale %}
 Contract compensation scale
 {% enddocs %}
+
+{% docs fact_contracts_activity__annualized_earnings_usd_365d_ago %}
+It is the annualized amount, in USD, for the contract's earnings based in the paid invoices for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd). Amount from last 365 days in order to create cohort analysis on compensation data.
+{% enddocs %}

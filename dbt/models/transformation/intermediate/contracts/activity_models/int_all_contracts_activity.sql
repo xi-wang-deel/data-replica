@@ -251,7 +251,6 @@ final as (
         emp_terms.annualized_compensation_estimated_usd,
         emp_terms.annualized_earnings,
         emp_terms.annualized_earnings_usd,
-        lag(emp_terms.annualized_earnings_usd, 365, null) over (partition by c.contract_id order by d.date) as annualized_earnings_usd_365d_ago,
 
         -- Payments and Invoices
         -- Shows the latest payment cycle details
