@@ -286,6 +286,24 @@ equity__count_hris_profiles_eor_equity_enabled as (
     group by all
 ),
 
+fintech__count_orgs_w_lpf_fee as (
+    select
+        i.created_at::date as start_date,
+        i.created_at::date as end_date, -- measuring occurrence as instance in time
+        i.organization_id,
+        'fintech' as feature_category,
+        'client_late_payment_fee' as feature_name,
+        'cnt_invoices_w_paid_lpf' as metric_name,
+        count(*) as metric_result
+    from {{ ref('stg_deel_public__service_reports') }} as sr
+        inner join {{ ref('base_invoices') }} as i
+            on sr.invoice_id = i.invoice_id
+    where
+        i.status = 'paid'
+        and sr.type = 'finance_late_payment_fee'
+    group by all
+),
+
 organization_feature_union as ( -- Union all organization feature CTE's into one table
     select *
     from deel_ai__count_deel_ai_conversations
@@ -354,6 +372,11 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from api__count_active_orgs
+
+    union all
+
+    select *
+    from fintech__count_orgs_w_lpf_fee
 
 ),
 

@@ -1033,6 +1033,33 @@ ai__misclassification_assessments_cte as ( -- final calculation for AI Misclassi
     group by all
 ),
 
+fintech__client_late_payment_fee__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'fintech' as feature_category,
+        'client_late_payment_fee' as feature_name,
+        'orgs_w_paid_late_payment_fee' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'cnt_orgs_w_paid_late_payment_fee' as output_metric_name_1,
+        iff(iofd.metric_result > 0, 1, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when input_metric_1 = 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'client_late_payment_fee'
+    where acc.total_contracts_active > 0
+    -- duplicates on the org & date join. Qualify removes the incomplete null join records and leaves us with the records we desire in int_organization_features_daily.sql
+    qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+),
+
 feature_metric_union as (
     select *
     from eor__eor_contracts_cte1
@@ -1177,6 +1204,10 @@ feature_metric_union as (
     union all
     select *
     from ai__misclassification_assessments_cte
+
+    union all
+    select *
+    from fintech__client_late_payment_fee__cte1
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
