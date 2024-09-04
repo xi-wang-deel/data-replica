@@ -108,7 +108,8 @@ def main():
                 log.info(f"Running: dbt {' '.join(dbt_command)} ...")
                 run_dbt(dbt_command)
             except Exception as e:
-                raise AirflowException(f"Error running dbt: {e}")
+                log.error(f"Error running dbt: {e}")
+                continue
         Variable.set("s3_manifest_version_id", latest_version)
 
     refresh_modified_models_on_dev()

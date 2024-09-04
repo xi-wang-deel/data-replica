@@ -61,7 +61,8 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
     clone_sql = """
         use role cloner;
         use warehouse dev;
-        create or replace database IDENTIFIER($dev_env) clone IDENTIFIER($db);
+        drop database if exists IDENTIFIER($dev_env);
+        create database if not exists IDENTIFIER($dev_env) clone IDENTIFIER($db);
     """
 
     developer_grants = f"""
@@ -151,7 +152,7 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
 
     if manual_config and original_prefix == "dev":
         log.info("Config passed manually, skipping recreating DEV environment")
-    elif original_prefix not in people_analytics_devs and db.lower() == "people_analytics":
+    elif original_prefix != "dev" and original_prefix not in people_analytics_devs and db.lower() == "people_analytics":
         log.info(f"{original_prefix} is not a people analytics developer. Skipping people analytics dev environment...")
     else:
         return execute_query(query=query_list)
