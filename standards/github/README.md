@@ -104,32 +104,18 @@ It is important to apply and fill out the proper PR template for your dbt and Lo
   * Also, you can highlight specific snippets of code and suggest commits to make.
 
 ## CI/CD
-On the creation of a Pull Request, we run a Github Action for the PR Workflow.
-
-During this workflow, we execute a suite of dbt related tests during the CI Job `dbt-file-and-schema-test`. Within this Job we run:
-1. `test dbt docs` | [dbt_docs_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_docs_test.py)
-   1. ALL staging models have a corresponding `.yml` and `.md` file in their respective directories. 
-   2. All `intermediate` and `marts` files have a corresponding `.yml` file.
-2. `test dbt directories` | [dbt_dir_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_dir_test.py) 
-   1. ALL files are located in a permitted directory. Permitted directories are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
-3. `test mandatory model tests` | [dbt_mandatory_tests_check.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_mandatory_tests_check.py) 
-   1. ALL staging models, and models with a `join` clause contain at least one `unique` and `not_null` test.
-4. `test schema` | [dbt_schema_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) 
-   1. All directory and schema combinations align with our permitted combinations. Permitted combinations are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
-5. `test dbt configs` | [dbt_configs_check.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_configs_check.py)
-   1. All files have an assigned `dbt group`
-   2. All incremental models have a `transient = false` configuration set
-6. `test schema` | [dbt_schema_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) 
-   1. All directory and schema combinations align with our permitted combinations. Permitted combinations are stored on the [schema_structure.csv](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv).
-7. `test model reference` | [dbt_model_reference_test.py](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_model_reference_test.py) 
-   1. Validate the following referential constraint:
-      1. `transformation` can reference `transformation` and `raw`
-      2. `analytics` can reference `analytics` and `transformation`
-      3. `outbound_integrations` can reference `outbound_integrations`, `analytics`, and `transformation`
-      4. `reporting` can reference `reporting`, `analytics`, and `transformation`
-      5. `people_analytics` can reference `people_analytics`, `analytics`, and `transformation`
+On the creation of a Pull Request, we run GitHub Actions to execute our PR Workflows.
+* [pr.yaml](../../.github/workflows/pr.yaml)
+  * This workflow executes a number of jobs, including the dbt build, SQL lint, and dbt CI Tests.
+  * You can find more information about [dbt CI Tests here](../../orchestration/dbt_test/README.md).
+  * This workflow is triggered on a commit to the remote branch.
+* [pr-title-validator.yaml](../../.github/workflows/pr.yaml)
+  * This workflow executes the [pr_title_check.py](../../orchestration/pr_title_check/pr_title_check.py) which validates the constraints defined in the [PR Titles](README.md#PR-Titles) section above.
+  * This workflow is triggers on any edit to a PR.
 
 ## Merging
-* When merging your branch back to master, make sure to `squash & merge`. 
+* Our repository only enables a `squash & merge` strategy. 
   * A squash & merge is meant to simplify and summarize the commits that have taken place in your feature branch, yet the operation itself creates no commit at all. This is meant to reduce clutter in the GitHub history. 
   * Additionally, a squash & merge has the benefit of reverting a commit as a single package.
+* After merging the code change, we execute a [push.yaml](../../.github/workflows/pr.yaml) workflow to compile our dbt project and sync the code changes to S3.
+  * After this is complete, the code will be available for the next airflow execute / or via the Adhoc DAG.
