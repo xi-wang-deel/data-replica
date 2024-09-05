@@ -40,6 +40,7 @@ aggregated as (
         utm_source = 'linkedin'
         and utm_medium = 'paid-social'
         and prospect_company not in ('[not provided]', 'NA', 'N/A', '-')
+        and lower(utm_campaign) like '%abm%'
     group by all
 ),
 
