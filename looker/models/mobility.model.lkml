@@ -99,25 +99,18 @@ explore: legalpad_visa_case_history {
 }
 
 explore:  deel_mobility_visa_applicants {
+  from: dim_contracts
   label: "Mobility Teams Explore"
-  view_label: "MBP Applicants"
+  view_label: "MBP Contracts"
 
   ######## Supporting Tables #########
-
-  join: contract {
-    from: dim_contracts
-    view_label: "SP Contracts"
-    type: full_outer
-    relationship: many_to_one
-    sql_on: ${contract.contract_id} = ${deel_mobility_visa_applicants.contract_id};;
-  }
 
   join: dim_organization {
     from: dim_organization
     view_label: "SP Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contract.organization_id} = ${dim_organization.id};;
+    sql_on: ${deel_mobility_visa_applicants.organization_id} = ${dim_organization.id};;
   }
 
   join: organization {
@@ -125,7 +118,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "SP Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contract.organization_id} = ${organization.id};;
+    sql_on: ${deel_mobility_visa_applicants.organization_id} = ${organization.id};;
   }
 
   join: dim_organization_settings {
@@ -150,13 +143,21 @@ explore:  deel_mobility_visa_applicants {
     sql_on:  ${organization.account_id} = ${salesforce_model.account_id};;
   }
 
+  join: applicant_profile {
+    from: dim_profile
+    view_label: "SP Profile"
+    type: full_outer
+    relationship: one_to_one
+    sql_on: ${deel_mobility_visa_applicants.worker_profile_id} = ${applicant_profile.profile_id} ;;
+  }
+
   ######## CHURN #########
 
   join: churn_and_retention{
     view_label: "CHURN Metrics Monthly"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${churn_and_retention.contract_id} = ${contract.contract_id} ;;
+    sql_on: ${churn_and_retention.contract_id} = ${deel_mobility_visa_applicants.contract_id} ;;
   }
 
 
@@ -166,7 +167,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "REV Contract Revenues"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${revenues.contract_id} = ${contract.contract_id} ;;
+    sql_on: ${revenues.contract_id} = ${deel_mobility_visa_applicants.contract_id} ;;
   }
 
   join: revenue_stream {
@@ -181,7 +182,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "REV EOR Contract Revenues"
     type: full_outer
     relationship: one_to_many
-    sql_on: ${fact_eor_revenues.contract_id} = ${contract.contract_id} ;;
+    sql_on: ${fact_eor_revenues.contract_id} = ${deel_mobility_visa_applicants.contract_id} ;;
   }
 
   join: deel_vs_legalpad_revenue {
@@ -194,12 +195,20 @@ explore:  deel_mobility_visa_applicants {
 
   ######## Mobility #########
 
+  join: visa_applicants {
+    from: deel_mobility_visa_applicants
+    view_label: "MBP Visa Applicants"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${visa_applicants.profile_id} = ${applicant_profile.profile_id};;
+  }
+
   join: subscriptions {
     from: deel_mobility_subscriptions
     view_label: "MBP Subscriptions"
     type: left_outer
     relationship: one_to_one
-    sql_on: ${contract.contract_oid} = ${subscriptions.contract_oid};;
+    sql_on: ${deel_mobility_visa_applicants.contract_oid} = ${subscriptions.contract_oid};;
   }
 
   join: cases {
@@ -207,15 +216,15 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP Cases"
     type: full_outer
     relationship: one_to_many
-    sql_on: ${contract.contract_oid} = ${cases.contract_oid};;
+    sql_on: ${deel_mobility_visa_applicants.contract_oid} = ${cases.contract_oid};;
   }
 
-  join: applicant_profile {
-    from: dim_profile
-    view_label: "SP Applicant Profile"
+  join: wait_list_requests {
+    from: deel_mobility_wait_list_requests
+    view_label: "MBP Wait List Requests"
     type: left_outer
-    relationship: one_to_one
-    sql_on: ${deel_mobility_visa_applicants.profile_id} = ${applicant_profile.profile_id} ;;
+    relationship: one_to_many
+    sql_on: ${applicant_profile.profile_id} = ${wait_list_requests.requestor_profile_id} ;;
   }
 
   join: cases_country {
@@ -312,7 +321,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP Visas"
     type: full_outer
     relationship: one_to_one
-    sql_on: ${contract.contract_id} = ${visas.contract_id};;
+    sql_on: ${deel_mobility_visa_applicants.contract_id} = ${visas.contract_id};;
   }
 
   join: visa_types {
@@ -328,7 +337,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP Visa Applications"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${visa_applications.contract_id} = ${contract.contract_id} ;;
+    sql_on: ${visa_applications.contract_id} = ${deel_mobility_visa_applicants.contract_id} ;;
   }
 
   join: application_stage_duration {
@@ -344,7 +353,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP Visa Quotes (Old)"
     type: left_outer
     relationship: one_to_many
-    sql_on: ${visa_quotes.applicant_profile_id} = ${deel_mobility_visa_applicants.profile_id} ;;
+    sql_on: ${visa_quotes.applicant_profile_id} = ${applicant_profile.profile_id} ;;
   }
 
   join: quotes_invoices {
@@ -361,7 +370,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP Quotes (Previous)"
     type: full_outer
     relationship: one_to_many
-    sql_on: ${contract.contract_id} = ${mobility_quotes.contract_id};;
+    sql_on: ${deel_mobility_visa_applicants.contract_id} = ${mobility_quotes.contract_id};;
   }
 
   join: mobility_quote_line_items {
@@ -394,7 +403,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP VIA (Visa Immigration Assessments)"
     type: full_outer
     relationship: one_to_one
-    sql_on: ${contract.contract_oid} = ${visa_immigration_assessments.contract_oid};;
+    sql_on: ${deel_mobility_visa_applicants.contract_oid} = ${visa_immigration_assessments.contract_oid};;
   }
 
   join: via_agent_profile {
@@ -459,7 +468,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP WAV (Work Authorization Verifications)"
     type: full_outer
     relationship: one_to_many
-    sql_on: ${contract.contract_oid} = ${work_authorization_verifications.contract_oid};;
+    sql_on: ${deel_mobility_visa_applicants.contract_oid} = ${work_authorization_verifications.contract_oid};;
   }
 
   join: wav_agent_profile {
@@ -532,7 +541,7 @@ explore:  deel_mobility_visa_applicants {
     view_label: "MBP All Mobility Tickets Including Jira"
     type: full_outer
     relationship: one_to_many
-    sql_on: ${contract.contract_id} = ${all_mobility_tickets.contract_id};;
+    sql_on: ${deel_mobility_visa_applicants.contract_id} = ${all_mobility_tickets.contract_id};;
   }
 
   join: fact_jira_issues {
