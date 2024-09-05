@@ -97,9 +97,9 @@ models:
         description: |
           {{ doc("int_new_business_attribution__first_contact_created_at") }}
 
-      - name: first_opportunity_created_at
+      - name: last_new_business_opportunity_created_at
         description: |
-          {{ doc("int_new_business_attribution__first_opportunity_created_at") }}
+          {{ doc("int_new_business_attribution__last_new_business_opportunity_created_at") }}
 
       - name: account_multiplier
         description: |

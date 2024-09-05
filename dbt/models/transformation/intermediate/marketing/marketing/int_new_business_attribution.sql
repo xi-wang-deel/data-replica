@@ -60,7 +60,7 @@ account_conversions as (
         max(iff(c.sales_ready_date is not null, 1, 0)) as accounts_sales_ready,
         max(iff(c.sales_working_at is not null, 1, 0)) as accounts_sales_working,
         min(c.contact_created_at) as first_contact_created_at,
-        min(o.opportunity_created_at) as first_opportunity_created_at
+        max(o.opportunity_created_at) as last_new_business_opportunity_created_at
     from
         accounts as a
         left join contacts as c
@@ -81,7 +81,9 @@ touchpoints_accounts as (
         left join touchpoints as t
             on
                 ac.account_id = t.account_id
-                and t.touched_at::date between dateadd('days', -90, ac.first_contact_created_at::date) and ac.first_opportunity_created_at::date
+                and t.touched_at::date between dateadd(
+                    'days', -90, ac.first_contact_created_at::date
+                ) and ac.last_new_business_opportunity_created_at::date
 ),
 
 touchpoints_conversions as (
@@ -119,7 +121,7 @@ touchpoints_conversions as (
         -- Timestamps
         ta.touched_at,
         ta.first_contact_created_at,
-        ta.first_opportunity_created_at,
+        ta.last_new_business_opportunity_created_at,
         ao.first_sales_qualified_date
 
     from

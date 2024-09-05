@@ -34,8 +34,9 @@ Attributed $ Closed Won ARR
 Timestamp when the account's first contact was created 
 {% enddocs %}
 
-{% docs int_new_business_attribution__first_opportunity_created_at %}
-Timestamp when the account's first New Business opportunity was created 
+{% docs int_new_business_attribution__last_new_business_opportunity_created_at %}
+Timestamp when the account's latest New Business opportunity was created. Note: Using last opportunity instead of the first
+ensures that we will not cut off relevant touchpoints due to historic opps that were closed lost
 {% enddocs %}
 
 {% docs int_new_business_attribution__first_sales_qualified_date %}
