@@ -82,11 +82,12 @@ class AnonymizationOperator(BaseOperator):
         self.schema_name = table['SCHEMA_NAME']
         self.table_name = table['TABLE_NAME']
         self.full_table_name_ = f"{table['TABLE_DATABASE']}.{table['SCHEMA_NAME']}.{table['TABLE_NAME']}"
+        self.ref_name = f"{self.table_name}__{self.schema_name}__{self.table_name}".lower()
         self.full_table_name = self.full_table_name_.lower()
         self.table_mapping = f"{self.full_table_name}_mapping"
         self.table_mapping_temp = f"{self.table_mapping}_temp"
         self.table_mapping_temp_df = f"{self.table_mapping_temp}_df"
-        self.anaytics_table_mapping = f"{ANALYTICS_DB}.security.{self.table_name}_mapping"
+        self.analytics_table_mapping = f"{ANALYTICS_DB}.security.{self.table_name}_mapping"
         self.table_anon = f"{self.full_table_name}_anon"
         self.primary_keys = json.loads(table["PRIMARY_KEYS"])
         self.cols_with_policy_list = json.loads(table["COLUMN_POLICIES"])
@@ -155,6 +156,7 @@ class AnonymizationOperator(BaseOperator):
         self._create_anon_table()
         self._load_anon_table()
         self._test_anonymization(ds=ds)
+        self.apply_data_masking()
 
     def _create_raw_mapping_table(self) -> None:
         """
@@ -376,7 +378,7 @@ class AnonymizationOperator(BaseOperator):
             )
         merge_queries.append(
             f"""
-            create or replace table {self.anaytics_table_mapping} as (
+            create or replace table {self.analytics_table_mapping} as (
                 select
                     {", ".join(self.primary_keys + self.cols_with_policy + self.cols_with_policy_unhashed)}
                 from {self.table_mapping}
@@ -463,3 +465,112 @@ class AnonymizationOperator(BaseOperator):
                 log.info(f"test {test['query_name']} passed")
             else:
                 raise ValueError(f"the {test['query_name']} test failed")
+
+    def apply_data_masking(self):
+        self.unset_masking_policy()
+        self.create_acl_table()
+        self.create_acl_udf()
+        self.create_masking_policy()
+        self.set_masking_policy()
+
+    def unset_masking_policy(self):
+        """
+        Removes the masking policy from the column
+        """
+        queries = []
+        for col in self.cols_with_policy_unhashed:
+            query = f"""
+            ALTER TABLE {self.analytics_table_mapping} MODIFY COLUMN {col}
+            UNSET MASKING POLICY;
+            """
+            queries.append(query)
+
+        execute_query(query=queries, database=ANALYTICS_DB, warehouse=ANALYTICS_WAREHOUSE, role=ANALYTICS_DB_ROLE)
+        log.info(f"Masking policies removed from {self.ref_name}")
+
+    def create_acl_table(self):
+        """
+        Creates the ACL table
+        """
+        query = f"""
+        create table if not exists {ANALYTICS_DB}.security.table_acls (
+            created_at timestamp_tz,
+            schema_name varchar,
+            table_name varchar,
+            column_name varchar,
+            grantee_name varchar,
+            grantee_type varchar,
+            valid_to date
+        )
+        """
+
+        execute_query(query=query, database=ANALYTICS_DB, warehouse=ANALYTICS_WAREHOUSE, role=ANALYTICS_DB_ROLE)
+        log.info("ACL table created")
+
+    def create_acl_udf(self):
+        """
+        Creates the ACL UDF
+        """
+        queries = []
+        for col in self.cols_with_policy_unhashed:
+            udf_name = f"acl__{self.ref_name}__{col}".upper()
+            query = f"""
+            CREATE OR REPLACE FUNCTION {udf_name}(grantee varchar)
+            RETURNS BOOLEAN
+            MEMOIZABLE
+            AS
+            $$
+            SELECT ARRAY_CONTAINS(
+                grantee::VARIANT,
+                (
+                    SELECT
+                        ARRAY_AGG(grantee_name)
+                    FROM {ANALYTICS_DB}.security.table_acls
+                    WHERE
+                        lower(schema_name) = 'security'
+                        AND lower(table_name) = lower('{self.table_name}_mapping')
+                        AND (lower(column_name) = lower('{col}') OR lower(column_name) = '__all__')
+                        AND valid_to >= current_date()
+                )
+            )
+            $$;
+            """
+            queries.append(query)
+        execute_query(query=queries, database=ANALYTICS_DB, warehouse=ANALYTICS_WAREHOUSE, role=ANALYTICS_DB_ROLE)
+        log.info(f"ACL UDFs acl__{udf_name} created")
+
+    def create_masking_policy(self):
+        """
+        Creates the masking policy
+        """
+        queries = []
+        for col in self.cols_with_policy_unhashed:
+            query = f"""
+            CREATE OR REPLACE MASKING POLICY mp__{self.ref_name}__{col}
+            AS (val VARCHAR) RETURNS VARCHAR ->
+            CASE
+                WHEN
+                    acl__{self.ref_name}__{col}(CURRENT_USER())
+                    or acl__{self.ref_name}__{col}(CURRENT_ROLE())
+                THEN val
+                ELSE '******MASKED******'
+            END;
+            """
+            queries.append(query)
+
+        execute_query(query=queries, database=ANALYTICS_DB, warehouse=ANALYTICS_WAREHOUSE, role=ANALYTICS_DB_ROLE)
+        log.info(f"Masking policies mp__{self.ref_name} created")
+
+    def set_masking_policy(self):
+        """
+        Applies the masking policy to the column
+        """
+        queries = []
+        for col in self.cols_with_policy_unhashed:
+            query = f"""
+            ALTER TABLE {self.analytics_table_mapping} MODIFY COLUMN {col}
+            SET MASKING POLICY mp__{self.ref_name}__{col};
+            """
+            queries.append(query)
+        execute_query(query=queries, database=ANALYTICS_DB, warehouse=ANALYTICS_WAREHOUSE, role=ANALYTICS_DB_ROLE)
+        log.info(f"Masking polices applied to {self.ref_name}")

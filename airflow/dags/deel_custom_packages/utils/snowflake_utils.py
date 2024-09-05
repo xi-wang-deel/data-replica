@@ -481,6 +481,7 @@ def execute_query(
     query,
     returns_results: bool = False,
     log: str = "Query successfully executed",
+    database: str = None,
     role: str = None,
     warehouse: str = None,
     data: list[tuple] = None,
@@ -501,6 +502,8 @@ def execute_query(
                 cursor.execute(f"USE ROLE {role}")
             if warehouse:
                 cursor.execute(f"USE WAREHOUSE {warehouse}")
+            if database:
+                cursor.execute(f"USE DATABASE {database}")
             if isinstance(query, str):
                 logging.info(query)
                 if data:
