@@ -37,8 +37,11 @@ opportunity_line_items as ( -- Get line item info. Note - if an opportunity has 
         opportunity_id,
         min(lifecycle_opportunity_line_item_type) as lifecycle_opportunity_type,
         min(first_invoice_date) as first_invoice_date,
-        -- Filter out DHR line items for count of products on the opportunity
-        count(distinct case when primary_product_code != 'dhr' then primary_product_code end) as num_products,
+        -- Filter out DHR/default value line items for count of products on the opportunity
+        count(distinct case
+            when primary_product_code not in ('dhr', 'no_primary_product_attributed')
+                then primary_product_code
+        end) as num_products,
         sum(case when primary_product_code = 'ic' then line_item_quantity end) as ic_quantity,
         sum(case when primary_product_code = 'eor' then line_item_quantity end) as eor_quantity,
         sum(case when primary_product_code = 'gp' then line_item_quantity end) as gp_quantity,
