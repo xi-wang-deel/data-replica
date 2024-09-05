@@ -59,33 +59,15 @@ view: +tickets {
 
 
   set: tickets_view_pure_set {
-    fields: [created_date, created_month, priority, custom_root_cause_support, custom_root_cause_employee_experience, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, was_resolution_sla_breached, was_requester_wait_time_sla_breached, was_first_reply_sla_breached,
-      was_resolution_or_frt_breached, was_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, root_cause_team, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
+    fields: [created_date, created_month, priority, custom_root_cause_support, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, was_resolution_sla_breached, was_requester_wait_time_sla_breached, was_first_reply_sla_breached,
+      was_resolution_or_frt_breached, was_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
       group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_public_comment, last_hrx_public_comment_created_at_raw, last_payroll_public_comment_created_at_raw, last_cx_public_comment_created_at_raw, last_hrx_or_payroll_public_comment_created_at_raw, number_of_public_comments, number_of_hrx_public_comments, times_reopened, times_l2_escalated,
-      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, deel_advance_decision, poa_decision, eor_quote_decision, is_deel_advance_approved, is_poa_approved, is_eor_quote_approved, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_poa_tag, has_advance_tag, has_eor_quote_tag, has_eor_amendment_tag, has_eor_quote_or_amendment_tag, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
+      is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
       first_assignee_age, count_incorrectly_escalated, has_tags_user_non_responsive, has_tags_escalated_from_support, has_tags_deescalated_to_support, has_tags_l2_misescalated, has_tags_l2_confirmed, has_tags_frt_is_breached, incorrect_level_raise_reason, was_incorrectly_escalated, has_incorrect_level_raise_reason,
       count, count_percent, count_and_percentage_hovering, count_distinct_tickets, is_escalated_by_cx, is_client_pod, is_norah, dynamic_timeframe_ticket_created, timeframe_picker
 
     ] #, weeks_csat_cohort_week_number, agent_csat_score, agent_csat_score_categories, agent_owning_csat, avg_agent_csat_score_positive, csat_agent_pod, csat_agent_team_lead, cx_csat_inserted_at_month
-  }
-
-  set: detail {
-    fields: [
-      id,
-      forum_topics.name,
-      forum_topics.id,
-      brands.name,
-      brands.id,
-      groups.name,
-      groups.id,
-      organizations.name,
-      organizations.id,
-      tickets_comment.count,
-      zendesk_support_deel__events_history_handling.count,
-      tickets_tag.count,
-      tickets_tag_history.count
-    ]
   }
 
   set: ticket_detail {
@@ -123,10 +105,10 @@ view: +tickets {
     fields: [ticket_link , created_date, status, assignee.name, groups.name, custom_root_cause_support, escalated_side_ticket_id, escalated_side_ticket_status, escalated_ticket_assignee, escalated_at_raw, escalated_ticket_handoffed_to]
   }
 
-  set: cs_aggregates {
-    fields: [first_cs_group, count_csm_emails, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
-    ]
-  }
+ #set: cs_aggregates {
+ #  fields: [first_cs_group, count_csm_emails, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
+ #  ]
+ #}
 
  # set: score_detail {
  #   fields: [ticket_link , created_date, status, csat_source, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback]
@@ -180,8 +162,7 @@ view: +tickets {
       minutes_seconds_to_first_response,
       hours_minutes_seconds_to_solve,
       minutes_to_solve,
-      tickets_history_fact.total_number_of_distinct_assignees,
-      minutes_to_fintech_first_response
+      tickets_history_fact.total_number_of_distinct_assignees
 
     ]
   }
@@ -196,19 +177,19 @@ view: +tickets {
     ]
   }
 
-  set: csm_response_detail {
-    fields: [
-      ticket_link,
-      created_date,
-      status,
-      via_channel,
-      requester.name,
-      subject,
-      assignee.name,
-      groups.name,
-      csm_minutes_seconds_to_first_response
-    ]
-  }
+# set: csm_response_detail {
+#   fields: [
+#     ticket_link,
+#     created_date,
+#     status,
+#     via_channel,
+#     requester.name,
+#     subject,
+#     assignee.name,
+#     groups.name,
+#     csm_minutes_seconds_to_first_response
+#   ]
+# }
 
 
   #}
@@ -221,13 +202,13 @@ view: +tickets {
 
 
   dimension: hrx_daily_tasks_is_high_time {
+    group_label: "HRX dimensions"
     type: yesno
     sql: case
             when ${status} in ('open', 'new') and ${ex_first_response_raw} is null then ${time_from_created_to_now_business_hours} > 24
             when ${status} in ('open', 'new') and ${ex_first_response_raw} is not null and ${ex_first_resolution_raw} is null then ${time_from_created_to_now_business_hours} > 48
             when ${status} in ('open', 'new') and ${ex_first_response_raw} is not null and ${ex_first_resolution_raw} is not null then ${time_from_created_to_now_business_hours} > 120
         end ;;
-    group_label: "HRX dimensions"
     description: "Flag - is high time reached:
     - if not responded for over 24h
     - if responded but not first resolved for over 48h
@@ -236,23 +217,23 @@ view: +tickets {
 
 
   dimension: hrx_daily_tasks_is_aged_or_expired {
+    group_label: "HRX dimensions"
     type: yesno
     sql: ${time_from_created_to_now_hours} > 14 * 24 and ${status} in ('open', 'new', 'hold', 'pending');;
-    group_label: "HRX dimensions"
     description: "Custom Filter to captura tickets that are aged or expired - created over 14 days ago."
   }
 
-  dimension: temp_coreops_exclude_certain_root_causes_prior_14th_november {
-    type: yesno
-    sql: case
-          when ${TABLE}.custom_root_cause_support in ('eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance', 'eor__managing_existing_contract__eor_invoices__off-cycle_invoice', 'eor__managing_existing_contract__payslip__item_clarification') and ${created_date} < '2022-11-14' then false
-          else true
-          end ;;
-    description: "Requester: Anilcan, exclude following custom root causes prior 14th November 2022:
-    eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance,
-    eor__managing_existing_contract__eor_invoices__off-cycle_invoice,
-    eor__managing_existing_contract__payslip__item_clarification"
-  }
+ #dimension: temp_coreops_exclude_certain_root_causes_prior_14th_november {
+ #  type: yesno
+ #  sql: case
+ #        when ${TABLE}.custom_root_cause_support in ('eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance', 'eor__managing_existing_contract__eor_invoices__off-cycle_invoice', 'eor__managing_existing_contract__payslip__item_clarification') and ${created_date} < '2022-11-14' then false
+ #        else true
+ #        end ;;
+ #  description: "Requester: Anilcan, exclude following custom root causes prior 14th November 2022:
+ #  eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance,
+ #  eor__managing_existing_contract__eor_invoices__off-cycle_invoice,
+ #  eor__managing_existing_contract__payslip__item_clarification"
+ #}
 
   parameter: timeframe_picker {
     label: "Date Aggregation"
@@ -265,7 +246,7 @@ view: +tickets {
   }
 
   dimension: dynamic_timeframe_ticket_created {
-    group_label: "CX dimensions"
+    group_label: "CX Dimensions"
     type: string
     sql:
     CASE
@@ -278,7 +259,7 @@ view: +tickets {
   }
 
   dimension: dynamic_timeframe_ticket_solved {
-    group_label: "CX dimensions"
+    group_label: "CX Dimensions"
     type: string
     sql:
     CASE
@@ -341,6 +322,7 @@ view: +tickets {
 
   ########################## Cohort CX EndUser Ager - LifeCycle Tickets ###############
   dimension: months_since_user_created{
+    group_label: "CX Dimensions"
     type: number
     sql: datediff(month, ${enduser_profile.created_date}, ${created_date})  ;;
   }
@@ -379,25 +361,25 @@ view: +tickets {
   }
 
 
-  parameter: first_solved_threshold_in_minutes {
+  parameter: sla_time_threshold_in_minutes {
     type: number
-    group_label: "First Solved Thresholds"
-    label: "1 - First Solved Threshold (Minutes)"
-    description: "Enter the threshold for First Resolved in minutes. Please input an integer value."
+    group_label: "SLA Time Thresholds"
+    label: "1 - SLA Time Threshold (Minutes)"
+    description: "Enter the threshold for time in minutes. Please input an integer value."
   }
 
-  parameter: first_solved_threshold_in_hours {
+  parameter: sla_time_threshold_in_hours {
     type: number
-    group_label: "First Solved Thresholds"
-    label: "2 - First Solved Threshold (Hours)"
-    description: "Enter the threshold for First Solved in hours. Please input an integer value."
+    group_label: "SLA Time Thresholds"
+    label: "2 - SLA Time Threshold (Hours)"
+    description: "Enter the threshold for time in hours. Please input an integer value."
   }
 
-  parameter: first_solved_threshold_in_days {
+  parameter: sla_time_threshold_in_days {
     type: number
-    group_label: "First Solved Thresholds"
-    label: "3 - First Solved Threshold (Days)"
-    description: "Enter the threshold for First Solved in days. Please input an integer value."
+    group_label: "SLA Time Thresholds"
+    label: "3 - SLA Time Threshold (Days)"
+    description: "Enter the threshold for time in days. Please input an integer value."
   }
 
 
@@ -411,6 +393,7 @@ view: +tickets {
 
   # Customize: Configure your ticket priority settings
   dimension: priority{
+    group_label: "Priority"
     type: string
     sql: case when LOWER(${priority_raw}) = 'low' then '2 - Low'
           when LOWER(${priority_raw}) = 'normal' then '3 - Normal'
@@ -436,12 +419,15 @@ view: +tickets {
 
   # Customize: Define what makes a ticket solved
   dimension: is_solved {
+    label: "Is Solved?"
+    group_label: "Status"
     type: yesno
     sql: ${status} = 'solved' OR ${status} = 'closed' ;;
     description: "True if tickets status is in 'solved' or 'closed'"
   }
 
   dimension: priority_rank {
+    group_label: "Priority"
     type: string
     sql: case when ${priority_raw} = 'low' THEN 1
               when ${priority_raw} = 'normal' THEN 2
@@ -452,6 +438,7 @@ view: +tickets {
   }
 
   dimension: ticket_age_days_tier {
+    group_label: "» Tickets"
     type: tier
     tiers: [0, 30, 60, 90]
     style: integer
@@ -467,6 +454,7 @@ view: +tickets {
   }
 
   dimension: is_binance_ticket {
+    group_label: "CX Dimensions"
     type: yesno
     sql: ${organization_id} = '5888207063953' or ${requester.email} ilike '%@binance.com' or ${first_ever_form_name} in ('Binance Client Support', 'Binance Employee Support') or ${tags} ilike 'binance_%' ;;
     drill_fields: [ticket_detail*]
@@ -474,21 +462,22 @@ view: +tickets {
   }
 
   # Customize: Define your subject category buckets
-  dimension: subject_category {
-    sql: CASE
-        WHEN ${subject} LIKE 'Chat%' THEN 'Chat'
-        WHEN ${subject} LIKE 'Offline message%' THEN 'Offline Message'
-        WHEN ${subject} LIKE 'Phone%' THEN 'Phone Call'
-        ELSE 'Other'
-        END
-         ;;
-    description: "Custom Channel Category created from the ticket subject:
-                  if subject contains the word 'Chat' => 'Chat'
-                  if subject contains the word 'Offline message' => 'Offline message'
-                  if subject contains the word 'Phone' => 'Phone Call'"
-  }
+ #dimension: subject_category {
+ #  sql: CASE
+ #      WHEN ${subject} LIKE 'Chat%' THEN 'Chat'
+ #      WHEN ${subject} LIKE 'Offline message%' THEN 'Offline Message'
+ #      WHEN ${subject} LIKE 'Phone%' THEN 'Phone Call'
+ #      ELSE 'Other'
+ #      END
+ #       ;;
+ #  description: "Custom Channel Category created from the ticket subject:
+ #                if subject contains the word 'Chat' => 'Chat'
+ #                if subject contains the word 'Offline message' => 'Offline message'
+ #                if subject contains the word 'Phone' => 'Phone Call'"
+ #}
 
   dimension: standardised_custom_employee_country {
+    group_label: "Country"
     type: string
     sql: case
             when initcap(replace(${custom_employee_country},'_',' ')) = 'Aland Islands' then 'Åland Islands'
@@ -508,6 +497,7 @@ view: +tickets {
   }
 
   dimension: days_since_updated {
+    group_label: "Processing Times"
     type: number
     sql: 1.00 * DATEDIFF(DAY, CURRENT_DATE(), ${last_updated_date})  ;;
     html: {% if value > 60 %}
@@ -519,61 +509,66 @@ view: +tickets {
     description: "Custom calculation to get the time between current date & last status update"
   }
 
-  dimension: hs_since_handoff{
-    type: number
-    sql: datediff(hour, ${handoff_at_raw}, CURRENT_TIMESTAMP())  ;;
-    description: "Hs since the ticket escalation handoffed occured"
-  }
+# dimension: hs_since_handoff{
+#   type: number
+#   sql: datediff(hour, ${handoff_at_raw}, CURRENT_TIMESTAMP())  ;;
+#   description: "Hs since the ticket escalation handoffed occured"
+# }
 
-  dimension: hs_since_handoff_breach{
-    type: number
-    sql: datediff(hour, ${handoff_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
-    description: "Hs since Breach occured for the handoffed escalation"
-  }
+# dimension: hs_since_handoff_breach{
+#   type: number
+#   sql: datediff(hour, ${handoff_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
+#   description: "Hs since Breach occured for the handoffed escalation"
+# }
 
-  dimension: hs_since_internal_breach{
-    type: number
-    sql: datediff(hour, ${internal_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
-    description: "Hs since Internal Breach Timestamp occured"
-  }
+# dimension: hs_since_internal_breach{
+#   type: number
+#   sql: datediff(hour, ${internal_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
+#   description: "Hs since Internal Breach Timestamp occured"
+# }
 
-  dimension: hs_since_external_breach{
-    type: number
-    sql: datediff(hour, ${externally_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
-    description: "Hs since Externally Breach Timestamp occured"
-  }
+# dimension: hs_since_external_breach{
+#   type: number
+#   sql: datediff(hour, ${externally_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
+#   description: "Hs since Externally Breach Timestamp occured"
+# }
 
-  dimension: hs_since_extended_breach{
-    type: number
-    sql: datediff(hour, ${extendedly_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
-    description: "Hs since Extendedly Breach Timestamp occured"
-  }
+# dimension: hs_since_extended_breach{
+#   type: number
+#   sql: datediff(hour, ${extendedly_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
+#   description: "Hs since Extendedly Breach Timestamp occured"
+# }
 
   dimension: hs_since_resolution_time_breach{
+    group_label: "SLAs - Embedded"
     type: number
     sql: datediff(hour, ${resolution_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
     description: "Hs since Resolution Time SLA breach Timestamp occured"
   }
 
   dimension: days_since_resolution_time_breach{
+    group_label: "SLAs - Embedded"
     type: number
     sql: datediff(day, ${resolution_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
     description: "Days since Resolution Time SLA breach Timestamp occured"
   }
 
   dimension: hs_since_first_reply_time_breach{
+    group_label: "SLAs - Embedded"
     type: number
     sql: datediff(hour, ${first_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
     description: "Hs since First Reply Time SLA breach Timestamp occured"
   }
 
   dimension: days_since_first_reply_time_breach{
+    group_label: "SLAs - Embedded"
     type: number
     sql: datediff(day, ${first_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
     description: "Days since First Reply Time SLA breach Timestamp occured"
   }
 
   dimension: hs_since_next_reply_time_breach{
+    group_label: "SLAs - Embedded"
     type: number
     sql: datediff(hour, ${next_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
     description: "Hs since Next Reply Time SLA breach Timestamp occured"
@@ -588,6 +583,8 @@ view: +tickets {
   }
 
   dimension: was_resolution_or_frt_breached {
+    label: "Was Resolution or FRT Breached?"
+    group_label: "SLAs - Embedded"
     type: yesno
     sql: ${was_resolution_sla_breached} = 'Yes' or ${was_first_reply_sla_breached} = 'Yes' ;;
     description: "True if First Reply Time or Resolution Time was breached at least once."
@@ -596,45 +593,45 @@ view: +tickets {
 
 
   dimension: hours_between_ticket_breached_and_following_status_update {
-    group_label: "Status Update after TPT Breach"
-    label: "Hs between Ticket TPT Breached & Following Status Update"
+    label: "TPT First Status Update after Breach Hs"
+    group_label: "SLA - Manual"
     type: number
     sql:  datediff(hours, ${requester_wait_time_breached_at_time}, ${first_status_update_after_breach_at_time})  ;;
     value_format_name: duration_hours
-    description: "Total hs between ticket TPT breached and following status update."
+    description: "Total Processing Time: Total hs between ticket TPT breached and following status update."
   }
 
   dimension: are_hours_between_ticket_breached_and_following_status_update_less_24 {
-    group_label: "Status Update after TPT Breach"
-    label: "Total Hs between Ticket TPT Breached & Following Status Update are less than 24hs?"
+    label: "TPT is First Status Update after Breach within 24hs?"
+    group_label: "SLA - Manual"
     type: yesno
     sql: (datediff(hours, ${requester_wait_time_breached_at_time}, ${first_status_update_after_breach_at_time})< 24) ;;
-    description: "True if less than 24hs between ticket breached and following status update."
+    description: "Total Processing Time: True if less than 24hs between ticket breached and following status update."
   }
 
   dimension: hours_between_ticket_breached_and_following_comment {
-    group_label: "Comment after TPT Breach"
-    label: "Hs between Ticket TPT Breached & Following Comment"
+    label: "TPT First Comment after Breach Hs"
+    group_label: "SLA - Manual"
     type: number
     sql:  datediff(hours, ${requester_wait_time_breached_at_time}, ${first_comment_after_breach_at_time})  ;;
     value_format_name: duration_hours
-    description: "Total hs between ticket TPT breached and following Comment."
+    description: "Total Processing Time: Total hs between ticket TPT breached and following Comment."
   }
 
   dimension: are_hours_between_ticket_breached_and_following_comment_less_24 {
-    group_label: "Comment after TPT Breach"
-    label: "Total Hs between Ticket TPT Breached & Following Comment are less than 24hs?"
+    label: "TPT  is First Comment after Breach within 24hs?"
+    group_label: "SLA - Manual"
     type: yesno
     sql: (datediff(hours, ${requester_wait_time_breached_at_time}, ${first_comment_after_breach_at_time})< 24) ;;
-    description: "True if less than 24hs between ticket TPT breached and following Comment."
+    description: "Total Processing Time: True if less than 24hs between ticket TPT breached and following Comment."
   }
 
 
   #### CUSTOM ABSORPTION DIMENSIONS ####
 
   dimension: is_absorbed{
-    group_label: "Ops dimensions"
     label: "Is Ticket Absorbed?"
+    group_label: "Absorption"
     type: yesno
     sql: ${TABLE}.ticket_absorbed_by is not null;;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' & doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed'
@@ -642,8 +639,8 @@ view: +tickets {
   }
 
   dimension: is_l1_absorbed{
-    group_label: "Ops dimensions"
     label: "Is Ticket L1 Absorbed?"
+    group_label: "Absorption"
     type: yesno
     sql: ${TABLE}.ticket_absorbed_by = 'L1';;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech' and solved by groups categories ('L1 Support', 'L2 Support')
@@ -651,8 +648,8 @@ view: +tickets {
   }
 
   dimension: is_l2_absorbed{
-    group_label: "Ops dimensions"
     label: "Is Ticket L2 Absorbed?"
+    group_label: "Absorption"
     type: yesno
     sql: ${TABLE}.ticket_absorbed_by = 'L2';;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , has 'escalated_from_support' tag but doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed' and not solved by groups categories ('L1 Support', 'L2 Support')
@@ -660,6 +657,8 @@ view: +tickets {
   }
 
   dimension: status_description_ordered {
+    label: "Status Categories"
+    group_label: "Status"
     type: string
     sql: case
             when ${status} = 'new' then '1) New - (no action has been taken)'
@@ -749,6 +748,8 @@ view: +tickets {
   #### TIME TO X fields ####
 
   dimension: trt_start_timestamp {
+    label: "TRT Started At"
+    group_label: "SLAs - Manual"
     type: date_time
     sql:
         case
@@ -763,14 +764,14 @@ view: +tickets {
   dimension: days_to_solve {
     type: number
     sql: 1.00 * DATEDIFF(day, ${created_date}, ${tickets_history_fact.solved_date}) ;;
-    group_label: "Processing times"
+    group_label: "Processing Times"
     description: "Days between ticket creation & solved"
   }
 
   dimension: days_to_first_response {
     type: number
     sql: 1.00 * DATEDIFF(day, ${created_date},  ${tickets_history_fact.first_response_date}) ;;
-    group_label: "Processing times"
+    group_label: "Processing Times"
     description: "Days between ticket creation & First Response"
   }
 
@@ -778,7 +779,7 @@ view: +tickets {
     type: number
     #value_format: "0.00"
     sql: 1.00 * TIMESTAMPDIFF(minute, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
-    group_label: "Processing times"
+    group_label: "Processing Times"
     description: "Minutes between ticket creation & First Response"
   }
 
@@ -786,7 +787,7 @@ view: +tickets {
     type: number
     #value_format: "0.00"
     sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
-    group_label: "Processing times"
+    group_label: "Processing Times"
     description: "Seconds between ticket creation & First Response"
   }
 
@@ -797,228 +798,252 @@ view: +tickets {
           then (1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0)
           else 0
           end;;
-    group_label: "Processing times"
+    group_label: "Processing Times"
     description: "Time between ticket creation & FRT"
   }
 
-  dimension: minutes_to_fintech_first_response {
-    label: "Fintech FRT after CX escalation"
-    type: number
-    value_format: "[hh]:mm:ss"
-    sql: (1.00 * TIMESTAMPDIFF(seconds,${escalated_to_fintech_at_raw}, ${fintech_frt_at_raw})/ 86400.0);;
-    group_label: "Processing times"
-    description: "Time between ticket esccalated to Fintech & FRT by a Fintech agent"
-  }
-
+ # dimension: minutes_to_fintech_first_response {
+ #   label: "Fintech FRT after CX escalation"
+ #   type: number
+ #   value_format: "[hh]:mm:ss"
+ #   sql: (1.00 * TIMESTAMPDIFF(seconds,${escalated_to_fintech_at_raw}, ${fintech_frt_at_raw})/ 86400.0);;
+ #   group_label: "Processing Times"
+ #   description: "Time between ticket esccalated to Fintech & FRT by a Fintech agent"
+ # }
+#
   dimension: hours_to_first_response {
+    label: "FRT Hs"
+    group_label: "SLAs - Manual"
     type: number
     sql: 1.00 * TIMESTAMPDIFF(hour, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
-    group_label: "Processing times"
     description: "Hs between ticket creation & FRT"
   }
 
   dimension: minutes_to_first_assigment {
+    label: "First Assignment Minutes"
+    group_label: "SLAs - Manual"
     type: number
     sql: 1.00 * TIMESTAMPDIFF(minute, ${created_raw}, ${tickets_history_fact.initially_assigned_raw}) ;;
-    group_label: "Processing times"
     description: "Minutes between ticket creation & 1st Assignement"
   }
 
   dimension: seconds_to_first_assigment {
+    label: "First Assignment Seconds"
+    group_label: "SLAs - Manual"
     type: number
     sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw}, ${tickets_history_fact.initially_assigned_raw}) ;;
-    group_label: "Processing times"
     description: "Seconds between ticket creation & 1st Assignement"
   }
 
   dimension: minutes_seconds_to_first_assigment {
+    label: "First Assignment [hh]:mm:ss"
+    group_label: "SLAs - Manual"
     type: number
     value_format: "[hh]:mm:ss"
     sql: (1.00 * TIMESTAMPDIFF(seconds, ${created_time},  ${tickets_history_fact.initially_assigned_time}) )/ 86400.0;;
-    group_label: "Processing times"
     description: "Time between ticket creation & 1st Assignement"
   }
 
   dimension: minutes_between_first_assigment_and_first_response {
+    label: "Speed of Answer Minutes"
+    group_label: "SLAs - Manual"
     type: number
     sql: case when (1.00 * TIMESTAMPDIFF(millisecond, ${tickets_history_fact.initially_assigned_raw}),  ${tickets_history_fact.first_response_raw}) >= 0)
           then (1.00 * TIMESTAMPDIFF(minute, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw}))
           else 0
           end;;
-    group_label: "Processing times"
     description: "Minutes between ticket 1st Assignement & FRT"
   }
 
   dimension: seconds_between_first_assigment_and_first_response {
+    label: "Speed of Answer Seconds"
+    group_label: "SLAs - Manual"
     type: number
     sql: case when (1.00 * TIMESTAMPDIFF(millisecond, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw}) >= 0)
           then (1.00 * TIMESTAMPDIFF(seconds, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw}))
           else 0
           end;;
-    group_label: "Processing times"
     description: "Seconds between ticket 1st Assignement & FRT"
   }
 
   dimension: minutes_seconds_between_first_assigment_and_first_response {
+    label: "Speed of Answer hh]:mm:ss"
+    group_label: "SLAs - Manual"
     type: number
     value_format: "[hh]:mm:ss"
     sql: case when (1.00 * TIMESTAMPDIFF(seconds, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0 >= 0)
           then (1.00 * TIMESTAMPDIFF(seconds, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0)
           else 0
           end;;
-    group_label: "Processing times"
     description: "Time between ticket 1st Assignement & FRT"
   }
 
   dimension: hours_minutes_seconds_to_solve {
+    label: "TRT [hh]:mm:ss"
+    group_label: "SLAs - Manual"
     type: number
     value_format: "[hh]:mm:ss"
-    sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw}, ${tickets_history_fact.solved_raw})/ 86400.0 ;;
-    group_label: "Processing times"
-    description: "Time between ticket Creation & Solved"
+    sql: 1.00 * TIMESTAMPDIFF(seconds, ${trt_start_timestamp}, ${tickets_history_fact.solved_raw})/ 86400.0 ;;
+    description: "Total Resolution Time: between ticket Creation & Solved"
   }
 
   dimension: hours_to_solve {
+    label: "TRT Hs"
+    group_label: "SLAs - Manual"
     type: number
     sql: 1.00 * DATEDIFF(hour, ${trt_start_timestamp},  ${tickets_history_fact.solved_raw}) ;;
-    group_label: "Processing times"
-    description: "Hs between ticket Creation & Solved"
+    description: "Hs between ticket TRT Start Timestamp & Solved"
   }
 
   dimension: minutes_to_solve {
+    label: "TRT Minutes"
+    group_label: "SLAs - Manual"
     type: number
     sql: 1.00 * DATEDIFF(minute, ${trt_start_timestamp},${tickets_history_fact.solved_raw}) ;;
-    group_label: "Processing times"
-    description: "Minutes between ticket Creation & Solved"
+    description: "Minutes between ticket TRT Start Timestamp & Solved"
   }
 
   dimension: minutes_to_close {
+    label: "Time to Close Minutes"
+    group_label: "Processing Times"
     type: number
     sql: 1.00 * DATEDIFF(minute, ${created_raw},  ${tickets_history_fact.closed_raw}) ;;
-    group_label: "Processing times"
     description: "Minutes between ticket Creation & Closed Status"
   }
 
   dimension: hours_to_solve_excluding_onhold {
+    label: "Time to Solve Hs Excluding On Hold"
+    group_label: "Processing Times"
     type: number
     sql: case when(1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) >=0)
           then (1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0))
           else 0
           end;;
-    group_label: "Processing times"
     description: "Hs between ticket Creation & Solved excluding onhold status"
   }
 
   dimension: hours_to_solve_excluding_onhold_and_pending {
-    label: "DPT - Hours to solve excluding onhold and pending"
+    label: "DPT Hs to solve excluding onhold and pending"
+    group_label: "SLAs - Manual"
     type: number
     sql: case when( 1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0)>=0)
           then ( 1.00 * DATEDIFF(hour, ${created_raw},  ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0))
           else 0
           end;;
-    group_label: "Processing times"
     description: "Hs between ticket Creation & Solved excluding onhold & pending status"
   }
 
   dimension: hours_to_solve_excluding_pending_and_partial_inbetween_solved {
-    label: "TPT - Hours to solve excluding pending & Partial Inbetween Solved"
+    label: "TPT Hs to solve excluding pending & Partial Inbetween Solved"
+    group_label: "SLAs - Manual"
     type: number
     sql: case when(1.00 * DATEDIFF(hour,${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) - coalesce(${tickets_status_duration.partial_inbetween_solved_status_duration_hours},0)>=0)
           then (1.00 * DATEDIFF(hour, ${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) - coalesce(${tickets_status_duration.partial_inbetween_solved_status_duration_hours},0))
           else 0
           end;;
-    group_label: "Processing times"
-    description: "Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved"
+    description: "Total Processing Time: Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved"
   }
 
   dimension: are_hours_to_solve_excluding_pending_and_partial_inbetween_solved_less_24 {
-    label: "Is TPT solved within 24hs ?"
+    label: "TPT (24hs) is not Breached?"
+    group_label: "SLAs - Manual"
     type: yesno
     sql: ${hours_to_solve_excluding_pending_and_partial_inbetween_solved} <= 24;;
-    group_label: "Processing times"
-    description: "Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved are less than 24hs"
+    description: "Total Processing Time: Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved are less than 24hs"
   }
 
 
   ######## Calculation for CSM Inboxes
 
-  dimension: csm_minutes_to_first_response {
-    group_label: "CS Ops dimensions"
-    type: number
-    #value_format: "0.00"
-    sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.first_response_raw}) ;;
-    description: "Minutes between ticket received & CSM FRT"
-  }
+ #dimension: csm_minutes_to_first_response {
+ #  group_label: "CS Ops dimensions"
+ #  type: number
+ #  #value_format: "0.00"
+ #  sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.first_response_raw}) ;;
+ #  description: "Minutes between ticket received & CSM FRT"
+ #}
 
-  dimension: csm_minutes_seconds_to_first_response {
-    group_label: "CS Ops dimensions"
-    type: number
-    value_format: "[hh]:mm:ss"
-    sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw},${tickets_history_fact.first_response_raw})/ 86400.0 ;;
-    description: "Time between ticket received & CSM FRT"
-  }
+ #dimension: csm_minutes_seconds_to_first_response {
+ #  group_label: "CS Ops dimensions"
+ #  type: number
+ #  value_format: "[hh]:mm:ss"
+ #  sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw},${tickets_history_fact.first_response_raw})/ 86400.0 ;;
+ #  description: "Time between ticket received & CSM FRT"
+ #}
 
-  dimension: csm_hours_to_first_response {
-    group_label: "CS Ops dimensions"
-    type: number
-    sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw},${tickets_history_fact.first_response_raw}) ;;
-    description: "Hs between ticket received & CSM FRT"
-  }
+ #dimension: csm_hours_to_first_response {
+ #  group_label: "CS Ops dimensions"
+ #  type: number
+ #  sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw},${tickets_history_fact.first_response_raw}) ;;
+ #  description: "Hs between ticket received & CSM FRT"
+ #}
 
   ##############################
 
   dimension: is_hold {
+    label: "Is on Hold?"
+    group_label: "Status"
     type: yesno
     sql: ${status} = 'hold' ;;
     drill_fields: [ticket_detail*]
-    description: "True if ticket is in 'hold' status"
+    description: "True if ticket is currently in 'hold' status"
   }
 
   dimension: is_pending {
+    label: "Is Pending?"
+    group_label: "Status"
     type: yesno
     sql: ${status} = 'pending' ;;
     drill_fields: [ticket_detail*]
-    description: "True if ticket is in 'pending' status"
+    description: "True if ticket is currently in 'pending' status"
   }
 
   dimension: is_new {
+    label: "Is New?"
+    group_label: "Status"
     type: yesno
     sql: ${status} = 'new' ;;
     drill_fields: [ticket_detail*]
-    description: "True if ticket is in 'new' status"
+    description: "True if ticket is currently in 'new' status"
   }
 
   dimension: is_open {
+    label: "Is Open?"
+    group_label: "Status"
     type: yesno
     sql: ${status} = 'open' ;;
     drill_fields: [ticket_detail*]
-    description: "True if ticket is in 'open' status"
+    description: "True if ticket is currently in 'open' status"
   }
 
   dimension: is_closed {
+    label: "Is Closed?"
+    group_label: "Status"
     type: yesno
     sql: ${status} = 'closed' ;;
     drill_fields: [ticket_detail*]
-    description: "True if ticket is in 'closed' status"
+    description: "True if ticket is currently in 'closed' status"
   }
 
   dimension: is_deleted {
+    label: "Is Deleted?"
+    group_label: "Status"
     type: yesno
     sql: ${status} = 'deleted' ;;
     drill_fields: [ticket_detail*]
-    description: "True if ticket is in 'deleted' status"
+    description: "True if ticket is currently in 'deleted' status"
   }
 
-  dimension: hours_between_escalated_to_l2_support_and_first_solved {
-    hidden: yes
-    label: "Minutes between Ticket escalated to L2 Support and First Solved"
-    type: number
-    sql:  datediff(hours, ${l1_escalated_to_l2_support_at_raw},  ${first_solved_after_escalated_to_l2_support_at_raw})  ;;
-    value_format_name: duration_hours
-    drill_fields: [autoclosed_detail*]
-    description: "Total hs between escalated to L2 support and 1st solved."
-  }
-
+# dimension: hours_between_escalated_to_l2_support_and_first_solved {
+#   hidden: yes
+#   label: "Minutes between Ticket escalated to L2 Support and First Solved"
+#   type: number
+#   sql:  datediff(hours, ${l1_escalated_to_l2_support_at_raw},  ${first_solved_after_escalated_to_l2_support_at_raw})  ;;
+#   value_format_name: duration_hours
+#   drill_fields: [autoclosed_detail*]
+#   description: "Total hs between escalated to L2 support and 1st solved."
+# }
+#
   dimension: has_ai_sentiment_and_negative_sentiment_tag{
     group_label: "Tags"
     label: "Has AI-Sentiment & Negative Sentiment Tags?"
@@ -1031,155 +1056,156 @@ view: +tickets {
   #          Fields (both dimensions and measures) FOR CS OPS NORAH      #
   ############################################################################################
 
-  dimension: first_cs_group{
-    group_label: "CS Ops dimensions"
-    label: "First CS Group"
-    type: string
-    sql: case when ${first_group_ever} like any ('%CSM Inbox%', '%OBM Inbox%') then ${first_group_ever} when ${first_group_ever} = 'Success Scale Team' and ${second_group_ever} like any ('%CSM Inbox%', '%OBM Inbox%') then ${second_group_ever} else null end;;
-  }
+# dimension: first_cs_group{
+#   group_label: "CS Ops dimensions"
+#   label: "First CS Group"
+#   type: string
+#   sql: case when ${first_group_ever} like any ('%CSM Inbox%', '%OBM Inbox%') then ${first_group_ever} when ${first_group_ever} = 'Success Scale Team' and ${second_group_ever} like any ('%CSM Inbox%', '%OBM Inbox%') then ${second_group_ever} else null end;;
+# }
 
-  dimension: bool_csm_internal{
-    group_label: "CS Ops dimensions"
-    type: yesno
-    hidden:  yes
-    sql: ${TABLE}.is_csm_email = true and ${TABLE}.custom_root_cause_support in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation');;
-  }
+# dimension: bool_csm_internal{
+#   group_label: "CS Ops dimensions"
+#   type: yesno
+#   hidden:  yes
+#   sql: ${TABLE}.is_csm_email = true and ${TABLE}.custom_root_cause_support in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation');;
+# }
 
-  dimension: bool_csm_client{
-    group_label: "CS Ops dimensions"
-    type: yesno
-    hidden:  yes
-    sql: ${TABLE}.is_csm_email = true and (${TABLE}.custom_root_cause_support not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}.custom_root_cause_support is null);;
-  }
+# dimension: bool_csm_client{
+#   group_label: "CS Ops dimensions"
+#   type: yesno
+#   hidden:  yes
+#   sql: ${TABLE}.is_csm_email = true and (${TABLE}.custom_root_cause_support not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}.custom_root_cause_support is null);;
+# }
 
-  dimension: bool_csm_owned{
-    group_label: "CS Ops dimensions"
-    type: yesno
-    hidden:  yes
-    sql: ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and (${TABLE}.custom_root_cause_support <> 'customer_success__partner_request' OR ${TABLE}.custom_root_cause_support is null);;
-  }
+# dimension: bool_csm_owned{
+#   group_label: "CS Ops dimensions"
+#   type: yesno
+#   hidden:  yes
+#   sql: ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and (${TABLE}.custom_root_cause_support <> 'customer_success__partner_request' OR ${TABLE}.custom_root_cause_support is null);;
+# }
 
-  dimension: bool_csm_partner{
-    group_label: "CS Ops dimensions"
-    type: yesno
-    hidden:  yes
-    sql: ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and ${TABLE}.custom_root_cause_support = 'customer_success__partner_request';;
-  }
+# dimension: bool_csm_partner{
+#   group_label: "CS Ops dimensions"
+#   type: yesno
+#   hidden:  yes
+#   sql: ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and ${TABLE}.custom_root_cause_support = 'customer_success__partner_request';;
+# }
 
-  dimension: bool_csm_to_norah {
-    group_label: "CS Ops dimensions"
-    type: yesno
-    hidden:  yes
-    sql: ${bool_csm_client} = TRUE and ${groups.name} in ('Norah','Support L1', 'Support L2');;
-  }
+# dimension: bool_csm_to_norah {
+#   group_label: "CS Ops dimensions"
+#   type: yesno
+#   hidden:  yes
+#   sql: ${bool_csm_client} = TRUE and ${groups.name} in ('Norah','Support L1', 'Support L2');;
+# }
 
-  dimension: bool_csm_to_ex {
-    group_label: "CS Ops dimensions"
-    type: yesno
-    hidden:  yes
-    sql: ${bool_csm_client} = TRUE and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') ;;
-  }
+# dimension: bool_csm_to_ex {
+#   group_label: "CS Ops dimensions"
+#   type: yesno
+#   hidden:  yes
+#   sql: ${bool_csm_client} = TRUE and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') ;;
+# }
 
-  dimension: bool_csm_to_other {
-    group_label: "CS Ops dimensions"
-    type: yesno
-    hidden:  yes
-    sql: ${bool_csm_client} = TRUE and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') ;;
-  }
+# dimension: bool_csm_to_other {
+#   group_label: "CS Ops dimensions"
+#   type: yesno
+#   hidden:  yes
+#   sql: ${bool_csm_client} = TRUE and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') ;;
+# }
 
-  dimension: bool_csm_to_norah_no_tag {
-    group_label: "CS Ops dimensions"
-    type: yesno
-    hidden:  yes
-    sql: ${bool_csm_client} = TRUE and ${TABLE}.is_norah = true and ${groups.name} in ('Norah','Support L1', 'Support L2') ;;
-  }
+# dimension: bool_csm_to_norah_no_tag {
+#   group_label: "CS Ops dimensions"
+#   type: yesno
+#   hidden:  yes
+#   sql: ${bool_csm_client} = TRUE and ${TABLE}.is_norah = true and ${groups.name} in ('Norah','Support L1', 'Support L2') ;;
+# }
 
-  dimension: is_csm_inbox{
-    group_label: "CS Ops dimensions"
-    label: "Is CSM Inbox"
-    type: yesno
-    hidden:  no
-    sql: ${first_cs_group} like '%CSM Inbox%';;
-  }
+# dimension: is_csm_inbox{
+#   group_label: "CS Ops dimensions"
+#   label: "Is CSM Inbox"
+#   type: yesno
+#   hidden:  no
+#   sql: ${first_cs_group} like '%CSM Inbox%';;
+# }
 
-  dimension: is_obm_inbox{
-    group_label: "CS Ops dimensions"
-    label: "Is OBM Inbox"
-    type: yesno
-    hidden:  no
-    sql: ${first_cs_group} like '%OBM Inbox%';;
-  }
+# dimension: is_obm_inbox{
+#   group_label: "CS Ops dimensions"
+#   label: "Is OBM Inbox"
+#   type: yesno
+#   hidden:  no
+#   sql: ${first_cs_group} like '%OBM Inbox%';;
+# }
 
-  dimension: filter_all_csm_obm{
-    group_label: "CS Ops dimensions"
-    label: "Filter Only CSM/OBM"
-    type: yesno
-    hidden:  no
-    sql: ${first_cs_group} like any ('%OBM Inbox%','%CSM Inbox%');;
-  }
-
+# dimension: filter_all_csm_obm{
+#   group_label: "CS Ops dimensions"
+#   label: "Filter Only CSM/OBM"
+#   type: yesno
+#   hidden:  no
+#   sql: ${first_cs_group} like any ('%OBM Inbox%','%CSM Inbox%');;
+# }
+#
   # -------
   # New Testing
   # -------
 
-  dimension: cs_inbox_type{
-    group_label: "CS Ops dimensions"
-    type:  string
-    sql: case
-          when ${first_cs_group} like '%CSM Inbox%' then 'CSM Inbox'
-          when ${first_cs_group} like '%OBM Inbox%' then 'OBM Inbox' end;;
-  }
+# dimension: cs_inbox_type{
+#   group_label: "CS Ops dimensions"
+#   type:  string
+#   sql: case
+#         when ${first_cs_group} like '%CSM Inbox%' then 'CSM Inbox'
+#         when ${first_cs_group} like '%OBM Inbox%' then 'OBM Inbox' end;;
+# }
 
-  dimension: cs_email_type{
-    group_label: "CS Ops dimensions"
-    type:  string
-    sql: case
-          when ${TABLE}.is_csm_email = true and ${TABLE}.custom_root_cause_support in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then 'internal'
-          when ${TABLE}.is_csm_email = true and (${TABLE}.custom_root_cause_support not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}.custom_root_cause_support is null) then 'client' end;;
-  }
+# dimension: cs_email_type{
+#   group_label: "CS Ops dimensions"
+#   type:  string
+#   sql: case
+#         when ${TABLE}.is_csm_email = true and ${TABLE}.custom_root_cause_support in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then 'internal'
+#         when ${TABLE}.is_csm_email = true and (${TABLE}.custom_root_cause_support not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}.custom_root_cause_support is null) then 'client' end;;
+# }
 
-  dimension: cs_kpi_links {
-    group_label: "CS Ops dimensions"
-    type:  string
-    sql: 'See Productivity Details'   ;;
-    link: {
-      label: "Norah details"
-      url: "https://deel.cloud.looker.com/dashboards/296"    }
-  }
-
+# dimension: cs_kpi_links {
+#   group_label: "CS Ops dimensions"
+#   type:  string
+#   sql: 'See Productivity Details'   ;;
+#   link: {
+#     label: "Norah details"
+#     url: "https://deel.cloud.looker.com/dashboards/296"    }
+# }
+#
   dimension: is_internal_help_ticket {
+    label: "Is Internal Help Ticket?"
+    group_label: "Internal Help"
     type: yesno
-    group_label: "CX dimensions"
     sql: ${form_name} = "Support Internal requests" ;;
   }
 
-  measure: rate_csm_to_norah_drill {
-    group_label: "CS Ops measures"
-    label: "% to Norah (Drill)"
-    type: number
-    value_format: "0.00\%"
-    sql: ${rate_csm_to_norah} ;;
-    link: {
-      label: "See 20 lowest by Norah %"
-      url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.rate_csm_to_norah+asc&limit=20"
-    }
-    link: {
-      label: "See 20 highest by email volume"
-      url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.count_csm_emails+desc&limit=20"
-    }
-  }
+# measure: rate_csm_to_norah_drill {
+#   group_label: "CS Ops measures"
+#   label: "% to Norah (Drill)"
+#   type: number
+#   value_format: "0.00\%"
+#   sql: ${rate_csm_to_norah} ;;
+#   link: {
+#     label: "See 20 lowest by Norah %"
+#     url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.rate_csm_to_norah+asc&limit=20"
+#   }
+#   link: {
+#     label: "See 20 highest by email volume"
+#     url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.count_csm_emails+desc&limit=20"
+#   }
+# }
 
-  measure: rate_csm_to_norah_agg {
-    hidden:  yes
-    type: number
-    value_format: "0.00\%"
-    sql: ${rate_csm_to_norah} ;;
-    drill_fields: [cs_aggregates*]
-  }
+# measure: rate_csm_to_norah_agg {
+#   hidden:  yes
+#   type: number
+#   value_format: "0.00\%"
+#   sql: ${rate_csm_to_norah} ;;
+#   drill_fields: [cs_aggregates*]
+# }
 
   measure: count_requested_internal_help_tickets {
     label: "Count Internal Help Requested Tickets (any Type)"
-    group_label: "CX measures"
+    group_label: "Internal Help"
     type: count_distinct
     sql: ${id};;
     filters: [is_internal_help_ticket: "Yes"]
@@ -1189,8 +1215,8 @@ view: +tickets {
 
   measure: count_requested_internal_help_assistance_tickets {
     label: "Count Internal Help Assistance Requested Tickets "
+    group_label: "Internal Help"
     type: count_distinct
-    group_label: "CX measures"
     sql: ${id};;
     filters: {
       field: support_internal_help_request_type
@@ -1201,9 +1227,9 @@ view: +tickets {
   }
 
   measure: agent_assistance_rate {
+    label: "Assistance Rate %"
+    group_label: "Internal Help"
     type: number
-    group_label: "CX measures"
-    label: "Assistance Rate % "
     value_format: "0.00\%"
     sql: ${count_requested_internal_help_assistance_tickets}/nullif(${count_distinct_tickets},0) * 100;;
     drill_fields: [count_requested_internal_help_assistance_tickets, count_distinct_tickets]
@@ -1211,209 +1237,209 @@ view: +tickets {
   }
 
   measure: agent_help_requested_rate {
+    label: "Help Requested Rate %"
+    group_label: "Internal Help"
     type: number
-    group_label: "CX measures"
-    label: "Help Requested Rate % "
     value_format: "0.00\%"
     sql: ${count_requested_internal_help_tickets}/nullif(${count_distinct_tickets},0) * 100;;
     drill_fields: [count_requested_internal_help_assistance_tickets, count_distinct_tickets]
     description: "Internal help tickets (any Type) an agent raises compared to the amount of tickets they handle"
   }
 
-  measure: count_csm_internal {
-    group_label: "CS Ops measures"
-    label: "# OBM/CSM internal"
-    type: count_distinct
-    filters: {
-      field: bool_csm_internal
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_csm_internal {
+#   group_label: "CS Ops measures"
+#   label: "# OBM/CSM internal"
+#   type: count_distinct
+#   filters: {
+#     field: bool_csm_internal
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_csm_client {
-    group_label: "CS Ops measures"
-    label: "# OBM/CSM client-facing"
-    type: count_distinct
-    filters: {
-      field: bool_csm_client
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_csm_client {
+#   group_label: "CS Ops measures"
+#   label: "# OBM/CSM client-facing"
+#   type: count_distinct
+#   filters: {
+#     field: bool_csm_client
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_csm_client_prev_month {
-    group_label: "CS Ops measures"
-    label: "# client-facing prev month"
-    type: count_distinct
-    filters: {
-      field: bool_csm_client
-      value: "Yes"
-    }
-    sql: case when date_trunc(month,${created_date}::date) = date_trunc(month,current_timestamp()) - interval '1 month' then ${id} end;;
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_csm_client_prev_month {
+#   group_label: "CS Ops measures"
+#   label: "# client-facing prev month"
+#   type: count_distinct
+#   filters: {
+#     field: bool_csm_client
+#     value: "Yes"
+#   }
+#   sql: case when date_trunc(month,${created_date}::date) = date_trunc(month,current_timestamp()) - interval '1 month' then ${id} end;;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_csm_owned {
-    group_label: "CS Ops measures"
-    label: "# OBM/CSM owned"
-    type: count_distinct
-    filters: {
-      field: bool_csm_owned
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_csm_owned {
+#   group_label: "CS Ops measures"
+#   label: "# OBM/CSM owned"
+#   type: count_distinct
+#   filters: {
+#     field: bool_csm_owned
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_csm_partner {
-    group_label: "CS Ops measures"
-    label: "# OBM/CSM partner"
-    type: count_distinct
-    filters: {
-      field: bool_csm_partner
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_csm_partner {
+#   group_label: "CS Ops measures"
+#   label: "# OBM/CSM partner"
+#   type: count_distinct
+#   filters: {
+#     field: bool_csm_partner
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_csm_to_norah {
-    group_label: "CS Ops measures"
-    label: "# OBM/CSM to Norah"
-    type: count_distinct
-    filters: {
-      field: bool_csm_to_norah
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_csm_to_norah {
+#   group_label: "CS Ops measures"
+#   label: "# OBM/CSM to Norah"
+#   type: count_distinct
+#   filters: {
+#     field: bool_csm_to_norah
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_csm_to_norah_prev_month {
-    group_label: "CS Ops measures"
-    label: "# to Norah Prev Month"
-    type: count_distinct
-    filters: {
-      field: bool_csm_to_norah
-      value: "Yes"
-    }
-    sql: case when date_trunc(month,${created_date}::date) = date_trunc(month,current_timestamp()) - interval '1 month' then ${id} end;;
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_csm_to_norah_prev_month {
+#   group_label: "CS Ops measures"
+#   label: "# to Norah Prev Month"
+#   type: count_distinct
+#   filters: {
+#     field: bool_csm_to_norah
+#     value: "Yes"
+#   }
+#   sql: case when date_trunc(month,${created_date}::date) = date_trunc(month,current_timestamp()) - interval '1 month' then ${id} end;;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_csm_norah_to_ex {
-    group_label: "CS Ops measures"
-    label: "# OBM/CSM to EX"
-    type: count_distinct
-    filters: {
-      field: bool_csm_to_ex
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_csm_norah_to_ex {
+#   group_label: "CS Ops measures"
+#   label: "# OBM/CSM to EX"
+#   type: count_distinct
+#   filters: {
+#     field: bool_csm_to_ex
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_csm_to_other {
-    group_label: "CS Ops measures"
-    label: "# OBM/CSM to Other"
-    type: count_distinct
-    filters: {
-      field: bool_csm_to_other
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_csm_to_other {
+#   group_label: "CS Ops measures"
+#   label: "# OBM/CSM to Other"
+#   type: count_distinct
+#   filters: {
+#     field: bool_csm_to_other
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_csm_to_norah_no_tag {
-    group_label: "CS Ops measures"
-    label: "# OBM/CSM to Norah no tag"
-    type: count_distinct
-    filters: {
-      field: bool_csm_to_norah_no_tag
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_csm_to_norah_no_tag {
+#   group_label: "CS Ops measures"
+#   label: "# OBM/CSM to Norah no tag"
+#   type: count_distinct
+#   filters: {
+#     field: bool_csm_to_norah_no_tag
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: rate_csm_to_norah_no_tag {
-    group_label: "CS Ops measures"
-    label: "% OBM/CSM to Norah no tag"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_client},0) * 100 ;;
-    drill_fields: [ticket_detail*]
-  }
+# measure: rate_csm_to_norah_no_tag {
+#   group_label: "CS Ops measures"
+#   label: "% OBM/CSM to Norah no tag"
+#   type: number
+#   value_format: "0.00\%"
+#   sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_client},0) * 100 ;;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: rate_csm_to_other {
-    group_label: "CS Ops measures"
-    label: "% OBM/CSM to Other"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_client},0) * 100 ;;
-    drill_fields: [ticket_detail*]
-  }
+# measure: rate_csm_to_other {
+#   group_label: "CS Ops measures"
+#   label: "% OBM/CSM to Other"
+#   type: number
+#   value_format: "0.00\%"
+#   sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_client},0) * 100 ;;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: rate_csm_norah_to_ex {
-    group_label: "CS Ops measures"
-    label: "% OBM/CSM to EX"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_client},0) * 100 ;;
-    drill_fields: [ticket_detail*]
-  }
+# measure: rate_csm_norah_to_ex {
+#   group_label: "CS Ops measures"
+#   label: "% OBM/CSM to EX"
+#   type: number
+#   value_format: "0.00\%"
+#   sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_client},0) * 100 ;;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: rate_csm_to_norah {
-    group_label: "CS Ops measures"
-    label: "% OBM/CSM to Norah"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_client},0) * 100 ;;
-    drill_fields: [ticket_detail*]
-  }
+# measure: rate_csm_to_norah {
+#   group_label: "CS Ops measures"
+#   label: "% OBM/CSM to Norah"
+#   type: number
+#   value_format: "0.00\%"
+#   sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_client},0) * 100 ;;
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: rate_csm_to_norah_prev_month {
-    group_label: "CS Ops measures"
-    label: "% to Norah Prev Month"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_to_norah_prev_month} /nullif(${count_csm_client_prev_month},0) * 100 ;;
-    drill_fields: [ticket_detail*]
-  }
+#measure: rate_csm_to_norah_prev_month {
+#  group_label: "CS Ops measures"
+#  label: "% to Norah Prev Month"
+#  type: number
+#  value_format: "0.00\%"
+#  sql: 1.00 * ${count_csm_to_norah_prev_month} /nullif(${count_csm_client_prev_month},0) * 100 ;;
+#  drill_fields: [ticket_detail*]
+#}
 
-  measure: rate_csm_owned {
-    group_label: "CS Ops measures"
-    label: "% OBM/CSM owned"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_owned} /nullif(${count_csm_client},0) * 100 ;;
-    drill_fields: [ticket_detail*]
-  }
+#measure: rate_csm_owned {
+#  group_label: "CS Ops measures"
+#  label: "% OBM/CSM owned"
+#  type: number
+#  value_format: "0.00\%"
+#  sql: 1.00 * ${count_csm_owned} /nullif(${count_csm_client},0) * 100 ;;
+#  drill_fields: [ticket_detail*]
+#}
 
-  measure: rate_csm_partner {
-    group_label: "CS Ops measures"
-    label: "% OBM/CSM partner"
-    type: number
-    value_format: "0.00\%"
-    sql: 1.00 * ${count_csm_partner} /nullif(${count_csm_client},0) * 100 ;;
-    drill_fields: [ticket_detail*]
-  }
+#measure: rate_csm_partner {
+#  group_label: "CS Ops measures"
+#  label: "% OBM/CSM partner"
+#  type: number
+#  value_format: "0.00\%"
+#  sql: 1.00 * ${count_csm_partner} /nullif(${count_csm_client},0) * 100 ;;
+#  drill_fields: [ticket_detail*]
+#}
 
-  measure: csm_avg_minutes_to_first_response {
-    group_label: "CS Ops measures"
-    type: average
-    sql: ${csm_minutes_to_first_response} ;;
-    value_format_name: decimal_2
-    filters: [is_unreplied_ticket: "No", is_submitter_agent: "No"]
-    drill_fields: [csm_response_detail*]
-  }
+# measure: csm_avg_minutes_to_first_response {
+#   group_label: "CS Ops measures"
+#   type: average
+#   sql: ${csm_minutes_to_first_response} ;;
+#   value_format_name: decimal_2
+#   filters: [is_unreplied_ticket: "No", is_submitter_agent: "No"]
+#   drill_fields: [csm_response_detail*]
+# }
 
   dimension_group: initially_assigned{
-    group_label: "CX dimensions"
+    group_label: "CX Dimensions"
     #hidden:  yes
     type: time
     datatype: timestamp
@@ -1426,7 +1452,7 @@ view: +tickets {
   }
 
   dimension_group: first_status_update_by_agent{
-    group_label: "CX dimensions"
+    group_label: "CX Dimensions"
     #hidden:  yes
     type: time
     datatype: timestamp
@@ -1439,17 +1465,26 @@ view: +tickets {
   }
 
   dimension: minutes_to_first_status_update {
-    group_label: "CX dimensions"
+    group_label: "CX Dimensions"
     type: number
     sql: 1.00 * TIMESTAMPDIFF(minute, ${initially_assigned_raw}, ${first_status_update_by_agent_raw}) ;;
     description: "Time in minutes from ticket being assigned to CX to first  status change."
   }
 
   dimension: hours_to_first_status_update {
-    group_label: "CX dimensions"
+    group_label: "CX Dimensions"
     type: number
     sql: 1.00 * TIMESTAMPDIFF(hour, ${initially_assigned_raw}, ${first_status_update_by_agent_raw}) ;;
     description: "Time in minutes from ticket being assigned to CX to first  status change."
+  }
+
+  measure: count_distinct_created_dates {
+    label: "Count Distinct Created Dates"
+    group_label: "Count"
+    type: count_distinct
+    sql: ${created_date} ;;
+    drill_fields: [ticket_link, created_date ]
+    description: "Count distinct Dates of tickets created"
   }
 
 
@@ -1610,6 +1645,7 @@ view: +tickets {
 
   measure: count {
     label: "Count Tickets"
+    group_label: "Count"
     type: count
     drill_fields: [ticket_detail*]
     link: {label: "HRX Daily Tasks - detailed list"  url: "{{ HRX_daily_tasks._link }}&sorts=tickets.time_from_created_to_now_business_hours+desc"}
@@ -1617,6 +1653,8 @@ view: +tickets {
   }
 
   measure: count_percent {
+    label: "Count & %"
+    group_label: "Count"
     type: percent_of_total
     sql: ${count} ;;
     drill_fields: [ticket_detail*]
@@ -1624,6 +1662,8 @@ view: +tickets {
   }
 
   measure: count_and_percentage_hovering {
+    label: "Count & % (Hover)"
+    group_label: "Count"
     type: count
     drill_fields: [ticket_detail*]
     html: {{ rendered_value }} ({{ count_percent._rendered_value }});;
@@ -1632,6 +1672,7 @@ view: +tickets {
 
   measure: count_distinct_tickets {
     label: "Count Distinct Tickets"
+    group_label: "Count"
     type: count_distinct
     sql: ${id} ;;
     drill_fields: [ticket_detail*]
@@ -1639,72 +1680,79 @@ view: +tickets {
   }
 
   measure: count_pending_tickets {
+    label: "Count Pending"
+    group_label: "Status"
     type: count
     drill_fields: [ticket_detail*]
-    label: "Pending"
     filters: {
       field: is_pending
       value: "Yes"
     }
-    description: "Count tickets in 'pending' status"
+    description: "Count tickets currently in 'pending' status"
   }
 
   measure: count_new_tickets {
+    label: "Count New"
+    group_label: "Status"
     type: count
     drill_fields: [ticket_detail*]
     filters: {
       field: is_new
       value: "Yes"
     }
-    description: "Count tickets in 'new' status"
+    description: "Count tickets currently in 'new' status"
   }
 
   measure: count_tickets_on_hold {
+    label: "Count Hold"
+    group_label: "Status"
     type: count
     drill_fields: [ticket_detail*]
-    label: "Hold"
     filters: {
       field: is_hold
       value: "Yes"
     }
-    description: "Count tickets in 'hold' status"
+    description: "Count tickets currently in 'hold' status"
   }
 
   measure: count_open_tickets {
+    label: "Count Open"
+    group_label: "Status"
     type: count
     drill_fields: [ticket_detail*]
-    label: "Open"
     filters: {
       field: is_open
       value: "Yes"
     }
-    description: "Count tickets in 'open' status"
+    description: "Count tickets currently in 'open' status"
   }
 
   measure: count_solved_tickets {
+    label: "Count Solved"
+    group_label: "Status"
     type: count
     drill_fields: [ticket_detail*]
-    label: "Solved"
     filters: {
       field: tickets.is_solved
       value: "Yes"
     }
-    description: "Count tickets in 'solved' status"
+    description: "Count tickets currently in 'solved' status"
   }
 
   measure: count_closed_tickets {
+    label: "Count Closed"
+    group_label: "Status"
     type: count
     drill_fields: [ticket_detail*]
-    label: "Closed"
     filters: {
       field: tickets.is_closed
       value: "Yes"
     }
-    description: "Count tickets in 'closed' status"
+    description: "Count tickets currently in 'closed' status"
   }
 
   measure: count_solved_escalated_tickets {
-    group_label: "CX measures"
+    group_label: "Status"
     type: count
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [ticket_detail*]
@@ -1712,7 +1760,7 @@ view: +tickets {
   }
 
   measure: count_solved_not_escalated_tickets {
-    group_label: "CX measures"
+    group_label: "Status"
     type: count
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [ticket_detail*]
@@ -1720,7 +1768,7 @@ view: +tickets {
   }
 
   measure: count_not_solved_tickets {
-    group_label: "CX measures"
+    group_label: "Status"
     type: count
     filters: [is_solved: "No"]
     drill_fields: [ticket_detail*]
@@ -1728,6 +1776,7 @@ view: +tickets {
   }
 
   measure: first_resolution_rate {
+    label: "FRR - First Resolution Rate"
     group_label: "CX measures"
     type: number
     value_format: "0.00%"
@@ -1736,9 +1785,12 @@ view: +tickets {
     description: "Percentage of tickets in 'solved' status with no Escalated by CX tags: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech', 'l2_slack_consult', , 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx'"
   }
 
+
+  ######### SLAs - Embedded ######################
+
   measure: count_resolution_sla_breached {
-    group_label: "CX measures"
-    label: "Count tickets with Resolution SLA breached"
+    label: "Resolution Breach Count"
+    group_label: "SLAs - Embedded"
     type: count
     drill_fields: [breached_at_detail*]
     filters: [was_resolution_sla_breached: "Yes"]
@@ -1746,8 +1798,8 @@ view: +tickets {
   }
 
   measure: count_is_requester_wait_time_sla_breached {
-    group_label: "CX measures"
-    label: "Count tickets with Requester Wait Time SLA breached"
+    label: "Requester Wait Time Breach Count"
+    group_label: "SLAs - Embedded"
     type: count
     drill_fields: [breached_at_detail*]
     filters: [was_requester_wait_time_sla_breached: "Yes"]
@@ -1755,8 +1807,8 @@ view: +tickets {
   }
 
   measure: count_first_reply_sla_breached {
-    group_label: "CX measures"
-    label: "Count tickets with 1st Reply SLA breached"
+    label: "First Reply Breach Count"
+    group_label: "SLAs - Embedded"
     type: count
     drill_fields: [breached_at_detail*]
     filters: [was_first_reply_sla_breached: "Yes"]
@@ -1764,19 +1816,19 @@ view: +tickets {
   }
 
   measure: count_next_reply_sla_breached {
-    group_label: "CX measures"
-    label: "Count tickets with Next Reply SLA breached"
+    label: "Next Reply Breach Count"
+    group_label: "SLAs - Embedded"
     type: count
     drill_fields: [breached_at_detail*]
     filters: [was_next_reply_sla_breached: "Yes"]
     description: "Count Tickets with 'next reply time' SLA breached at least once"
   }
 
-  ######### SLA by Responses ############
+  ######### SLA by Instances ############
 
   measure: count_responses_resolution_sla_breached {
-    group_label: "CX measures"
-    label: "Count responses with resolution SLA breached"
+    label: "Resolution Instances Breach Count"
+    group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_agent_work_time_breach;;
     drill_fields: [sla_resolution_detail*]
@@ -1784,8 +1836,8 @@ view: +tickets {
   }
 
   measure: count_responses_requester_wait_time_sla_breached {
-    group_label: "CX measures"
-    label: "Count responses with Requester Wait Time SLA breached"
+    label: "Requester Wait Time Instances Breach Count"
+    group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_requester_wait_time_breach;;
     drill_fields: [sla_requester_wait_time_detail*]
@@ -1793,8 +1845,8 @@ view: +tickets {
   }
 
   measure: count_responses_first_reply_sla_breached {
-    group_label: "CX measures"
-    label: "Count responses with 1st Reply SLA breached"
+    label: "First Reply Instances Breach Count"
+    group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_first_reply_time_breach;;
     drill_fields: [sla_first_reply_detail*]
@@ -1802,8 +1854,8 @@ view: +tickets {
   }
 
   measure: count_responses_next_reply_sla_breached {
-    group_label: "CX measures"
-    label: "Count responses with Next Reply SLA breached"
+    label: "Next Reply Instances Breach Count"
+    group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_next_reply_time_breach;;
     drill_fields: [sla_next_reply_detail*]
@@ -1811,8 +1863,8 @@ view: +tickets {
   }
 
   measure: count_responses_periodic_update_time_sla_breached {
-    group_label: "CX measures"
-    label: "Count responses with Periodic Update Time SLA breached"
+    label: "Periodic Update Time Instances Breach Count"
+    group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_periodic_update_time_breach;;
     drill_fields: [sla_periodic_update_time_detail*]
@@ -1820,8 +1872,8 @@ view: +tickets {
   }
 
   measure: count_responses_resolution_sla {
-    group_label: "CX measures"
-    label: "Count total responses for resolution SLA "
+    label: "Resolution Instances Count"
+    group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_agent_work_time ;;
     drill_fields: [sla_resolution_detail*]
@@ -1829,8 +1881,8 @@ view: +tickets {
   }
 
   measure: count_responses_requester_wait_time_sla {
-    group_label: "CX measures"
-    label: "Count total responses for Requester Wait Time SLA "
+    label: "Requester Wait Time Instances Count"
+    group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_requester_wait_time ;;
     drill_fields: [sla_requester_wait_time_detail*]
@@ -1838,8 +1890,8 @@ view: +tickets {
   }
 
   measure: count_responses_first_reply_sla{
-    group_label: "CX measures"
-    label: "Count total responses for 1st Reply SLA "
+    label: "First Reply Instances Count"
+    group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_first_reply_time ;;
     drill_fields: [sla_first_reply_detail*]
@@ -1847,8 +1899,8 @@ view: +tickets {
   }
 
   measure: count_responses_next_reply_sla {
-    group_label: "CX measures"
-    label: "Count total responses for Next Reply SLA "
+    label: "Next Reply Instances Count"
+    group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_next_reply_time ;;
     drill_fields: [sla_next_reply_detail*]
@@ -1856,8 +1908,8 @@ view: +tickets {
   }
 
   measure: count_responses_periodic_update_time_sla {
-    group_label: "CX measures"
-    label: "Count total responses for Periodic Update Time SLA "
+    label: "Periodic Update Time Instances Count"
+    group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_periodic_update_time ;;
     drill_fields: [sla_periodic_update_time_detail*]
@@ -1865,8 +1917,8 @@ view: +tickets {
   }
 
   measure: pct_resolution_sla_responses_breached {
-    group_label: "CX measures"
-    label: " % SLA Resolution Responses Breached"
+    label: "Resolution Instances Breach %"
+    group_label: "SLAs - Embedded"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_responses_resolution_sla_breached}/nullif(${count_responses_resolution_sla},0) * 100 ;;
@@ -1874,9 +1926,19 @@ view: +tickets {
     description: "Percentage of Instances in a Ticket where 'agent work time' SLA was breached"
   }
 
+  measure: pct_resolution_sla_responses_adherence {
+    label: "Resolution Instances Adherence %"
+    group_label: "SLAs - Embedded"
+    value_format: "0.00\%"
+    type: number
+    sql: 100 - 1.00 * ${count_responses_resolution_sla_breached}/nullif(${count_responses_resolution_sla},0) * 100 ;;
+    drill_fields: [sla_resolution_detail*]
+    description: "Percentage of Instances in a Ticket where 'agent work time' SLA was not breached"
+  }
+
   measure: pct_requester_wait_time_sla_responses_breached {
-    group_label: "CX measures"
-    label: " % SLA Requester Wait Time Responses Breached"
+    label: "Requester Wait Time Instances Breach %"
+    group_label: "SLAs - Embedded"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_responses_requester_wait_time_sla_breached}/nullif(${count_responses_requester_wait_time_sla},0) * 100 ;;
@@ -1884,9 +1946,19 @@ view: +tickets {
     description: "Percentage of Instances in a Ticket where 'requester wait time' SLA was breached"
   }
 
+  measure: pct_requester_wait_time_sla_responses_adherence {
+    label: "Requester Wait Time Instances Adherence %"
+    group_label: "SLAs - Embedded"
+    value_format: "0.00\%"
+    type: number
+    sql: 100 - 1.00 * ${count_responses_requester_wait_time_sla_breached}/nullif(${count_responses_requester_wait_time_sla},0) * 100 ;;
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Percentage of Instances in a Ticket where 'requester wait time' SLA was not breached"
+  }
+
   measure: pct_first_reply_sla_responses_breached {
-    group_label: "CX measures"
-    label: " % SLA 1st Reply Responses Breached"
+    label: "First Reply Instances Breach %"
+    group_label: "SLAs - Embedded"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_responses_first_reply_sla_breached}/nullif(${count_responses_first_reply_sla},0) * 100 ;;
@@ -1894,9 +1966,19 @@ view: +tickets {
     description: "Percentage of Instances in a Ticket where 'first reply time' SLA was breached"
   }
 
+  measure: pct_first_reply_sla_responses_adherence {
+    label: "First Reply Instances Adherence %"
+    group_label: "SLAs - Embedded"
+    value_format: "0.00\%"
+    type: number
+    sql: 100 - 1.00 * ${count_responses_first_reply_sla_breached}/nullif(${count_responses_first_reply_sla},0) * 100 ;;
+    drill_fields: [sla_first_reply_detail*]
+    description: "Percentage of Instances in a Ticket where 'first reply time' SLA was  not breached"
+  }
+
   measure: pct_next_reply_sla_responses_breached {
-    group_label: "CX measures"
-    label: " % SLA Next Reply Responses Breached"
+    label: "Next Reply Instances Breach %"
+    group_label: "SLAs - Embedded"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_responses_next_reply_sla_breached}/nullif(${count_responses_next_reply_sla},0) * 100 ;;
@@ -1904,9 +1986,19 @@ view: +tickets {
     description: "Percentage of Instances in a Ticket where 'next reply time' SLA was breached"
   }
 
+  measure: pct_next_reply_sla_responses_adherence {
+    label: "Next Reply Instances Adherence %"
+    group_label: "SLAs - Embedded"
+    value_format: "0.00\%"
+    type: number
+    sql: 100 - 1.00 * ${count_responses_next_reply_sla_breached}/nullif(${count_responses_next_reply_sla},0) * 100 ;;
+    drill_fields: [sla_next_reply_detail*]
+    description: "Percentage of Instances in a Ticket where 'next reply time' SLA was not breached"
+  }
+
   measure: pct_periodic_update_time_sla_responses_breached {
-    group_label: "CX measures"
-    label: " % SLA Periodic Update Time Responses Breached"
+    label: "Periodic Update Time Instances Breach %"
+    group_label: "SLAs - Embedded"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_responses_periodic_update_time_sla_breached}/nullif(${count_responses_periodic_update_time_sla},0) * 100 ;;
@@ -1914,7 +2006,22 @@ view: +tickets {
     description: "Percentage of Instances in a Ticket where 'periodic update time' SLA was breached"
   }
 
+  measure: pct_periodic_update_time_sla_responses_adherence {
+    label: "Periodic Update Time Instances Adherence %"
+    group_label: "SLAs - Embedded"
+    value_format: "0.00\%"
+    type: number
+    sql: 100 - 1.00 * ${count_responses_periodic_update_time_sla_breached}/nullif(${count_responses_periodic_update_time_sla},0) * 100 ;;
+    drill_fields: [sla_periodic_update_time_detail*]
+    description: "Percentage of Instances in a Ticket where 'periodic update time' SLA was not breached"
+  }
+
+
+
+  ###################  ###################  ###################  ###################
+
   measure: count_inbound {
+    group_label: "Count"
     type: count
     drill_fields: [ticket_detail*]
     filters: [inbound_or_outbound: "inbound"]
@@ -1922,6 +2029,7 @@ view: +tickets {
   }
 
   measure: count_outbound {
+    group_label: "Count"
     type: count
     drill_fields: [ticket_detail*]
     filters: [inbound_or_outbound: "outbound"]
@@ -1932,7 +2040,7 @@ view: +tickets {
 
   measure: escalation_rate2 {
     label: "Escalation Rate (CX to L2)"
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: number
     value_format: "0.00%"
     sql: ${count_cx_escalated_tickets} / nullif(${count},0);;
@@ -1942,7 +2050,7 @@ view: +tickets {
 
   measure: escalation_rate_cx_to_any_team {
     label: "Escalation Rate to any Team (CX Country Specs Or L2 External Teams)"
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: number
     value_format: "0.00%"
     sql: ${count_cx_escalated_to_any_team} / nullif(${count},0);;
@@ -1951,6 +2059,7 @@ view: +tickets {
   }
 
   measure: count_mtd_tickets {
+    group_label: "Count"
     type: count_distinct
     sql: CASE WHEN
       date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${created_raw})
@@ -1960,12 +2069,16 @@ view: +tickets {
   }
 
   measure: prio_rank {
+    label: "Max Priority Rank"
+    group_label: "Piority"
     type: max
     sql: ${priority_rank} ;;
-    description: "Priority rank order"
+    description: "Priority rank order bas on custom priority field"
   }
 
   measure: avg_days_to_solve {
+    label: "TRT Avg Days"
+    group_label: "SLAs - Manual"
     type: average
     sql: ${days_to_solve} ;;
     value_format_name: decimal_2
@@ -1974,10 +2087,12 @@ view: +tickets {
       value: "Yes"
     }
     drill_fields: [response_detail*]
-    description: "Average days from ticket creation to solved"
+    description: "Total Resolution Time or Time to Solve:  Average days from ticket creation to solved"
   }
 
   measure: avg_minutes_to_solve {
+    label: "TRT Avg Minutes"
+    group_label: "SLAs - Manual"
     type: average
     sql:  ${minutes_to_solve} ;;
     value_format_name: decimal_2
@@ -1986,19 +2101,23 @@ view: +tickets {
       value: "Yes"
     }
     drill_fields: [response_detail*]
-    description: "Average minutes from ticket creation to solved"
+    description: "Total Resolution Time or Time to Solve: Average minutes from ticket creation to solved"
   }
 
   measure: avg_minutes_to_solve_escalated {
+    label: "TRT Escalated Avg Minutes"
+    group_label: "SLAs - Manual"
     type: average
     sql:  ${minutes_to_solve} ;;
     value_format_name: decimal_2
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail*]
-    description: "Average days from ticket creation to solved for tickets with CX escalated tags: CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
+    description: "Total Resolution Time or Time to Solve: Average days from ticket creation to solved for tickets with CX escalated tags: CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
   }
 
   measure: median_minutes_to_solve {
+    label: "TRT Median Minutes"
+    group_label: "SLAs - Manual"
     type: median
     sql:${minutes_to_solve};;
     value_format_name: decimal_2
@@ -2007,10 +2126,12 @@ view: +tickets {
       value: "Yes"
     }
     drill_fields: [response_detail*]
-    description: "Median minutes from ticket creation to solved"
+    description: "Total Resolution Time or Time to Solve:  Median minutes from ticket creation to solved"
   }
 
   measure: median_hs_to_solve {
+    label: "TRT Median Hs"
+    group_label: "SLAs - Manual"
     type: median
     sql:${hours_to_solve};;
     value_format_name: decimal_2
@@ -2019,293 +2140,299 @@ view: +tickets {
       value: "Yes"
     }
     drill_fields: [response_detail*]
-    description: "Median hours from ticket creation to solved"
+    description: "Total Resolution Time or Time to Solve: Median hours from ticket creation to solved"
   }
 
-  measure: median_minutes_to_solve_number {
-    type: number
-    label: "Median Minutes to Solve (Technical)"
-    sql:median(${minutes_to_solve});;
-    value_format_name: decimal_2
-    drill_fields: [response_detail*]
-    description: "Median minutes from ticket creation to solved (technical)"
-  }
+# measure: median_minutes_to_solve_number {
+#   label: "Median Minutes to Solve (Technical)"
+#   type: number
+#   sql:median(${minutes_to_solve});;
+#   value_format_name: decimal_2
+#   drill_fields: [response_detail*]
+#   description: "Total Resolution Time or Time to Solve:  Median minutes from ticket creation to solved (technical)"
+# }
 
-  measure: median_hs_to_solve_number {
-    type: number
-    label: "Median Hs to Solve (Technical)"
-    sql:median(${hours_to_solve});;
-    value_format_name: decimal_2
-    drill_fields: [response_detail*]
-    description: "Median hours from ticket creation to solved(technical)"
-  }
+# measure: median_hs_to_solve_number {
+#   type: number
+#   label: "Median Hs to Solve (Technical)"
+#   sql:median(${hours_to_solve});;
+#   value_format_name: decimal_2
+#   drill_fields: [response_detail*]
+#   description: "Total Resolution Time or Time to Solve: Median hours from ticket creation to solved(technical)"
+# }
 
   measure: median_minutes_to_solve_escalated {
+    label: "TRT Escalated Median Minutes"
+    group_label: "SLAs - Manual"
     type: median
     sql:  ${minutes_to_solve} ;;
-    group_label: "Time to Solve"
     value_format_name: decimal_2
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail*]
-    description: "Median minutes from ticket creation to solved for tickets with CX escalated tags: CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
+    description: "Total Resolution Time or Time to Solve: Median minutes from ticket creation to solved for tickets with CX escalated tags: CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
   }
 
   measure: average_minutes_to_solve_escalated {
+    label: "TRT Escalated Avg Minutes"
+    group_label: "SLAs - Manual"
     type: average
     sql:  ${minutes_to_solve} ;;
-    group_label: "Time to Solve"
     value_format_name: decimal_2
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail*]
-    description: "Average minutes from ticket creation to solved for tickets with CX escalated tags: CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
+    description: "Total Resolution Time or Time to Solve: Average minutes from ticket creation to solved for tickets with CX escalated tags: CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
   }
 
   measure: median_minutes_to_solve_not_escalated {
+    label: "TRT Escalated Avg Minutes"
+    group_label: "SLAs - Manual"
     type: median
     sql:  ${minutes_to_solve} ;;
-    group_label: "Time to Solve"
     value_format_name: decimal_2
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail*]
-    description: "Median minutes from ticket creation to solved for tickets with no CX escalated tags: CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
+    description: "Total Resolution Time: Median minutes from ticket creation to solved for tickets with no CX escalated tags: CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
   }
 
   measure: average_minutes_to_solve_not_escalated {
+    label: "TRT Not Escalated Avg Minutes"
+    group_label: "SLAs - Manual"
     type: average
     sql:  ${minutes_to_solve} ;;
-    group_label: "Time to Solve"
     value_format_name: decimal_2
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail*]
-    description: "Average minutes from ticket creation to solved for tickets with no CX escalated tags: CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
+    description: "Total Resolution Time: Average minutes from ticket creation to solved for tickets with no CX escalated tags: CX escalation: 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility'"
   }
 
   measure: minutes_to_solve_p10 {
+    label: "TRT p10 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 10
-    label: "Minutes to Solve p10"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail*]
-    description: "10 percentile of tickets in time from created to solved"
+    description: "Total Resolution Time: 10 percentile of tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_p25 {
+    label: "TRT p25 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 25
-    label: "Minutes to Solve p25"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail*]
-    description: "25 percentile of tickets in time from created to solved"
+    description: "Total Resolution Time: 25 percentile of tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_p50 {
+    label: "TRT p50 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 50
-    label: "Minutes to Solve p50 (median)"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail*]
-    description: "50 percentile of tickets in time from created to solved"
+    description: "Total Resolution Time: Total Resolution Time: 50 percentile of tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_p75 {
+    label: "TRT p75 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 75
-    label: "Minutes to Solve p75"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail*]
-    description: "75 percentile of tickets in time from created to solved"
+    description: "Total Resolution Time: Total Resolution Time: 75 percentile of tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_p90 {
+    label: "TRT p90 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 90
-    label: "Minutes to Solve p90"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail3*]
-    description: "90 percentile of tickets in time from created to solved"
-  }
-
-  measure: hours_to_solve_p90 {
-    type: percentile
-    percentile: 90
-    label: "Hours to Solve p90"
-    group_label: "Time to Solve"
-    sql: ${minutes_to_solve}/60;;
-    value_format_name: decimal_2
-    filters: [is_solved: "Yes"]
-    drill_fields: [response_detail3*]
-    description: "90 percentile of tickets in time from created to solved"
-  }
-
-  measure: days_to_solve_p90 {
-    type: percentile
-    percentile: 90
-    label: "Days to Solve p90"
-    group_label: "Time to Solve"
-    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
-    sql: ${minutes_to_solve}/60/24;;
-    filters: [is_solved: "Yes"]
-    drill_fields: [response_detail3*]
-    description: "90 percentile of tickets in time from created to solved"
-    #link: {label: "p90"  url: "{{ minutes_to_solve_p90._link }}&f[tickets.minutes_to_solve_p90]>p90&sorts=tickets.minutes_to_solve+desc"}
+    description: "Total Resolution Time: 90 percentile of tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_p95 {
+    label: "TRT p95 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 95
-    label: "Minutes to Solve p95"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail3*]
     description: "95 percentile of tickets in time from created to solved"
   }
 
+  measure: hours_to_solve_p90 {
+    label: "TRT p90 Hs"
+    group_label: "SLAs - Manual"
+    type: percentile
+    percentile: 90
+    sql: ${minutes_to_solve}/60;;
+    value_format_name: decimal_2
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail3*]
+    description: "Total Resolution Time: 90 percentile of tickets in time from created to solved"
+  }
+
+  measure: days_to_solve_p90 {
+    label: "TRT p90 Days"
+    group_label: "SLAs - Manual"
+    type: percentile
+    percentile: 90
+    value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
+    sql: ${minutes_to_solve}/60/24;;
+    filters: [is_solved: "Yes"]
+    drill_fields: [response_detail3*]
+    description: "Total Resolution Time: 90 percentile of tickets in time from created to solved"
+    #link: {label: "p90"  url: "{{ minutes_to_solve_p90._link }}&f[tickets.minutes_to_solve_p90]>p90&sorts=tickets.minutes_to_solve+desc"}
+  }
+
   measure: minutes_to_solve_escalated_p10 {
+    label: "TRT Escalated p10 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 10
-    label: "Minutes to Solve Escalated p10"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail*]
-    description: "10 percentile of CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 10 percentile of CX escalated tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_escalated_p25 {
+    label: "TRT Escalated p25 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 25
-    label: "Minutes to Solve Escalated p25"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail*]
-    description: "25 percentile of CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 25 percentile of CX escalated tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_escalated_p50 {
+    label: "TRT Escalated p50(median) Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 50
-    label: "Minutes to Solve Escalated p50 (median)"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail*]
-    description: "50 percentile of CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 50 percentile of CX escalated tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_escalated_p75 {
+    label: "TRT Escalated p75 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 75
-    label: "Minutes to Solve Escalated p75"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail*]
-    description: "75 percentile of CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 75 percentile of CX escalated tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_escalated_p90 {
+    label: "TRT Escalated p90 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 90
-    label: "Minutes to Solve Escalated p90"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail3*]
-    description: "90 percentile of CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 90 percentile of CX escalated tickets in time from created to solved"
     #link: {label: "p90 Detail"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
   }
 
   measure: minutes_to_solve_escalated_p95 {
+    label: "TRT Escalated p95 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 95
-    label: "Minutes to Solve Escalated p95"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "Yes"]
     drill_fields: [response_detail3*]
-    description: "95 percentile of CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 95 percentile of CX escalated tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_not_escalated_p10 {
+    label: "TRT Not Escalated p10 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 10
-    label: "Minutes to Solve Not Escalated p10"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail*]
-    description: "10 percentile of not CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 10 percentile of not CX escalated tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_not_escalated_p25 {
+    label: "TRT Not Escalated p25 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 25
-    label: "Minutes to Solve Not Escalated p25"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail*]
-    description: "25 percentile of not CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 25 percentile of not CX escalated tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_not_escalated_p50 {
+    label: "TRT Not Escalated p50(median) Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 50
-    label: "Minutes to Solve Not Escalated p50 (median)"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail*]
-    description: "50 percentile of not CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 50 percentile of not CX escalated tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_not_escalated_p75 {
+    label: "TRT Not Escalated p75 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 75
-    label: "Minutes to Solve Not Escalated p75"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail*]
-    description: "75 percentile of not CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 75 percentile of not CX escalated tickets in time from created to solved"
   }
 
   measure: minutes_to_solve_not_escalated_p90 {
+    label: "TRT Not Escalated p90 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 90
-    label: "Minutes to Solve Not Escalated p90"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail3*]
-    description: "90 percentile of not CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 90 percentile of not CX escalated tickets in time from created to solved"
     #link: {label: "p90"  url: "{{ sort_by_p90._link }}&sorts=tickets.minutes_to_solve+desc"}
   }
 
   measure: minutes_to_solve_not_escalated_p95 {
+    label: "TRT Not Escalated p95 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 95
-    label: "Minutes to Solve Not Escalated p95"
-    group_label: "Time to Solve"
     sql: ${minutes_to_solve};;
     filters: [is_solved: "Yes", is_escalated_by_cx: "No"]
     drill_fields: [response_detail3*]
-    description: "95 percentile of not CX escalated tickets in time from created to solved"
+    description: "Total Resolution Time: 95 percentile of not CX escalated tickets in time from created to solved"
   }
 
   measure: median_minutes_to_close {
+    label: "Time to Close Median Minutes"
+    group_label: "Processing Times"
     type: median
     sql:${minutes_to_close};;
     value_format_name: decimal_2
@@ -2314,10 +2441,11 @@ view: +tickets {
       value: "Yes"
     }
     drill_fields: [response_detail*]
-    description: "50 percentile of not tickets in time from created to solved or closed"
+    description: "50 percentile of tickets in time from created to closed"
   }
 
   measure: avg_minutes_handling_time {
+    group_label: "Processing Times"
     type: average
     sql:  1.00 * datediff(minute, ${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.solved_raw}) ;;
     value_format_name: decimal_2
@@ -2330,6 +2458,8 @@ view: +tickets {
   }
 
   measure: avg_hours_to_solve {
+    label: "TRT Avg Hs"
+    group_label: "SLAs - Manual"
     type: average
     sql:  ${minutes_to_solve}/60 ;;
     filters: [is_solved: "Yes"]
@@ -2339,6 +2469,8 @@ view: +tickets {
   }
 
   measure: avg_hours_to_solve_excluding_onhold {
+    label: "Time to Solve Avg Hs Excluding On Hold"
+    group_label: "Processing Times"
     type: average
     sql:  1.00 * ${hours_to_solve_excluding_onhold} ;;
     filters: [is_solved: "Yes"]
@@ -2347,141 +2479,142 @@ view: +tickets {
     description: "Average hours from initially assigned to solved or closed excluding the time in 'hold'"
   }
 
-  measure: avg_hs_to_solve_after_escalation_to_l2_support {
-    group_label: "Processing Times"
-    label: "AVG Hours to solve after Escalation to L2 Support"
-    type: average
-    sql:  1.00 * ${hours_between_escalated_to_l2_support_and_first_solved} ;;
-    filters: [is_solved: "Yes"]
-    value_format_name: duration_hours
-    drill_fields: [response_detail*]
-    description: "Average Hours from Escalation to L2 Support until first Solved"
-  }
+# measure: avg_hs_to_solve_after_escalation_to_l2_support {
+#   group_label: "Processing Times"
+#   label: "AVG Hours to solve after Escalation to L2 Support"
+#   type: average
+#   sql:  1.00 * ${hours_between_escalated_to_l2_support_and_first_solved} ;;
+#   filters: [is_solved: "Yes"]
+#   value_format_name: duration_hours
+#   drill_fields: [response_detail*]
+#   description: "Average Hours from Escalation to L2 Support until first Solved"
+# }
 
-  measure: median_hs_to_solve_after_escalation_to_l2_support {
-    group_label: "Processing Times"
-    label: "Median Hours to solve after Escalation to L2 Support"
-    type: median
-    sql:  1.00 * ${hours_between_escalated_to_l2_support_and_first_solved} ;;
-    value_format_name: duration_hours
-    drill_fields: [response_detail*]
-    description: "Median Hours from Escalation to L2 Support until first Solved"
-  }
+# measure: median_hs_to_solve_after_escalation_to_l2_support {
+#   group_label: "Processing Times"
+#   label: "Median Hours to solve after Escalation to L2 Support"
+#   type: median
+#   sql:  1.00 * ${hours_between_escalated_to_l2_support_and_first_solved} ;;
+#   value_format_name: duration_hours
+#   drill_fields: [response_detail*]
+#   description: "Median Hours from Escalation to L2 Support until first Solved"
+# }
 
   measure: avg_hours_to_solve_excluding_onhold_and_pending {
+    label: "DPT Avg Hs to solve excluding onhold & pending"
+    group_label: "SLAs - Manual"
     type: average
-    group_label: "Time to Solve excluding onhold & pending (DPT)"
     sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
     filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
-    description: "Average hours from initially assigned to solved or closed excluding the time in 'onhold' & 'pending'"
+    description: "Department Processing Time: Average hours from initially assigned to solved or closed excluding the time in 'onhold' & 'pending'"
   }
 
   measure: median_hours_to_solve_excluding_onhold_and_pending {
+    label: "DPT p50 (median) Hs to solve excluding onhold & pending"
+    group_label: "SLAs - Manual"
     type: median
-    label: "Median(P50) Hours to solve excluding onhold & pending"
-    group_label: "Time to Solve excluding onhold & pending (DPT)"
     sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
     filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
-    description: "Median hours from initially assigned to solved or closed excluding the time in 'onhold' & 'pending'"
+    description: "Department Processing Time: Median hours from initially assigned to solved or closed excluding the time in 'onhold' & 'pending'"
   }
 
   measure: avg_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
+    label: "TPT Avg Hs to solve excluding pending & Partial Inbetween Solved"
+    group_label: "SLAs - Manual"
     type: average
-    label: "Avg Hours to solve excluding pending & Partial Inbetween Solved"
-    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
     sql:  1.00 * ${hours_to_solve_excluding_pending_and_partial_inbetween_solved} ;;
     filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
-    description: "Average hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
+    description: "Total Processing Time: Average hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
   }
 
   measure: median_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
+    label: "TPT p50 (median) Hs to solve excluding pending & Partial Inbetween Solved"
+    group_label: "SLAs - Manual"
     type: median
-    label: "Median(P50) Hours to solve excluding pending & Partial Inbetween Solved"
-    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
     sql:  1.00 * ${hours_to_solve_excluding_pending_and_partial_inbetween_solved} ;;
     filters: [is_solved: "Yes"]
     value_format_name: decimal_2
     drill_fields: [response_detail*]
-    description: "Median hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
+    description: "Total Processing Time: Median hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
   }
 
   measure: p90_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
+    label: "TPT p90 Hs to solve excluding pending & Partial Inbetween Solved"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 90
-    label: "P90 Hours to solve excluding pending & Partial Inbetween Solved"
-    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
     sql: ${hours_to_solve_excluding_pending_and_partial_inbetween_solved};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail*]
-    description: "90 percentile of hours distribution from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
+    description: "Total Processing Time: 90 percentile of hours distribution from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
   }
 
   measure: p90_hours_to_solve_excluding_onhold_and_pending {
+    label: "DPT p90 Hs to solve excluding onhold and pending"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 90
-    label: "P90 Hours to solve excluding onhold and pending"
-    group_label: "Time to Solve excluding onhold & pending (DPT)"
     sql: ${hours_to_solve_excluding_onhold_and_pending};;
     filters: [is_solved: "Yes"]
     drill_fields: [response_detail*]
-    description: "90 percentile of hours distribution from initially assigned to solved or closed excluding the time in 'hold'&'pending'"
+    description: "Department Processing Time: 90 percentile of hours distribution from initially assigned to solved or closed excluding the time in 'hold'&'pending'"
   }
 
   measure: count_less_than_24_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
+    label: "TPT (24hs) Adherence Count excluding pending & Partial Inbetween Solved"
+    group_label: "SLAs - Manual"
     type: count
-    label: "Count TPT solved within 24hs"
-    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
     filters: [is_solved: "Yes", are_hours_to_solve_excluding_pending_and_partial_inbetween_solved_less_24: "Yes"]
     drill_fields: [response_detail*]
-    description: "Count tickets in 'solved' status that took less than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
+    description: "Total Processing Time: Count tickets in 'solved' status that took less than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved"
   }
 
   measure: pct_tpt_solved_within_24hs {
-    label: "% TPT solved within 24hs"
-    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
+    label: "TPT (24hs) Adherence % excluding pending & Partial Inbetween Solved"
+    group_label: "SLAs - Manual"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_less_than_24_hours_to_solve_excluding_pending_and_partial_inbetween_solved}/nullif(${count_solved_tickets},0) * 100 ;;
     drill_fields: [response_detail*]
-    description: "Percentage of tickets that took less than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved over total solved tickets"
+    description: "Total Processing Time: Percentage of tickets that took less than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved over total solved tickets"
   }
 
   measure: pct_tpt_breached_within_24hs {
-    label: "% TPT Breached within 24hs"
-    group_label: "Time to Solve excluding pending & Partial Inbetween Solved (TPT)"
+    label: "TPT (24hs) Breach % excluding pending & Partial Inbetween Solved"
+    group_label: "SLAs - Manual"
     value_format: "0.00\%"
     type: number
     sql: 100 - (${count_less_than_24_hours_to_solve_excluding_pending_and_partial_inbetween_solved}/nullif(${count_solved_tickets},0) * 100) ;;
     drill_fields: [response_detail*]
-    description: "Percentage of tickets that took longer than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved over total solved tickets"
+    description: "Total Processing Time: Percentage of tickets that took longer than 24 hours from initially assigned to solved or closed excluding the time in 'pending' & Partial Inbetween Solved over total solved tickets"
   }
 
   dimension: are_hours_to_solve_less_6 {
-    label: "Is solved within 6hs ?"
+    label: "TRT (6hs) is not breached?"
+    group_label: "SLAs - Manual"
     type: yesno
     sql: ${hours_minutes_seconds_to_solve} <= 0.2511;;
-    group_label: "Processing times"
     description: "Hs between ticket Creation & Solved are less than 6hs"
   }
 
   measure: count_less_than_6_hs_to_solve {
+    label: "TRT (6hs) Adherence Count"
+    group_label: "SLAs - Manual"
     type: count
-    label: "Count solved within 6hs"
-    group_label: "Time to Solve"
     filters: [is_solved: "Yes", are_hours_to_solve_less_6: "Yes"]
     drill_fields: [response_detail*]
     description: "Count tickets in 'solved' status that took less than 6 hours from initially assigned to solved or closed"
   }
 
   measure: pct_solved_within_6hs {
-    label: "% solved within 6hs"
-    group_label: "Time to Solve"
+    label: "TRT (6hs) Adherence %"
+    group_label: "SLAs - Manual"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_less_than_6_hs_to_solve}/nullif(${count_solved_tickets},0) * 100 ;;
@@ -2503,6 +2636,8 @@ view: +tickets {
   #}
 
   measure: avg_hs_to_first_assigment {
+    label: "First Assignment Avg Hs"
+    group_label: "SLAs - Manual"
     type: average
     sql: coalesce(${minutes_to_first_assigment}/60, 0) ;;
     value_format_name: decimal_2
@@ -2515,6 +2650,8 @@ view: +tickets {
   }
 
   measure: median_hs_to_first_assigment {
+    label: "First Assignment Median Hs"
+    group_label: "SLAs - Manual"
     type: median
     sql: coalesce(${minutes_to_first_assigment}/60, 0) ;;
     value_format_name: decimal_2
@@ -2527,6 +2664,8 @@ view: +tickets {
   }
 
   measure: avg_minutes_to_first_assigment {
+    label: "First Assignment Avg Minutes"
+    group_label: "SLAs - Manual"
     type: average
     sql: ${minutes_to_first_assigment} ;;
     value_format_name: decimal_2
@@ -2538,19 +2677,21 @@ view: +tickets {
     description: "Average minutes from created to initially assigned"
   }
 
-  measure: median_minutes_to_first_assigment {
-    type: median
-    sql: ${minutes_to_first_assigment} ;;
-    value_format_name: decimal_2
-    filters: {
-      field: is_unreplied_ticket
-      value: "No"
-    }
-    drill_fields: [response_detail2*]
-    description: "Median minutes from created to initially assigned"
-  }
+# measure: median_minutes_to_first_assigment {
+#   type: median
+#   sql: ${minutes_to_first_assigment} ;;
+#   value_format_name: decimal_2
+#   filters: {
+#     field: is_unreplied_ticket
+#     value: "No"
+#   }
+#   drill_fields: [response_detail2*]
+#   description: "Median minutes from created to initially assigned"
+# }
 
   measure: median_minutes_seconds_to_first_assigment {
+    label: "First Assignment Median [hh]:mm:ss"
+    group_label: "SLAs - Manual"
     type: median
     sql: ${minutes_seconds_to_first_assigment} ;;
     value_format: "[hh]:mm:ss"
@@ -2562,17 +2703,19 @@ view: +tickets {
     description: "Median created from created to initially assigned"
   }
 
-  measure: median_seconds_to_first_assigment {
-    type: median
-    sql: ${seconds_to_first_assigment} ;;
-    value_format: "0.00"
-    filters: {
-      field: is_unreplied_ticket
-      value: "No"
-    }
-    drill_fields: [response_detail2*]
-    description: "Median seconds from created to initially assigned"
-  }
+ measure: median_seconds_to_first_assigment {
+   label: "First Assignment Median Seconds"
+   group_label: "SLAs - Manual"
+   type: median
+   sql: ${seconds_to_first_assigment} ;;
+   value_format: "0.00"
+   filters: {
+     field: is_unreplied_ticket
+     value: "No"
+   }
+   drill_fields: [response_detail2*]
+   description: "Median seconds from created to initially assigned"
+ }
 
   measure: calculated_minutes_to_first_assigment_responded {
     type: number
@@ -2583,6 +2726,8 @@ view: +tickets {
   }
 
   measure: median_calculated_minutes_to_first_assigment {
+    label: "First Assignment Median Minutes"
+    group_label: "SLAs - Manual"
     type: number
     sql: median(${calculated_minutes_to_first_assigment_responded});;
     value_format: "0.00"
@@ -2591,6 +2736,8 @@ view: +tickets {
   }
 
   measure: avg_minutes_to_first_response {
+    label: "FRT Avg Minutes"
+    group_label: "SLAs - Manual"
     type: average
     sql: ${minutes_to_first_response} ;;
     value_format_name: decimal_2
@@ -2603,6 +2750,8 @@ view: +tickets {
   }
 
   measure: avg_minutes_between_assigment_and_first_response {
+    label: "Speed of Answer Avg Minutes"
+    group_label: "SLAs - Manual"
     type: average
     sql: ${minutes_between_first_assigment_and_first_response} ;;
     value_format_name: decimal_2
@@ -2614,47 +2763,51 @@ view: +tickets {
     description: "Average minutes from assigned to first response"
   }
 
-  measure: median_minutes_between_assigment_and_first_response {
-    type: median
-    sql: ${minutes_between_first_assigment_and_first_response} ;;
-    value_format_name: decimal_2
-    filters: {
-      field: is_unreplied_ticket
-      value: "No"
-    }
-    drill_fields: [response_detail*]
-    description: "Median minutes from assigned to first response"
-  }
+# measure: median_minutes_between_assigment_and_first_response {
+#   label: "Speed of Answer p50 (median) Minutes"
+#   group_label: "SLAs - Manual"
+#   type: median
+#   sql: ${minutes_between_first_assigment_and_first_response} ;;
+#   value_format_name: decimal_2
+#   filters: {
+#     field: is_unreplied_ticket
+#     value: "No"
+#   }
+#   drill_fields: [response_detail*]
+#   description: "Median minutes from assigned to first response"
+# }
 
-  measure: median_seconds_between_assigment_and_first_response {
-    type: median
-    sql: ${seconds_between_first_assigment_and_first_response} ;;
-    value_format_name: decimal_2
-    filters: {
-      field: is_unreplied_ticket
-      value: "No"
-    }
-    drill_fields: [response_detail*]
-    description: "Median time from assigned to first response"
-  }
+# measure: median_seconds_between_assigment_and_first_response {
+#   type: median
+#   sql: ${seconds_between_first_assigment_and_first_response} ;;
+#   value_format_name: decimal_2
+#   filters: {
+#     field: is_unreplied_ticket
+#     value: "No"
+#   }
+#   drill_fields: [response_detail*]
+#   description: "Median time from assigned to first response"
+# }
+#
+# measure: calculated_minutes_between_assigment_and_first_response_responded {
+#   type: number
+#   hidden:  yes
+#   sql: case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end;;
+#   value_format: "0.00"
+#   drill_fields: [response_detail*]
+# }
 
-  measure: calculated_minutes_between_assigment_and_first_response_responded {
-    type: number
-    hidden:  yes
-    sql: case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end;;
-    value_format: "0.00"
-    drill_fields: [response_detail*]
-  }
+# measure: median_minutes_between_assigment_and_first_response {
+#   type: number
+#   sql: median(${minutes_between_first_assigment_and_first_response});;
+#   value_format: "0.00"
+#   drill_fields: [response_detail*]
+#   description: "Median time from assigned to first response"
+# }
 
   measure: median_calculated_minutes_between_assigment_and_first_response {
-    type: number
-    sql: median(${calculated_minutes_between_assigment_and_first_response_responded});;
-    value_format: "0.00"
-    drill_fields: [response_detail*]
-    description: "Median time from assigned to first response"
-  }
-
-  measure: median_minutes_seconds_between_assigment_and_first_response {
+    label: "Speed of Answer p50 (median) [hh]:mm:ss"
+    group_label: "SLAs - Manual"
     type: median
     sql: ${minutes_seconds_between_first_assigment_and_first_response} ;;
     value_format: "[hh]:mm:ss"
@@ -2667,6 +2820,8 @@ view: +tickets {
   }
 
   measure: avg_hours_to_first_response {
+    label: "FRT Avg Hs"
+    group_label: "SLAs - Manual"
     type: average
     sql: ${hours_to_first_response} ;;
     value_format_name: decimal_2
@@ -2675,6 +2830,8 @@ view: +tickets {
   }
 
   measure: median_minutes_to_first_response {
+    label: "FRT p50 (median) Minutes"
+    group_label: "SLAs - Manual"
     type: median
     sql: ${minutes_to_first_response} ;;
     value_format_name: decimal_2
@@ -2687,6 +2844,8 @@ view: +tickets {
   }
 
   measure: median_minutes_seconds_to_first_response {
+    label: "FRT p50 (median) [hh]:mm:ss"
+    group_label: "SLAs - Manual"
     type: median
     sql: ${minutes_seconds_to_first_response} ;;
     value_format: "[hh]:mm:ss"
@@ -2699,6 +2858,8 @@ view: +tickets {
   }
 
   measure: median_hours_to_first_response {
+    label: "FRT p50 (median) Hs"
+    group_label: "SLAs - Manual"
     type: number
     sql: median(${hours_to_first_response}) ;;
     value_format_name: decimal_2
@@ -2707,61 +2868,60 @@ view: +tickets {
   }
 
   measure: minutes_to_first_response_p10 {
+    label: "FRT p10 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 10
-    label: "p10"
-    group_label: "Time to FTR [minutes]"
     sql: ${minutes_to_first_response};;
     drill_fields: [ticket_detail*]
     description: "10 percentile minutes from created to first response"
   }
 
   measure: minutes_to_first_response_p25 {
+    label: "FRT p25 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 25
-    label: "p25"
-    group_label: "Time to FTR [minutes]"
     sql: ${minutes_to_first_response};;
     drill_fields: [ticket_detail*]
     description: "25 percentile minutes from created to first response"
   }
 
   measure: minutes_to_first_response_median {
+    label: "FRT p50 (median) Minutes"
+    group_label: "SLAs - Manual"
     type: number
-    label: "p50 (median)"
-    group_label: "Time to FTR [minutes]"
     sql: median(${minutes_to_first_response};;
     drill_fields: [ticket_detail*]
     description: "50 percentile minutes from created to first response"
   }
 
   measure: minutes_to_first_response_p75 {
+    label: "FRT p75 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 75
-    label: "p75"
-    group_label: "Time to FTR [minutes]"
     sql: ${minutes_to_first_response};;
     drill_fields: [ticket_detail*]
     description: "75 percentile minutes from created to first response"
   }
 
   measure: minutes_to_first_response_p90 {
+    label: "FRT p90 Minutes"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 90
-    label: "p90"
-    #value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\""
-    group_label: "Time to FTR [minutes]"
     sql: ${minutes_to_first_response};;
     drill_fields: [ticket_detail*]
     description: "90 percentile minutes from created to first response"
   }
 
   measure: days_to_first_response_p90 {
+    label: "FRT p90 Days"
+    group_label: "SLAs - Manual"
     type: percentile
     percentile: 90
-    label: "p90"
     value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
-    group_label: "Time to FTR [days]"
     sql: ${minutes_to_first_response}/60/24;;
     drill_fields: [ticket_detail*]
     description: "90 percentile time from created to first response"
@@ -2881,17 +3041,22 @@ view: +tickets {
     description: "Total tickets where would_you_suggest_adding_it_in_open_deel was answered"
   }
 
+
+
+  ################ CUSTOM SLAS #################################
+
   dimension: is_chats_breach_higher_1m {
-    group_label: "CX measures"
+    label: "Speed of Answer (1m) is Breached?"
+    group_label: "SLAs - Manual"
     type: yesno
     hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then true else false end;;
   }
 
   measure: count_chats_breach_higher_1m {
+    label: "Speed Of Answer (1m) Breach Count"
+    group_label: "SLAs - Manual"
     type: count_distinct
-    label: "Count Breach Speed of Answer in Chats (More than 1m) "
-    group_label: "CX Breach measures"
     value_format: "0"
     filters: [is_chats_breach_higher_1m: "Yes"]
     sql:case when ${is_chats_breach_higher_1m} = 'Yes' then ${id} end;;
@@ -2899,28 +3064,51 @@ view: +tickets {
     description: "Total chats where speed of answer was higher than 1 minute"
   }
 
+  measure: count_chats_adherence_higher_1m {
+    label: "Speed Of Answer (1m) Adherence Count"
+    group_label: "SLAs - Manual"
+    type: count_distinct
+    value_format: "0"
+    filters: [is_chats_breach_higher_1m: "No"]
+    sql:case when ${is_chats_breach_higher_1m} = 'No' then ${id} end;;
+    drill_fields: [response_detail2*]
+    description: "Total chats where speed of answer was lower than 1 minute"
+  }
+
   measure: pct_breach_higher_1m {
+    label: "Speed Of Answer (1m) Breach %"
+    group_label: "SLAs - Manual"
     type: number
-    label: "% Breach Speed of Answer in Chats (More than 1m) "
-    group_label: "CX Breach measures"
     value_format: "0.00\%"
     sql:
-    coalesce(sum(case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    coalesce(${count_chats_breach_higher_1m}/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
     description: "Percentage of chats where speed of answer was higher than 1 minute"
   }
 
+  measure: pct_adherence_higher_1m {
+    label: "Speed Of Answer (1m) Adherence %"
+    group_label: "SLAs - Manual"
+    type: number
+    value_format: "0.00\%"
+    sql:
+    coalesce(${count_chats_adherence_higher_1m}/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+    description: "Percentage of chats where speed of answer was lower than 1 minute"
+  }
+
   dimension: is_email_breach_higher_8hs {
-    group_label: "CX measures"
+    label: "Speed of Answer (8hs) is Breached?"
+    group_label: "SLAs - Manual"
     type: yesno
     hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then true else false end;;
   }
 
   measure: count_email_breach_higher_8hs {
+    label: "Speed Of Answer (8hs) Breach Count"
+    group_label: "SLAs - Manual"
     type: count_distinct
-    label: "Count Breach Speed of Answer in Email (More than 8hs) "
-    group_label: "CX Breach measures"
     value_format: "0"
     filters: [is_email_breach_higher_8hs: "Yes"]
     sql:case when ${is_email_breach_higher_8hs} = 'Yes' then ${id} end;;
@@ -2928,28 +3116,54 @@ view: +tickets {
     description: "Total emails where speed of answer was higher than 8 hours"
   }
 
-  measure: pct_breach_higher_8hsm {
+  measure: count_email_adherence_higher_8hs {
+    label: "Speed Of Answer (8hs) Adherence Count"
+    group_label: "SLAs - Manual"
+    type: count_distinct
+    value_format: "0"
+    filters: [is_email_breach_higher_8hs: "No"]
+    sql:case when ${is_email_breach_higher_8hs} = 'No' then ${id} end;;
+    drill_fields: [response_detail2*]
+    description: "Total emails where speed of answer was lower than 8 hours"
+  }
+
+  measure: pct_breach_higher_8hs {
+    label: "Speed Of Answer (8hs) Breach %"
+    group_label: "SLAs - Manual"
     type: number
-    label: "% Breach Speed of Answer in Emails (More than 8hs) "
-    group_label: "CX Breach measures"
     value_format: "0.00\%"
-    sql:
-    coalesce(sum(case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    sql: coalesce(${count_email_breach_higher_8hs}/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
     description: "Percentage of emails where speed of answer was higher than 8 hours"
   }
 
+  measure: pct_adherence_higher_8hs {
+    label: "Speed Of Answer (8hs) Adherence %"
+    group_label: "SLAs - Manual"
+    type: number
+    value_format: "0.00\%"
+    sql: coalesce(${count_email_adherence_higher_8hs}/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+    description: "Percentage of emails where speed of answer was lower than 8 hours"
+  }
+
+
+
+
+  ######### CUSTOM FRT SLA ########
+
   dimension: is_chats_frt_breach_higher_2m {
-    group_label: "CX measures"
+    label: "FRT (2m) is Breached?"
+    group_label: "SLAs - Manual"
     type: yesno
     #hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>2 then true else false end;;
   }
 
   measure: count_chats_breach_higher_2m {
+    label: "FRT (2m) Breach Count"
+    group_label: "SLAs - Manual"
     type: count_distinct
-    label: "Count Breach FRT in Chats (More than 2m) "
-    group_label: "CX Breach measures"
     value_format: "0"
     filters: [is_chats_frt_breach_higher_2m: "Yes"]
     sql:case when ${is_chats_frt_breach_higher_2m} = 'Yes' then ${id} end;;
@@ -2957,59 +3171,100 @@ view: +tickets {
     description: "Total chats where speed of answer was higher than 2 minutes"
   }
 
+  measure: count_chats_adherence_higher_2m {
+    label: "FRT (2m) Adherence Count"
+    group_label: "SLAs - Manual"
+    type: count_distinct
+    value_format: "0"
+    filters: [is_chats_frt_breach_higher_2m: "No"]
+    sql:case when ${is_chats_frt_breach_higher_2m} = 'No' then ${id} end;;
+    drill_fields: [response_detail2*]
+    description: "Total chats where speed of answer was lower than 2 minutes"
+  }
+
   measure: pct_breach_higher_2m {
+    label: "FRT (2m) Breach %"
+    group_label: "SLAs - Manual"
     type: number
-    label: "% Breach FRT in Chats (More than 2m) "
-    group_label: "CX Breach measures"
     value_format: "0.00\%"
-    sql:
-    coalesce(sum(case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>2 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    sql: coalesce(${count_chats_breach_higher_2m}/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
     description: "Percentage of chats where speed of answer was higher than 2 minutes"
   }
 
+  measure: pct_adherence_higher_2m {
+    label: "FRT (2m) Adherence %"
+    group_label: "SLAs - Manual"
+    type: number
+    value_format: "0.00\%"
+    sql: coalesce(${count_chats_adherence_higher_2m}/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+    description: "Percentage of chats where speed of answer was lower than 2 minutes"
+  }
+
   dimension: is_email_frt_breach_higher_8hs {
-    group_label: "CX measures"
+    label: "FRT (8hs) is Breached?"
+    group_label: "SLAs - Manual"
     type: yesno
     #hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>480 then true else false end;;
-    description: "True if email first response was after 8 hours"
+    description: "True if tickets first response was after 8 hours"
   }
 
   measure: count_email_frt_breach_higher_8hs {
+    label: "FRT (8hs) Breach Count"
+    group_label: "SLAs - Manual"
     type: sum
-    label: "Count Breach FRT in Email (More than 8hs) "
-    group_label: "CX Breach measures"
     value_format: "0"
     filters: [is_email_frt_breach_higher_8hs: "Yes"]
     sql:case when ${is_email_frt_breach_higher_8hs} = 'Yes' then 1 end;;
     drill_fields: [response_detail2*]
-    description: "Total emails where first response was higher than 8 hours"
+    description: "Total tickets  where first response was higher than 8 hours"
+  }
+
+  measure: count_email_frt_adherence_higher_8hs {
+    label: "FRT (8hs) Adherence Count"
+    group_label: "SLAs - Manual"
+    type: sum
+    value_format: "0"
+    filters: [is_email_frt_breach_higher_8hs: "No"]
+    sql:case when ${is_email_frt_breach_higher_8hs} = 'No' then 1 end;;
+    drill_fields: [response_detail2*]
+    description: "Total tickets where first response was lower than 8 hours"
   }
 
   measure: pct_breach_frt_higher_8hs {
+    label: "FRT (8hs) Breach %"
+    group_label: "SLAs - Manual"
     type: number
-    label: "% Breach FRT in Emails (More than 8hs) "
-    group_label: "CX Breach measures"
     value_format: "0.00\%"
-    sql:
-    coalesce(sum(case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>480 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    sql: coalesce(${count_email_frt_breach_higher_8hs}/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
-    description: "Percentage of emails where first response was higher than 8 hours"
+    description: "Percentage of tickets where first response was higher than 8 hours"
+  }
+
+  measure: pct_adherence_frt_higher_8hs {
+    label: "FRT (8hs) Adherence %"
+    group_label: "SLAs - Manual"
+    type: number
+    value_format: "0.00\%"
+    sql: coalesce(${count_email_frt_adherence_higher_8hs}/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+    description: "Percentage of tickets where first response was lower than 8 hours"
   }
 
   dimension: is_frt_higher_24hs {
-    group_label: "CX SOP Breach measures"
-    label: "Is FRT More than 24hs"
+    label: "FRT (24hs) is Breached?"
+    group_label: "SLAs - Manual"
     type: yesno
     hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>1440 and (${minutes_to_first_status_update})>1440 then true else false end;;
   }
 
   measure: count_frt_breach_higher_24hs {
+    label: "FRT (24hs) Breach Count"
+    group_label: "SLAs - Manual"
     type: count_distinct
-    label: "Count Breach FRT (More than 24hs) "
-    group_label: "CX SOP Breach measures"
     value_format: "0"
     filters: [is_frt_higher_24hs: "Yes"]
     sql:case when ${is_frt_higher_24hs} = 'Yes' then ${id} end;;
@@ -3017,23 +3272,35 @@ view: +tickets {
     description: "Total tickets where first response was higher than 24 hours"
   }
 
+  measure: count_frt_adherence_higher_24hs {
+    label: "FRT (24hs) Adherence Count"
+    group_label: "SLAs - Manual"
+    type: count_distinct
+    value_format: "0"
+    filters: [is_frt_higher_24hs: "No"]
+    sql:case when ${is_frt_higher_24hs} = 'No' then ${id} end;;
+    drill_fields: [response_detail4*]
+    description: "Total tickets where first response was lower than 24 hours"
+  }
+
   measure: pct_frt_breach_higher_24hs {
+    label: "FRT (24hs) Breach %"
+    group_label: "SLAs - Manual"
     type: number
-    label: "% Breach FRT (More than 24hs) "
-    group_label: "CX SOP Breach measures"
     value_format: "0.00\%"
-    sql:
-    coalesce(sum(case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>1440 and (${minutes_to_first_status_update})>1440 then 1 end)/nullif(${count_distinct_tickets},0),0) * 100;;
+    sql:coalesce(${count_frt_breach_higher_24hs}/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail4*]
     description: "Percentage of tickets where first response was higher than 24 hours"
   }
 
-  measure: count_distinct_dates {
-    label: "Count Distinct Created Dates"
-    type: count_distinct
-    sql: ${created_date} ;;
-    drill_fields: [ticket_link, created_date ]
-    description: "Count distinct Dates of tickets created"
+  measure: pct_frt_adherence_higher_24hs {
+    label: "FRT (24hs) Adherence %"
+    group_label: "SLAs - Manual"
+    type: number
+    value_format: "0.00\%"
+    sql:coalesce(${count_frt_adherence_higher_24hs}/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail4*]
+    description: "Percentage of tickets where first response was lower than 24 hours"
   }
 
 ##############################################################
@@ -3168,72 +3435,72 @@ view: +tickets {
     description: "Median Time in hours from first response from EX to ticket being solved."
   }
 
-  measure: ex_avg_hours_from_created_to_now {
-    group_label: "HRX measures"
-    type: average
-    sql: ${ex_hours_from_created_or_escalated_to_now} ;;
-    value_format_name: duration_hours
-    drill_fields: [response_detail*]
-    description: "AVG Time in hours from ticket being created for EX to now."
-  }
+# measure: ex_avg_hours_from_created_to_now {
+#   group_label: "HRX measures"
+#   type: average
+#   sql: ${ex_hours_from_created_or_escalated_to_now} ;;
+#   value_format_name: duration_hours
+#   drill_fields: [response_detail*]
+#   description: "AVG Time in hours from ticket being created for EX to now."
+# }
 
-  measure: ex_median_hours_from_created_to_now {
-    group_label: "HRX measures"
-    type: number
-    sql: median(${ex_hours_from_created_or_escalated_to_now}) ;;
-    value_format_name: duration_hours
-    drill_fields: [response_detail*]
-    description: "Median Time in hours from ticket being created for EX to now."
-  }
+# measure: ex_median_hours_from_created_to_now {
+#   group_label: "HRX measures"
+#   type: number
+#   sql: median(${ex_hours_from_created_or_escalated_to_now}) ;;
+#   value_format_name: duration_hours
+#   drill_fields: [response_detail*]
+#   description: "Median Time in hours from ticket being created for EX to now."
+# }
 
-  measure: ex_avg_hours_from_last_update_to_now {
-    group_label: "HRX measures"
-    type: average
-    sql: ${ex_hours_from_last_update_to_now} ;;
-    value_format_name: duration_hours
-    drill_fields: [response_detail*]
-    description: "AVG Time in hours from last update to now."
-  }
+# measure: ex_avg_hours_from_last_update_to_now {
+#   group_label: "HRX measures"
+#   type: average
+#   sql: ${ex_hours_from_last_update_to_now} ;;
+#   value_format_name: duration_hours
+#   drill_fields: [response_detail*]
+#   description: "AVG Time in hours from last update to now."
+# }
 
-  measure: ex_avg_days_from_last_comment_or_update_to_now {
-    group_label: "HRX measures"
-    type: average
-    sql: ${ex_days_from_last_public_comment_or_update_to_now} ;;
-    value_format_name: duration_days
-    drill_fields: [response_detail*]
-    description: "AVG Time in hours from last comment or update to now."
-  }
+# measure: ex_avg_days_from_last_comment_or_update_to_now {
+#   group_label: "HRX measures"
+#   type: average
+#   sql: ${ex_days_from_last_public_comment_or_update_to_now} ;;
+#   value_format_name: duration_days
+#   drill_fields: [response_detail*]
+#   description: "AVG Time in hours from last comment or update to now."
+# }
 
-  measure: ex_median_hours_from_last_update_to_now {
-    group_label: "HRX measures"
-    type: number
-    sql: median(${ex_hours_from_last_update_to_now}) ;;
-    value_format_name: duration_hours
-    drill_fields: [response_detail*]
-    description: "Median Time in hours from last update to now."
-  }
+# measure: ex_median_hours_from_last_update_to_now {
+#   group_label: "HRX measures"
+#   type: number
+#   sql: median(${ex_hours_from_last_update_to_now}) ;;
+#   value_format_name: duration_hours
+#   drill_fields: [response_detail*]
+#   description: "Median Time in hours from last update to now."
+# }
 
- measure: ex_count_distinct_one_touch_solved {
-   group_label: "HRX measures"
-   label: "Count Distinct one touch solved"
-   type: count_distinct
-   filters: {
-     field: ex_is_one_touch_solved
-     value: "Yes"
-   }
-   sql: ${id};;
-   drill_fields: [ticket_detail*]
-   description: "Count tickets solved after only one response from EX specialist."
- }
+#measure: ex_count_distinct_one_touch_solved {
+#  group_label: "HRX measures"
+#  label: "Count Distinct one touch solved"
+#  type: count_distinct
+#  filters: {
+#    field: ex_is_one_touch_solved
+#    value: "Yes"
+#  }
+#  sql: ${id};;
+#  drill_fields: [ticket_detail*]
+#  description: "Count tickets solved after only one response from EX specialist."
+#}
 
- measure: ex_pct_one_touch_solved {
-   group_label: "HRX measures"
-   label: "% one touch solved"
-   type: number
-   sql: 1.00 * ${ex_count_distinct_one_touch_solved}/nullif(${count_solved_tickets},0) ;;
-   drill_fields: [ticket_detail*]
-   description: "Percentage of tickets solved after only one response from EX specialist."
- }
+#measure: ex_pct_one_touch_solved {
+#  group_label: "HRX measures"
+#  label: "% one touch solved"
+#  type: number
+#  sql: 1.00 * ${ex_count_distinct_one_touch_solved}/nullif(${count_solved_tickets},0) ;;
+#  drill_fields: [ticket_detail*]
+#  description: "Percentage of tickets solved after only one response from EX specialist."
+#}
 
   #measures first assignement inside/outside SLA
   measure: ex_count_first_assignment_inside_sla {
@@ -3280,240 +3547,241 @@ view: +tickets {
     value_format_name: percent_1
   }
 
-  measure: avg_time_from_created_to_now_business_hours {
-    type: average
-    sql: ${time_from_created_to_now_business_hours};;
-    group_label: "HRX measures"
-    value_format_name: duration_hours
-    description: "AVG Time in business hours (weekends excluded) from created to now."
-    drill_fields: [HRX_ticket_detail*]
-  }
+ measure: avg_time_from_created_to_now_business_hours {
+   type: average
+   sql: ${time_from_created_to_now_business_hours};;
+   group_label: "HRX measures"
+   value_format_name: duration_hours
+   description: "AVG Time in business hours (weekends excluded) from created to now."
+   drill_fields: [HRX_ticket_detail*]
+ }
 
   #measures first response inside/outside SLA
-  measure: ex_count_first_response_inside_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct first response inside SLA"
-    type: count_distinct
-    filters: {
-      field: ex_is_first_response_inside_sla
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with first EX response inside SLA (24h)."
-  }
+# measure: ex_count_first_response_inside_sla {
+#   group_label: "HRX measures"
+#   label: "Count Distinct first response inside SLA"
+#   type: count_distinct
+#   filters: {
+#     field: ex_is_first_response_inside_sla
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+#   description: "Count tickets with first EX response inside SLA (24h)."
+# }
 
-  measure: ex_count_first_response_outside_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct first response outside SLA"
-    type: count_distinct
-    filters: {
-      field: ex_is_first_response_inside_sla
-      value: "No"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets with first EX response outside SLA (24h)."
-  }
+ measure: ex_count_first_response_outside_sla {
+  hidden: yes
+   group_label: "HRX measures"
+   label: "Count Distinct first response outside SLA"
+   type: count_distinct
+   filters: {
+     field: ex_is_first_response_inside_sla
+     value: "No"
+   }
+   sql: ${id};;
+   drill_fields: [ticket_detail*]
+   description: "Count tickets with first EX response outside SLA (24h)."
+ }
 
-  measure: ex_pct_first_response_inside_sla {
-    group_label: "HRX measures"
-    label: "% first response inside SLA"
-    type: number
-    sql: 1.00 * ${ex_count_first_response_inside_sla}/nullif(${count},0) ;;
-    drill_fields: [ticket_detail*]
-    value_format_name: percent_1
-  }
+# measure: ex_pct_first_response_inside_sla {
+#   group_label: "HRX measures"
+#   label: "% first response inside SLA"
+#   type: number
+#   sql: 1.00 * ${ex_count_first_response_inside_sla}/nullif(${count},0) ;;
+#   drill_fields: [ticket_detail*]
+#   value_format_name: percent_1
+# }
 
-  measure: ex_pct_first_response_outside_sla {
-    group_label: "HRX measures"
-    label: "% first response outside SLA"
-    type: number
-    sql: 1.00 * ${ex_count_first_response_outside_sla}/nullif(${count},0) ;;
-    drill_fields: [ticket_detail*]
-    value_format_name: percent_1
-  }
+ measure: ex_pct_first_response_outside_sla {
+   group_label: "HRX measures"
+   label: "% first response outside SLA"
+   type: number
+   sql: 1.00 * ${ex_count_first_response_outside_sla}/nullif(${count},0) ;;
+   drill_fields: [ticket_detail*]
+   value_format_name: percent_1
+ }
 
 
   # measures - solved inside/outside SLA
-  measure: ex_count_solved_inside_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct solved inside SLA"
-    type: count_distinct
-    filters: {
-      field: ex_is_solved_inside_sla
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets solved inside SLA (5d)."
-  }
+ measure: ex_count_solved_inside_sla {
+   group_label: "HRX measures"
+   label: "Count Distinct solved inside SLA"
+   type: count_distinct
+   filters: {
+     field: ex_is_solved_inside_sla
+     value: "Yes"
+   }
+   sql: ${id};;
+   drill_fields: [ticket_detail*]
+   description: "Count tickets solved inside SLA (5d)."
+ }
 
-  measure: ex_count_solved_outside_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct solved outside SLA"
-    type: count_distinct
-    filters: {
-      field: ex_is_solved_inside_sla
-      value: "No"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets solved outside SLA (5d)."
-  }
+ measure: ex_count_solved_outside_sla {
+   group_label: "HRX measures"
+   label: "Count Distinct solved outside SLA"
+   type: count_distinct
+   filters: {
+     field: ex_is_solved_inside_sla
+     value: "No"
+   }
+   sql: ${id};;
+   drill_fields: [ticket_detail*]
+   description: "Count tickets solved outside SLA (5d)."
+ }
 
-  measure: ex_pct_solved_inside_sla {
-    group_label: "HRX measures"
-    label: "% solved inside SLA"
-    type: number
-    sql: 1.00 * ${ex_count_solved_inside_sla}/nullif(${count_solved_tickets},0) ;;
-    drill_fields: [ticket_detail*]
-    value_format_name: percent_1
-  }
+ measure: ex_pct_solved_inside_sla {
+   group_label: "HRX measures"
+   label: "% solved inside SLA"
+   type: number
+   sql: 1.00 * ${ex_count_solved_inside_sla}/nullif(${count_solved_tickets},0) ;;
+   drill_fields: [ticket_detail*]
+   value_format_name: percent_1
+ }
 
-  measure: ex_pct_solved_outside_sla {
-    group_label: "HRX measures"
-    label: "% solved outside SLA"
-    type: number
-    sql: 1.00 * ${ex_count_solved_outside_sla}/nullif(${count_solved_tickets},0) ;;
-    drill_fields: [ticket_detail*]
-    value_format_name: percent_1
-  }
+ measure: ex_pct_solved_outside_sla {
+   group_label: "HRX measures"
+   label: "% solved outside SLA"
+   type: number
+   sql: 1.00 * ${ex_count_solved_outside_sla}/nullif(${count_solved_tickets},0) ;;
+   drill_fields: [ticket_detail*]
+   value_format_name: percent_1
+ }
 
   # measures - solved inside/outside POA SLA
-  measure: ex_count_solved_inside_poa_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct solved inside POA SLA"
-    type: count_distinct
-    filters: {
-      field: ex_is_solved_inside_poa_sla
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets solved inside POA SLA (3h)."
-  }
+# measure: ex_count_solved_inside_poa_sla {
+#   group_label: "HRX measures"
+#   label: "Count Distinct solved inside POA SLA"
+#   type: count_distinct
+#   filters: {
+#     field: ex_is_solved_inside_poa_sla
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+#   description: "Count tickets solved inside POA SLA (3h)."
+# }
 
-  measure: ex_count_solved_outside_poa_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct solved outside POA SLA"
-    type: count_distinct
-    filters: {
-      field: ex_is_solved_inside_poa_sla
-      value: "No"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets solved outside POA SLA (3h)."
-  }
+# measure: ex_count_solved_outside_poa_sla {
+#   group_label: "HRX measures"
+#   label: "Count Distinct solved outside POA SLA"
+#   type: count_distinct
+#   filters: {
+#     field: ex_is_solved_inside_poa_sla
+#     value: "No"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+#   description: "Count tickets solved outside POA SLA (3h)."
+# }
 
-  measure: ex_pct_solved_inside_poa_sla {
-    group_label: "HRX measures"
-    label: "% solved inside POA SLA"
-    type: number
-    sql: 1.00 * ${ex_count_solved_inside_poa_sla}/nullif(${count_solved_tickets},0) ;;
-    drill_fields: [ticket_detail*]
-    value_format_name: percent_1
-  }
+# measure: ex_pct_solved_inside_poa_sla {
+#   group_label: "HRX measures"
+#   label: "% solved inside POA SLA"
+#   type: number
+#   sql: 1.00 * ${ex_count_solved_inside_poa_sla}/nullif(${count_solved_tickets},0) ;;
+#   drill_fields: [ticket_detail*]
+#   value_format_name: percent_1
+# }
 
-  measure: ex_pct_solved_outside_poa_sla {
-    group_label: "HRX measures"
-    label: "% solved outside POA SLA"
-    type: number
-    sql: 1.00 * ${ex_count_solved_outside_poa_sla}/nullif(${count_solved_tickets},0) ;;
-    drill_fields: [ticket_detail*]
-    value_format_name: percent_1
-  }
+# measure: ex_pct_solved_outside_poa_sla {
+#   group_label: "HRX measures"
+#   label: "% solved outside POA SLA"
+#   type: number
+#   sql: 1.00 * ${ex_count_solved_outside_poa_sla}/nullif(${count_solved_tickets},0) ;;
+#   drill_fields: [ticket_detail*]
+#   value_format_name: percent_1
+# }
 
   # measures - solved inside/outside GP Deposit SLA
-  measure: ex_count_solved_inside_gp_deposit_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct solved inside GP Deposit SLA"
-    type: count_distinct
-    filters: {
-      field: ex_is_solved_inside_gp_deposit_sla
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets solved inside GP Deposit SLA (24h)."
-  }
+# measure: ex_count_solved_inside_gp_deposit_sla {
+#   group_label: "HRX measures"
+#   label: "Count Distinct solved inside GP Deposit SLA"
+#   type: count_distinct
+#   filters: {
+#     field: ex_is_solved_inside_gp_deposit_sla
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+#   description: "Count tickets solved inside GP Deposit SLA (24h)."
+# }
 
-  measure: ex_count_solved_outside_gp_deposit_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct solved outside GP Deposit SLA"
-    type: count_distinct
-    filters: {
-      field: ex_is_solved_inside_gp_deposit_sla
-      value: "No"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets solved outside GP Deposit SLA (24h)."
-  }
+# measure: ex_count_solved_outside_gp_deposit_sla {
+#   group_label: "HRX measures"
+#   label: "Count Distinct solved outside GP Deposit SLA"
+#   type: count_distinct
+#   filters: {
+#     field: ex_is_solved_inside_gp_deposit_sla
+#     value: "No"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+#   description: "Count tickets solved outside GP Deposit SLA (24h)."
+# }
 
-  measure: ex_pct_solved_inside_gp_deposit_sla {
-    group_label: "HRX measures"
-    label: "% solved inside GP Deposit SLA"
-    type: number
-    sql: 1.00 * ${ex_count_solved_inside_gp_deposit_sla}/nullif(${count_solved_tickets},0) ;;
-    drill_fields: [ticket_detail*]
-    value_format_name: percent_1
-  }
+# measure: ex_pct_solved_inside_gp_deposit_sla {
+#   group_label: "HRX measures"
+#   label: "% solved inside GP Deposit SLA"
+#   type: number
+#   sql: 1.00 * ${ex_count_solved_inside_gp_deposit_sla}/nullif(${count_solved_tickets},0) ;;
+#   drill_fields: [ticket_detail*]
+#   value_format_name: percent_1
+# }
 
-  measure: ex_pct_solved_outside_gp_deposit_sla {
-    group_label: "HRX measures"
-    label: "% solved outside GP Deposit SLA"
-    type: number
-    sql: 1.00 * ${ex_count_solved_outside_gp_deposit_sla}/nullif(${count_solved_tickets},0) ;;
-    drill_fields: [ticket_detail*]
-    value_format_name: percent_1
-  }
+# measure: ex_pct_solved_outside_gp_deposit_sla {
+#   group_label: "HRX measures"
+#   label: "% solved outside GP Deposit SLA"
+#   type: number
+#   sql: 1.00 * ${ex_count_solved_outside_gp_deposit_sla}/nullif(${count_solved_tickets},0) ;;
+#   drill_fields: [ticket_detail*]
+#   value_format_name: percent_1
+# }
 
-  # measures - solved inside/outside Quotes SLA
-  measure: ex_count_solved_inside_quotes_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct solved inside Quotes SLA"
-    type: count_distinct
-    filters: {
-      field: ex_is_solved_inside_quotes_sla
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets solved inside Quotes SLA (30min)."
-  }
+# # measures - solved inside/outside Quotes SLA
+# measure: ex_count_solved_inside_quotes_sla {
+#   group_label: "HRX measures"
+#   label: "Count Distinct solved inside Quotes SLA"
+#   type: count_distinct
+#   filters: {
+#     field: ex_is_solved_inside_quotes_sla
+#     value: "Yes"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+#   description: "Count tickets solved inside Quotes SLA (30min)."
+# }
 
-  measure: ex_count_solved_outside_quotes_sla {
-    group_label: "HRX measures"
-    label: "Count Distinct solved outside Quotes SLA"
-    type: count_distinct
-    filters: {
-      field: ex_is_solved_inside_quotes_sla
-      value: "No"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count tickets solved outside Quotes SLA (30min)."
-  }
+# measure: ex_count_solved_outside_quotes_sla {
+#   group_label: "HRX measures"
+#   label: "Count Distinct solved outside Quotes SLA"
+#   type: count_distinct
+#   filters: {
+#     field: ex_is_solved_inside_quotes_sla
+#     value: "No"
+#   }
+#   sql: ${id};;
+#   drill_fields: [ticket_detail*]
+#   description: "Count tickets solved outside Quotes SLA (30min)."
+# }
 
-  measure: ex_pct_solved_inside_quotes_sla {
-    group_label: "HRX measures"
-    label: "% solved inside Quotes SLA"
-    type: number
-    sql: 1.00 * ${ex_count_solved_inside_quotes_sla}/nullif(${count_solved_tickets},0) ;;
-    drill_fields: [ticket_detail*]
-    value_format_name: percent_1
-  }
+# measure: ex_pct_solved_inside_quotes_sla {
+#   group_label: "HRX measures"
+#   label: "% solved inside Quotes SLA"
+#   type: number
+#   sql: 1.00 * ${ex_count_solved_inside_quotes_sla}/nullif(${count_solved_tickets},0) ;;
+#   drill_fields: [ticket_detail*]
+#   value_format_name: percent_1
+# }
 
-  measure: ex_pct_solved_outside_quotes_sla {
-    group_label: "HRX measures"
-    label: "% solved outside Quotes SLA"
-    type: number
-    sql: 1.00 * ${ex_count_solved_outside_quotes_sla}/nullif(${count_solved_tickets},0) ;;
-    drill_fields: [ticket_detail*]
-    value_format_name: percent_1
-  }
+# measure: ex_pct_solved_outside_quotes_sla {
+#   group_label: "HRX measures"
+#   label: "% solved outside Quotes SLA"
+#   type: number
+#   sql: 1.00 * ${ex_count_solved_outside_quotes_sla}/nullif(${count_solved_tickets},0) ;;
+#   drill_fields: [ticket_detail*]
+#   value_format_name: percent_1
+# }
 
 # measures - first solved inside/outside SLA
   measure: ex_count_first_solved_inside_sla {
@@ -3780,12 +4048,12 @@ view: +tickets {
     value_format_name: duration_minutes
   }
 
- dimension: ex_is_one_touch_solved {
-   group_label: "HRX dimensions"
-   type: yesno
-   sql: coalesce(${tickets.number_of_hrx_public_comments}, 0) = 1 and ${is_solved} = true;;
-   description: "Ticket is solved after only one response from EX specialist."
- }
+#dimension: ex_is_one_touch_solved {
+#  group_label: "HRX dimensions"
+#  type: yesno
+#  sql: coalesce(${tickets.number_of_hrx_public_comments}, 0) = 1 and ${is_solved} = true;;
+#  description: "Ticket is solved after only one response from EX specialist."
+#}
 
   dimension: ex_is_first_assignment_inside_sla {
     group_label: "HRX dimensions"
@@ -3808,26 +4076,26 @@ view: +tickets {
     description: "EX ticket is solved within SLA (5d)."
   }
 
-  dimension: ex_is_solved_inside_poa_sla {
-    group_label: "HRX dimensions"
-    type: yesno
-    sql: ${ex_hours_to_solve} <= 3 and ${is_solved} = true;;
-    description: "EX ticket is solved within POA SLA (3h)."
-  }
+# dimension: ex_is_solved_inside_poa_sla {
+#   group_label: "HRX dimensions"
+#   type: yesno
+#   sql: ${ex_hours_to_solve} <= 3 and ${is_solved} = true;;
+#   description: "EX ticket is solved within POA SLA (3h)."
+# }
 
-  dimension: ex_is_solved_inside_gp_deposit_sla {
-    group_label: "HRX dimensions"
-    type: yesno
-    sql: ${ex_hours_to_solve} <= 24 and ${is_solved} = true;;
-    description: "EX ticket is solved within GP Deposit SLA (24h)."
-  }
+# dimension: ex_is_solved_inside_gp_deposit_sla {
+#   group_label: "HRX dimensions"
+#   type: yesno
+#   sql: ${ex_hours_to_solve} <= 24 and ${is_solved} = true;;
+#   description: "EX ticket is solved within GP Deposit SLA (24h)."
+# }
 
-  dimension: ex_is_solved_inside_quotes_sla {
-    group_label: "HRX dimensions"
-    type: yesno
-    sql: ${ex_hours_to_solve} <= 0.5 and ${is_solved} = true;;
-    description: "EX ticket is solved within GP Deposit SLA (30min)."
-  }
+# dimension: ex_is_solved_inside_quotes_sla {
+#   group_label: "HRX dimensions"
+#   type: yesno
+#   sql: ${ex_hours_to_solve} <= 0.5 and ${is_solved} = true;;
+#   description: "EX ticket is solved within GP Deposit SLA (30min)."
+# }
 
   dimension: ex_is_first_solved_inside_sla {
     group_label: "First Solve"
@@ -3840,7 +4108,7 @@ view: +tickets {
   dimension: ex_is_first_solved_higher_than_threshold {
     hidden: yes
     type: yesno
-    sql:(${ex_minutes_to_first_solve} > coalesce({% parameter first_solved_threshold_in_minutes %}, {% parameter first_solved_threshold_in_hours %}*60, {% parameter first_solved_threshold_in_days %}*24*60)) ;;
+    sql:(${ex_minutes_to_first_solve} > coalesce({% parameter sla_time_threshold_in_minutes %}, {% parameter sla_time_threshold_in_hours %}*60, {% parameter sla_time_threshold_in_days %}*24*60)) ;;
     description: "True if response time for First Solve is higher than threshold Parameter"
   }
 
@@ -4070,6 +4338,7 @@ view: +tickets {
 
 
   measure: days_since_last_updated {
+    group_label: "Processing Times"
     type: number
     sql: datediff(hour, max(${last_updated_time}), current_timestamp())/24;;
     value_format: "0.0"
@@ -4077,8 +4346,8 @@ view: +tickets {
   }
 
   measure: average_hours_between_ticket_breached_and_following_status_update {
-    group_label: "Status Update after TPT Breach"
-    label: "Average Hs between Ticket TPT Breached & Following Status Update"
+    label: "TPT Status Update after Breach Avg Hs"
+    group_label: "SLAs - Manual"
     type: average
     sql: ${hours_between_ticket_breached_and_following_status_update} ;;
     value_format_name: duration_hours
@@ -4087,30 +4356,30 @@ view: +tickets {
   }
 
   measure: count_status_updated_after_breach_within_24hs {
-    group_label: "Status Update after TPT Breach"
-    label: "Count TPT SLAs with status Update after breach within 24hs"
+    label: "TPT Status Update after breach within 24hs Count"
+    group_label: "SLAs - Manual"
     type: count_distinct
     sql: case
             when ${are_hours_between_ticket_breached_and_following_status_update_less_24} = 'Yes' then ${id}
          end ;;
     filters: [are_hours_between_ticket_breached_and_following_status_update_less_24: "Yes"]
     drill_fields: [sla_requester_wait_time_detail*]
-    description: "Count TPT SLAs with status Update after breach within 24hs"
+    description: "Total Processing Time: Count TPT SLAs with status Update after breach within 24hs"
   }
 
   measure: pct_status_updated_after_breach_within_24hs {
-    group_label: "Status Update after TPT Breach"
-    label: "% TPT SLAs with status Update after breach within 24hs"
+    label: "TPT Status Update after breach within 24hs %"
+    group_label: "SLAs - Manual"
     type: number
     sql: 1.00 * ${count_status_updated_after_breach_within_24hs}/nullif(${count},0) ;;
     drill_fields: [sla_requester_wait_time_detail*]
     value_format_name: percent_1
-    description: "Percentage TPT SLAs with status Update after breach within 24hs"
+    description: "Total Processing Time: Percentage TPT SLAs with status Update after breach within 24hs"
   }
 
   measure: average_hours_between_ticket_breached_and_following_comment {
-    group_label: "Comment after TPT Breach"
-    label: "Average Hs between Ticket TPT Breached & Following Comment"
+    label: "TPT Comment after Breach Avg Hs"
+    group_label: "SLAs - Manual"
     type: average
     sql: ${hours_between_ticket_breached_and_following_comment} ;;
     value_format_name: duration_hours
@@ -4119,8 +4388,8 @@ view: +tickets {
   }
 
   measure: count_comment_after_breach_within_24hs {
-    group_label: "Comment after TPT Breach"
-    label: "Count TPT SLAs with Comment after breach within 24hs"
+    label: "TPT Comment after breach within 24hs Count"
+    group_label: "SLAs - Manual"
     type: count_distinct
     sql: case
             when ${are_hours_between_ticket_breached_and_following_comment_less_24} = 'Yes' then ${id}
@@ -4131,8 +4400,8 @@ view: +tickets {
   }
 
   measure: pct_comment_after_breach_within_24hs {
-    group_label: "Comment after TPT Breach"
-    label: "% TPT SLAs with Comment after breach within 24hs"
+    label: "TPT Comment after breach within 24hs %"
+    group_label: "SLAs - Manual"
     type: number
     sql: 1.00 * ${count_comment_after_breach_within_24hs}/nullif(${count},0) ;;
     drill_fields: [sla_requester_wait_time_detail*]
@@ -4141,8 +4410,8 @@ view: +tickets {
   }
 
   measure: count_absorbed{
-    group_label: "Ops measures"
     label: "Count Absorbed"
+    group_label: "Absorption"
     type: count_distinct
     filters: {
       field: is_absorbed
@@ -4155,8 +4424,8 @@ view: +tickets {
   }
 
   measure: count_l1_absorbed{
-    group_label: "Ops measures"
     label: "Count L1 Absorbed"
+    group_label: "Absorption"
     type: count_distinct
     filters: {
       field: is_l1_absorbed
@@ -4169,8 +4438,8 @@ view: +tickets {
   }
 
   measure: count_l2_absorbed{
-    group_label: "Ops measures"
     label: "Count L2 Absorbed"
+    group_label: "Absorption"
     type: count_distinct
     filters: {
       field: is_l2_absorbed
@@ -4183,8 +4452,8 @@ view: +tickets {
   }
 
   measure: pct_l1_absorbed {
-    group_label: "Ops measures"
     label: "% L1 Absorbed"
+    group_label: "Absorption"
     type: number
     sql: ${count_l1_absorbed} / nullif(${count_absorbed}, 0) ;;
     value_format_name: percent_1
@@ -4194,8 +4463,8 @@ view: +tickets {
   }
 
   measure: pct_l2_absorbed {
-    group_label: "Ops measures"
     label: "% L2 Absorbed"
+    group_label: "Absorption"
     type: number
     sql: ${count_l2_absorbed} / nullif(${count_absorbed}, 0) ;;
     value_format_name: percent_1
@@ -4204,28 +4473,34 @@ view: +tickets {
     Business Owner: Hamdy Mohamed."
   }
 
-  measure: avg_fintech_hs_to_first_response {
-    type: average
-    value_format: "[hh]:mm:ss"
-    group_label: "Time to Response [hs]"
-    label: "Average Fintech hs to Reponse after CX escalation"
-    sql: ${minutes_to_fintech_first_response};;
-    drill_fields: [response_detail3*]
-    description: "Average Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
-  }
 
-  measure: median_fintech_hs_to_first_response {
-    type: number
-    value_format: "[hh]:mm:ss"
-    group_label: "Time to Response [hs]"
-    label: "Median Fintech hs to Reponse after CX Escalation"
-    sql: median(${minutes_to_fintech_first_response});;
-    drill_fields: [response_detail3*]
-    description: "Median Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
-  }
+
+
+  ###############
+
+# measure: avg_fintech_hs_to_first_response {
+#   type: average
+#   value_format: "[hh]:mm:ss"
+#   group_label: "Time to Response [hs]"
+#   label: "Average Fintech hs to Reponse after CX escalation"
+#   sql: ${minutes_to_fintech_first_response};;
+#   drill_fields: [response_detail3*]
+#   description: "Average Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
+# }
+
+# measure: median_fintech_hs_to_first_response {
+#   type: number
+#   value_format: "[hh]:mm:ss"
+#   group_label: "Time to Response [hs]"
+#   label: "Median Fintech hs to Reponse after CX Escalation"
+#   sql: median(${minutes_to_fintech_first_response});;
+#   drill_fields: [response_detail3*]
+#   description: "Median Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
+# }
 
   measure: average_minutes_agent_work_time {
-    group_label: "CX measures"
+    label: "Resolution Avg Minutes"
+    group_label: "SLAs - Embedded"
     type: average
     value_format: "0.00"
     sql: ${total_minutes_agent_work_time} ;;
@@ -4234,7 +4509,8 @@ view: +tickets {
   }
 
   measure: average_minutes_requester_wait_time {
-    group_label: "CX measures"
+    label: "Requester Wait Time Avg Minutes"
+    group_label: "SLAs - Embedded"
     type: average
     value_format: "0.00"
     sql: ${total_minutes_requester_wait_time} ;;
@@ -4243,7 +4519,8 @@ view: +tickets {
   }
 
   measure: average_hours_requester_wait_time {
-    group_label: "CX measures"
+    label: "Requester Wait Time Avg hs"
+    group_label: "SLAs - Embedded"
     type: average
     value_format: "0.00"
     sql: (${total_minutes_requester_wait_time}/24) ;;
@@ -4252,7 +4529,8 @@ view: +tickets {
   }
 
   measure: average_minutes_periodic_update_time {
-    group_label: "CX measures"
+    label: "Periodic Update Time Avg Minutes"
+    group_label: "SLAs - Embedded"
     type: average
     value_format: "0.00"
     sql: ${total_minutes_periodic_update_time} ;;
@@ -4261,7 +4539,8 @@ view: +tickets {
   }
 
   measure: average_minutes_first_reply_time {
-    group_label: "CX measures"
+    label: "First Reply Avg Minutes"
+    group_label: "SLAs - Embedded"
     type: average
     value_format: "0.00"
     sql: ${avg_minutes_first_reply_time} ;;
@@ -4270,7 +4549,8 @@ view: +tickets {
   }
 
   measure: average_hs_first_reply_time {
-    group_label: "CX measures"
+    label: "First Reply Avg Hs"
+    group_label: "SLAs - Embedded"
     type: average
     value_format: "0.00"
     sql: ${avg_minutes_first_reply_time}/60 ;;
@@ -4279,7 +4559,8 @@ view: +tickets {
   }
 
   measure: average_minutes_next_reply_time {
-    group_label: "CX measures"
+    label: "Next Reply Time Avg Minutes"
+    group_label: "SLAs - Embedded"
     type: average
     value_format: "0.00"
     sql: ${avg_minutes_next_reply_time} ;;
@@ -4288,7 +4569,8 @@ view: +tickets {
   }
 
   measure: average_hs_next_reply_time {
-    group_label: "CX measures"
+    label: "Next Reply Time Avg Hs"
+    group_label: "SLAs - Embedded"
     type: average
     value_format: "0.00"
     sql: ${avg_minutes_next_reply_time}/60 ;;
@@ -4297,7 +4579,8 @@ view: +tickets {
   }
 
   measure: median_minutes_agent_work_time {
-    group_label: "CX measures"
+    label: "Resolution Median Minutes"
+    group_label: "SLAs - Embedded"
     type: median
     value_format: "0.00"
     sql: ${total_minutes_agent_work_time} ;;
@@ -4306,7 +4589,8 @@ view: +tickets {
   }
 
   measure: median_minutes_requester_wait_time {
-    group_label: "CX measures"
+    label: "Requester Wait Time Median Minutes"
+    group_label: "SLAs - Embedded"
     type: median
     value_format: "0.00"
     sql: ${total_minutes_requester_wait_time} ;;
@@ -4315,7 +4599,8 @@ view: +tickets {
   }
 
   measure: median_minutes_periodic_update_time {
-    group_label: "CX measures"
+    label: "Periodic Update Time Median Hs"
+    group_label: "SLAs - Embedded"
     type: median
     value_format: "0.00"
     sql: ${total_minutes_periodic_update_time} ;;
@@ -4324,7 +4609,8 @@ view: +tickets {
   }
 
   measure: median_minutes_first_reply_time {
-    group_label: "CX measures"
+    label: "First Reply Median Minutes"
+    group_label: "SLAs - Embedded"
     type: median
     value_format: "0.00"
     sql: ${avg_minutes_first_reply_time} ;;
@@ -4333,7 +4619,8 @@ view: +tickets {
   }
 
   measure: median_hs_first_reply_time {
-    group_label: "CX measures"
+    label: "First Reply Median Hs"
+    group_label: "SLAs - Embedded"
     type: median
     value_format: "0.00"
     sql: ${avg_minutes_first_reply_time}/60 ;;
@@ -4342,7 +4629,8 @@ view: +tickets {
   }
 
   measure: median_minutes_next_reply_time {
-    group_label: "CX measures"
+    label: "Next Reply Time Median Minutes"
+    group_label: "SLAs - Embedded"
     type: median
     value_format: "0.00"
     sql: ${avg_minutes_next_reply_time} ;;
@@ -4351,7 +4639,8 @@ view: +tickets {
   }
 
   measure: median_hs_next_reply_time {
-    group_label: "CX measures"
+    label: "Next Reply Time Median Hs"
+    group_label: "SLAs - Embedded"
     type: median
     value_format: "0.00"
     sql: ${avg_minutes_next_reply_time}/60 ;;
@@ -4360,6 +4649,7 @@ view: +tickets {
   }
 
   measure: median_times_reopened {
+    group_label: "Reopens"
     type: number
     sql: median(${times_reopened}) ;;
     drill_fields: [ticket_detail*]
@@ -4367,6 +4657,7 @@ view: +tickets {
   }
 
   measure: avg_times_reopened {
+    group_label: "Reopens"
     type: average
     value_format: "0.00"
     sql: ${times_reopened} ;;
@@ -4376,7 +4667,7 @@ view: +tickets {
 
   measure: count_cx_escalated_tickets {
     label: "Count Cx Escalated to L2"
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: is_cx_escalated_l1_to_l2
@@ -4387,21 +4678,21 @@ view: +tickets {
     description: "Count Tickets Escalated by CX to any external team . Are considered tickets with any of these tags: ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
   }
 
-  measure: count_l1_escalated_to_l2_support{
-    group_label: "CX measures"
-    type: count_distinct
-    filters: {
-      field: has_tag_l1_escalated_to_l2_support
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with any of these tags: ('escalated_to_l2_support')"
-  }
+ #measure: count_l1_escalated_to_l2_support{
+ #  group_label: "Escalations"
+ #  type: count_distinct
+ #  filters: {
+ #    field: has_tag_l1_escalated_to_l2_support
+ #    value: "Yes"
+ #  }
+ #  sql: ${id};;
+ #  drill_fields: [ticket_detail*]
+ #  description: "Count  tickets with any of these tags: ('escalated_to_l2_support')"
+ #}
 
   measure: count_cx_escalated_to_any_team {
     label: "Count L1 Escalated to any Team (CX Country Specs Or L2 External Teams)"
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: [is_escalated_by_cx: "Yes"]
     sql: ${id};;
@@ -4410,7 +4701,7 @@ view: +tickets {
   }
 
   measure: count_escalated_from_support_tag {
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: has_tags_escalated_from_support
@@ -4422,7 +4713,7 @@ view: +tickets {
   }
 
   measure: count_cx_l2_misescalated {
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: has_tags_l2_misescalated
@@ -4434,8 +4725,8 @@ view: +tickets {
   }
 
   measure: count_tickets_with_tag_frt_is_breached{
-    group_label: "CX measures"
-    label: "Count FRT Breached - SoP v2"
+    label: "FRT Breached Count"
+    group_label: "SLAs - Tags"
     type: count_distinct
     filters: {
       field: has_tags_frt_is_breached
@@ -4443,21 +4734,35 @@ view: +tickets {
     }
     sql: ${id};;
     drill_fields: [ticket_detail*]
-    description: "Count tickets with tag 'frt_is_breached' & 'notify_control_1'"
+    description: "Count tickets with tag 'frt_is_breached' & 'notify_control_1' - SoP v2"
   }
 
   measure: pct_with_tag_frt_is_breached {
-    group_label: "CX measures"
-    label: "% FRT Breached - SoP v2"
+    label: "FRT Breached %"
+    group_label: "SLAs - Tags"
     type: number
     sql: ${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0) ;;
     value_format_name: percent_1
     drill_fields: [ticket_detail*]
-    description: "Percentage of tickets with tag 'frt_is_breached' & 'notify_control_1'"
+    description: "Percentage of tickets with tag 'frt_is_breached' & 'notify_control_1' - SoP v2"
   }
 
+  measure: pct_without_tag_frt_is_breached {
+    label: "FRT Adherence %"
+    group_label: "SLAs - Tags"
+    type: number
+    sql: 1 - (${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0)) ;;
+    value_format_name: percent_1
+    drill_fields: [ticket_detail*]
+    description: "Percentage of tickets without tag 'frt_is_breached' & 'notify_control_1' - SoP v2"
+  }
+
+
+
+  ######## Escalations #################
+
   measure: count_cx_escalated_to_fincrime {
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: is_cx_escalated_to_fincrime
@@ -4469,7 +4774,7 @@ view: +tickets {
   }
 
   measure: count_cx_escalated_to_mobility {
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: is_cx_escalated_to_mobility
@@ -4481,7 +4786,7 @@ view: +tickets {
   }
 
   measure: count_cx_escalated_to_ex {
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: is_cx_escalated_to_ex
@@ -4493,7 +4798,7 @@ view: +tickets {
   }
 
   measure: count_cx_escalated_to_sales {
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: is_cx_escalated_to_sales
@@ -4505,7 +4810,7 @@ view: +tickets {
   }
 
   measure: count_cx_escalated_to_payroll{
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: is_cx_escalated_to_payroll
@@ -4517,7 +4822,7 @@ view: +tickets {
   }
 
   measure: count_cx_escalated_to_techops{
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: is_cx_escalated_to_techops
@@ -4529,7 +4834,7 @@ view: +tickets {
   }
 
   measure: count_tickets_sent_to_fastlane{
-    group_label: "CX measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: is_sent_to_fastlane
@@ -4541,7 +4846,7 @@ view: +tickets {
   }
 
   measure: count_cx_escalated_to_csm {
-    group_label: "CX to CSM measures"
+    group_label: "Escalations"
     type: count_distinct
     filters: {
       field: is_cx_escalated_to_csm
@@ -4551,6 +4856,11 @@ view: +tickets {
     drill_fields: [ticket_detail*]
     description: "Count  tickets with CSM Escalation tags ('escalate_to_csm', 'sent_to_csm')"
   }
+
+
+
+
+  ################################
 
   measure: count_tickets_with_tag_client_churn_risk {
     group_label: "CX to CSM measures"
@@ -4588,97 +4898,97 @@ view: +tickets {
     description: "Count  tickets with 'upset_client' tag "
   }
 
-  measure: count_norah_tickets {
-    group_label: "CX measures"
-    label: "Count Norah tickets"
-    type: count_distinct
-    filters: {
-      field: is_norah
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'Norah' tag "
-  }
-
-  measure: count_norah_escalated_tickets {
-    group_label: "CX measures"
-    label: "Count Norah tickets"
-    type: count_distinct
-    filters: {
-      field: is_norah_escalated_by_cx
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'Norah' tag  & any Escalated by CX tag ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_mobility')"
-  }
-
-
-  measure: count_csm_emails {
-    group_label: "CX measures"
-    label: "Count CSM Emails"
-    type: count_distinct
-    filters: {
-      field: is_csm_email
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'csm_email' tag"
-  }
-
-  measure: count_csm_emails_to_norah {
-    group_label: "CX measures"
-    label: "Count CSM Emails Sent to Norah"
-    type: count_distinct
-    filters: {
-      field: is_csm_email_to_norah
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'Norah' & 'csm_email' tag"
-  }
-
-  measure: count_csm_emails_to_norah_ex {
-    group_label: "CX measures"
-    label: "Count CSM Norah Emails Sent to EX1 "
-    type: count_distinct
-    filters: {
-      field: is_csm_email_to_norah_ex1
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'Norah' & 'csm_email' tag sent to group 'Employee Experience'"
-  }
-
-  measure: count_slack_norah_tickets {
-    group_label: "CX measures"
-    label: "Count Slack Norah Tickets"
-    type: count_distinct
-    filters: {
-      field: is_slack_norah
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count Tickets with 'halp' tag"
-  }
-
-  measure: count_csm_owned_tickets {
-    group_label: "CX measures"
-    label: "Count CSM Owned tickets"
-    type: count_distinct
-    filters: {
-      field: is_csm_owned
-      value: "Yes"
-    }
-    sql: ${id};;
-    drill_fields: [ticket_detail*]
-    description: "Count  tickets with 'Norah' & 'csm_email' tag not sent to other Zendesk Groups"
-  }
+#  measure: count_norah_tickets {
+#    group_label: "CX measures"
+#    label: "Count Norah tickets"
+#    type: count_distinct
+#    filters: {
+#      field: is_norah
+#      value: "Yes"
+#    }
+#    sql: ${id};;
+#    drill_fields: [ticket_detail*]
+#    description: "Count  tickets with 'Norah' tag "
+#  }
+#
+#  measure: count_norah_escalated_tickets {
+#    group_label: "CX measures"
+#    label: "Count Norah tickets"
+#    type: count_distinct
+#    filters: {
+#      field: is_norah_escalated_by_cx
+#      value: "Yes"
+#    }
+#    sql: ${id};;
+#    drill_fields: [ticket_detail*]
+#    description: "Count  tickets with 'Norah' tag  & any Escalated by CX tag ('escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalated_to_mobility')"
+#  }
+#
+#
+#  measure: count_csm_emails {
+#    group_label: "CX measures"
+#    label: "Count CSM Emails"
+#    type: count_distinct
+#    filters: {
+#      field: is_csm_email
+#      value: "Yes"
+#    }
+#    sql: ${id};;
+#    drill_fields: [ticket_detail*]
+#    description: "Count  tickets with 'csm_email' tag"
+#  }
+#
+#  measure: count_csm_emails_to_norah {
+#    group_label: "CX measures"
+#    label: "Count CSM Emails Sent to Norah"
+#    type: count_distinct
+#    filters: {
+#      field: is_csm_email_to_norah
+#      value: "Yes"
+#    }
+#    sql: ${id};;
+#    drill_fields: [ticket_detail*]
+#    description: "Count  tickets with 'Norah' & 'csm_email' tag"
+#  }
+#
+#  measure: count_csm_emails_to_norah_ex {
+#    group_label: "CX measures"
+#    label: "Count CSM Norah Emails Sent to EX1 "
+#    type: count_distinct
+#    filters: {
+#      field: is_csm_email_to_norah_ex1
+#      value: "Yes"
+#    }
+#    sql: ${id};;
+#    drill_fields: [ticket_detail*]
+#    description: "Count  tickets with 'Norah' & 'csm_email' tag sent to group 'Employee Experience'"
+#  }
+#
+#  measure: count_slack_norah_tickets {
+#    group_label: "CX measures"
+#    label: "Count Slack Norah Tickets"
+#    type: count_distinct
+#    filters: {
+#      field: is_slack_norah
+#      value: "Yes"
+#    }
+#    sql: ${id};;
+#    drill_fields: [ticket_detail*]
+#    description: "Count Tickets with 'halp' tag"
+#  }
+#
+#  measure: count_csm_owned_tickets {
+#    group_label: "CX measures"
+#    label: "Count CSM Owned tickets"
+#    type: count_distinct
+#    filters: {
+#      field: is_csm_owned
+#      value: "Yes"
+#    }
+#    sql: ${id};;
+#    drill_fields: [ticket_detail*]
+#    description: "Count  tickets with 'Norah' & 'csm_email' tag not sent to other Zendesk Groups"
+#  }
 
   measure: cx_first_resolution_rate {
     group_label: "CX measures"
@@ -4691,8 +5001,8 @@ view: +tickets {
   }
 
   measure: cx_to_any_team_escalation_rate {
-    group_label: "CX measures"
     label: "% Tickets Escalated to any Team (CX Country Specs Or L2 External Teams)"
+    group_label: "Escalations"
     type: number
     value_format: "0.00\%"
     sql: 1.00 * ${count_cx_escalated_to_any_team} /nullif(${count},0) * 100 ;;
@@ -4703,8 +5013,9 @@ view: +tickets {
 
 
   measure: avg_minutes_to_first_status_update {
+    label: "First Status Update Avg Minutes"
+    group_label: "Processing Times"
     type: average
-    group_label: "CX measures"
     sql:  ${minutes_to_first_status_update} ;;
     value_format_name: decimal_2
     drill_fields: [response_detail*]
@@ -4712,8 +5023,9 @@ view: +tickets {
   }
 
   measure: median_minutes_to_first_status_update {
+    label: "First Status Update Median Minutes"
+    group_label: "Processing Times"
     type: number
-    group_label: "CX measures"
     sql:  median(${minutes_to_first_status_update}) ;;
     value_format_name: decimal_2
     drill_fields: [response_detail*]
@@ -4721,8 +5033,8 @@ view: +tickets {
   }
 
   measure: count_incorrectly_escalated {
+    group_label: "Escalations"
     type: count_distinct
-    group_label: "CX measures"
     sql: case when ${was_incorrectly_escalated} = 'Yes' then ${id} end ;;
     filters: [was_incorrectly_escalated: "Yes"]
     drill_fields: [ticket_escalated_detail*]
@@ -4730,8 +5042,8 @@ view: +tickets {
   }
 
   measure: incorrectly_escalated_percentage {
+    group_label: "Escalations"
     type: number
-    group_label: "CX measures"
     value_format: "0.00%"
     sql: ${count_incorrectly_escalated}* 1.0 /NULLIF(${count_cx_escalated_tickets},0) ;;
     drill_fields: [ticket_escalated_detail*]
@@ -4739,8 +5051,8 @@ view: +tickets {
   }
 
   measure: count_incorrect_level_raise_reason {
+    group_label: "Escalations"
     type: count_distinct
-    group_label: "CX measures"
     sql: case when ${has_incorrect_level_raise_reason} = 'Yes' then ${id} end ;;
     filters: [has_incorrect_level_raise_reason: "Yes"]
     drill_fields: [ticket_escalated_detail*]
@@ -4748,42 +5060,42 @@ view: +tickets {
   }
 
   measure: incorrect_level_raise_reason_percentage {
+    group_label: "Escalations"
     type: number
-    group_label: "CX measures"
     value_format: "0.00%"
     sql: ${count_incorrect_level_raise_reason}* 1.0 /NULLIF(${count_cx_escalated_to_payroll} + ${count_cx_escalated_to_payroll},0) ;;
     drill_fields: [ticket_escalated_detail*]
     description: "Percentage of Tickets that have tag tag_l1_incorrect_level_raise_at / L1 tickets Escalated to Payroll or HRX"
   }
 
-  measure: count_delayed_handoff {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_delayed_handoff} = 'Yes' then ${id} end ;;
-    filters: [is_delayed_handoff: "Yes"]
-    drill_fields: [ticket_escalated_detail*]
-  }
+# measure: count_delayed_handoff {
+#   type: count_distinct
+#   group_label: "CX measures"
+#   sql: case when ${is_delayed_handoff} = 'Yes' then ${id} end ;;
+#   filters: [is_delayed_handoff: "Yes"]
+#   drill_fields: [ticket_escalated_detail*]
+# }
 
-  measure: count_handoffed {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_handoffed} = 'Yes' then ${id} end ;;
-    filters: [is_handoffed: "Yes"]
-    drill_fields: [ticket_escalated_detail*]
-  }
+# measure: count_handoffed {
+#   type: count_distinct
+#   group_label: "CX measures"
+#   sql: case when ${is_handoffed} = 'Yes' then ${id} end ;;
+#   filters: [is_handoffed: "Yes"]
+#   drill_fields: [ticket_escalated_detail*]
+# }
 
-  measure: delayed_handoff_percentage {
-    type: number
-    label: " Delayed Handoffed %"
-    group_label: "CX measures"
-    value_format: "0.0%"
-    sql: ${count_delayed_handoff}* 1.0 /NULLIF(${count_handoffed},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-  }
+# measure: delayed_handoff_percentage {
+#   type: number
+#   label: " Delayed Handoffed %"
+#   group_label: "CX measures"
+#   value_format: "0.0%"
+#   sql: ${count_delayed_handoff}* 1.0 /NULLIF(${count_handoffed},0) ;;
+#   drill_fields: [ticket_escalated_detail*]
+# }
 
   measure: count_jira_escalated {
+    group_label: "Escalations"
     type: count_distinct
-    group_label: "CX measures"
     sql: case when ${is_jira_escalated} = 'Yes' then ${id} end ;;
     filters: [is_jira_escalated: "Yes"]
     drill_fields: [ticket_escalated_detail*]
@@ -4791,77 +5103,77 @@ view: +tickets {
 
   measure: count_jira_escalated_to_engineering_l3 {
     label: " Count JIRA Escalated to Eng (L3)"
+    group_label: "Escalations"
     type: count_distinct
-    group_label: "CX measures"
     sql: case when ${is_escalated_to_jira_eng_l3} = 'Yes' then ${id} end ;;
     filters: [is_escalated_to_jira_eng_l3: "Yes"]
     drill_fields: [ticket_escalated_detail*]
   }
 
   measure: pct_jira_escalated_to_engineering_l3 {
-    type: number
     label: " % JIRA Escalated to Eng (L3)"
-    group_label: "CX measures"
+    group_label: "Escalations"
+    type: number
     value_format: "0.0%"
     sql: ${count_jira_escalated_to_engineering_l3}* 1.0 /NULLIF(${count},0) ;;
     drill_fields: [ticket_escalated_detail*]
   }
 
-  measure: count_jira_escalated_and_internally_breached {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_jira_escalated} = 'Yes' and ${is_internally_breached} = 'Yes' then ${id} end ;;
-    filters: [is_jira_escalated: "Yes",is_internally_breached: "Yes" ]
-    drill_fields: [ticket_escalated_detail*]
-  }
+# measure: count_jira_escalated_and_internally_breached {
+#   type: count_distinct
+#   group_label: "CX measures"
+#   sql: case when ${is_jira_escalated} = 'Yes' and ${is_internally_breached} = 'Yes' then ${id} end ;;
+#   filters: [is_jira_escalated: "Yes",is_internally_breached: "Yes" ]
+#   drill_fields: [ticket_escalated_detail*]
+# }
 
-  measure: jira_escalated_1st_internal_breach_percentage {
-    type: number
-    label: " JIRA Escalated 1st Internal Breach %"
-    group_label: "CX measures"
-    value_format: "0.0%"
-    sql: ${count_jira_escalated_and_internally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-  }
+# measure: jira_escalated_1st_internal_breach_percentage {
+#   type: number
+#   label: " JIRA Escalated 1st Internal Breach %"
+#   group_label: "CX measures"
+#   value_format: "0.0%"
+#   sql: ${count_jira_escalated_and_internally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
+#   drill_fields: [ticket_escalated_detail*]
+# }
 
-  measure: count_jira_escalated_and_externally_breached {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_jira_escalated} = 'Yes' and ${is_externally_breached} = 'Yes' then ${id} end ;;
-    filters: [is_jira_escalated: "Yes",is_externally_breached: "Yes" ]
-    drill_fields: [ticket_escalated_detail*]
-  }
+# measure: count_jira_escalated_and_externally_breached {
+#   type: count_distinct
+#   group_label: "CX measures"
+#   sql: case when ${is_jira_escalated} = 'Yes' and ${is_externally_breached} = 'Yes' then ${id} end ;;
+#   filters: [is_jira_escalated: "Yes",is_externally_breached: "Yes" ]
+#   drill_fields: [ticket_escalated_detail*]
+# }
 
-  measure: jira_escalated_2ns_external_breach_percentage {
-    type: number
-    label: " JIRA Escalated 2nd External Breach %"
-    group_label: "CX measures"
-    value_format: "0.0%"
-    sql: ${count_jira_escalated_and_externally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-  }
+# measure: jira_escalated_2ns_external_breach_percentage {
+#   type: number
+#   label: " JIRA Escalated 2nd External Breach %"
+#   group_label: "CX measures"
+#   value_format: "0.0%"
+#   sql: ${count_jira_escalated_and_externally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
+#   drill_fields: [ticket_escalated_detail*]
+# }
 
-  measure: count_jira_escalated_and_extendedly_breached {
-    type: count_distinct
-    group_label: "CX measures"
-    sql: case when ${is_jira_escalated} = 'Yes' and ${is_extendedly_breached} = 'Yes' then ${id} end ;;
-    filters: [is_jira_escalated: "Yes",is_extendedly_breached: "Yes" ]
-    drill_fields: [ticket_escalated_detail*]
-  }
+# measure: count_jira_escalated_and_extendedly_breached {
+#   type: count_distinct
+#   group_label: "CX measures"
+#   sql: case when ${is_jira_escalated} = 'Yes' and ${is_extendedly_breached} = 'Yes' then ${id} end ;;
+#   filters: [is_jira_escalated: "Yes",is_extendedly_breached: "Yes" ]
+#   drill_fields: [ticket_escalated_detail*]
+# }
 
-  measure: jira_escalated_3rd_extendedly_breach_percentage {
-    type: number
-    label: " JIRA Escalated 3rd Extendedly Breach %"
-    group_label: "CX measures"
-    value_format: "0.0%"
-    sql: ${count_jira_escalated_and_extendedly_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
-    drill_fields: [ticket_escalated_detail*]
-  }
+# measure: jira_escalated_3rd_extendedly_breach_percentage {
+#   type: number
+#   label: " JIRA Escalated 3rd Extendedly Breach %"
+#   group_label: "CX measures"
+#   value_format: "0.0%"
+#   sql: ${count_jira_escalated_and_extendedly_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
+#   drill_fields: [ticket_escalated_detail*]
+# }
 
   measure: count_cx_slack_escalated {
-    type: count_distinct
     label: "Count CX Escalated to Slack Consult"
-    group_label: "CX measures"
+    group_label: "Escalations"
+    type: count_distinct
     sql: case when ${is_cx_escalated_to_slack} = 'Yes' then ${id} end ;;
     filters: [is_cx_escalated_to_slack: "Yes"]
     drill_fields: [ticket_escalated_detail*]
@@ -4908,40 +5220,40 @@ view: +tickets {
   # MEASURES FOR BO #
   ###################
 
-  measure: count_tickets_with_poa_tag {
-    group_label: "BO dimensions"
-    type: count
-    filters: [has_poa_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_tickets_with_poa_tag {
+#   group_label: "BO dimensions"
+#   type: count
+#   filters: [has_poa_tag: "Yes"]
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_tickets_with_advance_tag {
-    group_label: "BO dimensions"
-    type: count
-    filters: [has_advance_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_tickets_with_advance_tag {
+#   group_label: "BO dimensions"
+#   type: count
+#   filters: [has_advance_tag: "Yes"]
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_tickets_with_eor_quote_tag {
-    group_label: "BO dimensions"
-    type: count
-    filters: [has_eor_quote_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_tickets_with_eor_quote_tag {
+#   group_label: "BO dimensions"
+#   type: count
+#   filters: [has_eor_quote_tag: "Yes"]
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_tickets_with_amendment_tag {
-    group_label: "BO dimensions"
-    type: count
-    filters: [has_eor_amendment_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_tickets_with_amendment_tag {
+#   group_label: "BO dimensions"
+#   type: count
+#   filters: [has_eor_amendment_tag: "Yes"]
+#   drill_fields: [ticket_detail*]
+# }
 
-  measure: count_tickets_with_eor_quote_or_amendment_tag {
-    group_label: "BO dimensions"
-    type: count
-    filters: [has_eor_quote_or_amendment_tag: "Yes"]
-    drill_fields: [ticket_detail*]
-  }
+# measure: count_tickets_with_eor_quote_or_amendment_tag {
+#   group_label: "BO dimensions"
+#   type: count
+#   filters: [has_eor_quote_or_amendment_tag: "Yes"]
+#   drill_fields: [ticket_detail*]
+# }
 
 
 
@@ -4992,6 +5304,7 @@ view: +tickets {
   }
 
   measure: count_absorption_opportunity {
+    group_label: "Absorption"
     label: "Count Absorption Opportunity"
     type: count_distinct
     filters: {
