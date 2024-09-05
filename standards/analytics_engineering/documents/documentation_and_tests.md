@@ -343,24 +343,28 @@ With this functionality, we output messaging to the [#data-pipeline-error-alerts
 <img width="974" alt="Screenshot 2024-03-14 at 7 35 18 AM" src="https://github.com/letsdeel/data/assets/102390158/5da8e353-e29c-4d9c-86a3-73472d6ed459">
 
 ## Custom CI Impact Analysis
-We have a custom functionality to run aggregated testing during the development process. This means that we can automate comparisons between the production and PR databases that we build during the pull request process. Post dbt build, we can execute a query and flag changes / log results. 
+Testing is a critical part of the development process, especially when dealing with key metrics that are widely used across the company. These metrics must be thoroughly validated and reviewed before any code changes are merged into production to ensure data consistency and accuracy. To streamline this process, we’ve implemented a CI testing system that automates the comparison of aggregate metrics between the production and PR databases. This allows us to catch discrepancies early by flagging any misalignments prior to merging code changes.
 
-Below we will specify the configuration process and an example output. See `run impact analysis` step [here](../../../orchestration/dbt_test/README.md) for more details about the testing procedure.
+Rather than applying this testing to every table, we focus on the most crucial reports and metrics that require validation to ensure the highest impact and reliability.
+
+In this system, aggregate testing runs automatically during development. After a dbt build, queries compare production and PR databases, logging and flagging changes for review.
+
+Below, we’ll outline the configuration process and provide an example of the output.
 
 ### Configuration
 To configure a model for the CI Impact Analysis, you need to navigate to a model.yml file and add the following property:
 ```
 version: 2
 models:
-  - name: [model_name]
+  - name: model_name
     config:
-      group: [group_name]
+      group: group_name
     meta:
       impact_analysis_arguments: {
-        dimension: "[column_name]",
-        date_field: "[column_name]",
+        dimension: "column_name",
+        date_field: "column_name",
         metrics: {
-          [column_name]: "[aggregation_type]"
+          column_name: "aggregation_type"
         }
       }
 ```
@@ -371,16 +375,22 @@ models:
 * `metrics` - this is a dictionary of columns and aggregation, utilized with a for loop to aggregate key KPIs 
   * For the metrics argument, you can specify `all_numeric_columns: "[aggregation_type]"` to apply a single aggregation type to all qualified columns of type `float` or `number`. See example below for more details on this approach.
 
-**Note, ALL columns used as arguments above, must exist on the `model.yml` file.** 
+#### Config Considerations
+* ALL columns used as arguments above, must exist on the `model.yml` file
+* `dimension`, `date_field`, and `metrics` are required arguments for all configs
+* We support the following `aggregation_types`: [`sum`, `count_distinct`, `count`, `average`, `min`, `max`, `mean`, `median`]
+* We validate the testing configuration during CI, however you can run this check using the [local test suite](../../../orchestration/local_test_suite/README.md)
+  * `run_local_tests --parse`
 
-### Example Implementation
+
+### Example Implementation / Output
 <details>
 <summary> Testing specific metrics on <code>fact_revenues_base</code> </summary><p></p>
 
 In this example, we want to test key metrics on the revenue table that feeds various other downstream models. In order to do this, we add the following `meta` arguments to the model's `.yml` file. In this process:
 1. We are defining `business_unit` as the column to group by
 2. We will loop through the metrics dictionary to aggregate `sum(revenue_in_usd)`, `count(distinct organization_id)`, and `count(distinct contract_id)`
-3. Finally the `revenue_date` field is used to filter down to only revenue records in the last 6 completed months.
+3. The `revenue_date` field is used to filter down to only revenue records in the last 6 completed months.
 ```
 version: 2
 models:
@@ -450,4 +460,6 @@ With this configuration, we are running the same validation checks. The only dif
 
 </details>
 
-If you have any questions about implementation or issues with the CI step,  please don't hesitate to reach out the @data-platform team.
+See `run impact analysis` details [here](../../../orchestration/dbt_test/README.md) for more info about the testing procedure and configs validation check.
+
+If you have any questions about implementation or issues with the CI step, don't hesitate to reach out the @data-platform team. For any feedback/suggestions, please log them on the [CI Check Feedback](https://docs.google.com/spreadsheets/d/1Vbs3v9BUFEOzLjAaxjRBnY_1ni_MLCWbE4cIWTm_0CA/edit?gid=0#gid=0) spreadsheet, under the `run impact analysis` test name.

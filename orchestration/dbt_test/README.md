@@ -84,15 +84,15 @@ Specifically, we validate the following referential constraints:
 Prior to executing the `dbt_ci_impact_analysis` script, we first need to validate the configurations entered into the `meta` argument for each model. This check is also included locally, but requires the `--parse` command.
 
 During the validation script, we are checking the following for modified files that contain the meta `impact_analysis_arguments` argument:
-1. Ensures that impact_analysis_arguments contains the required keys: dimension, date_field, and metrics. 
-2. Validates that the dimension and date_field values exist in the model's columns. 
-3. Validates the structure and operations in the metrics field. 
-4. Ensures that all operations are valid and that metric keys exist in the model's columns.
+1. Ensures that `impact_analysis_arguments` contains the required keys: `dimension`, `date_field`, and `metrics`. 
+2. Validates that the `dimension` and `date_field` values exist in the model's columns. 
+3. Validates the structure and operations in the `metrics` field. 
+4. Ensures that all `aggregation_types` are valid and that metric columns exist in the model's columns.
 
-* required_keys = {'dimension', 'date_field', 'metrics'}
-* valid_metrics_operations = {'sum', 'count_distinct', 'count', 'average', 'min', 'max', 'mean', 'median'}
+* `required_keys` = {`dimension`, `date_field`, `metrics`}
+* `valid_metrics_operations` = {`sum`, `count_distinct`, `count`, `average`, `min`, `max`, `mean`, `median`}
 
-If any configuration is incorrect, we will fail the dbt test and omit a message with the error. This is why local testing is so IMPORTANT.
+If any configuration is incorrect, we will fail the test and omit a message with the error. This is why local testing is so IMPORTANT.
 </details>
 
 <details>
