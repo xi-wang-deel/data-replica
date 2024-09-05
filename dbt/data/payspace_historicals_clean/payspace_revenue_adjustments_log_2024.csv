@@ -1,0 +1,51 @@
+month,currency,line_item_description,amount_local
+2024-03-01,USD,PYSP - Payroll Implementation,"5,845.03"
+2024-03-01,USD,PYSP - Payroll Platform Add-Ons,0.00
+2024-03-01,USD,PYSP - Payroll Platform HR Add-Ons,0.00
+2024-03-01,USD,PYSP - Payroll Platform Subscription - Lite,0.00
+2024-03-01,USD,PYSP - Payroll Platform Subscription - Master,0.00
+2024-03-01,USD,PYSP - Serviced Payroll Platform - Master,0.00
+2024-04-01,USD,PYSP - Payroll Implementation,0.00
+2024-04-01,USD,PYSP - Payroll Platform Add-Ons,0.00
+2024-04-01,USD,PYSP - Payroll Platform HR Add-Ons,0.00
+2024-04-01,USD,PYSP - Payroll Platform Subscription - Lite,0.00
+2024-04-01,USD,PYSP - Payroll Platform Subscription - Master,"5,390.92"
+2024-04-01,USD,PYSP - Serviced Payroll Platform - Master,0.00
+2024-04-01,ZAR,PYSP - Payroll Implementation,0.00
+2024-04-01,ZAR,PYSP - Payroll Platform Add-Ons,0.00
+2024-04-01,ZAR,PYSP - Payroll Platform HR Add-Ons,0.00
+2024-04-01,ZAR,PYSP - Payroll Platform Subscription - Master,"702,824.10"
+2024-04-01,ZAR,PYSP - Serviced Payroll Platform - Master,0.00
+2024-05-01,USD,PYSP - Payroll Implementation,0.00
+2024-05-01,USD,PYSP - Payroll Platform Add-Ons,0.00
+2024-05-01,USD,PYSP - Payroll Platform HR Add-Ons,0.00
+2024-05-01,USD,PYSP - Payroll Platform Subscription - Lite,0.00
+2024-05-01,USD,PYSP - Payroll Platform Subscription - Master,"-1,967.18"
+2024-05-01,USD,PYSP - Serviced Payroll Platform - Master,0.00
+2024-05-01,ZAR,PYSP - Payroll Implementation,-980.00
+2024-05-01,ZAR,PYSP - Payroll Platform Add-Ons,0.00
+2024-05-01,ZAR,PYSP - Payroll Platform HR Add-Ons,0.00
+2024-05-01,ZAR,PYSP - Payroll Platform Subscription - Master,"-599,142.38"
+2024-05-01,ZAR,PYSP - Serviced Payroll Platform - Master,0.00
+2024-06-01,USD,PYSP - Payroll Implementation,0.00
+2024-06-01,USD,PYSP - Payroll Platform Add-Ons,424.71
+2024-06-01,USD,PYSP - Payroll Platform HR Add-Ons,0.00
+2024-06-01,USD,PYSP - Payroll Platform Subscription - Lite,499.36
+2024-06-01,USD,PYSP - Payroll Platform Subscription - Master,"4,859.90"
+2024-06-01,USD,PYSP - Serviced Payroll Platform - Master,0.00
+2024-06-01,ZAR,PYSP - Payroll Implementation,0.00
+2024-06-01,ZAR,PYSP - Payroll Platform Add-Ons,"32,784.00"
+2024-06-01,ZAR,PYSP - Payroll Platform HR Add-Ons,"11,979.14"
+2024-06-01,ZAR,PYSP - Payroll Platform Subscription - Master,"370,252.41"
+2024-06-01,ZAR,PYSP - Serviced Payroll Platform - Master,"129,423.21"
+2024-07-01,USD,PYSP - Payroll Implementation,"1,238.89"
+2024-07-01,USD,PYSP - Payroll Platform Add-Ons,0.00
+2024-07-01,USD,PYSP - Payroll Platform HR Add-Ons,0.00
+2024-07-01,USD,PYSP - Payroll Platform Subscription - Lite,0.00
+2024-07-01,USD,PYSP - Payroll Platform Subscription - Master,"7,295.50"
+2024-07-01,USD,PYSP - Serviced Payroll Platform - Master,0.00
+2024-07-01,ZAR,PYSP - Payroll Implementation,980.00
+2024-07-01,ZAR,PYSP - Payroll Platform Add-Ons,"-22,200.00"
+2024-07-01,ZAR,PYSP - Payroll Platform HR Add-Ons,0.00
+2024-07-01,ZAR,PYSP - Payroll Platform Subscription - Master,"831,878.70"
+2024-07-01,ZAR,PYSP - Serviced Payroll Platform - Master,"158,677.55"

@@ -1,10 +1,9 @@
- -- rev_payspace.sql
+-- rev_payspace
 
 {{ config(
     materialized = 'table',
     schema = 'revenue',
-    tags = ['hourly', 'revenue'],
-    enabled = False
+    tags = ['daily', 'revenue']
 ) }}
 
 with conversion as (
@@ -19,6 +18,8 @@ with conversion as (
 revenue_line_stats as (
     select *
     from {{ ref('stg_payspace_s3__revenue_line_stats') }}
+    where
+        line_item_description != 'Billing in Advance'
 ),
 
 customer_stats as (
@@ -29,6 +30,31 @@ customer_stats as (
 payspace_line_item_mapping as (
     select *
     from {{ ref('payspace_line_item_mapping') }}
+),
+
+payspace_revenue_adjustments as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['adj.month', 'adj.currency', 'adj.line_item_description']) }} as unique_key,
+        null as payspace_organization_id,
+        null as payspace_entity_id,
+        plim.deel_revenue_stream_id as revenue_stream_id,
+        adj.line_item_description,
+        null as revenue_type,
+        adj.amount_local::float as amount_local,
+        null as is_managed_payspace,
+        adj.month::date as revenue_month,
+        adj.currency,
+        iff(adj.currency not like 'USD%', conv.fx_rate_from_forex, 1) as fx_rate,
+        round(adj.amount_local::float / fx_rate, 2) as revenue_usd
+    from {{ ref('payspace_revenue_adjustments_log_2024') }} as adj
+        left join conversion as conv
+            on
+                adj.currency = conv.to_currency
+                and adj.month::date = conv.conversion_date
+        left join payspace_line_item_mapping as plim
+            on
+                adj.line_item_description = plim.line_item_description
+                and plim.is_outsourced_customer = false
 ),
 
 final as (
@@ -55,11 +81,16 @@ final as (
             on
                 currency = conv.to_currency
                 and cs.transaction_month::date = conv.conversion_date
-        left join sand_elijahe_transformation.dbt.payspace_line_item_mapping as plim
+        left join payspace_line_item_mapping as plim
             on
                 rls.line_item_description = plim.line_item_description
                 and cs.is_managed_payspace = plim.is_outsourced_customer
     group by all
+
+    union all
+
+    select *
+    from payspace_revenue_adjustments
 )
 
 select *

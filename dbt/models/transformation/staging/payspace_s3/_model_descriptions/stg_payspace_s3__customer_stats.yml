@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("stg_payspace_s3__customer_stats__country") }}
 
+      - name: alpha_3_country_code
+        description: |
+          {{ doc("stg_payspace_s3__customer_stats__alpha_3_country_code") }}
+
       - name: billing_currency
         description: |
           {{ doc("stg_payspace_s3__customer_stats__billing_currency") }}

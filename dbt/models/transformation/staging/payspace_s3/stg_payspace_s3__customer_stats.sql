@@ -32,6 +32,11 @@ with union_seeds as (
 
     select *
     from {{ ref('july24_customer_stats') }}
+
+    union all
+
+    select *
+    from {{ ref('august24_customer_stats') }}
 ),
 
 final as (
@@ -49,6 +54,7 @@ final as (
         country,
         upper(left(billingcurrency, 3)) as billing_currency,
         agency,
+        countryisocode as alpha_3_country_code,
 
         -- Booleans
         case

@@ -31,3 +31,19 @@ Local amount of the revenue record
 {% docs stg_payspace_s3__revenue_line_stats__transaction_month %}
 Month of record
 {% enddocs %}
+
+{% docs stg_payspace_s3__revenue_line_stats__is_main_payment_option %}
+Boolean indicating whether the revenue record is the main payment record for the entity in that month. This is used to filter the Payslips metric to only include main cycles.
+{% enddocs %}
+
+{% docs stg_payspace_s3__revenue_line_stats__is_deposit %}
+Boolean indicating whether the line item contains the keyword 'deposit' in the line item description manual field.
+{% enddocs %}
+
+{% docs stg_payspace_s3__revenue_line_stats__payslips_billed %}
+Indicates number of payslips related to the revenue record
+{% enddocs %}
+
+{% docs stg_payspace_s3__revenue_line_stats__line_item_description_manual %}
+Manual entry on the line item record for additional details about the line item.
+{% enddocs %}

@@ -29,7 +29,9 @@ rev_line_stats as (
         revenue_type,
         sum(payslips_billed) as payslips_billed
     from {{ ref('stg_payspace_s3__revenue_line_stats') }}
-    where payslips_billed != '-'
+    where
+        payslips_billed != '-'
+        and is_main_payment_option = true
     group by all
 ),
 
@@ -43,7 +45,7 @@ final as (
         -- Strings
         cs.payspace_entity_name,
         cs.revenue_type,
-        cs.country,
+        ic.name as country,
         cs.billing_currency,
         cs.agency,
 
@@ -70,6 +72,8 @@ final as (
                 cs.payspace_entity_id = rls.payspace_entity_id
                 and cs.transaction_month = rls.transaction_month
                 and cs.revenue_type = rls.revenue_type
+        left join {{ ref('int_country') }} as ic
+            on cs.alpha_3_country_code = ic.alpha_3
 )
 
 select *

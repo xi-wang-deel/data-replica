@@ -24,6 +24,10 @@ Categorical field indicating what kind of revenue the row is classified as. 4 po
 Long-form country name of the Payspace customer entity being billed
 {% enddocs %}
 
+{% docs stg_payspace_s3__customer_stats__alpha_3_country_code %}
+3-letter alpha code for the country name of the Payspace customer entity being billed
+{% enddocs %}
+
 {% docs stg_payspace_s3__customer_stats__billing_currency %}
 Currency for the amount field
 {% enddocs %}

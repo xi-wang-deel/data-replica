@@ -32,6 +32,11 @@ with union_seeds as (
 
     select *
     from {{ ref('july24_revenue_line_stats') }}
+
+    union all
+
+    select *
+    from {{ ref('august24_revenue_line_stats') }}
 ),
 
 final as (
@@ -48,12 +53,16 @@ final as (
         lineitemdescriptionmanual as line_item_description_manual,
         revenuetype as revenue_type,
 
+        -- Booleans
+        coalesce(line_item_description_manual ilike '%deposit%', false) as is_deposit,
+        coalesce(ismainpaymentoption = '-1', false) as is_main_payment_option,
+
         -- Numerics
         qty as payslips_billed,
         amount as amount_local,
 
         -- Dates
-        transyearmonth as transaction_month
+        transyearmonth::date as transaction_month
 
     from union_seeds
     where transyearmonth is not null
