@@ -31,7 +31,11 @@ final as (
         -- Date ranges
         aca.unique_key,
         aca.date,
-        aca.is_month_last_day_or_now,
+        case
+            when aca.date = last_day(aca.date) and date_trunc('month', aca.date) != date_trunc('month', current_date()) then 1
+            when aca.date = current_date() then 1
+            else 0
+        end as is_month_last_day_or_now,
 
         -- IDs
         aca.contract_id,
