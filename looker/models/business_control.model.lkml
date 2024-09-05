@@ -87,8 +87,6 @@ explore: fintech_invoice_monthly_checks {
     }
   }
 
-explore: contractor_failed_reactivated_invoices_paid_to_contractors  {}
-
 explore: fact_activation_revenue_contributors {
   view_name: fact_activation_revenue_contributors
   label: "Revenue Contributor Activations"

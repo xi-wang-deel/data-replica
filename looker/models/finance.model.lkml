@@ -8,7 +8,6 @@ include: "../views/dbt/dim_country.view.lkml"
 include: "../views/dbt_finance/base/contractor_withdrawals_fintech_margin.view.lkml"
 include: "../views/dbt_finance/base/contractor_balances_daily.view.lkml"
 include: "../views/dbt_finance/base/deposit_liabilities.view.lkml"
-include: "../views/dbt_finance/base/eor_deposits.view.lkml"
 include: "../views/dbt_finance/base/fintech_child_invoices.view.lkml"
 include: "../views/dbt_finance/base/fintech__margin_payin.view.lkml"
 include: "../views/dbt_finance/base/fintech_payout_payslip.view.lkml"
@@ -19,7 +18,6 @@ include: "../views/dbt_finance/base/fintech_margin_all_payin.view.lkml"
 include: "../views/dbt_finance/refined/+contractor_withdrawals_fintech_margin.view.lkml"
 include: "../views/dbt_finance/refined/+contractor_balances_daily.view.lkml"
 include: "../views/dbt_finance/refined/+deposit_liabilities.view.lkml"
-include: "../views/dbt_finance/refined/+eor_deposits.view.lkml"
 include: "../views/dbt_finance/refined/+fintech_child_invoices.view.lkml"
 include: "../views/dbt_finance/refined/+fintech__margin_payin.view.lkml"
 include: "../views/dbt_finance/refined/+fintech_payout_payslip.view.lkml"
@@ -105,10 +103,6 @@ explore: contractor_balances_daily {
     sql_on: ${contractor_profile.country} = ${contractor_country.alpha_2} ;;
     relationship: many_to_one
   }
-}
-
-explore: eor_deposits {
-  description: "Fact table for historical deposits/refunds"
 }
 
 explore: fintech_payout_payslip {
