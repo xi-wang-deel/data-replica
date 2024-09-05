@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: fact_peo_contract_changelog
+    config:
+      group: contracts
+    description:  |
+      Dev Owner: Ronaldo Rangel, PEO Team
+
+      Table consolidating changes made to PEO Contracts.
+      As of 2024-09-05, this model only includes changes to: Address, State, Prism Contract Status, and Job Title.
+      Note that Address and State are retrieved from the HRIS Profile linked to the contract, not the contract itself.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_peo_contract_changelog__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_peo_contract_changelog__contract_id") }}
+
+      - name: field_changed
+        description: |
+          {{ doc("int_peo_contract_changelog__field_changed") }}
+
+      - name: new_address
+        description: |
+          {{ doc("int_peo_contract_changelog__new_address") }}
+
+      - name: new_job_title
+        description: |
+          {{ doc("int_peo_contract_changelog__new_job_title") }}
+
+      - name: new_prism_constract_status
+        description: |
+          {{ doc("int_peo_contract_changelog__new_prism_constract_status") }}
+
+      - name: new_state
+        description: |
+          {{ doc("int_peo_contract_changelog__new_state") }}
+
+      - name: previous_address
+        description: |
+          {{ doc("int_peo_contract_changelog__previous_address") }}
+
+      - name: previous_job_title
+        description: |
+          {{ doc("int_peo_contract_changelog__previous_job_title") }}
+
+      - name: previous_prism_contract_status
+        description: |
+          {{ doc("int_peo_contract_changelog__previous_prism_contract_status") }}
+
+      - name: previous_state
+        description: |
+          {{ doc("int_peo_contract_changelog__previous_state") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("int_peo_contract_changelog__updated_at") }}
