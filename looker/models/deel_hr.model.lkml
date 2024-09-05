@@ -95,7 +95,7 @@ explore: time_off_requests {
   join: dim_eor_contracts {
     type: left_outer
     relationship: many_to_one
-    fields: [dim_eor_contracts.employment_country, dim_eor_contracts.employment_state, dim_eor_contracts.employee_legal_name, dim_eor_contracts.termination_status]
+    fields: [dim_eor_contracts.employment_country, dim_eor_contracts.employment_state, dim_eor_contracts.employee_legal_name, dim_eor_contracts.termination_status, dim_eor_contracts.is_early_invoice_enabled]
     sql_on: ${time_off_requests.requestor_profile_id} = ${dim_eor_contracts.employee_profile_id} and ${dim_eor_contracts.termination_status} is null;;
   }
 
