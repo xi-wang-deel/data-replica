@@ -1,0 +1,127 @@
+import os
+import logging
+from airflow.models import Variable
+from airflow.exceptions import AirflowException
+from dbt.cli.main import dbtRunner, dbtRunnerResult, Manifest
+from deel_custom_packages.utils.aws_utils import S3Interface
+from deel_custom_packages.utils.os_utils import create_directory
+
+log = logging.getLogger(__name__)
+
+DEST_DIR = "/tmp/dbt_prod_manifest/"
+
+
+def run_dbt(dbt_command: list[str], manifest: Manifest = None) -> None:
+    """
+    Run dbt command
+    """
+    res: dbtRunnerResult = dbtRunner(manifest=manifest).invoke(dbt_command)
+    if res.success:
+        return res.result
+    if not res.success:
+        if res.result:
+            raise AirflowException(res.result)
+        else:
+            raise AirflowException(res.exception)
+
+
+def set_environment_variables():
+    """
+    Set environment variables to use development databases instead of production ones.
+    This is needed to run the dbt build in the development environment, as it will use the correct
+    databases for the development environment.
+    """
+    os.environ["SNOWFLAKE_TRANSFORMATION_DB"] = "DEV_TRANSFORMATION"
+    os.environ["SNOWFLAKE_ANALYTICS_DB"] = "DEV_ANALYTICS"
+    os.environ["SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB"] = "DEV_OUTBOUND_INTEGRATIONS"
+    os.environ["SNOWFLAKE_PEOPLE_ANALYTICS_DB"] = "DEV_PEOPLE_ANALYTICS"
+
+
+def get_latest_manifest_version(bucket, prefix, file_name) -> str:
+    """Get the latest version of the manifest.json file in the target S3 directory"""
+    s3 = S3Interface()
+    obj_versions = s3.get_conn().list_object_versions(
+        Bucket=bucket, Prefix=f"{prefix}{file_name}"
+    )
+    for version in obj_versions["Versions"]:
+        if version["IsLatest"]:
+            return version["VersionId"]
+    raise FileNotFoundError(f"{prefix}{file_name} not found in S3")
+
+
+def download_manifest():
+    """
+    Download the latest manifest from S3 using the version ID from Airflow Variable.
+    This is used to refresh the models on the development environment after a deployment.
+    """
+    log.info("Downloading manifest")
+
+    prefix = "airflow/dags/dbt/target/"
+    file_name = "manifest.json"
+    s3_bucket = Variable.get("s3_bucket")
+    s3 = S3Interface()
+    latest_version = get_latest_manifest_version(s3_bucket, prefix, file_name)
+    version_id = Variable.get("s3_manifest_version_id")
+    extra_args = {"VersionId": version_id if version_id else latest_version}
+
+    log.info(f"Latest Manifest version on s3: {latest_version}")
+    log.info(f"Downloading state manifest... s3 version: {extra_args.get('VersionId')}")
+
+    create_directory(DEST_DIR)
+    s3.get_conn().download_file(
+        s3_bucket, prefix + file_name, DEST_DIR + file_name, ExtraArgs=extra_args
+    )
+    log.info(
+        f"State manifest downloaded to {DEST_DIR}. s3 version: {extra_args.get('VersionId')}"
+    )
+
+    return latest_version
+
+
+def run_comparison():
+    """
+    Runs a comparison between current vs a previous manifest state.
+    Returns a dictionary with the following keys:
+        - run: list of models that need to be run
+        - seed: list of seeds that need to be run
+        - snapshot: list of snapshots that need to be run
+        - s3_manifest_version_id: the latest version id of the manifest on s3
+    """
+    s3_manifest_version_id = download_manifest()
+    comparison_command = [
+        "ls",
+        "--resource-types",
+        "model",
+        "snapshot",
+        "seed",
+        "--select",
+        "state:modified",
+        "--state",
+        DEST_DIR,
+        "--target",
+        "dev_refresh",
+        "--no-write-json",
+    ]
+    manifest = run_dbt(["parse"])
+    changed_nodes = run_dbt(comparison_command, manifest=manifest)
+
+    snaphots = []
+    seeds = []
+    models = []
+
+    for node in manifest.nodes.values():
+        if ".".join(node.fqn) not in changed_nodes:
+            continue
+        if node.resource_type == "model":
+            models.append(node.name)
+        elif node.resource_type == "seed":
+            seeds.append(node.name)
+        elif node.resource_type == "snapshot":
+            snaphots.append(node.name)
+    log.info(f"Found {len(models)} models, {len(seeds)} seeds, and {len(snaphots)} snapshots")
+    return {
+        "run": models,
+        "seed": seeds,
+        "snapshot": snaphots,
+        "s3_manifest_version_id": s3_manifest_version_id,
+    }

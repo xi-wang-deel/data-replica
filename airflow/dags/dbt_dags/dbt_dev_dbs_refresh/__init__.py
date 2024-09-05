@@ -1,57 +1,19 @@
-import os
 import logging
+from datetime import datetime
 from airflow.models import Variable
 from airflow.decorators import dag, task
-from airflow.exceptions import AirflowException
 from dag_owners.owners import get_owner
-from dbt.cli.main import dbtRunner, dbtRunnerResult
-from datetime import datetime
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.os_utils import (
     get_current_folder_name,
-    create_directory,
 )
-from deel_custom_packages.utils.aws_utils import S3Interface
+from dbt_dags.dbt_dev_dbs_refresh.utils import (
+    run_dbt,
+    run_comparison,
+    set_environment_variables,
+)
 
 log = logging.getLogger("airflow.task")
-
-
-def get_latest_manifest_version(bucket, prefix, file_name) -> str:
-    """Get the latest version of the manifest.json file in the target S3 directory"""
-    s3 = S3Interface()
-    obj_versions = s3.get_conn().list_object_versions(
-        Bucket=bucket, Prefix=f"{prefix}{file_name}"
-    )
-    for version in obj_versions["Versions"]:
-        if version["IsLatest"]:
-            return version["VersionId"]
-    raise FileNotFoundError(f"{prefix}{file_name} not found in S3")
-
-
-def run_dbt(dbt_command: list[str]) -> None:
-    """
-    Run dbt command
-    """
-    res: dbtRunnerResult = dbtRunner().invoke(dbt_command)
-    # print(res)
-
-    if not res.success:
-        if res.result:
-            raise AirflowException(res.result)
-        else:
-            raise AirflowException(res.exception)
-
-
-def set_environment_variables():
-    """
-    Set environment variables to use development databases instead of production ones.
-    This is needed to run the dbt build in the development environment, as it will use the correct
-    databases for the development environment.
-    """
-    os.environ["SNOWFLAKE_TRANSFORMATION_DB"] = "DEV_TRANSFORMATION"
-    os.environ["SNOWFLAKE_ANALYTICS_DB"] = "DEV_ANALYTICS"
-    os.environ["SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB"] = "DEV_OUTBOUND_INTEGRATIONS"
-    os.environ["SNOWFLAKE_PEOPLE_ANALYTICS_DB"] = "DEV_PEOPLE_ANALYTICS"
 
 
 default_args = {
@@ -72,47 +34,36 @@ default_args = {
 def main():
 
     @task
-    def refresh_modified_models_on_dev():
+    def get_changed_nodes_on_prod():
         """
-        Download the latest manifest.json from S3 using the version ID from Airflow Variable.
+        Compares manifest states on prod.
+        """
+        return run_comparison()
+
+    @task
+    def refresh_changed_nodes_on_dev(comparison_results):
+        """
+        Executes dbt run, seed and snapshot on the nodes that were changed on prod.
         This is used to refresh the models on the development environment after a deployment.
         """
-        dest_dir = "/tmp/dbt_prod_manifest/"
-        prefix = "airflow/dags/dbt/target/"
-        file_name = "manifest.json"
-        s3_bucket = Variable.get("s3_bucket")
-        s3 = S3Interface()
-        latest_version = get_latest_manifest_version(s3_bucket, prefix, file_name)
-        version_id = Variable.get("s3_manifest_version_id")
-        extra_args = {"VersionId": version_id if version_id else latest_version}
-        dbt_command = [
-            "action",
-            "--select",
-            "state:modified",
-            "--state",
-            dest_dir,
-            "--target",
-            "dev_refresh",
-        ]
         dbt_actions = ["run", "seed", "snapshot"]
         set_environment_variables()
-        create_directory(dest_dir)
-        log.info(f"Latest Manifest version: {latest_version}")
-        log.info(f"Downloading manifest with version: {extra_args.get('VersionId')}")
-        s3.get_conn().download_file(
-            s3_bucket, prefix + file_name, dest_dir + file_name, ExtraArgs=extra_args
-        )
         for action in dbt_actions:
             try:
-                dbt_command[0] = action
+                if not comparison_results[action]:
+                    log.info(f"dbt {action} skipped.")
+                    continue
+                dbt_command = [action, "--select", " ".join(comparison_results[action])]
                 log.info(f"Running: dbt {' '.join(dbt_command)} ...")
                 run_dbt(dbt_command)
             except Exception as e:
                 log.error(f"Error running dbt: {e}")
                 continue
-        Variable.set("s3_manifest_version_id", latest_version)
+        Variable.set(
+            "s3_manifest_version_id", comparison_results["s3_manifest_version_id"]
+        )
 
-    refresh_modified_models_on_dev()
+    refresh_changed_nodes_on_dev(get_changed_nodes_on_prod())
 
 
 main()
