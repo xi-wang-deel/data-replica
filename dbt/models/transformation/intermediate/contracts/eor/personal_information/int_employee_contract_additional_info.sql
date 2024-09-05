@@ -79,7 +79,7 @@ with final as (
         c.data['additionalInfo']['childTaxAllowances']::varchar as child_tax_allowances,
         c.data['additionalInfo']['citizenCardNumber']::varchar as citizen_card_number,
         c.data['additionalInfo']['citizenCardValidationDate']::varchar as citizen_card_validation_date,
-        c.data['additionalInfo']['taxpayerNumber']::varchar as tax_payer_number,
+        coalesce(c.data['additionalInfo']['taxpayerNumber']::varchar, c.data['additionalInfo']['taxNumber']::varchar) as tax_payer_number,
         c.data['additionalInfo']['CPF']::varchar as cpf_number,
         c.data['additionalInfo']['obtainRulingSubject']::varchar as obtain_30pct_ruling_subject,
         c.data['additionalInfo']['panCardNumber']::varchar as pan_card_number,
