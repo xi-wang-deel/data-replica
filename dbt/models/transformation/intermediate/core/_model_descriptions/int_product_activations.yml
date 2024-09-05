@@ -8,7 +8,72 @@ models:
       This model is for storing last enabled at timestamps for each Organization product activations.
     columns:
       - name: organization_id
-        description: "Unique key"
+        description: |
+          {{ doc("int_product_activations__organization_id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: is_deel_hr_enabled
+        description: |
+          {{ doc("int_product_activations__is_deel_hr_enabled") }}
+
+      - name: is_deel_shield_enabled
+        description: |
+          {{ doc("int_product_activations__is_deel_shield_enabled") }}
+
+      - name: is_deel_engage_enabled
+        description: |
+          {{ doc("int_product_activations__is_deel_engage_enabled") }}
+
+      - name: is_global_payroll_enabled
+        description: |
+          {{ doc("int_product_activations__is_global_payroll_enabled") }}
+
+      - name: is_deel_peo_enabled
+        description: |
+          {{ doc("int_product_activations__is_deel_peo_enabled") }}
+
+      - name: is_deel_engage_performance_enabled
+        description: |
+          {{ doc("int_product_activations__is_deel_engage_performance_enabled") }}
+
+      - name: is_deel_engage_learning_enabled
+        description: |
+          {{ doc("int_product_activations__is_deel_engage_learning_enabled") }}
+
+      - name: is_deel_engage_career_enabled
+        description: |
+          {{ doc("int_product_activations__is_deel_engage_career_enabled") }}
+
+      - name: deel_hr_last_enabled_at
+        description: |
+          {{ doc("int_product_activations__deel_hr_last_enabled_at") }}
+
+      - name: deel_shield_last_enabled_at
+        description: |
+          {{ doc("int_product_activations__deel_shield_last_enabled_at") }}
+
+      - name: deel_engage_last_enabled_at
+        description: |
+          {{ doc("int_product_activations__deel_engage_last_enabled_at") }}
+
+      - name: global_payroll_last_enabled_at
+        description: |
+          {{ doc("int_product_activations__global_payroll_last_enabled_at") }}
+
+      - name: deel_peo_last_enabled_at
+        description: |
+          {{ doc("int_product_activations__deel_peo_last_enabled_at") }}
+
+      - name: deel_engage_performance_last_enabled_at
+        description: |
+          {{ doc("int_product_activations__deel_engage_performance_last_enabled_at") }}
+
+      - name: deel_engage_learning_last_enabled_at
+        description: |
+          {{ doc("int_product_activations__deel_engage_learning_last_enabled_at") }}
+
+      - name: deel_engage_career_last_enabled_at
+        description: |
+          {{ doc("int_product_activations__deel_engage_career_last_enabled_at") }}

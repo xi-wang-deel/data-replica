@@ -14,7 +14,14 @@ with final as (
         organization_id,
         payload['current']::string as onboarding_step,
         payload['completedById']::integer as onboarding_step_completed_by_profile_id,
-        payload,
+        -- this is a workaround to update the json payload field
+        -- by overwriting the product field with the correct string
+        -- since the deel_engage field actually represents the deel_plugins product
+        iff(
+            payload['product']::string = 'DEEL_ENGAGE',
+            object_insert(payload, 'product', 'DEEL_PLUGINS', true),
+            payload
+        )::variant as payload,
         created_at,
         type as event_type,
         _fivetran_deleted,

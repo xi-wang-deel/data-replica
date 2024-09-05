@@ -377,3 +377,7 @@ Timestamp for when the USP (embedded payroll) was first activated at entity leve
 {% docs base_organization__is_usp_enabled %}
 TRUE If the organization has at least one entity with USP (embedded payroll) enabled
 {% enddocs %}
+
+{% docs base_organization__is_deel_plugins_enabled %}
+A boolean which indicates if the Deel Engage Plugins activation flow has been completed
+{% enddocs %}

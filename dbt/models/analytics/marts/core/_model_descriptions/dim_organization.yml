@@ -595,19 +595,19 @@ models:
 
       - name: is_deel_hr_enabled
         description: |
-          {{ doc("int_product_usage__product_activation__is_deel_hr_enabled") }}
+          {{ doc("int_product_activations__is_deel_hr_enabled") }}
 
       - name: is_global_payroll_enabled
         description: |
-          {{ doc("int_product_usage__product_activation__is_global_payroll_enabled") }}
+          {{ doc("int_product_activations__is_global_payroll_enabled") }}
 
       - name: is_deel_peo_enabled
         description: |
-          {{ doc("int_product_usage__product_activation__is_deel_peo_enabled") }}
+          {{ doc("int_product_activations__is_deel_peo_enabled") }}
 
       - name: is_deel_shield_enabled
         description: |
-          {{ doc("int_product_usage__product_activation__is_deel_shield_enabled") }}
+          {{ doc("int_product_activations__is_deel_shield_enabled") }}
 
       - name: is_usp_enabled
         description: |
@@ -929,3 +929,7 @@ models:
       - name: slack_node
         description: |
           {{ doc("stg_deel_public__organization_slack_settings__slack_node") }}
+
+      - name: is_deel_plugins_enabled
+        description: |
+          {{ doc("base_organization__is_deel_plugins_enabled") }}

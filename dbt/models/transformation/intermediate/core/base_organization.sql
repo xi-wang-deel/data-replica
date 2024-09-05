@@ -617,9 +617,25 @@ final as (
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
         pa.is_global_payroll_enabled,
-        pa.is_deel_engage_enabled,
+        -- The old 'is_deel_engage_enabled' field checks if the plugins module is activated for an organization
+        -- Note that this does not refer to the full Deel Engage suite but specifically to the plugins module, 
+        -- which is now part of Deel HR. The value 'deel_engage' here is set when the Deel Engage Plugins activation 
+        -- flow is completed, as referenced in the backend code: 
+        -- https://github.com/letsdeel/backend/blob/master/controllers/engage/index.js#L53
+        -- This field is being renamed to 'is_deel_plugins_enabled' to better reflect its purpose.
+        pa.is_deel_plugins_enabled,
         pa.is_deel_peo_enabled,
         pa.is_deel_shield_enabled,
+        pa.is_deel_engage_performance_enabled,
+        pa.is_deel_engage_learning_enabled,
+        pa.is_deel_engage_career_enabled,
+        null as is_deel_engage_survey_enabled, -- none is using them yet
+        -- QuestionBank and LearningAI can’t be used without some other Engage feature
+        -- e.g. if LearningAI is enabled there will always be an Learning activation record
+        coalesce(
+            pa.is_deel_engage_career_enabled, pa.is_deel_engage_learning_enabled, pa.is_deel_engage_performance_enabled, is_deel_engage_survey_enabled
+        )
+            as is_deel_engage_enabled,
         usp.usp_enabled_at is not null as is_usp_enabled,
         equity.has_equity,
         org.is_eor_early_invoice_enabled,
@@ -692,9 +708,20 @@ final as (
         -- Timestamps - Product Activation
         pa.deel_hr_last_enabled_at,
         pa.global_payroll_last_enabled_at,
-        pa.deel_engage_last_enabled_at,
+        pa.deel_plugins_last_enabled_at,
         pa.deel_peo_last_enabled_at,
         pa.deel_shield_last_enabled_at,
+        pa.deel_engage_performance_last_enabled_at,
+        pa.deel_engage_career_last_enabled_at,
+        pa.deel_engage_learning_last_enabled_at,
+        null as deel_engage_survey_last_enabled_at, -- no org is using them yet
+        greatest_ignore_nulls(
+            pa.deel_engage_career_last_enabled_at,
+            pa.deel_engage_learning_last_enabled_at,
+            pa.deel_engage_performance_last_enabled_at,
+            deel_engage_survey_last_enabled_at
+        )
+            as deel_engage_last_enabled_at,
         usp.usp_enabled_at,
         equity.first_equity_at,
         case

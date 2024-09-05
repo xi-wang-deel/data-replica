@@ -8,6 +8,12 @@
   )
 }}
 
+
+{% set products = [
+    'deel_hr',
+    'deel_plugins',
+] %}
+
 with date_base as ( -- import date values for date spine
     select
         date,
@@ -428,19 +434,19 @@ organization_contracts_daily as ( -- import organization contracts metrics on da
     group by organization_id, reporting_date
 ),
 
-organization_events as ( -- import organization events to get the last activation date of deel_hr
-    select
-        organization_id,
-        created_at::date as created_date,
-        payload:activated::string as is_deel_hr_activated
-    from {{ ref('stg_deel_public__organization_events') }}
-    where
-        lower(event_type) = 'product_activation'
-        and lower(payload:product::string) = 'deel_hr'
-    -- addressing situations where the same organization has multiple payload events related to activation in one day, we only want the last one
-    qualify row_number() over (partition by organization_id, created_at::date order by created_at::date desc) = 1
-
-),
+{% for product in products %}
+    {{ product }}_product_events as (
+        select
+            organization_id,
+            created_at::date as created_date,
+            payload:activated::boolean as is_{{ product }}_activated
+        from {{ ref('stg_deel_public__organization_events') }}
+        where
+            lower(event_type) = 'product_activation'
+            and lower(payload:product::string) = '{{ product }}'
+        qualify row_number() over (partition by organization_id, created_at::date order by created_at::date desc) = 1
+    ),
+{% endfor %}
 
 custom_role_assignments as (
     select
@@ -550,9 +556,13 @@ aggregated_results as (
         -- returning non-null values of the payload:activated field for each organization
         -- then propagating the value to the next non-null value (continuous lag)
         -- coalescing so that the first lag value isn't null
-        coalesce(lag(organization_events.is_deel_hr_activated) ignore nulls
-            over (partition by cross_join.organization_id order by cross_join.date),
-        organization_events.is_deel_hr_activated) as is_deel_hr_enabled,
+        {% for product in products %}
+            coalesce(
+                lag({{ product }}_product_events.is_{{ product }}_activated) ignore nulls
+                    over (partition by cross_join.organization_id order by cross_join.date),
+                false
+            ) as is_{{ product }}_enabled,
+        {% endfor %}
 
         -- return true if there is at least one true in the set, and false only if all values are false
         max(is_custom_data_reports_used_on_date)
@@ -649,10 +659,6 @@ aggregated_results as (
             on
                 cross_join.organization_id = logins.organization_id
                 and cross_join.date = logins.created_date
-        left join organization_events
-            on
-                cross_join.organization_id = organization_events.organization_id
-                and cross_join.date = organization_events.created_date
         left join tfour_release
             on
                 cross_join.organization_id = tfour_release.organization_id
@@ -700,6 +706,12 @@ aggregated_results as (
             on
                 cross_join.organization_id = organization_contracts_daily.organization_id
                 and cross_join.date = organization_contracts_daily.reporting_date
+                {% for product in products %}
+            left join {{ product }}_product_events
+                on
+                    cross_join.organization_id = {{ product }}_product_events.organization_id
+                    and cross_join.date = {{ product }}_product_events.created_date
+                {% endfor %}
 ),
 
 -- window functions cannot be used as inputs or parameters to other window functions, so we need to create another CTE to use the sum_features_used_5d column
