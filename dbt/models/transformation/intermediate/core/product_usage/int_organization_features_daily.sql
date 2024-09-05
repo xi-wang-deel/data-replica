@@ -304,6 +304,19 @@ fintech__count_orgs_w_lpf_fee as (
     group by all
 ),
 
+fintech__count_orgs_w_client_balances as (
+    select
+        bt.created_at::date as start_date,
+        bt.created_at::date as end_date, -- measuring occurrence as instance in time
+        bt.organization_id,
+        'fintech' as feature_category,
+        'client_w_client_balances' as feature_name,
+        'cnt_client_balance_transactions' as metric_name,
+        count(*) as metric_result
+    from {{ ref('int_client_balance_transactions') }} as bt
+    group by all
+),
+
 organization_feature_union as ( -- Union all organization feature CTE's into one table
     select *
     from deel_ai__count_deel_ai_conversations
@@ -377,6 +390,11 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from fintech__count_orgs_w_lpf_fee
+
+    union all
+
+    select *
+    from fintech__count_orgs_w_client_balances
 
 ),
 
