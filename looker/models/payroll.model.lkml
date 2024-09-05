@@ -1206,6 +1206,14 @@ explore: dim_third_parties {
     relationship: many_to_one
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
+
+  join: fact_third_party_liabilities_calendar {
+    view_label: "Third Party Liabitities Calendar"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_third_parties.third_party_id} = ${fact_third_party_liabilities_calendar.third_party_id} ;;
+  }
+
 }
 
 explore: fact_employee_payroll_taxes {
