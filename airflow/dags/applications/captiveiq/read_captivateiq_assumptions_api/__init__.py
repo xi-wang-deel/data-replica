@@ -9,6 +9,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     drop_table,
     load_delta_table,
     insert_delta_data,
+    add_new_api_cols
 )
 import logging
 import os
@@ -26,6 +27,7 @@ default_args = {
 
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+schema = "api"
 assumptions_delta_cols = {
     "id": "varchar",
     "object": "varchar",
@@ -74,28 +76,46 @@ def main():
     )
 
     @task
-    def create_main_table():
+    def create_main_table(ti):
         create_table(
             db=raw_db,
-            schema="api",
+            schema=schema,
             table_name=table_name,
             cols_dict=assumptions_cols,
             drop_first=True,
         )
 
+        add_new_api_cols(
+            ti=ti,
+            database=raw_db,
+            schema=schema,
+            table_name=table_name,
+            csv_headers_task="get_data",
+            csv_headers_xcom_key="csv_headers"
+        )
+
     @task
-    def create_delta_table():
+    def create_delta_table(ti):
         create_table(
             db=raw_db,
-            schema="api",
+            schema=schema,
             table_name=f"{table_name}_delta",
             cols_dict=assumptions_delta_cols,
             drop_first=True,
         )
 
+        add_new_api_cols(
+            ti=ti,
+            database=raw_db,
+            schema=schema,
+            table_name=f"{table_name}_delta",
+            csv_headers_task="get_data",
+            csv_headers_xcom_key="csv_headers"
+        )
+
     @task
     def load_delta(ti):
-        load_delta_table(task_id="get_data", ti=ti)
+        load_delta_table(task_id="get_data", ti=ti, key="sql_copy")
 
     @task
     def merge_data():
@@ -103,7 +123,7 @@ def main():
 
     @task
     def drop_delta():
-        drop_table(db=raw_db, schema="api", table_name=f"{table_name}_delta")
+        drop_table(db=raw_db, schema=schema, table_name=f"{table_name}_delta")
 
     @task
     def end_task():
