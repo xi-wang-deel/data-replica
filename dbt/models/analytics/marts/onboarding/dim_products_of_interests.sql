@@ -16,16 +16,16 @@ core_product as (
     select
         organization_id,
         case
-            when contract_type_group = 'gp' then 'GLOBAL_PAYROLL'
-            when contract_type_group = 'ic' then 'CONTRACTOR_MANAGEMENT'
-            when contract_type_group = 'eor' then 'EMPLOYER_OF_RECORD'
-            when contract_type_group = 'peo' then 'PEO'
+            when contract_type_main = 'gp' then 'GLOBAL_PAYROLL'
+            when contract_type_main = 'ic' then 'CONTRACTOR_MANAGEMENT'
+            when contract_type_main = 'eor' then 'EMPLOYER_OF_RECORD'
+            when contract_type_main = 'peo' then 'PEO'
         end as product_activated,
         min(activated_at::date) as first_time_product_activated
     from
         {{ ref('int_all_contracts_activity') }}
     where
-        contract_type_group in ('gp', 'ic', 'eor', 'peo')
+        contract_type_main in ('gp', 'ic', 'eor', 'peo')
         and
         activated_at is not null
     group by
@@ -36,11 +36,11 @@ deel_hr as (
     select
         organization_id,
         'DEEL_HR' as product_activated,
-        min(setup_date::date) as first_activation
+        min(reporting_date::date) as first_activation
     from
-        {{ ref('deel_hr_activation') }}
+        {{ ref('int_organization_deelhr_daily') }}
     where
-        setup_date is not null
+        has_setup_moment_on_date
     group by
         1, 2
 ),

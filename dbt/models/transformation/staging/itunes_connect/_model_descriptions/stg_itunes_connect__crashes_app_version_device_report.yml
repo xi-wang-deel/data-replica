@@ -1,0 +1,33 @@
+version: 2
+
+models:
+    - name: stg_itunes_connect__crashes_app_version_device_report
+      config:
+        group: deelhr_engage_onboarding
+      description: |
+        
+        Table containing crashes of the mobile app on the App store
+
+      columns:
+        - name: unique_key
+          description: |
+            {{ doc("stg_itunes_connect__crashes_app_version_device_report__unique_key") }}
+          data_tests:
+            - unique
+            - not_null
+
+        - name: app_version
+          description: |
+            {{ doc("stg_itunes_connect__crashes_app_version_device_report__app_version") }}
+
+        - name: crashes
+          description: |
+            {{ doc("stg_itunes_connect__crashes_app_version_device_report__crashes") }}
+
+        - name: device
+          description: |
+            {{ doc("stg_itunes_connect__crashes_app_version_device_report__device") }}
+
+        - name: report_date
+          description: |
+            {{ doc("stg_itunes_connect__crashes_app_version_device_report__report_date") }}

@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: google_play
+    schema: google_play
+    database: RAW
+    tables:
+      - name: reviews
+      - name: stats_installs_overview
+      - name: stats_crashes_overview

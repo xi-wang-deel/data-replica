@@ -1,0 +1,22 @@
+version: 2
+
+models:
+    - name: stg_google_play__stats_crashes_overview
+      config:
+        group: deelhr_engage_onboarding
+      description: |
+        
+        Table that contains crashes of the App on the Google Play Store
+
+      columns:
+
+        - name: daily_crashes
+          description: |
+            {{ doc("stg_google_play__stats_crashes_overview__daily_crashes") }}
+
+        - name: report_date
+          description: |
+            {{ doc("stg_google_play__stats_crashes_overview__report_date") }}
+          data_tests:
+            - unique
+            - not_null

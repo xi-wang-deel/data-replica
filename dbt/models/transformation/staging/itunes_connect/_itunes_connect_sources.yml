@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: itunes_connect
+    schema: itunes_connect
+    database: RAW
+    tables:
+      - name: downloads_source_type_device_report
+      - name: review
+      - name: usage_app_version_source_type_report
+      - name: crashes_app_version_device_report

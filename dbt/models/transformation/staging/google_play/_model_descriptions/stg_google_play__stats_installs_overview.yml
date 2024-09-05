@@ -1,0 +1,29 @@
+version: 2
+
+models:
+    - name: stg_google_play__stats_installs_overview
+      config:
+        group: deelhr_engage_onboarding
+      description: |
+        
+        Table that contains installs of the App on the Google Play Store
+
+      columns:
+        - name: install_events
+          description: |
+            {{ doc("stg_google_play__stats_installs_overview__install_events") }}
+
+        - name: uninstall_events
+          description: |
+            {{ doc("stg_google_play__stats_installs_overview__uninstall_events") }}
+
+        - name: update_events
+          description: |
+            {{ doc("stg_google_play__stats_installs_overview__update_events") }}
+
+        - name: report_date
+          description: |
+            {{ doc("stg_google_play__stats_installs_overview__report_date") }}
+          data_tests:
+            - unique
+            - not_null

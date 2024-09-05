@@ -20,6 +20,11 @@ with final as (
         payment_transaction_id,
         transaction_id,
         withdrawal_id,
+        platform,
+        device,
+        operating_system,
+        device_screen_height,
+        device_screen_width,
         created_at,
         updated_at,
         case

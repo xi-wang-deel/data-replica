@@ -56,6 +56,18 @@ models:
         description: |
           {{ doc("stg_deel_public__profile_events__type") }}
 
+      - name: platform
+        description: |
+          {{ doc("stg_deel_public__profile_events__platform") }}
+
+      - name: device_screen_height
+        description: |
+          {{ doc("stg_deel_public__profile_events__device_screen_height") }}
+
+      - name: device_screen_width
+        description: |
+          {{ doc("stg_deel_public__profile_events__device_screen_width") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_public__profile_events__created_at") }}

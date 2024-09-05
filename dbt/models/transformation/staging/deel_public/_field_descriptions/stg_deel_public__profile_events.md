@@ -48,6 +48,18 @@ event value derived from payload; present
 Type of the change
 {% enddocs %}
 
+{% docs stg_deel_public__profile_events__platform %}
+only for logins, did the user log in using the app or web
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__device_screen_height %}
+what is the height of the device the user logged in with
+{% enddocs %}
+
+{% docs stg_deel_public__profile_events__device_screen_width %}
+what is the width of the device the user logged in with
+{% enddocs %}
+
 {% docs stg_deel_public__profile_events__created_at %}
 created at timestamp
 {% enddocs %}

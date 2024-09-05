@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_itunes_connect__downloads_source_type_report
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      
+      Table containing user downloads of the mobile app on the App Store
+
+    columns:
+      - name: device
+        description: |
+          {{ doc("stg_itunes_connect__downloads_source_type_report__device") }}
+
+      - name: first_time_downloads
+        description: |
+          {{ doc("stg_itunes_connect__downloads_source_type_report__first_time_downloads") }}
+
+      - name: redownloads
+        description: |
+          {{ doc("stg_itunes_connect__downloads_source_type_report__redownloads") }}
+
+      - name: source_type
+        description: |
+          {{ doc("stg_itunes_connect__downloads_source_type_report__source_type") }}
+
+      - name: total_downloads
+        description: |
+          {{ doc("stg_itunes_connect__downloads_source_type_report__total_downloads") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("stg_itunes_connect__downloads_source_type_report__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: report_date
+        description: |
+          {{ doc("stg_itunes_connect__downloads_source_type_report__report_date") }}

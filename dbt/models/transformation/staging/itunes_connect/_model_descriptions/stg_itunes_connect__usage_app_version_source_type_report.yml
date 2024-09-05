@@ -1,0 +1,34 @@
+version: 2
+
+models:
+
+    - name: stg_itunes_connect__usage_app_version_source_type_report
+      config:
+        group: deelhr_engage_onboarding
+      description: |
+        
+        Table containing the usage of the mobile app on the App Store
+
+      columns:
+        - name: app_version
+          description: |
+            {{ doc("stg_itunes_connect__usage_app_version_source_type_report__app_version") }}
+
+        - name: deletions
+          description: |
+            {{ doc("stg_itunes_connect__usage_app_version_source_type_report__deletions") }}
+
+        - name: source_type
+          description: |
+            {{ doc("stg_itunes_connect__usage_app_version_source_type_report__source_type") }}
+
+        - name: unique_key
+          description: |
+            {{ doc("stg_itunes_connect__usage_app_version_source_type_report__unique_key") }}
+          data_tests:
+            - unique
+            - not_null
+
+        - name: report_date
+          description: |
+            {{ doc("stg_itunes_connect__usage_app_version_source_type_report__report_date") }}

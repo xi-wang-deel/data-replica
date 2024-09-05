@@ -10,6 +10,7 @@ transformation,dbt/models/transformation/intermediate,engage,engage
 transformation,dbt/models/transformation/intermediate,fintech,fintech
 transformation,dbt/models/transformation/intermediate,marketing,marketing
 transformation,dbt/models/transformation/intermediate,mobility,mobility
+transformation,dbt/models/transformation/intermediate,mobile_app,mobile_app
 transformation,dbt/models/transformation/intermediate,onboarding,onboarding
 transformation,dbt/models/transformation/intermediate,ops,ops
 transformation,dbt/models/transformation/intermediate,payroll,payroll

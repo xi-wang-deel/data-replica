@@ -1,0 +1,49 @@
+version: 2
+
+models:
+    - name: int_mobile_app__daily_metrics
+      config:
+        group: deelhr_engage_onboarding
+      description: |
+        
+        Table that unions all the core metrics from the App Store and the Google Play Store
+
+      columns:
+        - name: total_rating
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__total_rating") }}
+
+        - name: date
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__date") }}
+
+        - name: number_crashes
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__number_crashes") }}
+
+        - name: number_downloads
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__number_downloads") }}
+
+        - name: number_logins
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__number_logins") }}
+
+        - name: number_reviews
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__number_reviews") }}
+
+        - name: number_uninstalls
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__number_uninstalls") }}
+
+        - name: store
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__store") }}
+
+        - name: unique_key
+          description: |
+            {{ doc("int_mobile_app__daily_metrics__unique_key") }}
+          data_tests:
+            - unique
+            - not_null
