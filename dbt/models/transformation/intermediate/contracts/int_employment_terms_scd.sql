@@ -33,9 +33,7 @@ with employment_term_base as (
         annualized_earnings_usd,
         min(employment_term_effective_date) as effective_from
     from {{ ref('int_employment_terms') }}
-    where
-        job_title is not null
-        and employment_term_effective_date <= current_date
+    where employment_term_effective_date <= current_date
     group by all
     qualify row_number() over (partition by contract_id, effective_from order by is_active_employment_term desc) = 1
 ),

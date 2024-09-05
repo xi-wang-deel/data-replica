@@ -12,9 +12,21 @@
 /*
     CTEs with data sources
  */
+with contracts as (
+    select
+        contract_oid,
+        contract_id,
+        status as contract_status,
+        hris_profile_id,
+        contract_type_main,
+        contract_type,
+        completion_date::date as completion_date,
+        completed_at::date as actual_end_date
+    from {{ ref('stg_deel_public__contract') }}
+),
 
 /* MAIN SOURCE WITH ACTIVE EMPLOYMENT TERM FOR ALL CONTRACTS: HRIS, PEO, GP, IC AND EOR */
-with base_hris_employments as ( --one row per contract / hris_employment_id
+base_hris_employments as ( --one row per contract / hris_employment_id
     select
         s_hc.hris_compensation_id,
         s_he.hris_employment_id,
@@ -37,20 +49,23 @@ with base_hris_employments as ( --one row per contract / hris_employment_id
     from {{ ref('stg_deel_public__hris_employments') }} as s_he
         left join {{ ref('stg_deel_public__hris_compensations') }} as s_hc
             on s_he.hris_employment_id = s_hc.hris_employment_id
-    where s_hc.compensation_type = 'MAIN'
-),
-
-contracts as (
-    select
-        contract_oid,
-        contract_id,
-        status as contract_status,
-        hris_profile_id,
-        contract_type_main,
-        contract_type,
-        completion_date::date as completion_date,
-        completed_at::date as actual_end_date
-    from {{ ref('stg_deel_public__contract') }}
+        inner join contracts as c
+            on s_he.contract_oid = c.contract_oid
+    /*  Accepting NULL in compensation_type because some contracts are missing from hris_compensations but not from hris_employments
+        Most of PAYG milestones (IC) contracts match the case above with only 0.3% having a record in compensation table
+     */
+    where
+        (
+            s_hc.compensation_type = 'MAIN'
+            or s_hc.compensation_type is null
+            or (s_hc.compensation_type = 'VARIABLE' and c.contract_type in ('payg_tasks', 'payg_milestones', 'pay_as_you_go_time_based'))
+        )
+    /* temporary solution to only get one records from hris_compensations
+        for contract_type in ('payg_tasks', 'payg_milestones', 'pay_as_you_go_time_based')with MAIN and VARIABLE compensation
+        The only calculation for salary/compensation/earning for these contract types comes from invoice
+        therefore the rate and scale from hris_compensations they are not being used in this code
+     */
+    qualify row_number() over (partition by s_he.contract_oid order by 1) = 1
 ),
 
 /* ALL EMPLOYMENT TERMS FOR EOR, GP AND PEO */
@@ -303,22 +318,20 @@ non_eor_annualized_comp as ( -- hourly EOR contracts have annual comp in public.
             when compensation_scale = 'monthly' then round(12 * compensation_rate, 2) --1y= 12 months
             when compensation_scale = 'weekly' then round(52.143 * compensation_rate, 2) --1y= 52.143 weeks
             when compensation_scale = 'annual' then compensation_rate
-            when compensation_scale = 'hourly' then
-                case
-                    when contract_type = 'ongoing_time_based' --ongoing_time_based contract type has a fixed rate based in payment_frequency instead of the compensation_scale
-                        then
-                            case
-                                when
-                                    (payment_cycle_scale = 'biweekly' or payment_cycle_scale = 'semimonthly')
-                                    then round(52.143 / 2 * compensation_rate, 2)
-                                when payment_cycle_scale = 'monthly' then round(12 * compensation_rate, 2)
-                            end --custom scale
-                    when contract_type = 'pay_as_you_go_time_based' then round(5 * 8 * 52.143 * compensation_rate, 2) --defined with salary insights team to fix the value to be 5days*8hours*52.143weeks of work per year
-                end
+            when contract_type = 'ongoing_time_based'
+                then --ongoing_time_based contract type has a fixed rate based in payment_frequency instead of the compensation_scale
+                    case
+                        when (payment_cycle_scale = 'biweekly' or payment_cycle_scale = 'semimonthly')
+                            then round(52.143 / 2 * compensation_rate, 2)
+                        when payment_cycle_scale = 'monthly'
+                            then round(12 * compensation_rate, 2)
+                    end
+            when compensation_scale = 'hourly' and contract_type = 'pay_as_you_go_time_based'
+                then round(5 * 8 * 52.143 * compensation_rate, 2) --defined with salary insights team to fix the value to be 5days*8hours*52.143weeks of work per year
         end as annualized_compensation_estimated
 
     from employment_terms
-    where concat(contract_type_main, '-', compensation_scale) != 'eor-hourly'
+    where concat(contract_type_main, '-', coalesce(compensation_scale, '')) != 'eor-hourly'
 ),
 
 hourly_eor_annualized_comp as (
@@ -371,43 +384,44 @@ compensation_local_and_usd as (
     Annualized earnings was created to estimate the annual compensation for PAYG based in invoice and compare with the value based in their rates
  */
 
+base_invoices as (
+    select
+        contract_id,
+        status,
+        paid_at,
+        amount,
+        amount_usd,
+        type
+    from {{ ref('base_invoices') }}
+    where status = 'paid'
+),
+
 last_paid_invoice as (
     select
         contract_id,
         max(paid_at) as last_invoice_paid_at
-    from {{ ref('base_invoices') }}
-    where status = 'paid'
+    from base_invoices
     group by contract_id
 ),
 
 avg_invoices as (
     select
         i.contract_id,
-        avg(i.amount) as avg_paid_invoice,
-        avg(i.amount_usd) as avg_paid_invoice_usd
-    from {{ ref('base_invoices') }} as i
+        sum(i.amount) / 3 as avg_paid_invoice,
+        sum(i.amount_usd) / 3 as avg_paid_invoice_usd
+    from base_invoices as i
         inner join last_paid_invoice as lpi
             on i.contract_id = lpi.contract_id
         left join contracts as c
             on i.contract_id = c.contract_id
     where
         c.contract_type in ('payg_tasks', 'payg_milestones', 'pay_as_you_go_time_based')
-        -- getting all paid invoices in the last 3 months for each contract
+        -- PAYMENT invoice type is the invoice to pay the PAYG contracts
+        and i.type = 'PAYMENT'
+        -- getting all paid invoices in the last 3 months from the last paid invoice for each contract
         and date_trunc(month, i.paid_at) between date_trunc(month, lpi.last_invoice_paid_at)
         - interval '2 MONTH' and date_trunc(month, lpi.last_invoice_paid_at)
     group by i.contract_id
-),
-
-annualized_earnings as (
-    select distinct
-        e.unique_key,
-        /* getting the monthly avg invoice based in the avg of all invoices in the contract's last three months */
-        invoices.avg_paid_invoice / 3 as avg_paid_invoice,
-        invoices.avg_paid_invoice_usd / 3 as avg_paid_invoice_usd
-    from employment_terms as e
-        left join avg_invoices as invoices
-            on e.contract_id = invoices.contract_id
-
 ),
 
 final as (
@@ -448,8 +462,8 @@ final as (
         compensation.compensation_rate_usd,
         compensation.annualized_compensation_estimated_usd,
         /* Annual earnings will be the annual compensation for non-PAYG contracts */
-        round(coalesce(earnings.avg_paid_invoice * 12, compensation.annualized_compensation_estimated), 2) as annualized_earnings,
-        round(coalesce(earnings.avg_paid_invoice_usd * 12, compensation.annualized_compensation_estimated_usd), 2) as annualized_earnings_usd,
+        round(coalesce(avg_invoices.avg_paid_invoice * 12, compensation.annualized_compensation_estimated), 2) as annualized_earnings,
+        round(coalesce(avg_invoices.avg_paid_invoice_usd * 12, compensation.annualized_compensation_estimated_usd), 2) as annualized_earnings_usd,
 
         -- Booleans
         coalesce(employment_terms.is_primary, false) as is_primary,
@@ -470,8 +484,8 @@ final as (
     from employment_terms
         left join compensation_local_and_usd as compensation
             on employment_terms.unique_key = compensation.unique_key
-        left join annualized_earnings as earnings
-            on employment_terms.unique_key = earnings.unique_key
+        left join avg_invoices
+            on employment_terms.contract_id = avg_invoices.contract_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on employment_terms.client_legal_entity_id = le.legal_entity_id
         left join {{ ref('stg_dbt_machine_learning__contract_jobtitle_cleaned') }} as cjc

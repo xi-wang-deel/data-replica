@@ -1,4 +1,4 @@
-# int_employment_terms
+# int_employment_terms_scd
 
 {% docs int_employment_terms_scd__effective_from %}
 Date when the information on the employment term row becomes valid
