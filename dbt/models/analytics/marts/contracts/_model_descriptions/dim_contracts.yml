@@ -1165,3 +1165,7 @@ models:
       - name: bank_details_completed_date
         description: |
           {{ doc("int_contract_milestone_dates__bank_details_completed_date") }}
+
+      - name: contract_fields_skip_reasons
+        description: |
+          {{ doc("int_contracts__contract_fields_skip_reasons") }}

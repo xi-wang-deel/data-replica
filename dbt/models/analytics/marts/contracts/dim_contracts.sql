@@ -80,6 +80,7 @@ with final as (
         contracts.has_required_docs,
         contracts.is_latest_contract_for_worker,
         contracts.is_usp_embedded_contract,
+        contracts.contract_fields_skip_reasons,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.

@@ -462,3 +462,7 @@ For GP contracts, this is the client_legal_entity_id.
 For EOR contracts, this is the eor_legal_entity_id.
 {% enddocs %}
 
+{% docs int_contracts__contract_fields_skip_reasons %}
+Reasons to skip the fields during contract creation flow entered in the admin platform.
+{% enddocs %}
+

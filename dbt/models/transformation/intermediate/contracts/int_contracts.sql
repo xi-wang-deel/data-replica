@@ -356,8 +356,6 @@ mobility_flags as (
     group by 1
 ),
 
-/* CTE created to merge the PR#11335.
-    Isin will will work on it in a later PR  */
 int_contract_payment_aggregates as (
     select
         contract_id,
@@ -373,6 +371,16 @@ int_contract_payment_aggregates as (
         is_parent_invoice
     from {{ ref('int_contract_payment_aggregates') }}
     qualify row_number() over (partition by contract_id order by cycle_start_date desc) = 1
+),
+
+contract_field_skip_reasons as (
+    select
+        c.contract_id,
+        array_agg(distinct flattened_json.key::string) as contract_fields_skip_reasons
+    from {{ ref('stg_deel_public__contract') }} as c,
+        lateral flatten(input => c.data:additionalInfo) as flattened_json
+    where flattened_json.value:skipReason is not null
+    group by 1
 ),
 
 final as (
@@ -441,7 +449,6 @@ final as (
                 and embedded.has_embedded_payroll_enabled = true then 'usp'
             else bucm.primary_product_code
         end as primary_product_code,
-
         contracts.state,
         contracts.country,
         coalesce(et.country, eor_contracts.employment_country) as employment_country,
@@ -462,6 +469,7 @@ final as (
         lcpw.is_latest_contract_for_worker,
         iff(contracts.contract_type_main = 'gp' and embedded.payroll_legal_entity_id is not null, embedded.has_embedded_payroll_enabled, false)
             as is_usp_embedded_contract,
+        sr.contract_fields_skip_reasons,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
@@ -844,6 +852,8 @@ final as (
             on contracts.client_legal_entity_id = embedded.payroll_legal_entity_id
         left join mobility_flags as mobility_rev
             on contracts.contract_id = mobility_rev.contract_id
+        left join contract_field_skip_reasons as sr
+            on contracts.contract_id = sr.contract_id
 
         -- Joins on Intermediate Models
         left join {{ ref('int_contract_milestone_dates') }} as milestones
