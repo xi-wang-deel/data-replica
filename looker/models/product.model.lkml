@@ -26,6 +26,7 @@ include: "../views/dbt_contracts/base/*.view.lkml"
 include: "../views/dbt_core/*/*.view.lkml"
 include: "../views/dbt_core/*/*.view.lkml"
 include: "../views/dbt_marketing/*/*.view.lkml"
+include: "../views/dbt_mobile_app/*/*.view.lkml"
 
 
 ################
@@ -1141,6 +1142,17 @@ explore: contract {
       relationship: one_to_one
     }
 }
+
+explore: mobile_app_metrics {
+  from: mobile_app_metrics_daily
+  view_label: "Daily Mobile App Metrics"
+}
+
+explore: mobile_app_ratings {
+  from: mobile_app_ratings
+  view_label: "Mobile App Ratings"
+}
+
 
 explore: users_activity {
   from: fact_user_daily

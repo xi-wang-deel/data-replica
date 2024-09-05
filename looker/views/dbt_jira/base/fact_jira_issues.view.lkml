@@ -3172,7 +3172,7 @@ dimension_group: sla_starting_timer{
     type: string
     label: "Visa Country"
     group_label: "Global Mobility"
-    sql: ${TABLE}.gm_country" ;;
+    sql: ${TABLE}.gm_country ;;
     description: "Country for visa being serviced by GM"
   }
 
