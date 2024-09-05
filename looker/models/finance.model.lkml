@@ -13,7 +13,10 @@ include: "../views/dbt_finance/base/fintech__margin_payin.view.lkml"
 include: "../views/dbt_finance/base/fintech_payout_payslip.view.lkml"
 include: "../views/dbt_finance/base/intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/base/monthly_fintech_margin.view.lkml"
+include: "../views/dbt_finance/base/rpt_fintech_revenue_monthly_rev_stream_diff.view.lkml"
+include: "../views/dbt_finance/base/rpt_fintech_revenue_monthly_org_contract.view.lkml"
 include: "../views/dbt_finance/base/fintech_margin_all_payin.view.lkml"
+
 
 include: "../views/dbt_finance/refined/+contractor_withdrawals_fintech_margin.view.lkml"
 include: "../views/dbt_finance/refined/+contractor_balances_daily.view.lkml"
@@ -23,6 +26,8 @@ include: "../views/dbt_finance/refined/+fintech__margin_payin.view.lkml"
 include: "../views/dbt_finance/refined/+fintech_payout_payslip.view.lkml"
 include: "../views/dbt_finance/refined/+intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/refined/+monthly_fintech_margin.view.lkml"
+include: "../views/dbt_finance/refined/+rpt_fintech_revenue_monthly_rev_stream_diff.view.lkml"
+include: "../views/dbt_finance/refined/+rpt_fintech_revenue_monthly_org_contract.view.lkml"
 include: "../views/dbt_finance/refined/+fintech_margin_all_payin.view.lkml"
 
 # fact_invoices include
@@ -142,6 +147,18 @@ explore: fintech_child_invoices {
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_finance/monthly_fintech_margin.md"
   label: "Fintech Child Invoices"
   view_label: "» Fintech Child Invoices"
+}
+
+explore: rpt_fintech_revenue_monthly_rev_stream_diff {
+  description: ""
+  label: "Finance | Fintech Pay-in Revenue per Rev Stream"
+  view_label: "» Fintech Pay-in Revenue per Rev Stream"
+}
+
+explore: rpt_fintech_revenue_monthly_org_contract {
+  description: ""
+  label: "Finance | Fintech Pay-in Revenue Org Contract"
+  view_label: "» Fintech Pay-in Revenue per Org Contract"
 }
 
 # VALUE FORMATS
