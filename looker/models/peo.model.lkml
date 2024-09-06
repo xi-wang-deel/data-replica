@@ -12,6 +12,7 @@ include: "../views/dbt_deel_peo/base/peo_benefit_groups.view.lkml"
 include: "../views/dbt_deel_peo/base/peo_organization_applications.view.lkml"
 include: "../views/dbt_deel_peo/base/prism_resource_requests.view.lkml"
 include: "../views/dbt_deel_peo/base/fact_peo_user_events_pivoted.view.lkml"
+include: "../views/dbt_deel_peo/base/fact_peo_contract_changelog.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
@@ -137,5 +138,11 @@ explore: peo_contracts {
     view_label: "PEO Onboarding Manager"
     relationship: many_to_one
     sql_on: ${salesforce_accounts.peo_obm_id} = ${account_peo_onboarding_manager.user_id} ;;
+  }
+
+  join: peo_contract_changelog {
+    from: fact_peo_contract_changelog
+    relationship: one_to_many
+    sql_on: ${peo_contracts.deel_contract_id} = ${peo_contract_changelog.contract_id} ;;
   }
 }

@@ -1036,13 +1036,6 @@ view: peo_contracts {
     sql: ${TABLE}.termination_desired_contract_end_date ;;
   }
 
-  dimension: previous_address {
-    type: string
-    group_label: "Employee details"
-    description: "Previous address of contract"
-    sql: ${TABLE}.previous_address ;;
-  }
-
   dimension_group: address_updated {
     type: time
     group_label: "Employee details"
@@ -1281,7 +1274,7 @@ view: peo_contracts {
     description: "Timestamp when services are selected for the PEO contract"
     sql: ${TABLE}.services_selected_timestamp ;;
   }
-  
+
   dimension_group: prism_contract_status_started_at {
     type: time
     timeframes: [
