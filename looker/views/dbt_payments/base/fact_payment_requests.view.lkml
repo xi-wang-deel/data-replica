@@ -533,7 +533,7 @@ view: fact_payment_requests {
     type: count_distinct
     description: "Distinct count of request id where manual_psp is not null, marked as Paid by Ops"
     sql: ${request_id}  ;;
-    filters: [manual_psp: "-NULL"]
+    filters: [external_id: "NULL"]
     drill_fields: [detail*]
   }
 
@@ -548,7 +548,7 @@ view: fact_payment_requests {
     type: count_distinct
     description: "Distinct count of package id where manual_psp is not null, marked as Paid by Ops"
     sql: ${package_id}  ;;
-    filters: [manual_psp: "-NULL"]
+    filters: [external_id: "NULL"]
     drill_fields: [detail*]
   }
 
