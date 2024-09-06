@@ -668,6 +668,12 @@ view: dim_organization {
     sql: ${TABLE}."COUNT_PROFILES_W_EQUITY" ;;
   }
 
+  dimension: count_profiles_eligible_for_equity {
+    type: number
+    group_label: "3) Contract Dimensions"
+    sql: ${TABLE}.count_profiles_eligible_for_equity ;;
+  }
+
   #}
 
   ##################

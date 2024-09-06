@@ -410,6 +410,11 @@ explore: dim_deel_engage_cs_onboarding_organizations {
   }
 }
 
+explore: fact_hris_profile_monthly {}
+
+explore: dim_hris_profiles {}
+
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }

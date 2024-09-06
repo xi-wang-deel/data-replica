@@ -1227,6 +1227,8 @@ explore: provided_equipments {
   }
 }
 
+explore: dim_equities {}
+
 explore: equities {
   view_label: "» Equities"
   join: equities_with_contracts {

@@ -38,6 +38,7 @@ view: equity_organization_agreements {
   dimension: equity_organization_agreement_id {
     group_label: "Equity organization agreement"
     type: number
+    primary_key: yes
     sql: ${TABLE}.equity_organization_agreement_id ;;
     description: "PK of the table"
   }
@@ -109,7 +110,6 @@ view: equity_organization_agreements {
     type: time
     group_label: "Equity organization agreement"
     timeframes: [
-      raw,
       time,
       date,
       week,
@@ -125,7 +125,6 @@ view: equity_organization_agreements {
     type: time
     group_label: "Equity organization agreement"
     timeframes: [
-      raw,
       time,
       date,
       week,
@@ -141,7 +140,6 @@ view: equity_organization_agreements {
     type: time
     group_label: "Equity organization agreement"
     timeframes: [
-      raw,
       time,
       date,
       week,
@@ -157,7 +155,6 @@ view: equity_organization_agreements {
     type: time
     group_label: "Equity organization agreement"
     timeframes: [
-      raw,
       time,
       date,
       week,
