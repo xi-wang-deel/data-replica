@@ -62,6 +62,10 @@ models:
         description: |
           {{ doc("deel_public_shield_sow__setup_fee") }}
 
+      - name: minimum_platform_fee
+        description: |
+          {{ doc("deel_public_shield_sow__minimum_platform_fee") }}
+
       - name: sow_created_at
         description: |
           {{ doc("deel_public_shield_sow__sow_created_at") }}

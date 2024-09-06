@@ -28,6 +28,7 @@ with final as (
         platformfee as platform_fee,
         additionalfee as additional_fee,
         setupfee as setup_fee,
+        minimum_platform_fee,
 
         -- Booleans
 

@@ -210,8 +210,8 @@ google_sheet_overrides as (
         om.owner_email as credited_owner_email,
         om.owner_manager_sfdc as credited_owner_manager,
         om.owner_current_manager_email_deelhr as credited_owner_current_manager_email_deelhr,
-        om.credited_owner_job_title,
         la.crediting_role,
+        om.credited_owner_job_title,
         coalesce(
             la.credit_status,
             case

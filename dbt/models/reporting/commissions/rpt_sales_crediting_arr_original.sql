@@ -42,7 +42,7 @@ rev_gp as (select * from {{ ref('rev_gp') }}),
 
 rev_peo as (select * from {{ ref('rev_peo') }}),
 
-shieldsows as (select * from {{ source('deel_public','shieldsows') }}),
+shieldsows as (select * from {{ ref('stg_deel_public__shield_sow') }}),
 
 rpt_account_attribution_daily as (select * from {{ ref('rpt_account_attribution_daily') }}),
 
@@ -83,14 +83,13 @@ pricing as ( -- Gets the pricing details on Org or Team level
 shield_pricing as ( -- Gets the SHD pricing per Shield MSA Contract
     select
         smd.contract_id as shield_msa_contract_id,
-        sw.platformfeetype as platform_fee_type,
-        sw.platformfee as platform_fee,
+        sw.platform_fee_type,
+        sw.platform_fee,
         sw.minimum_platform_fee
     from stg_deel_public__shield_msa_data as smd
         inner join shieldsows as sw
-            on smd.shield_msa_datum_id = sw.shieldmsadatumid
-    where not sw._fivetran_deleted
-    qualify rank() over (partition by sw.shieldmsadatumid order by sw.createdat desc) = 1
+            on smd.shield_msa_datum_id = sw.shield_msa_datum_id
+    qualify rank() over (partition by sw.shield_msa_datum_id order by sw.sow_created_at desc) = 1
 ),
 
 shield_deposit as ( -- Retrives each Shield contract first deposit amount and date
@@ -887,6 +886,7 @@ original as (
         om.owner_current_manager_email_deelhr as credited_owner_manager_email_deelhr,
         om.credited_owner_job_title,
         case
+            when om.crediting_role = 'Expansion' then 'Expansion'
             when original_credited_owner_id is not null and do.crediting_window_start is null
                 then 'New' -- When crediting window haven't started yet - applicable for HRIS
             when do.crediting_window_end is null

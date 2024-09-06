@@ -48,6 +48,10 @@ Amount of the additional fee
 Amount of the set up fee
 {% enddocs %}
 
+{% docs deel_public_shield_sow__minimum_platform_fee %}
+Minimum amount of the platform fee
+{% enddocs %}
+
 {% docs deel_public_shield_sow__sow_created_at %}
 Timestamp of creation of the SOW
 {% enddocs %}
