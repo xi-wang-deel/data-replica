@@ -1,5 +1,5 @@
 import os
-import logging as log
+import logging
 from datetime import datetime, timedelta
 from airflow.decorators import dag, task
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
@@ -11,6 +11,8 @@ from looker_api.looker_query_runner.utils.looker_history import (
     prepare_query,
     apply_schema_changes,
 )
+
+log = logging.getLogger("airflow.task")
 
 default_args = {
     "owner": get_owner("data_platform"),
@@ -87,7 +89,7 @@ def looker_history_dag():
             start_date = context["data_interval_start"].strftime("%Y-%m-%d %H:%M:%S")
             end_date = context["data_interval_end"].strftime("%Y-%m-%d %H:%M:%S")
             query_filter = f"{start_date} to {end_date}"
-            log.info("QUERY FILTER:", query_filter)
+            log.info(f"QUERY FILTER: {query_filter}")
             qry = prepare_query(query_filter)
             func_kwargs["body"] = qry
             looker_qry_runner = LookerRunInlineQuery(func, func_kwargs, table_name)

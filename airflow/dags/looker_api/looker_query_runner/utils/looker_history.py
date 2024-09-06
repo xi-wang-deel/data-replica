@@ -4,7 +4,7 @@ import json
 from io import StringIO
 from datetime import datetime, timedelta
 from dateutil.parser import parse
-import logging as log
+import logging
 from deel_custom_packages.utils.looker_utils import DeelLooker
 from deel_custom_packages.utils.aws_utils import prep_copy_file, S3Interface
 from deel_custom_packages.utils.snowflake_utils import (
@@ -13,7 +13,25 @@ from deel_custom_packages.utils.snowflake_utils import (
     execute_query,
 )
 
+log = logging.getLogger(__name__)
 
+
+def get_max_field_size_limit():
+    """Finds the max possible size for the CSV field."""
+    import sys
+
+    field_size_limit = sys.maxsize
+    while True:
+        try:
+            old_limit = csv.field_size_limit(field_size_limit)
+            log.info(f"Old limit: {old_limit}")
+            log.info(f"max field size limit: {field_size_limit}")
+            return field_size_limit
+        except OverflowError:
+            field_size_limit = int(field_size_limit / 10)
+
+
+csv.field_size_limit(get_max_field_size_limit())
 # TODO: Implement Backfill process!
 
 
@@ -55,6 +73,7 @@ class LookerRunInlineQuery(DeelLooker):
         path = f"/tmp/{file_name}.csv"
         with open(path, "w") as f:
             writer = csv.writer(f, escapechar="\\")
+
             writer.writerow(headers)
             writer.writerows(data)
         return path
