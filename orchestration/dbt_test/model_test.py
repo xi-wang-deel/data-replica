@@ -4,7 +4,7 @@ import logging
 import boto3
 from orchestration.utils.snowflake_utils import snowflake_connection, create_empty_dbs
 from orchestration.utils.dbt_utils import set_db_env_variables
-from orchestration.utils.github_utils import get_pr_files, exe_cmd
+from orchestration.utils.github_utils import get_pr_files, exe_cmd, get_pr_labels
 from orchestration.utils.secrets import PR_NUMBER, PROD_DBS
 
 logging.basicConfig(
@@ -65,8 +65,11 @@ def main():
                 if snapshots_str
             ]
         )
+        pr_labels = [lable["id"] for lable in get_pr_labels()]
+        extra_flags = ""
+        extra_flags += "--full-refresh" if 7422071686 in pr_labels else ""
         dbt_clone = f"dbt clone -s {models_clone} {snapshots_clone} --resource-types model --state {prod_manifest};"
-        dbt_cmd += f"dbt build -s {snapshots_str} {models_str}  --defer --state {prod_manifest}; "
+        dbt_cmd += f"dbt build {extra_flags} -s {snapshots_str} {models_str}  --defer --state {prod_manifest}; "
 
     with open(os.getenv("GITHUB_ENV"), "a") as f:
         f.write(f"DBT_CLONE_CMD={dbt_clone}\n")

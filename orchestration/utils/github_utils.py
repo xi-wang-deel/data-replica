@@ -213,3 +213,36 @@ def comment_on_pr(
         log.error(f"An error occurred: {err}")
     else:
         log.info("Comment posted successfully.")
+
+
+def get_pr_labels(
+        token: str = GITHUB_AUTH_TOKEN,
+        repo_name: str = "data",
+        pr_number: str = PR_NUMBER
+        ):
+    """
+    Function to get the labels of a pull request on GitHub.
+
+    Parameters:
+        token (str): GitHub authentication token. Defaults to GITHUB_AUTH_TOKEN from AWS Secrets.
+        repo_name (str): Name of the repository. Defaults to "data".
+        pr_number (str): Pull request number. Defaults to PR_NUMBER from github environment.
+
+    Raises:
+        HTTPError: If an HTTP error occurs during the GET request.
+        Exception: If any other error occurs during the GET request.
+    """
+    url = f"https://api.github.com/repos/letsdeel/{repo_name}/issues/{pr_number}/labels"
+    headers = {
+        "Authorization": f"token {token}",
+        "Content-Type": "application/json"
+    }
+
+    try:
+        response = requests.get(url=url, headers=headers)
+        response.raise_for_status()
+        return response.json()
+    except requests.exceptions.HTTPError as http_err:
+        log.error(f"HTTP error occurred: {http_err}")
+    except Exception as err:
+        log.error(f"An error occurred: {err}")
