@@ -549,11 +549,19 @@ view: salesforce_opportunities {
     sql: ${TABLE}."PRODUCT_CODE_LIST" ;;
   }
 
+  dimension: num_products {
+    group_label: "Opportunity Products"
+    description: "Number of primary products in total on all the opportunity's line items, excluding DHR"
+    case_sensitive: no
+    type: number
+    sql: ${TABLE}."NUM_PRODUCTS" ;;
+  }
+
   dimension: is_multiple_product {
     group_label: "Opportunity Products"
-    description: "True if the opportunity has more than one product code (e.g. EOR + GP)."
+    description: "True if the opportunity's line items have more than one primary product, excluding DHR"
     type: yesno
-    sql: CONTAINS(${TABLE}."PRODUCT_CODE_LIST", '|') ;;
+    sql: ${TABLE}."IS_MULTI_PRODUCT";;
   }
 
   dimension: eor_quantity {
@@ -1503,6 +1511,7 @@ view: salesforce_opportunities {
       competitor,
       competitor_detail,
       product_code_list,
+      num_products,
       is_multiple_product,
       eor_quantity,
       ic_quantity,
@@ -1576,6 +1585,7 @@ view: salesforce_opportunities {
       competitor,
       competitor_detail,
       product_code_list,
+      num_products,
       is_multiple_product,
       eor_quantity,
       ic_quantity,

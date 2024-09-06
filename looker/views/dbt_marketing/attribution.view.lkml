@@ -398,9 +398,9 @@ view: attribution {
 
     dimension: is_multiple_product {
       group_label: "Opportunity Details"
-      description: "True if the opportunity has more than one product code (e.g. EOR + GP)."
+      description: "True if the opportunity's line items have more than one primary product, excluding DHR"
       type: yesno
-      sql: CONTAINS(${TABLE}."PRODUCT_CODE_LIST", '|') ;;
+      sql: ${TABLE}."is_multi_product" ;;
     }
 
     dimension: qualifying_source_category {
