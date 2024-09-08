@@ -1,10 +1,12 @@
 -- int_new_business_attribution.sql
 
+
 {{ config(
-    schema = "marketing",
-    materialized = "view",
-    tags = ["salesforce"]
+   schema = 'marketing',
+   materialized = 'view',
+   tags = ['salesforce']
 ) }}
+
 
 -- Import Salesforce models
 with opportunities as (
@@ -13,23 +15,28 @@ with opportunities as (
     where opportunity_type = 'New Business'
 ),
 
+
 opportunity_line_items as (
     select * from {{ ref('int_salesforce_opportunity_line_items') }}
 ),
+
 
 accounts as (
     select * from {{ ref('stg_salesforce_deel__accounts') }}
 ),
 
+
 contacts as (
     select * from {{ ref('stg_salesforce_deel__contacts') }}
 ),
+
 
 touchpoints as (
     select *
     from {{ ref('int_attribution_touchpoints') }}
     where touchpoint_source != 'braze'
 ),
+
 
 account_opportunities as (
     select
@@ -51,6 +58,7 @@ account_opportunities as (
     group by 1, 2, 3
 ),
 
+
 -- Pick out opportunity fields
 account_conversions as (
     select
@@ -59,8 +67,8 @@ account_conversions as (
         max(iff(c.first_demo_occurred_date is not null, 1, 0)) as accounts_demo_occurred,
         max(iff(c.sales_ready_date is not null, 1, 0)) as accounts_sales_ready,
         max(iff(c.sales_working_at is not null, 1, 0)) as accounts_sales_working,
-        min(c.contact_created_at) as first_contact_created_at,
-        max(o.opportunity_created_at) as last_new_business_opportunity_created_at
+        max(o.opportunity_created_at) as last_new_business_opportunity_created_at,
+        max(coalesce(o.opportunity_created_at::date, current_date)) as attribution_window_end_date
     from
         accounts as a
         left join contacts as c
@@ -69,6 +77,7 @@ account_conversions as (
             on a.account_id = o.account_id
     group by 1
 ),
+
 
 -- Join touchpoints to conversion metrics
 touchpoints_accounts as (
@@ -81,10 +90,10 @@ touchpoints_accounts as (
         left join touchpoints as t
             on
                 ac.account_id = t.account_id
-                and t.touched_at::date between dateadd(
-                    'days', -90, ac.first_contact_created_at::date
-                ) and ac.last_new_business_opportunity_created_at::date
+                and t.touched_at::date between ac.attribution_window_end_date - interval '90 days'
+                and ac.attribution_window_end_date
 ),
+
 
 touchpoints_conversions as (
     select
@@ -92,6 +101,7 @@ touchpoints_conversions as (
         ta.touchpoint_id,
         ta.account_id,
         ta.salesforce_campaign_id,
+
 
         -- Strings
         ta.utm_medium,
@@ -104,6 +114,7 @@ touchpoints_conversions as (
         ta.touchpoint_source,
         coalesce(ao.business_unit, 'no_products') as business_unit,
         coalesce(ao.primary_product_code, 'no_products') as primary_product_code,
+
 
         -- Numerics
         ta.accounts_marketing_qualified,
@@ -118,11 +129,12 @@ touchpoints_conversions as (
         1 / coalesce(ta.num_touches, 1) as account_multiplier,
         ao.product_account_multiplier,
 
+
         -- Timestamps
         ta.touched_at,
-        ta.first_contact_created_at,
         ta.last_new_business_opportunity_created_at,
         ao.first_sales_qualified_date
+
 
     from
         touchpoints_accounts as ta
@@ -130,17 +142,19 @@ touchpoints_conversions as (
             on ta.account_id = ao.account_id
 ),
 
+
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key([
-            'touchpoint_id',
-            'account_id',
-            'business_unit',
-            'primary_product_code'
-            ]
-        ) }} as unique_key,
+       {{ dbt_utils.generate_surrogate_key([
+           'touchpoint_id',
+           'account_id',
+           'business_unit',
+           'primary_product_code'
+           ]
+       ) }} as unique_key,
         *
     from touchpoints_conversions
 )
+
 
 select * from final
