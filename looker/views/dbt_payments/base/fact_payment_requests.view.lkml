@@ -495,6 +495,8 @@ view: fact_payment_requests {
       package_name,
       package_id,
       employment_country,
+      payroll_cycle_start_month,
+      currency,
       is_package_executed_via_api,
       product,
       legal_entity_id,
