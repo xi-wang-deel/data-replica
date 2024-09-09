@@ -1,0 +1,96 @@
+"""
+Snapshot of all Snowflake Objects Daily and cleanup/archive obsolete objects
+"""
+
+from datetime import timedelta
+
+from airflow.decorators import dag, task, task_group
+from airflow.utils.dates import days_ago
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
+from deel_custom_packages.utils.os_utils import get_current_folder_name
+from dag_owners.owners import get_owner
+from deel_custom_packages.utils.slack_utils import slack
+from deel_custom_packages.utils.airflow_utils import is_prod
+import logging
+
+
+log = logging.getLogger("airflow.task")
+
+
+default_args = {
+    "owner": get_owner("data_platform"),
+    "start_date": days_ago(1),
+    "tags": ["snowflake", "cleanup", "daily"],
+    "retry_delay": timedelta(seconds=60),
+    "depends_on_past": False,
+    "catchup": False,
+    "execution_timeout": timedelta(minutes=120),
+    "on_failure_callback": slack.send_dag_failure_alert,
+    "doc_md": "README.md",
+    "params": {
+        "cleanup_dbs": ["'ANALYTICS'", "'TRANSFORMATION'", "'OUTBOUND_INTEGRATIONS'"],
+    },
+}
+
+
+@dag(
+    dag_id=get_current_folder_name(),  # snowflake_cleanup
+    schedule_interval="@daily" if is_prod() else None,
+    description="Job for Snowflake Obsolete Objects Cleanup/Backup",
+    catchup=False,
+    max_active_runs=1,
+    concurrency=1,
+    tags=["snowflake", "cleanup", "daily"],
+    default_args=default_args,
+    render_template_as_native_obj=True,
+    doc_md="README.md",
+)
+def main():
+    @task
+    def start_task():
+        """
+        Dummy task to mark the beginning of the dag
+        """
+        log.info("starting DAG run...")
+
+    create_schema = SnowflakeOperator(
+        task_id="create_schema",
+        sql="ddl/create_schema.sql",
+        snowflake_conn_id="snowflake_load_conn",
+    )
+
+    @task_group(
+        group_id="load_snapshots",
+        tooltip="This task group is responsible for loading snapshots of snowflake objects",
+    )
+    def load_snapshots():
+        load_databases = SnowflakeOperator(
+            task_id="load_databases",
+            sql="sql/load_databases_snapshots.sql",
+            snowflake_conn_id="snowflake_load_conn",
+        )
+        load_schemas = SnowflakeOperator(
+            task_id="load_schemas",
+            sql="sql/load_schemas_snapshots.sql",
+            snowflake_conn_id="snowflake_load_conn",
+        )
+
+        load_tables = SnowflakeOperator(
+            task_id="load_tables",
+            sql="sql/load_tables_snapshots.sql",
+            snowflake_conn_id="snowflake_load_conn",
+        )
+
+        load_databases >> [load_schemas, load_tables]
+
+    @task
+    def end_task():
+        """
+        Dummy task to mark the end of the dag
+        """
+        log.info("DAG run successfully.")
+
+    start_task() >> create_schema >> load_snapshots() >> end_task()
+
+
+main()

@@ -1,0 +1,15 @@
+{% set warehouse_ = "MONITORING" | default("placeholder") %}
+{% set run_id = run_id | default("placeholder") %}
+
+{% set archive_db = "snowflake_archive" | default("placeholder") %}
+{% set monitoring_schema = "raw.snowflake_monitoring" | default("placeholder") %}
+{% set snowflake_snapshot_tables_tbl = "raw.snowflake_monitoring.t_snowflake_tables" | default("placeholder") %}
+{% set snowflake_snapshot_schemas_tbl = "raw.snowflake_monitoring.t_snowflake_schemas" | default("placeholder") %}
+{% set snowflake_snapshot_databases_tbl = "raw.snowflake_monitoring.t_snowflake_databases" | default("placeholder") %}
+
+{% set snowflake_snapshot_tables_view = "raw.snowflake_monitoring.snowflake_tables" | default("placeholder") %}
+{% set snowflake_snapshot_schemas_view = "raw.snowflake_monitoring.snowflake_schemas" | default("placeholder") %}
+{% set snowflake_snapshot_databases_view = "raw.snowflake_monitoring.snowflake_databases" | default("placeholder") %}
+
+
+
