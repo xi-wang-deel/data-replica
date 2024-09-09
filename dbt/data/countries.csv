@@ -118,7 +118,7 @@ KE,KEN,Kenya,Kenya,404,Republic of Kenya,,EMEA,ROEMEA,TRUE,Kenyan Shilling,KES,4
 KI,KIR,Kiribati,Kiribati,296,Republic of Kiribati,,APAC,ANZ,TRUE,Australian Dollar,AUD,36,Low,T2,kiribati,FALSE
 KP,PRK,"Korea, Democratic People's Republic of","Korea, Democratic People's Republic of",408,Democratic People's Republic of Korea,,APAC,NASIA,FALSE,North Korean Won,KPW,408,Extreme,T2,,FALSE
 KR,KOR,"Korea, Republic of",South Korea,410,,,APAC,NASIA,TRUE,Won,KRW,410,Low,T1,south_korea,FALSE
-XK,KOS,Kosovo,Kosovo,926,Republic of Kosovo,Kosovo,EMEA,CEE & BALTICS,TRUE,Euro,EUR,978,High,,kosovo,FALSE
+XK,KOS,Kosovo,Kosovo,926,Republic of Kosovo,Kosovo,EMEA,CEE & BALTICS,TRUE,Euro,EUR,978,High,T3,kosovo,FALSE
 KW,KWT,Kuwait,Kuwait,414,State of Kuwait,,EMEA,MENA,TRUE,Kuwaiti Dinar,KWD,414,High,T5,kuwait,FALSE
 KG,KGZ,Kyrgyzstan,Kyrgyzstan,417,Kyrgyz Republic,,EMEA,CEE & BALTICS,TRUE,Som,KGS,417,High,T3,kyrgyzstan,FALSE
 LA,LAO,Lao People's Democratic Republic,Lao People's Democratic Republic,418,,,APAC,ASEAN,FALSE,Kip,LAK,418,Extreme,T2,laos,FALSE
