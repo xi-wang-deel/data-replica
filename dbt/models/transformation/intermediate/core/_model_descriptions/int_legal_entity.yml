@@ -160,3 +160,7 @@ models:
       - name: client_added_to_peo_prospect_tracker_timestamp
         description: |
           {{ doc("int_legal_entity__client_added_to_peo_prospect_tracker_timestamp") }}
+
+      - name: has_org_opted_in_ghq_for_peo
+        description: |
+          {{ doc("int_peo_prospects__has_org_opted_in_ghq") }}

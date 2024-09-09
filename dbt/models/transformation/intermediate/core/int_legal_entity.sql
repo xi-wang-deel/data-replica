@@ -126,6 +126,7 @@ final as (
         -- FE logic for missing info: https://github.com/letsdeel/admin/blob/eccd94bd4337b59eba95f8c39089c4260a567d2b/src/stores/OrganizationStore.ts,
         -- hasMissingDetailsLabel function
         le.vat_id is null or le.registration_number is null or base_org.industry is null as is_missing_information,
+        pp.has_org_opted_in_ghq as has_org_opted_in_ghq_for_peo,
 
         -- Timestamps
         gi.gp_plugin_enabled_at,

@@ -21,6 +21,7 @@ with final as (
         pp.organization_id,
         poa.services,
         poa.has_epli_insurance,
+        iff(array_contains('BENEFITS_ADMIN'::variant, poa.services), true, false) as has_org_opted_in_ghq,
         pp.created_at,
         pp.updated_at,
         case

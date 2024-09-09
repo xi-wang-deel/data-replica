@@ -51,6 +51,7 @@ with final as (
         is_gp_expenses_enabled,
         is_gp_plugin_enabled,
         is_missing_information,
+        has_org_opted_in_ghq_for_peo,
 
         -- Timestamps
         gp_plugin_enabled_at,

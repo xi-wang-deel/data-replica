@@ -80,3 +80,9 @@ models:
       - name: profile_created_at
         description: |
           {{ doc("stg_deel_public__profile__updated_at") }}
+
+      - name: has_org_opted_in_ghq
+        description: |
+          {{ doc("int_peo_prospects__has_org_opted_in_ghq") }}
+          
+          
