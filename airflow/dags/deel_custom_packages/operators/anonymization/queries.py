@@ -104,13 +104,10 @@ class AnonQueries():
                     {%- endif %}
                 {%- endfor %}
             from {{ full_table_name }} main
-            where
-                _fivetran_synced::date <= '{{ ds }}'::date
-                and _fivetran_synced > (
-                    select
-                        coalesce(max(_fivetran_synced), '1970-01-01'::date)
-                    from {{ table_mapping }}
-                )
+            where true
+               {%- for col in primary_keys %}
+                    and main.{{ col }} not in (select {{ col }} from {{ table_mapping }})
+                {%- endfor %}
             """
         )
 
@@ -229,7 +226,6 @@ class AnonQueries():
         )
         rendered_unique_rid_mapping = unique_rid_mapping.render(
             analytics_rid_mapping=kwargs["analytics_rid_mapping"],
-            ds=kwargs["ds"],
         )
         queries.append(
             {

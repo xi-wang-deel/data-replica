@@ -147,15 +147,14 @@ class AnonymizationOperator(BaseOperator):
         self.anon_table_col_names = self.table_col_names + self.custom_column_list
 
     def execute(self, context):
-        ds = context['ds']
-        log.info(f"running anonymization for date {ds}")
+        log.info("running anonymization")
         self._create_raw_mapping_table()
-        self._load_raw_mapping_table(ds=ds)
+        self._load_raw_mapping_table()
         self._create_analytics_mapping_table()
         self._load_analytics_mapping_table()
         self._create_anon_table()
         self._load_anon_table()
-        self._test_anonymization(ds=ds)
+        self._test_anonymization()
         self.apply_data_masking()
 
     def _create_raw_mapping_table(self) -> None:
@@ -187,7 +186,7 @@ class AnonymizationOperator(BaseOperator):
         execute_query(queries)
     log.info("mapping tables created successfully")
 
-    def _load_raw_mapping_table(self, ds: str = None) -> None:
+    def _load_raw_mapping_table(self) -> None:
         """
         load _mapping table
         """
@@ -207,7 +206,7 @@ class AnonymizationOperator(BaseOperator):
             full_table_name=self.full_table_name,
             table_mapping=self.table_mapping,
             custom_column_dict=self.custom_column_dict,
-            ds=ds
+            primary_keys=self.primary_keys
         )
 
         data = pd.DataFrame(execute_query(data_query, returns_results=True, warehouse=WAREHOUSE))
@@ -439,7 +438,7 @@ class AnonymizationOperator(BaseOperator):
             """
         execute_query(merge_query, warehouse=WAREHOUSE)
 
-    def _test_anonymization(self, ds) -> None:
+    def _test_anonymization(self) -> None:
         """
         Tests that the anon table has been created/updated as expected. The current tests are;
             - the primary key is unique in the test table.
@@ -449,7 +448,6 @@ class AnonymizationOperator(BaseOperator):
         required_variables = {
             "analytics_rid_mapping": self.analytics_rid_mapping,
             "table_anon": self.table_anon,
-            "ds": ds,
             "cols_with_policy": self.cols_with_policy,
             "full_table_name": self.full_table_name,
             "primary_keys": self.primary_keys,
