@@ -1,0 +1,114 @@
+-- int_deel_ai_conversation_messages.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'connectivity',
+    tags = ['bi_daily']
+  )
+}}
+
+with conversations as (
+
+    select
+        conversation_id,
+        organization_id,
+        user_id,
+        profile_id,
+        user_type,
+        profile_type,
+        user_category,
+        channel,
+        worker_type,
+        created_at
+    from {{ ref('stg_deel_wiki__conversations') }}
+
+),
+
+conversation_tags as (
+
+    select
+        conversation_content_id,
+        items_in_interest,
+        business_lines,
+        country_codes,
+        is_tagged
+    from {{ ref('stg_deel_wiki__conversation_tags') }}
+
+),
+
+conversation_messages as (
+
+    select *
+    from {{ ref('stg_deel_wiki__conversation_content') }}
+
+),
+
+final as (
+
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['messages.conversation_content_id', 'conversations.conversation_id']) }} as conversation_pk_id,
+        messages.conversation_content_id,
+        conversations.conversation_id,
+        conversations.organization_id,
+        conversations.user_id,
+        conversations.profile_id,
+
+        -- Strings
+        messages.question,
+        messages.answer,
+        messages.answer_type,
+        messages.feedback_status,
+        messages.feedback,
+        messages.feedback_group,
+        messages.gpt_type,
+        messages.ai_type,
+        conversations.user_type,
+        conversations.profile_type,
+        conversations.user_category,
+        conversations.channel,
+        conversations.worker_type,
+        tags.items_in_interest,
+        tags.business_lines,
+        tags.country_codes,
+
+        -- Numerics
+        messages.feedback_score,
+        messages.feedback_last_response_time,
+        messages.feedback_total_response_time,
+        messages.feedback_close_time,
+        messages.routing_cost,
+        messages.answer_generation_cost,
+        messages.cost_per_query,
+        row_number() over (partition by conversations.conversation_id order by messages.created_at) as conversation_content_rank,
+        row_number() over (partition by conversations.conversation_id order by messages.created_at desc) as conversation_content_rank_desc,
+
+        -- Booleans
+        messages.is_feedback_reviewed,
+        messages.is_question_answered,
+        messages.is_gpt_type_advanced,
+        messages.is_answer_cached,
+        tags.is_tagged,
+        conversation_content_rank = 1 as is_first_question_in_conversation,
+        conversation_content_rank_desc = 1 as is_last_question_in_conversation,
+
+        -- Timestamps
+        messages.created_at as message_created_at,
+        conversations.created_at as conversation_initiated_at,
+        messages.feedback_opened_at,
+        messages.feedback_review_started_at,
+        messages.feedback_review_resolved_at,
+        messages.feedback_review_closed_at,
+        messages.slack_message_sent_at
+
+    from conversations
+        inner join conversation_messages as messages
+            on conversations.conversation_id = messages.conversation_id
+        left join conversation_tags as tags
+            on messages.conversation_content_id = tags.conversation_content_id
+
+)
+
+select *
+from final

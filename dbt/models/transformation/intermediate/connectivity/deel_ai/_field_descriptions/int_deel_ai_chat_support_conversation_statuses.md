@@ -1,0 +1,25 @@
+# int_deel_ai_chat_support_conversation_statuses
+
+{% docs int_deel_ai_chat_support_conversation_statuses__ticket_ids %}
+Lists the IDs of Zendesk tickets associated with the conversation.
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversation_statuses__count_of_zendesk_tickets %}
+The total number of Zendesk tickets associated with the conversation.
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversation_statuses__chat_support_conversation_status %}
+The status of chat support conversation. Can be one of:
+- `escalated`: conversation was escalated to a support agent
+- `abandoned`: conversation was marked as abandoned after a support clarification request
+- `resolved`: conversation was resolved without escalation or abandonment
+- `unknown`: non-mapped conversations
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversation_statuses__is_escalated_without_ticket %}
+Flags if the conversation was escalated to a support agent but no Zendesk ticket was created.
+{% enddocs %}
+
+{% docs int_deel_ai_chat_support_conversation_statuses__is_escalated_immediately %}
+Flags if the first message in the conversation was an escalation request to a support agent.
+{% enddocs %}

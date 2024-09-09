@@ -97,7 +97,7 @@ Timestamp when feedback is given (score or feedback group)
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__created_at %}
-Timestamp when the conversation is created
+Timestamp when the message is created in a conversation.
 {% enddocs %}
 
 {% docs deel_wiki_conversation_content__slack_message_sent_at %}

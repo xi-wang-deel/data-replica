@@ -42,7 +42,8 @@ with final as (
             when
                 lower(user_type) = 'support_user' and profile_type_filled = 'client' then 'chat_support_client'
             when
-                lower(user_type) = 'support_user' and profile_type_filled in ('employee', 'direct_employee', 'peo_employee', 'contractor')
+                lower(user_type) = 'support_user'
+                and profile_type_filled in ('employee', 'direct_employee', 'hris_direct_employee', 'peo_employee', 'contractor')
                 then 'chat_support_worker'
             when
                 lower(user_type) = 'slack_community_user' then 'slack_community_user'
@@ -63,6 +64,7 @@ with final as (
             when profile_type_filled = 'client' then 'client'
             when profile_type_filled = 'deel' or user_category = 'deel_internal' then 'deel_internal'
             when profile_type_filled = 'direct_employee' then 'gp'
+            when profile_type_filled = 'hris_direct_employee' then 'hris_direct_employee'
             when profile_type_filled = 'employee' then 'eor'
             when profile_type_filled = 'peo_employee' then 'peo_employee'
             when profile_type_filled = 'contractor' then 'ic'

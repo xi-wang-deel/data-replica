@@ -32,26 +32,13 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__answer") }}
 
-      - name: feedback_type
-        description: |
-          {{ doc("deel_wiki_conversation_content__feedback_type") }}
-
       - name: feedback_group
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_group") }}
 
-      - name: resolution
-        description: |
-          {{ doc("deel_wiki_conversation_content__resolution") }}
-
-      - name: status
+      - name: feedback_status
         description: |
           {{ doc("deel_wiki_conversation_content__status") }}
-        data_tests:
-          - accepted_values:
-              values: ['DISMISSED', 'IN_PROGRESS', 'OPEN', 'PENDING', 'RESOLVED']
-              config:
-                severity: warn
 
       - name: answer_type
         description: |
@@ -98,19 +85,19 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__cost_per_query") }}
 
-      - name: is_reviewed
+      - name: is_feedback_reviewed
         description: |
           {{ doc("deel_wiki_conversation_content__reviewed") }}
 
-      - name: is_answered
+      - name: is_question_answered
         description: |
           {{ doc("deel_wiki_conversation_content__is_answered") }}
 
-      - name: is_advanced
+      - name: is_gpt_type_advanced
         description: |
           {{ doc("deel_wiki_conversation_content__is_advanced") }}
 
-      - name: is_cached
+      - name: is_answer_cached
         description: |
           {{ doc("deel_wiki_conversation_content__is_cached") }}
 

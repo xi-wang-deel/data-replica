@@ -18,7 +18,7 @@ with final as (
         -- Strings
         c.question,
         c.answer,
-        c.status,
+        c.feedback_status as status,
         c.feedback,
         c.gpt_type,
         c.user_type,
@@ -31,8 +31,8 @@ with final as (
         c.feedback_score,
 
         -- Booleans
-        c.is_reviewed,
-        c.is_answered,
+        c.is_feedback_reviewed as is_reviewed,
+        c.is_question_answered as is_answered,
 
         -- Timestamps
         c.created_at

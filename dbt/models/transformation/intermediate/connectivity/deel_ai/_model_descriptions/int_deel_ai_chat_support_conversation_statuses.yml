@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: int_deel_ai_chat_support_conversation_statuses
+    config:
+      group: connectivity
+    description: |
+      This table categorizes chat support conversations by status and includes Zendesk ticket details.
+
+    columns:
+      - name: conversation_pk_id
+        description: |
+          {{ doc("fact_deel_ai_conversations__conversation_pk_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: conversation_content_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_content_id") }}
+
+      - name: conversation_id
+        description: |
+          {{ doc("deel_wiki_conversation_content__conversation_id") }}
+
+      - name: question
+        description: |
+          {{ doc("deel_wiki_conversation_content__question") }}
+
+      - name: answer
+        description: |
+          {{ doc("deel_wiki_conversation_content__answer") }}
+
+      - name: answer_type
+        description: |
+          {{ doc("deel_wiki_conversation_content__answer_type") }}
+
+      - name: user_category
+        description: |
+          {{ doc("deel_wiki_conversations__user_category") }}
+
+      - name: conversation_content_rank
+        description: |
+          {{ doc("fact_deel_ai_conversations__conversation_content_rank") }}
+
+      - name: message_created_at
+        description: |
+          {{ doc("deel_wiki_conversation_content__created_at") }}
+
+      - name: conversation_initiated_at
+        description: |
+          {{ doc("deel_wiki_conversations__created_at") }}
+
+      - name: ticket_ids
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__ticket_ids") }}
+
+      - name: count_of_zendesk_tickets
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__count_of_zendesk_tickets") }}
+
+      - name: chat_support_conversation_status
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__chat_support_conversation_status") }}
+    
+      - name: is_escalated_without_ticket
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_without_ticket") }}
+
+      - name: is_escalated_immediately
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_immediately") }}

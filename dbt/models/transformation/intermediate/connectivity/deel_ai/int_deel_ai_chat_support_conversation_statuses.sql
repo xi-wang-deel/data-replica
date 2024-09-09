@@ -1,0 +1,97 @@
+-- int_deel_ai_chat_support_conversation_statuses.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'connectivity',
+    tags = ['bi_daily']
+  )
+}}
+
+with chat_support_conversations as (
+
+    select
+        conversation_pk_id,
+        conversation_content_id,
+        conversation_id,
+        user_category,
+        question,
+        answer,
+        answer_type,
+        conversation_content_rank,
+        message_created_at,
+        conversation_initiated_at
+    from {{ ref('int_deel_ai_conversation_messages') }}
+    where user_category in ('chat_support_client', 'chat_support_worker')
+
+),
+
+zendesk_tickets as (  /* Zendesk tickets per conversation */
+
+    select
+        deel_ai_conversation_id,
+        array_agg(ticket_id) within group (order by created_at) as ticket_ids,
+        count(ticket_id) as count_of_zendesk_tickets
+    from {{ ref('stg_zendesk_support_deel__tickets') }}
+    where
+        deel_ai_conversation_id is not null
+        and created_at >= '2024-08-23'  /* minumum available date */
+    group by 1
+
+),
+
+final as (
+
+    select
+        cs.*,
+        tickets.ticket_ids,
+        tickets.count_of_zendesk_tickets,
+
+        case
+        -- escalated: any answer type is 'support_request_agent'
+            when max(case when cs.answer_type = 'support_request_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 1 then 'escalated'
+            -- abandoned: last answer type is 'support_clarification'
+            when
+                last_value(cs.answer_type ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
+                = 'support_clarification'
+                then 'abandoned'
+            -- resolved: for conversations before '2024-08-23', no escalation or abandonment
+            when
+                cs.conversation_initiated_at::date < '2024-08-23'
+                and max(case when cs.answer_type = 'support_request_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 0
+                and last_value(cs.answer_type ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
+                != 'support_clarification'
+                then 'resolved'
+            -- resolved: for conversations on or after '2024-08-23', no escalation, abandonment, and no ticket
+            when
+                cs.conversation_initiated_at::date >= '2024-08-23'
+                and max(case when cs.answer_type = 'support_request_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 0
+                and last_value(cs.answer_type ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
+                != 'support_clarification'
+                and tickets.deel_ai_conversation_id is null then 'resolved'
+            else 'unknown'
+        end as chat_support_conversation_status,
+
+        -- conversation is escalated but no ticket is created
+        coalesce(
+            max(case when cs.answer_type = 'support_request_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 1
+            and tickets.deel_ai_conversation_id is null
+            and cs.conversation_initiated_at::date >= '2024-08-23', false
+        ) as is_escalated_without_ticket,
+
+        -- the first answer type is 'support_request_agent'
+        coalesce(
+            first_value(cs.answer_type ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
+            = 'support_request_agent'
+            and first_value(cs.conversation_content_rank = 1 ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
+            = true, false
+        ) as is_escalated_immediately
+
+    from chat_support_conversations as cs
+        left join zendesk_tickets as tickets
+            on cs.conversation_id = tickets.deel_ai_conversation_id
+
+)
+
+select *
+from final

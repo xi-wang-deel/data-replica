@@ -19,11 +19,10 @@ with final as (
         trim(question) as question,
         trim(answer) as answer,
         trim(feedback) as feedback,
-        feedback_type,  /* currently null */
-        feedback_group,
-        {{ nullify('resolution') }} as resolution,
-        status,
-        answer_type,
+        lower(feedback_group) as feedback_group,
+        lower(status) as feedback_status,
+
+        lower(answer_type) as answer_type,
         {{ nullify('gpt_type') }} as gpt_type,
         {{ nullify('ai_type') }} as ai_type,
 
@@ -37,10 +36,10 @@ with final as (
         routing_cost + answer_generation_cost as cost_per_query,
 
         -- Booleans
-        reviewed as is_reviewed,
-        answered_question as is_answered,
-        is_advanced,
-        is_cached_question as is_cached,
+        reviewed as is_feedback_reviewed,
+        answered_question as is_question_answered,
+        is_advanced as is_gpt_type_advanced,
+        is_cached_question as is_answer_cached,
 
         -- Dates
 

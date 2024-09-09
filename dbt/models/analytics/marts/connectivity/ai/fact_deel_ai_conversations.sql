@@ -9,71 +9,89 @@
   )
 }}
 
-select
-    -- IDs
-    {{ dbt_utils.generate_surrogate_key(['cc.conversation_content_id', 'c.conversation_id']) }} as conversation_pk_id,
-    cc.conversation_content_id,
-    c.conversation_id,
-    c.organization_id,
-    c.user_id,
-    c.profile_id,
+with conversation_messages as (
 
-    -- Strings
-    cc.question,
-    cc.answer,
-    cc.answer_type,
-    cc.status,
-    cc.feedback,
-    cc.feedback_group,
-    cc.gpt_type,
-    cc.ai_type,
-    c.user_type,
-    c.profile_type,
-    c.user_category,
-    c.channel,
-    c.worker_type,
-    tags.items_in_interest,
-    tags.business_lines,
-    tags.country_codes,
+    select *
+    from {{ ref('int_deel_ai_conversation_messages') }}
 
-    -- Numerics
-    row_number()
-        over (partition by c.conversation_id order by coalesce(cc.created_at, c.created_at))
-        as conversation_content_rank,
-    row_number()
-        over (partition by c.conversation_id order by coalesce(cc.created_at, c.created_at) desc)
-        as conversation_content_rank_desc,
-    cc.feedback_score,
-    cc.feedback_last_response_time,
-    cc.feedback_total_response_time,
-    cc.feedback_close_time,
-    cc.routing_cost,
-    cc.answer_generation_cost,
-    cc.cost_per_query,
+),
 
-    -- Booleans
-    cc.is_reviewed,
-    cc.is_answered,
-    cc.is_advanced,
-    cc.is_cached,
-    tags.is_tagged,
-    conversation_content_rank = 1 as is_first_question_in_conversation,
-    conversation_content_rank_desc = 1 as is_last_question_in_conversation,
+chat_support_statuses as (
 
-    -- Dates
-    -- Timestamps
+    select
+        conversation_pk_id,
+        ticket_ids,
+        chat_support_conversation_status,
+        count_of_zendesk_tickets,
+        is_escalated_without_ticket,
+        is_escalated_immediately
+    from {{ ref('int_deel_ai_chat_support_conversation_statuses') }}
 
-    cc.feedback_opened_at,
-    cc.feedback_review_started_at,
-    cc.feedback_review_resolved_at,
-    cc.feedback_review_closed_at,
-    coalesce(cc.created_at, c.created_at) as created_at,
-    cc.slack_message_sent_at
+),
 
-from {{ ref('stg_deel_wiki__conversations') }} as c
-    inner join {{ ref('stg_deel_wiki__conversation_content') }} as cc
-        on c.conversation_id = cc.conversation_id /* conversations without content will be excluded this INNER JOIN;
-                                                  As of 2024 Jan, there are ~1% of conversations without contents due to bugs/network */
+final as (
 
-    left join {{ ref('stg_deel_wiki__conversation_tags') }} as tags
-        on cc.conversation_content_id = tags.conversation_content_id
+    select
+        messages.conversation_pk_id,
+        messages.conversation_id,
+        messages.conversation_content_id,
+        messages.organization_id,
+        messages.user_id,
+        messages.profile_id,
+        cs.ticket_ids,
+
+        messages.user_type,
+        messages.profile_type,
+        messages.user_category,
+        messages.channel,
+        messages.worker_type,
+        messages.question,
+        messages.answer,
+        messages.answer_type,
+        cs.chat_support_conversation_status,
+        messages.feedback_status,
+        messages.feedback,
+        messages.feedback_group,
+        messages.gpt_type,
+        messages.ai_type,
+        messages.items_in_interest,
+        messages.business_lines,
+        messages.country_codes,
+
+        messages.feedback_score,
+        messages.routing_cost,
+        messages.answer_generation_cost,
+        messages.cost_per_query,
+        cs.count_of_zendesk_tickets,
+        messages.feedback_last_response_time,
+        messages.feedback_total_response_time,
+        messages.feedback_close_time,
+        messages.conversation_content_rank,
+        messages.conversation_content_rank_desc,
+
+        messages.is_first_question_in_conversation,
+        messages.is_last_question_in_conversation,
+        cs.is_escalated_without_ticket,
+        cs.is_escalated_immediately,
+        messages.is_feedback_reviewed,
+        messages.is_question_answered,
+        messages.is_gpt_type_advanced,
+        messages.is_answer_cached,
+        messages.is_tagged,
+
+        messages.message_created_at as created_at,
+        messages.conversation_initiated_at,
+        messages.feedback_opened_at,
+        messages.feedback_review_started_at,
+        messages.feedback_review_resolved_at,
+        messages.feedback_review_closed_at,
+        messages.slack_message_sent_at
+
+    from conversation_messages as messages
+        left join chat_support_statuses as cs
+            on messages.conversation_pk_id = cs.conversation_pk_id
+
+)
+
+select *
+from final

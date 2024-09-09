@@ -25,7 +25,7 @@ Email of the user
 {% enddocs %} 
 
 {% docs deel_wiki_conversations__created_at %}
-Timestamp when the conversation was created
+Timestamp when the conversation was created or initiated.
 {% enddocs %}
 
 {% docs deel_wiki_conversations__profile_type %}
