@@ -39,9 +39,6 @@ with hris_profiles as ( -- Get spine of all HRIS profile related to Deel Org ID
                 coalesce(manager_information.preferred_last_name, manager_information.last_name)
             )
         ) as manager_preferred_name,
-        -- manager_information.preferred_name as manager_preferred_name,
-        -- manager_information.first_name as manager_first_name,
-        -- manager_information.last_name as manager_last_name,
         manager_information.work_email as manager_work_email,
         manager_information.worker_id as manager_worker_id,
 
@@ -143,7 +140,10 @@ org_structure_base as (
         max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Finance Department' then ht.hris_team_name end)
             as finance_department,
         max(case when ht.hris_team_id = p.hris_team_id then ht.hris_team_name_route end) as department_route,
-        trim(split_part(department_route, '/', 1)) as department_top_level
+        trim(split_part(department_route, '/', 1)) as department_top_level,
+    {%- for i in range (2,10) %}
+        trim(split_part(department_route, '/', {{ i }})) as department_tier_{{ i }} {%- if not loop.last %}, {%- endif %}
+    {%- endfor %}
     from {{ ref('stg_deel_public__hris_teams') }} as ht
         inner join {{ ref('stg_deel_public__hris_org_structures') }} as org
             on ht.hris_org_structure_id = org.hris_org_structure_id
@@ -166,10 +166,13 @@ org_structure as ( -- Get Org Chart fields from HRIS for Deelers
         first_name,
         last_name,
         role_id,
+        {%- for i in range (2,10) %}
+            department_tier_{{ i }},
+        {%- endfor %}
         max(org_department) as org_department,
         max(finance_department) as finance_department,
         max(case when org_department is not null then department_route end) as department_route,
-        max(case when finance_department is not null then department_top_level end) as department_top_level
+        max(case when org_department is not null then department_top_level end) as department_top_level
     from org_structure_base
     group by all
 ),
@@ -474,6 +477,9 @@ final as (
         org.finance_department,
         org.department_top_level,
         org.department_route,
+        {%- for i in range (2,10) %}
+            org.department_tier_{{ i }},
+        {%- endfor %}
         ddl.control_mapping as business_control,
         ddl.hr_business_partner,
         cf.team_name,

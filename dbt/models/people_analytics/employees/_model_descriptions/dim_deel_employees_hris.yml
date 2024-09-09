@@ -534,3 +534,35 @@ models:
       - name: sfdc_sales_lead
         description: |
           {{ doc('dim_deel_employees_hris__sfdc_sales_lead') }}
+
+      - name: department_tier_2
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_2') }}
+
+      - name: department_tier_3
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_3') }}
+
+      - name: department_tier_4
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_4') }}
+
+      - name: department_tier_5
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_5') }}
+
+      - name: department_tier_6
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_6') }}
+
+      - name: department_tier_7
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_7') }}
+
+      - name: department_tier_8
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_8') }}
+
+      - name: department_tier_9
+        description: |
+          {{ doc('dim_deel_employees_hris__department_tier_9') }}

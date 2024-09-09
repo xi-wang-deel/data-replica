@@ -415,3 +415,35 @@ The Salesforce Products of the worker
 {% docs dim_deel_employees_hris__sfdc_sales_lead %}
 The Salesforce Sales Lead of the worker
 {% enddocs %}
+
+{% docs dim_deel_employees_hris__department_tier_2 %}
+The second department in the department route hierarchy
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__department_tier_3 %}
+The third department in the department route hierarchy
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__department_tier_4 %}
+The fourth department in the department route hierarchy
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__department_tier_5 %}
+The fifth department in the department route hierarchy
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__department_tier_6 %}
+The sixth department in the department route hierarchy
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__department_tier_7 %}
+The seventh department in the department route hierarchy
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__department_tier_8 %}
+The eighth department in the department route hierarchy
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__department_tier_9 %}
+The ninth department in the department route hierarchy
+{% enddocs %}

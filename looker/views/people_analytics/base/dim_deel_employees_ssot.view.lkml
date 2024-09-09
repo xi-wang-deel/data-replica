@@ -12,7 +12,7 @@ view: dim_deel_employees_ssot {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:07/09/24;;
-## Updated date:09/03/24;;
+## Updated date:09/09/24;;
 ## Description:'';;
 
 #}
@@ -26,11 +26,11 @@ view: dim_deel_employees_ssot {
 # ----- Sets of fields for drilling ------
  set: detail {
    fields: [
-  legal_first_name,
-  legal_middle_name,
-  legal_entity_name,
+  preferred_first_name,
+  preferred_last_name,
   preferred_name,
-  legal_last_name
+  department
+
   ]
  }
 
@@ -520,6 +520,54 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.department_route ;;
     description: "The hierarchy structure of the departments. Each entry in the department route is called tier, that can go to 1 to 6 tiers."
+  }
+
+  dimension: department_tier_2 {
+    type: string
+    sql: ${TABLE}.department_tier_2 ;;
+    description: "The second department in the department route hierarchy"
+  }
+
+  dimension: department_tier_3 {
+    type: string
+    sql: ${TABLE}.department_tier_3 ;;
+    description: "The third department in the department route hierarchy"
+  }
+
+  dimension: department_tier_4 {
+    type: string
+    sql: ${TABLE}.department_tier_4 ;;
+    description: "The fourth department in the department route hierarchy"
+  }
+
+  dimension: department_tier_5 {
+    type: string
+    sql: ${TABLE}.department_tier_5 ;;
+    description: "The fifth department in the department route hierarchy"
+  }
+
+  dimension: department_tier_6 {
+    type: string
+    sql: ${TABLE}.department_tier_6 ;;
+    description: "The sixth department in the department route hierarchy"
+  }
+
+  dimension: department_tier_7 {
+    type: string
+    sql: ${TABLE}.department_tier_7 ;;
+    description: "The seventh department in the department route hierarchy"
+  }
+
+  dimension: department_tier_8 {
+    type: string
+    sql: ${TABLE}.department_tier_8 ;;
+    description: "The eighth department in the department route hierarchy"
+  }
+
+  dimension: department_tier_9 {
+    type: string
+    sql: ${TABLE}.department_tier_9 ;;
+    description: "The ninth department in the department route hierarchy"
   }
 
   dimension: business_control {
