@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: rev_deel_cards_interchange
+    config:
+      group: revenue
+    description: |
+      Input model where we bring together the revenue stream 3 - Card Interchange. This revenue happens when contractors loads the Deel card with their earnings and Deel collect a fee for that transaction.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rev_deel_cards_interchange__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: transaction_id
+        description: |
+          {{ doc("rev_deel_cards_interchange__transaction_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("rev_deel_cards_interchange__profile_id") }}
+
+      - name: card_id
+        description: |
+          {{ doc("rev_deel_cards_interchange__card_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("rev_deel_cards_interchange__team_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("rev_deel_cards_interchange__created_at") }}          
+
+      - name: card_issuer
+        description: |
+          {{ doc("rev_deel_cards_interchange__card_issuer") }}
+
+      - name: total_transaction_amount_usd
+        description: |
+          {{ doc("rev_deel_cards_interchange__total_transaction_amount_usd") }}
+
+      - name: total_transaction_amount
+        description: |
+          {{ doc("rev_deel_cards_interchange__total_transaction_amount") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_deel_cards_interchange__currency") }}  
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_deel_cards_interchange__fx_rate") }}
+
+      - name: refunded_amount_usd
+        description: |
+          {{ doc("rev_deel_cards_interchange__refunded_amount_usd") }}
+
+      - name: refunded_amount
+        description: |
+          {{ doc("rev_deel_cards_interchange__refunded_amount") }}          
+
+      - name: refunded_currency
+        description: |
+          {{ doc("rev_deel_cards_interchange__refunded_currency") }}
+
+      - name: total_interchange_usd
+        description: |
+          {{ doc("rev_deel_cards_interchange__total_interchange_usd") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("rev_deel_cards_interchange__amount_usd") }}
+
+      - name: amount
+        description: |
+          {{ doc("rev_deel_cards_interchange__amount") }}           

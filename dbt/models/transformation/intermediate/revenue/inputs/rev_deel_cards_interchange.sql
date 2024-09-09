@@ -27,6 +27,7 @@ transactions as (
         c.card_user_id as profile_id,
         t.card_id,
         t.created_at,
+        t.card_issuer,
 
         case
             when r.refunded_card_transaction_ids is not null and r.transaction_currency = t.transaction_currency
@@ -54,7 +55,7 @@ transactions as (
         left join refunds as r
             on t.card_transaction_id = r.original_card_transaction_id
     where
-        t.type = 'pos_tx'
+        t.type in ('settlement_direct_debit', 'pos_tx')
         and t.status = 'approved'
 ),
 
@@ -80,6 +81,7 @@ base as (
         t.profile_id,
         t.card_id,
         t.created_at,
+        t.card_issuer,
         t.original_transaction_amount,
         t.original_transaction_currency,
         t.transaction_amount,
@@ -118,6 +120,7 @@ final as (
         b.card_id,
         m.team_id,
         b.created_at,
+        b.card_issuer,
         b.transaction_amount_usd as total_transaction_amount_usd,
         b.original_transaction_amount as total_transaction_amount,
         b.transaction_currency as currency,
@@ -126,17 +129,26 @@ final as (
         b.refunded_amount_usd,
         b.refunded_amount,
         b.refunded_currency,
-
-        b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050) as total_interchange_usd,
-        (b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
+        --Deel signed a new deal with Nium starting in Aug23, so instead of 2.5 or 5 rate depending of the transaction amount, we'll adopt 3 for all transactions
+        --AWX card issuer has a different logic, it will be zero for now to avoid revenue to be reported wrong while business controls review the contract with Airwallex
+        case
+            when b.created_at < '2023-09-01' then b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050)
+            when b.card_issuer = 'AWX' then 0
+            else b.transaction_amount_usd * 0.003
+        end as total_interchange_usd,
+        (case
+            when b.created_at < '2023-09-01' then b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050)
+            when b.card_issuer = 'AWX' then 0
+            else b.transaction_amount_usd * 0.003
+        end)
         / coalesce(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount_usd,
 
-        (b.transaction_amount * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050))
-        / coalesce(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount,  -- local currency amount
-
-        b.original_transaction_amount
-        / coalesce(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as original_transaction_amount_by_teams,
-        b.transaction_amount_usd / coalesce(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as transaction_amount_usd_by_teams
+        (case
+            when b.created_at < '2023-09-01' then b.transaction_amount_usd * iff(b.transaction_amount_usd < 50, 0.0025, 0.0050)
+            when b.card_issuer = 'AWX' then 0
+            else b.transaction_amount_usd * 0.003
+        end)
+        / coalesce(nullif(count(distinct m.team_id) over (partition by m.card_id), 0), 1) as amount  -- local currency amount
     from
         base as b
         left join {{ ref('base_team_card_mapping') }} as m
@@ -145,5 +157,7 @@ final as (
                 and b.created_at = m.date
 )
 
-select *
+select
+    {{ dbt_utils.generate_surrogate_key(['transaction_id', 'team_id', 'amount_usd']) }} as unique_key,
+    *
 from final
