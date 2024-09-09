@@ -209,3 +209,15 @@ models:
       - name: note_to_employee
         description: |
           {{ doc("deel_eor_experience__contract_change_requests__note_to_employee") }}
+
+      - name: amendment_approval_invitee_id
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__amendment_approval_invitee_id") }}
+
+      - name: amendment_approval_inviter_id
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__amendment_approval_inviter_id") }}
+
+      - name: amendment_approval_invited_at
+        description: |
+          {{ doc("deel_eor_experience__contract_change_requests__amendment_approval_invited_at") }}

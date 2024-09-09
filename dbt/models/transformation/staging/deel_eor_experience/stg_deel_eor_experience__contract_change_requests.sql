@@ -19,6 +19,8 @@ with final as (
         redline_request_id,
         confirmed_by as confirmed_by_client_profile_id,
         created_by as created_by_client_profile_id,
+        amendment_approval_invitee_id,
+        amendment_approval_inviter_id,
 
         -- Strings
         client_confirm_signature,
@@ -27,6 +29,7 @@ with final as (
         -- Timestamps
         created_at,
         updated_at,
+        amendment_approval_invited_at,
 
         -- Semi-structured data
         change_reasons

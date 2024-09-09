@@ -37,3 +37,15 @@ so we have to do temp storage of the change reasons until amendment activation
 {% docs deel_eor_experience__contract_change_requests__note_to_employee %}
 Note that is visible to both worker and client about the amendment
 {% enddocs %}
+
+{% docs deel_eor_experience__contract_change_requests__amendment_approval_invitee_id %}
+Profile ID of the colleague in the client company who was invited to review the amendment
+{% enddocs %}
+
+{% docs deel_eor_experience__contract_change_requests__amendment_approval_inviter_id %}
+Profile ID of client POC who invited a colleague to review the amendment
+{% enddocs %}
+
+{% docs deel_eor_experience__contract_change_requests__amendment_approval_invited_at %}
+Timestamp when amendment_approval_inviter invited the amendment_approval_invitee to review the amendment
+{% enddocs %}

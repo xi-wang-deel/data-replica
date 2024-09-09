@@ -23,6 +23,8 @@ with final as (
         requested_by_client_id,
         active_eor_sow_id,
         x_state_template_id,
+        amendment_approval_invitee_id,
+        amendment_approval_inviter_id,
 
         --strings
         amendment_items,
@@ -71,6 +73,7 @@ with final as (
         amendment_rejected_by_deel_timestamp,
         amendment_cancelled_by_client_timestamp,
         amendment_ea_countersigned_by_deel_timestamp,
+        amendment_approval_invited_at,
 
         --semi structured data
         machine_instance,

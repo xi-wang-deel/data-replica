@@ -106,6 +106,8 @@ final as (
         flows.requested_by_client_id,
         flows.active_eor_sow_id,
         flows.x_state_template_id,
+        ccr.amendment_approval_invitee_id,
+        ccr.amendment_approval_inviter_id,
 
         --strings
         aia.amendment_items,
@@ -154,6 +156,7 @@ final as (
         timestamps.amendment_rejected_by_deel_timestamp,
         timestamps.amendment_cancelled_by_client_timestamp,
         timestamps.amendment_ea_countersigned_by_deel_timestamp,
+        ccr.amendment_approval_invited_at,
 
         --semi structured data
         flows.machine_instance,
