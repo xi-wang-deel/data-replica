@@ -102,12 +102,6 @@
   dbt_models_tags: twice_a_day
   description: "DAG for runs every 12 hours"
 
-- name: zavyy
-  owner: Customer Success Analytics
-  schedule_interval: "0 5 * * *"
-  dbt_models_tags: zavyy
-  description: "DAG for Zavyy models, runs once a day at 5 am UTC"
-
 - name: full_refresh
   owner: Data Platform
   schedule_interval: "20 0 * * 0,3"
