@@ -9,7 +9,8 @@
 
 -- TODO: #653 Do we want to use the forex table?
 with conversions as ( -- noqa: disable=L039,L042,L048
-    select t.* from (values
+    select t.* from (
+        values
         ('USD', 'ARS',      0.0175, 3,  '2019-01-01', '2020-10-14', 'dlocal1'),
         ('USD', 'BRL',      0.021,  3,  '2019-01-01', '2020-10-14', 'dlocal1'),
         ('USD', 'CLP',      0.021,  3,  '2019-01-01', '2020-10-14', 'dlocal1'),
@@ -58,35 +59,37 @@ versions as (
 
 
 base as (
-    select 
-        tr.transaction_id, 
-        tr.created_at, 
-        tr.profile_id, 
+    select
+        tr.transaction_id,
+        tr.created_at,
+        tr.profile_id,
         tr.invoice_id,
         tr.invoice_oid,
         tr.team_id,
-        w.paid_at, 
-        tr.currency, 
-        w.revenue, 
-        c.fee::numeric(38,8) as fee, 
-        c.flat_fee::numeric(38,8) as flat_fee,
+        w.paid_at,
+        tr.currency,
+        w.revenue,
+        c.fee::numeric(38, 8) as fee,
+        c.flat_fee::numeric(38, 8) as flat_fee,
         abs(tr.amount) as amount,
-        iff(w.rates['rates'][tr.currency] is null and tr.currency in ('USD', 'USDC'), 1, w.rates['rates'][tr.currency])::numeric(38,8) as rate,
-        w.rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
-        w.rates['risk']::numeric(38,8) as fx_risk,
+        iff(w.rates['rates'][tr.currency] is null and tr.currency in ('USD', 'USDC'), 1, w.rates['rates'][tr.currency])::numeric(38, 8) as rate,
+        w.rates['risks'][tr.currency]::numeric(38, 8) as fx_risks,
+        w.rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate,
         v.version
-    from 
-        {{ ref('int_transactions') }} tr
-        join versions v
-            on tr.created_at >= v.start_date
-            and tr.created_at < v.stop_date
-        left join {{ ref('stg_deel_public__withdrawal') }} w
-            on w.transaction_id = tr.transaction_id
-        left join conversions c 
-            on w.payload['currency'] = c.target_currency 
-            and tr.currency = c.source_currency
-            and v.version = c.version
+    from
+        {{ ref('int_transactions') }} as tr
+        inner join versions as v
+            on
+                tr.created_at >= v.start_date
+                and tr.created_at < v.stop_date
+        left join {{ ref('stg_deel_public__withdrawal') }} as w
+            on tr.transaction_id = w.transaction_id
+        left join conversions as c
+            on
+                w.payload['currency'] = c.target_currency
+                and tr.currency = c.source_currency
+                and v.version = c.version
     where
         tr.transaction_type = 'pay_out'
         and w.payment_method = 'bank_transfer'
@@ -108,7 +111,7 @@ final as (
         fx_rate,
         fx_risks,
         fx_risk,
-        iff(revenue is not null, revenue, amount * ifnull(fee, 0.021) + ifnull(flat_fee, 3)) as rev_amount, -- Note: Should the 3 in "ifnull(flat_fee, 3)" be a smaller number?
+        iff(revenue is not null, revenue, amount * coalesce(fee, 0.021) + coalesce(flat_fee, 3)) as rev_amount, -- Note: Should the 3 in "ifnull(flat_fee, 3)" be a smaller number?
         rev_amount / fx_rate as amount_usd,
         version
     from base

@@ -25,20 +25,21 @@ final as (
         tr.invoice_id,
         tr.invoice_oid,
         tr.team_id,
-        ifnull(w.paid_at, tr.created_at) as paid_at,
+        coalesce(w.paid_at, tr.created_at) as paid_at,
         tr.currency,
         abs(tr.amount)::float * 0.02 as rev_amount,
-        ifnull(w.rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
+        coalesce(w.rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
         c.fx_rate_from_forex,
         iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
         round(rev_amount / fx_rate, 2) as amount_usd
     from
-        {{ ref('int_transactions') }} tr
-        join {{ ref('stg_deel_public__withdrawal') }} w
-            on w.transaction_id = tr.transaction_id
-        left join conversion c
-            on tr.currency = c.to_currency
-            and ifnull(w.paid_at, tr.created_at)::date = c.conversion_date
+        {{ ref('int_transactions') }} as tr
+        inner join {{ ref('stg_deel_public__withdrawal') }} as w
+            on tr.transaction_id = w.transaction_id
+        left join conversion as c
+            on
+                tr.currency = c.to_currency
+                and coalesce(w.paid_at, tr.created_at)::date = c.conversion_date
     where
         w.status = 'paid'
         and tr.created_at between '2000-01-01' and '2021-04-20'

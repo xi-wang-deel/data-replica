@@ -29,22 +29,27 @@ final as (
         inv.status,
         inv.payment_currency as currency,
         abs(inv.fee) as amount,
-        ifnull(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as inv_rate,
+        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as inv_rate,
         c.fx_rate_from_forex,
         iff(tr.currency not like 'USD%' and inv_rate = 1, c.fx_rate_from_forex, inv_rate) as fx_rate,
         abs(inv.fee) / fx_rate as amount_usd
     from
-        {{ ref('int_transactions') }} tr
-        join {{ ref('stg_deel_public__invoice') }} inv
-            on inv.transaction_id = tr.transaction_id
-        left join conversion c
-            on tr.currency = c.to_currency
-            and inv.paid_at::date = c.conversion_date
+        {{ ref('int_transactions') }} as tr
+        inner join {{ ref('stg_deel_public__invoice') }} as inv
+            on tr.transaction_id = inv.transaction_id
+        left join conversion as c
+            on
+                tr.currency = c.to_currency
+                and inv.paid_at::date = c.conversion_date
     where
-        (inv.is_paid = true
-        or (inv.status = 'processing'
-            and inv.paid_at is not null)
-        or (inv.processed_at is not null))
+        (
+            inv.is_paid = true
+            or (
+                inv.status = 'processing'
+                and inv.paid_at is not null
+            )
+            or (inv.processed_at is not null)
+        )
         and tr.transaction_type = 'pay_in'
         and tr.created_at between '2000-01-01' and '2021-04-22'
         and inv.root_invoice_id is null

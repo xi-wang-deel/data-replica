@@ -18,7 +18,7 @@ with conversion as (
 ),
 
 payoneer as (
-    select 
+    select
         tr.transaction_id,
         tr.invoice_id,
         tr.invoice_oid,
@@ -30,24 +30,26 @@ payoneer as (
         tr.currency,
         w.payment_method,
         abs(tr.amount) as amount,
-        coalesce(w.rates['rates'][tr.currency], 1)::numeric(38,8) as tr_rate,
+        coalesce(w.rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
         c.fx_rate_from_forex,
         iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as rate,
-        w.rates['risks'][tr.currency]::numeric(38,8) as fx_risks,
-        w.rates['risk']::numeric(38,8) as fx_risk,
+        w.rates['risks'][tr.currency]::numeric(38, 8) as fx_risks,
+        w.rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate
-    from 
-        {{ ref('int_transactions') }} tr
-        join {{ ref('stg_deel_public__withdrawal') }} w
-            on w.transaction_id = tr.transaction_id
-        left join conversion c
-            on tr.currency = c.to_currency
-            and w.paid_at::date = c.conversion_date
-    where 
+    from
+        {{ ref('int_transactions') }} as tr
+        inner join {{ ref('stg_deel_public__withdrawal') }} as w
+            on tr.transaction_id = w.transaction_id
+        left join conversion as c
+            on
+                tr.currency = c.to_currency
+                and w.paid_at::date = c.conversion_date
+    where
         tr.created_at between '1970-01-01' and '2021-04-16T15:19:00Z'
         and tr.transaction_type = 'pay_out'
         and w.status = 'paid'
-        and (w.payment_method in ('payoneer', 'pay_pal')
+        and (
+            w.payment_method in ('payoneer', 'pay_pal')
             or (w.payment_method = 'bank_transfer' and w.payload ilike '%payoneer%')
         )
 ),
@@ -69,10 +71,12 @@ final as (
         fx_rate,
         fx_risks,
         fx_risk,
-        iff(revenue is not null, revenue,
+        iff(
+            revenue is not null, revenue,
             case payment_method
-                when 'payoneer' then
-                    iff(amount / fx_rate * 0.01 > 12, amount * 0.01, 12 * fx_rate)
+                when 'payoneer'
+                    then
+                        iff(amount / fx_rate * 0.01 > 12, amount * 0.01, 12 * fx_rate)
                 when 'bank_transfer' then amount * 0.022 + 3
                 when 'pay_pal' then amount * 0.025
             end
