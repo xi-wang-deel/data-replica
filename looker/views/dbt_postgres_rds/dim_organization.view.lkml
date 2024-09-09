@@ -7,7 +7,10 @@ view: dim_organization {
         -- if dev -- dev_analytics.dbt_postgres_rds.dim_organization
         -- if prod -- analytics.dbt_postgres_rds.dim_organization
 
-        where total_contracts_ever > 0 or account_id is not null -- in BI show only organizations with at least 1 contract or SF account
+        where
+            total_contracts_ever > 0  -- in BI show only organizations with at least 1 contract or SF account
+            or account_id is not null 
+            or is_deel_it_enabled  -- Historic Hofy customers won't have contracts but still have revenue
         ;;
   }
 

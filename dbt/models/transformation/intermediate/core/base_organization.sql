@@ -637,6 +637,7 @@ final as (
         )
             as is_deel_engage_enabled,
         usp.usp_enabled_at is not null as is_usp_enabled,
+        org.is_deel_it_enabled,
         equity.has_equity,
         org.is_eor_early_invoice_enabled,
         org.is_hris_gender_field_enabled,

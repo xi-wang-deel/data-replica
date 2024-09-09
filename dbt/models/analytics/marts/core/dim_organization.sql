@@ -473,6 +473,7 @@ final as (
         base_organization.is_deel_engage_enabled,
         base_organization.is_deel_engage_survey_enabled,
         base_organization.is_usp_enabled,
+        base_organization.is_deel_it_enabled,
         base_organization.has_equity,
         eeo.is_enabled as is_org_equity_enabled, -- enabling is only necessary for eor employees
         coalesce(eeo.is_enabled_as_deel_grant, null) as is_org_enabled_as_deel_grant,
