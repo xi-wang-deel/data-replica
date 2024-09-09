@@ -9,8 +9,8 @@ sql_table_name:
 
 ## Owner: Marco Mong
 ## Created date: 2024-01-12
-## Updated date: 2024-01-18
-## Description: This view shows all deel ai conversations of all user types. Use to analyse cost per query, feedback score, etc. We are not surfacing user info due to the potential in leaking deel internal conversations.
+## Updated date: 2024-09-09
+## Description: This table provides details of conversations with Deel AI, with one row per message.
 
 ############
 #---SETS---#
@@ -97,6 +97,13 @@ sql_table_name:
     description: "Id of the organization"
   }
 
+  dimension: ticket_ids {
+    type: string
+    group_label: "Ids"
+    sql: ${TABLE}.ticket_ids ;;
+    description: "Lists the IDs of Zendesk tickets associated with the chat support conversation."
+  }
+
   dimension: question {
     type: string
     group_label: "Conversation content"
@@ -160,21 +167,21 @@ sql_table_name:
     description: "GPT type used to generate the answer. NULL if OpenAI was not used to generate the answer"
   }
 
-  dimension: is_reviewed {
+  dimension: is_feedback_reviewed {
     type: yesno
-    sql: ${TABLE}."IS_REVIEWED" ;;
+    sql: ${TABLE}."is_feedback_reviewed" ;;
     description: "Whether the feedback is reviewed"
   }
 
-  dimension: is_answered {
+  dimension: is_question_answered {
     type: yesno
-    sql: ${TABLE}."IS_ANSWERED" ;;
+    sql: ${TABLE}."is_question_answered" ;;
     description: "Whether the question is answered"
   }
 
-  dimension: status {
+  dimension: feedback_status {
     type: string
-    sql: ${TABLE}."STATUS" ;;
+    sql: ${TABLE}."feedback_status" ;;
     description: "Status of the conversation"
   }
 
@@ -218,9 +225,18 @@ sql_table_name:
   }
 
   dimension_group: created {
+    label: "» Conversation created"
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: ${TABLE}."CREATED_AT" ;;
+    description: " created timestamp of the conversation"
+  }
+
+  dimension_group: question_created {
+    label: "» Question created"
+    type: time
+    timeframes: [raw, time, date, week, month, quarter, year]
+    sql: ${TABLE}.conversation_initiated_at ;;
     description: " created timestamp of the question"
   }
 
@@ -315,16 +331,16 @@ sql_table_name:
     description: "AI type to answer the question: default, follow_up, gpt, greeting, etc"
   }
 
-  dimension: is_advanced {
+  dimension: is_gpt_type_advanced {
     type: yesno
     group_label: "AI / Engine info"
-    sql: ${TABLE}.is_advanced ;;
+    sql: ${TABLE}.is_gpt_type_advanced ;;
     description: "Whether the user chose to use advanced ai model (gpt 4) and quick ai model (gpt 3.5)"
   }
 
-  dimension: is_cached {
+  dimension: is_answer_cached {
     type: yesno
-    sql: ${TABLE}.is_cached ;;
+    sql: ${TABLE}.is_answer_cached ;;
     description: "Whether the question is cached and has been asked before"
   }
 
@@ -348,7 +364,6 @@ sql_table_name:
     group_label: "Conversation content"
     description: "Type of answer from AI, e.g. salary_insights, employer_cost, worker_info etc."
   }
-
 
   dimension_group: slack_message_sent_at {
     type: time
@@ -449,6 +464,39 @@ sql_table_name:
     ;;
   }
 
+################# chat support metrics #################
+
+  dimension: chat_support_conversation_status {
+    type: string
+    group_label: "Chat Support Dimensions"
+    sql: ${TABLE}.chat_support_conversation_status ;;
+    description: "The status of chat support conversation. Can be one of:
+    `escalated`: conversation was escalated to a support agent;
+    `abandoned`: conversation was marked as abandoned after a support clarification request;
+    `resolved`: conversation was resolved without escalation or abandonment;
+    `unknown`: non-mapped conversations"
+  }
+
+  dimension: count_of_zendesk_tickets {
+    type: number
+    group_label: "Chat Support Dimensions"
+    sql: ${TABLE}.count_of_zendesk_tickets ;;
+    description: "The total number of Zendesk tickets associated with the conversation."
+  }
+
+  dimension: is_escalated_without_ticket {
+    type: yesno
+    group_label: "Chat Support Dimensions"
+    sql: ${TABLE}.is_escalated_without_ticket ;;
+    description: "Flags if the conversation was escalated to a support agent but no Zendesk ticket was created."
+  }
+
+  dimension: is_escalated_immediately {
+    type: yesno
+    group_label: "Chat Support Dimensions"
+    sql: ${TABLE}.is_escalated_immediately ;;
+    description: "Flags if the first message in the conversation was an escalation request to a support agent."
+  }
 
 #################
 #--- MEASURES ---#
@@ -654,4 +702,95 @@ sql_table_name:
     description: "The average number of questions in a conversation"
     drill_fields: [detail*]
   }
+
+
+################# chat support metrics #################
+
+  measure: count_chat_support_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
+    filters: [user_category: "chat_support_client, chat_support_worker"]
+    description: " Count of chat support conversations"
+    drill_fields: [detail*]
+  }
+
+  measure: count_escalated_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
+    filters: [chat_support_conversation_status: "escalated"]
+    description: " Count of conversations requested for escalations"
+    drill_fields: [detail*]
+  }
+
+  measure: count_immediate_escalated_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
+    filters: [is_escalated_immediately: "yes"]
+    description: " Count of conversations requested for escalations"
+    drill_fields: [detail*]
+  }
+
+  measure: count_abandoned_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    filters: [chat_support_conversation_status: "abandoned"]
+    description: " Count of conversations abandoned by users when AI is asking clarification questions"
+    drill_fields: [detail*]
+  }
+
+  measure: count_resolved_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    filters: [chat_support_conversation_status: "resolved"]
+    description: " Count of conversations resolved by AI without tickets created and escalated requested"
+    drill_fields: [detail*]
+  }
+
+  measure: count_escalated_conversations_without_tickets {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    filters: [is_escalated_without_ticket: "yes"]
+    group_label: "Chat Support Metrics"
+    description: " Count of conversations requested for escalations but no tickets are found"
+    drill_fields: [detail*]
+  }
+
+  measure: total_deel_ai_support_undeflected_tickets {
+    type: sum_distinct
+    sql_distinct_key: ${conversation_id} ;;
+    sql: ${count_of_zendesk_tickets} ;;
+    group_label: "Chat Support Metrics"
+    description: "Total number of Zendesk Tickets created due to undeflected Deel AI support questions"
+    drill_fields: [detail*]
+  }
+
+  measure: count_escalated_conversations_with_tickets {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
+    filters: [count_of_zendesk_tickets: ">0"]
+    description: " Count of conversations failed to deflect and resulted in Zendesk tickets"
+    drill_fields: [detail*]
+  }
+
+  measure: deflection_rate {
+    type: number
+    sql: case when ${count_chat_support_conversations} - ${count_abandoned_conversations} > 0 then 1 - ${count_escalated_conversations_with_tickets}/(${count_chat_support_conversations} - ${count_abandoned_conversations}) else 0 end ;;
+    group_label: "Chat Support Metrics"
+    value_format_name: percent_1
+    description: "The percentage of chat support conversations (excluding abandoned conversations) have not resulted in a Zendesk ticket"
+  }
+
+  measure: AI_resolve_rate {
+    type: number
+    sql: case when ${count_chat_support_conversations} - ${count_abandoned_conversations} > 0 then 1 - ${count_escalated_conversations}/(${count_chat_support_conversations} - ${count_abandoned_conversations}) else 0 end ;;
+    group_label: "Chat Support Metrics"
+    value_format_name: percent_1
+    description: "The percentage of chat support conversations (excluding abandoned conversations) have been resolved by AI with no tickets and no escalations request"
+  }
+
+
 }
