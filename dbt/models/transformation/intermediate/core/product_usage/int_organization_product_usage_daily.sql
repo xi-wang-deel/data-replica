@@ -1086,6 +1086,35 @@ fintech__client_balances__cte1 as (
     where acc.total_contracts_active > 0
 ),
 
+hr__background_checks_cte as ( -- final calculation for HR background checks CTE
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'background_checks' as feature_name,
+        'count_contracts_w_background_check_365d' as input_metric_1_name,
+        'count_contracts_active' as input_metric_2_name,
+        'pct_contracts_w_background_check_365d' as output_metric_name,
+        coalesce(count(distinct icfd.contract_id), 0) as input_metric_1,
+        max(acc.total_contracts_active) as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 4) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                icfd.date between acc.date - 365 and acc.date
+                and acc.organization_id = icfd.organization_id
+                and icfd.feature_name = 'background_checks'
+                and icfd.metric_result > 0 -- Only contracts with background check in the past
+    where
+        acc.total_contracts_active > 0
+    group by all
+),
+
 feature_metric_union as (
     select *
     from eor__eor_contracts_cte1
@@ -1238,6 +1267,10 @@ feature_metric_union as (
     union all
     select *
     from fintech__client_balances__cte1
+
+    union all
+    select *
+    from hr__background_checks_cte
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

@@ -136,6 +136,22 @@ client_payment_autopay__is_autopay_enabled as (
         and contracts.contract_type_main in ('ic', 'eor')
 ),
 
+hr__count_background_checks as ( -- CTE for the count_background_checks metric
+    select
+        bc.created_at::date as start_date,
+        bc.created_at::date as end_date, -- measuring occurrence as instance in time
+        contracts.contract_id,
+        'hr' as feature_category,
+        'background_checks' as feature_name,
+        'count_background_checks' as metric_name,
+        count(distinct bc.background_check_id) as metric_result
+    from {{ ref('stg_deel_verifications__background_checks') }} as bc
+        left join {{ ref('int_contracts') }} as contracts
+            on bc.contract_oid = contracts.contract_oid
+    group by all
+    having count(distinct bc.background_check_id) > 0
+),
+
 contract_feature_union as ( -- Union all contract feature CTE's into one table
     select *
     from eor_expenses__count_expenses
@@ -169,6 +185,11 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
 
     select *
     from client_payment_autopay__is_autopay_enabled
+
+    union all
+
+    select *
+    from hr__count_background_checks
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
