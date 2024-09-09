@@ -100,14 +100,17 @@ class AnonQueries():
                     {%- if col in custom_column_dict %}
                         {{ custom_column_dict[col] }} as {{ col }},
                     {%- else %}
-                        {{ col }},
+                        main.{{ col }},
                     {%- endif %}
                 {%- endfor %}
             from {{ full_table_name }} main
-            where true
-               {%- for col in primary_keys %}
-                    and main.{{ col }} not in (select {{ col }} from {{ table_mapping }})
+            left join {{ table_mapping }} mapping
+                on true
+                {%- for col in primary_keys %}
+                    and main.{{ col }} = mapping.{{ col }}
                 {%- endfor %}
+            where
+                (main._fivetran_synced > mapping._fivetran_synced or mapping._fivetran_synced is null)
             """
         )
 
