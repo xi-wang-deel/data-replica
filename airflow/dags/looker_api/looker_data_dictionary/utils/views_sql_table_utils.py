@@ -40,6 +40,9 @@ def parse_lokml_views(file_paths: list[str]):
         if not os.path.basename(file).startswith("+"):
             try:
                 view = proj.file(file)
+                if not list(view.content.views.keys()):
+                    log.info(f"No views found in file: {file}.")
+                    continue
                 view_name = list(view.content.views.keys())[0]
                 data.append(
                     [view_name, str(view.content.views[view_name].sql_table_name)]
