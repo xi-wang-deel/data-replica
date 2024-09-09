@@ -115,14 +115,6 @@ models:
         description: |
           {{ doc("int_golden_deel__deel_ai_usage_level") }}
 
-      - name: referral_made_usage_level
-        description: |
-          {{ doc("int_golden_deel__referral_made_usage_level") }}
-
-      - name: referral_closed_usage_level
-        description: |
-          {{ doc("int_golden_deel__referral_closed_usage_level") }}
-
       - name: workflows_threshold_definition
         description: |
           {{ doc("int_golden_deel__workflows_threshold_definition") }}
@@ -187,14 +179,6 @@ models:
         description: |
           {{ doc("int_golden_deel__deel_ai_threshold_definition") }}
 
-      - name: referral_made_definition
-        description: |
-          {{ doc("int_golden_deel__referral_made_definition") }}
-
-      - name: referral_closed_definition
-        description: |
-          {{ doc("int_golden_deel__referral_closed_definition") }}
-
       - name: active_ic_contracts
         description: |
           {{ doc("int_golden_deel__active_ic_contracts") }}
@@ -250,14 +234,6 @@ models:
       - name: count_entities
         description: |
           {{ doc("int_golden_deel__count_entities") }}
-
-      - name: count_made_referrals
-        description: |
-          {{ doc("int_golden_deel__count_made_referrals") }}
-
-      - name: count_closed_referrals
-        description: |
-          {{ doc("int_golden_deel__count_closed_referrals") }}
 
       - name: count_active_ats_integrations
         description: |

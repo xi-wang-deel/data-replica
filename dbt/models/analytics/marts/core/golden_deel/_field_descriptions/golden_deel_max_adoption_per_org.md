@@ -13,14 +13,6 @@ Maximum number of feature points an organization collected throughout golden dee
 Maximum number of integration points an organization collected throughout golden deel model existence.
 {% enddocs %}
 
-{% docs golden_deel_max_adoption_per_org__max_points_engagement_referral_closed %}
-Maximum number of referrals closed points an organization collected throughout golden deel model existence.
-{% enddocs %}
-
-{% docs golden_deel_max_adoption_per_org__max_points_engagement_referral_made %}
-Maximum number of referrals made points an organization collected throughout golden deel model existence.
-{% enddocs %}
-
 {% docs golden_deel_max_adoption_per_org__max_points_feature_autopay %}
 Maximum number of autopay feature points an organization collected throughout golden deel model existence.
 Maximum number of autopay feature points an organization collected throughout golden deel model existence.

@@ -44,8 +44,6 @@ view: golden_deel_max_adoption_per_org {
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: Deel AI' then ${max_points_feature_deel_ai}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Feature: PEO Autopayroll' then ${max_points_feature_peo_autopayroll}
 
-          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Engagement: Referrals Made' then ${max_points_engagement_referral_made}
-          when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Engagement: Referrals Closed' then ${max_points_engagement_referral_closed}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Engagement: VP+ HR' then ${max_points_engagement_stakeholder_seniority_hr}
           when {% parameter golden_deel_history.golden_deel_item_parameter %} = 'Engagement: VP+ Finance' then ${max_points_engagement_stakeholder_seniority_finance}
 
@@ -193,18 +191,6 @@ view: golden_deel_max_adoption_per_org {
     type: number
     sql: ${TABLE}.max_points_feature_peo_autopayroll ;;
     description: "Maximum number of PEO Autopayroll feature points an organization collected throughout golden deel model existence."
-  }
-
-  dimension: max_points_engagement_referral_made {
-    type: number
-    sql: ${TABLE}.max_points_engagement_referral_made ;;
-    description: "Maximum number of referrals made points an organization collected throughout golden deel model existence."
-  }
-
-  dimension: max_points_engagement_referral_closed {
-    type: number
-    sql: ${TABLE}.max_points_engagement_referral_closed ;;
-    description: "Maximum number of referrals closed points an organization collected throughout golden deel model existence."
   }
 
   dimension: max_points_engagement_stakeholder_seniority_finance {

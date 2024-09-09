@@ -276,21 +276,6 @@ deel_ai_per_org as (
     group by 1
 ),
 
--- ENGAGEMENT: REFERRALS
-referrals_per_org as (
-    select
-        p.last_organization_id as organization_id,
-        count(r.referrals_id) as count_made_referrals,
-        count(case when r.status = 'DONE' then r.referrals_id end) as count_closed_referrals
-    from {{ ref('fact_referral_invitations') }} as r
-        left join {{ ref('stg_deel_public__profile') }} as p on r.inviter_profile_id = p.profile_id
-    where
-        r.status != 'INVALID'
-        and r.inviter_type = 'client'
-        and r.demo_date >= current_timestamp() - interval '6 months'
-    group by 1
-),
-
 -- ENGAGEMENT: VP + FINANCE & VP + HR
 stakeholder_seniority_level_per_org as (
     select
@@ -646,26 +631,6 @@ aggregates as (
         end as deel_ai_usage_level,
         deel_ai_usage_level = 'adopted' as has_feature_deel_ai_adopted,
 
-        -- Referrals
-        coalesce(refpo.count_made_referrals, 0) as count_made_referrals,
-        coalesce(refpo.count_closed_referrals, 0) as count_closed_referrals,
-        'number of valid referrals made by client profile; adopted = at least 1 referral made in the last 6 months'
-        || '; no_adoption = 0 referrals made in the last 6 months'
-            as referral_made_definition,
-        'number of successfully closed referrals made by client profile; adopted = at least 1 successfully closed referral in the last 6 months'
-        || '; no_adoption = 0 successfully closed referrals in the last 6 months'
-            as referral_closed_definition,
-        case
-            when refpo.count_made_referrals >= 1 then 'adopted'
-            else 'no_adoption'
-        end as referral_made_usage_level,
-        referral_made_usage_level = 'adopted' as has_engagement_referral_made_adopted,
-        case
-            when refpo.count_closed_referrals >= 1 then 'adopted'
-            else 'no_adoption'
-        end as referral_closed_usage_level,
-        referral_closed_usage_level = 'adopted' as has_engagement_referral_closed_adopted,
-
         -- Client stakeholder seniority levels
         sslpo.stakeholder_seniority_level_finance,
         sslpo.stakeholder_seniority_level_hr,
@@ -835,8 +800,6 @@ aggregates as (
             on org.organization_id = epo.organization_id
         left join deel_ai_per_org as dapo
             on org.organization_id = dapo.organization_id
-        left join referrals_per_org as refpo
-            on org.organization_id = refpo.organization_id
         left join stakeholder_seniority_level_per_org as sslpo
             on org.organization_id = sslpo.organization_id
         left join api_per_org as api
@@ -881,8 +844,6 @@ final as (
         benefits_usage_level,
         misclassification_assessment_usage_level,
         deel_ai_usage_level,
-        referral_made_usage_level,
-        referral_closed_usage_level,
         stakeholder_seniority_level_finance_usage_level,
         stakeholder_seniority_level_hr_usage_level,
         peo_autopayroll_usage_level,
@@ -903,8 +864,6 @@ final as (
         benefits_threshold_definition,
         misclassification_assessment_threshold_definition,
         deel_ai_threshold_definition,
-        referral_made_definition,
-        referral_closed_definition,
         stakeholder_seniority_level_finance_definition,
         stakeholder_seniority_level_hr_definition,
         peo_autopayroll_threshold_definition,
@@ -924,8 +883,6 @@ final as (
         active_contracts_with_premium,
         active_hourly_eor_contracts,
         count_entities,
-        count_made_referrals,
-        count_closed_referrals,
 
         count_active_ats_integrations,
         count_active_bookkeeping_integrations,
@@ -973,8 +930,6 @@ final as (
         --         has_feature_roles_adopted,
         --         has_feature_custom_field_adopted,
         --         has_feature_deel_ai_adopted,
-        --         has_engagement_referral_made_adopted,
-        --         has_engagement_referral_closed_adopted,
         --         has_engagement_seniority_level_finance_adopted,
         --         has_engagement_seniority_level_hr_adopted,
         --         has_feature_equipment_adopted,

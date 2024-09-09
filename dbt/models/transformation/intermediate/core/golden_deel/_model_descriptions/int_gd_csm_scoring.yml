@@ -79,14 +79,6 @@ models:
         description: |
           {{ doc("int_golden_deel__points_feature_deel_ai") }}
 
-      - name: points_engagement_referral_made
-        description: |
-          {{ doc("int_golden_deel__points_engagement_referral_made") }}
-
-      - name: points_engagement_referral_closed
-        description: |
-          {{ doc("int_golden_deel__points_engagement_referral_closed") }}
-
       - name: points_product_gp
         description: |
           {{ doc("int_golden_deel__points_product_gp") }}

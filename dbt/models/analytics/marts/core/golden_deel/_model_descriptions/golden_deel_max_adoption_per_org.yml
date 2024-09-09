@@ -26,14 +26,6 @@ models:
         description: |
           {{ doc("golden_deel_max_adoption_per_org__max_integration_points") }}
 
-      - name: max_points_engagement_referral_closed
-        description: |
-          {{ doc("golden_deel_max_adoption_per_org__max_points_engagement_referral_closed") }}
-
-      - name: max_points_engagement_referral_made
-        description: |
-          {{ doc("golden_deel_max_adoption_per_org__max_points_engagement_referral_made") }}
-
       - name: max_points_feature_autopay
         description: |
           {{ doc("golden_deel_max_adoption_per_org__max_points_feature_autopay") }}

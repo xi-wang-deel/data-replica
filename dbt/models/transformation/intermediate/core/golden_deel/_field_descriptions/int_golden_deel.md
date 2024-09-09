@@ -86,14 +86,6 @@ Usage level of custom fields feature - % of active workers with at least one cus
 Usage level of benefits feature - % of active contracts (EOR) with active benefits enrollment; no_adoption 0 contracts; early_adoption less than 3 contracts enrolled when active EOR contracts >= 5; adopted (at least 1 or 3) contracts enrolled when active EOR contracts (< 5 or >=5)
 {% enddocs %}
 
-{% docs int_golden_deel__referral_made_usage_level %}
-Usage level of referrals made - number of valid referrals made by client profile; adopted = at least 1 referral made in the last 6 months
-{% enddocs %}
-
-{% docs int_golden_deel__referral_closed_usage_level %}
-Usage level of referrals closed - number of successfully closed referrals made by client profile; adopted = at least 1 successfully closed referral in the last 6 months
-{% enddocs %}
-
 {% docs int_golden_deel__misclassification_assessment_usage_level %}
 Usage level of misclassification assessment feature - % of active contracts (IC) with misclassification assessment in the last 12 months; no_adoption 0%; early_adoption <10%; adopted >=10%
 {% enddocs %}
@@ -178,14 +170,6 @@ Definition of misclassification_assessment threshold. Useful for reading histori
 Definition of Deel AI threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
 
-{% docs int_golden_deel__referral_made_definition %}
-Definition of referral made threshold. Useful for reading historical data and checking if it changed over time.
-{% enddocs %}
-
-{% docs int_golden_deel__referral_closed_definition %}
-Definition of referral closed threshold. Useful for reading historical data and checking if it changed over time.
-{% enddocs %}
-
 {% docs int_golden_deel__stakeholder_seniority_level_finance_definition %}
 Definition of finance stakeholder seniority level threshold. Useful for reading historical data and checking if it changed over time.
 {% enddocs %}
@@ -252,14 +236,6 @@ Number of active EOR contracts with hourly reporting
 
 {% docs int_golden_deel__count_entities %}
 Number of organization's entities
-{% enddocs %}
-
-{% docs int_golden_deel__count_made_referrals %}
-Number of valid referrals made by clients
-{% enddocs %}
-
-{% docs int_golden_deel__count_closed_referrals %}
-Number of valid closed referrals made by clients (deal was successful)
 {% enddocs %}
 
 {% docs int_golden_deel__count_active_ats_integrations %}
@@ -476,14 +452,6 @@ Points granted for CSMs due to feature adoption.
 
 {% docs int_golden_deel__points_feature_peo_autopayroll %}
 Points granted for CSMs due to feature adoption.
-{% enddocs %}
-
-{% docs int_golden_deel__points_engagement_referral_made %}
-Points granted for CSMs for referrals made.
-{% enddocs %}
-
-{% docs int_golden_deel__points_engagement_referral_closed %}
-Points granted for CSMs for referrals closed.
 {% enddocs %}
 
 {% docs int_golden_deel__points_engagement_stakeholder_seniority_finance %}

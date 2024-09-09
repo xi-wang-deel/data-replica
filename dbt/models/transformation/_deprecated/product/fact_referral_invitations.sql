@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'product',
-    tags = ['hourly', 'product']
+    tags = ['hourly', 'product'],
+    enabled = False
 ) }}
 
 with referral_invitations as (

@@ -35,8 +35,6 @@ csm_scoring as (
         iff(product_hub.peo_autopayroll_usage_level = 'adopted', 1, 0) as points_feature_peo_autopayroll,
 
         --ENGAGEMENT POINTS
-        iff(product_hub.referral_made_usage_level = 'adopted', 1, 0) as points_engagement_referral_made,
-        iff(product_hub.referral_closed_usage_level = 'adopted', 1, 0) as points_engagement_referral_closed,
         iff(product_hub.stakeholder_seniority_level_finance_usage_level = 'adopted', 1, 0) as points_engagement_stakeholder_seniority_finance,
         iff(product_hub.stakeholder_seniority_level_hr_usage_level = 'adopted', 1, 0) as points_engagement_stakeholder_seniority_hr,
 
@@ -82,9 +80,7 @@ csm_scoring as (
         + points_feature_deel_ai
         + points_feature_peo_autopayroll as feature_points,
 
-        points_engagement_referral_made
-        + points_engagement_referral_closed
-        + points_engagement_stakeholder_seniority_finance
+        points_engagement_stakeholder_seniority_finance
         + points_engagement_stakeholder_seniority_hr as engagement_points,
 
         points_product_gp

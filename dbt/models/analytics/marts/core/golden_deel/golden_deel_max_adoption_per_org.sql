@@ -31,8 +31,6 @@ with final as (
         max(coalesce(gdh.points_feature_deel_ai, 0)) as max_points_feature_deel_ai,
         max(coalesce(gdh.points_feature_peo_autopayroll, 0)) as max_points_feature_peo_autopayroll,
 
-        max(coalesce(gdh.points_engagement_referral_made, 0)) as max_points_engagement_referral_made,
-        max(coalesce(gdh.points_engagement_referral_closed, 0)) as max_points_engagement_referral_closed,
         max(coalesce(gdh.points_engagement_stakeholder_seniority_finance, 0)) as max_points_engagement_stakeholder_seniority_finance,
         max(coalesce(gdh.points_engagement_stakeholder_seniority_hr, 0)) as max_points_engagement_stakeholder_seniority_hr,
 

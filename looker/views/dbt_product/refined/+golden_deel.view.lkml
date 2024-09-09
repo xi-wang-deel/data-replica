@@ -79,10 +79,6 @@ view: +golden_deel {
       misclassification_assessment_usage_level,
       pct_active_contracts_with_misclassification_assessment,
       deel_ai_usage_level,
-      count_made_referrals,
-      referral_made_usage_level,
-      count_closed_referrals,
-      referral_closed_usage_level,
       stakeholder_seniority_level_finance_usage_level,
       stakeholder_seniority_level_hr_usage_level
     ]

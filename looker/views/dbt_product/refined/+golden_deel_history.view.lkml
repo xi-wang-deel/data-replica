@@ -83,8 +83,6 @@ view: +golden_deel_history {
     allowed_value: { value: "Feature: Misclassification Assessment" }
     allowed_value: { value: "Feature: Deel AI" }
 
-    allowed_value: { value: "Engagement: Referrals Made" }
-    allowed_value: { value: "Engagement: Referrals Closed" }
     allowed_value: { value: "Engagement: VP+ HR" }
     allowed_value: { value: "Engagement: VP+ Finance" }
 
@@ -170,11 +168,7 @@ view: +golden_deel_history {
       active_contracts_with_benefits,
       misclassification_assessment_usage_level,
       pct_active_contracts_with_misclassification_assessment,
-      deel_ai_usage_level,
-      count_made_referrals,
-      referral_made_usage_level,
-      count_closed_referrals,
-      referral_closed_usage_level
+      deel_ai_usage_level
     ]
   }
 
@@ -217,8 +211,6 @@ view: +golden_deel_history {
           when {% parameter golden_deel_item_parameter %} = 'Feature: Misclassification Assessment' then ${points_feature_misclassification_assessment}
           when {% parameter golden_deel_item_parameter %} = 'Feature: Deel AI' then ${points_feature_deel_ai}
 
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Made' then ${points_engagement_referral_made}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Closed' then ${points_engagement_referral_closed}
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ HR' then ${points_engagement_stakeholder_seniority_hr}
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ Finance' then ${points_engagement_stakeholder_seniority_finance}
 
@@ -299,12 +291,7 @@ view: +golden_deel_history {
           when {% parameter golden_deel_item_parameter %} = 'Feature: Deel AI' and {% parameter timeframe_picker %} = 'Day' then ${is_org_churned_adopter_of_feature_deel_ai_day}
           when {% parameter golden_deel_item_parameter %} = 'Feature: Deel AI' and {% parameter timeframe_picker %} = 'Week' then ${is_org_churned_adopter_of_feature_deel_ai_week}
           when {% parameter golden_deel_item_parameter %} = 'Feature: Deel AI' and {% parameter timeframe_picker %} = 'Month' then ${is_org_churned_adopter_of_feature_deel_ai_month}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Made' and {% parameter timeframe_picker %} = 'Day' then ${is_org_churned_adopter_of_engagement_referral_made_day}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Made' and {% parameter timeframe_picker %} = 'Week' then ${is_org_churned_adopter_of_engagement_referral_made_week}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Made' and {% parameter timeframe_picker %} = 'Month' then ${is_org_churned_adopter_of_engagement_referral_made_month}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Closed' and {% parameter timeframe_picker %} = 'Day' then ${is_org_churned_adopter_of_engagement_referral_closed_day}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Closed' and {% parameter timeframe_picker %} = 'Week' then ${is_org_churned_adopter_of_engagement_referral_closed_week}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Closed' and {% parameter timeframe_picker %} = 'Month' then ${is_org_churned_adopter_of_engagement_referral_closed_month}
+
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ HR' and {% parameter timeframe_picker %} = 'Day' then ${is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_day}
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ HR' and {% parameter timeframe_picker %} = 'Week' then ${is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_week}
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ HR' and {% parameter timeframe_picker %} = 'Month' then ${is_org_churned_adopter_of_engagement_stakeholder_seniority_hr_month}
@@ -425,12 +412,6 @@ view: +golden_deel_history {
           when {% parameter golden_deel_item_parameter %} = 'Feature: Deel AI' and {% parameter timeframe_picker %} = 'Day' then ${is_org_new_adopter_of_feature_deel_ai_day}
           when {% parameter golden_deel_item_parameter %} = 'Feature: Deel AI' and {% parameter timeframe_picker %} = 'Week' then ${is_org_new_adopter_of_feature_deel_ai_week}
           when {% parameter golden_deel_item_parameter %} = 'Feature: Deel AI' and {% parameter timeframe_picker %} = 'Month' then ${is_org_new_adopter_of_feature_deel_ai_month}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Made' and {% parameter timeframe_picker %} = 'Day' then ${is_org_new_adopter_of_engagement_referral_made_day}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Made' and {% parameter timeframe_picker %} = 'Week' then ${is_org_new_adopter_of_engagement_referral_made_week}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Made' and {% parameter timeframe_picker %} = 'Month' then ${is_org_new_adopter_of_engagement_referral_made_month}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Closed' and {% parameter timeframe_picker %} = 'Day' then ${is_org_new_adopter_of_engagement_referral_closed_day}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Closed' and {% parameter timeframe_picker %} = 'Week' then ${is_org_new_adopter_of_engagement_referral_closed_week}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Closed' and {% parameter timeframe_picker %} = 'Month' then ${is_org_new_adopter_of_engagement_referral_closed_month}
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ HR' and {% parameter timeframe_picker %} = 'Day' then ${is_org_new_adopter_of_engagement_stakeholder_seniority_hr_day}
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ HR' and {% parameter timeframe_picker %} = 'Week' then ${is_org_new_adopter_of_engagement_stakeholder_seniority_hr_week}
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ HR' and {% parameter timeframe_picker %} = 'Month' then ${is_org_new_adopter_of_engagement_stakeholder_seniority_hr_month}
@@ -551,12 +532,6 @@ view: +golden_deel_history {
           when {% parameter golden_deel_item_parameter %} = 'Feature: Deel AI' and {% parameter timeframe_picker %} = 'Day' then ${is_org_ongoing_adopter_of_feature_deel_ai_day}
           when {% parameter golden_deel_item_parameter %} = 'Feature: Deel AI' and {% parameter timeframe_picker %} = 'Week' then ${is_org_ongoing_adopter_of_feature_deel_ai_week}
           when {% parameter golden_deel_item_parameter %} = 'Feature: Deel AI' and {% parameter timeframe_picker %} = 'Month' then ${is_org_ongoing_adopter_of_feature_deel_ai_month}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Made' and {% parameter timeframe_picker %} = 'Day' then ${is_org_ongoing_adopter_of_engagement_referral_made_day}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Made' and {% parameter timeframe_picker %} = 'Week' then ${is_org_ongoing_adopter_of_engagement_referral_made_week}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Made' and {% parameter timeframe_picker %} = 'Month' then ${is_org_ongoing_adopter_of_engagement_referral_made_month}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Closed' and {% parameter timeframe_picker %} = 'Day' then ${is_org_ongoing_adopter_of_engagement_referral_closed_day}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Closed' and {% parameter timeframe_picker %} = 'Week' then ${is_org_ongoing_adopter_of_engagement_referral_closed_week}
-          when {% parameter golden_deel_item_parameter %} = 'Engagement: Referrals Closed' and {% parameter timeframe_picker %} = 'Month' then ${is_org_ongoing_adopter_of_engagement_referral_closed_month}
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ HR' and {% parameter timeframe_picker %} = 'Day' then ${is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_day}
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ HR' and {% parameter timeframe_picker %} = 'Week' then ${is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_week}
           when {% parameter golden_deel_item_parameter %} = 'Engagement: VP+ HR' and {% parameter timeframe_picker %} = 'Month' then ${is_org_ongoing_adopter_of_engagement_stakeholder_seniority_hr_month}

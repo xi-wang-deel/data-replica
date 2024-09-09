@@ -357,36 +357,6 @@ view: golden_deel_history {
           ;;
   }
 
-  dimension: referral_made_usage_level {
-    type: string
-    group_label: "Engagement: Referrals"
-    sql: ${TABLE}.referral_made_usage_level ;;
-    description: "Usage level of referrals made - number of valid referrals made by client profile; adopted = at least 1 referral made in the last 6 months"
-    html: {% if value == 'no_adoption' %}
-          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
-          {% elsif value == 'early_adoption' %}
-          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
-          {% elsif value == 'adopted' %}
-          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
-          {% endif %}
-          ;;
-  }
-
-  dimension: referral_closed_usage_level {
-    type: string
-    group_label: "Engagement: Referrals"
-    sql: ${TABLE}.referral_closed_usage_level ;;
-    description: "Usage level of referrals closed - number of successfully closed referrals made by client profile; adopted = at least 1 successfully closed referral in the last 6 months"
-    html: {% if value == 'no_adoption' %}
-          <p style="color: #a3a3a3; font-size:100%; text-align:center">{{ rendered_value }}</p>
-          {% elsif value == 'early_adoption' %}
-          <p style="color: #a25503; font-size:100%; text-align:center">{{ rendered_value }}</p>
-          {% elsif value == 'adopted' %}
-          <p style="color: green; font-size:100%; text-align:center">{{ rendered_value }}</p>
-          {% endif %}
-          ;;
-  }
-
   dimension: stakeholder_seniority_level_finance_usage_level  {
     type: string
     group_label: "Engagement: Stakeholder Seniority Level"
@@ -529,20 +499,6 @@ view: golden_deel_history {
     description: "Definition of deel AI threshold. Useful for reading historical data and checking if it changed over time."
   }
 
-  dimension: referral_made_definition {
-    type: string
-    group_label: "Engagement: Referrals"
-    sql: ${TABLE}.referral_made_definition ;;
-    description: "Definition of referral made threshold. Useful for reading historical data and checking if it changed over time."
-  }
-
-  dimension: referral_closed_definition {
-    type: string
-    group_label: "Engagement: Referrals"
-    sql: ${TABLE}.referral_closed_definition ;;
-    description: "Definition of referral closed threshold. Useful for reading historical data and checking if it changed over time."
-  }
-
   dimension: stakeholder_seniority_level_finance_definition {
     type: string
     group_label: "Engagement: Stakeholder Seniority Level"
@@ -667,22 +623,6 @@ view: golden_deel_history {
     group_label: "Organization details"
     sql: ${TABLE}.count_entities ;;
     description: "Number of organization's entities"
-  }
-
-  dimension: count_made_referrals {
-    type: number
-    label: "Number of referrals made"
-    group_label: "Engagement: Referrals"
-    sql: ${TABLE}.count_made_referrals ;;
-    description: "Number of valid referrals made by clients"
-  }
-
-  dimension: count_closed_referrals {
-    type: number
-    label: "Number of referrals closed"
-    group_label: "Engagement: Referrals"
-    sql: ${TABLE}.count_closed_referrals ;;
-    description: "Number of valid closed referrals made by clients (deal was successful)"
   }
 
   dimension: count_active_ats_integrations {
@@ -1164,20 +1104,6 @@ view: golden_deel_history {
   }
 
   # ENGAGEMENT POINTS
-
-  dimension: points_engagement_referral_made {
-    type: number
-    group_label: "Engagement: Referrals"
-    sql:  ${TABLE}.points_engagement_referral_made ;;
-    description: "1 point per Org if referral was made in the last 6 months."
-  }
-
-  dimension: points_engagement_referral_closed {
-    type: number
-    group_label: "Engagement: Referrals"
-    sql:  ${TABLE}.points_engagement_referral_closed ;;
-    description: "1 point per Org if referral was closed successfully in the last 6 months."
-  }
 
   dimension: points_engagement_stakeholder_seniority_finance {
     type: number
@@ -2383,132 +2309,6 @@ view: golden_deel_history {
     type: yesno
     hidden: yes
     sql: ${TABLE}.is_org_churned_adopter_of_feature_misclassification_assessment_month ;;
-    description: "Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before."
-  }
-
-  dimension: is_org_ongoing_adopter_of_engagement_referral_closed_day {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_referral_closed_day ;;
-    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date as well as the day before."
-  }
-
-  dimension: is_org_new_adopter_of_engagement_referral_closed_day {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_new_adopter_of_engagement_referral_closed_day ;;
-    description: "Flag (T/F) indicating if an organization is a new adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the day before."
-  }
-
-  dimension: is_org_churned_adopter_of_engagement_referral_closed_day {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_churned_adopter_of_engagement_referral_closed_day ;;
-    description: "Flag (T/F) indicating if an organization is a churned adopter on a daily basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the day before."
-  }
-
-  dimension: is_org_ongoing_adopter_of_engagement_referral_closed_week {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_referral_closed_week ;;
-    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date as well as the week before."
-  }
-
-  dimension: is_org_new_adopter_of_engagement_referral_closed_week {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_new_adopter_of_engagement_referral_closed_week ;;
-    description: "Flag (T/F) indicating if an organization is a new adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the week before."
-  }
-
-  dimension: is_org_churned_adopter_of_engagement_referral_closed_week {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_churned_adopter_of_engagement_referral_closed_week ;;
-    description: "Flag (T/F) indicating if an organization is a churned adopter on a weekly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the week before."
-  }
-
-  dimension: is_org_ongoing_adopter_of_engagement_referral_closed_month {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_referral_closed_month ;;
-    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date as well as the month before."
-  }
-
-  dimension: is_org_new_adopter_of_engagement_referral_closed_month {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_new_adopter_of_engagement_referral_closed_month ;;
-    description: "Flag (T/F) indicating if an organization is a new adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the month before."
-  }
-
-  dimension: is_org_churned_adopter_of_engagement_referral_closed_month {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_churned_adopter_of_engagement_referral_closed_month ;;
-    description: "Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before."
-  }
-
-  dimension: is_org_ongoing_adopter_of_engagement_referral_made_day {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_referral_made_day ;;
-    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date as well as the day before."
-  }
-
-  dimension: is_org_new_adopter_of_engagement_referral_made_day {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_new_adopter_of_engagement_referral_made_day ;;
-    description: "Flag (T/F) indicating if an organization is a new adopter on a daily basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the day before."
-  }
-
-  dimension: is_org_churned_adopter_of_engagement_referral_made_day {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_churned_adopter_of_engagement_referral_made_day ;;
-    description: "Flag (T/F) indicating if an organization is a churned adopter on a daily basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the day before."
-  }
-
-  dimension: is_org_ongoing_adopter_of_engagement_referral_made_week {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_referral_made_week ;;
-    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date as well as the week before."
-  }
-
-  dimension: is_org_new_adopter_of_engagement_referral_made_week {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_new_adopter_of_engagement_referral_made_week ;;
-    description: "Flag (T/F) indicating if an organization is a new adopter on a weekly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the week before."
-  }
-
-  dimension: is_org_churned_adopter_of_engagement_referral_made_week {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_churned_adopter_of_engagement_referral_made_week ;;
-    description: "Flag (T/F) indicating if an organization is a churned adopter on a weekly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the week before."
-  }
-
-  dimension: is_org_ongoing_adopter_of_engagement_referral_made_month {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_ongoing_adopter_of_engagement_referral_made_month ;;
-    description: "Flag (T/F) indicating if an organization is an ongoing adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date as well as the month before."
-  }
-
-  dimension: is_org_new_adopter_of_engagement_referral_made_month {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_new_adopter_of_engagement_referral_made_month ;;
-    description: "Flag (T/F) indicating if an organization is a new adopter on a monthly basis, which means that a feature/integration/product was adopted on a certain date, but wasn't the month before."
-  }
-
-  dimension: is_org_churned_adopter_of_engagement_referral_made_month {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_org_churned_adopter_of_engagement_referral_made_month ;;
     description: "Flag (T/F) indicating if an organization is a churned adopter on a monthly basis, which means that a feature/integration/product wasn't adopted on a certain date, but was the month before."
   }
 
