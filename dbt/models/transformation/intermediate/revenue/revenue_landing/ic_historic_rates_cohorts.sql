@@ -33,7 +33,9 @@ with counts as ( -- Gets the total number of contracts into their cohort classif
 
         count(
             distinct iff(
-                has_revenue_before and (not has_m3_revenue) and (not has_m2_revenue) and (not has_m1_revenue) and has_m0_revenue, contract_id, null
+                has_revenue_before and (not has_m3_revenue) and (not has_m2_revenue) and (not has_m1_revenue) and has_m0_revenue,
+                contract_id,
+                null
             )
         ) as n3n2n1_yes,
         count(
@@ -48,6 +50,50 @@ with counts as ( -- Gets the total number of contracts into their cohort classif
     where new_revenue_stream = 'Contractor Monthly Fee'
     group by 1, 2
 
+    union all
+
+    select
+        revenue_month,
+        new_revenue_stream,
+        datediff('month', revenue_month, date_trunc('month', current_date)) as months_ago,
+
+        count(distinct iff(has_m0_revenue, contract_id, null)) as revenue_contracts,
+        count(distinct iff(has_m0_revenue and (not has_revenue_before), contract_id, null)) as new_contracts,
+
+        count(distinct iff(has_m3_revenue and has_m2_revenue and has_m1_revenue and has_m0_revenue, contract_id, null)) as y3y2y1_yes,
+        count(distinct iff(has_m3_revenue and has_m2_revenue and has_m1_revenue and (not has_m0_revenue), contract_id, null)) as y3y2y1_no,
+
+        count(distinct iff((not has_m3_revenue) and has_m2_revenue and has_m1_revenue and has_m0_revenue, contract_id, null)) as n3y2y1_yes,
+        count(distinct iff((not has_m3_revenue) and has_m2_revenue and has_m1_revenue and (not has_m0_revenue), contract_id, null)) as n3y2y1_no,
+
+        count(distinct iff(has_m2_revenue and (not has_m1_revenue) and has_m0_revenue, contract_id, null)) as y2n1_yes,
+        count(distinct iff(has_m2_revenue and (not has_m1_revenue) and (not has_m0_revenue), contract_id, null)) as y2n1_no,
+
+        count(distinct iff(has_m3_revenue and (not has_m2_revenue) and (not has_m1_revenue) and has_m0_revenue, contract_id, null)) as y3n2n1_yes,
+        count(distinct iff(has_m3_revenue and (not has_m2_revenue) and (not has_m1_revenue) and (not has_m0_revenue), contract_id, null))
+            as y3n2n1_no,
+
+        count(distinct iff((not has_m2_revenue) and has_m1_revenue and has_m0_revenue, contract_id, null)) as n2y1_yes,
+        count(distinct iff((not has_m2_revenue) and has_m1_revenue and (not has_m0_revenue), contract_id, null)) as n2y1_no,
+
+        count(
+            distinct iff(
+                has_revenue_before and (not has_m3_revenue) and (not has_m2_revenue) and (not has_m1_revenue) and has_m0_revenue,
+                contract_id,
+                null
+            )
+        ) as n3n2n1_yes,
+        count(
+            distinct iff(
+                has_revenue_before and (not has_m3_revenue) and (not has_m2_revenue) and (not has_m1_revenue) and (not has_m0_revenue),
+                contract_id,
+                null
+            )
+        ) as n3n2n1_no
+
+    from {{ ref('ic_revenue_windows') }}
+    where new_revenue_stream = 'Deel Shield Monthly Fee'
+    group by 1, 2
 ),
 
 monthly_ratios as ( -- Calculates the contract retention ratios monthly by taking the previous 3 months

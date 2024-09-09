@@ -60,6 +60,10 @@ forecast as ( -- Perform a contract level forecast for the next month
             when 'Y3N2N1' then r.y3n2n1
             when 'N3N2N1' then r.n3n2n1
         end as cohort_rate,
+        case
+            when m.new_revenue_stream = 'Deel Shield Monthly Fee' then coalesce(m.avg_revenue, m.latest_revenue_in_usd)
+            when m.new_revenue_stream = 'Contractor Monthly Fee' then m.latest_revenue_in_usd
+        end as revenue_base,
         m.latest_revenue_in_usd * cohort_rate as next_month_forecasted_revenue
     from base_month as m
         left join {{ ref('ic_historic_rates_cohorts') }} as r
@@ -95,14 +99,21 @@ adjusted_forecast as (
         f.new_revenue_stream,
         case
         --landing forecast for current months or future have a better accuracy using the pure forecasted_revenue
-            when f.landing_forecast_month >= date_trunc('month', current_date) then f.forecasted_revenue
+            when
+                f.new_revenue_stream = 'Deel Shield Monthly Fee' then f.forecasted_revenue
+            when
+                f.landing_forecast_month >= date_trunc('month', current_date)
+                and f.new_revenue_stream = 'Contractor Monthly Fee'
+                then f.forecasted_revenue
             --for past periods, we can use the realized revenue to tune up the accuracy
             else (1 - coalesce(c.perc_revenue_realized, 1)) * f.forecasted_revenue + r.realized_revenue_usd
         end as landing_forecast_amount_usd, -- Realized revenue + (1 - Recog. rate) * forecasted revenue
         r.realized_revenue_usd -- Recognized revenue to date
     from aggregated_forecast as f
         left join {{ ref('ic_recognition_curve') }} as c
-            on c.days = datediff('day', f.landing_forecast_month, current_date) - 1
+            on
+                c.days = datediff('day', f.landing_forecast_month, current_date) - 1
+                and f.new_revenue_stream = c.new_revenue_stream
         left join total_realized_revenue as r
             on
                 f.landing_forecast_month = r.revenue_month
@@ -110,7 +121,7 @@ adjusted_forecast as (
                 and f.contract_id = r.contract_id
     where
         f.forecasted_revenue is not null
-        and landing_forecast_amount_usd > 0
+        and f.landing_forecast_month between dateadd('month', -3, current_date()) and current_date()
 )
 
 select

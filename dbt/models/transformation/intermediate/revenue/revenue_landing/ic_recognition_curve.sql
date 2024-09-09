@@ -18,7 +18,7 @@ with days_to_pay as (
         date_trunc('month', r.revenue_date) between dateadd('month', -4, date_trunc('month', current_date)) and dateadd(
             'month', -2, date_trunc('month', current_date)
         )
-        and r.new_revenue_stream in ('Contractor Monthly Fee')
+        and r.new_revenue_stream in ('Contractor Monthly Fee', 'Deel Shield Monthly Fee')
     group by all
 ),
 

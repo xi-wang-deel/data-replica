@@ -17,7 +17,8 @@ with revenue as ( -- Gets only revenues
         left join {{ ref('int_contracts') }} as c
             on r.contract_id = c.contract_id
     where
-        r.new_revenue_stream in ('Contractor Monthly Fee')
+        r.new_revenue_stream in ('Contractor Monthly Fee', 'Deel Shield Monthly Fee')
+        --we just use date from last 3 months on revenue landing
     group by all
 ),
 
@@ -33,7 +34,8 @@ spine as ( -- Cross join monthly spine with contracts
         revenue.new_revenue_stream
     from month_spine
         cross join revenue
-    where month_spine.revenue_month < current_date
+    where
+        month_spine.revenue_month < current_date
 ),
 
 consolidated as ( -- Joins the monthly revenue in the monthly spine, all months are populated with their respective contract revenue
@@ -50,9 +52,25 @@ consolidated as ( -- Joins the monthly revenue in the monthly spine, all months 
                 and s.new_revenue_stream = 'Contractor Monthly Fee'
                 and r.new_revenue_stream = 'Contractor Monthly Fee'
     group by all
+
+    union all
+
+    select
+        s.revenue_month,
+        s.contract_id,
+        'Deel Shield Monthly Fee' as new_revenue_stream,
+        sum(r.revenue_in_usd) as revenue_in_usd
+    from spine as s
+        left join revenue as r
+            on
+                s.contract_id = r.contract_id
+                and s.revenue_month = r.revenue_month
+                and s.new_revenue_stream = 'Deel Shield Monthly Fee'
+                and r.new_revenue_stream = 'Deel Shield Monthly Fee'
+    group by all
 ),
 
-revenue_flags as ( -- Lags he past revenues to identify if there was revenue generate for each contract in the past 3 months
+revenue_flags as ( -- Lags the past revenues to identify if there was revenue generate for each contract in the past 3 months
     select
         revenue_month,
         contract_id,
