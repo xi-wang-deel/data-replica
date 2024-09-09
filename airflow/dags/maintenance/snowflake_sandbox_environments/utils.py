@@ -50,12 +50,13 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
     role = "people_analytics_developer" if db.lower() == "people_analytics" else "developer"
     clone_main_db = manual_config or original_prefix == "dev"
     clone_source = db if clone_main_db else f"dev_{db}"
-    log.info(f"Generating {prefix + db} by cloning {clone_source} DB...")
+    # Setting the name of the sandbox db to be 'SAND_<developer_name>_<DB>'.
+    dev_env_name = f"{prefix}{db}"
+    log.info(f"Generating {dev_env_name} by cloning {clone_source} DB...")
 
     set_vars = f"""
         set db = '{clone_source}';
-        set prefix = '{prefix}';
-        set dev_env = $prefix || $db;
+        set dev_env = '{dev_env_name}';
     """
 
     clone_sql = """
