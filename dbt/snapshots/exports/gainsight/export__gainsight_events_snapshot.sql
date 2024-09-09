@@ -10,11 +10,18 @@
   )
 }}
 
-    with eor_terminations as (
+    with list_of_main_poc as ( -- pulling a list of all main client POCs
+        select distinct
+            profile_id -- distinct POC profile_id, not tied to the organization
+        from {{ ref('stg_deel_public__organization_main_pocs') }}
+    ),
+    
+    eor_terminations as (
         select
             fc.organization_id,
             fc.client_profile_id as profile_id,
             ft.termination_id as tech_id,
+            ft.requester_id,
             fc.contract_oid,
             ft.status,
             ft.type,
@@ -33,6 +40,23 @@
                 on ft.eor_contract_id = fec.eor_contract_id
             inner join {{ ref('int_contracts') }} as fc
                 on fec.contract_id = fc.contract_id
+    ),
+
+    eor_first_time_termination_by_poc as ( -- pulling the first time a main client POC has submitted a contract termination for EOR
+        select
+            eor.organization_id,
+            eor.requester_id as profile_id,
+            eor.tech_id,
+            eor.created_at,
+            eor.is_addressable,
+            eor.contract_oid,
+            eor.request_step__reason
+        from 
+            eor_terminations as eor
+            inner join list_of_main_poc as poc
+                on eor.requester_id = poc.profile_id
+        where lower(eor.status) != 'cancelled'
+        qualify row_number() over(partition by eor.requester_id order by eor.created_at asc) = 1
     ),
 
     ic_terminations as (
@@ -114,17 +138,48 @@
             fc.organization_id,
             eor.employee_profile_id as profile_id,
             fc.client_profile_id,
+            fc.creator_profile_id,
             fc.contract_id as tech_id,
             fc.contract_oid,
             fc.eor_employee_contract_oid,
             fc.contract_type,
             eor.employment_country,
             datediff('days', eor.actual_start_date, fc.worker_signed_at) as days_to_start,
-            fc.worker_signed_at as contractor_signed_at
+            fc.worker_signed_at as contractor_signed_at,
+            fc.created_at
         from
             {{ ref('dim_eor_contracts') }} as eor
             inner join {{ ref('int_contracts') }} as fc
                 on eor.contract_id = fc.contract_id
+    ),
+
+    eor_first_time_contract_creation_by_poc as ( -- pulling the first time a main client POC has submitted a contract creation for EOR
+        select
+            eor.organization_id,
+            eor.creator_profile_id as profile_id,
+            eor.tech_id,
+            eor.contract_oid,
+            eor.created_at
+        from 
+            eor_signed as eor
+            inner join list_of_main_poc as poc
+                on eor.creator_profile_id = poc.profile_id
+        qualify row_number() over(partition by eor.creator_profile_id order by eor.created_at asc) = 1
+    ),
+
+   peo_first_time_contract_creation_by_poc as ( -- pulling the first time a main client POC has submitted a contract creation for PEO
+        select
+            peo.organization_id,
+            peo.creator_profile_id as profile_id,
+            peo.contract_id as tech_id,
+            peo.contract_oid,
+            peo.created_at
+        from 
+            {{ ref('int_contracts') }} as peo
+            inner join list_of_main_poc as poc
+                on peo.creator_profile_id = poc.profile_id
+        where lower(peo.contract_type_main) = 'peo'
+        qualify row_number() over(partition by peo.creator_profile_id order by peo.created_at asc) = 1
     ),
 
     employee_agreement as (
@@ -831,6 +886,56 @@
                 'Signal Name', signal_name
             ) as meta_data
         from client_moving_to_own_entity
+
+        union all
+
+        select
+            'EOR First Time Termination by Client POC' as event,
+            created_at as timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
+            object_construct(
+                'Date Requested', created_at::date,
+                'Contract OID', contract_oid,
+                'Termination Reason', request_step__reason,
+                'Is Addressable', is_addressable
+            ) as meta_data
+        from eor_first_time_termination_by_poc
+
+        union all
+
+        select
+            'EOR First Time Contract Creation by Client POC' as event,
+            created_at as timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
+            object_construct(
+                'Date Created', created_at::date,
+                'Contract OID', contract_oid
+            ) as meta_data
+        from eor_first_time_contract_creation_by_poc
+
+        union all
+
+        select
+            'PEO First Time Contract Creation by Client POC' as event,
+            created_at as timestamp,
+            organization_id,
+            profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/users/' || profile_id || '/profile' as admin_link,
+            object_construct(
+                'Date Created', created_at::date,
+                'Contract OID', contract_oid
+            ) as meta_data
+        from peo_first_time_contract_creation_by_poc
     )
 
     select
