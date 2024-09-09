@@ -61,6 +61,7 @@ final as ( -- joins together all tables with Deel Org chart as the spine
         zu.user_id as zendesk_user_id,
         pc.hris_profile_id,
         p.user_id as deel_user_id,
+        sl.slack_user_id,
 
         -- Org Chart Dimensions
         org.deel_work_email,
@@ -117,6 +118,8 @@ final as ( -- joins together all tables with Deel Org chart as the spine
             on org.deel_work_email = zu.email
         left join profile_contract as pc
             on org.deel_work_email = pc.work_email
+        left join {{ ref('stg_slack_deel__users') }} as sl
+            on org.deel_work_email = sl.profile_email
 )
 
 select *

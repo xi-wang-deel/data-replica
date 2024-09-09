@@ -16,6 +16,7 @@ select
     u.locale_id,
     u.organization_id,
     u.profile_organization_id,
+    u.slack_user_id,
 
     -- Strings
     u.name,

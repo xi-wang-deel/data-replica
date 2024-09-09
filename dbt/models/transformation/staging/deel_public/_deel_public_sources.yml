@@ -325,3 +325,4 @@ sources:
       - name: hr_suite_organization_configurations
       - name: organization_slack_settings
       - name: coworking_accesses
+      - name: admin_profile_eor_contracts

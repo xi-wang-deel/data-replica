@@ -14,3 +14,7 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: slack_user_id
+        description: |
+          {{ doc("int_deel_employees__slack_user_id") }}

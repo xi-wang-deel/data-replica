@@ -1,0 +1,42 @@
+with admin_profile as (
+    select
+        e.eor_contract_id,
+        e.admin_profile_id,
+        a.admin_profile_full_name,
+        emp.slack_user_id
+    from
+        transformation.stg_deel_public.stg_deel_public__admin_profile_eor_contracts e
+    left join transformation.stg_deel_public.stg_deel_public__admin_profile a
+        on e.admin_profile_id = a.admin_profile_id
+    left join transformation.core.int_deel_employees emp
+        on a.user_id = emp.deel_user_id
+)
+select
+    eor_contracts_base.termination_termination_id as termination_id,
+    eor_contracts_base.contract_oid,
+    eor_contracts_base.contract_admin_dash_link,
+    country.name as country_name,
+    eor_contracts_base.termination_updated_at,
+    eor_contracts_base.termination_type,
+    eor_contracts_base.termination_active_termination_step,
+    eor_contracts_base.termination_employee_experience_processing_time_hours as processing_time,
+    admin_profile.admin_profile_full_name,
+    admin_profile.slack_user_id
+from
+    analytics.dbt_eor.dim_eor_contracts as eor_contracts_base
+left join analytics.dbt_contracts.dim_contracts as contract
+    on eor_contracts_base.contract_id = contract.contract_id
+left join analytics.dbt.dim_country as country
+    on eor_contracts_base.eor_country_code = country.alpha_2
+left join admin_profile
+    on eor_contracts_base.eor_contract_id = admin_profile.eor_contract_id
+where
+    eor_contracts_base.status not in ('cancelled', 'user_cancelled')
+    and eor_contracts_base.eor_type in ('affiliate', 'deel')
+    and not eor_contracts_base.is_internal
+    and eor_contracts_base.termination_type in ('RESIGNATION', 'TERMINATION')
+    and eor_contracts_base.termination_status in ('AWAITING_PROCESSING', 'AWAITING_TRIAGE', 'PROCESSING')
+    and eor_contracts_base.termination_active_termination_step in ('Documents step', 'EX review step', 'End details step', 'Offboarding payments step', 'Request step', 'Resignation step', 'Unenrollment step')
+    and eor_contracts_base.termination_is_resignation_ex_duration_sla_breached
+    and not eor_contracts_base.is_probable_fake_quote
+    and contract.status in ('in_progress', 'processing_payment')
