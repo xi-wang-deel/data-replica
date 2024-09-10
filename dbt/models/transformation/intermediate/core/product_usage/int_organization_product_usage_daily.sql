@@ -54,7 +54,11 @@ active_contract_counts as ( -- CTE for daily count of active contracts per org
         count_if(ac.contract_type_main = 'cmod' and ac.is_active_on_date = true) as cmod_contracts_active,
         -- HRIS profiles active
         count(distinct case when ac.contract_type_main = 'ic' and ac.is_active_on_date = true then ac.hris_profile_id end)
-            as hris_profiles_with_ic_contracts_active
+            as hris_profiles_with_ic_contracts_active,
+        count(distinct case when ac.contract_type_main = 'eor' and ac.is_active_on_date = true then ac.hris_profile_id end)
+            as hris_profiles_with_eor_contracts_active,
+        count(distinct case when ac.is_active_on_date = true then ac.hris_profile_id end)
+            as hris_profiles_active
     from {{ ref('int_all_contracts_activity') }} as ac
     group by all
 ),
@@ -922,19 +926,18 @@ equity__equity_grants_cte1 as (
         acc.organization_id::string as organization_id,
         'equity' as feature_category,
         'equity_grants' as feature_name,
-        ofd.metric_result as count_hris_profiles_w_equity_grant,
-        count(distinct hp.hris_profile_id) as total_hris_profiles_equity_eligible
+        coalesce(count(distinct ihpfd.hris_profile_id), 0) as count_hris_profiles_w_equity_grant,
+        max(acc.hris_profiles_active) as total_hris_profiles_active
     from active_contract_counts as acc
-        left join {{ ref('int_organization_features_daily') }} as ofd
+        left join {{ ref('int_hris_profile_features_daily') }} as ihpfd
             on
-                acc.date = ofd.reporting_date
-                and acc.organization_id = ofd.organization_id
-                and ofd.feature_name = 'equity_grants'
-        left join {{ ref('int_hris_profile_monthly') }} as hp
-            on
-                date_trunc('month', acc.date) = hp.month
-                and acc.organization_id = hp.organization_id
-    group by 1, 2, 3, 4, 5
+                acc.date >= ihpfd.reporting_date
+                and acc.organization_id = ihpfd.organization_id
+                and ihpfd.feature_name = 'equity_grants'
+                and ihpfd.metric_result > 0 -- Only HRIS Profiles with equities
+    where
+        acc.hris_profiles_active > 0
+    group by 1, 2, 3, 4
 ),
 
 equity__equity_grants_cte2 as (
@@ -947,7 +950,7 @@ equity__equity_grants_cte2 as (
         'total_active_hris_profiles' as input_metric_2_name,
         'pct_active_hris_profiles_w_equity' as output_metric_name,
         count_hris_profiles_w_equity_grant as input_metric_1,
-        total_hris_profiles_equity_eligible as input_metric_2,
+        total_hris_profiles_active as input_metric_2,
         round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
         case
             when output_metric != 0 and output_metric < .05 then 'early_adoption'
@@ -955,7 +958,6 @@ equity__equity_grants_cte2 as (
             else 'no_adoption'
         end as adoption_status,
         coalesce(adoption_status = 'adopted', false) as is_adopted
-
     from equity__equity_grants_cte1
 ),
 
@@ -965,20 +967,18 @@ equity__eor_equity_service_cte1 as (
         acc.organization_id::string as organization_id,
         'equity' as feature_category,
         'eor_equity_service' as feature_name,
-        ofd.metric_result as count_hris_profiles_eor_equity_enabled,
-        count(distinct hp.hris_profile_id) as total_hris_profiles_w_eor_contracts
+        count(distinct ihpfd.hris_profile_id) as count_hris_profiles_eor_equity_enabled,
+        max(acc.hris_profiles_with_eor_contracts_active) as total_hris_profiles_w_eor_contracts
     from active_contract_counts as acc
-        left join {{ ref('int_organization_features_daily') }} as ofd
+        left join {{ ref('int_hris_profile_features_daily') }} as ihpfd
             on
-                acc.date = ofd.reporting_date
-                and acc.organization_id = ofd.organization_id
-                and ofd.feature_name = 'eor_equity_service'
-        left join {{ ref('int_hris_profile_monthly') }} as hp
-            on
-                date_trunc('month', acc.date) = hp.month
-                and acc.organization_id = hp.organization_id
-                and hp.has_active_eor_contract_on_date = true
-    group by 1, 2, 3, 4, 5
+                acc.date = ihpfd.reporting_date
+                and acc.organization_id = ihpfd.organization_id
+                and ihpfd.feature_name = 'eor_equity_service'
+                and ihpfd.metric_result = 1 -- Only HRIS Profiles with that are enabled
+    where
+        acc.hris_profiles_with_eor_contracts_active > 0
+    group by 1, 2, 3, 4
 ),
 
 equity__eor_equity_service_cte2 as (

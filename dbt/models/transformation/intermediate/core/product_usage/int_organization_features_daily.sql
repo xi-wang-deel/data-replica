@@ -256,36 +256,6 @@ fintech__count_invoices_paid_w_netx_fee as (
     group by all
 ),
 
-equity__count_hris_profiles_w_equity as (
-    select
-        min(first_equity_grant_at::date) as start_date,
-        coalesce(max(deactivated_at::date), current_date) as end_date,
-        organization_id,
-        'equity' as feature_category,
-        'equity_grants' as feature_name,
-        'count_hris_profiles_w_equity_grant' as metric_name,
-        count(distinct hris_profile_id) as metric_result
-    from {{ ref('int_hris_profile_monthly') }}
-    where
-        total_number_of_equity_grants > 0
-    group by all
-),
-
-equity__count_hris_profiles_eor_equity_enabled as (
-    select
-        min(activated_at::date) as start_date,
-        coalesce(max(deactivated_at::date), current_date) as end_date,
-        organization_id,
-        'equity' as feature_category,
-        'eor_equity_service' as feature_name,
-        'count_hris_profiles_eor_equity_enabled' as metric_name,
-        count(distinct hris_profile_id) as metric_result
-    from {{ ref('int_hris_profile_monthly') }}
-    where
-        is_hris_profile_eor_equity_enabled_on_date = true
-    group by all
-),
-
 fintech__count_orgs_w_lpf_fee as (
     select
         i.created_at::date as start_date,
@@ -370,16 +340,6 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from integrations__count_active_orgs
-
-    union all
-
-    select *
-    from equity__count_hris_profiles_w_equity
-
-    union all
-
-    select *
-    from equity__count_hris_profiles_eor_equity_enabled
 
     union all
 

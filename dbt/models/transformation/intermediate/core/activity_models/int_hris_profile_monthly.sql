@@ -19,7 +19,7 @@ with date_base as (
     where
         date <= current_date()
         {% if is_incremental() %} --noqa
-        and date >= (select max(month) - interval '1 month' from {{ this }})  --noqa
+            and date >= (select max(month) - interval '1 month' from {{ this }})  --noqa
         {% endif %} --noqa
 ),
 
@@ -95,17 +95,6 @@ equity_eligible_hris_profiles as (
             on hp.hris_profile_id = e.hris_profile_id
 ),
 
--- Number of equity grants per hris profile
-equity_grants as (
-    select
-        hris_profile_id,
-        count(distinct equity_id) as total_number_of_equity_grants,
-        sum(case when source = 'MANUAL' then 1 else 0 end) as number_of_equity_grants_added_on_platform,
-        sum(case when source != 'MANUAL' then 1 else 0 end) as number_of_equity_grants_from_third_party
-    from {{ ref('stg_deel_public__equities') }}
-    group by 1
-),
-
 final as (
     select
         -- Dates
@@ -124,9 +113,9 @@ final as (
         eep.eor_equity_enabled_as_type,
 
         -- Numbers
-        e.total_number_of_equity_grants,
-        e.number_of_equity_grants_added_on_platform,
-        e.number_of_equity_grants_from_third_party,
+        count(distinct equity.equity_id) as total_number_of_equity_grants,
+        sum(case when equity.source = 'MANUAL' then 1 else 0 end) as number_of_equity_grants_added_on_platform,
+        sum(case when equity.source != 'MANUAL' then 1 else 0 end) as number_of_equity_grants_from_third_party,
 
         -- Booleans
         max(eep.is_hris_profile_equity_eligible_on_date) as is_hris_profile_equity_eligible_on_date,
@@ -149,12 +138,11 @@ final as (
             on
                 d.month = eep.month
                 and hp.hris_profile_id = eep.hris_profile_id
-        left join equity_grants as e
-            on hp.hris_profile_id = e.hris_profile_id
         left join {{ ref('stg_deel_public__equities') }} as equity
-            on hp.hris_profile_id = equity.hris_profile_id
+            on
+                d.month between date_trunc('month', date(equity.created_at)) and current_date
+                and hp.hris_profile_id = equity.hris_profile_id
     group by all
-
 )
 
 select *
