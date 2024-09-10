@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__transactions
+    config:
+      group: finance
+    description: |
+      
+      Data Owner: Finance
+      
+      Staging model for NetSuite transactions.
+
+    columns:
+      - name: transaction_id
+        data_tests:
+          - unique
+          - not_null

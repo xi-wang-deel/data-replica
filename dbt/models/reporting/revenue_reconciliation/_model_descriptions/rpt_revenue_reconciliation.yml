@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: rpt_revenue_reconciliation
+    config:
+      group: revenue
+    description: |
+      
+      Data Owner: Revenue
+      
+      Reconciliation model between Fact Revenues and NetSuite Transaction Lines.
+
+    columns:
+      - name: primary_key
+        data_tests:
+          - unique
+          - not_null

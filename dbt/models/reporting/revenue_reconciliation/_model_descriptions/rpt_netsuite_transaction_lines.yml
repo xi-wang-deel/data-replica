@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: rpt_netsuite_transaction_lines
+    config:
+      group: finance
+    description: |
+      
+      Data Owner: Finance
+      
+      NetSuite transaction lines enriched with transaction and account data.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

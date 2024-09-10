@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__accounts
+    config:
+      group: finance
+    description: |
+      
+      Data Owner: Finance
+      
+      Staging model for NetSuite accounts.
+
+    columns:
+      - name: account_id
+        data_tests:
+          - unique
+          - not_null

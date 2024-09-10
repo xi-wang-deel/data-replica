@@ -1,0 +1,42 @@
+-- stg_netsuite_deel__transactions.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'netsuite',
+    unique_key = 'id',
+    tags = ['daily']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as transaction_id,
+        try_to_number(custbodytms_reconciliation_id) as reconciliation_id,
+        try_to_number(custbodydeel_invoice_id) as invoice_id,
+        try_to_number(tranid) as journal_entry_id,
+
+        -- Strings
+
+        -- Numerics
+        exchangerate as exchange_rate,
+
+        -- Booleans
+
+        -- Dates
+        trandate::date as transaction_date,
+        reversaldate::date as reversal_date,
+
+        -- Timestamps
+        _fivetran_synced
+
+
+        -- Semi-structured data
+
+    from {{ source('netsuite2', 'transaction') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final
