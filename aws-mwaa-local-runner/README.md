@@ -30,6 +30,12 @@ colima start --arch aarch64 --vm-type=vz --vz-rosetta --cpu 4 --memory 6
 ```
 - ensure dbt profile file existing in ```~/.dbt/profiles.yml```
 - ensure snowflake key in ```~/rsa_snowflake_key.p8```. See [guide](https://docs.snowflake.com/en/user-guide/key-pair-auth) on how to generate one and add to your user. (Only users with the SECURITYADMIN role or higher can alter a user.)
+- ensure you have a `.env` file in the root data project folder. in the file, add the following variables 
+```bash
+EMAIL=replace_with_your_deel_email
+PARAPHRASE=replace_with_paraphrase_for_snowflake_key_generated_above
+SLACK_AIRFLOW_TOKEN=get_this_from_aws_secrets
+```
 
 ## Get started
 
@@ -47,10 +53,7 @@ AWS_ACCESS_KEY_ID=???
 AWS_SECRET_ACCESS_KEY=???
 AWS_SESSION_TOKEN=???
 ```
-After this Restart the airflow with 
-```bash
-./mwaa-local-env start
-```
+
 It will recreate the container again and refresh the access keys.
 Usually token expires within 12-24 hours.
 
@@ -110,137 +113,7 @@ rm ~/.docker/config.json
 ``````
 To stop the local environment, Ctrl+C on the terminal and wait till the local runner and the postgres containers are stopped.
 
-### Step four: Importing Deel's Variables and connections 
-#### Setup Deel's Airflow variables and connections
-
-```bash
-./mwaa-local-env import-vars
-```
-
-On the first time you execute the above command, a new folder containing 2 Json files will be created under `aws-mwaa-local-runner/deel-airflow`.
-Copy the below JSONs and paste on the corresponding file. Replace any placeholders with your info. (This only needs to be done on the first time you run).
-
-##### airflow_variables.json
-```json 
-{
-    "dags_home": "/usr/local/airflow/dags/",
-    "dbt_home": "/usr/local/airflow/dbt/",
-    "delete_dups_query": "",
-    "delete_dups_zendesk_metrics_events": "",
-    "is_prod": false,
-    "s3_bucket": "deel-data-dev",
-    "s3_dbt_folder": "dbt_docs_dev",
-    "sandbox_env_config": {
-        "databases": [
-            "TRANSFORMATION",
-            "ANALYTICS",
-            "OUTBOUND_INTEGRATIONS"
-        ],
-        "prefixes": [
-            ""
-        ]
-    },
-    "snowflake_dev_dbs": "transformation,analytics",
-    "speedcurve_urls": 3972352,
-    "sql_home": "/usr/local/airflow/sql/"
-}
-```
-
-##### airflow_connections.json
-```json
-{
-  "s3_conn": {
-    "conn_type": "s3",
-    "description": "",
-    "host": "",
-    "login": "",
-    "password": null,
-    "schema": "",
-    "port": null,
-    "extra": {
-          "aws_access_key_id": "", 
-          "aws_secret_access_key": ""
-        }
-  },
-  "slack_conn": {
-    "conn_type": "http",
-    "description": "https://hooks.slack.com/services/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",
-    "host": "https://hooks.slack.com/services",
-    "login": "",
-    "password": null,
-    "schema": "",
-    "port": null,
-    "extra": ""
-  },
-  "slack_gp-smoke-tests": {
-    "conn_type": "http",
-    "description": "https://hooks.slack.com/services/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",
-    "host": "https://hooks.slack.com/services",
-    "login": "",
-    "password": null,
-    "schema": "",
-    "port": null,
-    "extra": ""
-  },
-  "snowflake_conn": {
-    "conn_type": "snowflake",
-    "description": "",
-    "host": "dd28057.eu-west-1.snowflakecomputing.com",
-    "login": "<EMAIL>",
-    "password": "<PASSPHRASE>",
-    "schema": "API",
-    "port": null,
-    "extra": {
-      "extra__snowflake__account": "dd28057", 
-      "extra__snowflake__database": "DEV_RAW", 
-      "extra__snowflake__insecure_mode": false, 
-      "extra__snowflake__private_key_content": "", 
-      "extra__snowflake__private_key_file": "/usr/local/deel_user_files/rsa_snowflake_key.p8", 
-      "extra__snowflake__region": "eu-west-1", 
-      "extra__snowflake__role": "DEVELOPER", 
-      "extra__snowflake__warehouse": "DEV", 
-      "private_key": "/usr/local/deel_user_files/rsa_snowflake_key.p8", 
-      "passphrase": "<PASSPHRASE>", 
-      "account": "dd28057", 
-      "region": "eu-west-1", 
-      "user": "<email>", 
-      "password": "<PASSPHRASE>"
-    }
-  },
-  "snowflake_load_conn": {
-    "conn_type": "snowflake",
-    "description": "",
-    "host": "dd28057.eu-west-1.snowflakecomputing.com",
-    "login": "<EMAIL>",
-    "password": "<PASSPHRASE>",
-    "schema": "API",
-    "port": null,
-    "extra": {
-      "extra__snowflake__account": "dd28057", 
-      "extra__snowflake__database": "DEV_RAW",
-      "extra__snowflake__insecure_mode": false,
-      "extra__snowflake__private_key_content": "",
-      "extra__snowflake__private_key_file": "/usr/local/deel_user_files/rsa_snowflake_key.p8",
-      "extra__snowflake__region": "eu-west-1",
-      "extra__snowflake__role": "DEVELOPER",
-      "extra__snowflake__warehouse": "",
-      "private_key": "/usr/local/deel_user_files/rsa_snowflake_key.p8",
-      "passphrase": "<PASSPHRASE>",
-      "account": "dd28057",
-      "region": "eu-west-1",
-      "user": "<EMAIL>",
-      "password": "<PASSPHRASE>"}
-  }
-}
-```
-
-After filling the placeholders on the connections, run:
-
-```bash
-./mwaa-local-env import-vars && ./mwaa-local-env start
-```
-
-### Step five: Accessing the Airflow UI
+### Step four: Accessing the Airflow UI
 
 By default, the `bootstrap.sh` script creates a username and password for your local Airflow environment.
 
@@ -259,12 +132,11 @@ Whenever you re-build the image or get airflow database issues, it's advised to 
 ```bash
 ./mwaa-local-env reset-db
 ```
+### step five: Setting connections and variables
+We need some connections and variables to be set up inorder to run Airflow. 
+Run the [Airflow Local Setup DAG](http://localhost:8080/dags/airflow_local_setup/grid) to set up local connections and variables.
 
-Then import the Variables and Connections once again:
-```bash
-./mwaa-local-env import-vars && ./mwaa-local-env import-connections
-```
-#### Secrets
+### Secrets
 We use AWS Secrets to store configuration variables and sensitive information. We currently cannot access them in local development. To enable authentication, create a `.env` file in the root (data) folder and add the variables there with the same key as in AWS Secrets, then use the `aws_secrets` function from `airflow/dags/deel_custom_packages/utils/aws_utils.py` to retrieve them. While running locally, your application will get secrets from the `.env` file, and from AWS secrets when running in production. 
 
 ## FAQs

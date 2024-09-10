@@ -118,7 +118,7 @@ class Secrets:
 
 
 class S3Interface(S3Hook):
-    def __init__(self, bucket_name: str = Variable.get("s3_bucket")):
+    def __init__(self, bucket_name: str = Variable.get("s3_bucket", None)):
         super().__init__(aws_conn_id="s3_conn")
         self.bucket_name = bucket_name
 

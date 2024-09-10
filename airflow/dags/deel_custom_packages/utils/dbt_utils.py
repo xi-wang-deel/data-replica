@@ -16,7 +16,7 @@ from deel_custom_packages.utils.dbt_log_parser import DBTLogParser
 from deel_custom_packages.utils.aws_utils import S3Interface, download_file_from_s3
 
 
-DBT_HOME = Variable.get("dbt_home")
+DBT_HOME = Variable.get("dbt_home", None)
 DBT_CONFIG = f"--profiles-dir {DBT_HOME} --project-dir {DBT_HOME}"
 
 
