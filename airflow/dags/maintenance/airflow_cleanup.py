@@ -51,6 +51,9 @@ except ImportError:
     now = datetime.utcnow
 
 
+log = logging.getLogger("airflow.task")
+
+
 DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS = float(
     Variable.get("airflow_db_cleanup__max_db_entry_age_in_days", 14)
 )
@@ -81,13 +84,13 @@ try:
     OBJECTS_TO_CLEAN.append([[TaskFail, TaskFail.execution_date]])
 
 except Exception as e:
-    logging.error(e)
+    log.error(e)
 
 # Check for celery executor
 airflow_executor = str(conf.get("core", "executor"))
-logging.info("Airflow Executor: " + str(airflow_executor))
+log.info("Airflow Executor: " + str(airflow_executor))
 if airflow_executor == "CeleryExecutor":
-    logging.info("Including Celery Modules")
+    log.info("Including Celery Modules")
     try:
         from celery.backends.database.models import Task, TaskSet
 
@@ -99,7 +102,7 @@ if airflow_executor == "CeleryExecutor":
         )
 
     except Exception as e:
-        logging.error(e)
+        log.error(e)
 
 OBJECTS_TO_CLEAN_DICT = [
     {"airflow_db_model": db_object[0], "age_check_column": db_object[1]} for db_object in OBJECTS_TO_CLEAN
@@ -132,17 +135,17 @@ if hasattr(dag, "catchup"):
 
 
 def print_configuration_function(**context):
-    logging.info("Loading Configurations...")
+    log.info("Loading Configurations...")
 
     dag_run_conf = context.get("dag_run").conf
-    logging.info("dag_run.conf: " + str(dag_run_conf))
+    log.info("dag_run.conf: " + str(dag_run_conf))
 
     max_db_entry_age_in_days = None
     if dag_run_conf:
         max_db_entry_age_in_days = dag_run_conf.get("maxDBEntryAgeInDays", None)
-    logging.info("maxDBEntryAgeInDays from dag_run.conf: " + str(dag_run_conf))
+    log.info("maxDBEntryAgeInDays from dag_run.conf: " + str(dag_run_conf))
     if max_db_entry_age_in_days is None or max_db_entry_age_in_days < 1:
-        logging.info(
+        log.info(
             "maxDBEntryAgeInDays conf variable isn't included or Variable "
             + "value is less than 1. Using Default '"
             + str(DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS)
@@ -150,17 +153,17 @@ def print_configuration_function(**context):
         )
         max_db_entry_age_in_days = DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS
     max_date = now() + timedelta(-max_db_entry_age_in_days)
-    logging.info("Finished Loading Configurations")
-    logging.info("")
+    log.info("Finished Loading Configurations")
+    log.info("")
 
-    logging.info("Configurations:")
-    logging.info("max_db_entry_age_in_days: " + str(max_db_entry_age_in_days))
-    logging.info("max_date:                 " + str(max_date))
-    logging.info("enable_delete:            " + str(ENABLE_DELETE))
-    logging.info("session:                  " + str(session))
-    logging.info("")
+    log.info("Configurations:")
+    log.info("max_db_entry_age_in_days: " + str(max_db_entry_age_in_days))
+    log.info("max_date:                 " + str(max_date))
+    log.info("enable_delete:            " + str(ENABLE_DELETE))
+    log.info("session:                  " + str(session))
+    log.info("")
 
-    logging.info("Setting max_execution_date to XCom for Downstream Processes")
+    log.info("Setting max_execution_date to XCom for Downstream Processes")
     context["ti"].xcom_push(key="max_date", value=max_date.isoformat())
 
 
@@ -231,36 +234,18 @@ def cleanup_db_fn(**db_object):
     session = settings.Session()
     print("session: ", str(session))
 
-    keep_objects = {"DagRun": DagRun, "Log": Log}
-    if airflow_db_model.__name__ in keep_objects.keys():
-        logging.info(f"working on {airflow_db_model.__name__}")
-        for dag_id, max_date in dagrun_maxdate().items():
-            query = session.query(airflow_db_model).filter(
-                keep_objects[airflow_db_model.__name__].dag_id == dag_id, age_check_column < max_date
+    log.info(f"working on {airflow_db_model.__name__}")
+    for dag_id, max_date in dagrun_maxdate().items():
+        query = session.query(airflow_db_model).filter(age_check_column < max_date)
+
+        result = query.all()
+        if result:
+            log.info(
+                f"Deleting {airflow_db_model.__name__} for dag {dag_id} older than {max_date.strftime('%Y-%m-%d')}"
             )
+            query.delete(synchronize_session=False)
 
-            result = query.all()
-            if result:
-                logging.info(
-                    f"Deleting {airflow_db_model.__name__} for dag {dag_id} older than {max_date.strftime('%Y-%m-%d')}"
-                )
-                query.delete(synchronize_session=False)
-
-                session.commit()
-
-            return "OK"
-
-    else:
-        oldest_date = days_ago(
-            int(Variable.get("max_metadb_storage_days", default_var=DEFAULT_MAX_DB_ENTRY_AGE_IN_DAYS))
-        )
-        print("oldest_date: ", oldest_date)
-
-        query = session.query(airflow_db_model).filter(age_check_column <= oldest_date)
-        print(str(airflow_db_model), ": ", str(query.all()))
-        query.delete(synchronize_session=False)
-
-        session.commit()
+            session.commit()
 
         return "OK"
 
@@ -276,7 +261,7 @@ def store_csv_on_s3(
 ):
     """store csv rows on s3"""
     # stage data in s3
-    logging.info("Storing on S3!! table:" + table_name)
+    log.info("Storing on S3!! table:" + table_name)
     s3 = S3Interface()
     headers = list(log_rows[0].keys())
     logs = {"headers": headers, "rows": log_rows}
@@ -303,7 +288,7 @@ def paginate_results(query, num_rows, table_name, schema="airflow", batch_size=5
         else:
             file_name = f"{table_name}.csv"
             archive = True
-        logging.info(res)
+        log.info(res)
         log_rows = [
             {
                 "id": log.id,
@@ -317,7 +302,7 @@ def paginate_results(query, num_rows, table_name, schema="airflow", batch_size=5
             }
             for log in res
         ]
-        logging.info("Table: " + table_name)
+        log.info("Table: " + table_name)
         copy_query = store_csv_on_s3(
             log_rows=log_rows,
             file_name=file_name,
@@ -328,27 +313,27 @@ def paginate_results(query, num_rows, table_name, schema="airflow", batch_size=5
             archive=archive,
         )
         if copy_query:
-            logging.info("Successfully Stored file: " + file_name)
+            log.info("Successfully Stored file: " + file_name)
             file_names.append(file_name)
         else:
-            logging.info("Failed to Store File: " + file_name)
+            log.info("Failed to Store File: " + file_name)
         part_num += 1
-    logging.info("QUERY LIST:" + str(file_names[:10]))
+    log.info("QUERY LIST:" + str(file_names[:10]))
     return file_names
 
 
 # Need to backup audit logs.
 def extract_audit_logs(**context):
     try:
-        logging.info("Extracting audit logs data...")
+        log.info("Extracting audit logs data...")
         airflow_db_model = context["params"].get("airflow_db_model")
         age_check_column = context["params"].get("age_check_column")
         max_date = context["ti"].xcom_pull(
             task_ids=print_configuration.task_id, key="max_date"
         )
         max_date = dateutil.parser.parse(max_date)  # stored as iso8601 str in xcom
-        logging.info("Age Check Column: " + str(age_check_column))
-        logging.info("Extracting rows before: " + str(max_date))
+        log.info("Age Check Column: " + str(age_check_column))
+        log.info("Extracting rows before: " + str(max_date))
 
         query = session.query(airflow_db_model).options(load_only(age_check_column))
         query = query.filter(
@@ -356,9 +341,9 @@ def extract_audit_logs(**context):
         ).order_by(Log.id)
 
         num_rows = query.count()
-        logging.info("Number of rows to backup: " + str(num_rows))
+        log.info("Number of rows to backup: " + str(num_rows))
         if num_rows > 0:
-            logging.info("PAGINATING RESULTS")
+            log.info("PAGINATING RESULTS")
             file_names = paginate_results(
                 query=query,
                 num_rows=num_rows,
@@ -367,12 +352,12 @@ def extract_audit_logs(**context):
                 batch_size=250000,
             )
         else:
-            logging.info("Nothing to backup.")
+            log.info("Nothing to backup.")
             file_names = []
         context["ti"].xcom_push(key="file_names", value=file_names)
     except ProgrammingError as err:
-        logging.error(err)
-        logging.error("Error while fetching Audit Log rows.")
+        log.error(err)
+        log.error("Error while fetching Audit Log rows.")
         raise err
     finally:
         return
@@ -388,7 +373,7 @@ def cleanup_s3(file_name, file_list, archive_folder, unload_query):
 
     s3 = S3Interface()
     # file_path = os.path.join("/tmp", file_name)
-    # logging.info("archiving file " + file_name)
+    # log.info("archiving file " + file_name)
     # s3.archive(
     #     file_path=file_path, s3_folder=archive_folder, file_type="csv", replace=True
     # )
@@ -405,8 +390,8 @@ def cleanup_s3(file_name, file_list, archive_folder, unload_query):
             for statement in statements:
                 cursor.execute(statement)
     except programming_error as err:
-        logging.error(err.msg)
-        logging.error("Could Not Unload data to S3. ")
+        log.error(err.msg)
+        log.error("Could Not Unload data to S3. ")
 
 
 def load_audit_logs_to_snowflake(**context):
@@ -414,18 +399,18 @@ def load_audit_logs_to_snowflake(**context):
     Loads delta table from csv, then inserts only missing new rows into
     RAW.airflow.audit_logs
     """
-    logging.info("LOADING TO SNOWFLAKE STARTED!!")
+    log.info("LOADING TO SNOWFLAKE STARTED!!")
     file_list = context["ti"].xcom_pull(
         task_ids=extract_audit_logs_task.task_id, key="file_names"
     )
     if not file_list:
-        logging.info("Nothing to Load!")
+        log.info("Nothing to Load!")
         return
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     target_table = f"{raw_db}.AIRFLOW.audit_logs"
     delta_table = f"{raw_db}.AIRFLOW.audit_logs_delta"
-    logging.info("Target Table:" + target_table)
-    logging.info("Delta table" + delta_table)
+    log.info("Target Table:" + target_table)
+    log.info("Delta table" + delta_table)
 
     copy_query = """
         copy into {delta_table}("ID","DTTM","DAG_ID","TASK_ID","EVENT","EXECUTION_DATE","OWNER","EXTRA")
@@ -467,11 +452,11 @@ def load_audit_logs_to_snowflake(**context):
         cursor.execute(f"truncate table {delta_table};")
         for file in file_list:
             copy_into = copy_query.format(delta_table=delta_table, file_name=file)
-            logging.info(file)
+            log.info(file)
             res = cursor.execute(copy_into)
-            logging.info("RESULT: " + str(res.fetchall()))
+            log.info("RESULT: " + str(res.fetchall()))
         res = cursor.execute(merge_query)
-        logging.info("RESULT: " + str(res.fetchall()))
+        log.info("RESULT: " + str(res.fetchall()))
 
     if len(file_list) > 1:
         unload_query = f"""
