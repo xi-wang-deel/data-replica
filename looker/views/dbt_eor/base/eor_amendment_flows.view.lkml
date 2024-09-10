@@ -497,6 +497,30 @@ Values:
     description: "For amendments with type = 'CUSTOM', description of the amendment"
   }
 
+  dimension: amendment_approval_invitee_id {
+    type: number
+    sql: ${TABLE}.amendment_approval_invitee_id ;;
+    description: "Profile ID of the colleague in the client company who was invited to review the amendment"
+  }
+
+  dimension: amendment_approval_inviter_id {
+    type: number
+    sql: ${TABLE}.amendment_approval_inviter_id ;;
+    description: "Profile ID of client POC who invited a colleague to review the amendment"
+  }
+
+  dimension_group: amendment_approval_invited_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    sql: ${TABLE}.amendment_approval_invited_at ;;
+    description: "Timestamp when amendment_approval_inviter invited the amendment_approval_invitee to review the amendment"
+  }
+
 #}
 
 ##################
