@@ -169,19 +169,19 @@ sql_table_name:
 
   dimension: is_feedback_reviewed {
     type: yesno
-    sql: ${TABLE}."is_feedback_reviewed" ;;
+    sql: ${TABLE}.is_feedback_reviewed ;;
     description: "Whether the feedback is reviewed"
   }
 
   dimension: is_question_answered {
     type: yesno
-    sql: ${TABLE}."is_question_answered" ;;
+    sql: ${TABLE}.is_question_answered ;;
     description: "Whether the question is answered"
   }
 
   dimension: feedback_status {
     type: string
-    sql: ${TABLE}."feedback_status" ;;
+    sql: ${TABLE}.feedback_status ;;
     description: "Status of the conversation"
   }
 
