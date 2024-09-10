@@ -88,7 +88,7 @@ Let's dive into each step to ensure a seamless modeling experience.
 - [ ] After all fixes are applied and local tests pass, then push to remote branch and open a PR.
 
 ## Deprecating a dbt model
-- [ ] Move the deprecated model to the `_deprecated` subdirectory within the transformation/analytics directory
+- [ ] Move the deprecated model to the `_deprecated` subdirectory within the parent directory (`transformation`, `analytics`, `outbound_integrations`, etc.)
 - [ ] Add the `enabled = false` argument to the model's config block
 - [ ] Disabling the model will result in deletion
   - Ensure there are no downstream dependencies (Looker and dbt) and alert stakeholder to the change

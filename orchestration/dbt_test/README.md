@@ -79,6 +79,23 @@ Specifically, we validate the following referential constraints:
 </details>
 
 <details>
+<summary> <code>test dbt deprecation</code> | <a href ="https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_deprecation_test.py"> dbt_deprecation_test.py </a></a> </summary><p></p>
+
+The dbt deprecation test runs through the files changed to validate against our [dbt Model Deprecation](../../standards/analytics_engineering/documents/project_and_model_structure.md#dbt-model-deprecation) standards.
+
+This check is validating the following conditions:
+1. ALL file paths containing `/_deprecated` are located in one of the following directories:
+   1. `dbt/models/analytics/_deprecated/`
+   2. `dbt/models/transformation/_deprecated/`
+   3. `dbt/models/reporting/_deprecated/`
+   4. `dbt/models/outbound_integrations/_deprecated/`
+   5. `dbt/models/people_analytics/_deprecated/`
+2. All models within the `/_deprecated` directories need to have the `enabled = False` configuration set
+
+**This check is crucial for our project integrity as we skip the `/_deprecated` directories when running our different dbt checks.**
+</details>
+
+<details>
 <summary> <code>validate impact analysis configs</code> | <a href ="https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_ci_impact_analysis_config_test.py"> dbt_ci_impact_analysis_config_test.py </a></a> </summary><p></p>
 
 Prior to executing the `dbt_ci_impact_analysis` script, we first need to validate the configurations entered into the `meta` argument for each model. This check is also included locally, but requires the `--parse` command.

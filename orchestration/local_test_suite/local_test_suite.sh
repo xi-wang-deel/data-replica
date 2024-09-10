@@ -191,6 +191,7 @@ test_scripts=(
     "dbt_test/dbt_configs_check.py"
     "dbt_test/dbt_ci_impact_analysis_config_test.py"
     "dbt_test/dbt_model_reference_test.py"
+    "dbt_test/dbt_deprecation_test.py"
     # Add more test scripts here
 )
 

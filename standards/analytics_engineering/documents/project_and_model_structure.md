@@ -140,7 +140,7 @@ This outlines the standard process for deprecating models in dbt.
 ## Deprecation Steps
 
 1. **Relocate the Model:**
-   1. Move the deprecated model to the `_deprecated` subdirectory within the transformation/analytics directory.
+   1. Move the deprecated model to the `_deprecated` subdirectory within the parent directory (`transformation`, `analytics`, `outbound_integrations`, etc.)
 2. **Update Model Configuration:**
    1. Add the following flag to the model's config block:
      ```yaml

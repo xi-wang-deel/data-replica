@@ -286,11 +286,15 @@ jobs:
 
       - name: test dbt configs
         run: |
-          python3 orchestration/dbt_test/dbt_configs_check.py              
+          python3 orchestration/dbt_test/dbt_configs_check.py
 
       - name: test model reference
         run: |
           python3 orchestration/dbt_test/dbt_model_reference_test.py
+
+      - name: test dbt deprecation
+        run: |
+          python3 orchestration/dbt_test/dbt_deprecation_test.py          
 
       # - name: Cancel Workflow on Failure
       #   if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
