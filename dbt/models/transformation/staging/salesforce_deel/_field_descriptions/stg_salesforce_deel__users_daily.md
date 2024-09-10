@@ -58,6 +58,10 @@ The lead of the user's current sales org
 The user's current manager
 {% enddocs %}
 
+{% docs stg_salesforce_deel_users_daily__manager_id %}
+The id of the user's current manager
+{% enddocs %}
+
 {% docs stg_salesforce_deel_users_daily__role %}
 The user's current role
 {% enddocs %}

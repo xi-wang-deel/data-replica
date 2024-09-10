@@ -106,5 +106,5 @@ Mapping of different versions of roles to current sales teams (e.g. Account Exec
 {% enddocs %}
 
 {% docs stg_salesforce_deel_users__segment_detailed %}
-Original value of the segment_c field in Salesforce (for alignment 'segment' applies mapping to SMB / MM / ENT)
+Original value of the user_sales_segment_c field in Salesforce (for alignment 'segment' applies mapping to SMB / MM / ENT)
 {% enddocs %}

@@ -24,11 +24,11 @@ with final as (
         deel_department_c as deel_department,
         sub_department_c as sub_department,
         case
-            when segment_c = 'Scale' then 'SMB'
-            when segment_c in ('SMB', 'MM', 'ENT') then segment_c
+            when user_sales_segment_c = 'ALL' then 'SMB'
+            when user_sales_segment_c in ('SMB', 'MM', 'ENT') then user_sales_segment_c
             else 'no_segment_attributed'
         end as segment,
-        segment_c as segment_detailed,
+        user_sales_segment_c as segment_detailed,
         -- this case statement comes from Mario's mapping. We will have to re-do this after the salesforce-user-overhaul is finished ~ end Q2 '24.
         case
             when role_c in ('Account Executive (New Business)', 'Account Executive', 'Account Executive (Hybrid)') then 'AE'
