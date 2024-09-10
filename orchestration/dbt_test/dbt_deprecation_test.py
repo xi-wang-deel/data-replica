@@ -31,6 +31,8 @@ def check_deprecated_files(changed_files: list, is_ci: bool):
 
     models_wrong_directory = []
     deprecated_models_enabled = []
+    processed_files = []  # Add processed files to avoid duplicates in message (only for group check)
+
     message = ""
 
     manifest_path = "dbt/target/manifest.json"
@@ -56,9 +58,14 @@ def check_deprecated_files(changed_files: list, is_ci: bool):
             elif any(file.endswith(ext) for ext in ["yaml", "yml"]):
                 base_name = os.path.splitext(os.path.basename(file))[0]
 
+            # Skip if base_name has already been processed
+            if base_name in processed_files:
+                continue
+
             # append to deprecated_models_enabled when deprecated model is listed in enabled_models
             if base_name in enabled_models and enabled_models[base_name] is not False:
                 deprecated_models_enabled.append(file)
+                processed_files.append(base_name)
 
     if models_wrong_directory:
         models_wrong_directory.sort()

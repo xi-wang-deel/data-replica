@@ -42,6 +42,9 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
         "dbt/models/transformation/staging/braze/",
         "dbt/models/analytics/_deprecated/",
         "dbt/models/transformation/_deprecated/",
+        "dbt/models/reporting/_deprecated/",
+        "dbt/models/outbound_integrations/_deprecated/",
+        "dbt/models/people_analytics/_deprecated/",
     ]
 
     def check_yml_model_config(yml_file):
