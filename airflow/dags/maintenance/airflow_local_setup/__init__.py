@@ -1,9 +1,14 @@
+"""
+This DAG sets connections and variables required to run Airflow locally. Ideally this should only be run once,
+but running it severally has no impact on the local environment.
+"""
 from airflow.models import Variable
 from airflow.models.connection import Connection
 from airflow.decorators import dag, task
 from airflow import settings
 from dag_owners.owners import get_owner
 from datetime import datetime, timedelta
+from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from maintenance.airflow_local_setup.utils import connections, variables
@@ -44,34 +49,40 @@ def main():
         """
         Create Airflow connections
         """
-        session = settings.Session()
-        for conn in connections:
-            existing_conn = session.query(Connection).filter(Connection.conn_id == conn["conn_id"]).first()
-            if not existing_conn:
-                new_conn = Connection(
-                    conn_id=conn["conn_id"],
-                    conn_type=conn["conn_type"],
-                    host=conn.get("host"),
-                    schema=conn.get("schema"),
-                    login=conn.get("login"),
-                    password=conn.get("password"),
-                    extra=conn.get("extra")
-                )
-                session.add(new_conn)
-                session.commit()
-                log.info(f"Connection {conn['conn_id']} created.")
-            else:
-                log.info(f"Connection {conn['conn_id']} already exists.")
-        session.close()
+        if is_prod():
+            return "This DAG should only be run locally."
+        else:
+            session = settings.Session()
+            for conn in connections:
+                existing_conn = session.query(Connection).filter(Connection.conn_id == conn["conn_id"]).first()
+                if not existing_conn:
+                    new_conn = Connection(
+                        conn_id=conn["conn_id"],
+                        conn_type=conn["conn_type"],
+                        host=conn.get("host"),
+                        schema=conn.get("schema"),
+                        login=conn.get("login"),
+                        password=conn.get("password"),
+                        extra=conn.get("extra")
+                    )
+                    session.add(new_conn)
+                    session.commit()
+                    log.info(f"Connection {conn['conn_id']} created.")
+                else:
+                    log.info(f"Connection {conn['conn_id']} already exists.")
+            session.close()
 
     @task
     def set_variables():
         """
         Set variables
         """
-        for key, value in variables.items():
-            Variable.set(key, value)
-            log.info(f"Variable {key} set to {value}.")
+        if is_prod():
+            return "This DAG should only be run locally."
+        else:
+            for key, value in variables.items():
+                Variable.set(key, value)
+                log.info(f"Variable {key} set to {value}.")
 
     @task
     def end_task():
