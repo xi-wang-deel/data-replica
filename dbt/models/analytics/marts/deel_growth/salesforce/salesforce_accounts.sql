@@ -61,6 +61,7 @@ final as (
         accounts.record_type_id,
         accounts.csm_id,
         accounts.peo_obm_id,
+        accounts.parent_account_id,
 
         -- Strings
         accounts.account_name,
@@ -86,6 +87,7 @@ final as (
         accounts.ae_territory_designation,
         accounts.sdr_territory_designation,
         accounts.current_contractor_eor_provider,
+        accounts.potential_ics_discovery_notes,
 
         -- Numerics
         accounts.account_initial_mrr,
@@ -102,6 +104,7 @@ final as (
         accounts.total_workforce_latam,
         accounts.total_workforce_emea,
         accounts.total_workforce_apac,
+        accounts.potential_ics,
 
         -- Booleans
         accounts.is_reseller,

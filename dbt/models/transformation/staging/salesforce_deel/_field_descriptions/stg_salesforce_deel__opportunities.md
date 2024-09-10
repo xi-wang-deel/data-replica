@@ -267,3 +267,53 @@ User ID of the GP Solution Engineer for the opportunity; global_payroll_solution
 {% docs stg_salesforce_deel_opportunities__peo_solutions_consultant_id %}
 User ID of the PEO Solution Consultant for the opportunity; peo_solutions_consultant_c in Salesforce
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__discovery_sheet %}
+Link to the Pre-Sale: Global Payroll Discovery Sheet
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__metrics %}
+MEDDICC -  Quantifiable indicators that assess the value proposition of a solution. Metrics can be financial, time efficiency-related, or people-oriented
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__economic_buyer %}
+MEDDICC -  Salesforce Contact ID for the individual with decision-making authority and budget control. This role is crucial for aligning sales efforts with the decision - maker’s needs and expectations.
+{% enddocs %} 
+
+{% docs stg_salesforce_deel_opportunities__decision_process %}
+MEDDICC - Understanding how an organization makes and executes decisions, including the people involved, the timing, and the purpose. This also includes the paperwork process.
+{% enddocs %} 
+
+{% docs stg_salesforce_deel_opportunities__decision_criteria %}
+MEDDICC -  Involves evaluating vendors based on technical and business criteria. These criteria are usually linked to the pain points experienced by the client and the objectives they wish to achieve.
+{% enddocs %} 
+
+{% docs stg_salesforce_deel_opportunities__identify_pain %}
+MEDDICC - Three-step process involving identifying, indicating (quantifying), and implicating the pain. It focuses on understanding the client’s challenges and the impact of these challenges on their business. 
+{% enddocs %} 
+
+{% docs stg_salesforce_deel_opportunities__competitor_list_closed_won %}
+Name of the competitor we won the opportunity
+{% enddocs %} 
+
+{% docs stg_salesforce_deel_opportunities__champion %}
+MEDDICC - Salesforce Contact ID identifying a stakeholder within the client’s organization who owns the pain and has influence, effectively advocating the solution internally.
+{% enddocs %} 
+
+{% docs stg_salesforce_deel_opportunities__champion_details %}
+MEDDICC - Details about the opportunitiy champion
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__medicc_last_updated %}
+Stamps the date of when any MEDDICC field is updated
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__next_step %}
+Details about the next step required in the opportunity
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__next_step_date %}
+Date of the next step
+{% enddocs %}
+
+          

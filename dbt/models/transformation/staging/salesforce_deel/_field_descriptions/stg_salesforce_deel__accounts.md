@@ -224,3 +224,17 @@ Domain associated with the account, e.g. Product, Services
 {% docs stg_salesforce_deel_accounts__crediting_window_exception_days %}
 The number of crediting window exception days added to the account in Salesforce. This is handled by revops. These are days that aer added to extend the crediting window
 {% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__parent_account_id %}
+Salesforce Account ID for the Parent Account in the company hierarchy
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__potential_ics %}
+Number of potential ICs to be sold for each Account. Mandatory field in the Account to move opportunities to the next Stage.
+{% enddocs %}
+
+{% docs stg_salesforce_deel_accounts__potential_ics_discovery_notes %}
+Additional details about the Potential ICs for each Account.
+{% enddocs %}
+
+

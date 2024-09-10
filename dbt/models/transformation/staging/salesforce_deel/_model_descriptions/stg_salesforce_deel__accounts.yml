@@ -206,3 +206,15 @@ models:
       - name: crediting_window_exception_days
         description: |
           {{ doc("stg_salesforce_deel_accounts__crediting_window_exception_days") }}
+
+      - name: parent_account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__parent_account_id") }}
+
+      - name: potential_ics
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__potential_ics") }}
+
+      - name: potential_ics_discovery_notes
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__potential_ics_discovery_notes") }}

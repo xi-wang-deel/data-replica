@@ -23,6 +23,7 @@ with final as (
         main_poc_c as account_main_poc_contact_id,
         bdr_account_owner_c as bdr_account_owner_id,
         peo_obm_c as peo_obm_id,
+        parent_id as parent_account_id,
 
         -- Strings
         name as account_name,
@@ -67,6 +68,7 @@ with final as (
         partner_lead_source_c as partner_lead_source,
         partner_sub_channel_c as partner_sub_channel,
         account_domain_c as account_domain,
+        potential_ics_discovery_notes_c as potential_ics_discovery_notes,
 
         -- Numerics
         initial_mrr_c as account_initial_mrr,
@@ -80,6 +82,7 @@ with final as (
         enr_emea_employee_count_c as total_workforce_emea,
         enr_apac_employee_count_c as total_workforce_apac,
         crediting_window_exception_integer_c as crediting_window_exception_days,
+        potential_ics_c as potential_ics,
 
         -- Booleans
         is_reseller_c as is_reseller,

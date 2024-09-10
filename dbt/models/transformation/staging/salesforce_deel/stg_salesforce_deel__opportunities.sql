@@ -82,6 +82,18 @@ with final as (
         deal_room_status_c as deal_room_status,
         sale_type_c as payspace_sale_type,
         superseding_quote_c as superseding_quote,
+        discovery_sheet_c as discovery_sheet,
+        metrics_c as metrics,
+        economic_buyer_c as economic_buyer,
+        decision_process_c as decision_process,
+        decision_criteria_c as decision_criteria,
+        pain_points_c as identify_pain,
+        closed_won_competitor_list_c as competitor_list_closed_won,
+        c_hampion_c as champion,
+        details_champion_c as champion_details,
+        next_step_c as next_step,
+
+
 
         -- Booleans
         is_won,
@@ -101,7 +113,9 @@ with final as (
         sales_qualified_date_c as sales_qualified_date,
         close_date as opportunity_close_date,
         coalesce(qualified_meeting_date_c, sales_qualified_date_c) as qualified_meeting_date,
-        signed_contract_date_c as order_form_signed_date
+        signed_contract_date_c as order_form_signed_date,
+        medicc_last_updated_c as medicc_last_updated,
+        next_step_date_c as next_step_date
 
     from {{ source('salesforce', 'opportunity') }}
 

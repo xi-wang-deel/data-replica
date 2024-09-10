@@ -138,3 +138,51 @@ models:
       - name: is_multi_product
         description: |
           {{ doc("int_salesforce_opportunities__is_multi_product") }}
+
+      - name: discovery_sheet
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__discovery_sheet") }}  
+
+      - name: metrics
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__metrics") }}  
+
+      - name: economic_buyer
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__economic_buyer") }}  
+
+      - name: decision_process
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__decision_process") }}  
+
+      - name: decision_criteria
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__decision_criteria") }}  
+
+      - name: identify_pain
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__identify_pain") }}  
+
+      - name: competitor_list_closed_won
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__competitor_list_closed_won") }}  
+
+      - name: champion
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__champion") }}  
+
+      - name: champion_details
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__champion_details") }}  
+
+      - name: medicc_last_updated
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__medicc_last_updated") }}
+
+      - name: next_step
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__next_step") }}
+
+      - name: next_step_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__next_step_date") }}

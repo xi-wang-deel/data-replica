@@ -177,6 +177,16 @@ final as (
         quotes.quote_payment_frequency,
         quotes.quote_payment_term,
         opportunities.payspace_sale_type,
+        opportunities.discovery_sheet,
+        opportunities.metrics,
+        opportunities.economic_buyer,
+        opportunities.decision_process,
+        opportunities.decision_criteria,
+        opportunities.identify_pain,
+        opportunities.competitor_list_closed_won,
+        opportunities.champion,
+        opportunities.champion_details,
+        opportunities.next_step,
 
         -- Numeric
         opportunity_line_items.num_products,
@@ -228,6 +238,8 @@ final as (
         end as closed_won_date,
         opportunity_line_items.first_invoice_date,
         opportunities.order_form_signed_date,
+        opportunities.medicc_last_updated,
+        opportunities.next_step_date,
 
         -- Timestamps
         opportunities.opportunity_created_at
