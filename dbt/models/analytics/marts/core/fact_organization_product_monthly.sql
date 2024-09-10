@@ -34,6 +34,8 @@
 {% endif %} -- noqa
 
 
+{% set opportunity_types = ['new_business', 'expansion', 'cross_sell'] %}
+
 -- Importing CTEs --
 with active_org_date_spine as ( -- import date values (month only) for date spine
     select *
@@ -124,11 +126,22 @@ organization_nps_monthly as (
 ),
 
 organization_closed_won_monthly as (
-    select *
-    from {{ ref('int_opportunity_closed_won_organization_product_monthly') }}
+    select
+        unique_key_w_org,
+        sum(opportunities_closed_won) as opportunities_closed_won,
+        sum(opportunities_closed) as opportunities_closed,
+        sum(expected_mrr_closed_won) as expected_mrr_closed_won,
+        sum(line_item_quantity_closed_won) as line_item_quantity_closed_won,
+        {% for opportunity_type in opportunity_types %} -- noqa
+            sum(opportunities_{{ opportunity_type }}_closed) as opportunities_{{ opportunity_type }}_closed, -- noqa
+            sum(opportunities_{{ opportunity_type }}_closed_won) as opportunities_{{ opportunity_type }}_closed_won, -- noqa
+            sum(expected_mrr_{{ opportunity_type }}_closed_won) as expected_mrr_{{ opportunity_type }}_closed_won, -- noqa
+        {% endfor %} -- noqa
+    from {{ ref('int_opportunity_closed_region_product_organization_monthly') }}
     {% if is_incremental() %}
       where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
+    group by 1
 ),
 
 final as ( -- join all aggregations together and use date spine to represent all days for organization
@@ -154,7 +167,6 @@ final as ( -- join all aggregations together and use date spine to represent all
             ocwm.opportunities_{{ opportunity_type }}_closed,
             ocwm.opportunities_{{ opportunity_type }}_closed_won,
             ocwm.expected_mrr_{{ opportunity_type }}_closed_won,
-            ocwm.line_item_quantity_{{ opportunity_type }}_closed_won,
         {% endfor %}
 
         -- contracts
@@ -264,7 +276,7 @@ final as ( -- join all aggregations together and use date spine to represent all
         left join organization_zd_tickets_monthly as oztm
             on acods.unique_key = oztm.unique_key
         left join organization_closed_won_monthly as ocwm
-            on acods.unique_key = ocwm.unique_key
+            on acods.unique_key = ocwm.unique_key_w_org
         left join organization_nps_monthly as onm
             on acods.unique_key = onm.unique_key
 )

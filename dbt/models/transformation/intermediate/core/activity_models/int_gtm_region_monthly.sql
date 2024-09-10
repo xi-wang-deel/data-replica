@@ -22,7 +22,36 @@ accounts_monthly as (
 ),
 
 opportunities_closed as (
-    select * from {{ ref('int_opportunity_closed_region_monthly') }}
+    select
+        unique_key_wo_org,
+        reporting_month,
+        region,
+        sub_region,
+        segment,
+        sum(opportunities_closed_won) as opportunities_closed_won,
+        sum(opportunities_closed) as opportunities_closed,
+        {% for opportunity_type in opportunity_types %}
+            sum(opportunities_{{ opportunity_type }}_closed) as opportunities_{{ opportunity_type }}_closed,
+            sum(opportunities_{{ opportunity_type }}_closed_won) as opportunities_{{ opportunity_type }}_closed_won,
+        {% endfor %}
+        {% for horseman in horsemen %}
+            sum(opportunities_{{ horseman }}_closed) as opportunities_{{ horseman }}_closed,
+            sum(opportunities_{{ horseman }}_closed_won) as opportunities_{{ horseman }}_closed_won,
+        {% endfor %}
+        {% for opportunity_type in opportunity_types %}
+            {% for horseman in horsemen %}
+                sum(opportunities_{{ opportunity_type }}_{{ horseman }}_closed) as opportunities_{{ opportunity_type }}_{{ horseman }}_closed,
+                sum(opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won) as opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won
+                {% if not loop.last %}
+                    ,
+                {% endif %}
+            {% endfor %}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
+    from {{ ref('int_opportunity_closed_region_organization_monthly') }}
+    group by all
 ),
 
 opportunities_sales_qualified as (
@@ -161,7 +190,6 @@ final as (
             {% endfor %}
         {% endfor %}
         qm.opportunities_new_business_qualified_meeting,
-        qm.expected_mrr_new_business_qualified_meeting,
         t.opportunities_new_business_sales_qualified_target
 
     from
@@ -171,7 +199,7 @@ final as (
         left join opportunities_sales_qualified as osq
             on ds.unique_key = osq.unique_key
         left join opportunities_closed as oc
-            on ds.unique_key = oc.unique_key
+            on ds.unique_key = oc.unique_key_wo_org
         left join opportunities_qualified_meeting as qm
             on ds.unique_key = qm.unique_key
         left join retention_and_churn as rc

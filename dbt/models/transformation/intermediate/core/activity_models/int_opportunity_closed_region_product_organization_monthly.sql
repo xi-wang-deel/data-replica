@@ -1,4 +1,4 @@
---int_opportunity_closed_region_monthly.sql
+-- int_opportunity_closed_region_product_organization_monthly
 
 {{ config(
     materialized = 'table',
@@ -31,7 +31,7 @@ opportunities as (
 accounts_enhanced as ( -- Pick out country + segment for accounts so dim country doesn't have to be joined in further down
     select
         a.account_id,
-        a.organization_id,
+        coalesce(a.organization_id::string, 'no_organization_attributed') as organization_id,
         coalesce(su.region, 'no_region_attributed') as region,
         coalesce(su.sub_region, 'no_sub_region_attributed') as sub_region,
         coalesce(a.account_company_size_segment, 'no_segment_attributed') as segment
@@ -43,29 +43,45 @@ accounts_enhanced as ( -- Pick out country + segment for accounts so dim country
 final as ( -- Extract opportunity metrics by closed won date
     select
         date_trunc('month', o.opportunity_close_date) as reporting_month,
-        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'ae.region', 'ae.sub_region', 'ae.segment']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'ae.organization_id::text', 'ae.region', 'ae.sub_region',
+            'ae.segment', 'li.business_unit', 'li.primary_product_code']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'ae.organization_id::text', 'li.business_unit',
+            'li.primary_product_code']) }} as unique_key_w_org,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'ae.region', 'ae.sub_region', 'ae.segment',
+            'li.business_unit', 'li.primary_product_code']) }} as unique_key_wo_org,
+        ae.organization_id,
         ae.region,
         ae.sub_region,
         ae.segment,
+        li.business_unit,
+        li.primary_product_code,
         count(distinct case when o.stage_name = 'Closed Won' then li.opportunity_id end) as opportunities_closed_won,
         count(distinct li.opportunity_id) as opportunities_closed,
+        sum(li.line_item_quantity) as line_item_quantity_closed_won,
+        sum(case when o.stage_name = 'Closed Won' then li.expected_mrr end) as expected_mrr_closed_won,
 
         -- Closed Won by Opportunity Type
         {% for opportunity_type in opportunity_types %}
             count(
                 distinct
                 case
-                    when o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}' and o.stage_name = 'Closed Won'
+                    when li.lifecycle_opportunity_line_item_type = '{{ opportunity_type.0 }}' and o.stage_name = 'Closed Won'
                         then li.opportunity_id
                 end
             ) as opportunities_{{ opportunity_type.1 }}_closed_won,
             count(
                 distinct
                 case
-                    when o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}'
+                    when li.lifecycle_opportunity_line_item_type = '{{ opportunity_type.0 }}'
                         then li.opportunity_id
                 end
             ) as opportunities_{{ opportunity_type.1 }}_closed,
+            sum(
+                case
+                    when li.lifecycle_opportunity_line_item_type = '{{ opportunity_type.0 }}' and o.stage_name = 'Closed Won'
+                        then li.expected_mrr
+                end
+            ) as expected_mrr_{{ opportunity_type.1 }}_closed_won,
         {% endfor %}
 
         -- Closed Won by Horseman
@@ -84,6 +100,12 @@ final as ( -- Extract opportunity metrics by closed won date
                         then li.opportunity_id
                 end
             ) as opportunities_{{ horseman|lower }}_closed,
+            sum(
+                case
+                    when o.qualifying_horseman = '{{ horseman }}' and o.stage_name = 'Closed Won'
+                        then li.expected_mrr
+                end
+            ) as expected_mrr_{{ horseman|lower }}_closed_won,
         {% endfor %}
 
         -- Closed Won by Opportunity Type / Horseman
@@ -93,7 +115,7 @@ final as ( -- Extract opportunity metrics by closed won date
                     distinct
                     case
                         when
-                            o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}'
+                            li.lifecycle_opportunity_line_item_type = '{{ opportunity_type.0 }}'
                             and o.qualifying_horseman = '{{ horseman }}'
                             and o.stage_name = 'Closed Won'
                             then li.opportunity_id
@@ -103,11 +125,20 @@ final as ( -- Extract opportunity metrics by closed won date
                     distinct
                     case
                         when
-                            o.lifecycle_opportunity_type = '{{ opportunity_type.0 }}'
+                            li.lifecycle_opportunity_line_item_type = '{{ opportunity_type.0 }}'
                             and o.qualifying_horseman = '{{ horseman }}'
                             then li.opportunity_id
                     end
-                ) as opportunities_{{ opportunity_type.1 }}_{{ horseman|lower }}_closed
+                ) as opportunities_{{ opportunity_type.1 }}_{{ horseman|lower }}_closed,
+                sum(
+                    case
+                        when
+                            li.lifecycle_opportunity_line_item_type = '{{ opportunity_type.0 }}'
+                            and o.qualifying_horseman = '{{ horseman }}'
+                            and o.stage_name = 'Closed Won'
+                            then li.expected_mrr
+                    end
+                ) as expected_mrr_{{ opportunity_type.1 }}_{{ horseman|lower }}_closed_won
                 {% if not loop.last %}
                     ,
                 {% endif %}

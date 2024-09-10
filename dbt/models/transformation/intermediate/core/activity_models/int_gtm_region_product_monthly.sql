@@ -21,7 +21,42 @@ accounts_monthly as (
 ),
 
 opportunities_closed as (
-    select * from {{ ref('int_opportunity_closed_region_product_monthly') }}
+    select
+        unique_key_wo_org,
+        reporting_month,
+        region,
+        sub_region,
+        segment,
+        business_unit,
+        primary_product_code,
+        sum(opportunities_closed_won) as opportunities_closed_won,
+        sum(opportunities_closed) as opportunities_closed,
+        sum(expected_mrr_closed_won) as expected_mrr_closed_won,
+        {% for opportunity_type in opportunity_types %}
+            sum(opportunities_{{ opportunity_type }}_closed) as opportunities_{{ opportunity_type }}_closed,
+            sum(opportunities_{{ opportunity_type }}_closed_won) as opportunities_{{ opportunity_type }}_closed_won,
+            sum(expected_mrr_{{ opportunity_type }}_closed_won) as expected_mrr_{{ opportunity_type }}_closed_won,
+        {% endfor %}
+        {% for horseman in horsemen %}
+            sum(opportunities_{{ horseman }}_closed) as opportunities_{{ horseman }}_closed,
+            sum(opportunities_{{ horseman }}_closed_won) as opportunities_{{ horseman }}_closed_won,
+            sum(expected_mrr_{{ horseman }}_closed_won) as expected_mrr_{{ horseman }}_closed_won,
+        {% endfor %}
+        {% for opportunity_type in opportunity_types %}
+            {% for horseman in horsemen %}
+                sum(opportunities_{{ opportunity_type }}_{{ horseman }}_closed) as opportunities_{{ opportunity_type }}_{{ horseman }}_closed,
+                sum(opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won) as opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won,
+                sum(expected_mrr_{{ opportunity_type }}_{{ horseman }}_closed_won) as expected_mrr_{{ opportunity_type }}_{{ horseman }}_closed_won
+                {% if not loop.last %}
+                    ,
+                {% endif %}
+            {% endfor %}
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
+    from {{ ref('int_opportunity_closed_region_product_organization_monthly') }}
+    group by all
 ),
 
 opportunities_sales_qualified as (
@@ -238,7 +273,7 @@ final as (
         left join opportunities_sales_qualified as osq
             on ds.unique_key = osq.unique_key
         left join opportunities_closed as oc
-            on ds.unique_key = oc.unique_key
+            on ds.unique_key = oc.unique_key_wo_org
         left join sales_headcount as sh
             on ds.unique_key = sh.unique_key
         left join marketing_cost as mc

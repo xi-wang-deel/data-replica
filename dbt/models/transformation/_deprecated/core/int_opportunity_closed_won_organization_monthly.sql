@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'core',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
 ) }}
 
 {% set opportunity_types = [('New Business', 'new_business'), ('Expansion', 'expansion'),

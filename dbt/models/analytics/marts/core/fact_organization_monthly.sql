@@ -54,11 +54,23 @@ with active_org_date_spine as ( -- import date values (month only) for date spin
 ),
 
 organization_closed_won_monthly as (
-    select *
-    from {{ ref('int_opportunity_closed_won_organization_monthly') }}
+    select
+        unique_key_w_org,
+        sum(opportunities_closed) as opportunities_closed,
+        sum(opportunities_closed_won) as opportunities_closed_won,
+        {% for opportunity_type in opportunity_types %}  -- noqa
+            sum(opportunities_{{ opportunity_type }}_closed) as opportunities_{{ opportunity_type }}_closed,  -- noqa
+            sum(opportunities_{{ opportunity_type }}_closed_won) as opportunities_{{ opportunity_type }}_closed_won  -- noqa
+        {% if not loop.last %} -- noqa
+            , -- noqa
+        {% endif %} -- noqa
+        {% endfor %} -- noqa
+
+    from {{ ref('int_opportunity_closed_region_organization_monthly') }}
     {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
+    where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
+    group by 1
 ),
 
 organization_retention_monthly as (
@@ -112,7 +124,7 @@ final as ( -- join all aggregations together and use date spine to represent all
 
     from active_org_date_spine as acods
         left join organization_closed_won_monthly as ocwm
-            on acods.unique_key = ocwm.unique_key
+            on acods.unique_key = ocwm.unique_key_w_org
         left join organization_retention_monthly as orm
             on acods.unique_key = orm.unique_key
 )

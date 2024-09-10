@@ -1,7 +1,7 @@
 version: 2
 
 models:
-    - name: int_opportunity_closed_region_monthly
+    - name: int_opportunity_closed_region_organization_monthly
       config:
         group: data_platform
       description: |
