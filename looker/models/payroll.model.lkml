@@ -268,6 +268,13 @@ explore: fact_payslips {
     sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
 
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payslips.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
 }
 
 explore: payroll_packages {
