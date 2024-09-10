@@ -20,7 +20,9 @@ def get_individual_dev_environment_prefixes(db_list: list, **ti):
         var["prefixes"] = config["prefixes"]
         var["databases"] = config["databases"]
         var["manual_config"] = True
-        log.info(f'I got the manually  passed configs, {config["prefixes"]}, {config["databases"]}')
+        log.info(
+            f'I got the manually  passed configs, {config["prefixes"]}, {config["databases"]}'
+        )
     else:
         raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
         log.info("DB: " + raw_db)
@@ -47,15 +49,17 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
     original_prefix = prefix.lower()
     prefix = original_prefix.removeprefix("sand_").rstrip("_")
     prefix = "dev_" if prefix == "dev" else f"sand_{prefix}_"
-    role = "people_analytics_developer" if db.lower() == "people_analytics" else "developer"
-    clone_main_db = manual_config or original_prefix == "dev"
-    clone_source = db if clone_main_db else f"dev_{db}"
+    role = (
+        "people_analytics_developer"
+        if db.lower() == "people_analytics"
+        else "developer"
+    )
     # Setting the name of the sandbox db to be 'SAND_<developer_name>_<DB>'.
     dev_env_name = f"{prefix}{db}"
-    log.info(f"Generating {dev_env_name} by cloning {clone_source} DB...")
+    log.info(f"Generating {dev_env_name} by cloning {db} DB...")
 
     set_vars = f"""
-        set db = '{clone_source}';
+        set db = '{db}';
         set dev_env = '{dev_env_name}';
     """
 
@@ -131,30 +135,39 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         and role ilike 'people_analytics%'
         and env.refresh_overnight
     """
-    people_analytics_qry_res = execute_query(query=people_analytics_qry, returns_results=True)
-    people_analytics_devs = [row["PREFIX"].strip().lower() for row in people_analytics_qry_res]
+    people_analytics_qry_res = execute_query(
+        query=people_analytics_qry, returns_results=True
+    )
+    people_analytics_devs = [
+        row["PREFIX"].strip().lower() for row in people_analytics_qry_res
+    ]
 
     # TODO: Review this, Reporter has permisisons on all DEV_ dbs. Should this happen?
     sql = set_vars
-    # if original_prefix == "dev":
-    if db.lower() == "raw":
+    if db.lower() == "raw" and original_prefix == "dev":
         sql += dev_stage + developer_grants + reporter_grants
     elif db.lower() in ("transformation", "people_analytics", "outbound_integrations"):
         sql += clone_sql + developer_grants
     elif db.lower() == "analytics":
-        sql += clone_sql + developer_grants + reporter_grants + deel_admin_panel_role_grants
-
-    # else:
-    #     sql += clone_sql
-    #     sql += developer_grants if clone_main_db else ""
-    #     sql += reporter_grants if clone_main_db and db.lower() == "analytics" else ""
+        sql += (
+            clone_sql
+            + developer_grants
+            + reporter_grants
+            + deel_admin_panel_role_grants
+        )
 
     query_list = [query for query in sql.split(";") if query]
 
     if manual_config and original_prefix == "dev":
         log.info("Config passed manually, skipping recreating DEV environment")
-    elif original_prefix != "dev" and original_prefix not in people_analytics_devs and db.lower() == "people_analytics":
-        log.info(f"{original_prefix} is not a people analytics developer. Skipping people analytics dev environment...")
+    elif (
+        original_prefix != "dev"
+        and original_prefix not in people_analytics_devs
+        and db.lower() == "people_analytics"
+    ):
+        log.info(
+            f"{original_prefix} is not a people analytics developer. Skipping people analytics dev environment..."
+        )
     else:
         return execute_query(query=query_list)
 
