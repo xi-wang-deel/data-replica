@@ -34,6 +34,12 @@ join: dim_country {
     relationship: many_to_one
     sql_on: ${attribution.prospect_owner_id} = ${prospect_owner_current.user_id} ;;
   }
+
+  join: salesforce_accounts {
+    relationship: many_to_one
+    fields: [account_billing_country_name, account_company_size_segment]
+    sql_on: ${attribution.account_id} = ${salesforce_accounts.account_id} ;;
+  }
 }
 
 explore: paid_marketing_performance {
