@@ -22,6 +22,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     drop_table,
     load_delta_table,
     insert_delta_data,
+    add_new_api_cols,
 )
 from io import StringIO
 import csv
@@ -130,7 +131,10 @@ def main():
         deel_s3 = S3Interface()
         sql_copy = prep_copy_file(deel_s3, csv_files, table_name, do_truncate=False)
 
-        return sql_copy
+        context["ti"].xcom_push(key="sql_copy", value=sql_copy)
+        context["ti"].xcom_push(key="csv_headers", value=csv_headers)
+
+        return
 
     @task
     def create_main_table(ti):
@@ -139,6 +143,15 @@ def main():
             schema=schema,
             table_name=table_name,
             cols_dict=main_table_cols,
+        )
+
+        add_new_api_cols(
+            ti=ti,
+            database=raw_db,
+            schema=schema,
+            table_name=table_name,
+            csv_headers_task="get_data",
+            csv_headers_xcom_key="csv_headers"
         )
 
     @task
@@ -151,9 +164,18 @@ def main():
             drop_first=True,
         )
 
+        add_new_api_cols(
+            ti=ti,
+            database=raw_db,
+            schema=schema,
+            table_name=f"{table_name}_delta",
+            csv_headers_task="get_data",
+            csv_headers_xcom_key="csv_headers"
+        )
+
     @task
     def load_delta(ti):
-        load_delta_table(task_id="get_data", ti=ti)
+        load_delta_table(task_id="get_data", ti=ti, key="sql_copy")
 
     @task
     def merge_data():
