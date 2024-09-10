@@ -1181,6 +1181,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
   dimension: worker_country {
     group_label: "Worker Fields"
     type: string
+    map_layer_name: countries
     sql: ${TABLE}.worker_country ;;
     description: "2 letter worker country code"
   }
@@ -1223,6 +1224,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
   dimension: worker_citizen_country {
     group_label: "Worker Fields"
     type: string
+    map_layer_name: countries
     sql: ${TABLE}.worker_citizen_country ;;
     description: "citizen country"
   }
@@ -1230,6 +1232,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
   dimension: worker_residential_country {
     group_label: "Worker Fields"
     type: string
+    map_layer_name: countries
     sql: ${TABLE}.worker_residential_country ;;
     description: "Residential country"
   }
@@ -1237,6 +1240,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
   dimension: worker_tax_residence_country {
     group_label: "Worker Fields"
     type: string
+    map_layer_name: countries
     sql: ${TABLE}.worker_tax_residence_country ;;
     description: "Tax residence country"
   }
@@ -1251,6 +1255,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
   dimension: worker_company_country {
     group_label: "Worker Fields"
     type: string
+    map_layer_name: countries
     sql: ${TABLE}.worker_company_country ;;
     description: "Worker company country"
   }
@@ -1390,6 +1395,7 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
   dimension: client_country {
     group_label: "Client Fields"
     type: string
+    map_layer_name: countries
     sql: ${TABLE}.client_country ;;
     description: "2 letter client country code"
   }

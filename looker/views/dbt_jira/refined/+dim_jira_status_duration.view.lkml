@@ -248,6 +248,15 @@ view: +dim_jira_status_duration {
     value_format_name: duration_hours
   }
 
+  measure: avg_total_hours_as_pending_external_party {
+    group_label: "Hs on a Status - Avg"
+    type: average
+    sql: ${total_hours_as_pending_external_party} ;;
+    description: "Average hours on status Pending External Party"
+    drill_fields: [details*]
+    value_format_name: duration_hours
+  }
+
   measure: avg_total_hours_as_pending_entity_setup {
     group_label: "Hs on a Status - Avg"
     type: average

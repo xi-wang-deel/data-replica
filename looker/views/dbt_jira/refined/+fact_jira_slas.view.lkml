@@ -180,6 +180,15 @@ view: +fact_jira_slas {
     drill_fields: [sla_detail*]
   }
 
+  measure: pct_sla_adherence {
+    label: "% SLA Adherence"
+    value_format: "0.00\%"
+    type: number
+    sql: 100 - 1.00 * ${count_sla_breached}/nullif(${count},0) * 100 ;;
+    description: "Percentage of SLAs that were not breached"
+    drill_fields: [sla_detail*]
+  }
+
   measure: dpt_avg_hs_sla_open {
     label: "DPT - Avg hs Open"
     type: average
