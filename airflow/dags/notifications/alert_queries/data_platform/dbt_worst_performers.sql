@@ -52,4 +52,5 @@ from compare_model_performance
 where
     pct_change >= .25
     and greatest(monthly_run_time, last_week_run_time) >= 3
+    and database in ('analytics', 'transformation', 'outbound_integrations')
 order by pct_change desc

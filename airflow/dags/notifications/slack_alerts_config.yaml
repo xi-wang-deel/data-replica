@@ -36,14 +36,6 @@
     For expanded results, see the below csv.
   query_path: alert_queries/gp_missing_price_query.sql
 
-- name: high_volume_payouts
-  owner: data_platform
-  type: send_query_results
-  schedule_interval: '0 */2 * * *'
-  channel: C05D7EYDFNH
-  message: 'EOR - Contract created above $300K per year'
-  query_path: alert_queries/high_volume_payouts_query.sql
-
 - name: risky_payment
   owner: data_platform
   type: send_query_results
@@ -82,25 +74,6 @@
     <!subteam^S0585MZ2VU2|data-team-engineering> See below for changes in daily volume of Fivetran MAR over 25%.
       - Only consider tables that have a minimum of 10M MAR
   query_path: alert_queries/data_platform/fivetran_mar_delta_over_25_perc.sql
-
-- name: dbt_model_freshness
-  owner: data_platform
-  type: send_query_results
-  schedule_interval: '0 8 * * *'
-  channel: U03800LM7QD
-  message: |
-    See below for summary of Fivetran Connections per last_sync_window.
-      - Only accounting for the Deel Connector
-  query_path: alert_queries/data_platform/dbt_model_freshness.sql
-
-- name: dbt_model_freshness_today
-  owner: data_platform
-  type: send_if_true
-  schedule_interval: '0 */3 * * 1-5'
-  channel: U03800LM7QD
-  message: |
-    <!subteam^S06H6R3UG7K|data-platform> Over 200 Fivetran Tables haven't connected in >4 hours. Please investigate, see <https://app.snowflake.com/iawnckz/fk65371/#/fivetran-connection-check-d4QYcD9DB|full list>.
-  query_path: alert_queries/data_platform/dbt_model_freshness_today.sql
 
 - name: empty_utm_mediums
   owner: marketing
@@ -316,15 +289,6 @@
     Core Revenue QC Check cc: <@U03SVHG674M>, <@U03800LM7QD>
   query_path: alert_queries/data_platform/core_revenue_qc_comparison.sql
 
-- name: core_segment_region_revenue_change_over_50_perc
-  owner: data_platform
-  type: send_query_results
-  schedule_interval: '0 8 5 * *'
-  channel: U03800LM7QD
-  message: |
-    See below for a `Region | Segment | Month` combinations that had over 50% change in revenue:
-  query_path: alert_queries/data_platform/core_segment_region_revenue_change_over_50_perc.sql
-
 - name: mischarged_orgs_with_percentage_based_pricing
   owner: contractors
   type: send_query_results
@@ -376,15 +340,6 @@
     Let's keep :looker_: clean :broom:
     
   query_path: alert_queries/ops/looker_content_validation_errors_weekly_report.sql
-
-- name: core_checksum_daily_to_month
-  owner: data_platform
-  type: send_query_results
-  schedule_interval: '0 11 * * *'
-  channel: C06FPFFQKS9
-  message: |
-    Core Models [org_product/region_product] are not aligned! cc: <@U03SVHG674M>, <@U03800LM7QD>
-  query_path: alert_queries/data_platform/core_checksum_daily_to_month.sql
 
 - name: fintech_team_meeting_assignment
   owner: finance
