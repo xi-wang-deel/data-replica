@@ -209,7 +209,7 @@ class Metadata(BaseModel):
     project_id: str
     project_name: str
     send_anonymous_usage_stats: bool
-    user_id: str
+    user_id: Optional[str] = None
 
 
 class Manifest(BaseModel):
