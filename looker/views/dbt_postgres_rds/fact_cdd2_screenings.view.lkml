@@ -64,6 +64,16 @@ view: fact_cdd2_screenings {
     sql: ${TABLE}."LEGAL_ENTITY_ID" ;;
   }
 
+  dimension: organization_id {
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
+  }
+
+  dimension: rejected_by_id {
+    type: string
+    sql: ${TABLE}."REJECTED_BY_ID" ;;
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}."STATUS" ;;

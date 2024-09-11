@@ -38,6 +38,11 @@ view: fact_cdd1_screenings {
     sql: ${TABLE}."CREATOR_ID" ;;
   }
 
+  dimension: rejected_by_id {
+    type: number
+    sql: ${TABLE}."REJECTED_BY_ID" ;;
+  }
+
   dimension: personal_linkedin_url {
     type: string
     sql: ${TABLE}."PERSONAL_LINKEDIN_URL" ;;
@@ -136,7 +141,7 @@ view: fact_cdd1_screenings {
 
   dimension: organization_id {
     type: number
-    sql: ${TABLE}."LAST_ORGANIZATION_ID" ;;
+    sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
 

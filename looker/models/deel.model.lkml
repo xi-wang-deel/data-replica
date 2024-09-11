@@ -873,32 +873,54 @@ explore: fact_poa_verifications {
 }
 
 explore: fact_cdd1_screenings {
-  join: client {
+  label: "CDD1 & CDD2 Screenings"
+  join: dim_profile {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_cdd1_screenings.profile_id} = ${client.profile_id} ;;
+    sql_on: ${fact_cdd1_screenings.profile_id} = ${dim_profile.profile_id} ;;
+  }
+
+  join: dim_organization {
+    from:  dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_cdd1_screenings.organization_id} = ${dim_organization.organization_id} ;;
   }
 
   join: creator {
-    from:  dim_user
+    from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${fact_cdd1_screenings.creator_id} = ${creator.user_id} ;;
+    sql_on: ${fact_cdd1_screenings.creator_id} = ${creator.profile_id} ;;
   }
 
-  join: client_country {
-    from: dim_country
+  join: rejector {
+    from:  dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${client.country} = ${client_country.alpha_2} ;;
+    sql_on: ${fact_cdd1_screenings.rejected_by_id} = ${rejector.profile_id} ;;
   }
 
   join: fact_cdd1_checks {
     from: fact_cdd1_checks
     type: left_outer
     sql_on: ${fact_cdd1_checks.screening_id} = ${fact_cdd1_screenings.screening_id} ;;
-    relationship: many_to_one
+    relationship: one_to_many
+  }
+
+  join: fact_cdd2_screenings {
+    from: fact_cdd2_screenings
+    type: left_outer
+    sql_on: ${fact_cdd1_screenings.profile_id} = ${fact_cdd2_screenings.profile_id} ;;
+    relationship: one_to_many
+  }
+
+  join: fact_cdd2_checks {
+    from: fact_cdd2_checks
+    type: left_outer
+    sql_on: ${fact_cdd2_checks.screening_id} = ${fact_cdd2_screenings.screening_id} ;;
+    relationship: one_to_many
   }
 }
 
