@@ -135,10 +135,10 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: currency {
+  dimension: compensation_currency {
     type: string
     group_label: "Contract Core Info"
-    sql: ${TABLE}.currency ;;
+    sql: ${TABLE}.compensation_currency ;;
     description: ""
   }
 
@@ -421,7 +421,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: salary_effective_timezone {
+  dimension_group: compensation_rate_effective_timezone {
     type: time
     timeframes: [
       raw,
@@ -431,7 +431,7 @@ view: dim_eor_contracts {
       month
     ]
     group_label: "SOW Info"
-    sql: ${TABLE}.salary_effective_timezone ;;
+    sql: ${TABLE}.compensation_rate_effective_timezone ;;
     description: ""
   }
 
@@ -1001,10 +1001,10 @@ view: dim_eor_contracts {
     description: "Flag indicating if early invoicing is enabled for the EOR contract. Flag is enabled at an organization-level."
   }
 
-  dimension: is_hourly {
+  dimension: is_hourly_compensation {
     type: yesno
     group_label: "SOW Info"
-    sql: ${TABLE}.IS_HOURLY ;;
+    sql: ${TABLE}.is_hourly_compensation ;;
     description: ""
   }
 
@@ -1508,7 +1508,7 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension_group: salary_effective_at {
+  dimension_group: compensation_effective {
     type: time
     timeframes: [
       raw,
@@ -1518,7 +1518,7 @@ view: dim_eor_contracts {
       month
     ]
     group_label: "SOW Info"
-    sql: ${TABLE}.salary_effective_at ;;
+    sql: ${TABLE}.compensation_effective_date ;;
     description: ""
   }
 
@@ -4390,10 +4390,10 @@ view: dim_eor_contracts {
     description: ""
   }
 
-  dimension: salary_number_2dp {
+  dimension: compensation_rate_number_2dp {
     type: string
     group_label: "SOW Info"
-    sql: ${TABLE}.salary_number_2dp ;;
+    sql: ${TABLE}.compensation_rate_number_2dp ;;
     description: ""
   }
 

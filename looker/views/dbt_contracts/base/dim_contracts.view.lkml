@@ -994,10 +994,10 @@ A contract is payable if it has any invoice issued in a given month (open, pendi
     description: "TRUE if the compensation scale is hourly"
   }
 
-  dimension: employment_term_effective_date {
+  dimension: compensation_effective_date {
     group_label: "Employment Terms"
     type: date
-    sql: ${TABLE}.employment_term_effective_date ;;
+    sql: ${TABLE}.compensation_effective_date ;;
     description: "The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts          "
   }
 

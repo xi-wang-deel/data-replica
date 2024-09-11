@@ -102,9 +102,9 @@ view: rpt_eor_termination_fact_jira {
     description: "End date of a contract derived from the last active SOW."
   }
 
-  dimension: salary {
+  dimension: compensation_rate {
     type: number
-    sql: ${TABLE}.salary ;;
+    sql: ${TABLE}.compensation_rate ;;
     description: "Annual salary in contract's currency."
   }
 

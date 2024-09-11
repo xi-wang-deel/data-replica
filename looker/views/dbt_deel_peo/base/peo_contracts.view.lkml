@@ -136,18 +136,18 @@ view: peo_contracts {
     description: "The employee benefitsGroup on PrismHR"
   }
 
-  dimension: pay_rate {
+  dimension: compensation_rate {
     type: string
     group_label: "Contract details"
-    sql: ${TABLE}.pay_rate ;;
-    description: "The employee pay rate on PrismHR"
+    sql: ${TABLE}.compensation_rate ;;
+    description: "The compensation rate (gross value) in contract payment currency"
   }
 
-  dimension: pay_period {
+  dimension: compensation_scale {
     type: string
     group_label: "Contract details"
-    sql: ${TABLE}.pay_period ;;
-    description: "The employee payPeriod on PrismHR"
+    sql: ${TABLE}.compensation_scale ;;
+    description: "Contract compensation scale"
   }
 
   dimension: pay_method {
@@ -1250,18 +1250,6 @@ view: peo_contracts {
     group_label: "Status"
     description: "Timestamp when step compliance documents is completed"
     sql: ${TABLE}.step_compliance_documents_completed_at ;;
-  }
-
-  dimension_group: first_payroll_issued_at {
-    type: time
-    timeframes: [
-      date,
-      month,
-      week
-    ]
-    group_label: "Status"
-    description: "Timestamp when first payroll was issued for the PEO contract"
-    sql: ${TABLE}.first_payroll_issued_at ;;
   }
 
   dimension_group: services_selected {
