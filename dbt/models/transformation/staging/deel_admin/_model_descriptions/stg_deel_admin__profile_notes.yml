@@ -16,7 +16,7 @@ models:
           {{ doc("stg_deel_admin__profile_notes__profile_note_id") }}
         data_tests:
           - unique
-          - not_null\
+          - not_null
 
       - name: profile_note_id
         description: |

@@ -43,6 +43,10 @@ def validate_ci_impact_analysis_config(changed_files: list, is_ci: bool):
 
     message = ""
 
+    if not os.path.exists(manifest_path):
+        log.info("No manifest file present.")
+        return
+
     with open(manifest_path, "r") as file:
         manifest = json.load(file)
 

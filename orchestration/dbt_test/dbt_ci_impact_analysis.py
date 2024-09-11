@@ -21,6 +21,10 @@ def parse_ci_impact_analysis_config():
     """
     manifest_path = "dbt/target/manifest.json"
 
+    if not os.path.exists(manifest_path):
+        log.info("No manifest file present.")
+        return
+
     with open(manifest_path, "r") as file:
         manifest = json.load(file)
 

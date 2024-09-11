@@ -2,7 +2,7 @@ import json
 import logging
 
 import pandas as pd
-from deel_custom_packages.utils.dbt_manifest_graph import Manifest
+from dbt_manifest_data_model import Manifest
 
 # we need to add pandas to the requirements.txt file
 
@@ -37,7 +37,7 @@ class ManifestProcessor:
         # Extract Data owners (Slack Group IDs) from group config
         team_groups = {}
         for group in self.groups:
-            slack_group_id = group["owner"]["slack_group_id"]
+            slack_group_id = getattr(group["owner"], "slack_group_id", None)
             slack_id = None if slack_group_id == "TBD" else f"<!subteam^{slack_group_id}>"
             team_groups[group["name"]] = slack_id
 
