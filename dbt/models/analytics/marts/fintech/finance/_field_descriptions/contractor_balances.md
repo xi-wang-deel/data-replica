@@ -99,10 +99,6 @@ boolean to check if contractor balance transaction is funding transaction
 boolean to check if transaction is deel_advance (pay-in or pay-out) 
 {% enddocs %}
 
-{% docs contractor_balances__is_payin_card %}
-boolean to check if transaction is paired with fact_cards
-{% enddocs %}
-
 {% docs contractor_balances__is_payout_client_refund %}
 boolean to check if transaction is paired with refund transaction invoice
 {% enddocs %}

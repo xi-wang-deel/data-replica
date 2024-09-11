@@ -49,6 +49,24 @@ contractor_withdrawals_fintech_margin as ( -- fintech withdrawal data.
     qualify row_number() over (partition by transaction_id order by withdrawal_created_at asc) = 1
 ),
 
+int_transactions as (-- fact_transaction
+    select
+        transaction_id,
+        profile_id,
+        contract_id,
+        invoice_id,
+        advance_id,
+        item_id,
+        repayment_id,
+        transaction_type,
+        currency,
+        amount,
+        amount_usd,
+        created_at
+
+    from {{ ref('int_transactions') }}
+),
+
 transaction_history as ( --base fact_transaction table excluding amount = 0 and negative profiles
     select
         t.transaction_id,
@@ -69,7 +87,7 @@ transaction_history as ( --base fact_transaction table excluding amount = 0 and 
             when c.transaction_id is not null then coalesce(c.withdrawal_paid_at, t.created_at)
             else t.created_at
         end as paid_at
-    from {{ ref('int_transactions') }} as t
+    from int_transactions as t
         left join contractor_withdrawals_fintech_margin as c
             on t.transaction_id = c.transaction_id
         left join {{ ref('withdrawals') }} as w
@@ -244,11 +262,10 @@ contractor_balances_with_consecutive_negative_balance_counter as (
     from contractor_balances_with_grouped_transactions
 ),
 
-treasury_reconciliations as ( -- reconciled treasury financial transactions
+treasury_reconciliations_agg as ( -- reconciled treasury financial transactions
     select
         r.deel_platform_id,
         r.deel_platform_type,
-        t.direction,
         sum(iff(t.direction = 'INCOMING', t.usd_amount, t.usd_amount * -1)) as usd_amount,
         sum(iff(t.direction = 'INCOMING', t.fee * t.usd_amount / t.amount, t.fee * t.usd_amount / t.amount * -1)) as usd_fee,
         sum(iff(t.direction = 'INCOMING', t.amount, t.amount * -1)) as amount,
@@ -259,6 +276,46 @@ treasury_reconciliations as ( -- reconciled treasury financial transactions
     where
         r.is_reconciled = true
     group by all
+),
+
+treasury_reconciliations as (-- fix deel_platform_id in TMS to join with transaction_id
+    /*
+    the deel_platform_id in TMS sometimes is not using the right transaction_id, instead it's joining a pay-in with a pay-out with a similar amount
+    the id_adjustment will fix the deel_platform_type by subtracting 0, 1 or 2 to find the correct pay-in transaction
+     */
+    select
+        t.deel_platform_id,
+        t.deel_platform_type,
+        t.usd_amount,
+        t.usd_fee,
+        t.amount,
+        t.fee,
+        case
+            when ft0.transaction_id is not null then 0
+            when ft1.transaction_id is not null then 1
+            when ft2.transaction_id is not null then 2
+        end as id_adjustment,
+        row_number() over (partition by t.deel_platform_id - id_adjustment order by id_adjustment asc) as rn
+
+    from treasury_reconciliations_agg as t
+        left join int_transactions as ft0
+            on
+                t.deel_platform_type = 'Transaction'
+                and t.deel_platform_id = ft0.transaction_id
+                and ft0.transaction_type = 'pay_in'
+        left join int_transactions as ft1
+            on
+                t.deel_platform_type = 'Transaction'
+                and t.deel_platform_id - 1 = ft1.transaction_id
+                and ft1.transaction_type = 'pay_in'
+        left join int_transactions as ft2
+            on
+                t.deel_platform_type = 'Transaction'
+                and t.deel_platform_id - 2 = ft2.transaction_id
+                and ft2.transaction_type = 'pay_in'
+    qualify
+        -- (2024-09) there are 2 transactions that will cause duplication. Applying a row_number to filter out
+        rn = 1
 ),
 
 base_revenue as ( -- transaction early payout revenue
@@ -274,27 +331,13 @@ base_revenue as ( -- transaction early payout revenue
         revenue_stream_id = 8 --earlyPayout
 ),
 
-base_cards as (
-    select
-        c.card_transaction_id,
-        c.contractor_id,
-        c.transaction_currency,
-        c.status,
-        c.transaction_amount,
-        t.transaction_id
-
-    from {{ ref('int_deel_card_transactions') }} as c
-        inner join {{ ref('int_transactions') }} as t --to be referenced to transformation
-            on c.card_transaction_id = t.deel_card_tx_id
-),
-
 repayment_rates as (
     select
         ft.repayment_id,
         ft.currency as transaction_currency,
         ft.transaction_type,
         pr.currency_rates
-    from {{ ref('int_transactions') }} as ft
+    from int_transactions as ft
         inner join {{ ref('stg_deel_public__repayments') }} as pr
             on ft.repayment_id = pr.repayment_id
     where
@@ -319,7 +362,7 @@ coalesce_repayments as (
     select
         advance_id,
         repayment_id
-    from {{ ref('int_transactions') }}
+    from int_transactions
     where
         advance_id is not null
         and repayment_id is not null
@@ -339,7 +382,7 @@ base_refunds as (
     from {{ ref('fintech_margin_refund_payin') }} as rp
         left join {{ ref('base_invoices') }} as fi
             on rp.invoice_id = fi.parent_invoice_id
-        left join {{ ref('int_transactions') }} as ft
+        left join int_transactions as ft
             on fi.invoice_id = ft.invoice_id
 ),
 
@@ -358,6 +401,7 @@ base_contractors_balance as (
             replace(replace(ft.item_id, 'cross_border_refund_swift_', ''), 'cross_border_refund_', ''),
             null
         ) as cross_border_refund_transaction_id,
+        w.withdrawal_id,
         -- Strings
         dp.email,
         {{ generate_admin_link('user', 'cb.profile_id') }} as admin_link_to_profile,
@@ -406,7 +450,7 @@ base_contractors_balance as (
             on dp.last_organization_id = do.organization_id
         left join active_contracts as ac
             on cb.profile_id = ac.contractor_profile_id
-        left join {{ ref('int_transactions') }} as ft
+        left join int_transactions as ft
             on cb.transaction_id = ft.transaction_id
         left join coalesce_repayments as cr
             on ft.repayment_id = cr.repayment_id
@@ -414,6 +458,8 @@ base_contractors_balance as (
             on
                 cb.transaction_id = fi.contractor_tx_id
                 and cb.transaction_type = 'pay_in'
+        left join {{ ref('withdrawals') }} as w
+            on cb.transaction_id = w.transaction_id
 ),
 
 base_deel_advance as (
@@ -458,7 +504,7 @@ base_deel_advance as (
     from base_contractors_balance as cb
         left join {{ ref('int_deel_advances') }} as da
             on cb.advance_id = da.advance_id
-        left join {{ ref('int_transactions') }} as ft --only used to join repayment rates
+        left join int_transactions as ft --only used to join repayment rates
             on cb.transaction_id = ft.transaction_id
         left join base_repayment_rates as rr
             on
@@ -485,12 +531,13 @@ final as (
             when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then 'pay_out withdrawal'
             when cb.transaction_type = 'pay_out' and br.transaction_id = true then 'pay_out early payout revenue'
             when cb.transaction_type = 'pay_out' and re.transaction_id = true then 'payout client refund'
+            when cb.transaction_type = 'pay_out' and cb.contract_id = -201 and cb.withdrawal_id is null then 'pay_out unretrievable withdrawal'
             when cb.transaction_type = 'pay_in' and cb.invoice_id is not null then 'pay_in invoice'
-            when cb.transaction_type = 'pay_in' and bc.transaction_id is not null then 'pay_in deel cards'
             when cb.transaction_type = 'pay_in' and (r.deel_platform_id is not null or cb.contract_id = -231) then 'pay_in funding transaction'
             when cb.transaction_type = 'pay_in' and cb.payment_method = 'internal' then 'pay_in deel shield'
             when cb.transaction_type = 'pay_in' and cb.is_cross_border_refund then 'pay_in cross border refund'
             when cb.transaction_type = 'pay_in' and cb.contract_id = -216 then 'pay_in refund to contractor'
+            when cb.transaction_type = 'pay_in' and cb.profile_id = 27323 then 'pay_in commission microverse'
             when cb.is_deel_advance = true then ba.transaction_subtype
         end as transaction_subtype,
         -- Numerics
@@ -508,7 +555,6 @@ final as (
                 then cb.amount_local_currency - (cb.invoice_amount + cb.invoice_adjustment_vat)
             when cb.is_deel_advance = true then ba.advance_amount_diff
             when re.transaction_id is not null then cb.amount_local_currency - re.amount --client_refund
-            when bc.transaction_id is not null then cb.amount_local_currency - bc.transaction_amount --payin_card
             when r.deel_platform_id is not null then cb.amount_usd - (r.usd_amount + r.fee) --funding_transaction
             when br.transaction_id is not null then cb.amount_usd + br.revenue_usd --early payout rev
             when cb.payment_method = 'internal' then cb.amount_local_currency - cb.invoice_amount --shield invoices
@@ -525,7 +571,6 @@ final as (
         coalesce(cb.payment_method = 'internal', false) as is_deel_shield,
         coalesce(br.transaction_id is not null, false) as is_early_payout_revenue,
         coalesce(r.deel_platform_id is not null, false) as is_funding_transaction,
-        coalesce(bc.transaction_id is not null, false) as is_payin_card,
         coalesce(re.transaction_id is not null, false) as is_payout_client_refund,
         coalesce(cb.invoice_id is not null, false) as is_invoice,
         coalesce(ba.advance_type_id is not null, false) as is_deel_advance,
@@ -534,7 +579,6 @@ final as (
         coalesce(
             is_payout_client_refund
             or is_deel_shield
-            or is_payin_card
             or is_invoice
             or is_funding_transaction
             or cb.is_deel_advance
@@ -568,9 +612,8 @@ final as (
         left join treasury_reconciliations as r
             on
                 cb.transaction_type = 'pay_in'
-                and cb.transaction_id = (r.deel_platform_id - 1) -- transaction funding
+                and cb.transaction_id = (r.deel_platform_id - r.id_adjustment) -- transaction funding
                 and r.deel_platform_type = 'Transaction'
-                and r.direction = 'INCOMING'
         left join base_deel_advance as ba
             on cb.transaction_id = ba.transaction_id
         left join base_revenue as br
@@ -578,10 +621,6 @@ final as (
                 cb.transaction_id = br.transaction_id
                 and cb.profile_id = br.profile_id
                 and cb.transaction_type = 'pay_out'
-        left join base_cards as bc
-            on
-                cb.transaction_id = bc.transaction_id
-                and cb.transaction_type = 'pay_in'
         left join base_refunds as re
             on
                 cb.transaction_id = re.transaction_id
