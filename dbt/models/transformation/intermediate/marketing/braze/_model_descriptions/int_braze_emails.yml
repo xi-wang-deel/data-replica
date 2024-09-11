@@ -18,6 +18,10 @@ models:
         description: |
           {{ doc('int_braze_emails__campaign_id') }}
 
+      - name: canvas_step_id
+        description: |
+          {{ doc('int_braze_emails__canvas_step_id') }}
+
       - name: number_of_sends
         description: |
           {{ doc('int_braze_emails__number_of_sends') }}

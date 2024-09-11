@@ -10,6 +10,7 @@ with first_campaign_impression as (
     select
         min(impression_time) as impression_time,
         campaign_id,
+        canvas_step_id,
         user_id
     from
         {{ ref('stg_braze__contentcard_impression') }}
@@ -21,6 +22,7 @@ first_campaign_impression_agg as (
     select
         date_trunc('day', date(impression_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         count(distinct user_id) as unique_banner_impressions_in_campaign_all_time
     from
         first_campaign_impression
@@ -32,6 +34,7 @@ first_campaign_click as (
     select
         min(click_time) as click_time,
         campaign_id,
+        canvas_step_id,
         user_id
     from
         {{ ref('stg_braze__contentcard_click') }}
@@ -43,6 +46,7 @@ first_campaign_click_agg as (
     select
         date_trunc('day', date(click_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         count(distinct user_id) as unique_banner_clicks_in_campaign_all_time
     from
         first_campaign_click
@@ -54,6 +58,7 @@ send as (
     select
         date_trunc('day', date(send_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         count(banner_send_id) as number_of_sends,
         null as number_of_impressions,
         null as unique_banner_impressions_in_campaign_all_time,
@@ -70,6 +75,7 @@ impression as (
     select
         date_trunc('day', date(impression_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         null as number_of_sends,
         count(impression_id) as number_of_impressions,
         null as unique_banner_impressions_in_campaign_all_time,
@@ -86,6 +92,7 @@ impression_with_unique as (
     select
         impression.traffic_date,
         impression.campaign_id,
+        impression.canvas_step_id,
         impression.number_of_sends,
         impression.number_of_impressions,
         first_campaign_impression_agg.unique_banner_impressions_in_campaign_all_time,
@@ -99,12 +106,14 @@ impression_with_unique as (
             on
                 impression.traffic_date = first_campaign_impression_agg.traffic_date
                 and impression.campaign_id = first_campaign_impression_agg.campaign_id
+                and impression.canvas_step_id = first_campaign_impression_agg.canvas_step_id
 ),
 
 dismissal as (
     select
         date_trunc('day', date(dismiss_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         null as number_of_sends,
         null as number_of_impressions,
         null as unique_banner_impressions_in_campaign_all_time,
@@ -121,6 +130,7 @@ click as (
     select
         date_trunc('day', date(click_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         null as number_of_sends,
         null as number_of_impressions,
         null as unique_banner_impressions_in_campaign_all_time,
@@ -137,6 +147,7 @@ click_with_unique as (
     select
         click.traffic_date,
         click.campaign_id,
+        click.canvas_step_id,
         click.number_of_sends,
         click.number_of_impressions,
         click.unique_banner_impressions_in_campaign_all_time,
@@ -150,6 +161,7 @@ click_with_unique as (
             on
                 click.traffic_date = first_campaign_click_agg.traffic_date
                 and click.campaign_id = first_campaign_click_agg.campaign_id
+                and click.canvas_step_id = first_campaign_click_agg.canvas_step_id
 ),
 
 combined as (
@@ -166,6 +178,7 @@ final as (
     select
         traffic_date,
         campaign_id,
+        canvas_step_id,
         sum(number_of_sends) as number_of_sends,
         sum(number_of_impressions) as number_of_impressions,
         sum(unique_banner_impressions_in_campaign_all_time) as unique_banner_impressions_in_campaign_all_time,
@@ -175,7 +188,7 @@ final as (
     from
         combined
     group by
-        traffic_date, campaign_id
+        all
 )
 
 select * from final

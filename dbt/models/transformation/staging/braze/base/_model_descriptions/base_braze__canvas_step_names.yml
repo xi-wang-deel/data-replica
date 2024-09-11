@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: base_braze__canvas_step_names
+    config:
+      group: marketing
+    description: |
+      This model is for filtering braze canvas step names to get a clean list of current campaign names
+
+    columns:
+      - name: api_id
+        description: ''
+        data_tests:
+          - unique
+          - not_null
+

@@ -6,6 +6,10 @@ The date of the banner event
 API ID of the campaign an event belongs to
 {% enddocs %}
 
+{% docs int_braze_banners__canvas_step_id %}
+API ID of the canvas step an event belongs to. A canvas step can be thought of as a sub-action of a campaign
+{% enddocs %} 
+
 {% docs int_braze_banners__number_of_sends %}
 Number of banner sends
 {% enddocs %}

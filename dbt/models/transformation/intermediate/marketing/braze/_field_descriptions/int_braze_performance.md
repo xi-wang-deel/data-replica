@@ -10,6 +10,10 @@ The date of the email or banner event
 API ID of the campaign an event belongs to
 {% enddocs %} 
 
+{% docs braze_performance__canvas_step_id %}
+API ID of the canvas step an event belongs to. A canvas step can be thought of as a sub-action of a campaign
+{% enddocs %}
+
 {% docs braze_performance__minimum_campaign_traffic_date %}
 The first send date associated with a campaign.
 {% enddocs %} 

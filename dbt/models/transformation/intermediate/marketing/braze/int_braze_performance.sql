@@ -10,6 +10,7 @@ with emails as (
     select
         traffic_date,
         campaign_id,
+        canvas_step_id,
         sum(number_of_sends) as email_sends,
         sum(number_of_deliveries) as email_delivered,
         sum(number_of_opens) as email_opens,
@@ -27,6 +28,7 @@ banners as (
     select
         traffic_date,
         campaign_id,
+        canvas_step_id,
         sum(number_of_sends) as banner_sends,
         sum(number_of_impressions) as banner_impressions,
         sum(unique_banner_impressions_in_campaign_all_time) as unique_banner_impressions_in_campaign_all_time,
@@ -46,6 +48,7 @@ combine_email_banner as (
             over (partition by coalesce(emails.campaign_id, banners.campaign_id))
             as minimum_campaign_traffic_date,
         coalesce(emails.campaign_id, banners.campaign_id) as campaign_id,
+        coalesce(emails.canvas_step_id, banners.canvas_step_id) as canvas_step_id,
         coalesce(emails.email_sends, 0) as email_sends,
         coalesce(emails.email_delivered, 0) as email_delivered,
         coalesce(emails.email_opens, 0) as email_opens,
@@ -66,11 +69,12 @@ combine_email_banner as (
             on
                 emails.traffic_date = banners.traffic_date
                 and emails.campaign_id = banners.campaign_id
+                and emails.canvas_step_id = banners.canvas_step_id
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['traffic_date', 'campaign_id']) }} as braze_performance_unique_key,
+        {{ dbt_utils.generate_surrogate_key(['traffic_date', 'campaign_id', 'canvas_step_id']) }} as braze_performance_unique_key,
         *
     from
         combine_email_banner

@@ -26,8 +26,16 @@ Timestamp of delivery event
 API ID of the campaign an event belongs to
 {% enddocs %}
 
+{% docs stg_braze__canvas_step_id %}
+API ID of the canvas step an event belongs to. A canvas step can be thought of as a sub-action of a campaign
+{% enddocs %}
+
 {% docs stg_braze__campaign_name %}
 Name of the campaign
+{% enddocs %}
+
+{% docs stg_braze__canvas_step_name %}
+Name of the canvas step
 {% enddocs %}
 
 {% docs stg_braze__email_send_id %}

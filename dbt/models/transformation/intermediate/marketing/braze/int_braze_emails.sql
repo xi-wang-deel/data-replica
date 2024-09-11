@@ -10,6 +10,7 @@ with first_campaign_open as (
     select
         min(open_time) as open_time,
         campaign_id,
+        canvas_step_id,
         user_id
     from
         {{ ref('stg_braze__email_open') }}
@@ -21,6 +22,7 @@ first_campaign_open_agg as (
     select
         date_trunc('day', date(open_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         count(distinct user_id) as unique_email_opens_in_campaign_all_time
     from
         first_campaign_open
@@ -32,6 +34,7 @@ first_campaign_click as (
     select
         min(click_time) as click_time,
         campaign_id,
+        canvas_step_id,
         user_id
     from
         {{ ref('stg_braze__email_click') }}
@@ -43,6 +46,7 @@ first_campaign_click_agg as (
     select
         date_trunc('day', date(click_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         count(distinct user_id) as unique_email_clicks_in_campaign_all_time
     from
         first_campaign_click
@@ -54,6 +58,7 @@ send as (
     select
         date_trunc('day', date(send_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         count(email_send_id) as number_of_sends,
         null as number_of_opens,
         null as unique_email_opens_in_campaign_all_time,
@@ -71,6 +76,7 @@ open as (
     select
         date_trunc('day', date(open_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         null as number_of_sends,
         count(open_id) as number_of_opens,
         null as number_of_deliveries,
@@ -87,6 +93,7 @@ open_with_unique as (
     select
         open.traffic_date,
         open.campaign_id,
+        open.canvas_step_id,
         open.number_of_sends,
         open.number_of_opens,
         first_campaign_open_agg.unique_email_opens_in_campaign_all_time,
@@ -101,12 +108,14 @@ open_with_unique as (
             on
                 open.traffic_date = first_campaign_open_agg.traffic_date
                 and open.campaign_id = first_campaign_open_agg.campaign_id
+                and open.canvas_step_id = first_campaign_open_agg.canvas_step_id
 ),
 
 delivery as (
     select
         date_trunc('day', date(delivery_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         null as number_of_sends,
         null as number_of_opens,
         null as unique_email_opens_in_campaign_all_time,
@@ -124,6 +133,7 @@ click as (
     select
         date_trunc('day', date(click_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         null as number_of_sends,
         null as number_of_opens,
         null as unique_email_opens_in_campaign_all_time,
@@ -140,6 +150,7 @@ click_with_unique as (
     select
         click.traffic_date,
         click.campaign_id,
+        click.canvas_step_id,
         click.number_of_sends,
         click.number_of_opens,
         click.unique_email_opens_in_campaign_all_time,
@@ -154,12 +165,14 @@ click_with_unique as (
             on
                 click.traffic_date = first_campaign_click_agg.traffic_date
                 and click.campaign_id = first_campaign_click_agg.campaign_id
+                and click.canvas_step_id = first_campaign_click_agg.canvas_step_id
 ),
 
 unsubscribe as (
     select
         date_trunc('day', date(unsubscribe_time)) as traffic_date,
         coalesce(campaign_id, 'no_campaign_id') as campaign_id,
+        coalesce(canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         null as number_of_sends,
         null as number_of_opens,
         null as unique_email_opens_in_campaign_all_time,
@@ -189,6 +202,7 @@ final as (
     select
         traffic_date,
         campaign_id,
+        canvas_step_id,
         sum(number_of_sends) as number_of_sends,
         sum(number_of_opens) as number_of_opens,
         sum(unique_email_opens_in_campaign_all_time) as unique_email_opens_in_campaign_all_time,

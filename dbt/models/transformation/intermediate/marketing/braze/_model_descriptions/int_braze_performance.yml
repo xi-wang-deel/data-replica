@@ -29,6 +29,10 @@ models:
         description: |
           {{ doc('braze_performance__campaign_id') }}
 
+      - name: canvas_step_id
+        description: |
+          {{ doc('braze_performance__canvas_step_id') }}
+
       - name: email_sends
         description: |
           {{ doc('braze_performance__email_sends') }}

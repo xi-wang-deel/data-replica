@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: braze_canvas_step_names
+    config:
+      group: marketing
+    description: |
+      Data Owner: Gavin Friel
+
+      Analytics layer model for Braze canvas step names
+
+    columns:
+      - name: canvas_step_id
+        description: |
+          {{ doc('stg_braze__canvas_step_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: canvas_step_name
+        description: |
+          {{ doc('stg_braze__campaign_name') }}

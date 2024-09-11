@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_braze_banners
+    config:
+      group: marketing
     description: |
       Data Owner: Gavin Friel
       
@@ -15,6 +17,10 @@ models:
       - name: campaign_id
         description: |
           {{ doc('int_braze_banners__campaign_id') }}
+
+      - name: canvas_step_id
+        description: |
+          {{ doc('int_braze_banners__canvas_step_id') }}
 
       - name: number_of_sends
         description: |

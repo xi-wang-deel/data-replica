@@ -35,3 +35,7 @@ models:
         description: |
           {{ doc('stg_braze__campaign_id') }}
 
+      - name: canvas_step_id
+        description: |
+          {{ doc('stg_braze__canvas_step_id') }}     
+

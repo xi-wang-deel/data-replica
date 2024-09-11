@@ -6,6 +6,10 @@ The date of the email event
 API ID of the campaign an event belongs to
 {% enddocs %}
 
+{% docs int_braze_emails__canvas_step_id %}
+API ID of the canvas step an event belongs to. A canvas step can be thought of as a sub-action of a campaign
+{% enddocs %} 
+
 {% docs int_braze_emails__number_of_sends %}
 Number of emails sent
 {% enddocs %}

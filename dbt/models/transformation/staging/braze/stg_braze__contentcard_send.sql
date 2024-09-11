@@ -13,6 +13,7 @@ with final as (
         user_id,
         external_user_id,
         coalesce(campaign_id, canvas_id) as campaign_id,
+        canvas_step_api_id as canvas_step_id,
         time::timestamp_tz(9) as send_time
     from
         {{ source('datalake_sharing', 'users_messages_contentcard_send_shared') }}

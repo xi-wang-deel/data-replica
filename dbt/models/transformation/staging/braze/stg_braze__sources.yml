@@ -15,6 +15,7 @@ sources:
       - name: users_messages_contentcard_click_shared
       - name: changelogs_campaign_shared
       - name: changelogs_canvas_shared
+      - name: snapshots_canvas_step_shared
 
     freshness:
       warn_after: { count: 24, period: hour }
