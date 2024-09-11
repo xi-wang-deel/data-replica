@@ -20,7 +20,7 @@ with final as (
         ct.terminal_id,
         ct.card_issuer_id,
         ct.transaction_group_id,
-
+        ct.external_root_tx_id,
         -- Strings
         ct.transaction_currency,
         ct.merchant_name,

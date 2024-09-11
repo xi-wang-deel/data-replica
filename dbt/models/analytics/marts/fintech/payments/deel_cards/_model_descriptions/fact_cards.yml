@@ -112,3 +112,7 @@ models:
       - name: transaction_at
         description: |
           {{ doc("stg_deel_cards__transactions__transaction_at") }}
+
+      - name: external_root_tx_id
+        description: |
+          {{ doc("stg_deel_cards__transactions__external_root_tx_id") }}

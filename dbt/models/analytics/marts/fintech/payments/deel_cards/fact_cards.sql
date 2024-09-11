@@ -13,7 +13,7 @@ select
     card_id,
     contractor_id,
     merchant_id,
-
+    external_root_tx_id,
     -- Strings
     transaction_currency,
     account_currency,

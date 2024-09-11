@@ -129,3 +129,7 @@ When the record was deleted
 {% docs stg_deel_cards__transactions__api_transaction %}
 Full JSON object from external provider (e.g: NIUM) transaction response
 {% enddocs %}
+
+{% docs stg_deel_cards__transactions__external_root_tx_id %}
+external (uu)id of the root transaction - identical to external_tx_id in case it is a root transaction
+{% enddocs %}
