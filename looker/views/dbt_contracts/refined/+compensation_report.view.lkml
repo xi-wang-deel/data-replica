@@ -124,7 +124,6 @@ view: +compensation_report {
             when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null and ${date} = current_date() then ${unique_key}
           end;;
     drill_fields: [detail*]
-    filters: [annualized_earnings_usd: "NOT NULL", date: "3 days ago for 1 day"]
     description: "Count active contracts on the last available date (yesterday)."
   }
 
