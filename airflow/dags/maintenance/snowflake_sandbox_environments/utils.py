@@ -121,7 +121,11 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         to role deel_admin_panel_integration;
 
         grant select, delete, update, insert on future tables in schema DEV_ANALYTICS.dbt_commissions
-        to role deel_admin_panel_integration
+        to role deel_admin_panel_integration;
+
+        -- future grants at schema level take precedence over future grants at DB level
+        grant select  on future tables in schema DEV_ANALYTICS.dbt_commissions
+        to role REPORTER;
     """
 
     people_analytics_qry = """
