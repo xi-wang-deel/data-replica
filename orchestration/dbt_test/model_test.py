@@ -65,9 +65,8 @@ def main():
                 if snapshots_str
             ]
         )
-        pr_labels = [lable["id"] for lable in get_pr_labels()]
         extra_flags = ""
-        extra_flags += "--full-refresh" if 7422071686 in pr_labels else ""
+        extra_flags += "--full-refresh" if 7422071686 in pr_labels() else ""
         dbt_clone = f"dbt clone -s {models_clone} {snapshots_clone} --resource-types model --state {prod_manifest};"
         dbt_cmd += f"dbt build {extra_flags} -s {snapshots_str} {models_str}  --defer --state {prod_manifest}; "
 
@@ -164,7 +163,14 @@ def model_str(models: list) -> str:
     if not models:
         return ""
 
-    dbt_models = [model + "+" for model in models]  # + to run downstream deps
+    if 7427526862 in pr_labels():
+        """
+        by default, we run the first level children of the changed models. However if the label 7427526862
+        (dbt-run-all-downstream) is set, we run all children of the changed models
+        """
+        dbt_models = [model + "+" for model in models]
+    else:
+        dbt_models = [model + "+1" for model in models]
 
     return " ".join(dbt_models)
 
@@ -213,6 +219,11 @@ def download_s3_file(s3_key, file_path, s3_bucket="deel-data", s3_file_version=N
     s3.meta.client.download_file(
         Bucket=s3_bucket, Key=s3_key, Filename=file_path, ExtraArgs=extra_args
     )
+
+
+def pr_labels() -> list:
+    """Get PR label IDs"""
+    return [label["id"] for label in get_pr_labels()]
 
 
 if __name__ == "__main__":
