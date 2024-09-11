@@ -15,6 +15,7 @@ with final as (
         profileid as profile_id,
         creatorid as creator_id,
         organization_id,
+        rejected_by_id,
 
         -- Strings
         status,
@@ -26,6 +27,7 @@ with final as (
         -- Timestamps
         createdat as created_at,
         updatedat as updated_at,
+        rejected_at,
         _fivetran_synced,
         _fivetran_deleted
 

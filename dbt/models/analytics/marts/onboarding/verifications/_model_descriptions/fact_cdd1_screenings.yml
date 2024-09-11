@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: fact_cdd1_screenings
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Owner: Penko Atanaschev
       CDD1 is a screening related to Clients KYC. It exist to verify the Entity.
       There is a CDD2 screening which is more detailed and is done when CDD1 screening has been rejected.
     columns:

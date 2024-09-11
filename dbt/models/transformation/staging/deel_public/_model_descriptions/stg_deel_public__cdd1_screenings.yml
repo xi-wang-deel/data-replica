@@ -2,17 +2,16 @@ version: 2
 
 models:
   - name: stg_deel_public__cdd1_screenings
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C053J8H89K2
-
-      DEV Owner: TBD
 
       This model is for storing the deel_public.cdd1_screenings source.
 
     columns:
       - name: screening_id
-        description: "Unique Key"
+        description: |
+          {{ doc("stg_deel_public__cdd1_screenings__screening_id") }}
         data_tests:
           - unique
           - not_null

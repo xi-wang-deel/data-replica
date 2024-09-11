@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: fact_cdd2_screenings
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Owner: Penko Atanaschev
       CDD2 is screening related to Clients KYC. CDD1 and CDD2 exist to verify the Entity.
       CDD2 is required when CDD1 was rejected. CDD2 is a more detailed screening than CDD1.
     columns:

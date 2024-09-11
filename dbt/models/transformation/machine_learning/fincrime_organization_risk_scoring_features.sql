@@ -90,13 +90,13 @@ salseforce_info as (
 
 cdd1_info as (
     select
-        last_organization_id as organization_id,
+        organization_id,
         status as cdd1_review_status,
         case when status = 'rejected' then comment end as cdd1_reject_reason,
         coalesce(company_linkedin_url is not null, false) as company_linkedin_url_provided,
         coalesce(personal_linkedin_url is not null, false) as personal_linkedin_url_provided,
         coalesce(company_website_url is not null, false) as company_website_url_provided,
-        row_number() over (partition by last_organization_id order by date_of_screening desc) as row_num
+        row_number() over (partition by organization_id order by date_of_screening desc) as row_num
     from
         {{ ref('fact_cdd1_screenings') }}
     qualify row_num = 1
