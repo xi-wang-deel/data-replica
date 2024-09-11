@@ -13,7 +13,7 @@
 
 with final as (
 
-{%- set shield_ids = "(28804, 110111, 110113, 110116, 110293, 110447, 112149, 112592)" -%}
+    {%- set shield_ids = "(28804, 110111, 110113, 110116, 110293, 110447, 112149, 112592)" -%}
 
     select
         -- IDs
@@ -42,6 +42,7 @@ with final as (
         -- Timestamps
         createdat as created_at,
         updatedat as updated_at,
+        _fivetran_synced,
 
         -- Semi-structured data
         company
