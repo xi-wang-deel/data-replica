@@ -23,7 +23,7 @@ def parse_ci_impact_analysis_config():
 
     if not os.path.exists(manifest_path):
         log.info("No manifest file present.")
-        return
+        return [], []  # Return empty lists if the file does not exist
 
     with open(manifest_path, "r") as file:
         manifest = json.load(file)

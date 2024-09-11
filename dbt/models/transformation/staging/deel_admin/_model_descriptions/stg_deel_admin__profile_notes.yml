@@ -5,9 +5,6 @@ models:
     config:
       group: contracts
     description:  |
-
-      DEV Owner: 
-
       This staging file is for profile notes for downstream modeling
 
     columns:

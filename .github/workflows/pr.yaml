@@ -259,7 +259,7 @@ jobs:
       - name: install requirements
         run: |
             uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
-          
+
 
       - name: test dbt docs
         run: |
@@ -294,7 +294,7 @@ jobs:
 
       - name: test dbt deprecation
         run: |
-          python3 orchestration/dbt_test/dbt_deprecation_test.py          
+          python3 orchestration/dbt_test/dbt_deprecation_test.py
 
       # - name: Cancel Workflow on Failure
       #   if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
