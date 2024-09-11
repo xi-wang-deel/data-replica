@@ -53,7 +53,13 @@ def main():
                 if not comparison_results[action]:
                     log.info(f"dbt {action} skipped.")
                     continue
-                dbt_command = [action, "--select", " ".join(comparison_results[action])]
+                dbt_command = [
+                    action,
+                    "--select",
+                    " ".join(comparison_results[action]),
+                    "--target",
+                    "dev_refresh",
+                ]
                 log.info(f"Running: dbt {' '.join(dbt_command)} ...")
                 run_dbt(dbt_command)
             except Exception as e:
