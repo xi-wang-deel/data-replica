@@ -55,11 +55,7 @@ base_revenues as (
         date_trunc('month', r.revenue_date) as date,
         r.organization_id,
         coalesce(a.owner_id::string, fao.owner_id, 'no_owner_found') as account_owner_id,
-        max(case
-            when r.is_new_company_1mth = true then 'New_Company'
-            when r.is_new_company_1mth = false then 'Existing_Company'
-            else 'No_Rev_this_Period'
-        end) as new_or_existing_company,
+        max(r.organization_revenue_status) as new_or_existing_company,
         sum(r.revenue_in_usd) as total_revenue,
         sum(case when date_part('day', current_date) >= date_part('day', r.revenue_date) then r.revenue_in_usd end) as total_revenue_mtd,
         sum(case when rs.revenue_category ilike '%fintech%' then r.revenue_in_usd end) as fintech_revenue,

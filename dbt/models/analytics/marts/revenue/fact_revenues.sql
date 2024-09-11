@@ -50,43 +50,7 @@ final as (
         b.account_owner_id,
         b.previous_account_owner_id,
         irom.organization_revenue_status,
-        iff(to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '3 months', 'YYYY-MM'), true, false) as is_new_company, -- default Deel standard
-        iff(
-            to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '1 months', 'YYYY-MM'),
-            true,
-            false
-        ) as is_new_company_1mth,
-        iff(
-            to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '2 months', 'YYYY-MM'),
-            true,
-            false
-        ) as is_new_company_2mths,
-        iff(
-            to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '4 months', 'YYYY-MM'),
-            true,
-            false
-        ) as is_new_company_4mths,
-        iff(
-            to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '6 months', 'YYYY-MM'),
-            true,
-            false
-        ) as is_new_company_6mths,
-        iff(
-            to_char(b.sales_revenue_date, 'YYYY-MM') < to_char(fdoppo.first_payment_date_including_deposits + interval '12 months', 'YYYY-MM'),
-            true,
-            false
-        ) as is_new_company_12mths,
         b.is_new_contract,
-        case
-            when is_new_company = true then 'New activity'
-            when pa.profile_id is not null then 'Returning revenue'
-            else 'Upsell'
-        end as revenue_activity_type,
-        case is_new_company
-            when true then 'New company'
-            when false and pa.profile_id is not null then 'Existing company - returning revenue'
-            when false and pa.profile_id is null then 'Existing company - upsell'
-        end as company_description,
         b.is_org_active_in_revenue_month,
         b.payment_method,
         b.invoice_amount_usd,

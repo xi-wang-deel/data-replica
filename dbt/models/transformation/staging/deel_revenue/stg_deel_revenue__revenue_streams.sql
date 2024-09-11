@@ -27,7 +27,7 @@ with final as (
         active,
 
         -- Booleans
-        is_saas,
+        coalesce(new_revenue_type = 'SaaS Subscription', false) as is_saas,
         is_mrr,
         is_arr,
         is_manual,
