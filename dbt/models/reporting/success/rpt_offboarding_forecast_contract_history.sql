@@ -27,7 +27,7 @@ fact_revenue as (select * from {{ ref('fact_revenues') }}),
 
 simplesat_hrx_nps_surveys as (select * from {{ ref('simplesat_hrx_nps_surveys') }}),
 
-fact_contracts_activity as (select * from {{ ref('fact_contracts_activity') }}),
+fact_contracts_activity as (select * from {{ ref('fact_contracts_activity') }} where is_active_on_date = true),
 
 csat_typeform as (select * from {{ ref('csat_typeform') }}),
 

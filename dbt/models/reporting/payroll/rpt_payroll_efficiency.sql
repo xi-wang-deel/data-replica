@@ -59,6 +59,7 @@ active_contracts as (
     from {{ ref('fact_contracts_activity') }}
     where
         contract_type_main in ('gp', 'eor', 'peo')
+        and is_active_on_date = true
     group by all
 ),
 

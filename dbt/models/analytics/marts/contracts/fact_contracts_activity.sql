@@ -57,16 +57,39 @@ final as (
         aca.job_title_name,
         aca.country,
         aca.state,
+        aca.is_usp_embedded_contract,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
-        aca.is_new_on_date as is_new_contract,
-        aca.is_active_on_date,
         aca.created_at,
+        aca.invitation_date,
+        aca.sign_up_date,
+        aca.additional_docs_submitted_date,
+        aca.compliance_docs_submitted_date,
+        aca.bank_details_completed_date,
+        aca.worker_signed_at,
+        aca.client_signed_at,
         aca.first_work_date,
+        aca.last_work_date,
+        aca.last_login_date,
         aca.actual_end_date,
+        aca.end_date,
         aca.activated_at,
         aca.deactivated_at,
+        aca.is_active_on_date,
+        aca.is_contract_created_on_date,
+        aca.is_new_on_date as is_new_contract,
+        aca.is_worker_invited_on_date,
+        aca.is_sign_up_completed_on_date,
+        aca.is_additional_docs_completed_on_date,
+        aca.is_compliance_docs_completed_on_date,
+        aca.is_bank_details_completed_on_date,
+        aca.is_worker_signature_completed_on_date,
+        aca.is_client_signature_completed_on_date,
+        aca.is_first_day_of_work,
+        aca.is_last_day_of_work,
+        aca.is_last_day_of_login,
+        aca.is_contract_ended_on_date,
 
         -- Contract IC specific info
         -- Fields related to the contract itself and specific to IC contracts
@@ -191,7 +214,6 @@ final as (
                 and aca.date = addons.reporting_date
     where
         aca.contract_id > 0
-        and aca.is_active_on_date = true
 )
 
 select *

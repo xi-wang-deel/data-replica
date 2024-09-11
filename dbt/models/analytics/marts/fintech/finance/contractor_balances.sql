@@ -20,6 +20,7 @@ with contractor_profiles as (
             on contracts.worker_profile_id = contractors_client.client_profile_id
     where
         contracts.contract_type_main = 'ic'
+        and contracts.is_active_on_date = true
     group by all
     having
         is_contractor_client = false

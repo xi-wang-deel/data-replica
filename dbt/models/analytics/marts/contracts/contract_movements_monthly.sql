@@ -42,6 +42,7 @@ fact_contracts_activity as (
         organization_id,
         count(distinct contract_id) as active_contract_count
     from {{ ref('fact_contracts_activity') }}
+    where is_active_on_date = true
     group by all
 ),
 

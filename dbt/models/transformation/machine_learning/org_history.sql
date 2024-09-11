@@ -61,6 +61,7 @@ contracts_activity as (
         date_trunc('month', date) as analysed_month,
         boolor_agg(ic_is_contract_payable_current_month) as is_payable
     from {{ ref('fact_contracts_activity') }}
+    where is_active_on_date = true
     group by 1, 2, 3
 ),
 
