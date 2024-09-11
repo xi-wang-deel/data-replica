@@ -12,7 +12,7 @@ left join
      analytics.dbt_jira.fact_jira_slas
      as jira_slas on fact_jira_issues.issue_id = jira_slas.issue_id
 left join
-     dev_transformation.core.int_deel_employees
+     transformation.core.int_deel_employees
      as employees on fact_jira_issues.assignee_email = employees.deel_work_email
 where
     fact_jira_issues.status_name not in ('Solved', 'Resolved', 'Closed', 'Closed', 'Closed - Declined', 'Visa To Do', 'Declined')
