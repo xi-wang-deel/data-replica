@@ -168,6 +168,8 @@ final as (
         aca.payment_cycle_scale,
         aca.first_payment_at,
         aca.last_payment_at,
+        aca.is_first_day_of_payment,
+        aca.is_last_day_of_payment,
 
         -- Worker Fields
         -- Fields related to the information about the worker profile of the contract.

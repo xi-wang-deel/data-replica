@@ -31,7 +31,7 @@ eor_contracts as ( -- get eor contract level data
         contract_id,
         actual_start_date as actual_start_at,
         employment_country,
-        salary,
+        compensation_rate,
         management_fee_usd,
         eor_management_commission
     from {{ ref('int_eor_contracts') }}
@@ -108,7 +108,7 @@ final as (
         eorct.actual_start_at,
         eortm.desired_end_at,
         eortm.end_at,
-        eorct.salary,
+        eorct.compensation_rate,
         eorct.management_fee_usd,
         eorct.eor_management_commission,
         eortm.request_step__reason,

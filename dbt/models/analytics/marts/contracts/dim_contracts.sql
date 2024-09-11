@@ -156,7 +156,7 @@ with final as (
         contracts.annualized_compensation_estimated,
         contracts.annualized_compensation_estimated_usd,
         contracts.is_hourly_compensation,
-        contracts.employment_term_effective_date,
+        contracts.compensation_effective_date,
         contracts.job_title,
         contracts.job_title_clean_grouped as job_title_group,
         contracts.job_title_clean,

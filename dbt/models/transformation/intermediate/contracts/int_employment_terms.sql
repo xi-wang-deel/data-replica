@@ -119,6 +119,29 @@ base_hourly_eor as ( --to be fix scale and rate for HOURLY EOR contracts
         and is_hourly
 ),
 
+/*
+    EOR SOW for compensation information for EOR contracts
+        without compensation data in public.hris_compensation table
+ */
+
+eor_sow as (
+    select
+        ec.contract_id,
+        c.contract_oid,
+        es.job_title,
+        es.salary as compensation_rate,
+        es.currency as compensation_currency,
+        'annual' as compensation_scale,
+        es.effective_date,
+        es.status,
+        es.scope
+    from {{ ref('stg_deel_public_eor__eor_sow') }} as es
+        inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
+            on es.eor_contract_id = ec.eor_contract_id
+        inner join contracts as c
+            on ec.contract_id = c.contract_id
+),
+
 /* Getting the missing OIDs in public.hris_employments
     Mainly contracts with cancelled and user_cancelled status
 */
@@ -157,15 +180,15 @@ hris_employments as ( --CTE with only one row per contract
         b_he.contract_oid,
         b_he.team_id,
         b_he.client_legal_entity_id,
-        b_he.job_title,
+        coalesce(b_he.job_title, es.job_title) as job_title,
         b_he.hiring_status,
         b_he.name,
         b_he.state,
         b_he.country,
-        coalesce(b_et.scope, b_ws.scope) as scope,
-        coalesce(b_heor.compensation_scale, b_he.compensation_scale) as compensation_scale, --getting scale for eor_hourly from time_tracking
-        b_he.compensation_currency,
-        coalesce(b_heor.compensation_rate, b_he.compensation_rate) as compensation_rate, --getting rate for eor_hourly from time_tracking
+        coalesce(b_et.scope, b_ws.scope, es.scope) as scope,
+        coalesce(b_heor.compensation_scale, b_he.compensation_scale, es.compensation_scale) as compensation_scale, --getting scale for eor_hourly from time_tracking
+        coalesce(b_he.compensation_currency, es.compensation_currency) as compensation_currency,
+        coalesce(b_heor.compensation_rate, b_he.compensation_rate, es.compensation_rate) as compensation_rate, --getting rate for eor_hourly from time_tracking
         b_he.is_primary,
         b_he.start_date,
         b_he.expected_end_date,
@@ -173,7 +196,12 @@ hris_employments as ( --CTE with only one row per contract
         b_ws.payment_cycle_scale,
         b_ws.work_statement_id,
         b_et.employment_terms_id,
-        coalesce(b_et.employment_term_effective_date, b_ws.employment_term_effective_date, b_he.hris_compensation_created_at::date)
+        coalesce(
+            b_et.employment_term_effective_date,
+            b_ws.employment_term_effective_date,
+            b_he.hris_compensation_created_at::date,
+            es.effective_date
+        )
             as employment_term_effective_date,
         'active' as employment_term_status
     from base_hris_employments as b_he
@@ -187,6 +215,32 @@ hris_employments as ( --CTE with only one row per contract
                 and b_et.rn = 1
         left join base_hourly_eor as b_heor
             on b_he.contract_oid = b_heor.contract_oid
+        left join eor_sow as es
+            on
+                b_he.contract_oid = es.contract_oid
+                and es.status = 'active'
+),
+
+missing_eor_contracts as (
+    select
+        es.contract_oid,
+        es.job_title,
+        es.compensation_rate,
+        es.compensation_scale,
+        es.compensation_currency,
+        es.effective_date,
+        es.status,
+        es.scope
+    from eor_sow as es
+        left join hris_employments as et
+            on es.contract_oid = et.contract_oid
+        left join missing_contracts as mc
+            on es.contract_oid = mc.contract_oid
+    where
+        es.status = 'active'
+        and et.contract_oid is null
+        /* part of missing eor contracts is captured in CTE "missing contracts" */
+        and mc.contract_oid is null
 ),
 
 /* ALL EMPLOYMENT TERMS FOR EACH CONTRACT TYPE, EXCEPT HRIS
@@ -254,6 +308,21 @@ all_employment_terms as (
         employment_term_status,
         scope
     from missing_contracts
+
+    union all
+
+    select -- cte to get values for missing EOR contracts in hris_employments (mainly CANCELLED and REJECTED contracts)
+        contract_oid,
+        null as employment_terms_id,
+        null as work_statement_id,
+        job_title,
+        compensation_rate,
+        compensation_scale,
+        compensation_currency,
+        effective_date as employment_term_effective_date,
+        status as employment_term_status,
+        scope
+    from missing_eor_contracts
 ),
 
 employment_terms as (
@@ -338,13 +407,16 @@ hourly_eor_annualized_comp as (
     select
         employment_terms.unique_key,
         employment_terms.contract_type,
-        base_hris_employments.compensation_rate as annualized_compensation_estimated
+        coalesce(base_hris_employments.compensation_rate, eor_sow.compensation_rate) as annualized_compensation_estimated
     from employment_terms
         left join base_hris_employments
             on employment_terms.hris_employment_id = base_hris_employments.hris_employment_id
+        left join eor_sow
+            on employment_terms.contract_oid = eor_sow.contract_oid
     where
         employment_terms.contract_type_main = 'eor'
         and employment_terms.compensation_scale = 'hourly'
+        and eor_sow.status = 'active'
 ),
 
 union_annualized_comp as (
@@ -363,9 +435,9 @@ compensation_local_and_usd as (
     select distinct
         e.unique_key,
         e.contract_type,
-        e.compensation_rate,
+        round(e.compensation_rate, 2) as compensation_rate,
         round(e.compensation_rate / fx_t.fx_rate, 2) as compensation_rate_usd,
-        a.annualized_compensation_estimated,
+        round(a.annualized_compensation_estimated, 2) as annualized_compensation_estimated,
         round(a.annualized_compensation_estimated / fx_t.fx_rate, 2) as annualized_compensation_estimated_usd
 
     from employment_terms as e

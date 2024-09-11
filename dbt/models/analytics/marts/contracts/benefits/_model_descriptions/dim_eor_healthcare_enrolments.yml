@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: dim_eor_healthcare_enrolments
+    config:
+      group: contracts
+    description:  |
+        Dev Owner: None
+        
+        Table contains info about health enrollments per contract, personal info required by provider and unisure columns. Each new enrollment (followed by status change) and unenrollment is captured.
+
+    columns:
+      - name: primary_key
+        description: "Table unique key"
+        data_tests:
+          - unique
+          - not_null

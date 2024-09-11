@@ -506,10 +506,6 @@ models:
         description: |
           {{ doc("int_peo_contracts__client_salesforce_opportunity_close_date") }}
 
-      - name: first_payroll_issued_at
-        description: |
-          {{ doc("int_peo_contracts__first_payroll_issued_at") }}
-
       - name: prism_contract_status_started_at
         description: |
           {{ doc("int_peo_contracts__prism_contract_status_started_at") }}
@@ -553,3 +549,43 @@ models:
       - name: ru_submitted_timestamp
         description: |
           {{ doc("int_peo_user_events_pivoted__ru_submitted_timestamp") }}
+
+      - name: first_payment_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__first_payment_at") }}
+
+      - name: last_payment_at
+        description: |
+          {{ doc("int_contract_payment_aggregates__last_payment_at") }}
+
+      - name: compensation_effective_date
+        description: |
+          {{ doc("int_peo_contracts__compensation_effective_date") }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc("int_employment_terms__compensation_rate") }}
+
+      - name: compensation_rate_usd
+        description: |
+          {{ doc("int_employment_terms__compensation_rate_usd") }}
+
+      - name: annualized_compensation_estimated
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated") }}
+
+      - name: annualized_compensation_estimated_usd
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated_usd") }}
+
+      - name: is_hourly_compensation
+        description: |
+          {{ doc("int_employment_terms__is_hourly_compensation") }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc("int_employment_terms__compensation_scale") }}
+
+      - name: compensation_currency
+        description: |
+          {{ doc("int_employment_terms__compensation_currency") }}

@@ -162,7 +162,7 @@ Total amount paid to the contractor for the submitted work in the last complete 
 Timestamp of the last invitation sent by the creator of the contract (client) to the other signing party (contractor)
 {% enddocs %}
 
-{% docs int_contracts__employment_term_effective_date %} 
+{% docs int_contracts__compensation_effective_date %} 
 The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts
 {% enddocs %}
 

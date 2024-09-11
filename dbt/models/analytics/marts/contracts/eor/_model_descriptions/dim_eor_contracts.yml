@@ -175,9 +175,21 @@ models:
         description: |
               {{ doc("stg_deel_public__eor_contracts__created_date_category") }}
 
-      - name: currency
+      - name: compensation_currency
         description: |
-              {{ doc("stg_deel_public__contract__currency") }}
+              {{ doc("int_employment_terms__compensation_currency") }}
+
+      - name: compensation_scale
+        description: |
+              {{ doc("int_employment_terms__compensation_scale") }}
+
+      - name: annualized_compensation_estimated
+        description: |
+              {{ doc("int_employment_terms__annualized_compensation_estimated") }}          
+
+      - name: annualized_compensation_estimated_usd
+        description: |
+              {{ doc("int_employment_terms__annualized_compensation_estimated_usd") }}
 
       - name: current_tags
         description: |
@@ -339,9 +351,9 @@ models:
         description: |
               {{ doc("dim_eor_contracts__is_active_payroll") }}
 
-      - name: is_hourly
+      - name: is_hourly_compensation
         description: |
-              {{ doc("dim_eor_contracts__is_hourly") }}
+              {{ doc("int_employment_terms__is_hourly_compensation") }}
 
       - name: is_auto_quote_validation_passed
         description: |
@@ -895,17 +907,17 @@ models:
         description: |
               {{ doc("stg_deel_public__eor_contracts__is_registered_by_icp") }}
 
-      - name: salary
+      - name: compensation_rate
         description: |
-              {{ doc("stg_deel_public_eor__eor_sow__salary") }}
+              {{ doc("int_employment_terms__compensation_rate") }}
 
-      - name: salary_effective_timezone
+      - name: compensation_rate_effective_timezone
         description: |
-              {{ doc("dim_eor_contracts__salary_effective_timezone") }}
+              {{ doc("dim_eor_contracts__compensation_rate_effective_timezone") }}
 
-      - name: salary_usd
+      - name: compensation_rate_usd
         description: |
-              {{ doc("dim_eor_contracts__salary_usd") }}
+              {{ doc("int_employment_terms__compensation_rate_usd") }}
 
       - name: scope
         description: |
@@ -1687,9 +1699,9 @@ models:
         description: |
               {{ doc("stg_deel_public__eor_contracts__registered_by_icp_at") }}
 
-      - name: salary_effective_at
+      - name: compensation_effective_date
         description: |
-              {{ doc("dim_eor_contracts__salary_effective_at") }}
+              {{ doc("dim_eor_contracts__compensation_effective_date") }}
 
       - name: sent_to_client_at
         description: |
@@ -2031,9 +2043,9 @@ models:
         description: |
               {{ doc("stg_deel_public__eor_contract_hiring_objectives__hiring_objective_details") }}
 
-      - name: salary_number_2dp
+      - name: compensation_rate_number_2dp
         description: |
-              {{ doc("dim_eor_contracts__salary_number_2dp") }}
+              {{ doc("dim_eor_contracts__compensation_rate_number_2dp") }}
 
       - name: i9_days_left_before_deadline
         description: |

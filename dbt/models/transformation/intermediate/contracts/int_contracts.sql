@@ -577,7 +577,7 @@ final as (
         et.job_title_clean,
         et.seniority_level_clean,
         et.job_title_clean_grouped, -- field used by AI team
-        et.employment_term_effective_date,
+        et.employment_term_effective_date as compensation_effective_date,
 
         -- Payments and Invoices
         -- Fields for payments and invoices that the contract have.

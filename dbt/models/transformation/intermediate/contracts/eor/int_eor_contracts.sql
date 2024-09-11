@@ -228,11 +228,39 @@ invoices_updated as (
     group by 1
 ),
 
+/*
+    The next CTE is to push the logic from fact_profile_notes to int_eor_contracts
+        to remove reference from int to mart model
+    The CTE should be moved to an int model combining with stg_deel_admin__profile_notes
+ */
+
+fact_profile_notes as (
+    select
+        p.id,
+        p.profileid as profile_id,
+        p.createdat as created_at,
+        k.value['reporterId']::varchar as reporter_id,
+        (k.value['timestamp']::varchar)::timestamp as modified_at,
+        k.value['text']::varchar as note_text,
+        iff(check_json(k.value['text']::varchar) is null, parse_json(k.value['text']::varchar), null)['reason']::varchar as ex_reason,
+        iff(check_json(k.value['text']::varchar) is null, parse_json(k.value['text']::varchar), null)['tag']::varchar as ex_tag,
+        try_cast(iff(
+            check_json(k.value['text']::varchar) is null,
+            parse_json(k.value['text']::varchar),
+            null
+        )['required_action_date']::text as date) as ex_required_action_date,
+        rank() over (partition by profile_id, ex_tag order by modified_at desc) as ex_rank --noqa
+    from {{ source('deel_admin', 'profilenotes') }} as p,
+    lateral flatten(p."VALUES") k --noqa
+    where k.value['timestamp']::varchar != '${NOW()}'
+    qualify modified_at = max(modified_at) over (partition by p.id)
+),
+
 onhold_profile_notes as (
     select
         pn.profile_id,
         max(coalesce(pn.modified_at, pn.created_at)) as last_onhold_note_created_at
-    from {{ ref('fact_profile_notes') }} as pn
+    from fact_profile_notes as pn
     where pn.ex_tag = 'ex_onhold'
     group by 1
 ),
@@ -241,7 +269,7 @@ last_profile_note as (
     select
         pn.profile_id,
         max(coalesce(pn.modified_at, pn.created_at)) as last_profile_note_created_at
-    from {{ ref('fact_profile_notes') }} as pn
+    from fact_profile_notes as pn
     group by 1
 ),
 
@@ -266,21 +294,11 @@ eor_adjustments as (
 
 ),
 
-time_tracking as (
-
-    select
-        contract_id,
-        max(is_hourly) as is_hourly -- Should only have 1 value per contract, but the group by enforces uniqueness
-    from {{ ref('int_deel_time_tracking') }}
-    group by 1
-
-),
-
 ammendments_count as (
     select
         ch.contract_id,
         count(*) as ammendments_count
-    from {{ ref('fact_contract_statuses_history') }} as ch
+    from {{ ref('int_contract_statuses_history') }} as ch
     where ch.is_quote_ammendment = 1
     group by 1
 ),
@@ -479,7 +497,6 @@ final as (
 
         -- Main Contract Data
         c.status,
-        c.currency as currency,
         c.timezone,
         c.effective_date as contract_effective_date,
         ec.first_month_employer_cost,
@@ -517,7 +534,6 @@ final as (
         empc.contractor_signed_at is not null as is_onboarding_solved,
 
         ec.is_early_invoice_enabled,
-        tt.is_hourly,
         mile.invitation_date as invitation_sent_at,
 
         -- SOW Data
@@ -539,9 +555,6 @@ final as (
         es.sent_to_client_at,
         es.sent_to_employee_at,
         es.employer_cost,
-        es.salary,
-        replace(replace(round(es.salary, 2)::text, '.', ''), ',', '') as salary_number_2dp,
-        round(iff(c.currency ilike 'USD%', es.salary, es.salary / cfpa.fx_rate)) as salary_usd,
         es.variable,
         es.variable is not null as has_variable_compensation,
         es.annual_variable_compensation,
@@ -552,22 +565,38 @@ final as (
         es.probation_period is not null as has_probation_period,
         round(
             coalesce(
-                es.eor_management_fee_usd, es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate)
+                es.eor_management_fee_usd,
+                es.management_fee_usd,
+                iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate)
             )
         ) as management_fee_usd,
         coalesce(es.eor_management_fee, es.management_fee) as management_fee,
         es.health_benefit,
-        convert_timezone(
-            c.timezone,
-            sow_effective_date
-        ) as salary_effective_timezone,
-        iff(salary_effective_timezone < actual_start_date, actual_start_date, salary_effective_timezone) as salary_effective_at,
         ec.is_consultant_contract,
         aco.ammendments_count,
         case
             when es.amended_items ilike '%startdate%'
                 then convert_timezone(c.timezone, es.start_date)
         end as amended_start_timezone,
+
+        -- Employment Terms
+        et.compensation_currency,
+        et.compensation_scale,
+        et.compensation_rate,
+        et.annualized_compensation_estimated,
+        et.annualized_compensation_estimated_usd,
+        et.is_hourly_compensation,
+        replace(replace(round(et.compensation_rate, 2)::text, '.', ''), ',', '') as compensation_rate_number_2dp,
+        et.compensation_rate_usd,
+        convert_timezone(
+            c.timezone,
+            et.employment_term_effective_date
+        ) as compensation_rate_effective_timezone,
+        iff(
+            compensation_rate_effective_timezone < actual_start_date,
+            actual_start_date,
+            compensation_rate_effective_timezone
+        ) as compensation_effective_date,
 
         -- MSA Data
         msa.msa_template_name,
@@ -774,6 +803,10 @@ final as (
                 and es.status = 'active'
         inner join {{ ref('stg_deel_public__contract') }} as c
             on ec.contract_id = c.contract_id
+        left join {{ ref('int_employment_terms') }} as et
+            on
+                c.contract_id = et.contract_id
+                and et.is_active_employment_term
         left join {{ ref('stg_deel_public__contract') }} as empc
             on ec.employee_contract_id = empc.contract_id
         left join {{ ref('int_eor_contract_org_referential') }} as eor_org_ref
@@ -838,8 +871,6 @@ final as (
             on ec.employee_profile_id = lpn.profile_id
         left join redline_request as rr
             on ec.eor_contract_id = rr.eor_contract_id
-        left join time_tracking as tt
-            on ec.contract_id = tt.contract_id
         left join {{ ref('stg_deel_public__eor_contract_hiring_objectives') }} as ho
             on ec.eor_contract_id = ho.eor_contract_id
         left join ammendments_count as aco
@@ -889,7 +920,9 @@ select
 
     -- Strings
     status,
-    currency,
+    compensation_currency,
+    compensation_rate_number_2dp,
+    compensation_scale,
     timezone,
     eor_name,
     eor_type,
@@ -931,7 +964,7 @@ select
     organization_type,
     holidays_type,
     probation_period_type,
-    salary_effective_timezone,
+    compensation_rate_effective_timezone,
     msa_template_name,
     step_additional_details,
     step_bank_details,
@@ -965,9 +998,10 @@ select
     deposit_months,
     number_of_dependents_on_plan,
     employer_cost,
-    salary,
-    salary_number_2dp,
-    salary_usd,
+    compensation_rate,
+    compensation_rate_usd,
+    annualized_compensation_estimated,
+    annualized_compensation_estimated_usd,
     annual_variable_compensation,
     probation_period,
     management_fee,
@@ -1044,7 +1078,7 @@ select
     is_ex_onhold,
     has_redline_request,
     is_early_invoice_enabled,
-    is_hourly,
+    is_hourly_compensation,
     is_consultant_contract,
     is_insurer_full_file,
     is_employment_country_different_from_nationality,
@@ -1060,6 +1094,7 @@ select
 
     -- Dates
     contract_effective_date,
+    compensation_effective_date,
     created_at,
     eor_contract_updated_at,
     contract_updated_at,
@@ -1100,7 +1135,6 @@ select
     registered_by_icp_at,
     sent_to_client_at,
     sent_to_employee_at,
-    salary_effective_at,
     msa_deel_signed_at,
     msa_client_signed_at,
     step_signup_at,

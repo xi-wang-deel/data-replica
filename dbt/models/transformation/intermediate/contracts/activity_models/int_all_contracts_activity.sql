@@ -19,9 +19,9 @@ with date_base as (
     from {{ ref('dim_date') }}
     where
         date <= current_date()
-        {% if is_incremental() %}
-            and date >= (select coalesce(max(date) - interval '2 day', '2015-01-01') from {{ this }})
-        {% endif %}
+    {% if is_incremental() %} --noqa
+        and date >= (select coalesce(max(date) - interval '2 day', '2015-01-01') from {{ this }}) --noqa
+    {% endif %} --noqa
 ),
 
 -- Getting contract milestone details
@@ -257,6 +257,8 @@ final as (
         contracts.payment_cycle_scale,
         contracts.first_payment_at,
         contracts.last_payment_at,
+        d.date = contracts.first_payment_at::date as is_first_day_of_payment,
+        d.date = contracts.last_payment_at::date as is_last_day_of_payment,
 
         -- Worker Fields
         contracts.worker_name,

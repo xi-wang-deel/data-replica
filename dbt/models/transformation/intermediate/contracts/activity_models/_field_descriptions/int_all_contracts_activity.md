@@ -149,3 +149,11 @@ Boolean indicating if the worker has the last login to the platform on a given d
 Boolean indicating if the last day of employment happens on a given date. This is only available for gp and hris contracts.
 {% enddocs %}
 
+{% docs int_all_contracts_activity__is_first_day_of_payment %}
+Boolean indicating if the first day of payment happens on a given date
+{% enddocs %}
+
+{% docs int_all_contracts_activity__is_last_day_of_payment %}
+Boolean indicating if the last day of payment happens on a given date
+{% enddocs %}
+

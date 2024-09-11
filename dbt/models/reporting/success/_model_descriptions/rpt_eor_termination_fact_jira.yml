@@ -40,8 +40,9 @@ models:
       - name: end_at
         description: "End date of a contract derived from the last active SOW."
 
-      - name: salary
-        description: "Annual salary in contract's currency."
+      - name: compensation_rate
+        description: |
+          {{ doc("int_employment_terms__compensation_rate") }}
 
       - name: management_fee_usd
         description: "Monthly management fee amount [USD]."

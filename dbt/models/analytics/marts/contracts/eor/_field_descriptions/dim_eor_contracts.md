@@ -50,8 +50,8 @@ Reason for the first EOR quote rejection.
 Detailed reason the first EOR quote rejection.
 {% enddocs %}
 
-{% docs dim_eor_contracts__salary_effective_timezone %}
-SOW Effective Date in the timezone of the contract
+{% docs dim_eor_contracts__compensation_rate_effective_timezone %}
+Compensation rate effective date in the timezone of the contract. 
 {% enddocs %}
 
 {% docs dim_eor_contracts__step_additional_details %}
@@ -94,12 +94,8 @@ Current status of Proof of Work - if null then not reviewed or not required.
 Signing bonus amount in USD
 {% enddocs %}
 
-{% docs dim_eor_contracts__salary_number_2dp %}
+{% docs dim_eor_contracts__compensation_rate_number_2dp %}
 Annual salary in contract currency, cast as a string with 2 decimal places
-{% enddocs %}
-
-{% docs dim_eor_contracts__salary_usd %}
-Annual salary in USD
 {% enddocs %}
 
 {% docs dim_eor_contracts__management_fee_usd %}
@@ -322,8 +318,8 @@ Date when the employee signed the EA
 Date when Deel countersigned the EA
 {% enddocs %}
 
-{% docs dim_eor_contracts__salary_effective_at %}
-Effective date of salary
+{% docs dim_eor_contracts__compensation_effective_date %}
+Effective date of compensation rate (salary)
 {% enddocs %}
 
 {% docs dim_eor_contracts__step_signup_at %}

@@ -240,10 +240,6 @@ Creation timestamp of the PEO client's legal entity
 Date when the salesforce opportunity corresponding to the PEO client was closed
 {% enddocs %}
 
-{% docs int_peo_contracts__first_payroll_issued_at %}
-Date when first payroll was issued for the PEO contract
-{% enddocs %}
-
 {% docs int_peo_contracts__prism_contract_status_started_at %}
 Timestamp when the PEO contract status was turned to 'STARTED' on Prism
 {% enddocs %}
@@ -266,4 +262,8 @@ Timestamp when Compliance Documents onboarding step was completed
 
 {% docs int_peo_contracts__invitation_email_sent_at %}
 Timestamp when the invitation email was sent to the PEO worker.
+{% enddocs %}
+
+{% docs int_peo_contracts__compensation_effective_date %}
+The first date on which the employment contract takes effect
 {% enddocs %}

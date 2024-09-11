@@ -380,9 +380,9 @@ models:
         description: |
           {{ doc("int_contract_milestone_dates__end_date") }}
 
-      - name: employment_term_effective_date
+      - name: compensation_effective_date
         description: |
-          {{ doc("int_contracts__employment_term_effective_date") }}          
+          {{ doc("int_contracts__compensation_effective_date") }}          
 
       - name: eor_expected_pay_date
         description: |

@@ -328,3 +328,11 @@ models:
       - name: worker_nationality
         description: |
           {{ doc("deel_public_hris_profiles__nationality") }}
+
+      - name: is_first_day_of_payment
+        description: |
+          {{ doc("int_all_contracts_activity__is_first_day_of_payment") }}
+
+      - name: is_last_day_of_payment
+        description: |
+          {{ doc("int_all_contracts_activity__is_last_day_of_payment") }}

@@ -99,7 +99,7 @@ eor_contracts as (
         fec.employment_country,
         ec.contract_type_group as contract_type,
         ec.contract_status,
-        fec.salary_usd as annual_rate_usd,
+        fec.compensation_rate_usd as annual_rate_usd,
         fec.created_at,
         ec.effective_date,
         ec.admin_dash_link
@@ -107,7 +107,7 @@ eor_contracts as (
         {{ ref('int_eor_contracts') }} as fec
         inner join enriched_contracts as ec
             on fec.contract_id = ec.contract_id
-    where fec.salary_usd > 300000
+    where fec.compensation_rate_usd > 300000
 ),
 
 ic_contracts as (

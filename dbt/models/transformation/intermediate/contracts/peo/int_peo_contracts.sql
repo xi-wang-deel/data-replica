@@ -42,8 +42,6 @@ base_contracts as (
         peo_contracts.employee_status_code,
         peo_contracts.employee_type_code,
         peo_contracts.benefits_group,
-        peo_contracts.pay_rate,
-        peo_contracts.pay_period,
         peo_contracts.pay_method,
         peo_contracts.work_state_file_status,
         peo_contracts.home_state_file_status,
@@ -330,22 +328,34 @@ sf_opportunities as (
         and o.product_code_list ilike '%peo%'
     -- Should already be unique, but add a qualify statement to enforce uniqueness
     qualify row_number() over (partition by a.organization_id order by o.opportunity_close_date) = 1
-
 ),
 
-first_payroll as (
-
+first_last_payment as (
     select
-        e.contract_oid,
-        min(coalesce(pc.first_payroll_mark_paid_at, pc.first_payroll_mark_completed_at)) as first_payroll_issued_at
-    from {{ ref('stg_deel_employment__employment_payroll_events') }} as epe
-        inner join {{ ref('stg_deel_employment__employments') }} as e
-            on epe.employment_id = e.employment_id
-        inner join {{ ref('int_payroll_calendar_steps_mapped') }} as pc
-            on epe.payroll_event_id = pc.payroll_event_id
-    where pc.expected_pay_date <= current_date
-    group by 1
+        contract_id,
+        first_payment_at,
+        last_payment_at
+    from {{ ref('int_contract_payment_aggregates') }}
+    qualify row_number() over (partition by contract_id order by cycle_start_date desc) = 1
+),
 
+int_employment_terms as (
+    select
+        contract_oid,
+        compensation_rate,
+        compensation_rate_usd,
+        annualized_compensation_estimated,
+        annualized_compensation_estimated_usd,
+        compensation_currency,
+        is_hourly_compensation,
+        employment_term_effective_date as compensation_effective_date,
+        case
+            when compensation_scale = 'annual' then 'Y'
+            when compensation_scale = 'hourly' then 'H'
+        end as compensation_scale
+
+    from {{ ref('int_employment_terms') }}
+    where is_active_employment_term
 ),
 
 final as (
@@ -373,8 +383,8 @@ final as (
         base_contracts.employee_status_code,
         base_contracts.employee_type_code,
         base_contracts.benefits_group,
-        base_contracts.pay_rate,
-        base_contracts.pay_period,
+        et.compensation_scale,
+        et.compensation_currency,
         base_contracts.pay_method,
         base_contracts.work_state_file_status,
         base_contracts.home_state_file_status,
@@ -437,8 +447,13 @@ final as (
         inv.invited_worker_email as invited_email,
 
         -- Numerics
+        et.compensation_rate,
+        et.compensation_rate_usd,
+        et.annualized_compensation_estimated,
+        et.annualized_compensation_estimated_usd,
 
         -- Booleans
+        et.is_hourly_compensation,
         base_contracts.is_employee_profile_created,
         base_contracts.is_prism_employee_profile_created,
         base_contracts.is_prism_client_profile_created,
@@ -476,6 +491,7 @@ final as (
         base_contracts.last_hire_date,
         base_contracts.i9_alien_registration_expiration_date,
         base_contracts.prism_active_date,
+        et.compensation_effective_date,
 
         -- Timestamps
         mile.created_at,
@@ -512,8 +528,6 @@ final as (
 
         sfo.opportunity_close_date as client_salesforce_opportunity_close_date,
 
-        fp.first_payroll_issued_at,
-
         msa.msa_client_signed_at as peo_csa_signed_at,
 
         onboarding_steps.sign_up_completed_at as step_sign_up_completed_at,
@@ -527,7 +541,9 @@ final as (
         le.ghq_started_timestamp,
         le.ghq_submitted_timestamp,
         le.ru_started_timestamp,
-        le.ru_submitted_timestamp
+        le.ru_submitted_timestamp,
+        flp.first_payment_at,
+        flp.last_payment_at
 
     from
         base_contracts
@@ -557,8 +573,6 @@ final as (
             on base_contracts.deel_contract_id = st.contract_id
         left join sf_opportunities as sfo
             on base_contracts.organization_id = sfo.organization_id
-        left join first_payroll as fp
-            on base_contracts.deel_contract_oid = fp.contract_oid
         left join {{ ref('int_contract_milestone_dates') }} as mile
             on base_contracts.deel_contract_id = mile.contract_id
         left join {{ ref('int_contract_msa') }} as msa
@@ -567,6 +581,11 @@ final as (
             on base_contracts.client_legal_entity_id = le.legal_entity_id
         left join {{ ref('int_contract_email_invitations') }} as inv
             on base_contracts.deel_contract_id = inv.contract_id
+        left join first_last_payment as flp
+            on base_contracts.deel_contract_id = flp.contract_id
+        left join int_employment_terms as et
+            on base_contracts.deel_contract_oid = et.contract_oid
+
 )
 
 select *
