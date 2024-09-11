@@ -377,6 +377,14 @@ explore: salesforce_opportunities {
     sql_on: ${salesforce_opportunities.opportunity_hr_solutions_consultant_id} = ${opportunity_hr_solutions_consultant.user_id} ;;
   }
 
+  join: opportunity_peo_solutions_consultant {
+    view_label: "Users"
+    fields: [name]
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_peo_solutions_consultant_id} = ${opportunity_peo_solutions_consultant.user_id} ;;
+  }
+
 }
 
 explore: horseman_subregion_sqo_targets {

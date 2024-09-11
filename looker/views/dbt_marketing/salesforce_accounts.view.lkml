@@ -336,6 +336,25 @@ view: salesforce_accounts {
          end;;
   }
 
+  dimension: parent_account_id {
+    group_label: "IDs"
+    label: "Parent Account Salesforce ID"
+    description: "Parent account Id in the salesforce hierarchy"
+    type: string
+    sql: ${TABLE}."PARENT_ACCOUNT_ID" ;;
+    link: {
+      label: "View Account in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Account/{{ value }}/view"
+    }
+  }
+
+  dimension: potential_ics_discovery_notes {
+    label: "Potential ICs:  Discovery Notes"
+    description: "Notes for the potential ICs field"
+    type: string
+    sql: ${TABLE}."POTENTIAL_ICS_DISCOVERY_NOTES" ;;
+  }
+
   measure: demandbase_pipeline_prediction_score {
     group_label: "Demandbase Measures"
     description: "Demandbase: Qualification score based on likelihood of account becoming an opportunity in next 30 days."
@@ -387,6 +406,14 @@ view: salesforce_accounts {
 
   }
 
+  measure: potential_ics {
+    type: sum
+    label: "# Potential ICs"
+    sql: ${TABLE}.potential_ics ;;
+    value_format_name: decimal_0
+
+  }
+
   set: accounts_dimensions {
     fields: [
       account_id,
@@ -407,7 +434,10 @@ view: salesforce_accounts {
       is_demandbase_paid_abm_account,
       demandbase_journey_stage_status,
       demandbase_pipeline_prediction_score_label,
-      demandbase_qualification_score_label
+      demandbase_qualification_score_label,
+      potential_ics_discovery_notes,
+      potential_ics,
+      parent_account_id
     ]
   }
 }

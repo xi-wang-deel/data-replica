@@ -691,6 +691,13 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_SDR_OWNER_ID" ;;
   }
 
+  dimension: opportunity_peo_solutions_consultant_id {
+    label: "PEO Solutions Consultant ID"
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."PEO_SOLUTIONS_CONSULTANT_ID" ;;
+  }
+
   dimension: stage_name {
     type: string
     sql: ${TABLE}."STAGE_NAME" ;;
@@ -703,7 +710,6 @@ view: salesforce_opportunities {
     sql_start: to_date(${TABLE}."OPPORTUNITY_CREATED_AT")  ;;
     sql_end: ${TABLE}."OPPORTUNITY_CLOSE_DATE";;
   }
-
 
   dimension: mtd_close_flag  {
     type: yesno
@@ -727,6 +733,117 @@ view: salesforce_opportunities {
     type: yesno
     hidden: yes
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', COALESCE(${TABLE}."SALES_QUALIFIED_DATE", ${TABLE}."QUALIFIED_MEETING_DATE") )  ;;
+  }
+
+  dimension: discovery_sheet {
+    description: "Link to the Pre-Sale: Global Payroll Discovery Sheet"
+    type: string
+    sql: ${TABLE}."DISCOVERY_SHEET" ;;
+  }
+
+  dimension: metrics {
+    group_label: "MEDDICC"
+    description: "Quantifiable indicators that assess the value proposition of a solution. Metrics can be financial, time efficiency-related, or people-oriented"
+    type: string
+    sql: ${TABLE}."METRICS" ;;
+  }
+
+  dimension: economic_buyer {
+    group_label: "MEDDICC"
+    description: "Salesforce Contact ID for the individual with decision-making authority and budget control. This role is crucial for aligning sales efforts with the decision - maker’s needs and expectations."
+    type: string
+    sql: ${TABLE}."ECONOMIC_BUYER" ;;
+    link: {
+      label: "View Contact in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Contact/{{ value }}/view"
+    }
+  }
+
+  dimension: decision_process {
+    group_label: "MEDDICC"
+    description: "Understanding how an organization makes and executes decisions, including the people involved, the timing, and the purpose. This also includes the paperwork process."
+    type: string
+    sql: ${TABLE}."DECISION_PROCESS" ;;
+  }
+
+  dimension: decision_criteria {
+    group_label: "MEDDICC"
+    description: "Involves evaluating vendors based on technical and business criteria. These criteria are usually linked to the pain points experienced by the client and the objectives they wish to achieve."
+    type: string
+    sql: ${TABLE}."DECISION_CRITERIA" ;;
+  }
+
+  dimension: identify_pain {
+    group_label: "MEDDICC"
+    description: "Three-step process involving identifying, indicating (quantifying), and implicating the pain. It focuses on understanding the client’s challenges and the impact of these challenges on their business."
+    type: string
+    sql: ${TABLE}."IDENTIFY_PAIN" ;;
+  }
+
+  dimension: competitor_list_closed_won {
+    group_label: "MEDDICC"
+    description: "Name of the competitor we won the opportunity"
+    type: string
+    sql: ${TABLE}."COMPETITOR_LIST_CLOSED_WON" ;;
+  }
+
+  dimension: champion {
+    group_label: "MEDDICC"
+    description: "Salesforce Contact ID identifying a stakeholder within the client’s organization who owns the pain and has influence, effectively advocating the solution internally."
+    type: string
+    sql: ${TABLE}."CHAMPION" ;;
+    link: {
+      label: "View Contact in Salesforce"
+      url: "https://deel.lightning.force.com/lightning/r/Contact/{{ value }}/view"
+    }
+  }
+
+  dimension: champion_details {
+    group_label: "MEDDICC"
+    description: "Details about the opportunitiy champion"
+    type: string
+    sql: ${TABLE}."CHAMPION_DETAILS" ;;
+  }
+
+  dimension: next_step_details {
+    group_label: "MEDDICC"
+    description: "Details about the next step required in the opportunity"
+    type: string
+    sql: ${TABLE}."NEXT_STEP" ;;
+  }
+
+  dimension_group: medicc_last_updated {
+    group_label: "MEDDICC Dates"
+    view_label: "Salesforce Opportunities"
+    label: "MEDDICC Last Update"
+    type: time
+    description: "The last date any of the MEDDICC fields was updated"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."MEDICC_LAST_UPDATED" ;;
+  }
+
+  dimension_group: next_step {
+    group_label: "MEDDICC Dates"
+    view_label: "Salesforce Opportunities"
+    label: "Next Step"
+    type: time
+    description: "The date of the next step"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."NEXT_STEP_DATE" ;;
   }
 
 
@@ -1539,7 +1656,20 @@ view: salesforce_opportunities {
       deal_type,
       quote_payment_frequency,
       quote_payment_term,
-      lifecycle_opportunity_type
+      lifecycle_opportunity_type,
+      opportunity_peo_solutions_consultant_id,
+      discovery_sheet,
+      metrics,
+      economic_buyer,
+      decision_process,
+      decision_criteria,
+      identify_pain,
+      competitor_list_closed_won,
+      champion,
+      champion_details,
+      next_step_details,
+      medicc_last_updated_date,
+      next_step_date
     ]
   }
 
@@ -1613,7 +1743,20 @@ view: salesforce_opportunities {
       deal_type,
       quote_payment_frequency,
       quote_payment_term,
-      lifecycle_opportunity_type
+      lifecycle_opportunity_type,
+      opportunity_peo_solutions_consultant_id,
+      discovery_sheet,
+      metrics,
+      economic_buyer,
+      decision_process,
+      decision_criteria,
+      identify_pain,
+      competitor_list_closed_won,
+      champion,
+      champion_details,
+      next_step_details,
+      medicc_last_updated_date,
+      next_step_date
       ]
   }
 
