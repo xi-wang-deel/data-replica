@@ -72,11 +72,13 @@ transactions as (--getting the transactions needed for this revenue stream
         currency,
         currency_fx_rate,
         invoice_id,
-        amount as amount_in_local_currency
+        --here we are using pay out transactions, so in the source the amounts will always be negative
+        --we are using the abs() function so we can have the as absolute to proper recognize as revenue
+        abs(amount) as absolute_transaction_amount_local_currency
     from {{ ref('int_transactions') }}
     where
         transaction_type = 'pay_out'
-        and amount_in_local_currency > 0
+        and absolute_transaction_amount_local_currency > 0
 ),
 
 final as (--final model joining CTEs together
@@ -98,8 +100,8 @@ final as (--final model joining CTEs together
 
         -- Numbers
         coalesce(tr.currency_fx_rate, fxt.fx_rate_from_forex) as fx_rate,
-        tr.amount_in_local_currency,
-        tr.amount_in_local_currency / fx_rate as revenue_in_usd,
+        tr.absolute_transaction_amount_local_currency as amount_in_local_currency,
+        tr.absolute_transaction_amount_local_currency / fx_rate as revenue_in_usd,
 
         -- Timestamps
         i.paid_date as revenue_date,
