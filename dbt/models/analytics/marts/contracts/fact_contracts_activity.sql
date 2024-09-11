@@ -61,6 +61,7 @@ final as (
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
         aca.is_new_on_date as is_new_contract,
+        aca.is_active_on_date,
         aca.created_at,
         aca.first_work_date,
         aca.actual_end_date,

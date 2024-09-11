@@ -98,6 +98,9 @@ explore: contracts_activity {
 
 # default to having internal deel eors excluded.
   sql_always_where: ${contracts_activity.eor_is_internal} is null or ${contracts_activity.eor_is_internal} = false;;
+  always_filter: {
+    filters: [contracts_activity.is_active_on_date: "yes"]
+  }
   from: fact_contracts_activity
   join: derived_active_entity_count {
     type: left_outer

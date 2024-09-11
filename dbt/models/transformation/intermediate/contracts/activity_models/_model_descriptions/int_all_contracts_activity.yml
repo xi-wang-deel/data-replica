@@ -85,9 +85,9 @@ models:
         description: |
           {{ doc("int_all_contracts_activity__is_internal") }}
 
-      - name: is_active
+      - name: is_active_on_date
         description: |
-          {{ doc("int_all_contracts_activity__is_active") }}
+          {{ doc("int_all_contracts_activity__is_active_on_date") }}
 
       - name: is_first_day_of_work
         description: |

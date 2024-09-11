@@ -201,6 +201,13 @@ view: fact_contracts_activity {
       description: "Boolean showing whether the contract is a new contract"
     }
 
+    dimension: is_active_on_date {
+      type: yesno
+      group_label: "Contract fields"
+      sql: ${TABLE}.is_active_on_date ;;
+      description: "Boolean flag to identify if a contract is active on a given date. Note that we count a contract as active on the day of deactivation."
+    }
+
     dimension: is_contract_payable_current_month {
       type: yesno
       group_label: "Contract fields"

@@ -78,7 +78,7 @@ models:
       
       - name: is_active
         description: |
-          {{ doc("int_all_contracts_activity__is_active") }}
+          {{ doc("int_all_contracts_activity__is_active_on_date") }}
 
       - name: start_date
         description: |

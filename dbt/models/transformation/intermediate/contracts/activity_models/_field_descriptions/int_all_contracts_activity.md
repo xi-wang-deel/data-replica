@@ -41,7 +41,7 @@ Boolean flag to identify if contract is shielded. Only IC contracts can be shiel
 Boolean flag to identify if contract is deel internal eor contract.
 {% enddocs %}
 
-{% docs int_all_contracts_activity__is_active %}
+{% docs int_all_contracts_activity__is_active_on_date %}
 Boolean flag to identify if a contract is active on a given date. Note that we count a contract as active on the day of deactivation.
 {% enddocs %}
 

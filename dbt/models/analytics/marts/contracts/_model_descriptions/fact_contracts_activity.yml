@@ -384,4 +384,7 @@ models:
         description: |
           {{ doc("deel_public_hris_profiles__nationality") }}
 
+      - name: is_active_on_date
+        description: |
+          {{ doc("int_all_contracts_activity__is_active_on_date") }}
 
