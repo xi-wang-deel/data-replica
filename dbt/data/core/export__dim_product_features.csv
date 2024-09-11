@@ -14,7 +14,7 @@ client_payment_psp,FALSE
 client_payment_pull_methods,FALSE
 client_payment_push_methods,FALSE
 client_payment_client_balances,FALSE
-client_payment_late_payment_fee,FALSE
+client_late_payment_fee,FALSE
 client_payment_prefunding,TRUE
 client_payment_netx_fee,FALSE
 contracts_amendments,FALSE
@@ -253,7 +253,7 @@ document_reviews,FALSE
 eor_visa_applications,FALSE
 sponsored_visa_applications,FALSE
 verification_certn,FALSE
-verifications_background_check,FALSE
+background_checks,TRUE
 verifications_i9,FALSE
 offboarding_custom_terminations,FALSE
 offboarding_termination_letters,FALSE
