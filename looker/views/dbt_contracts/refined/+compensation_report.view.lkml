@@ -42,6 +42,15 @@ view: +compensation_report {
 
   set: detail {
     fields: [
+      contract_id,
+      date,
+      activated_at_month,
+      deactivated_at_month,
+      annualized_earnings_usd,
+      annualized_earnings_usd_365d_ago,
+      median_annualized_earnings_usd_now,
+      median_annualized_earnings_usd_last_year,
+      p50_annualized_earnings_usd
     ]
   }
 
@@ -88,6 +97,18 @@ view: +compensation_report {
     description: "Worker age bucket"
   }
 
+  dimension: worker_employment_type {
+    type: string
+    group_label: "Contract fields"
+    sql: case
+            when ${contract_type_group} in ('fixed') then 'IC'
+            when ${contract_type_group} in ('eor', 'gp') then 'FTE'
+          end ;;
+    description: "Worker employment type:
+                    - IC: IC fixed
+                    - FTE: EOR, GP"
+  }
+
 #}
 
 #################
@@ -99,11 +120,11 @@ view: +compensation_report {
     type: count_distinct
     label: "Count contracts - now"
     sql: case
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then ${unique_key}
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${unique_key}
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' and ${date} = current_date() then ${unique_key}
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null and ${date} = current_date() then ${unique_key}
           end;;
     drill_fields: [detail*]
-    filters: [annualized_earnings_usd: "NOT NULL", date: "today"]
+    filters: [annualized_earnings_usd: "NOT NULL", date: "3 days ago for 1 day"]
     description: "Count active contracts on the last available date (yesterday)."
   }
 
@@ -111,11 +132,10 @@ view: +compensation_report {
     type: count_distinct
     label: "Count contracts - last year"
     sql: case
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then ${unique_key}
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${unique_key}
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' and ${date} = current_date() - 365 then ${unique_key}
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null and ${date} = current_date() then ${unique_key}
           end;;
     drill_fields: [detail*]
-    filters: [date: "365 days ago for 1 day", annualized_earnings_usd: "NOT NULL"]
     description: "Count active contracts on the corresponding day last year."
   }
 
@@ -127,55 +147,10 @@ view: +compensation_report {
             when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${unique_key}
           end;;
     drill_fields: [detail*]
-    filters: [annualized_earnings_usd: "NOT NULL"]
     description: "Count active contracts - please use date dimension to break down the data."
   }
 
 # ANNUALIZED EARNINGS
-
-# Annualized earnings - YoY change average
-
-  measure: avg_annualized_earnings_usd_now {
-    type: average
-    label: "Average - now"
-    group_label: "Annualized Earnings [USD]"
-    sql: case
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then ${annualized_earnings_usd}
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${annualized_earnings_usd}
-          end;;
-    value_format_name: currency_value_format
-    drill_fields: [detail*]
-    filters: [date: "today"]
-    description: "Average annualized earnings in USD on the last available date (yesterday)."
-    hidden: yes
-  }
-
-  measure: avg_annualized_earnings_usd_last_year {
-    type: average
-    label: "Average - last year"
-    group_label: "Annualized Earnings [USD]"
-    sql: case
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then ${annualized_earnings_usd}
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${annualized_earnings_usd}
-          end;;
-    value_format_name: currency_value_format
-    drill_fields: [detail*]
-    filters: [date: "365 days ago for 1 day"]
-    description: "Average annualized earnings in USD on the corresponding day last year."
-    hidden: yes
-  }
-
-  measure: pct_yoy_change_average_annualized_earnings_usd {
-    type: number
-    label: "% YoY change (now-last_year)"
-    group_label: "Annualized Earnings [USD]"
-    sql: (${avg_annualized_earnings_usd_now} - ${avg_annualized_earnings_usd_last_year}) / ${avg_annualized_earnings_usd_last_year};;
-    value_format_name: percent_1
-    drill_fields: [detail*]
-    description: "Year over year percentage change of average annualized earnings in USD between now and corresponding day last year."
-    hidden: yes
-  }
-
 
 # Annualized earnings - YoY change median
 
@@ -184,12 +159,11 @@ view: +compensation_report {
     label: "Median - now"
     group_label: "Annualized Earnings [USD]"
     sql: case
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then ${annualized_earnings_usd}
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${annualized_earnings_usd}
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' and ${date} = current_date() then ${annualized_earnings_usd}
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null and ${date} = current_date() then ${annualized_earnings_usd}
           end;;
     value_format_name: currency_value_format
     drill_fields: [detail*]
-    filters: [date: "today"]
     description: "Median annualized earnings in USD on the last available date (yesterday)."
   }
 
@@ -198,12 +172,11 @@ view: +compensation_report {
     label: "Median - last year"
     group_label: "Annualized Earnings [USD]"
     sql: case
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then ${annualized_earnings_usd}
-            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null then ${annualized_earnings_usd}
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' and ${date} = current_date() - 365 then ${annualized_earnings_usd}
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null and ${date} = current_date() then ${annualized_earnings_usd_365d_ago}
           end;;
     value_format_name: currency_value_format
     drill_fields: [detail*]
-    filters: [date: "365 days ago for 1 day"]
     description: "Median annualized earnings in USD on the corresponding day last year."
   }
 
@@ -230,7 +203,7 @@ view: +compensation_report {
     value_format_name: currency_value_format
     drill_fields: [detail*]
     description: "Average annualized earnings in USD - please use date dimension to break down the data."
-    hidden: yes
+    hidden: no
   }
 
   measure: p10_annualized_earnings_usd {
@@ -272,7 +245,7 @@ view: +compensation_report {
           end;;
     value_format_name: currency_value_format
     drill_fields: [detail*]
-    description: "MEdian - 50th Percentile of Annualized Earnings [USD] - 50% of contracts had compensation lower than this value."
+    description: "Median - 50th Percentile of Annualized Earnings [USD] - 50% of contracts had compensation lower than this value."
   }
 
   measure: p75_annualized_earnings_usd {

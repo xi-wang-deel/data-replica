@@ -32,7 +32,7 @@ view: compensation_report {
   }
 
   dimension: contract_id {
-    hidden: yes
+    hidden: no
     type: number
     sql: ${TABLE}.contract_id ;;
     description: "Contract ID"
@@ -260,6 +260,13 @@ for the last three months from the last paid invoice. The field is pulled from i
     type: date
     sql: ${TABLE}.worker_date_of_birth ;;
     description: "Worker date of birth"
+  }
+
+  dimension: is_active_on_date {
+    type: yesno
+    group_label: "Contract fields"
+    sql: ${TABLE}.is_active_on_date ;;
+    description: "Boolean flag to identify if a contract is active on a given date. Note that we count a contract as active on the day of deactivation."
   }
 
 #}

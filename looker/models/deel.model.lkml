@@ -81,6 +81,9 @@ explore: compensation_report {
 # default to having internal deel eors excluded.
   sql_always_where: ${compensation_report.eor_is_internal} is null or ${compensation_report.eor_is_internal} = false;;
   from: compensation_report
+  always_filter: {
+    filters: [compensation_report.annualized_earnings_usd: "NOT NULL", compensation_report.is_active_on_date: "yes"]
+  }
   join: contract_personal_information {
     from: contract_personal_information
     view_label: "Contract Personal Information"
