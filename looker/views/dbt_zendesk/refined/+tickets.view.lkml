@@ -4751,8 +4751,8 @@ view: +tickets {
     label: "FRT Adherence %"
     group_label: "SLAs - Tags"
     type: number
-    sql: 1 - (${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0)) ;;
-    value_format_name: percent_1
+    value_format: "0.00\%"
+    sql: 100 - (${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0)) ;;
     drill_fields: [ticket_detail*]
     description: "Percentage of tickets without tag 'frt_is_breached' & 'notify_control_1' - SoP v2"
   }
