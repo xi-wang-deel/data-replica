@@ -47,15 +47,15 @@ jira_escalation_activity as ( -- grab the organization and month that a escalati
 
 test_contract_add_on_base as (
     select
-        activity_month,
-        contract_oid,
+        date_trunc('month', reporting_date) as activity_month,
+        contract_id,
         coalesce(count_if(product_type = 'benefits') > 0, false) as has_benefits,
         coalesce(count_if(product_type = 'shield') > 0, false) as has_shield,
         coalesce(count_if(product_type = 'hofy') > 0, false) as has_hofy,
-        coalesce(count_if(product_type = 'we_work') > 0, false) as has_we_work,
+        coalesce(count_if(product_type = 'coworking_accesses') > 0, false) as has_we_work,
         coalesce(count_if(product_type = 'nda') > 0, false) as has_nda,
         coalesce(count_if(product_type = 'background_check') > 0, false) as has_background_check
-    from {{ ref('rpt_contract_add_on_activity') }}
+    from {{ ref('int_contract_addon_daily') }}
     where product_type is not null
     group by 1, 2
 ),
@@ -302,7 +302,7 @@ final as (
         left join test_contract_add_on_base as cab
             on
                 cc.analysed_month = cab.activity_month
-                and c.contract_oid = cab.contract_oid
+                and c.contract_id = cab.contract_id
 )
 
 select *
