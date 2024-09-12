@@ -3973,6 +3973,72 @@ dimension_group: sla_starting_timer{
     Business Owner: mihir.vibhu@deel.com."
   }
 
+  dimension: customfield_15923_of_revenue_at_risk_amount {
+    type: number
+    label: "Order Form (OF) Revenue at Risk in USD $"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_15923_of_revenue_at_risk_amount ;;
+    description: "Product Feedback: Order Form (OF) Revenue at Risk in USD $ -
+    label: Order Form (OF) Revenue at Risk in USD $ -
+    Source: JIRA - customfield_15923 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_15924_od_revenue_at_risk_due_date {
+    type: date
+    label: "Onboarding Date/Revenue at Risk Due Date"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_15924_od_revenue_at_risk_due_date ;;
+    description: "Product Feedback: Onboarding Date/Revenue at Risk Due Date -
+    label: Onboarding Date/Revenue at Risk Due Date -
+    Source: JIRA - customfield_15924 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_15925_pg_causing_revenue_at_risk {
+    type: string
+    label: "Product Gap Causing Revenue at Risk"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_15925_pg_causing_revenue_at_risk ;;
+    description: "Product Feedback: Product Gap Causing Revenue at Risk -
+    label: Product Gap Causing Revenue at Risk -
+    Source: JIRA - customfield_15925 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_15954_cal_revenue_at_risk {
+    type: string
+    label: "Revenue at Risk Cal"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_15954_cal_revenue_at_risk ;;
+    description: "Product Feedback: Revenue at Risk Cal -
+    label: Revenue at Risk Cal -
+    Source: JIRA - customfield_15954 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_15955_status_revenue_at_risk {
+    type: string
+    label: "Revenue at Risk Status"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_15955_status_revenue_at_risk ;;
+    description: "Product Feedback: Revenue at Risk Status -
+    label: Revenue at Risk Status -
+    Source: JIRA - customfield_15955 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_15990_is_revenue_at_risk_feedback_or_escalation {
+    type: string
+    label: "Revenue at Risk Feedback or Escalation?"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_15990_is_revenue_at_risk_feedback_or_escalation ;;
+    description: "Product Feedback: Is this a Revenue at Risk Feedback or Escalation to Re-assess the Feedback? -
+    label: Revenue at Risk Feedback or Escalation? -
+    Source: JIRA - customfield_15990 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
   dimension: pf_times_duedate_updated {
     type: number
     label: "Total Times Due Date was Updated"
