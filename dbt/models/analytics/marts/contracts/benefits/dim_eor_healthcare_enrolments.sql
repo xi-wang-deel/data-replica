@@ -7,7 +7,7 @@
     tags = ['daily'],
     unique_key = 'primary_key',
     strategy = 'check',
-    check_cols = ['contract_id', 'compensation_rate', 'compensation_effective_date', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider', 'residential_country_code', 'employee_email']
+    check_cols = ['contract_id', 'salary', 'salary_effective_at', 'benefit_start_date', 'confirmed_benefit_end_date', 'status', 'health_plan_id', 'health_plan', 'health_provider', 'residential_country_code', 'employee_email']
 ) }}
 
 /*
@@ -57,9 +57,9 @@ select
     coninfo.national_insurance_number,
     coninfo.tax_payer_number,
     ec.employment_type,
-    ec.compensation_currency,
-    ec.compensation_rate,
-    ec.compensation_effective_date,
+    ec.compensation_currency as currency,
+    ec.compensation_rate as salary,
+    ec.compensation_effective_date as salary_effective_at,
 
     -- Dedupe
     baben.client_selected_plan_name as benefit_name,
