@@ -35,6 +35,12 @@ view: braze_performance {
     description: "The ID of the campaign."
   }
 
+  dimension: canvas_step_id {
+    type: string
+    sql: ${TABLE}.canvas_step_id ;;
+    description: "API ID of the canvas step an event belongs to. A canvas step can be thought of as a sub-action of a campaign"
+  }
+
   dimension_group: campaign_start {
     type: time
     timeframes: [date, week, month, quarter, year]

@@ -634,6 +634,12 @@ explore: braze_performance {
             and (${marketing_campaigns.utm_source}) = 'braze'
             and (${marketing_campaigns.utm_medium}) in ('email','banner');;
   }
+
+  join: braze_canvas_step_lookup {
+    relationship: many_to_one
+    fields: [braze_canvas_step_lookup.canvas_step_name]
+    sql_on: (${braze_performance.canvas_step_id}) = (${braze_canvas_step_lookup.canvas_step_id});;
+  }
 }
 
 explore: rpt_paid_marketing_abm_performance {
