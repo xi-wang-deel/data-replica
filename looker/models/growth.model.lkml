@@ -635,3 +635,15 @@ explore: braze_performance {
             and (${marketing_campaigns.utm_medium}) in ('email','banner');;
   }
 }
+
+explore: rpt_paid_marketing_abm_performance {
+  view_label: "ABM Performance"
+  hidden: yes
+  join: rpt_d_abm_target_accounts {
+    view_label: "ABM Performance"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${rpt_paid_marketing_abm_performance.company_name} = ${rpt_d_abm_target_accounts.account_name} ;;
+  }
+
+}
