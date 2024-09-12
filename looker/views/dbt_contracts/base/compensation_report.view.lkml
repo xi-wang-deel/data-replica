@@ -157,7 +157,7 @@ view: compensation_report {
     label: "Job Title Group"
     group_label: "Job title fields"
     type: string
-    sql: ${TABLE}.job_title_group ;;
+    sql: ${TABLE}.job_title_clean_grouped ;;
     description: "Includes grouped job title from the steps in salary insights pipeline. Null in many cases          "
   }
 
