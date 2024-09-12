@@ -68,6 +68,12 @@ view: rpt_paid_marketing_abm_performance {
     sql: ${TABLE}."NUM_TOUCHPOINTS" ;;
   }
 
+  dimension: num_prospects_d {
+    hidden: yes
+    type: number
+    sql: ${TABLE}."NUM_PROSPECTS" ;;
+  }
+
   dimension: num_demo_occurred_d {
     hidden: yes
     type: number
@@ -227,6 +233,15 @@ view: rpt_paid_marketing_abm_performance {
     value_format_name: decimal_0
   }
 
+  measure: number_of_accounts_with_prospect {
+    group_label: "Account Level KPIs"
+    label: "Accounts: w. Prospect"
+    type: count_distinct
+    sql: ${account_name_merged} ;;
+    filters: [num_prospects_d: ">0"]
+    value_format_name: decimal_0
+  }
+
   measure: number_of_accounts_with_demo {
     group_label: "Account Level KPIs"
     label: "Accounts: w. Demo"
@@ -266,6 +281,14 @@ view: rpt_paid_marketing_abm_performance {
     label: "Accounts: w. Touchpoint [%]"
     type: number
     sql: ${number_of_accounts_with_touchpoints} / ${number_of_accounts};;
+    value_format_name: percent_1
+  }
+
+  measure: pct_of_accounts_with_prospect {
+    group_label: "Account Level KPIs"
+    label: "Accounts: w. Prospect [%]"
+    type: number
+    sql: ${number_of_accounts_with_prospect} / ${number_of_accounts};;
     value_format_name: percent_1
   }
 
