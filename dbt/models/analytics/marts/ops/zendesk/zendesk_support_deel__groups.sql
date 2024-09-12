@@ -15,8 +15,12 @@ select
     -- Strings
     name,
     url,
+    group_status,
     group_category,
     group_subcategory,
+    group_level,
+    group_poc,
+    group_description,
 
     -- Numerics
 

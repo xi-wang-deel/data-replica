@@ -407,7 +407,7 @@
   owner: ops
   type: send_query_results
   schedule_interval: '@weekly'
-  channel: C06E8Q1SF1R
+  channel: C039AKN5LRF
   message: |
     
     :mag: Attention Team, the following employee(s) in India have an ending contract and a starting contract in the same month. Please take necessary action.

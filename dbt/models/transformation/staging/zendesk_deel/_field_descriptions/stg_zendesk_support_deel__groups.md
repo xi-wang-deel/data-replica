@@ -20,10 +20,26 @@ The time of the last update of the group
 The API url of the group
 {% enddocs %}
 
-{% docs zendesk_support_deel_groups__group_category %}
+{% docs zendesk_support_deel_groups__status %}
 Category of the group
 {% enddocs %}
 
+{% docs zendesk_support_deel_groups__group_category %} 
+The broad category under which the group falls, providing a high-level classification of the group.
+{% enddocs %}
+
 {% docs zendesk_support_deel_groups__group_subcategory %}
-Subcategory of the group
+A more specific subcategory of the group that further refines its classification under the main group category: used mainly for CX to differentiate between PODs (Client, Core, Country).
+{% enddocs %}
+
+{% docs zendesk_support_deel_groups__group_level %}
+The level or tier of the group, which can represent a hierarchy of customer tickets handling within the organization.
+{% enddocs %}
+
+{% docs zendesk_support_deel_groups__group_poc %}
+The point of contact (POC) for the group, indicating the individual or team responsible for managing or overseeing the group. Airflow Alerts will be triggered to the owner defined in this mapping.
+{% enddocs %}
+
+{% docs zendesk_support_deel_groups__group_description %}
+A detailed description of the group, providing context and additional information about its purpose and function.
 {% enddocs %}

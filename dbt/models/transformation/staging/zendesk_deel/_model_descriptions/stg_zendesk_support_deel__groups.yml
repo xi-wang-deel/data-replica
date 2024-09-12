@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: stg_zendesk_support_deel__groups
+    config:
+      group: ops
     description: |
-      Data Owner: Javier Gamboa, CX Data
-
-      Slack Channel ID: C0514AZSN9Z
 
       OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
 
@@ -35,3 +34,27 @@ models:
       - name: url
         description: |
           {{ doc("zendesk_support_deel_groups__url") }}
+
+      - name: group_status
+        description: |
+          {{ doc("zendesk_support_deel_groups__status") }}
+
+      - name: group_category
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_category") }}
+
+      - name: group_subcategory
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_subcategory") }}
+
+      - name: group_level
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_level") }}
+
+      - name: group_poc
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_poc") }}
+
+      - name: group_description
+        description: |
+          {{ doc("zendesk_support_deel_groups__group_description") }}

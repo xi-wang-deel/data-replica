@@ -959,6 +959,48 @@ Source: JIRA  -customfield_15690 -
 Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_15923_of_revenue_at_risk_amount %}
+Product Feedback: Order Form (OF) Revenue at Risk in USD $ -
+label: Order Form (OF) Revenue at Risk in USD $ -
+Source: JIRA - customfield_15923 -
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15924_od_revenue_at_risk_due_date %}
+Product Feedback: Onboarding Date/Revenue at Risk Due Date -
+label: Onboarding Date/Revenue at Risk Due Date -
+Source: JIRA - customfield_15924 -
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15925_pg_causing_revenue_at_risk %}
+Product Feedback: Product Gap Causing Revenue at Risk -
+label: Product Gap Causing Revenue at Risk -
+Source: JIRA - customfield_15925 -
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15954_cal_revenue_at_risk %}
+Product Feedback: Revenue at Risk Cal -
+label: Revenue at Risk Cal -
+Source: JIRA - customfield_15954 -
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15955_status_revenue_at_risk %}
+Product Feedback: Revenue at Risk Status -
+label: Revenue at Risk Status -
+Source: JIRA - customfield_15955 -
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15990_is_revenue_at_risk_feedback_or_escalation %}
+Product Feedback: Is this a Revenue at Risk Feedback or Escalation to Re-assess the Feedback? -
+label: Revenue at Risk Feedback or Escalation? -
+Source: JIRA - customfield_15990 -
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__pf_times_duedate_updated %}
 Product Feedback Project: Total Times Due Date was Updated -
 label: Total Times Due Date was Updated - 
