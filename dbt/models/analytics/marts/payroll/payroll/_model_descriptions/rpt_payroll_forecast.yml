@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: rpt_payroll_forecast
+    config:
+      group: payroll
+    description: |
+        
+        Table to record the predicted and actual payroll amounts for EOR and GP contracts. This table is used by the Treasury team to determine how much money to withdraw before each payment cycle. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_payroll_forecast__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("fact_payroll_forecast__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_payroll_forecast__organization_id") }}
+
+      - name: active_month
+        description: |
+          {{ doc("fact_payroll_forecast__active_month") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_payroll_forecast__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_payroll_forecast__contract_oid") }}
+
+      - name: start_date
+        description: |
+          {{ doc("fact_payroll_forecast__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("fact_payroll_forecast__end_date") }}
+
+      - name: country
+        description: |
+          {{ doc("fact_payroll_forecast__country") }}
+
+      - name: salary_currency
+        description: |
+          {{ doc("fact_payroll_forecast__salary_currency") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("fact_payroll_forecast__admin_dash_link") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("fact_payroll_forecast__contract_type_main") }}
+
+      - name: base_salary_predict
+        description: |
+          {{ doc("fact_payroll_forecast__base_salary_predict") }}
+
+      - name: base_salary_fact
+        description: |
+          {{ doc("fact_payroll_forecast__base_salary_fact") }}
+
+      - name: gross_pay_predict
+        description: |
+          {{ doc("fact_payroll_forecast__gross_pay_predict") }}
+
+      - name: gross_pay_fact
+        description: |
+          {{ doc("fact_payroll_forecast__gross_pay_fact") }}
+
+      - name: net_pay_predict
+        description: |
+          {{ doc("fact_payroll_forecast__net_pay_predict") }}
+
+      - name: net_pay_fact
+        description: |
+          {{ doc("fact_payroll_forecast__net_pay_fact") }}
+          
+          
+
+      
