@@ -9,7 +9,7 @@ view: dim_organization {
 
         where
             total_contracts_ever > 0  -- in BI show only organizations with at least 1 contract or SF account
-            or account_id is not null 
+            or account_id is not null
             or is_deel_it_enabled  -- Historic Hofy customers won't have contracts but still have revenue
         ;;
   }
@@ -1464,6 +1464,7 @@ view: dim_organization {
   }
 
   dimension_group: crediting_window_start {
+    description: "Start of the new business crediting window. Defined by the date where the organization's first payment or deposit happened."
     type: time
     timeframes: [
       raw,
@@ -1473,7 +1474,21 @@ view: dim_organization {
       quarter,
       year
     ]
-    sql: CAST(${TABLE}."CREDITING_WINDOW_START_DATE" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}."CREDITING_WINDOW_START" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: crediting_window_end {
+    description: "End of the new business crediting window. Defined by RevOps Rules of Engagement based on owner team and segment."
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."CREDITING_WINDOW_END" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: last_payment {
@@ -1487,6 +1502,20 @@ view: dim_organization {
       year
     ]
     sql: CAST(${TABLE}."LAST_PAYMENT_DATE" AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: first_revenue {
+    description: "Date that the first revenue is recorded for the contract."
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."FIRST_REVENUE_DATE" AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: first_prepaid_invoice_payment {
