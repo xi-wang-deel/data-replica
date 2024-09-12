@@ -62,6 +62,9 @@ models:
       - name: email
         description: |
           {{ doc("zendesk_support_deel_users__email") }}
+        data_tests:
+          - unique:
+              where: "email is not null"
 
       - name: standarized_deel_email
         description: |

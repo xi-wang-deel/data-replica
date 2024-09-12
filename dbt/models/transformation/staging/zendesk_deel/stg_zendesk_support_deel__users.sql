@@ -1,4 +1,4 @@
--- stg_zendesk_support_deel__users.sql
+-- stg_zendesk_support_deel__users
 
 {{ config(
     materialized = 'view',
