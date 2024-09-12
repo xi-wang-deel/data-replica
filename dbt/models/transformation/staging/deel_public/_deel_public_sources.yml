@@ -326,3 +326,4 @@ sources:
       - name: organization_slack_settings
       - name: coworking_accesses
       - name: admin_profile_eor_contracts
+      - name: organization_role_settings

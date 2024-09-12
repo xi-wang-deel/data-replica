@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fact_organization_2fa_enforcements
+    config:
+      group: connectivity
+    description: |
+      This table provides 2FA enforcements for roles within organizations, including the status and validity periods.
+
+    columns:
+      - name: unique_key
+        description: |
+          '{{ doc("common_fields__pk") }}'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: role_setting_id
+        description: |
+          '{{ doc("stg_deel_public__organization_role_settings__role_setting_id") }}'
+
+      - name: role_id
+        description: |
+          '{{ doc("stg_deel_public__organization_role_settings__role_id") }}'
+
+      - name: organization_id
+        description: |
+          '{{ doc("deel_public_organization__id") }}'
+
+      - name: role_name
+        description: |
+          '{{ doc("stg_deel_public__roles__role_name") }}'
+
+      - name: role_scope
+        description: |
+          '{{ doc("stg_deel_public__roles__role_scope") }}'
+
+      - name: is_2fa_enforced
+        description: |
+          '{{ doc("stg_deel_public__organization_role_settings__is_2fa_enforced") }}'
+
+      - name: is_most_recent_version
+        description: |
+          '{{ doc("common_fields__is_current_version") }}'
+
+      - name: role_setting_created_at
+        description: |
+          '{{ doc("stg_deel_public__organization_role_settings__role_setting_created_at") }}'
+
+      - name: valid_from
+        description: |
+          '{{ doc("common_fields__dbt_valid_from") }}'
+
+      - name: valid_to
+        description: |
+          '{{ doc("common_fields__dbt_valid_to") }}'
