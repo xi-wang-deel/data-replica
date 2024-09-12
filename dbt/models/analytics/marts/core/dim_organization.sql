@@ -527,6 +527,7 @@ final as (
         base_organization.last_prepaid_invoice_payment_date,
         base_organization.crediting_window_start,
         base_organization.crediting_window_end,
+        base_organization.crediting_window_end_original,
         contracts_input.first_revenue_date,
         org_ic_discount_end_dates.max_discount_ic_end_at,
         connected_integrations.min_integration_date,

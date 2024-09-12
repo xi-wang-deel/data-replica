@@ -66,3 +66,7 @@ models:
       - name: crediting_window_end
         description: |
           {{ doc("int_organization_sales_crediting_windows__crediting_window_end") }}
+
+      - name: crediting_window_end_original
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end_original") }}

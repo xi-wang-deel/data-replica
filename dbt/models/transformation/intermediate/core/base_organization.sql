@@ -451,7 +451,8 @@ org_credit_window as ( --This CTE will group by month the first and last payment
     select
         organization_id,
         crediting_window_start,
-        crediting_window_end
+        crediting_window_end,
+        crediting_window_end_original
     from {{ ref('int_organization_sales_crediting_windows') }}
 
 ),
@@ -704,6 +705,7 @@ final as (
         org.created_at as platform_created_at, -- do not transform this column, needs to be a 1:1 with product
         ow.crediting_window_start,
         ow.crediting_window_end,
+        ow.crediting_window_end_original,
         aopt.netx_terms_created_at,
 
         -- Timestamps - Product Activation

@@ -59,3 +59,7 @@ Logic to calculate the crediting window to use in downstream tables. If the date
 {% docs int_organization_sales_crediting_windows__crediting_window_end %}
 Logic to calculate the crediting window to use in downstream tables. If the date is < 01/08/2024 then use the all_crediting_window_end, if there's a non_ic_crediting_window_start < ic_crediting_window_end then start the crediting window again and use the non_ic_crediting_window_end otherwise use the ic_crediting_window_end
 {% enddocs %}
+
+{% docs int_organization_sales_crediting_windows__crediting_window_end_original %}
+This field is used by revops for their case flows within Salesforce. They want the crediting window end without the SF exception days added
+{% enddocs %}

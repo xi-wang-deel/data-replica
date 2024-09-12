@@ -465,7 +465,19 @@ models:
 
       - name: platform_created_at
         description: |
-          {{ doc("deel_public_organization__createdat") }}          
+          {{ doc("deel_public_organization__createdat") }}    
+
+      - name: crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_start") }} 
+             
+      - name: crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end") }}
+
+      - name: crediting_window_end_original
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end_original") }}
 
       - name: deel_engage_last_enabled_at
         description: |

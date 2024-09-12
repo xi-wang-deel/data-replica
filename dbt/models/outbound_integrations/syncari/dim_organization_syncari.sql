@@ -36,6 +36,7 @@ select
     -- DATEs
     crediting_window_start,
     crediting_window_end,
+    crediting_window_end_original,
     first_payment_date,
     last_payment_date,
     first_payment_date_including_deposits,

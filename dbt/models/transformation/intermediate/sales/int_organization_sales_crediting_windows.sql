@@ -19,8 +19,8 @@ with payments as (
 
     select
         *,
-        iff(contract_id in (-208, -207) or contract_type_main = 'ic', true, false) as ic_flag
-
+        iff(contract_id in (-208, -207) or contract_type_main = 'ic', true, false) as ic_flag,
+        iff(status = 'processing', datediff(day, paid_at, current_date), null) as time_in_processing
     from
         {{ ref('base_invoices') }}
     where
@@ -29,6 +29,7 @@ with payments as (
         and paid_at is not null
         and status in ('paid', 'processing', 'pending')
         and is_parent_invoice = false
+        and (time_in_processing is null or time_in_processing <= 15)
 
 ),
 
@@ -206,13 +207,14 @@ final as (
             else non_ic_crediting_window_start_date
         end as crediting_window_start,
 
-        case -- this will have the extenion_days added to it once that field is available in salesforce 
+        case
             when (all_crediting_window_start_date < '2024-08-01' or ic_crediting_window_length_days = 0) then all_crediting_window_end_date
             when
                 non_ic_crediting_window_start_date > ic_crediting_window_end_date or non_ic_crediting_window_start_date is null
                 then ic_crediting_window_end_date
             else non_ic_crediting_window_end_date
-        end as crediting_window_end
+        end as crediting_window_end,
+        dateadd(day, -sf_crediting_window_exception_days, crediting_window_end) as crediting_window_end_original -- this is needed for revops flows
 
     from window_working
 )
