@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: agg_eor_active_contracts
+    config:
+      group: eor
+    description:  |
+      
+
+    
+

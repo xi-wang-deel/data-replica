@@ -13,7 +13,7 @@ with final as (
         act.organization_id,
         act.company_name,
         c.alpha_2 as alpha2_country_id,
-        act.employment_country,
+        act.eor_employment_country as employment_country,
         c.deel_region as employment_region,
         c.sub_region as employment_subregion,
         act.eor_id,
@@ -21,10 +21,10 @@ with final as (
         act.eor_name,
         count(distinct act.contract_id) as count_active
     from {{ ref('int_all_contracts_activity') }} as act
-        left join {{ ref('dim_country') }} as c on act.employment_country = c.alpha_2
+        left join {{ ref('dim_country') }} as c on act.eor_employment_country = c.alpha_2
     where
         act.is_active_on_date = true
-        and not act.is_internal
+        and not act.eor_is_internal
         and act.contract_type_main = 'eor'
     group by 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
     order by 1, 2, 3

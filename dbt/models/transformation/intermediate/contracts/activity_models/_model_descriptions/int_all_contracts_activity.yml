@@ -81,9 +81,9 @@ models:
         description: |
           {{ doc("int_all_contracts_activity__is_shielded") }}
 
-      - name: is_internal
+      - name: eor_is_internal
         description: |
-          {{ doc("int_all_contracts_activity__is_internal") }}
+          {{ doc("int_all_contracts_activity__eor_is_internal") }}
 
       - name: is_active_on_date
         description: |
@@ -153,7 +153,7 @@ models:
         description: |
           {{ doc("dim_eor_contracts__eor_type") }}
 
-      - name: exclusivity_end
+      - name: eor_exclusivity_end
         description: |
           {{ doc("stg_deel_public__eor_contracts__exclusivity_end") }}
 

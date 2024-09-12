@@ -37,7 +37,7 @@ Organization ID
 Boolean flag to identify if contract is shielded. Only IC contracts can be shielded.
 {% enddocs %}
 
-{% docs int_all_contracts_activity__is_internal %}
+{% docs int_all_contracts_activity__eor_is_internal %}
 Boolean flag to identify if contract is deel internal eor contract.
 {% enddocs %}
 

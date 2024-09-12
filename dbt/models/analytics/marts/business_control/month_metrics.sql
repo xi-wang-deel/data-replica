@@ -34,21 +34,21 @@ active_contracts as (
         count(contract_oid) as total_active_contracts,
         count(case when contract_type_main != 'eor' then contract_oid end) as total_active_noneor_contracts,
         count(case when contract_type_main = 'eor' then contract_oid end) as total_active_eor_contracts,
-        count(case when contract_type_main = 'eor' and exclusivity_end > current_date() then contract_oid end)
+        count(case when contract_type_main = 'eor' and eor_exclusivity_end > current_date() then contract_oid end)
             as total_exclusive_eor_contracts_active,
         count(case
             when
                 contract_type_main = 'eor'
-                and (exclusivity_end < current_date() or exclusivity_end is null) then contract_oid
+                and (eor_exclusivity_end < current_date() or eor_exclusivity_end is null) then contract_oid
         end) as total_nonexclusive_eor_contracts_active,
         count(case when contract_type_main = 'eor' and is_effective then contract_oid end) as total_eor_contracts_effective,
-        count(case when contract_type_main = 'eor' and exclusivity_end > current_date() and is_effective then contract_oid end
+        count(case when contract_type_main = 'eor' and eor_exclusivity_end > current_date() and is_effective then contract_oid end
         ) as total_exclusive_eor_contracts_effective,
         count(
             case
                 when
                     contract_type_main = 'eor'
-                    and (exclusivity_end < current_date() or exclusivity_end is null)
+                    and (eor_exclusivity_end < current_date() or eor_exclusivity_end is null)
                     and is_effective
                     then contract_oid
             end

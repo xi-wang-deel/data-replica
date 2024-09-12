@@ -737,7 +737,7 @@ active_contracts_input as (
         count(case when ca.contract_type_main = 'eor' and ca.eor_type = 'deel' then ca.contract_oid end) as deel_eor_contracts_active,
         count(case when ca.contract_type_main = 'eor' and ca.eor_type = 'affiliate' then ca.contract_oid end) as affiliate_eor_contracts_active,
         count(case when ca.contract_type_main = 'eor' and ca.eor_type = 'partner' then ca.contract_oid end) as partner_eor_contracts_active,
-        count(case when ca.contract_type_main = 'eor' and ca.exclusivity_end > date then ca.contract_oid end) as free_eor_contracts_active,
+        count(case when ca.contract_type_main = 'eor' and ca.eor_exclusivity_end > date then ca.contract_oid end) as free_eor_contracts_active,
         count(case when ca.contract_type_main = 'ic' and ca.is_shielded then ca.contract_oid end) as shield_contracts_active,
         count(case when ca.eor_has_work_visa = true then ca.contract_oid end) as total_contracts_w_work_visa_active,
         count(case when ca.has_mobility_management_fee_subscription = true then ca.contract_oid end)

@@ -46,7 +46,7 @@ active_contracts as (
         left join {{ ref('int_contracts') }} as ic
             on ca.contract_oid = ic.contract_oid
     where
-        (ca.is_internal = false or ca.is_internal is null)
+        (ca.eor_is_internal = false or ca.eor_is_internal is null)
         and ca.date >= '2023-08-16' -- first data in payroll QA flag
         and ca.contract_type_main in ('gp', 'eor')
         and ca.is_active_on_date = true

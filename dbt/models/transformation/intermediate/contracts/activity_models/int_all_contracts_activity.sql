@@ -119,8 +119,7 @@ active_eor_payrolls as (
         and p.eor_contract_id is not null
 ),
 
-/* CTE created to merge the PR#11335.
-    Isin will will work on it in a later PR  */
+-- Contract Payments
 int_contract_payment_aggregates as (
     select
         contract_id,
@@ -140,6 +139,23 @@ background_checks as (
     qualify
         row_number() over (partition by bc.contract_oid order by bc.created_at asc) = 1
 ),
+
+-- Active contract addons
+addons_aggregated as (
+    select
+        contract_id,
+        reporting_date,
+        max(coalesce(product_type = 'nda', false)) as has_nda_active_on_date,
+        max(coalesce(product_type = 'dpa', false)) as has_dpa_active_on_date,
+        max(coalesce(product_type = 'hofy', false)) as has_hofy_active_on_date,
+        max(coalesce(product_type = 'travel_insurance', false)) as has_travel_insurance_active_on_date,
+        max(coalesce(product_type = 'coworking_accesses', false)) as has_coworking_accesses_active_on_date,
+        max(coalesce(product_type = 'provided_equipment', false)) as has_provided_equipment_active_on_date
+    from
+        {{ ref('int_contract_addon_daily') }}
+    group by 1, 2
+),
+
 
 final as (
     select
@@ -169,8 +185,6 @@ final as (
         contracts.state,
         contracts.business_unit,
         contracts.primary_product_code,
-        iff(d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date()), true, false) as is_active_on_date,
-        iff(contracts.effective_date <= d.date, true, false) as is_effective, -- todo: change logic
         contracts.is_usp_embedded_contract,
 
         -- Contract Main Milestones
@@ -191,6 +205,8 @@ final as (
         c.deactivated_at,
         d.date = c.created_at::date as is_contract_created_on_date,
         d.date = c.activated_at::date as is_new_on_date,
+        iff(d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date()), true, false) as is_active_on_date,
+        iff(contracts.effective_date <= d.date, true, false) as is_effective,
         d.date = c.invitation_date::date as is_worker_invited_on_date,
         d.date = c.sign_up_date::date as is_sign_up_completed_on_date,
         d.date = c.additional_docs_submitted_date::date as is_additional_docs_completed_on_date,
@@ -218,10 +234,10 @@ final as (
         contracts.eor_has_work_visa,
         eor.eor_type,
         et.type as eor_termination_type,
-        eor_contracts.employment_country,
-        iff(p.eor_contract_id is null, false, true) as is_payroll_active,
-        eor.is_internal,
-        ec.exclusivity_end,
+        eor_contracts.employment_country as eor_employment_country,
+        iff(p.eor_contract_id is null, false, true) as eor_is_payroll_active,
+        eor.is_internal as eor_is_internal,
+        ec.exclusivity_end as eor_exclusivity_end,
 
         -- Contract Addons/Features
         contracts.is_shielded,
@@ -233,6 +249,12 @@ final as (
             null,
             iff(contracts.contract_type_main = 'ic' and advance_eligibility.contractor_id is not null, true, false)
         ) as ic_is_eligible_for_advance_on_date,
+        coalesce(addons.has_nda_active_on_date, false) as has_nda_active_on_date,
+        coalesce(addons.has_dpa_active_on_date, false) as has_dpa_active_on_date,
+        coalesce(addons.has_hofy_active_on_date, false) as has_hofy_active_on_date,
+        coalesce(addons.has_travel_insurance_active_on_date, false) as has_travel_insurance_active_on_date,
+        coalesce(addons.has_coworking_accesses_active_on_date, false) as has_coworking_accesses_active_on_date,
+        coalesce(addons.has_provided_equipment_active_on_date, false) as has_provided_equipment_active_on_date,
 
         -- Employment Terms
         emp_terms.job_title,
@@ -349,6 +371,10 @@ final as (
                 and contracts.status not in ('completed', 'user_cancelled', 'cancelled')
         left join {{ ref('int_hris_profiles') }} as hris
             on contracts.hris_profile_id = hris.hris_profile_id
+        left join addons_aggregated as addons
+            on
+                c.contract_id = addons.contract_id
+                and d.date = addons.reporting_date
     where d.date <= current_date
 )
 

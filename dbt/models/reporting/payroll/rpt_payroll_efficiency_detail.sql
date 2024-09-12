@@ -11,7 +11,7 @@
 with active_contracts as (
     select
         date_trunc(month, date) as activity_month,
-        coalesce(employment_country, country) as country_code,
+        coalesce(eor_employment_country, country) as country_code,
         count(distinct case when contract_type_main = 'gp' then contract_id end) as count_gp_active_contracts,
         count(distinct case when contract_type_main = 'eor' then contract_id end) as count_eor_active_contracts
     from {{ ref('fact_contracts_activity') }}

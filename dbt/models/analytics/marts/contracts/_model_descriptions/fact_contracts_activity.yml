@@ -97,13 +97,13 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__currency") }}
 
-      - name: employment_country
+      - name: eor_employment_country
         description: |
           {{ doc("stg_deel_public__eor_contracts__eor_employment_country") }}
 
       - name: eor_is_internal
         description: |
-          {{ doc("int_all_contracts_activity__is_internal") }}
+          {{ doc("int_all_contracts_activity__eor_is_internal") }}
 
       - name: eor_name
         description: |
@@ -133,7 +133,7 @@ models:
         description: |
           {{ doc("fact_contracts_activity__is_new_contract") }}
 
-      - name: is_payroll_active
+      - name: eor_is_payroll_active
         description: |
           {{ doc("fact_contracts_activity__is_payroll_active") }}
 
@@ -181,23 +181,23 @@ models:
         description: |
           {{ doc("dim_contracts__is_contract_payable_current_month") }}
 
-      - name: has_nda_active
+      - name: has_nda_active_on_date
         description: |
           {{ doc("int_contracts__has_nda_active") }}
 
-      - name: has_dpa_active
+      - name: has_dpa_active_on_date
         description: |
           {{ doc("int_contracts__has_dpa_active") }}
 
-      - name: has_hofy_active
+      - name: has_hofy_active_on_date
         description: |
           {{ doc("int_contracts__has_hofy_active") }}
 
-      - name: has_travel_insurance_active
+      - name: has_travel_insurance_active_on_date
         description: |
           {{ doc("int_contracts__has_travel_insurance_active") }}
 
-      - name: has_coworking_accesses_active
+      - name: has_coworking_accesses_active_on_date
         description: |
           {{ doc("int_contracts__has_coworking_accesses_active") }}
 

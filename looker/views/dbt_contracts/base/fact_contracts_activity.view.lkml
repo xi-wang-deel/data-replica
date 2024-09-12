@@ -219,14 +219,14 @@ view: fact_contracts_activity {
     dimension: has_misclassification_signal {
       type: yesno
       group_label: "Contract fields"
-      sql: ${TABLE}.has_misclassification_signal ;;
+      sql: ${TABLE}.ic_has_misclassification_signal ;;
       description: "Boolean flag to identify if contract has a missclassification signal"
     }
 
     dimension: is_paid_outside_of_deel {
       type: yesno
       group_label: "Contract fields"
-      sql: ${TABLE}.is_paid_outside_of_deel ;;
+      sql: ${TABLE}.ic_is_paid_outside_of_deel ;;
       description: "Boolean flag to indicate that contractor is paid through external payment provider"
     }
 
@@ -318,42 +318,42 @@ view: fact_contracts_activity {
     dimension: has_nda_active {
       type: yesno
       group_label: "Addon/Feature"
-      sql: ${TABLE}.has_nda_active ;;
+      sql: ${TABLE}.has_nda_active_on_date ;;
       description: "Shows whether there is any ndas active related to this contract"
     }
 
     dimension: has_dpa_active {
       type: yesno
       group_label: "Addon/Feature"
-      sql: ${TABLE}.has_dpa_active ;;
+      sql: ${TABLE}.has_dpa_active_on_date ;;
       description: "Shows whether there is any dpa active related to this contract"
     }
 
     dimension: has_hofy_active {
       type: yesno
       group_label: "Addon/Feature"
-      sql: ${TABLE}.has_hofy_active ;;
+      sql: ${TABLE}.has_hofy_active_on_date ;;
       description: "Shows whether there is any hofy equipment active related to this contract"
     }
 
     dimension: has_travel_insurance_active {
       type: yesno
       group_label: "Addon/Feature"
-      sql: ${TABLE}.has_travel_insurance_active ;;
+      sql: ${TABLE}.has_travel_insurance_active_on_date ;;
       description: "Shows whether there is any travel_insurance active related to this contract"
     }
 
     dimension: has_wework_active {
       type: yesno
       group_label: "Addon/Feature"
-      sql: ${TABLE}.has_coworking_accesses_active ;;
+      sql: ${TABLE}.has_coworking_accesses_active_on_date ;;
       description: "Shows whether there is any coworking access active related to this contract"
     }
 
     dimension: has_provided_equipment_active {
       type: yesno
       group_label: "Addon/Feature"
-      sql: ${TABLE}.has_provided_equipment_active ;;
+      sql: ${TABLE}.has_provided_equipment_active_on_date ;;
       description: "Shows whether there is any active provided equipment related to this contract"
     }
 
@@ -367,7 +367,7 @@ view: fact_contracts_activity {
     dimension: employment_country {
       type: string
       group_label: "EOR Contracts"
-      sql: ${TABLE}.employment_country ;;
+      sql: ${TABLE}.eor_employment_country ;;
       description: "Country of employment"
     }
 
@@ -402,7 +402,7 @@ view: fact_contracts_activity {
     dimension: is_payroll_active {
       type: yesno
       group_label: "EOR Contracts"
-      sql: ${TABLE}.is_payroll_active ;;
+      sql: ${TABLE}.eor_is_payroll_active ;;
       description: "Boolean showing whether the eor contract has an active payroll"
     }
 
@@ -416,21 +416,21 @@ view: fact_contracts_activity {
     dimension: contractor_email {
       type: string
       group_label: "Contractor/Employee fields"
-      sql: ${TABLE}.contractor_email ;;
+      sql: ${TABLE}.worker_email ;;
       description: "user email address (not being used anymore)"
     }
 
     dimension: contractor_name {
       type: string
       group_label: "Contractor/Employee fields"
-      sql: ${TABLE}.contractor_name ;;
+      sql: ${TABLE}.worker_name ;;
       description: "generated full name "
     }
 
     dimension: contractor_country {
       type: string
       group_label: "Contractor/Employee fields"
-      sql: ${TABLE}.contractor_country ;;
+      sql: ${TABLE}.worker_country ;;
       description: "The user's country"
     }
 
@@ -444,7 +444,7 @@ view: fact_contracts_activity {
     dimension: job_title_group {
       type: string
       group_label: "Contractor/Employee fields"
-      sql: ${TABLE}.job_title_group ;;
+      sql: ${TABLE}.job_title_clean_grouped ;;
       description: "Grouping of the job title family"
     }
 
