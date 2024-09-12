@@ -1071,7 +1071,7 @@ fintech__client_balances__cte1 as (
         'cnt_orgs_w_client_balance' as output_metric_name_1,
         iff(iofd.metric_result > 0, 1, 0) as input_metric_1,
         1::integer as input_metric_2,
-        input_metric_1 / input_metric_2 as output_metric,
+        round(input_metric_1 / input_metric_2, 2) as output_metric,
         case
             when input_metric_1 = 1 then 'adopted'
             else 'no_adoption'
@@ -1113,6 +1113,67 @@ hr__background_checks_cte as ( -- final calculation for HR background checks CTE
     where
         acc.total_contracts_active > 0
     group by all
+),
+
+fintech__gp_expenses_cte_1 as ( -- initial aggregation for EOR Expense Feature metrics
+    select
+        acc.date,
+        acc.organization_id,
+        'fintech' as feature_category,
+        'gp_expenses' as feature_name,
+        count(distinct case
+            when
+                b_icfd.feature_name = 'gp_expenses'
+                and b_icfd.first_usage_date <= acc.date
+                and (b_icfd.last_usage_date >= dateadd(day, -89, acc.date) or b_icfd.last_usage_date is null)
+                then b_icfd.contract_id
+        end) as gp_contracts_w_expenses_90r,
+        max(acc.gp_contracts_active) as gp_contracts_active
+    from
+        active_contract_counts as acc
+        left join {{ ref('int_contract_features_daily') }} as a_icfd
+            on
+                acc.date = a_icfd.date
+                and acc.organization_id = a_icfd.organization_id
+        left join --noqa
+            (--noqa
+                select
+                    organization_id,
+                    contract_id,
+                    feature_name,
+                    min(date) as first_usage_date,
+                    max(date) as last_usage_date
+                from {{ ref('int_contract_features_daily') }}
+                where feature_name = 'gp_expenses'
+                group by 1, 2, 3
+            ) as b_icfd --noqa
+            on
+                acc.organization_id = b_icfd.organization_id
+                and acc.date >= b_icfd.first_usage_date
+    where acc.gp_contracts_active > 0
+    group by 1, 2, 3, 4
+),
+
+fintech__gp_expenses_cte_2 as ( -- final calculation for GP Expense Feature metrics
+    select
+        date,
+        organization_id,
+        feature_category,
+        feature_name,
+        'gp_contracts_w_expenses_last_90_days' as input_metric_1_name,
+        'gp_contracts_active' as input_metric_2_name,
+        'pct_active_gp_contracts_w_expenses' as output_metric_name,
+        gp_contracts_w_expenses_90r as input_metric_1,
+        gp_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .30 then 'early_adoption'
+            when output_metric >= .30 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from fintech__gp_expenses_cte_1
 ),
 
 feature_metric_union as (
@@ -1271,6 +1332,10 @@ feature_metric_union as (
     union all
     select *
     from hr__background_checks_cte
+
+    union all
+    select *
+    from fintech__gp_expenses_cte_2
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

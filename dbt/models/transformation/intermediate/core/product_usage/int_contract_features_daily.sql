@@ -152,6 +152,23 @@ hr__count_background_checks as ( -- CTE for the count_background_checks metric
     having count(distinct bc.background_check_id) > 0
 ),
 
+gp_expenses__count_expenses as ( -- CTE for the count_expenses metric
+    select
+        ar.created_at::date as start_date,
+        ar.created_at::date as end_date, -- measuring occurrence as instance in time
+        c.contract_id,
+        'fintech' as feature_category,
+        'gp_expenses' as feature_name,
+        'count_gp_contracts_w_expenses' as metric_name,
+        count(distinct ar.adjustments_id) as metric_result
+    from {{ ref('int_adjustments') }} as ar
+        left join {{ ref('int_contracts') }} as c
+            on ar.contract_oid = c.contract_oid
+    where
+        ar.contract_type = 'global_payroll'
+    group by all
+),
+
 contract_feature_union as ( -- Union all contract feature CTE's into one table
     select *
     from eor_expenses__count_expenses
@@ -190,6 +207,11 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
 
     select *
     from hr__count_background_checks
+
+    union all
+
+    select *
+    from gp_expenses__count_expenses
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
