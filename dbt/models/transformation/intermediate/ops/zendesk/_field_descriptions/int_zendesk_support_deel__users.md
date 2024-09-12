@@ -17,7 +17,11 @@ List of names of groups that the user is in
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_vip_eor %}
-Indicates whether the Deel profile linked to the ZD user email is tagged as VIP
+Indicates whether the Deel profile or contract linked to the ZD user email is tagged as VIP
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_expedite %}
+Indicates whether the Deel profile or contract linked to the ZD user email is tagged as Expedite
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__users__organization_name %}

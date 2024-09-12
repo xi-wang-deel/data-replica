@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_zendesk_support_deel__users
+    config:
+      group: ops
     description:  |
         
         Data Owner: Javier Gamboa [Central Ops]
@@ -115,6 +117,10 @@ models:
       - name: is_profile_tagged_in_admin_as_vip_eor
         description: |
           {{ doc("int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_vip_eor") }}
+
+      - name: is_profile_tagged_in_admin_as_expedite
+        description: |
+          {{ doc("int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_expedite") }}
 
       - name: is_restricted_agent
         description: |

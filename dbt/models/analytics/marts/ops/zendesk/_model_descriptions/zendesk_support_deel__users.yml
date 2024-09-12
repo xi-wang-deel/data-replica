@@ -113,6 +113,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_vip_eor") }}
 
+      - name: is_profile_tagged_in_admin_as_expedite
+        description: |
+          {{ doc("int_zendesk_support_deel__users__is_profile_tagged_in_admin_as_expedite") }}
+
       - name: is_restricted_agent
         description: |
           {{ doc("zendesk_support_deel_users__is_restricted_agent") }}

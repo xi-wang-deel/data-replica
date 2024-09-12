@@ -61,6 +61,7 @@ select
     u.has_two_factor_auth_enabled,
     u.is_verified,
     u.is_profile_tagged_in_admin_as_vip_eor,
+    u.is_profile_tagged_in_admin_as_expedite,
 
     -- Dates
     u.agent_cohort,

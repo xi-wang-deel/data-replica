@@ -33,7 +33,8 @@ zd_email_admin_data as (
     select
         u.user_id,
         listagg(distinct p.profile_type, ', ') within group (order by p.profile_type) as profile_type,
-        max(iff(pt.tag_name = 'vip eor', true, false)) as is_profile_tagged_in_admin_as_vip_eor,
+        max(iff(coalesce(profile_pt.tag_name, contract_pt.tag_name) = 'vip eor', true, false)) as is_profile_tagged_in_admin_as_vip_eor,
+        max(iff(coalesce(profile_pt.tag_name, contract_pt.tag_name) = 'expedite', true, false)) as is_profile_tagged_in_admin_as_expedite,
         max(org.organization_id) as profile_organization_id,
         listagg(distinct org.name, ', ') within group (order by org.name) as organization_name,
         min(eor.actual_start_date) as employee_start_date,
@@ -42,12 +43,14 @@ zd_email_admin_data as (
         zd_users as u
         left join {{ ref('stg_deel_public__profile') }} as p
             on lower(u.email) = lower(p.email)
-        left join {{ ref('product_admin_tags') }} as pt
-            on p.profile_id = pt.profile_id
-        left join {{ ref('stg_deel_public__organizations') }} as org
-            on p.last_organization_id = org.organization_id
         left join {{ ref('int_eor_contracts') }} as eor
             on p.profile_id = eor.employee_profile_id
+        left join {{ ref('product_admin_tags') }} as profile_pt
+            on p.profile_id = profile_pt.profile_id
+        left join {{ ref('product_admin_tags') }} as contract_pt
+            on eor.contract_id = contract_pt.contract_id
+        left join {{ ref('stg_deel_public__organizations') }} as org
+            on p.last_organization_id = org.organization_id
     where
         p.profile_type not in ('icp')
         and (p.kyc not in ('suspected', 'rejected') or p.kyc is null)
@@ -88,6 +91,7 @@ select
     iff(ad.is_employee = true and ad.profile_type like '%contractor%', replace(ad.profile_type, 'contractor', 'eor_employee'), ad.profile_type)
         as profile_type,
     ad.is_profile_tagged_in_admin_as_vip_eor,
+    ad.is_profile_tagged_in_admin_as_expedite,
     ad.organization_name,
     g.group_names,
     g.group_categories,
