@@ -201,14 +201,14 @@ view: +dim_eor_contracts {
     group_label: "Contract Core Info"
   }
 
-  dimension: salary {
+  dimension: compensation_rate {
     type: number
     sql:
       case
-        when ${is_internal} = false then ${TABLE}."SALARY"
+        when ${is_internal} = false then ${TABLE}."COMPENSATION_RATE"
         else
           {% if _user_attributes['can_view_internal_eor_salaries']  == 'yes' %}
-            ${TABLE}."SALARY"
+            ${TABLE}."COMPENSATION_RATE"
           {% else %}
             -1
           {% endif %}
@@ -216,14 +216,14 @@ view: +dim_eor_contracts {
     group_label: "Contract Core Info"
   }
 
-  dimension: salary_usd {
+  dimension: compensation_rate_usd {
     type: number
     sql:
       case
-        when ${is_internal} = false then ${TABLE}."SALARY_USD"
+        when ${is_internal} = false then ${TABLE}."COMPENSATION_RATE_USD"
         else
           {% if _user_attributes['can_view_internal_eor_salaries']  == 'yes' %}
-            ${TABLE}."SALARY_USD"
+            ${TABLE}."COMPENSATION_RATE_USD"
           {% else %}
             -1
           {% endif %}
@@ -908,21 +908,21 @@ view: +dim_eor_contracts {
     group_label: "Payments and Invoices"
   }
 
-  measure: min_salary {
+  measure: min_compensation_rate {
     type: min
-    sql: ${salary} ;;
+    sql: ${compensation_rate} ;;
     group_label: "Salary"
   }
 
-  measure: max_salary {
+  measure: max_compensation_rate {
     type: max
-    sql: ${salary} ;;
+    sql: ${compensation_rate} ;;
     group_label: "Salary"
   }
 
-  measure: median_salary {
+  measure: median_compensation_rate {
     type: median
-    sql: ${salary} ;;
+    sql: ${compensation_rate} ;;
     group_label: "Salary"
   }
 
