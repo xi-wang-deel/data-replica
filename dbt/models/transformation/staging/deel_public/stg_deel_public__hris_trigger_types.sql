@@ -3,7 +3,8 @@
 {{ config(
     materialized = "view",
     schema = "deel_public",
-    tags = ["hourly", "transform"]
+    unique_key = "trigger_type_id",
+    tags = ["hourly", "hris_triggers"]
 ) }}
 
 with final as (

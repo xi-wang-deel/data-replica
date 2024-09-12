@@ -2,49 +2,60 @@ version: 2
 
 models:
   - name: stg_deel_public__hris_trigger_types
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
-
-      This model is for staging our deel_public.hris_trigger_types data source
-
+      DEV Owner: Herman Havrysh (HRIS Team)
+      This model is for staging all records from the raw.deel_public.hris_trigger_types table, which contains data about different types of HRIS triggers    
+      
     columns:
       - name: trigger_type_id
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__trigger_type_id') }}
         data_tests:
           - unique
           - not_null
 
       - name: trigger_type_oid
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__trigger_type_oid') }}
 
       - name: description
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__description') }}
 
       - name: display_name
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__display_name') }}
 
       - name: firing_rule
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__firing_rule') }}
 
       - name: icon
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__icon') }}
 
       - name: name
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__name') }}
 
       - name: ordinal
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__ordinal') }}
 
       - name: parameter_schema
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__parameter_schema') }}
 
       - name: parameters
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__parameters') }}
 
       - name: schema
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__schema') }}
 
       - name: _fivetran_synced
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_trigger_types__fivetran_synced') }}

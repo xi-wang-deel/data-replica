@@ -3,7 +3,8 @@
 {{ config(
     materialized = "view",
     schema = "deel_public",
-    tags = ["hourly", "transform"]
+    unique_key = "hris_triggers_id",
+    tags = ["hourly", "hris_triggers"]
 ) }}
 
 
@@ -19,6 +20,7 @@ with final as (
         offset_units,
         assigned_event,
         offset_direction,
+        trigger_condition['displayName']::varchar as display_name,
 
         -- Numerics
         repeat_interval,
@@ -29,10 +31,9 @@ with final as (
 
         -- Timestamps
         _fivetran_synced
-        -- Semi-structured data
+
     from {{ source('deel_public', 'hris_triggers') }}
     where _fivetran_deleted = false
 )
 
-select *
-from final
+select * from final

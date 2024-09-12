@@ -2,49 +2,71 @@ version: 2
 
 models:
   - name: deel_hr_hris_triggers
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
-
-      N/A
-
-    data_tests:
-      - dbt_utils.unique_combination_of_columns:
-          combination_of_columns:
-            - hris_trigger_type_id
-            - hris_triggers_id
+      fact table for triggers
 
     columns:
-      - name: hris_trigger_type_id
-        description: ""
-
       - name: hris_triggers_id
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_triggers__hris_triggers_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_trigger_type_id
+        description: |
+          {{ doc('deel_public_hris_trigger_types__trigger_type_id') }}
+
+      - name: trigger_name
+        description: |
+          {{ doc('deel_public_hris_trigger_types__name') }}
+
+      - name: trigger_description
+        description: |
+          {{ doc('deel_public_hris_trigger_types__description') }}
+
+      - name: firing_rule
+        description: |
+          {{ doc('deel_public_hris_trigger_types__firing_rule') }}
+
+      - name: trigger_display_name
+        description: |
+          {{ doc('deel_public_hris_trigger_types__display_name') }}
+
+      - name: parameters
+        description: |
+          {{ doc('deel_public_hris_trigger_types__parameters') }}
 
       - name: hris_workflow_id
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_triggers__hris_workflow_id') }}
 
       - name: next_step_id
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_triggers__next_step_id') }}
 
       - name: assigned_event
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_triggers__assigned_event') }}
 
       - name: date_offset
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_triggers__date_offset') }}
 
       - name: is_fully_defined
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_triggers__is_fully_defined') }}
 
       - name: offset_direction
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_triggers__offset_direction') }}
 
       - name: offset_units
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_triggers__offset_units') }}
 
       - name: repeat_interval
-        description: ""
-
-      - name: _fivetran_synced
-        description: ""
+        description: |
+          {{ doc('deel_public_hris_triggers__repeat_interval') }}

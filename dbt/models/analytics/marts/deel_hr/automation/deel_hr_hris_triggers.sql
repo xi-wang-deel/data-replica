@@ -19,6 +19,7 @@ with final as (
         tt.display_name as trigger_display_name,
         tt.parameters,
         t.hris_workflow_id,
+        t.display_name,
         t.next_step_id,
         t.assigned_event,
         t.offset_direction,
@@ -27,10 +28,8 @@ with final as (
         t.is_fully_defined
     from
         {{ ref('stg_deel_public__hris_triggers') }} as t
-        left join
-            {{ ref('stg_deel_public__hris_trigger_types') }} as tt
-            on
-                t.hris_trigger_type_id = tt.trigger_type_id
+        left join {{ ref('stg_deel_public__hris_trigger_types') }} as tt
+            on t.hris_trigger_type_id = tt.trigger_type_id
 )
 
 select * from final
