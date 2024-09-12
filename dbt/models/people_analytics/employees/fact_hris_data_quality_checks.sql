@@ -116,7 +116,7 @@ For the columns that can have null values, be aware to use equal_null function i
 ("org_department", "department",""),
 ("dietary_restrictions", "dietary_restrictions","not(equal_null(regexp_replace(ssot_value, '\\s+', ' '), regexp_replace(hris_value, '\\s+', ' ')))"),
 ("end_date", "termination_end_date","not(equal_null(to_varchar(to_date(ssot_value, 'MM/DD/YYYY'), 'YYYY-MM-DD'), trim(hris_value::varchar)))"),
-("full_address", "full_address",""),
+("full_address", "full_address","(lower(replace(trim(replace(trim(ssot_value),',')),'  ', ' ')) != lower(replace(trim(replace(left(hris_value, length(hris_value) - 4),',')),'  ', ' ' )))"),
 ("identified_gender", "gender",""),
 ("is_a_manager", "is_manager",""),
 ("legal_entity", "legal_entity_name","lower(trim(ssot_value)) != lower(trim(hris_value))"),
@@ -155,7 +155,9 @@ For the columns that can have null values, be aware to use equal_null function i
 ("commission_split","commission_pct_base_pay","abs((coalesce(hris_value,0) - coalesce(try_cast(ssot_value as number), 0))) >= 0.1"),
 ("nationality","nationality",""),
 ("eligible_for_rehire","hris_is_eligible_for_rehire","not(equal_null(to_boolean(ssot_value), hris_value))"),
-
+("tenure_days","tenure_days",""),
+("tenure_months","tenure_months",""),
+("tenure_years","tenure_years","")
     ]
     -%}
 ----------------
