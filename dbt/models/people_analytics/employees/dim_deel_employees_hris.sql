@@ -244,8 +244,8 @@ custom_fields as ( -- CTE to get custom field data for 3 key fields
 
 variable_compensation_base as ( -- CTE to build variable compensation base for Deelers, includes all var comp types
     select
-        hp.hris_profile_id,
-        c.contract_oid,
+        coalesce(hp1.hris_profile_id, hp2.hris_profile_id) as hris_profile_id,
+        coalesce(c1.contract_oid, c2.contract_oid) as contract_oid,
         cvc.title,
         cvc.type,
         cvc.frequency,
@@ -255,15 +255,22 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
         cvc.status,
         cvc.updated_at
     from {{ ref('stg_deel_public__contract_variable_compensations') }} as cvc
-        inner join {{ ref('stg_deel_public__variable_compensations_work_statements') }} as vcws
+        left join raw.deel_public.variable_compensations_contracts as vcc
+            on cvc.variable_compensation_id = vcc.variable_compensation_id
+        left join {{ ref('stg_deel_public__contract') }} as c1
+            on vcc.contract_id = c1.contract_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp1
+            on c1.hris_profile_id = hp1.hris_profile_id
+
+        left join {{ ref('stg_deel_public__variable_compensations_work_statements') }} as vcws
             on cvc.variable_compensation_id = vcws.variable_compensation_id
-        inner join {{ ref('stg_deel_public__work_statements') }} as ws
+        left join {{ ref('stg_deel_public__work_statements') }} as ws
             on vcws.work_statement_id = ws.work_statement_id
-        inner join {{ ref('stg_deel_public__contract') }} as c
-            on ws.contract_id = c.contract_id
-        inner join {{ ref('stg_deel_public__hris_profiles') }} as hp
-            on c.hris_profile_id = hp.hris_profile_id
-    where hp.organization_id = 3536
+        left join {{ ref('stg_deel_public__contract') }} as c2
+            on ws.contract_id = c2.contract_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hp2
+            on c2.hris_profile_id = hp2.hris_profile_id
+    where hp1.organization_id = 3536 or hp2.organization_id = 3536
 
     union all
 
@@ -393,9 +400,10 @@ final as (
         he.work_email,
         null as invite_email,
         he.email as personal_email,
+        he.slack_user_id,
         he.phone_number,
         he.date_of_birth,
-        null as birthday,
+        to_char(he.date_of_birth, 'MM-DD') as birthday,
         he.ssn,
         he.passport_number,
         he.full_address,
@@ -430,16 +438,16 @@ final as (
         bonus.frequency as bonus_frequency,
         bonus.target_bonus_amount,
         bonus.target_bonus_annual_amount as target_annual_bonus,
-        round(bonus.target_bonus_annual_amount / base_annual_compensation, 2) as target_annual_bonus_pct_base_pay,
-        round(bonus.target_bonus_annual_amount / (base_annual_compensation + bonus.target_bonus_annual_amount), 2)
+        round(div0(bonus.target_bonus_annual_amount, base_annual_compensation), 2) as target_annual_bonus_pct_base_pay,
+        round(div0(bonus.target_bonus_annual_amount, (base_annual_compensation + bonus.target_bonus_annual_amount)), 2)
             as target_annual_bonus_pct_total_compensation,
         commission.effective_date as commission_effective_date,
         commission.currency as commission_currency,
         commission.type as commission_type,
         commission.frequency as commission_frequency,
         commission.target_commission_amount as on_target_commission,
-        round(commission.target_commission_amount / base_annual_compensation, 2) as commission_pct_base_pay,
-        round(commission.target_commission_amount / (base_annual_compensation + commission.target_commission_amount), 2) as commission_pct_ote,
+        round(div0(commission.target_commission_amount, base_annual_compensation), 2) as commission_pct_base_pay,
+        round(div0(commission.target_commission_amount, (base_annual_compensation + commission.target_commission_amount)), 2) as commission_pct_ote,
         -- coalesce(commission.target_commission_amount,0) + coalesce(base_annual_compensation,0) + coalesce(bonus.target_bonus_annual_amount,0) as total_cash_compensation, --will be refactored to take into consideration different currencies
         null as offer_accepted_date,
         he.start_date,
@@ -482,6 +490,7 @@ final as (
         {%- endfor %}
         ddl.control_mapping as business_control,
         ddl.hr_business_partner,
+        ddl.hrbp_email,
         cf.team_name,
         he.people_list_group,
         sf.sfdc_team,
