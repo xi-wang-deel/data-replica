@@ -177,6 +177,30 @@ explore: contracts_activity {
     sql_on: ${dim_country_assignments.country_code} = ${contracts_activity.country} ;;
   }
 
+  join: dim_entity_assignments {
+    from: dim_entity_assignments
+    view_label: "Entity Teams"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_entity_assignments.legal_entity_id} = ${dim_payroll_employments.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_payroll_employments {
+    from: dim_payroll_employments
+    view_label: "Payroll Employments"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${contracts_activity.contract_oid} = ${dim_payroll_employments.contract_oid} ;;
+    }
+
+  join: dim_legal_entity {
+    from: dim_legal_entity
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${dim_payroll_employments.payroll_legal_entity_id} ;;
+  }
+
   join: prm_capacity {
     from: derived_prms_capacity
     view_label: "PRM Capacity"

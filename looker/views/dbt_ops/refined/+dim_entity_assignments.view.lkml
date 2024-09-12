@@ -127,6 +127,17 @@ view: +dim_entity_assignments {
     description: "Total number of active or onboarding contracts"
   }
 
+  measure: count_prm_assigned {
+    group_label: "Assignee counts"
+    type: count_distinct
+    label: "Count Distinct Assigned PRMs"
+    sql: ${admin_profile_id} ;;
+    filters: [assigned_role: "PRM"]
+    drill_fields: [admin_profile_id, assigned_full_name, assigned_email, assigned_role]
+    description: "Number of Assigned PRMs"
+  }
+
+
 #}
 
 #########################################

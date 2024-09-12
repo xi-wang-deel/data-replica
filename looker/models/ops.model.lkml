@@ -13,6 +13,7 @@ include: "../views/dbt_zendesk/base/tickets.view.lkml"
 include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
 include: "../views/dbt_zendesk/base/users.view.lkml"
 include: "../views/dbt_zendesk/refined/+users.view.lkml"
+include: "../views/dbt_payroll/payroll/*/*.view.lkml"
 
 
 
@@ -28,6 +29,14 @@ explore: dim_country_assignments {
 explore: dim_entity_assignments {
   label: "Payroll Entity Assignments"
   view_label: "» Entity Assignments"
+
+  join: contracts_per_prm {
+    from: derived_contracts_per_prm_by_entity
+    view_label: "Contracts per PRM"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_entity_assignments.legal_entity_id} = ${contracts_per_prm.payroll_legal_entity_id} ;;
+  }
 }
 
 explore: fact_intryc_evaluations {
