@@ -365,6 +365,41 @@ explore: treasury_vendor_payments {
     sql_on: ${treasury_vendor_payments.vendor_id} = ${treasury_vendors.vendor_id} ;;
   }
 }
+
+explore: dim_treasury_transfers {
+  description: "Contains the information about the funding transfers between financial accounts"
+  label: "Treasury Transfers"
+  view_label: "» Treasury Transfers"
+  join: source_treasury_account {
+    from:  dim_treasury_account
+    view_label: "02. Source Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${dim_treasury_transfers.source_financial_account_id} = ${source_treasury_account.financial_account_id} ;;
+  }
+  join: destination_treasury_account {
+    from:  dim_treasury_account
+    view_label: "03. Destination Treasury Account"
+    relationship: many_to_one
+    type: left_outer
+    sql_on:  ${dim_treasury_transfers.destination_financial_account_id} = ${destination_treasury_account.financial_account_id} ;;
+  }
+  join: all_transactions {
+    from: fact_treasury_transactions
+    view_label: "04. Outgoing Financial Transaction"
+    relationship: one_to_many
+    type: full_outer
+    sql_on: ${dim_treasury_transfers.outgoing_financial_transaction_id} = ${all_transactions.financial_account_id} ;;
+  }
+  join: reconciliations {
+    from: fact_treasury_reconciliations
+    view_label: "05. Treasury Reconciliations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
+    fields: []
+  }
+}
 #
 
 #######################

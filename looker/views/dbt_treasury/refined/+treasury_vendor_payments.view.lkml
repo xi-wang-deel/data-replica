@@ -43,17 +43,17 @@ view: +treasury_vendor_payments {
     description: "Count of vendor_payment_id"
     sql: ${vendor_payment_id} ;;
   }
-  measure: count_vendor_rejected_payments {
+  measure: count_vendor_failed_payments {
     type: count_distinct
     value_format_name: decimal_0
-    description: "Count of vendor_payment_id, where status = 'REJECTED'"
-    sql: iff(${status} = 'REJECTED', ${vendor_payment_id}, null) ;;
+    description: "Count of vendor_payment_id, where status = 'FAILED'"
+    sql: iff(${status} = 'FAILED', ${vendor_payment_id}, null) ;;
   }
-  measure: pct_vendor_rejected_payments {
+  measure: pct_vendor_failed_payments {
     type: number
     value_format_name: percent_2
-    description: "Count of vendor_payment_id, where status = 'REJECTED'"
-    sql: ${count_vendor_rejected_payments} / ${count_vendor_payments} ;;
+    description: "Count of vendor_payment_id, where status = 'FAILED'"
+    sql: ${count_vendor_failed_payments} / ${count_vendor_payments} ;;
   }
   measure: count_vendors {
     type: count_distinct

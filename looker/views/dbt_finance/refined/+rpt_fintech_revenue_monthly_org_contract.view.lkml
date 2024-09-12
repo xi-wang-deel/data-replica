@@ -62,6 +62,17 @@ view: +rpt_fintech_revenue_monthly_org_contract {
     type: string
     sql: substr(${ref_month}, 0, 7) ;;
   }
+
+  dimension: fx_revenue_diff_type {
+    type: string
+    description: "Categorize if the MoM FX revenue diff is zero, positive or negative"
+    sql:
+        case
+          when ${fx_revenue_diff_usd} > 0 then 'Positive FX Revenue Diff'
+          when ${fx_revenue_diff_usd} = 0 then 'Zero FX Revenue Diff'
+          when ${fx_revenue_diff_usd} < 0 then 'Negative FX Revenue Diff'
+        end ;;
+  }
 #}
 
 #################
@@ -69,6 +80,14 @@ view: +rpt_fintech_revenue_monthly_org_contract {
 #################
 
 #{
+  measure: count_organizations {
+    type: count_distinct
+    sql: ${organization_id} ;;
+    description: "Count of organization_id"
+    value_format_name: decimal_0
+  }
+
+
   measure: total_gmv_usd {
     type: sum
     sql: ${gmv_usd} ;;
@@ -97,7 +116,7 @@ view: +rpt_fintech_revenue_monthly_org_contract {
     type: number
     group_label: " FX Month USD"
     value_format_name: percent_2
-    sql: ${total_fx_gmv_usd} / ${total_gmv_usd};;
+    sql: div0(${total_fx_gmv_usd}, ${total_gmv_usd});;
     description: "Reference month ratio between GMV and FX GMV"
   }
 
@@ -105,7 +124,7 @@ view: +rpt_fintech_revenue_monthly_org_contract {
     type: number
     group_label: " FX Month USD"
     value_format_name: percent_2
-    sql: ${total_fx_payin_spread_usd} / ${total_fx_gmv_usd} ;;
+    sql: div0(${total_fx_payin_spread_usd}, ${total_fx_gmv_usd}) ;;
     description: "Reference month ratio between FX GMV and FX revenue"
   }
 
