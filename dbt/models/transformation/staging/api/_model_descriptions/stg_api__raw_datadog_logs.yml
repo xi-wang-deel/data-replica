@@ -5,8 +5,13 @@ models:
     config:
       group: connectivity
     description: |
-      Storing Deel API logs from Datadog.
-      Data starts from 2022-12-22.
+      Deel API logs from Datadog, starting from 2022-12-22.
+    tests:
+      - dbt_utils.recency:
+          datepart: day
+          field: record_synced_on
+          interval: 1
+          severity: warn
 
     columns:
       - name: request_id
