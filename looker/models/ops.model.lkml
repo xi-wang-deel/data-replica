@@ -37,6 +37,13 @@ explore: dim_entity_assignments {
     relationship: many_to_one
     sql_on: ${dim_entity_assignments.legal_entity_id} = ${contracts_per_prm.payroll_legal_entity_id} ;;
   }
+
+  join: dim_payroll_entities {
+    view_label: "Payroll Entity details"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${dim_entity_assignments.legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
 }
 
 explore: fact_intryc_evaluations {
