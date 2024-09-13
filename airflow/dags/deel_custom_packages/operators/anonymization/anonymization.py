@@ -250,9 +250,15 @@ class AnonymizationOperator(BaseOperator):
             """
             CREATE TABLE {{ table_mapping_temp }} AS (
                 SELECT
-                    temp_df.*,
+                    {%- for col in primary_keys  %}
+                        temp_df.{{ col }},
+                    {%- endfor %}
+                    {%- for col in cols_with_policy %}
+                        temp_df.{{ col }},
+                        main.{{ col }} as {{ col }}_unhashed,
+                    {%- endfor %}
                     {%- for col in table_col_names if col not in cols_with_policy and col not in primary_keys %}
-                        {{ col }},
+                        main.{{ col }},
                     {%- endfor %}
                     {%- for col in custom_columns %}
                         {%- if col.policy not in secure_policies %}
