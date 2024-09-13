@@ -13,5 +13,6 @@ models:
       - name: primary_key
         description: "Table unique key"
         data_tests:
-          - unique
+          - unique:
+              where: "dbt_valid_to is null"
           - not_null
