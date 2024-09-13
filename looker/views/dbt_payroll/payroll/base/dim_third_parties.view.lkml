@@ -278,6 +278,14 @@ view: dim_third_parties {
     description: "Count distinct legal entities with a specific third party"
   }
 
+  measure: count_countries_with_third_parties {
+    type: count_distinct
+    sql: ${TABLE}.third_party_country ;;
+    drill_fields: [detail*]
+    description: "Count distinct countries with at least one third party"
+  }
+
+
 #}
 
 }

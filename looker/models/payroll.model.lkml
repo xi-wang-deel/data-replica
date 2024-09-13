@@ -1221,6 +1221,13 @@ explore: dim_third_parties {
     sql_on: ${dim_third_parties.third_party_id} = ${fact_third_party_liabilities_calendar.third_party_id} ;;
   }
 
+  join: derived_third_parties_calendar_by_country {
+    view_label: "Countries Adopted Liabitities Calendar"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_third_parties.third_party_country} = ${derived_third_parties_calendar_by_country.third_party_country} ;;
+  }
+
 }
 
 explore: fact_employee_payroll_taxes {
