@@ -14,7 +14,8 @@ include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
 include: "../views/dbt_zendesk/base/users.view.lkml"
 include: "../views/dbt_zendesk/refined/+users.view.lkml"
 include: "../views/dbt_payroll/payroll/*/*.view.lkml"
-
+include: "../views/dbt_postgres_rds/*.view.lkml"
+include: "../views/dbt_product/*.view.lkml"
 
 
 ################
@@ -43,6 +44,14 @@ explore: dim_entity_assignments {
     type: full_outer
     relationship: many_to_one
     sql_on: ${dim_entity_assignments.legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
+
+  join:  admin_tags {
+    from: fact_admin_tags
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_payroll_entities.organization_id} = ${admin_tags.organization_id}  ;;
   }
 }
 

@@ -209,6 +209,13 @@ explore: contracts_activity {
     sql_on: ${dim_country_assignments.admin_profile_id} = ${prm_capacity.admin_profile_id} ;;
   }
 
+  join: fact_admin_tags {
+    from: fact_admin_tags
+    view_label: "Organizations Tags"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
 }
 
 explore: contractor_balances {
