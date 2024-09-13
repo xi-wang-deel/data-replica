@@ -255,9 +255,12 @@ audit_overrides as (
         left join rpt_credit_owner_meta as om
             on
                 la.credited_owner_id = om.user_id
-                and om.partition_date = la.first_payment_at::date
-
+                and om.partition_date = (case
+                    when la.crediting_owner_type = 'CORE' then la.first_payment_at::date
+                    when la.crediting_owner_type = 'SPECIALIST' then la.signed_date::date
+                end) -- logic here due to first_payment_date only being relevant for core
 ),
+
 
 unified as (
     select * from pre_audit
