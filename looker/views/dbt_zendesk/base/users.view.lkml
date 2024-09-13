@@ -44,6 +44,13 @@ view: users {
     description: "True if user profile is tagged in admin as 'VIP EOR'"
   }
 
+  dimension: is_profile_tagged_in_admin_as_expedite {
+    label: "Is User 'Expedite'?"
+    type: yesno
+    sql: ${TABLE}.is_profile_tagged_in_admin_as_expedite ;;
+    description: "Indicates whether the Deel profile or contract linked to the ZD user email is tagged as Expedite"
+  }
+
   dimension_group: created {
     type: time
     timeframes: [
