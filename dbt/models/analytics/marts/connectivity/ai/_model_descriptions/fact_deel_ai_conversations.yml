@@ -185,6 +185,14 @@ models:
         description: |
           {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_immediately") }}
 
+      - name: is_support_suggested_by_ai
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggested_by_ai") }}
+
+      - name: is_support_suggestion_accepted
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggestion_accepted") }}
+
       - name: message_created_at
         description: |
           {{ doc("deel_wiki_conversation_content__created_at") }}

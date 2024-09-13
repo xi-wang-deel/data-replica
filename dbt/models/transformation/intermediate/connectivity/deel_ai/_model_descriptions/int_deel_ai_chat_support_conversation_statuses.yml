@@ -70,3 +70,11 @@ models:
       - name: is_escalated_immediately
         description: |
           {{ doc("int_deel_ai_chat_support_conversation_statuses__is_escalated_immediately") }}
+
+      - name: is_support_suggested_by_ai
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggested_by_ai") }}
+
+      - name: is_support_suggestion_accepted
+        description: |
+          {{ doc("int_deel_ai_chat_support_conversation_statuses__is_support_suggestion_accepted") }}

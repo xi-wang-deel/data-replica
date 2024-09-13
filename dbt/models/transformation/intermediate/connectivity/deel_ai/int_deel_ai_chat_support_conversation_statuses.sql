@@ -85,7 +85,15 @@ final as (
             = 'support_request_agent'
             and first_value(cs.conversation_content_rank = 1 ignore nulls) over (partition by cs.conversation_id order by cs.message_created_at)
             = true, false
-        ) as is_escalated_immediately
+        ) as is_escalated_immediately,
+
+        coalesce(
+            max(case when cs.answer_type = 'support_suggest_agent' then 1 else 0 end) over (partition by cs.conversation_id) = 1,
+            false
+        ) as is_support_suggested_by_ai,
+
+        is_support_suggested_by_ai = 1
+        and chat_support_conversation_status = 'escalated' as is_support_suggestion_accepted
 
     from chat_support_conversations as cs
         left join zendesk_tickets as tickets

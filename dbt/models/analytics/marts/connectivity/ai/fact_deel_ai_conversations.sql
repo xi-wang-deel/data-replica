@@ -24,7 +24,9 @@ chat_support_statuses as (
         chat_support_conversation_status,
         count_of_zendesk_tickets,
         is_escalated_without_ticket,
-        is_escalated_immediately
+        is_escalated_immediately,
+        is_support_suggested_by_ai,
+        is_support_suggestion_accepted
     from {{ ref('int_deel_ai_chat_support_conversation_statuses') }}
 
 ),
@@ -73,6 +75,8 @@ final as (
         messages.is_last_question_in_conversation,
         cs.is_escalated_without_ticket,
         cs.is_escalated_immediately,
+        cs.is_support_suggested_by_ai,
+        cs.is_support_suggestion_accepted,
         messages.is_feedback_reviewed,
         messages.is_question_answered,
         messages.is_gpt_type_advanced,
