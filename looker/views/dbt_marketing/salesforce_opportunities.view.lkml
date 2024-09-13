@@ -23,9 +23,24 @@ view: salesforce_opportunities {
   }
 
   dimension: is_won {
+    hidden: yes
     group_label: "Boolean Filters"
     type: yesno
     sql: ${TABLE}."IS_WON" ;;
+  }
+
+  dimension: is_opportunity_won {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${opportunity_won_date} is not null ;;
+    description: "True if Stage Name = Closed Won or is_order_form_won = True"
+  }
+
+  dimension: is_order_form_won {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${deal_room_status} = 'WON' ;;
+    description: "True if Deal Room Status = 'WON'"
   }
 
   dimension: is_no_show {
@@ -40,6 +55,13 @@ view: salesforce_opportunities {
     type: yesno
     sql: ${TABLE}."ORDER_FORM";;
     description: "True if the prospect is willing to make an upfront commitment to pay for for up to 7 years. Based on the Opportunity tickbox in Salesforce, which is a manual field"
+  }
+
+  dimension: has_quote {
+    group_label: "Boolean Filters"
+    type: yesno
+    sql: ${TABLE}.has_quote ;;
+    description: "True if the opportunity is connected to a quote"
   }
 
   dimension_group: opportunity_close {
@@ -227,6 +249,36 @@ view: salesforce_opportunities {
     sql: ${TABLE}."MIN_EVALUATION_DATE" ;;
   }
 
+  dimension_group: order_form_signed {
+    label: "Opportunity Signed"
+    type: time
+    description: "The date when the opportunity was signed (Deal room status moved to WON)"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.order_form_signed_date ;;
+  }
+
+  dimension_group: opportunity_won {
+    label: "Opportunity Won"
+    type: time
+    description: "For order forms with deal_room_status = WON, the date that the order form was signed; for Closed Won opps without order forms, opportunity_close_date"
+    timeframes: [
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.opportunity_won_date ;;
+  }
+
   dimension_group: opportunity_signed {
     label: "Opportunity Signed"
     type: time
@@ -241,6 +293,8 @@ view: salesforce_opportunities {
     ]
     sql: COALESCE(${TABLE}."MIN_ONBOARDING_DATE" , ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) ;;
   }
+
+
 
   dimension: forecasting_category {
     group_label: "Source / Category"
