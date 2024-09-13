@@ -246,7 +246,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
     select
         coalesce(hp1.hris_profile_id, hp2.hris_profile_id) as hris_profile_id,
         coalesce(c1.contract_oid, c2.contract_oid) as contract_oid,
-        cvc.title,
+        case when cvc.title = 'Commison' then 'Commission' else cvc.title end as title,
         cvc.type,
         cvc.frequency,
         cvc.compensation_amount,
@@ -326,7 +326,7 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
         effective_date,
         updated_at
     from variable_compensation_base
-    where title = 'Commission'
+    where title = 'Commission' or title = 'Commissions'
     qualify row_number() over (partition by hris_profile_id order by effective_date desc, updated_at desc) = 1
 ),
 
