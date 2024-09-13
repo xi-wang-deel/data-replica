@@ -37,6 +37,13 @@ Below you can find a range of formatting guides. Please adhere to these during d
   * Example: `revenue_usd`, `revenue_local`
 * Name **ratios** to be explicit, always include counter and denominator 
   * Example: `contracts_per_organization`, `payslips_per_month`
+* Name **columns that show the historical truth** with suffix `_on_date`
+  * This is mostly relevant for models that measure activity over time. We will utilize this naming convention to differentiate between a column that measures activity on a specific date, versus a column measuring current state. 
+  * Examples when to use: 
+    * `has_active_contract_on_date` - returns `true` when an object has active contracts on a specific date
+    * `is_contract_ended_on_date` - returns `true` on the specific date the contract was ended
+  * Examples when **not** to use:
+    * `is_deel_hr_enabled` - returns `true` if an organization currently has Deel HR enabled
 </details>
 
 <details>
