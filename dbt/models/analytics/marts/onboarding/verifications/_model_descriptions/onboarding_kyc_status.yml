@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: onboarding_kyc_status
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
-
-      Table description: This table captures the onboarding kyc status of each contractor
+      This table captures the onboarding kyc status of each contractor
 
     columns:
       - name: signup_profile_id

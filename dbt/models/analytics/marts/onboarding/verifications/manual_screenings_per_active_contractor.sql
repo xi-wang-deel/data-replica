@@ -51,8 +51,8 @@ final as (
         sum(ac.total_active_contractors) as total_active_contractors,
         sum(nce.new_contractors_and_eor) as new_contractors_and_eor
     from active_contractors_and_eor as ac
-        full outer join screenings as sc on ac.month = sc.month
-        full outer join new_contractors_and_eor as nce on ac.month = nce.signup_completed_at
+        left join screenings as sc on ac.month = sc.month
+        left join new_contractors_and_eor as nce on ac.month = nce.signup_completed_at
     group by 1
 )
 
