@@ -460,7 +460,8 @@ custom_role_assignments as (
 organizations as ( -- import organization ids
     select
         organization_id,
-        company_segment
+        company_segment,
+        company_size_segment
     from
         {{ ref('base_organization') }}
 ),
@@ -470,6 +471,7 @@ cross_join as ( -- cross join date_spine with organization ids
         date_base.date as date,
         organizations.organization_id,
         organizations.company_segment,
+        organizations.company_size_segment,
         'hris_people_software' as business_unit,
         'dhr' as primary_product_code
     from date_base
@@ -487,6 +489,27 @@ aggregated_results as (
         cross_join.business_unit,
         cross_join.primary_product_code,
         cross_join.company_segment,
+        cross_join.company_size_segment,
+        deel_hr_usage.active_count,
+        first_time_offs.earliest_time_off_approved_date,
+
+        -- checking if the organization has workforce data
+        sum(iff(salesforce_workforce_data.total_workforce is not null, 1, 0))
+            over (partition by cross_join.organization_id)
+        > 0 as has_workforce_data,
+
+        -- adding default values for the total workforce if the organization does not have workforce data
+        case
+            when not has_workforce_data
+                then
+                    case
+                        when cross_join.company_size_segment = '1. Lower SMB: 1-50' then 1
+                        when cross_join.company_size_segment = '2. Upper SMB: 51-200' then 51
+                        when cross_join.company_size_segment = '3. MM: 201-2000' then 201
+                        when cross_join.company_size_segment = '4. Ent: 2000+' then 2000
+                    end
+            else salesforce_workforce_data.total_workforce
+        end as total_workforce,
 
         -- auto enabled
         tfour_release.is_deel_hr_auto_enabled as is_deel_hr_auto_enabled,
@@ -601,22 +624,7 @@ aggregated_results as (
             partition by cross_join.organization_id
             order by cross_join.date
             rows between 4 preceding and current row
-        ) as sum_features_used_5d,
-        -- 80% threshold for SMBs, otherwise 100%
-        conditional_true_event(
-            deel_hr_usage.active_count >= iff(
-                cross_join.company_segment = 'SMB',
-                salesforce_workforce_data.total_workforce * 0.8,
-                salesforce_workforce_data.total_workforce
-            )
-        ) over (partition by cross_join.organization_id order by cross_join.date) > 0 as has_setup_moment_on_date,
-        case
-            when has_setup_moment_on_date
-                then conditional_true_event(
-                    first_time_offs.earliest_time_off_approved_date >= cross_join.date
-                ) over (partition by cross_join.organization_id order by cross_join.date) > 0
-            else false
-        end as has_aha_moment_on_date
+        ) as sum_features_used_5d
 
     from cross_join
         left join custom_fields_agg
@@ -715,9 +723,71 @@ aggregated_results as (
 ),
 
 -- window functions cannot be used as inputs or parameters to other window functions, so we need to create another CTE to use the sum_features_used_5d column
+-- a glitch in snowflake causes condition_true_event to not work properly when used in the same CTE as the window function, moving setup moments to a separate CTE
 final as (
     select
-        *,
+        unique_key,
+        reporting_date,
+        organization_id,
+        business_unit,
+        primary_product_code,
+        company_segment,
+        company_size_segment,
+        active_count,
+        earliest_time_off_approved_date,
+        has_workforce_data,
+        total_workforce,
+        is_deel_hr_auto_enabled,
+        count_direct_employees,
+        count_direct_employees_offboarded,
+        are_direct_employees_offboarded_on_date,
+        count_direct_employees_onboarded,
+        are_direct_employees_onboarded_on_date,
+        count_custom_fields,
+        is_custom_fields_used_on_date,
+        count_workflows_used,
+        is_workflow_used_on_date,
+        count_time_offs,
+        is_time_offs_used_on_date,
+        count_mass_edits,
+        count_number_of_workers_mass_edited,
+        is_mass_edits_used_on_date,
+        count_custom_data_reports,
+        is_custom_data_reports_used_on_date,
+        count_dashboards,
+        is_dashboards_used_on_date,
+        count_direct_employees_logged_in,
+        are_direct_employees_logged_in_on_date,
+        count_org_chart,
+        is_org_chart_used_on_date,
+        is_deel_hr_active_on_date,
+        count_custom_role_assignments,
+        is_custom_role_assigned_on_date,
+        has_active_approval_policy_on_date,
+        has_sub_feature_adoption_on_date,
+        has_policy_engagement_on_date,
+        has_substitute_approver_configured_on_date,
+        is_organization_active_on_date,
+        is_deel_hr_enabled,
+        is_deel_plugins_enabled,
+        has_retained_custom_report_last_30d,
+        is_deel_hr_feature_active_on_date,
+        daily_sum_features_used,
+        sum_features_used_5d,
+        conditional_true_event(
+            active_count >= iff(
+                company_segment = 'SMB',
+                total_workforce * 0.8,
+                total_workforce
+            )
+        ) over (partition by organization_id order by reporting_date) > 0 as has_setup_moment_on_date,
+        case
+            when has_setup_moment_on_date
+                then conditional_true_event(
+                    earliest_time_off_approved_date >= reporting_date
+                ) over (partition by organization_id order by reporting_date) > 0
+            else false
+        end as has_aha_moment_on_date,
         case
             when has_aha_moment_on_date
                 then
