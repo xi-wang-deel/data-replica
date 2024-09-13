@@ -13,7 +13,6 @@ with revenue_stream_mapping as (
         (28, 400001, 'Contractor Monthly Fee'),
         (5, 400002, 'Deel Shield Monthly Fee'),
         (9, 400003, 'EOR Monthly Fee'),
-        (16, 400015, 'Payin FX Spread'),
         (38, 400052, 'EOR Mobility')
     ) as mapping (revenue_stream_id, ns_account_number, revenue_stream_name)
 ),
@@ -212,30 +211,31 @@ final as (
         *,
 
         -- singular field for usd_amount, assumes FR is correct
-        coalesce(fr_usd_amount, ns_usd_amount) as usd_amount,
-
+        coalesce(fr_usd_amount, ns_usd_amount) as usd_amount_estimate,
 
         -- comparison booleans
         fr_revenue_date = ns_revenue_date as is_revenue_date_match,
+        date_trunc(month, fr_revenue_date) = date_trunc(month, ns_revenue_date) as is_revenue_year_month_match,
+
         fr_usd_amount = ns_usd_amount as is_usd_amount_match,
         fr_lc_amount = ns_lc_amount as is_lc_amount_match,
 
-        round(fr_usd_amount) = round(ns_usd_amount) as is_round_usd_amount_match,
-        round(fr_lc_amount) = round(ns_lc_amount) as is_round_lc_amount_match,
+        abs(fr_usd_amount - ns_usd_amount) <= 1 as is_usd_amount_approximate_match,
+        abs(fr_lc_amount - ns_lc_amount) <= 1 as is_lc_amount_approximate_match,
 
         -- match cases
         case
-            when invoice_id is null and usd_amount >= 0 then 'Case 9: no invoice ID and positive revenue'
-            when invoice_id is null and usd_amount < 0 then 'Case 10: no invoice ID and negative revenue'
+            when invoice_id is null and usd_amount_estimate >= 0 then 'Case 9: no invoice ID and positive revenue'
+            when invoice_id is null and usd_amount_estimate < 0 then 'Case 10: no invoice ID and negative revenue'
             when source = 'fact_revenues' then 'Case 7: fact_revenues only'
             when source = 'netsuite' then 'Case 8: netsuite only'
-            when is_revenue_date_match = true and is_round_usd_amount_match = true then 'Case 1: date match, USD revenue match'
-            when is_revenue_date_match = true and is_round_lc_amount_match = true then 'Case 2: date match, LC revenue match'
+            when is_revenue_date_match = true and is_usd_amount_approximate_match = true then 'Case 1: date match, USD revenue match'
+            when is_revenue_date_match = true and is_lc_amount_approximate_match = true then 'Case 2: date match, LC revenue match'
             when is_revenue_date_match = true then 'Case 3: date match, revenue mismatch'
-            when is_revenue_date_match = false and is_round_usd_amount_match = true then 'Case 4: date mismatch, USD revenue match'
-            when is_revenue_date_match = false and is_round_lc_amount_match = true then 'Case 5: date mismatch, LC revenue match'
+            when is_revenue_date_match = false and is_usd_amount_approximate_match = true then 'Case 4: date mismatch, USD revenue match'
+            when is_revenue_date_match = false and is_lc_amount_approximate_match = true then 'Case 5: date mismatch, LC revenue match'
             when
-                is_revenue_date_match = false and is_round_usd_amount_match = false and is_round_lc_amount_match = false
+                is_revenue_date_match = false and is_usd_amount_approximate_match = false and is_lc_amount_approximate_match = false
                 then 'Case 6: date mismatch, revenue mismatch'
             else 'Case 99: other'
         end as match_case_description,
