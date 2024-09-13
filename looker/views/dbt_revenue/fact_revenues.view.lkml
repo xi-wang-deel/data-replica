@@ -5,8 +5,8 @@ view: revenues {
     ;;
 
   dimension: primary_key {
+    type: string
     primary_key: yes
-    hidden:  yes
     sql: ${TABLE}."REVENUE_KEY" ;;
   }
 

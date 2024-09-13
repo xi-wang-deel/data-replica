@@ -1,0 +1,321 @@
+view: rpt_revenue_reconciliation {
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_revenue_reconciliation.rpt_revenue_reconciliation
+   -- if prod -- analytics.dbt_revenue_reconciliation.rpt_revenue_reconciliation
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner: Thomas Chan ;;
+## Created date: 2024-09-12 ;;
+## Updated date: 2024-09-12 ;;
+## Description: Compares Fact Revenues with NetSuite.;;
+
+#}
+
+
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      ns_account_number,
+      revenue_stream_name,
+      source,
+      invoice_id,
+      match_case_description,
+      fr_revenue_date,
+      ns_revenue_date,
+      fr_lc_amount,
+      ns_lc_amount,
+      fr_usd_amount,
+      ns_usd_amount,
+      list_ns_transaction_line_unique_keys,
+      list_revenue_keys,
+    ]
+  }
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: ns_account_number {
+    type: number
+    sql: ${TABLE}.ns_account_number ;;
+    label: "NS Account Number"
+    description: "NetSuite account number."
+  }
+
+  dimension: source {
+    type: string
+    sql: ${TABLE}.source ;;
+    description: "Either the entry is found in 'both' sources, or only 'fact_revenues' or 'netsuite'."
+  }
+
+  dimension: invoice_id {
+    type: number
+    sql: ${TABLE}.invoice_id ;;
+    description: ""
+    link: {
+      label: "View FR Revenue Entries"
+      url: "https://deel.cloud.looker.com/looks/8451?f[revenues.invoice_id]={{ value }}"
+    }
+    link: {
+      label: "View NS Revenue Entries"
+      url: "https://deel.cloud.looker.com/looks/8452?f[netsuite_transaction_lines.invoice_id]={{ value }}"
+    }
+    link: {
+      label: "View Invoice in Admin"
+      url: "https://admin.deel.network/invoices/single/{{ value | round }}"
+    }
+  }
+
+  dimension: list_revenue_keys {
+    type: string
+    sql: ${TABLE}.list_revenue_keys ;;
+    description: "List of all revenue_key's from the fact_revenues."
+    link: {
+      label: "View FR Revenue Entries"
+      url: "https://deel.cloud.looker.com/looks/8451?f[revenues.primary_key]={{ value }}"
+    }
+  }
+
+  dimension: list_ns_transaction_ids {
+    type: string
+    sql: ${TABLE}.list_ns_transaction_ids ;;
+    label: "List NS Transaction IDs"
+    description: "List of transaction_id's from netsuite."
+    link: {
+      label: "View NS Revenue Entries"
+      url: "https://deel.cloud.looker.com/looks/8452?f[netsuite_transaction_lines.transaction_id]={{ value }}"
+    }
+  }
+
+  dimension: list_ns_transaction_line_unique_keys {
+    type: string
+    sql: ${TABLE}.list_ns_transaction_line_unique_keys ;;
+    label: "List NS Transaction Line Unique Keys"
+    description: "List of transaction_line_id's from netsuite."
+    link: {
+      label: "View NS Revenue Entries"
+      url: "https://deel.cloud.looker.com/looks/8452?f[netsuite_transaction_lines.unique_key]={{ value }}"
+    }
+  }
+
+  dimension_group: fr_revenue {
+    type: time
+    timeframes: [
+      date,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.fr_revenue_date ;;
+    label: "FR Revenue"
+    description: "fact_revenues' revenue_date. Where there is a grouping, this takes the minimum date."
+  }
+
+  dimension: fr_lc_amount {
+    type: number
+    sql: ${TABLE}.fr_lc_amount ;;
+    hidden: yes
+    label: "FR LC Amount"
+    value_format_name: usd
+    description: ""
+  }
+
+  dimension: fr_usd_amount {
+    type: number
+    sql: ${TABLE}.fr_usd_amount ;;
+    hidden: yes
+    label: "FR USD Amount"
+    value_format_name: usd
+    description: ""
+  }
+
+  dimension_group: ns_revenue {
+    type: time
+    timeframes: [
+      date,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ns_revenue_date ;;
+    label: "NS Revenue"
+    description: "Equal to NetSuite transaction date. Where there is a grouping, this takes the minimum date."
+  }
+
+  dimension: ns_lc_amount {
+    type: number
+    sql: ${TABLE}.ns_lc_amount ;;
+    hidden: yes
+    label: "NS LC Amount"
+    value_format_name: usd
+    description: ""
+  }
+
+  dimension: ns_usd_amount {
+    type: number
+    sql: ${TABLE}.ns_usd_amount ;;
+    hidden: yes
+    label: "NS USD Amount"
+    value_format_name: usd
+    description: ""
+  }
+
+  dimension: revenue_stream_name {
+    type: string
+    sql: ${TABLE}.revenue_stream_name ;;
+    description: ""
+  }
+
+  dimension: primary_key {
+    type: string
+    sql: ${TABLE}.primary_key ;;
+    primary_key: yes
+    description: ""
+  }
+
+  dimension: usd_amount_estimate {
+    type: number
+    sql: ${TABLE}.usd_amount_estimate ;;
+    hidden: yes
+    label: "USD Amount Estimate"
+    value_format_name: usd
+    description: ""
+  }
+
+  dimension: is_revenue_date_match {
+    type: yesno
+    sql: ${TABLE}.is_revenue_date_match ;;
+    group_label: "Match Booleans"
+    description: "Yes if fact_revenue's revenue date is equal to NetSuite's."
+  }
+
+
+  dimension: is_revenue_year_month_match  {
+    type: yesno
+    sql: ${TABLE}.is_revenue_year_month_match ;;
+    group_label: "Match Booleans"
+    description: "Yes if fact_revenue's revenue year-month is equal to NetSuite's."
+  }
+
+  dimension: is_usd_amount_match {
+    type: yesno
+    sql: ${TABLE}.is_usd_amount_match ;;
+    group_label: "Match Booleans"
+    description: "If the Amounts in USD are a match, with no rounding."
+  }
+
+  dimension: is_lc_amount_match {
+    type: yesno
+    sql: ${TABLE}.is_lc_amount_match ;;
+    group_label: "Match Booleans"
+    label: "Is LC Amount Match"
+    description: "If the Amounts in LC are a match, with no rounding."
+  }
+
+  dimension: is_usd_amount_approximate_match {
+    type: yesno
+    sql: ${TABLE}.is_usd_amount_approximate_match ;;
+    group_label: "Match Booleans"
+    description: "If the Amounts in USD are within $1."
+  }
+
+  dimension: is_lc_amount_approximate_match {
+    type: yesno
+    sql: ${TABLE}.is_lc_amount_approximate_match ;;
+    group_label: "Match Booleans"
+    label: "Is LC Amount Approximate Match"
+    description: "If the Amounts in LC are within $1."
+  }
+
+  dimension: match_case_description {
+    type: string
+    sql: ${TABLE}.match_case_description ;;
+    order_by_field: match_case
+    description: "String describing what the match outcome is."
+  }
+
+  dimension: match_case {
+    type: number
+    sql: ${TABLE}.match_case ;;
+    description: "Match case number."
+  }
+
+#}
+
+##################
+#--- MEASURES ---#
+##################
+
+#{
+
+  measure: sum_fr_lc_amount {
+    type: sum
+    sql: ${fr_lc_amount} ;;
+    label: "FR LC Amount"
+    value_format_name: usd_0
+    description: "Sum of fact_revenue's Amount in Local Currency."
+    drill_fields: [detail*]
+  }
+
+  measure: sum_fr_usd_amount {
+    type: sum
+    sql: ${fr_usd_amount} ;;
+    label: "FR USD Amount"
+    value_format_name: usd_0
+    description: "Sum of fact_revenue's Amount in USD."
+    drill_fields: [detail*]
+  }
+
+  measure: sum_ns_lc_amount {
+    type: sum
+    sql: ${ns_lc_amount} ;;
+    label: "NS LC Amount"
+    value_format_name: usd_0
+    description: "Sum of NetSuite's Amount in Local Currency."
+    drill_fields: [detail*]
+  }
+
+  measure: sum_ns_usd_amount {
+    type: sum
+    sql: ${ns_usd_amount} ;;
+    label: "NS USD Amount"
+    value_format_name: usd_0
+    description: "Sum of NetSuite's Amount in USD."
+    drill_fields: [detail*]
+  }
+
+  measure: sum_usd_amount_estimate {
+    type: sum
+    sql: ${usd_amount_estimate} ;;
+    label: "USD Amount Estimate"
+    value_format_name: usd_0
+    description: "A singular field to estimate the USD Amount. It uses the fact_revenues USD Amount first,
+    but if that is missing, then it uses the NetSuite USD Amount."
+    drill_fields: [detail*]
+  }
+
+  measure: count {
+    type: count
+    value_format_name: decimal_0
+    description: "Matched entries are only counted once per revenue stream. All unmatched entries are also counted."
+    drill_fields: [detail*]
+  }
+
+#}
+
+}

@@ -446,6 +446,19 @@ explore: fact_revenue_landing  {
 }
 
 
+explore: netsuite_transaction_lines {
+  from: rpt_netsuite_transaction_lines
+  view_label: "» NetSuite Transaction Lines"
+  sql_always_where: left(${account_number}, 3) = '400' ;;
+}
+
+explore: revenue_reconciliation {
+  from: rpt_revenue_reconciliation
+  view_label: "» Revenue Reconciliation"
+}
+
+
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
