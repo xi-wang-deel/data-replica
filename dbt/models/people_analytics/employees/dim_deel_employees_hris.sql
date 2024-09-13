@@ -326,7 +326,7 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
         effective_date,
         updated_at
     from variable_compensation_base
-    where title = 'Commission' or title = 'Commissions'
+    where lower(title) = 'commission' or lower(title) = 'commissions'
     qualify row_number() over (partition by hris_profile_id order by effective_date desc, updated_at desc) = 1
 ),
 
