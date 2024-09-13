@@ -36,6 +36,15 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
+conversion_for_pricing_amount as (
+    select
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
+    where conversion_date::date = current_date - interval '1 day'
+),
+
 eor_invoices as (
     select
         hr.hourly_report_id::number(38, 0) as report_id,
@@ -56,15 +65,19 @@ eor_invoices as (
         eor.country as eor_country,
         eor_c.exclusivity_end,
         iff(eor_c.exclusivity_end > coalesce(pi.issued_at, inv.issued_at, inv.created_at), 'free', eor.eor_type) as eor_type,
-        eor_c.employee_legal_name,
-        eor_c.employee_email,
+        es.employee_legal_name,
+        es.employee_email,
         eor.eor_email,
         eor.eor_name,
-        eor_c.eor_management_commission,
+        erev.eor_management_commission,
         eor.original_eor_management_commission,
         eor_c.has_work_visa,
-        eor_c.management_fee as mgmt_fee_from_eor_sow,
-        eor_c.management_fee_usd as mgmt_fee_from_eor_sow_usd,
+        coalesce(es.eor_management_fee, es.management_fee) as mgmt_fee_from_eor_sow,
+        round(
+            coalesce(
+                es.eor_management_fee_usd, es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate)
+            )
+        ) as mgmt_fee_from_eor_sow_usd,
         coalesce(sub.management_fee_amount, 0) as mobility_management_fee,
         coalesce(sub.management_fee_amount_usd, 0) as mobility_management_fee_usd,
         inv.currency_rates,
@@ -124,8 +137,16 @@ eor_invoices as (
             on
                 inv.contract_id = c.contract_id
                 and c.contract_type = 'eor'
-        inner join {{ ref('int_eor_contracts') }} as eor_c
-            on c.contract_id = eor_c.contract_id
+        inner join {{ ref('stg_deel_public__eor_contracts') }} as eor_c
+            on eor_c.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public_eor__eor_sow') }} as es
+            on
+                eor_c.eor_contract_id = es.eor_contract_id
+                and es.status = 'active'
+        left join {{ ref('int_eor_management_commissions') }} as erev
+            on eor_c.eor_contract_id = erev.eor_contract_id
+        left join conversion_for_pricing_amount as cfpa
+            on c.currency = cfpa.to_currency
         left join {{ ref('dim_eors') }} as eor
             on eor_c.eor_id = eor.eor_id
         left join {{ ref('stg_deel_public__hourly_report') }} as hr
@@ -140,7 +161,7 @@ eor_invoices as (
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
 
-    {{ dbt_utils.group_by(30) }}
+    {{ dbt_utils.group_by(30) }} --noqa
 ),
 
 eor_conversion as (
@@ -245,7 +266,7 @@ eor_conversion as (
 
 final as (
     select
-       {{ dbt_utils.generate_surrogate_key(['invoice_id', 'report_id', 'contract_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'report_id', 'contract_id']) }} as unique_key,
         report_id,
         transaction_id,
         invoice_id,

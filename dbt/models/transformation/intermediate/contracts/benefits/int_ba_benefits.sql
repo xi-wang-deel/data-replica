@@ -120,24 +120,28 @@ contracts as (
         contract.contract_id,
         eor_contract.eor_contract_id,
         contract.effective_date as contract_effective_date,
-        eor_contract.actual_start_date,
-        eor_contract.status,
-        eor_contract.actual_end_date,
-        eor_contract.client_sign_sow_at,
-        eor_contract.deel_sign_sow_at,
-        eor_contract.deel_countersign_ea_at,
-        eor_contract.employee_sign_ea_at,
+        mile.first_work_date as actual_start_date,
+        contract.status,
+        mile.actual_end_date,
+        mile.client_signed_at as client_sign_sow_at,
+        eor_contract.eor_signed_sow_at as deel_sign_sow_at,
+        eor_contract.eor_signed_ea_at as deel_countersign_ea_at,
+        mile.worker_signed_at as employee_sign_ea_at,
         coalesce(contract.completion_date, termination.end_date, sow_contract.end_date) as contract_end_date,
         org.legal_company_name_clean
     from {{ ref('stg_deel_public__contract') }} as contract
-        left join {{ ref('int_eor_contracts') }} as eor_contract
+        left join {{ ref('int_eor_contract_mapping') }} as eor_contract
             on contract.contract_id = eor_contract.contract_id
+        left join {{ ref('int_contract_milestone_dates') }} as mile
+            on contract.contract_id = mile.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as sow_contract
             on eor_contract.eor_contract_id = sow_contract.eor_contract_id and sow_contract.status = 'active'
         left join {{ ref('stg_deel_eor_experience__termination_flows') }} as termination
             on eor_contract.eor_contract_id = termination.eor_contract_id and termination.status != 'CANCELLED'
+        left join {{ ref('int_eor_contract_org_referential') }} as ref
+            on eor_contract.eor_contract_id = ref.eor_contract_id
         left join {{ ref('base_organization') }} as org
-            on eor_contract.organization_id = org.organization_id
+            on ref.organization_id = org.organization_id
 ),
 
 final as (

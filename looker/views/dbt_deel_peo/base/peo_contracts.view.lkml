@@ -1348,3 +1348,15 @@ view: peo_contracts {
   }
 
 }
+
+  dimension_group: first_payroll_issued_at {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "Status"
+    description: "Timestamp when first payroll was issued for the PEO contract"
+    sql: ${TABLE}.first_payment_at ;;
+  }

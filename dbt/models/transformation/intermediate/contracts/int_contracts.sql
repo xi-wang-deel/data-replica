@@ -396,7 +396,7 @@ final as (
         contracts.eor_id,
         contracts.hris_profile_id,
         contracts.creator_profile_id,
-        worker_profiles.profile_id as worker_profile_id,
+        coalesce(worker_profiles.profile_id, eor_contracts.employee_profile_id) as worker_profile_id,
         worker_profiles.user_id as worker_user_id,
         worker_country.numeric as worker_country_id,
         client_profiles.profile_id as client_profile_id,
@@ -451,12 +451,15 @@ final as (
         end as primary_product_code,
         contracts.state,
         contracts.country,
-        coalesce(et.country, eor_contracts.employment_country) as employment_country,
         contracts.timezone,
         contracts.who_reports,
         contracts.note,
         contracts.description,
         contracts.pdf,
+        --         array_cat(
+        --             coalesce(tags.current_tags, []),
+        --             coalesce(emp_tags.current_tags, [])
+        --         ) as current_tags,
         tags.current_tags,
         hpd.hiring_status as people_list_status,
         ho.hiring_objective,
@@ -475,8 +478,8 @@ final as (
         -- This group is for main milestone points of a contract within its whole lifecycle.
         coalesce(milestones.created_at, contracts.created_at) as created_at,
         case
-            when datediff('day', contracts.created_at, current_date()) > 30 then ' 30 days +'
-            else to_char(contracts.created_at, 'yyyy-mm-dd')
+            when datediff('day', coalesce(milestones.created_at, contracts.created_at), current_date()) > 30 then ' 30 days +'
+            else to_char(coalesce(milestones.created_at, contracts.created_at), 'yyyy-mm-dd')
         end as created_date_category,
         contracts.first_sign,
         contracts.time_to_countersign,
@@ -494,7 +497,7 @@ final as (
         milestones.additional_docs_submitted_date,
         milestones.compliance_docs_submitted_date,
         milestones.bank_details_completed_date,
-        contracts.updated_at,
+        greatest_ignore_nulls(contracts.updated_at, eor_contracts.updated_at, peo_contracts.updated_at) as updated_at,
 
         -- Contract IC specific info
         -- Fields related to the contract itself and specific to IC contracts
@@ -528,6 +531,7 @@ final as (
         contracts.eor_signed_ea_at,
         eor_pay_dates.eor_expected_pay_date,
         contracts.additional_information_reviewed_at as eor_employee_additional_information_reviewed_at,
+        eor_sow.probation_period as eor_probation_period,
 
         -- Contract Addons/Features
         -- Fields related addons or features that are in contract level and can be added to contract
@@ -573,8 +577,8 @@ final as (
             else et.annualized_compensation_estimated_usd
         end as annualized_compensation_estimated_usd,
         coalesce(et.is_hourly_compensation, false) as is_hourly_compensation,
-        et.job_title,
-        et.job_title_clean,
+        coalesce(et.job_title, trim(eor_sow.job_title), contracts.job_title_name) as job_title,
+        et.job_title_clean, -- Double check: What do do here?
         et.seniority_level_clean,
         et.job_title_clean_grouped, -- field used by AI team
         et.employment_term_effective_date as compensation_effective_date,
@@ -602,17 +606,17 @@ final as (
         -- Worker Fields
         -- Fields related to the information about the worker profile of the contract.
         worker_profiles.worker_profile_type,
-        worker_profiles.name as worker_name,
-        worker_profiles.first_name as worker_first_name,
-        worker_profiles.last_name as worker_last_name,
-        worker_profiles.email as worker_email,
+        coalesce(worker_profiles.name, eor_sow.employee_legal_name) as worker_name,
+        coalesce(worker_profiles.first_name, peo_contracts.first_name) as worker_first_name,
+        coalesce(worker_profiles.last_name, peo_contracts.last_name) as worker_last_name,
+        coalesce(worker_profiles.email, eor_sow.employee_email) as worker_email,
         worker_country.alpha_2 as worker_country,
         worker_country.name as worker_country_full_name,
         worker_country.common_name as worker_country_common_name,
         worker_country.official_name as worker_country_official_name,
         worker_country.deel_region as worker_country_deel_region,
         worker_country.sub_region as worker_country_sub_region,
-        worker_profiles.citizen_country as worker_citizen_country,
+        coalesce(worker_profiles.citizen_country, eor_sow.employee_nationality) as worker_citizen_country,
         worker_profiles.residential_country as worker_residential_country,
         worker_profiles.tax_residence_country as worker_tax_residence_country,
         worker_profiles.legal_company_name as worker_legal_company_name,
@@ -632,7 +636,7 @@ final as (
         -- Client fields
         -- Fields related to the information about the client profile of the contract.
         client_profiles.profile_type as client_profile_type,
-        client_profiles.name as client_name,
+        coalesce(client_profiles.name, peo_clients.client_name) as client_name,
         client_profiles.email as client_email,
         client_country.alpha_2 as client_country,
         client_country.name as client_country_full_name,
@@ -651,6 +655,14 @@ final as (
         client_profiles.created_at as client_created_at,
         client_profiles.email_onboarded_at as client_email_onboarded_at,
         client_profiles.last_login as client_last_login_at,
+
+        -- Employment Country Data
+        coalesce(et.country, eor_contracts.employment_country) as employment_country,
+        employment_country.name as employment_country_full_name,
+        employment_country.common_name as employment_country_common_name,
+        employment_country.official_name as employment_country_official_name,
+        employment_country.deel_region as employment_country_deel_region,
+        employment_country.sub_region as employment_country_sub_region,
 
         -- Organizations
         -- Fields related to the organization that the contract is arranged with.
@@ -741,7 +753,7 @@ final as (
 
         -- Visa Data
         -- Fields that explain the migration status of the contractor
-        coalesce(c_visas.has_work_visa, false) as has_work_visa,
+        coalesce(c_visas.has_work_visa, eor_contracts.has_work_visa, false) as has_work_visa,
         c_visas.is_sponsored_by_deel as is_visa_sponsored_by_deel,
         c_visas.visa_type,
 
@@ -767,6 +779,8 @@ final as (
             on contracts.team_id = base_team.team_id
         left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contracts
             on contracts.contract_id = eor_contracts.contract_id
+        left join {{ ref('stg_deel_peo__peo_contracts') }} as peo_contracts
+            on contracts.contract_id = peo_contracts.deel_contract_id
         left join {{ ref('int_eor_contract_org_referential') }} as employee_org
             on contracts.contract_id = employee_org.employee_contract_id
         left join {{ ref('base_organization') }} as org
@@ -775,6 +789,12 @@ final as (
             on base_team.organization_id = sf_owner.organization_id
 
         -- Misc. Joins on Staging
+        left join {{ ref('stg_deel_public_eor__eor_sow') }} as eor_sow
+            on
+                eor_contracts.eor_contract_id = eor_sow.eor_contract_id
+                and eor_sow.status = 'active'
+        left join {{ ref('stg_deel_peo__peo_clients') }} as peo_clients
+            on contracts.client_legal_entity_id = peo_clients.deel_entity_id
         left join {{ ref('stg_deel_public__seniority') }} as seniority
             on contracts.seniority_id = seniority.seniority_id
         left join {{ ref('stg_deel_mobility__subscriptions') }} as sub
@@ -822,6 +842,8 @@ final as (
         -- Joins on CTE's
         left join tags
             on contracts.contract_id = tags.contract_id
+        --         left join tags as emp_tags
+        --             on eor_contracts.employee_contract_id = tags.contract_id
         left join payg_work_submitted
             on contracts.contract_id = payg_work_submitted.contract_id
         left join has_benefit_flag
@@ -889,6 +911,8 @@ final as (
             on client_profiles.country = client_country.alpha_2
         left join {{ ref('countries') }} as worker_country
             on worker_profiles.country = worker_country.alpha_2
+        left join {{ ref('countries') }} as employment_country
+            on coalesce(et.country, eor_contracts.employment_country) = employment_country.alpha_2
         left join {{ ref('int_contract_email_invitations') }} as inv
             on contracts.contract_id = inv.contract_id
 )

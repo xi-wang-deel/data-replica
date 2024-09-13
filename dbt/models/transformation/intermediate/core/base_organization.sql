@@ -32,8 +32,6 @@ first_date_for_organization_contracts_input as (
             on c.team_id = bt.team_id
         left join {{ ref('int_eor_contract_org_referential') }} as eo
             on c.contract_id = eo.employee_contract_id
-        left join {{ ref('int_eor_contracts') }} as eor_c
-            on c.contract_id = eor_c.contract_id
     where
         c.created_at is not null
     group by 1

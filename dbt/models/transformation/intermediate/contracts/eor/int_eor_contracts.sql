@@ -341,18 +341,76 @@ monthly_allowances as (
 final as (
     select
 
+        -- Fields taken directly from int_contracts
+        c.contract_id,
+        c.contract_oid,
+        c.eor_employee_contract_id as employee_contract_id,
+        c.eor_employee_contract_oid as employee_contract_oid,
+        c.worker_profile_id as employee_profile_id,
+        c.eor_id,
+        c.organization_id,
+        c.team_id,
+        c.client_legal_entity_id,
+        c.admin_dash_link as contract_admin_dash_link,
+        c.eor_employee_contract_admin_dash_link as employee_contract_admin_dash_link,
+        c.company_name as organization_name,
+        c.employment_country,
+        c.employment_country_full_name as employment_country_name,
+        c.employment_country_deel_region as deel_region, -- To-Do: Consider renaming this to specify employment country
+        c.status,
+        c.job_title, -- Consider using c.job_title_clean
+        c.worker_name as employee_legal_name,
+        c.worker_email as employee_email,
+        c.compensation_currency as currency,
+        c.worker_citizen_country as employee_nationality,
+        c.has_work_visa,
+        c.compensation_rate as salary,
+        c.is_hourly_compensation as is_hourly,
+        c.timezone,
+        c.eor_probation_period as probation_period,
+        c.effective_date as contract_effective_date,
+        c.created_at,
+        c.updated_at as contract_updated_at,
+        c.updated_at as eor_contract_updated_at, -- Do we still need both these fields?
+        c.expected_end_date,
+        c.actual_end_date,
+        c.end_date,
+        c.start_date as actual_start_date,
+        c.eor_signed_sow_at as deel_sign_sow_at,
+        c.client_signed_at as client_sign_sow_at,
+        c.worker_signed_at as employee_sign_ea_at,
+        c.eor_signed_ea_at as deel_countersign_ea_at,
+        c.invitation_date as invitation_sent_at,
+        c.msa_effective_date,
+        c.msa_deel_signed_at,
+        c.msa_client_signed_at,
+        c.sign_up_date as step_signup_at,
+        c.sign_up_date as step_sign_up_completed_at,
+        c.additional_docs_submitted_date as step_additional_details_completed_at,
+        c.bank_details_completed_date as step_bank_details_completed_at,
+        c.compliance_docs_submitted_date as step_compliance_docs_completed_at,
+        c.termination_created_at as termination_requested_at,
+        c.has_termination_details,
+        c.is_active_now,
+        array_cat(
+            coalesce(c.current_tags, []),
+            coalesce(empc.current_tags, [])
+        ) as current_tags,
+        c.has_background_check,
+        c.was_in_mass_upload,
+        c.termination_end_date,
+        c.is_termination_executed,
+
+        -- Fields derived from int_contracts fields
+        to_char(actual_start_date, 'DD-MM-YYYY') as actual_start_date_dd_mm_yyyy,
+        coalesce(actual_start_date, c.effective_date) as benefit_effective_date,
+        c.worker_signed_at is not null as is_onboarding_solved,
+        c.worker_citizen_country != c.employment_country as is_employment_country_different_from_nationality,
+        c.eor_probation_period is not null as has_probation_period,
+
         -- Primary & Secondary IDs
         ec.eor_contract_id,
         es.eor_sow_id as active_eor_sow_id,
-        ec.contract_id,
-        c.contract_oid,
-        ec.employee_contract_id,
-        empc.contract_oid as employee_contract_oid,
-        ec.employee_profile_id,
-        ec.eor_id,
-        org.organization_id,
-        eor_org_ref.team_id,
-        c.client_legal_entity_id,
 
         -- EOR flags
         eors.is_internal,
@@ -366,32 +424,22 @@ final as (
         end as eor_type_order,
 
         -- Creation/Modification Timestamps
-        mile.created_at,
-        ec.updated_at as eor_contract_updated_at,
-        coalesce(ec.quote_requested_at, ec.created_at, c.created_at) as quote_requested_at_final,
+        coalesce(ec.quote_requested_at, c.created_at) as quote_requested_at_final,
         ec.resubmitted_at,
 
-        -- URLs
-        c.admin_dash_link as contract_admin_dash_link,
-        empc.admin_dash_link as employee_contract_admin_dash_link,
-
         -- Organization Data
-        org.name as organization_name,
         org.eor_early_invoice_currency,
         org.eor_early_invoice_enabled_at,
         org.is_early_invoice_in_contract_currency,
 
         -- Country Data
-        ec.employment_country,
         case
-            when ec.employment_country = eors.country and eors.is_deel = 'true' then 1
+            when c.employment_country = eors.country and eors.is_deel = 'true' then 1
             else 0
-        end as is_deel_covered_country, -- Double-check this logic
-        countries.name as employment_country_name,
-        countries.deel_region,
+        end as is_deel_covered_country, -- Maybe rename this to specify employment country
         case
             when
-                ec.employment_country in ('US', 'CA')
+                c.employment_country in ('US', 'CA')
                 then
                     coalesce(
                         ec.employment_state,
@@ -400,7 +448,7 @@ final as (
                         emp.company_data['state']::varchar,
                         emp.company_data['personal']['state']::varchar
                     )
-            else ec.employment_state
+            else ec.employment_state -- See if this can be consolidated in int_contracts somehow
         end as employment_state_final,
         case
             when employment_state_final = 'ON' then 'Ontario'
@@ -426,8 +474,8 @@ final as (
         ec.quote_responded_at,
         cae.quote_sent_to_client_at,
         case
-            when datediff(millisecond, quote_requested_at_final, coalesce(ec.quote_responded_at, c.contractor_signed_at)) > 0
-                then datediff(minute, quote_requested_at_final, coalesce(ec.quote_responded_at, c.contractor_signed_at))
+            when datediff(millisecond, quote_requested_at_final, coalesce(ec.quote_responded_at, c.eor_signed_sow_at)) > 0
+                then datediff(minute, quote_requested_at_final, coalesce(ec.quote_responded_at, c.eor_signed_sow_at))
         end as time_to_quote_responded_minutes,
         datediff(hour, quote_requested_at_final, cae.quote_sent_to_client_at) as time_from_quote_request_to_quote_send_to_client_hours,
         ecc.supports_automatic_quote_generation,
@@ -441,73 +489,59 @@ final as (
             c.timezone,
             es.late_start_date
         ) as late_start_date,
-        mile.first_work_date as actual_start_date,
-        to_char(actual_start_date, 'DD-MM-YYYY') as actual_start_date_dd_mm_yyyy,
-        coalesce(actual_start_date, c.effective_date) as benefit_effective_date,
 
         dateadd(day, es.probation_period, actual_start_date) as end_of_probation_period,
         es.end_date as sow_end_date,
-        mile.expected_end_date,
-        mile.actual_end_date,
-        mile.end_date,
         epd.eor_expected_pay_date,
         es.end_date is not null as is_definite_contract,
         ec.exclusivity_end,
         ec.seniority_date,
 
-        --Contract Signature Timestamps
-        c.contractor_signed_at as deel_sign_sow_at,
-        mile.client_signed_at as client_sign_sow_at, -- Same value as c.client_signed_at
-        mile.worker_signed_at as employee_sign_ea_at, -- Same value as empc.contractor_signed_at
-        empc.client_signed_at as deel_countersign_ea_at,
+        -- Data Derived from Signature/Onboarding Timestamps
         iff(
-            c.client_signed_at is not null
-            and c.contractor_signed_at is not null
-            and empc.client_signed_at is not null
-            and empc.contractor_signed_at is not null,
+            deel_sign_sow_at is not null
+            and client_sign_sow_at is not null
+            and employee_sign_ea_at is not null
+            and deel_countersign_ea_at is not null,
             true, false
         ) as is_fully_countersigned,
         case
-            when datediff('day', ec.created_at, current_date()) > 30 then ' 30 days +'
-            else to_char(ec.created_at, 'yyyy-mm-dd')
+            when datediff('day', c.created_at, current_date()) > 30 then ' 30 days +'
+            else to_char(c.created_at, 'yyyy-mm-dd')
         end as created_date_category,
-        empc.additional_information_reviewed_at,
-        datediff(hours, c.client_signed_at, empc.client_signed_at) as time_to_onboard_employee_hours,
-        datediff(days, c.client_signed_at, empc.client_signed_at) as time_to_onboard_employee_days,
+        empc.eor_employee_additional_information_reviewed_at as additional_information_reviewed_at,
+        datediff(hours, c.client_signed_at, c.eor_signed_ea_at) as time_to_onboard_employee_hours,
+        datediff(days, c.client_signed_at, c.eor_signed_ea_at) as time_to_onboard_employee_days,
         case
-            when datediff(millisecond, empc.contractor_signed_at, empc.client_signed_at) >= 0 then
-                datediff(minute, empc.contractor_signed_at, empc.client_signed_at)
+            when datediff(millisecond, c.worker_signed_at, c.eor_signed_ea_at) >= 0 then
+                datediff(minute, c.worker_signed_at, c.eor_signed_ea_at)
         end as time_employee_signs_ea_to_client_signs_ea_minutes,
         case
-            when datediff(millisecond, quote_requested_at_final, empc.client_signed_at) > 0 then
-                datediff(hour, quote_requested_at_final, empc.client_signed_at)
+            when datediff(millisecond, quote_requested_at_final, c.eor_signed_ea_at) > 0 then
+                datediff(hour, quote_requested_at_final, c.eor_signed_ea_at)
         end as time_quote_requested_to_ea_sign_by_both_parties_hours,
         case
-            when datediff(millisecond, quote_requested_at_final, empc.client_signed_at) > 0 then
-                datediff(day, quote_requested_at_final, empc.client_signed_at)
+            when datediff(millisecond, quote_requested_at_final, c.eor_signed_ea_at) > 0 then
+                datediff(day, quote_requested_at_final, c.eor_signed_ea_at)
         end as time_quote_requested_to_ea_sign_by_both_parties_days,
         case
             when datediff(millisecond, quote_requested_at_final, ed.first_deposit_created_at) >= 0 then
                 datediff(hour, quote_requested_at_final, ed.first_deposit_created_at)
         end as time_quote_requested_to_deposit_created_hours,
         case
-            when datediff(millisecond, ed.first_deposit_paid_at, empc.client_signed_at) > 0 then
-                datediff(hour, ed.first_deposit_paid_at, empc.client_signed_at)
+            when datediff(millisecond, ed.first_deposit_paid_at, c.eor_signed_ea_at) > 0 then
+                datediff(hour, ed.first_deposit_paid_at, c.eor_signed_ea_at)
         end as time_deposit_paid_to_ea_sign_by_both_parties_hours,
 
-        -- Main Contract Data
-        c.status,
-        c.timezone,
-        c.effective_date as contract_effective_date,
+        -- Main EOR-Specific Contract Data
         ec.first_month_employer_cost,
         ec.first_month_salary,
         ec.signing_bonus,
         ec.signing_bonus is not null as has_signing_bonus,
-        round(iff(c.currency ilike 'USD%', ec.signing_bonus, ec.signing_bonus / cfpa.fx_rate)) as signing_bonus_usd,
+        round(iff(c.compensation_currency ilike 'USD%', ec.signing_bonus, ec.signing_bonus / cfpa.fx_rate)) as signing_bonus_usd,
         ec.deposit_months,
         ec.refund_client_method_id,
         ec.number_of_dependents_on_plan,
-        ec.has_work_visa,
         ec.quote,
         ec.is_ea_review_enabled,
         ec.ea_client_reviewed_at,
@@ -531,10 +565,7 @@ final as (
         ec.cancellation_message,
         ec.origin,
         ec.is_employee_onboarding_delayed,
-        empc.contractor_signed_at is not null as is_onboarding_solved,
-
         ec.is_early_invoice_enabled,
-        mile.invitation_date as invitation_sent_at,
 
         -- SOW Data
         es.effective_date as sow_effective_date,
@@ -542,12 +573,7 @@ final as (
         es.is_initial as sow_is_initial,
         es.amendment_type as sow_amendment_type,
         es.scope,
-        trim(es.job_title) as job_title,
-        es.employee_legal_name,
-        es.employee_email,
         es.employee_address,
-        es.employee_nationality,
-        es.employee_nationality != ec.employment_country as is_employment_country_different_from_nationality,
         es.employee_personal_id,
         es.employment_type,
         es.employee_qualification,
@@ -561,13 +587,11 @@ final as (
         es.organization_type,
         es.holidays_type,
         es.probation_period_type,
-        es.probation_period,
-        es.probation_period is not null as has_probation_period,
         round(
             coalesce(
                 es.eor_management_fee_usd,
                 es.management_fee_usd,
-                iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate)
+                iff(c.compensation_currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate)
             )
         ) as management_fee_usd,
         coalesce(es.eor_management_fee, es.management_fee) as management_fee,
@@ -580,35 +604,28 @@ final as (
         end as amended_start_timezone,
 
         -- Employment Terms
-        et.compensation_currency,
-        et.compensation_scale,
-        et.compensation_rate,
-        et.annualized_compensation_estimated,
-        et.annualized_compensation_estimated_usd,
-        et.is_hourly_compensation,
-        replace(replace(round(et.compensation_rate, 2)::text, '.', ''), ',', '') as compensation_rate_number_2dp,
-        et.compensation_rate_usd,
+        c.compensation_currency,
+        c.compensation_scale,
+        c.compensation_rate,
+        c.annualized_compensation_estimated,
+        c.annualized_compensation_estimated_usd,
+        c.is_hourly_compensation,
+        replace(replace(round(c.compensation_rate, 2)::text, '.', ''), ',', '') as compensation_rate_number_2dp,
+        c.compensation_rate_usd,
         convert_timezone(
             c.timezone,
-            et.employment_term_effective_date
+            coalesce(c.compensation_effective_date, sow_effective_date)
         ) as compensation_rate_effective_timezone,
-        iff(
-            compensation_rate_effective_timezone < actual_start_date,
-            actual_start_date,
-            compensation_rate_effective_timezone
-        ) as compensation_effective_date,
+        greatest_ignore_nulls(actual_start_date, compensation_rate_effective_timezone) as compensation_effective_date,
 
         -- MSA Data
         msa.msa_template_name,
         msa.msa_has_attachment,
-        msa.msa_effective_date,
-        msa.msa_deel_signed_at,
-        msa.msa_client_signed_at,
         msa.is_offboarding_fee_required,
         case
-            when datediff(millisecond, coalesce(ec.quote_responded_at, c.contractor_signed_at), c.client_signed_at) > 0 then
-                datediff(hour, coalesce(ec.quote_responded_at, c.contractor_signed_at), c.client_signed_at)
-        end as time_quote_responded_to_client_signs_msa_hours,
+            when datediff(millisecond, coalesce(ec.quote_responded_at, c.eor_signed_sow_at), c.client_signed_at) > 0 then
+                datediff(hour, coalesce(ec.quote_responded_at, c.eor_signed_sow_at), c.client_signed_at)
+        end as time_quote_responded_to_client_signs_msa_hours, -- Consider re-doing logic - should use msa_client_signed_at
 
         -- Employee Onboarding Steps
         onb.additional_details_status as step_additional_details,
@@ -618,17 +635,12 @@ final as (
         onb.sexual_harassment_training_status as step_sexual_harassment_training,
         onb.sign_contract_status as step_sign_contract,
         onb.sign_up_status as step_sign_up,
-        onb.sign_up_completed_at as step_signup_at,
         onb.signing_bonus_status as step_signing_bonus,
         onb.verify_your_identity_status as step_verify_your_identity,
 
-        onb.additional_details_completed_at as step_additional_details_completed_at,
-        onb.bank_details_completed_at as step_bank_details_completed_at,
-        onb.compliance_docs_completed_at as step_compliance_docs_completed_at,
         onb.deposit_completed_at as step_deposit_completed_at,
         onb.sexual_harassment_training_completed_at as step_sexual_harassment_training_completed_at,
         onb.sign_contract_completed_at as step_sign_contract_completed_at,
-        onb.sign_up_completed_at as step_sign_up_completed_at,
         onb.signing_bonus_completed_at as step_signing_bonus_completed_at,
         onb.verify_your_identity_completed_at as step_verify_your_identity_completed_at,
 
@@ -637,9 +649,12 @@ final as (
         iff(eoradj.has_fixed_adjustment_from_quote_flow > 0, true, false) as has_fixed_adjustment_from_quote_flow,
 
         -- Termination End Date
-        ted.created_at as termination_requested_at,
-        iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz, null) as termination_completed_end_date,
-        iff(ted.status = 'COMPLETED', ted.end_date::timestamp_ntz - interval '6 months' + interval '1 day' < actual_start_date::timestamp_ntz, null)
+        iff(ted.status = 'COMPLETED', c.termination_end_date::timestamp_ntz, null) as termination_completed_end_date,
+        iff(
+            ted.status = 'COMPLETED',
+            c.termination_end_date::timestamp_ntz - interval '6 months' + interval '1 day' < actual_start_date::timestamp_ntz,
+            null
+        )
             as is_tenure_shorter_than_6_months,
 
         -- Final Payments
@@ -748,7 +763,6 @@ final as (
         ho.hiring_objective_details,
 
         -- Update Timestamps
-        c.updated_at as contract_updated_at,
         es.updated_at as sow_updated_at,
         emp.updated_at as employee_profile_updated_at,
 
@@ -764,10 +778,10 @@ final as (
         iff(i9_2.status = 'approved', true, false) as is_i9_section_2_approved,
 
         -- Benefit Fields
-        c.client_signed_at is not null
-        and c.contractor_signed_at is not null
-        and empc.client_signed_at is not null
-        and empc.contractor_signed_at is not null
+        deel_sign_sow_at is not null
+        and client_sign_sow_at is not null
+        and employee_sign_ea_at is not null
+        and deel_countersign_ea_at is not null
         and c.status in ('in_progress', 'processing_payment', 'completed', 'cancelled', 'user_cancelled') as is_insurer_full_file,
 
         -- EOR Country Fields
@@ -795,30 +809,20 @@ final as (
     from
         -- Primary Joins
         {{ ref('stg_deel_public__eor_contracts') }} as ec
+        inner join {{ ref('int_contracts') }} as c
+            on ec.contract_id = c.contract_id
+        left join {{ ref('int_contracts') }} as empc
+            on ec.employee_contract_id = empc.contract_id
         left join {{ ref('int_eors') }} as eors
             on ec.eor_id = eors.eor_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as es
             on
                 ec.eor_contract_id = es.eor_contract_id
                 and es.status = 'active'
-        inner join {{ ref('stg_deel_public__contract') }} as c
-            on ec.contract_id = c.contract_id
-        left join {{ ref('int_employment_terms') }} as et
-            on
-                c.contract_id = et.contract_id
-                and et.is_active_employment_term
-        left join {{ ref('stg_deel_public__contract') }} as empc
-            on ec.employee_contract_id = empc.contract_id
-        left join {{ ref('int_eor_contract_org_referential') }} as eor_org_ref
-            on ec.eor_contract_id = eor_org_ref.eor_contract_id
         left join {{ ref('stg_deel_public__organizations') }} as org
-            on eor_org_ref.organization_id = org.organization_id
-        left join {{ ref('stg_deel_public__profile') }} as con
-            on c.contractor_profile_id = con.profile_id
+            on c.organization_id = org.organization_id
         left join {{ ref('stg_deel_public__profile') }} as emp
             on ec.employee_profile_id = emp.profile_id
-        left join {{ ref('countries') }} as countries
-            on ec.employment_country = countries.alpha_2
 
         -- Other Joins
         left join quote_rejection_logs
@@ -830,7 +834,7 @@ final as (
         left join {{ ref('int_contract_msa') }} as msa
             on ec.contract_id = msa.contract_id
         left join conversion_for_pricing_amount as cfpa
-            on c.currency = cfpa.to_currency
+            on c.compensation_currency = cfpa.to_currency
         left join grouped_deposits as ed
             on ec.eor_contract_id = ed.eor_contract_id
         left join {{ ref('int_eor_management_commissions') }} as erev
@@ -893,8 +897,6 @@ final as (
             on ec.contract_id = dq.contract_id
         left join {{ ref('int_contract_milestone_dates') }} as mile
             on ec.contract_id = mile.contract_id
-        where {{ filter_out_test_data(contract_id_field = 'ec.contract_id') }} --noqa
-        and {{ filter_out_test_data(contract_id_field = 'ec.employee_contract_id') }} --noqa
 
 )
 
@@ -924,7 +926,6 @@ select
     compensation_rate_number_2dp,
     compensation_scale,
     timezone,
-    eor_name,
     eor_type,
     eor_type_order,
     contract_admin_dash_link,
@@ -989,6 +990,8 @@ select
     hiring_objective,
     hiring_objective_details,
     allowance_descriptions,
+    current_tags,
+    eor_name,
 
     -- Numerics
     first_month_employer_cost,
@@ -1091,6 +1094,11 @@ select
     is_job_scope_and_title_from_template,
     is_probable_fake_quote,
     is_quote_from_draft,
+    has_termination_details,
+    is_active_now,
+    has_background_check,
+    was_in_mass_upload,
+    is_termination_executed,
 
     -- Dates
     contract_effective_date,
@@ -1120,6 +1128,7 @@ select
     proof_of_work_expiration_date,
     i9_deadline,
     seniority_date,
+    termination_end_date,
 
     -- Timestamps
     invitation_sent_at,

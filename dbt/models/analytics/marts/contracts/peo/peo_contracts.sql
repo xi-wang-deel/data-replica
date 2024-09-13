@@ -24,8 +24,6 @@ with final as (
         -- Terminations
         t.peo_employee_termination_id,
         t.termination_impact_id,
-        c.termination_end_date,
-        c.is_termination_executed,
         {{ dbt_utils.star(from=ref('stg_deel_peo__peo_employee_terminations'),
                           except=['peo_employee_termination_id', 'peo_contract_id', 'public_id', 'termination_impact_id'],
                                   relation_alias = 't', prefix = 'TERMINATION_') }},
@@ -43,8 +41,6 @@ with final as (
             on contracts.peo_contract_id = t.peo_contract_id
         left join {{ ref('int_peo_prospects') }} as pp
             on pp.organization_id = contracts.organization_id
-        left join {{ ref('int_contracts') }} as c
-            on contracts.deel_contract_id = c.contract_id
 )
 
 select *

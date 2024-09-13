@@ -37,6 +37,15 @@ with platform_fees as (
         and service_report_id is not null
 ),
 
+conversion_for_pricing_amount as (
+    select
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
+    where conversion_date::date = current_date - interval '1 day'
+),
+
 eor_invoices as (
     select
         sr.servicereports_id as report_id,
@@ -58,14 +67,19 @@ eor_invoices as (
         eor.country as eor_country,
         eor_c.exclusivity_end,
         iff(eor_c.exclusivity_end > coalesce(i.issued_at, inv.issued_at, inv.created_at), 'free', eor.eor_type) as eor_type,
-        eor_c.employee_legal_name,
-        eor_c.employee_email,
+        es.employee_legal_name,
+        es.employee_email,
         eor.eor_email,
         eor.eor_name,
-        eor_c.eor_management_commission,
+        erev.eor_management_commission,
         eor.original_eor_management_commission,
         eor_c.has_work_visa,
-        eor_c.management_fee_usd as mgmt_fee_from_eor_sow,
+        coalesce(es.eor_management_fee, es.management_fee) as mgmt_fee_from_eor_sow,
+        round(
+            coalesce(
+                es.eor_management_fee_usd, es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate)
+            )
+        ) as management_fee_usd,
         coalesce(mobility_pf.amount, 0) as mobility_management_fee_usd,
         inv.currency_rates,
         iff(
@@ -180,8 +194,16 @@ eor_invoices as (
             on
                 sr.contract_id = c.contract_id
                 and c.contract_type in ('eor', null) -- eor mass termination and finance late fees will have null contract_ids
-        left join {{ ref('int_eor_contracts') }} as eor_c
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eor_c
             on eor_c.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public_eor__eor_sow') }} as es
+            on
+                eor_c.eor_contract_id = es.eor_contract_id
+                and es.status = 'active'
+        left join {{ ref('int_eor_management_commissions') }} as erev
+            on eor_c.eor_contract_id = erev.eor_contract_id
+        left join conversion_for_pricing_amount as cfpa
+            on c.currency = cfpa.to_currency
         left join {{ ref('dim_eors') }} as eor
             on eor.eor_id = eor_c.eor_id
         left join platform_fees as eor_pf

@@ -87,7 +87,7 @@ union_health_insurance_amount_realized as (
         max(ecb.employee_selected_plan_id) as employee_selected_health_plan_id
     from
         {{ ref('stg_deel_public__eor_contract_benefits') }} as ecb
-        left join {{ ref('int_eor_contracts') }} as bec
+        left join {{ ref('stg_deel_public__eor_contracts') }} as bec
             on ecb.eor_contract_id = bec.eor_contract_id
     group by 1, 2
 ),

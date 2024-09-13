@@ -79,15 +79,6 @@ final as (
 
         ec.*,
 
-        -- int_contracts fields
-        c.is_active_now,
-        array_cat(
-            coalesce(c.current_tags, []),
-            coalesce(empc.current_tags, [])
-        ) as current_tags,
-        coalesce(c.has_background_check, false) as has_background_check,
-        c.was_in_mass_upload,
-
         -- Organization-wide Activity Fields
         org_act.org_first_eor_contract_onboarded_at,
         coalesce(ec.deel_countersign_ea_at = org_act.org_first_eor_contract_onboarded_at, false) as is_org_first_eor_contract_onboarded,
@@ -190,9 +181,6 @@ final as (
                           relation_alias = 'onb_flags', prefix = 'ONBOARDING_') }},
 
         -- Termination fields
-        t.eor_contract_id is not null as has_termination_details,
-        c.termination_end_date,
-        c.is_termination_executed,
         iff(t.status in ('AWAITING_REFUND', 'AWAITING_TRIAGE', 'PROCESSING'), 1, 0) as is_termination_in_progress,
         iff(t.status in ('COMPLETED'), 1, 0) as is_termination_completed,
         iff(t.created_at < ec.end_of_probation_period, true, false) as has_termination_requested_during_probation_period,
@@ -230,10 +218,6 @@ final as (
             on ec.eor_contract_id = onb.eor_contract_id
         left join {{ ref('int_eor_onboarding_obstacle_flags') }} as onb_flags
             on ec.eor_contract_id = onb_flags.eor_contract_id
-        left join {{ ref('int_contracts') }} as c
-            on ec.contract_id = c.contract_id
-        left join {{ ref('int_contracts') }} as empc
-            on ec.employee_contract_id = empc.contract_id
         left join terminations as t
             on ec.eor_contract_id = t.eor_contract_id
         left join {{ ref('int_eor_sow') }} as es

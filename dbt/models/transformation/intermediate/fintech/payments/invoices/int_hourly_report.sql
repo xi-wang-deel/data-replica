@@ -81,16 +81,20 @@ select
     hr.created_at,
     hr.deleted_at,
     case
-        when ec.employment_country in ('US', 'CA', 'MX', 'RU', 'PR', 'BY', 'UA')
-            then to_timestamp_ntz(convert_timezone(ec.timezone, coalesce(hr.reviewed_at, hr.created_at)))
+        when ec.country in ('US', 'CA', 'MX', 'RU', 'PR', 'BY', 'UA')
+            then to_timestamp_ntz(convert_timezone(contract.timezone, coalesce(hr.reviewed_at, hr.created_at)))
     end as eor_mid_month,
 
     -- Semi-structured data
     hr.accounting_integrations_data
 from
     {{ ref('stg_deel_public__hourly_report') }} as hr
-    left join {{ ref('int_eor_contracts') }} as ec
-        on hr.contract_id = ec.contract_id
+    left join {{ ref('int_employment_terms') }} as ec
+        on
+            hr.contract_id = ec.contract_id
+            and ec.is_active_employment_term
+    left join {{ ref('stg_deel_public__contract') }} as contract
+        on hr.contract_id = contract.contract_id
     left join invoices_fx as i
         on hr.invoice_id = i.invoice_id
     left join conversion as c
