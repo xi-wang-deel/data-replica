@@ -226,6 +226,7 @@ final as (
         opportunity_contact_roles.opportunity_id is not null as is_created_from_prospect,
         opportunities.superseding_quote = 'Yes' as is_superseding_quote,
         opportunity_line_items.num_products > 1 as is_multi_product,
+        quotes.opportunity_id is not null as has_quote,
 
         -- Dates
         opportunities.first_demo_date,
@@ -233,9 +234,14 @@ final as (
         opportunities.sales_qualified_date,
         opportunities.opportunity_close_date,
         case
+            when has_quote and opportunities.deal_room_status = 'WON' then opportunities.order_form_signed_date
+            when not has_quote and opportunities.stage_name = 'Closed Won' then opportunities.opportunity_close_date
+        end as opportunity_won_date,
+        case
             when opportunities.stage_name = 'Closed Won'
                 then opportunities.opportunity_close_date
         end as closed_won_date,
+
         opportunity_line_items.first_invoice_date,
         opportunities.order_form_signed_date,
         opportunities.medicc_last_updated,

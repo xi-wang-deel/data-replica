@@ -233,6 +233,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
 
+      - name: order_form_signed_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
+
       - name: global_payroll_solution_engineer_user_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__global_payroll_solution_engineer_user_id") }}  
@@ -240,3 +244,7 @@ models:
       - name: peo_solutions_consultant_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__peo_solutions_consultant_id") }}  
+
+      - name: opportunity_won_date
+        description: |
+          {{ doc("int_salesforce_opportunities__opportunity_won_date") }}

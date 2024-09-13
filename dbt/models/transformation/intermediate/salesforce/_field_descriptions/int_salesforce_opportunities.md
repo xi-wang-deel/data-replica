@@ -41,3 +41,12 @@ Number of primary products in total on all the opportunity's line items, excludi
 {% docs int_salesforce_opportunities__is_multi_product %}
 True if the opportunity's line items have more than one primary product, excluding DHR
 {% enddocs %}
+
+{% docs int_salesforce_opportunities__has_quote %}
+True if there is a quote connected to the opportunity, via opportunity_id
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__opportunity_won_date %}
+For order forms with deal_room_status = WON, the date that the order form was signed; for Closed Won opps without order forms, 
+opportunity_close_date
+{% enddocs %}

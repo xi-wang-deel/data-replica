@@ -119,6 +119,10 @@ models:
         description: |
           {{ doc("int_salesforce_opportunities__is_superseding_quote") }}
 
+      - name: has_quote
+        description: |
+          {{ doc("int_salesforce_opportunities__has_quote") }}          
+
       - name: order_form_signed_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__order_form_signed_date") }}
@@ -186,3 +190,7 @@ models:
       - name: next_step_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__next_step_date") }}
+
+      - name: opportunity_won_date
+        description: |
+          {{ doc("int_salesforce_opportunities__opportunity_won_date") }}         
