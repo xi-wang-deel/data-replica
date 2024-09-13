@@ -1,6 +1,6 @@
 from airflow.models.baseoperator import BaseOperator
 from deel_custom_packages.operators.anonymization.queries import AnonQueries
-from deel_custom_packages.operators.anonymization.utils import get_or_create_table_salt
+from deel_custom_packages.operators.anonymization.utils import get_or_create_table_salt, load_custom_transformations
 from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.snowflake_utils import (
     create_table,
@@ -16,15 +16,12 @@ import json
 import os
 import pandas as pd
 import snowflake.connector
-import yaml
 
 WAREHOUSE = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
 RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 ANALYTICS_DB = os.getenv("SNOWFLAKE_ANALYTICS_DB", "ANALYTICS")
 ANALYTICS_DB_ROLE = os.getenv("SNOWFLAKE_ANALYTICS_DB_ROLE", "TRANSFORMER")
 ANALYTICS_WAREHOUSE = os.getenv("SNOWFLAKE_ANALYTICS_WAREHOUSE", "AIRFLOW")
-current_dir = os.path.dirname(os.path.abspath(__file__))
-abs_config_path = os.path.join(current_dir, 'custom_table_transformations.yaml')
 
 
 class AnonymizationTablesOperator(BaseOperator):
@@ -117,27 +114,14 @@ class AnonymizationOperator(BaseOperator):
             "source_table": "varchar",
             "source_column": "varchar",
         }
-        with open(abs_config_path, 'r') as file:
-            custom_transformation = yaml.safe_load(file)
-        self.custom_columns = []
-        for database in custom_transformation.get("databases", []):
-            for schema in database.get("schemas", []):
-                if schema.get("name") == self.schema_name.lower():
-                    for table in schema.get("tables", []):
-                        if table.get("name") == self.table_name.lower():
-                            for column in table.get("columns", []):
-                                self.custom_columns.append({
-                                    "name": column.get("name"),
-                                    "sql": column.get("sql"),
-                                    "policy": column.get("policy")
-                                })
+        self.custom_columns = load_custom_transformations(schema_name=self.schema_name, table_name=self.table_name)
         for col in self.custom_columns:
-            if col["policy"] in self.secure_policies:
+            if col.get("policy") in self.secure_policies:
                 self.cols_with_policy.append(col["name"])
                 self.cols_with_policy_unhashed.append(f"{col['name']}_UNHASHED")
                 self.cols_with_policy_list.append({col["name"].upper(): col["policy"]})
-        self.custom_column_dict = {col["name"]: col["sql"] for col in self.custom_columns}
-        self.custom_column_list = [col["name"] for col in self.custom_columns]
+        self.custom_column_dict = {col.get("name"): col["sql"] for col in self.custom_columns}
+        self.custom_column_list = [col.get("name") for col in self.custom_columns]
         self.mapping_table_col_names = (
             self.table_col_names +
             self.cols_with_policy_unhashed +
@@ -448,7 +432,7 @@ class AnonymizationOperator(BaseOperator):
         required_variables = {
             "analytics_rid_mapping": self.analytics_rid_mapping,
             "table_anon": self.table_anon,
-            "cols_with_policy": self.cols_with_policy,
+            "cols_with_policy": list(set(self.cols_with_policy) - set(self.custom_column_list)),
             "full_table_name": self.full_table_name,
             "primary_keys": self.primary_keys,
             "custom_column_dict": self.custom_column_dict,

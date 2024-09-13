@@ -1,9 +1,12 @@
 from nltk.corpus import wordnet
 from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.aws_utils import Secrets
+from typing import Dict, List
 import nltk
 import json
 import random
+import os
+import yaml
 nltk.download("wordnet")
 
 
@@ -37,3 +40,31 @@ def get_or_create_table_salt(table_name):
     else:
         all_table_salts_dict[table_name.upper()] = get_random_verbs()
         return Secrets.create_or_update_secret(secret_id=secret_id, new_value=all_table_salts_dict)
+
+
+def load_custom_transformations(schema_name: str, table_name: str) -> List[Dict]:
+    """
+    Load the table custom transformations from the YAML file if it exists.
+    """
+    custom_columns = []
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    abs_config_path = os.path.join(current_dir, f"transformation/deel/{schema_name.lower()}/{table_name.lower()}.yaml")
+
+    if not os.path.exists(abs_config_path):
+        log.info(
+            f"There are no custom transformations for {schema_name}.{table_name}"
+            f"The path {abs_config_path} does not exist.")
+        return []
+
+    with open(abs_config_path, 'r') as file:
+        transformation_data = yaml.safe_load(file)
+        for table in transformation_data:
+            if table.get("name").lower() == table_name.lower():
+                for column in table.get("columns", []):
+                    custom_columns.append({
+                        "name": column.get("name"),
+                        "sql": column.get("sql"),
+                        "policy": column.get("policy")
+                    })
+
+    return custom_columns

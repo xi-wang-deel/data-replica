@@ -159,33 +159,24 @@ class AnonQueries():
             """
             with main as (
                 {% for col in cols_with_policy %}
-                    select
-                        '{{ col }}' as column_name,
-                    {%- if col in custom_column_dict %}
-                        count(distinct {{ custom_column_dict[col] }}) as unique_records
-                    {%- else %}
-                        count(distinct main.{{ col }}) as unique_records
-                    {%- endif %}
-                from {{ full_table_name }} main
-                where
-                {%- if col in custom_column_dict %}
-                    {{ custom_column_dict[col] }} is not null
-                    and {{ custom_column_dict[col] }} != ''
-                {%- else %}
-                    {{ col }} is not null
-                    and {{ col }} != ''
-                {%- endif %}
-                {% if not loop.last %} union all {% endif %}
+                        select
+                            '{{ col }}' as column_name,
+                            count(distinct main.{{ col }}) as unique_records
+                        from {{ full_table_name }} main
+                        where
+                            {{ col }} is not null
+                            and {{ col }} != ''
+                    {% if not loop.last %} union all {% endif %}
                 {% endfor %}
             ),
             anon as (
                 {% for col in cols_with_policy %}
-                    select
-                    '{{ col }}' as column_name,
-                    count(distinct {{ col }}) as unique_records
-                from {{ table_anon }}
-                where {{ col }} is not null
-                {% if not loop.last %} union all {% endif %}
+                        select
+                            '{{ col }}' as column_name,
+                            count(distinct {{ col }}) as unique_records
+                        from {{ table_anon }}
+                        where {{ col }} is not null
+                    {% if not loop.last %} union all {% endif %}
                 {% endfor %}
             )
             select

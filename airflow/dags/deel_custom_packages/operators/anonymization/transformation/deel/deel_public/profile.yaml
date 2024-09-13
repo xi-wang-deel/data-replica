@@ -1,0 +1,145 @@
+- name: profile
+  columns:
+    - name: domain
+      sql: split_part(split_part(main.email, '@', 2), '.', 1)
+      policy: None
+
+    - name: domain_type
+      sql: |
+        iff(domain in ('gmail', 'letsdeel', 'yahoo', 'aol', 'googlemail', 'protonmail','outlook',
+        'hotmail', 'mail', 'heymail', 'qq'), 'private_domain', 'professional_domain')
+      policy: None
+
+    - name: custom_first_name
+      sql: coalesce(main.first_name, main.company['personal']['firstName']::varchar, split_part(main.name, ' ', 1))
+      policy: pii
+
+    - name: custom_last_name
+      sql: coalesce(main.last_name, main.company['personal']['lastName']::varchar, split_part(main.name, ' ', -1))
+      policy: pii
+
+    - name: name_generated
+      sql: |
+        case
+            when (nullif(main.last_name, ''::text) is null)
+                then
+                    case
+                        when (nullif(main.middle_name, ''::text) is null) then main.first_name
+                        else ((main.first_name || ' '::text) || main.middle_name)
+                    end
+            when (nullif(main.first_name, ''::text) is null)
+                then
+                    case
+                        when (nullif(main.last_name, ''::text) is null) then main.middle_name
+                        else ((main.middle_name || ' '::text) || main.last_name)
+                    end
+            when (nullif(main.middle_name, ''::text) is null)
+                then
+                    case
+                        when (nullif(main.first_name, ''::text) is null) then main.last_name
+                        else ((main.first_name || ' '::text) || main.last_name)
+                    end
+            else ((((main.first_name || ' '::text) || main.middle_name) || ' '::text) || main.last_name)
+        end
+      policy: pii
+
+    - name: custom_name
+      sql: iff(name_generated = 'Deel', name_generated || ' ' || main.country, name_generated)
+      policy: pii
+
+    - name: phone_number
+      sql: |
+        case
+          when main.company['phone']['number'] is not null then concat(
+            main.company['phone']['code']::varchar, main.company['phone']['number']::varchar
+          )
+          else main.company['phone']::varchar
+        end
+      policy: pii
+
+    - name: residential_country
+      sql: main.company['personal']['country']::varchar
+      policy: None
+
+    - name: tax_residence_country
+      sql: main.company['personal']['taxResidence']::varchar
+      policy: None
+
+    - name: residential_province
+      sql: |
+        coalesce(
+          main.company['personal']['province']::varchar,
+          main.company['province']::varchar,
+          main.company['state']::varchar,
+          main.company['personal']['state']::varchar,
+          'Unknown'
+        )
+      policy: None
+
+    - name: city
+      sql: |
+        coalesce(
+          main.company['personal']['city']::varchar,
+          main.company['city']::varchar,
+          main.company['entityType']['city']::varchar,
+          main.company['registration']['city']::varchar,
+          main.company['invoice']['city']::varchar,
+          'Unknown'
+        )
+      policy: None
+
+    - name: street
+      sql: main.company['personal']['street']::varchar
+      policy: None
+
+    - name: zip
+      sql: main.company['personal']['zip']::varchar
+      policy: pii
+
+    - name: legal_company_name
+      sql: main.company['legalCompanyName']::varchar
+      policy: pii
+
+    - name: company_country
+      sql: main.company['country']::varchar
+      policy: None
+
+    - name: company_province
+      sql: main.company['province']::varchar
+      policy: None
+
+    - name: company_city
+      sql: main.company['city']::varchar
+      policy: None
+
+    - name: company_zip
+      sql: main.company['zip']::varchar
+      policy: None
+
+    - name: company_street
+      sql: main.company['street']::varchar
+      policy: None
+
+    - name: company_timezone
+      sql: main.company['timezone']::varchar
+      policy: None
+
+    - name: company_type
+      sql: main.company['type']::varchar
+      policy: None
+
+    - name: company_tax_id
+      sql: main.company['invoice']['taxId']::varchar
+      policy: pii
+
+    - name: company_personal_citizen
+      sql: main.company['personal']['citizen']::varchar
+      policy: None
+
+    - name: company_personal_id_type
+      sql: main.company['personal']['idType']::varchar
+      policy: None
+
+    - name: company_personal_id
+      sql: main.company['personal']['personalId']::varchar
+      policy: pii

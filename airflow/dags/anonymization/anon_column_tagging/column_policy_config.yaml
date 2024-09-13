@@ -9,6 +9,34 @@ databases:
                 policy: pii
               - name: first_name
                 policy: pii
+              - name: company
+                policy: pii
+              - name: last_name
+                policy: pii
+              - name: middle_name
+                policy: pii
+              - name: name
+                policy: pii
+              - name: phone
+                policy: pii
+              - name: pic_url
+                policy: pii
+              - name: preferred_first_name
+                policy: pii
+              - name: preferred_last_name
+                policy: pii
+              - name: preferred_name
+                policy: pii
+              - name: signature
+                policy: pii
+              - name: signature_url
+                policy: pii
+              - name: stripe_customer_id
+                policy: pii
+              - name: stripe_gb_customer_id
+                policy: pii
+              - name: username
+                policy: pii
 
           - name: users
             columns:
