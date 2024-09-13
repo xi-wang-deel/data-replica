@@ -49,13 +49,8 @@ final as (
         pd.credited_arr / 12 as credited_mrr,
         -- the following will be null for overwrites
         pd.crediting_value_rule,
-        case
-            when pd.crediting_value_rule like 'eor%' then 'eor'
-            when pd.crediting_value_rule like 'gp_%' then 'gp'
-            when pd.crediting_value_rule like any ('contractor%', 'premium') then 'contractor'
-            when pd.crediting_value_rule like 'shield_%' then 'shield'
-            else 'organization'
-        end as contract_category,
+        rs.contract_category,
+        rs.revenue_stream_id,
         to_date('2024-08-31') as credit_at,
         '2024-08' as crediting_month,
         case
@@ -85,6 +80,9 @@ final as (
 
         left join deelhr_static as hr
             on pd.credited_owner_email = hr.work_email
+
+        left join {{ ref('crediting_value_rev_streams') }} as rs
+            on pd.crediting_value_rule = rs.crediting_value_rule
 
     where pd.topic = 'ARR'
 )

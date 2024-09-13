@@ -146,7 +146,7 @@ audit_flow_adjustments as (
         pre.contract_id,
         coalesce(post.contract_category, pre.contract_category) as contract_category,
         coalesce(post.crediting_value_rule, pre.crediting_value_rule) as crediting_value_rule,
-        pre.revenue_stream_id,
+        coalesce(post.revenue_stream_id, pre.revenue_stream_id) as revenue_stream_id,
         pre.crediting_window_start,
         pre.crediting_window_end,
         case

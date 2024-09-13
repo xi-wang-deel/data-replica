@@ -78,6 +78,11 @@ dim_date as (
     from {{ ref('dim_date') }}
 ),
 
+product_code_mapping as (
+    select *
+    from {{ ref('business_units_product_code_mapping') }}
+),
+
 sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallback
     select
         od.id as opportunity_id,
@@ -206,31 +211,10 @@ sfdc_of_line_items as ( -- Explodes Order Froms into line items to get Product d
 
         pr.product_code,
         pr.product_name as product_name_sfdc,
-        case
-            when pr.product_code in ('EOR', 'MOB-EOR')
-                then 'EOR'
-            when pr.product_code = 'IC'
-                then 'CONTRACTOR'
-            when pr.product_code in ('SHD', 'SHD-A', 'SHA_A')
-                then 'SHIELD'
-            when pr.product_code in ('ESU', 'ESU-L')
-                then 'ENTITY_SETUP'
-            when pr.product_code in ('Parallel Payroll Fee', 'PAY-SU', 'PAY-SU-PC', 'PAY-OB', 'GP', 'Managed HR', 'PRC', 'PTF', 'UK Payroll')
-                then 'GP'
-            when pr.product_code in ('PEO-T1', 'PEO-T2')
-                then 'PEO'
-            when pr.product_code = 'IC-P'
-                then 'PREMIUM'
-            when pr.product_code = 'USP'
-                then 'US_PAYROLL'
-            when pr.product_code = 'ENG'
-                then 'ENGAGE'
-            when pr.product_code = 'EAS'
-                then 'EQUITY'
-            when pr.product_code in ('GCS-1', 'GCS-2')
-                then 'CONSULTING'
-            else 'OTHER'
-        end as product_category_comp,
+        pcm.primary_product_code,
+        pcm.product_category_comp,
+        pcm.is_product_sor,
+        pcm.is_product_credit_eligible,
         pr.product_code in ('GP End of the Year Report') as is_annual_product,
         coalesce(ep.is_existing_product, false) as is_existing_product,
 
@@ -288,6 +272,8 @@ sfdc_of_line_items as ( -- Explodes Order Froms into line items to get Product d
                 so.account_id = ep.account_id
                 and pr.product_code = ep.product_code
                 and existing_product_base_month = ep.interval_month
+        left join product_code_mapping as pcm
+            on pr.product_code = pcm.domain_product_name
 ),
 
 monthly_line_items as ( -- Splits each OF line item into monthly based on the start and end dates
@@ -323,6 +309,9 @@ monthly_products as ( -- Aggregates monthly line items into monthly opportunity 
         product_code,
         product_name_sfdc,
         product_category_comp,
+        is_product_sor,
+        is_product_credit_eligible,
+        primary_product_code,
         product_credit_type,
         reporting_month,
         min(product_start_date) as product_first_start_date,
@@ -341,6 +330,9 @@ account_opp_product_spine as ( -- Creates a spine where each opp can potentially
         t1.product_code,
         t1.product_name_sfdc,
         t1.product_category_comp,
+        t1.is_product_sor,
+        t1.is_product_credit_eligible,
+        t1.primary_product_code,
         t1.reporting_month
     from monthly_products as t1
         left join monthly_products as t2
@@ -355,6 +347,9 @@ monthly_incremental as ( -- Joins the current and past OFs to the spine to calcu
         sp.product_code,
         sp.product_name_sfdc,
         sp.product_category_comp,
+        sp.is_product_sor,
+        sp.is_product_credit_eligible,
+        sp.primary_product_code,
         coalesce(curr.product_credit_type, past.product_credit_type) as product_credit_type,
         sp.reporting_month,
         coalesce(curr.product_first_start_date, past.product_first_start_date) as product_first_start_date,
@@ -408,6 +403,9 @@ pivoted_credits as ( -- Pivots the yearly values based on buckets of 12 months
         product_code,
         product_name_sfdc,
         product_category_comp,
+        is_product_sor,
+        is_product_credit_eligible,
+        primary_product_code,
         product_credit_type,
         min(product_first_start_date) as product_first_start_date,
 
@@ -486,15 +484,10 @@ core_credits as ( -- Define the Core AE crediting lines and related OF attribute
         pc.product_category_comp,
         pc.product_credit_type,
         pc.superseding_product_type,
-        pc.product_code not in (
-            'GP End of the Year Report',
-            'Loyalty Credit',
-            'MOB-SA',
-            'PEO Implementation Fee',
-            'Franchise Registration Setup & Service Fee',
-            'Payroll Registration Setup & Service Fee'
-        ) as is_product_credit_eligible,
-        pc.product_code in ('ENG', 'GP', 'PEO-T1', 'PEO-T2', 'USP') as is_product_sor,
+        pc.is_product_credit_eligible,
+        pc.is_product_sor,
+        pc.product_code,
+        pc.primary_product_code,
 
         sof.closed_won_date::date as closed_won_date,
         sof.signed_at::date as signed_date,
@@ -588,6 +581,7 @@ original as ( -- Joins owner data and stipulates crediting rules
         end as is_credited,
         dc.is_superseding,
         dc.is_superseded,
+
         dc.is_product_credit_eligible,
         dc.is_signed,
         dc.is_closed_won,
@@ -635,10 +629,11 @@ original as ( -- Joins owner data and stipulates crediting rules
         dc.product_first_start_month,
         dc.product_name_sfdc,
         dc.product_category_comp,
+        dc.product_code,
         dc.product_credit_type,
         dc.superseding_product_type,
         dc.is_product_sor,
-
+        dc.primary_product_code,
         dc.closed_won_date,
         dc.signed_date,
         dc.first_contract_created_date,

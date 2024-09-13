@@ -1,0 +1,85 @@
+version: 2
+models:
+  - name: rpt_sales_users_comp_by_day
+    config:
+      group: sales
+    description: |
+      Model contains the combined comp models for use in looker
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day_unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+      - name: date
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__date") }}
+
+      - name: sales_rep_user_id
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__sales_rep_user_id") }}
+
+      - name: sales_rep_name
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__sales_rep_name") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__organization_id") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__primary_product") }}
+
+      - name: credited_segment
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__credited_segment") }}
+
+      - name: credited_region
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__credited_region") }}
+
+      - name: credited_sub_region
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__credited_sub_region") }}
+
+      - name: credited_owner_team
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__credited_owner_team") }}
+
+      - name: credited_owner_email
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__credited_owner_email") }}
+
+      - name: credited_owner_manager
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__credited_owner_manager") }}
+
+      - name: credited_owner_current_manager_email_deelhr
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__credited_owner_current_manager_email_deelhr") }}
+
+      - name: credited_owner_job_title
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__credited_owner_job_title") }}
+
+      - name: arr
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__arr") }}
+
+      - name: arr_expansion
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__arr_expansion") }}
+
+      - name: arr_new_business
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__arr_new_business") }}
+
+      - name: acv_cross_sell
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__acv_cross_sell") }}
+
+      - name: acv_lock_in
+        description: |
+          {{ doc("rpt_sales_users_comp_by_day__acv_lock_in") }}
