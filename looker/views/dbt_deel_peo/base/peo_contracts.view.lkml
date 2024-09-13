@@ -1347,8 +1347,6 @@ view: peo_contracts {
     sql: ${TABLE}.invitation_email_sent_at ;;
   }
 
-}
-
   dimension_group: first_payroll_issued_at {
     type: time
     timeframes: [
@@ -1360,3 +1358,5 @@ view: peo_contracts {
     description: "Timestamp when first payroll was issued for the PEO contract"
     sql: ${TABLE}.first_payment_at ;;
   }
+
+}

@@ -387,11 +387,10 @@ view: dim_eor_contracts {
     group_label: "Worker Info"
     sql:
       case
-    description: "Employee full name"
         when ${organization_id} = '3536' then sha2(${TABLE}.employee_legal_name, 224)
         else ${TABLE}.employee_legal_name
       end ;;
-
+    description: "Employee full name"
   }
 
   dimension: employee_email {
@@ -399,12 +398,11 @@ view: dim_eor_contracts {
     hidden: yes
     sql:
       case
-    description: "Employee email"
          when ${organization_id} = '3536' then sha2(${TABLE}.employee_email, 224)
         else ${TABLE}.employee_email
       end
      ;;
-
+    description: "Employee email"
   }
 
   dimension: employee_address {
@@ -412,11 +410,10 @@ view: dim_eor_contracts {
     hidden: yes
     sql:
       case
-    description: "Employee full address"
          when ${organization_id} = '3536' then sha2(${TABLE}.employee_address, 224)
         else ${TABLE}.employee_address
       end  ;;
-
+    description: "Employee full address"
   }
 
   dimension: employee_nationality {
@@ -1975,11 +1972,10 @@ view: dim_eor_contracts {
     hidden: yes
     sql:
       case
-    description: "Signature of EOR (Deel) on the EA amendment."
         when ${organization_id} = '3536' then sha2(${TABLE}.sow_eor_employee_signature, 224)
         else ${TABLE}.sow_eor_employee_signature
       end ;;
-
+    description: "Signature of EOR (Deel) on the EA amendment."
   }
 
   dimension: sow_employee_signature {
@@ -1987,11 +1983,10 @@ view: dim_eor_contracts {
     type: string
     sql:
       case
-    description: "Signature of the employee on the SOW record."
         when ${organization_id} = '3536' then sha2(${TABLE}.sow_employee_signature, 224)
         else ${TABLE}.sow_employee_signature
       end ;;
-
+    description: "Signature of the employee on the SOW record."
   }
 
   dimension: sow_client_signature {
