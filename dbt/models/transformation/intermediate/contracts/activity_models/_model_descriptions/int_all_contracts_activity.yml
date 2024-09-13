@@ -47,13 +47,13 @@ models:
         description: |
           {{ doc("int_all_contracts_activity__date") }}
 
-      - name: first_work_date
-        description: |
-          {{ doc("int_contract_milestone_dates__first_work_date") }}
-
       - name: is_month_last_day_or_now
         description: |
           {{ doc("int_all_contracts_activity__is_month_last_day_or_now") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_all_contracts_activity__contract_id") }}
 
       - name: contract_oid
         description: |
@@ -65,53 +65,33 @@ models:
         description: |
           {{ doc("int_all_contracts_activity__client_profile_id") }}
 
-      - name: contract_id
-        description: |
-          {{ doc("int_all_contracts_activity__contract_id") }}
-
       - name: client_legal_entity_id
         description: |
           {{ doc("int_all_contracts_activity__client_legal_entity_id") }}
+
+      - name: worker_profile_id
+        description: |
+          {{ doc("int_all_contracts_activity__worker_profile_id") }}
 
       - name: organization_id
         description: |
           {{ doc("int_all_contracts_activity__organization_id") }}
 
-      - name: is_shielded
+      - name: team_id
         description: |
-          {{ doc("int_all_contracts_activity__is_shielded") }}
+          {{ doc("int_all_contracts_activity__team_id") }}
 
-      - name: eor_is_internal
+      - name: hris_profile_id
         description: |
-          {{ doc("int_all_contracts_activity__eor_is_internal") }}
+          {{ doc("int_all_contracts_activity__hris_profile_id") }}
 
-      - name: is_active_on_date
+      - name: eor_id
         description: |
-          {{ doc("int_all_contracts_activity__is_active_on_date") }}
+          {{ doc("int_all_contracts_activity__eor_id") }}
 
-      - name: is_first_day_of_work
+      - name: contract_type
         description: |
-          {{ doc("int_all_contracts_activity__is_first_day_of_work") }}
-
-      - name: is_contract_ended
-        description: |
-          {{ doc("int_all_contracts_activity__is_contract_ended") }}          
-
-      - name: is_new
-        description: |
-          {{ doc("int_all_contracts_activity__is_new") }}        
-
-      - name: is_terminated
-        description: |
-          {{ doc("int_all_contracts_activity__is_terminated") }}                  
-
-      - name: is_termination_addressable
-        description: |
-          {{ doc("int_all_contracts_activity__is_termination_addressable") }}        
-
-      - name: business_unit
-        description: |
-          {{ doc("business_unit_contract_mapping__business_unit") }}
+          {{ doc("stg_deel_public__contract__contract_type") }}
 
       - name: contract_type_group
         description: |
@@ -121,6 +101,90 @@ models:
         description: |
           {{ doc("int_contract_milestone_dates__contract_type_main") }}
 
+      - name: status
+        description: |
+          {{ doc("int_all_contracts_activity__status") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("stg_deel_public__contract__admin_dash_link") }}
+
+      - name: job_title_name
+        description: |
+          {{ doc("int_all_contracts_activity__job_title_name") }}
+
+      - name: country
+        description: |
+          {{ doc("int_all_contracts_activity__country") }}
+
+      - name: state
+        description: |
+          {{ doc("int_all_contracts_activity__state") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_contract_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_contract_mapping__primary_product_code") }}
+
+      - name: is_usp_embedded_contract
+        description: |
+          {{ doc("int_contracts__is_usp_embedded_contract") }} 
+
+      - name: created_at
+        description: |
+          {{ doc("int_contract_milestone_dates__created_at") }}
+
+      - name: invitation_date
+        description: |
+          {{ doc("int_contract_milestone_dates__invitation_date") }}
+
+      - name: sign_up_date
+        description: |
+          {{ doc("int_contract_milestone_dates__sign_up_date") }}
+
+      - name: additional_docs_submitted_date
+        description: |
+          {{ doc("int_contract_milestone_dates__additional_docs_submitted_date") }}
+
+      - name: compliance_docs_submitted_date
+        description: |
+          {{ doc("int_contract_milestone_dates__compliance_docs_submitted_date") }}
+
+      - name: bank_details_completed_date
+        description: |
+          {{ doc("int_contract_milestone_dates__bank_details_completed_date") }}
+
+      - name: worker_signed_at
+        description: |
+          {{ doc("int_contract_milestone_dates__worker_signed_at") }}
+
+      - name: client_signed_at
+        description: |
+          {{ doc("int_contract_milestone_dates__client_signed_at") }}
+
+      - name: first_work_date
+        description: |
+          {{ doc("int_contract_milestone_dates__first_work_date") }}
+
+      - name: last_work_date
+        description: |
+          {{ doc("int_contract_milestone_dates__last_work_date") }}
+
+      - name: last_login_date
+        description: |
+          {{ doc("int_all_contracts_activity__last_login_date") }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__actual_end_date") }}       
+
+      - name: end_date
+        description: |
+          {{ doc("int_contract_milestone_dates__end_date") }}
+
       - name: activation_date
         description: |
           {{ doc("int_contract_milestone_dates__activated_at") }}
@@ -129,45 +193,146 @@ models:
         description: |
           {{ doc("int_contract_milestone_dates__deactivated_at") }}
 
-      - name: is_usp_embedded_contract
+      - name: is_contract_created_on_date
         description: |
-          {{ doc("int_contracts__is_usp_embedded_contract") }} 
+          {{ doc("int_contract_milestone_dates__is_contract_created") }}
 
-      - name: is_abandoned_ic_contract
+      - name: is_new_on_date
         description: |
-          {{ doc("int_all_contracts_activity__is_abandoned_ic_contract") }}
+          {{ doc("int_all_contracts_activity__is_new_on_date") }}   
+
+      - name: is_active_on_date
+        description: |
+          {{ doc("int_all_contracts_activity__is_active_on_date") }}
+
+      - name: is_worker_invited_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_worker_invited_on_date") }}
+
+      - name: is_sign_up_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_sign_up_completed_on_date") }}
+
+      - name: is_additional_docs_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_additional_docs_completed_on_date") }}
+
+      - name: is_compliance_docs_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_compliance_docs_completed_on_date") }}
+
+      - name: is_bank_details_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_bank_details_completed_on_date") }}
+
+      - name: is_worker_signature_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_worker_signature_completed_on_date") }}
+
+      - name: is_client_signature_completed_on_date
+        description: |
+          {{ doc("int_contract_milestone_dates__is_client_signature_completed_on_date") }}      
+
+      - name: is_first_day_of_work
+        description: |
+          {{ doc("int_all_contracts_activity__is_first_day_of_work") }}   
+
+      - name: is_last_day_of_work
+        description: |
+          {{ doc("int_all_contracts_activity__is_last_day_of_work") }}
+
+      - name: is_last_day_of_login
+        description: |
+          {{ doc("int_all_contracts_activity__is_last_day_of_login") }}
+
+      - name: is_contract_ended_on_date
+        description: |
+          {{ doc("int_all_contracts_activity__is_contract_ended") }}  
+
+      - name: is_abandoned_ic_contract_on_date
+        description: |
+          {{ doc("int_all_contracts_activity__is_abandoned_ic_contract_on_date") }}
+
+      - name: ic_has_misclassification_signal
+        description: |
+          {{ doc("int_contracts__has_misclassification_signal") }}
+
+      - name: ic_is_paid_outside_of_deel
+        description: |
+          {{ doc("stg_deel_public__contract__is_paid_outside_of_deel") }}
 
       - name: count_total_invoices_paid_at_per_worker
         description: |
           {{ doc("int_all_contracts_activity__count_total_invoices_paid_at_per_worker") }}
 
+      - name: eor_name
+        description: |
+              {{ doc("dim_eors__eor_name") }}      
+           
+
       - name: eor_has_work_visa
         description: |
-              {{ doc("stg_deel_public_eor__eors__has_work_visa") }}
-
-      - name: has_mobility_management_fee_subscription
-        description: |
-              {{ doc("int_contracts__has_mobility_management_fee_subscription") }}
+          {{ doc("stg_deel_public_eor__eors__has_work_visa") }}
 
       - name: eor_type
         description: |
           {{ doc("dim_eor_contracts__eor_type") }}
 
+      - name: eor_employment_country
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__eor_employment_country") }}
+
+      - name: eor_is_payroll_active
+        description: |
+          {{ doc("int_all_contracts_activity__eor_is_payroll_active") }} 
+
+      - name: eor_is_internal
+        description: |
+          {{ doc("int_all_contracts_activity__eor_is_internal") }} 
+
       - name: eor_exclusivity_end
         description: |
-          {{ doc("stg_deel_public__eor_contracts__exclusivity_end") }}
+          {{ doc("stg_deel_public__eor_contracts__exclusivity_end") }} 
+
+      - name: is_shielded
+        description: |
+          {{ doc("int_all_contracts_activity__is_shielded") }}
 
       - name: ic_is_premium_active_on_date
         description: |
-          {{ doc("int_all_contracts_activity__ic_is_premium_active_on_date") }}
+          {{ doc("int_all_contracts_activity__ic_is_premium_active_on_date") }}    
 
-      - name: ic_is_eligible_for_advance
+      - name: has_mobility_management_fee_subscription
         description: |
-          {{ doc("int_all_contracts_activity__ic_is_eligible_for_advance") }}
+          {{ doc("int_contracts__has_mobility_management_fee_subscription") }}      
 
-      - name: worker_country
+      - name: has_background_check
         description: |
-          {{ doc("int_all_contracts_activity__worker_country") }}
+          {{ doc("int_contracts__has_background_check") }}      
+
+      - name: ic_is_eligible_for_advance_on_date
+        description: |
+          {{ doc("int_all_contracts_activity__ic_is_eligible_for_advance_on_date") }}        
+
+      - name: has_nda_active_on_date
+        description: |
+          {{ doc("int_contracts__has_nda_active") }}
+
+      - name: has_dpa_active_on_date
+        description: |
+          {{ doc("int_contracts__has_dpa_active") }}
+
+      - name: has_hofy_active_on_date
+        description: |
+          {{ doc("int_contracts__has_hofy_active") }}
+
+      - name: has_travel_insurance_active_on_date
+        description: |
+          {{ doc("int_contracts__has_travel_insurance_active") }}
+
+      - name: has_coworking_accesses_active_on_date
+        description: |
+          {{ doc("int_contracts__has_coworking_accesses_active") }}      
 
       - name: job_title
         description: |
@@ -229,105 +394,17 @@ models:
         description: |
           {{ doc("int_employment_terms__annualized_earnings_usd") }}
 
-      - name: actual_end_date
+      - name: payment_cycle_scale
         description: |
-          {{ doc("int_contract_milestone_dates__actual_end_date") }}       
+          {{ doc("int_contracts__payment_cycle_scale") }}      
 
-      - name: end_date
+      - name: first_payment_at
         description: |
-          {{ doc("int_contract_milestone_dates__end_date") }}
+          {{ doc("int_contracts__first_payment_at") }}
 
-      - name: created_at
+      - name: last_payment_at
         description: |
-          {{ doc("int_contract_milestone_dates__created_at") }}
-
-      - name: client_signed_at
-        description: |
-          {{ doc("int_contract_milestone_dates__client_signed_at") }}
-
-      - name: worker_signed_at
-        description: |
-          {{ doc("int_contract_milestone_dates__worker_signed_at") }}
-
-      - name: invitation_date
-        description: |
-          {{ doc("int_contract_milestone_dates__invitation_date") }}
-
-      - name: sign_up_date
-        description: |
-          {{ doc("int_contract_milestone_dates__sign_up_date") }}
-
-      - name: additional_docs_submitted_date
-        description: |
-          {{ doc("int_contract_milestone_dates__additional_docs_submitted_date") }}
-
-      - name: compliance_docs_submitted_date
-        description: |
-          {{ doc("int_contract_milestone_dates__compliance_docs_submitted_date") }}
-
-      - name: bank_details_completed_date
-        description: |
-          {{ doc("int_contract_milestone_dates__bank_details_completed_date") }}
-
-      - name: is_contract_created
-        description: |
-          {{ doc("int_contract_milestone_dates__is_contract_created") }}
-
-      - name: is_worker_signature_completed_on_date
-        description: |
-          {{ doc("int_contract_milestone_dates__is_worker_signature_completed_on_date") }}
-
-      - name: is_client_signature_completed_on_date
-        description: |
-          {{ doc("int_contract_milestone_dates__is_client_signature_completed_on_date") }}
-
-      - name: is_worker_invited_on_date
-        description: |
-          {{ doc("int_contract_milestone_dates__is_worker_invited_on_date") }}
-
-      - name: is_sign_up_completed_on_date
-        description: |
-          {{ doc("int_contract_milestone_dates__is_sign_up_completed_on_date") }}
-
-      - name: is_additional_docs_completed_on_date
-        description: |
-          {{ doc("int_contract_milestone_dates__is_additional_docs_completed_on_date") }}
-
-      - name: is_compliance_docs_completed_on_date
-        description: |
-          {{ doc("int_contract_milestone_dates__is_compliance_docs_completed_on_date") }}
-
-      - name: is_bank_details_completed_on_date
-        description: |
-          {{ doc("int_contract_milestone_dates__is_bank_details_completed_on_date") }}
-
-      - name: last_work_date
-        description: |
-          {{ doc("int_contract_milestone_dates__last_work_date") }}
-
-      - name: last_login_date
-        description: |
-          {{ doc("int_all_contracts_activity__last_login_date") }}
-
-      - name: is_last_day_of_login
-        description: |
-          {{ doc("int_all_contracts_activity__is_last_day_of_login") }}
-
-      - name: is_last_day_of_work
-        description: |
-          {{ doc("int_all_contracts_activity__is_last_day_of_work") }}
-
-      - name: organization_country_code
-        description: |
-          {{ doc("int_contracts__organization_country_code") }}
-
-      - name: worker_date_of_birth
-        description: |
-          {{ doc('deel_hr__hris_profiles__date_of_birth') }}
-
-      - name: worker_nationality
-        description: |
-          {{ doc("deel_public_hris_profiles__nationality") }}
+          {{ doc("int_contracts__last_payment_at") }}
 
       - name: is_first_day_of_payment
         description: |
@@ -335,4 +412,108 @@ models:
 
       - name: is_last_day_of_payment
         description: |
-          {{ doc("int_all_contracts_activity__is_last_day_of_payment") }}
+          {{ doc("int_all_contracts_activity__is_last_day_of_payment") }}      
+
+      - name: worker_date_of_birth
+        description: |
+          {{ doc('deel_hr__hris_profiles__date_of_birth') }}
+
+      - name: worker_nationality
+        description: |
+          {{ doc("deel_public_hris_profiles__nationality") }}      
+
+      - name: worker_name
+        description: |
+          {{ doc("int_all_contracts_activity__worker_name") }}
+
+      - name: worker_email
+        description: |
+          {{ doc("int_all_contracts_activity__worker_email") }}
+
+      - name: worker_country
+        description: |
+          {{ doc("int_all_contracts_activity__worker_country") }}
+
+      - name: client_name
+        description: |
+          {{ doc("int_all_contracts_activity__client_name") }}
+
+      - name: client_email
+        description: |
+          {{ doc("int_all_contracts_activity__client_email") }}
+
+      - name: client_country
+        description: |
+          {{ doc("int_all_contracts_activity__client_country") }}
+
+      - name: company_name
+        description: |
+          {{ doc("base_organization__name") }}
+
+      - name: hiring_country
+        description: |
+          {{ doc("int_all_contracts_activity__hiring_country") }}          
+
+      - name: organization_country_code
+        description: |
+          {{ doc("int_contracts__organization_country_code") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("int_golden_deel__company_size_segment") }}
+
+      - name: company_segment
+        description: |
+          {{ doc("int_golden_deel__company_segment") }}
+
+      - name: industry
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_industry") }}
+
+      - name: deel_hr_access_status_changed_at
+        description: |
+          {{ doc("base_organization__deel_hr_access_status_changed_at") }}
+
+      - name: org_first_payment_date
+        description: |
+          {{ doc("base_organization__first_payment_date") }}      
+
+      - name: account_owner_id
+        description: |
+          {{ doc("int_contracts__account_owner_id") }}
+
+      - name: account_owner_name
+        description: |
+          {{ doc("int_contracts__account_owner_name") }}
+
+      - name: account_owner_manager_name
+        description: |
+          {{ doc("int_contracts__account_owner_manager_name") }}
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+
+      - name: account_csm_segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}
+
+      - name: cs_customer_tier
+        description: |
+          {{ doc("base_organization__cs_customer_tier") }}
+
+      - name: csm_name
+        description: |
+          {{ doc("int_contracts__csm_name") }}
+
+      - name: csm_email
+        description: |
+          {{ doc("int_contracts__csm_email") }}      
+
+      - name: is_terminated
+        description: |
+          {{ doc("int_all_contracts_activity__is_terminated") }}                  
+
+      - name: is_termination_addressable
+        description: |
+          {{ doc("int_all_contracts_activity__is_termination_addressable") }}

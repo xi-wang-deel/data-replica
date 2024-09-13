@@ -76,3 +76,54 @@ Date when client signed the contract.
 Date when the employment finsihes. Only available for hris and gp contracts.
 {% enddocs %}
 
+{% docs int_contract_milestone_dates__is_contract_created %}
+Boolean indicating if the contract was created on a given date.
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__is_worker_signature_completed_on_date %}
+Boolean indicating if the contract was signed by the worker on a given date.
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__is_client_signature_completed_on_date %}
+Boolean indicating if the contract was signed by the client on a given date.
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__invitation_date %}
+Date when email invitation was sent to contract
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__sign_up_date %}
+Date when contract completed sign-up onboarding step
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__additional_docs_submitted_date %}
+Date when contract completed Additional Docs submission onboarding step
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__compliance_docs_submitted_date %}
+Date when contract completed Compliance docs submission onboarding step
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__bank_details_completed_date %}
+Date when contract completed Bank details submission onboarding step
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__is_worker_invited_on_date %}
+Boolean indicating if the contract was invited to Deel via email on a given date
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__is_sign_up_completed_on_date %}
+Boolean indicating if the contract completed the sign-up onboarding step on a given date.
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__is_additional_docs_completed_on_date %}
+Boolean indicating if the contract completed the Additional Docs Submission onboarding step on a given date.
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__is_compliance_docs_completed_on_date %}
+Boolean indicating if the contract contract completed the Compliance Docs Submission onboarding step on a given date.
+{% enddocs %}
+
+{% docs int_contract_milestone_dates__is_bank_details_completed_on_date %}
+Boolean indicating if the contract contract completed the Bank Details Submission onboarding step on a given date.
+{% enddocs %}
