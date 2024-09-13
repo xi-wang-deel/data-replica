@@ -61,7 +61,7 @@
   schedule_interval: '0 10 * * 1'
   channel: C06FPFFQKS9
   message: |
-    dbt runtime increases to review! cc: <@U03SVHG674M>, <@U03800LM7QD> 
+    dbt runtime increases to review! cc: <!subteam^S07LYSCM3PZ|dp-analytics-engineering>
       - Only considering increases over 25%, with a minimum runtime of 3 mins
   query_path: alert_queries/data_platform/dbt_worst_performers.sql
 
@@ -286,7 +286,7 @@
   schedule_interval: '10 11 * * *'
   channel: C06FPFFQKS9
   message: |
-    Core Revenue QC Check cc: <@U03SVHG674M>, <@U03800LM7QD>
+    Core Revenue QC Check cc: <!subteam^S07LYSCM3PZ|dp-analytics-engineering>
   query_path: alert_queries/data_platform/core_revenue_qc_comparison.sql
 
 - name: mischarged_orgs_with_percentage_based_pricing

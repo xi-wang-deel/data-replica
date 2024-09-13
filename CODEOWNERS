@@ -15,17 +15,17 @@
 /looker/models/people_analytics.model.lkml @elijah-evans-deel @marlon-moro-deel
 
 # All jira dbt model and looker changes require Javier approval
-/dbt/models/analytics/marts/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-/dbt/models/transformation/intermediate/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-/looker/views/dbt_jira/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-/looker/models/jira.model.lkml @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
+/dbt/models/analytics/marts/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
+/dbt/models/transformation/intermediate/ops/jira/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
+/looker/views/dbt_jira/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
+/looker/models/jira.model.lkml @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
 
 
 # All zendesk dbt model and looker changes require Javier approval
-/dbt/models/analytics/marts/ops/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-/dbt/models/transformation/intermediate/ops/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-/looker/views/dbt_zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
-/looker/models/zendesk.model.lkml @javier-gamboa-deel @trevor-pahigian-deel @elijah-evans-deel @hannah-webb-deel
+/dbt/models/analytics/marts/ops/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
+/dbt/models/transformation/intermediate/ops/zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
+/looker/views/dbt_zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
+/looker/models/zendesk.model.lkml @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
 
 
 # All staging dbt model changes to Vitally and Gainsight require Monika/Trevor approval
@@ -34,44 +34,44 @@
 
 
 # All dbt and looker model changes to Core require Trevor, Elijah, or Petter's approval
-/dbt/models/transformation/intermediate/core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
-/dbt/models/analytics/marts/core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
-/looker/views/dbt_core/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
-/looker/models/deel_core.model.lkml @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
+/dbt/models/transformation/intermediate/core/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
+/dbt/models/analytics/marts/core/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
+/looker/views/dbt_core/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
+/looker/models/deel_core.model.lkml @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 
 # All dbt and looker model changes to Product usage require Trevor, Elijah, or Maciej's approval
-dbt/models/transformation/intermediate/core/product_usage @trevor-pahigian-deel @elijah-evans-deel @maciej-szturo-deel
-dbt/models/analytics/marts/core/product_usage @trevor-pahigian-deel @elijah-evans-deel @maciej-szturo-deel
-looker/views/dbt_core/base/fact_organization_product_usage_daily.view.lkml @trevor-pahigian-deel @elijah-evans-deel @maciej-szturo-deel
-looker/views/dbt_core/refined/+fact_organization_product_usage_daily.view.lkml @trevor-pahigian-deel @elijah-evans-deel @maciej-szturo-deel
+dbt/models/transformation/intermediate/core/product_usage @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel
+dbt/models/analytics/marts/core/product_usage @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel
+looker/views/dbt_core/base/fact_organization_product_usage_daily.view.lkml @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel
+looker/views/dbt_core/refined/+fact_organization_product_usage_daily.view.lkml @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel
 
 # All dbt model changes to Amplitude intermediate tables require Trevor, Elijah or Petter's approval
-/dbt/models/transformation/intermediate/deel_growth/amplitude/ @trevor-pahigian-deel @elijah-evans-deel @petter-premberg-deel
+/dbt/models/transformation/intermediate/deel_growth/amplitude/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 
 
 # All invoice model changes require Trevor, Elijah, or Aaron's approval
-dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/transformation/intermediate/fintech/finance/int_fintech_child_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/analytics/marts/core/fact_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/transformation/intermediate/core/base_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/analytics/marts/fintech/payments/invoices/test_dim_invoice_child_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/analytics/marts/fintech/payments/invoices/test_dim_invoice_credit_notes.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/analytics/marts/fintech/payments/invoices/test_dim_invoice_payment_statements.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/analytics/marts/fintech/payments/invoices/test_dim_invoice_refund_statements.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/transformation/intermediate/fintech/payments/invoices/test_int_child_invoices.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/transformation/intermediate/fintech/payments/invoices/test_int_credit_notes.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/transformation/intermediate/fintech/payments/invoices/test_int_payment_statements.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
-dbt/models/transformation/intermediate/fintech/payments/invoices/test_int_refund_statements.sql @trevor-pahigian-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/transformation/staging/deel_public/stg_deel_public__invoice.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/transformation/intermediate/fintech/finance/int_fintech_child_invoices.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/analytics/marts/core/fact_invoices.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/transformation/intermediate/core/base_invoices.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/analytics/marts/fintech/payments/invoices/test_dim_invoice_child_invoices.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/analytics/marts/fintech/payments/invoices/test_dim_invoice_credit_notes.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/analytics/marts/fintech/payments/invoices/test_dim_invoice_payment_statements.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/analytics/marts/fintech/payments/invoices/test_dim_invoice_refund_statements.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/transformation/intermediate/fintech/payments/invoices/test_int_child_invoices.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/transformation/intermediate/fintech/payments/invoices/test_int_credit_notes.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/transformation/intermediate/fintech/payments/invoices/test_int_payment_statements.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
+dbt/models/transformation/intermediate/fintech/payments/invoices/test_int_refund_statements.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @aaron-hockey-deel
 
 # dim_contracts and int_contracts model changes require AE Contracts group approval
-/dbt/models/transformation/intermediate/contracts/int_contracts.sql @trevor-pahigian-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel
+/dbt/models/transformation/intermediate/contracts/int_contracts.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @isin-pesch-deel @mikael-alafriz-deel
 
 
 # All DBT Model changes to int_organization_deelhr_daily require Orest's approval
-/dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql @orest-tokovenko-deel @trevor-pahigian-deel @elijah-evans-deel
+/dbt/models/transformation/intermediate/core/activity_models/int_organization_deelhr_daily.sql @orest-tokovenko-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
 
 # All Sales Commission DBT models require Juliano or Floss's approval because this affects Commission reporting in Admin
-dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel @elijah-evans-deel @trevor-pahigian-deel
+dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel @elijah-evans-deel @trevor-pahigian-deel @thomas-couzineau-deel
 
 
 # All Looker view changes to EOR require EOR Data Analytics approval
@@ -83,15 +83,15 @@ dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel @elija
 /looker/views/dbt_contracts/refined/+dim_contracts.view.lkml @letsdeel/contracts-data-analytics
 
 # Github and Analytics Engineering Standards
-/standards/analytics_engineering/ @trevor-pahigian-deel @elijah-evans-deel
-/standards/github/ @trevor-pahigian-deel @elijah-evans-deel
+/standards/analytics_engineering/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/standards/github/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
 
 # Dbt Groups
-/dbt/models/groups.yml @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
+/dbt/models/groups.yml @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
 
 # All ad hoc sql queries, airflow notifications, and github actions require Data Platform approval
-/airflow/dags/sql/adhoc/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
-/airflow/dags/notifications/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
-/.github @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
-/airflow/dags/dbt_dags @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
-/orchestration/dbt_test @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @elijah-evans-deel
+/airflow/dags/sql/adhoc/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/airflow/dags/notifications/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/.github @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/airflow/dags/dbt_dags @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/orchestration/dbt_test @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
