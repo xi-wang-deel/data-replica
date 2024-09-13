@@ -71,7 +71,8 @@ final as (
         b.business_unit,
         b.new_revenue_type,
         b.revenue_category,
-        b.new_revenue_stream
+        b.new_revenue_stream,
+        b.governing_company
 
     from revenue as b
         left join first_deposit_or_payment_per_org as fdoppo

@@ -58,6 +58,7 @@ base as (
         rs.is_mrr,
         rs.is_arr,
         r.is_revenue_switched,
+        r.governing_company,
         count(*) over (partition by r.revenue_stream_id, to_char(r.revenue_date, 'YYYY-MM')) as rows_in_mth_per_rev_stream
     from
         {{ ref('int_revenue_union') }} as r
@@ -200,7 +201,8 @@ final as (
         rs.primary_product_code,
         rs.new_revenue_type,
         rs.revenue_category,
-        rs.new_revenue_stream
+        rs.new_revenue_stream,
+        b.governing_company
     from
         base as b
         left join fake_accounts_definition as fad

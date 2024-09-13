@@ -1926,7 +1926,8 @@ final as (
         end as arr_in_usd_new,
         rs.business_unit,
         rs.primary_product_code,
-        rs.new_revenue_type
+        rs.new_revenue_type,
+        rs.governing_company
     from
         revenue_union
         left join {{ ref('stg_deel_public__profile') }} as profile
