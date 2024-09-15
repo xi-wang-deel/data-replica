@@ -146,10 +146,25 @@ class AnonymizationOperator(BaseOperator):
         Helper function to recreate the rid columns in the mapping table
         """
         queries = []
-        table_empty = execute_query(
-            f"select count(*) = 0 as table_empty from {table_name}", warehouse=WAREHOUSE,
-            returns_results=True,
-        )[0]["TABLE_EMPTY"]
+        short_table_name = table_name.split(".")[-1]
+        table_empty = False
+        table_exist_query = f"""
+            select
+                count(*) > 0 as table_exist
+            from {RAW_DB}.information_schema.tables
+            where lower(table_schema) = lower('{self.schema_name}')
+            and lower(table_name) = lower('{short_table_name}')
+            """
+
+        table_exist = execute_query(
+            table_exist_query, warehouse=WAREHOUSE, returns_results=True,
+        )[0]["TABLE_EXIST"]
+
+        if table_exist:
+            table_empty = execute_query(
+                f"select count(*) = 0 as table_empty from {table_name}", warehouse=WAREHOUSE,
+                returns_results=True,
+            )[0]["TABLE_EMPTY"]
 
         if table_empty:
             """
@@ -189,8 +204,10 @@ class AnonymizationOperator(BaseOperator):
         for col, data_type in mapping_cols.items():
             queries.append(f"alter table {self.table_mapping} add column if not exists {col} {data_type}")
 
-        queries.extend(self._recreate_rid_cols_queries(self.table_mapping))
+        alter_rid_cols_queries = self._recreate_rid_cols_queries(self.table_mapping)
         execute_query(queries)
+        if alter_rid_cols_queries:
+            execute_query(alter_rid_cols_queries)
     log.info("mapping tables created successfully")
 
     def _load_raw_mapping_table(self) -> None:
@@ -435,8 +452,10 @@ class AnonymizationOperator(BaseOperator):
             for col in self.custom_column_list:
                 queries.append(f"alter table {self.table_anon} add column if not exists {col} VARCHAR")
 
-        queries.extend(self._recreate_rid_cols_queries(self.table_anon))
+        alter_rid_cols_queries = self._recreate_rid_cols_queries(self.table_anon)
         execute_query(queries, warehouse=WAREHOUSE)
+        if alter_rid_cols_queries:
+            execute_query(alter_rid_cols_queries, warehouse=WAREHOUSE)
         log.info(f"creating anon table for {self.full_table_name.lower()} successful")
 
     def _load_anon_table(self) -> None:
