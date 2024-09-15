@@ -141,6 +141,28 @@ class AnonymizationOperator(BaseOperator):
         self._test_anonymization()
         self.apply_data_masking()
 
+    def _recreate_rid_cols_queries(self, table_name) -> None:
+        """
+        Helper function to recreate the rid columns in the mapping table
+        """
+        queries = []
+        table_empty = execute_query(
+            f"select count(*) = 0 as table_empty from {table_name}", warehouse=WAREHOUSE,
+            returns_results=True,
+        )[0]["TABLE_EMPTY"]
+
+        if table_empty:
+            """
+            if the table has just been created , all RID columns need to be varchars
+            in SF you cannot convert some columns to varchars, such as variants. We therefore drop and recreate them
+            """
+            log.info("recreating rid columns")
+            for col in self.cols_with_policy:
+                queries.append(f"alter table {table_name} drop column {col}")
+                queries.append(f"alter table {table_name} add column {col} VARCHAR")
+
+        return queries
+
     def _create_raw_mapping_table(self) -> None:
         """
         create a mapping table, use the same table structure but add columns for the mapping
@@ -167,6 +189,7 @@ class AnonymizationOperator(BaseOperator):
         for col, data_type in mapping_cols.items():
             queries.append(f"alter table {self.table_mapping} add column if not exists {col} {data_type}")
 
+        queries.extend(self._recreate_rid_cols_queries(self.table_mapping))
         execute_query(queries)
     log.info("mapping tables created successfully")
 
@@ -244,6 +267,7 @@ class AnonymizationOperator(BaseOperator):
             "table_mapping": self.table_mapping,
             "mapping_table_col_names": self.mapping_table_col_names,
             "custom_columns": self.custom_columns,
+            "custom_column_list": self.custom_column_list,
             "secure_policies": self.secure_policies,
         }
         create_mapping_temp_template = Template(
@@ -255,13 +279,18 @@ class AnonymizationOperator(BaseOperator):
                     {%- endfor %}
                     {%- for col in cols_with_policy %}
                         temp_df.{{ col }},
-                        main.{{ col }} as {{ col }}_unhashed,
                     {%- endfor %}
-                    {%- for col in table_col_names if col not in cols_with_policy and col not in primary_keys %}
-                        main.{{ col }},
+                    {%- for col in table_col_names if col not in primary_keys %}
+                        {%- if col in cols_with_policy %}
+                            main.{{ col }} as {{ col }}_unhashed,
+                        {%- else %}
+                            main.{{ col }},
+                        {%- endif %}
                     {%- endfor %}
                     {%- for col in custom_columns %}
-                        {%- if col.policy not in secure_policies %}
+                        {%- if col.policy in secure_policies %}
+                            {{ col.sql }} as {{ col.name }}_unhashed,
+                        {%- else %}
                             {{ col.sql }} as {{ col.name }},
                         {%- endif %}
                     {%- endfor %}
@@ -406,6 +435,7 @@ class AnonymizationOperator(BaseOperator):
             for col in self.custom_column_list:
                 queries.append(f"alter table {self.table_anon} add column if not exists {col} VARCHAR")
 
+        queries.extend(self._recreate_rid_cols_queries(self.table_anon))
         execute_query(queries, warehouse=WAREHOUSE)
         log.info(f"creating anon table for {self.full_table_name.lower()} successful")
 

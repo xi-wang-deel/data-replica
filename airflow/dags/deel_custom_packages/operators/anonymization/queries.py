@@ -111,6 +111,8 @@ class AnonQueries():
                 {%- endfor %}
             where
                 (main._fivetran_synced > mapping._fivetran_synced or mapping._fivetran_synced is null)
+                order by main._fivetran_synced
+                limit 500000
             """
         )
 
