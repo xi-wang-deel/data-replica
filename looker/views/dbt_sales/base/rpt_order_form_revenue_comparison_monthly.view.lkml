@@ -13,7 +13,7 @@ view: rpt_order_form_revenue_comparison_monthly {
 ## Owner:Thomas Chan ;;
 ## Created date: 2024-08-13;;
 ## Updated date: 2024-08-14;;
-## Description: For each expected revenue by primary product, compares revenue actuals each month.;;
+## Description: For each committed revenue by primary product, compares revenue actuals each month.;;
 
 #}
 
@@ -55,31 +55,31 @@ view: rpt_order_form_revenue_comparison_monthly {
     description: ""
   }
 
-  dimension: expected_monthly_recurring_revenue {
+  dimension: committed_monthly_recurring_revenue {
     hidden: yes
     type: string
-    sql: ${TABLE}.expected_monthly_recurring_revenue ;;
-    description: "Expected recurring revenue this month."
+    sql: ${TABLE}.committed_monthly_recurring_revenue ;;
+    description: "Committed recurring revenue this month."
   }
 
-  dimension: expected_one_time_revenue {
+  dimension: committed_one_time_revenue {
     hidden: yes
     type: number
-    sql: ${TABLE}.expected_one_time_revenue ;;
-    description: "Expected one-time revenue this month."
+    sql: ${TABLE}.committed_one_time_revenue ;;
+    description: "Committed one-time revenue this month."
   }
 
-  dimension: expected_revenue {
+  dimension: committed_revenue {
     hidden: yes
     type: string
-    sql: ${TABLE}.expected_revenue ;;
-    description: "Total expected revenue (recurring and one-time) this month."
+    sql: ${TABLE}.committed_revenue ;;
+    description: "Total committed revenue (recurring and one-time) this month."
   }
 
-  dimension: expected_primary_recurring_quantity {
+  dimension: committed_primary_recurring_quantity {
     hidden: yes
     type: string
-    sql: ${TABLE}.expected_primary_recurring_quantity ;;
+    sql: ${TABLE}.committed_primary_recurring_quantity ;;
     description: ""
   }
 
@@ -90,39 +90,39 @@ view: rpt_order_form_revenue_comparison_monthly {
     description: ""
   }
 
-  dimension: revenue_actuals {
+  dimension: net_realized_commitment {
     hidden: yes
     type: string
-    sql: ${TABLE}.revenue_actuals ;;
-    description: "Reported Revenue for Primary Products only."
+    sql: ${TABLE}.net_realized_commitment ;;
+    description: "Reported Revenues for Primary Products only."
   }
 
-  dimension: realized_revenue {
+  dimension: gross_realized_commitment {
     hidden: yes
     type: string
-    sql: ${TABLE}.realized_revenue ;;
-    description: "Revenue Actuals capped at Expected Revenue."
+    sql: ${TABLE}.gross_realized_commitment ;;
+    description: "Net Realized Commitment capped at Committed Revenue."
   }
 
-  dimension: under_realized_revenue {
+  dimension: under_realized_commitment {
     hidden: yes
     type: string
-    sql: ${TABLE}.under_realized_revenue ;;
-    description: "Expected Revenue minus Realized Revenue."
+    sql: ${TABLE}.under_realized_commitment ;;
+    description: "Committed Revenue minus Gross Realized Commitment."
   }
 
-  dimension: over_realized_revenue {
+  dimension: over_realized_commitment {
     hidden: yes
     type: string
-    sql: ${TABLE}.over_realized_revenue ;;
-    description: "If Revenue Actual is greater than Expected Revenue, then it’s Revenue Actuals minus Expected Revenue."
+    sql: ${TABLE}.over_realized_commitment ;;
+    description: "If Net Realized Commitment is greater than Committed Revenue, then it is Net Realized Commitment minus Committed Revenue."
   }
 
-  dimension: expected_revenue_with_no_comparison {
+  dimension: committed_no_comparison {
     hidden: yes
     type: string
-    sql: ${TABLE}.expected_no_comparison ;;
-    description: "Expected Revenue that does not have a Revenue Actuals comparison."
+    sql: ${TABLE}.committed_no_comparison ;;
+    description: "Committed Revenue that does not have a Net Realized Revenue comparison."
   }
 
 #}
@@ -133,67 +133,68 @@ view: rpt_order_form_revenue_comparison_monthly {
 
 #{
 
-  measure: sum_expected_monthly_recurring_revenue {
+  measure: sum_committed_monthly_recurring_revenue {
     type: sum
-    sql: ${expected_monthly_recurring_revenue} ;;
+    sql: ${committed_monthly_recurring_revenue} ;;
     value_format_name: usd_0
-    description: "Expected recurring revenue this month."
+    description: "Committed recurring revenue this month."
   }
 
-  measure: sum_expected_one_time_revenue {
+  measure: sum_committed_one_time_revenue {
     type: sum
-    sql: ${expected_one_time_revenue} ;;
+    sql: ${committed_one_time_revenue} ;;
     value_format_name: usd_0
-    description: "Expected one-time revenue this month."
+    description: "Committed one-time revenue this month."
   }
 
-  measure: sum_expected_revenue {
+  measure: sum_committed_revenue {
     type: sum
-    sql: ${expected_revenue} ;;
+    sql: ${committed_revenue} ;;
     value_format_name: usd_0
-    description: "Total expected revenue (recurring and one-time) this month."
+    description: "Total committed revenue (recurring and one-time) this month."
   }
 
-  measure: sum_expected_primary_recurring_quantity {
+  measure: sum_committed_primary_recurring_quantity {
     type: sum
-    sql: ${expected_primary_recurring_quantity} ;;
+    sql: ${committed_primary_recurring_quantity} ;;
     value_format_name: decimal_0
-    description: "Expected quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
+    description: "Committed quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
   }
 
-  measure: sum_revenue_actuals {
+  measure: sum_net_realized_commitment {
     type: sum
-    sql: ${revenue_actuals} ;;
+    sql: ${net_realized_commitment} ;;
     value_format_name: usd_0
-    description: "Reported Revenue for Primary Products only."
+    description: "Reported Revenues for Primary Products only."
   }
 
-  measure: sum_realized_revenue {
+  measure: sum_gross_realized_commitment {
     type: sum
-    sql: ${realized_revenue} ;;
+    sql: ${gross_realized_commitment} ;;
     value_format_name: usd_0
-    description: "Revenue Actuals capped at Expected Revenue."
+    description: "Net Realized Commitment capped at Committed Revenue."
   }
 
-  measure: sum_under_realized_revenue {
+  measure: sum_under_realized_commitment {
     type: sum
-    sql: ${under_realized_revenue} ;;
+    sql: ${under_realized_commitment} ;;
     value_format_name: usd_0
-    description: "Expected Revenue minus Realized Revenue."
+    description: "Committed Revenue minus Gross Realized Commitment."
   }
 
-  measure: sum_over_realized_revenue {
+  measure: sum_over_realized_commitment {
     type: sum
-    sql: ${over_realized_revenue} ;;
+    sql: ${over_realized_commitment} ;;
     value_format_name: usd_0
-    description: "If Revenue Actual is greater than Expected Revenue, then it’s Revenue Actuals minus Expected Revenue."
+    description: "If Net Realized Commitment is greater than Committed Revenue, then it is Net Realized Commitment minus Committed Revenue."
   }
 
-  measure: sum_expected_revenues_with_no_comparison {
+  measure: sum_committed_no_comparison {
     type: sum
-    sql: ${expected_revenue_with_no_comparison} ;;
+    sql: ${committed_no_comparison} ;;
     value_format_name: usd_0
-    description: "Expected Revenue that does not have a Revenue Actuals comparison."
+    label: "Sum Committed Revenue With No Comparison"
+    description: "Committed Revenue that does not have a Net Realized Commitment comparison."
   }
 
 #}

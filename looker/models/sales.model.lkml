@@ -228,6 +228,12 @@ explore: order_form_line_items {
     relationship: many_to_one
     sql_on: ${order_form_line_items.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
   }
+
+  join: salesforce_opportunity_line_items {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${order_form_line_items.line_item_id} = ${salesforce_opportunity_line_items.line_item_id};;
+  }
 }
 
 explore: order_form_line_items_monthly {
@@ -245,6 +251,12 @@ explore: order_form_line_items_monthly {
     type: left_outer
     relationship: many_to_one
     sql_on: ${order_form_line_items_monthly.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  }
+
+  join: salesforce_opportunity_line_items {
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${order_form_line_items_monthly.line_item_id} = ${salesforce_opportunity_line_items.line_item_id};;
   }
 }
 

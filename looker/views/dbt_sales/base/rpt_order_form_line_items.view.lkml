@@ -101,6 +101,19 @@ view: rpt_order_form_line_items {
     description: ""
   }
 
+  dimension_group: signed {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.signed_at ;;
+    description: "Salesforce Order Form signed date. For admin-only order forms, this is the OF start date."
+  }
+
   dimension: line_item_id {
     primary_key: yes
     type: string
@@ -188,28 +201,28 @@ view: rpt_order_form_line_items {
     description: ""
   }
 
-  dimension: expected_quantity {
+  dimension: committed_quantity {
     hidden: yes
     type: string
-    sql: ${TABLE}.expected_quantity ;;
+    sql: ${TABLE}.committed_quantity ;;
     description: "Listed quantity in the opportunity line item. For recurring line items, this is the monthly quantity. Not available for admin-only order forms."
   }
 
-  dimension: expected_revenue_start_month {
+  dimension: committed_revenue_start_month {
     type: date
-    sql: ${TABLE}.expected_revenue_start_month ;;
+    sql: ${TABLE}.committed_revenue_start_month ;;
     description: ""
   }
 
-  dimension: expected_revenue_end_month {
+  dimension: committed_revenue_end_month {
     type: date
-    sql: ${TABLE}.expected_revenue_end_month ;;
+    sql: ${TABLE}.committed_revenue_end_month ;;
     description: ""
   }
 
-  dimension: is_expected_revenue_now {
+  dimension: is_committed_revenue_now {
     type: yesno
-    sql: ${TABLE}.is_expected_revenue_now ;;
+    sql: ${TABLE}.is_committed_revenue_now ;;
     description: "Yes/no for whether we expect revenue from this line item this month."
   }
 
@@ -219,32 +232,39 @@ view: rpt_order_form_line_items {
     description: "Yes/No for whether this product is a recurring."
   }
 
-  dimension: expected_monthly_recurring_revenue {
+  dimension: committed_monthly_recurring_revenue {
     hidden: yes
-    type: string
-    sql: ${TABLE}.expected_monthly_recurring_revenue ;;
+    type: number
+    sql: ${TABLE}.committed_monthly_recurring_revenue ;;
     description: ""
   }
 
-  dimension: expected_recurring_revenue {
+  dimension: committed_annual_recurring_revenue {
     hidden: yes
     type: number
-    sql: ${TABLE}.expected_recurring_revenue ;;
-    description: "Total expected recurring revenue between the expected revenue start month and end month."
-  }
-
-  dimension: expected_one_time_revenue {
-    hidden: yes
-    type: number
-    sql: ${TABLE}.expected_one_time_revenue ;;
+    sql: ${TABLE}.committed_annual_recurring_revenue ;;
     description: ""
   }
 
-  dimension: expected_revenue {
+  dimension: committed_recurring_revenue {
     hidden: yes
     type: number
-    sql: ${TABLE}.expected_revenue ;;
-    description: "Total expected revenue (recurring and one-time) from the full duration of this line item."
+    sql: ${TABLE}.committed_recurring_revenue ;;
+    description: "Total committed recurring revenue between the committed revenue start month and end month."
+  }
+
+  dimension: committed_one_time_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.committed_one_time_revenue ;;
+    description: ""
+  }
+
+  dimension: committed_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.committed_revenue ;;
+    description: "Total committed revenue (recurring and one-time) from the full duration of this line item."
   }
 
   dimension: quantity_type {
@@ -253,72 +273,61 @@ view: rpt_order_form_line_items {
     description: "'primary_recurring' for the main products that drive the seat-based pricing. 'secondary_recurring' for add-on products. 'one-time' for one-time products."
   }
 
-  dimension: expected_primary_recurring_quantity {
+  dimension: committed_primary_recurring_quantity {
     hidden: yes
-    type: string
-    sql: ${TABLE}.expected_primary_recurring_quantity ;;
-    description: "Expected quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
+    type: number
+    sql: ${TABLE}.committed_primary_recurring_quantity ;;
+    description: "Committed quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
   }
 
-  # dimension: year_1_expected_monthly_recurring_revenue {
-  #   type: string
-  #   sql: ${TABLE}.year_1_expected_monthly_recurring_revenue ;;
-  #   description: ""
-  # }
+  dimension: year_1_committed_quantity {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.year_1_committed_quantity ;;
+    description: ""
+  }
 
-  # dimension: year_1_expected_recurring_revenue {
-  #   type: number
-  #   sql: ${TABLE}.year_1_expected_recurring_revenue ;;
-  #   description: ""
-  # }
+  dimension: year_1_committed_monthly_recurring_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.year_1_committed_monthly_recurring_revenue ;;
+    description: ""
+  }
 
-  # dimension: year_1_expected_one_time_revenue {
-  #   type: number
-  #   sql: ${TABLE}.year_1_expected_one_time_revenue ;;
-  #   description: ""
-  # }
+  dimension: year_1_committed_annual_recurring_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.year_1_committed_annual_recurring_revenue ;;
+    description: ""
+  }
 
-  # dimension: year_1_expected_revenue {
-  #   type: number
-  #   sql: ${TABLE}.year_1_expected_revenue ;;
-  #   description: ""
-  # }
+  dimension: year_1_committed_recurring_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.year_1_committed_recurring_revenue ;;
+    description: ""
+  }
 
-  # dimension: year_1_expected_primary_recurring_quantity {
-  #   type: string
-  #   sql: ${TABLE}.year_1_expected_primary_recurring_quantity ;;
-  #   description: ""
-  # }
+  dimension: year_1_committed_one_time_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.year_1_committed_one_time_revenue ;;
+    description: ""
+  }
 
-  # dimension: year_final_expected_monthly_recurring_revenue {
-  #   type: string
-  #   sql: ${TABLE}.year_final_expected_monthly_recurring_revenue ;;
-  #   description: ""
-  # }
+  dimension: year_1_committed_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.year_1_committed_revenue ;;
+    description: ""
+  }
 
-  # dimension: year_final_expected_recurring_revenue {
-  #   type: number
-  #   sql: ${TABLE}.year_final_expected_recurring_revenue ;;
-  #   description: ""
-  # }
-
-  # dimension: year_final_expected_one_time_revenue {
-  #   type: number
-  #   sql: ${TABLE}.year_final_expected_one_time_revenue ;;
-  #   description: ""
-  # }
-
-  # dimension: year_final_expected_revenue {
-  #   type: number
-  #   sql: ${TABLE}.year_final_expected_revenue ;;
-  #   description: ""
-  # }
-
-  # dimension: year_final_expected_primary_recurring_quantity {
-  #   type: string
-  #   sql: ${TABLE}.year_final_expected_primary_recurring_quantity ;;
-  #   description: ""
-  # }
+  dimension: year_1_committed_primary_recurring_quantity {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.year_1_committed_primary_recurring_quantity ;;
+    description: ""
+  }
 
 #}
 
@@ -327,52 +336,117 @@ view: rpt_order_form_line_items {
 ##################
 
 #{
-  measure: sum_expected_quantity {
+
+  measure: sum_committed_quantity {
     type: sum
-    sql: ${expected_quantity} ;;
+    sql: ${committed_quantity} ;;
     value_format_name: decimal_0
     group_label: "Line Item Metrics"
     description: "Listed quantity in the opportunity line item. For recurring line items, this is the monthly quantity. Not available for admin-only order forms."
   }
 
-  measure: sum_expected_monthly_recurring_revenue {
+  measure: sum_committed_monthly_recurring_revenue {
     type: sum
-    sql: ${expected_monthly_recurring_revenue} ;;
+    sql: ${committed_monthly_recurring_revenue} ;;
     value_format_name: usd_0
     group_label: "Line Item Metrics"
-    description: "Expected recurring revenue for each month."
+    description: "Committed recurring revenue for each month."
   }
 
-  measure: sum_expected_recurring_revenue {
+  measure: sum_committed_annual_recurring_revenue {
     type: sum
-    sql: ${expected_recurring_revenue} ;;
+    sql: ${committed_annual_recurring_revenue} ;;
     value_format_name: usd_0
     group_label: "Line Item Metrics"
-    description: "Total expected recurring revenue between the expected revenue start month and end month."
+    description: "Committed ARR. Equal to MRR * 12."
   }
 
-  measure: sum_expected_one_time_revenue {
+  measure: sum_committed_recurring_revenue {
     type: sum
-    sql: ${expected_one_time_revenue} ;;
+    sql: ${committed_recurring_revenue} ;;
+    value_format_name: usd_0
+    group_label: "Line Item Metrics"
+    description: "Total committed recurring revenue between the committed revenue start month and end month."
+  }
+
+  measure: sum_committed_one_time_revenue {
+    type: sum
+    sql: ${committed_one_time_revenue} ;;
     value_format_name: usd_0
     group_label: "Line Item Metrics"
   }
 
-  measure: sum_expected_revenue {
+  measure: sum_committed_revenue {
     type: sum
-    sql: ${expected_revenue} ;;
+    sql: ${committed_revenue} ;;
     value_format_name: usd_0
     group_label: "Line Item Metrics"
-    description: "Total expected revenue (recurring and one-time) from the full duration of this line item."
+    description: "Total committed revenue (recurring and one-time) from the full duration of this line item."
   }
 
-  measure: sum_expected_primary_recurring_quantity {
+  measure: sum_committed_primary_recurring_quantity {
     type: sum
-    sql: ${expected_primary_recurring_quantity} ;;
+    sql: ${committed_primary_recurring_quantity} ;;
     value_format_name: decimal_0
     group_label: "Line Item Metrics"
-    description: "Expected quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
+    description: "Committed quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
   }
+
+  measure: sum_year_1_committed_quantity {
+    type: sum
+    sql: ${year_1_committed_quantity} ;;
+    value_format_name: decimal_0
+    group_label: "Year 1 Metrics"
+    description: "Year 1 listed quantity in the opportunity line item. For recurring line items, this is the monthly quantity. Not available for admin-only order forms."
+  }
+
+  measure: sum_year_1_committed_monthly_recurring_revenue {
+    type: sum
+    sql: ${year_1_committed_monthly_recurring_revenue} ;;
+    value_format_name: usd_0
+    group_label: "Year 1 Metrics"
+    description: "Committed recurring revenue for each month in Year 1."
+  }
+
+  measure: sum_year_1_committed_annual_recurring_revenue {
+    type: sum
+    sql: ${year_1_committed_annual_recurring_revenue} ;;
+    value_format_name: usd_0
+    group_label: "Year 1 Metrics"
+    description: "Committed ARR in Year 1. Equal to MRR * 12."
+  }
+
+  measure: sum_year_1_committed_recurring_revenue {
+    type: sum
+    sql: ${year_1_committed_recurring_revenue} ;;
+    value_format_name: usd_0
+    group_label: "Year 1 Metrics"
+    description: "Total committed recurring revenue in Year 1."
+  }
+
+  measure: sum_year_1_committed_one_time_revenue {
+    type: sum
+    sql: ${year_1_committed_one_time_revenue} ;;
+    value_format_name: usd_0
+    group_label: "Year 1 Metrics"
+  }
+
+  measure: sum_year_1_committed_revenue {
+    type: sum
+    sql: ${year_1_committed_revenue} ;;
+    value_format_name: usd_0
+    group_label: "Year 1 Metrics"
+    description: "Total committed revenue (recurring and one-time) in Year 1."
+  }
+
+  measure: sum_year_1_committed_primary_recurring_quantity {
+    type: sum
+    sql: ${year_1_committed_primary_recurring_quantity} ;;
+    value_format_name: decimal_0
+    group_label: "Year 1 Metrics"
+    description: "Committed quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
+  }
+
 #}
 
 }

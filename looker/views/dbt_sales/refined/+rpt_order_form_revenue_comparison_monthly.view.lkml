@@ -42,18 +42,18 @@ view: +rpt_order_form_revenue_comparison_monthly {
 
 #{
 
-  measure: pct_actuals_to_expected_revenue {
+  measure: pct_net_realized_commitment {
     type: number
     value_format_name: percent_0
-    sql: ${sum_revenue_actuals} / NULLIF(${sum_expected_revenue}, 0) ;;
-    description: "Sum Revenue Actuals divided by Sum Expected Revenue."
+    sql: ${sum_net_realized_commitment} / NULLIF(${sum_committed_revenue}, 0) ;;
+    description: "Sum Net Realized Commitment divided by Sum Committed Revenue."
   }
 
-  measure: pct_realized_to_expected_revenue {
+  measure: pct_gross_realized_commitment {
     type: number
     value_format_name: percent_0
-    sql: ${sum_realized_revenue} / NULLIF(${sum_expected_revenue}, 0) ;;
-    description: "Sum Realized Revenue divided by Sum Expected Revenue."
+    sql: ${sum_gross_realized_commitment} / NULLIF(${sum_committed_revenue}, 0) ;;
+    description: "Sum Gross Realized Commitment divided by Sum Committed Revenue."
   }
 
 #}

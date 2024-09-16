@@ -127,25 +127,25 @@ view: rpt_order_form_line_items_monthly {
     description: ""
   }
 
-  dimension: expected_monthly_recurring_revenue {
-    hidden: yes
-    type: string
-    sql: ${TABLE}.expected_monthly_recurring_revenue ;;
-    description: "Expected recurring revenue this month."
-  }
-
-  dimension: expected_one_time_revenue {
+  dimension: committed_monthly_recurring_revenue {
     hidden: yes
     type: number
-    sql: ${TABLE}.expected_one_time_revenue ;;
-    description: "Expected one-time revenue this month."
+    sql: ${TABLE}.committed_monthly_recurring_revenue ;;
+    description: "Committed recurring revenue this month."
   }
 
-  dimension: expected_revenue {
+  dimension: committed_one_time_revenue {
     hidden: yes
-    type: string
-    sql: ${TABLE}.expected_revenue ;;
-    description: "Total expected revenue (recurring and one-time) this month."
+    type: number
+    sql: ${TABLE}.committed_one_time_revenue ;;
+    description: "Committed one-time revenue this month."
+  }
+
+  dimension: committed_revenue {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.committed_revenue ;;
+    description: "Total committed revenue (recurring and one-time) this month."
   }
 
   dimension: quantity_type {
@@ -154,17 +154,17 @@ view: rpt_order_form_line_items_monthly {
     description: "'primary_recurring' for the main products that drive the seat-based pricing. 'secondary_recurring' for add-on products. 'one-time' for one-time products."
   }
 
-  dimension: expected_primary_recurring_quantity {
+  dimension: committed_primary_recurring_quantity {
     hidden: yes
-    type: string
-    sql: ${TABLE}.expected_primary_recurring_quantity ;;
-    description: "Expected quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
+    type: number
+    sql: ${TABLE}.committed_primary_recurring_quantity ;;
+    description: "Committed quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
   }
 
-  dimension: expected_quantity {
+  dimension: committed_quantity {
     hidden: yes
-    type: string
-    sql: ${TABLE}.expected_quantity ;;
+    type: number
+    sql: ${TABLE}.committed_quantity ;;
     description: "Listed quantity in the opportunity line item. For recurring line items, this is the monthly quantity. Not available for admin-only order forms."
   }
 
@@ -176,37 +176,37 @@ view: rpt_order_form_line_items_monthly {
 
 #{
 
-  measure: sum_expected_monthly_recurring_revenue {
+  measure: sum_committed_monthly_recurring_revenue {
     type: sum
-    sql: ${expected_monthly_recurring_revenue} ;;
+    sql: ${committed_monthly_recurring_revenue} ;;
     value_format_name: usd_0
-    description: "Expected recurring revenue this month."
+    description: "Committed recurring revenue this month."
   }
 
-  measure: sum_expected_one_time_revenue {
+  measure: sum_committed_one_time_revenue {
     type: sum
-    sql: ${expected_one_time_revenue) ;;
+    sql: ${committed_one_time_revenue} ;;
     value_format_name: usd_0
-    description: "Expected one-time revenue this month."
+    description: "Committed one-time revenue this month."
   }
 
-  measure: sum_expected_revenue {
+  measure: sum_committed_revenue {
     type: sum
-    sql: ${expected_revenue} ;;
+    sql: ${committed_revenue} ;;
     value_format_name: usd_0
-    description: "Total expected revenue (recurring and one-time) this month."
+    description: "Total committed revenue (recurring and one-time) this month."
   }
 
-  measure: sum_expected_primary_recurring_quantity {
+  measure: sum_committed_primary_recurring_quantity {
     type: sum
-    sql: ${expected_primary_recurring_quantity} ;;
+    sql: ${committed_primary_recurring_quantity} ;;
     value_format_name: decimal_0
-    description: "Expected quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
+    description: "Committed quantity, only for the main products that drive seat pricing. See 'Quantity Type' field. Not available for admin-only order forms."
   }
 
-  measure: sum_expected_quantity {
+  measure: sum_committed_quantity {
     type: sum
-    sql: ${expected_quantity} ;;
+    sql: ${committed_quantity} ;;
     value_format_name: decimal_0
     description: "Listed quantity in the opportunity line item. For recurring line items, this is the monthly quantity. Not available for admin-only order forms."
   }
