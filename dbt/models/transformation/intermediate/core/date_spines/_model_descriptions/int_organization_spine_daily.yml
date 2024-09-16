@@ -5,7 +5,7 @@ models:
     config:
       group: data_platform
     description: |
-      This model provides a spine for organization monthly activity models. A record will represent an organization, a business unit, and a month.
+      This model provides a spine for organization daily activity models. A record will represent an organization, a business unit, and a day.
     columns:
       - name: unique_key
         description: |
