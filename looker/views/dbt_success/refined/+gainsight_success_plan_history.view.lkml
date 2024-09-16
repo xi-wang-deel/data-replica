@@ -1,6 +1,6 @@
-include: "/looker/views/dbt_success/base/fact_success_plan_daily.view.lkml"
+include: "/looker/views/dbt_success/base/gainsight_success_plan_history.view.lkml"
 
-view: +fact_success_plan_daily {
+view: +gainsight_success_plan_history {
 
 # #####################
 # MEASURES
@@ -9,7 +9,7 @@ view: +fact_success_plan_daily {
 #{
 
   measure: count_success_plan {
-    group_label: "SP Measures"
+    group_label: "Success Plan Measures"
     type: count_distinct
     sql: ${success_plan_id};;
     description: "Count distinct success plans"
