@@ -14,6 +14,8 @@ with final as (
         id as organization_id,
         creatorid as creator_profile_id,
         public_id as organization_uuid,
+        deel_it_agreement_id,
+        deel_it_activated_by as deel_it_activated_by_id,
 
         -- Strings
         name,
@@ -26,6 +28,7 @@ with final as (
         financial_poc_email,
         eor_early_invoice_currency,
         screening_status,
+        deel_it_status,
 
         -- Numbers
         eor_deposit_months,
@@ -66,6 +69,7 @@ with final as (
         -- Dates
 
         -- Timestamps
+        deel_it_activated_at,
         max_eor_overdue_invoice_due_at,
         min_eor_overdue_invoice_due_at,
         eor_early_invoice_enabled_at,

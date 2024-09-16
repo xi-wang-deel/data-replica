@@ -190,3 +190,19 @@ Timestamp when the whitelabel feature was enabled.
 Boolean whether the whitelabel feature is enabled.  
 Whitelabel is about offering aspects of the Deel platform whitelabelled, enabling staffing agencies, talent marketplaces, and enterprises to quickly offer global employment capabilities to their clients.
 {% enddocs %}
+
+{% docs deel_public_organization__deel_it_agreement_id %}
+Id of associated File of the Deel IT agreement
+{% enddocs %}
+
+{% docs deel_public_organization__deel_it_activated_by_id %}
+User id of the person that activated Deel IT, reference to the user table
+{% enddocs %}
+
+{% docs deel_public_organization__deel_it_status %}
+Status of the deel it (pending_sync, enabled, disabled)
+{% enddocs %}
+
+{% docs deel_public_organization__deel_it_activated_at %}
+Timestamp identifying when Deel IT was activated
+{% enddocs %}

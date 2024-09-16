@@ -277,6 +277,8 @@ final as (
         base_organization.sf_main_poc_id,
         base_organization.organization_payment_terms_id,
         base_organization.slack_channel_id,
+        base_organization.deel_it_agreement_id,
+        base_organization.deel_it_activated_by_id,
 
         -- Strings
         base_organization.name,
@@ -482,6 +484,7 @@ final as (
         base_organization.is_whitelabel_enabled,
         ios.has_enabled_milestone_due_date_reminder,
         ios.has_enabled_payg_due_date_reminder,
+        base_organization.deel_it_status,
 
         -- Booleans - Product Interest
         base_organization.has_product_interest,
@@ -567,6 +570,7 @@ final as (
         base_organization.insights_enabled_at, --null if insights were enabled before 2024 Feb 28
         base_organization.default_insights_enabled_at,
         base_organization.whitelabel_enabled_at,
+        base_organization.deel_it_activated_at,
 
         -- Timestamps - Integrations
         connected_integrations.min_not_deleted_integration_installed_at,

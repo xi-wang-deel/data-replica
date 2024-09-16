@@ -497,6 +497,8 @@ final as (
         org.organization_id,
         org.organization_uuid,
         org.creator_profile_id,
+        org.deel_it_agreement_id,
+        org.deel_it_activated_by_id,
         aopt.organization_payment_terms_id,
         salesforce_accounts.account_id,
         salesforce_accounts.owner_id,
@@ -512,6 +514,7 @@ final as (
         org.legal_company_name_clean,
         org.domain,
         org.type,
+        org.deel_it_status,
         org_admins.organization_admin_emails,
         org_team_managers.team_manager_emails,
         coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
@@ -707,6 +710,7 @@ final as (
         aopt.netx_terms_created_at,
 
         -- Timestamps - Product Activation
+        org.deel_it_activated_at,
         pa.deel_hr_last_enabled_at,
         pa.global_payroll_last_enabled_at,
         pa.deel_plugins_last_enabled_at,

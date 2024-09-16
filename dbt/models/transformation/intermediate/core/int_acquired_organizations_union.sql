@@ -24,7 +24,10 @@ deel_orgs as (
         organization_id,
         organization_uuid,
         creator_profile_id,
+        deel_it_agreement_id,
+        deel_it_activated_by_id,
         name,
+        deel_it_status,
         extracted_legal_company_name as legal_company_name,
         replace(
             replace(
@@ -74,7 +77,8 @@ deel_orgs as (
         whitelabel_enabled_at,
         eor_early_invoice_enabled_at,
         created_at,
-        insights_enabled_at
+        insights_enabled_at,
+        deel_it_activated_at
     from
         {{ ref('stg_deel_public__organizations') }}
 
@@ -86,7 +90,10 @@ final as (
         organization_id,
         null as organization_uuid,
         null as creator_profile_id,
+        null as deel_it_agreement_id,
+        null as deel_it_activated_by_id,
         name,
+        null as deel_it_status,
         name as legal_company_name,
         name as legal_company_name_clean,
         extracted_domain as domain,
@@ -131,7 +138,8 @@ final as (
         null as whitelabel_enabled_at,
         null as eor_early_invoice_enabled_at,
         to_timestamp_tz(created_at) as created_at,
-        null as insights_enabled_at
+        null as insights_enabled_at,
+        null as deel_it_activated_at
     from hofy_orgs
 
     union all
@@ -140,7 +148,10 @@ final as (
         organization_id,
         organization_uuid,
         creator_profile_id,
+        deel_it_agreement_id,
+        deel_it_activated_by_id,
         name,
+        deel_it_status,
         legal_company_name,
         legal_company_name_clean,
         domain,
@@ -185,7 +196,8 @@ final as (
         whitelabel_enabled_at,
         eor_early_invoice_enabled_at,
         created_at,
-        insights_enabled_at
+        insights_enabled_at,
+        deel_it_activated_at
     from deel_orgs
 
 )

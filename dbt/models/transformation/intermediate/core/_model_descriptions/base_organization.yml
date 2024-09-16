@@ -654,3 +654,19 @@ models:
       - name: slack_node
         description: |
           {{ doc("stg_deel_public__organization_slack_settings__slack_node") }}
+
+      - name: deel_it_agreement_id
+        description: |
+          {{ doc("deel_public_organization__deel_it_agreement_id") }}
+
+      - name: deel_it_activated_by_id
+        description: |
+          {{ doc("deel_public_organization__deel_it_activated_by_id") }}
+
+      - name: deel_it_status
+        description: |
+          {{ doc("deel_public_organization__deel_it_status") }}
+
+      - name: deel_it_activated_at
+        description: |
+          {{ doc("deel_public_organization__deel_it_activated_at") }}
