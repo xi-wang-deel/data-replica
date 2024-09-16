@@ -18,9 +18,9 @@ of_primary_products_rollup as (
         organization_id,
         organization_name,
         primary_product_code,
-        sum(expected_monthly_recurring_revenue) as expected_monthly_recurring_revenue,
-        sum(expected_one_time_revenue) as expected_one_time_revenue,
-        sum(expected_revenue) as expected_revenue,
+        sum(committed_monthly_recurring_revenue) as committed_monthly_recurring_revenue,
+        sum(committed_one_time_revenue) as committed_one_time_revenue,
+        sum(committed_revenue) as committed_revenue,
         sum(expected_primary_recurring_quantity) as expected_primary_recurring_quantity
     from of_line_items_monthly
     group by all
@@ -73,11 +73,11 @@ final as (
                 )
             )
                 then coalesce(rppm.total_revenue, missing_rm.total_revenue, 0)
-        end as revenue_actuals,
-        least(ppm.expected_revenue, revenue_actuals) as realized_revenue,
-        greatest(ppm.expected_revenue - revenue_actuals, 0) as under_realized_revenue,
-        greatest(revenue_actuals - ppm.expected_revenue, 0) as over_realized_revenue,
-        case when revenue_actuals is null then ppm.expected_revenue end as expected_no_comparison
+        end as net_realized_commitment,
+        least(ppm.committed_revenue, net_realized_commitment) as gross_realized_commitment,
+        greatest(ppm.committed_revenue - net_realized_commitment, 0) as under_realized_commitment,
+        greatest(net_realized_commitment - ppm.committed_revenue, 0) as over_realized_commitment,
+        case when net_realized_commitment is null then ppm.committed_revenue end as committed_no_comparison
 
     from of_primary_products_monthly as ppm
         left join revenues_primary_products_monthly as rppm

@@ -22,7 +22,8 @@ prepaid_billing_order_cost as (
 ),
 
 salesforce_opportunity as (
-    select * from {{ ref('salesforce_opportunities') }}
+    select *
+    from {{ ref('salesforce_opportunities') }}
 ),
 
 salesforce_opportunity_line_item as (
@@ -50,6 +51,23 @@ admin_order_form_mapping as (
     select * from {{ ref('admin_order_form_mapping') }}
 ),
 
+stg_salesforce_deel__opportunities_daily as (
+    select *
+    from {{ ref('stg_salesforce_deel__opportunities_daily') }}
+),
+
+sfdc_sign_date as ( -- Gets the signature date - Uses daily snapshots for fallback
+    select
+        od.id as opportunity_id,
+        coalesce(min(so.order_form_signed_date), min(od.partition_date)) as signed_at
+    from stg_salesforce_deel__opportunities_daily as od
+        left join salesforce_opportunity as so
+            on od.id = so.opportunity_id
+    where od.deal_room_status_c = 'WON'
+    group by 1
+),
+
+
 /*=============================================ADMIN SOURCE============================================*/
 admin_prepaid_contracts as ( -- Retrieves prepaid contracts from admin not found in SFDC
     select
@@ -60,6 +78,7 @@ admin_prepaid_contracts as ( -- Retrieves prepaid contracts from admin not found
         cc.sync_reference as opportunity_id,
         cc.start_date::date as contract_start_date,
         cc.end_date::date as contract_end_date,
+        cc.start_date::date as signed_at,
 
         cc.prepaid_amount_total::number as prepaid_amount_total,
         nullif(oc.cost_amount_eor::number, 0) as eor,
@@ -118,6 +137,7 @@ admin_contracts_unpivot as ( -- Unpivot admin products
 
         contract_start_date,
         contract_end_date,
+        signed_at,
         ceil(datediff('month', contract_start_date, contract_end_date) / 12) as contract_length_years,
 
         contract_start_date as of_product_start_date,
@@ -150,6 +170,7 @@ admin_contracts_yearly as (
         a.prepaid_contract_id,
         a.client_billing_entity_id,
         a.opportunity_id,
+        a.signed_at,
         concat(a.source, '-', a.prepaid_contract_id, '-', a.primary_product_code, '-year-', y.year) as line_item_id,
         dateadd(year, y.year - 1, a.of_product_start_date) as product_start_date,
         least(a.of_product_end_date, product_start_date + interval '1 year' - interval '1 day') as product_end_date,
@@ -181,6 +202,7 @@ admin_of_line_items as (
         acy.line_item_id,
         null as product_code,
         null as product_name,
+        acy.signed_at,
         acy.product_start_date,
         acy.product_end_date,
         acy.product_year,
@@ -224,6 +246,7 @@ sfdc_of_line_items as (
         oli.line_item_id,
         oli.product_code,
         p2.product_name,
+        sd.signed_at,
         oli.order_form_start_date as product_start_date,
         oli.order_form_end_date as product_end_date,
         coalesce(regexp_replace(oli.order_form_year, '[^0-9]'), 1)::int as product_year, -- Assumes year 1 when year not assigned as product_year,
@@ -246,12 +269,12 @@ sfdc_of_line_items as (
          */
         case
             when count_opportunity_id_used_min_1 = 1
-                then oli.dealhub_quantity
+                then oli.line_item_quantity
             when ccli.primary_product_percentage is not null
-                then oli.dealhub_quantity * ccli.primary_product_percentage
+                then oli.line_item_quantity * ccli.primary_product_percentage
             when
                 sum(coalesce(ccli.primary_product_percentage, 0)) over (partition by cc.opportunity_id, coalesce(p.primary_product_code, 'other')) = 0
-                then oli.dealhub_quantity / count_opportunity_id_used_min_1
+                then oli.line_item_quantity / count_opportunity_id_used_min_1
             else 0
         end as quantity,
 
@@ -289,6 +312,8 @@ sfdc_of_line_items as (
             on cc.organization_id = do.organization_id
         left join salesforce_user as account_owner
             on a.account_owner_id = account_owner.user_id
+        left join sfdc_sign_date as sd
+            on oli.opportunity_id = sd.opportunity_id
 
     where
         -- either the opp is already getting synced, or we have a closed won opp for an org with no OFs
@@ -312,28 +337,35 @@ union_sources as (
 /*=============================================CALCULATE METRICS============================================*/
 final as (
     select
-        * exclude (total_amount, quantity),
+        * exclude (total_amount, quantity, calculated_product_duration_months),
 
         quantity as expected_quantity,
 
         case
+            when product_code = 'GP End of the Year Report' then 1
+            else calculated_product_duration_months
+        end as adj_calculated_product_duration_months,
+        adj_calculated_product_duration_months as calculated_product_duration_months,
+
+        case
             when product_code = 'GP End of the Year Report' then date_from_parts(year(product_start_date), 12, 1)
             else date_trunc(month, coalesce(product_start_date, first_invoice_date))
-        end as expected_revenue_start_month,
+        end as committed_revenue_start_month,
 
         case -- revenue is included in this final month
-            when product_code = 'GP End of the Year Report' then expected_revenue_start_month
-            when product_end_date is null then expected_revenue_start_month
+            when product_code = 'GP End of the Year Report' then committed_revenue_start_month
+            when product_end_date is null then committed_revenue_start_month
             else date_trunc(month, dateadd(month, product_duration_months, product_start_date)) - interval '1 month'
-        end as expected_revenue_end_month,
+        end as committed_revenue_end_month,
 
-        date_trunc(month, current_date()) between expected_revenue_start_month and expected_revenue_end_month as is_expected_revenue_now,
+        date_trunc(month, current_date()) between committed_revenue_start_month and committed_revenue_end_month as is_committed_revenue_now,
 
-        calculated_product_duration_months > 1 as is_recurring,
-        iff(is_recurring, total_amount / product_duration_months, 0) as expected_monthly_recurring_revenue,
+        adj_calculated_product_duration_months > 1 as is_recurring,
+        iff(is_recurring, total_amount / product_duration_months, 0) as committed_monthly_recurring_revenue,
+        committed_monthly_recurring_revenue * 12 as committed_annual_recurring_revenue,
         iff(is_recurring, total_amount, 0) as expected_recurring_revenue,
-        iff(is_recurring, 0, total_amount) as expected_one_time_revenue,
-        total_amount as expected_revenue,
+        iff(is_recurring, 0, total_amount) as committed_one_time_revenue,
+        total_amount as committed_revenue,
 
         case
             when product_code in (
@@ -354,19 +386,12 @@ final as (
         case when quantity_type = 'primary_recurring' then quantity end as expected_primary_recurring_quantity,
 
         -- for ease of querying
-        case when product_year = 1 then expected_monthly_recurring_revenue end as year_1_expected_monthly_recurring_revenue,
+        case when product_year = 1 then committed_monthly_recurring_revenue end as year_1_committed_monthly_recurring_revenue,
+        case when product_year = 1 then committed_annual_recurring_revenue end as year_1_committed_annual_recurring_revenue,
         case when product_year = 1 then expected_recurring_revenue end as year_1_expected_recurring_revenue,
-        case when product_year = 1 then expected_one_time_revenue end as year_1_expected_one_time_revenue,
-        case when product_year = 1 then expected_revenue end as year_1_expected_revenue,
-        case when product_year = 1 then expected_primary_recurring_quantity end as year_1_expected_primary_recurring_quantity,
-
-        case when product_year = order_form_duration_years then expected_monthly_recurring_revenue end
-            as year_final_expected_monthly_recurring_revenue,
-        case when product_year = order_form_duration_years then expected_recurring_revenue end as year_final_expected_recurring_revenue,
-        case when product_year = order_form_duration_years then expected_one_time_revenue end as year_final_expected_one_time_revenue,
-        case when product_year = order_form_duration_years then expected_revenue end as year_final_expected_revenue,
-        case when product_year = order_form_duration_years then expected_primary_recurring_quantity end
-            as year_final_expected_primary_recurring_quantity
+        case when product_year = 1 then committed_one_time_revenue end as year_1_committed_one_time_revenue,
+        case when product_year = 1 then committed_revenue end as year_1_committed_revenue,
+        case when product_year = 1 then expected_primary_recurring_quantity end as year_1_expected_primary_recurring_quantity
 
     from union_sources
 )

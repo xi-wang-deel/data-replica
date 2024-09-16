@@ -33,17 +33,18 @@ final as (
         li.product_year,
         li.primary_product_code,
         li.is_recurring,
-        li.expected_monthly_recurring_revenue,
-        li.expected_one_time_revenue,
-        li.expected_monthly_recurring_revenue + li.expected_one_time_revenue as expected_revenue,
+        li.committed_monthly_recurring_revenue,
+        li.committed_one_time_revenue,
+        li.committed_monthly_recurring_revenue + li.committed_one_time_revenue as committed_revenue,
         li.quantity_type,
         li.expected_primary_recurring_quantity,
-        li.expected_quantity
+        li.expected_quantity,
+        li.signed_at
     from of_line_items as li
         left join month_array as ma
             on
-                li.expected_revenue_start_month <= ma.reporting_month
-                and li.expected_revenue_end_month >= ma.reporting_month
+                li.committed_revenue_start_month <= ma.reporting_month
+                and li.committed_revenue_end_month >= ma.reporting_month
 )
 
 select *
