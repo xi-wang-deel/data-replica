@@ -2,10 +2,6 @@
 
 # int_gainsight_success_plan
 
-{% docs int_gainsight_success_plan__gs_manager_id %}
-Gainsight manager id.
-{% enddocs %}
-
 {% docs int_gainsight_success_plan__owner_email %}
 Gainsight user email of the success plan owner.
 {% enddocs %}

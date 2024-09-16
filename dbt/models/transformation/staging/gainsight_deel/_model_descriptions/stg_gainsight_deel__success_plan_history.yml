@@ -9,7 +9,12 @@ models:
 
     columns:
       - name: unique_key
-        description: "Unique key"
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan_history__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: partition_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan_history__partition_date") }}

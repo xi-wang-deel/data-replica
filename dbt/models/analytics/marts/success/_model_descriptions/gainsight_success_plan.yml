@@ -9,7 +9,8 @@ models:
 
     columns:
       - name: success_plan_id
-        description: ""
+        description: |
+          { doc("stg_gainsight_deel__success_plan__success_plan_id") }}
         data_tests:
           - unique
           - not_null

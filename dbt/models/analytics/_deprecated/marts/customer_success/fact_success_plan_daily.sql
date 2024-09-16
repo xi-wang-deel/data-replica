@@ -5,7 +5,8 @@
     materialized = 'table',
     schema = 'success',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    tags = ['gainsight']
+    tags = ['gainsight'],
+    enabled = false
   )
 }}
 
