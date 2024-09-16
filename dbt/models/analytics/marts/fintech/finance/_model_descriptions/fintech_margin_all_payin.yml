@@ -83,3 +83,15 @@ models:
       - name: fintech_revenue_usd
         description: |
           {{ doc("fintech_margin_payin__fintech_revenue_usd") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("stg_deel_public__invoice__issued_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("fintech_margin_payin___fivetran_synced") }}

@@ -40,6 +40,7 @@ with withdrawals as (
         paid_at,
         created_at,
         updated_at,
+        _fivetran_synced,
         rates
     from {{ ref('stg_deel_public__withdrawal') }}
 ),
@@ -146,6 +147,7 @@ joined_decorated as (
         -- Timestamps
         fco.first_ever_failed_cancelled_at,
         fpa.first_ever_paid_at
+
     from
         withdrawals as w
         left join transactions as t
@@ -244,7 +246,8 @@ final as (
         j.created_at,
         j.updated_at,
         j.first_ever_failed_cancelled_at,
-        j.first_ever_paid_at
+        j.first_ever_paid_at,
+        j._fivetran_synced
 
         -- Semi-structured data
     from

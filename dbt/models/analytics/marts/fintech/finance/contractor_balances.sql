@@ -62,7 +62,8 @@ int_transactions as (-- fact_transaction
         currency,
         amount,
         amount_usd,
-        created_at
+        created_at,
+        _fivetran_synced
 
     from {{ ref('int_transactions') }}
 ),
@@ -439,7 +440,8 @@ base_contractors_balance as (
         -- Timestamps
         cb.created_at,
         cb.paid_at,
-        dp.profile_blocked_at
+        dp.profile_blocked_at,
+        ft._fivetran_synced
 
     from contractor_balances_with_consecutive_negative_balance_counter as cb
         inner join contractor_profiles as cpl
@@ -597,7 +599,8 @@ final as (
         -- Timestamps
         cb.created_at,
         cb.paid_at,
-        cb.profile_blocked_at
+        cb.profile_blocked_at,
+        cb._fivetran_synced
 
         -- Semi-structured data
     from base_contractors_balance as cb

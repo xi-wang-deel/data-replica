@@ -112,5 +112,6 @@ Boolean to check if abs(payment_amount_usd + settlement_amount_usd - total_fees_
 Checks if refund invoice has a incoming financial transaction
 {% enddocs %}
 
-{% docs fintech_margin_refund_payin__ %}
+{% docs fintech_margin_refund_payin___fivetran_synced %}
+Timestamp of when the record was synced via Fivetran, from base_invoices
 {% enddocs %}

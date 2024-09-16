@@ -155,7 +155,8 @@ fact_invoices as (
             when pg.organization_id is not null then 'pay_group'
             else 'deel_external'
         end as deel_organization_type,
-        ci.sum_child_invoice_amount_usd
+        ci.sum_child_invoice_amount_usd,
+        i._fivetran_synced
 
     from {{ ref('base_invoices') }} as i
         left join base_client_balance_transactions as bc
@@ -483,7 +484,8 @@ final as (
         sr.shield_invoice_paid_at,
         t.transaction_created_at,
         t.reconciled_at,
-        i.money_received_at
+        i.money_received_at,
+        i._fivetran_synced
 
     from
         fact_invoices as i
@@ -612,5 +614,6 @@ select
     shield_invoice_paid_at,
     transaction_created_at,
     reconciled_at,
-    money_received_at
+    money_received_at,
+    _fivetran_synced
 from final

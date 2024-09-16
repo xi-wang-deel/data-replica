@@ -608,6 +608,10 @@ models:
         description: |
           {{ doc("base_invoices__first_frontend_pending_at") }}
 
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__invoice___fivetran_synced") }}          
+
       - name: user_rates
         description: |
           {{ doc("stg_deel_public__invoice__user_rates") }}

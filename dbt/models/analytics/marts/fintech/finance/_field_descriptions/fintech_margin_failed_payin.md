@@ -72,3 +72,7 @@ date timestamp of transaction payin
 {% docs fintech_margin_failed_payin__payout_created_at %}
 date timestamp of transaction payout
 {% enddocs %}
+
+{% docs fintech_margin_failed_payin___fivetran_synced %}
+Timestamp of when the record was synced via Fivetran, from base_invoices
+{% enddocs %}

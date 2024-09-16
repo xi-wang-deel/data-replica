@@ -27,7 +27,10 @@ with final as ( --union paid + processing + refund invoices
         late_payment_fee_revenue_usd,
         service_fees_revenue_usd,
         shield_revenue_usd,
-        fintech_revenue_usd
+        fintech_revenue_usd,
+        issued_at,
+        paid_at,
+        _fivetran_synced
 
     from {{ ref('fintech__margin_payin') }}
     where
@@ -54,7 +57,11 @@ with final as ( --union paid + processing + refund invoices
         0 as late_payment_fee_revenue_usd,
         0 as service_fees_revenue_usd,
         0 as shield_revenue_usd,
-        fintech_revenue_usd as fintech_revenue_usd
+        fintech_revenue_usd as fintech_revenue_usd,
+        issued_at,
+        paid_at,
+        _fivetran_synced
+
     from {{ ref('fintech_margin_refund_payin') }}
     -- duplications may happen due to issues in the TMS reconciliation process
     -- This model aims to replicate revenue reported by main revenue dashboards, so it's necessary to remove all duplications from it

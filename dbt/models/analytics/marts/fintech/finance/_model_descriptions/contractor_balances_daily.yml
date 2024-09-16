@@ -59,3 +59,7 @@ models:
       - name: balance_date
         description: |
           {{ doc("contractor_balances_daily__balance_date") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("contractor_balances___fivetran_synced") }}          

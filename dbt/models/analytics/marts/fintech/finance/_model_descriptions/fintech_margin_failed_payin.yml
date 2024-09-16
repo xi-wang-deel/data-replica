@@ -87,3 +87,8 @@ models:
       - name: payout_created_at
         description: |
           {{ doc("fintech_margin_failed_payin__payout_created_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("fintech_margin_failed_payin___fivetran_synced") }}          
+          

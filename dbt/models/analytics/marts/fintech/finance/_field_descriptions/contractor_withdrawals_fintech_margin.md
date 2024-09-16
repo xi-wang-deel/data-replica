@@ -282,3 +282,7 @@ Date of withdrawal, as per platfrom. It is only informed for Deel Card
 {% docs contractor_withdrawals_fintech_margin__tms_transaction_date %}
 Date of withdrawal, as per TMS
 {% enddocs %}
+
+{% docs contractor_withdrawals_fintech_margin___fivetran_synced %}
+Timestamp of when the record was synced via Fivetran, from fact_withdrawals
+{% enddocs %}

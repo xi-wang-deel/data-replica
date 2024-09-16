@@ -137,7 +137,11 @@ models:
 
       - name: paid_at
         description: |
-          {{ doc("contractor_balances__paid_at") }}                    
+          {{ doc("contractor_balances__paid_at") }}
+
+      - name: fivetran_synced
+        description: |
+          {{ doc("contractor_balances___fivetran_synced") }}          
 
       - name: profile_blocked_at
         description: |

@@ -108,6 +108,7 @@ base_invoices as (
         i.is_parent_invoice,
         i.issued_at,
         i.paid_at,
+        i._fivetran_synced,
         coalesce(bc.invoice_deposit_refund_from_client_balance_usd, 0) as deposit_refund_from_client_balance_usd,
         coalesce(bc.invoice_deposit_refund_from_client_balance, 0) as deposit_refund_from_client_balance,
         coalesce(bc.invoice_refund_from_client_balance_usd, 0) as refund_from_client_balance_usd,
@@ -212,10 +213,10 @@ final as (
 
         -- Dates
         i.issued_at,
-        i.paid_at
+        i.paid_at,
 
         -- Timestamps
-
+        i._fivetran_synced
         -- Semi-structured data
     from
         base_invoices as i

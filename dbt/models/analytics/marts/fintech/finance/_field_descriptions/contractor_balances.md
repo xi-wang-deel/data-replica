@@ -138,3 +138,7 @@ Pay-out withdrawal: Withdrawal paid_at.
 {% docs contractor_balances__profile_blocked_at %}
 Timestamp when the contractor profile was blocked
 {% enddocs %}
+
+{% docs contractor_balances___fivetran_synced %}
+Timestamp of when the record was synced via Fivetran, from int_transactions
+{% enddocs %}

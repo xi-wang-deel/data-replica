@@ -265,3 +265,7 @@ Date of payment, as per platform
 {% docs fintech_margin_payin__payment_method %}
 Payment methods include client_balance, stripe_card, go_cardless, transferwise, mercury_wire, internal, pay_pal, coinbase, brex, bt_pay_pal, bank_transfer, bt_card, stripe_ach, stripe_bacs_debitgo_cardless_becs and stripe_sepa_debit
 {% enddocs %}
+
+{% docs fintech_margin_payin___fivetran_synced %}
+Timestamp of when the record was synced via Fivetran, from base_invoices
+{% enddocs %}

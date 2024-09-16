@@ -18,7 +18,9 @@ with pool as (
         t.direction,
         i.invoice_id,
         i.status,
-        t.created_at
+        t.created_at,
+        t.uploaded_at
+
     from {{ ref('int_treasury_transactions') }} as t
         left join {{ ref('int_treasury_reconciliations') }} as r
             on r.reconciliation_id = t.reconciliation_id
@@ -58,8 +60,10 @@ final as (
         -- Booleans
         -- Dates
         ins.created_at as payin_created_at,
-        outs.created_at as payout_created_at
-    -- Timestamps
+        outs.created_at as payout_created_at,
+
+        -- Timestamps
+        ins.uploaded_at
     from pool as ins
         left join pool as outs
             on

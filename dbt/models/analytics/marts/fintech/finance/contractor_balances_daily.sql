@@ -19,7 +19,8 @@ base_balances as ( -- table of transactions & profile balances from 2022-01-01
         cumulative_sum_amount_local_currency,
         paid_at,
         date_trunc('day', paid_at) as paid_date,
-        is_eod_balance
+        is_eod_balance,
+        _fivetran_synced
 
     from {{ ref('contractor_balances') }}
     where paid_at >= '2022-01-01'
@@ -84,7 +85,8 @@ balances_eod_fix as ( -- filling contractor balances with previous balance for d
             over (partition by dd.profile_id, dd.transaction_currency order by dd.date asc)
             as lead_balance_eod_lc,
         coalesce(base.cumulative_sum_amount_local_currency, lead_balance_eod_lc) as balance_eod_lc,
-        dd.min_date
+        dd.min_date,
+        base._fivetran_synced
 
     from base_dates_profiles as dd
         left join base_balances as base
@@ -104,6 +106,7 @@ balances_eod_count_positive_days as ( --calculate the count of days contractor h
         balance_eod_lc,
         date as balance_date,
         min_date,
+        _fivetran_synced,
 
         lead(balance_eod_lc) over (partition by profile_id, transaction_currency order by balance_date asc) as lead_balance_lc,
         lag(balance_eod_lc) over (partition by profile_id, transaction_currency order by balance_date asc) as lag_balance_lc,
@@ -132,6 +135,7 @@ base_final as (
         bc.balance_eod_usd,
         bc.balance_eod_lc,
         bc.transaction_currency,
+        bc._fivetran_synced,
         bw.last_initial_withdrawal_currency,
         {{ generate_admin_link('user', 'bc.profile_id') }} as admin_link_to_profile,
         last_day(bc.balance_date) = bc.balance_date as is_last_day_month,
@@ -193,8 +197,9 @@ select
     is_deel_internal,
 
     -- Dates
-    balance_date
+    balance_date,
 
     -- Timestamps
+    _fivetran_synced
 
 from base_final

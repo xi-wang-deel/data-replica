@@ -312,3 +312,7 @@ models:
       - name: paid_at
         description: |
           {{ doc("fintech_margin_payin__paid_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("fintech_margin_payin___fivetran_synced") }}

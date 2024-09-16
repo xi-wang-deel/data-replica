@@ -231,6 +231,7 @@ base_invoices as ( --select child invoices
         i.issued_at,
         i.paid_at,
         i.type,
+        i._fivetran_synced,
 
         bc.contract_aggregation,
         bc.eor_contracts_exclusivity_end,
@@ -478,7 +479,8 @@ final as (
         -- Dates
         -- Timestamps
         i.issued_at,
-        i.paid_at
+        i.paid_at,
+        i._fivetran_synced
         -- Semi-structured data
 
     from

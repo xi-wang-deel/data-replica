@@ -232,3 +232,7 @@ models:
       - name: paid_at
         description: |
           {{ doc("stg_deel_public__invoice__paid_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("fintech_margin_refund_payin___fivetran_synced") }}          

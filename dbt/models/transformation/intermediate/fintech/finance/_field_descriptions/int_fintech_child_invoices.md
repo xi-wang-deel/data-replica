@@ -176,7 +176,10 @@ This is why the management fee of invoices issued within the exclusivity period 
 The eor_exclusivity_fee_lc is the management_fee in USD from the invoice hourly report
 {% enddocs %}
 
-
 {% docs int_fintech_child_invoices__is_eor_contract_partner %}
 When eor_type = 'Partner' there's a revenue share between deel and the partner.
+{% enddocs %}
+
+{% docs int_fintech_child_invoices___fivetran_synced %}
+Timestamp of when the record was synced via Fivetran, from base_invoices
 {% enddocs %}

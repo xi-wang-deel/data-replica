@@ -90,7 +90,8 @@ with final as (
         -- Dates
         -- Timestamps
         issued_at,
-        paid_at
+        paid_at,
+        _fivetran_synced
         -- Semi-structured data
     from {{ ref('int_fintech_child_invoices') }}
 )

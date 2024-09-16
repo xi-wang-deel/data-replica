@@ -785,7 +785,9 @@ final as (
         eps.updated_at as first_processing_at_status, -- Todo: remove _status suffix
         efps.updated_at as first_frontend_pending_at,
         to_date(sfsr.period_id, 'yyyy-mm') as saas_fee_service_report_period,
-        iff(i._fivetran_deleted = true, i._fivetran_synced, i.deleted_at) as deleted_at
+        iff(i._fivetran_deleted = true, i._fivetran_synced, i.deleted_at) as deleted_at,
+        i._fivetran_synced
+
     from
         invoices as i
         left join invoices as root
@@ -1102,6 +1104,7 @@ select
     first_child_due_date,
     first_processing_at_status,
     first_frontend_pending_at,
+    _fivetran_synced,
 
     -- Semi-structured data
     user_rates,

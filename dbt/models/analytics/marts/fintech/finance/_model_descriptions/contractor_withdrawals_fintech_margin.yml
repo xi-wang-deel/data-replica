@@ -288,3 +288,8 @@ models:
       - name: reconciled_at
         description: |
           {{ doc("treasury_int_treasury_reconciliations__reconciled_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("contractor_withdrawals_fintech_margin___fivetran_synced") }}          
+          

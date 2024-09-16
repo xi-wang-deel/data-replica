@@ -237,7 +237,8 @@ fact_withdrawals as (
         transaction_amount as withdrawal_amount,
         withdrawal_amount_usd as withdrawal_amount_usd,
         created_at,
-        paid_at
+        paid_at,
+        _fivetran_synced
 
     from {{ ref('fact_withdrawals') }} --to be referenced to transformation model
     where
@@ -478,7 +479,8 @@ final as (
         w.paid_at as withdrawal_paid_at,
         cards.created_at as cards_transaction_created_at,
         t.created_at as tms_transaction_date,
-        t.reconciled_at
+        t.reconciled_at,
+        w._fivetran_synced
 
         -- Semi-structured data
     from
