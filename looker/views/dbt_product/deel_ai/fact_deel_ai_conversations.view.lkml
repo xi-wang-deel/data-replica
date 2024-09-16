@@ -498,6 +498,21 @@ sql_table_name:
     description: "Flags if the first message in the conversation was an escalation request to a support agent."
   }
 
+  dimension: is_support_suggested_by_ai {
+    type: yesno
+    group_label: "Chat Support Dimensions"
+    sql: ${TABLE}.is_support_suggested_by_ai ;;
+    description: "Flags if the conversation was suggested by AI to escalate."
+  }
+
+  dimension: is_support_suggestion_accepted {
+    type: yesno
+    group_label: "Chat Support Dimensions"
+    sql: ${TABLE}.is_support_suggestion_accepted ;;
+    description: "Flags if user accepts the suggestion to escalate to a support agent."
+  }
+
+
 #################
 #--- MEASURES ---#
 #################
@@ -736,6 +751,7 @@ sql_table_name:
   measure: count_abandoned_conversations {
     type: count_distinct
     sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
     filters: [chat_support_conversation_status: "abandoned"]
     description: " Count of conversations abandoned by users when AI is asking clarification questions"
     drill_fields: [detail*]
@@ -744,8 +760,27 @@ sql_table_name:
   measure: count_resolved_conversations {
     type: count_distinct
     sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
     filters: [chat_support_conversation_status: "resolved"]
     description: " Count of conversations resolved by AI without tickets created and escalated requested"
+    drill_fields: [detail*]
+  }
+
+  measure: count_support_suggested_by_ai_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
+    filters: [is_support_suggested_by_ai: "yes"]
+    description: " Count of conversations where AI has suggested to escalate"
+    drill_fields: [detail*]
+  }
+
+  measure: count_support_suggestion_accepted_conversations {
+    type: count_distinct
+    sql: ${conversation_id} ;;
+    group_label: "Chat Support Metrics"
+    filters: [is_support_suggestion_accepted: "yes"]
+    description: " Count of conversations where user accepts the suggestion to escalate to a support agent"
     drill_fields: [detail*]
   }
 
