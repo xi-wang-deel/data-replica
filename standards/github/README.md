@@ -32,7 +32,7 @@ Before you push your local commits to the remote branch and open a Pull Request,
 
 * For DBT changes, you should **always** build changes locally with a dbt build command
 * After you validate your DBT changes, you should execute the local test suite
-  * Run `run_local_tests --parse` from any directory to execute the local test suite
+* Run `run_local_tests --parse` from any directory to execute the local test suite
 
 For more details on installation and the different checks we include, [see here](../../orchestration/local_test_suite/README.md).
 

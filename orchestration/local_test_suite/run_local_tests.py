@@ -53,8 +53,9 @@ def main():
     command.extend(['--dbt-dir', dbt_dir])
 
     try:
-        # Run the bash script
-        subprocess.run(command, check=True)
+        # Bash script needs to be executed from data/ directory in order for paths in local_test_suite.sh to be found
+        data_dir = os.path.abspath(os.path.join(dbt_dir, os.pardir))
+        subprocess.run(command, check=True, cwd=data_dir)
     except subprocess.CalledProcessError as e:
         print(f"Error running the bash script: {e}")
         sys.exit(1)

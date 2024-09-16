@@ -11,7 +11,7 @@ The requirements for the local test suite are auto installed via the `makefile`,
 If you need to install the requirements manually, follow these steps from your terminal:
 1. Navigate to `/data`
 2. Run `pip install -e .`
-3. Now you can run `run_local_tests` from the `/data` directory
+3. You can run `run_local_tests` from anywhere within the `/data` repository
 
 Note, some of our tests require an updated manifest. If you have not built all models locally, utilize `run_local_tests --parse` to first update the manifest before execution of the tests.
 
