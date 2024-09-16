@@ -1,0 +1,152 @@
+version: 2
+
+models:
+  - name: stg_deel_public__gp_invoice_inputs
+    config:
+      group: payroll
+    description: |
+      Stg model with global payroll cycle inputs to calculate invoice fees to be paid to Deel
+    columns:
+      - name: gp_invoice_inputs_id
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__gp_invoice_inputs_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__legal_entity_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__public_id") }}
+
+      - name: global_payroll_monthly_fees_id
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__global_payroll_monthly_fees_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__payroll_event_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__invoice_id") }}
+
+      - name: updated_by
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__updated_by") }}
+
+      - name: funding_amount_currency
+        description: |
+          {{ doc("stg_deel_public__funding_amount_currency") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__status") }}
+
+      - name: reason_for_changes
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__reason_for_changes") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__payroll_event_type") }}
+
+      - name: medical_visits
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__medical_visits") }}
+
+      - name: total_employees
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__total_employees") }}
+
+      - name: work_visas
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__work_visas") }}
+
+      - name: employee_agreements
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__employee_agreements") }}
+
+      - name: new_reports_and_modifications
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__new_reports_and_modifications") }}
+
+      - name: meal_vouchers
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__meal_vouchers") }}
+
+      - name: starters
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__starters") }}
+
+      - name: leavers
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__leavers") }}
+
+      - name: new_branch_creation_assistances
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__new_branch_creation_assistances") }}
+
+      - name: china_declarations
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__china_declarations") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__funding_amount") }}
+
+      - name: custom_items
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__custom_items") }}
+
+      - name: global_re_runs
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__global_re_runs") }}
+
+      - name: non_automated_lodgements
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__non_automated_lodgements") }}
+
+      - name: bank_accounts_opened
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__bank_accounts_opened") }}
+
+      - name: electronic_safe_payslips
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__electronic_safe_payslips") }}
+
+      - name: legal_control_assistance_hours
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__legal_control_assistance_hours") }}
+
+      - name: exceptional_matters_hours
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__exceptional_matters_hours") }}
+
+      - name: has_setup_entity_fee
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__has_setup_entity_fee") }}
+
+      - name: invoice_issue_date
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__invoice_issue_date") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__cycle_start_date") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__cycle_end_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__gp_invoice_inputs__created_at") }}
+

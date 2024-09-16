@@ -49,6 +49,7 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
+--bring the needed hourly reports for revenue reporting
 hourly_report as (
     select
         hr.hourly_report_id::number(38, 0) as report_id,
@@ -75,6 +76,17 @@ hourly_report as (
 
 ),
 
+--bring the cycle start date that will be the recognition date of revenue
+gp_invoice_inputs as (
+    select
+        invoice_id,
+        min(cycle_start_date) as inv_cycle_start_date,
+        max(cycle_end_date) as inv_cycle_end_date
+    from {{ ref('stg_deel_public__gp_invoice_inputs') }}
+    group by 1
+),
+
+--join together invoices and hourly reports
 gp_invoices as (
     select
         hr.report_id,
@@ -88,6 +100,9 @@ gp_invoices as (
         inv.team_id,
         inv.organization_id,
         inv.currency_rates,
+        gpi.inv_cycle_start_date,
+        gpi.inv_cycle_end_date,
+        coalesce(gpi.inv_cycle_end_date, inv.issued_at)::date as revenue_date,
         inv.paid_at,
         inv.issued_at,
         inv.status,
@@ -107,12 +122,15 @@ gp_invoices as (
         {{ ref('stg_deel_public__invoice') }} as inv
         inner join hourly_report as hr
             on inv.invoice_id = hr.invoice_id
-
+        left join gp_invoice_inputs as gpi
+            on inv.invoice_oid = gpi.invoice_id
     where
         inv.status in ('pending', 'preprocessing', 'processing', 'paid')
         --it's possible to have gp revenues with the correct hourly reports but issued under
         --USP or PEO invoice types once those products share the entities for GP.
         and lower(inv.type) in ('global_payroll_fees', 'us_payroll_fee', 'peo')
+        --revenue gp automated starts with invoices issued December 2023. Previously the source was manually revenue streams coming from finance
+        and inv.issued_at >= '2023-12-01'
 ),
 
 final as (
@@ -124,6 +142,9 @@ final as (
         si.contract_id,
         si.paid_at,
         si.issued_at,
+        si.inv_cycle_start_date,
+        si.inv_cycle_end_date,
+        si.revenue_date,
         si.status,
         si.invoice_currency,
         si.contract_currency,

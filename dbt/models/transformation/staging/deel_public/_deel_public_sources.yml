@@ -89,7 +89,6 @@ sources:
       - name: invoicedatadumps
       - name: legalentities
       - name: legal_entity_setting
-      - name: my_sales_snowflake_audits
       - name: mass_edit_request_snapshots
       - name: ndas
       - name: off_cycles
@@ -324,6 +323,8 @@ sources:
       - name: employees_files
       - name: hr_suite_organization_configurations
       - name: organization_slack_settings
+      - name: gp_invoice_inputs
+      - name: my_sales_snowflake_audits
       - name: coworking_accesses
       - name: admin_profile_eor_contracts
       - name: organization_role_settings

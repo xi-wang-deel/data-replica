@@ -1679,7 +1679,7 @@ with revenue_union as (
         team_id,
         organization_id,
         false as is_card_transaction,
-        issued_at::date as revenue_date,
+        revenue_date,
         paid_at::date as sales_revenue_date,
         invoice_item_type as type,
         invoice_currency as currency,
@@ -1691,8 +1691,7 @@ with revenue_union as (
     from {{ ref('rev_gp') }}
     --revenue gp automated starts in December 2023. Previously the source was manually revenue streams coming from finance
     where
-        revenue_date >= '2023-12-01'
-        and gp_fee_usd > 0
+        gp_fee_usd > 0
 
     union all
 
