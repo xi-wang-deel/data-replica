@@ -21,7 +21,7 @@ of_primary_products_rollup as (
         sum(committed_monthly_recurring_revenue) as committed_monthly_recurring_revenue,
         sum(committed_one_time_revenue) as committed_one_time_revenue,
         sum(committed_revenue) as committed_revenue,
-        sum(expected_primary_recurring_quantity) as expected_primary_recurring_quantity
+        sum(committed_primary_recurring_quantity) as committed_primary_recurring_quantity
     from of_line_items_monthly
     group by all
 ),

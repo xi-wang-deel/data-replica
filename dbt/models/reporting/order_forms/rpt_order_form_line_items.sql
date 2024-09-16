@@ -339,7 +339,7 @@ final as (
     select
         * exclude (total_amount, quantity, calculated_product_duration_months),
 
-        quantity as expected_quantity,
+        quantity as committed_quantity,
 
         case
             when product_code = 'GP End of the Year Report' then 1
@@ -363,7 +363,7 @@ final as (
         adj_calculated_product_duration_months > 1 as is_recurring,
         iff(is_recurring, total_amount / product_duration_months, 0) as committed_monthly_recurring_revenue,
         committed_monthly_recurring_revenue * 12 as committed_annual_recurring_revenue,
-        iff(is_recurring, total_amount, 0) as expected_recurring_revenue,
+        iff(is_recurring, total_amount, 0) as committed_recurring_revenue,
         iff(is_recurring, 0, total_amount) as committed_one_time_revenue,
         total_amount as committed_revenue,
 
@@ -383,15 +383,17 @@ final as (
             when is_recurring then 'secondary_recurring'
             else 'one-time'
         end as quantity_type,
-        case when quantity_type = 'primary_recurring' then quantity end as expected_primary_recurring_quantity,
+        case when quantity_type = 'primary_recurring' then quantity end as committed_primary_recurring_quantity,
 
         -- for ease of querying
         case when product_year = 1 then committed_monthly_recurring_revenue end as year_1_committed_monthly_recurring_revenue,
         case when product_year = 1 then committed_annual_recurring_revenue end as year_1_committed_annual_recurring_revenue,
-        case when product_year = 1 then expected_recurring_revenue end as year_1_expected_recurring_revenue,
+        case when product_year = 1 then committed_recurring_revenue end as year_1_committed_recurring_revenue,
         case when product_year = 1 then committed_one_time_revenue end as year_1_committed_one_time_revenue,
         case when product_year = 1 then committed_revenue end as year_1_committed_revenue,
-        case when product_year = 1 then expected_primary_recurring_quantity end as year_1_expected_primary_recurring_quantity
+        case when product_year = 1 then committed_quantity end as year_1_committed_quantity,
+        case when product_year = 1 then committed_primary_recurring_quantity end as year_1_committed_primary_recurring_quantity
+
 
     from union_sources
 )

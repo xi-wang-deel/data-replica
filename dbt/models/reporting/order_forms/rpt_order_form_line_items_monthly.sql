@@ -37,8 +37,8 @@ final as (
         li.committed_one_time_revenue,
         li.committed_monthly_recurring_revenue + li.committed_one_time_revenue as committed_revenue,
         li.quantity_type,
-        li.expected_primary_recurring_quantity,
-        li.expected_quantity,
+        li.committed_primary_recurring_quantity,
+        li.committed_quantity,
         li.signed_at
     from of_line_items as li
         left join month_array as ma
