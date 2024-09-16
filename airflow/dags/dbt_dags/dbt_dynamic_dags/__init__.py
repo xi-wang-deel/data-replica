@@ -21,7 +21,7 @@ with open(abs_config_path, "r") as file:
 for dbt_run in dbt_configs:
     name = dbt_run["name"]
     dag_id = f"{DAG_PREFIX}_{name}"
-    if current_dag_id is not None and current_dag_id != dag_id:
+    if current_dag_id is not None and current_dag_id not in (dag_id, "airflow_cleanup"):
         continue
     # create required args
     owner = dbt_run["owner"]

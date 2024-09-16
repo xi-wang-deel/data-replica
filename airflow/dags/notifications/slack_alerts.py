@@ -24,7 +24,7 @@ with open(abs_config_path, 'r') as file:
 
 for alert in alert_configs:
     dag_id = f"{DAG_PREFIX}_{alert['name']}"
-    if current_dag_id is not None and current_dag_id != dag_id:
+    if current_dag_id is not None and current_dag_id not in (dag_id, "airflow_cleanup"):
         continue
     default_args = {
         "owner": get_owner(alert["owner"]),
