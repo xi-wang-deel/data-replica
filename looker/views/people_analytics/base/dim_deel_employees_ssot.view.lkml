@@ -392,7 +392,9 @@ view: dim_deel_employees_ssot {
       week,
       month,
       quarter,
-      year
+      year,
+      day_of_week,
+      day_of_month
     ]
     sql: ${TABLE}.start_date ;;
     description: "Start date of the person linked to the hris profile"
@@ -658,6 +660,60 @@ view: dim_deel_employees_ssot {
     type: number
     sql: ${TABLE}.manager_worker_id ;;
     description: "The worker id the worker manager"
+  }
+
+  dimension: manager_level_2 {
+    type: string
+    sql: ${TABLE}.manager_level_2 ;;
+    description: "The preferred name of the worker second level manager"
+  }
+
+  dimension: manager_level_3 {
+    type: string
+    sql: ${TABLE}.manager_level_3 ;;
+    description: "The preferred name of the worker third level manager"
+  }
+
+  dimension: manager_level_4 {
+    type: string
+    sql: ${TABLE}.manager_level_4 ;;
+    description: "The preferred name of the worker fourth level manager"
+  }
+
+  dimension: manager_level_5 {
+    type: string
+    sql: ${TABLE}.manager_level_5 ;;
+    description: "The preferred name of the worker fifth level manager"
+  }
+
+  dimension: manager_level_6 {
+    type: string
+    sql: ${TABLE}.manager_level_6 ;;
+    description: "The preferred name of the worker sixth level manager"
+  }
+
+  dimension: manager_level_7 {
+    type: string
+    sql: ${TABLE}.manager_level_7 ;;
+    description: "The preferred name of the worker seventh level manager"
+  }
+
+  dimension: manager_level_8 {
+    type: string
+    sql: ${TABLE}.manager_level_8 ;;
+    description: "The preferred name of the worker eighth level manager"
+  }
+
+  dimension: manager_level_9 {
+    type: string
+    sql: ${TABLE}.manager_level_9 ;;
+    description: "The preferred name of the worker ninth level manager"
+  }
+
+  dimension: manager_level_10 {
+    type: string
+    sql: ${TABLE}.manager_level_10 ;;
+    description: "The preferred name of the worker tenth level manager"
   }
 
   dimension: sales_region {

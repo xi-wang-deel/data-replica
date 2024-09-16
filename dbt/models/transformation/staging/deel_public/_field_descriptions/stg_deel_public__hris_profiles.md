@@ -71,3 +71,7 @@ The worker preferred last name
 {% docs deel_public_hris_profiles__preferred_first_name %}
 The worker preferred first name
 {% enddocs %}
+
+{% docs deel_public_hris_profiles__preferred_name %}
+The worker preferred full name
+{% enddocs %}

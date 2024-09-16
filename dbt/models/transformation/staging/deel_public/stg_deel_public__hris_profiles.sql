@@ -21,9 +21,10 @@ with final as (
         first_name,
         middle_name,
         last_name,
-        preferred_first_name,
-        preferred_last_name,
-        preferred_name,
+        coalesce(preferred_first_name, first_name) as preferred_first_name,
+        coalesce(preferred_last_name, last_name) as preferred_last_name,
+        coalesce(preferred_name, concat(coalesce(preferred_first_name, first_name), ' ', coalesce(preferred_last_name, last_name)))
+            as preferred_name,
         country,
         state,
         email,

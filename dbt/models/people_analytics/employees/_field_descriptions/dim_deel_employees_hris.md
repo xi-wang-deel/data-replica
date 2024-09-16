@@ -447,3 +447,39 @@ The eighth department in the department route hierarchy
 {% docs dim_deel_employees_hris__department_tier_9 %}
 The ninth department in the department route hierarchy
 {% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_level_2 %}
+The preferred name of the worker second level manager
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_level_3 %}
+The preferred name of the worker third level manager
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_level_4 %}
+The preferred name of the worker fourth level manager
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_level_5 %}
+The preferred name of the worker fifth level manager
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_level_6 %}
+The preferred name of the worker sixth level manager
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_level_7 %}
+The preferred name of the worker seventh level manager
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_level_8 %}
+The preferred name of the worker eighth level manager
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_level_9 %}
+The preferred name of the worker ninth level manager
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__manager_level_10 %}
+The preferred name of the worker tenth level manager
+{% enddocs %}

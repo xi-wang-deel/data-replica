@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: stg_deel_public__hris_profiles
+    config:
+      group: data_platform
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
-
-      DEV Owner: 
-
+      Table of all Deel Employees pulling from Deel HRIS system.
       This stg file is for the active data from our deel_public.hris_profiles data source in PostgreSQL.
 
     columns:
@@ -85,3 +83,7 @@ models:
       - name: preferred_first_name
         description: |
           {{ doc('deel_public_hris_profiles__preferred_first_name') }}
+
+      - name: preferred_name
+        description: |
+          {{ doc('deel_public_hris_profiles__preferred_name') }}

@@ -23,22 +23,13 @@ with hris_profiles as ( -- Get spine of all HRIS profile related to Deel Org ID
         hp.first_name,
         hp.middle_name,
         hp.last_name,
-        coalesce(hp.preferred_first_name, hp.first_name) as preferred_first_name,
-        coalesce(hp.preferred_last_name, hp.last_name) as preferred_last_name,
-        coalesce(hp.preferred_name, concat(coalesce(hp.preferred_first_name, hp.first_name), ' ', coalesce(hp.preferred_last_name, hp.last_name)))
-            as preferred_name,
-
+        hp.preferred_first_name,
+        hp.preferred_last_name,
+        hp.preferred_name,
         hps.direct_manager_id as manager_hris_profile_id,
-        coalesce(manager_information.preferred_first_name, manager_information.first_name) as manager_first_name,
-        coalesce(manager_information.preferred_last_name, manager_information.last_name) as manager_last_name,
-        coalesce(
-            manager_information.preferred_name,
-            concat(
-                coalesce(manager_information.preferred_first_name, manager_information.first_name),
-                ' ',
-                coalesce(manager_information.preferred_last_name, manager_information.last_name)
-            )
-        ) as manager_preferred_name,
+        manager_information.preferred_first_name as manager_first_name,
+        manager_information.preferred_last_name as manager_last_name,
+        manager_information.preferred_name as manager_preferred_name,
         manager_information.work_email as manager_work_email,
         manager_information.worker_id as manager_worker_id,
 
@@ -379,6 +370,40 @@ salesforce as (
     qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
 ),
 
+managers_base as (
+    select
+        he.worker_id,
+        he.preferred_name,
+        drc.count_direct_reports,
+        he.manager_preferred_name,
+        he.manager_first_name,
+        he.manager_last_name,
+        he.manager_work_email,
+        he.manager_worker_id
+    from hris_employees as he
+        left join direct_report_count as drc
+            on he.hris_profile_id = drc.manager_hris_profile_id
+    where he.is_primary = true
+
+),
+
+managers_multilayers as (
+    select
+        m1.worker_id,
+        m1.preferred_name,
+        m1.manager_preferred_name,
+    {%- for i in range(2,11) %}
+        m{{ i }}.manager_preferred_name as manager_level_{{ i }} {% if not loop.last %}, {% endif %}
+    {%- endfor %}
+
+    from
+        managers_base as m1
+        {%- for i in range(2,11) %}
+            left join managers_base as m{{ i }}
+                on m{{ i-1 }}.manager_worker_id = m{{ i }}.worker_id
+            {%- endfor %}
+),
+
 final as (
     select
         he.hris_profile_id,
@@ -393,7 +418,7 @@ final as (
         (sf.sfdc_user_id is not null) as is_salesforce_user,
         he.preferred_first_name,
         he.preferred_last_name,
-        concat(he.preferred_first_name, ' ', he.preferred_last_name) as preferred_name,
+        he.preferred_name,
         he.first_name as legal_first_name,
         he.middle_name as legal_middle_name,
         he.last_name as legal_last_name,
@@ -504,6 +529,9 @@ final as (
         he.manager_last_name,
         he.manager_work_email,
         he.manager_worker_id,
+        {%- for i in range(2,11) %}
+            mm.manager_level_{{ i }},
+        {% endfor %}
         cf.sales_region,
         cf.sales_subregion,
         cf.sales_segment,
@@ -575,6 +603,8 @@ final as (
             on org.org_department = ddl.department_hr
         left join salesforce as sf
             on he.work_email = sf.email
+        left join managers_multilayers as mm
+            on he.worker_id = mm.worker_id
     where he.is_primary = true
 )
 
