@@ -1243,8 +1243,8 @@ explore: fact_wework_accesses {
 }
 
 explore: wework_activity {
-  label: "» WeWork Activity"
-  view_label: "WeWork Activity"
+  label: "WeWork Activity"
+  view_label: "» WeWork Activity"
   join: dim_contracts {
     view_label: "Contracts"
     type:  left_outer

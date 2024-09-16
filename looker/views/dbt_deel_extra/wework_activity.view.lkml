@@ -1,84 +1,62 @@
 view: wework_activity {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_extra.coworking_activity
-    -- if prod -- analytics.dbt_deel_extra.coworking_activity
-    ;;
+   -- if dev -- dev_analytics.dbt_deel_extra.coworking_activity
+   -- if prod -- analytics.dbt_deel_extra.coworking_activity
+   ;;
 
-  set: details {
-    fields: [
-      wework_id,
-      activated_at_raw,
-      cancelled_at_raw,
-      created_at_raw,
-      contract_id,
-      organization_id
-    ]
-  }
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'JONNY_DRODGE' ;;
+## Created date:09/16/24;;
+## Updated date:09/16/24;;
+## Description:'';;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: unique_key {
-    primary_key: yes
     type: string
-    sql: ${TABLE}."UNIQUE_KEY" ;;
+    sql: ${TABLE}.unique_key ;;
+    description: "Primary key"
+    primary_key: yes
+    hidden:  yes
   }
 
-  dimension: wework_id {
+  dimension: coworking_accesses_id {
     type: number
-    sql: ${TABLE}."COWORKING_ACCESS_ID" ;;
-  }
-
-  dimension: organization_id {
-    type: number
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
-  }
-
-  dimension_group: activated_at {
-    group_label: "Activated At"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."ACTIVATED_AT" AS TIMESTAMP_NTZ) ;;
-  }
-
-  dimension_group: cancelled_at {
-    group_label: "Cancelled At"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."CANCELLED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: ${TABLE}.coworking_accesses_id ;;
+    description: "Unique of a unique coworking subscription. This is the primary key of this table"
+    group_label: "IDs"
   }
 
   dimension: contract_id {
     type: number
-    sql: ${TABLE}."CONTRACT_ID" ;;
+    sql: ${TABLE}.contract_id ;;
+    description: "Contract ID attached to a given coworking subscription"
+    group_label: "IDs"
   }
 
-  dimension_group: created_at {
-    group_label: "Created At"
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: CAST(${TABLE}."CREATED_AT" AS TIMESTAMP_NTZ) ;;
+  dimension: organization_id {
+    type: number
+    sql: ${TABLE}.organization_id ;;
+    description: "Organization tied to the contract id"
+    group_label: "IDs"
+  }
+
+  dimension: is_month_last_day_or_now {
+    type: number
+    sql: ${TABLE}.is_month_last_day_or_now ;;
+    description: "Whether the date is the last day of the given month or the current date"
+    group_label: "Activity dates"
   }
 
   dimension_group: date {
@@ -94,25 +72,74 @@ view: wework_activity {
     ]
     convert_tz: no
     datatype: date
-    sql: ${TABLE}."DATE" ;;
+    sql: ${TABLE}.date ;;
+    description: "Any day from 2018 until current date"
+    group_label: "Activity dates"
   }
 
-  dimension: is_month_last_day_or_now {
-    type: number
-    sql: ${TABLE}."IS_MONTH_LAST_DAY_OR_NOW" ;;
+  dimension_group: created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+    description: "Timestamp of when a given subscription was created"
+    group_label: "Activity dates"
+  }
+
+  dimension_group: activated_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.activated_at ;;
+    description: "Timestamp of when a given subscription was activated. Here activated means
+    when the status of the subscription = ACTIVE"
+    group_label: "Activity dates"
+  }
+
+  dimension_group: cancelled_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.cancelled_at ;;
+    description: "Timestamp of when a given subscription was cancelled"
+    group_label: "Activity dates"
   }
 
   measure: count_distinct {
     label: "Count Distinct Active WeWork IDs"
     type: count_distinct
-    sql: ${wework_id} ;;
-    drill_fields: [details*]
+    sql: ${TABLE}.coworking_accesses_id ;;
   }
+
+
 
   measure: count_distinct_contracts {
     label: "Count Distinct Contracts"
     type: count_distinct
     sql: ${contract_id} ;;
-    drill_fields: [details*]
   }
+
+#}
+
 }
