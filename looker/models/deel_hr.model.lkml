@@ -410,7 +410,9 @@ explore: dim_deel_engage_cs_onboarding_organizations {
   }
 }
 
-explore: fact_hris_profile_monthly {}
+explore: fact_hris_profile_monthly {
+  view_label: "» Fact HRIS profile monthly"
+}
 
 explore: dim_hris_profiles {}
 
