@@ -160,7 +160,7 @@ base_payin as (
         invoice_id,
         paid_at,
         provider,
-        fintech_revenue_usd,
+        fintech_revenue_usd - coalesce(netx_service_fee_revenue_usd, 0) as fintech_revenue_usd, --the netx revenue recognition date is not the invoice paid_at.
         fintech_fx_shield_revenue_usd,
         late_payment_fee_revenue_usd,
         tms_fees_usd,
@@ -328,7 +328,7 @@ not_paid_invoices as (
     from {{ ref('base_invoices') }} as fi
         inner join {{ ref('transactional_revenue') }} as tr
             on
-                fi.invoice_id = tr.invoice_id
+                fi.invoice_id = tr.parent_invoice_id
                 and tr.revenue_category = 'Fintech invoice'
                 and tr.revenue_stream != 'late_payment_fee'
     where
@@ -371,7 +371,7 @@ refund as (
         date_trunc('month', paid_at) as month,
         provider as provider,
         round(sum(payment_amount_usd), 2) as total_volumes_usd,
-        round(sum(fintech_revenue_usd), 2) as revenue_usd,
+        round(sum(fintech_revenue_usd - coalesce(fee_usd, 0)), 2) as revenue_usd,
         round(sum(total_fees_usd), 2) as cost_usd,
         round(sum(fintech_margin_usd), 2) as margin_usd,
         0 as payment_exchange_fixed_revenue_usd,

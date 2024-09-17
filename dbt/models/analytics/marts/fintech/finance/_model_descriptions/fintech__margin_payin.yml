@@ -157,6 +157,14 @@ models:
         description: |
           {{ doc("fintech_margin_payin__late_payment_fee_revenue_usd") }}
 
+      - name: netx_service_fee_revenue
+        description: |
+          {{ doc("fintech_margin_payin__netx_service_fee_revenue") }}
+
+      - name: netx_service_fee_revenue_usd
+        description: |
+          {{ doc("fintech_margin_payin__netx_service_fee_revenue_usd") }}          
+
       - name: shield_revenue
         description: |
           {{ doc("fintech_margin_payin__shield_revenue") }}

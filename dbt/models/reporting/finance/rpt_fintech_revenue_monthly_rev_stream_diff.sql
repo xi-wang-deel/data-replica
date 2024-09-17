@@ -15,7 +15,7 @@ with base_parent_invoices as ( -- parent invoices paid pay-in
         paid_at,
         provider,
         payment_amount_usd,
-        fintech_revenue_usd,
+        fintech_revenue_usd - coalesce(netx_service_fee_revenue_usd, 0) as fintech_revenue_usd,
         fx_payin_spread_usd,
         provider_variable_revenue_usd,
         payin_provider_fixed_revenue_usd,

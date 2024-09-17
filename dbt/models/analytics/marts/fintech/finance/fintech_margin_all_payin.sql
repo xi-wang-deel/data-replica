@@ -27,7 +27,7 @@ with final as ( --union paid + processing + refund invoices
         late_payment_fee_revenue_usd,
         service_fees_revenue_usd,
         shield_revenue_usd,
-        fintech_revenue_usd,
+        fintech_revenue_usd - coalesce(netx_service_fee_revenue_usd, 0) as fintech_revenue_usd, --the netx revenue recognition date is not the invoice paid_at.
         issued_at,
         paid_at,
         _fivetran_synced
@@ -57,7 +57,7 @@ with final as ( --union paid + processing + refund invoices
         0 as late_payment_fee_revenue_usd,
         0 as service_fees_revenue_usd,
         0 as shield_revenue_usd,
-        fintech_revenue_usd as fintech_revenue_usd,
+        fintech_revenue_usd - coalesce(fee_usd, 0) as fintech_revenue_usd,
         issued_at,
         paid_at,
         _fivetran_synced
