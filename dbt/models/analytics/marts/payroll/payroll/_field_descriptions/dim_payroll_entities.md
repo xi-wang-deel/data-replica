@@ -56,3 +56,11 @@ Date on which the entity's information was last updated
 {% docs dim_payroll_entities__payroll_settings_id %}
 Reference to payroll settings table
 {% enddocs %}
+
+{% docs dim_payroll_entities__has_payroll_vendor_integration %}
+TRUE when the entity has a payroll vendor integration
+{% enddocs %}
+
+{% docs dim_payroll_entities__is_payroll_vendor_integration_supported %}
+TRUE if the entity's country support vendor integration
+{% enddocs %}

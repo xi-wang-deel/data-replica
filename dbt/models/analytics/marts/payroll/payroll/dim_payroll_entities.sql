@@ -47,22 +47,38 @@ final as (
         entities.organization_id,
 
         -- Strings
+        entity_settings.experience_type,
         entity_settings.cycle_type,
         entities.legal_entity_name,
         entities.country_code,
         entities.payment_method,
+        vm.vendor,
 
         -- Booleans
         entity_settings.is_payroll_entity_setting_active,
         active_entities.payroll_legal_entity_id is not null as is_payroll_entity_active,
         entities.is_gp_expenses_enabled,
+        vm.legal_entity_id is not null as has_payroll_vendor_integration,
+        /*
+           Don't exist information of countries with integration enabled
+               Need to be hard-coded. Provided by @luis carreon
+        */
+        coalesce(entities.country_code in (
+            'AE', 'AU', 'BR',
+            'DE', 'DK', 'EG',
+            'ES', 'GB', 'IN',
+            'NL', 'PH', 'SE',
+            'SG', 'ZA', 'CA'
+        ), false)
+            as is_payroll_vendor_integration_supported,
 
         -- Dates
         payment_method_update.switched_to_deel_payment_date,
 
         -- Timestamps
         entities.created_at,
-        entities.updated_at
+        entities.updated_at,
+        vm.vendor_entity_created_at
 
     from entity_settings
         left join entities
@@ -71,6 +87,10 @@ final as (
             on entity_settings.payroll_legal_entity_id = active_entities.payroll_legal_entity_id
         left join payment_method_update
             on entity_settings.payroll_legal_entity_id = payment_method_update.legal_entity_id
+        left join {{ ref('int_vendor_entities_history') }} as vm
+            on
+                entity_settings.payroll_legal_entity_id::string = vm.legal_entity_id
+                and vm.entity_vendor_order_desc = 1
 )
 
 select *

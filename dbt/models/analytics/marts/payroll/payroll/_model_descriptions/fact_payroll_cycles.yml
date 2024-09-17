@@ -417,3 +417,15 @@ models:
       - name: payroll_legal_entity_country_code
         description: |
           {{ doc("fact_payroll_cycles__payroll_legal_entity_country_code") }}
+
+      - name: vendor_entity_created_at
+        description: |
+          {{ doc("int_vendor_entities_history__vendor_entity_created_at") }}
+
+      - name: has_payroll_vendor_integration
+        description: |
+          {{ doc("fact_payroll_cycles__has_payroll_vendor_integration") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor") }}          

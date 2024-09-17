@@ -10,10 +10,13 @@ with final as (
     select
         -- IDs
         id as vendor_mapping_history_id,
+        history['homeId']::string as home_id,
 
         -- Strings
         operation,
-        vendor,
+        coalesce(history['vendor']::string, vendor) as vendor,
+        history['homeTable']::string as home_table,
+        history['vendorEntity']::string as vendor_entity,
 
         -- Numerics
         -- Booleans

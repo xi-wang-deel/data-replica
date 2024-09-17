@@ -135,3 +135,15 @@ models:
       - name: customer_deliverable_id
         description: |
           {{ doc("stg_deel_public__payroll_packages__customer_deliverable_id") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor") }}
+
+      - name: has_payroll_vendor_integration
+        description: |
+          {{ doc("int_payroll_package_enriched__has_payroll_vendor_integration") }}
+
+      - name: vendor_entity_created_at
+        description: |
+          {{ doc("int_vendor_entities_history__vendor_entity_created_at") }}          

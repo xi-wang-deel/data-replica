@@ -29,6 +29,7 @@ with final as (
         packages.upload_status,
         packages.payroll_event_external_reference,
         packages.description,
+        packages.vendor,
 
         -- Numerics
         packages.number_of_employees,
@@ -39,6 +40,7 @@ with final as (
         payroll_events.is_payroll_entity_setting_active,
         payroll_events.is_soft_gp_enabled,
         packages.is_correction,
+        packages.has_payroll_vendor_integration,
 
         -- Dates
         packages.work_cycle_start_date,
@@ -50,6 +52,7 @@ with final as (
         packages.updated_at,
         packages.published_at,
         packages.deleted_at,
+        packages.vendor_entity_created_at,
         cycle_steps.first_payroll_submitted_at,
         cycle_steps.first_payroll_published_at,
         cycle_steps.first_payroll_prm_uploaded_at,

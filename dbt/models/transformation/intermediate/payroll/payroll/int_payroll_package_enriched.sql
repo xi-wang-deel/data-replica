@@ -18,8 +18,8 @@ number_employees as (
         count(distinct employment_payroll_event.employment_id) as number_of_employees
     from packages
         left join {{ ref('stg_deel_employment__employment_payroll_events') }} as employment_payroll_event
-            on employment_payroll_event.payroll_event_id = packages.payroll_event_external_id
-    {{ dbt_utils.group_by(n=1) }}
+            on packages.payroll_event_external_id = employment_payroll_event.payroll_event_id
+    group by packages.payroll_package_id
 ),
 
 gp_gl_report as (
@@ -28,6 +28,21 @@ gp_gl_report as (
         payroll_legal_entity_id,
         gp_gl_template_id
     from {{ ref('stg_deel_employment__global_ledger_reports') }}
+),
+
+vendor_mapping as (
+    select
+        p.payroll_package_id,
+        vm.vendor,
+        p.uploader_id in (-54322, -100) as has_payroll_vendor_integration,
+        vm.vendor_entity_created_at
+    from packages as p
+        inner join {{ ref('int_vendor_entities_history') }} as vm
+            on
+                p.legal_entity_id = vm.legal_entity_id
+                and p.work_cycle_start_date between vm.vendor_entity_created_at::date and vm.lead_vendor_integrated_at::date
+    where p.package_type in ('GPPayslips', 'payslips')
+    qualify row_number() over (partition by p.payroll_package_id order by vm.vendor_entity_created_at desc) = 1
 ),
 
 final as (
@@ -58,6 +73,7 @@ final as (
         packages.correction_reason,
         packages.upload_status,
         packages.discrepancy_reason,
+        vm.vendor,
 
         -- Numerics
         coalesce(packages.number_of_employees, number_employees.number_of_employees) as number_of_employees,
@@ -66,6 +82,7 @@ final as (
         -- Booleans
         packages.is_correction,
         packages.synced_payslips_with_sftp,
+        coalesce(vm.has_payroll_vendor_integration, false) as has_payroll_vendor_integration,
 
         -- Dates
         packages.work_cycle_start_date,
@@ -76,7 +93,8 @@ final as (
         packages.uploaded_at,
         packages.created_at,
         packages.updated_at,
-        packages.deleted_at
+        packages.deleted_at,
+        vm.vendor_entity_created_at
 
         -- Semi-structured data
     from packages
@@ -84,6 +102,8 @@ final as (
             on packages.payroll_package_id = gp_gl_report.payroll_package_external_id
         left join number_employees
             on packages.payroll_package_id = number_employees.payroll_package_id
+        left join vendor_mapping as vm
+            on packages.payroll_package_id = vm.payroll_package_id
 )
 
 select *

@@ -8,7 +8,11 @@
     tags = ['hourly'],
 ) }}
 
-with calendar as (
+with int_payroll_events as (
+    select * from {{ ref('int_payroll_events') }}
+),
+
+calendar as (
     select *
     from {{ ref('int_payroll_calendar_steps_mapped') }}
 ),
@@ -253,6 +257,21 @@ zendesk_payroll_tickets as (
     group by month, country
 ),
 
+vendor_mapping as (
+    select
+        pe.payroll_event_id,
+        vm.legal_entity_id,
+        vm.vendor_entity_created_at,
+        vm.vendor
+    from int_payroll_events as pe
+        inner join {{ ref('int_vendor_entities_history') }} as vm
+            on
+                pe.payroll_legal_entity_id = vm.legal_entity_id
+                and pe.cycle_start_date between vm.vendor_entity_created_at::date and vm.lead_vendor_integrated_at::date
+    -- some entities has multiples vendor records in the same day
+    qualify row_number() over (partition by pe.payroll_event_id order by vm.vendor_entity_created_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -283,6 +302,7 @@ final as (
         pe.payroll_legal_entity_country_code,
         prms.prm_list,
         prms.prm_backup_list,
+        vm.vendor,
 
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
@@ -354,6 +374,7 @@ final as (
         iff(has_payroll_milestone_due_today = true or has_payment_milestone_due_today = true, true, false) as has_milestone_due_today,
         iff(has_payroll_milestone_overdue = true or has_payment_milestone_overdue = true, true, false) as has_milestone_overdue,
         coalesce(date_trunc(day, pe.payroll_setting_deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
+        vm.legal_entity_id is not null as has_payroll_vendor_integration,
 
         -- Dates
         pe.cycle_start_date,
@@ -395,9 +416,10 @@ final as (
         g2n.g2n_updated_at,
         g2nv.first_g2n_variance_created_at,
         g2nv.first_g2n_variance_explained_at,
-        pe.payroll_setting_deactivated_at
+        pe.payroll_setting_deactivated_at,
+        vm.vendor_entity_created_at
 
-    from {{ ref('int_payroll_events') }} as pe
+    from int_payroll_events as pe
         left join calendar
             on pe.payroll_event_id = calendar.payroll_event_id
         left join calendar_comparison
@@ -424,6 +446,8 @@ final as (
             on
                 date_trunc(month, pe.cycle_start_date) = zpt.month
                 and pe.payroll_legal_entity_country_code = zpt.country
+        left join vendor_mapping as vm
+            on pe.payroll_event_id = vm.payroll_event_id
 )
 
 select *

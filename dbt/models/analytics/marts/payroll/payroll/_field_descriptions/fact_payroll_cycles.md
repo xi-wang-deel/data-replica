@@ -407,3 +407,7 @@ Total amount of zendesk tickets raised for 'Payroll' and 'Global Payroll' for 'P
 {% docs fact_payroll_cycles__payroll_legal_entity_country_code %}
 Payroll legal entity country code in alpha-2 format 
 {% enddocs %}
+
+{% docs fact_payroll_cycles__has_payroll_vendor_integration %}
+TRUE when the payroll cycle was created for an entity with payroll vendor integrated
+{% enddocs %}

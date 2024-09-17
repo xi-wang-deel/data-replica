@@ -7,7 +7,7 @@ models:
       group: payroll
     description: |
         
-        Staging model with history of entities vendor mapping
+        Staging model with history of vendor mapping
 
     columns:
       - name: vendor_mapping_history_id
@@ -32,3 +32,15 @@ models:
       - name: created_at
         description: |
           {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__created_at") }}
+
+      - name: home_id
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__home_id") }}
+
+      - name: home_table
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__home_table") }}          
+
+      - name: vendor_entity
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor_entity") }}

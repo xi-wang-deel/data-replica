@@ -19,3 +19,15 @@ Vendor name
 {% docs stg_deel_payroll_processing_api__vendor_mapping_history__created_at %}
 Vendor mapping history record creation date
 {% enddocs %}
+
+{% docs stg_deel_payroll_processing_api__vendor_mapping_history__home_id %}
+""
+{% enddocs %}
+
+{% docs stg_deel_payroll_processing_api__vendor_mapping_history__home_table %}
+""
+{% enddocs %}
+
+{% docs stg_deel_payroll_processing_api__vendor_mapping_history__vendor_entity %}
+""
+{% enddocs %}

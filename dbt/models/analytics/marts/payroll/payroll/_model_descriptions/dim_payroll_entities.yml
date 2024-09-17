@@ -67,3 +67,23 @@ models:
       - name: updated_at
         description: |
           {{ doc("dim_payroll_entities__updated_at") }}      
+
+      - name: experience_type
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__experience_type") }}
+
+      - name: vendor
+        description: |
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor") }}
+
+      - name: has_payroll_vendor_integration
+        description: |
+          {{ doc("dim_payroll_entities__has_payroll_vendor_integration") }}          
+
+      - name: is_payroll_vendor_integration_supported
+        description: |
+          {{ doc("dim_payroll_entities__is_payroll_vendor_integration_supported") }}
+
+      - name: vendor_entity_created_at
+        description: |
+          {{ doc("int_vendor_entities_history__vendor_entity_created_at") }}
