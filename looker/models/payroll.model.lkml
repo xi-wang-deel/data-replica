@@ -1579,3 +1579,25 @@ explore: fact_payroll_processing {
 explore: fact_payspace_entity_metrics {
   label: "Payspace Metrics by Entity / Country / Month / Revenue Type"
 }
+
+explore: fact_payroll_calendar_change_log {
+  label: "Payroll Calendar Change Log"
+  view_label: "» Payroll Calendar Change Log"
+  description: "Explore with all payroll calendar change per entity and payroll settings"
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_calendar_change_log.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    fields: [dim_legal_entity.country_code, dim_legal_entity.organization_id, dim_legal_entity.legal_entity_name]
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [dim_organization.company_name, dim_organization.company_name, dim_organization.company_size]
+  }
+}
