@@ -170,6 +170,13 @@ view: fact_payroll_cycles {
     description: "Identifies the type of experience (GP or EOR) these settings refer to"
   }
 
+  dimension: vendor {
+    type: string
+    group_label: "Payroll Information"
+    sql: ${TABLE}.vendor ;;
+    description: "Payroll software vendor integration used in the payroll cycle"
+  }
+
   dimension: employments_w_recurring_items {
     type: number
     group_label: "Recurring Items"
@@ -440,6 +447,13 @@ view: fact_payroll_cycles {
     group_label: "Payroll Flags"
     sql: ${TABLE}.has_embedded_payroll_enabled ;;
     description: "YES if it is embedded payroll"
+  }
+
+  dimension: has_payroll_vendor_integration {
+    type: yesno
+    group_label: "Payroll Flags"
+    sql: ${TABLE}.has_payroll_vendor_integration ;;
+    description: "TRUE/Yes when the payroll cycle was created for an entity with payroll vendor integrated"
   }
 
   dimension: has_payroll_milestone_due_today {
@@ -1128,6 +1142,7 @@ view: fact_payroll_cycles {
     description: "First G2N variance explanation created by PRM for each payroll cycle"
     group_label: "G2N Timestamps"
   }
+
 
 #}
 

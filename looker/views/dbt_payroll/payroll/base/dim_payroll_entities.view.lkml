@@ -91,6 +91,27 @@ view: dim_payroll_entities {
     description: "Payment method for the entity last payroll cycle. The payment method can be changed with each payroll run"
   }
 
+  dimension: vendor {
+    type: string
+    group_label: "Cycle Information"
+    sql: ${TABLE}.vendor ;;
+    description: "Payroll software vendor with an integration with the entity. Vendor can be changed with each payroll run"
+  }
+
+  dimension: has_payroll_vendor_integration {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.has_payroll_vendor_integration ;;
+    description: "TRUE/Yes when the entity has a payroll vendor integration"
+  }
+
+  dimension: is_payroll_vendor_integration_supported {
+    type: yesno
+    group_label: "Flags"
+    sql: ${TABLE}.is_payroll_vendor_integration_supported ;;
+    description: "TRUE/Yes if the entity's country support vendor integration"
+  }
+
   dimension: is_payroll_entity_setting_active {
     type: yesno
     group_label: "Flags"
@@ -146,6 +167,21 @@ view: dim_payroll_entities {
     ]
     sql: ${TABLE}.updated_at ;;
     description: "Date on which the entity's information was last updated"
+  }
+
+  dimension_group: vendor_entity_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.vendor_entity_created_at ;;
+    description: "Timestamp when the entity's vendor was created"
   }
 
 #}

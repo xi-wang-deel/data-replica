@@ -246,6 +246,22 @@ view: payroll_packages {
     sql: ${TABLE}."IS_SOFT_GP_ENABLED" ;;
   }
 
+  dimension: vendor {
+    type: string
+    label: "Vendor"
+    group_label: "Payroll Information"
+    sql: ${TABLE}.vendor ;;
+    description: "Payroll software vendor integration used to upload payslip package"
+  }
+
+  dimension: has_payroll_vendor_integration {
+    type: yesno
+    label: "Has Payroll Vendor Integration"
+    group_label: "Payroll Information"
+    sql: ${TABLE}.has_payroll_vendor_integration ;;
+    description: "TRUE/Yes if the payslip package was uploaded through vendor integration. This is only valid for packages types GPPayslips and payslips"
+  }
+
 
 #########################
 #---CUSTOM DIMENSIONS---#
