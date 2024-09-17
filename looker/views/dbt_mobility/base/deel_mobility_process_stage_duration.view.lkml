@@ -36,10 +36,10 @@ view: deel_mobility_process_stage_duration {
 
 #{
 
-  dimension: unique_key {
+  dimension: process_state_duration_id {
     type: string
     primary_key: yes
-    sql: ${TABLE}.unique_key ;;
+    sql: ${TABLE}.process_state_duration_id ;;
     description: "unique ID for the record"
   }
 

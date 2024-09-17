@@ -20,6 +20,11 @@ view: dim_profile {
     sql: ${TABLE}."USER_ID";;
   }
 
+  dimension: profile_uuid {
+    type: number
+    sql: ${TABLE}."PROFILE_UUID";;
+  }
+
   dimension: age_bracket {
     type: string
     sql: ${TABLE}."AGE_BRACKET";;

@@ -51,6 +51,12 @@ view: dim_organization {
     sql: ${TABLE}."ORGANIZATION_ID" ;;
   }
 
+  dimension: organization_uuid {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}."ORGANIZATION_UUID" ;;
+  }
+
   dimension: account_id {
     group_label: "1) Organization Dimensions"
     type: string
