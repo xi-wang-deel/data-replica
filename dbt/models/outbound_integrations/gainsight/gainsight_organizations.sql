@@ -49,6 +49,7 @@ final as (
         organization_id,
         organization_id::text as organization_id_string,
         sf_account_id,
+        slack_channel_id,
 
         -- Strings
         admin_link,

@@ -487,3 +487,7 @@ models:
       - name: is_support_enabled
         description: |
           {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}
+
+      - name: slack_channel_id
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_channel_id") }}

@@ -93,6 +93,7 @@
                 else null
             end as churn_predicted_at, --removes invalid timestamps
             created_date,
+            slack_channel_id,
             slack_channel_name,
             slack_node,
             is_support_enabled
@@ -472,6 +473,7 @@
             -- IDs
             o.organization_id,
             o.sf_account_id,
+            o.slack_channel_id,
 
             -- Strings
             o.admin_link,
