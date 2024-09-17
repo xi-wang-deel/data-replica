@@ -344,6 +344,7 @@
             (organization_id || replace(created_at::date,'-'))::int as tech_id,
             signal_id,
             signal_name,
+            unit_details as contract_oid_list,
             created_at
         from {{ ref('eor_product_signals') }}
         where lower(signal_name) = 'temporary eor quote requested while client opens entity'
@@ -883,7 +884,8 @@
             'https://admin.deel.network/organizations/' || organization_id || '/overview' as admin_link,
             object_construct(
                 'Signal Id', signal_id,
-                'Signal Name', signal_name
+                'Signal Name', signal_name,
+                'List of Contract OIDs', contract_oid_list
             ) as meta_data
         from client_moving_to_own_entity
 
