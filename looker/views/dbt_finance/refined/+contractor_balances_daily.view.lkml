@@ -94,6 +94,13 @@ view: +contractor_balances_daily {
     drill_fields: [details*]
     value_format_name: currency_value_format
   }
+  measure: data_freshness {
+    type: min
+    group_label: "Metadata"
+    description: "Data freshness calculated based on the most recent Fivetran sync time, in hours"
+    value_format_name: decimal_1
+    sql: datediff(minute, ${TABLE}._fivetran_synced, CURRENT_TIMESTAMP()) / 60 ;;
+  }
 #}
 
 #########################################

@@ -66,6 +66,14 @@ view: +fintech_child_invoices {
     sql: ${parent_invoice_id} ;;
     description: "count distinct invoices"
   }
+
+  measure: data_freshness {
+    type: min
+    group_label: "Metadata"
+    description: "Data freshness calculated based on the most recent Fivetran sync time, in hours"
+    value_format_name: decimal_1
+    sql: datediff(minute, ${TABLE}._fivetran_synced, CURRENT_TIMESTAMP()) / 60 ;;
+  }
 #}
 
 #########################################

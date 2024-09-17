@@ -494,6 +494,14 @@ view: +fintech__margin_payin {
     sql: DIV0(${count_fintech_cost_reconciliation_than_1},${count_transactions});;
   }
   #}
+
+  measure: data_freshness {
+    type: min
+    group_label: "Metadata"
+    description: "Data freshness calculated based on the most recent Fivetran sync time, in hours"
+    value_format_name: decimal_1
+    sql: datediff(minute, ${TABLE}._fivetran_synced, CURRENT_TIMESTAMP()) / 60 ;;
+  }
 #}
 
 #########################################
