@@ -418,6 +418,14 @@ models:
         description: |
           {{ doc("fact_payroll_cycles__payroll_legal_entity_country_code") }}
 
+      - name: first_icp_g2n_uploaded_at
+        description: |
+          {{ doc("fact_payroll_cycles__first_icp_g2n_uploaded_at") }}
+
+      - name: last_icp_g2n_uploaded_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_icp_g2n_uploaded_at") }}
+          
       - name: vendor_entity_created_at
         description: |
           {{ doc("int_vendor_entities_history__vendor_entity_created_at") }}

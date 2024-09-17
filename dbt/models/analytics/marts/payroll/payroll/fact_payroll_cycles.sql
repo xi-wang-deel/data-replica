@@ -257,6 +257,18 @@ zendesk_payroll_tickets as (
     group by month, country
 ),
 
+/* Last ICP G2N Upload Timestamp */
+
+last_icp_g2n as (
+    select
+        payroll_event_external_id,
+        max(created_at) as last_icp_g2n_uploaded_at,
+        min(created_at) as first_icp_g2n_uploaded_at
+    from {{ ref('payroll_packages') }}
+    where package_type = 'G2N'
+    group by payroll_event_external_id
+),
+
 vendor_mapping as (
     select
         pe.payroll_event_id,
@@ -417,6 +429,8 @@ final as (
         g2nv.first_g2n_variance_created_at,
         g2nv.first_g2n_variance_explained_at,
         pe.payroll_setting_deactivated_at,
+        g.first_icp_g2n_uploaded_at,
+        g.last_icp_g2n_uploaded_at,
         vm.vendor_entity_created_at
 
     from int_payroll_events as pe
@@ -446,6 +460,8 @@ final as (
             on
                 date_trunc(month, pe.cycle_start_date) = zpt.month
                 and pe.payroll_legal_entity_country_code = zpt.country
+        left join last_icp_g2n as g
+            on pe.payroll_event_id = g.payroll_event_external_id
         left join vendor_mapping as vm
             on pe.payroll_event_id = vm.payroll_event_id
 )
