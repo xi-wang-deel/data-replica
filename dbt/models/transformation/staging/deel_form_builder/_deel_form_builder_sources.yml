@@ -6,3 +6,6 @@ sources:
     database: RAW
     tables:
       - name: pdf_templates
+      - name: forms
+      - name: form_submissions
+      - name: form_revisions

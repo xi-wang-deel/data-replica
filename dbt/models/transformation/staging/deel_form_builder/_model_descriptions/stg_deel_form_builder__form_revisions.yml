@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_form_builder__form_revisions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table containing data on revisions made by our team to form submissions
+
+    columns:
+      - name: form_id
+        description: |
+          {{ doc("stg_deel_form_builder__forms__form_id") }}
+
+      - name: form_revision_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_revisions__form_revision_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_form_builder__form_revisions__status") }}
+
+      - name: subtitle
+        description: |
+          {{ doc("stg_deel_form_builder__form_revisions__subtitle") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_form_builder__form_revisions__title") }}
+
+      - name: version
+        description: |
+          {{ doc("stg_deel_form_builder__form_revisions__version") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_form_builder__form_revisions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_form_builder__form_revisions__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_form_builder__form_revisions___fivetran_synced") }}

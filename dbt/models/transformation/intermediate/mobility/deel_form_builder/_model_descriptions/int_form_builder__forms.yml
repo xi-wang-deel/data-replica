@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: int_form_builder__forms
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table containing data on forms created using form builder
+
+    columns:
+      - name: creator_profile_public_id
+        description: |
+          {{ doc("stg_deel_form_builder__forms__creator_profile_public_id") }}
+
+      - name: form_id
+        description: |
+          {{ doc("stg_deel_form_builder__forms__form_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_public_id
+        description: |
+          {{ doc("stg_deel_form_builder__forms__organization_public_id") }}
+
+      - name: creator_user_type
+        description: |
+          {{ doc("stg_deel_form_builder__forms__creator_user_type") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_form_builder__forms__description") }}
+
+      - name: has_revision
+        description: |
+          {{ doc("int_form_builder__forms__has_revision") }}
+
+      - name: has_submission
+        description: |
+          {{ doc("int_form_builder__forms__has_submission") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_form_builder__forms__name") }}
+
+      - name: number_revisions
+        description: |
+          {{ doc("int_form_builder__forms__number_revisions") }}
+
+      - name: number_submissions
+        description: |
+          {{ doc("int_form_builder__forms__number_submissions") }}
+
+      - name: product
+        description: |
+          {{ doc("stg_deel_form_builder__forms__product") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_form_builder__forms__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_form_builder__forms__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_form_builder__forms__updated_at") }}
