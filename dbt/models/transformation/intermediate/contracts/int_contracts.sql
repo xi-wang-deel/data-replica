@@ -383,6 +383,14 @@ contract_field_skip_reasons as (
     group by 1
 ),
 
+contracts_through_api as (
+    select
+        contract_oid,
+        boolor_agg(is_contract_created) as is_contract_created_via_api
+    from {{ ref('int_datadog_external_api_logs') }}
+    group by 1
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -473,6 +481,7 @@ final as (
         iff(contracts.contract_type_main = 'gp' and embedded.payroll_legal_entity_id is not null, embedded.has_embedded_payroll_enabled, false)
             as is_usp_embedded_contract,
         sr.contract_fields_skip_reasons,
+        api.is_contract_created_via_api,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.
@@ -876,6 +885,8 @@ final as (
             on contracts.contract_id = mobility_rev.contract_id
         left join contract_field_skip_reasons as sr
             on contracts.contract_id = sr.contract_id
+        left join contracts_through_api as api
+            on contracts.contract_oid = api.contract_oid
 
         -- Joins on Intermediate Models
         left join {{ ref('int_contract_milestone_dates') }} as milestones

@@ -81,6 +81,7 @@ with final as (
         contracts.is_latest_contract_for_worker,
         contracts.is_usp_embedded_contract,
         contracts.contract_fields_skip_reasons,
+        contracts.is_contract_created_via_api,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.

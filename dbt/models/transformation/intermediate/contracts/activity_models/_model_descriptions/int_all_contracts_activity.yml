@@ -517,3 +517,7 @@ models:
       - name: is_termination_addressable
         description: |
           {{ doc("int_all_contracts_activity__is_termination_addressable") }}
+
+      - name: is_contract_created_via_api
+        description: |
+          {{ doc("int_datadog_external_api_logs__is_contract_created") }}

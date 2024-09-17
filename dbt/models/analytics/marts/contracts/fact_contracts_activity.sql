@@ -43,6 +43,7 @@ with final as (
         country,
         state,
         is_usp_embedded_contract,
+        is_contract_created_via_api,
 
         -- Contract Main Milestones
         -- This group is for main milestone points of a contract within its whole lifecycle.

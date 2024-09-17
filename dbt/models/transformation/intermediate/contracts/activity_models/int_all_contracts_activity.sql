@@ -186,6 +186,7 @@ final as (
         contracts.business_unit,
         contracts.primary_product_code,
         contracts.is_usp_embedded_contract,
+        contracts.is_contract_created_via_api,
 
         -- Contract Main Milestones
         c.created_at,
