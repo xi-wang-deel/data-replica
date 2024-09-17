@@ -1282,7 +1282,15 @@ view: paid_marketing_performance {
     type:  number
     group_label: "Cost per Metric"
     sql: ${d_amount_spend_usd}/NULLIF(${d_num_sales_qualified},0) ;;
-    value_format: "$#,##0.0"
+    value_format_name: usd_0
+  }
+
+  measure: acq_cost_per_sqo {
+    label: "Cost per SQO: Acq "
+    type:  number
+    group_label: "Cost per Metric"
+    sql: ${d_amount_spend_usd_acq}/NULLIF(${d_num_sales_qualified},0) ;;
+    value_format_name: usd_0
   }
 
   measure: cost_per_closed_won {
