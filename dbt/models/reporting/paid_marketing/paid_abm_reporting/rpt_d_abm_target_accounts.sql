@@ -17,6 +17,7 @@ salesforce_accounts as (
 
 accounts_enriched as (
     select
+        demandbase_abm_account.account_id,
         lower(salesforce_accounts.account_name) as account_name,
         demandbase_abm_account.quarter,
         max(demandbase_abm_account.is_paid_abm) as is_paid_abm,
@@ -31,6 +32,7 @@ accounts_enriched as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['account_name',
+                                    'account_id',
                                     'quarter',
                                     'is_paid_abm',
                                     'is_lifecycle_abm'
