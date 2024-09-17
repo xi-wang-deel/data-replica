@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_api_zendesk_support_deel__all_metric_events
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa, CX Data
 
@@ -36,9 +38,13 @@ models:
         description: |
           {{ doc("api_zendesk_support_deel_all_metric_events__event_type") }}
 
-      - name: event_time
+      - name: event_at
         description: |
-          {{ doc("api_zendesk_support_deel_all_metric_events__event_time") }}
+          {{ doc("api_zendesk_support_deel_all_metric_events__event_at") }}
+
+      - name: next_event_at
+        description: |
+          {{ doc("api_zendesk_support_deel_all_metric_events__next_event_at") }}
 
       - name: deleted
         description: |
@@ -51,3 +57,7 @@ models:
       - name: sla
         description: |
           {{ doc("api_zendesk_support_deel_all_metric_events__sla") }}
+
+      - name: metric_instance_event_order_desc
+        description: |
+          {{ doc("api_zendesk_support_deel_all_metric_events__metric_instance_event_order_desc") }}

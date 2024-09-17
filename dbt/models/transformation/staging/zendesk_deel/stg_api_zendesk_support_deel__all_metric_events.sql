@@ -20,6 +20,7 @@ with final as (
         event_type,
 
         -- Numerics
+        row_number() over (partition by ticket_id, metric, instance_id, event_type order by event_time desc) as metric_instance_event_order_desc,
 
         -- Booleans
         deleted as is_deleted,
@@ -27,7 +28,8 @@ with final as (
         -- Dates
 
         -- Timestamps
-        event_time,
+        event_time as event_at,
+        lead(event_time) over (partition by ticket_id, metric, instance_id order by event_time) as next_event_at,
 
         -- Semi-structured data
         status,

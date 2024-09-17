@@ -32,6 +32,7 @@ base_conversation as (
 zd_slas as (
     select *
     from {{ ref('int_zendesk_support_deel__slas') }}
+    where has_sla_target = true
 ),
 
 eor_onboarding_dimensions as (
@@ -115,45 +116,45 @@ zd_all_metrics_events as (
         ticket_id,
         count(case when metric = 'agent_work_time' then ticket_id end) as count_agent_work_time,
         count(case when metric = 'requester_wait_time' then ticket_id end) as count_requester_wait_time,
-        count(case when metric = 'reply_time' and instance_id = 1 then ticket_id end) as count_first_reply_time,
-        count(case when metric = 'reply_time' and instance_id != 1 then ticket_id end) as count_next_reply_time,
+        count(case when metric = 'first_reply_time' then ticket_id end) as count_first_reply_time,
+        count(case when metric = 'reply_time' then ticket_id end) as count_next_reply_time,
         count(case when metric = 'periodic_update_time' then ticket_id end) as count_periodic_update_time,
-        count(case when metric = 'agent_work_time' and sla_breached_at is not null then ticket_id end) as count_agent_work_time_breach,
-        count(case when metric = 'requester_wait_time' and sla_breached_at is not null then ticket_id end) as count_requester_wait_time_breach,
-        count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then ticket_id end)
+        count(case when metric = 'agent_work_time' and is_sla_breached then ticket_id end) as count_agent_work_time_breach,
+        count(case when metric = 'requester_wait_time' and is_sla_breached then ticket_id end) as count_requester_wait_time_breach,
+        count(case when metric = 'first_reply_time' and is_sla_breached then ticket_id end)
             as count_first_reply_time_breach,
-        count(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then ticket_id end)
+        count(case when metric = 'reply_time' and is_sla_breached then ticket_id end)
             as count_next_reply_time_breach,
-        count(case when metric = 'periodic_update_time' and sla_breached_at is not null then ticket_id end) as count_periodic_update_time_breach,
-        max(case when metric = 'agent_work_time' and sla_breached_at is not null then sla_breached_at end) as agent_work_time_breached_at,
-        max(case when metric = 'requester_wait_time' and sla_breached_at is not null then sla_breached_at end) as requester_wait_time_breached_at,
-        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 then sla_breached_at end)
+        count(case when metric = 'periodic_update_time' and is_sla_breached then ticket_id end) as count_periodic_update_time_breach,
+        max(case when metric = 'agent_work_time' and is_sla_breached then sla_breached_at end) as agent_work_time_breached_at,
+        max(case when metric = 'requester_wait_time' and is_sla_breached then sla_breached_at end) as requester_wait_time_breached_at,
+        max(case when metric = 'first_reply_time' and is_sla_breached then sla_breached_at end)
             as first_reply_time_breached_at,
-        max(case when metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 then sla_breached_at end)
+        max(case when metric = 'reply_time' and is_sla_breached then sla_breached_at end)
             as next_reply_time_breached_at,
-        max(case when metric = 'periodic_update_time' and sla_breached_at is not null then sla_breached_at end) as periodic_update_time_breached_at,
-        max(coalesce(metric = 'agent_work_time' and sla_breached_at is not null and sla_fullfilled_at is null, false))
+        max(case when metric = 'periodic_update_time' and is_sla_breached then sla_breached_at end) as periodic_update_time_breached_at,
+        max(coalesce(metric = 'agent_work_time' and is_sla_breached and is_metric_fulfilled = false, false))
             as is_agent_work_time_last_breach_still_unfulfilled,
-        max(coalesce(metric = 'requester_wait_time' and sla_breached_at is not null and sla_fullfilled_at is null, false))
+        max(coalesce(metric = 'requester_wait_time' and is_sla_breached and not is_metric_fulfilled = false, false))
             as is_requester_wait_time_last_breach_still_unfulfilled,
-        max(coalesce(metric = 'reply_time' and sla_breached_at is not null and instance_id = 1 and sla_fullfilled_at is null, false))
+        max(coalesce(metric = 'first_reply_time' and is_sla_breached and not is_metric_fulfilled = false, false))
             as is_first_reply_time_last_breach_still_unfulfilled,
-        max(coalesce(metric = 'reply_time' and sla_breached_at is not null and instance_id != 1 and sla_fullfilled_at is null, false))
+        max(coalesce(metric = 'reply_time' and is_sla_breached and not is_metric_fulfilled = false, false))
             as is_next_reply_time_last_breach_still_unfulfilled,
-        max(coalesce(metric = 'periodic_update_time' and sla_breached_at is not null and sla_fullfilled_at is null, false))
+        max(coalesce(metric = 'periodic_update_time' and is_sla_breached and not is_metric_fulfilled = false, false))
             as is_periodic_update_time_last_breach_still_unfulfilled,
         max(case when metric = 'agent_work_time' then sla_name end) as agent_work_time_sla_name,
         max(case when metric = 'requester_wait_time' then sla_name end) as requester_wait_time_sla_name,
-        max(case when metric = 'reply_time' and instance_id = 1 then sla_name end) as first_reply_time_sla_name,
-        max(case when metric = 'reply_time' and instance_id != 1 then sla_name end) as next_reply_time_sla_name,
+        max(case when metric = 'first_reply_time' then sla_name end) as first_reply_time_sla_name,
+        max(case when metric = 'reply_time' then sla_name end) as next_reply_time_sla_name,
         max(case when metric = 'periodic_update_time' then sla_name end) as periodic_update_time_sla_name,
         max(case when metric = 'agent_work_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as total_minutes_agent_work_time,
         max(case when metric = 'requester_wait_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end)
             as total_minutes_requester_wait_time,
         max(case when metric = 'periodic_update_time' then business_minutes_used_to_fulfill_sla end)
             as total_minutes_periodic_update_time,
-        avg(case when metric = 'reply_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as avg_min_first_reply_time,
-        avg(case when metric = 'reply_time' and instance_id != 1 then business_minutes_used_to_fulfill_sla end) as avg_min_next_reply_time
+        avg(case when metric = 'first_reply_time' then business_minutes_used_to_fulfill_sla end) as avg_min_first_reply_time,
+        avg(case when metric = 'reply_time' then business_minutes_used_to_fulfill_sla end) as avg_min_next_reply_time
     from zd_slas
     group by 1
 ),

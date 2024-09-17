@@ -26,7 +26,7 @@ tickets_base as (
 slas as (
     select *
     from {{ ref('int_zendesk_support_deel__slas') }}
-    where metric in ('reply_time', 'requester_wait_time') and sla_breached_at is not null
+    where metric in ('first_reply_time', 'reply_time', 'requester_wait_time') and is_sla_breached = true
 ),
 
 events_history as (
@@ -75,8 +75,8 @@ ticket_sla_count as ( -- aggregates SLA breach count on a ticket x assignee x da
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
         coalesce(nullif(sla_breach_assignee_id, '-1'), 'no_user_attributed') as sla_breach_assignee_id,
         date_trunc('day', sla_breached_at) as sla_breach_date,
-        count(iff(instance_id = 1 and metric = 'reply_time', true, null)) as first_reply_breach_count,
-        count(iff(instance_id > 1 and metric = 'reply_time', true, null)) as next_reply_breach_count,
+        count(iff(metric = 'first_reply_time', true, null)) as first_reply_breach_count,
+        count(iff(metric = 'reply_time', true, null)) as next_reply_breach_count,
         count(iff(metric = 'requester_wait_time', true, null)) as requester_wait_time_breach_count
     from
         slas

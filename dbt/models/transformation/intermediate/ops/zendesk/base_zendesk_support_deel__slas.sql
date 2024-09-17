@@ -17,7 +17,7 @@ base_events as (
         metric,
         instance_id,
         event_type,
-        min(event_time) as timestamp
+        min(event_at) as timestamp
     from
         all_metric_events
     group by 1, 2, 3, 4

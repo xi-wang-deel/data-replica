@@ -2,68 +2,92 @@ version: 2
 
 models:
   - name: int_zendesk_support_deel__slas
-    description:  |
-        
-        Data Owner: Javier Gamboa [Central Ops]
-        
-        Builds on the base model to bring in information about the user that breached the SLA
+    config:
+      group: ops
+    description: |
+      
+      Model containing data about the SLA metrics measured on each ticket.
+      Granularity is on a ticket_id x metric x instance_id level. 
+      This means there should be one row per ticket per metric being measured per time that the metric is measured.
+      
+      This model brings in manual calculations from events history, as well as SLA policy details.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_zendesk_support_deel__embedded_slas__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: instance_id
         description: |
-          {{ doc("base_zendesk_support_deel__slas__instance_id") }}
-
-      - name: sla_breach_assignee_id
-        description: |
-          {{ doc("int_zendesk_support_deel__slas__sla_breach_assignee_id") }}
+          {{ doc("api_zendesk_support_deel_all_metric_events__instance_id") }}
 
       - name: ticket_id
         description: |
           {{ doc("zendesk_support_deel_tickets__ticket_id") }}
 
+      - name: sla_breach_assignee_id
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__sla_breach_assignee_id") }}
+
       - name: business_minutes_used_to_fulfill_sla
         description: |
-          {{ doc("base_zendesk_support_deel__slas__business_minutes_used_to_fulfill_sla") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__business_minutes_used_to_fulfill_sla") }}
 
-      - name: calendar_minutes_used_to_fullfill_sla
+      - name: calendar_minutes_used_to_fulfill_sla
         description: |
-          {{ doc("base_zendesk_support_deel__slas__calendar_minutes_used_to_fullfill_sla") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__calendar_minutes_used_to_fulfill_sla") }}
+
+      - name: has_sla_target
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__has_sla_target") }}
+
+      - name: is_sla_breached
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__is_sla_breached") }}
+
+      - name: is_metric_fulfilled
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__is_metric_fulfilled") }}
 
       - name: metric
         description: |
-          {{ doc("base_zendesk_support_deel__slas__metric") }}
+          {{ doc("api_zendesk_support_deel_all_metric_events__instance_id") }}
+
+      - name: metric_source
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__metric_source") }}
+
+      - name: sla_source
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__sla_source") }}
 
       - name: sla_breach_assignee_name
         description: |
           {{ doc("int_zendesk_support_deel__slas__sla_breach_assignee_name") }}
 
+      - name: metric_duration_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__embedded_slas__metric_duration_minutes") }}
+
       - name: sla_name
         description: |
-          {{ doc("base_zendesk_support_deel__slas__sla_name") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__sla_name") }}
 
       - name: sla_target_in_minutes
         description: |
-          {{ doc("base_zendesk_support_deel__slas__sla_target_in_minutes") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__sla_target_in_minutes") }}
 
-      - name: unique_key
+      - name: metric_activated_at
         description: |
-          {{ doc("base_zendesk_support_deel__slas__unique_key") }}
-        data_tests:
-          - unique
-          - not_null
+          {{ doc("int_zendesk_support_deel__embedded_slas__metric_activated_at") }}
 
-      - name: last_status_update_at
+      - name: metric_fulfilled_at
         description: |
-          {{ doc("base_zendesk_support_deel__slas__last_status_update_at") }}
-
-      - name: sla_applied_at
-        description: |
-          {{ doc("base_zendesk_support_deel__slas__sla_applied_at") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__metric_fulfilled_at") }}
 
       - name: sla_breached_at
         description: |
-          {{ doc("base_zendesk_support_deel__slas__sla_breached_at") }}
-
-      - name: sla_fullfilled_at
-        description: |
-          {{ doc("base_zendesk_support_deel__slas__sla_fullfilled_at") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__sla_breached_at") }}
