@@ -39,3 +39,4 @@ sources:
       - name: deel_liabilities_report_items
       - name: liabilities_calendars
       - name: liabilities_calendar_items
+      - name: payroll_calendar_change_log

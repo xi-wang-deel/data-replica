@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: fact_payroll_calendar_change_log
+    config:
+      group: payroll
+    description: |
+
+      Analytics model storing changes of payroll calendar at payroll settings level
+
+    columns:
+      - name: payroll_calendar_change_log_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_calendar_change_log__payroll_calendar_change_log_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: payroll_settings_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_calendar_change_log__payroll_settings_id") }}
+
+      - name: uploader_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_calendar_change_log__uploader_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__payroll_legal_entity_id") }}          
+
+      - name: tax_year
+        description: |
+          {{ doc("stg_deel_employment__payroll_calendar_change_log__tax_year") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__experience_type") }}
+
+      - name: payroll_settings_name
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings___payroll_settings_name") }}  
+
+      - name: uploader_email
+        description: |
+          {{ doc("fact_payroll_calendar_change_log__uploader_email") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__has_embedded_payroll_enabled") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__is_soft_gp_enabled") }}
+
+      - name: is_payroll_entity_setting_active
+        description: |
+          {{ doc("stg_deel_employment__payroll_settings__is_payroll_entity_setting_active") }}
+
+      - name: calendar_uploaded_at
+        description: |
+          {{ doc("stg_deel_employment__payroll_calendar_change_log__calendar_uploaded_at") }}
