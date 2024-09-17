@@ -4,7 +4,7 @@ import logging
 from deel_custom_packages.utils.github_utils import GithubUtils
 from deel_custom_packages.utils.snowflake_utils import execute_query, create_table
 from deel_custom_packages.utils.airflow_utils import is_prod
-from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 
 
 logging.basicConfig(level=logging.INFO)
@@ -13,7 +13,7 @@ log = logging.getLogger(__name__)
 RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
 ROLE = "LOADER" if is_prod() else "DEVELOPER"
 WAREHOUSE = "LOADING" if is_prod() else "DEV"
-API_TOKEN = aws_secret("GITHUB_AUTH_TOKEN")
+API_TOKEN = Secrets.get_secret("GITHUB_AUTH_TOKEN")
 
 
 def get_looker_file_paths():

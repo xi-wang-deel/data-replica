@@ -9,7 +9,7 @@ from airflow import AirflowException
 
 from snowflake_utils import snowflake_connection
 from slack_utils import slack_alert
-from aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 
 
 default_args = {
@@ -33,7 +33,7 @@ def airflow_logs():
         logging.info(f"Fetching data from endpoint {endpoint}")
 
         url = f"https://slack.com/api/{endpoint}"
-        headers = {"Authorization": f'Bearer {aws_secret("SLACK_AIRFLOW_TOKEN")}'}
+        headers = {"Authorization": f'Bearer {Secrets.get_secret("SLACK_AIRFLOW_TOKEN")}'}
         data = {}
         if endpoint == "conversations.history":
             data = {"channel": "C02NE8F96BW"}

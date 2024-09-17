@@ -4,7 +4,7 @@ from typing import Dict
 from airflow.models.baseoperator import BaseOperator
 
 from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
 
@@ -34,7 +34,7 @@ class StripeOperator(BaseOperator):
         return copy_sql if copy_sql else "use schema raw.api;"
 
     def _fetch_records(self, endpoint):
-        token = aws_secret("STRIPE_API_TOKEN")
+        token = Secrets.get_secret("STRIPE_API_TOKEN")
         headers = {"Authorization": f"Bearer {token}"}
 
         table_name = f"stripe_{endpoint}_api_data"

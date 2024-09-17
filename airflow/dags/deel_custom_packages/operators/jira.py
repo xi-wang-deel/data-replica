@@ -4,7 +4,7 @@ from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timedelta
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv, log
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.api_utils import log_api_metadata
 
 
@@ -32,10 +32,10 @@ class JiraApiOperator(BaseOperator, SkipMixin):
         self.backfill = backfill
         self.cursor = cursor
         self.is_paginated = is_paginated
-        self.email = aws_secret("JIRA_AUTH_EMAIL")
-        self.token = aws_secret("JIRA_AUTH_TOKEN")
-        self.organization_id = aws_secret("JIRA_ORGANIZATION_ID")
-        self.api_key = aws_secret("JIRA_API_KEY")  # Expires 2025-02-19
+        self.email = Secrets.get_secret("JIRA_AUTH_EMAIL")
+        self.token = Secrets.get_secret("JIRA_AUTH_TOKEN")
+        self.organization_id = Secrets.get_secret("JIRA_ORGANIZATION_ID")
+        self.api_key = Secrets.get_secret("JIRA_API_KEY")  # Expires 2025-02-19
         self.base_user_url = "https://letsdeel.atlassian.net/rest/api/3/"
         self.base_admin_url = f"https://api.atlassian.com/admin/v1/orgs/{self.organization_id}/"
 

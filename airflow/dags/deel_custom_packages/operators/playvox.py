@@ -10,7 +10,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     get_table_column_names,
     snowflake_connection,
 )
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
 
@@ -79,11 +79,11 @@ class PlayvoxOperator(BaseOperator):
         return
 
     def _hold_endpoint(self, endpoint_name: str, platform="deel"):
-        user = aws_secret("PLAYVOX_USER")
-        key = aws_secret("PLAYVOX_KEY")
+        user = Secrets.get_secret("PLAYVOX_USER")
+        key = Secrets.get_secret("PLAYVOX_KEY")
         if platform == "deel2":
-            user = aws_secret("PLAYVOX_USER_2")
-            key = aws_secret("PLAYVOX_KEY_2")
+            user = Secrets.get_secret("PLAYVOX_USER_2")
+            key = Secrets.get_secret("PLAYVOX_KEY_2")
         where_clause = f""" where platform = '{platform}'"""
         table_name = endpoint_name.split("/")[-1]
         last_update_date = self._get_last_updated_date(table_name, where_clause)

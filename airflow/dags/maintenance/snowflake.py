@@ -8,7 +8,7 @@ from airflow.operators.python import PythonOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.dbt_utils import get_manifest
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.snowflake_utils import (
     snowflake_connection,
     execute_query,
@@ -104,7 +104,7 @@ def open_pr_numbers() -> set:
     """Returns a list containing the open pull-request numbers"""
     pr_endpoint = "https://api.github.com/repos/letsdeel/data/pulls"
     headers = {
-        "Authorization": "token " + aws_secret("GITHUB_AUTH_TOKEN"),
+        "Authorization": "token " + Secrets.get_secret("GITHUB_AUTH_TOKEN"),
         "Accept": "application/vnd.github.v3+json",
     }
     pr_response = make_request(pr_endpoint, headers=headers).json()

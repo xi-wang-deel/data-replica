@@ -4,7 +4,7 @@ from typing import Any, Dict
 from airflow.models.baseoperator import BaseOperator
 
 from deel_custom_packages.utils.snowflake_utils import get_table_column_names
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
 
@@ -41,7 +41,7 @@ class OpenReplayOpperator(BaseOperator):
         return query
 
     def _get_assist_sessions(self):
-        token = aws_secret("OPENREPLAY_AUTH_HEADER")
+        token = Secrets.get_secret("OPENREPLAY_AUTH_HEADER")
         headers = {"Authorization": token}
         table_name = "openreplay_api_assist_sessions"
         self.existing_columns = get_table_column_names(self.raw_db, "api", table_name)

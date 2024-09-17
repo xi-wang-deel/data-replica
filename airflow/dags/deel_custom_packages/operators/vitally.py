@@ -6,7 +6,7 @@ from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 
 from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
 
@@ -73,7 +73,7 @@ class VitallyOperator(BaseOperator):
         )
 
     def _fetch_records(self, endpoint: str, archived_flag=False):
-        headers = {"Authorization": aws_secret("VITALLY_AUTH_HEADER")}
+        headers = {"Authorization": Secrets.get_secret("VITALLY_AUTH_HEADER")}
         archived_str = "_archived" if archived_flag else ""
         table_name = f"vitally_api_{endpoint}{archived_str}"
         self.existing_columns = get_table_column_names(self.raw_db, "api", table_name)

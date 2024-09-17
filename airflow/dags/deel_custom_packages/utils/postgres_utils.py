@@ -1,5 +1,5 @@
 from airflow import AirflowException
-from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 from psycopg2 import Error
 import logging
 import pandas.io.sql as sqlio
@@ -11,11 +11,11 @@ def create_conn():
     Create a postgres connection
     """
     conn = psycopg2.connect(
-        user=aws_secret("DEEL_POSTGRES_USER"),
-        password=aws_secret("DEEL_POSTGRES_PASSWORD"),
-        host=aws_secret("DEEL_POSTGRES_HOST"),
-        port=aws_secret("DEEL_POSTGRES_PORT"),
-        database=aws_secret("DEEL_POSTGRES_DB"),
+        user=Secrets.get_secret("DEEL_POSTGRES_USER"),
+        password=Secrets.get_secret("DEEL_POSTGRES_PASSWORD"),
+        host=Secrets.get_secret("DEEL_POSTGRES_HOST"),
+        port=Secrets.get_secret("DEEL_POSTGRES_PORT"),
+        database=Secrets.get_secret("DEEL_POSTGRES_DB"),
     )
 
     return conn

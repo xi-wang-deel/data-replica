@@ -10,7 +10,7 @@ from deel_custom_packages.utils.dbt_utils import get_snapshot_tables_from_manife
 from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 from snowflake.connector.pandas_tools import write_pandas
-from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.airflow_utils import is_prod, log
 from typing import List, Tuple
 
@@ -46,13 +46,13 @@ def snowflake_connection(
         }
 
     elif user == "dbt":
-        pk_path = aws_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")
-        passphrase = aws_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE")
+        pk_path = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")
+        passphrase = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE")
         pk = get_private_key(key_path=pk_path, passphrase=passphrase)
 
         config = {
-            "user": aws_secret("SNOWFLAKE_DBT_USER"),
-            "account": aws_secret("SNOWFLAKE_ACCOUNT"),
+            "user": Secrets.get_secret("SNOWFLAKE_DBT_USER"),
+            "account": Secrets.get_secret("SNOWFLAKE_ACCOUNT"),
             "private_key": pk,
             "database": database,
             "warehouse": warehouse,
@@ -60,14 +60,14 @@ def snowflake_connection(
 
     else:
         # if Variable.get("is_old_airflow", "false") != "true":
-        #     pk_content = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY")
-        #     passphrase = aws_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE")
+        #     pk_content = Secrets.get_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY")
+        #     passphrase = Secrets.get_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE")
         #     pk = get_private_key(
         #         key_path="", passphrase=passphrase, key_content=pk_content
         #     )
         #     config = {
-        #         "user": aws_secret("SNOWFLAKE_AIRFLOW_USER"),
-        #         "account": aws_secret("SNOWFLAKE_ACCOUNT"),
+        #         "user": Secrets.get_secret("SNOWFLAKE_AIRFLOW_USER"),
+        #         "account": Secrets.get_secret("SNOWFLAKE_ACCOUNT"),
         #         "private_key": pk,
         #         "database": database,
         #         "warehouse": warehouse,

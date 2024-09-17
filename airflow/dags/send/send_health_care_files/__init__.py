@@ -17,7 +17,7 @@ from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 # Note: Frequency can be 'daily', 'weekly' (on monday), one integer,
@@ -216,9 +216,9 @@ with DAG(
                 provider_secret = provider_method
             else:
                 provider_secret = provider_name
-            host = aws_secret(f"{provider_secret}_HOST".upper())
-            username = aws_secret(f"{provider_secret}_USERNAME".upper())
-            password = aws_secret(f"{provider_secret}_PASSWORD".upper())
+            host = Secrets.get_secret(f"{provider_secret}_HOST".upper())
+            username = Secrets.get_secret(f"{provider_secret}_USERNAME".upper())
+            password = Secrets.get_secret(f"{provider_secret}_PASSWORD".upper())
             logging.info(
                 f"{provider_method} file: {file_paths[0]}, {filename_to_load} to {host}"
             )

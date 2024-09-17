@@ -3,7 +3,7 @@ from airflow.models import SkipMixin, Variable
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime, timezone
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
 import json
 import logging
@@ -13,7 +13,7 @@ import os
 class SimplesatApiOperator(BaseOperator, SkipMixin):
     def __init__(self, dataset: str = None, start_date: str = None, end_date: str = None, **kwargs):
         super().__init__(**kwargs)
-        self.SIMPLESAT_TOKEN = aws_secret("SIMPLESAT_TOKEN")
+        self.SIMPLESAT_TOKEN = Secrets.get_secret("SIMPLESAT_TOKEN")
         self.base_url = "https://api.simplesat.io/api/"
         self.headers = {
             "X-Simplesat-Token": self.SIMPLESAT_TOKEN,

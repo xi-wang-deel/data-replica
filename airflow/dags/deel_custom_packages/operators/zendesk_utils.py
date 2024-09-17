@@ -5,13 +5,13 @@ from airflow import AirflowException
 from airflow.models import Variable
 from airflow.models.baseoperator import BaseOperator
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection, get_last_updated_at
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
 
 
 class ZendeskApiOperator(BaseOperator):
-    _ZENDES_USER = aws_secret("ZENDES_USER")
-    _ZENDES_PSWD = aws_secret("ZENDESK_PASSWORD")
+    _ZENDES_USER = Secrets.get_secret("ZENDES_USER")
+    _ZENDES_PSWD = Secrets.get_secret("ZENDESK_PASSWORD")
     AUDIT_TABLE_NAME = "zd_ticket_audit"
     AUDIT_LOGS_TABLE_NAME = "zd_ticket_audit_logs"
     JIRA_TABLE_NAME = "zd_jira_links"

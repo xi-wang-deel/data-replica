@@ -7,7 +7,7 @@ from airflow.models import Connection
 from airflow.models import Variable
 from dag_owners.owners import get_owner
 
-from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 
 
 default_args = {
@@ -45,15 +45,15 @@ def create_snowflake_connections():
             logging.info(details["extra"])
             if conn_id in ("snowflake_dbt_conn"):
                 if "private_key_content" in extras:
-                    extras["private_key_content"] = aws_secret(
+                    extras["private_key_content"] = Secrets.get_secret(
                         extras["private_key_content"]
                     )
                     # extras['private_key_content'] = extras['private_key_content']
                 if "private_key_path" in extras:
-                    extras["private_key_path"] = aws_secret(extras["private_key_path"])
+                    extras["private_key_path"] = Secrets.get_secret(extras["private_key_path"])
                     # extras['private_key_path'] = extras['private_key_path']
                 if "password" in details:
-                    details["password"] = aws_secret(details["password"])
+                    details["password"] = Secrets.get_secret(details["password"])
                     # details['password'] = details['password']
                 conn = Connection(
                     conn_id=conn_id,

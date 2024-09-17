@@ -4,6 +4,7 @@ import datetime
 import gzip as gz
 import shutil
 import logging
+
 from airflow.models import Variable
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
@@ -16,6 +17,9 @@ log = logging.getLogger("airflow.task")
 
 def aws_secret(secret_id: str) -> str:
     """Please use `Secrets.get_secret()` method from this file instead"""
+
+    log.warning("The method aws_secret was deprecated, please use `Secrets.get_secret()` method from this file instead")
+
     if Variable.get("is_prod", "false") != "true":
         return os.getenv(secret_id)
 
@@ -93,10 +97,12 @@ class Secrets:
     @staticmethod
     def get_secret(secret_id: str) -> str:
         """
-        Gets the secret value using the secret ID/key
+            Gets the secret value using the secret ID/key
         """
+
         if Variable.get("is_prod", "false") != "true":
             return os.getenv(secret_id)
+
         secrets = Secrets.__get_all_secrets()
         secret = secrets[secret_id]
 

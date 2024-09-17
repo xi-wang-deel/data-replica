@@ -5,7 +5,7 @@ import logging
 import requests
 from airflow.models.baseoperator import BaseOperator
 
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request
 
 
@@ -75,7 +75,7 @@ class FrontApiOperator(BaseOperator):
         return response.get("url")
 
     def _fetch_records(self, endpoint):
-        token = aws_secret("FRONT_API_TOKEN_AIRFLOW")
+        token = Secrets.get_secret("FRONT_API_TOKEN_AIRFLOW")
         self.headers["authorization"] = f"Bearer {token}"
 
         table_name = f"t_front_{endpoint}_api_data"

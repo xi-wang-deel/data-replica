@@ -6,12 +6,12 @@ import time
 import aiohttp
 from urllib.parse import urljoin
 import aiohttp.client_exceptions
-from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.airflow_utils import log
 from typing import List, Dict, Any
 
 
-API_KEY = aws_secret("CAL_COM_API_KEY")
+API_KEY = Secrets.get_secret("CAL_COM_API_KEY")
 BASE_URL = "https://api.cal.com/v1/"
 
 

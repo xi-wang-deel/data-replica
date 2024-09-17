@@ -8,7 +8,7 @@ from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
-from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, aws_secret
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, Secrets
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.airflow_utils import is_prod
 
@@ -46,7 +46,7 @@ def audit_logs():
 
         file_path = "/tmp/audit.csv"
         raw_db = os.getenv("SNOWFLAKE_RAW_DB")
-        audit_credentials = json.loads(aws_secret("AUDIT_DB_CREDENTIALS"))
+        audit_credentials = json.loads(Secrets.get_secret("AUDIT_DB_CREDENTIALS"))
         query = f"""
         copy(
             select

@@ -5,7 +5,7 @@ from airflow.models.taskinstance import TaskInstance
 from airflow.providers.slack.operators.slack import SlackAPIPostOperator
 from dag_owners.owners import get_owner_slack_id
 from deel_custom_packages.utils.airflow_utils import log
-from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.dbt_utils import parse_dbt_run_log
 from deel_custom_packages.utils.snowflake_utils import (
     write_dbt_build_log_parser_snowflake,
@@ -24,7 +24,7 @@ class SlackMessages:
     """
     def __init__(self):
         self.default_api_conn = "slack_conn_api"
-        self.token = aws_secret("SLACK_AIRFLOW_TOKEN")
+        self.token = Secrets.get_secret("SLACK_AIRFLOW_TOKEN")
         self.is_prod = Variable.get("is_prod", "false").lower() == "true"
         self.default_channel = "C02CWS21V5G" if self.is_prod else "C06E8Q1SF1R"  # airflow -prod test-airflow-alert -dev
 

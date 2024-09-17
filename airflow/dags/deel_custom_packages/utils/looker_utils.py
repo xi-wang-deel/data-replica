@@ -1,7 +1,7 @@
 import os
 import logging
 import looker_sdk
-from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 
 
 class DeelLooker:
@@ -12,10 +12,10 @@ class DeelLooker:
         self.func_kwargs = func_kwargs
 
     def _authenticate(self):
-        os.environ["LOOKERSDK_BASE_URL"] = aws_secret("LOOKER_BASE_URL")
+        os.environ["LOOKERSDK_BASE_URL"] = Secrets.get_secret("LOOKER_BASE_URL")
         os.environ["LOOKERSDK_VERIFY_SSL"] = "True"
-        os.environ["LOOKERSDK_CLIENT_ID"] = aws_secret("AIRFLOW_LOOKER_CLIENT_ID")
-        os.environ["LOOKERSDK_CLIENT_SECRET"] = aws_secret(
+        os.environ["LOOKERSDK_CLIENT_ID"] = Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_ID")
+        os.environ["LOOKERSDK_CLIENT_SECRET"] = Secrets.get_secret(
             "AIRFLOW_LOOKER_CLIENT_SECRET"
         )
         return looker_sdk.init40()

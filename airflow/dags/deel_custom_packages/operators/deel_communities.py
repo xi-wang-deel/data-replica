@@ -4,7 +4,7 @@ import requests
 from datetime import datetime
 from airflow import AirflowException
 from airflow.models.baseoperator import BaseOperator
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.snowflake_utils import get_table_column_names, add_column
 
 """
@@ -33,8 +33,8 @@ class DeelCommunitiesOperator(BaseOperator):
         self.db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
         self.schema = "API"
         self.table_name = "DEEL_COMMUNITIES_BULK_DATA"
-        self.access_token = aws_secret("DEEL_COMMUNITIES_TOKEN")
-        self.client_id = aws_secret("DEEL_COMMUNITIES_CLIENT_ID")
+        self.access_token = Secrets.get_secret("DEEL_COMMUNITIES_TOKEN")
+        self.client_id = Secrets.get_secret("DEEL_COMMUNITIES_CLIENT_ID")
         self.from_date = from_date
         self.to_date = to_date
         self.existing_columns = []

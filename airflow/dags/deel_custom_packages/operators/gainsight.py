@@ -2,7 +2,7 @@ import requests
 from typing import Sequence, List, Tuple, Dict, Any, Set
 from airflow.models.baseoperator import BaseOperator
 
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret, prep_copy_file
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import write_dict_csv
 
 
@@ -163,7 +163,7 @@ class GainsightApiOperator(BaseOperator):
                 "expression": "A",
             },
         }
-        self.headers["accesskey"] = aws_secret("GAINSIGHT_API_KEY")
+        self.headers["accesskey"] = Secrets.get_secret("GAINSIGHT_API_KEY")
         last_page = False
         result_json: List[Dict[str, Any]] = []
         column_list: Set[str] = set()
@@ -188,7 +188,7 @@ class GainsightApiOperator(BaseOperator):
         Returns:
             Dictionary with headers and rows.
         """
-        self.headers["accesskey"] = aws_secret("GAINSIGHT_API_KEY")
+        self.headers["accesskey"] = Secrets.get_secret("GAINSIGHT_API_KEY")
         self.activity_payload["filter"]["dateFilter"]["values"] = [
             self.date_from + "T00:00:00.000+00:00",
             self.date_to + "T00:00:00.000+00:00",

@@ -4,7 +4,7 @@ import requests
 from airflow import AirflowException
 from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
-from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, aws_secret
+from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, Secrets
 from deel_custom_packages.utils.airflow_utils import write_dict_csv
 import json
 
@@ -75,8 +75,8 @@ class FivetranApiOperator(BaseOperator, SkipMixin):
 
     def _start_requests_session(self):
         """creates a session to issue get requests"""
-        api_key = aws_secret("FIVETRAN_API_KEY")
-        api_secret = aws_secret("FIVETRAN_API_SECRET")
+        api_key = Secrets.get_secret("FIVETRAN_API_KEY")
+        api_secret = Secrets.get_secret("FIVETRAN_API_SECRET")
         self.session = requests.session()
         self.session.auth = (api_key, api_secret)
 

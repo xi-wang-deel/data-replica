@@ -7,7 +7,7 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.aws_utils import S3Interface, aws_secret
+from deel_custom_packages.utils.aws_utils import S3Interface, Secrets
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
 providers = {
@@ -58,9 +58,9 @@ def load_provider_ftp(**kwargs) -> str:
     s3.archive(target_file, "ftp_files")
 
     # Need to add these to doppler
-    host = aws_secret(f"{provider}_host".upper())
-    username = aws_secret(f"{provider}_username".upper())
-    password = aws_secret(f"{provider}_password".upper())
+    host = Secrets.get_secret(f"{provider}_host".upper())
+    username = Secrets.get_secret(f"{provider}_username".upper())
+    password = Secrets.get_secret(f"{provider}_password".upper())
 
     if providers[provider]["type"] == "FTP":
         ftp_file(
@@ -137,10 +137,10 @@ def sftp_file(
 
 
 # Looker SDK
-os.environ["LOOKERSDK_BASE_URL"] = aws_secret("LOOKER_BASE_URL")
-os.environ["LOOKERSDK_CLIENT_ID"] = aws_secret("AIRFLOW_LOOKER_CLIENT_ID")
-os.environ["LOOKERSDK_CLIENT_SECRET"] = aws_secret("AIRFLOW_LOOKER_CLIENT_SECRET")
-os.environ["LOOKERSDK_VERIFY_SSL"] = aws_secret("LOOKER_VERIFY_SSL")
+os.environ["LOOKERSDK_BASE_URL"] = Secrets.get_secret("LOOKER_BASE_URL")
+os.environ["LOOKERSDK_CLIENT_ID"] = Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_ID")
+os.environ["LOOKERSDK_CLIENT_SECRET"] = Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_SECRET")
+os.environ["LOOKERSDK_VERIFY_SSL"] = Secrets.get_secret("LOOKER_VERIFY_SSL")
 
 
 default_args = {

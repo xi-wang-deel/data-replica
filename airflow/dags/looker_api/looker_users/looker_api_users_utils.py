@@ -4,7 +4,7 @@ import looker_sdk
 import logging
 from datetime import datetime
 from concurrent.futures import ThreadPoolExecutor
-from deel_custom_packages.utils.aws_utils import aws_secret
+from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from looker_sdk.sdk.api40.models import WriteUserAttributeWithValue
 
@@ -13,8 +13,8 @@ from looker_sdk.sdk.api40.models import WriteUserAttributeWithValue
 # TODO: Extract created_at field from each credential object and find the min value, that will be the user_created_date.
 
 
-AIRFLOW_LOOKER_CLIENT_ID = aws_secret("AIRFLOW_LOOKER_CLIENT_ID")
-AIRFLOW_LOOKER_CLIENT_SECRET = aws_secret("AIRFLOW_LOOKER_CLIENT_SECRET")
+AIRFLOW_LOOKER_CLIENT_ID = Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_ID")
+AIRFLOW_LOOKER_CLIENT_SECRET = Secrets.get_secret("AIRFLOW_LOOKER_CLIENT_SECRET")
 
 TABLE_COLUMNS = [
     ("id", "int"),
