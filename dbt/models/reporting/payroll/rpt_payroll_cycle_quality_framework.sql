@@ -133,12 +133,15 @@ payslips_by_cycle_month as (
 
 g2n_by_cycle as (
     select
-        payroll_event_external_id as payroll_event_id,
-        count(distinct g2n_report_id) as count_g2n,
-        count(case when has_blocking_errors = true then g2n_report_id end) as count_block_errors_g2n,
-        count(case when g2n_deleted_at is not null then g2n_report_id end) as count_deleted_g2n
-    from {{ ref('int_g2n_reports') }}
-    group by payroll_event_external_id
+        g.payroll_event_external_id as payroll_event_id,
+        count(distinct g.g2n_report_id) as count_g2n,
+        count(distinct case when g.has_blocking_errors = true then g.g2n_report_id end) as count_block_errors_g2n,
+        count(distinct case when g.g2n_deleted_at is not null then g.g2n_report_id end) as count_deleted_g2n,
+        count(distinct case when g.g2n_created_at > p.first_payroll_published_at then g.g2n_report_id end) as count_g2n_after_payroll_published
+    from {{ ref('int_g2n_reports') }} as g
+        left join {{ ref('fact_payroll_cycles') }} as p
+            on g.payroll_event_external_id = p.payroll_event_id
+    group by g.payroll_event_external_id
 ),
 
 tickets_per_payslip_by_month_country as (
@@ -340,6 +343,7 @@ quality as (
         g2n.count_g2n,
         g2n.count_block_errors_g2n,
         g2n.count_deleted_g2n,
+        g2n.count_g2n_after_payroll_published,
         cpp.count_payslip_packages,
         cpp.count_corrected_payslip_packages,
         cpp.total_payroll_packages,
@@ -391,6 +395,7 @@ quality as (
             false
         ) as was_cycle_accurate,
         coalesce(g2n.count_g2n = 1, false) as is_single_g2n_upload,
+        coalesce(g2n.count_g2n_after_payroll_published > 0, false) as has_g2n_generated_after_payroll_published,
         coalesce(pcc.error_pcc_messages_per_cycle > 0, false) as has_customer_contact
 
     from
@@ -524,8 +529,8 @@ g2n_status as (
         cycle_start_date,
         cycle_end_date,
         case
-            when is_single_g2n_upload = false and coalesce(count_g2n, 0) = 0 then 'no g2n uploaded'
-            when is_single_g2n_upload = false and coalesce(count_g2n, 0) > 1 then 'multiple g2n uploaded'
+            when coalesce(count_g2n, 0) = 0 then 'no g2n uploaded'
+            when coalesce(count_g2n_after_payroll_published, 0) > 0 then 'g2n generated after payroll published'
         end as g2n_status
     from quality
 ),
@@ -632,7 +637,7 @@ quality_join as (
             when
                 rpt.was_cycle_ontime = true
                 and rpt.was_cycle_accurate = true
-                and rpt.is_single_g2n_upload = true
+                and rpt.has_g2n_generated_after_payroll_published = false
                 and rpt.has_customer_contact = false
                 and rpt.was_rejected = false
                 and rpt.payment_status = 'paid_on_time'
@@ -648,10 +653,12 @@ quality_join as (
         rpt.was_cycle_ontime,
         rpt.was_cycle_accurate,
         rpt.is_single_g2n_upload,
+        rpt.has_g2n_generated_after_payroll_published,
         rpt.has_customer_contact,
         rpt.count_g2n,
         rpt.count_block_errors_g2n,
         rpt.count_deleted_g2n,
+        rpt.count_g2n_after_payroll_published,
         rpt.count_payslips,
         rpt.count_payslips_published_on_time,
         ap.contracts_no_payslips_created,
@@ -678,7 +685,7 @@ quality_join as (
         -- Payroll Cycle Quality Key Drivers
         case
             when rpt.was_cycle_ontime = false then coalesce(concat(p.stage, ':', p.status), '5.late_payslips')
-            when rpt.is_single_g2n_upload = false then g2n.g2n_status
+            when rpt.has_g2n_generated_after_payroll_published = true then g2n.g2n_status
             when rpt.was_rejected = true then 'payroll_rejected'
             when rpt.payment_status != 'paid_on_time' then rpt.payment_status
             when rpt.was_cycle_accurate = false then a.accuracy_status
@@ -695,7 +702,7 @@ quality_join as (
         cc.status_3rd as payroll_published_status,
         cc.status_4th as payroll_approval_status,
         case
-            when rpt.is_single_g2n_upload = false then g2n.g2n_status
+            when rpt.has_g2n_generated_after_payroll_published = true then g2n.g2n_status
         end as g2n_status,
         case
             when rpt.was_rejected = true then concat(rpt.count_rejection, ' payroll rejection(s)')
@@ -754,7 +761,7 @@ final as (
         q.*,
         iff(q.was_cycle_ontime = false, 1, 0)
         + iff(q.was_cycle_accurate = false, 1, 0)
-        + iff(q.is_single_g2n_upload = false, 1, 0)
+        + iff(q.has_g2n_generated_after_payroll_published = true, 1, 0)
         + iff(q.has_customer_contact = true, 1, 0)
         + iff(q.was_rejected = true, 1, 0)
         + iff(q.was_payment_ontime = false, 1, 0)
