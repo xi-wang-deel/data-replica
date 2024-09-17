@@ -5,7 +5,7 @@ Unique key of user and date
 {% enddocs %}
 
 {% docs int_salesforce_users_daily__segment %}
-Mapping from user_sales_segment_c
+Mapping from user_sales_segment_c since its introduction in August 2024; from the preceding field segment_c before_that
 {% enddocs %}
 
 {% docs int_salesforce_users_daily__sales_role %}

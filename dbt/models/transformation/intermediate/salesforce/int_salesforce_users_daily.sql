@@ -23,12 +23,12 @@ with final as (
         region_tier_c as region_tier,
         deel_department_c as deel_department,
         sub_department_c as sub_department,
+        coalesce(user_sales_segment_c, segment_c) as segment_detailed,
         case
-            when user_sales_segment_c = 'ALL' then 'SMB'
-            when user_sales_segment_c in ('SMB', 'MM', 'ENT') then user_sales_segment_c
+            when segment_detailed = 'ALL' then 'SMB'
+            when segment_detailed in ('SMB', 'MM', 'ENT') then segment_detailed
             else 'no_segment_attributed'
         end as segment,
-        user_sales_segment_c as segment_detailed,
         -- this case statement comes from Mario's mapping. We will have to re-do this after the salesforce-user-overhaul is finished ~ end Q2 '24.
         case
             when role_c in ('Account Executive (New Business)', 'Account Executive', 'Account Executive (Hybrid)') then 'AE'
