@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: dim_organization_custom_domains
+    config:
+      group: connectivity
+    description: |
+      This table provides organization custom domains, including their logos and brand colors, with one row per domain.
+      Custom domains allow clients to customize their Deel interface with their own branding.
+
+    columns:
+      - name: custom_domain_id
+        description: |
+          '{{ doc("common_fields__pk") }}'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          '{{ doc("deel_public_organization__id") }}'
+
+      - name: custom_domain_name
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__custom_domain_name") }}'
+
+      - name: login_type
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__login_type") }}'
+
+      - name: is_logo_added
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__is_logo_added") }}'
+
+      - name: is_color_added
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__is_color_added") }}'
+
+      - name: is_custom_domain_added
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__is_custom_domain_added") }}'
+
+      - name: is_whitelabel_org
+        description: |
+          '{{ doc("dim_organization_custom_domains__is_whitelabel_org") }}'
+
+      - name: custom_domain_created_at
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__custom_domain_created_at") }}'
+      
+      - name: custom_domain_updated_at
+        description: |
+          '{{ doc("common_fields__updated_at") }}'

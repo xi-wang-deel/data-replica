@@ -2,24 +2,109 @@ version: 2
 
 models:
   - name: stg_deel_public__organization_custom_domains
+    config:
+      group: connectivity
     description: |
-      Data Owner: Yujun Liu
-
-      This model is for storing all records for the deel_public__organization_custom_domains_snapshot. Light transformations are performed here to make the data ready for further data modeling.
+      This table holds organization custom domains, including company logo and brand colors. 
+      Custom domains allow clients to customize their Deel interface with their own branding.
 
     columns:
-      - name: dbt_scd_id
-        data_tests:
-          - unique
-          - not_null
-
       - name: custom_domain_id
+        description: |
+          '{{ doc("common_fields__pk") }}'
         data_tests:
           - not_null
+          - unique:
+              where: "valid_to is null"
 
       - name: organization_id
-        data_tests:
-          - not_null
+        description: |
+          '{{ doc("deel_public_organization__id") }}'
+
+      - name: custom_domain_name
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__custom_domain_name") }}'
+
+      - name: login_type
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__login_type") }}'
 
       - name: sso_type
-        description: The type of SSO integration activated on this domain
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__sso_type") }}'
+
+      - name: light_mode_logo
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__light_mode_logo") }}'
+
+      - name: light_mode_logo_small
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__light_mode_logo_small") }}'
+
+      - name: dark_mode_logo
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__dark_mode_logo") }}'
+
+      - name: dark_mode_logo_small
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__dark_mode_logo_small") }}'
+
+      - name: light_mode_primary_color
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__light_mode_primary_color") }}'
+
+      - name: dark_mode_primary_color
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__dark_mode_primary_color") }}'
+
+      - name: secondary_color
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__secondary_color") }}'
+      
+      - name: version_number
+        description: |
+          '{{ doc("common_fields__version_number") }}'
+
+      - name: is_domain_free
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__is_domain_free") }}'
+
+      - name: is_logo_added
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__is_logo_added") }}'
+
+      - name: is_color_added
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__is_color_added") }}'
+
+      - name: is_custom_domain_added
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__is_custom_domain_added") }}'
+
+      - name: is_most_recent_version
+        description: |
+          '{{ doc("common_fields__is_current_version") }}'
+
+      - name: custom_domain_created_at
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__custom_domain_created_at") }}'
+      
+      - name: custom_domain_updated_at
+        description: |
+          '{{ doc("common_fields__updated_at") }}'
+
+      - name: valid_from
+        description: |
+          '{{ doc("common_fields__dbt_valid_from") }}'
+
+      - name: valid_to
+        description: |
+          '{{ doc("common_fields__dbt_valid_to") }}'
+
+      - name: fivetran_synced_at
+        description: |
+          '{{ doc("common_fields__fivetran_synced_at") }}'
+
+      - name: settings
+        description: |
+          '{{ doc("stg_deel_public__organization_custom_domains__settings") }}'
