@@ -44,7 +44,7 @@ OBJECTS_TO_CLEAN_DICT = [
 
 @dag(
     dag_id=get_current_folder_name(),
-    schedule="0 7 1 * *",
+    schedule="0 0 * * *",
     start_date=datetime(2024, 9, 2),
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
