@@ -9,13 +9,18 @@ view: product_recommendations {
   dimension: product {
     type: string
     sql: ${TABLE}."PRODUCT" ;;
-    description: "Product name aligned with Product Data Hub"
+    description: "Product name aligned with Product Data Hub."
+  }
+  dimension: explanation {
+    type: string
+    sql: ${TABLE}."EXPLANATION" ;;
+    description: "Brief note explaining why clients might want a product."
   }
   dimension: unique_id {
     type: string
     primary_key: yes
     sql: concat(${TABLE}."ORGANIZATION_ID",${TABLE}."PRODUCT",${TABLE}."SAVED_AT") ;;
-    description: "Primary key in this table. Unique ID made of organization_id, product, saved_at_time"
+    description: "Primary key in this table. Unique ID made of organization_id, product, saved_at_time."
   }
   dimension: recstrength {
     type: number

@@ -90,11 +90,13 @@ navigation:
   <li>adopted: 2% or more contracts</li>
 
 <br><br><strong>Deel HR:</strong>
-<br>Explanation: Tracks adoption of Deel HR. Consider an organization adopted when Deel HR is enabled, and at least 50% of the declared workforce size has been added to Deel.
+<br>Explanation: Tracks setup moment of Deel HR. Consider an organization having a setup of Deel HR when Deel HR is enabled and:
+  <li>SMB: More than 80% workers added to Deel HR</li>
+  <li>MM/ENT: 100% workers added to Deel HR</li>
 <br>Relevant contract types: All
 <br>Thresholds:
-  <li>no_adoption: Less than 50% workers added to Deel HR</li>
-  <li>adopted: 50% or more workers added to Deel HR</li>
+  <li>no_setup: SMB: less than 80% workers added to Deel HR  |  MM/ENT: less than 100% workers added to Deel HR</li>
+  <li>setup: SMB: More than 80% workers added to Deel HR  |  MM/ENT: 100% workers added to Deel HR</li>
 
 <br><br><strong>Deel AI:</strong>
 <br>Explanation: Tracks adoption of Deel AI. Consider an organization adopted when there were at least 5 conversations in the last 30 days or 15 conversations in the last 90 days.
