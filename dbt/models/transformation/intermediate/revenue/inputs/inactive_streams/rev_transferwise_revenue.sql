@@ -10,11 +10,11 @@
 -- 31
 with versions as ( -- noqa: disable=L039,L042,L048
     select a.* from (
-    values
+        values
         ('transferwise', '2019-01-01', '2020-06-01'),
         ('transferwise20200601', '2020-06-01', '2020-10-01'),
         ('transferwise20201001', '2020-10-01', '2021-04-28')
-    ) a (version_name, start_date, end_date)
+    ) as a (version_name, start_date, end_date)
 ),
 
 wise as (
@@ -32,12 +32,13 @@ wise as (
         v.version_name,
         abs(tr.amount) as amount
     from 
-        {{ ref('int_transactions') }} tr
-        join versions v
-            on tr.created_at >= v.start_date
-            and tr.created_at < v.end_date
-        left join {{ ref('stg_deel_public__withdrawal') }} w
-            on w.transaction_id = tr.transaction_id
+        {{ ref('int_transactions') }} as tr
+        inner join versions as v
+            on
+                tr.created_at >= v.start_date
+                and tr.created_at < v.end_date
+        left join {{ ref('stg_deel_public__withdrawal') }} as w
+            on tr.transaction_id = w.transaction_id
     where 
         tr.transaction_type = 'pay_out'
         and w.status = 'paid'
@@ -63,17 +64,18 @@ final as (
         payload['currency'] as withdrawal_currency,
         case
             when version_name like 'transferwise20201001' and revenue is not null then 0
-            when version_name like 'transferwise2020%' then
-                case
-                    when currency = 'USD' and (payload['currency'] = 'GBP' or payload['currency'] = 'EUR')
-                        then ifnull(amount * 0.0065, 0) + 1.5 + floor(ifnull(amount, 0) / 500) * 1.5
-                    else floor(ifnull(amount, 0) / 500) * 1.5 + 1.5
-                end
+            when version_name like 'transferwise2020%'
+                then
+                    case
+                        when currency = 'USD' and (payload['currency'] = 'GBP' or payload['currency'] = 'EUR')
+                            then coalesce(amount * 0.0065, 0) + 1.5 + floor(coalesce(amount, 0) / 500) * 1.5
+                        else floor(coalesce(amount, 0) / 500) * 1.5 + 1.5
+                    end
             when version_name = 'transferwise' then
                 case
                     when currency = 'USD' and (payload['currency'] = 'GBP' or payload['currency'] = 'EUR')
-                        then ifnull(amount * 0.0065, 0) + floor(ifnull(amount, 0) / 500) * 1 + 1
-                    else floor(ifnull(amount, 0) / 500) * 1 + 1
+                        then coalesce(amount * 0.0065, 0) + floor(coalesce(amount, 0) / 500) * 1 + 1
+                    else floor(coalesce(amount, 0) / 500) * 1 + 1
                 end
         end as amount_usd
     from wise

@@ -121,25 +121,22 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
-        invoice_oid,
-        null as contract_id,
-        case revenue_stream_type
-            when 'dpa_agreement' then 7
-            when 'equipment' then 11
-        end as revenue_stream_id,
-        null as payment_method,
-        profile_id,
-        team_id,
+        null as invoice_oid,
+        contract_id,
+        revenue_stream_id,
+        payment_method,
+        null as profile_id,
+        null as team_id,
         organization_id,
         false as is_card_transaction,
-        created_at::date as revenue_date,
-        created_at::date as sales_revenue_date,
-        revenue_stream_type as type,
+        revenue_date,
+        sales_revenue_date,
+        null as type,
         currency,
-        amount_usd,
-        amount_usd as amount_in_local_currency,
-        1 as fx_rate,
-        status,
+        revenue_in_usd,
+        amount_in_local_currency,
+        fx_rate,
+        invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_contractual_rev') }}
 
@@ -932,29 +929,22 @@ with revenue_union as (
         null as report_id,
         transaction_id,
         invoice_id,
-        invoice_oid,
-        null as contract_id,
-        case payment_type
-            when 'fx_spread' then 17
-            when 'exchange_fixed' then 23
-            when 'exchange_variable' then 24
-            when 'provider_fixed' then 25
-            when 'provider_variable' then 26
-            when 'provider_crossborder' then 77
-        end as revenue_stream_id,
+        null as invoice_oid,
+        contract_id,
+        revenue_stream_id,
         payment_method,
-        profile_id,
-        team_id,
-        null as organization_id,
+        null as profile_id,
+        null as team_id,
+        organization_id,
         false as is_card_transaction,
-        paid_at::date as revenue_date,
-        paid_at::date as sales_revenue_date,
-        payment_type as type,
+        revenue_date,
+        sales_revenue_date,
+        null as type,
         currency,
-        amount_usd,
-        amount as amount_in_local_currency,
+        revenue_in_usd,
+        amount_in_local_currency,
         fx_rate,
-        null as status,
+        invoice_status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_fx_pay_out') }}
 

@@ -23,6 +23,7 @@ with final as (
         new_revenue_stream,
         recognition_date_source,
         governing_company,
+        revenue_stream_name_mapping,
 
         -- Numbers
         active,

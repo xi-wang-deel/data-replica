@@ -23,10 +23,6 @@ models:
         description: |
           {{ doc("rev_background_checks__transaction_id") }}
 
-      - name: line_item_id
-        description: |
-          {{ doc("rev_background_checks__line_item_id") }}
-
       - name: invoice_id
         description: |
           {{ doc("rev_background_checks__invoice_id") }}

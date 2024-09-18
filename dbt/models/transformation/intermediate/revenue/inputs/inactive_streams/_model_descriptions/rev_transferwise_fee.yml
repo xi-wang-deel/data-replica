@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: rev_transferwise_fee
+    config:
+      group: revenue
+    columns:
+      - name: transaction_id
+        data_tests:
+          - unique
+          - not_null

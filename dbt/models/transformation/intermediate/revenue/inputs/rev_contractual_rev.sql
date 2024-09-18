@@ -6,35 +6,44 @@
     tags = ['hourly', 'revenue']
 ) }}
 
--- 7 -215
--- 11 -214
-
 with final as (
     select
-       {{ dbt_utils.generate_surrogate_key(['inv.transaction_id', 'inv.invoice_id']) }} as unique_key,
-        inv.transaction_id,
-        inv.created_at,
-        inv.profile_id,
-        inv.team_id,
-        inv.organization_id,
-        inv.invoice_id,
-        inv.invoice_oid,
-        inv.issued_at,
-        inv.paid_at,
-        inv.currency,
-        inv.status,
-        abs(inv.amount)::integer as amount_usd,
-        case inv.contract_id
-            when -215 then 'dpa_agreement'
-            when -214 then 'equipment'
-        end as revenue_stream_type
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id']) }} as unique_key,
+        null as line_item_id,
+        transaction_id,
+        invoice_id,
+        null as contract_id,
+        organization_id,
+        case
+            when contract_id = -214 then 11
+            when contract_id = -215 then 7
+        end as revenue_stream_id,
+
+        -- Strings
+        currency,
+        null as line_item_type,
+        status as invoice_status,
+        payment_method,
+
+        -- Numbers
+        fx_rate,
+        amount as amount_in_local_currency,
+        amount_usd as revenue_in_usd,
+
+        -- Timestamps
+        created_at::date as revenue_date,
+        created_at::date as sales_revenue_date
+
     from
-       {{ ref('stg_deel_public__invoice') }} inv
+        {{ ref('base_invoices') }}
     where
-        ((inv.status = 'processing' and inv.paid_at is not null)
-            or inv.is_paid = true)
-        and inv.contract_id in (-215, -214)
+        (
+            (status = 'processing' and paid_at is not null)
+            or is_paid = true
+        )
+        and contract_id in (-215, -214)
+
 )
 
-select *
-from final
+select * from final
