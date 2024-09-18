@@ -514,6 +514,42 @@ view: dim_organization {
     description: "Pay as you go due days reminder value"
   }
 
+  dimension: deel_it_agreement_id {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}.deel_it_agreement_id ;;
+    description: "Id of associated File of the Deel IT agreement"
+  }
+
+  dimension: deel_it_activated_by_id {
+    group_label: "1) Organization Dimensions"
+    type: number
+    sql: ${TABLE}.deel_it_activated_by_id ;;
+    description: "User id of the person that activated Deel IT, reference to the user table"
+  }
+
+  dimension: deel_it_status {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}.deel_it_status ;;
+    description: "Status of the deel it (pending_sync, enabled, disabled)"
+  }
+
+  dimension_group: deel_it_activated_at {
+    group_label: "1) Organization Dimensions"
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.deel_it_activated_at ;;
+    description: "Timestamp identifying when Deel IT was activated"
+  }
+
   dimension: credit_score_probability {
     group_label: "1) Organization Dimensions"
     type: number
