@@ -43,3 +43,19 @@ models:
       - name: sub_region
         description: |
           {{ doc("int_organization_salesforce__account_owner_sub_region") }}
+
+      - name: has_equity_integration_active_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__has_equity_integration_active_monthly") }}
+
+      - name: is_eor_equity_enabled_as_direct_grant_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__is_eor_equity_enabled_as_direct_grant_monthly") }}
+
+      - name: is_eor_equity_enabled_as_deel_grant_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__is_eor_equity_enabled_as_deel_grant_monthly") }}
+
+      - name: is_eor_equity_enabled_monthly
+        description: |
+          {{ doc("int_organization_extra_monthly__is_eor_equity_enabled_monthly") }}

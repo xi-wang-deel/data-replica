@@ -20,11 +20,11 @@
     This lookback value is captured in the `date_query` value below.
     During the execution of the model, we will log the date value for reference. */
 
-{%- if execute and is_incremental() -%} -- noqa
+{%- if execute and is_incremental() -%} 
     {%- set date_query -%} -- noqa
         select date_trunc(month, max(reporting_month))::date - interval '1 month' from {{ this }} -- noqa
-    {% endset %} -- noqa
-    {%- set date_result = run_query(date_query) -%} -- noqa
+    {% endset %}
+    {%- set date_result = run_query(date_query) -%} 
     {%- set max_date = date_result.columns[0].values()[0] -%} -- noqa
 
     {{ log("Utilizing incremental materialization with date filtering.", True) }} -- noqa
@@ -81,6 +81,14 @@ organization_retention_monthly as (
     {% endif %}
 ),
 
+extra_features_monthly as (
+    select *
+    from {{ ref('int_organization_extra_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
@@ -91,6 +99,12 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.region,
         acods.sub_region,
         acods.segment,
+
+        -- Product features
+        efm.has_equity_integration_active_monthly,
+        efm.is_eor_equity_enabled_as_direct_grant_monthly,
+        efm.is_eor_equity_enabled_as_deel_grant_monthly,
+        efm.is_eor_equity_enabled_monthly,
 
         -- Closed Won, Expected MRR, and Line Item Quantity metrics
         ocwm.opportunities_closed_won,
@@ -127,6 +141,8 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = ocwm.unique_key_w_org
         left join organization_retention_monthly as orm
             on acods.unique_key = orm.unique_key
+        left join extra_features_monthly as efm
+            on acods.unique_key = efm.unique_key
 )
 
 select *
