@@ -456,15 +456,41 @@ view: +contractor_withdrawals_fintech_margin {
     sql: div0(${total_fintech_revenue_usd}, ${total_final_withdrawal_amount_usd});;
   }
   #}
-
-  ###################
-  #--- Sum Rates ---#
-  ###################
-
+  ########################
+  #--- Sum USD - Costs ---#
+  ########################
   #{
+  measure: total_tms_provider_fixed_fee_usd {
+    type: sum
+    group_label: "Sum USD - Costs"
+    description: "non-Fx Fee charged by Provider and communicated in TMS, in USD"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${tms_provider_fixed_fee_usd} ;;
+  }
+  measure: total_tms_provider_tax_fee_usd {
+    type: sum
+    group_label: "Sum USD - Costs"
+    description: "Tax fees charged by provider, in USD (so far, applicable to BRL and COP, for Dlocal)"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${tms_provider_tax_fee_usd} ;;
+  }
+  measure: total_provider_fx_spread_fee {
+    type: sum
+    group_label: "Sum USD - Costs"
+    description: "Fx Spread Fee charged by provider, in USD (Applied Provider rate vs. Live Provider rate, if available, or vs. Live TMS rate)"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${provider_fx_spread_fee} ;;
+  }
+  measure: total_provider_fx_fee_diff_live_rate {
+    type: sum
+    group_label: "Sum USD - Costs"
+    description: "Fx Impact caused by difference of live rates, TMS vs. Provider"
+    value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+    sql: ${provider_fx_fee_diff_live_rate} ;;
+  }
   measure: total_impact_diff_rate_platform_vs_tms {
     type: sum
-    group_label: "Sum Rates"
+    group_label: "Sum USD - Costs"
     description: "Sum of impact diff rate platform vs tms"
     label: "Total impact diff rate platform vs tms"
     value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
@@ -472,11 +498,17 @@ view: +contractor_withdrawals_fintech_margin {
   }
   measure: sum_impact_diff_rate_plataform_plus_provider_fx_fee_diff_live_rate {
     type: sum
-    group_label: "Sum Rates"
+    group_label: "Sum USD - Costs"
     description: "${impact_diff_rate_platform_vs_tms} + ${provider_fx_fee_diff_live_rate}"
     value_format_name: decimal_2
     sql: (coalesce(${impact_diff_rate_platform_vs_tms},0) + coalesce(${provider_fx_fee_diff_live_rate},0)) ;;
   }
+  #}
+  ###################
+  #--- Sum Rates ---#
+  ###################
+
+  #{
   measure: sum_impact_diff_rate_platform_vs_tms {
     type: sum
     group_label: "Sum Rates"

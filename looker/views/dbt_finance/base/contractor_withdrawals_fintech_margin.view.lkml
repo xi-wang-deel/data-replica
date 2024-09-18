@@ -222,7 +222,7 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension: impact_diff_rate_platform_vs_tms {
     type: number
-    group_label: "Calculated Dimensions"
+    group_label: " USD - Costs"
     value_format_name: decimal_2
     description: "Fx Impact caused by difference of live rates, Deel platform vs. TMS"
     sql: ${TABLE}."IMPACT_DIFF_RATE_PLATFORM_VS_TMS" ;;
@@ -420,14 +420,14 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension: provider_fx_fee_diff_live_rate {
     type: number
-    group_label: " Rates"
+    group_label: " USD - Costs"
     description: "Fx Impact caused by difference of live rates, TMS vs. Provider"
     sql: ${TABLE}."PROVIDER_FX_FEE_DIFF_LIVE_RATE" ;;
   }
 
   dimension: provider_fx_spread_fee {
     type: number
-    group_label: " Local Currency"
+    group_label: " USD - Costs"
     description: "Fx Spread Fee charged by provider, in USD (Applied Provider rate vs. Live Provider rate, if available, or vs. Live TMS rate)"
     sql: ${TABLE}."PROVIDER_FX_SPREAD_FEE" ;;
   }
@@ -477,7 +477,7 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension: tms_provider_fixed_fee_usd {
     type: number
-    group_label: " USD"
+    group_label: " USD - Costs"
     description: "non-Fx Fee charged by Provider and communicated in TMS, in USD"
     sql: ${TABLE}."TMS_PROVIDER_FIXED_FEE_USD" ;;
   }
@@ -516,7 +516,7 @@ view: contractor_withdrawals_fintech_margin {
 
   dimension: tms_provider_tax_fee_usd {
     type: number
-    group_label: " USD"
+    group_label: " USD - Costs"
     description: "Tax fees charged by provider, in USD (so far, applicable to BRL and COP, for Dlocal)"
     sql: ${TABLE}."TMS_PROVIDER_TAX_FEE_USD" ;;
   }

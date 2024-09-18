@@ -15,6 +15,7 @@ include: "../views/dbt_finance/base/intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/base/monthly_fintech_margin.view.lkml"
 include: "../views/dbt_finance/base/rpt_fintech_revenue_monthly_rev_stream_diff.view.lkml"
 include: "../views/dbt_finance/base/rpt_fintech_revenue_monthly_org_contract.view.lkml"
+include: "../views/dbt_finance/base/rpt_fintech_revenue_monthly_rev_shift.view.lkml"
 include: "../views/dbt_finance/base/fintech_margin_all_payin.view.lkml"
 
 
@@ -28,6 +29,7 @@ include: "../views/dbt_finance/refined/+intercompany_transactions.view.lkml"
 include: "../views/dbt_finance/refined/+monthly_fintech_margin.view.lkml"
 include: "../views/dbt_finance/refined/+rpt_fintech_revenue_monthly_rev_stream_diff.view.lkml"
 include: "../views/dbt_finance/refined/+rpt_fintech_revenue_monthly_org_contract.view.lkml"
+include: "../views/dbt_finance/refined/+rpt_fintech_revenue_monthly_rev_shift.view.lkml"
 include: "../views/dbt_finance/refined/+fintech_margin_all_payin.view.lkml"
 
 # fact_invoices include
@@ -160,6 +162,17 @@ explore: rpt_fintech_revenue_monthly_org_contract {
   label: "Finance | Fintech Pay-in Revenue Org Contract"
   view_label: "» Fintech Pay-in Revenue per Org Contract"
 }
+
+explore: rpt_fintech_revenue_monthly_rev_shift {
+  description:
+    "
+    This reporting model aggregates the FX Spread Fintech revenue (MoM) change per organization_id and contract aggregation
+    It explains the variation in GMV and FX Spread revenue shifts when the invoice issued month (issued_at_month) differs from the payment month (paid_at_month)';;
+    "
+  label: "Finance | Fintech Pay-in Revenue Shift"
+  view_label: "» Fintech Pay-in Revenue Shift"
+}
+
 
 # VALUE FORMATS
 named_value_format: currency_value_format {
