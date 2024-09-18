@@ -652,6 +652,8 @@ final as (
         org.is_hris_disability_status_field_enabled,
         org.is_hris_direct_employee_payroll_data_collection_enabled,
         org.is_whitelabel_enabled,
+        org.is_skip_severance_deposit_enabled,
+        org.is_skip_sensitive_severance_deposit_enabled,
 
         -- Booleans - Product Interest
         coalesce(point.organization_id is not null, false) as has_product_interest,

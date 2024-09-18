@@ -206,3 +206,11 @@ Status of the deel it (pending_sync, enabled, disabled)
 {% docs deel_public_organization__deel_it_activated_at %}
 Timestamp identifying when Deel IT was activated
 {% enddocs %}
+
+{% docs deel_public_organization__is_skip_severance_deposit_enabled %}
+When true severance deposit accrual is not applied to contracts under the organization no matter the country settings for this EOR
+{% enddocs %}
+
+{% docs deel_public_organization__is_skip_sensitive_severance_deposit_enabled %}
+This is the same as skip_severance_deposit but applies to some high risk countries (DE, IT, MX, NL)
+{% enddocs %}

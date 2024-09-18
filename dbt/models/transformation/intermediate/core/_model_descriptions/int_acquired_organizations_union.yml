@@ -224,3 +224,11 @@ models:
         description: |
           {{ doc("deel_public_organization__deel_it_activated_at") }}
 
+      - name: is_skip_severance_deposit_enabled
+        description: |
+          {{ doc("deel_public_organization__is_skip_severance_deposit_enabled") }}
+
+      - name: is_skip_sensitive_severance_deposit_enabled
+        description: |
+          {{ doc("deel_public_organization__is_skip_sensitive_severance_deposit_enabled") }}
+

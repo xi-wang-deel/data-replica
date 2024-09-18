@@ -65,6 +65,8 @@ with final as (
         is_deposit_refund_blocked,
         is_blocked,
         credit_score_prediction,
+        skip_severance_deposit as is_skip_severance_deposit_enabled,
+        skip_sensitive_severance_deposit as is_skip_sensitive_severance_deposit_enabled,
 
         -- Dates
 
