@@ -37,6 +37,10 @@ view: rpt_revenue_reconciliation {
       ns_lc_amount,
       fr_usd_amount,
       ns_usd_amount,
+      fr_fx_rate,
+      ns_fx_rate,
+      fr_currency,
+      ns_currency,
       list_ns_transaction_line_unique_keys,
       list_revenue_keys,
     ]
@@ -144,6 +148,20 @@ view: rpt_revenue_reconciliation {
     description: ""
   }
 
+  dimension: fr_currency {
+    type: string
+    sql: ${TABLE}.fr_currency ;;
+    label: "FR Currency"
+    description: "FR's Local Currency. If there are multiple currencies, this field lists the unique ones."
+  }
+
+  dimension: fr_fx_rate {
+    type: string
+    sql: ${TABLE}.fr_fx_rate ;;
+    label: "FR FX Rate"
+    description: "FR's FX Rate where USD is the base. E.g. USD Amount * fx_rate = LC Amount. If there are multiple FX rates, this field lists the unique ones."
+  }
+
   dimension_group: ns_revenue {
     type: time
     timeframes: [
@@ -173,6 +191,20 @@ view: rpt_revenue_reconciliation {
     label: "NS USD Amount"
     value_format_name: usd
     description: ""
+  }
+
+  dimension: ns_currency {
+    type: string
+    sql: ${TABLE}.ns_currency ;;
+    label: "NS Currency"
+    description: "NS's Local Currency. If there are multiple currencies, this field lists the unique ones."
+  }
+
+  dimension: ns_fx_rate {
+    type: string
+    sql: ${TABLE}.ns_fx_rate ;;
+    label: "NS FX Rate"
+    description: "NS's FX Rate where USD is the base. E.g. USD Amount * fx_rate = LC Amount. If there are multiple FX rates, this field lists the unique ones."
   }
 
   dimension: revenue_stream_name {
@@ -240,6 +272,14 @@ view: rpt_revenue_reconciliation {
     group_label: "Match Booleans"
     label: "Is LC Amount Approximate Match"
     description: "If the Amounts in LC are within $1."
+  }
+
+  dimension: is_fx_rate_match {
+    type: yesno
+    sql: ${TABLE}.is_fx_rate_match ;;
+    group_label: "Match Booleans"
+    label: "Is FX Rate Match"
+    description: "If the FX Rates are a match, up to 5 decimals."
   }
 
   dimension: match_case_description {

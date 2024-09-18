@@ -27,7 +27,7 @@ set: detail {
   fields: [unique_key, transaction_id, journal_entry_id,
             transaction_date, reversal_date,
             account_number, account_name,
-            lc_amount, usd_amount, exchange_rate]
+            lc_amount, usd_amount, fx_rate, lc_fx_rate]
 }
 
 #}
@@ -87,10 +87,26 @@ set: detail {
     description: ""
   }
 
-  dimension: exchange_rate {
+  dimension: fx_rate {
     type: number
-    sql: ${TABLE}.exchange_rate ;;
-    description: ""
+    sql: ${TABLE}.fx_rate ;;
+    label: "FX Rate"
+    value_format: "0.00000"
+    description: "FX Rate where USD is the base. E.g. USD Amount * fx_rate = LC Amount."
+  }
+
+  dimension: lc_fx_rate {
+    type: number
+    sql: ${TABLE}.lc_fx_rate ;;
+    label: "LC FX Rate"
+    value_format: "0.00000"
+    description: "Exchange Rate where LC is the base. E.g. LC Amount * fx_rate = USD Amount. This is the original Exchange Rate field in the NetSuite transaction."
+  }
+
+  dimension: currency {
+    type: string
+    sql: ${TABLE}.currency ;;
+    description: "Symbol of the local currency."
   }
 
   dimension: reconciliation_id {
