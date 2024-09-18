@@ -1,0 +1,265 @@
+include: "/looker/views/dbt_sales/base/rpt_sales_crediting_bookings.view.lkml"
+
+
+view: +rpt_sales_crediting_bookings {
+
+  ########################
+  #        SUM           #
+  ########################
+
+  measure: sum_year_1 {
+    group_label: "Sum"
+    type: sum
+    sql: ${TABLE}.year_1 ;;
+    description: "Amount planned for Year 1 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: sum_year_2 {
+    group_label: "Sum"
+    type: sum
+    sql: ${TABLE}.year_2 ;;
+    description: "Amount planned for Year 2 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: sum_year_3 {
+    group_label: "Sum"
+    type: sum
+    sql: ${TABLE}.year_3 ;;
+    description: "Amount planned for Year 3 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: sum_year_4 {
+    group_label: "Sum"
+    type: sum
+    sql: ${TABLE}.year_4 ;;
+    description: "Amount planned for Year 4 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: sum_year_5 {
+    group_label: "Sum"
+    type: sum
+    sql: ${TABLE}.year_5 ;;
+    description: "Amount planned for Year 5 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: sum_all_years {
+    group_label: "Sum"
+    label: "Sum Total Commitment Amount"
+    type: sum
+    sql: ifnull(${total_commitment_usd}, ifnull(${TABLE}.year_1,0) + ifnull(${TABLE}.year_2,0) + ifnull(${TABLE}.year_3,0) + ifnull(${TABLE}.year_4,0) + ifnull(${TABLE}.year_5,0)) ;;
+    description: "Sum of total commitment. If null, then sum of amount planned for All 5 Years in Order Form"
+    value_format_name: usd
+  }
+
+  measure: sum_total_commitment {
+    hidden: yes #metric aggregated
+    group_label: "Sum"
+    type: sum
+    sql: ${total_commitment_usd}  ;;
+    value_format_name: usd
+    description: "Sum of Total Committed amount in Order Form"
+  }
+
+  measure: sum_incremental_commitment_usd {
+    #hidden: yes
+    group_label: "Sum"
+    type: sum
+    sql: ${incremental_commitment_usd}  ;;
+    value_format_name: usd
+    description: "Only for Superseending Order Forms. It represents the sum of incremental amount compared with the previous Order Form."
+  }
+
+  measure: sum_prior_commitment {
+    #hidden: yes
+    group_label: "Sum"
+    type: sum
+    sql: ${prior_commitment_usd}  ;;
+    value_format_name: usd
+    description: "For superseding Order Forms, the sum of prior Committed amount in Order Form"
+  }
+
+
+  ########################
+  #      AVERAGES       #
+  ########################
+
+  measure: avg_year_1 {
+    group_label: "Averages"
+    type: average
+    sql: ${TABLE}.year_1 ;;
+    description: "Amount planned for Year 1 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: avg_year_2 {
+    group_label: "Averages"
+    type: average
+    sql: ${TABLE}.year_2 ;;
+    description: "Amount planned for Year 2 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: avg_year_3 {
+    group_label: "Averages"
+    type: average
+    sql: ${TABLE}.year_3 ;;
+    description: "Amount planned for Year 3 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: avg_year_4 {
+    group_label: "Averages"
+    type: average
+    sql: ${TABLE}.year_4 ;;
+    description: "Amount planned for Year 4 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: avg_year_5 {
+    group_label: "Averages"
+    type: average
+    sql: ${TABLE}.year_5 ;;
+    description: "Amount planned for Year 5 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: avg_all_years {
+    group_label: "Averages"
+    label: "Avg Total Commitment Amount"
+    type: average
+    sql: ifnull(${total_commitment_usd}, ifnull(${TABLE}.year_1,0) + ifnull(${TABLE}.year_2,0) + ifnull(${TABLE}.year_3,0) + ifnull(${TABLE}.year_4,0) + ifnull(${TABLE}.year_5,0)) ;;
+    description: "Average of total commitment. If null, then average of the sum of amount planned for All 5 Years in Order Form"
+    value_format_name: usd
+  }
+
+  measure: avg_total_commitment {
+    hidden: yes #metric aggregated
+    group_label: "Averages"
+    type: average
+    sql: ${total_commitment_usd}  ;;
+    value_format_name: usd
+    description: "Average of Total Committed amount in Order Form"
+  }
+
+  measure: avg_incremental_commitment_usd {
+    #hidden: yes
+    group_label: "Averages"
+    type: average
+    sql: ${incremental_commitment_usd}  ;;
+    value_format_name: usd
+    description: "Only for Superseending Order Forms. It represents the average of incremental amount compared with the previous Order Form."
+  }
+
+  measure: avg_prior_commitment {
+    #hidden: yes
+    group_label: "Averages"
+    type: average
+    sql: ${prior_commitment_usd}  ;;
+    value_format_name: usd
+    description: "For superseding Order Forms, the average of prior Committed amount in Order Form"
+  }
+
+
+  ########################
+  #       MEDIAN         #
+  ########################
+
+
+  measure: median_year_1 {
+    group_label: "Median"
+    type: median
+    sql: ${TABLE}.year_1 ;;
+    description: "Amount planned for Year 1 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: median_year_2 {
+    group_label: "Median"
+    type: median
+    sql: ${TABLE}.year_2 ;;
+    description: "Amount planned for Year 2 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: median_year_3 {
+    group_label: "Median"
+    type: median
+    sql: ${TABLE}.year_3 ;;
+    description: "Amount planned for Year 3 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: median_year_4 {
+    group_label: "Median"
+    type: median
+    sql: ${TABLE}.year_4 ;;
+    description: "Amount planned for Year 4 in Order Form"
+  }
+
+  measure: median_year_5 {
+    group_label: "Median"
+    type: median
+    sql: ${TABLE}.year_5 ;;
+    description: "Amount planned for Year 5 in Order Form"
+    value_format_name: usd
+  }
+
+  measure: median_all_years {
+    group_label: "Median"
+    label: "Median Total Commitment Amount"
+    type: median
+    sql: ifnull(${total_commitment_usd}, ifnull(${TABLE}.year_1,0) + ifnull(${TABLE}.year_2,0) + ifnull(${TABLE}.year_3,0) + ifnull(${TABLE}.year_4,0) + ifnull(${TABLE}.year_5,0)) ;;
+    description: "Median of total commitment. If null, then median of the sum of amount planned for All 5 Years in Order Form"
+    value_format_name: usd
+  }
+
+  measure: median_incremental_commitment_usd {
+    #hidden: yes
+    group_label: "Median"
+    type: median
+    sql: ${incremental_commitment_usd}  ;;
+    value_format_name: usd
+    description: "Median of Total Committed amount in Order Form"
+  }
+
+  measure: median_total_commitment {
+    hidden: yes #metric aggregated
+    group_label: "Median"
+    type: median
+    sql: ${total_commitment_usd}  ;;
+    value_format_name: usd
+    description: "Only for Superseending Order Forms. It represents the median of incremental amount compared with the previous Order Form."
+  }
+
+  measure: median_prior_commitment {
+    #hidden: yes
+    group_label: "Median"
+    type: median
+    sql: ${prior_commitment_usd}  ;;
+    value_format_name: usd
+    description: "For superseding Order Forms, the median of prior Committed amount in Order Form"
+  }
+
+
+
+
+  ########################
+  #       FILTERS        #
+  ########################
+
+  filter: credited_filter {
+    type: yesno
+    sql: ${TABLE}.is_credited = TRUE ;;
+  }
+
+  filter: crediting_owner_type_filter {
+    type: string
+    sql: ${TABLE}.crediting_owner_type = 'CORE' ;;
+  }
+
+}

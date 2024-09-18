@@ -118,6 +118,91 @@ explore: gong_calls {
 
 }
 
+explore: sales_crediting_bookings {
+  view_label: "> 1. Sales Crediting Bookings"
+  view_name: sales_crediting_bookings
+  from: rpt_sales_crediting_bookings {
+  }
+
+
+  join: salesforce_user {
+    view_label: "2.1 Credited User"
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sales_crediting_bookings.original_credited_owner_id} = ${salesforce_user.user_id};;
+  }
+
+  join: organization {
+    view_label: "2.2 Organization"
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sales_crediting_bookings.organization_id} = ${organization.organization_id} ;;
+  }
+}
+
+
+explore: sales_crediting_arr {
+  view_label: "> 1. Sales Crediting ARR"
+  view_name: sales_crediting_arr
+  from: rpt_sales_crediting_arr {
+  }
+
+  join: salesforce_user {
+    view_label: "2.1 Credited User"
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sales_crediting_arr.credited_owner_id} = ${salesforce_user.user_id};;
+  }
+
+  join: organization {
+    view_label: "2.2 Organization"
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sales_crediting_arr.organization_id} = ${organization.organization_id} ;;
+  }
+
+  join: revenue_stream {
+    view_label: "2.3 Credited Product"
+    from: dim_revenue_stream
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sales_crediting_arr.revenue_stream_id} = ${revenue_stream.revenue_stream_id} ;;
+  }
+
+}
+
+explore: sales_user_comp_daily {
+  view_label: "> 1. Sales Compensation ARR"
+  view_name: sales_user_comp_daily
+  from: rpt_sales_users_comp_by_day {
+  }
+
+  join: salesforce_user {
+    view_label: "2.1 Credited User"
+    from: salesforce_users
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sales_user_comp_daily.sales_rep_user_id} = ${salesforce_user.user_id};;
+  }
+
+  join: organization {
+    view_label: "2.2 Organization"
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sales_user_comp_daily.organization_id} = ${organization.organization_id} ;;
+  }
+
+
+}
+
+
+
+
 ###############################
 ## - Dev Ops KPI Data Pack - ##
 ## - Leads                 - ##
