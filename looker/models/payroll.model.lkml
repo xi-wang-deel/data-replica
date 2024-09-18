@@ -852,6 +852,13 @@ explore: fact_payroll_cycles {
     sql_on: ${fact_payroll_cycles.payroll_event_id} = ${gross_to_net_payroll_reports.payroll_event_external_id} ;;
   }
 
+  join: fact_g2_n_input_variances {
+    view_label: "G2N Input Variances"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${gross_to_net_payroll_reports.g2n_report_id} = ${fact_g2_n_input_variances.g2_n_report_id} ;;
+  }
+
   join: dim_legal_entity {
     view_label: "Entities"
     type: left_outer
