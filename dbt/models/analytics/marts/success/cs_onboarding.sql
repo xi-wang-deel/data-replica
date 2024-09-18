@@ -34,7 +34,7 @@ contracts_activity as (
         country,
         activated_at::date as activated_date
     from {{ ref('int_contracts') }}
-    where activated_at::date >= '2024-01-01'
+    where activated_at is not null
 ),
 
 success_plan_enriched_by_contract as (
@@ -47,12 +47,14 @@ success_plan_enriched_by_contract as (
         left join contracts_activity as contracts
             on
                 success_plan.organization_id = contracts.organization_id
-                and contracts.activated_date between success_plan.actual_start_date and coalesce(success_plan.closed_date, current_date)
+                and date_trunc(month, contracts.activated_date) between date_trunc(month, success_plan.actual_start_date) and coalesce(
+                    date_trunc(month, success_plan.closed_date), current_date
+                ) --Align contract activation on a monthly basis to accommodate minor discrepancies between the start/end of the SP and the contract.
                 and (
                     (
                         lower(success_plan.product) = 'gp'
-                        and success_plan.country_code = contracts.country
                         and success_plan.product = contracts.contract_type_main
+                        and (success_plan.entity_id = contracts.client_legal_entity_id or success_plan.country_code = contracts.country) -- match country if the entity_id is not available in the success plan
                     )
                     or
                     (

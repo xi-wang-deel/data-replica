@@ -19,7 +19,10 @@ with final as (
         company_id as gs_company_id,
         relationship_id,
         status_id,
-        coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, '')) as entity_id,
+        case -- remove manual inputs that do not match the correct format of entity_id, e.g. 'not available yet' or 'no.av'
+            when regexp_like(coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, '')), '.*[0-9].*')
+                then coalesce(nullif(entity_id_gc::text, 0), nullif(vitaly_entity_id_gc, ''))
+        end as entity_id,
         sfdc_opportunity_id_gc as sf_opportunity_id,
 
         -- Strings
