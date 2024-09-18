@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_deel_public__contract_overall_compliance_statuses
+    config:
+      group: connectivity
+    description: |
+      This table stores the latest overall compliance status for each IC contract related to Worker Misclassification in the Compliance Hub.
+
+    columns:
+      - name: compliance_status_id
+        description: |
+          '{{ doc("common_fields__pk") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          '{{ doc("stg_deel_public__contract__contract_id") }}'
+        data_tests:
+          - unique
+          - not_null
+
+      - name: compliance_status
+        description: |
+          '{{ doc("stg_deel_public__contract_overall_compliance_statuses__compliance_status") }}'
+        data_tests:
+          - accepted_values:
+              values: ['moderate_risk', 'high_risk', 'very_high_risk']
+              config:
+                severity: warn    
+
+      - name: compliance_status_created_at
+        description: |
+          '{{ doc("common_fields__created_at") }}'
+
+      - name: compliance_status_updated_at
+        description: |
+          '{{ doc("common_fields__updated_at") }}'
+
+      - name: fivetran_synced_at
+        description: |
+          '{{ doc("common_fields__fivetran_synced_at") }}'
