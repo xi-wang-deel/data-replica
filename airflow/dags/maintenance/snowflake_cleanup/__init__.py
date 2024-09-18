@@ -8,6 +8,7 @@ from airflow.decorators import dag, task, task_group
 from airflow.utils.dates import days_ago
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
+from maintenance.snowflake_cleanup.snowflake_cleanup_utils import parse_manifest
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.airflow_utils import is_prod
@@ -83,6 +84,34 @@ def main():
 
         load_databases >> [load_schemas, load_tables]
 
+    @task_group(
+        group_id="manifest_processing",
+        tooltip="This task group is responsible for parsing and loading manifest into raw.manifest",
+    )
+    def manifest_processing():
+
+        create_manifest_schema = SnowflakeOperator(
+            task_id="create_manifest_schema",
+            sql="ddl/create_manifest_schema.sql",
+            snowflake_conn_id="snowflake_load_conn",
+        )
+
+        load_manifest_tables = SnowflakeOperator(
+            task_id="load_manifest_tables",
+            sql="sql/load_manifest_tables.sql",
+            snowflake_conn_id="snowflake_load_conn",
+        )
+
+        @task
+        def load_manifest():
+            """
+            Task to parse manifest
+            """
+            parse_manifest()
+            log.info("load_manifest run successfully.")
+
+        create_manifest_schema >> load_manifest() >> load_manifest_tables
+
     @task
     def end_task():
         """
@@ -90,7 +119,12 @@ def main():
         """
         log.info("DAG run successfully.")
 
-    start_task() >> create_schema >> load_snapshots() >> end_task()
+    (
+        start_task()
+        >> create_schema
+        >> [load_snapshots(), manifest_processing()]
+        >> end_task()
+    )
 
 
 main()
