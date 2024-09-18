@@ -1,0 +1,67 @@
+version: 2
+
+models:
+  - name: fact_g2n_input_variances
+    config:
+      group: payroll
+    description: |
+
+      This table, each row represents a variance between the payroll report and the g2n, for a specific G2N, for a specific employee, for a G2N item category+subcategory pair.
+
+    columns:
+      - name: g2n_input_variance_id
+        description: |
+          {{ doc("fact_g2n_input_variances__g2n_input_variance_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("fact_g2n_input_variances__g2n_report_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("fact_g2n_input_variances__payroll_event_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_g2n_input_variances__contract_id") }}
+
+      - name: category
+        description: |
+          {{ doc("fact_g2n_input_variances__category") }}
+
+      - name: sub_category
+        description: |
+          {{ doc("fact_g2n_input_variances__sub_category") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("fact_g2n_input_variances__employee_status") }}
+
+      - name: g2n_value
+        description: |
+          {{ doc("fact_g2n_input_variances__g2n_value") }}
+
+      - name: input_value
+        description: |
+          {{ doc("fact_g2n_input_variances__input_value") }}
+
+      - name: difference
+        description: |
+          {{ doc("fact_g2n_input_variances__difference") }}
+
+      - name: percentual_difference
+        description: |
+          {{ doc("fact_g2n_input_variances__percentual_difference") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_g2n_input_variances__updated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_g2n_input_variances__created_at") }}
+
+      
