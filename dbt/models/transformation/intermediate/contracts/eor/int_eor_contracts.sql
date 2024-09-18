@@ -610,7 +610,13 @@ final as (
         c.annualized_compensation_estimated,
         c.annualized_compensation_estimated_usd,
         c.is_hourly_compensation,
-        replace(replace(round(c.compensation_rate, 2)::text, '.', ''), ',', '') as compensation_rate_number_2dp,
+        replace(replace(to_decimal(round(iff(
+            c.is_hourly_compensation,
+            es.salary,
+            c.compensation_rate
+        ), 2), 38, 2)::text,
+        '.', ''), ',', '')
+            as compensation_rate_number_2dp,
         c.compensation_rate_usd,
         convert_timezone(
             c.timezone,
