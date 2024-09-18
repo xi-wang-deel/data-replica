@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_deel_employment__global_ledger_report_payroll_events
+    config:
+      group: payroll
+    description: |
+
+      DEV Owner: Global Payroll - Reports
+
+      Staging model to connect payroll event table with global ledger report table
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_report_payroll_events__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_employment__payroll_events__payroll_event_id") }}
+
+      - name: global_ledger_report_id
+        description: |
+          {{ doc("stg_deel_employment__global_ledger_reports__gp_gl_report_id") }}

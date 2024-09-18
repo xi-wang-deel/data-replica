@@ -40,3 +40,4 @@ sources:
       - name: liabilities_calendars
       - name: liabilities_calendar_items
       - name: payroll_calendar_change_log
+      - name: global_ledger_report_payroll_events

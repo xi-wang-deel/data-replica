@@ -16,7 +16,6 @@ with final as (
         reference as payroll_cycle_reference,
         payroll_schedule_id,
         payroll_calendar_id,
-        global_ledger_report_id,
         global_ledger_log_id,
 
         -- Strings

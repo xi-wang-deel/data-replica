@@ -272,10 +272,6 @@ Current version of the same payroll cycle
 GL log type
 {% enddocs %}
 
-{% docs fact_payroll_cycles__global_ledger_report_id %}
-Global Ledger report ID
-{% enddocs %}
-
 {% docs fact_payroll_cycles__global_ledger_log_id %}
 Global Ledger Log ID
 {% enddocs %}

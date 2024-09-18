@@ -9,7 +9,15 @@
   )
 }}
 
-with final as (
+with general_ledger_report as (
+    select
+        payroll_event_id,
+        listagg(global_ledger_report_id::text, ' - ') as gl_report_id_list
+    from {{ ref('stg_deel_employment__global_ledger_report_payroll_events') }}
+    group by payroll_event_id
+),
+
+final as (
     select
         -- IDs
         pe.payroll_event_id,
@@ -19,10 +27,10 @@ with final as (
         ps.payroll_legal_entity_id,
         le.organization_id,
         ps.icp_id,
-        pe.global_ledger_report_id,
         pe.global_ledger_log_id,
 
         -- Strings
+        gl.gl_report_id_list,
         le.name as payroll_legal_entity_name,
         le.country_code as payroll_legal_entity_country_code,
         pe.payroll_payment_method,
@@ -43,7 +51,7 @@ with final as (
         pe.is_created_by_admin,
 
         /* flag with accurate information from 16th Feb, the date when the database in the backend was created */
-        pe.global_ledger_log_id is not null and pe.global_ledger_report_id is null as has_gl_generation_error,
+        pe.global_ledger_log_id is not null and gl.gl_report_id_list is null as has_gl_generation_error,
 
         -- Dates
         pe.cycle_start_date,
@@ -60,6 +68,8 @@ with final as (
             on pe.payroll_settings_id = ps.payroll_settings_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on ps.payroll_legal_entity_id = le.legal_entity_id
+        left join general_ledger_report as gl
+            on pe.payroll_event_id = gl.payroll_event_id
 )
 
 select *

@@ -294,10 +294,10 @@ final as (
         le.organization_id,
         pe.icp_id,
         calendar.payroll_calendar_id,
-        pe.global_ledger_report_id,
         pe.global_ledger_log_id,
 
         -- Strings
+        pe.gl_report_id_list,
         pe.payroll_cycle_reference,
         pe.payroll_payment_method,
         pe.cycle_state,

@@ -4,8 +4,8 @@
 Global Ledger Log ID
 {% enddocs %}
 
-{% docs int_payroll_events__global_ledger_report_id %}
-Global Ledger report ID
+{% docs int_payroll_events__gl_report_id_list %}
+LIst of all Global Ledger report IDs for each payroll cycle
 {% enddocs %}
 
 {% docs int_payroll_events__icp_id %}

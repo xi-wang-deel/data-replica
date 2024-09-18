@@ -286,9 +286,9 @@ models:
         description: |
           {{ doc("fact_payroll_cycles__gl_log_type") }}
 
-      - name: global_ledger_report_id
+      - name: gl_report_id_list
         description: |
-          {{ doc("fact_payroll_cycles__global_ledger_report_id") }}
+          {{ doc("int_payroll_events__gl_report_id_list") }}
 
       - name: global_ledger_log_id
         description: |

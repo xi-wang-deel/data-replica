@@ -62,10 +62,6 @@ Timestamp to identify when a payroll event dimension has changed
 Current version of the same payroll cycle
 {% enddocs %}
 
-{% docs stg_deel_employment__payroll_events___global_ledger_report_id %}
-Global Ledger report ID
-{% enddocs %}
-
 {% docs stg_deel_employment__payroll_events___global_ledger_log_id %}
 Global Ledger Log ID
 {% enddocs %}
