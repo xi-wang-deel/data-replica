@@ -1,5 +1,3 @@
-
-
 # stg_deel_wiki__conversation_tags
 
 {% docs stg_deel_wiki__conversation_tags__business_lines %}

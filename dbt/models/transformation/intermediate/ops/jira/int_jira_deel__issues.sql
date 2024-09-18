@@ -646,6 +646,8 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_12995_current_workaround,
         aifhf.customfield_15127_count_votes,
         aifhf.customfield_15690_cumulative_count_of_votes,
+        iff(aifhf.customfield_15921_is_revenue_at_risk = 'Yes', true, null) as customfield_15921_is_revenue_at_risk,
+        iff(aifhf.customfield_15922_is_the_order_form_signed = 'Yes', true, null) as customfield_15922_is_the_order_form_signed,
         try_to_number(aifhf.customfield_15923_of_revenue_at_risk_amount) as customfield_15923_of_revenue_at_risk_amount,
         try_to_date(aifhf.customfield_15924_od_revenue_at_risk_due_date) as customfield_15924_od_revenue_at_risk_due_date,
         aifhf.customfield_15925_pg_causing_revenue_at_risk,

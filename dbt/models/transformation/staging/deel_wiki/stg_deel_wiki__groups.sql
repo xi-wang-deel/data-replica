@@ -1,4 +1,4 @@
--- dim_wiki_groups.sql
+-- stg_deel_wiki__groups.sql
 
 {{
   config(

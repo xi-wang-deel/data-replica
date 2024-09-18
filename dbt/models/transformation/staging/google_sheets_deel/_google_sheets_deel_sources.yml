@@ -37,3 +37,4 @@ sources:
       - name: manual_margins_fintech_monthly
       - name: region_segment_product_revenue_targets
       - name: region_segment_new_logo_targets
+      - name: ops_urgent_requests

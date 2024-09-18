@@ -328,6 +328,34 @@ CSAT freetext additional feedback.
 HRX Form to flag if Manager was Involved
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__has_manager_reviewed %} 
+HRX Form to flag if Manager has reviewed
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__can_be_handled_by_the_support_team %} 
+Determines whether the support team can resolve the ticket without further escalation. This field helps to route the ticket to the appropriate team if necessary.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__long_process_workbench_tracker_value %} 
+Captures the specific value related to tracking long processes in workbench. It serves as a reference for monitoring and managing tickets that require extensive processing.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__long_process_tracker_status %} 
+Indicates whether the ticket is being tracked in the workbench as part of a long process or explains why is not being tracked:
+
+| Field Value                           | Description                                                                                     |
+|---------------------------------------|-------------------------------------------------------------------------------------------------|
+| tracker_was_productized_before        | Indicates that the tracker was productized before.                                               |
+| case_too_short/edge_case              | The case is too short or is an edge case, so it's not being tracked in the workbench.            |
+| workbench_tracker_created_and_linked  | The workbench tracker was created and linked to the ticket.                                      |
+| tracker/template_in_progress          | The tracker or template is still in progress.                                                    |
+
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__is_long_process_workbench_link_valid %} 
+Indicates if the long process tracker workbench link field contains a valid URL that matches the expected format: 'https://admin.deel.network/ops-workbench/'.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__why_sla_missed %} 
 Indicate reason why sla was missed
 {% enddocs %}

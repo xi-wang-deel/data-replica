@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: dim_wiki_user_groups
+    config:
+      group: ops
     description: |
       Data Owner: Analytics Engineering Team
 
@@ -11,7 +13,7 @@ models:
     columns:
       - name: group_id
         description: |
-          {{ doc("stg_deel_wiki__user_groups__group_id") }}
+          {{ doc("stg_deel_wiki__groups__group_id") }}
 
       - name: user_group_id
         description: |
@@ -22,4 +24,4 @@ models:
 
       - name: user_id
         description: |
-          {{ doc("stg_deel_wiki__user_groups__user_id") }}
+          {{ doc("stg_deel_wiki__users__user_id") }}

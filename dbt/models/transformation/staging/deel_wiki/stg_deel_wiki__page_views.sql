@@ -1,4 +1,4 @@
--- fact_wiki_page_views.sql
+-- stg_deel_wiki__page_views.sql
 
 {{
   config(

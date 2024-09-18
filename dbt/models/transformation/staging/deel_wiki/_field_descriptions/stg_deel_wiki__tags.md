@@ -31,23 +31,3 @@ Tag update timestamp
 {% docs stg_deel_wiki__tags___fivetran_synced %}
 Fivetran sync timestamp
 {% enddocs %}
- 
-
-
- # stg_deel_wiki__user_groups
-
-{% docs stg_deel_wiki__user_groups__group_id %}
-Group linked to a specific user ID
-{% enddocs %}
-
-{% docs stg_deel_wiki__user_groups__user_group_id %}
-Table Primary Key
-{% enddocs %}
-
-{% docs stg_deel_wiki__user_groups__user_id %}
-User ID linked to a specific group ID
-{% enddocs %}
-
-{% docs stg_deel_wiki__user_groups___fivetran_synced %}
-Fivetran sync timestamp
-{% enddocs %}

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_wiki__tags
+    config:
+      group: ops
     description: |
       Data Owner: Analytics Engineering Team
 

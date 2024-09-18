@@ -140,6 +140,8 @@ with final as (
         nullif(tic.custom_proactive_call_rejection_reason_other_, '') as proactive_call_rejection_reason_other,
         iff(tic.custom_is_this_a_long_process_ = false, null, tic.custom_long_process) as manual_long_process_category,
         tic.custom_credit_control_reason as credit_control_reason,
+        tic.custom_long_process_tracker_status as long_process_tracker_status,
+        tic.custom_long_process_tracker_workbench_link_create_and_paste_ as long_process_workbench_tracker_value,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,
@@ -161,6 +163,9 @@ with final as (
             when tic.custom_do_you_think_this_ticket_can_be_handled_by_the_support_team_ = 'can_ticket_be_handled_by_support_yes' then true
             when tic.custom_do_you_think_this_ticket_can_be_handled_by_the_support_team_ = 'can_ticket_be_handled_by_support_no' then false
         end as can_be_handled_by_the_support_team,
+        iff(tic.custom_long_process_tracker_workbench_link_create_and_paste_ like 'https://admin.deel.network/ops-workbench/%', true, false)
+            as is_long_process_workbench_link_valid,
+
         -- Dates
 
         -- Timestamps

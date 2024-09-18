@@ -369,6 +369,8 @@ select
     t.vensure_issue_urgency,
     t.manual_long_process_category,
     t.credit_control_reason,
+    t.long_process_tracker_status,
+    t.long_process_workbench_tracker_value,
 
     t.first_proactive_call_assignee_name,
     feedback_agent.name as agent_filling_ticket_name,
@@ -559,6 +561,7 @@ select
     t.was_manager_involved,
     t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
     t.can_be_handled_by_the_support_team,
+    t.is_long_process_workbench_link_valid,
     iff(t.deel_advance_decision ilike '%approved%', true, false) as is_deel_advance_approved,
     iff(t.poa_decision ilike '%approved%', true, false) as is_poa_approved,
     iff(t.eor_quote_decision ilike '%approved%', true, false) as is_eor_quote_approved,

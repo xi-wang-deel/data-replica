@@ -757,6 +757,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15690_cumulative_count_of_votes") }}
 
+      - name: customfield_15921_is_revenue_at_risk
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15921_is_revenue_at_risk") }}
+
+      - name: customfield_15922_is_the_order_form_signed
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_15922_is_the_order_form_signed") }}
+
       - name: customfield_15923_of_revenue_at_risk_amount
         description: |
           {{ doc("int_jira_deel_issues__customfield_15923_of_revenue_at_risk_amount") }}

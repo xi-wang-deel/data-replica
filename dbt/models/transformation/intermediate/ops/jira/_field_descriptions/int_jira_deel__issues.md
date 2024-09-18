@@ -959,6 +959,20 @@ Source: JIRA  -customfield_15690 -
 Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_15921_is_revenue_at_risk %}
+Product Feedback: Revenue at risk -
+label: is Revenue at risk? -
+Source: JIRA - customfield_15921 -
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15922_is_the_order_form_signed %}
+Product Feedback: Is the Order Form signed? -
+label: Is the Order Form signed? -
+Source: JIRA - customfield_15922 -
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_15923_of_revenue_at_risk_amount %}
 Product Feedback: Order Form (OF) Revenue at Risk in USD $ -
 label: Order Form (OF) Revenue at Risk in USD $ -

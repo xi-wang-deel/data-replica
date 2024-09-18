@@ -365,6 +365,8 @@ final as (
         issues.customfield_12995_current_workaround,
         issues.customfield_15127_count_votes,
         issues.customfield_15690_cumulative_count_of_votes,
+        issues.customfield_15921_is_revenue_at_risk,
+        issues.customfield_15922_is_the_order_form_signed,
         issues.customfield_15923_of_revenue_at_risk_amount,
         issues.customfield_15924_od_revenue_at_risk_due_date,
         issues.customfield_15925_pg_causing_revenue_at_risk,

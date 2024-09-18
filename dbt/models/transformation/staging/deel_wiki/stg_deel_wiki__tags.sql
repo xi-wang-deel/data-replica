@@ -1,4 +1,4 @@
--- fact_wiki_tags.sql
+-- stg_deel_wiki__tags.sql
 
 {{
   config(

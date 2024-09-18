@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__ops_urgent_requests
+    config:
+      group: ops
+    description: |
+
+      OPS Owner: Mohamed Tantawy (mohamed.tantawy@deel.com)
+
+      This model is for storing data for gsheet tracking slack channel ID C07A87X3867 urgent requests workflow.
+      Gsheet documentation link: https://docs.google.com/spreadsheets/d/1hZfcxvEdtlXD8Ma-r9d9swNhPFitMT_iu5NsIQ9IND8/edit?gid=1451775280#gid=1451775280
+
+    columns:
+      - name: urgent_request_id
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: urgent_request_escalation_reason
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_escalation_reason") }}
+
+      - name: urgent_request_root_cause
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_root_cause") }}
+
+      - name: urgent_request_team
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_team") }}
+
+      - name: urgent_request_slack_link
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_slack_link") }}
+
+      - name: urgent_request_created_at
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_created_at") }}
+
+      - name: urgent_request_first_reply_at
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_first_reply_at") }}
+
+      - name: urgent_request_resolved_at
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests__urgent_request_resolved_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_google_sheets_deel_ops_urgent_requests___fivetran_synced") }}

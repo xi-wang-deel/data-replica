@@ -1,4 +1,4 @@
--- dim_wiki_users.sql
+-- stg_deel_wiki__users.sql
 
 {{
   config(

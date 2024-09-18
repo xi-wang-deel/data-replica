@@ -47,33 +47,3 @@ Channel where the conversation was conducted. // slack integration, slack , zapi
 {% docs deel_wiki_conversations__worker_type %}
 Type of the worker associated with the user profile.
 {% enddocs %}
-
- # stg_deel_wiki__groups
-
-{% docs stg_deel_wiki__groups__group_id %}
-Group table Primary key
-{% enddocs %}
-
-{% docs stg_deel_wiki__groups__group_name %}
-Group name
-{% enddocs %}
-
-{% docs stg_deel_wiki__groups__group_page_rules %}
-Json with group rules in wiki
-{% enddocs %}
-
-{% docs stg_deel_wiki__groups__group_permissions %}
-Json with group permission in wiki
-{% enddocs %}
-
-{% docs stg_deel_wiki__groups__group_created_at %}
-Group creation timestamp
-{% enddocs %}
-
-{% docs stg_deel_wiki__groups__group_updated_at %}
-Group update timestamp
-{% enddocs %}
-
-{% docs stg_deel_wiki__groups___fivetran_synced %}
-Fivetran sync timestamp
-{% enddocs %}

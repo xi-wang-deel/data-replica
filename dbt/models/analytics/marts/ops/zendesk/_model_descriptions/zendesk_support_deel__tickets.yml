@@ -280,6 +280,18 @@ models:
       description: |
         {{ doc("zendesk_support_deel_tickets__credit_control_reason") }}
 
+    - name: long_process_workbench_tracker_value
+      description: |
+        {{ doc("zendesk_support_deel_tickets__long_process_workbench_tracker_value") }}
+
+    - name: long_process_tracker_status
+      description: |
+        {{ doc("zendesk_support_deel_tickets__long_process_tracker_status") }}
+
+    - name: is_long_process_workbench_link_valid
+      description: |
+        {{ doc("zendesk_support_deel_tickets__is_long_process_workbench_link_valid") }}
+
     - name: custom_domain
       description: |
         {{ doc("zendesk_support_deel_tickets__custom_domain") }}

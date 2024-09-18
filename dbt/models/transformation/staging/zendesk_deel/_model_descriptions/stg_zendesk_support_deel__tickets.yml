@@ -301,6 +301,34 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__was_manager_involved") }}
 
+      - name: has_manager_reviewed
+        description: |
+          {{ doc("zendesk_support_deel_tickets__has_manager_reviewed") }}
+
+      - name: is_this_a_long_process
+        description: |
+          {{ doc("zendesk_support_deel_tickets__is_this_a_long_process") }}
+
+      - name: is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment
+        description: |
+          {{ doc("zendesk_support_deel_tickets__is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment") }}
+
+      - name: can_be_handled_by_the_support_team
+        description: |
+          {{ doc("zendesk_support_deel_tickets__can_be_handled_by_the_support_team") }}
+
+      - name: long_process_workbench_tracker_value
+        description: |
+          {{ doc("zendesk_support_deel_tickets__long_process_workbench_tracker_value") }}
+
+      - name: long_process_tracker_status
+        description: |
+          {{ doc("zendesk_support_deel_tickets__long_process_tracker_status") }}
+
+      - name: is_long_process_workbench_link_valid
+        description: |
+          {{ doc("zendesk_support_deel_tickets__is_long_process_workbench_link_valid") }}
+
       - name: why_sla_missed
         description: |
           {{ doc("zendesk_support_deel_tickets__why_sla_missed") }}

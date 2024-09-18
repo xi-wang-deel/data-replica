@@ -369,6 +369,7 @@ final as (
         t.is_this_a_long_process,
         t.is_the_employee_client_flagging_a_delay_or_error_on_a_payslip_or_payment,
         t.can_be_handled_by_the_support_team,
+        t.is_long_process_workbench_link_valid,
         t.reason_for_incident_and_action,
         t.incident_comment,
         t.what_action_is_required_from_payroll,
@@ -385,6 +386,8 @@ final as (
         t.vensure_issue_urgency,
         t.manual_long_process_category,
         t.credit_control_reason,
+        t.long_process_tracker_status,
+        t.long_process_workbench_tracker_value,
         proactive_call_assignee.first_proactive_call_assignee_name,
 
         active_features.deel_advance_decision,
