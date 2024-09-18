@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: rpt_fintech_revenue_monthly_rev_shift
+    config:
+      group: finance
+    description: |
+        This reporting model aggregates the FX Spread Fintech revenue (MoM) change per organization_id and contract aggregation
+        It explains the variation in GMV and FX Spread revenue shifts when the invoice issued month (issued_at_month) differs from the payment month (paid_at_month)
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_shift__organization_id") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_shift__amount_usd") }}
+
+      - name: contract_aggregation
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_shift__contract_aggregation") }}
+
+      - name: fx_payin_spread_usd
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_shift__fx_payin_spread_usd") }}
+
+      - name: month
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_shift__month") }}
+
+      - name: organization_revenue_type
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_shift__organization_revenue_type") }}
+
+      - name: revenue_shift_subtype
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_shift__revenue_shift_subtype") }}
+
+      - name: revenue_shift_type
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_shift__revenue_shift_type") }}
+
+      - name: type
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_shift__type") }}
