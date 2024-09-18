@@ -1143,6 +1143,38 @@ view: fact_payroll_cycles {
     group_label: "G2N Timestamps"
   }
 
+  dimension_group: first_icp_g2n_uploaded {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_icp_g2n_uploaded_at ;;
+    description: "First icp g2n uploaded timestamp of the payroll cycle"
+    group_label: "G2N Timestamps"
+  }
+
+  dimension_group: last_icp_g2n_uploaded {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_icp_g2n_uploaded_at ;;
+    description: "Last icp g2n uploaded timestamp of the payroll cycle"
+    group_label: "G2N Timestamps"
+  }
+
 
 #}
 

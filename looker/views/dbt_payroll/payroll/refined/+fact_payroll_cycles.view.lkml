@@ -40,6 +40,37 @@ view: +fact_payroll_cycles {
     sql: ${hours_between_submitted_to_prm_uploaded}+${hours_between_prm_uploaded_to_published}+${hours_between_published_to_approved} ;;
   }
 
+  dimension: hours_between_submitted_to_icp_g2n_generated{
+    type: number
+    group_label: "Payroll Date Diff"
+    description: "Difference in hours between the date the client submitted the payroll report and the date the ICP G2N is generated"
+    sql: datediff(hour, ${last_payroll_submitted_raw}, ${last_icp_g2n_uploaded_raw}) ;;
+  }
+
+  dimension: days_between_submitted_to_icp_g2n_generated {
+    type: number
+    value_format_name: decimal_0
+    group_label: "Payroll Date Diff"
+    description: "Difference in days between the date the client submitted the payroll report and the date the ICP G2N is generated"
+    sql: ${hours_between_submitted_to_icp_g2n_generated}/24 ;;
+  }
+
+  dimension: hours_between_icp_g2n_generated_to_payroll_published {
+    type: number
+    group_label: "Payroll Date Diff"
+    description: "Difference in hours between the date the ICP G2N is generated and the date payroll package is published for client review"
+    sql: datediff(hour, ${last_icp_g2n_uploaded_raw}, ${last_payroll_published_raw}) ;;
+  }
+
+  dimension: days_between_icp_g2n_generated_to_payroll_published {
+    type: number
+    value_format_name: decimal_0
+    group_label: "Payroll Date Diff"
+    description: "Difference in days between the date the ICP G2N is generated and the date payroll package is published for client review"
+    sql: ${hours_between_icp_g2n_generated_to_payroll_published}/24 ;;
+  }
+
+
   dimension: hours_between_expected_to_submitted {
     type: number
     value_format_name: decimal_0
