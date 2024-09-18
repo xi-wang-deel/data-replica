@@ -111,6 +111,8 @@ final as (
         le.handover_file_link,
         le.handover_status,
         le.handover_outcome,
+        fin_accounts.status as alviere_status,
+        fin_accounts.status_reason as alviere_status_reason,
 
         -- Numerics
         row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org,
@@ -156,6 +158,8 @@ final as (
                 and gp_doc.value
         left join {{ ref('base_organization') }} as base_org
             on le.organization_id = base_org.organization_id
+        left join {{ ref('stg_deel_fin_account_factory__accounts') }} as fin_accounts
+            on le.legal_entity_id = fin_accounts.legal_entity_id
         left join credit_score as cs
             on le.legal_entity_id = cs.legal_entity_id
         left join first_eor_msa_signatures as msa

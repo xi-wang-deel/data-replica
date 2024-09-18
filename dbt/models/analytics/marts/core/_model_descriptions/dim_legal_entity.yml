@@ -164,3 +164,11 @@ models:
       - name: has_org_opted_in_ghq_for_peo
         description: |
           {{ doc("int_peo_prospects__has_org_opted_in_ghq") }}
+
+      - name: alviere_status
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status") }}
+
+      - name: alviere_status_reason
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status_reason") }}

@@ -1,57 +1,65 @@
-# stg_deel_mobility__visa_types
+ # stg_deel_mobility__visa_types
 
-{% docs deel_mobility_visa_types__id %}
-Visa type id
+{% docs stg_deel_mobility__visa_types__id %}
+Unique Id for the record
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__country %}
-Visa type country
+{% docs stg_deel_mobility__visa_types__country_code %}
+visa type country
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__name %}
-Visa type name
+{% docs stg_deel_mobility__visa_types__fee %}
+visa type fee
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__visa_requirements %}
-Visa requirements and fees: specific visa requirements
+{% docs stg_deel_mobility__visa_types__fee_currency %}
+visa type fee currency
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__salary_currency %}
-Visa requirements and fees: salary currency for requirement
+{% docs stg_deel_mobility__visa_types__fees_json %}
+visa type fee json
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__fee_currency %}
-Visa requirements and fees: fee currency
+{% docs stg_deel_mobility__visa_types__is_sponsored_by_deel %}
+is the visa sponsored by us
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__fee %}
-Amount charged for the visa type
+{% docs stg_deel_mobility__visa_types__maximum_timeline %}
+visa type maximum timeline to obtain
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__support_type %}
-Array with the types of support this visa type offers
+{% docs stg_deel_mobility__visa_types__minimum_timeline %}
+visa type minimum timeline to obtain
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__salary_minimum %}
-Visa requirements and fees: minimum salary allowed for visa type
+{% docs stg_deel_mobility__visa_types__name %}
+visa type name
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__maximum_timeline %}
-Visa requirements and fees: maximum timeline for visa completion
+{% docs stg_deel_mobility__visa_types__salary_currency %}
+visa type salary currency
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__minimum_timeline %}
-Visa requirements and fees: minimum timeline for visa completion
+{% docs stg_deel_mobility__visa_types__salary_minimum %}
+visa type minimum salary
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__visa_is_sponsored_by_deel %}
-Whether or not the visa type is supported by deel
+{% docs stg_deel_mobility__visa_types__support_type %}
+visa type support type
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__salary_created_at %}
-Timestamp when visa type was created
+{% docs stg_deel_mobility__visa_types__visa_requirements %}
+visa type salary requirements
 {% enddocs %}
 
-{% docs deel_mobility_visa_types__updated_at %}
-Timestamp when visa type was updated
+{% docs stg_deel_mobility__visa_types__created_at %}
+timestamp for record creation
+{% enddocs %}
+
+{% docs stg_deel_mobility__visa_types__updated_at %}
+timestamp for record last update
+{% enddocs %}
+
+{% docs stg_deel_mobility__visa_types___fivetran_synced %}
+""
 {% enddocs %}

@@ -38,6 +38,8 @@ with final as (
         handover_file_link,
         handover_status,
         handover_outcome,
+        alviere_status,
+        alviere_status_reason,
 
         -- Numerics
         sequence_number_of_entity_per_org,

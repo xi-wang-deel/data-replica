@@ -2,70 +2,77 @@ version: 2
 
 models:
   - name: stg_deel_mobility__visa_types
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
 
-      Dev Owner: Mikita Manichau, Mobility Engineering Team
-
-      Table storing Deel Mobility visa type data
-
+      This model captures the different visa types that deel offers, and the requirements of those types
+      
     columns:
       - name: id
         description: |
-          {{ doc("deel_mobility_visa_types__id") }}
+          {{ doc("stg_deel_mobility__visa_types__id") }}
         data_tests:
-          - not_null
           - unique
+          - not_null
 
-      - name: country
+      - name: country_code
         description: |
-          {{ doc("deel_mobility_visa_types__country") }}
-
-      - name: name
-        description: |
-          {{ doc("deel_mobility_visa_types__name") }}
-
-      - name: visa_requirements
-        description: |
-          {{ doc("deel_mobility_visa_types__visa_requirements") }}
-
-      - name: salary_currency
-        description: |
-          {{ doc("deel_mobility_visa_types__salary_currency") }}
-
-      - name: fee_currency
-        description: |
-          {{ doc("deel_mobility_visa_types__fee_currency") }}
+          {{ doc("stg_deel_mobility__visa_types__country_code") }}
 
       - name: fee
         description: |
-          {{ doc("deel_mobility_visa_types__fee") }}
+          {{ doc("stg_deel_mobility__visa_types__fee") }}
 
-      - name: salary_minimum
+      - name: fee_currency
         description: |
-          {{ doc("deel_mobility_visa_types__salary_minimum") }}
+          {{ doc("stg_deel_mobility__visa_types__fee_currency") }}
 
-      - name: minimum_timeline
+      - name: fees_json
         description: |
-          {{ doc("deel_mobility_visa_types__minimum_timeline") }}
-
-      - name: maximum_timeline
-        description: |
-          {{ doc("deel_mobility_visa_types__maximum_timeline") }}
+          {{ doc("stg_deel_mobility__visa_types__fees_json") }}
 
       - name: is_sponsored_by_deel
         description: |
-          {{ doc("deel_mobility_visa_types__visa_is_sponsored_by_deel") }}
+          {{ doc("stg_deel_mobility__visa_types__is_sponsored_by_deel") }}
 
-      - name: created_at
+      - name: maximum_timeline
         description: |
-          {{ doc("deel_mobility_visa_types__salary_created_at") }}
+          {{ doc("stg_deel_mobility__visa_types__maximum_timeline") }}
 
-      - name: updated_at
+      - name: minimum_timeline
         description: |
-          {{ doc("deel_mobility_visa_types__updated_at") }}
+          {{ doc("stg_deel_mobility__visa_types__minimum_timeline") }}
+
+      - name: name
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__name") }}
+
+      - name: salary_currency
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__salary_currency") }}
+
+      - name: salary_minimum
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__salary_minimum") }}
 
       - name: support_type
         description: |
-          {{ doc("deel_mobility_visa_types__support_type") }}
+          {{ doc("stg_deel_mobility__visa_types__support_type") }}
+
+      - name: visa_requirements
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__visa_requirements") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_mobility__visa_types__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_mobility__visa_types___fivetran_synced") }}
+

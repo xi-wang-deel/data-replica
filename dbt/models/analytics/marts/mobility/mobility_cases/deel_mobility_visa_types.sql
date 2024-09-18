@@ -10,12 +10,25 @@
   )
 }}
 
-with final as (
+with country_support as (
+    select
+        country_code,
+        count_if(contains(support_type, 'EOR')) as country_eor_visa_supports,
+        count_if(contains(support_type, 'STANDALONE')) as country_standalone_visa_supports
+    from
+        {{ ref('stg_deel_mobility__visa_types') }}
+    group by
+        1
+),
+
+final as (
     select
         types.id,
         requir.id as requirement_id,
         types.country_code,
         country.deel_region,
+        country_support.country_eor_visa_supports > 0 as country_has_eor_support,
+        country_support.country_standalone_visa_supports > 0 as country_has_standalone_support,
         types.name,
         types.fee_currency,
         types.fee,
@@ -40,6 +53,8 @@ with final as (
             on types.id = requir.visa_type_id
         left join {{ ref('dim_country') }} as country
             on types.country_code = country.alpha_2
+        left join country_support
+            on types.country_code = country_support.country_code
 )
 
 select *
