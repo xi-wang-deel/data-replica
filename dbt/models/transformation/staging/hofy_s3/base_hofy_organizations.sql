@@ -12,6 +12,7 @@ with hofy_orgs as (
 
     select
         hofy_organization_id,
+        hofy_organization_int_id,
         organization_name,
         company_headcount_salesforce,
         contract_signed_date,
@@ -26,6 +27,7 @@ deel_public_orgs as (
 
     select
         organization_id,
+        organization_uuid,
         created_at,
         name,
         extracted_legal_company_name,
@@ -40,6 +42,7 @@ many_to_many_exact_matches as (
     select
         hofy_orgs.hofy_organization_id,
         deel_public_orgs.organization_id,
+        deel_public_orgs.organization_uuid,
         row_number() over (
             partition by hofy_orgs.hofy_organization_id
             order by deel_public_orgs.created_at desc
@@ -57,7 +60,8 @@ exact_matches as (
 
     select
         hofy_organization_id,
-        organization_id
+        organization_id,
+        organization_uuid
     from many_to_many_exact_matches
     where
         duplicate_rank = 1
@@ -83,6 +87,7 @@ unmatched_deel_orgs as (
 
     select
         organization_id,
+        organization_uuid,
         name,
         lower(left(name, 2)) as deel_name_l2
     from deel_public_orgs as d
@@ -102,6 +107,7 @@ fuzzy_matching as (
         unmatched_hofy_orgs.organization_name,
         unmatched_hofy_orgs.hofy_organization_id,
         unmatched_deel_orgs.organization_id,
+        unmatched_deel_orgs.organization_uuid,
         unmatched_deel_orgs.name,
         editdistance(
             unmatched_hofy_orgs.organization_name,
@@ -123,7 +129,8 @@ partial_matches as (
 
     select
         hofy_organization_id,
-        organization_id
+        organization_id,
+        organization_uuid
     from fuzzy_matching
     where jw_dist >= 98
 
@@ -133,7 +140,8 @@ missing_matches as (
 
     select
         hofy_organization_id,
-        -1 * hofy_organization_id as organization_id
+        hofy_organization_int_id as organization_id,
+        hofy_organization_id as organization_uuid
     from hofy_orgs as h
     where
         not exists (
@@ -154,18 +162,21 @@ org_id_map as (
     select
         hofy_organization_id,
         organization_id,
+        organization_uuid,
         'exact' as match_type
     from exact_matches
     union all
     select
         hofy_organization_id,
         organization_id,
+        organization_uuid,
         'partial' as match_type
     from partial_matches
     union all
     select
         hofy_organization_id,
         organization_id,
+        organization_uuid,
         'unmatched' as match_type
     from missing_matches
 
@@ -186,6 +197,7 @@ final as (
     select
         org_id_map.hofy_organization_id,
         org_id_map.organization_id,
+        org_id_map.organization_uuid,
         org_id_map.match_type,
         coalesce(
             deel_public_orgs.name,

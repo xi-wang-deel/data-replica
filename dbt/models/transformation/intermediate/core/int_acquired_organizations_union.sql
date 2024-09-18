@@ -10,6 +10,7 @@ with hofy_orgs as (
 
     select
         organization_id,
+        organization_uuid,
         name,
         extracted_domain,
         created_at
@@ -88,7 +89,7 @@ final as (
 
     select
         organization_id,
-        null as organization_uuid,
+        organization_uuid,
         null as creator_profile_id,
         null as deel_it_agreement_id,
         null as deel_it_activated_by_id,
