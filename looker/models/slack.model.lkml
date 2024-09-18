@@ -7,6 +7,8 @@ include: "../views/dbt_slack/base/slack_deel__onboarding_fast_lane_requests.view
 include: "../views/dbt_slack/base/slack_deel__financial_doc_requests.view.lkml"
 include: "../views/dbt_slack/base/slack_deel__support_zd_issue_reporting.view.lkml"
 include: "../views/dbt_slack/base/slack_deel__support_fast_lane_requests.view.lkml"
+include: "../views/dbt_slack/base/slack_deel__ops_urgent_requests.view.lkml"
+include: "../views/dbt_slack/refined/+slack_deel__ops_urgent_requests.view.lkml"
 
 
 ################
@@ -41,3 +43,8 @@ explore: slack_deel__support_fast_lane_requests {
   view_label: "» Support Fast Lane Requests"
   description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_slack/explore_support_fast_lane_requests.md"
 }
+
+explore: slack_deel__ops_urgent_requests {
+  label: "OPS Urgent Requests"
+  view_label: "» OPS Urgent Requests"
+  }

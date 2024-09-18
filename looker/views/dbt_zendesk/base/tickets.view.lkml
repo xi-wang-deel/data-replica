@@ -1508,6 +1508,22 @@ view: tickets{
     description: "Custom field to identify the reason for credit control"
   }
 
+  dimension: has_long_process_workbench_tracker {
+    label: "Has Long Process Workbench Tracker?"
+    group_label: "Long Process"
+    type: yesno
+    sql:  ${TABLE}.has_long_process_workbench_tracker;;
+    description: "Flags whether the ticket is being tracked in the workbench as part of a long process. This helps manage and monitor tickets that involve more time-consuming workflows. Only values starting with  https://admin.deel.network/ops-workbench/ are considered as True"
+  }
+
+  dimension: long_process_workbench_tracker_value {
+    label: "Long Process Workbench Tracker"
+    group_label: "Long Process"
+    type: string
+    sql: ${TABLE}.long_process_workbench_tracker_value;;
+    description: "Captures the specific value related to tracking long processes in workbench. It serves as a reference for monitoring and managing tickets that require extensive processing."
+  }
+
   ########## COMMENTS ##### #####
 
   dimension: number_of_public_comments {

@@ -3973,6 +3973,28 @@ dimension_group: sla_starting_timer{
     Business Owner: mihir.vibhu@deel.com."
   }
 
+  dimension: customfield_15921_is_revenue_at_risk {
+    type: yesno
+    label: "Is Revenue At Risk?"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_15921_is_revenue_at_risk ;;
+    description: "Product Feedback: Revenue at risk -
+    label: is Revenue at risk? -
+    Source: JIRA - customfield_15921 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
+  dimension: customfield_15922_is_the_order_form_signed {
+    type: yesno
+    label: "Is the Order Form signed?"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_15922_is_the_order_form_signed ;;
+    description: "Product Feedback: Is the Order Form signed? -
+    label: Is the Order Form signed? -
+    Source: JIRA - customfield_15922 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
   dimension: customfield_15923_of_revenue_at_risk_amount {
     type: number
     label: "Order Form (OF) Revenue at Risk in USD $"
