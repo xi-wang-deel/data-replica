@@ -63,18 +63,18 @@ class AnonQueries():
         )
         ,anon_policy as (
             select
-                object_database as table_database,
-                object_schema as schema_name,
-                object_name as table_name,
-                array_agg(object_construct(column_name, tag_value)) as column_policies
-            from table(
-                snowflake.account_usage.tag_references_with_lineage(
-                    '{raw_db}.PUBLIC.ANON_POLICY'
-                )
-            )
+                '{raw_db}' as table_database,
+                table_schema_snowflake as schema_name,
+                table_name_snowflake as table_name,
+                array_agg(object_construct(column_name, 'pii')) as column_policies
+            from analytics.dbt_admin.database_model_details
             where true
-            and upper(object_name) not like '%_MAPPING'
-            and upper(object_name) not like '%_ANON'
+            and is_sensitive
+            and (
+            -- currently we are only anonymizing the tables below
+                (table_schema_snowflake = 'DEEL_PUBLIC' and table_name_snowflake = 'PROFILE')
+                or (table_schema_snowflake = 'DEEL_PUBLIC' and table_name_snowflake = 'USERS')
+            )
             group by 1,2,3
         )
         ,base as (
@@ -95,15 +95,21 @@ class AnonQueries():
         """
         qry = Template(
             """
+            with main as (
+                select
+                    {%- for col in combined_columns %}
+                        {%- if col in custom_column_dict %}
+                            {{ custom_column_dict[col] }} as {{ col }},
+                        {%- else %}
+                            {{ col }},
+                        {%- endif %}
+                    {%- endfor %}
+                    _fivetran_synced
+                from {{ full_table_name }}
+            )
             select
-                {%- for col in combined_columns %}
-                    {%- if col in custom_column_dict %}
-                        {{ custom_column_dict[col] }} as {{ col }},
-                    {%- else %}
-                        main.{{ col }},
-                    {%- endif %}
-                {%- endfor %}
-            from {{ full_table_name }} main
+                main.*
+            from main
             left join {{ table_mapping }} mapping
                 on true
                 {%- for col in primary_keys %}

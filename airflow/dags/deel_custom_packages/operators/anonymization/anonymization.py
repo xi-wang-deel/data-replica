@@ -166,6 +166,9 @@ class AnonymizationOperator(BaseOperator):
                 returns_results=True,
             )[0]["TABLE_EMPTY"]
 
+        else:
+            table_empty = True
+
         if table_empty:
             """
             if the table has just been created , all RID columns need to be varchars
@@ -290,6 +293,30 @@ class AnonymizationOperator(BaseOperator):
         create_mapping_temp_template = Template(
             """
             CREATE TABLE {{ table_mapping_temp }} AS (
+                WITH temp_df AS (
+                    SELECT
+                        {%- for col in primary_keys  %}
+                            temp_df.{{ col }},
+                        {%- endfor %}
+                        {%- for col in cols_with_policy %}
+                            temp_df.{{ col }},
+                        {%- endfor %}
+                    FROM {{ table_mapping_temp_df }} temp_df
+                )
+                ,main as (
+                    SELECT
+                        {%- for col in table_col_names %}
+                            {%- if col in cols_with_policy %}
+                                {{ col }} as {{ col }}_unhashed,
+                            {%- else %}
+                                {{ col }},
+                            {%- endif %}
+                        {%- endfor %}
+                        {%- for col in custom_columns %}
+                            {{ col.sql }} as {{ col.name }},
+                        {%- endfor %}
+                    FROM {{ full_table_name }} main
+                )
                 SELECT
                     {%- for col in primary_keys  %}
                         temp_df.{{ col }},
@@ -299,22 +326,22 @@ class AnonymizationOperator(BaseOperator):
                     {%- endfor %}
                     {%- for col in table_col_names if col not in primary_keys %}
                         {%- if col in cols_with_policy %}
-                            main.{{ col }} as {{ col }}_unhashed,
+                            main.{{ col }}_unhashed,
                         {%- else %}
                             main.{{ col }},
                         {%- endif %}
                     {%- endfor %}
                     {%- for col in custom_columns %}
                         {%- if col.policy in secure_policies %}
-                            {{ col.sql }} as {{ col.name }}_unhashed,
+                            main.{{ col.name }} as {{ col.name }}_unhashed,
                         {%- else %}
-                            {{ col.sql }} as {{ col.name }},
+                            main.{{ col.name }},
                         {%- endif %}
                     {%- endfor %}
                     CURRENT_TIMESTAMP AS _mapping_created_at,
                     NULL AS retention_valid_to
-                FROM {{ table_mapping_temp_df }} temp_df
-                JOIN {{ full_table_name }} main ON
+                FROM temp_df
+                JOIN main ON
                     {%- for col in primary_keys %}
                         main.{{ col }} = temp_df.{{ col }}{% if not loop.last %} AND {% endif %}
                     {%- endfor %}
