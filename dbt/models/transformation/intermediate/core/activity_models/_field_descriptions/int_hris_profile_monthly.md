@@ -29,6 +29,26 @@ True if there are any active contracts this profile has on the given date
 True if there are any active eor contracts this profile has on the given date
 {% enddocs %}
 
+{% docs int_hris_profile_monthly__has_active_gp_contract_on_date %}
+True if there are any active GP contracts this profile has on the given date
+{% enddocs %}
+
+{% docs int_hris_profile_monthly__has_active_ic_contract_on_date %}
+True if there are any active IC contracts this profile has on the given date
+{% enddocs %}
+
+{% docs int_hris_profile_monthly__has_active_shield_contract_on_date %}
+True if there are any active Shield contracts this profile has on the given date
+{% enddocs %}
+
+{% docs int_hris_profile_monthly__has_active_peo_contract_on_date %}
+True if there are any active PEO contracts this profile has on the given date
+{% enddocs %}
+
+{% docs int_hris_profile_monthly__has_active_hris_contract_on_date %}
+True if there are any active HRIS contracts this profile has on the given date
+{% enddocs %}
+
 {% docs int_hris_profile_monthly__has_active_non_eor_contracts_on_date %}
 True if there are any active contracts other than eor this profile has on the given date
 {% enddocs %}

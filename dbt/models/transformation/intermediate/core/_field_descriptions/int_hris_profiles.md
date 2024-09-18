@@ -43,4 +43,15 @@ Profiles are not eligible if any of the below is met:
 - has active eor contract but the hris profile is not enabled for eor equity service
 {% enddocs %}
 
+{% docs int_hris_profiles__latest_contract_deactivated_at %}
+Latest deactivation date contract that the hris profile has. Null if there is still active contracts for that profile.
+{% enddocs %}
 
+{% docs int_hris_profiles__activated_at %}
+Activation date of the hris profile. Taken as the creation date or the start date of the first contract if this date is earlier.
+{% enddocs %}
+
+{% docs int_hris_profiles__deactivated_at %}
+Deactivation date of the hris profile. 
+This date is set if 6 months passed after the latest deactivation of the contract that belong to this profile.
+{% enddocs %}

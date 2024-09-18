@@ -525,6 +525,19 @@ final as (
             and not contract_payments.is_parent_invoice,
             false
         ) as is_abandoned_ic_contract,
+        case
+            when
+                contracts.contract_type_main = 'ic' and addons.is_active and addons.product_type = 'premium' and addons.contract_id is not null
+                then true
+            when contracts.contract_type_main = 'ic' and addons.contract_id is null then false
+            when contracts.contract_type_main != 'ic' and addons.contract_id is null then null
+        end as ic_is_premium_active,
+        case
+            when milestones.is_active_now and contracts.contract_type_main = 'ic' and shield_contracts.contract_id is not null then false
+            when milestones.is_active_now and contracts.contract_type_main = 'ic' and ic_is_premium_active then false
+            when milestones.is_active_now and contracts.contract_type_main = 'ic' then true
+            else false
+        end as is_contract_misclassification_assesment_eligible,
 
 
         -- Contract EOR specific info
@@ -545,13 +558,6 @@ final as (
         -- Contract Addons/Features
         -- Fields related addons or features that are in contract level and can be added to contract
         shield_contracts.contract_id is not null as is_shielded,
-        case
-            when
-                contracts.contract_type_main = 'ic' and addons.is_active and addons.product_type = 'premium' and addons.contract_id is not null
-                then true
-            when contracts.contract_type_main = 'ic' and addons.contract_id is null then false
-            when contracts.contract_type_main != 'ic' and addons.contract_id is null then null
-        end as ic_is_premium_active,
         has_background_check.contract_oid is not null as has_background_check,
         has_benefit_flag.contract_id is not null as has_benefits,
         coalesce(sub.contract_oid is not null, false) as has_mobility_management_fee_subscription,

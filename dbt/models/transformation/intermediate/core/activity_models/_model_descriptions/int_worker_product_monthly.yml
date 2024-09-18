@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: int_worker_product_monthly
+    config:
+      group: data_platform
+    description: |
+      This model is intended to aggregate Worker activity at the month, hris_profile_id, organization, business unit, and product code granularity.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_worker_product_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("int_worker_product_monthly__reporting_month") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("int_worker_product_monthly__hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_worker_product_monthly__organization_id") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_csat_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_csat_mapping__primary_product_code") }}
+
+      - name: has_contracts_payable_monthly
+        description: |
+          {{ doc("int_worker_product_monthly__has_contracts_payable_monthly") }}
+
+      - name: has_contract_active
+        description: |
+          {{ doc("int_worker_product_monthly__has_contract_active") }}
+
+      - name: is_revenue_generating
+        description: |
+          {{ doc("int_worker_product_monthly__is_revenue_generating") }}
+
+      - name: is_saas_revenue_generating
+        description: |
+          {{ doc("int_worker_product_monthly__is_saas_revenue_generating") }}
+
+      - name: is_services_revenue_generating
+        description: |
+          {{ doc("int_worker_product_monthly__is_services_revenue_generating") }}

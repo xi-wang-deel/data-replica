@@ -50,14 +50,6 @@ models:
         description: |
           {{ doc("int_hris_profile_monthly__has_multiple_active_eor_contracts_on_date") }}
 
-      - name: is_hris_profile_eor_equity_enabled_on_date
-        description: |
-          {{ doc("int_hris_profile_monthly__is_hris_profile_eor_equity_enabled_on_date") }}
-
-      - name: is_hris_profile_equity_eligible_on_date
-        description: |
-          {{ doc("int_hris_profile_monthly__is_hris_profile_equity_eligible_on_date") }}
-
       - name: latest_contract_deactivated_at
         description: |
           {{ doc("int_hris_profile_monthly__latest_contract_deactivated_at") }}
@@ -81,3 +73,27 @@ models:
       - name: number_of_equity_grants_from_third_party
         description: |
           {{ doc("int_hris_profile_monthly__number_of_equity_grants_from_third_party") }}
+
+      - name: is_hris_profile_equity_eligible_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__is_hris_profile_equity_eligible_on_date") }}
+
+      - name: has_active_gp_contract_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__has_active_gp_contract_on_date") }}
+
+      - name: has_active_ic_contract_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__has_active_ic_contract_on_date") }}
+
+      - name: has_active_shield_contract_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__has_active_shield_contract_on_date") }}
+
+      - name: has_active_peo_contract_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__has_active_peo_contract_on_date") }}
+
+      - name: has_active_hris_contract_on_date
+        description: |
+          {{ doc("int_hris_profile_monthly__has_active_hris_contract_on_date") }}

@@ -11,82 +11,35 @@ with hris_profiles as (
     select * from {{ ref('stg_deel_public__hris_profiles') }}
 ),
 
--- Getting active hris profiles where the hris profile has at least one contract is active
-active_hris_profiles as (
+-- Enriching HRIS Profile data with additional attributes
+enriched_hris_profiles as (
     select
         hp.hris_profile_id,
-        count(i.contract_id) as total_active_contracts,
-        sum(iff(i.contract_type_main = 'ic' and i.is_shielded, 1, 0)) as total_shield_contracts,
-        sum(iff(i.contract_type_main = 'eor', 1, 0)) as total_eor_contracts
-    from hris_profiles as hp
-        inner join {{ ref('int_contracts') }} as i
-            on hp.hris_profile_id = i.hris_profile_id
-    where i.is_active_now
-    group by 1
-),
-
--- Getting hris profiles that are equity eligible
-equity_eligible_hris_profiles as (
-    select
-        hp.hris_profile_id,
+        count(distinct contracts.contract_id) as total_contracts,
+        sum(iff(contracts.is_active_now = true, 1, 0)) as total_active_contracts,
+        sum(iff(contracts.contract_type_main = 'ic' and contracts.is_shielded, 1, 0)) as total_shield_contracts,
+        sum(iff(contracts.contract_type_main = 'eor', 1, 0)) as total_eor_contracts,
+        coalesce(
+            count(distinct case when contracts.is_active_now = true then contracts.country end) > 1,
+            false
+        ) as has_active_contracts_from_multiple_countries,
+        coalesce(max(contracts.is_contract_misclassification_assesment_eligible), false) as is_hris_profile_misclass_assesment_eligible,
         case
-            -- profiles with only shield contracts are never equity eligible
-            when c.total_shield_contracts > 0 and c.total_active_contracts = 0 then false
-            -- profiles without any eor contracts are eligible
-            when c.total_active_contracts > 0 and c.total_eor_contracts = 0 then true
-            -- profiles with eor contracts that are not enabled is not equity eligible
-            when c.total_eor_contracts > 0 and e.is_enabled then true
-            else false
-        end as is_hris_profile_equity_eligible,
-        iff(e.is_enabled, true, false) as is_hris_profile_eor_equity_enabled,
-        e.enabled_as_type as eor_equity_enabled_as_type,
-        iff(c.total_eor_contracts = 1, true, false) as has_active_eor_contract,
-        iff(c.total_eor_contracts > 1, true, false) as has_multiple_active_eor_contracts,
-        iff(c.total_active_contracts > 0 and c.total_eor_contracts = 0, true, false) as has_active_non_eor_contracts
-    from hris_profiles as hp
-        left join active_hris_profiles as c
-            on hp.hris_profile_id = c.hris_profile_id
-        left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as e
-            on hp.hris_profile_id = e.hris_profile_id
-),
-
--- profiles with more 1 active contract in multiple countries
-hris_profiles_mutliple_contract_countries as (
-    select
-        hp.hris_profile_id,
-        coalesce(count(distinct case when c.is_active_now = true then c.country end) > 1, false) as has_active_contracts_from_multiple_countries
-    from hris_profiles as hp
-        inner join {{ ref('int_contracts') }} as c
-            on hp.hris_profile_id = c.hris_profile_id
-    group by 1
-),
-
-misclassification_assessment_eligible_contracts as (
-    select
-        hp.hris_profile_id,
-        c.contract_id,
+            when max(contracts.is_active_now = true) then null
+            else max(contracts.deactivated_at)
+        end as latest_contract_deactivated_at,
+        -- creating activation dates for hris profiles
+        -- If hris_profile start_date is less than the created_at, then start_date, else hris_profile created_at
+        iff(hp.start_date < hp.created_at, hp.start_date, hp.created_at) as activated_at,
+        -- if latest contract deactivation is more than 6 months ago, deactivate the profile
         case
-            when c.is_shielded then false
-            when c.ic_is_premium_active then false
-            else true
-        end as is_contract_misclassification_assesment_eligible
-    from hris_profiles as hp -- only profiles that have at least 1 ic active contract can be eligible
-        inner join {{ ref('int_contracts') }} as c
-            on hp.hris_profile_id = c.hris_profile_id
-    where
-        c.is_active_now
-        and c.contract_type_main = 'ic'
-
-),
-
-misclassification_assesment_eligible_profiles as (
-    select
-        hp.hris_profile_id,
-        coalesce(max(maec.is_contract_misclassification_assesment_eligible), false) as is_hris_profile_misclass_assesment_eligible
+            when max(contracts.is_active_now = true) then null
+            when max(contracts.deactivated_at) + interval '6 months' < current_date then max(contracts.deactivated_at) + interval '6 months'
+        end as deactivated_at
     from hris_profiles as hp
-        left join misclassification_assessment_eligible_contracts as maec
-            on hp.hris_profile_id = maec.hris_profile_id
-    group by 1
+        left join {{ ref('int_contracts') }} as contracts
+            on hp.hris_profile_id = contracts.hris_profile_id
+    group by all
 ),
 
 final as (
@@ -108,19 +61,27 @@ final as (
         hp.email,
         hp.work_email,
         hp.nationality,
-        eep.eor_equity_enabled_as_type,
+        equity.enabled_as_type as eor_equity_enabled_as_type,
         ma.assessment_status as missclassification_status,
         ma.misclassification_assessment_result,
 
         -- Booleans
-        iff(ahp.hris_profile_id is not null, true, false) as is_hris_profile_active,
-        eep.has_active_eor_contract,
-        eep.has_multiple_active_eor_contracts,
-        eep.has_active_non_eor_contracts,
-        cc.has_active_contracts_from_multiple_countries,
-        eep.is_hris_profile_equity_eligible,
-        eep.is_hris_profile_eor_equity_enabled,
-        maep.is_hris_profile_misclass_assesment_eligible,
+        iff(ehp.total_active_contracts > 0, true, false) as is_hris_profile_active,
+        iff(ehp.total_eor_contracts = 1, true, false) as has_active_eor_contract,
+        iff(ehp.total_eor_contracts > 1, true, false) as has_multiple_active_eor_contracts,
+        iff(ehp.total_active_contracts > 0 and ehp.total_eor_contracts = 0, true, false) as has_active_non_eor_contracts,
+        ehp.has_active_contracts_from_multiple_countries,
+        case
+            -- profiles with only shield contracts are never equity eligible
+            when ehp.total_shield_contracts > 0 and ehp.total_active_contracts = 0 then false
+            -- profiles without any eor contracts are eligible
+            when ehp.total_active_contracts > 0 and ehp.total_eor_contracts = 0 then true
+            -- profiles with eor contracts that are not enabled is not equity eligible
+            when ehp.total_eor_contracts > 0 and equity.is_enabled then true
+            else false
+        end as is_hris_profile_equity_eligible,
+        iff(equity.is_enabled, true, false) as is_hris_profile_eor_equity_enabled,
+        ehp.is_hris_profile_misclass_assesment_eligible,
         iff(ma.hris_profile_id is not null, true, false) as has_misclassification_assessment,
 
         -- Dates
@@ -128,20 +89,19 @@ final as (
         hp.start_date,
 
         -- Timestamps
+        ehp.latest_contract_deactivated_at,
+        ehp.activated_at,
+        ehp.deactivated_at,
         hp.created_at,
         hp.updated_at
 
     from hris_profiles as hp
-        left join active_hris_profiles as ahp
-            on hp.hris_profile_id = ahp.hris_profile_id
-        left join misclassification_assesment_eligible_profiles as maep
-            on hp.hris_profile_id = maep.hris_profile_id
+        left join enriched_hris_profiles as ehp
+            on hp.hris_profile_id = ehp.hris_profile_id
         left join {{ ref('stg_deel_public__worker_misclassification_assessments') }} as ma
             on hp.hris_profile_id = ma.hris_profile_id
-        left join equity_eligible_hris_profiles as eep
-            on hp.hris_profile_id = eep.hris_profile_id
-        left join hris_profiles_mutliple_contract_countries as cc
-            on hp.hris_profile_id = cc.hris_profile_id
+        left join {{ ref('stg_deel_public__equity_enabled_profiles') }} as equity
+            on hp.hris_profile_id = equity.hris_profile_id
 )
 
 select *

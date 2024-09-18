@@ -122,3 +122,15 @@ models:
       - name: is_hris_profile_eor_equity_enabled
         description: |
           {{ doc("int_hris_profiles__is_hris_profile_eor_equity_enabled") }}
+
+      - name: latest_contract_deactivated_at
+        description: |
+          {{ doc("int_hris_profiles__has_active_contracts_from_multiple_countries") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_hris_profiles__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_hris_profiles__deactivated_at") }}
