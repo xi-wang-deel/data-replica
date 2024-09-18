@@ -99,11 +99,11 @@ view: fact_payroll_cycles {
     description: "FK for calendar database. Identify the payroll calendar configuration"
   }
 
-  dimension: global_ledger_report_id {
+  dimension: gl_report_id_list {
     type: string
     group_label: "ID"
-    sql: ${TABLE}.global_ledger_report_id ;;
-    description: "Global Ledger report ID"
+    sql: ${TABLE}.gl_report_id_list ;;
+    description: "List of all general ledger report created for a specific cycle"
   }
 
   dimension: global_ledger_log_id {
