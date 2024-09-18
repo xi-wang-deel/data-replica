@@ -26,7 +26,7 @@ CREATE FILE FORMAT if not exists manifest_json_format
 create stage if not exists raw.api.s3_stage_manifest
     url = 's3://deel-data/staging/manifest'
     file_format = manifest_json_format
-    storage_integration = s3_int
+    storage_integration = S3_DEEL_DATA_INTEG
     ;
 
 create table if not exists {{ manifest_metadata_tbl }}
