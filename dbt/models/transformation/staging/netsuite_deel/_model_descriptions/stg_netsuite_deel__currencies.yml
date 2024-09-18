@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_netsuite_deel__currencies
+    config:
+      group: finance
+    description: |
+      Staging model for NetSuite currencies.
+
+    columns:
+      - name: currency_id
+        data_tests:
+          - unique
+          - not_null

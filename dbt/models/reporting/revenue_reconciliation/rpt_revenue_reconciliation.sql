@@ -8,13 +8,13 @@
 ) }}
 
 with revenue_stream_mapping as (
-    select * from (
-        values
-        (28, 400001, 'Contractor Monthly Fee'),
-        (5, 400002, 'Deel Shield Monthly Fee'),
-        (9, 400003, 'EOR Monthly Fee'),
-        (38, 400052, 'EOR Mobility')
-    ) as mapping (revenue_stream_id, ns_account_number, revenue_stream_name)
+    select
+        m.revenue_stream_id,
+        m.netsuite_account_number as ns_account_number,
+        rs.new_revenue_stream as revenue_stream_name
+    from {{ ref('revenue_reconciliation_mapping') }} as m
+        left join {{ ref('dim_revenue_stream') }} as rs
+            on m.revenue_stream_id = rs.revenue_stream_id
 ),
 
 fr_data_with_invoices as (
@@ -31,7 +31,9 @@ fr_data_with_invoices as (
         --revenue data
         date_trunc(day, fr.revenue_date) as revenue_date,
         sum(coalesce(fr.revenue_in_local_currency, 0)) as fr_lc_amount,
-        sum(coalesce(fr.revenue_in_usd, 0)) as fr_usd_amount
+        sum(coalesce(fr.revenue_in_usd, 0)) as fr_usd_amount,
+        listagg(distinct fr.currency, ', ') as fr_currency,
+        listagg(distinct fr.fx_rate, ', ') as fr_fx_rate
 
     from {{ ref('fact_revenues') }} as fr
         inner join revenue_stream_mapping as m
@@ -59,7 +61,9 @@ fr_data_no_invoices as (
         -- revenue data
         date_trunc(day, fr.revenue_date) as revenue_date,
         coalesce(fr.revenue_in_local_currency, 0) as fr_lc_amount,
-        coalesce(fr.revenue_in_usd, 0) as fr_usd_amount
+        coalesce(fr.revenue_in_usd, 0) as fr_usd_amount,
+        fr.currency::string as fr_currency,
+        fr.fx_rate::string as fr_fx_rate
 
     from {{ ref('fact_revenues') }} as fr
         inner join revenue_stream_mapping as m
@@ -101,7 +105,10 @@ ns_data_with_invoices as (
         --revenue data
         min(transaction_date) as ns_transaction_date,
         sum(coalesce(lc_amount, 0)) as ns_lc_amount,
-        sum(coalesce(usd_amount, 0)) as ns_usd_amount
+        sum(coalesce(usd_amount, 0)) as ns_usd_amount,
+        listagg(distinct currency, ', ') as ns_currency,
+        listagg(distinct fx_rate, ', ') as ns_fx_rate
+
 
     from ns_data_raw
     where invoice_id is not null
@@ -124,7 +131,9 @@ ns_data_no_invoices as (
         --revenue data
         transaction_date as ns_transaction_date,
         lc_amount as ns_lc_amount,
-        usd_amount as ns_usd_amount
+        usd_amount as ns_usd_amount,
+        currency::string as ns_currency,
+        fx_rate::string as ns_fx_rate
 
     from ns_data_raw
     where
@@ -176,9 +185,13 @@ match_fill as (
         fr.revenue_date as fr_revenue_date,
         fr.fr_lc_amount,
         fr.fr_usd_amount,
+        fr.fr_currency,
+        fr.fr_fx_rate,
         ns.ns_transaction_date as ns_revenue_date,
+        ns.ns_lc_amount,
         ns.ns_usd_amount,
-        ns.ns_lc_amount
+        ns.ns_currency,
+        ns.ns_fx_rate
 
     from match_base as mb
         full join fr_data as fr
@@ -222,6 +235,10 @@ final as (
 
         abs(fr_usd_amount - ns_usd_amount) <= 1 as is_usd_amount_approximate_match,
         abs(fr_lc_amount - ns_lc_amount) <= 1 as is_lc_amount_approximate_match,
+
+        fr_currency = ns_currency as is_currency_match,
+        -- FR's fx rate is rounded to 5 decimals
+        abs(try_to_double(fr_fx_rate) - try_to_double(ns_fx_rate)) <= 0.00001 as is_fx_rate_match,
 
         -- match cases
         case

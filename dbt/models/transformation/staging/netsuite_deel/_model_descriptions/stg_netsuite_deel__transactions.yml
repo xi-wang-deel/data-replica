@@ -5,9 +5,6 @@ models:
     config:
       group: finance
     description: |
-      
-      Data Owner: Finance
-      
       Staging model for NetSuite transactions.
 
     columns:

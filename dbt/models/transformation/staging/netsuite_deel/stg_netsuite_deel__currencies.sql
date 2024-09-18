@@ -1,0 +1,37 @@
+-- stg_netsuite_deel__transaction_lines.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'netsuite',
+    unique_key = 'id',
+    tags = ['daily']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as currency_id,
+
+        -- Strings
+        name as currency_name,
+        symbol,
+
+        -- Numerics
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+        _fivetran_synced
+
+        -- Semi-structured data
+
+    from {{ source('netsuite2', 'currency') }}
+    where _fivetran_deleted = false
+)
+
+select *
+from final

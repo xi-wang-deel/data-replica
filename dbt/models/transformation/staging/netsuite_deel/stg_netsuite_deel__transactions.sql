@@ -16,6 +16,7 @@ with final as (
         try_to_number(custbodytms_reconciliation_id) as reconciliation_id,
         try_to_number(custbodydeel_invoice_id) as invoice_id,
         try_to_number(tranid) as journal_entry_id,
+        currency as currency_id,
 
         -- Strings
 
