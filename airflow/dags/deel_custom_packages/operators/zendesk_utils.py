@@ -228,7 +228,7 @@ class ZendeskApiOperator(BaseOperator):
         qry = f"""
             select ticket_id as id
             from
-                {ana_db}.dbt_zendesk_support.zendesk_support_deel__tickets
+                {ana_db}.zendesk.zendesk_support_deel__tickets
             where
                 status in ('hold', 'open', 'pending', 'new')
             order by created_at

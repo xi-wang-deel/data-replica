@@ -67,7 +67,7 @@ class AnonQueries():
                 table_schema_snowflake as schema_name,
                 table_name_snowflake as table_name,
                 array_agg(object_construct(column_name, 'pii')) as column_policies
-            from analytics.dbt_admin.database_model_details
+            from analytics.data_internal.database_model_details
             where true
             and is_sensitive
             and (

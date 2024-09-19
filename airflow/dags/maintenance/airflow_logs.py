@@ -31,7 +31,7 @@ def airflow_logs():
     def get_min_date() -> Dict[str, str]:
         table = (
             os.getenv("SNOWFLAKE_TRANSFORMATION_DB")
-            + ".dbt_internal_metrics.airflow_logs"
+            + ".stg_dbt_internal_metrics.airflow_logs"
         )
 
         con = snowflake_connection()
