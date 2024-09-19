@@ -6,7 +6,7 @@ access_grant: can_access_pii_data {
 view: dim_payroll_settings {
   label: "dim_payroll_settings"
   sql_table_name:
-   -- if dev -- sand_joaod_analytics.payroll.dim_payroll_settings
+   -- if dev -- dev_analytics.payroll.dim_payroll_settings
    -- if prod -- analytics.payroll.dim_payroll_settings
    ;;
 

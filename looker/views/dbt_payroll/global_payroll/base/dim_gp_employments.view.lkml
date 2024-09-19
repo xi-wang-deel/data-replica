@@ -5,7 +5,7 @@ access_grant: can_access_pii_data {
 
 view: dim_gp_employments {
   sql_table_name:
-    -- if dev -- sand_joaod_analytics.payroll.dim_gp_employments
+    -- if dev -- dev_analytics.payroll.dim_gp_employments
     -- if prod -- analytics.payroll.dim_gp_employments
     ;;
 
