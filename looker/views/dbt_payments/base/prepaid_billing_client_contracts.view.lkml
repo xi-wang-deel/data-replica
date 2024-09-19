@@ -1,5 +1,5 @@
 view: prepaid_billing_client_contracts {
-payments
+  sql_table_name:
    -- if dev -- dev_analytics.payments.prepaid_billing_client_contracts
    -- if prod -- analytics.payments.prepaid_billing_client_contracts
    ;;
