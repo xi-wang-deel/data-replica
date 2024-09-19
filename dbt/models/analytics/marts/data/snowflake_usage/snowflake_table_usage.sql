@@ -4,7 +4,7 @@
     materialized = 'incremental',
     transient = false,
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'admin',
+    schema = 'data_internal',
     tags = ['daily'],
     on_schema_change = 'append_new_columns'
 ) }}

@@ -5,7 +5,7 @@
     materialized = 'table',
     unique_key = 'primary_key',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_credit_control',
+    schema = 'payments',
     tags = ['hourly']
   )
 }}

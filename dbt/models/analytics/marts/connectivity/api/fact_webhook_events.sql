@@ -6,7 +6,7 @@
     incremental_strategy='delete+insert',
     unique_key=['event_id'],
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_api',
+    schema = 'connectivity',
     tags = ['bi_daily']
 ) }}
 

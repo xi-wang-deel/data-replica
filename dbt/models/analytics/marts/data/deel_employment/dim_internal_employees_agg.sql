@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_employment',
+    schema = 'data_internal',
     tags = ['weekly']
 ) }}
 

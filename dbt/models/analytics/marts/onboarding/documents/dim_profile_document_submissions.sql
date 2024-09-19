@@ -4,7 +4,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'product',
+    schema = 'onboarding',
     unique_key = 'profile_document_submissions_id',
     tags = ['daily', 'documents', 'onboarding'],
 ) }}

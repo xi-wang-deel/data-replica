@@ -5,7 +5,7 @@
     materialized = 'table',
     unique_key = 'termination_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'contracts',
+    schema = 'deel_hr',
     tags = ['hourly']
   )
 }}

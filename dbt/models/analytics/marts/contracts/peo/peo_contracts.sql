@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_peo',
+    schema = 'peo',
     unique_key = 'deel_contract_id',
     tags = ['hourly'],
   )

@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'sales_legalpad',
+    schema = 'mobility',
     unique_key = 'opportunity_line_item_id',
     tags = ['legalpad']
   )

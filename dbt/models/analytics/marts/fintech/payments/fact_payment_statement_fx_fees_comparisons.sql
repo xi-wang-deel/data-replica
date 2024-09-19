@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_client_payments',
+    schema = 'payments',
     tags = ['hourly'],
     persist_docs = {'relation': true, 'columns': true}
 ) }}

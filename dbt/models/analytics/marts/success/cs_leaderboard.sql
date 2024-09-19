@@ -3,7 +3,7 @@
 {{
   config(
     materialized = 'table',
-    schema = 'success',
+    schema = 'customer_success',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'cs_leaderboard_id'
   )

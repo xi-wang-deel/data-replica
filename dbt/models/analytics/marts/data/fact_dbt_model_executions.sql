@@ -1,7 +1,7 @@
 -- fact_dbt_model_executions.sql
 
 {{ config(
-    schema = 'admin',
+    schema = 'data_internal',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     tags = ['daily']

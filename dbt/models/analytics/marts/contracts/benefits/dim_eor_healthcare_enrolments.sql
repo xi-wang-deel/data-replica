@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'snapshot',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'eor',
+    schema = 'benefits',
     tags = ['daily'],
     unique_key = 'primary_key',
     strategy = 'check',

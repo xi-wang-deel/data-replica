@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'growth',
+    schema = 'connectivity',
     tags = ['bi_daily']
 ) }}
 

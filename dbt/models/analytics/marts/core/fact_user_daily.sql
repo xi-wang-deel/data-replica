@@ -1,7 +1,7 @@
 -- fact_user_daily.sql
 
 {{ config(
-    schema = 'product',
+    schema = 'core',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     unique_key = 'unique_id',

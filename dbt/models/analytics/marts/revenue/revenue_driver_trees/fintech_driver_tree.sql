@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     database = env_var ('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'revenue_driver_tree',
+    schema = 'revenue',
     tags = ['hourly', 'revenue'],
 ) }}
 

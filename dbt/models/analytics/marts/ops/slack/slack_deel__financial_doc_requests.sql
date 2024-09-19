@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'slack_deel',
+    schema = 'ops',
     tags = ['hourly'],
     persist_docs={"relation": true, "columns": true}
   )

@@ -1,7 +1,7 @@
 -- dbt_monitoring_alerts.sql
 
 {{ config(
-    schema = 'admin',
+    schema = 'data_internal',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     tags = ['daily']

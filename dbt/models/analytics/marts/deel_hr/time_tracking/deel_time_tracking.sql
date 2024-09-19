@@ -11,7 +11,7 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_time_tracking',
+    schema = 'deel_hr',
     tags = ['hourly']
   )
 }}

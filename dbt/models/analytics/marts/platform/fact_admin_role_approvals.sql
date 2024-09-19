@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'postgres_rds',
+    schema = 'platform',
     unique_key = 'admin_role_approval_id',
     tags = ['hourly', 'transform'],
   )

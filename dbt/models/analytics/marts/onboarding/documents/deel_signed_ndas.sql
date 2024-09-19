@@ -3,7 +3,7 @@
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "product",
+    schema = "onboarding",
     tags = ["hourly", "product"]
 ) }}
 
@@ -42,7 +42,7 @@ contracts_custom_fields as (
 
 contracts_data as (
     select *
-    from {{ source('deel_public', 'contract') }}
+    from {{ ref('stg_deel_public__contract') }}
     where status not in ('cancelled', 'user_cancelled', 'completed', 'rejected')
 ),
 
@@ -82,7 +82,7 @@ from
         on hp.hris_profile_id = cd.hris_profile_id
     left join contracts_custom_fields as ccf
         on (
-            cd.id = ccf.contract_id
+            cd.contract_id = ccf.contract_id
             and ccf.general_custom_field_id is not null
         )
     left join document_data as dd

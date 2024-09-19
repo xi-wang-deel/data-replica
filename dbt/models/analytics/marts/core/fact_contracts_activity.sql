@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     snowflake_warehouse = 'TRANSFORMING_S',
-    schema = 'contracts',
+    schema = 'core',
     tags = ['daily']
 ) }}
 

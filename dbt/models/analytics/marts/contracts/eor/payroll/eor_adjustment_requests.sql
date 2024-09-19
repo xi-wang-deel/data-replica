@@ -5,7 +5,7 @@
     materialized = 'table',
     unique_key = 'adjustment_request_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_eor_experience',
+    schema = 'eor',
     tags = ['hourly']
   )
 }}

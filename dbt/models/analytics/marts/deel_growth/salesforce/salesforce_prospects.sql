@@ -1,7 +1,7 @@
 -- salesforce_prospects.sql
 
 {{ config(
-    schema = "marketing",
+    schema = "salesforce",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = "table",
     tags = ["salesforce"]

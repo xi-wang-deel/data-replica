@@ -2,7 +2,7 @@
 
 {{ config(
     materialized = 'table',
-    schema = 'admin',
+    schema = 'data_internal',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['daily']
 ) }}

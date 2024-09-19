@@ -3,7 +3,7 @@
     materialized = 'table',
     unique_key = 'shield_deposit_refund_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_shield',
+    schema = 'shield',
     tags = ['hourly']
   )
 }}

@@ -4,7 +4,7 @@
     materialized = 'incremental',
     transient = false,
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_extra',
+    schema = 'extras',
     tags = ['hourly'],
     unique_key = 'unique_key',
     incremental_strategy = 'delete+insert',

@@ -5,7 +5,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     unique_key = 'time_off_activity_id',
-    schema = 'deel_time_off',
+    schema = 'deel_hr',
     tags = ['hourly']
   )
 }}

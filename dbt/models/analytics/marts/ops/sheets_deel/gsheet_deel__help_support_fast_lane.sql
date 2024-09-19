@@ -3,7 +3,7 @@
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "zendesk_support",
+    schema = "zendesk",
     tags = ["zendesk_support"]
 ) }}
 

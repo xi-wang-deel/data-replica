@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'shield_agreement_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_shield',
+    schema = 'shield',
     tags = ['hourly']
   )
 }}

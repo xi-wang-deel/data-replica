@@ -3,7 +3,7 @@
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "product",
+    schema = "onboarding",
     tags = ["hourly", "product", "tags"],
     unique_key = 'background_checks_retention_id'
 ) }}

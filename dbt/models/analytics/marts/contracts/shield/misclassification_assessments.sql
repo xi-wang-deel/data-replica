@@ -4,7 +4,7 @@
     materialized = 'table',
     unique_key = 'misclassification_assessment_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_shield',
+    schema = 'shield',
     tags = ['daily']
   )
 }}

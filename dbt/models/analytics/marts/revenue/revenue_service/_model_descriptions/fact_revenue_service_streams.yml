@@ -1,9 +1,0 @@
-version: 2
-
-models:
-  - name: fact_revenue_service_streams
-    columns:
-      - name: revenue_stream_id
-        data_tests:
-          - unique
-          - not_null

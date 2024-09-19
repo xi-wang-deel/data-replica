@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'mobility',
+    schema = 'mobile_app',
     unique_key = 'unique_key',
     tags = ['hourly']
   )

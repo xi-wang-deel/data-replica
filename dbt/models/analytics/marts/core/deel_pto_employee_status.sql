@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'deel_pto',
+    schema = 'core',
     tags = ['hourly'],
     )
 }}

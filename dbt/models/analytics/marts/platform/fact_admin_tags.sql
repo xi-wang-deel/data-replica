@@ -1,7 +1,7 @@
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "product",
+    schema = "platform",
     tags = ["hourly", "product", "tags"]
 ) }}
 

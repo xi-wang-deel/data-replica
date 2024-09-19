@@ -3,7 +3,7 @@
 {{ config(
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "postgres_rds",
+    schema = "onboarding",
     tags = ["postgres_rds_dimensions", "hourly", "transform"]
 ) }}
 

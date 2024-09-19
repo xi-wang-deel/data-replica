@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'slack_deel',
+    schema = 'ops',
     tags = ['hourly']
   )
 }}

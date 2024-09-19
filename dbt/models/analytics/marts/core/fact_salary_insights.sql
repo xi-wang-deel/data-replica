@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = 'product',
+    schema = 'core',
     tags = ['hourly', 'product']
 ) }}
 
