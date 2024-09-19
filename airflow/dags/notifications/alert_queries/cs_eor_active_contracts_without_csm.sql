@@ -8,7 +8,7 @@
     o.account_id,
     o.count_eor_contracts_active
 from 
-    analytics.dbt_postgres_rds.dim_organization as o
+    analytics.core.dim_organization as o
     left join analytics.dbt.dim_country as c
         on o.billing_country_code = c.alpha_2
 where

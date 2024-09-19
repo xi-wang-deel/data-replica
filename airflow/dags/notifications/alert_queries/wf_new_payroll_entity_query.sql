@@ -19,7 +19,7 @@ select
     created_at,
     switched_to_deel_payment_at
     
-from ANALYTICS.DBT_PAYROLL.DIM_GP_ENTITIES
+from ANALYTICS.payroll.DIM_GP_ENTITIES
 where payment_method = 'DEEL'
     and datediff(day, created_at, current_date()) = 1
 
@@ -33,6 +33,6 @@ select
     created_at,
     switched_to_deel_payment_at
 
-from ANALYTICS.DBT_PAYROLL.DIM_GP_ENTITIES
+from ANALYTICS.payroll.DIM_GP_ENTITIES
 where payment_method = 'DEEL'
     and datediff(day, switched_to_deel_payment_at, current_date()) = 1

@@ -12,10 +12,10 @@ select
     pc.first_payroll_published_at,
     pc.first_payroll_approved_at    
 
-from analytics.dbt_payroll.fact_payroll_cycles pc
-left join analytics.dbt_postgres_rds.dim_legal_entity e
+from analytics.payroll.fact_payroll_cycles pc
+left join analytics.core.dim_legal_entity e
 on pc.payroll_legal_entity_id = e.legal_entity_id
-left join analytics.dbt_postgres_rds.dim_organization o 
+left join analytics.core.dim_organization o
 on pc.organization_id = o.organization_id
 where pc.payroll_event_type = 'PARALLEL'
 and pc.experience_type = 'GP'

@@ -107,7 +107,7 @@ expected_eor as (
             on
                 pp.currency = fx.to_currency
                 and pp.created_at::date = fx.conversion_date
-        left join analytics.dbt_payroll.fact_payroll_cycles as pc
+        left join {{ ref('fact_payroll_cycles') }} as pc
             on pp.payroll_event_id = pc.payroll_event_id
     where
         pp.deleted_at is null
@@ -136,7 +136,7 @@ expected_gp as (
             on
                 pp.currency = fx.to_currency
                 and pp.created_at::date = fx.conversion_date
-        left join analytics.dbt_payroll.fact_payroll_cycles as pc
+        left join {{ ref('fact_payroll_cycles') }} as pc
             on pp.payroll_event_id = pc.payroll_event_id
     where
         pp.deleted_at is null

@@ -5,7 +5,7 @@ with dbt_executions as (
         lower(database) as database,
         dbt_run_started_at,
         total_run_time_seconds_dbt
-    from analytics.dbt_admin.fact_dbt_model_executions
+    from analytics.data_internal.fact_dbt_model_executions
     where
         dbt_run_started_at >= current_date - interval '30 days'
         and (tags::text ilike '%"hourly"%'

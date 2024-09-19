@@ -9,7 +9,7 @@ models:
       Slack Channel ID: C04SEHYPA85
 
       Aggregated model that combines cost/click/impression data from paid platform APIs with attributed conversions
-      based on analytics.dbt_marketing.attribution. The grain is traffic date + UTM source + UTM medium + UTM campaign
+      based on analytics.marketing.attribution. The grain is traffic date + UTM source + UTM medium + UTM campaign
       + country (null for platforms whose APIs don't provide country breakdowns).
 
     columns:

@@ -317,7 +317,7 @@ liabilities as (
         pp.created_at as liability_created_at,
         pp.uploaded_at as liability_uploaded_at,
         row_number() over (partition by pp.payroll_event_external_id order by pp.created_at desc nulls last) as rn
-    from analytics.dbt_payroll.payroll_packages as pp
+    from {{ ref('payroll_packages') }} as pp
     where pp.package_type in ('liabilities', 'liabilityPayments')
 ),
 

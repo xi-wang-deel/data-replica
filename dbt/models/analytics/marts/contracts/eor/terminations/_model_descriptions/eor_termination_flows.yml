@@ -8,7 +8,7 @@ models:
 
       DEV Owner: EOR
 
-      This model is for surfacing the eor temrination data in analytics. This source is used to power the Looker analytics.
+      This model is for surfacing the eor termination data in analytics. This source is used to power the Looker analytics.
 
     columns:
       - name: termination_id

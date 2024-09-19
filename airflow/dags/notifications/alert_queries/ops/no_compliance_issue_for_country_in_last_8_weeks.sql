@@ -17,7 +17,7 @@ compliance_issues_by_country as ( -- returns all compliance issues, ordered from
         issues.created_at,
         row_number() over (partition by issues.all_countries order by issues.created_at desc) as row_number
     from
-        analytics.dbt_jira.fact_jira_issues as issues
+        analytics.jira.fact_jira_issues as issues
 
         left join slack_user_groups s
             on lower(replace(issues.all_countries, ' ')) = s.country_formatted

@@ -25,7 +25,7 @@ with contracts_activity_dates as (
 contracts_filtered as (
 
     select c.*
-    from ANALYTICS.DBT_CONTRACTS.DIM_CONTRACTS as c
+    from ANALYTICS.CORE.DIM_CONTRACTS as c
     left join TRANSFORMATION.DBT.CONTRACT_PARITY_KNOWN_EXCEPTIONS as k
     on c.contract_id = k.contract_id
     where k.contract_id is null
@@ -61,9 +61,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(
@@ -99,9 +99,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(
@@ -137,9 +137,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(
@@ -175,9 +175,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(
@@ -213,9 +213,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(
@@ -251,9 +251,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(
@@ -289,9 +289,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where
     (c.contract_id is not null and c.created_at is null)
@@ -313,10 +313,10 @@ select
     'N/A' as int_all_contracts_activity_value,
     eor.contract_id::string as dim_eor_contracts_value,
     peo.deel_contract_id::string as peo_contracts_value
-from ANALYTICS.DBT_CONTRACTS.DIM_CONTRACTS as c
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+from ANALYTICS.CORE.DIM_CONTRACTS as c
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 full outer join TRANSFORMATION.DBT.CONTRACT_PARITY_KNOWN_EXCEPTIONS as k
 on c.contract_id = k.contract_id
@@ -344,9 +344,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(
@@ -382,9 +382,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(
@@ -420,9 +420,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(
@@ -458,9 +458,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(
@@ -496,9 +496,9 @@ select
 from contracts_filtered as c
 full outer join contracts_activity_dates as act
 on c.contract_id = act.contract_id
-full outer join ANALYTICS.DBT_EOR.DIM_EOR_CONTRACTS as eor
+full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
-full outer join ANALYTICS.DBT_DEEL_PEO.PEO_CONTRACTS as peo
+full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
 where array_size(
         array_compact(

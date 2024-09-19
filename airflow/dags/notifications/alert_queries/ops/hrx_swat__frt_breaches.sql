@@ -7,13 +7,13 @@ select
     assignee.assignee_direct_manager_name as assignee_agent_direct_manager_name,
     assignee.slack_user_id
 from
-     analytics.dbt_zendesk_support.zendesk_support_deel__tickets
+     analytics.zendesk.zendesk_support_deel__tickets
      as tickets
 left join
-     analytics.dbt_zendesk_support.zendesk_support_deel__users
+     analytics.zendesk.zendesk_support_deel__users
      as assignee on tickets.assignee_id = assignee.user_id
 left join
-     analytics.dbt_zendesk_support.zendesk_support_deel__groups
+     analytics.zendesk.zendesk_support_deel__groups
      as groups on tickets.group_id = groups.group_id
 where
     tickets.status not in ('closed', 'solved', 'deleted')

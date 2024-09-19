@@ -151,7 +151,7 @@ ps as (
             on
                 ps.payroll_event_external_id = qa_agg.payroll_event_id
                 and ps.contract_oid = qa_agg.contract_oid
-        left join analytics.dbt_payments.fact_payment_requests as pr
+        left join {{ ref('fact_payment_requests') }} as pr
             on
                 ps.payroll_event_external_id = pr.payroll_event_id
                 and ps.contract_oid = pr.beneficiary_id

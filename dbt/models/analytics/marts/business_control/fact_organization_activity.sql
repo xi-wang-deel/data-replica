@@ -133,8 +133,8 @@ base_revenues as (
                 then r.revenue_in_usd
         end) as other_revenue_mtd
     from
-        {{ ref('fact_revenues') }} as r --analytics.dbt_revenue.fact_revenues r
-        left join {{ ref('dim_revenue_stream') }} as rs --analytics.dbt_revenue.dim_revenue_stream rs
+        {{ ref('fact_revenues') }} as r
+        left join {{ ref('dim_revenue_stream') }} as rs
             on r.revenue_stream_id = rs.revenue_stream_id
         left join one_owner_per_month as a
             on

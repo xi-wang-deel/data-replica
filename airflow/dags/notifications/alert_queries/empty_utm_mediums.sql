@@ -1,1 +1,1 @@
-select * from analytics.dbt_admin.empty_utm_mediums
+select * from analytics.data_internal.empty_utm_mediums

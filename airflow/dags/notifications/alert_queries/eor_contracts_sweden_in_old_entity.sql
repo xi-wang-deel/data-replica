@@ -4,7 +4,7 @@ select client_legal_entity_id,
        count(distinct case when eor_legal_entity_id = '175338' then contract_oid end) as count_new_contracts,
        count(distinct case when eor_legal_entity_id = '27679' then contract_oid end) as count_old_contracts,
 
-from analytics.dbt_eor.dim_eor_contracts
+from analytics.eor.dim_eor_contracts
 where status not in ('cancelled','user_cancelled')
 group by 1, 2
 ),
@@ -27,7 +27,7 @@ select  c.contract_oid,
         when eor_legal_entity_id = '27679' then 'old'
         end as entity_type
 
-from analytics.dbt_eor.dim_eor_contracts c
+from analytics.eor.dim_eor_contracts c
 inner join filter_clients
 on c.client_legal_entity_id = filter_clients.client_legal_entity_id
 where c.eor_legal_entity_id in ('27679')

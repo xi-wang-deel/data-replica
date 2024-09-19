@@ -9,7 +9,7 @@ with cte_total as (
     select
         coalesce(organization_id::varchar, 'NULL') as organization_id,
         round(sum(arr_in_usd)) as arr_in_usd
-    from analytics.dbt_revenue.fact_revenues
+    from {{ ref('fact_revenues') }}
     where to_char(revenue_date, 'YYYY-MM') = to_char(current_date() - interval '1 month', 'YYYY-MM')
     group by 1 order by 2 desc
 )

@@ -10,10 +10,10 @@ select
     ec.admin_dash_link,
     ec.termination_created_at::date
 from
-    analytics.dbt_contracts.dim_contracts as ec
-    left join analytics.dbt_postgres_rds.dim_organization as do
+    analytics.core.dim_contracts as ec
+    left join analytics.core.dim_organization as do
         on ec.organization_id = do.organization_id
-    left join analytics.dbt_admin.dim_deel_org_chart_relationships as r
+    left join analytics.data_internal.dim_deel_org_chart_relationships as r
         on r.deel_work_email = do.csm_email
 where ec.is_shielded = true
 and ec.is_termination_addressable = true
@@ -31,7 +31,7 @@ select
      then subject
      else 'false'
     end as relevant_gs_note
-from analytics.dbt_success.gainsight_activity_timeline
+from analytics.customer_success.gainsight_activity_timeline
 where created_date > dateadd('month', -3, current_date())
 
 ),

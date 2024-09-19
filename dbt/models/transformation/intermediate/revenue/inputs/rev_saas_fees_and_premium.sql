@@ -21,7 +21,7 @@ last_reve_per_contract as (
         contract_id,
         to_char(revenue_date, 'YYYY-MM') as mth,
         sum(revenue_in_usd) as last_reve_per_contract
-    from analytics.dbt_revenue.fact_revenues
+    from analytics.revenue.fact_revenues
     where revenue_stream_id = 28
     group by 1,2
     qualify row_number() over(partition by contract_id order by mth desc) = 1

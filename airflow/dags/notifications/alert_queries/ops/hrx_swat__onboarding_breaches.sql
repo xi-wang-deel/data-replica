@@ -5,7 +5,7 @@ with country_assignments as (
         assigned_user_id,
         assigned_full_name
     from
-        analytics.dbt_ops.dim_country_assignments
+        analytics.ops.dim_country_assignments
     where
         assigned_role = 'Country Owner'
 )
@@ -17,7 +17,7 @@ select
     country.assigned_full_name,
     employees.slack_user_id
 from
-    analytics.dbt_eor.dim_eor_contracts as eor_contracts_base
+    analytics.eor.dim_eor_contracts as eor_contracts_base
 left join country_assignments as country
     on eor_contracts_base.eor_country_code = country.country_code
 left join transformation.core.int_deel_employees as employees

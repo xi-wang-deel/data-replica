@@ -9,7 +9,7 @@ select
     end/60 as hours_from_created_to_now,
     employees.slack_user_id
 from
-     analytics.dbt_jira.fact_jira_issues
+     analytics.jira.fact_jira_issues
      as fact_jira_issues
 left join
      transformation.core.int_deel_employees

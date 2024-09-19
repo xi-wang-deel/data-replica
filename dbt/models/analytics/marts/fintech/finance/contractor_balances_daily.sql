@@ -168,9 +168,9 @@ base_final as (
         end as count_balance_days_type
 
     from balances_eod_count_positive_days as bc
-        left join analytics.dbt_postgres_rds.dim_profile as dp
+        left join {{ ref('dim_profile') }} as dp
             on bc.profile_id = dp.profile_id
-        left join analytics.dbt_postgres_rds.dim_organization as do
+        left join {{ ref('dim_organization') }} as do
             on dp.last_organization_id = do.organization_id
         left join base_withdrawals as bw
             on bc.profile_id = bw.profile_id

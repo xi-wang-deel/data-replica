@@ -13,7 +13,7 @@ select
 
 from
 
-ANALYTICS.DBT_ADMIN.fact_looker_content_validation
+ANALYTICS.data_internal.fact_looker_content_validation
 order by element_view_count desc
 
 

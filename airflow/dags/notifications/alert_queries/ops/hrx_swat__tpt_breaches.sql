@@ -6,10 +6,10 @@ select
     fact_jira_issues.status_name,
     employees.slack_user_id
 from
-     analytics.dbt_jira.fact_jira_issues
+     analytics.jira.fact_jira_issues
      as fact_jira_issues
 left join
-     analytics.dbt_jira.fact_jira_slas
+     analytics.jira.fact_jira_slas
      as jira_slas on fact_jira_issues.issue_id = jira_slas.issue_id
 left join
      transformation.core.int_deel_employees

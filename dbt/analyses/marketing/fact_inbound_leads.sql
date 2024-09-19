@@ -170,8 +170,8 @@ revenue_by_account as (
     select
         lc.lead_contact_id,
         sum(r.revenue_in_usd) as revenue
-    from analytics.dbt_revenue.fact_revenues as r
-        inner join analytics.dbt_postgres_rds.dim_organization as org
+    from analytics.revenue.fact_revenues as r
+        inner join analytics.core.dim_organization as org
             on r.organization_id = org.organization_id
         left join first_lead_contact_by_account as lc
             on org.account_id = lc.opp_account_id

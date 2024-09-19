@@ -1,1 +1,1 @@
-select * from analytics.dbt_admin.manual_costs
+select * from analytics.data_internal.manual_costs

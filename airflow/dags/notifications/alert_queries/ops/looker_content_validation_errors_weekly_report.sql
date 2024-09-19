@@ -3,7 +3,7 @@ with error_summary as (
         coalesce(team_owner, 'unknown-team') as team_owner,
         count(*) as error_count
     from
-        ANALYTICS.DBT_ADMIN.fact_looker_content_validation
+        ANALYTICS.data_internal.fact_looker_content_validation
     group by
         coalesce(team_owner, 'unknown-team')
 ),

@@ -19,7 +19,7 @@ select
     admin_profile.admin_profile_full_name,
     admin_profile.slack_user_id
 from
-     analytics.dbt_eor.dim_eor_contracts as eor_contracts_base
+     analytics.eor.dim_eor_contracts as eor_contracts_base
 left join analytics.dbt.dim_country as country
     on eor_contracts_base.eor_country_Code = country.alpha_2
 left join admin_profile

@@ -43,8 +43,8 @@ revenues_primary_products_monthly as (
         fr.organization_id,
         rs.primary_product_code,
         sum(fr.revenue_in_usd) as total_revenue
-    from analytics.dbt_revenue.fact_revenues as fr
-        left join analytics.dbt_revenue.dim_revenue_stream as rs
+    from {{ ref('fact_revenues') }} as fr
+        left join {{ ref('dim_revenue_stream') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
     where rs.primary_product_code is not null
     group by all

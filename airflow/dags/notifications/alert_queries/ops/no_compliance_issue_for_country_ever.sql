@@ -32,7 +32,7 @@ contracts_per_country as ( -- get the number of active contracts per contract ty
         count_if(contract_type_main = 'ic') as active_ic_contracts,
         count_if(contract_type_main in ('eor', 'gp', 'ic')) as active_eor_gp_ic_contracts
     from
-        analytics.dbt_contracts.dim_contracts
+        analytics.core.dim_contracts
     where
         is_active_now = true
     group by 1
@@ -47,7 +47,7 @@ compliance_issues_per_country as ( -- get the last compliance issue for each cou
         datediff(day, last_compliance_issue_created_at, current_date) as days_since_last_compliance_issue
     from
         country_mapping as country
-        left join analytics.dbt_jira.fact_jira_issues as issues
+        left join analytics.jira.fact_jira_issues as issues
             on lower(replace(country.country_name, ' ')) = lower(replace(issues.all_countries, ' '))
             and project_key = 'COMPSD'
             and issue_type = 'Continuous Compliance - Parent'

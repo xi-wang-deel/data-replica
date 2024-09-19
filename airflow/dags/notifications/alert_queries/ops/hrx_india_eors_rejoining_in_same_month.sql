@@ -16,11 +16,11 @@ select
     lag(eor_contracts_base.expected_end_date::date ) over (partition by employee_email order by eor_contracts_base.actual_start_date) as previous_contract_end_date,
     lag(eor_contracts_base.contract_oid  ) over (partition by employee_email order by eor_contracts_base.actual_start_date) as previous_contract_oid
 
-from  analytics.dbt_eor.dim_eor_contracts
+from  analytics.eor.dim_eor_contracts
      as eor_contracts_base
-left join  analytics.dbt_contracts.dim_contracts
+left join  analytics.core.dim_contracts
      as contract on eor_contracts_base.contract_id = (contract."CONTRACT_ID")
-left join  analytics.dbt_postgres_rds.dim_profile
+left join  analytics.core.dim_profile
      as client on (client."PROFILE_ID") = (contract."CLIENT_PROFILE_ID")
 where (eor_contracts_base.employment_country_name ) = 'India'
 order by 1

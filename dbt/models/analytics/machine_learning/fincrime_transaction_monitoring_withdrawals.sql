@@ -142,7 +142,7 @@ withdrawals as (
     from
         {{ ref('fact_withdrawals') }} as withdraw
         left join
-            analytics.dbt_machine_learning.fincrime_risk_scoring_contractor as riskscore
+            {{ ref('fincrime_risk_scoring_contractor') }} as riskscore
             on withdraw.withdrawer_profile_id = riskscore.profile_id
         left join
             weekly_medians as wm
