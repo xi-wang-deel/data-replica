@@ -72,7 +72,9 @@ final as ( -- Provides organization disengaged status on daily level
         coalesce(sp.csm_client_segment_gc, 'no_segment_assigned') as csm_segment,
         sp.last_month_saas_revenue,
         max(ac.activity_date) as last_activity_date,
+        max(iff(ac.type_name != 'Email', ac.activity_date, null)) as last_non_email_activity_date,
         datediff('day', last_activity_date, sp.reporting_date) as days_since_last_activity,
+        datediff('day', last_non_email_activity_date, sp.reporting_date) as days_since_last_non_email_activity,
         (
             sp.reporting_date = current_date
             or extract(day from sp.reporting_date + interval '1 day') = 1
@@ -85,21 +87,18 @@ final as ( -- Provides organization disengaged status on daily level
         (days_since_last_activity > 30) as is_disengaged_30_days,
 
         case
-            when csm_segment = 'no_segment_assigned'
-                then days_since_last_activity > 45
-            when csm_segment like '% Scale'
-                then days_since_last_activity > 45
-            when csm_segment like '% L1'
-                then days_since_last_activity > 15
-            when csm_segment like '% L3'
-                then days_since_last_activity > 45
-            when csm_segment like '% L2' and sp.last_month_saas_revenue * 12 < 25000
-                then days_since_last_activity > 45
-            when csm_segment like '% L2' and sp.last_month_saas_revenue * 12 >= 25000
-                then days_since_last_activity > 30
-            when csm_segment like '% L2'
-                then days_since_last_activity > 45
-        end as is_disengaged
+            when csm_segment = 'no_segment_assigned' then 45
+            when csm_segment like '% Scale' then 45
+            when csm_segment like '% L1' then 15
+            when csm_segment like '% L3' then 45
+            when csm_segment like '% L2' and sp.last_month_saas_revenue * 12 < 25000 then 45
+            when csm_segment like '% L2' and sp.last_month_saas_revenue * 12 >= 25000 then 30
+            when csm_segment like '% L2' then 45
+        end as engagement_window_length,
+
+        days_since_last_activity > engagement_window_length as is_disengaged,
+        days_since_last_non_email_activity > engagement_window_length and not is_disengaged as is_low_engagement,
+        not is_disengaged and not is_low_engagement as is_high_engagement
 
     from spine as sp
         left join activities as ac

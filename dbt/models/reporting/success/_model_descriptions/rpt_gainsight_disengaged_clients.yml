@@ -10,7 +10,71 @@ models:
     columns:
       - name: id
         description: |
-          Unique key representing a SF Account per month.
+          {{ doc("rpt_gainsight_disengaged_clients__id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__reporting_date") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+
+      - name: csm_segment
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__csm_segment") }}
+
+      - name: last_month_saas_revenue
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__last_month_saas_revenue") }}
+
+      - name: last_activity_date
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__last_activity_date") }}
+
+      - name: last_non_email_activity_date
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__last_non_email_activity_date") }}
+
+      - name: days_since_last_activity
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__days_since_last_activity") }}
+
+      - name: days_since_last_non_email_activity
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__days_since_last_non_email_activity") }}
+
+      - name: is_last_day_of_month_or_today
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__is_last_day_of_month_or_today") }}
+
+      - name: is_last_day_of_week_or_today
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__is_last_day_of_week_or_today") }}
+
+      - name: is_disengaged_30_days
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__is_disengaged_30_days") }}
+
+      - name: engagement_window_length
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__engagement_window_length") }}
+
+      - name: is_disengaged
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__is_disengaged") }}
+
+      - name: is_low_engagement
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__is_low_engagement") }}
+
+      - name: is_high_engagement
+        description: |
+          {{ doc("rpt_gainsight_disengaged_clients__is_high_engagement") }}
