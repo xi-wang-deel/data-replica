@@ -1,7 +1,7 @@
 view: payment_classifier_automation_rate {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_payments.payment_classifier_automation_rate
-        -- if prod -- analytics.dbt_payments.payment_classifier_automation_rate
+        -- if dev -- dev_analytics.payments.payment_classifier_automation_rate
+        -- if prod -- analytics.payments.payment_classifier_automation_rate
     ;;
 
   dimension_group: month {

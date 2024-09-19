@@ -1,7 +1,7 @@
 view: gong_calls {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_sales.gong_calls
-   -- if prod -- analytics.dbt_sales.gong_calls
+   -- if dev -- dev_analytics.sales.gong_calls
+   -- if prod -- analytics.sales.gong_calls
    ;;
 
 ##################

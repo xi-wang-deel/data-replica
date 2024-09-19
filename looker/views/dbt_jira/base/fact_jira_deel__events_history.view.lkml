@@ -1,7 +1,7 @@
 view: fact_jira_deel__events_history {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_jira.fact_jira_deel__events_history
-   -- if prod -- analytics.dbt_jira.fact_jira_deel__events_history
+   -- if dev -- dev_analytics.jira.fact_jira_deel__events_history
+   -- if prod -- analytics.jira.fact_jira_deel__events_history
    ;;
 
 ##################

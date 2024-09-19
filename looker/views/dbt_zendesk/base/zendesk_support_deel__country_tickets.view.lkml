@@ -1,7 +1,7 @@
 view: zendesk_support_deel__country_tickets {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__country_tickets
-    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__country_tickets
+    -- if dev -- dev_analytics.zendesk.zendesk_support_deel__country_tickets
+    -- if prod -- analytics.zendesk.zendesk_support_deel__country_tickets
     ;;
 
 

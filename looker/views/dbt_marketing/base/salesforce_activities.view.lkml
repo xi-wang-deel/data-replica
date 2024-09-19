@@ -1,7 +1,7 @@
 view: salesforce_activities {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_salesforce.salesforce_activities
-    -- if prod -- analytics.dbt_salesforce.salesforce_activities
+    -- if dev -- dev_analytics.salesforce.salesforce_activities
+    -- if prod -- analytics.salesforce.salesforce_activities
     ;;
 
 ##################

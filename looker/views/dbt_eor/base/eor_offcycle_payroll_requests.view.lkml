@@ -1,7 +1,7 @@
 view: eor_offcycle_payroll_requests {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_eor_experience.eor_offcycle_payroll_requests
-    -- if prod -- analytics.dbt_deel_eor_experience.eor_offcycle_payroll_requests
+    -- if dev -- dev_analytics.eor.eor_offcycle_payroll_requests
+    -- if prod -- analytics.eor.eor_offcycle_payroll_requests
     ;;
 
   dimension: anytime_payroll_fee_usd {

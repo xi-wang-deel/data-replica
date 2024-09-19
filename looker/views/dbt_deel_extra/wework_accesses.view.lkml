@@ -1,7 +1,7 @@
 view: fact_wework_accesses {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_extra.dim_coworking_accesses
-   -- if prod -- analytics.dbt_deel_extra.dim_coworking_accesses
+   -- if dev -- dev_analytics.extras.dim_coworking_accesses
+   -- if prod -- analytics.extras.dim_coworking_accesses
    ;;
 
 ##################

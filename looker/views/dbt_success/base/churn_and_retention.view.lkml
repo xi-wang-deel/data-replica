@@ -1,7 +1,7 @@
 view: churn_and_retention {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_success.churn_and_retention
-    -- if prod -- analytics.dbt_success.churn_and_retention
+    -- if dev -- dev_analytics.core.churn_and_retention
+    -- if prod -- analytics.core.churn_and_retention
     ;;
 
   dimension_group: analysed_month {

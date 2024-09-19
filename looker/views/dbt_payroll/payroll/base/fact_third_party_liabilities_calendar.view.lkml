@@ -1,8 +1,8 @@
 view: fact_third_party_liabilities_calendar {
   label: "payroll"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_third_party_liabilities_calendar
-   -- if prod -- analytics.dbt_payroll.fact_third_party_liabilities_calendar
+   -- if dev -- dev_analytics.payroll.fact_third_party_liabilities_calendar
+   -- if prod -- analytics.payroll.fact_third_party_liabilities_calendar
    ;;
 
 ##################

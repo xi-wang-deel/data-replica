@@ -1,7 +1,7 @@
 view: dim_requisitions {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_extra.dim_requisitions
-   -- if prod -- analytics.dbt_deel_extra.dim_requisitions
+   -- if dev -- dev_analytics.extras.dim_requisitions
+   -- if prod -- analytics.extras.dim_requisitions
    ;;
 
 ##################

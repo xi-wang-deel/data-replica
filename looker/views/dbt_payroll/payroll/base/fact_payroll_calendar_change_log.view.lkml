@@ -1,8 +1,8 @@
 view: fact_payroll_calendar_change_log {
   label: "fact_payroll_calendar_change_log"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_payroll_calendar_change_log
-   -- if prod -- analytics.dbt_payroll.fact_payroll_calendar_change_log
+   -- if dev -- dev_analytics.payroll.fact_payroll_calendar_change_log
+   -- if prod -- analytics.payroll.fact_payroll_calendar_change_log
    ;;
 
 ##################

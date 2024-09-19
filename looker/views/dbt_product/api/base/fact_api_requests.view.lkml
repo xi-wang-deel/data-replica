@@ -1,7 +1,7 @@
 view: fact_api_requests {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_api.fact_api_requests
-   -- if prod -- analytics.dbt_deel_api.fact_api_requests
+   -- if dev -- dev_analytics.connectivity.fact_api_requests
+   -- if prod -- analytics.connectivity.fact_api_requests
    ;;
 
 ##################

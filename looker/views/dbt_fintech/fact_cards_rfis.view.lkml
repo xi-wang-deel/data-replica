@@ -1,7 +1,7 @@
 view: fact_cards_rfis {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_cards.fact_cards_rfis
-    -- if prod -- analytics.dbt_deel_cards.fact_cards_rfis
+    -- if dev -- dev_analytics.deel_cards.fact_cards_rfis
+    -- if prod -- analytics.deel_cards.fact_cards_rfis
     ;;
 
   dimension: card_rfi_id {

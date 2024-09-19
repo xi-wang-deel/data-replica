@@ -1,7 +1,7 @@
 view: cs_activity_monthly {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_success.cs_activity_monthly
-    -- if prod -- analytics.dbt_success.cs_activity_monthly
+    -- if dev -- dev_analytics.customer_success.cs_activity_monthly
+    -- if prod -- analytics.customer_success.cs_activity_monthly
     ;;
 
 ##################

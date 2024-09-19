@@ -1,7 +1,7 @@
 view: fact_org_integration_lifecycle_events {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_integrations.fact_org_integration_lifecycle_events
-   -- if prod -- analytics.dbt_deel_integrations.fact_org_integration_lifecycle_events
+   -- if dev -- dev_analytics.connectivity.fact_org_integration_lifecycle_events
+   -- if prod -- analytics.connectivity.fact_org_integration_lifecycle_events
    ;;
 
 ##################

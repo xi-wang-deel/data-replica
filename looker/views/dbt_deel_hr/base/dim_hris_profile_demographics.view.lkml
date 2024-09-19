@@ -1,7 +1,7 @@
 view: dim_hris_profile_demographics {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_hr.dim_hris_profile_demographics
-   -- if prod -- analytics.dbt_deel_hr.dim_hris_profile_demographics
+   -- if dev -- dev_analytics.deel_hr.dim_hris_profile_demographics
+   -- if prod -- analytics.deel_hr.dim_hris_profile_demographics
    ;;
 
 ##################

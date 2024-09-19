@@ -1,7 +1,7 @@
 view: fact_ops_agent_activity_daily {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_ops.fact_ops_agent_activity_daily
-   -- if prod -- analytics.dbt_ops.fact_ops_agent_activity_daily
+   -- if dev -- dev_analytics.ops.fact_ops_agent_activity_daily
+   -- if prod -- analytics.ops.fact_ops_agent_activity_daily
    ;;
 
 ##################

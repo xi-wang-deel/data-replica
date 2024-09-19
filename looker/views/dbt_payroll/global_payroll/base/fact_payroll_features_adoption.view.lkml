@@ -1,8 +1,8 @@
 view: fact_payroll_features_adoption {
   label: "fact_payroll_features_adoption"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_payroll_features_adoption
-   -- if prod -- analytics.dbt_payroll.fact_payroll_features_adoption
+   -- if dev -- dev_analytics.payroll.fact_payroll_features_adoption
+   -- if prod -- analytics.payroll.fact_payroll_features_adoption
   ;;
 
 ##################

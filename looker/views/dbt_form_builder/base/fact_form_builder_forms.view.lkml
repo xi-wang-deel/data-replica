@@ -1,7 +1,7 @@
 view: fact_form_builder_forms {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_form_builder.fact_form_builder_forms
-   -- if prod -- analytics.dbt_deel_form_builder.fact_form_builder_forms
+   -- if dev -- dev_analytics.deel_form_builder.fact_form_builder_forms
+   -- if prod -- analytics.deel_form_builder.fact_form_builder_forms
    ;;
 
 ##################

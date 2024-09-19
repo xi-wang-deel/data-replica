@@ -1,7 +1,7 @@
 view: fact_invoice_sanity_checks {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_invoices.fact_invoice_sanity_checks
-    -- if prod -- analytics.dbt_invoices.fact_invoice_sanity_checks
+    -- if dev -- dev_analytics.payments.fact_invoice_sanity_checks
+    -- if prod -- analytics.payments.fact_invoice_sanity_checks
     ;;
 
   #########################

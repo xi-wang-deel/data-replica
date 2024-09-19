@@ -1,7 +1,7 @@
 view: eor_overlapping_contracts {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.eor_overlapping_contracts
-    -- if prod -- analytics.dbt_eor.eor_overlapping_contracts
+    -- if dev -- dev_analytics.eor.eor_overlapping_contracts
+    -- if prod -- analytics.eor.eor_overlapping_contracts
     ;;
 
 ##################

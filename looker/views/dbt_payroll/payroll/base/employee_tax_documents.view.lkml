@@ -5,8 +5,8 @@ access_grant: can_access_pii_data {
 
 view: employee_tax_documents {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.employee_tax_documents
-    -- if prod -- analytics.dbt_payroll.employee_tax_documents
+    -- if dev -- dev_analytics.payroll.employee_tax_documents
+    -- if prod -- analytics.payroll.employee_tax_documents
     ;;
 
   ##################

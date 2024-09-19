@@ -1,7 +1,7 @@
 view: fact_user_activity {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.fact_user_activity
-    -- if prod -- analytics.dbt_product.fact_user_activity
+    -- if dev -- dev_analytics.core.fact_user_activity
+    -- if prod -- analytics.core.fact_user_activity
     ;;
 
   dimension_group: reporting {

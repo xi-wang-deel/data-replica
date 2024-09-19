@@ -1,7 +1,7 @@
 view: payroll_packages {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.payroll_packages
-    -- if prod -- analytics.dbt_payroll.payroll_packages
+    -- if dev -- dev_analytics.payroll.payroll_packages
+    -- if prod -- analytics.payroll.payroll_packages
     ;;
 
 ##################

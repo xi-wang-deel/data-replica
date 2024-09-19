@@ -1,7 +1,7 @@
 view: fact_eor_deposit_accruals {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.fact_eor_deposit_accruals
-    -- if prod -- analytics.dbt_eor.fact_eor_deposit_accruals
+    -- if dev -- dev_analytics.eor.fact_eor_deposit_accruals
+    -- if prod -- analytics.eor.fact_eor_deposit_accruals
     ;;
 
   dimension_group: created {

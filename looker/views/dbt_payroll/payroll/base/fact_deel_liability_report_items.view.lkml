@@ -1,8 +1,8 @@
 view: fact_deel_liability_report_items {
   label: "fact_deel_liability_report_items"
   sql_table_name:
-   -- if dev -- sand_joaod_analytics.dbt_payroll.fact_deel_liability_report_items
-   -- if prod -- analytics.dbt_payroll.fact_deel_liability_report_items
+   -- if dev -- sand_joaod_analytics.payroll.fact_deel_liability_report_items
+   -- if prod -- analytics.payroll.fact_deel_liability_report_items
    ;;
 
 ##################

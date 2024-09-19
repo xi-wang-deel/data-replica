@@ -1,7 +1,7 @@
 view: fact_hofy_equipments {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_extra.hofy_equipments
-    -- if prod -- analytics.dbt_deel_extra.hofy_equipments
+    -- if dev -- dev_analytics.extras.hofy_equipments
+    -- if prod -- analytics.extras.hofy_equipments
     ;;
 
   dimension: hofy_equipment_id {

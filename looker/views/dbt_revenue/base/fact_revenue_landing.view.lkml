@@ -1,7 +1,7 @@
 view: fact_revenue_landing {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_revenue.fact_revenue_landing
-   -- if prod -- analytics.dbt_revenue.fact_revenue_landing
+   -- if dev -- dev_analytics.revenue.fact_revenue_landing
+   -- if prod -- analytics.revenue.fact_revenue_landing
    ;;
 
 ##################

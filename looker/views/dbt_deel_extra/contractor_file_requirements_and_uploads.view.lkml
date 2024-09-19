@@ -1,7 +1,7 @@
 view: contractor_file_requirements_and_uploads {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_extra.contractor_file_requirements_and_uploads
-    -- if prod -- analytics.dbt_deel_extra.contractor_file_requirements_and_uploads
+    -- if dev -- dev_analytics.core.contractor_file_requirements_and_uploads
+    -- if prod -- analytics.core.contractor_file_requirements_and_uploads
     ;;
 
   dimension_group: acknowledgement_date {

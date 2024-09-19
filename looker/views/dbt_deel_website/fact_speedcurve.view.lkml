@@ -1,7 +1,7 @@
 view: fact_speedcurve {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_website.fact_speedcurve
-    -- if prod -- analytics.dbt_deel_website.fact_speedcurve
+    -- if dev -- dev_analytics.growth.fact_speedcurve
+    -- if prod -- analytics.growth.fact_speedcurve
     ;;
 
   dimension_group: created_at {

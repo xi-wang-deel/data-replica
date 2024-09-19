@@ -6,8 +6,8 @@ access_grant: can_access_pii_data {
 view: fact_employee_us_saving_contributions {
   label: "fact_employee_us_saving_contributions"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_employee_us_saving_contributions
-   -- if prod -- analytics.dbt_payroll.fact_employee_us_saving_contributions
+   -- if dev -- dev_analytics.payroll.fact_employee_us_saving_contributions
+   -- if prod -- analytics.payroll.fact_employee_us_saving_contributions
    ;;
 
 ##################

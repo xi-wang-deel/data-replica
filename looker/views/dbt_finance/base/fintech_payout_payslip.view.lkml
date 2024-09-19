@@ -1,7 +1,7 @@
 view: fintech_payout_payslip {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_finance.fintech_payout_payslip
-   -- if prod -- analytics.dbt_finance.fintech_payout_payslip
+   -- if dev -- dev_analytics.finance.fintech_payout_payslip
+   -- if prod -- analytics.finance.fintech_payout_payslip
    ;;
 
 ##################

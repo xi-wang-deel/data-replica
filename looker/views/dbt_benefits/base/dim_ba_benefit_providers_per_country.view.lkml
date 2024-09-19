@@ -1,7 +1,7 @@
 view: dim_ba_benefit_providers_per_country {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.dim_ba_benefit_providers_per_country
-    -- if prod -- analytics.dbt_eor.dim_ba_benefit_providers_per_country
+    -- if dev -- dev_analytics.benefits.dim_ba_benefit_providers_per_country
+    -- if prod -- analytics.benefits.dim_ba_benefit_providers_per_country
    ;;
 
 ##################

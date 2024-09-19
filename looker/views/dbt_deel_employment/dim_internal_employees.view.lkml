@@ -1,7 +1,7 @@
 view: dim_internal_employees {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.dim_internal_employees
-    -- if prod -- analytics.dbt_payroll.dim_internal_employees
+    -- if dev -- dev_analytics.data_internal.dim_internal_employees
+    -- if prod -- analytics.data_internal.dim_internal_employees
     ;;
 
   dimension: contract_oid {

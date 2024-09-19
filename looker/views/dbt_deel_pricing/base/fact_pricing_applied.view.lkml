@@ -1,7 +1,7 @@
 view: fact_pricing_applied {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_pricing.fact_pricing_applied
-   -- if prod -- analytics.dbt_deel_pricing.fact_pricing_applied
+   -- if dev -- dev_analytics.core.fact_pricing_applied
+   -- if prod -- analytics.core.fact_pricing_applied
    ;;
 
 ##################

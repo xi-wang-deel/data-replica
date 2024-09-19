@@ -1,7 +1,7 @@
 view: time_off_activity {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_time_off.time_off_activity
-    -- if prod -- analytics.dbt_deel_time_off.time_off_activity
+    -- if dev -- dev_analytics.deel_hr.time_off_activity
+    -- if prod -- analytics.deel_hr.time_off_activity
     ;;
 
 ##################

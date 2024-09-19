@@ -1,7 +1,7 @@
 view: document_templates {
    sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_framework.document_templates
-    -- if prod -- analytics.dbt_deel_framework.document_templates
+    -- if dev -- dev_analytics.deel_framework.document_templates
+    -- if prod -- analytics.deel_framework.document_templates
     ;;
 
 

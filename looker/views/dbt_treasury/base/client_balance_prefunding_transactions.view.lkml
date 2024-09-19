@@ -1,7 +1,7 @@
 view: client_balance_prefunding_transactions {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_treasury.client_balance_prefunding_transactions
-   -- if prod -- analytics.dbt_treasury.client_balance_prefunding_transactions
+   -- if dev -- dev_analytics.treasury.client_balance_prefunding_transactions
+   -- if prod -- analytics.treasury.client_balance_prefunding_transactions
    ;;
 
 ##################

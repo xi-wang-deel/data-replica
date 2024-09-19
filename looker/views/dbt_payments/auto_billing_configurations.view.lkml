@@ -1,7 +1,7 @@
 view: auto_billing_configurations {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_payments.auto_billing_configurations
-        -- if prod -- analytics.dbt_payments.auto_billing_configurations
+        -- if dev -- dev_analytics.payments.auto_billing_configurations
+        -- if prod -- analytics.payments.auto_billing_configurations
     ;;
 
   drill_fields: [auto_billing_configuration_id]

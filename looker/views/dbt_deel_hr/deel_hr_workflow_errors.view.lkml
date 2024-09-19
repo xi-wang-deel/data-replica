@@ -1,5 +1,5 @@
 view: deel_hr_workflow_errors {
-  sql_table_name: "DBT_DEEL_HR"."DEEL_HR_ERRORS"
+  sql_table_name: "DEEL_HR"."DEEL_HR_ERRORS"
     ;;
 
   set: detail {

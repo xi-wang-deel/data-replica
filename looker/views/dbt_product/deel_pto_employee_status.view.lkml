@@ -1,7 +1,7 @@
 view: deel_pto_employee_status {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_pto.deel_pto_employee_status
-    -- if prod -- analytics.dbt_deel_pto.deel_pto_employee_status
+    -- if dev -- dev_analytics.core.deel_pto_employee_status
+    -- if prod -- analytics.core.deel_pto_employee_status
     ;;
 
   dimension: employee_deel_email {

@@ -1,7 +1,7 @@
 view: fact_integration_syncs {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_integrations.fact_integration_syncs
-    -- if prod -- analytics.dbt_deel_integrations.fact_integration_syncs
+    -- if dev -- dev_analytics.connectivity.fact_integration_syncs
+    -- if prod -- analytics.connectivity.fact_integration_syncs
     ;;
 
 ##################

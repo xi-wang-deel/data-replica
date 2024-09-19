@@ -1,7 +1,7 @@
 view: front_deel__teammates {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_front.front_deel__teammates
-    -- if prod -- analytics.dbt_front.front_deel__teammates
+    -- if dev -- dev_analytics.ops.front_deel__teammates
+    -- if prod -- analytics.ops.front_deel__teammates
     ;;
 
 ##################

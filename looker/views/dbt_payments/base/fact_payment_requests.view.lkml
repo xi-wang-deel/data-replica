@@ -1,7 +1,7 @@
 view: fact_payment_requests {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payments.fact_payment_requests
-    -- if prod -- analytics.dbt_payments.fact_payment_requests
+    -- if dev -- dev_analytics.payments.fact_payment_requests
+    -- if prod -- analytics.payments.fact_payment_requests
     ;;
 
   dimension: amount {

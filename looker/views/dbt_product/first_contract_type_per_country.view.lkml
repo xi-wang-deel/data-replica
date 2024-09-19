@@ -1,7 +1,7 @@
 view: first_contract_type_per_country {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.first_contract_type_per_country
-    -- if prod -- analytics.dbt_product.first_contract_type_per_country
+    -- if dev -- dev_analytics.onboarding.first_contract_type_per_country
+    -- if prod -- analytics.onboarding.first_contract_type_per_country
     ;;
 
   dimension: organization_id {

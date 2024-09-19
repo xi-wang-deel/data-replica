@@ -1,7 +1,7 @@
 view: fact_g2_n_input_variances {
   sql_table_name:
-  -- if dev -- dev_analytics.dbt_payroll.fact_g2n_input_variances
-  -- if prod -- analytics.dbt_payroll.fact_g2n_input_variances
+  -- if dev -- dev_analytics.payroll.fact_g2n_input_variances
+  -- if prod -- analytics.payroll.fact_g2n_input_variances
   ;;
 
 ##################

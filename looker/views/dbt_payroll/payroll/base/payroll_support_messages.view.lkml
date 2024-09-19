@@ -1,7 +1,7 @@
 view: payroll_support_messages {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.payroll_support_messages
-    -- if prod -- analytics.dbt_payroll.payroll_support_messages
+    -- if dev -- dev_analytics.payroll.payroll_support_messages
+    -- if prod -- analytics.payroll.payroll_support_messages
     ;;
 
   dimension: affected_employee_contract_id {

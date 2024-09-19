@@ -1,7 +1,7 @@
 view: agg_eor_contracts_expected_to_start {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.agg_eor_contracts_expected_to_start
-    -- if prod -- analytics.dbt_eor.agg_eor_contracts_expected_to_start
+    -- if dev -- dev_analytics.eor.agg_eor_contracts_expected_to_start
+    -- if prod -- analytics.eor.agg_eor_contracts_expected_to_start
     ;;
 
   ##################

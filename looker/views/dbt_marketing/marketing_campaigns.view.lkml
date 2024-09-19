@@ -1,7 +1,7 @@
 view: marketing_campaigns {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.marketing_campaigns
-    -- if prod -- analytics.dbt_marketing.marketing_campaigns
+    -- if dev -- dev_analytics.marketing.marketing_campaigns
+    -- if prod -- analytics.marketing.marketing_campaigns
     ;;
 
   dimension: campaign_ad_type {

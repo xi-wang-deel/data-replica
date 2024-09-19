@@ -1,7 +1,7 @@
 view: fact_integration_monthly_activity {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_integrations.fact_integration_monthly_activity
-    -- if prod -- analytics.dbt_deel_integrations.fact_integration_monthly_activity
+    -- if dev -- dev_analytics.connectivity.fact_integration_monthly_activity
+    -- if prod -- analytics.connectivity.fact_integration_monthly_activity
     ;;
 
 ##################

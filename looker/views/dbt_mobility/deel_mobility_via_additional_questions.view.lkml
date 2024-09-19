@@ -1,7 +1,7 @@
 view: deel_mobility_via_additional_questions {
     sql_table_name:
-    -- if dev -- dev_analytics.dbt_mobility.deel_mobility_via_additional_questions
-    -- if prod -- analytics.dbt_mobility.deel_mobility_via_additional_questions
+    -- if dev -- dev_analytics.mobility.deel_mobility_via_additional_questions
+    -- if prod -- analytics.mobility.deel_mobility_via_additional_questions
     ;;
 
   drill_fields: [id]

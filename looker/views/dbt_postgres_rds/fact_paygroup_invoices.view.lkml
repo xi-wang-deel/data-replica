@@ -1,7 +1,7 @@
 view: fact_paygroup_invoices {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_invoices.fact_paygroup_invoices
-    -- if prod -- analytics.dbt_invoices.fact_paygroup_invoices
+    -- if dev -- dev_analytics.payments.fact_paygroup_invoices
+    -- if prod -- analytics.payments.fact_paygroup_invoices
     ;;
 
   ##################

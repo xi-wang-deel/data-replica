@@ -1,7 +1,7 @@
 view: dim_deel_org_chart_relationships {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_admin.dim_deel_org_chart_relationships
-    -- if prod -- analytics.dbt_admin.dim_deel_org_chart_relationships
+    -- if dev -- dev_analytics.data_internal.dim_deel_org_chart_relationships
+    -- if prod -- analytics.data_internal.dim_deel_org_chart_relationships
       ;;
 
 

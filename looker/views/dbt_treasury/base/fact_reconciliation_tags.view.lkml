@@ -1,7 +1,7 @@
 view: fact_reconciliation_tags {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_treasury.fact_reconciliation_transaction_tags
-    -- if prod -- analytics.dbt_treasury.fact_reconciliation_transaction_tags
+    -- if dev -- dev_analytics.treasury.fact_reconciliation_transaction_tags
+    -- if prod -- analytics.treasury.fact_reconciliation_transaction_tags
     ;;
 ##################
 #---VIEW ADMIN---#

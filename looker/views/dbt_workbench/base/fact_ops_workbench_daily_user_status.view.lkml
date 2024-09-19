@@ -1,7 +1,7 @@
 view: fact_ops_workbench_daily_user_status {
   sql_table_name:
-  -- if dev -- dev_analytics.dbt_deel_ops_workbench.fact_ops_workbench_daily_user_status
-  -- if prod -- analytics.dbt_deel_ops_workbench.fact_ops_workbench_daily_user_status
+  -- if dev -- dev_analytics.ops_workbench.fact_ops_workbench_daily_user_status
+  -- if prod -- analytics.ops_workbench.fact_ops_workbench_daily_user_status
   ;;
 
 ## Owner: Bohdan Karasov

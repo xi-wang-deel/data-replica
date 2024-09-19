@@ -1,7 +1,7 @@
 view: fact_looker_looks {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_admin.fact_looker_looks
-   -- if prod -- analytics.dbt_admin.fact_looker_looks
+   -- if dev -- dev_analytics.data_internal.fact_looker_looks
+   -- if prod -- analytics.data_internal.fact_looker_looks
    ;;
 
 ##################

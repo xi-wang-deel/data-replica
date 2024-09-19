@@ -1,7 +1,7 @@
  view: satisfaction_rating {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__satisfaction_rating
-   -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__satisfaction_rating
+   -- if dev -- dev_analytics.zendesk.zendesk_support_deel__satisfaction_rating
+   -- if prod -- analytics.zendesk.zendesk_support_deel__satisfaction_rating
    ;;
 
 ##################

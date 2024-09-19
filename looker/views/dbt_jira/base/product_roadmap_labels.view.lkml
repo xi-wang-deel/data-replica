@@ -1,7 +1,7 @@
 view: product_roadmap_labels {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_jira.jira_roadmap
-    -- if prod -- analytics.dbt_jira.jira_roadmap
+    -- if dev -- dev_analytics.jira.jira_roadmap
+    -- if prod -- analytics.jira.jira_roadmap
     ;;
 
 ##################

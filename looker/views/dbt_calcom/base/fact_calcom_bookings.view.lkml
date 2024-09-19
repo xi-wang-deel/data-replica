@@ -1,7 +1,7 @@
 view: fact_calcom_bookings {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_calcom.fact_calcom_bookings
-   -- if prod -- analytics.dbt_calcom.fact_calcom_bookings
+   -- if dev -- dev_analytics.ops.fact_calcom_bookings
+   -- if prod -- analytics.ops.fact_calcom_bookings
    ;;
 
 ##################

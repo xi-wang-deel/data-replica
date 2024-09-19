@@ -1,7 +1,7 @@
 view: chatbot_deflection {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_cohere.heap_cohere_deel__chatbot_deflection
-    -- if prod -- analytics.dbt_cohere.heap_cohere_deel__chatbot_deflection
+    -- if dev -- dev_analytics.ops.heap_cohere_deel__chatbot_deflection
+    -- if prod -- analytics.ops.heap_cohere_deel__chatbot_deflection
     ;;
 
     dimension: session_id {

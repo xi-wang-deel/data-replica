@@ -1,8 +1,8 @@
 view: fact_payroll_processing {
   label: "payroll"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_payroll_processing
-   -- if prod -- analytics.dbt_payroll.fact_payroll_processing
+   -- if dev -- dev_analytics.payroll.fact_payroll_processing
+   -- if prod -- analytics.payroll.fact_payroll_processing
    ;;
 
 ##################

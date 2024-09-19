@@ -1,7 +1,7 @@
 view: fact_advances {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_fintech.fact_advances
-    -- if prod -- analytics.dbt_fintech.fact_advances
+    -- if dev -- dev_analytics.payments.fact_advances
+    -- if prod -- analytics.payments.fact_advances
     ;;
 ##################
 #---VIEW ADMIN---#

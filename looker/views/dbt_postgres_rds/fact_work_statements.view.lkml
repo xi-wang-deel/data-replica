@@ -1,7 +1,7 @@
 view: fact_work_statements {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.fact_work_statements
-    -- if prod -- analytics.dbt_postgres_rds.fact_work_statements
+    -- if dev -- dev_analytics.core.fact_work_statements
+    -- if prod -- analytics.core.fact_work_statements
     ;;
 
   dimension: work_statement_id {

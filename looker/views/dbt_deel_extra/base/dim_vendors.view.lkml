@@ -1,7 +1,7 @@
 view: dim_vendors {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_extra.dim_vendors
-   -- if prod -- analytics.dbt_deel_extra.dim_vendors
+   -- if dev -- dev_analytics.extras.dim_vendors
+   -- if prod -- analytics.extras.dim_vendors
    ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: dim_cards {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_cards.dim_card
-    -- if prod -- analytics.dbt_deel_cards.dim_card
+    -- if dev -- dev_analytics.deel_cards.dim_card
+    -- if prod -- analytics.deel_cards.dim_card
     ;;
 
   drill_fields: [id]

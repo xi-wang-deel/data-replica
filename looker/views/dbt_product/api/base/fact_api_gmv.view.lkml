@@ -1,7 +1,7 @@
 view: fact_api_gmv {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_api.fact_api_gmv
-   -- if prod -- analytics.dbt_deel_api.fact_api_gmv
+   -- if dev -- dev_analytics.connectivity.fact_api_gmv
+   -- if prod -- analytics.connectivity.fact_api_gmv
    ;;
 
 ##################

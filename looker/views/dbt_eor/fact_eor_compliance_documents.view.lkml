@@ -1,7 +1,7 @@
 view: fact_eor_compliance_documents {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.fact_eor_compliance_documents
-    -- if prod -- analytics.dbt_eor.fact_eor_compliance_documents
+    -- if dev -- dev_analytics.eor.fact_eor_compliance_documents
+    -- if prod -- analytics.eor.fact_eor_compliance_documents
     ;;
 
   dimension: compound_primary_key {

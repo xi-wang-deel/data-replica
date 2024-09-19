@@ -1,7 +1,7 @@
 view: bod_revenues {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_revenue.bod_revenues
-    -- if prod -- analytics.dbt_revenue.bod_revenues
+    -- if dev -- dev_analytics.revenue.bod_revenues
+    -- if prod -- analytics.revenue.bod_revenues
     ;;
 
   dimension_group: revenue_d {

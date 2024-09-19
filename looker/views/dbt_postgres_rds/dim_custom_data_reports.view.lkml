@@ -1,7 +1,7 @@
 view: dim_custom_data_reports {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.dim_custom_data_reports
-    -- if prod -- analytics.dbt_postgres_rds.dim_custom_data_reports
+    -- if dev -- dev_analytics.deel_hr.dim_custom_data_reports
+    -- if prod -- analytics.deel_hr.dim_custom_data_reports
     ;;
 
   dimension: custom_data_reports_id {

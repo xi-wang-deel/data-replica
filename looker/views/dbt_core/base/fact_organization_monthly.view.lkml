@@ -2,8 +2,8 @@ view: fact_organization_monthly {
 
   fields_hidden_by_default: yes
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_core.fact_organization_monthly
-   -- if prod -- analytics.dbt_core.fact_organization_monthly
+   -- if dev -- dev_analytics.core.fact_organization_monthly
+   -- if prod -- analytics.core.fact_organization_monthly
    ;;
 
 ##################

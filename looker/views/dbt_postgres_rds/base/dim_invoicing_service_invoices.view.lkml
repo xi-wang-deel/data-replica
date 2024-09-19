@@ -1,7 +1,7 @@
 view: dim_invoicing_service_invoices {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_invoices.dim_invoicing_service_invoices
-    -- if prod -- analytics.dbt_invoices.dim_invoicing_service_invoices
+    -- if dev -- dev_analytics.payments.dim_invoicing_service_invoices
+    -- if prod -- analytics.payments.dim_invoicing_service_invoices
     ;;
 
 ##################

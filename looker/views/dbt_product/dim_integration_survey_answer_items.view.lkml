@@ -1,7 +1,7 @@
 view: dim_integration_survey_answer_items {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.dim_integration_survey_answer_items
-    -- if prod -- analytics.dbt_product.dim_integration_survey_answer_items
+    -- if dev -- dev_analytics.onboarding.dim_integration_survey_answer_items
+    -- if prod -- analytics.onboarding.dim_integration_survey_answer_items
     ;;
 
   dimension: answer_id {

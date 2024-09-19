@@ -1,5 +1,5 @@
 view: fact_activation_payable_contracts {
-  sql_table_name: "DBT_BUSINESS_CONTROL"."FACT_ACTIVATION_PAYABLE_CONTRACTS";;
+  sql_table_name: "BUSINESS_CONTROL"."FACT_ACTIVATION_PAYABLE_CONTRACTS";;
 
   ##################
   #---VIEW ADMIN---#

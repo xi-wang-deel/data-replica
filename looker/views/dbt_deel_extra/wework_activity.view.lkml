@@ -1,7 +1,7 @@
 view: wework_activity {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_extra.coworking_activity
-   -- if prod -- analytics.dbt_deel_extra.coworking_activity
+   -- if dev -- dev_analytics.extras.coworking_activity
+   -- if prod -- analytics.extras.coworking_activity
    ;;
 
 ##################

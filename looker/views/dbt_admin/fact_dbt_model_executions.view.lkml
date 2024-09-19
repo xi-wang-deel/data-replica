@@ -1,7 +1,7 @@
 view: fact_dbt_model_executions {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_admin.fact_dbt_model_executions
-    -- if prod -- analytics.dbt_admin.fact_dbt_model_executions
+    -- if dev -- dev_analytics.data_internal.fact_dbt_model_executions
+    -- if prod -- analytics.data_internal.fact_dbt_model_executions
     ;;
 
   dimension: database {

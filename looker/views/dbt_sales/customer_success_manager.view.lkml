@@ -13,10 +13,10 @@ view: customer_success_manager {
         su.region,
         su.title,
         su.sub_department
-      from analytics.dbt_marketing.salesforce_users as su
-      left join analytics.dbt_marketing.salesforce_users as mg
+      from analytics.salesforce.salesforce_users as su
+      left join analytics.salesforce.salesforce_users as mg
           on su.manager_id = mg.user_id
-      left join analytics.dbt_marketing.salesforce_users as smg
+      left join analytics.salesforce.salesforce_users as smg
           on mg.manager_id = smg.user_id
       where su.team ilike '%success%' or su.department ilike '%success%';;
   }

@@ -1,7 +1,7 @@
 view: payment_requests_joined {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_payments.payment_requests_joined
-        -- if prod -- analytics.dbt_payments.payment_requests_joined
+        -- if dev -- dev_analytics.payments.payment_requests_joined
+        -- if prod -- analytics.payments.payment_requests_joined
     ;;
 
   dimension: amount {

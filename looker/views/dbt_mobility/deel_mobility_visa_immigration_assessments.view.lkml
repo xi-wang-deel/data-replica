@@ -1,7 +1,7 @@
 view: deel_mobility_visa_immigration_assessments {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_mobility.deel_mobility_visa_immigration_assessments
-        -- if prod -- analytics.dbt_mobility.deel_mobility_visa_immigration_assessments
+        -- if dev -- dev_analytics.mobility.deel_mobility_visa_immigration_assessments
+        -- if prod -- analytics.mobility.deel_mobility_visa_immigration_assessments
     ;;
 
   drill_fields: [id]

@@ -1,7 +1,7 @@
 view: dim_advance_user {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_fintech.dim_advance_user
-   -- if prod -- analytics.dbt_fintech.dim_advance_user
+   -- if dev -- dev_analytics.payments.dim_advance_user
+   -- if prod -- analytics.payments.dim_advance_user
    ;;
 
 ##################

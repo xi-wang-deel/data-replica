@@ -1,7 +1,7 @@
 view: legalpad_opportunities_with_product_line_items {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_sales_legalpad.legalpad_opportunities_with_product_line_items
-    -- if prod -- analytics.dbt_sales_legalpad.legalpad_opportunities_with_product_line_items
+    -- if dev -- dev_analytics.mobility.legalpad_opportunities_with_product_line_items
+    -- if prod -- analytics.mobility.legalpad_opportunities_with_product_line_items
     ;;
 
   dimension_group: close {

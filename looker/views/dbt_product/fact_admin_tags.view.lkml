@@ -1,7 +1,7 @@
 view: fact_admin_tags {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.fact_admin_tags
-    -- if prod -- analytics.dbt_product.fact_admin_tags
+    -- if dev -- dev_analytics.platform.fact_admin_tags
+    -- if prod -- analytics.platform.fact_admin_tags
     ;;
   drill_fields: [id]
 

@@ -1,7 +1,7 @@
 view: dim_core_ops_country_owner {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.dim_core_ops_country_owner
-    -- if prod -- analytics.dbt_eor.dim_core_ops_country_owner
+    -- if dev -- dev_analytics.eor.dim_core_ops_country_owner
+    -- if prod -- analytics.eor.dim_core_ops_country_owner
     ;;
 
   dimension: core_ops_country_owner_email {

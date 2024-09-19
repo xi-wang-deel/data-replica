@@ -1,7 +1,7 @@
 view: dim_background_check_retention {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.dim_background_check_retention
-    -- if prod -- analytics.dbt_product.dim_background_check_retention
+    -- if dev -- dev_analytics.onboarding.dim_background_check_retention
+    -- if prod -- analytics.onboarding.dim_background_check_retention
     ;;
 
   dimension: background_checks_retention_id {

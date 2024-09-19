@@ -1,7 +1,7 @@
 view: shield_deposit_refunds {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_shield.shield_deposit_refunds
-    -- if prod -- analytics.dbt_deel_shield.shield_deposit_refunds
+    -- if dev -- dev_analytics.shield.shield_deposit_refunds
+    -- if prod -- analytics.shield.shield_deposit_refunds
     ;;
 
   dimension: shield_deposit_refund_id {

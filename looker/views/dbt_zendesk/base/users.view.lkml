@@ -1,8 +1,8 @@
 
 view: users {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__users
-    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__users
+    -- if dev -- dev_analytics.zendesk.zendesk_support_deel__users
+    -- if prod -- analytics.zendesk.zendesk_support_deel__users
     ;;
 
 ##################

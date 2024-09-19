@@ -1,8 +1,8 @@
 view: existing_business_attribution {
   sql_table_name:
 
-    -- if dev -- dev_analytics.dbt_marketing.existing_business_attribution
-    -- if prod -- analytics.dbt_marketing.existing_business_attribution
+    -- if dev -- dev_analytics.marketing.existing_business_attribution
+    -- if prod -- analytics.marketing.existing_business_attribution
     ;;
 
 ##################

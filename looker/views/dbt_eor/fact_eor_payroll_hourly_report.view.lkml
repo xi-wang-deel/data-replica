@@ -1,7 +1,7 @@
 view: fact_eor_payroll_hourly_report {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.fact_eor_payroll_hourly_report
-    -- if prod -- analytics.dbt_eor.fact_eor_payroll_hourly_report
+    -- if dev -- dev_analytics.eor.fact_eor_payroll_hourly_report
+    -- if prod -- analytics.eor.fact_eor_payroll_hourly_report
     ;;
     
   dimension: hourly_report_id {

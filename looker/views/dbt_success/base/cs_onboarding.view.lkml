@@ -1,7 +1,7 @@
  view: cs_onboarding {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_success.cs_onboarding
-   -- if prod -- analytics.dbt_success.cs_onboarding
+   -- if dev -- dev_analytics.customer_success.cs_onboarding
+   -- if prod -- analytics.customer_success.cs_onboarding
    ;;
 
 ##################

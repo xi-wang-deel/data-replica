@@ -1,7 +1,7 @@
 view: dim_profile_document_submissions {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.dim_profile_document_submissions
-    -- if prod -- analytics.dbt_product.dim_profile_document_submissions
+    -- if dev -- dev_analytics.onboarding.dim_profile_document_submissions
+    -- if prod -- analytics.onboarding.dim_profile_document_submissions
     ;;
 
 ##################

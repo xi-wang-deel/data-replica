@@ -1,7 +1,7 @@
 view: dim_shareholders {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.dim_shareholders
-    -- if prod -- analytics.dbt_postgres_rds.dim_shareholders
+    -- if dev -- dev_analytics.core.dim_shareholders
+    -- if prod -- analytics.core.dim_shareholders
     ;;
 
 ##################

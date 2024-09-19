@@ -1,7 +1,7 @@
 view: unified_adjustments {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_adjustments.unified_adjustments
-   -- if prod -- analytics.dbt_deel_adjustments.unified_adjustments
+   -- if dev -- dev_analytics.payments.unified_adjustments
+   -- if prod -- analytics.payments.unified_adjustments
    ;;
 
 ##################

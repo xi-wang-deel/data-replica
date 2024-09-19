@@ -1,8 +1,8 @@
 view: dim_third_parties {
   label: "dim_third_parties"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.dim_third_parties
-    -- if prod -- analytics.dbt_payroll.dim_third_parties
+    -- if dev -- dev_analytics.payroll.dim_third_parties
+    -- if prod -- analytics.payroll.dim_third_parties
     ;;
 
 ##################

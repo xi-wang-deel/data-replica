@@ -1,8 +1,8 @@
 view: dim_payroll_report_columns {
   label: "dim_payroll_report_columns"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.dim_payroll_report_columns
-   -- if prod -- analytics.dbt_payroll.dim_payroll_report_columns
+   -- if dev -- dev_analytics.payroll.dim_payroll_report_columns
+   -- if prod -- analytics.payroll.dim_payroll_report_columns
    ;;
 
 ##################

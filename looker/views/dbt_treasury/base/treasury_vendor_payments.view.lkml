@@ -1,7 +1,7 @@
 view: treasury_vendor_payments {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_treasury.treasury_vendor_payments
-   -- if prod -- analytics.dbt_treasury.treasury_vendor_payments
+   -- if dev -- dev_analytics.treasury.treasury_vendor_payments
+   -- if prod -- analytics.treasury.treasury_vendor_payments
    ;;
 
 ##################

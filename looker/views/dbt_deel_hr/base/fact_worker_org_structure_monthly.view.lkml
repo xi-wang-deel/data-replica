@@ -1,7 +1,7 @@
 view: fact_worker_org_structure_monthly {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_hr.fact_worker_org_structure_monthly
-   -- if prod -- analytics.dbt_deel_hr.fact_worker_org_structure_monthly
+   -- if dev -- dev_analytics.deel_hr.fact_worker_org_structure_monthly
+   -- if prod -- analytics.deel_hr.fact_worker_org_structure_monthly
    ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: fact_webhook_subscriptions_daily {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_api.fact_webhook_subscriptions_daily
-   -- if prod -- analytics.dbt_deel_api.fact_webhook_subscriptions_daily
+   -- if dev -- dev_analytics.connectivity.fact_webhook_subscriptions_daily
+   -- if prod -- analytics.connectivity.fact_webhook_subscriptions_daily
    ;;
 
 ##################

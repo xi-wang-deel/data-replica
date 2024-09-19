@@ -1,7 +1,7 @@
 view: dim_custom_termination_reasons {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.dim_custom_termination_reasons
-    -- if prod -- analytics.dbt_product.dim_custom_termination_reasons
+    -- if dev -- dev_analytics.onboarding.dim_custom_termination_reasons
+    -- if prod -- analytics.onboarding.dim_custom_termination_reasons
     ;;
 
 ##################

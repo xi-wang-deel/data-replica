@@ -1,7 +1,7 @@
 view: weekly_onboarding_and_activation_metrics {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.weekly_onboarding_and_activation_metrics
-    -- if prod -- analytics.dbt_product.weekly_onboarding_and_activation_metrics
+    -- if dev -- dev_analytics.onboarding.weekly_onboarding_and_activation_metrics
+    -- if prod -- analytics.onboarding.weekly_onboarding_and_activation_metrics
     ;;
 
   dimension_group: date_week {

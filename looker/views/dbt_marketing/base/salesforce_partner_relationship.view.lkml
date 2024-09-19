@@ -1,8 +1,8 @@
 view: salesforce_partner_relationship {
   sql_table_name:
 
-    -- if dev -- dev_analytics.dbt_marketing.salesforce_partner_relationship
-    -- if prod -- analytics.dbt_marketing.salesforce_partner_relationship
+    -- if dev -- dev_analytics.salesforce.salesforce_partner_relationship
+    -- if prod -- analytics.salesforce.salesforce_partner_relationship
     ;;
 
 ##################

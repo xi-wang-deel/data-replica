@@ -1,7 +1,7 @@
 view: deel_card_replacement_cards {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_cards.deel_card_replacement_cards
-    -- if prod -- analytics.dbt_deel_cards.deel_card_replacement_cards
+    -- if dev -- dev_analytics.deel_cards.deel_card_replacement_cards
+    -- if prod -- analytics.deel_cards.deel_card_replacement_cards
     ;;
 
   dimension_group: created {

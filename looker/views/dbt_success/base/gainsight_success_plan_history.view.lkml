@@ -1,7 +1,7 @@
 view: gainsight_success_plan_history {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_success.gainsight_success_plan_history
-   -- if prod -- analytics.dbt_success.gainsight_success_plan_history
+   -- if dev -- dev_analytics.customer_success.gainsight_success_plan_history
+   -- if prod -- analytics.customer_success.gainsight_success_plan_history
    ;;
 
 ##################

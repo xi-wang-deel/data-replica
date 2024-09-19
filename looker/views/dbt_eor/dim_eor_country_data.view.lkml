@@ -1,7 +1,7 @@
 view: dim_eor_country_data {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.dim_eor_country_data
-    -- if prod -- analytics.dbt_eor.dim_eor_country_data
+    -- if dev -- dev_analytics.eor.dim_eor_country_data
+    -- if prod -- analytics.eor.dim_eor_country_data
     ;;
 
   dimension: country_code {

@@ -1,8 +1,8 @@
 view: fact_payroll_entities_activity {
   label: "Payroll Entities Activity"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.fact_payroll_entities_activity
-    -- if prod -- analytics.dbt_payroll.fact_payroll_entities_activity
+    -- if dev -- dev_analytics.payroll.fact_payroll_entities_activity
+    -- if prod -- analytics.payroll.fact_payroll_entities_activity
     ;;
 
 ##################

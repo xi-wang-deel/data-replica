@@ -1,7 +1,7 @@
 view: fact_admin_csat_ratings {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.fact_admin_csat_ratings
-    -- if prod -- analytics.dbt_product.fact_admin_csat_ratings
+    -- if dev -- dev_analytics.core.fact_admin_csat_ratings
+    -- if prod -- analytics.core.fact_admin_csat_ratings
     ;;
 
 ##################

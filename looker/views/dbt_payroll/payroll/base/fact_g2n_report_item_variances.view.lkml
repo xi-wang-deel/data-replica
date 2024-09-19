@@ -1,8 +1,8 @@
 view: fact_g2n_report_item_variances {
   label: "fact_g2n_report_item_variances"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_g2n_report_item_variances
-   -- if prod -- analytics.dbt_payroll.fact_g2n_report_item_variances
+   -- if dev -- dev_analytics.payroll.fact_g2n_report_item_variances
+   -- if prod -- analytics.payroll.fact_g2n_report_item_variances
    ;;
 
 ##################

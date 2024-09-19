@@ -6,8 +6,8 @@ access_grant: can_access_pii_data {
 view: payroll_qa_flags {
   label: "Payroll QA Flags"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.payroll_qa_flags
-    -- if prod -- analytics.dbt_payroll.payroll_qa_flags
+    -- if dev -- dev_analytics.payroll.payroll_qa_flags
+    -- if prod -- analytics.payroll.payroll_qa_flags
     ;;
 
 ##################

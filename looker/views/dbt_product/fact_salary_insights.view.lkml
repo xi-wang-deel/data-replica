@@ -1,5 +1,5 @@
 view: fact_salary_insights {
-  sql_table_name: (select * from "DBT_PRODUCT"."FACT_SALARY_INSIGHTS" where confidence != 'low')
+  sql_table_name: (select * from "CORE"."FACT_SALARY_INSIGHTS" where confidence != 'low')
       ;;
 
     dimension: confidence {

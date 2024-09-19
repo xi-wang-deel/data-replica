@@ -1,7 +1,7 @@
 view: fact_employee_payroll_cycles {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.fact_employee_payroll_cycles
-    -- if prod -- analytics.dbt_payroll.fact_employee_payroll_cycles
+    -- if dev -- dev_analytics.payroll.fact_employee_payroll_cycles
+    -- if prod -- analytics.payroll.fact_employee_payroll_cycles
     ;;
 
 ##################

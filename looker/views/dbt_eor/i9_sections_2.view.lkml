@@ -1,7 +1,7 @@
 view: i9_sections_2 {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.i9_sections_2
-    -- if prod -- analytics.dbt_eor.i9_sections_2
+    -- if dev -- dev_analytics.eor.i9_sections_2
+    -- if prod -- analytics.eor.i9_sections_2
     ;;
 
 ##################

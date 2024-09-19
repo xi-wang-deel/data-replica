@@ -1,7 +1,7 @@
 view: travel_insurances {
    sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_extra.travel_insurances
-    -- if prod -- analytics.dbt_deel_extra.travel_insurances
+    -- if dev -- dev_analytics.extras.travel_insurances
+    -- if prod -- analytics.extras.travel_insurances
     ;;
 
     drill_fields: [id]

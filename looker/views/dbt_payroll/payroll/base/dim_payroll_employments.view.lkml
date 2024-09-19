@@ -1,8 +1,8 @@
 view: dim_payroll_employments {
   label: "dim_payroll_employments"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.dim_payroll_employments
-    -- if prod -- analytics.dbt_payroll.dim_payroll_employments
+    -- if dev -- dev_analytics.payroll.dim_payroll_employments
+    -- if prod -- analytics.payroll.dim_payroll_employments
     ;;
 
 ##################

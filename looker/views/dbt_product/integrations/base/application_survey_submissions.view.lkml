@@ -1,7 +1,7 @@
 view: application_survey_submissions {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_connectivity.application_survey_submissions
-    -- if prod -- analytics.dbt_connectivity.application_survey_submissions
+    -- if dev -- dev_analytics.connectivity.application_survey_submissions
+    -- if prod -- analytics.connectivity.application_survey_submissions
     ;;
 
 ##################

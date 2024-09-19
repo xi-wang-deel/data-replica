@@ -1,7 +1,7 @@
 view: peo_benefit_groups {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_peo.peo_benefit_groups
-   -- if prod -- analytics.dbt_deel_peo.peo_benefit_groups
+   -- if dev -- dev_analytics.peo.peo_benefit_groups
+   -- if prod -- analytics.peo.peo_benefit_groups
    ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: deel_mobility_immigration_wallets {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_mobility.deel_mobility_immigration_wallets
-   -- if prod -- analytics.dbt_mobility.deel_mobility_immigration_wallets
+   -- if dev -- dev_analytics.mobility.deel_mobility_immigration_wallets
+   -- if prod -- analytics.mobility.deel_mobility_immigration_wallets
    ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: fact_ba_change_report {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.fact_ba_change_report
-    -- if prod -- analytics.dbt_eor.fact_ba_change_report
+    -- if dev -- dev_analytics.benefits.fact_ba_change_report
+    -- if prod -- analytics.benefits.fact_ba_change_report
     ;;
 
 ##################

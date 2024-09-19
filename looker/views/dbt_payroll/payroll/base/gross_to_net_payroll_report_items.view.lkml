@@ -6,8 +6,8 @@ access_grant: can_access_pii_data {
 view: gross_to_net_payroll_report_items {
   label: "gross_to_net_payroll_report_items"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.gross_to_net_payroll_report_items
-   -- if prod -- analytics.dbt_payroll.gross_to_net_payroll_report_items
+   -- if dev -- dev_analytics.payroll.gross_to_net_payroll_report_items
+   -- if prod -- analytics.payroll.gross_to_net_payroll_report_items
    ;;
 
 ##################

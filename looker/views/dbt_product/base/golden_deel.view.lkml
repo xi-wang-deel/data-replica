@@ -1,7 +1,7 @@
 view: golden_deel {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.golden_deel
-    -- if prod -- analytics.dbt_product.golden_deel
+    -- if dev -- dev_analytics.core.golden_deel
+    -- if prod -- analytics.core.golden_deel
     ;;
 
 ##################

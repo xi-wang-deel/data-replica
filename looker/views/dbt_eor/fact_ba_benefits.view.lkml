@@ -1,7 +1,7 @@
 view: fact_ba_benefits {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.fact_ba_benefits
-    -- if prod -- analytics.dbt_eor.fact_ba_benefits
+    -- if dev -- dev_analytics.benefits.fact_ba_benefits
+    -- if prod -- analytics.benefits.fact_ba_benefits
     ;;
 
   dimension: ba_contract_benefit_id {

@@ -1,7 +1,7 @@
 view: emails {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.emails
-    -- if prod -- analytics.dbt_marketing.emails
+    -- if dev -- dev_analytics.marketing.emails
+    -- if prod -- analytics.marketing.emails
     ;;
 
   dimension: email_campaign_id {

@@ -1,7 +1,7 @@
 view: eor_amendment_flows {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.eor_amendment_flows
-    -- if prod -- analytics.dbt_eor.eor_amendment_flows
+    -- if dev -- dev_analytics.eor.eor_amendment_flows
+    -- if prod -- analytics.eor.eor_amendment_flows
     ;;
 
 ##################

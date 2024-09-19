@@ -1,7 +1,7 @@
 view: fact_ops_workbench__team_roles {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_ops_workbench.fact_ops_workbench__team_roles
-   -- if prod -- analytics.dbt_deel_ops_workbench.fact_ops_workbench__team_roles
+   -- if dev -- dev_analytics.ops_workbench.fact_ops_workbench__team_roles
+   -- if prod -- analytics.ops_workbench.fact_ops_workbench__team_roles
    ;;
 
 ##################

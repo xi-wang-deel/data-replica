@@ -1,7 +1,7 @@
 view: dim_sales_quotas {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_revops.dim_sales_quotas
-    -- if prod -- analytics.dbt_revops.dim_sales_quotas
+    -- if dev -- dev_analytics.revops.dim_sales_quotas
+    -- if prod -- analytics.revops.dim_sales_quotas
     ;;
 
   dimension: manager {

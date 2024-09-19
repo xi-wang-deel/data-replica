@@ -1,7 +1,7 @@
 view: dim_signup_and_onboarding_organizations {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_product.dim_signup_and_onboarding_organizations
-   -- if prod -- analytics.dbt_product.dim_signup_and_onboarding_organizations
+   -- if dev -- dev_analytics.onboarding.dim_signup_and_onboarding_organizations
+   -- if prod -- analytics.onboarding.dim_signup_and_onboarding_organizations
    ;;
 
 ##################

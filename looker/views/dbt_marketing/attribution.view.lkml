@@ -1,7 +1,7 @@
 view: attribution {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.attribution
-    -- if prod -- analytics.dbt_marketing.attribution
+    -- if dev -- dev_analytics.marketing.attribution
+    -- if prod -- analytics.marketing.attribution
     ;;
 
   #################

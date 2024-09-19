@@ -1,7 +1,7 @@
 view: eor_amendment_settings_changelog_snapshot {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_eor.eor_amendment_settings_changelog_snapshot
-   -- if prod -- analytics.dbt_eor.eor_amendment_settings_changelog_snapshot
+   -- if dev -- dev_analytics.eor.eor_amendment_settings_changelog_snapshot
+   -- if prod -- analytics.eor.eor_amendment_settings_changelog_snapshot
    ;;
 
 ##################

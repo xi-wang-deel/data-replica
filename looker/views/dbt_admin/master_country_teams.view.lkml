@@ -1,7 +1,7 @@
 view: master_country_teams {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_admin.master_country_teams
-    -- if prod -- analytics.dbt_admin.master_country_teams
+    -- if dev -- dev_analytics.data_internal.master_country_teams
+    -- if prod -- analytics.data_internal.master_country_teams
     ;;
 
   dimension: country_code {

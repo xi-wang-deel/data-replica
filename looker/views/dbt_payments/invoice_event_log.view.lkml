@@ -1,7 +1,7 @@
 view: invoice_event_log {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_payments.invoice_event_log
-        -- if prod -- analytics.dbt_payments.invoice_event_log
+        -- if dev -- dev_analytics.payments.invoice_event_log
+        -- if prod -- analytics.payments.invoice_event_log
     ;;
 
 ##################

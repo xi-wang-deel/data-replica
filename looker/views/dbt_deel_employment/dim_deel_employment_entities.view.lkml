@@ -1,7 +1,7 @@
 view: dim_deel_employment_entities {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.dim_payroll_entities
-    -- if prod -- analytics.dbt_payroll.dim_payroll_entities
+    -- if dev -- dev_analytics.payroll.dim_payroll_entities
+    -- if prod -- analytics.payroll.dim_payroll_entities
     ;;
 
   dimension: country_code {

@@ -1,7 +1,7 @@
 view: fivetran_table_usage_monthly {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_admin.fivetran_table_usage_monthly
-    -- if prod -- analytics.dbt_admin.fivetran_table_usage_monthly
+    -- if dev -- dev_analytics.data_internal.fivetran_table_usage_monthly
+    -- if prod -- analytics.data_internal.fivetran_table_usage_monthly
     ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: eor_sow_qes {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.eor_sow_qes
-    -- if prod -- analytics.dbt_eor.eor_sow_qes
+    -- if dev -- dev_analytics.eor.eor_sow_qes
+    -- if prod -- analytics.eor.eor_sow_qes
     ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: contractor_document_compliance {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.contractor_document_compliance
-    -- if prod -- analytics.dbt_product.contractor_document_compliance
+    -- if dev -- dev_analytics.onboarding.contractor_document_compliance
+    -- if prod -- analytics.onboarding.contractor_document_compliance
     ;;
 
   dimension_group: contractor_created {

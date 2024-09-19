@@ -1,7 +1,7 @@
 view: fact_compliance_documents {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.fact_compliance_documents
-    -- if prod -- analytics.dbt_product.fact_compliance_documents
+    -- if dev -- dev_analytics.onboarding.fact_compliance_documents
+    -- if prod -- analytics.onboarding.fact_compliance_documents
     ;;
 
 ##################

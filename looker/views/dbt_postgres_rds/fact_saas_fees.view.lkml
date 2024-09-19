@@ -1,7 +1,7 @@
 view: fact_saas_fees {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.fact_saas_fees
-    -- if prod -- analytics.dbt_postgres_rds.fact_saas_fees
+    -- if dev -- dev_analytics.core.fact_saas_fees
+    -- if prod -- analytics.core.fact_saas_fees
     ;;
 
 

@@ -1,7 +1,7 @@
 view: dim_contracts {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_contracts.dim_contracts
-   -- if prod -- analytics.dbt_contracts.dim_contracts
+   -- if dev -- dev_analytics.core.dim_contracts
+   -- if prod -- analytics.core.dim_contracts
    ;;
 
 ##################

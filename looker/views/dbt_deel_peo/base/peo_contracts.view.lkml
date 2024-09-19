@@ -1,7 +1,7 @@
 view: peo_contracts {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_peo.peo_contracts
-    -- if prod -- analytics.dbt_deel_peo.peo_contracts
+    -- if dev -- dev_analytics.peo.peo_contracts
+    -- if prod -- analytics.peo.peo_contracts
     ;;
 
 ##################

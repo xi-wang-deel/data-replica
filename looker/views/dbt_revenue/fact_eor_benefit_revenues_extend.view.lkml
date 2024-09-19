@@ -1,7 +1,7 @@
 view: fact_eor_benefit_revenues_extend {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_revenue.fact_eor_benefit_revenues
-    -- if prod -- analytics.dbt_revenue.fact_eor_benefit_revenues
+    -- if dev -- dev_analytics.revenue.fact_eor_benefit_revenues
+    -- if prod -- analytics.revenue.fact_eor_benefit_revenues
     ;;
 
   dimension: report_id {

@@ -1,7 +1,7 @@
 view: dim_looker_users {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_admin.dim_looker_users
-    -- if prod -- analytics.dbt_admin.dim_looker_users
+    -- if dev -- dev_analytics.data_internal.dim_looker_users
+    -- if prod -- analytics.data_internal.dim_looker_users
     ;;
 
 ##################

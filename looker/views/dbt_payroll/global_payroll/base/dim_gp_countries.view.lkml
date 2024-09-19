@@ -1,7 +1,7 @@
 view: dim_gp_countries {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.dim_gp_countries
-    -- if prod -- analytics.dbt_payroll.dim_gp_countries
+    -- if dev -- dev_analytics.payroll.dim_gp_countries
+    -- if prod -- analytics.payroll.dim_gp_countries
     ;;
 
 ##################

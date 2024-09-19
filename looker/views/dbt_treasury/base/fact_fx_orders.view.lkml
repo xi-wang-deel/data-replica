@@ -1,7 +1,7 @@
 view: fact_fx_orders {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_treasury.fact_fx_orders
-   -- if prod -- analytics.dbt_treasury.fact_fx_orders
+   -- if dev -- dev_analytics.treasury.fact_fx_orders
+   -- if prod -- analytics.treasury.fact_fx_orders
    ;;
 
 ##################

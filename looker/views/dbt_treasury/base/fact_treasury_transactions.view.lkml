@@ -1,7 +1,7 @@
 view: fact_treasury_transactions {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_treasury.fact_treasury_transactions
-    -- if prod -- analytics.dbt_treasury.fact_treasury_transactions
+    -- if dev -- dev_analytics.treasury.fact_treasury_transactions
+    -- if prod -- analytics.treasury.fact_treasury_transactions
     ;;
 
 ##################

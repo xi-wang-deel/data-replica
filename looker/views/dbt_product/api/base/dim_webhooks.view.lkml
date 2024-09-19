@@ -1,7 +1,7 @@
 view: dim_webhooks {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_api.dim_webhooks
-   -- if prod -- analytics.dbt_deel_api.dim_webhooks
+   -- if dev -- dev_analytics.connectivity.dim_webhooks
+   -- if prod -- analytics.connectivity.dim_webhooks
    ;;
 
 ##################

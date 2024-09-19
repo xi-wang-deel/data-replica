@@ -1,7 +1,7 @@
 view: tax_form_summaries {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.tax_form_summaries
-    -- if prod -- analytics.dbt_product.tax_form_summaries
+    -- if dev -- dev_analytics.core.tax_form_summaries
+    -- if prod -- analytics.core.tax_form_summaries
     ;;
 
   drill_fields: [tax_form_summary_id]

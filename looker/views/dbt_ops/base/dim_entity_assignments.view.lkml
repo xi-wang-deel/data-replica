@@ -1,7 +1,7 @@
 view: dim_entity_assignments {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_ops.dim_entity_assignments
-   -- if prod -- analytics.dbt_ops.dim_entity_assignments
+   -- if dev -- dev_analytics.ops.dim_entity_assignments
+   -- if prod -- analytics.ops.dim_entity_assignments
    ;;
 
 ##################

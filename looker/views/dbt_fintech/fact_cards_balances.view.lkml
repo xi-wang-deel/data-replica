@@ -1,7 +1,7 @@
 view: fact_cards_balances {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_cards.fact_cards_balances
-    -- if prod -- analytics.dbt_deel_cards.fact_cards_balances
+    -- if dev -- dev_analytics.deel_cards.fact_cards_balances
+    -- if prod -- analytics.deel_cards.fact_cards_balances
     ;;
 
   dimension: balance {

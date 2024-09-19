@@ -1,7 +1,7 @@
 view: fact_payspace_entity_metrics {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_payspace_entity_metrics
-   -- if prod -- analytics.dbt_payroll.fact_payspace_entity_metrics
+   -- if dev -- dev_analytics.payroll.fact_payspace_entity_metrics
+   -- if prod -- analytics.payroll.fact_payspace_entity_metrics
    ;;
 
 ##################

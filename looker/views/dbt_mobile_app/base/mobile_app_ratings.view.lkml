@@ -1,7 +1,7 @@
 view: mobile_app_ratings {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_mobility.mobile_app_ratings
-   -- if prod -- analytics.dbt_mobility.mobile_app_ratings
+   -- if dev -- dev_analytics.mobile_app.mobile_app_ratings
+   -- if prod -- analytics.mobile_app.mobile_app_ratings
    ;;
 
 ##################

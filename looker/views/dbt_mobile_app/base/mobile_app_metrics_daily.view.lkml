@@ -1,7 +1,7 @@
 view: mobile_app_metrics_daily {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_mobile_app.mobile_app_metrics_daily
-   -- if prod -- analytics.dbt_mobile_app.mobile_app_metrics_daily
+   -- if dev -- dev_analytics.mobile_app.mobile_app_metrics_daily
+   -- if prod -- analytics.mobile_app.mobile_app_metrics_daily
    ;;
 
 ##################

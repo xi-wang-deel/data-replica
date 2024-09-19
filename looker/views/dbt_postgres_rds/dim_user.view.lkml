@@ -5,8 +5,8 @@ access_grant: can_access_pii_data {
 
 view: dim_user {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.dim_user
-    -- if prod -- analytics.dbt_postgres_rds.dim_user
+    -- if dev -- dev_analytics.core.dim_user
+    -- if prod -- analytics.core.dim_user
     ;;
 
   dimension_group: created {

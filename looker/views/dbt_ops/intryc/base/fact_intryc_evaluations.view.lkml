@@ -1,7 +1,7 @@
 view: fact_intryc_evaluations {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_intryc.fact_intryc_evaluations
-   -- if prod -- analytics.dbt_intryc.fact_intryc_evaluations
+   -- if dev -- dev_analytics.ops.fact_intryc_evaluations
+   -- if prod -- analytics.ops.fact_intryc_evaluations
    ;;
 
 ##################

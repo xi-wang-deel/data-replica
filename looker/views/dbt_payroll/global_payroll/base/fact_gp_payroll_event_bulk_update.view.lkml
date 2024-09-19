@@ -1,8 +1,8 @@
 view: fact_gp_payroll_event_bulk_update {
   label: "fact_gp_payroll_event_bulk_update"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_gp_payroll_event_bulk_update
-   -- if prod -- analytics.dbt_payroll.fact_gp_payroll_event_bulk_update
+   -- if dev -- dev_analytics.payroll.fact_gp_payroll_event_bulk_update
+   -- if prod -- analytics.payroll.fact_gp_payroll_event_bulk_update
    ;;
 
 ##################

@@ -1,8 +1,8 @@
 view: fact_us_tax_registrations {
   view_label: "US Tax Registration"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_us_tax_registrations
-   -- if prod -- analytics.dbt_payroll.fact_us_tax_registrations
+   -- if dev -- dev_analytics.payroll.fact_us_tax_registrations
+   -- if prod -- analytics.payroll.fact_us_tax_registrations
    ;;
 
 ##################

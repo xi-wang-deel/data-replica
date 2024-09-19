@@ -1,7 +1,7 @@
 view: dim_equities {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_extra.dim_equities
-   -- if prod -- analytics.dbt_deel_extra.dim_equities
+   -- if dev -- dev_analytics.extras.dim_equities
+   -- if prod -- analytics.extras.dim_equities
    ;;
 
 ##################

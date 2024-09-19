@@ -1,7 +1,7 @@
 view: eor_incorrect_quote_validation_reports {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.eor_incorrect_quote_validation_reports
-    -- if prod -- analytics.dbt_eor.eor_incorrect_quote_validation_reports
+    -- if dev -- dev_analytics.eor.eor_incorrect_quote_validation_reports
+    -- if prod -- analytics.eor.eor_incorrect_quote_validation_reports
     ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: monthly_cards_costs {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_cards.monthly_cards_costs
-    -- if prod -- analytics.dbt_deel_cards.monthly_cards_costs
+    -- if dev -- dev_analytics.deel_cards.monthly_cards_costs
+    -- if prod -- analytics.deel_cards.monthly_cards_costs
     ;;
 
   dimension: amount_usd {

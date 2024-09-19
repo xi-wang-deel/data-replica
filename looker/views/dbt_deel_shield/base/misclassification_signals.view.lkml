@@ -1,7 +1,7 @@
 view: misclassification_signals {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_shield.misclassification_signals
-    -- if prod -- analytics.dbt_deel_shield.misclassification_signals
+    -- if dev -- dev_analytics.shield.misclassification_signals
+    -- if prod -- analytics.shield.misclassification_signals
     ;;
 
 ##################

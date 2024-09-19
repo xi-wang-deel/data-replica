@@ -1,7 +1,7 @@
 view: fact_gp_offcycle_payroll_requests {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.fact_gp_offcycle_payroll_requests
-    -- if prod -- analytics.dbt_payroll.fact_gp_offcycle_payroll_requests
+    -- if dev -- dev_analytics.payroll.fact_gp_offcycle_payroll_requests
+    -- if prod -- analytics.payroll.fact_gp_offcycle_payroll_requests
     ;;
 
   dimension_group: approved {

@@ -1,7 +1,7 @@
 view: saas_driver_tree {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_revenue_driver_tree.saas_driver_tree
-    -- if prod -- analytics.dbt_revenue_driver_tree.saas_driver_tree
+    -- if dev -- dev_analytics.revenue.saas_driver_tree
+    -- if prod -- analytics.revenue.saas_driver_tree
     ;;
 
   dimension: analysed_month {

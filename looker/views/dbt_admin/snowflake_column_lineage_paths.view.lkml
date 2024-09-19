@@ -1,7 +1,7 @@
 view: snowflake_column_lineage_paths {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_admin.snowflake_column_lineage_paths
-   -- if prod -- analytics.dbt_admin.snowflake_column_lineage_paths
+   -- if dev -- dev_analytics.data_internal.snowflake_column_lineage_paths
+   -- if prod -- analytics.data_internal.snowflake_column_lineage_paths
    ;;
 
 ##################

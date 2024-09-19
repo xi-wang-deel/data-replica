@@ -1,8 +1,8 @@
 view: dim_gp_report_template_rows {
   label: "dim_gp_report_template_rows"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.dim_gp_report_template_rows
-   -- if prod -- analytics.dbt_payroll.dim_gp_report_template_rows
+   -- if dev -- dev_analytics.payroll.dim_gp_report_template_rows
+   -- if prod -- analytics.payroll.dim_gp_report_template_rows
    ;;
 
 ##################

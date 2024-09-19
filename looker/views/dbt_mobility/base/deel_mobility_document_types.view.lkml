@@ -1,7 +1,7 @@
 view: deel_mobility_document_types {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_mobility.deel_mobility_document_types
-   -- if prod -- analytics.dbt_mobility.deel_mobility_document_types
+   -- if dev -- dev_analytics.mobility.deel_mobility_document_types
+   -- if prod -- analytics.mobility.deel_mobility_document_types
    ;;
 
 ##################

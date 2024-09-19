@@ -1,7 +1,7 @@
 view: fact_looker_dashboard_elements {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_admin.fact_looker_dashboard_elements
-   -- if prod -- analytics.dbt_admin.fact_looker_dashboard_elements
+   -- if dev -- dev_analytics.data_internal.fact_looker_dashboard_elements
+   -- if prod -- analytics.data_internal.fact_looker_dashboard_elements
    ;;
 
 ##################

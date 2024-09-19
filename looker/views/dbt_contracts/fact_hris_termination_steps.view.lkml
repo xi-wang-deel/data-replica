@@ -1,7 +1,7 @@
 view: fact_hris_termination_steps {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_contracts.fact_hris_termination_steps
-    -- if prod -- analytics.dbt_contracts.fact_hris_termination_steps
+    -- if dev -- dev_analytics.deel_hr.fact_hris_termination_steps
+    -- if prod -- analytics.deel_hr.fact_hris_termination_steps
     ;;
 
   dimension: action {

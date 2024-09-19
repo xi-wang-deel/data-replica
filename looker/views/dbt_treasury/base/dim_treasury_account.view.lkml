@@ -1,7 +1,7 @@
 view: dim_treasury_account {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_treasury.dim_treasury_account
-    -- if prod -- analytics.dbt_treasury.dim_treasury_account
+    -- if dev -- dev_analytics.treasury.dim_treasury_account
+    -- if prod -- analytics.treasury.dim_treasury_account
     ;;
 
 ##################

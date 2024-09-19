@@ -1,7 +1,7 @@
 view: sorted_expenses {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_sorted_public.sorted_expenses
-    -- if prod -- analytics.dbt_sorted_public.sorted_expenses
+    -- if dev -- dev_analytics.sorted.sorted_expenses
+    -- if prod -- analytics.sorted.sorted_expenses
     ;;
 
   dimension: business_id {

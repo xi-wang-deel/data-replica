@@ -1,7 +1,7 @@
 view: fact_peo_user_events_pivoted {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_peo.fact_peo_user_events_pivoted
-   -- if prod -- analytics.dbt_deel_peo.fact_peo_user_events_pivoted
+   -- if dev -- dev_analytics.peo.fact_peo_user_events_pivoted
+   -- if prod -- analytics.peo.fact_peo_user_events_pivoted
    ;;
 
 ##################

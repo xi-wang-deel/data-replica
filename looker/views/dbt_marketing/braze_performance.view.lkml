@@ -1,7 +1,7 @@
 view: braze_performance {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_marketing.braze_performance
-   -- if prod -- analytics.dbt_marketing.braze_performance
+   -- if dev -- dev_analytics.marketing.braze_performance
+   -- if prod -- analytics.marketing.braze_performance
    ;;
 
 ##################

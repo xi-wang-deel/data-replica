@@ -1,8 +1,8 @@
 view: sorted_activity_history {
   view_label: "Sorted Stripe Activity History"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_stripe_sorted.sorted_activity_history
-    -- if prod -- analytics.dbt_stripe_sorted.sorted_activity_history
+    -- if dev -- dev_analytics.sorted.sorted_activity_history
+    -- if prod -- analytics.sorted.sorted_activity_history
     ;;
 
   dimension: application_fee_percent {

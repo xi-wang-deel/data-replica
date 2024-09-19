@@ -26,8 +26,8 @@ view: contract_terminations {
             ic_termination_letter_signed_at as termination_letter_signed_at,
             ic_termination_letter_created_at as termination_letter_created_at
         from
-        -- if dev -- dev_analytics.dbt_contracts.fact_contract_terminations
-        -- if prod -- analytics.dbt_contracts.fact_contract_terminations
+        -- if dev -- dev_analytics.core.fact_contract_terminations
+        -- if prod -- analytics.core.fact_contract_terminations
         where contract_type_main = 'ic'
         ;;
   }

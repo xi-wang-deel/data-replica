@@ -1,7 +1,7 @@
 view: fact_eor_revenues {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_revenue.fact_eor_revenues
-    -- if prod -- analytics.dbt_revenue.fact_eor_revenues
+    -- if dev -- dev_analytics.revenue.fact_eor_revenues
+    -- if prod -- analytics.revenue.fact_eor_revenues
     ;;
 
 

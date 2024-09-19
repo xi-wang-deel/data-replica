@@ -1,7 +1,7 @@
 view: prism_resource_requests {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_peo.prism_resource_requests
-   -- if prod -- analytics.dbt_deel_peo.prism_resource_requests
+   -- if dev -- dev_analytics.peo.prism_resource_requests
+   -- if prod -- analytics.peo.prism_resource_requests
    ;;
 
 ##################

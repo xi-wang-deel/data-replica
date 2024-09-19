@@ -1,7 +1,7 @@
 view: dim_csat_sub_flows {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.dim_csat_sub_flows
-    -- if prod -- analytics.dbt_product.dim_csat_sub_flows
+    -- if dev -- dev_analytics.core.dim_csat_sub_flows
+    -- if prod -- analytics.core.dim_csat_sub_flows
     ;;
 
   dimension: onboarding_set_a_withdrawal_method_bad_rating {

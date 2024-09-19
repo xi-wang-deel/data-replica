@@ -1,7 +1,7 @@
 view: eor_equity_profile_activity {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_extra.eor_equity_profile_activity
-   -- if prod -- analytics.dbt_deel_extra.eor_equity_profile_activity
+   -- if dev -- dev_analytics.extras.eor_equity_profile_activity
+   -- if prod -- analytics.extras.eor_equity_profile_activity
    ;;
 
 ##################

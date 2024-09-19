@@ -5,8 +5,8 @@ access_grant: can_access_pii_data {
 
 view: dim_profile {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.dim_profile
-    -- if prod -- analytics.dbt_postgres_rds.dim_profile
+    -- if dev -- dev_analytics.core.dim_profile
+    -- if prod -- analytics.core.dim_profile
     ;;
 
   dimension: age {

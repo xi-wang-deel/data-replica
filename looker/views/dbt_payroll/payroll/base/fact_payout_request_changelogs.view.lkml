@@ -1,8 +1,8 @@
 view: fact_payout_request_changelogs {
   label: "fact_payout_request_changelogs"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_payout_request_changelogs
-   -- if prod -- analytics.dbt_payroll.fact_payout_request_changelogs
+   -- if dev -- dev_analytics.payroll.fact_payout_request_changelogs
+   -- if prod -- analytics.payroll.fact_payout_request_changelogs
    ;;
 
 ##################

@@ -1,8 +1,8 @@
 view: fact_payout_packages {
   label: "payroll"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_payout_packages
-   -- if prod -- analytics.dbt_payroll.fact_payout_packages
+   -- if dev -- dev_analytics.payroll.fact_payout_packages
+   -- if prod -- analytics.payroll.fact_payout_packages
    ;;
 
 ##################

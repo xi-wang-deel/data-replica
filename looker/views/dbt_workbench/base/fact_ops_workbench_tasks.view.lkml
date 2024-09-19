@@ -1,7 +1,7 @@
 view: fact_ops_workbench_tasks {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_ops_workbench.fact_ops_workbench_tasks
-    -- if prod -- analytics.dbt_deel_ops_workbench.fact_ops_workbench_tasks
+    -- if dev -- dev_analytics.ops_workbench.fact_ops_workbench_tasks
+    -- if prod -- analytics.ops_workbench.fact_ops_workbench_tasks
     ;;
 
 ## Owner: Bohdan Karasov

@@ -1,7 +1,7 @@
 view: zd_jira_links {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__jira_links
-    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__jira_links
+    -- if dev -- dev_analytics.zendesk.zendesk_support_deel__jira_links
+    -- if prod -- analytics.zendesk.zendesk_support_deel__jira_links
     ;;
 ##################
 #---VIEW ADMIN---#

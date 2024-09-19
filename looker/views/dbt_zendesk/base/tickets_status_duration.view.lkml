@@ -1,7 +1,7 @@
 view: tickets_status_duration {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__tickets_status_duration
-    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__tickets_status_duration
+    -- if dev -- dev_analytics.zendesk.zendesk_support_deel__tickets_status_duration
+    -- if prod -- analytics.zendesk.zendesk_support_deel__tickets_status_duration
     ;;
 
 ##################

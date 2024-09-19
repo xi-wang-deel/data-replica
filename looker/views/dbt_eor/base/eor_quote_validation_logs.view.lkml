@@ -1,7 +1,7 @@
 view: eor_quote_validation_logs {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.eor_quote_validation_logs
-    -- if prod -- analytics.dbt_eor.eor_quote_validation_logs
+    -- if dev -- dev_analytics.eor.eor_quote_validation_logs
+    -- if prod -- analytics.eor.eor_quote_validation_logs
     ;;
 
 ##################
@@ -295,7 +295,7 @@ view: eor_quote_validation_logs_cte {
       SELECT
         concat(client_profile_id,employee_name,to_date(created_at)) as concat,
         COUNT(*) AS frequency
-      FROM analytics.dbt_eor.eor_quote_validation_logs
+      FROM analytics.eor.eor_quote_validation_logs
       GROUP BY 1 ;;
   }
 

@@ -1,7 +1,7 @@
 view: total_products_per_organization {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.total_products_per_organization
-    -- if prod -- analytics.dbt_product.total_products_per_organization
+    -- if dev -- dev_analytics.onboarding.total_products_per_organization
+    -- if prod -- analytics.onboarding.total_products_per_organization
     ;;
 
   dimension: organization_id {

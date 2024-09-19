@@ -1,7 +1,7 @@
 view: dim_eor_contracts {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.dim_eor_contracts
-    -- if prod -- analytics.dbt_eor.dim_eor_contracts
+    -- if dev -- dev_analytics.eor.dim_eor_contracts
+    -- if prod -- analytics.eor.dim_eor_contracts
     ;;
 
 ##################

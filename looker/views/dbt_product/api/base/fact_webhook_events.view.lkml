@@ -1,7 +1,7 @@
 view: fact_webhook_events {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_api.fact_webhook_events
-   -- if prod -- analytics.dbt_deel_api.fact_webhook_events
+   -- if dev -- dev_analytics.connectivity.fact_webhook_events
+   -- if prod -- analytics.connectivity.fact_webhook_events
    ;;
 
 ##################

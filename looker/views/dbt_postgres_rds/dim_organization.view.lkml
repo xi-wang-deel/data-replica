@@ -4,8 +4,8 @@ view: dim_organization {
     sql:
         select *
         from
-        -- if dev -- dev_analytics.dbt_postgres_rds.dim_organization
-        -- if prod -- analytics.dbt_postgres_rds.dim_organization
+        -- if dev -- dev_analytics.core.dim_organization
+        -- if prod -- analytics.core.dim_organization
 
         where
             total_contracts_ever > 0  -- in BI show only organizations with at least 1 contract or SF account
@@ -2506,8 +2506,8 @@ view: org_with_clv {
       select
         org.organization_id,
         avg_usd_12
-      from analytics.dbt_postgres_rds.dim_organization org
-      left join analytics.dbt_revenue.dim_customer_lifetime_value clv
+      from analytics.core.dim_organization org
+      left join analytics.revenue.dim_customer_lifetime_value clv
         on org.company_size_segment = clv.company_size_segment
 
       ;;

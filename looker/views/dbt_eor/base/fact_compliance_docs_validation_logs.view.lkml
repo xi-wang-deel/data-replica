@@ -1,7 +1,7 @@
 view: fact_compliance_docs_validation_logs {
 sql_table_name:
-   -- if dev -- dev_analytics.dbt_eor.fact_compliance_docs_validation_logs
-   -- if prod -- analytics.dbt_eor.fact_compliance_docs_validation_logs
+   -- if dev -- dev_analytics.eor.fact_compliance_docs_validation_logs
+   -- if prod -- analytics.eor.fact_compliance_docs_validation_logs
    ;;
 
 ##################

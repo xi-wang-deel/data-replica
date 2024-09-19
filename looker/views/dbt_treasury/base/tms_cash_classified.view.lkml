@@ -1,7 +1,7 @@
 view: tms_cash_classified {
 sql_table_name:
--- if dev -- dev_analytics.dbt_treasury.tms_cash_classified
--- if prod -- analytics.dbt_treasury.tms_cash_classified
+-- if dev -- dev_analytics.treasury.tms_cash_classified
+-- if prod -- analytics.treasury.tms_cash_classified
 ;;
 
 ##################

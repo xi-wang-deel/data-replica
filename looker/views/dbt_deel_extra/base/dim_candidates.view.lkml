@@ -1,7 +1,7 @@
 view: dim_candidates {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_extra.dim_candidates
-   -- if prod -- analytics.dbt_deel_extra.dim_candidates
+   -- if dev -- dev_analytics.extras.dim_candidates
+   -- if prod -- analytics.extras.dim_candidates
    ;;
 
 ##################

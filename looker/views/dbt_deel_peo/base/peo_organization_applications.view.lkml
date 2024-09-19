@@ -1,7 +1,7 @@
 view: peo_organization_applications {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_peo.peo_organization_applications
-   -- if prod -- analytics.dbt_deel_peo.peo_organization_applications
+   -- if dev -- dev_analytics.peo.peo_organization_applications
+   -- if prod -- analytics.peo.peo_organization_applications
    ;;
 
 ##################

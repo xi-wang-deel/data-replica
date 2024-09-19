@@ -1,7 +1,7 @@
 view: prepaid_billing_client_contracts {
-  sql_table_name:
-   -- if dev -- dev_analytics.dbt_payments.prepaid_billing_client_contracts
-   -- if prod -- analytics.dbt_payments.prepaid_billing_client_contracts
+payments
+   -- if dev -- dev_analytics.payments.prepaid_billing_client_contracts
+   -- if prod -- analytics.payments.prepaid_billing_client_contracts
    ;;
 
 ##################

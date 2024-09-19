@@ -1,7 +1,7 @@
 view: fact_peo_contract_changelog {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_peo.fact_peo_contract_changelog
-   -- if prod -- analytics.dbt_deel_peo.fact_peo_contract_changelog
+   -- if dev -- dev_analytics.peo.fact_peo_contract_changelog
+   -- if prod -- analytics.peo.fact_peo_contract_changelog
    ;;
 
 ##################

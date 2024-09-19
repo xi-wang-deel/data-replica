@@ -1,7 +1,7 @@
 view: dim_revenue_stream {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_revenue.dim_revenue_stream
-    -- if prod -- analytics.dbt_revenue.dim_revenue_stream
+    -- if dev -- dev_analytics.revenue.dim_revenue_stream
+    -- if prod -- analytics.revenue.dim_revenue_stream
     ;;
 
 

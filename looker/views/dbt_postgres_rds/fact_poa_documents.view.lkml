@@ -1,7 +1,7 @@
 view: fact_poa_documents {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.fact_poa_documents
-    -- if prod -- analytics.dbt_postgres_rds.fact_poa_documents
+    -- if dev -- dev_analytics.onboarding.fact_poa_documents
+    -- if prod -- analytics.onboarding.fact_poa_documents
     ;;
 
   dimension: content_type {

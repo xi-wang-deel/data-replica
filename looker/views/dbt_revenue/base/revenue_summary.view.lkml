@@ -1,7 +1,7 @@
 view: revenue_summary {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_revenue.revenue_summary
-    -- if prod -- analytics.dbt_revenue.revenue_summary
+    -- if dev -- dev_analytics.revenue.revenue_summary
+    -- if prod -- analytics.revenue.revenue_summary
     ;;
 
   ##################

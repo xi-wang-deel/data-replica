@@ -1,7 +1,7 @@
 view: deel_mobility_quote_line_items {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_mobility.deel_mobility_quote_line_items
-        -- if prod -- analytics.dbt_mobility.deel_mobility_quote_line_items
+        -- if dev -- dev_analytics.mobility.deel_mobility_quote_line_items
+        -- if prod -- analytics.mobility.deel_mobility_quote_line_items
     ;;
 
   dimension: quote_item_id {

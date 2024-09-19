@@ -1,7 +1,7 @@
 view: airflow_runs_daily {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_admin.airflow_runs_daily
-    -- if prod -- analytics.dbt_admin.airflow_runs_daily
+    -- if dev -- dev_analytics.data_internal.airflow_runs_daily
+    -- if prod -- analytics.data_internal.airflow_runs_daily
     ;;
 
 ##################

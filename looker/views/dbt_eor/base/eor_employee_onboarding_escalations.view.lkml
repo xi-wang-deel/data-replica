@@ -1,7 +1,7 @@
 view: eor_employee_onboarding_escalations {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_eor_experience.eor_employee_onboarding_escalations
-    -- if prod -- analytics.dbt_deel_eor_experience.eor_employee_onboarding_escalations
+    -- if dev -- dev_analytics.eor.eor_employee_onboarding_escalations
+    -- if prod -- analytics.eor.eor_employee_onboarding_escalations
     ;;
 
 ##################

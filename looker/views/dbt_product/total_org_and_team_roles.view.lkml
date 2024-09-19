@@ -1,7 +1,7 @@
 view: total_org_and_team_roles {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.fact_role_tier_summary
-    -- if prod -- analytics.dbt_product.fact_role_tier_summary
+    -- if dev -- dev_analytics.platform.fact_role_tier_summary
+    -- if prod -- analytics.platform.fact_role_tier_summary
     ;;
     
   dimension: role {

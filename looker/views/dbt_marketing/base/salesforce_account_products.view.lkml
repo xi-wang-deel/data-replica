@@ -1,7 +1,7 @@
 view: salesforce_account_products {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_marketing.salesforce_account_products
-   -- if prod -- analytics.dbt_marketing.salesforce_account_products
+   -- if dev -- dev_analytics.salesforce.salesforce_account_products
+   -- if prod -- analytics.salesforce.salesforce_account_products
    ;;
 
 ##################

@@ -2,8 +2,8 @@ include: "organizations.view.lkml"
 
 view: organizations {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__organizations
-    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__organizations
+    -- if dev -- dev_analytics.zendesk.zendesk_support_deel__organizations
+    -- if prod -- analytics.zendesk.zendesk_support_deel__organizations
     ;;
 ##################
 #---VIEW ADMIN---#

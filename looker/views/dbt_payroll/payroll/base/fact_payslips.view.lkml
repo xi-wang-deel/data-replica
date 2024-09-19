@@ -5,8 +5,8 @@ access_grant: can_access_pii_data {
 
 view: fact_payslips {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.fact_payslips
-    -- if prod -- analytics.dbt_payroll.fact_payslips
+    -- if dev -- dev_analytics.payroll.fact_payslips
+    -- if prod -- analytics.payroll.fact_payslips
     ;;
 
   dimension: payslip_id {

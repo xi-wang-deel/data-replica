@@ -1,7 +1,7 @@
 view: shield_agreement_data {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_shield.shield_agreement_data
-    -- if prod -- analytics.dbt_deel_shield.shield_agreement_data
+    -- if dev -- dev_analytics.shield.shield_agreement_data
+    -- if prod -- analytics.shield.shield_agreement_data
     ;;
 
   dimension: agreement_id {

@@ -1,7 +1,7 @@
 view: snowflake_account_usage_daily {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_admin.snowflake_account_usage_daily
-    -- if prod -- analytics.dbt_admin.snowflake_account_usage_daily
+    -- if dev -- dev_analytics.data_internal.snowflake_account_usage_daily
+    -- if prod -- analytics.data_internal.snowflake_account_usage_daily
     ;;
 
 ##################

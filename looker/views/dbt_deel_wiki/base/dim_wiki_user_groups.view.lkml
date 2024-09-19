@@ -1,7 +1,7 @@
 view: dim_wiki_user_groups {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_wiki.dim_wiki_user_groups
-   -- if prod -- analytics.dbt_deel_wiki.dim_wiki_user_groups
+   -- if dev -- dev_analytics.deel_wiki.dim_wiki_user_groups
+   -- if prod -- analytics.deel_wiki.dim_wiki_user_groups
    ;;
 
 ##################

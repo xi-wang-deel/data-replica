@@ -1,7 +1,7 @@
 view: fact_gp_integration_metrics {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_integrations.fact_gp_integration_metrics
-   -- if prod -- analytics.dbt_deel_integrations.fact_gp_integration_metrics
+   -- if dev -- dev_analytics.connectivity.fact_gp_integration_metrics
+   -- if prod -- analytics.connectivity.fact_gp_integration_metrics
    ;;
 
 ##################

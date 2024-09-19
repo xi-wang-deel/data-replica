@@ -1,7 +1,7 @@
 view: fact_integration_survey_answers {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.fact_integration_survey_answers
-    -- if prod -- analytics.dbt_product.fact_integration_survey_answers
+    -- if dev -- dev_analytics.onboarding.fact_integration_survey_answers
+    -- if prod -- analytics.onboarding.fact_integration_survey_answers
     ;;
 
   dimension: answer_id {

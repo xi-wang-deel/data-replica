@@ -1,7 +1,7 @@
 view: salesforce_opportunity_line_items {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.salesforce_opportunity_line_items
-    -- if prod -- analytics.dbt_marketing.salesforce_opportunity_line_items
+    -- if dev -- dev_analytics.salesforce.salesforce_opportunity_line_items
+    -- if prod -- analytics.salesforce.salesforce_opportunity_line_items
     ;;
 
   dimension: line_item_country_name {

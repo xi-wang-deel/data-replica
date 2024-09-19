@@ -1,7 +1,7 @@
 view: shield_approvals {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_shield.shield_approvals
-   -- if prod -- analytics.dbt_deel_shield.shield_approvals
+   -- if dev -- dev_analytics.shield.shield_approvals
+   -- if prod -- analytics.shield.shield_approvals
    ;;
 
 ##################

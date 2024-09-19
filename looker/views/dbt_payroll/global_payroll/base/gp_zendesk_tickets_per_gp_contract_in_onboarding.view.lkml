@@ -13,14 +13,14 @@ view: gp_zendesk_tickets_per_gp_contract_in_onboarding {
               employment_id,
               date_trunc(month, contract_created_at)::date as month_created,
               coalesce(date_trunc(month, onboarding_completed_at), current_date)::date as month_onboarded
-          from analytics.dbt_payroll.dim_gp_employments
+          from analytics.payroll.dim_gp_employments
       ),
 
       zd_tickets as (
           select
               date_trunc(month, created_at) as month,
               count(distinct ticket_id) as count_tickets
-          from analytics.dbt_zendesk_support.zendesk_support_deel__tickets
+          from analytics.zendesk.zendesk_support_deel__tickets
           where last_chat_load_root_cause ilike '%global_payroll%'
           group by 1
       )

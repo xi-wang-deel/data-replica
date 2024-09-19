@@ -1,7 +1,7 @@
 view: fact_invoices_payment_cycles {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_invoices.fact_invoices_payment_cycles
-    -- if prod -- analytics.dbt_invoices.fact_invoices_payment_cycles
+    -- if dev -- dev_analytics.payments.fact_invoices_payment_cycles
+    -- if prod -- analytics.payments.fact_invoices_payment_cycles
     ;;
 
   dimension: invoice_id {

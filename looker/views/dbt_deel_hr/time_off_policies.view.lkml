@@ -1,7 +1,7 @@
 view: time_off_policies {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_time_off.time_off_policies
-    -- if prod -- analytics.dbt_deel_time_off.time_off_policies
+    -- if dev -- dev_analytics.deel_hr.time_off_policies
+    -- if prod -- analytics.deel_hr.time_off_policies
     ;;
 
   parameter: timeframe_picker {

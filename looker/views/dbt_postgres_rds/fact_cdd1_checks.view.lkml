@@ -1,7 +1,7 @@
 view: fact_cdd1_checks {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.fact_cdd1_checks
-    -- if prod -- analytics.dbt_postgres_rds.fact_cdd1_checks
+    -- if dev -- dev_analytics.onboarding.fact_cdd1_checks
+    -- if prod -- analytics.onboarding.fact_cdd1_checks
     ;;
 
   dimension: cdd1_check_id {

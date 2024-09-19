@@ -1,7 +1,7 @@
 view: dim_card_addresses {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_cards.dim_card_addresses
-    -- if prod -- analytics.dbt_deel_cards.dim_card_addresses
+    -- if dev -- dev_analytics.deel_cards.dim_card_addresses
+    -- if prod -- analytics.deel_cards.dim_card_addresses
     ;;
 
   dimension: address1 {

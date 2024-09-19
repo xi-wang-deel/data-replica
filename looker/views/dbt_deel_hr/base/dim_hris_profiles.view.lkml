@@ -1,7 +1,7 @@
 view: dim_hris_profiles {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_core.dim_hris_profiles
-   -- if prod -- analytics.dbt_core.dim_hris_profiles
+   -- if dev -- dev_analytics.core.dim_hris_profiles
+   -- if prod -- analytics.core.dim_hris_profiles
    ;;
 
 ##################

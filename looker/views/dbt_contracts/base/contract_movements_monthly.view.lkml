@@ -1,7 +1,7 @@
 view: contract_movements_monthly {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_contracts.contract_movements_monthly
-    -- if prod -- analytics.dbt_contracts.contract_movements_monthly
+    -- if dev -- dev_analytics.core.contract_movements_monthly
+    -- if prod -- analytics.core.contract_movements_monthly
     ;;
 
 ##################

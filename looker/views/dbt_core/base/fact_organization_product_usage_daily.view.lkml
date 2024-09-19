@@ -1,7 +1,7 @@
 view: fact_organization_product_usage_daily {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_core.fact_organization_product_usage_daily
-   -- if prod -- analytics.dbt_core.fact_organization_product_usage_daily
+   -- if dev -- dev_analytics.core.fact_organization_product_usage_daily
+   -- if prod -- analytics.core.fact_organization_product_usage_daily
    ;;
 
 ##################

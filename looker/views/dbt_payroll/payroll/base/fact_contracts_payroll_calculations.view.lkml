@@ -1,8 +1,8 @@
 view: fact_contracts_payroll_calculations {
   label: "fact_contracts_payroll_calculations"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_contracts_payroll_calculations
-   -- if prod -- analytics.dbt_payroll.fact_contracts_payroll_calculations
+   -- if dev -- dev_analytics.payroll.fact_contracts_payroll_calculations
+   -- if prod -- analytics.payroll.fact_contracts_payroll_calculations
    ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: intercompany_transactions {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_finance.fintech_intercompany_transactions
-    -- if prod -- analytics.dbt_finance.fintech_intercompany_transactions
+    -- if dev -- dev_analytics.finance.fintech_intercompany_transactions
+    -- if prod -- analytics.finance.fintech_intercompany_transactions
     ;;
 
 ##################

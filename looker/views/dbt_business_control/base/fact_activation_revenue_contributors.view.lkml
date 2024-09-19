@@ -1,7 +1,7 @@
 view: fact_activation_revenue_contributors {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_business_control.fact_activation_revenue_contributors
-    -- if prod -- analytics.dbt_business_control.fact_activation_revenue_contributors
+    -- if dev -- dev_analytics.business_control.fact_activation_revenue_contributors
+    -- if prod -- analytics.business_control.fact_activation_revenue_contributors
     ;;
 
   ##################

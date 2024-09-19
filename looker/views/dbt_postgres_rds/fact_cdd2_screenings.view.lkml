@@ -1,7 +1,7 @@
 view: fact_cdd2_screenings {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.fact_cdd2_screenings
-    -- if prod -- analytics.dbt_postgres_rds.fact_cdd2_screenings
+    -- if dev -- dev_analytics.onboarding.fact_cdd2_screenings
+    -- if prod -- analytics.onboarding.fact_cdd2_screenings
     ;;
 
   dimension: client_contractor_relationship {

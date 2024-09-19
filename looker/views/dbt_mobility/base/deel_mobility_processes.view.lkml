@@ -1,7 +1,7 @@
 view: deel_mobility_processes {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_mobility.deel_mobility_processes
-   -- if prod -- analytics.dbt_mobility.deel_mobility_processes
+   -- if dev -- dev_analytics.mobility.deel_mobility_processes
+   -- if prod -- analytics.mobility.deel_mobility_processes
    ;;
 
 ##################

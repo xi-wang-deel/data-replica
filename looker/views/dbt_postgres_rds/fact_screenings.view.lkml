@@ -1,7 +1,7 @@
 view: fact_screenings {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.fact_screenings
-    -- if prod -- analytics.dbt_postgres_rds.fact_screenings
+    -- if dev -- dev_analytics.onboarding.fact_screenings
+    -- if prod -- analytics.onboarding.fact_screenings
     ;;
 
   dimension_group: created {

@@ -11,8 +11,8 @@
 
 view: fact_combined_background_checks {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.fact_combined_background_checks
-    -- if prod -- analytics.dbt_product.fact_combined_background_checks
+    -- if dev -- dev_analytics.onboarding.fact_combined_background_checks
+    -- if prod -- analytics.onboarding.fact_combined_background_checks
     ;;
 
 #}

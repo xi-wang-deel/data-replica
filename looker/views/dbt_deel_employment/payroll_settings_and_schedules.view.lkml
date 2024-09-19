@@ -1,7 +1,7 @@
 view: payroll_settings_and_schedules {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.payroll_settings_and_schedules
-    -- if prod -- analytics.dbt_payroll.payroll_settings_and_schedules
+    -- if dev -- dev_analytics.payroll.payroll_settings_and_schedules
+    -- if prod -- analytics.payroll.payroll_settings_and_schedules
     ;;
 
 ## Owner: Maciej Szturo

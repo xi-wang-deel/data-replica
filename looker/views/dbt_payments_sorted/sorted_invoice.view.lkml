@@ -1,7 +1,7 @@
 view: sorted_invoice {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_stripe_sorted.sorted_invoice
-    -- if prod -- analytics.dbt_stripe_sorted.sorted_invoice
+    -- if dev -- dev_analytics.sorted.sorted_invoice
+    -- if prod -- analytics.sorted.sorted_invoice
     ;;
 
   dimension: invoice_id {

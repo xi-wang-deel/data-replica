@@ -1,7 +1,7 @@
 view: dpa_activity {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_extra.dpa_agreement_activity
-    -- if prod -- analytics.dbt_deel_extra.dpa_agreement_activity
+    -- if dev -- dev_analytics.extras.dpa_agreement_activity
+    -- if prod -- analytics.extras.dpa_agreement_activity
     ;;
 
 set: details {

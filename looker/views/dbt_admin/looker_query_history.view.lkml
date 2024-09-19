@@ -1,7 +1,7 @@
 view: looker_query_history {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_admin.looker_query_history
-   -- if prod -- analytics.dbt_admin.looker_query_history
+   -- if dev -- dev_analytics.data_internal.looker_query_history
+   -- if prod -- analytics.data_internal.looker_query_history
    ;;
 
 ##################

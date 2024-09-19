@@ -1,8 +1,8 @@
 view: fact_payroll_cycles {
   label: "Fact Payroll Cycles"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.fact_payroll_cycles
-    -- if prod -- analytics.dbt_payroll.fact_payroll_cycles
+    -- if dev -- dev_analytics.payroll.fact_payroll_cycles
+    -- if prod -- analytics.payroll.fact_payroll_cycles
     ;;
 
 ##################

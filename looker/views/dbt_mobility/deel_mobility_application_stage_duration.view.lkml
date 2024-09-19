@@ -1,7 +1,7 @@
 view: deel_mobility_application_stage_duration {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_mobility.deel_mobility_application_stage_duration
-        -- if prod -- analytics.dbt_mobility.deel_mobility_application_stage_duration
+        -- if dev -- dev_analytics.mobility.deel_mobility_application_stage_duration
+        -- if prod -- analytics.mobility.deel_mobility_application_stage_duration
     ;;
 ######## DIMENSIONS ###################################
 dimension: unique_key {

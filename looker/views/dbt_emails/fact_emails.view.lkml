@@ -1,7 +1,7 @@
 view: fact_emails {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_emails.fact_emails
-    -- if prod -- analytics.dbt_emails.fact_emails
+    -- if dev -- dev_analytics.platform.fact_emails
+    -- if prod -- analytics.platform.fact_emails
     ;;
 
   dimension: email_address {

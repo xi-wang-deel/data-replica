@@ -1,7 +1,7 @@
 view: fivetran_destination_usage_monthly {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_admin.fivetran_destination_usage_monthly
-    -- if prod -- analytics.dbt_admin.fivetran_destination_usage_monthly
+    -- if dev -- dev_analytics.data_internal.fivetran_destination_usage_monthly
+    -- if prod -- analytics.data_internal.fivetran_destination_usage_monthly
     ;;
 
 ##################

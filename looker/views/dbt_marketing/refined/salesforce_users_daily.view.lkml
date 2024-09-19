@@ -2,7 +2,7 @@ include: "/looker/views/dbt_marketing/base/salesforce_users.view.lkml"
 
 view: salesforce_users_daily {
   extends: [salesforce_users]
-  sql_table_name: "DBT_MARKETING"."SALESFORCE_USERS_DAILY" ;;
+  sql_table_name: "SALESFORCE"."SALESFORCE_USERS_DAILY" ;;
 
 
   dimension_group: partition {

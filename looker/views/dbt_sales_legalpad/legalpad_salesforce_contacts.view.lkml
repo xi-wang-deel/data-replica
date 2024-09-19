@@ -1,7 +1,7 @@
 view: legalpad_salesforce_contacts {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_sales_legalpad.legalpad_salesforce_contacts
-    -- if prod -- analytics.dbt_sales_legalpad.legalpad_salesforce_contacts
+    -- if dev -- dev_analytics.mobility.legalpad_salesforce_contacts
+    -- if prod -- analytics.mobility.legalpad_salesforce_contacts
     ;;
 
   dimension: accelerator_program {

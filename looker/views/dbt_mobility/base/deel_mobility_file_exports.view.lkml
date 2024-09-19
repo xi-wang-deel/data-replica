@@ -1,7 +1,7 @@
 view: deel_mobility_file_exports {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_mobility.deel_mobility_file_exports
-   -- if prod -- analytics.dbt_mobility.deel_mobility_file_exports
+   -- if dev -- dev_analytics.mobility.deel_mobility_file_exports
+   -- if prod -- analytics.mobility.deel_mobility_file_exports
    ;;
 
 ##################

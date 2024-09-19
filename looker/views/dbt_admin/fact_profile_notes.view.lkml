@@ -1,7 +1,7 @@
 view: fact_profile_notes {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_admin.fact_profile_notes
-    -- if prod -- analytics.dbt_admin.fact_profile_notes
+    -- if dev -- dev_analytics.core.fact_profile_notes
+    -- if prod -- analytics.core.fact_profile_notes
     ;;
   drill_fields: [id]
 

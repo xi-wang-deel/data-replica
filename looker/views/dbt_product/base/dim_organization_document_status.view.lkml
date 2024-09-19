@@ -1,7 +1,7 @@
 view: dim_organization_document_status {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.dim_organization_document_status
-    -- if prod -- analytics.dbt_product.dim_organization_document_status
+    -- if dev -- dev_analytics.onboarding.dim_organization_document_status
+    -- if prod -- analytics.onboarding.dim_organization_document_status
     ;;
 
 ##################

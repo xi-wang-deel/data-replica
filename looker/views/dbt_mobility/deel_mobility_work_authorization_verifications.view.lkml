@@ -1,7 +1,7 @@
 view: deel_mobility_work_authorization_verifications {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_mobility.deel_mobility_work_authorization_verifications
-        -- if prod -- analytics.dbt_mobility.deel_mobility_work_authorization_verifications
+        -- if dev -- dev_analytics.mobility.deel_mobility_work_authorization_verifications
+        -- if prod -- analytics.mobility.deel_mobility_work_authorization_verifications
     ;;
 
   drill_fields: [id]

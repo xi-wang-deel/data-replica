@@ -1,7 +1,7 @@
 view: vitally_notes_api {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_success.vitally_notes_api
-    -- if prod -- analytics.dbt_success.vitally_notes_api
+    -- if dev -- dev_analytics.customer_success.vitally_notes_api
+    -- if prod -- analytics.customer_success.vitally_notes_api
     ;;
 
   dimension: note_assignee_email {

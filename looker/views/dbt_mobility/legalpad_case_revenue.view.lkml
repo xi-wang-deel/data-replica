@@ -1,7 +1,7 @@
 view: legalpad_case_revenue {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_mobility.legalpad_case_revenue
-        -- if prod -- analytics.dbt_mobility.legalpad_case_revenue
+        -- if dev -- dev_analytics.mobility.legalpad_case_revenue
+        -- if prod -- analytics.mobility.legalpad_case_revenue
     ;;
 
   dimension_group: case_create {

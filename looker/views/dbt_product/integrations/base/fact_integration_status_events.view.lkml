@@ -1,7 +1,7 @@
 view: fact_integration_status_events {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_integrations.fact_integration_status_events
-   -- if prod -- analytics.dbt_deel_integrations.fact_integration_status_events
+   -- if dev -- dev_analytics.connectivity.fact_integration_status_events
+   -- if prod -- analytics.connectivity.fact_integration_status_events
    ;;
 
 ##################

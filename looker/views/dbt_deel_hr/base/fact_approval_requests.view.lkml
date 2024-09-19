@@ -1,7 +1,7 @@
 view: fact_approval_requests {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_hr.fact_approval_requests
-   -- if prod -- analytics.dbt_deel_hr.fact_approval_requests
+   -- if dev -- dev_analytics.deel_hr.fact_approval_requests
+   -- if prod -- analytics.deel_hr.fact_approval_requests
    ;;
 
 ##################

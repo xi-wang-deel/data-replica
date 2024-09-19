@@ -1,7 +1,7 @@
 view: dim_email_notification_settings {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.dim_email_notification_settings
-    -- if prod -- analytics.dbt_product.dim_email_notification_settings
+    -- if dev -- dev_analytics.platform.dim_email_notification_settings
+    -- if prod -- analytics.platform.dim_email_notification_settings
     ;;
 
 ##################

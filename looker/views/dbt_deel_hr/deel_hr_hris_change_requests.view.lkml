@@ -1,7 +1,7 @@
 view: deel_hr_hris_change_requests {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_hris_change_requests
-    -- if prod -- analytics.dbt_deel_hr.deel_hr_hris_change_requests
+    -- if dev -- dev_analytics.deel_hr.deel_hr_hris_change_requests
+    -- if prod -- analytics.deel_hr.deel_hr_hris_change_requests
     ;;
 
   dimension_group: created {

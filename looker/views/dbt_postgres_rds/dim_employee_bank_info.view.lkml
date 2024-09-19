@@ -1,7 +1,7 @@
 view: dim_employee_bank_info {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.dim_employee_bank_info
-    -- if prod -- analytics.dbt_postgres_rds.dim_employee_bank_info
+    -- if dev -- dev_analytics.core.dim_employee_bank_info
+    -- if prod -- analytics.core.dim_employee_bank_info
     ;;
 
   dimension: account_number {

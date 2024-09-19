@@ -1,7 +1,7 @@
 view: eor_redline_requests {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_eor_experience.eor_redline_requests
-    -- if prod -- analytics.dbt_deel_eor_experience.eor_redline_requests
+    -- if dev -- dev_analytics.eor.eor_redline_requests
+    -- if prod -- analytics.eor.eor_redline_requests
     ;;
 
   dimension_group: cancellation {

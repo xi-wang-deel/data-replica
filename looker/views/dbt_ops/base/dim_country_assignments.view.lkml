@@ -1,7 +1,7 @@
 view: dim_country_assignments {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_ops.dim_country_assignments
-   -- if prod -- analytics.dbt_ops.dim_country_assignments
+   -- if dev -- dev_analytics.ops.dim_country_assignments
+   -- if prod -- analytics.ops.dim_country_assignments
    ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: eor_monthly_checks {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_business_control.eor_monthly_checks
-        -- if prod -- analytics.dbt_business_control.eor_monthly_checks
+        -- if dev -- dev_analytics.business_control.eor_monthly_checks
+        -- if prod -- analytics.business_control.eor_monthly_checks
         ;;
 
     dimension_group: analyzed_month {

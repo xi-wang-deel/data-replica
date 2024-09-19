@@ -1,7 +1,7 @@
 view: fact_payment_rfis {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_payments.fact_payment_rfis
-        -- if prod -- analytics.dbt_payments.fact_payment_rfis
+        -- if dev -- dev_analytics.payments.fact_payment_rfis
+        -- if prod -- analytics.payments.fact_payment_rfis
     ;;
 
   dimension: deel_invoice_id {

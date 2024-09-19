@@ -1,8 +1,8 @@
 view: fact_pcc_tasks {
   label: "fact_pcc_tasks"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.fact_pcc_tasks
-    -- if prod -- analytics.dbt_payroll.fact_pcc_tasks
+    -- if dev -- dev_analytics.payroll.fact_pcc_tasks
+    -- if prod -- analytics.payroll.fact_pcc_tasks
     ;;
 
 ##################

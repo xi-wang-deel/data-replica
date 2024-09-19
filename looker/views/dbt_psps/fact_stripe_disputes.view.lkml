@@ -1,7 +1,7 @@
 view: fact_stripe_disputes {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_psps.fact_stripe_disputes
-    -- if prod -- analytics.dbt_psps.fact_stripe_disputes
+    -- if dev -- dev_analytics.payments.fact_stripe_disputes
+    -- if prod -- analytics.payments.fact_stripe_disputes
     ;;
 
   dimension: amount {

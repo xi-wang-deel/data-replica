@@ -1,7 +1,7 @@
 view: monthly_fintech_margin {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_finance.monthly_fintech_margin
-    -- if prod -- analytics.dbt_finance.monthly_fintech_margin
+    -- if dev -- dev_analytics.finance.monthly_fintech_margin
+    -- if prod -- analytics.finance.monthly_fintech_margin
     ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: fact_daily_digest_content {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_emails.fact_daily_digest_content
-   -- if prod -- analytics.dbt_emails.fact_daily_digest_content
+   -- if dev -- dev_analytics.platform.fact_daily_digest_content
+   -- if prod -- analytics.platform.fact_daily_digest_content
    ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: revenues {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_revenue.fact_revenues
-    -- if prod -- analytics.dbt_revenue.fact_revenues
+    -- if dev -- dev_analytics.revenue.fact_revenues
+    -- if prod -- analytics.revenue.fact_revenues
     ;;
 
   dimension: primary_key {

@@ -1,7 +1,7 @@
 view: vitally_projects_api {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_success.vitally_projects_api
-    -- if prod -- analytics.dbt_success.vitally_projects_api
+    -- if dev -- dev_analytics.customer_success.vitally_projects_api
+    -- if prod -- analytics.customer_success.vitally_projects_api
     ;;
 
   dimension: project_org_country_key {

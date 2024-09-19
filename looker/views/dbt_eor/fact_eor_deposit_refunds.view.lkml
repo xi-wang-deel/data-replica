@@ -1,7 +1,7 @@
 view: fact_eor_deposit_refunds {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.fact_eor_deposit_refunds
-    -- if prod -- analytics.dbt_eor.fact_eor_deposit_refunds
+    -- if dev -- dev_analytics.eor.fact_eor_deposit_refunds
+    -- if prod -- analytics.eor.fact_eor_deposit_refunds
     ;;
 
   dimension: amount {

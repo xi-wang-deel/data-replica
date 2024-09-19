@@ -1,7 +1,7 @@
 view: deposit_liabilities {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_finance.deposit_liabilities
-    -- if prod -- analytics.dbt_finance.deposit_liabilities
+    -- if dev -- dev_analytics.finance.deposit_liabilities
+    -- if prod -- analytics.finance.deposit_liabilities
     ;;
 
 ##################

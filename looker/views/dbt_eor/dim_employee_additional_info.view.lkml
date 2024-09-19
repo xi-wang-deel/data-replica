@@ -1,7 +1,7 @@
 view: dim_employee_contract_additional_info {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.dim_employee_contract_additional_info
-    -- if prod -- analytics.dbt_eor.dim_employee_contract_additional_info
+    -- if dev -- dev_analytics.eor.dim_employee_contract_additional_info
+    -- if prod -- analytics.eor.dim_employee_contract_additional_info
     ;;
 
   drill_fields: [detail*]

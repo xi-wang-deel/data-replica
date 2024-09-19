@@ -1,7 +1,7 @@
 view: dim_public_files {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_product.dim_public_files
-    -- if prod -- analytics.dbt_product.dim_public_files
+    -- if dev -- dev_analytics.onboarding.dim_public_files
+    -- if prod -- analytics.onboarding.dim_public_files
     ;;
 
 ##### DIMENSIONS #####

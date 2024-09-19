@@ -1,8 +1,8 @@
 view: fact_jira__daily_activity {
   label: "JIRA Daily Activity"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_jira.fact_jira__daily_activity
-    -- if prod -- analytics.dbt_jira.fact_jira__daily_activity
+    -- if dev -- dev_analytics.jira.fact_jira__daily_activity
+    -- if prod -- analytics.jira.fact_jira__daily_activity
     ;;
 ##################
 #---VIEW ADMIN---#

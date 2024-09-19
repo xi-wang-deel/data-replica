@@ -1,8 +1,8 @@
 view: dim_gp_general_ledger {
   label: "dim_gp_general_ledger"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.dim_gp_general_ledger
-    -- if prod -- analytics.dbt_payroll.dim_gp_general_ledger
+    -- if dev -- dev_analytics.payroll.dim_gp_general_ledger
+    -- if prod -- analytics.payroll.dim_gp_general_ledger
     ;;
 
 ##################

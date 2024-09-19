@@ -1,7 +1,7 @@
 view: fact_payment_cycle {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payments.fact_payment_cycle
-    -- if prod -- analytics.dbt_payments.fact_payment_cycle
+    -- if dev -- dev_analytics.payments.fact_payment_cycle
+    -- if prod -- analytics.payments.fact_payment_cycle
     ;;
 
   dimension: completed_by_amendment {

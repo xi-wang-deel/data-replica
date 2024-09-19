@@ -1,7 +1,7 @@
 view: hris_and_gp_contract_amendments {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_contracts.hris_and_gp_contract_amendments
-   -- if prod -- analytics.dbt_contracts.hris_and_gp_contract_amendments
+   -- if dev -- dev_analytics.contracts.hris_and_gp_contract_amendments
+   -- if prod -- analytics.contracts.hris_and_gp_contract_amendments
    ;;
 
 ##################

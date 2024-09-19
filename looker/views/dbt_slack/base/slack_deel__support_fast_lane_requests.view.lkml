@@ -1,7 +1,7 @@
 view: slack_deel__support_fast_lane_requests {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_zendesk_support.gsheet_deel__help_support_fast_lane
-    -- if prod -- analytics.dbt_zendesk_support.gsheet_deel__help_support_fast_lane
+    -- if dev -- dev_analytics.zendesk.gsheet_deel__help_support_fast_lane
+    -- if prod -- analytics.zendesk.gsheet_deel__help_support_fast_lane
     ;;
 
     dimension: id {

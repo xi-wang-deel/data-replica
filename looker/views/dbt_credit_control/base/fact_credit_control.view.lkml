@@ -1,7 +1,7 @@
 view: fact_credit_control {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_credit_control.fact_credit_control
-   -- if prod -- analytics.dbt_deel_credit_control.fact_credit_control
+   -- if dev -- dev_analytics.payments.fact_credit_control
+   -- if prod -- analytics.payments.fact_credit_control
    ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: paid_search_keywords {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.paid_search_keywords
-    -- if prod -- analytics.dbt_marketing.paid_search_keywords
+    -- if dev -- dev_analytics.marketing.paid_search_keywords
+    -- if prod -- analytics.marketing.paid_search_keywords
     ;;
 
   dimension_group: traffic {

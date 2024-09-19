@@ -11,15 +11,15 @@ view: workbench_transaction_monitoring_rules_hit {
           tas.created_at,
           tas.completed_at
         from
-            -- if dev -- dev_analytics.dbt_deel_ops_workbench.fact_ops_workbench_custom_fields as cf
-            -- if prod -- analytics.dbt_deel_ops_workbench.fact_ops_workbench_custom_fields as cf
+            -- if dev -- dev_analytics.ops_workbench.fact_ops_workbench_custom_fields as cf
+            -- if prod -- analytics.ops_workbench.fact_ops_workbench_custom_fields as cf
         left join
-            -- if dev -- dev_analytics.dbt_deel_ops_workbench.fact_ops_workbench_custom_fields as cf2
-            -- if prod -- analytics.dbt_deel_ops_workbench.fact_ops_workbench_custom_fields as cf2
+            -- if dev -- dev_analytics.ops_workbench.fact_ops_workbench_custom_fields as cf2
+            -- if prod -- analytics.ops_workbench.fact_ops_workbench_custom_fields as cf2
         on cf.task_id = cf2.task_id
         left join
-            -- if dev -- dev_analytics.dbt_deel_ops_workbench.fact_ops_workbench_tasks as tas
-            -- if prod -- analytics.dbt_deel_ops_workbench.fact_ops_workbench_tasks as tas
+            -- if dev -- dev_analytics.ops_workbench.fact_ops_workbench_tasks as tas
+            -- if prod -- analytics.ops_workbench.fact_ops_workbench_tasks as tas
         on cf.task_id = tas.task_id
         where cf.custom_field_configuration_id = 'e10e5431-6abd-4bd0-928e-27ef1a982ed2'
           and cf2.custom_field_configuration_id = 'fa533c64-b25f-4adf-8407-89dbf0888f4a'

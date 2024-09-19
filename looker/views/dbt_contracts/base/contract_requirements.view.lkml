@@ -1,7 +1,7 @@
 view: contract_requirements {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_contracts.contract_requirements
-   -- if prod -- analytics.dbt_deel_contracts.contract_requirements
+   -- if dev -- dev_analytics.core.contract_requirements
+   -- if prod -- analytics.core.contract_requirements
    ;;
 
 ##################

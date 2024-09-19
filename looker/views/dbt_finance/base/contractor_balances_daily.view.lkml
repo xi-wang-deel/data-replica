@@ -1,7 +1,7 @@
 view: contractor_balances_daily {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_finance.contractor_balances_daily
-    -- if prod -- analytics.dbt_finance.contractor_balances_daily
+    -- if dev -- dev_analytics.finance.contractor_balances_daily
+    -- if prod -- analytics.finance.contractor_balances_daily
     ;;
 
 ##################

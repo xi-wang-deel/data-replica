@@ -1,7 +1,7 @@
 view: fintech_child_invoices {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_finance.fintech_child_invoices
-   -- if prod -- analytics.dbt_finance.fintech_child_invoices
+   -- if dev -- dev_analytics.finance.fintech_child_invoices
+   -- if prod -- analytics.finance.fintech_child_invoices
    ;;
 
 ##################

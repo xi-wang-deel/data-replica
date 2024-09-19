@@ -1,7 +1,7 @@
 view: metrics_deelhr__bu_product_org_daily {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_core.metrics_deelhr__bu_product_org_daily
-   -- if prod -- analytics.dbt_core.metrics_deelhr__bu_product_org_daily
+   -- if dev -- dev_analytics.core.metrics_deelhr__bu_product_org_daily
+   -- if prod -- analytics.core.metrics_deelhr__bu_product_org_daily
    ;;
 
 ##################

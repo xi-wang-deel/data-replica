@@ -1,7 +1,7 @@
 view: braze_canvas_step_lookup {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.braze_canvas_step_names
-    -- if prod -- analytics.dbt_marketing.braze_canvas_step_names
+    -- if dev -- dev_analytics.marketing.braze_canvas_step_names
+    -- if prod -- analytics.marketing.braze_canvas_step_names
     ;;
 
 ##################

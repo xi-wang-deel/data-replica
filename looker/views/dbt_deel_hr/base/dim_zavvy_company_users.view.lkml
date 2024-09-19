@@ -1,7 +1,7 @@
 view: dim_zavvy_company_users {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_zavvy.dim_zavvy_company_users
-   -- if prod -- analytics.dbt_zavvy.dim_zavvy_company_users
+   -- if dev -- dev_analytics.engage.dim_zavvy_company_users
+   -- if prod -- analytics.engage.dim_zavvy_company_users
    ;;
 
 ##################

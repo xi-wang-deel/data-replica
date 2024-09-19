@@ -1,7 +1,7 @@
 view: dim_whitelabel_resellers {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_whitelabel.dim_whitelabel_resellers
-   -- if prod -- analytics.dbt_deel_whitelabel.dim_whitelabel_resellers
+   -- if dev -- dev_analytics.connectivity.dim_whitelabel_resellers
+   -- if prod -- analytics.connectivity.dim_whitelabel_resellers
    ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: fact_intryc_questions_scores {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_intryc.fact_intryc_questions_scores
-   -- if prod -- analytics.dbt_intryc.fact_intryc_questions_scores
+   -- if dev -- dev_analytics.ops.fact_intryc_questions_scores
+   -- if prod -- analytics.ops.fact_intryc_questions_scores
    ;;
 
 ##################

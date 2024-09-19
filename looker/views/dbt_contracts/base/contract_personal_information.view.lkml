@@ -6,8 +6,8 @@ access_grant: can_access_pii_data {
 view: contract_personal_information {
   required_access_grants: [can_access_pii_data]
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_contracts.contract_personal_information
-    -- if prod -- analytics.dbt_contracts.contract_personal_information
+    -- if dev -- dev_analytics.core.contract_personal_information
+    -- if prod -- analytics.core.contract_personal_information
     ;;
 
   ##################

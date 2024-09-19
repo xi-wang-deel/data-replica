@@ -1,7 +1,7 @@
 view: revops_comission_calculation {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_revops.revops_comission_calculation
-    -- if prod -- analytics.dbt_revops.revops_comission_calculation
+    -- if dev -- dev_analytics.revops.revops_comission_calculation
+    -- if prod -- analytics.revops.revops_comission_calculation
     ;;
 
   dimension: organization_id {

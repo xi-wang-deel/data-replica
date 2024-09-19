@@ -1,7 +1,7 @@
 view: fact_deel_ai_conversations {
 sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_ai.fact_deel_ai_conversations
-    -- if prod -- analytics.dbt_deel_ai.fact_deel_ai_conversations
+    -- if dev -- dev_analytics.deel_ai.fact_deel_ai_conversations
+    -- if prod -- analytics.deel_ai.fact_deel_ai_conversations
     ;;
 ##################
 #---VIEW ADMIN---#

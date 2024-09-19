@@ -1,7 +1,7 @@
 view: fact_whitelabel_reseller_metrics {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_whitelabel.fact_whitelabel_reseller_metrics
-   -- if prod -- analytics.dbt_deel_whitelabel.fact_whitelabel_reseller_metrics
+   -- if dev -- dev_analytics.connectivity.fact_whitelabel_reseller_metrics
+   -- if prod -- analytics.connectivity.fact_whitelabel_reseller_metrics
    ;;
 
 ##################

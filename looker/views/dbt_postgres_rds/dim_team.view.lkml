@@ -1,7 +1,7 @@
 view: dim_team {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.dim_team
-    -- if prod -- analytics.dbt_postgres_rds.dim_team
+    -- if dev -- dev_analytics.core.dim_team
+    -- if prod -- analytics.core.dim_team
     ;;
 
   dimension: amount_flat {

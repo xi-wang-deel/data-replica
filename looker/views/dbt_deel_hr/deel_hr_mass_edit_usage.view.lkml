@@ -1,7 +1,7 @@
 view: deel_hr_mass_edit_usage {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_hr.deel_hr_mass_edit_usage
-    -- if prod -- analytics.dbt_deel_hr.deel_hr_mass_edit_usage
+    -- if dev -- dev_analytics.deel_hr.deel_hr_mass_edit_usage
+    -- if prod -- analytics.deel_hr.deel_hr_mass_edit_usage
     ;;
 
   dimension_group: created {

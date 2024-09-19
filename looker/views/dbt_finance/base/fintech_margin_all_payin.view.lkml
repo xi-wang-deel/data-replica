@@ -1,7 +1,7 @@
 view: fintech_margin_all_payin {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_finance.fintech_margin_all_payin
-   -- if prod -- analytics.dbt_finance.fintech_margin_all_payin
+   -- if dev -- dev_analytics.finance.fintech_margin_all_payin
+   -- if prod -- analytics.finance.fintech_margin_all_payin
    ;;
 
 ##################

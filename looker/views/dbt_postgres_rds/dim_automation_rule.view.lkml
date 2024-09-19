@@ -1,7 +1,7 @@
 view: dim_automation_rule {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.dim_automation_rule
-    -- if prod -- analytics.dbt_postgres_rds.dim_automation_rule
+    -- if dev -- dev_analytics.core.dim_automation_rule
+    -- if prod -- analytics.core.dim_automation_rule
     ;;
 
   dimension: automation_rule_id {

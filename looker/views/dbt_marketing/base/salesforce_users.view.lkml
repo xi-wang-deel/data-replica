@@ -1,7 +1,7 @@
 view: salesforce_users {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.salesforce_users
-    -- if prod -- analytics.dbt_marketing.salesforce_users
+    -- if dev -- dev_analytics.salesforce.salesforce_users
+    -- if prod -- analytics.salesforce.salesforce_users
     ;;
 
   dimension: country {

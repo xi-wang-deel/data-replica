@@ -4,8 +4,8 @@
 
 view: time_tracking_shifts {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_time_tracking.deel_time_tracking
-    -- if prod -- analytics.dbt_deel_time_tracking.deel_time_tracking
+    -- if dev -- dev_analytics.deel_hr.deel_time_tracking
+    -- if prod -- analytics.deel_hr.deel_time_tracking
     ;;
 
   dimension: shift_id {

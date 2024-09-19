@@ -1,7 +1,7 @@
 view: salesforce_accounts {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.salesforce_accounts
-    -- if prod -- analytics.dbt_marketing.salesforce_accounts
+    -- if dev -- dev_analytics.salesforce.salesforce_accounts
+    -- if prod -- analytics.salesforce.salesforce_accounts
     ;;
 
   dimension: account_alliance_manager_id {

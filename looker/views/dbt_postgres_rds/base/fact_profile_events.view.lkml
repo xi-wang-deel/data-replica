@@ -1,7 +1,7 @@
 view: fact_profile_events {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_postgres_rds.fact_profile_events
-   -- if prod -- analytics.dbt_postgres_rds.fact_profile_events
+   -- if dev -- dev_analytics.core.fact_profile_events
+   -- if prod -- analytics.core.fact_profile_events
    ;;
 
 ##################

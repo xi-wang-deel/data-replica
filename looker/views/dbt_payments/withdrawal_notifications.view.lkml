@@ -1,7 +1,7 @@
 view: withdrawal_notifications {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_payments.withdrawal_notifications
-        -- if prod -- analytics.dbt_payments.withdrawal_notifications
+        -- if dev -- dev_analytics.payments.withdrawal_notifications
+        -- if prod -- analytics.payments.withdrawal_notifications
     ;;
 
   dimension_group: completed {

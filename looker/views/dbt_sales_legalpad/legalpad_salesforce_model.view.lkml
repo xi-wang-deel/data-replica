@@ -1,7 +1,7 @@
 view: legalpad_salesforce_model {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_sales_legalpad.legalpad_salesforce_model
-    -- if prod -- analytics.dbt_sales_legalpad.legalpad_salesforce_model
+    -- if dev -- dev_analytics.mobility.legalpad_salesforce_model
+    -- if prod -- analytics.mobility.legalpad_salesforce_model
     ;;
 
   dimension: sf_model_surrogate_key {

@@ -1,8 +1,8 @@
 view: fact_g2n_generation {
   label: "fact_g2n_generation"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.fact_g2n_generation
-   -- if prod -- analytics.dbt_payroll.fact_g2n_generation
+   -- if dev -- dev_analytics.payroll.fact_g2n_generation
+   -- if prod -- analytics.payroll.fact_g2n_generation
    ;;
 
 ##################

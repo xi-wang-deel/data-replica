@@ -1,7 +1,7 @@
 view: treasury_forecasts {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_treasury.treasury_forecasts
-    -- if prod -- analytics.dbt_treasury.treasury_forecasts
+    -- if dev -- dev_analytics.treasury.treasury_forecasts
+    -- if prod -- analytics.treasury.treasury_forecasts
     ;;
 
 ##################

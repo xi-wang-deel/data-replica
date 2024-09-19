@@ -1,8 +1,8 @@
 view: dim_looker_view_fields {
 
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_admin.dim_looker_view_fields
-   -- if prod -- analytics.dbt_admin.dim_looker_view_fields
+   -- if dev -- dev_analytics.data_internal.dim_looker_view_fields
+   -- if prod -- analytics.data_internal.dim_looker_view_fields
    ;;
 
 ##################

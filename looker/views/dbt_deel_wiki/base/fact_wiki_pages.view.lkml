@@ -1,7 +1,7 @@
 view: fact_wiki_pages {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_deel_wiki.fact_wiki_pages
-   -- if prod -- analytics.dbt_deel_wiki.fact_wiki_pages
+   -- if dev -- dev_analytics.deel_wiki.fact_wiki_pages
+   -- if prod -- analytics.deel_wiki.fact_wiki_pages
    ;;
 
 ##################

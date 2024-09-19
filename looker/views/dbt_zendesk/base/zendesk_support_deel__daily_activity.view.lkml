@@ -1,8 +1,8 @@
 view: zendesk_support_deel__daily_activity {
   view_label: "Zendesk Daily Activity"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_zendesk_support.zendesk_support_deel__daily_activity
-    -- if prod -- analytics.dbt_zendesk_support.zendesk_support_deel__daily_activity
+    -- if dev -- dev_analytics.zendesk.zendesk_support_deel__daily_activity
+    -- if prod -- analytics.zendesk.zendesk_support_deel__daily_activity
     ;;
 ##################
 #---VIEW ADMIN---#

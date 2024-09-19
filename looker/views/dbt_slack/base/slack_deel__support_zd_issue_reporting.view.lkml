@@ -1,7 +1,7 @@
 view: slack_deel__support_zd_issue_reporting {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_slack_deel.slack_deel__support_zd_issue_reporting
-    -- if prod -- analytics.dbt_slack_deel.slack_deel__support_zd_issue_reporting
+    -- if dev -- dev_analytics.ops.slack_deel__support_zd_issue_reporting
+    -- if prod -- analytics.ops.slack_deel__support_zd_issue_reporting
     ;;
 
 ##################

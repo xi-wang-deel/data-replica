@@ -7,7 +7,7 @@ view: derived_third_parties_missing_by_entity {
                     third_party_name,
                     min(created_at) as first_third_party_configured_at,
                     max(created_at) as last_third_party_configured_at,
-                  from analytics.dbt_payroll.dim_third_parties
+                  from analytics.payroll.dim_third_parties
                 group by all
                 ),
 
@@ -16,7 +16,7 @@ view: derived_third_parties_missing_by_entity {
                 payroll_legal_entity_id,
                 experience_type,
                 row_number() over (partition by payroll_legal_entity_id order by cycle_start_date desc) as desc_rn
-            from analytics.dbt_payroll.fact_payroll_cycles
+            from analytics.payroll.fact_payroll_cycles
             ),
 
             tp as (
@@ -48,10 +48,10 @@ view: derived_third_parties_missing_by_entity {
             tp.created_at as third_party_created_at,
             tp.updated_at as third_party_updated_at,
             tp.third_party_id is null as is_missing
-            from analytics.dbt_postgres_rds.dim_legal_entity as le
+            from analytics.core.dim_legal_entity as le
                 left join list_tp
                     on le.country_code = list_tp.third_party_country
-                left join analytics.dbt_payroll.dim_third_parties as tp
+                left join analytics.payroll.dim_third_parties as tp
                     on le.legal_entity_id = tp.legal_entity_id
                     and list_tp.THIRD_PARTY_ID = tp.THIRD_PARTY_ID
                 left join last_experience_type as let

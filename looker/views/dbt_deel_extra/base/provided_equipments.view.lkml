@@ -1,7 +1,7 @@
 view: provided_equipments {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_extra.provided_equipments
-    -- if prod -- analytics.dbt_deel_extra.provided_equipments
+    -- if dev -- dev_analytics.extras.provided_equipments
+    -- if prod -- analytics.extras.provided_equipments
     ;;
 
 ##################

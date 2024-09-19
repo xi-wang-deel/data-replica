@@ -1,7 +1,7 @@
 view: ba_benefit_enrollment_history {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_eor.fact_ba_benefit_enrollment_history
-    -- if prod -- analytics.dbt_eor.fact_ba_benefit_enrollment_history
+    -- if dev -- dev_analytics.benefits.fact_ba_benefit_enrollment_history
+    -- if prod -- analytics.benefits.fact_ba_benefit_enrollment_history
     ;;
 
 ##################

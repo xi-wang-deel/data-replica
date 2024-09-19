@@ -1,7 +1,7 @@
 view: deel_mobility_subscriptions {
     sql_table_name:
-    -- if dev -- dev_analytics.dbt_mobility.deel_mobility_subscriptions
-    -- if prod -- analytics.dbt_mobility.deel_mobility_subscriptions
+    -- if dev -- dev_analytics.mobility.deel_mobility_subscriptions
+    -- if prod -- analytics.mobility.deel_mobility_subscriptions
     ;;
 
   dimension: subscription_id {

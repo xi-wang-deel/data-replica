@@ -1,7 +1,7 @@
 view: fact_payment_methods {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payments.fact_payment_methods
-    -- if prod -- analytics.dbt_payments.fact_payment_methods
+    -- if dev -- dev_analytics.payments.fact_payment_methods
+    -- if prod -- analytics.payments.fact_payment_methods
     ;;
 
   dimension_group: created {

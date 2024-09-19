@@ -1,7 +1,7 @@
 view: dim_seniority {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_postgres_rds.dim_seniority
-    -- if prod -- analytics.dbt_postgres_rds.dim_seniority
+    -- if dev -- dev_analytics.core.dim_seniority
+    -- if prod -- analytics.core.dim_seniority
     ;;
 
   dimension: is_enabled {

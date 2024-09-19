@@ -1,7 +1,7 @@
 view: legalpad_visa_case_history {
     sql_table_name:
-        -- if dev -- dev_analytics.dbt_mobility.legalpad_visa_case_history
-        -- if prod -- analytics.dbt_mobility.legalpad_visa_case_history
+        -- if dev -- dev_analytics.mobility.legalpad_visa_case_history
+        -- if prod -- analytics.mobility.legalpad_visa_case_history
     ;;
 
   dimension: _fivetran_deleted {

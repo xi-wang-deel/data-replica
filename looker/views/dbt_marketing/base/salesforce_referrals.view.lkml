@@ -1,7 +1,7 @@
 view: salesforce_referrals {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.salesforce_referrals
-    -- if prod -- analytics.dbt_marketing.salesforce_referrals
+    -- if dev -- dev_analytics.salesforce.salesforce_referrals
+    -- if prod -- analytics.salesforce.salesforce_referrals
     ;;
 
 ##################
