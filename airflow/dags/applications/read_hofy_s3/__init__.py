@@ -20,23 +20,23 @@ CONFIG = [
     },
     {
         "table_name": f"{os.getenv('SNOWFLAKE_RAW_DB')}.hofy_s3.fct_bookings",
-        "s3_key": "dim_organizations/fct_bookings.json.gz",
+        "s3_key": "fct_bookings/fct_bookings.json.gz",
     },
     {
         "table_name": f"{os.getenv('SNOWFLAKE_RAW_DB')}.hofy_s3.fct_contributions_from_equipment",
-        "s3_key": "dim_organizations/fct_contributions_from_equipment.json.gz",
+        "s3_key": "fct_contributions_from_equipment/fct_contributions_from_equipment.json.gz",
     },
     {
         "table_name": f"{os.getenv('SNOWFLAKE_RAW_DB')}.hofy_s3.fct_leads",
-        "s3_key": "dim_organizations/fct_leads.json.gz",
+        "s3_key": "fct_leads/fct_leads.json.gz",
     },
     {
         "table_name": f"{os.getenv('SNOWFLAKE_RAW_DB')}.hofy_s3.fct_opportunities",
-        "s3_key": "dim_organizations/fct_opportunities.json.gz",
+        "s3_key": "fct_opportunities/fct_opportunities.json.gz",
     },
     {
         "table_name": f"{os.getenv('SNOWFLAKE_RAW_DB')}.hofy_s3.rpt_acquisition_performance_by_month",
-        "s3_key": "dim_organizations/rpt_acquisition_performance_by_month.json.gz",
+        "s3_key": "rpt_acquisition_performance_by_month/rpt_acquisition_performance_by_month.json.gz",
     },
 ]
 
