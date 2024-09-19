@@ -209,7 +209,7 @@ campaign_touchpoints as (
         null as referrer,
         null as utm_term_product,
         null as utm_term_business_unit,
-        iff(sf_campaigns.is_event and sf_touches.event_date is not null, sf_touches.event_date, sf_touches.created_at) as touched_at,
+        coalesce(sf_touches.event_date, sf_touches.created_at) as touched_at,
         max(sf_campaigns.campaign_name) as salesforce_campaign_name,
         max(coalesce(sf_touches.is_download_status, sf_campaigns.downloads)) as downloads,
         max(sf_campaigns.demo_signups) as demo_signups
