@@ -40,6 +40,10 @@ models:
         description: |
           {{ doc("fact_g2n_input_variances__employee_status") }}
 
+      - name: status
+        description: |
+          {{ doc("fact_g2n_input_variances__status") }}
+
       - name: g2n_value
         description: |
           {{ doc("fact_g2n_input_variances__g2n_value") }}

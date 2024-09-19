@@ -20,6 +20,7 @@ with final as (
         category,
         sub_category,
         employee_status,
+        status,
 
         -- Numerics
         g2n_value,

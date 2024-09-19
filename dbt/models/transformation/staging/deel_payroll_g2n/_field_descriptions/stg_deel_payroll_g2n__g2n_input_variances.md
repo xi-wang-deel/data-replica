@@ -28,6 +28,10 @@ G2N value sub category
 Current status of the employee
 {% enddocs %}
 
+{% docs stg_deel_payroll_g2n__g2n_input_variances__status %}
+Current status of the alert. The initial status is PENDING, once PRM reviews they transition the status to CONFIRMED
+{% enddocs %}
+
 {% docs stg_deel_payroll_g2n__g2n_input_variances__g2n_value %}
 G2N amount in local currency
 {% enddocs %}

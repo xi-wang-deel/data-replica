@@ -40,6 +40,10 @@ models:
         description: |
           {{ doc("stg_deel_payroll_g2n__g2n_input_variances__employee_status") }}
 
+      - name: status
+        description: |
+          {{ doc("stg_deel_payroll_g2n__g2n_input_variances__status") }}
+
       - name: g2n_value
         description: |
           {{ doc("stg_deel_payroll_g2n__g2n_input_variances__g2n_value") }}
