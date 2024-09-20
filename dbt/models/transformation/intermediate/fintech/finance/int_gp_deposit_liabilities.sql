@@ -34,6 +34,7 @@ deposits as (
         o.name as organization_name,
         le.legal_entity_id,
         le.name as legal_entity_name,
+        i.payment_amount,
         i.payment_currency,
         i.money_received_at is null as is_money_received_at_missing
     from {{ ref('stg_deel_public__hourly_report') }} as hr
@@ -73,6 +74,7 @@ refunds as (
         'gp' as type,
         i.currency,
         i.amount,
+        i.payment_amount,
         i.created_at as transacted_date,
         i.refund_for,
         i.money_received_at is null as is_money_received_at_missing
@@ -110,6 +112,7 @@ unioned as (
         currency as deposit_currency,
         'standard' as deposit_type,
         'refund' as transaction_type,
+        payment_amount,
         amount,
         transacted_date,
         is_money_received_at_missing
@@ -132,6 +135,7 @@ unioned as (
         currency as deposit_currency,
         'standard' as deposit_type,
         'deposit' as transaction_type,
+        payment_amount,
         amount,
         transacted_date,
         is_money_received_at_missing
@@ -161,6 +165,7 @@ final as (
         u.deposit_currency,
         u.deposit_type,
         -- Numerics
+        u.payment_amount,
         u.amount,
         u.transaction_type,
         -- Booleans

@@ -41,6 +41,7 @@ eor as (
         status,
         parent_invoice_status,
         payment_currency,
+        payment_amount,
         deposit_currency,
         amount,
         transaction_type,
@@ -66,6 +67,7 @@ shield as (
         status,
         parent_invoice_status,
         payment_currency,
+        payment_amount,
         deposit_currency,
         amount,
         transaction_type,
@@ -91,6 +93,7 @@ gp as (
         status,
         parent_invoice_status,
         payment_currency,
+        payment_amount,
         deposit_currency,
         amount,
         transaction_type,
@@ -141,6 +144,7 @@ final as (
         u.deposit_type,
 
         -- Numerics
+        u.payment_amount,
         u.amount,
         round((u.amount / fx.fx_rate), 2) as invoice_amount_usd_todays_fx_rate,
         fx.fx_rate,
