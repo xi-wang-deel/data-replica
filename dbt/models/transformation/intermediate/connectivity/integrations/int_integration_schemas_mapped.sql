@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'connectivity',
-    tags = ['hourly']
+    tags = ['bi_daily']
   )
 }}
 

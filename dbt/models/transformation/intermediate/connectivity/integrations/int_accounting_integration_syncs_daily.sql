@@ -10,7 +10,7 @@
 with accounting_syncs as (
 
     select *
-    from {{ ref('fact_integration_syncs') }}
+    from {{ ref('int_integration_syncs_unioned') }}
     where
         integration_category = 'accounting'
         and sync_created_at::date >= '2023-08-01' -- historical data from Aug 2023

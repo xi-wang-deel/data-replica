@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     schema = 'connectivity',
-    tags = ['hourly']
+    tags = ['bi_daily']
   )
 }}
 
@@ -45,7 +45,7 @@ syncs as (
         end as has_activity_ats_l3m,
 
         date_trunc('month', sync_created_at)::date as activity_month
-    from {{ ref('fact_integration_syncs') }}
+    from {{ ref('int_integration_syncs_unioned') }}
     where
         is_synced = true
         and integration_category in ('hris', 'accounting', 'ats')
