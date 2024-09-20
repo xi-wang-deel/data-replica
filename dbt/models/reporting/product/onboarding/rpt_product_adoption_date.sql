@@ -233,15 +233,35 @@ product_union as (
     select *
     from
         wework
+),
+
+first_adoption as (
+    select
+        organization_id,
+        first_activation as org_first_activation_date,
+        contract_type_group as org_first_product
+    from
+        product_union
+    qualify
+        row_number() over (partition by organization_id order by first_activation asc) = 1
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['organization.organization_id', 'product_union.contract_type_group']) }} as unique_key,
+        organization.organization_id,
+        product_union.contract_type_group as product,
+        organization.created_date,
+        product_union.first_activation as product_adoption_date,
+        datediff(days, organization.created_date, product_union.first_activation) as days_to_activate,
+        first_adoption.org_first_activation_date,
+        first_adoption.org_first_product
+    from {{ ref('dim_organization') }} as organization
+        inner join product_union
+            on organization.organization_id = product_union.organization_id
+        inner join first_adoption
+            on organization.organization_id = first_adoption.organization_id
 )
 
-select
-    {{ dbt_utils.generate_surrogate_key(['organization.organization_id', 'product_union.contract_type_group']) }} as unique_key,
-    organization.organization_id,
-    product_union.contract_type_group as product,
-    organization.created_date,
-    product_union.first_activation as product_adoption_date,
-    datediff(days, organization.created_date, product_union.first_activation) as days_to_activate
-from {{ ref('dim_organization') }} as organization
-    inner join product_union
-        on organization.organization_id = product_union.organization_id
+select *
+from final

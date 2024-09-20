@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: deel_mobility_cases
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Javier Diez, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: Vladimir Kosmala - Mobility Team
 
       Table that contains all data related to deel mobility cases
 

@@ -21,6 +21,7 @@ with final as (
         cases.created_by_id,
         cases.visa_type_id,
         cases.draft_contract_oid,
+        cases.old_process_id,
 
         -- other case data
         cases.status,
@@ -30,6 +31,11 @@ with final as (
         cases.closure_note,
         cases.origin,
         doc_types.document_type_name as visa_type,
+        case
+            when cases.hidden_at is not null then 'soft_delete'
+            when cases.old_process_id is not null then 'migrated'
+            else 'original'
+        end as case_migration_status,
 
         -- new case data
         coalesce(cases.new_case_id is not null, false) as has_new_case,
@@ -46,6 +52,7 @@ with final as (
         cases.created_at,
         cases.updated_at,
         cases.closed_at,
+        cases.hidden_at,
         datediff('days', cases.created_at, cases.closed_at) as days_to_close,
         datediff('days', cases.expected_completion_date, cases.closed_at) as days_difference_to_expected_completion_date
 

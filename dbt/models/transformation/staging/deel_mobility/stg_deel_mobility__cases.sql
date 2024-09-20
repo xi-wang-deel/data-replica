@@ -23,6 +23,7 @@ with final as (
         draft_contract_oid,
         created_by as created_by_id,
         visa_type_id,
+        old_process_id,
 
         -- Strings
         country,
@@ -44,6 +45,7 @@ with final as (
         created_at,
         updated_at,
         closed_at,
+        hidden_at,
         _fivetran_synced
         -- Semi-structured data
 

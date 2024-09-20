@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fact_form_builder_submissions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table containing data on submissions for our forms
+
+    columns:
+      - name: creator_profile_public_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_submissions__creator_profile_public_id") }}
+
+      - name: form_id
+        description: |
+          {{ doc("stg_deel_form_builder__forms__form_id") }}
+
+      - name: form_revision_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_revisions__form_revision_id") }}
+
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_submissions__form_submission_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_public_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_submissions__organization_public_id") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_form_builder__form_submissions__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_form_builder__form_submissions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_form_builder__form_submissions__updated_at") }}
+
+
