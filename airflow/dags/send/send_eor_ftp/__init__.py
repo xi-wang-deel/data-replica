@@ -153,7 +153,7 @@ default_args = {
 }
 
 dag = DAG(
-    dag_id=get_current_folder_name(),
+    dag_id=get_current_folder_name(),  # send_eor_ftp
     schedule_interval="30 03 * * *",  # 03:30 UTC, 11:30pm Canada time
     tags=["ftp", "operations", "eor"],
     default_args=default_args,

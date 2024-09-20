@@ -27,7 +27,7 @@ default_args = {
 
 
 @dag(
-    dag_id=get_current_folder_name(),
+    dag_id=get_current_folder_name(),  # test_anonymization
     schedule="45 0 * * *",
     start_date=datetime(2024, 8, 26),
     on_failure_callback=slack.send_dag_failure_alert,

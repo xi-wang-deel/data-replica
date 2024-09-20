@@ -3,6 +3,7 @@ from airflow import DAG
 from airflow.models import Variable
 from airflow.operators.python import PythonOperator
 from dag_owners.owners import get_owner
+from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from looker_api.looker_users.looker_api_users_utils import (
     execute_all_users_pipeline,
@@ -22,7 +23,7 @@ default_args = {
 
 
 dag = DAG(
-    dag_id="looker_users",
+    dag_id=get_current_folder_name(),  # looker_users
     schedule_interval="30 3 * * *",
     tags=["raw", "looker", "api", "users"],
     default_args=default_args,

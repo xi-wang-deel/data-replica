@@ -10,11 +10,12 @@ from airflow.utils.dates import days_ago
 from airflow.utils.task_group import TaskGroup
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
+from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.airflow_utils import is_prod
 
 
-DAG_ID = "snowflake_security"
+DAG_ID = get_current_folder_name()  # snowflake_security
 
 default_args = {
     "owner": get_owner("data_platform"),

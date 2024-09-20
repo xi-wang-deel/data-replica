@@ -18,7 +18,7 @@ default_args = {
 
 
 @dag(
-    dag_id=get_current_folder_name(),
+    dag_id=get_current_folder_name(),  # read_cal_com
     schedule="37 0 * * *" if is_prod() else None,
     start_date=datetime(2024, 6, 7),
     on_failure_callback=slack.send_dag_failure_alert,

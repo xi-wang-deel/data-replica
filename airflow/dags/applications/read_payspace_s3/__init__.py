@@ -24,7 +24,7 @@ default_args = {
 
 
 @dag(
-    dag_id=get_current_folder_name(),
+    dag_id=get_current_folder_name(),  # read_payspace_s3
     schedule="0 7 1 * *",
     start_date=datetime(2024, 9, 2),
     on_failure_callback=slack.send_dag_failure_alert,

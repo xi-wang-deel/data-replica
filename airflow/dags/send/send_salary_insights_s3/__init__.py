@@ -18,7 +18,7 @@ default_args = {
 
 
 @dag(
-    dag_id=get_current_folder_name(),
+    dag_id=get_current_folder_name(),  # send_salary_insights_s3
     schedule=None,
     start_date=datetime(2024, 6, 12),
     on_failure_callback=slack.send_dag_failure_alert,

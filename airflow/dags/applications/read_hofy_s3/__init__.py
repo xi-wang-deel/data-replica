@@ -46,7 +46,7 @@ WAREHOUSE = "LOADING" if is_prod() else "DEV"
 
 
 @dag(
-    dag_id=get_current_folder_name(),
+    dag_id=get_current_folder_name(),  # read_hofy_s3
     schedule="15 6 * * *",
     start_date=datetime(2024, 8, 15),
     on_failure_callback=slack.send_dag_failure_alert,
