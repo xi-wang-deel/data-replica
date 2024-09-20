@@ -13,17 +13,18 @@ with revenues as ( -- get all revenues records
         frb.* exclude organization_id,
         rs.is_saas,
         case
-            when frb.business_unit = 'Payroll' then 'payroll'
-            when frb.business_unit = 'Mobility' then 'mobility'
-            when frb.business_unit = 'Incubation' then 'incubation'
-            when frb.business_unit = 'PEO' then 'peo'
-            when frb.business_unit = 'HRIS' then 'hris'
-            when frb.business_unit = 'Financial Services' then 'financial_services'
-            when frb.business_unit = 'EOR' then 'eor'
-            when frb.business_unit = 'Contractor' then 'contractor'
-            when frb.business_unit = 'Deel IT' then 'deel_it'
+            when frb.business_unit is not null then lower(replace(trim(frb.business_unit), ' ', '_'))
             else 'no_business_unit_attributed'
         end as business_unit_custom,
+        /*
+         * The condition block checks whether a business unit is not null and applies the following 3 consecutive steps:
+         *
+         * - Trim: Removes any leading or trailing blank spaces.
+         * - Replace: Replaces any spaces within the value with underscores
+         * - Lower: Converts the string to lowercase.
+         *
+         * If null, it assigns 'no_business_unit_attributed'.
+         */
         frb.organization_id::text as organization_id
     from {{ ref('fact_revenues_base') }} as frb
         left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs

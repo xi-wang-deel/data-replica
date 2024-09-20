@@ -33,6 +33,8 @@
 /dbt/models/analytics/marts/core/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 /looker/views/dbt_core/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 /looker/models/deel_core.model.lkml @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
+/dbt/models/transformation/staging/deel_revenue/stg_deel_revenue__revenue_streams.sql @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
+/dbt/models/transformation/staging/deel_revenue/stg_deel_revenue__revenue_streams.yml @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 
 # All dbt and looker model changes to Product usage require Trevor, Elijah, or Maciej's approval
 dbt/models/transformation/intermediate/core/product_usage @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @maciej-szturo-deel

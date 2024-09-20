@@ -48,6 +48,9 @@ models:
       - name: business_unit
         description: |
           {{ doc("stg_deel_revenue__business_unit") }}
+        data_tests:
+          - accepted_values:
+              values: ['Financial Services','Contractor','Incubation','EOR','HRIS','Mobility','PEO','Deel IT','Payroll', null]
 
       - name: new_revenue_type
         description: |

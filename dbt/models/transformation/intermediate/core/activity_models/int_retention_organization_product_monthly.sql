@@ -1,4 +1,4 @@
--- int_retention_organization_product_monthly
+-- int_retention_organization_product_monthly.sql
 
 {{
   config(
@@ -18,15 +18,18 @@ revenues as ( -- get all revenues records -- todo: move the definitions and tran
     select
         * exclude (organization_id, business_unit, primary_product_code),
         case
-            when business_unit = 'Payroll' then 'payroll'
-            when business_unit = 'Mobility' then 'mobility'
-            when business_unit = 'Incubation' then 'incubation'
-            when business_unit = 'HRIS/People Software' then 'hris_people_software'
-            when business_unit = 'Financial Services' then 'financial_services'
-            when business_unit = 'EOR' then 'eor'
-            when business_unit = 'Contractor' then 'contractor'
+            when business_unit is not null then lower(replace(trim(business_unit), ' ', '_'))
             else 'no_business_unit_attributed'
         end as business_unit,
+        /*
+         * The condition block checks whether a business unit is not null and applies the following 3 consecutive steps:
+         *
+         * - Trim: Removes any leading or trailing blank spaces.
+         * - Replace: Replaces any spaces within the value with underscores
+         * - Lower: Converts the string to lowercase.
+         *
+         * If null, it assigns 'no_business_unit_attributed'.
+         */
         organization_id::text as organization_id,
         coalesce(primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         iff(new_revenue_type = 'SaaS Subscription', revenue_in_usd, null) as saas_revenue_usd
