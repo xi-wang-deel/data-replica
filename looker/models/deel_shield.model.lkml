@@ -38,6 +38,18 @@ explore: misclassification_assessments {
   }
 }
 
+explore: contract_compliance_statuses {
+  view_label: "» Contract Compliance Statuses"
+  from: fact_contract_compliance_statuses
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${contract_compliance_statuses.organization_id} = ${dim_organization.organization_id} ;;
+  }
+}
+
+
 explore: misclassification_signals {
   view_label: "» Misclassification Signals"
 }
