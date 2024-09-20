@@ -214,6 +214,13 @@ view: gainsight_success_plan {
     description: "Percentage of project completion"
   }
 
+  dimension: onboarding_project_name {
+    group_label: "SP Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}.onboarding_project_name ;;
+    description: "The name of the onboarding project. It contains values such as “OB Proj-15020”."
+  }
+
   dimension: employees_onboarded_gp {
     group_label: "SP Onboarding Dimensions"
     type: number

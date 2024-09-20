@@ -248,6 +248,13 @@
     description: "Number of days between the actual start date and closed date of a success plan"
   }
 
+  dimension: onboarding_project_name {
+    group_label: "SP Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}.onboarding_project_name ;;
+    description: "The name of the onboarding project. It contains values such as “OB Proj-15020”."
+  }
+
   dimension: start_date {
     group_label: "Success Plan Dates"
     type: date

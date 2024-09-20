@@ -189,6 +189,13 @@ view: gainsight_success_plan_history {
     description: "Choose this if Entity Services (FER/NEP) are required for this GP Onboarding."
   }
 
+  dimension: onboarding_project_name {
+    group_label: "SP Onboarding Dimensions"
+    type: string
+    sql: ${TABLE}.onboarding_project_name ;;
+    description: "The name of the onboarding project. It contains values such as “OB Proj-15020”."
+  }
+
   dimension: payment_method {
     group_label: "Success Plan Dimensions"
     type: string
