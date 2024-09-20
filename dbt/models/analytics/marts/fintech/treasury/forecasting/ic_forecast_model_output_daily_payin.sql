@@ -1,0 +1,49 @@
+-- ic_forecast_model_output_daily_payin.sql
+
+{{
+  config(
+    materialized = 'table',
+    unique_key = 'ic_payin_forecast_id',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'treasury',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        ic_payin_forecast_id,
+
+        -- Strings
+        agg_type,
+        agg_column,
+        payment_cycle_scale,
+        contract_type,
+        forecast_type,
+
+
+        -- Numerics
+        forecast_usd,
+
+        -- Booleans
+        is_eom_peak_heuristic,
+
+        -- Dates
+        forecast_date,
+        train_start_date,
+        train_end_date,
+        batch_forecast_start_date,
+        batch_forecast_end_date,
+
+        -- Timestamps
+        saved_at
+
+        -- Semi-structured data
+
+    from
+        {{ ref("stg_deel_treasury__ic_forecast_model_output_daily_payin") }}
+)
+
+select *
+from final

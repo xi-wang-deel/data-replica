@@ -37,3 +37,8 @@ sources:
       - name: users
       - name: reconciliations
       - name: financial_transactions
+  - name: machine_learning_deel
+    database: transformation
+    tables:
+      - name: ic_forecast_model_output_daily_payout
+      - name: ic_forecast_model_output_daily_payin

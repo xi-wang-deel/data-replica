@@ -1,0 +1,95 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_output_daily_payin
+    config:
+      group: finance
+    description: |
+      
+      Table providing IC's payin forecast per agg_type (financial_account or currency_and_method) agg_column (one financial account id or one combination of currency and payment method) payment_cycle_scale (one of monthly, weekly, biweekly, semimonthly) contract_type (one of fixed, milestone, payg) forecast_date (the day of the actual forecast).
+
+    columns:
+      - name: ic_payin_forecast_id
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__ic_payin_forecast_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agg_type
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__agg_type") }}
+        data_tests:
+          - not_null
+
+      - name: agg_column
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__agg_column") }}
+        data_tests:
+          - not_null
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__payment_cycle_scale") }}
+        data_tests:
+          - not_null
+
+      - name: contract_type
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__contract_type") }}
+        data_tests:
+          - not_null
+
+      - name: forecast_type
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__forecast_type") }}
+        data_tests:
+          - not_null
+
+      - name: forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__forecast_usd") }}
+        data_tests:
+          - not_null
+
+      - name: is_eom_peak_heuristic
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__is_eom_peak_heuristic") }}
+        data_tests:
+          - not_null
+
+      - name: forecast_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__forecast_date") }}
+        data_tests:
+          - not_null
+
+      - name: train_start_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__train_start_date") }}
+        data_tests:
+          - not_null
+
+      - name: train_end_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__train_end_date") }}
+        data_tests:
+          - not_null
+
+      - name: batch_forecast_start_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__batch_forecast_start_date") }}
+        data_tests:
+          - not_null
+
+      - name: batch_forecast_end_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__batch_forecast_end_date") }}
+        data_tests:
+          - not_null
+
+      - name: saved_at
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin__saved_at") }}
+        data_tests:
+          - not_null
