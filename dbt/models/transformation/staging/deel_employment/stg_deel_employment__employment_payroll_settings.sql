@@ -33,6 +33,7 @@ with final as (
     where
         _fivetran_deleted = false
         and deleted_by_profile_id is null
+    qualify row_number() over (partition by employment_id order by effective_date desc) = 1 -- todo: remove after investigation with payroll devs
 )
 
 select *
