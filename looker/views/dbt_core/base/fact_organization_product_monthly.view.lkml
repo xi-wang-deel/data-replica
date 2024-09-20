@@ -897,7 +897,7 @@ view: fact_organization_product_monthly {
     description: "Total amount of Gross Merchandise Value tied to processing invoices"
   }
 
-  measure: contracts_generating_revenue {
+  measure: contracts_generating_revenue_non_additive {
     label: "Contracts Generating Revenue"
     hidden: yes
     type: sum

@@ -44,6 +44,18 @@ models:
         description: |
           {{ doc("int_organization_salesforce__account_owner_sub_region") }}
 
+      - name: golden_deel_points
+        description: |
+          {{ doc("int_organization_golden_deel_monthly__golden_deel_points") }}
+
+      - name: is_organization_golden
+        description: |
+          {{ doc("int_organization_golden_deel_monthly__is_organization_golden") }}
+
+      - name: contracts_generating_revenue
+        description: |
+          {{ doc("int_organization_revenue_monthly__contracts_generating_revenue") }}
+
       - name: has_equity_integration_active_monthly
         description: |
           {{ doc("int_organization_extra_monthly__has_equity_integration_active_monthly") }}

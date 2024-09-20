@@ -155,14 +155,6 @@ models:
         description: |
           {{ doc("int_organization_payables_monthly__has_contracts_payable_new_monthly") }}
 
-      - name: golden_deel_points
-        description: |
-          {{ doc("int_organization_golden_deel_monthly__golden_deel_points") }}
-
-      - name: is_organization_golden
-        description: |
-          {{ doc("int_organization_golden_deel_monthly__is_organization_golden") }}
-
       - name: gmv_amount_usd_by_issue_date
         description: |
           {{ doc("int_organization_gmv_monthly__gmv_amount_usd_by_issue_date") }}

@@ -22,25 +22,21 @@ int_golden_deel_history_agg as (
     select
         date_trunc(month, observed_at::date) as reporting_month,
         coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id,
-        coalesce(null, 'no_business_unit_attributed') as business_unit,
-        coalesce(null, 'no_primary_product_attributed') as primary_product_code,
         avg(total_points)::int as golden_deel_points,
         max(is_golden_organization) as is_organization_golden
     from int_golden_deel_history
     where
         observed_at::date = last_day(observed_at::date)
         or observed_at::date = current_date() - interval '1 day'
-    group by 1, 2, 3, 4
+    group by 1, 2
 ),
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id', 'business_unit', 'primary_product_code']) }}
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id']) }}
             as unique_key,
         reporting_month,
         organization_id,
-        business_unit,
-        primary_product_code,
         golden_deel_points,
         is_organization_golden
     from int_golden_deel_history_agg

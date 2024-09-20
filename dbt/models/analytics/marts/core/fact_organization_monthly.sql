@@ -20,11 +20,11 @@
     This lookback value is captured in the `date_query` value below.
     During the execution of the model, we will log the date value for reference. */
 
-{%- if execute and is_incremental() -%} 
+{%- if execute and is_incremental() -%}
     {%- set date_query -%} -- noqa
         select date_trunc(month, max(reporting_month))::date - interval '1 month' from {{ this }} -- noqa
     {% endset %}
-    {%- set date_result = run_query(date_query) -%} 
+    {%- set date_result = run_query(date_query) -%}
     {%- set max_date = date_result.columns[0].values()[0] -%} -- noqa
 
     {{ log("Utilizing incremental materialization with date filtering.", True) }} -- noqa
@@ -73,11 +73,34 @@ organization_closed_won_monthly as (
     group by 1
 ),
 
+organization_revenue_generating_contracts_monthly as ( -- group by month and count distinct contracts contributing revenue
+    select
+        date_trunc(month, reporting_date) as reporting_month,
+        organization_id,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'organization_id']) }} as unique_key,
+        count(distinct contract_id) as contracts_generating_revenue
+    from {{ ref('int_contract_revenue_daily') }}
+    {% if is_incremental() %}
+    where
+        reporting_month >= '{{ max_date }}' -- noqa
+        and revenue_usd > 0
+    {% endif %}
+    group by 1, 2
+),
+
+organization_golden_deel_monthly as (
+    select *
+    from {{ ref('int_organization_golden_deel_monthly') }}
+    {% if is_incremental() %}
+    where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
 organization_retention_monthly as (
     select *
     from {{ ref('int_retention_organization_monthly') }}
     {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
+    where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -134,7 +157,14 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.least_saas_revenue_usd_0m_12m,
         orm.revenue_usd_0m,
         orm.revenue_usd_12m,
-        orm.least_revenue_usd_0m_12m
+        orm.least_revenue_usd_0m_12m,
+
+        -- revenue generating contracts metric
+        orgcm.contracts_generating_revenue,
+
+        -- golden deel metrics
+        ogdm.golden_deel_points,
+        ogdm.is_organization_golden
 
     from active_org_date_spine as acods
         left join organization_closed_won_monthly as ocwm
@@ -143,6 +173,10 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = orm.unique_key
         left join extra_features_monthly as efm
             on acods.unique_key = efm.unique_key
+        left join organization_revenue_generating_contracts_monthly as orgcm
+            on acods.unique_key = orgcm.unique_key
+        left join organization_golden_deel_monthly as ogdm
+            on acods.unique_key = ogdm.unique_key
 )
 
 select *

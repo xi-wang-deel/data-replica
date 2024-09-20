@@ -264,6 +264,39 @@ view: fact_organization_monthly {
     description: "Least all revenue between the reporting month and 12 months ago, only for organizations which had revenue 12 months before the reporing month."
   }
 
+  measure: contracts_generating_revenue {
+    type: sum
+    hidden: yes
+    sql: ${TABLE}.contracts_generating_revenue ;;
+    description: ""
+  }
+
+  measure: golden_deel_points {
+    type: sum
+    hidden: yes
+    label: "Sum Golden Deel Points"
+    group_label: "Golden Deel"
+    sql: ${TABLE}.golden_deel_points ;;
+    description: "Total Golden Deel points for an organization on the final day of the month."
+  }
+
+  dimension: is_organization_golden {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_organization_golden ;;
+    description: "Boolean field displaying TRUE when an organization is Golden on the final day of the month."
+  }
+
+  measure: organizations_golden_m {
+    type: count
+    hidden: yes
+    group_label: "Golden Deel"
+    label: "Organizations Golden"
+    filters: [
+      is_organization_golden: "Yes"
+    ]
+  }
+
 #}
 
 }

@@ -317,7 +317,8 @@ dimension: has_product {
     label: "# Contracts w/ Revenue"
     description: "Sum of contracts that generated revenue above $0 in a given month"
     type: number
-    sql: ${contracts_generating_revenue} ;;
+    sql: case when ${has_product} then ${contracts_generating_revenue_non_additive}
+      else ${fact_organization_monthly.contracts_generating_revenue} end ;;
     drill_fields: [detail*, count_contracts_generating_revenue, sum_revenue_usd]
   }
 
@@ -379,6 +380,17 @@ dimension: has_product {
     filters: [has_contracts_payable_new_monthly: "yes"]
     sql: ${organization_id} ;;
     drill_fields: [detail*, count_distinct_organizations_w_contracts_payable_new]
+  }
+
+  measure: count_organizations_golden {
+    group_label: "Golden Deel"
+    label: "# Organizations Golden"
+    description: "Count of Golden Organizations at EOM in a month"
+    type: number
+    hidden: yes
+    sql: case when ${has_product} then ${fact_organization_monthly.organizations_golden_m}
+      else ${fact_organization_monthly.organizations_golden_m} end;;
+    drill_fields: [detail*, fact_organization_monthly.is_organization_golden, count_distinct_organizations_payable]
   }
 
   # Retention Sums
