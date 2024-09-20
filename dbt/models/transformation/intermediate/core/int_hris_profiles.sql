@@ -17,8 +17,9 @@ enriched_hris_profiles as (
         hp.hris_profile_id,
         count(distinct contracts.contract_id) as total_contracts,
         sum(iff(contracts.is_active_now = true, 1, 0)) as total_active_contracts,
-        sum(iff(contracts.contract_type_main = 'ic' and contracts.is_shielded, 1, 0)) as total_shield_contracts,
-        sum(iff(contracts.contract_type_main = 'eor', 1, 0)) as total_eor_contracts,
+        sum(iff(contracts.contract_type_main = 'ic' and contracts.is_active_now = true and contracts.is_shielded, 1, 0))
+            as total_active_shield_contracts,
+        sum(iff(contracts.contract_type_main = 'eor' and contracts.is_active_now = true, 1, 0)) as total_active_eor_contracts,
         coalesce(
             count(distinct case when contracts.is_active_now = true then contracts.country end) > 1,
             false
@@ -67,17 +68,17 @@ final as (
 
         -- Booleans
         iff(ehp.total_active_contracts > 0, true, false) as is_hris_profile_active,
-        iff(ehp.total_eor_contracts = 1, true, false) as has_active_eor_contract,
-        iff(ehp.total_eor_contracts > 1, true, false) as has_multiple_active_eor_contracts,
-        iff(ehp.total_active_contracts > 0 and ehp.total_eor_contracts = 0, true, false) as has_active_non_eor_contracts,
+        iff(ehp.total_active_eor_contracts = 1, true, false) as has_active_eor_contract,
+        iff(ehp.total_active_eor_contracts > 1, true, false) as has_multiple_active_eor_contracts,
+        iff(ehp.total_active_contracts > 0 and ehp.total_active_eor_contracts = 0, true, false) as has_active_non_eor_contracts,
         ehp.has_active_contracts_from_multiple_countries,
         case
             -- profiles with only shield contracts are never equity eligible
-            when ehp.total_shield_contracts > 0 and ehp.total_active_contracts = 0 then false
+            when ehp.total_active_shield_contracts > 0 and ehp.total_active_contracts = 0 then false
             -- profiles without any eor contracts are eligible
-            when ehp.total_active_contracts > 0 and ehp.total_eor_contracts = 0 then true
+            when ehp.total_active_shield_contracts > 0 and ehp.total_active_eor_contracts = 0 then true
             -- profiles with eor contracts that are not enabled is not equity eligible
-            when ehp.total_eor_contracts > 0 and equity.is_enabled then true
+            when ehp.total_active_eor_contracts > 0 and equity.is_enabled then true
             else false
         end as is_hris_profile_equity_eligible,
         iff(equity.is_enabled, true, false) as is_hris_profile_eor_equity_enabled,
