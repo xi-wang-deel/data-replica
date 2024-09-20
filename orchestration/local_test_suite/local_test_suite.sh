@@ -15,6 +15,8 @@ failed_tests=()
 
 # Flag to run dbt parse
 run_dbt_parse=false
+# Flag to run SQLFluff fix
+run_sqlfluff_fix=false
 dbt_dir=""
 
 # Parse command line options
@@ -22,6 +24,10 @@ while [[ $# -gt 0 ]]; do
   case $1 in
     -p|--parse)
       run_dbt_parse=true
+      shift
+      ;;
+    -f|--fix)
+      run_sqlfluff_fix=true
       shift
       ;;
     --dbt-dir)
@@ -97,6 +103,15 @@ run_sqlfluff() {
     fi
 }
 
+# Function to run SQLFluff fix on a file
+run_sqlfluff_fix() {
+    local file="$1"
+    local relative_path="${file#dbt/models/}"
+    print_colored MAGENTA "Running SQLFluff fix on $file..."
+    sqlfluff fix "dbt/models/$relative_path" --dialect snowflake --templater jinja
+    print_colored GREEN "SQLFluff fix completed for $file"
+}
+
 # Print header
 print_colored CYAN "============================================================"
 print_colored CYAN "                      Changed Files                         "
@@ -143,6 +158,16 @@ if $sql_files_found; then
         for failed_file in "${sqlfluff_failed_files[@]}"; do
             print_colored RED "  - $failed_file"
         done
+
+        if $run_sqlfluff_fix; then
+            print_colored MAGENTA "Running SQLFluff fix on failed files..."
+            for failed_file in "${sqlfluff_failed_files[@]}"; do
+                run_sqlfluff_fix "$failed_file"
+            done
+            print_colored GREEN "SQLFluff fix completed. Please review the changes and commit them if satisfied."
+        else
+            print_colored YELLOW "To automatically fix these issues, run the script with the -f or --fix flag."
+        fi
     fi
 else
     print_colored YELLOW "No SQL files found to run SQLFluff on. Skipping SQLFluff test."

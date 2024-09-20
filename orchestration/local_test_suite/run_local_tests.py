@@ -20,8 +20,9 @@ def find_dbt_directory(start_dir):
 
 def main():
     # Create an argument parser
-    parser = argparse.ArgumentParser(description="Run local tests with optional dbt parse.")
+    parser = argparse.ArgumentParser(description="Run local tests with optional dbt parse and SQLFluff fix.")
     parser.add_argument('-p', '--parse', action='store_true', help="Run dbt parse before tests")
+    parser.add_argument('-f', '--fix', action='store_true', help="Run SQLFluff fix on failed SQL models")
 
     # Parse arguments
     args = parser.parse_args()
@@ -48,6 +49,10 @@ def main():
     # Add the -p flag if --parse was specified
     if args.parse:
         command.append('-p')
+
+    # Add the -f flag if --fix was specified
+    if args.fix:
+        command.append('-f')
 
     # Add the path to the dbt directory
     command.extend(['--dbt-dir', dbt_dir])
