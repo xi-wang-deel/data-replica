@@ -751,6 +751,11 @@ explore: eor_contracts {
     relationship: one_to_many
     sql_on: ${fact_compliance_docs_validation_logs.contract_id} = ${eor_contracts_base.employee_contract_id} ;;
   }
+  join: fact_eor_sow_start_date_changes {
+    view_label: "Start Date changes"
+    relationship: one_to_many
+    sql_on: ${fact_eor_sow_start_date_changes.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
+  }
 }
 
 explore: eor_payslip_approvals {

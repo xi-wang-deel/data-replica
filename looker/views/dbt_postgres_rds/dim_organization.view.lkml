@@ -1459,6 +1459,20 @@ view: dim_organization {
     type: yesno
     sql: ${TABLE}.is_support_enabled ;;
   }
+
+  dimension: is_skip_severance_deposit_enabled {
+    group_label: "1) Organization Dimensions"
+    description: "Returns True if skip severance deposit is enabled"
+    type: yesno
+    sql: ${TABLE}.is_skip_severance_deposit_enabled ;;
+  }
+
+  dimension: is_skip_sensitive_severance_deposit_enabled {
+    group_label: "1) Organization Dimensions"
+    description: "Returns True if skip sensitive severance deposit is enabled"
+    type: yesno
+    sql: ${TABLE}.is_skip_sensitive_severance_deposit_enabled ;;
+  }
 #}
 
 ##################
