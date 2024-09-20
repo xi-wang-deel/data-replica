@@ -37,6 +37,8 @@ with final as (
 
     from {{ source('deel_public', 'travel_insurances') }}
     where _fivetran_deleted = false
+    -- ToDo: remove this condition once the travel insurance has been correctly updated cf https://letsdeel.atlassian.net/browse/DP-1048
+    and travel_insurance_id != 33890
 )
 
 select *
