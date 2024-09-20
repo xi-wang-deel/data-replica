@@ -601,6 +601,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__trend_analysis_category") }}
 
+      - name: trend_analysis_category_tech
+        description: |
+          {{ doc("int_jira_deel_issues__trend_analysis_category_tech") }}
+
       - name: cxaa_request_type
         description: |
           {{ doc("int_jira_deel_issues__cxaa_request_type") }}

@@ -648,6 +648,7 @@ final as (
         issues.rr_score_accuracy,
         issues.rr_quality_of_context,
         issues.trend_analysis_category,
+        issues.customfield_15964_trend_analysis_category_tech,
         issues.count_linked_hoesd_issues,
         issues.opsf_nps_score,
         issues.opsf_arr,

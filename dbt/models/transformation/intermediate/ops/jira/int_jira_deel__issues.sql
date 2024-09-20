@@ -598,6 +598,7 @@ final as ( -- final to combine all CTEs
         aifhf.rr_score_accuracy,
         aifhf.rr_quality_of_context,
         aifhf.trend_analysis_category,
+        aifhf.customfield_15964_trend_analysis_category_tech,
 
         --automation_project
         aifhf.cxaa_request_type,

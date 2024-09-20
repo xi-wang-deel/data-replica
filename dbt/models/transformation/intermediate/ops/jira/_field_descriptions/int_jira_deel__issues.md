@@ -686,6 +686,13 @@ Source: JIRA  -customfield_14450 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__trend_analysis_category_tech %}
+RR Project: Trend analysis category tech-
+label: Trend analysis category tech- 
+Source: JIRA  -customfield_15964 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__cxaa_request_type %}
 CXAA Project: Request Type -
 label: Automations Request Type - 
