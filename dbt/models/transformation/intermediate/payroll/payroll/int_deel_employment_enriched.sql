@@ -32,6 +32,20 @@ with max_min_employment_cycle_dates as (
     group by epe.employment_id
 ),
 
+active_employment_payroll_setting as (
+    select
+        eps.employment_id,
+        eps.payroll_settings_id,
+        eps.effective_date as employment_payroll_settings_effective_date
+    from {{ ref('stg_deel_employment__employment_payroll_settings') }} as eps
+        inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps
+            on eps.payroll_settings_id = ps.payroll_settings_id
+    where
+        eps.deleted_at is null
+        and eps.deleted_by_profile_id is null
+        and ps.is_payroll_entity_setting_active
+),
+
 /*
     Final CTE
  */
@@ -47,7 +61,7 @@ final as (
         ee.profile_id,
         ee.first_name || ' ' || ee.last_name as employee_name,
         e.payroll_legal_entity_id,
-        eps.payroll_settings_id,
+        aps.payroll_settings_id,
         e.client_team_id,
         e.icp_id,
 
@@ -79,7 +93,7 @@ final as (
         e.onboarding_due_date,
 
         -- Timestamps
-        eps.effective_date as employment_payroll_settings_effective_date
+        aps.employment_payroll_settings_effective_date
 
     from {{ ref('stg_deel_employment__employments') }} as e
         left join {{ ref('stg_deel_employment__employees') }} as ee
@@ -90,10 +104,8 @@ final as (
             on e.contract_oid = c.contract_oid
         left join max_min_employment_cycle_dates as ecd
             on e.employment_id = ecd.employment_id
-        left join {{ ref('stg_deel_employment__employment_payroll_settings') }} as eps
-            on
-                e.employment_id = eps.employment_id
-                and eps.deleted_at is null
+        left join active_employment_payroll_setting as aps
+            on e.employment_id = aps.employment_id
 )
 
 select *

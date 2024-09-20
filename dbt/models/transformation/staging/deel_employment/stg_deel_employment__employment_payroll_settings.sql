@@ -24,16 +24,18 @@ with final as (
         -- Timestamps
         created_at::timestamp_ntz as created_at,
         updated_at::timestamp_ntz as updated_at,
+        /*
+            keeping the deleted records to analyze deleted payroll settings in this source vs
+             deleted records in employment.payroll_settings to compare
+            It is temporary and the deleted records will be removed in stg file in short future
+         */
         deleted_at::timestamp_ntz as deleted_at,
         iff(effective_date = '1970-01-01 00:00:00.000 +0000', created_at, effective_date)::timestamp_ntz as effective_date
 
         -- Semi-structured data
 
     from {{ source('deel_employment', 'employment_payroll_settings') }}
-    where
-        _fivetran_deleted = false
-        and deleted_by_profile_id is null
-    qualify row_number() over (partition by employment_id order by effective_date desc) = 1 -- todo: remove after investigation with payroll devs
+    where _fivetran_deleted = false
 )
 
 select *
