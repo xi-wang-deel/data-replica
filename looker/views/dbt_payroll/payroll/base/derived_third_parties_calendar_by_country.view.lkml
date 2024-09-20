@@ -4,8 +4,8 @@ derived_table: {
              count(distinct c.liabilities_calendar_id) as count_calendars,
              case when count(distinct liabilities_calendar_id) > 0 then true else false end as calendar_adopted_flag
 
-      from dbt_payroll.dim_third_parties tp
-      left join dbt_payroll.fact_third_party_liabilities_calendar c
+      from payroll.dim_third_parties tp
+      left join payroll.fact_third_party_liabilities_calendar c
       on tp.third_party_id = c.third_party_id
       group by 1 ;;
 }

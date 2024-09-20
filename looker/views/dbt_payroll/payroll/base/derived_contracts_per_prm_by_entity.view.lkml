@@ -8,14 +8,14 @@ derived_table: {
                  count(distinct ea.admin_profile_id) as count_assigned_prm,
                  count(distinct a.contract_id)/nullif(count(distinct ea.admin_profile_id),0) as count_contracts_per_prm
 
-          from dbt_contracts.fact_contracts_activity a
-          left join dbt_contracts.dim_contracts c
+          from core.fact_contracts_activity a
+          left join core.dim_contracts c
           on a.contract_id = c.contract_id
-          left join dbt_payroll.dim_payroll_employments e
+          left join payroll.dim_payroll_employments e
           on e.contract_oid = c.contract_oid
-          left join dbt_postgres_rds.dim_legal_entity en
+          left join core.dim_legal_entity en
           on en.legal_entity_id = e.payroll_legal_entity_id
-          left join dbt_ops.dim_entity_assignments ea
+          left join ops.dim_entity_assignments ea
           on e.payroll_legal_entity_id = ea.legal_entity_id
           where date_trunc(month, a.date) = date_trunc(month, current_date)
           and c.contract_type_group in ('gp', 'eor')

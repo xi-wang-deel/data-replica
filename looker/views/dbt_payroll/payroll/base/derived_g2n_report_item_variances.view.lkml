@@ -9,10 +9,10 @@ view: derived_g2n_report_item_variances {
              v.contract_id,
              v.g2n_report_item_variance_id,
              v.is_automated_explanation
-      from DBT_PAYROLL.FACT_PAYROLL_CYCLES c
-      left join DBT_PAYROLL.FACT_G2N_REPORT_ITEM_VARIANCES v
+      from PAYROLL.FACT_PAYROLL_CYCLES c
+      left join PAYROLL.FACT_G2N_REPORT_ITEM_VARIANCES v
       on c.payroll_event_id = v.payroll_event_id
-      left join DBT_POSTGRES_RDS.DIM_LEGAL_ENTITY e
+      left join CORE.DIM_LEGAL_ENTITY e
       on c.payroll_legal_entity_id = e.legal_entity_id
       )
 

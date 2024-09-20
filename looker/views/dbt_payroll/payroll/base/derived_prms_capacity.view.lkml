@@ -6,7 +6,7 @@ view: derived_prms_capacity {
              count(distinct COUNTRY_CODE) as country_assigned,
              1/count(distinct COUNTRY_CODE) as prm_capacity_per_country
 
-      from DBT_OPS.DIM_COUNTRY_ASSIGNMENTS
+      from OPS.DIM_COUNTRY_ASSIGNMENTS
       where ASSIGNED_ROLE = 'PRM'
       group by all ;;
     }

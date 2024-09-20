@@ -1,4 +1,4 @@
-view: fact_g2_n_input_variances {
+view: fact_g2n_input_variances {
   sql_table_name:
   -- if dev -- dev_analytics.payroll.fact_g2n_input_variances
   -- if prod -- analytics.payroll.fact_g2n_input_variances
@@ -46,15 +46,19 @@ view: fact_g2_n_input_variances {
     type: string
     sql: ${TABLE}."EMPLOYEE_STATUS" ;;
   }
-  dimension: g2_n_input_variance_id {
+  dimension: status {
+    type: string
+    sql: ${TABLE}."STATUS" ;;
+  }
+  dimension: g2n_input_variance_id {
     type: string
     sql: ${TABLE}."G2N_INPUT_VARIANCE_ID" ;;
   }
-  dimension: g2_n_report_id {
+  dimension: g2n_report_id {
     type: number
     sql: ${TABLE}."G2N_REPORT_ID" ;;
   }
-  dimension: g2_n_value {
+  dimension: g2n_value {
     type: number
     sql: ${TABLE}."G2N_VALUE" ;;
   }
