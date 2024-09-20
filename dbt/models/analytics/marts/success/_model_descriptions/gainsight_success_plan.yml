@@ -382,3 +382,7 @@ models:
       - name: is_benefit_included
         description: |
           {{ doc("stg_gainsight_deel__success_plan__is_benefit_included") }}
+
+      - name: onboarding_project_name
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_project_name") }}

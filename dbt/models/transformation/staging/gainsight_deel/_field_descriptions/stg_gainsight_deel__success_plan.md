@@ -361,3 +361,7 @@ Target start date as confirmed by the OBM with the client at the commencement of
 {% docs stg_gainsight_deel__success_plan__is_benefit_included %}
 This is defined whether or not there are benefits for PEO.
 {% enddocs %}
+
+{% docs stg_gainsight_deel__success_plan__onboarding_project_name %}
+The name of the onboarding project. It contains values such as “OB Proj-15020”.
+{% enddocs %}

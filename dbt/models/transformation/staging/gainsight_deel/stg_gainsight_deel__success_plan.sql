@@ -45,6 +45,7 @@ with final as (
         integrations_gc as client_integrations_list,
         entity_services_requred_gc as entity_services_required_for_onboarding,
         pay_by_deel_vs_self_gc as payment_method,
+        onboarding_project_name_new_gc as onboarding_project_name,
 
         -- Numbers
         closed_won_objective_count as objective_closed_won,

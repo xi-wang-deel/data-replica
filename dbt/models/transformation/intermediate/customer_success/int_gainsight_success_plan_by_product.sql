@@ -82,8 +82,19 @@ final as (
         success_plan.pim_name,
         success_plan.pim_manager_email,
         success_plan.pim_manager_name,
-        products.product,
-
+        success_plan.onboarding_project_name,
+        case
+            when coalesce(products.product, lower(success_plan.success_plan_type)) = 'embedded payroll'
+                then 'usp'
+            else coalesce(products.product, lower(success_plan.success_plan_type))
+        end as product,
+        /*
+         * For success plans that have values in the product-specific measures, the relevant information can be extracted
+         * from the product-specific fields, such as sales_price_cpq_peo.
+         *
+         * For the remaining success plans, the product can be enhanced based on the success plan type,
+         * which enables the identification of products such as GP, HRIS, and USP.
+         */
         -- Numbers
         success_plan.objective_closed_won,
         success_plan.objective_open,

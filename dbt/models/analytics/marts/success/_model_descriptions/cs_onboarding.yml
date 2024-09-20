@@ -283,3 +283,7 @@ models:
       - name: pim_manager_name
         description: |
           {{ doc("int_gainsight_success_plan__pim_manager_name") }}
+
+      - name: onboarding_project_name
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_project_name") }}

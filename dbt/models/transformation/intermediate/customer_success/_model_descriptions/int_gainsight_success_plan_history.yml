@@ -449,3 +449,7 @@ models:
       - name: days_since_success_plan_creation 
         description: |
           {{ doc("int_gainsight_success_plan_history__days_since_success_plan_creation") }}
+
+      - name: onboarding_project_name
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__onboarding_project_name") }}

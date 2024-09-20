@@ -122,6 +122,7 @@ final as (
         success_plan.client_integrations_list,
         success_plan.entity_services_required_for_onboarding,
         success_plan.payment_method,
+        success_plan.onboarding_project_name,
 
         -- Numbers
         success_plan.objective_closed_won,

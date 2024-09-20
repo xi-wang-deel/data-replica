@@ -49,6 +49,7 @@ final as (
         owner_name,
         manager_email,
         manager_name,
+        onboarding_project_name,
 
         -- Numbers
         objective_closed_won,

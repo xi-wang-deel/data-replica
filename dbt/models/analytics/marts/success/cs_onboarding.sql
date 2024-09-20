@@ -10,7 +10,11 @@
 }}
 
 with success_plan as (
-    select *
+    select
+        *,
+        date_trunc(month, actual_start_date) as actual_start_month,
+        date_trunc(month, start_date) as start_month,
+        date_trunc(month, closed_date) as closed_month
     from {{ ref('int_gainsight_success_plan_by_product') }}
 ),
 --------------------
@@ -32,7 +36,7 @@ contracts_activity as (
             else contract_type_main
         end as contract_type_main,
         country,
-        activated_at::date as activated_date
+        date_trunc(month, activated_at::date) as activated_month
     from {{ ref('int_contracts') }}
     where activated_at is not null
 ),
@@ -47,18 +51,35 @@ success_plan_enriched_by_contract as (
         left join contracts_activity as contracts
             on
                 success_plan.organization_id = contracts.organization_id
-                and date_trunc(month, contracts.activated_date) between date_trunc(month, success_plan.actual_start_date) and coalesce(
-                    date_trunc(month, success_plan.closed_date), current_date
-                ) --Align contract activation on a monthly basis to accommodate minor discrepancies between the start/end of the SP and the contract.
+                and (
+                    case
+                        when coalesce(success_plan.actual_start_month, success_plan.start_month) = success_plan.closed_month
+                            then contracts.activated_month between dateadd(month, -1, success_plan.closed_month) and success_plan.closed_month
+                        else
+                            contracts.activated_month between coalesce(success_plan.actual_start_month, success_plan.start_month) and coalesce(
+                                success_plan.closed_month, date_trunc(month, current_date)
+                            )
+                    end
+                )
+                /*
+                 * Adjust contract activation monthly to account for minor discrepancies between the start/end dates of the success plan (SP) and the contract.
+                 *
+                 * In some cases, employees may be onboarded without OBMs formally starting the SP, leading to SPs being opened and closed within a few days.
+                 * In these cases, we consider contract activation in both the closing month and the prior month.
+                 *
+                 * Otherwise, contract activation should align with the interval between the start and completion of the SP,
+                 * ideally using the actual start date - the date when the OBM completed the first task.
+                 * However, this date is inconsistently available as it was introduced later.
+                 */
                 and (
                     (
-                        lower(success_plan.product) = 'gp'
+                        success_plan.product = 'gp'
                         and success_plan.product = contracts.contract_type_main
                         and (success_plan.entity_id = contracts.client_legal_entity_id or success_plan.country_code = contracts.country) -- match country if the entity_id is not available in the success plan
                     )
                     or
                     (
-                        lower(success_plan.product) != 'gp'
+                        success_plan.product != 'gp'
                         and success_plan.product = contracts.contract_type_main
                     )
                 )
@@ -108,6 +129,7 @@ final as (
         pim_manager_email,
         pim_manager_name,
         product,
+        onboarding_project_name,
 
         -- Numbers
         sales_expected_total_quantity,
