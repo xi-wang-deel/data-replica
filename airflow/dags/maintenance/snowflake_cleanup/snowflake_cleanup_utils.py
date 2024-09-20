@@ -1,5 +1,6 @@
 import logging
 import json
+from copy import deepcopy
 
 from deel_custom_packages.utils.aws_utils import S3Interface
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
@@ -34,30 +35,30 @@ def parse_json_file(data: dict, table_name: str, invocation_id: str):
     parsed_json = []
     if table_name in ["parent_map", "child_map", "group_map"]:
         for key, value in data.items():
-            temp_dict = {}
-            temp_dict["json_key"] = key
             for val in value:
-                temp_dict["value"] = val
+                temp_dict = {}
+                temp_dict["json_key"] = deepcopy(key)
+                temp_dict["value"] = deepcopy(val)
                 temp_dict["invocation_id"] = invocation_id
-                parsed_json.append(temp_dict)
+                parsed_json.append(deepcopy(temp_dict))
     elif table_name in ["disabled"]:
         for key, value in data.items():
-            temp_dict = {}
-            temp_dict["json_key"] = key
             for val in value:
+                temp_dict = {}
+                temp_dict["json_key"] = deepcopy(key)
                 for k2, v2 in val.items():
-                    temp_dict[k2] = v2
+                    temp_dict[k2] = deepcopy(v2)
                     temp_dict["invocation_id"] = invocation_id
-                parsed_json.append(temp_dict)
+                parsed_json.append(deepcopy(temp_dict))
 
     elif TABLES_CONFIG[table_name] is True:
         for key, value in data.items():
             temp_dict = {}
             for k2, v2 in value.items():
-                temp_dict[k2] = v2
-            temp_dict["json_key"] = key
+                temp_dict[k2] = deepcopy(v2)
+            temp_dict["json_key"] = deepcopy(key)
             temp_dict["invocation_id"] = invocation_id
-            parsed_json.append(temp_dict)
+            parsed_json.append(deepcopy(temp_dict))
 
     else:
         parsed_json = [data]

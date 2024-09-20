@@ -17,7 +17,6 @@ use warehouse {{ warehouse_ }};
 
 use schema raw.api;
 
-
 CREATE FILE FORMAT if not exists manifest_json_format
   TYPE = json
   date_format = 'YYYY-MM-DD'
@@ -49,6 +48,7 @@ cluster by (invocation_id, run_timestamp::date)
 
 create table if not exists {{ manifest_nodes_tbl }}
 (
+    unique_record_id varchar,
     unique_id varchar,
     invocation_id varchar,
     original_file_path varchar,
@@ -75,6 +75,7 @@ cluster by (invocation_id, run_timestamp::date)
 
 create table if not exists {{ manifest_sources_tbl }}
 (
+    unique_record_id varchar,
     unique_id varchar,
     invocation_id varchar,
     source_name varchar,
@@ -92,13 +93,13 @@ cluster by (invocation_id, run_timestamp::date)
 
 create table if not exists {{ manifest_docs_tbl }}
 (
+    unique_record_id varchar,
     unique_id varchar,
     invocation_id varchar,
     name varchar,
     resource_type varchar,
     original_file_path varchar,
     block_contents varchar,
-    created_at varchar,
     metadata_filename varchar,
     run_id varchar,
     run_timestamp timestamp_ltz
@@ -108,6 +109,7 @@ cluster by (invocation_id, run_timestamp::date)
 
 create table if not exists {{ manifest_groups_tbl }}
 (
+    unique_record_id varchar,
     group_id varchar,
     invocation_id varchar,
     name varchar,
@@ -123,6 +125,7 @@ cluster by (invocation_id, run_timestamp::date)
 
 create table if not exists {{ manifest_disabled_tbl }}
 (
+    unique_record_id varchar,
     unique_id varchar,
     invocation_id varchar,
     "group" varchar,
@@ -143,6 +146,7 @@ cluster by (invocation_id, run_timestamp::date)
 
 create table if not exists {{ manifest_parent_map_tbl }}
 (
+    unique_record_id varchar,
     node_id varchar,
     parent_node_id varchar,
     invocation_id varchar,
@@ -155,6 +159,7 @@ cluster by (invocation_id, run_timestamp::date)
 
 create table if not exists {{ manifest_child_map_tbl }}
 (
+    unique_record_id varchar,
     node_id varchar,
     child_node_id varchar,
     invocation_id varchar,
@@ -168,6 +173,7 @@ cluster by (invocation_id, run_timestamp::date)
 
 create table if not exists {{ manifest_group_map_tbl }}
 (
+    unique_record_id varchar,
     group_id varchar,
     node_id varchar,
     invocation_id varchar,
