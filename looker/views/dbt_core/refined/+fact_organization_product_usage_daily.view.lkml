@@ -63,6 +63,20 @@ view: +fact_organization_product_usage_daily {
     allowed_value: {label: "Feature: EOR Equity Service" value: "eor_equity_service"}
     allowed_value: {label: "Feature: WeWork" value: "contracts_wework"}
     allowed_value: {label: "Feature: Misclassification Assessment" value: "misclassification_assessment"}
+    allowed_value: {label: "Feature: EOR Cost Calculator" value: "eor_cost_calculator"}
+    allowed_value: {label: "Feature: Deel Advance" value: "deel_advance"}
+    allowed_value: {label: "Feature: Background Checks" value: "background_checks"}
+    allowed_value: {label: "Feature: Client Balances" value: "client_balances"}
+    allowed_value: {label: "Feature: Client Late Payment Fee" value: "client_late_payment_fee"}
+    allowed_value: {label: "Feature: GP Expenses" value: "gp_expenses"}
+    allowed_value: {label: "Feature: Deel HR Custom Reports" value: "deel_hr_custom_reports"}
+    allowed_value: {label: "Feature: Deel HR Dashboards" value: "deel_hr_dashboards"}
+    allowed_value: {label: "Feature: Deel HR Direct Employee Onboarding" value: "deel_hr_direct_employee_onboarding"}
+    allowed_value: {label: "Feature: Deel HR Mass Editing" value: "deel_hr_mass_editing"}
+    allowed_value: {label: "Feature: Deel HR Org Chart Relationships" value: "deel_hr_org_chart_relationships"}
+    allowed_value: {label: "Feature: Deel HR Time Off" value: "deel_hr_time_off"}
+    allowed_value: {label: "Feature: Deel HR Time Off usage" value: "deel_hr_time_off_usage"}
+    allowed_value: {label: "Feature: Deel HR Workflows" value: "deel_hr_workflows"}
     allowed_value: {label: "All features" value: "all"}
     description: "Use this parameter to select a product item to track."
   }
@@ -127,7 +141,6 @@ view: +fact_organization_product_usage_daily {
 
   dimension: feature_name_clean {
     type: string
-    group_label: "Output metric dimensions"
     sql:
         case
           when ${feature_name} = 'eor_contracts' then 'Product: EOR Contracts'
@@ -168,6 +181,20 @@ view: +fact_organization_product_usage_daily {
           when ${feature_name} = 'eor_equity_service' then 'Feature: EOR Equity Service'
           when ${feature_name} = 'contracts_wework' then 'Feature: WeWork'
           when ${feature_name} = 'misclassification_assessment' then 'Feature: Misclassification Assessment'
+          when ${feature_name} = 'eor_cost_calculator' then 'Feature: EOR Cost Calculator'
+          when ${feature_name} = 'deel_advance' then 'Feature: Deel Advance'
+          when ${feature_name} = 'background_checks' then 'Feature: Background Checks'
+          when ${feature_name} = 'client_balances' then 'Feature: Client Balances'
+          when ${feature_name} = 'client_late_payment_fee' then 'Feature: Client Late Payment Fee'
+          when ${feature_name} = 'gp_expenses' then 'Feature: GP Expenses'
+          when ${feature_name} = 'deel_hr_custom_reports' then 'Feature: Deel HR Custom Reports'
+          when ${feature_name} = 'deel_hr_dashboards' then 'Feature: Deel HR Dashboards'
+          when ${feature_name} = 'deel_hr_direct_employee_onboarding' then 'Feature: Deel HR Direct Employee Onboarding'
+          when ${feature_name} = 'deel_hr_mass_editing' then 'Feature: Deel HR Mass Editing'
+          when ${feature_name} = 'deel_hr_org_chart_relationships' then 'Feature: Deel HR Org Chart Relationships'
+          when ${feature_name} = 'deel_hr_time_off' then 'Feature: Deel HR Time Off'
+          when ${feature_name} = 'deel_hr_time_off_usage' then 'Feature: Deel HR Time Off usage'
+          when ${feature_name} = 'deel_hr_workflows' then 'Feature: Deel HR Workflows'
           else ${feature_name}
         end ;;
     description: "Clean version of an feature name with indication whether it is feature, product or integration."
@@ -216,6 +243,19 @@ view: +fact_organization_product_usage_daily {
           when ${output_metric_name} = 'pct_active_hris_profiles_w_equity' then '% active HRIS profiles with equity grant'
           when ${output_metric_name} = 'pct_active_hris_profiles_eor_equity_enabled' then '% active HRIS profiles with EOR equity enabled'
           when ${output_metric_name} = 'pct_hris_profiles_w_misclassification_assessment_365d' then '% active HRIS profiles with misclassification assessment - last 365 days'
+          when ${output_metric_name} = 'has_org_created_eor_contract_w_cost_calculator' then 'Has org created EOR contract with cost calculator'
+          when ${output_metric_name} = 'pct_ic_profiles_w_ongoing_approved_advance' then '% active IC profiles with ongoing approved advance'
+          when ${output_metric_name} = 'pct_contracts_w_background_check_365d' then '% contracts with background check in the last 365 days'
+          when ${output_metric_name} = 'cnt_orgs_w_client_balance' then 'Count orgs with client balance'
+          when ${output_metric_name} = 'cnt_orgs_w_paid_late_payment_fee' then 'Count orgs with paid late payment fee'
+          when ${output_metric_name} = 'pct_active_gp_contracts_w_expenses' then '% active GP contracts with expenses'
+          when ${output_metric_name} = 'count_custom_reports_30d' then 'Count custom reports - last 30 days'
+          when ${output_metric_name} = 'count_dashboard_usage_30d' then 'Count dashboard usage - last 30 days'
+          when ${output_metric_name} = 'count_direct_employees_onboarded_30d' then 'Count direct employees onboarded - last 30 days'
+          when ${output_metric_name} = 'count_mass_edits_30d' then 'Count mass edits - last 30 days'
+          when ${output_metric_name} = 'ratio_relationships_to_workers_30d' then '% Ratio relationships to workers - last 30 days'
+          when ${output_metric_name} = 'pct_active_workers_requested_time_off_30d' then '% Active workers requested time off - last 30 days'
+          when ${output_metric_name} = 'count_workflows_30d' then 'Count workflows - last 30 days'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
@@ -275,22 +315,6 @@ view: +fact_organization_product_usage_daily {
     filters: [is_feature_name_filter_applied: "yes"]
     description: "AVG output metric. An output metric is a KPI that drives the adoption of a given product item. Use output_metric_name in order to find out what is the metric name."
     value_format: "[<=1]0.0%;0.0"
-  }
-
-  measure: avg_zendesk_tickets_last_30_days {
-    type: string
-    label: "AVG ZD Support Tickets [last 30d]"
-    sql: 'WIP' ;;
-    drill_fields: [detail*]
-    description: "Measure work in progress - will be added in future."
-  }
-
-  measure: avg_zendesk_csat_last_30_days {
-    type: string
-    label: "AVG ZD Support CSAT [last 30d]"
-    sql: 'WIP' ;;
-    drill_fields: [detail*]
-    description: "Measure work in progress - will be added in future."
   }
 
   measure: avg_time_to_adopt_days {
