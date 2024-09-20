@@ -20,13 +20,15 @@ with pre_data as (
 habit_moments as ( -- This CTE is used to find the earliest setup, aha, and habit moments for each organization
     select
         organization_id,
+        company_size_segment,
         min(case when has_setup_moment_on_date then reporting_date end) as setup_date,
         min(case when has_aha_moment_on_date then reporting_date end) as aha_date,
-        min(case when has_habit_moment_on_date then reporting_date end) as habit_date
+        min(case when has_habit_moment_on_date then reporting_date end) as habit_date,
+        max_by(active_count, reporting_date) as current_active_workers
     from
         {{ ref('int_organization_deelhr_daily') }}
     group by
-        organization_id
+        organization_id, company_size_segment
 ),
 
 termination_data as (
@@ -132,6 +134,8 @@ final as (
         habit_moments.setup_date,
         habit_moments.aha_date,
         habit_moments.habit_date,
+        habit_moments.current_active_workers,
+        habit_moments.company_size_segment,
         case when habit_moments.setup_date is not null then td.diff end as worker_diff_on_setup_date,
         td.diff as worker_diff_on_termination_date,
         case when habit_moments.setup_date is not null then datediff(day, dhr_enabled_date, habit_moments.setup_date) end
