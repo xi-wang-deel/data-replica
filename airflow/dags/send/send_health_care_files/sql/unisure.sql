@@ -29,7 +29,7 @@ select
     confirmed_benefit_end_date as "Salary End Date",
     null as "Inactive Date",
     null as "Rehire Date"
-from dbt_eor.dim_eor_healthcare_enrolments e
+from benefits.dim_eor_healthcare_enrolments e
 where 
     dbt_valid_to is null
     and eor_type in ('deel', 'affiliate')

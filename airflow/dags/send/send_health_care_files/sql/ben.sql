@@ -18,7 +18,7 @@ select
     benefit_start_date as "Start Date",
     confirmed_benefit_end_date as "Confirmed End Date",
     health_plan as "Plan Name"
-from dbt_eor.dim_eor_healthcare_enrolments e
+from benefits.dim_eor_healthcare_enrolments e
 where 
     dbt_valid_to is null
     and employment_country = 'GB'

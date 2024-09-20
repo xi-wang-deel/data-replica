@@ -18,7 +18,7 @@ with snapshot_changes as (
             != coalesce(confirmed_benefit_end_date, '1900-01-01') then 'end_date_changed' end as change_end,
         case when lag(coalesce(health_plan, '')) over (partition by contract_id order by dbt_valid_from) 
             != coalesce(health_plan, '') then 'health_plan_changed' end as change_health_plan
-    from dbt_eor.dim_eor_healthcare_enrolments e
+    from benefits.dim_eor_healthcare_enrolments e
     -- Securitas / AXA
     where 
         employment_country = 'CO'
@@ -47,7 +47,7 @@ select
     sc.benefit_start_date,
     sc.confirmed_benefit_end_date,
     sc.health_plan,
-    iff((select count(*) from dbt_eor.dim_eor_healthcare_enrolments where contract_id = sc.contract_id) = 1, 'new_employee', 'updated_employee') as change_type,
+    iff((select count(*) from benefits.dim_eor_healthcare_enrolments where contract_id = sc.contract_id) = 1, 'new_employee', 'updated_employee') as change_type,
     case when array_size(ac.arr_changes) = 0 then null else ac.arr_changes end as updated_employee_changes,
     sc.dbt_valid_from::date as change_date
 from 

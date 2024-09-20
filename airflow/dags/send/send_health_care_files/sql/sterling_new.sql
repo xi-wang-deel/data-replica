@@ -77,7 +77,7 @@ select
     null as policy_number,
     null as waive_health,
     null as waive_dental
-from dbt_eor.dim_eor_healthcare_enrolments e
+from benefits.dim_eor_healthcare_enrolments e
 where 
     dbt_valid_to is null
     and employment_country = 'CA'
