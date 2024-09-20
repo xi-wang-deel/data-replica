@@ -54,6 +54,12 @@ view: rpt_product_adoption_date {
     description: "the product that was activated"
   }
 
+  dimension: org_first_activated_product {
+    type: string
+    sql: ${TABLE}.org_first_activated_product ;;
+    description: "the first product that was activated by the org"
+  }
+
   dimension_group: created_date {
     type: time
     timeframes: [
@@ -82,6 +88,21 @@ view: rpt_product_adoption_date {
     ]
     sql: ${TABLE}.product_adoption_date ;;
     description: "Timestamp of the activation of the product in Deel"
+  }
+
+  dimension_group: org_first_activation_date {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.org_first_activation_date ;;
+    description: "Timestamp of the activation of the first product in Deel"
   }
 
   dimension: days_to_activate {

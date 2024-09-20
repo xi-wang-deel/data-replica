@@ -49,6 +49,16 @@ view: dim_legal_entity {
     sql: ${TABLE}."INSURANCE_BUYER_ID" ;;
   }
 
+  dimension: alviere_status {
+    type: string
+    sql: ${TABLE}."ALVIERE_STATUS" ;;
+  }
+
+  dimension: alviere_status_reason {
+    type: string
+    sql: ${TABLE}."ALVIERE_STATUS_REASON" ;;
+  }
+
   dimension: is_deel_shield {
     type: yesno
     sql: ${TABLE}."IS_DEEL_SHIELD" ;;

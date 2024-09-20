@@ -95,6 +95,12 @@ view: deel_mobility_cases {
     description: "Current status of the case"
   }
 
+  dimension: case_migration_status {
+    type: string
+    sql: ${TABLE}.case_migration_status ;;
+    description: "Was the case created normally, through product migration or soft deleted"
+  }
+
   dimension: origin {
     type: string
     sql: ${TABLE}.origin ;;

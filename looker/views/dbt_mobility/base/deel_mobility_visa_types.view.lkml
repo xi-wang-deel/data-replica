@@ -11,25 +11,9 @@ view: deel_mobility_visa_types {
 #{
 
 ## Owner:'JAVIER_DIEZ' ;;
-## Created date:10/23/23;;
-## Updated date:10/23/23;;
-## Description:None;;
-
-#}
-
-##################
-#------SETS------#
-##################
-
-#{
-
-  set: detail {
-    fields: [id,
-             requirement_id,
-             country,
-             region,
-             name]
-  }
+## Created date:09/18/24;;
+## Updated date:09/18/24;;
+## Description:'';;
 
 #}
 
@@ -42,79 +26,97 @@ view: deel_mobility_visa_types {
   dimension: id {
     type: string
     sql: ${TABLE}.id ;;
-    description: "id of the record"
+    description: "Unique Id for the record"
   }
 
   dimension: requirement_id {
     type: string
     sql: ${TABLE}.requirement_id ;;
-    description: "Id of the visa type requirement"
+    description: "Visa requirement id"
   }
 
-  dimension: country {
+  dimension: country_code {
     type: string
     sql: ${TABLE}.country_code ;;
-    description: "country code of the record"
+    description: "visa type country"
   }
 
-  dimension: region {
+  dimension: deel_region {
     type: string
     sql: ${TABLE}.deel_region ;;
-    description: "deel mobility region of the country"
+    description: "deel region of the visa type country"
+  }
+
+  dimension: country_has_eor_support {
+    type: yesno
+    sql: ${TABLE}.country_has_eor_support ;;
+    description: "does Deel provide eor support in the country"
+  }
+
+  dimension: country_has_standalone_support {
+    type: yesno
+    sql: ${TABLE}.country_has_standalone_support ;;
+    description: "does Deel provide standalone support in the country"
   }
 
   dimension: name {
     type: string
     sql: ${TABLE}.name ;;
-    description: "name of the record"
+    description: "visa type name"
   }
 
   dimension: fee_currency {
     type: string
     sql: ${TABLE}.fee_currency ;;
-    description: "Visa requirements and fees: fee currency"
+    description: "visa type fee currency"
+  }
+
+  dimension: fee {
+    type: number
+    sql: ${TABLE}.fee ;;
+    description: "visa type fee"
   }
 
   dimension: support_type {
     type: string
     sql: ${TABLE}.support_type ;;
-    description: "Array with the types of support this visa type offers"
+    description: "visa type support type"
   }
 
   dimension: visa_requirements {
     type: string
     sql: ${TABLE}.visa_requirements ;;
-    description: "Requirements for the visa to be given to someone, deprecated column after country manager was released"
+    description: "visa type salary requirements"
   }
 
   dimension: salary_currency {
     type: string
     sql: ${TABLE}.salary_currency ;;
-    description: "currency of the salary the visa will be in"
+    description: "visa type salary currency"
   }
 
   dimension: salary_minimum {
     type: string
     sql: ${TABLE}.salary_minimum ;;
-    description: "Minimum salary permitted by the visa"
+    description: "visa type minimum salary"
   }
 
   dimension: maximum_timeline {
     type: string
     sql: ${TABLE}.maximum_timeline ;;
-    description: "Maximum salary permitted by the visa"
+    description: "visa type maximum timeline to obtain"
   }
 
   dimension: minimum_timeline {
     type: string
     sql: ${TABLE}.minimum_timeline ;;
-    description: "minimum time it takes to process a visa"
+    description: "visa type minimum timeline to obtain"
   }
 
   dimension: is_sponsored_by_deel {
     type: yesno
     sql: ${TABLE}.is_sponsored_by_deel ;;
-    description: "is the visa sponsored by deel"
+    description: "is the visa sponsored by us"
   }
 
   dimension_group: created_at {
@@ -129,7 +131,7 @@ view: deel_mobility_visa_types {
       year
     ]
     sql: ${TABLE}.created_at ;;
-    description: "timestamp of the record creation"
+    description: "timestamp for record creation"
   }
 
   dimension_group: updated_at {
@@ -144,19 +146,19 @@ view: deel_mobility_visa_types {
       year
     ]
     sql: ${TABLE}.updated_at ;;
-    description: "timestamp of the last record update"
+    description: "timestamp for record last update"
   }
 
   dimension: salary_required {
     type: number
     sql: ${TABLE}.salary_required ;;
-    description: "salary currency required for the visa"
+    description: "Minimum salary required for the visa"
   }
 
   dimension: currency_required {
     type: string
     sql: ${TABLE}.currency_required ;;
-    description: "salary currency required for the visa"
+    description: "Currency the salary will be paid in"
   }
 
   dimension: education_level_required {
@@ -174,33 +176,13 @@ view: deel_mobility_visa_types {
   dimension: age_required {
     type: number
     sql: ${TABLE}.age_required ;;
-    description: "minimum age for the visa"
-  }
-
-  dimension: fee {
-    type: number
-    sql: ${TABLE}.fee ;;
-    description: "Amount charged for the visa type"
+    description: "minimum age required for the visa"
   }
 
   dimension: employment_duration_required {
     type: string
     sql: ${TABLE}.employment_duration_required ;;
     description: "employment duration required for the visa"
-  }
-
-#}
-
-##################
-#----MEASURES----#
-##################
-
-#{
-
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
   }
 
 #}

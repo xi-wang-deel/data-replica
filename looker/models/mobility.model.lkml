@@ -332,6 +332,12 @@ explore:  deel_mobility_visa_applicants {
 explore: fact_form_builder_forms {
   label: "Form Builder"
 
+  join: fact_form_builder_submissions {
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${fact_form_builder_forms.form_id} = ${fact_form_builder_submissions.form_id} ;;
+  }
+
   join: dim_organization {
     type: left_outer
     relationship: many_to_one
