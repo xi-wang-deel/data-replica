@@ -28,12 +28,6 @@
 /looker/views/dbt_zendesk/ @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
 /looker/models/zendesk.model.lkml @javier-gamboa-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @hannah-webb-deel
 
-
-# All staging dbt model changes to Vitally and Gainsight require Monika/Trevor approval
-/dbt/models/transformation/staging/vitally_deel/ @trevor-pahigian-deel @monika-pavlova-deel @petter-premberg-deel @juliano-garcia-deel
-/dbt/models/transformation/staging/gainsight_deel/ @trevor-pahigian-deel @monika-pavlova-deel @petter-premberg-deel @juliano-garcia-deel
-
-
 # All dbt and looker model changes to Core require Trevor, Elijah, or Petter's approval
 /dbt/models/transformation/intermediate/core/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
 /dbt/models/analytics/marts/core/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel @petter-premberg-deel
