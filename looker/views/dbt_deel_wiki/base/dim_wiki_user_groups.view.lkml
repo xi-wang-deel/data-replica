@@ -47,6 +47,7 @@ view: dim_wiki_user_groups {
 
   dimension: group_name {
     label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Name"
+    group_label: "1 - User Groups Details"
     type: string
     sql: ${TABLE}.group_name ;;
     description: "Group name"
@@ -54,6 +55,7 @@ view: dim_wiki_user_groups {
 
   dimension_group: group_created_at {
     label: "Created"
+    group_label: "2 - Created At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -70,6 +72,7 @@ view: dim_wiki_user_groups {
 
   dimension_group: group_updated_at {
     label: "Updated"
+    group_label: "2 - Updated At Timeframes"
     type: time
     timeframes: [
       raw,

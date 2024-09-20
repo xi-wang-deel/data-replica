@@ -48,6 +48,7 @@ view: fact_wiki_page_views {
 
   dimension: page_viewer_name {
     label: "Viewer Name"
+    group_label: "1 - Views Details"
     type: string
     sql: ${TABLE}.page_viewer_name ;;
     description: "User Name"
@@ -79,6 +80,7 @@ view: fact_wiki_page_views {
 
   dimension_group: last_viewed_by_user_at {
     label: "Last Viewed by User"
+    group_label: "2 - Last Viewed by User At Timeframes"
     type: time
     timeframes: [
       raw,

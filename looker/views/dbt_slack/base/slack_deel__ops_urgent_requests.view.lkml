@@ -69,6 +69,7 @@ view: slack_deel__ops_urgent_requests {
 
   dimension_group: urgent_request_created_at {
     label: "Created"
+    group_label: "2 - Created At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -84,8 +85,8 @@ view: slack_deel__ops_urgent_requests {
   }
 
   dimension_group: urgent_request_first_reply_at {
-    group_label: "First Replied"
-    label: "First Replied"
+    label: "First Reply"
+    group_label: "2 - First Reply At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -101,8 +102,8 @@ view: slack_deel__ops_urgent_requests {
   }
 
   dimension_group: urgent_request_resolved_at {
-    group_label: "Resolved"
     label: "Resolved"
+    group_label: "2 - Resolved At Timeframes"
     type: time
     timeframes: [
       raw,

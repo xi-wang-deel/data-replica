@@ -29,19 +29,20 @@ view: +fact_wiki_page_views {
 #{
 
 parameter: timeframe_picker {
-  label: "Date Aggregation"
-  description: "Parameter to use in the dynamic timeframes which lets you have different date aggregations (Date, Week, Month, etc)"
+  label: "Timeframe Aggregation"
   type: string
   allowed_value: { value: "Date" }
   allowed_value: { value: "Week" }
   allowed_value: { value: "Month" }
   allowed_value: { value: "Quarter" }
   default_value: "Date"
+  description: "Filter to define the Dynamic Timeframe aggregation desired. To be Only used with fields indicated as Dynamic Timeframe"
 }
 
 dimension: dynamic_timeframe_last_viewed_by_user {
+  label: "Last Viewed by User Dynamic Timeframe"
+  group_label: "2 - Last Viewed by User At Timeframes"
   type: string
-  description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the moment the User Last View occurred"
   sql:
     CASE
     WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${last_viewed_by_user_at_date})
@@ -49,6 +50,8 @@ dimension: dynamic_timeframe_last_viewed_by_user {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${last_viewed_by_user_at_month})
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${last_viewed_by_user_at_quarter})
     END ;;
+  description: "Dynamic field that allows diverse timeframes agregation for the field last_viewed_by_user_at. Insert the Timeframe Aggregation Filter to make it work"
+
 }
 
 #}
@@ -90,7 +93,8 @@ dimension: is_total_user_page_views_in_extension_more_than_0 {
   }
 
   measure: sum_total_user_page_views_in_admin {
-    label: "Total User views in Admin"
+    label: "Admin #"
+    group_label: "Total User Views"
     type: sum
     sql: ${total_user_page_views_in_admin} ;;
     filters: [is_total_user_page_views_in_admin_more_than_0: "Yes"]
@@ -99,7 +103,8 @@ dimension: is_total_user_page_views_in_extension_more_than_0 {
   }
 
   measure: sum_total_user_page_views_in_extension {
-    label: "Total User views in Extension"
+    label: "Extension #"
+    group_label: "Total User Views"
     type: sum
     sql: ${total_user_page_views_in_extension} ;;
     filters: [is_total_user_page_views_in_extension_more_than_0: "Yes"]
@@ -108,7 +113,8 @@ dimension: is_total_user_page_views_in_extension_more_than_0 {
   }
 
   measure: sum_total_user_page_views_in_wiki {
-    label: "Total User views in Wiki"
+    label: "Wiki #"
+    group_label: "Total User Views"
     type: sum
     sql: ${total_user_page_views_in_wiki} ;;
     filters: [is_total_user_page_views_in_wiki_more_than_0: "Yes"]
@@ -117,7 +123,8 @@ dimension: is_total_user_page_views_in_extension_more_than_0 {
   }
 
   measure: sum_total_user_page_views {
-    label: "Total User views"
+    label: "Total #"
+    group_label: "Total User Views"
     type: sum
     sql: (${total_user_page_views_in_admin}+ ${total_user_page_views_in_extension} + ${total_user_page_views_in_wiki});;
     drill_fields: [detail*]

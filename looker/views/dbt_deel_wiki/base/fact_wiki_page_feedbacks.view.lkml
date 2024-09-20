@@ -25,6 +25,7 @@ view: fact_wiki_page_feedbacks {
 #{
 
   dimension: page_feedback_id {
+    group_label: "1 - Feedback Details"
     primary_key: yes
     type: number
     sql: ${TABLE}.page_feedback_id ;;
@@ -48,24 +49,28 @@ view: fact_wiki_page_feedbacks {
 
   dimension: page_feedback_submitter_name {
     label: "Feedback Submitter Name"
+    group_label: "1 - Feedback Details"
     type: string
     sql: ${TABLE}.page_feedback_submitter_name ;;
     description: "User Name"
   }
 
   dimension: page_feedback {
+    group_label: "1 - Feedback Details"
     type: string
     sql: ${TABLE}.page_feedback ;;
     description: "The actual content of the feedback provided by the user. This field contains the textual feedback or comments from the user regarding the page."
   }
 
   dimension: feedback_resolution {
+    group_label: "1 - Feedback Details"
     type: string
     sql: ${TABLE}.feedback_resolution ;;
     description: "Indicates the status of the feedback resolution, such as whether the feedback has been addressed, is pending, or resolved. This helps in tracking the resolution progress."
   }
 
   dimension: feedback_status {
+    group_label: "1 - Feedback Details"
     type: string
     sql: ${TABLE}.feedback_status ;;
     description: "Represents the current status of the feedback, such as open, closed, or in progress. This field is used to track the lifecycle of the feedback."
@@ -73,12 +78,15 @@ view: fact_wiki_page_feedbacks {
 
   dimension: page_feedback_rating {
     label: "Feedback Rating Score"
+    group_label: "1 - Feedback Details"
     type: number
     sql: ${TABLE}.page_feedback_rating ;;
     description: "A numerical rating provided by the user along with their feedback. This rating is usually on a predefined scale (e.g., 1 to 5 stars) to indicate the user's satisfaction level."
   }
 
   dimension_group: page_feedback_created_at {
+    label: "Created"
+    group_label: "2 - Created At Timeframes"
     type: time
     timeframes: [
       raw,

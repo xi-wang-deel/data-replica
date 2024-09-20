@@ -44,6 +44,8 @@ view: +fact_intryc_questions_scores {
 #{
 
   measure: avg_score_per_question {
+    label: "Score Avg"
+    group_label: "Score"
     type: average
     precision: 2
     value_format: "0.0"

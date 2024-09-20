@@ -24,12 +24,14 @@ view: fact_calcom_bookings {
 #{
 
   dimension: booking_id {
+    group_label: "1 - Booking Details"
     type: string
     sql: ${TABLE}.booking_id ;;
     description: "Unique identifier for each booking."
   }
 
   dimension: event_type_id {
+    group_label: "1 - Booking Details"
     type: number
     sql: ${TABLE}.event_type_id ;;
     description: "Identifier for the type of event associated with the booking."
@@ -50,54 +52,63 @@ view: fact_calcom_bookings {
   }
 
   dimension: title {
+    group_label: "1 - Booking Details"
     type: string
     sql: ${TABLE}.title ;;
     description: "Title or subject of the booking."
   }
 
   dimension: additional_notes {
+    group_label: "1 - Booking Details"
     type: string
     sql: ${TABLE}.additional_notes ;;
     description: "Description or notes associated with the booking."
   }
 
   dimension: status {
+    group_label: "1 - Booking Details"
     type: string
     sql: ${TABLE}.status ;;
     description: "Current status of the booking (e.g., accepted, cancelled, rejected, awaiting host, pending)."
   }
 
   dimension: booking_host_email {
+    group_label: "3 - Host Details"
     type: string
     sql: ${TABLE}.booking_host_email ;;
     description: "Email or identifier of the person who created the booking."
   }
 
   dimension: booking_host_name {
+    group_label: "3 - Host Details"
     type: string
     sql: ${TABLE}.booking_host_name ;;
     description: "Name or identifier of the person who created the booking."
   }
 
   dimension: location {
+    group_label: "1 - Booking Details"
     type: string
     sql: ${TABLE}.location ;;
     description: "Details about the location of the booking, indicating where the booked event or meeting will take place."
   }
 
   dimension: location_details {
+    group_label: "1 - Booking Details"
     type: string
     sql: ${TABLE}.location_details ;;
     description: "Additional details about the location of the booking, offering more specific information about the booked venue or meeting place."
   }
 
   dimension: attendees_email_list {
+    group_label: "3 - Attendees Details"
     type: string
     sql: ${TABLE}.attendees_email_list ;;
     description: "List of attendees' emails for the booking."
   }
 
   dimension: attendees_name_list {
+    group_label: "3 - Attendees Details"
     type: string
     sql: ${TABLE}.attendees_name_list ;;
     description: "List of attendees for the booking, typically including their names."
@@ -111,6 +122,8 @@ view: fact_calcom_bookings {
   }
 
   dimension_group: started_at {
+    label: "Started"
+    group_label: "2 -  Started At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -126,6 +139,8 @@ view: fact_calcom_bookings {
   }
 
   dimension_group: ended_at {
+    label: "Ended"
+    group_label: "2 - Ended At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -146,7 +161,7 @@ view: fact_calcom_bookings {
 
   dimension: host_department {
     label: "Host Department"
-    group_label: "Deel Org Chart"
+    group_label: "3 - Host Details"
     type: string
     sql: ${TABLE}.host_department ;;
     description: "Host Department defined in the Deel platform"
@@ -154,7 +169,7 @@ view: fact_calcom_bookings {
 
   dimension: host_direct_manager_email {
     label: "Host Direct Manager Email"
-    group_label: "Deel Org Chart"
+    group_label: "3 - Host Details"
     type: string
     sql: ${TABLE}.host_direct_manager_email ;;
     description: "Direct Manager email defined in the Deel platform"
@@ -162,7 +177,7 @@ view: fact_calcom_bookings {
 
   dimension: host_direct_manager_name {
     label: "Host Direct Manager Name"
-    group_label: "Deel Org Chart"
+    group_label: "3 - Host Details"
     type: string
     sql: ${TABLE}.host_direct_manager_name ;;
     description: "Direct Manager Name defined in the Deel platform"

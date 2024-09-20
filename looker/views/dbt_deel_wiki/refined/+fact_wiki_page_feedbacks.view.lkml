@@ -30,19 +30,20 @@ view: +fact_wiki_page_feedbacks {
 #{
 
   parameter: timeframe_picker {
-    label: "Date Aggregation"
-    description: "Parameter to use in the dynamic timeframes which lets you have different date aggregations (Date, Week, Month, etc)"
+    label: "Timeframe Aggregation"
     type: string
     allowed_value: { value: "Date" }
     allowed_value: { value: "Week" }
     allowed_value: { value: "Month" }
     allowed_value: { value: "Quarter" }
     default_value: "Date"
+    description: "Filter to define the Dynamic Timeframe aggregation desired. To be Only used with fields indicated as Dynamic Timeframe"
   }
 
   dimension: dynamic_timeframe_feedback_created_at {
+    label: "Created Dynamic Timeframe"
+    group_label: "2 - Created At Timeframes"
     type: string
-    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the moment the User Last View occurred"
     sql:
     CASE
     WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${page_feedback_created_at_date})
@@ -50,6 +51,8 @@ view: +fact_wiki_page_feedbacks {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${page_feedback_created_at_month})
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${page_feedback_created_at_quarter})
     END ;;
+    description: "Dynamic field that allows diverse timeframes agregation for the field created_at. Insert the Timeframe Aggregation Filter to make it work"
+
   }
 
 #}
@@ -78,6 +81,7 @@ view: +fact_wiki_page_feedbacks {
 
   measure: average_total_user_page_views {
     label: "Average User Rating Score"
+    group_label: "Rating Score"
     type: average
     sql: ${page_feedback_rating};;
     value_format: "0.00"

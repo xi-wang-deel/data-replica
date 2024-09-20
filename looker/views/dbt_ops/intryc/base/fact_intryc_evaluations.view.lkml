@@ -24,6 +24,8 @@ view: fact_intryc_evaluations {
 #{
 
   dimension: evaluation_id {
+    label: "Evaluation ID"
+    group_label: "1 - Evaluation Details"
     type: string
     primary_key: yes
     hidden: yes
@@ -36,6 +38,7 @@ view: fact_intryc_evaluations {
 
   dimension: intryc_ticket_id {
     label: "Intryc ID"
+    group_label: "1 - Evaluation Details"
     type: string
     sql: ${TABLE}.intryc_ticket_id ;;
     html: <a href="https://app-dev.getsentify.ai/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.getsentify.ai" height=16 width=16> {{ value }}</a> ;;
@@ -43,6 +46,8 @@ view: fact_intryc_evaluations {
   }
 
   dimension: zendesk_ticket_id {
+    label: "Zendesk ID"
+    group_label: "1 - Evaluation Details"
     type: string
     sql: ${TABLE}.zendesk_ticket_id ;;
     html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
@@ -50,54 +55,63 @@ view: fact_intryc_evaluations {
   }
 
   dimension: evaluation_status {
+    group_label: "1 - Evaluation Details"
     type: string
     sql: ${TABLE}.evaluation_status ;;
     description: "Status of the evaluation, indicating whether it is completed, pending, or in another state. This helps in tracking the progress and current state of the evaluation."
   }
 
   dimension: scorecard_name {
+    group_label: "1 - Evaluation Details"
     type: string
     sql: ${TABLE}.scorecard_name ;;
     description: "Name of the scorecard used for the evaluation. The scorecard includes the criteria and categories against which the agent's performance is measured."
   }
 
   dimension: workload_name {
+    group_label: "1 - Evaluation Details"
     type: string
     sql: ${TABLE}.workload_name ;;
     description: "Name of the workload or task group associated with the evaluation. This helps in categorizing the evaluation based on the type of work being reviewed."
   }
 
   dimension: reason {
+    group_label: "1 - Evaluation Details"
     type: string
     sql: ${TABLE}.reason ;;
     description: "Reason or rationale provided by the evaluator for the evaluation result. This field captures any explanations or justifications for the scores or comments given."
   }
 
   dimension: evaluation_comment {
+    group_label: "3 - Evaluator"
     type: string
     sql: ${TABLE}.evaluation_comment ;;
     description: "Comments or feedback provided by the evaluator regarding the agent's handling of the ticket. This field captures qualitative feedback that can be used for coaching or performance reviews."
   }
 
   dimension: evaluator_name {
+    group_label: "3 - Evaluator"
     type: string
     sql: ${TABLE}.evaluator_name ;;
     description: "Name of the evaluator who conducted the review. This field is used to personalize and identify the evaluator."
   }
 
   dimension: evaluator_email {
+    group_label: "3 - Evaluator"
     type: string
     sql: ${TABLE}.evaluator_email ;;
     description: "Email address of the evaluator who conducted the review. This field is used to identify who performed the evaluation."
   }
 
   dimension: reviewee_name {
+    group_label: "4 - Reviewee"
     type: string
     sql: ${TABLE}.reviewee_name ;;
     description: "Name of the agent who was reviewed. This field personalizes the evaluation and helps in identifying the individual evaluated."
   }
 
   dimension: reviewee_email {
+    group_label: "4 - Reviewee"
     type: string
     sql: ${TABLE}.reviewee_email ;;
     description: "Email address of the agent who was reviewed. This field is used to identify which agent's performance was evaluated."
@@ -105,6 +119,7 @@ view: fact_intryc_evaluations {
 
   dimension: reviewee_department {
     label: "Reviewee Department"
+    group_label: "4 - Reviewee"
     type: string
     sql: ${TABLE}.reviewee_department ;;
     description: "Agents current  team assigned."
@@ -112,6 +127,7 @@ view: fact_intryc_evaluations {
 
   dimension: reviewee_direct_manager_email {
     label: "Reviewee Manager Email"
+    group_label: "4 - Reviewee"
     type: string
     sql: ${TABLE}.reviewee_direct_manager_email ;;
     description: "Agents current managers' email assigned."
@@ -119,24 +135,30 @@ view: fact_intryc_evaluations {
 
   dimension: reviewee_direct_manager_name {
     label: "Reviewee Manager Name"
+    group_label: "4 - Reviewee"
     type: string
     sql: ${TABLE}.reviewee_direct_manager_name ;;
     description: "Agents current  managers; name assigned."
   }
 
   dimension: pod_affiliation {
+    group_label: "4 - Reviewee"
     type: string
     sql: ${TABLE}.pod_affiliation ;;
     description: "Agents current support POD assigned."
   }
 
   dimension: agent_age {
+    label: "Age"
+    group_label: "4 - Reviewee"
     type: number
     sql: ${TABLE}.agent_age ;;
     description: "Time in Months since user has been created. Used to see agents seniority"
   }
 
   dimension_group: agent_cohort {
+    label: "Cohort"
+    group_label: "4 - Reviewee"
     type: time
     timeframes: [
       raw,
@@ -152,12 +174,15 @@ view: fact_intryc_evaluations {
   }
 
   dimension_group: agent_cohort_starting_flag {
+    label: "Cohort Starting Flag"
+    group_label: "4 - Reviewee"
     type: time
     sql: ${TABLE}.agent_cohort_starting_flag ;;
     description: "4 weeks after the Agent cohort started"
   }
 
   dimension: scorecard_pass_rate {
+    group_label: "1 - Evaluation Details"
     type: number
     sql: ${TABLE}.scorecard_pass_rate ;;
     value_format: "0.0%"
@@ -165,6 +190,7 @@ view: fact_intryc_evaluations {
   }
 
   dimension: score {
+    group_label: "1 - Evaluation Details"
     type: number
     sql: ${TABLE}.score ;;
     value_format: "0.0%"
@@ -172,12 +198,16 @@ view: fact_intryc_evaluations {
   }
 
   dimension: is_passed {
+    label: "Is Passed?"
+    group_label: "1 - Evaluation Details"
     type: yesno
     sql: ${TABLE}.is_passed ;;
     description: "Indicates whether the agent passed the evaluation based on the score and criteria set by the evaluator. This field is typically a boolean value (true/false)."
   }
 
   dimension_group: created_at {
+    label: "Created"
+    group_label: "2 - Created At Timeframes"
     type: time
     timeframes: [
       time,
@@ -192,6 +222,8 @@ view: fact_intryc_evaluations {
   }
 
   dimension_group: updated_at {
+    label: "Updated"
+    group_label: "2 - Updated At Timeframes"
     type: time
     timeframes: [
       time,
@@ -206,6 +238,8 @@ view: fact_intryc_evaluations {
   }
 
   dimension_group: completed_at {
+    label: "Completed"
+    group_label: "2 - Completed At Timeframes"
     type: time
     timeframes: [
       time,

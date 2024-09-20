@@ -37,6 +37,7 @@ view: slack_deel__onboarding_fast_lane_requests {
 
   dimension: channel_message_id {
     label: "Message Link"
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.channel_message_id ;;
     html: <a href="https://letsdeel.slack.com/archives/C03EHCA0GM6/p{{ value }}" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> {{ value }}</a> ;;
@@ -44,55 +45,64 @@ view: slack_deel__onboarding_fast_lane_requests {
   }
 
   dimension: requester_email {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.requester_email ;;
     description: "Requester Deel Email"
   }
 
   dimension: onboarding_manager_email {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.onboarding_manager_email ;;
     description: "Onboarding Manager Deel email"
   }
 
   dimension: customer_name {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.customer_name ;;
     description: "Customer name defined in message"
   }
 
   dimension: corresponding_business_unit {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.corresponding_business_unit ;;
     description: "Product Business Unit"
   }
 
   dimension: type {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.type ;;
     description: "Issue type"
   }
 
   dimension: what_problem_are_you_experiencing {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.what_problem_are_you_experiencing ;;
     description: "Issue description"
   }
 
   dimension: link {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.link ;;
     description: "Link defined to the message"
   }
 
   dimension: emoji_reactions {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.emoji_reactions ;;
     description: "Emojis applied to the message"
   }
 
   dimension_group: created_at {
-    label: "Created At"
+    label: "Created"
+    group_label: "2 - Created At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -108,7 +118,8 @@ view: slack_deel__onboarding_fast_lane_requests {
   }
 
   dimension_group: updated_at {
-    label: "Updated At"
+    label: "Updated"
+    group_label: "2 - Updated At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -132,7 +143,7 @@ view: slack_deel__onboarding_fast_lane_requests {
 #{
 
   measure: count {
-    label: "count"
+    label: "Count"
     hidden: no
     type: count
     drill_fields: [detail*]

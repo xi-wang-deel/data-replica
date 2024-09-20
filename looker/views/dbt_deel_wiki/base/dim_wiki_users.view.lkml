@@ -33,6 +33,7 @@ view: dim_wiki_users {
 
   dimension: user_name {
     label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Name"
+    group_label: "1 - User Details"
     type: string
     sql: ${TABLE}.user_name ;;
     description: "User Name"
@@ -40,6 +41,7 @@ view: dim_wiki_users {
 
   dimension: user_email {
     label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Email"
+    group_label: "1 - User Details"
     type: string
     sql: ${TABLE}.user_email ;;
     description: "User email"
@@ -47,6 +49,7 @@ view: dim_wiki_users {
 
   dimension_group: user_created_at {
     label: "Created"
+    group_label: "2 - Created At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -63,6 +66,7 @@ view: dim_wiki_users {
 
   dimension_group: user_updated_at {
     label: "Updated"
+    group_label: "2 - Updated At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -79,6 +83,7 @@ view: dim_wiki_users {
 
   dimension_group: user_last_login_at {
     label: "Last Login"
+    group_label: "2 - Last Login At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -99,7 +104,7 @@ view: dim_wiki_users {
 
   dimension: user_department {
     label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Deparment"
-    group_label: "Deel Org Chart"
+    group_label: "1 - User Details"
     type: string
     sql: ${TABLE}.user_department ;;
     description: "User Department defined in the Deel platform"
@@ -107,7 +112,7 @@ view: dim_wiki_users {
 
   dimension: user_direct_manager_email {
     label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Direct Manager Email"
-    group_label: "Deel Org Chart"
+    group_label: "1 - User Details"
     type: string
     sql: ${TABLE}.user_direct_manager_email ;;
     description: "Direct Manager email defined in the Deel platform"
@@ -115,7 +120,7 @@ view: dim_wiki_users {
 
   dimension: user_direct_manager_name {
     label: "{% assign words = _view._name | split: '_' %} {% for word in words %}{{ word | capitalize }} {% endfor %} Direct Manager Name"
-    group_label: "Deel Org Chart"
+    group_label: "1 - User Details"
     type: string
     sql: ${TABLE}.user_direct_manager_name ;;
     description: "Direct Manager Name defined in the Deel platform"

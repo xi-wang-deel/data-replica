@@ -3615,6 +3615,16 @@ dimension_group: sla_starting_timer{
     Business Owner: Jaafar Al Tell"
   }
 
+  dimension: customfield_15964_trend_analysis_category_tech {
+    type: string
+    label: "Trend analysis category [tech]"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_15964_trend_analysis_category_tech ;;
+    description: "RR Project: Trend analysis category [tech]  -
+    Source: JIRA customfield_15964 -
+    Business Owner: Jaafar Al Tell"
+  }
+
 ################################
 #  PRODUCT FEEDBACK DIMENSIONS  #
 ################################

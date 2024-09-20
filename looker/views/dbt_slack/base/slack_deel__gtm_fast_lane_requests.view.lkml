@@ -37,6 +37,7 @@ view: slack_deel__gtm_fast_lane_requests {
 
   dimension: channel_message_id {
     label: "Message Link"
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.channel_message_id ;;
     html: <a href="https://letsdeel.slack.com/archives/C048CGP569Y/p{{ value }}" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> {{ value }}</a> ;;
@@ -44,73 +45,85 @@ view: slack_deel__gtm_fast_lane_requests {
   }
 
   dimension: requester_email {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.requester_email ;;
     description: "Requester identifier email"
   }
 
   dimension: department {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.department ;;
     description: "Requester Department"
   }
 
   dimension: opportunity_stage {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.opportunity_stage ;;
     description: "Salesforce defined opportunity stage"
   }
 
   dimension: slack_channel {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.slack_channel ;;
     description: "States the slack channel shared with customer"
   }
 
   dimension: corresponding_business_unit {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.corresponding_business_unit ;;
     description: "Product Business Unit"
   }
 
   dimension: customer_name {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.customer_name ;;
     description: "Defines the customer involved in the issue"
   }
 
   dimension: customer_type {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.customer_type ;;
     description: "Defines the customer type"
   }
 
   dimension: customer_country {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.customer_country ;;
     description: "Defines the customer country"
   }
 
   dimension: question_topic {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.question_topic ;;
     description: "Defines the Issue type"
   }
 
   dimension: request_detail {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.request_detail ;;
     description: "Free text explaining the issue"
   }
 
   dimension: emoji_reactions {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.emoji_reactions ;;
     description: "Emojis applied to the message"
   }
 
   dimension_group: created_at {
-    label: "Created at"
+    label: "Created"
+    group_label: "2 - Created At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -126,7 +139,8 @@ view: slack_deel__gtm_fast_lane_requests {
   }
 
   dimension_group: updated_at {
-    label: "Updated at"
+    label: "Updated"
+    group_label: "2 - Updated At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -150,7 +164,7 @@ view: slack_deel__gtm_fast_lane_requests {
 #{
 
   measure: count {
-    label: "count"
+    label: "Count"
     hidden: no
     type: count
     drill_fields: [detail*]

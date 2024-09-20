@@ -37,16 +37,19 @@ view: +fact_intryc_evaluations {
 #{
 
 parameter: timeframe_picker {
-  label: "Date Aggregation"
+  label: "Timeframe Aggregation"
   type: string
   allowed_value: { value: "Date" }
   allowed_value: { value: "Week" }
   allowed_value: { value: "Month" }
   allowed_value: { value: "Quarter" }
   default_value: "Date"
+  description: "Filter to define the Dynamic Timeframe aggregation desired. To be Only used with fields indicated as Dynamic Timeframe"
 }
 
   dimension: dynamic_timeframe_evaluation_created {
+    label: "Created Dynamic Timeframe"
+    group_label: "2 - Created At Timeframes"
     type: string
     sql:
     CASE
@@ -55,10 +58,12 @@ parameter: timeframe_picker {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_at_month})
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_at_quarter})
     END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - created_at."
+    description: "Dynamic field that allows diverse timeframes agregation for the field created_at. Insert the Timeframe Aggregation Filter to make it work"
   }
 
 dimension: dynamic_timeframe_evaluation_completed {
+  label: "Completed Dynamic Timeframe"
+  group_label: "2 - Completed At Timeframes"
   type: string
   sql:
     CASE
@@ -67,7 +72,7 @@ dimension: dynamic_timeframe_evaluation_completed {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${completed_at_month})
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${completed_at_quarter})
     END ;;
-  description: "Dynamic timeframe allowing date agregation in filters - completed_at."
+  description: "Dynamic field that allows diverse timeframes agregation for the field completed_at. Insert the Timeframe Aggregation Filter to make it work"
 }
 
 #}
@@ -79,6 +84,7 @@ dimension: dynamic_timeframe_evaluation_completed {
 #{
 
   dimension_group: reviewee_cohort_week_number {
+    group_label: "4 - Reviewee"
     type: duration
     intervals: [week]
     sql_start: ${agent_cohort_starting_flag_raw};;
@@ -96,17 +102,23 @@ dimension: dynamic_timeframe_evaluation_completed {
 
 #{
   measure: count {
+    label: "Count"
+    group_label: "Count"
     type: count
     drill_fields: [detail*]
   }
 
   measure: count_distinct_ZD_tickets {
+    label: "ZD tickets #"
+    group_label: "Count"
     type: count_distinct
     sql: ${zendesk_ticket_id} ;;
     drill_fields: [detail*]
   }
 
   measure: avg_score_per_evaluation {
+    label: "Score Avg"
+    group_label: "Score"
     type: average
     precision: 2
     value_format: "0.0%"
@@ -115,6 +127,8 @@ dimension: dynamic_timeframe_evaluation_completed {
   }
 
   measure: number_of_failed_evaluations {
+    label: "Failed #"
+    group_label: "Score"
     type: count
     filters: {
       field: is_passed
@@ -124,6 +138,8 @@ dimension: dynamic_timeframe_evaluation_completed {
   }
 
   measure: number_of_achieved_evaluations {
+    label: "Achieved #"
+    group_label: "Score"
     type: count
     filters: {
       field: is_passed
@@ -133,6 +149,8 @@ dimension: dynamic_timeframe_evaluation_completed {
   }
 
   measure: failure_rate {
+    label: "Failure %"
+    group_label: "Score"
     type: number
     value_format: "0.0%"
     sql: ${number_of_failed_evaluations}* 1.0 /NULLIF(${count},0) ;;

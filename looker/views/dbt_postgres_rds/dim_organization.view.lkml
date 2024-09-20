@@ -1453,6 +1453,20 @@ view: dim_organization {
     description: "To indicate if organisation is written-off"
   }
 
+  dimension: is_skip_severance_deposit_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_skip_severance_deposit_enabled ;;
+    description: "When true severance deposit accrual is not applied to contracts under the organization no matter the country settings for this EOR"
+  }
+
+  dimension: is_skip_sensitive_severance_deposit_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}.is_skip_sensitive_severance_deposit_enabled ;;
+    description: "This is the same as skip_severance_deposit but applies to some high risk countries (DE, IT, MX, NL)"
+  }
+
   dimension: is_support_enabled {
     group_label: "1) Organization Dimensions"
     description: "Returns True if support is enabled in the organization's specified Slack Channel"
@@ -1473,6 +1487,7 @@ view: dim_organization {
     type: yesno
     sql: ${TABLE}.is_skip_sensitive_severance_deposit_enabled ;;
   }
+
 #}
 
 ##################

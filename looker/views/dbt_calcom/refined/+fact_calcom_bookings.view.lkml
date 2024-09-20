@@ -39,19 +39,20 @@ view: +fact_calcom_bookings {
 #{
 
   parameter: timeframe_picker {
-    label: "Date Aggregation"
-    description: "Parameter to use in the dynamic timeframes which lets you have different date aggregations (Date, Week, Month, etc)"
+    label: "Timeframe Aggregation"
     type: string
     allowed_value: { value: "Date" }
     allowed_value: { value: "Week" }
     allowed_value: { value: "Month" }
     allowed_value: { value: "Quarter" }
     default_value: "Date"
+    description: "Filter to define the Dynamic Timeframe aggregation desired. To be Only used with fields indicated as Dynamic Timeframe"
   }
 
   dimension: dynamic_timeframe_started_at {
+    label: "Started Dynamic Timeframe"
+    group_label: "2 -  Started At Timeframes"
     type: string
-    description: "Dynamic timeframe which uses a parameter to track the different date aggregations of the moment the booking started"
     sql:
     CASE
     WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${started_at_date})
@@ -59,6 +60,8 @@ view: +fact_calcom_bookings {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${started_at_month})
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${started_at_quarter})
     END ;;
+    description: "Dynamic field that allows diverse timeframes agregation for the field started_at. Insert the Timeframe Aggregation Filter to make it work"
+
   }
 
 #}
@@ -71,6 +74,7 @@ view: +fact_calcom_bookings {
 
   dimension: zendesk_ticket_link {
     label: "Zendesk Ticket"
+    group_label: "1 - Booking Details"
     type: string
     sql: ${zendesk_ticket_id}  ;;
     html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
@@ -79,6 +83,7 @@ view: +fact_calcom_bookings {
 
   dimension: booking_link {
     label: "Booking Link"
+    group_label: "1 - Booking Details"
     type: string
     sql: ${booking_id}  ;;
     html:<a href="https://app.cal.com/booking/{{ value }}" target="_blank">📅 {{ value }}</a>;;
@@ -87,6 +92,7 @@ view: +fact_calcom_bookings {
 
   dimension:  booking_duration_time{
   label: "Booking Duration"
+    group_label: "1 - Booking Details"
   type: number
     value_format: "[hh]:mm:ss"
   sql: ${duration_in_seconds} / 86400.0;;
@@ -109,6 +115,7 @@ view: +fact_calcom_bookings {
 
   measure: count_distinct_hosts {
     type: count_distinct
+    group_label: "Hosts"
     sql: ${booking_host_email} ;;
     filters: [user_id: "NOT NULL"]
     drill_fields: [user_detail*]
@@ -116,6 +123,7 @@ view: +fact_calcom_bookings {
 
   measure: avg_booking_duration{
     label: "Average Booking Duration"
+    group_label: "Booking"
     type: average
     value_format: "[hh]:mm:ss"
     sql: ${duration_in_seconds} / 86400.0 ;;
@@ -125,6 +133,7 @@ view: +fact_calcom_bookings {
 
   measure: median_booking_duration{
     label: "Median Booking Duration"
+    group_label: "Booking"
     type: median
     value_format: "[hh]:mm:ss"
     sql: ${duration_in_seconds} / 86400.0 ;;

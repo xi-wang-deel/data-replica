@@ -68,6 +68,7 @@ view: fact_wiki_pages {
 
   dimension: page_hash {
     label: "Hash"
+    group_label: "1 - Page Details"
     type: string
     sql: ${TABLE}.page_hash ;;
     description: ""
@@ -75,6 +76,7 @@ view: fact_wiki_pages {
 
   dimension: page_title {
     label: "Title"
+    group_label: "1 - Page Details"
     type: string
     sql: ${TABLE}.page_title ;;
     description: "Page title"
@@ -82,6 +84,7 @@ view: fact_wiki_pages {
 
   dimension: page_description {
     label: "Description"
+    group_label: "1 - Page Details"
     type: string
     sql: ${TABLE}.page_description ;;
     description: "Page description"
@@ -89,6 +92,7 @@ view: fact_wiki_pages {
 
   dimension: page_content_type {
     label: "Content Type"
+    group_label: "1 - Page Details"
     type: string
     sql: ${TABLE}.page_content_type ;;
     description: "Page content Type (i.e: html, markdown, etc)"
@@ -96,6 +100,7 @@ view: fact_wiki_pages {
 
   dimension: owner_group_name {
     label: "Owner Group Name"
+    group_label: "3 - Owner Details"
     type: string
     sql: ${TABLE}.owner_group_name ;;
     description: "Group name"
@@ -103,6 +108,7 @@ view: fact_wiki_pages {
 
   dimension: owner_name {
     label: "Owner Name"
+    group_label: "3 - Owner Details"
     type: string
     sql: ${TABLE}.owner_name ;;
     description: "User Name   "
@@ -110,6 +116,7 @@ view: fact_wiki_pages {
 
   dimension: creator_name {
     label: "Creator Name"
+    group_label: "4 - Creator Details"
     type: string
     sql: ${TABLE}.creator_name ;;
     description: "User Name  "
@@ -117,6 +124,7 @@ view: fact_wiki_pages {
 
   dimension: author_name {
     label: "Author Name"
+    group_label: "5 - Author Details"
     type: string
     sql: ${TABLE}.author_name ;;
     description: "User Name  "
@@ -124,6 +132,7 @@ view: fact_wiki_pages {
 
   dimension: deleted_by_name {
     label: "Deleted by Name"
+    group_label: "1 - Page Details"
     type: string
     sql: ${TABLE}.deleted_by_name ;;
     description: "User Name"
@@ -131,6 +140,7 @@ view: fact_wiki_pages {
 
   dimension: page_path {
     label: "Path"
+    group_label: "1 - Page Details"
     type: string
     sql: ${TABLE}.page_path ;;
     description: "Page html path"
@@ -138,7 +148,7 @@ view: fact_wiki_pages {
 
   dimension: tags_list {
     label: "Tags List"
-    group_label: "Tags"
+    group_label: "6 - Tags"
     type: string
     sql: ${TABLE}.tags_list ;;
     description: "List containing all tags inserted into a wiki page"
@@ -154,6 +164,7 @@ view: fact_wiki_pages {
 
   dimension: is_page_published {
     label: "Is Published?"
+    group_label: "1 - Page Details"
     type: yesno
     sql: ${TABLE}.is_page_published ;;
     description: "True if page is published"
@@ -161,6 +172,7 @@ view: fact_wiki_pages {
 
   dimension: is_page_private {
     label: "Is Private?"
+    group_label: "1 - Page Details"
     type: yesno
     sql: ${TABLE}.is_page_private ;;
     description: "True if page is private"
@@ -168,6 +180,7 @@ view: fact_wiki_pages {
 
   dimension: is_page_scraping_prevented {
     label: "Is Scraing Prevented?"
+    group_label: "1 - Page Details"
     type: yesno
     sql: ${TABLE}.is_page_scraping_prevented ;;
     description: "True if scraping is forbidden"
@@ -175,6 +188,7 @@ view: fact_wiki_pages {
 
   dimension_group: page_updated_at {
     label: "Updated"
+    group_label: "2 - Updated At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -191,6 +205,7 @@ view: fact_wiki_pages {
 
   dimension_group: page_publish_start_date {
     label: "Publish Start"
+    group_label: "2 - Publish  Start At Timeframes"
     type: time
     timeframes: [
       date,
@@ -205,6 +220,7 @@ view: fact_wiki_pages {
 
   dimension_group: page_publish_end_date {
     label: "Publish End"
+    group_label: "2 - Publish End At Timeframes"
     type: time
     timeframes: [
       date,
@@ -219,6 +235,7 @@ view: fact_wiki_pages {
 
   dimension_group: page_created_at {
     label: "Created"
+    group_label: "2 - Created At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -235,6 +252,7 @@ view: fact_wiki_pages {
 
   dimension_group: page_deleted_at {
     label: "Deleted"
+    group_label: "2 - Deleted At Timeframes"
     type: time
     timeframes: [
       raw,

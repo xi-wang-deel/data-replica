@@ -52,6 +52,8 @@ view: +simplesat_hrx_nps_surveys {
 #{
 
   dimension: dynamic_timeframe_ticket_created {
+    label: "Created Dynamic Timeframe"
+    group_label: "2 - Created At Timeframes"
     type: string
     sql:
     CASE
@@ -60,17 +62,18 @@ view: +simplesat_hrx_nps_surveys {
     WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${created_month})
     WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${created_quarter})
     END ;;
-    description: "Dynamic timeframe allowing date agregation in filters - created_at."
+    description: "Dynamic field that allows diverse timeframes agregation for the field created_at. Insert the Timeframe Aggregation Filter to make it work"
   }
 
   parameter: timeframe_picker {
-    label: "Date Aggregation"
+    label: "Timeframe Aggregation"
     type: string
     allowed_value: { value: "Date" }
     allowed_value: { value: "Week" }
     allowed_value: { value: "Month" }
     allowed_value: { value: "Quarter" }
     default_value: "Date"
+    description: "Filter to define the Dynamic Timeframe aggregation desired. To be Only used with fields indicated as Dynamic Timeframe"
   }
 
 #}
@@ -82,6 +85,7 @@ view: +simplesat_hrx_nps_surveys {
 #{
 
   dimension: simplesat_survey_link {
+    group_label: "1 - Survey Details"
     type: string
     sql: ${session}  ;;
     html: <a href="https://app.simplesat.io/responses/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=app.simplesat.io" height=16 width=16> {{ value }}</a> ;;
@@ -90,6 +94,7 @@ view: +simplesat_hrx_nps_surveys {
   }
 
   dimension: customer_previous_simplesat_survey_link {
+    group_label: "4 - Customer Details"
     type: string
     sql: ${TABLE}."PREVIOUS_CUSTOMER_SESSION"  ;;
     html: <a href="https://app.simplesat.io/responses/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=app.simplesat.io" height=16 width=16> {{ value }}</a> ;;
@@ -98,6 +103,7 @@ view: +simplesat_hrx_nps_surveys {
   }
 
   dimension: admin_link_to_profile {
+    group_label: "4 - Customer Details"
     type: string
     sql: ${profile_id} ;;
     html: <a href="https://admin.deel.network/users/{{ value }}/profile" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
@@ -105,6 +111,7 @@ view: +simplesat_hrx_nps_surveys {
   }
 
   dimension: admin_link_to_organization {
+    group_label: "4 - Customer Details"
     type: string
     sql: ${organization_id} ;;
     html: <a href="https://admin.deel.network/organizations/{{ value }}/overview" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
@@ -112,6 +119,7 @@ view: +simplesat_hrx_nps_surveys {
   }
 
   dimension: is_nps_score_positive {
+    group_label: "1 - Survey Details"
     type: yesno
     hidden: yes
     sql: ${sentiment} in ('positive');;
@@ -119,6 +127,7 @@ view: +simplesat_hrx_nps_surveys {
   }
 
   dimension: is_nps_score_negative {
+    group_label: "1 - Survey Details"
     type: yesno
     hidden: yes
     sql: ${sentiment} in ('negative');;
@@ -126,6 +135,7 @@ view: +simplesat_hrx_nps_surveys {
   }
 
   dimension: survey_name_order{
+    group_label: "1 - Survey Details"
     label: "Survey Name by Step"
     type: string
     sql: case when contains(${survey_name}, 'Onboarding') = true  then '1 - Onboarding'
@@ -140,6 +150,7 @@ view: +simplesat_hrx_nps_surveys {
 
   dimension: issue_key {
     label: "Jira Link"
+    group_label: "OPS Feedback"
     type: string
     sql: ${TABLE}.issue_key  ;;
     html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
@@ -163,6 +174,7 @@ view: +simplesat_hrx_nps_surveys {
 
   measure: avg_rating {
     label: " Average NPS rating"
+    group_label: "Survey Rating"
     type: average
     sql: ${rating} ;;
     drill_fields: [details*]
@@ -172,6 +184,7 @@ view: +simplesat_hrx_nps_surveys {
 
   measure: count_nps_score_positive  {
     label: "Count Positive NPS"
+    group_label: "NPS Score"
     type: count_distinct
     filters: {
       field: is_nps_score_positive
@@ -184,6 +197,7 @@ view: +simplesat_hrx_nps_surveys {
 
   measure: count_nps_score_negative  {
     label: "Count Negative NPS"
+    group_label: "NPS Score"
     type: count_distinct
     filters: {
       field: is_nps_score_negative
@@ -196,6 +210,7 @@ view: +simplesat_hrx_nps_surveys {
 
   measure: pct_nps_positive {
     label: "% Positive NPS "
+    group_label: "NPS Score"
     type: number
     value_format: "0.00%"
     sql: 1.00 * ${count_nps_score_positive}/nullif(${count},0) ;;
@@ -205,6 +220,7 @@ view: +simplesat_hrx_nps_surveys {
 
   measure: pct_nps_negative {
     label: "% Negative NPS "
+    group_label: "NPS Score"
     type: number
     value_format: "0.00%"
     sql: 1.00 * ${count_nps_score_negative}/nullif(${count},0) ;;
@@ -214,6 +230,7 @@ view: +simplesat_hrx_nps_surveys {
 
   measure: nps_overall_score {
     label: "NPS Overall Score"
+    group_label: "NPS Score"
     type: number
     value_format: "0.00"
     sql: 100*(${count_nps_score_positive}/nullif(${count},0) - ${count_nps_score_negative}/nullif(${count},0)) ;;
@@ -223,6 +240,7 @@ view: +simplesat_hrx_nps_surveys {
 
   measure: average_nps_overall_score {
     label: "Average NPS Overall Score"
+    group_label: "NPS Score"
     type: number
     value_format: "0.00"
     sql: (100*(${count_nps_score_positive}/nullif(${count},0) - ${count_nps_score_negative}/nullif(${count},0))) ;;

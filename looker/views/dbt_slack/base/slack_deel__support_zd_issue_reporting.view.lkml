@@ -68,6 +68,7 @@ view: slack_deel__support_zd_issue_reporting {
 #{
 
   dimension: channel_message_id {
+    group_label: "1 - Requests Details"
     primary_key: yes
     type: string
     sql: ${TABLE}.channel_message_id ;;
@@ -76,54 +77,63 @@ view: slack_deel__support_zd_issue_reporting {
   }
 
   dimension: people_impacted {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.people_impacted ;;
     description: "People Impacted Field in Form"
   }
 
   dimension: issue_category {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.issue_category ;;
     description: "Issue Category Field in Form"
   }
 
   dimension: requester_email {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.requester_email ;;
     description: "Requester Field in Form"
   }
 
   dimension: shift_manager {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.shift_manager ;;
     description: "Shift Manager Field in Form"
   }
 
   dimension: issue_description {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.issue_description ;;
     description: "Issue Description Field in Form"
   }
 
   dimension: steps_to_reproduce {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.steps_to_reproduce ;;
     description: "Steps to Reproduce Field in Form"
   }
 
   dimension: relevant_links {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.relevant_links ;;
     description: "Relevant Link Field in Form"
   }
 
   dimension: emoji_reactions {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.emoji_reactions ;;
     description: "All Emojis inserted to the thread main message"
   }
 
   dimension: emoji_handling_process {
+    group_label: "1 - Requests Details"
     type: string
     sql: ${TABLE}.emoji_handling_process ;;
     html: {% if value == 'eyes'%}
@@ -146,6 +156,8 @@ view: slack_deel__support_zd_issue_reporting {
   }
 
   dimension_group: created_at {
+    label: "Created"
+    group_label: "2 - Created At Timeframes"
     type: time
     timeframes: [
       raw,
@@ -161,6 +173,8 @@ view: slack_deel__support_zd_issue_reporting {
   }
 
   dimension_group: updated_at {
+    label: "Updated"
+    group_label: "2 - Updated At Timeframes"
     type: time
     timeframes: [
       raw,

@@ -1508,20 +1508,36 @@ view: tickets{
     description: "Custom field to identify the reason for credit control"
   }
 
-  dimension: has_long_process_workbench_tracker {
-    label: "Has Long Process Workbench Tracker?"
+  dimension: long_process_tracker_status {
+    label: "Long Process Workbench Tracker Status"
     group_label: "Long Process"
-    type: yesno
-    sql:  ${TABLE}.has_long_process_workbench_tracker;;
-    description: "Flags whether the ticket is being tracked in the workbench as part of a long process. This helps manage and monitor tickets that involve more time-consuming workflows. Only values starting with  https://admin.deel.network/ops-workbench/ are considered as True"
+    type: string
+    sql:  ${TABLE}.long_process_tracker_status;;
+    description: "Indicates whether the ticket is being tracked in the workbench as part of a long process or explains why is not being tracked:
+
+                  | Field Value                           | Description                                                                                     |
+                  |---------------------------------------|-------------------------------------------------------------------------------------------------|
+                  | tracker_was_productized_before        | Indicates that the tracker was productized before.                                               |
+                  | case_too_short/edge_case              | The case is too short or is an edge case, so it's not being tracked in the workbench.            |
+                  | workbench_tracker_created_and_linked  | The workbench tracker was created and linked to the ticket.                                      |
+                  | tracker/template_in_progress          | The tracker or template is still in progress.                                                    |
+                  "
   }
 
   dimension: long_process_workbench_tracker_value {
-    label: "Long Process Workbench Tracker"
+    label: "Long Process Workbench Tracker Value"
     group_label: "Long Process"
     type: string
     sql: ${TABLE}.long_process_workbench_tracker_value;;
     description: "Captures the specific value related to tracking long processes in workbench. It serves as a reference for monitoring and managing tickets that require extensive processing."
+  }
+
+  dimension: is_long_process_workbench_link_valid {
+    label: "Is the Long Process Tracker Link Valid?"
+    group_label: "Long Process"
+    type: yesno
+    sql: ${TABLE}.is_long_process_workbench_link_valid;;
+    description: "Indicates if the long process tracker workbench link field contains a valid URL that matches the expected format: 'https://admin.deel.network/ops-workbench/'."
   }
 
   ########## COMMENTS ##### #####

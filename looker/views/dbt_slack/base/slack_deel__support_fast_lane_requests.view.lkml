@@ -5,15 +5,19 @@ view: slack_deel__support_fast_lane_requests {
     ;;
 
     dimension: id {
-      type: number
+      label: "ID"
+      group_label: "1 - Requests Details"
       hidden:  yes
       primary_key: yes
+      type: number
       sql: ${TABLE}.id_row  ;;
       description: "PK"
     }
 
 
     dimension_group: request_created_at{
+      label: "Created"
+      group_label: "2 - Created At Timeframes"
       type: time
       timeframes: [
         raw,
@@ -30,6 +34,8 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension_group: request_approved_at{
+      label: "Approved"
+      group_label: "2 - Approved At Timeframes"
       type: time
       timeframes: [
         raw,
@@ -46,18 +52,21 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension: requester {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.requester  ;;
       description: "Requester in slack channel"
     }
 
     dimension: requester_department {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.requester_department  ;;
       description: "Requester department in slack channel"
     }
 
     dimension: reason_for_fast_lane {
+      group_label: "1 - Requests Details"
       type: string
       #hidden:yes
       sql: ${TABLE}.reason_for_fast_lane  ;;
@@ -65,12 +74,14 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension: jira_issue_key {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.jira_issue_link  ;;
       description: "Project Key & Ticket ID number in Jira"
     }
 
     dimension: jira_issue_link {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.jira_issue_link  ;;
       html: <a href="http://letsdeel.atlassian.net/browse/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
@@ -78,12 +89,14 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension: jira_link {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.jira_link  ;;
       description: "Jira link inserted in slack message"
     }
 
     dimension: zd_ticket_id {
+      group_label: "1 - Requests Details"
       type: number
       #hidden: yes
       sql: ${TABLE}.zendesk_ticket_link  ;;
@@ -91,42 +104,49 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension: zd_ticket_link {
+      group_label: "1 - Requests Details"
       type: number
       sql: ${zd_ticket_id} ;;
       html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.zendesk.com" height=16 width=16> {{ value }}</a> ;;
     }
 
     dimension: zendesk_link {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zendesk_link  ;;
       description: "ZD link inserted in slack message"
     }
 
     dimension: jira_assignee {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.jira_assignee  ;;
       description: "JIRA Assignee in Message"
     }
 
     dimension: customer_email {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.customer_email  ;;
       description: "Customer email in Message"
     }
 
     dimension: issue_description {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.issue_description  ;;
       description: "Issue Description in Message"
     }
 
     dimension: approver {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.approver  ;;
       description: "Approver"
     }
 
     dimension: admin_contract_link {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.admin_contract_link  ;;
       html: <a href="{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.deel.com" height=16 width=16> {{ value }}</a> ;;
@@ -134,48 +154,56 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension: zd_ticket_assignee {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zd_ticket_assignee  ;;
       description: "ZD Ticket Assigned Agent"
     }
 
     dimension: zd_status {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zd_status  ;;
       description: "ZD Ticket Status"
     }
 
     dimension: zd_root_cause {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zd_root_cause ;;
       description: "ZD ticket Root Cause"
     }
 
     dimension: zd_domain {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zd_domain ;;
       description: "ZD ticket Domain"
     }
 
     dimension: zd_domain_product_team_mapping {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zd_domain_product_team_mapping ;;
       description: "ZD ticket Product Team Mapped to the domain"
     }
 
     dimension: zd_country {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zd_country  ;;
       description: "ZD Ticket Country"
     }
 
     dimension: zd_customer_tier {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zd_customer_tier  ;;
       description: "ZD Ticket Customer Tier"
     }
 
     dimension: zd_admin_tags {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zd_admin_tags  ;;
       description: "ZD Ticket Admin Tags"
@@ -183,12 +211,15 @@ view: slack_deel__support_fast_lane_requests {
 
 
     dimension: zd_group_name {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zd_group_name  ;;
       description: "ZD Ticket Group Assigned"
     }
 
     dimension_group: zd_ticket_solved_at{
+      label: "ZD Resolved"
+      group_label: "2 - Resolved At Timeframes"
       type: time
       timeframes: [
         raw,
@@ -205,12 +236,15 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension: jira_status_category {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.ji_status_category  ;;
       description: "JIRA Issue status"
     }
 
     dimension_group: jira_issue_solved_at{
+      label: "JIRA Resolved"
+      group_label: "2 - Resolved At Timeframes"
       type: time
       timeframes: [
         raw,
@@ -227,48 +261,56 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension: zd_priority {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.zd_priority  ;;
       description: "ZD Ticket Priority"
     }
 
     dimension: oshd_request_type {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}."REQUEST_TYPE_V2" ;;
       description: "Indicates the request type of Jira ticket."
     }
 
     dimension: oshd_subcategory {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}."OSHD_SUBCATEGORY" ;;
       description: "Indicates the type of request from OSHD subcategory customfield."
     }
 
     dimension: support_category {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.support_category  ;;
       description: "Indicates if its Fastlane or Company Trust Category"
     }
 
     dimension: company_trust_source {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.company_trust_source  ;;
       description: "Indicates Company trust Review Source"
     }
 
     dimension: company_trust_main_issue_driver {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.company_trust_main_issue_driver  ;;
       description: "Indicates Company Trust Issue driver"
     }
 
     dimension: reviews_team_approval_status {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.reviews_team_approval_status  ;;
       description: "Indicates Review Team status"
     }
 
     dimension: rca {
+      group_label: "1 - Requests Details"
       type: string
       sql: ${TABLE}.rca  ;;
       description: "Root Cause Analysis"
@@ -276,26 +318,24 @@ view: slack_deel__support_fast_lane_requests {
 
     #############   CUSTOM DIMENSIONS ##########
     dimension: is_approved {
+      label: "Is Approved?"
+      group_label: "1 - Requests Details"
       type: yesno
       sql: case when ${request_approved_at_raw} is not null then true end  ;;
       description: "Is the request Approved?"
     }
 
     dimension: is_declined_by_reviews_team {
+      label: "Is Declined by Reviews Team?"
+      group_label: "1 - Requests Details"
       type: yesno
       sql: ${reviews_team_approval_status} = 'Declined'  ;;
       description: "Is the request Declined by Review Team?"
     }
 
-# dimension_group: time_between_escalation_and_resolution {
-#   type: duration
-#   intervals: [second, minute, hour, minute , day, week, month, quarter,year]
-#   sql_start: ${request_approved_at_raw};;
-#   sql_end: coalesce(${zd_ticket_solved_at_raw}, ${jira_issue_solved_at_raw});;
-#   description: "Time between the escalation request was approved and the tickets resolved"
-# }
-
     dimension: is_ticket_open {
+      label: "Is Ticket Open?"
+      group_label: "1 - Requests Details"
       type: yesno
       sql:
         case
@@ -306,6 +346,7 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension: minutes_between_escalation_and_resolution {
+      group_label: "3 - Processing Times"
       type: number
       sql:
         case
@@ -316,6 +357,7 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension: hours_minutes_seconds_between_escalation_and_resolution {
+      group_label: "3 - Processing Times"
       type: number
       value_format: "[hh]:mm:ss"
       sql: case
@@ -325,6 +367,7 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     dimension: case_category {
+      group_label: "1 - Requests Details"
       type: string
       sql: case
             when ${jira_link} is not null then 'JIRA'
@@ -389,6 +432,7 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     measure: avg_minutes_to_resolution {
+      group_label: "Processing Times"
       type: average
       sql:  ${minutes_between_escalation_and_resolution} ;;
       value_format_name: decimal_2
@@ -396,6 +440,7 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     measure: median_minutes_to_resolution {
+      group_label: "Processing Times"
       type: number
       sql:  median(${minutes_between_escalation_and_resolution}) ;;
       value_format_name: decimal_2
@@ -403,6 +448,7 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     measure: avg_hs_to_resolution {
+      group_label: "Processing Times"
       type: average
       sql:  ${minutes_between_escalation_and_resolution}/60 ;;
       value_format_name: decimal_2
@@ -410,6 +456,7 @@ view: slack_deel__support_fast_lane_requests {
     }
 
     measure: median_hs_to_resolution {
+      group_label: "Processing Times"
       type: number
       sql:  median(${minutes_between_escalation_and_resolution})/60 ;;
       value_format_name: decimal_2

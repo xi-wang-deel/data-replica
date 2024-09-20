@@ -22,7 +22,8 @@ view: +slack_deel__ops_urgent_requests {
 #{
 
   set: detail {
-    fields: [ urgent_request_slack_link, urgent_request_created_at_time, urgent_request_first_reply_at_time, urgent_request_resolved_at_time,
+    fields: [ urgent_request_slack_link, urgent_request_created_at_time, urgent_request_first_reply_at_time, hours_minutes_seconds_between_created_and_first_response,
+      urgent_request_resolved_at_time, hours_minutes_seconds_between_created_and_resolved,
       urgent_request_escalation_reason, urgent_request_root_cause, urgent_request_team
     ]
   }
@@ -77,6 +78,45 @@ view: +slack_deel__ops_urgent_requests {
     description: "Enter the threshold for time in days. Please input an integer value."
   }
 
+  parameter: timeframe_picker {
+    label: "Timeframe Aggregation"
+    type: string
+    allowed_value: { value: "Date" }
+    allowed_value: { value: "Week" }
+    allowed_value: { value: "Month" }
+    allowed_value: { value: "Quarter" }
+    default_value: "Date"
+    description: "Filter to define the Dynamic Timeframe aggregation desired. To be Only used with fields indicated as Dynamic Timeframe"
+  }
+
+  dimension: dynamic_timeframe_created {
+    label: "Created Dynamic Timeframe"
+    group_label: "2 - Created At Timeframes"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${urgent_request_created_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${urgent_request_created_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${urgent_request_created_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${urgent_request_created_at_quarter})
+    END ;;
+    description: "Dynamic field that allows diverse timeframes agregation for the field Created_At. Insert the Timeframe Aggregation Filter to make it work"
+  }
+
+  dimension: dynamic_timeframe_resolved {
+    label: "Resolved Dynamic Timeframe"
+    group_label: "2 - Resolved At Timeframes"
+    type: string
+    sql:
+    CASE
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${urgent_request_resolved_at_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${urgent_request_resolved_at_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${urgent_request_resolved_at_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${urgent_request_resolved_at_quarter})
+    END ;;
+    description: "Dynamic field that allows diverse timeframes agregation for the field Resolved_At. Insert the Timeframe Aggregation Filter to make it work"
+  }
+
 #}
 
 ###########################
@@ -103,16 +143,16 @@ view: +slack_deel__ops_urgent_requests {
 
   dimension: hours_minutes_seconds_between_created_and_first_response {
     label: "FRT ( First Response Time)"
-    group_label: "Processing Times"
+    group_label: "3 - Processing Times"
     type: number
     value_format: "[hh]:mm:ss"
     sql: TIMESTAMPDIFF(seconds, ${urgent_request_created_at_raw}, ${urgent_request_first_reply_at_raw})/ 86400.0;;
-    description: "Time between the urgent request was created and the agent acknownledge the request"
+    description: "Time between the urgent request was created and the agent acknownledge or first replied to the request"
   }
 
   dimension: hours_minutes_seconds_between_created_and_resolved {
     label: "TRT ( Total Resolution Time)"
-    group_label: "Processing Times"
+    group_label: "3 - Processing Times"
     type: number
     value_format: "[hh]:mm:ss"
     sql: TIMESTAMPDIFF(seconds, ${urgent_request_created_at_raw}, ${urgent_request_resolved_at_raw})/ 86400.0;;
@@ -152,7 +192,7 @@ view: +slack_deel__ops_urgent_requests {
   ##############FRT##############
 
   measure: avg_minutes_to_first_response {
-    label: "FRT Avg Minutes"
+    label: "FRT Avg Minutes [hh]:mm:ss"
     group_label: "Processing Times"
     type: average
     sql: ${hours_minutes_seconds_between_created_and_first_response} ;;
@@ -213,7 +253,7 @@ view: +slack_deel__ops_urgent_requests {
   ##############TRT##############
 
   measure: avg_minutes_to_resolution {
-    label: "TRT Avg Minutes"
+    label: "TRT Avg Minutes [hh]:mm:ss"
     group_label: "Processing Times"
     type: average
     sql: ${hours_minutes_seconds_between_created_and_resolved} ;;
@@ -226,7 +266,7 @@ view: +slack_deel__ops_urgent_requests {
     description: "Average minutes from Created to Resolved"
   }
 
-  measure: median_minutes_seconds_to_first_response {
+  measure: median_minutes_seconds_to_resolution {
     label: "TRT p50 (median) [hh]:mm:ss"
     group_label: "Processing Times"
     type: median
