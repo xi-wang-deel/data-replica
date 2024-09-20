@@ -20,7 +20,8 @@
     'account_company_hq_country_name', 'survey_submission_list', 'product_of_interest_list', 'has_embedded_payroll_enabled',
     'has_active_gp', 'has_active_shield', 'has_active_peo', 'current_accounting_software', 'current_hris',
     'current_contractor_eor_provider', 'current_domestic_payroll_provider', 'is_in_onboarding',
-    'eor_hiring_objectives_list', 'is_churned', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date'] %}
+    'eor_hiring_objectives_list', 'is_churned', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'count_invoices_gp_outstanding',
+    'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_days_ic_outstanding'] %}
 
 {% set organization_time_properties = ['first_contract_start_date', 'first_shield_contractor_start_date'] %}
 

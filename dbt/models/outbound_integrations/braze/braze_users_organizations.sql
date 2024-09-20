@@ -21,7 +21,8 @@
     'survey_submission_list', 'product_of_interest_list', 'has_embedded_payroll_enabled', 'has_active_gp',
     'has_active_shield', 'has_active_peo', 'current_accounting_software', 'current_hris', 'current_contractor_eor_provider',
     'current_domestic_payroll_provider', 'is_in_onboarding', 'eor_hiring_objectives_list', 'is_churned',
-    'profile_country', 'job_title', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'is_employee'] %}
+    'profile_country', 'job_title', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'is_employee', 'count_invoices_gp_outstanding',
+    'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_days_ic_outstanding'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -93,6 +94,11 @@ organization_properties as (
         salesforce_gainsight.csm_calendar_link,
         salesforce_gainsight.account_owner_name,
         salesforce_gainsight.account_owner_email_alias,
+        salesforce_gainsight.count_invoices_gp_outstanding,
+        salesforce_gainsight.count_invoices_gp_pending,
+        salesforce_gainsight.count_invoices_eor_outstanding,
+        salesforce_gainsight.count_invoices_ic_pending,
+        salesforce_gainsight.count_days_ic_outstanding,
         misc.survey_submission_list,
         misc.product_of_interest_list,
         misc.eor_hiring_objectives_list,
@@ -170,6 +176,11 @@ users_all_orgs as (
         coalesce(organization_properties.csm_calendar_link, '') as csm_calendar_link,
         coalesce(organization_properties.account_owner_name, '') as account_owner_name,
         coalesce(organization_properties.account_owner_email_alias, '') as account_owner_email_alias,
+        coalesce(organization_properties.count_invoices_gp_outstanding, 0) as count_invoices_gp_outstanding,
+        coalesce(organization_properties.count_invoices_gp_pending, 0) as count_invoices_gp_pending,
+        coalesce(organization_properties.count_invoices_eor_outstanding, 0) as count_invoices_eor_outstanding,
+        coalesce(organization_properties.count_invoices_ic_pending, 0) as count_invoices_ic_pending,
+        coalesce(organization_properties.count_days_ic_outstanding, 0) as count_days_ic_outstanding,
         coalesce(organization_properties.survey_submission_list, '') as survey_submission_list,
         coalesce(organization_properties.product_of_interest_list, '') as product_of_interest_list,
         coalesce(organization_properties.eor_hiring_objectives_list, '') as eor_hiring_objectives_list,

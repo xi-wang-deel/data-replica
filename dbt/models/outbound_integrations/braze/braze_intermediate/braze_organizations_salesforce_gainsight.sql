@@ -46,6 +46,11 @@ gainsight_company as (
     from {{ ref('stg_gainsight_deel__company') }}
 ),
 
+gainsight_organizations as (
+    select *
+    from {{ ref('gainsight_organizations') }}
+),
+
 salesforce as (
     select
         salesforce_accounts.organization_id,
@@ -102,12 +107,24 @@ gainsight_stages as (
     from gainsight_company
 ),
 
+gainsight_invoices as (
+    select
+        organization_id,
+        count_invoices_gp_outstanding,
+        count_invoices_gp_pending,
+        count_invoices_eor_outstanding,
+        count_invoices_ic_pending,
+        count_days_ic_outstanding
+    from gainsight_organizations
+),
+
 final as (
     select
         salesforce.*,
         csm.* exclude user_id,
         account_owner.* exclude user_id,
         gainsight_stages.* exclude organization_id,
+        gainsight_invoices.* exclude organization_id,
         salesforce_onboarding_orgs.organization_id is not null as has_onboarding_opportunity
     from
         organizations
@@ -121,6 +138,8 @@ final as (
             on organizations.organization_id = gainsight_stages.organization_id
         left join salesforce_onboarding_orgs
             on organizations.organization_id = salesforce_onboarding_orgs.organization_id
+        left join gainsight_invoices
+            on organizations.organization_id = gainsight_invoices.organization_id
 )
 
 select * from final
