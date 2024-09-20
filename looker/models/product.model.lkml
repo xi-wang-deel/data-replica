@@ -127,6 +127,12 @@ explore: whitelabel_resellers_org  {
     type: left_outer
     sql_on: ${organization.organization_id} = ${whitelabel_resellers_org.organization_id} ;;
   }
+  join: custom_domain_settings {
+    from: dim_organization_custom_domains
+    relationship: one_to_one
+    type: full_outer
+    sql_on: ${whitelabel_resellers_org.organization_id} = ${custom_domain_settings.organization_id} ;;
+  }
 }
 
 explore: fact_whitelabel_reseller_metrics  {
