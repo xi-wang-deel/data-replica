@@ -1,4 +1,4 @@
--- rpt_treasury_financial_accounts.sql
+-- rpt_treasury_financial_accounts
 
 {{ config(
     materialized = 'table',
@@ -7,82 +7,57 @@
     tags = ['hourly']
 ) }}
 
-with balances as (
+with fact_treasury_account_balance_diffs as (
+    select
+        *,
+        datediff(day, balance_at::date, current_date) as days_diff
+    from {{ ref('fact_treasury_account_balance_diffs') }}
+),
+
+dim_treasury_account as (
+    select *
+    from {{ ref('dim_treasury_account') }}
+),
+
+fact_last_treasury_balance_per_day as (
+    select *
+    from {{ ref('fact_last_treasury_balance_per_day') }}
+),
+
+balances as (-- join balance diff with treasury account/entity/institution
     select
         bd.financial_account_id as financial_account_id,
+        le.display_name as display_name,
         ta.account_use,
         ta.name as name,
-        le.display_name as display_name,
         ta.opening_date::date as opening_date,
         ta.closing_date::date as closing_date,
+        ta.account_status as account_status,
+        ta.currency_code as currency_code,
+        tfi.provider as provider,
+
+        -- numeric
+        extract(day, current_date()) as day_month,
         sum(iff(bd.opening_balance_local_currency is not null, 1, 0)) as count_not_null_opening_balance_local_currency,
         datediff(
             day,
             dateadd(day, -1, iff(opening_date > '2021-01-01', opening_date, '2021-01-01')),
             coalesce(dateadd(day, 1, ta.closing_date::date), current_date())
         ) as date_diff_current_opening_date,
-        iff(ta.closing_date::date < '2021-01-01', 0, date_diff_current_opening_date - count_not_null_opening_balance_local_currency)
-            as count_of_missing_balances,
-        ta.account_status as account_status,
-        ta.currency_code as currency_code,
-        tfi.provider as provider,
-        sum(bd.balance_diff) as balance_diff_total,
-        sum(iff(date_trunc('year', bd.balance_at) = '2021-01-01', bd.balance_diff, 0)) as balance_diff_2021,
-        sum(iff(date_trunc('year', bd.balance_at) = '2022-01-01', bd.balance_diff, 0)) as balance_diff_2022,
-        sum(iff(date_trunc('year', bd.balance_at) = '2023-01-01', bd.balance_diff, 0)) as balance_diff_2023,
-        sum(iff(date_trunc('year', bd.balance_at) = '2024-01-01', bd.balance_diff, 0)) as balance_diff_2024,
-        sum(iff(bd.balance_at::date < '2024-01-01', bd.balance_diff, 0)) as balance_diff_op_202401,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 2 then bd.balance_diff end) as balance_diff_totald_2,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 3 then bd.balance_diff end) as balance_diff_totald_3,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 4 then bd.balance_diff end) as balance_diff_totald_4,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 5 then bd.balance_diff end) as balance_diff_totald_5,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 6 then bd.balance_diff end) as balance_diff_totald_6,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 7 then bd.balance_diff end) as balance_diff_totald_7,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 8 then bd.balance_diff end) as balance_diff_totald_8,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 9 then bd.balance_diff end) as balance_diff_totald_9,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 10 then bd.balance_diff end) as balance_diff_totald_10,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 11 then bd.balance_diff end) as balance_diff_totald_11,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 12 then bd.balance_diff end) as balance_diff_totald_12,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 13 then bd.balance_diff end) as balance_diff_totald_13,
-        sum(case when datediff(day, bd.balance_at::date, current_date()) > 14 then bd.balance_diff end) as balance_diff_totald_14,
-        sum(case when ta.closing_date::date < bd.balance_at::date then iff(bd.closing_balance_local_currency is not null, 1, 0) end)
-            as balances_after_closing_date,
         iff(
-            least_ignore_nulls(
-                abs(balance_diff_totald_2),
-                abs(balance_diff_totald_3),
-                abs(balance_diff_totald_4),
-                abs(balance_diff_totald_5),
-                abs(balance_diff_totald_6),
-                abs(balance_diff_totald_7),
-                abs(balance_diff_totald_8),
-                abs(balance_diff_totald_9),
-                abs(balance_diff_totald_10),
-                abs(balance_diff_totald_11),
-                abs(balance_diff_totald_12),
-                abs(balance_diff_totald_13),
-                abs(balance_diff_totald_14),
-                iff(
-                    balance_diff_totald_2 is null
-                    and balance_diff_totald_3 is null
-                    and balance_diff_totald_4 is null
-                    and balance_diff_totald_5 is null
-                    and balance_diff_totald_6 is null
-                    and balance_diff_totald_7 is null
-                    and balance_diff_totald_8 is null
-                    and balance_diff_totald_9 is null
-                    and balance_diff_totald_10 is null
-                    and balance_diff_totald_11 is null
-                    and balance_diff_totald_12 is null
-                    and balance_diff_totald_13 is null
-                    and balance_diff_totald_14 is null,
-                    0,
-                    1000
-                )
-            ) < 1000,
-            true,
-            false
-        ) as diffs_14_days_less_than_1000, --this column checks if in the past 14 days the the account had at least 1 balance_diff smaller than 1k
+            ta.closing_date::date < '2021-01-01',
+            0,
+            date_diff_current_opening_date - count_not_null_opening_balance_local_currency
+        ) as count_of_missing_balances,
+
+        -- balance_diff
+        sum(bd.balance_diff) as balance_diff_total,
+        sum(iff(bd.balance_at::date < '2024-01-01', bd.balance_diff, 0)) as balance_diff_op_202401,
+        {% for year in range(2021, 2025) %}
+            sum(iff(date_trunc(year, bd.balance_at) = '{{ year }}-01-01', bd.balance_diff, 0)) as balance_diff_{{ year }},
+        {% endfor %}
+
+        -- Timestamps
         min(
             iff(
                 bd.closing_balance_local_currency is null
@@ -92,10 +67,53 @@ with balances as (
                 bd.balance_at,
                 null
             )
-        ) as first_missing_balance_at
+        ) as first_missing_balance_at,
+        sum(case when ta.closing_date::date < bd.balance_at::date then iff(bd.closing_balance_local_currency is not null, 1, 0) end)
+            as balances_after_closing_date,
+
+        /*
+        Recent transactions (past 31 days) are more prone to errors, so we aim to increase flexibility in calculating the quality_control_flag.
+        The code below checks if summing the balance differences (lc) over intervals between 2 and 31 days results in a sum below 1000 in any period.
+        If so, the quality_control_flag is set to positive.
+        The data period will vary based on the current date and the last day of the previous month, with a minimum of 10 days.
+        Example:
+        •	8th September: 10 days
+        •	17th September: 17 days
+        •	23rd September: 23 days.
+         */
+        {% for day in range(2, 32) %}
+            sum(case when bd.days_diff > {{ day }} then bd.balance_diff end) as balance_diff_totald_{{ day }},
+        {% endfor %}
+        iff(
+            least_ignore_nulls(
+                {% for day in range(2, 11) %}
+                    abs(balance_diff_totald_{{ day }}),
+                {% endfor %}
+
+                -- if the balance_diff day is higher than the current date, it will return null
+                {% for day in range(11, 32) %}
+                    abs(balance_diff_totald_{{ day }} * iff({{ day }} <= day_month, 1, null)),
+                {% endfor %}
+
+                -- if all balance_diff_totald are null, it will return 0 (quality_control_flag = positive)
+                -- if they are not null, it will check if the balance diff is higher than 1000
+                iff(
+                    balance_diff_totald_2 is null
+                    {% for day in range(3, 32) %}
+                        and balance_diff_totald_{{ day }} is null
+                    {% endfor %}
+                    ,
+                    0,
+                    1000
+                )
+            ) < 1000,
+            true,
+            false
+        ) as diffs_31_days_less_than_1000
+
     from
-        {{ ref('fact_treasury_account_balance_diffs') }} as bd
-        left join {{ ref('dim_treasury_account') }} as ta
+        fact_treasury_account_balance_diffs as bd
+        left join dim_treasury_account as ta
             on bd.financial_account_id = ta.financial_account_id
         left join {{ ref('dim_treasury_deel_entity') }} as le
             on ta.treasury_legal_entity_id = le.treasury_legal_entity_id
@@ -126,7 +144,7 @@ treasury_transactions as (
         iff(opening_date_before_2021 = true, null, transactions_before_op_date) as treasury_transactions_before_opening_date
 
     from {{ ref('fact_treasury_transactions') }} as all_transactions
-        left join {{ ref('dim_treasury_account') }} as financial_account
+        left join dim_treasury_account as financial_account
             on (financial_account.financial_account_id) = (all_transactions.financial_account_id)
     group by all
 ),
@@ -140,8 +158,8 @@ accum_balance as (
         ta.opening_date
 
     from
-        {{ ref('fact_treasury_account_balance_diffs') }} as bd
-        left join {{ ref('dim_treasury_account') }} as ta
+        fact_treasury_account_balance_diffs as bd
+        left join dim_treasury_account as ta
             on bd.financial_account_id = ta.financial_account_id
 ),
 
@@ -171,8 +189,8 @@ balances_before_opening_date as (
         last_balance.financial_account_id,
         sum(iff(last_balance.date::date < ta.opening_date::date, 1, 0)) as total_balances_before_opening_date
 
-    from {{ ref('fact_last_treasury_balance_per_day') }} as last_balance
-        left join {{ ref('dim_treasury_account') }} as ta
+    from fact_last_treasury_balance_per_day as last_balance
+        left join dim_treasury_account as ta
             on last_balance.financial_account_id = ta.financial_account_id
     group by all
 ),
@@ -192,8 +210,8 @@ first_and_last_balances as (
             when last_balance = 0 then 'last_balance_ok'
             else 'last_balance_not_ok'
         end as last_balance_type
-    from {{ ref('dim_treasury_account') }} as ta
-        left join {{ ref('fact_last_treasury_balance_per_day') }} as last_balance
+    from dim_treasury_account as ta
+        left join fact_last_treasury_balance_per_day as last_balance
             on ta.financial_account_id = last_balance.financial_account_id
 ),
 
@@ -226,7 +244,7 @@ final as (
         round(b.balance_diff_2024, 2) as balance_diff_2024,
         round(b.balance_diff_op_202401, 2) as balance_diff_op_202401,
         b.balances_after_closing_date,
-        b.diffs_14_days_less_than_1000,
+        b.diffs_31_days_less_than_1000,
         b.first_missing_balance_at,
         coalesce(tt.treasury_transactions_before_opening_date, 0) as treasury_transactions_before_opening_date,
         coalesce(tt.treasury_transactions_after_closing, 0) as treasury_transactions_after_closing,
@@ -242,8 +260,8 @@ final as (
         or datediff(days, b.first_missing_balance_at, current_date()) <= 14
             as has_less_than_3_missing_balances,
         abs(b.balance_diff_total) < 1000
-        or b.diffs_14_days_less_than_1000 = true
-        or b.diffs_14_days_less_than_1000 is null as has_balance_diff_less_than_1000,
+        or b.diffs_31_days_less_than_1000 = true
+        or b.diffs_31_days_less_than_1000 is null as has_balance_diff_less_than_1000,
         iff(b.account_status = 'Close', b.closing_date is not null, true) as has_closing_date, --- not in final cte
         (b.balances_after_closing_date = 0 or b.balances_after_closing_date is null) as has_0_balances_after_closing_date,
         flb.first_balance_type,
