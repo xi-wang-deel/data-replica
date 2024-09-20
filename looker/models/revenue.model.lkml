@@ -447,14 +447,34 @@ explore: fact_revenue_landing  {
 
 
 explore: netsuite_transaction_lines {
+  fields: [ALL_FIELDS*,
+    -fact_invoices.days_paid_after_issue_and_review_cutoff
+  ]
   from: rpt_netsuite_transaction_lines
   view_label: "» NetSuite Transaction Lines"
   sql_always_where: left(${account_number}, 3) = '400' ;;
+
+  join: fact_invoices {
+    view_label: "Invoices"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${netsuite_transaction_lines.invoice_id} = ${fact_invoices.invoice_id} ;;
+  }
 }
 
 explore: revenue_reconciliation {
+  fields: [ALL_FIELDS*,
+    -fact_invoices.days_paid_after_issue_and_review_cutoff
+  ]
   from: rpt_revenue_reconciliation
   view_label: "» Revenue Reconciliation"
+
+  join: fact_invoices {
+    view_label: "Invoices"
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${revenue_reconciliation.invoice_id} = ${fact_invoices.invoice_id} ;;
+  }
 }
 
 
