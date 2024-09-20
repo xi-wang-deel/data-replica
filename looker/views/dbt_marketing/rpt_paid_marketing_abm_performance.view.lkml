@@ -38,8 +38,23 @@ view: rpt_paid_marketing_abm_performance {
     sql: ${TABLE}."COMPANY_NAME" ;;
   }
 
+  dimension: account_company_size_segment {
+    group_label: "Account Details"
+    label: "Account: Company Size Segment"
+    type: string
+    sql: ${salesforce_accounts.account_company_size_segment} ;;
+  }
+
+  dimension: salesforce_users_name {
+    group_label: "Account Details"
+    label: "Account: AE Name"
+    type: string
+    sql: ${salesforce_users.name} ;;
+  }
+
   dimension: account_name_merged {
     group_label: "Account Details"
+    label: "Account: Name"
     type: string
     sql: coalesce(${company_name}, ${rpt_d_abm_target_accounts.account_name}) ;;
   }

@@ -11,8 +11,16 @@ view: rpt_d_abm_target_accounts {
       sql: ${TABLE}."ACCOUNT_NAME" ;;
     }
 
+  dimension: account_id {
+    group_label: "Account Details"
+    hidden: yes
+    type: string
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
+
     dimension: quarter {
       group_label: "Account Details"
+      label: "ABM Account: Target Quarter"
       type: string
       sql: ${TABLE}."QUARTER" ;;
     }

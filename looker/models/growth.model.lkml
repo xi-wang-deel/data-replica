@@ -651,5 +651,19 @@ explore: rpt_paid_marketing_abm_performance {
     relationship: many_to_one
     sql_on: ${rpt_paid_marketing_abm_performance.company_name} = ${rpt_d_abm_target_accounts.account_name} ;;
   }
+  join: salesforce_accounts {
+    view_label: "ABM Performance"
+    type: left_outer
+    relationship: many_to_one
+    fields: []
+    sql_on: ${rpt_d_abm_target_accounts.account_id} = ${salesforce_accounts.account_id} ;;
+}
+  join: salesforce_users {
+    view_label: "ABM Performance"
+    type: left_outer
+    relationship: many_to_one
+    fields: []
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${salesforce_users.user_id};;
+  }
 
 }
