@@ -134,6 +134,12 @@ view: deposit_liabilities {
     description: "currency that the payment was made in"
   }
 
+  dimension: payment_amount  {
+    type: number
+    sql: ${TABLE}.payment_amount ;;
+    description: "transactional amount of payment"
+  }
+
   dimension: fx_rate {
     type: number
     sql: ${TABLE}.fx_rate ;;
