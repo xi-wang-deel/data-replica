@@ -1,4 +1,4 @@
--- fact_region_segment_monthly
+-- fact_region_segment_monthly.sql
 
 {{
   config(

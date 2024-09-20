@@ -3,9 +3,35 @@ version: 2
 models:
   - name: fact_region_segment_product_monthly
     config:
-      group: data_platform
+      group: marketing
+    meta:
+      impact_analysis_arguments: {
+        dimension: "primary_product_code",
+        date_field: "reporting_month",
+        metrics: {
+          unique_key: "count_distinct",
+          rev_contributing_organizations: "sum",
+          opportunities_sales_qualified: "sum",
+          opportunities_closed_won: "sum",
+          paid_marketing_cost: "sum",
+          ae_active: "sum",
+          ae_ramped: "sum",
+          contracts_generating_revenue: "sum",
+          products_churning_end_of_month: "sum",
+          products_active_start_of_month: "sum",
+          saas_revenue_usd: "sum"
+        }
+      }
     description: |
-      Fact table for aggregated GMT + platform metrics on region + month + segment + business unit/primary product level. No cube.
+      Fact table for aggregated GMT + platform metrics on region + month + segment + business unit/primary product level. 
+      This enables reporting for high level reporting and analysis for all commercial areas of Deel. 
+      
+      Note that non-additive metrics which will be duplicated for each product, e.g. an SQO with both EOR and GP will 
+      count as one SQO under EOR and one under GP. For a view without product breakdown see fact_region_segment_monthly.
+      
+      You can find the logic for how we attribute dates and other key dimensions, like business units, to our KPI metrics in the document below:
+      https://docs.google.com/spreadsheets/d/1F6MkSszMy4if4JWB6m_X48_eNyOF6ksB5hZm2jG4zq8/edit#gid=1502819086
+
     columns:
       - name: unique_key
         description: |
@@ -281,3 +307,15 @@ models:
       - name: products_won_back_in_next_12m_orgs_above_500_usd
         description: |
           {{ doc("int_retention_organization_product_monthly__products_won_back_in_next_12m_orgs_above_500_usd") }}
+
+      - name: paid_marketing_cost
+        description: |
+          {{ doc("int_marketing_cost_monthly__paid_marketing_cost") }}
+
+      - name: contracts_generating_revenue
+        description: |
+          {{ doc("int_organization_revenue_monthly__contracts_generating_revenue") }}
+
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}

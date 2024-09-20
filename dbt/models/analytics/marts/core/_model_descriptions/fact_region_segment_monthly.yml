@@ -3,9 +3,29 @@ version: 2
 models:
   - name: fact_region_segment_monthly
     config:
-      group: data_platform
+      group: marketing
+    meta:
+      impact_analysis_arguments: {
+        dimension: "reporting_month",
+        date_field: "reporting_month",
+        metrics: {
+          unique_key: "count_distinct",
+          rev_contributing_organizations: "sum",
+          opportunities_sales_qualified: "sum",
+          opportunities_closed_won: "sum",
+          orgs_churning_end_of_month: "sum",
+          orgs_active_start_of_month: "sum"
+        }
+      }
     description: |
-      Fact table for non-additive aggregated GMT + platform metrics region + month + segment level. No cube.
+      Fact table for non-additive aggregated GMT + platform metrics region + month + segment level. This enables reporting 
+      for high level reporting and analysis for all commercial areas of Deel.
+      
+      This model complements fact_region_segment_product_monthly, giving aggregate numbers across all products
+
+      You can find the logic for how we attribute dates and other key dimensions, like business units, to our KPI metrics in the document below:
+      https://docs.google.com/spreadsheets/d/1F6MkSszMy4if4JWB6m_X48_eNyOF6ksB5hZm2jG4zq8/edit#gid=1502819086
+
     columns:
       - name: unique_key
         description: |
@@ -219,7 +239,15 @@ models:
         description: |
           {{ doc("int_retention_organization_monthly__orgs_active_start_of_month_orgs_above_500_usd") }}
 
+      - name: orgs_active_start_of_month
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_active_start_of_month") }}
+
       - name: orgs_churning_end_of_month_orgs_above_500_usd
+        description: |
+          {{ doc("int_retention_organization_monthly__orgs_churning_end_of_month_orgs_above_500_usd") }}
+
+      - name: orgs_churning_end_of_month
         description: |
           {{ doc("int_retention_organization_monthly__orgs_churning_end_of_month") }}
 
