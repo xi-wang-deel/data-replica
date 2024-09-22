@@ -437,31 +437,19 @@ final as (
             when c.employment_country = eors.country and eors.is_deel = 'true' then 1
             else 0
         end as is_deel_covered_country, -- Maybe rename this to specify employment country
+        c.employment_state_final,
         case
-            when
-                c.employment_country in ('US', 'CA')
-                then
-                    coalesce(
-                        ec.employment_state,
-                        emp.company_data['personal']['province']::varchar,
-                        emp.company_data['province']::varchar,
-                        emp.company_data['state']::varchar,
-                        emp.company_data['personal']['state']::varchar
-                    )
-            else ec.employment_state -- See if this can be consolidated in int_contracts somehow
-        end as employment_state_final,
-        case
-            when employment_state_final = 'ON' then 'Ontario'
-            when employment_state_final = 'QC' then 'Quebec'
-            when employment_state_final = 'NS' then 'Nova Scotia'
-            when employment_state_final = 'NB' then 'New Brunswick'
-            when employment_state_final = 'MB' then 'Manitoba'
-            when employment_state_final = 'BC' then 'British Columbia'
-            when employment_state_final = 'PE' then 'Prince Edward Island'
-            when employment_state_final = 'SK' then 'Saskatchewan'
-            when employment_state_final = 'AB' then 'Alberta'
-            when employment_state_final = 'NL' then 'Newfoundland and Labrador'
-            else employment_state_final
+            when c.employment_state_final = 'ON' then 'Ontario'
+            when c.employment_state_final = 'QC' then 'Quebec'
+            when c.employment_state_final = 'NS' then 'Nova Scotia'
+            when c.employment_state_final = 'NB' then 'New Brunswick'
+            when c.employment_state_final = 'MB' then 'Manitoba'
+            when c.employment_state_final = 'BC' then 'British Columbia'
+            when c.employment_state_final = 'PE' then 'Prince Edward Island'
+            when c.employment_state_final = 'SK' then 'Saskatchewan'
+            when c.employment_state_final = 'AB' then 'Alberta'
+            when c.employment_state_final = 'NL' then 'Newfoundland and Labrador'
+            else c.employment_state_final
         end as employment_state_name,
         ec.country_data_version_id,
 

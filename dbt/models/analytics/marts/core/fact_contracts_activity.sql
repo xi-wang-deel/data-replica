@@ -42,6 +42,8 @@ with final as (
         job_title_name,
         country,
         state,
+        employment_country,
+        employment_state_final,
         is_usp_embedded_contract,
         is_contract_created_via_api,
 

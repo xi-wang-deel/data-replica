@@ -65,6 +65,7 @@ with final as (
         contracts.state,
         contracts.country,
         contracts.employment_country,
+        contracts.employment_state_final,
         contracts.timezone,
         contracts.who_reports,
         contracts.note,

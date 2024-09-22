@@ -522,7 +522,7 @@ final as (
         coalesce(
             contracts.contract_type_main = 'ic'
             and current_date > dateadd(month, 4, contract_payments.last_payment_at)
-            and not contract_payments.is_parent_invoice,
+            and coalesce(contract_payments.is_parent_invoice, false) = false,
             false
         ) as is_abandoned_ic_contract,
         case
@@ -673,6 +673,19 @@ final as (
 
         -- Employment Country Data
         coalesce(et.country, eor_contracts.employment_country) as employment_country,
+        case
+            when
+                employment_country in ('US', 'CA')
+                then
+                    coalesce(
+                        eor_contracts.employment_state,
+                        emp.company_data['personal']['province']::varchar,
+                        emp.company_data['province']::varchar,
+                        emp.company_data['state']::varchar,
+                        emp.company_data['personal']['state']::varchar
+                    )
+            else eor_contracts.employment_state
+        end as employment_state_final,
         employment_country.name as employment_country_full_name,
         employment_country.common_name as employment_country_common_name,
         employment_country.official_name as employment_country_official_name,
@@ -853,6 +866,8 @@ final as (
             on shield_contracts.shield_agreement_datum_id = shield_aggreements.shield_agreement_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on contracts.client_legal_entity_id = le.legal_entity_id
+        left join {{ ref('stg_deel_public__profile') }} as emp
+            on eor_contracts.employee_profile_id = emp.profile_id
 
         -- Joins on CTE's
         left join tags

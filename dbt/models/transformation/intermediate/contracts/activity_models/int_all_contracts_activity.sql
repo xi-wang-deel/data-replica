@@ -183,6 +183,8 @@ final as (
         contracts.job_title_name,
         contracts.country,
         contracts.state,
+        contracts.employment_country,
+        contracts.employment_state_final,
         contracts.business_unit,
         contracts.primary_product_code,
         contracts.is_usp_embedded_contract,
@@ -223,7 +225,7 @@ final as (
         -- Contract IC specific info
         iff(cpm.contract_id is not null and cpm.is_payable = true, true, false) as ic_is_contract_payable_current_month,
         coalesce(
-            contracts.contract_type_main = 'ic' and d.date > dateadd(month, 4, cp.last_payment_at) and not cp.is_parent_invoice,
+            contracts.contract_type_main = 'ic' and d.date > dateadd(month, 4, cp.last_payment_at) and coalesce(cp.is_parent_invoice, false) = false,
             false
         ) as is_abandoned_ic_contract_on_date,
         contracts.ic_has_misclassification_signal,
