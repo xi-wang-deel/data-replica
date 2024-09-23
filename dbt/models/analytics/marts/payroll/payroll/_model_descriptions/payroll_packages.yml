@@ -155,4 +155,16 @@ models:
 
       - name: vendor_entity_created_at
         description: |
-          {{ doc("int_vendor_entities_history__vendor_entity_created_at") }}          
+          {{ doc("int_vendor_entities_history__vendor_entity_created_at") }}
+
+      - name: uploader_email
+        description: |
+          {{ doc("payroll_packages__uploader_email") }}
+
+      - name: is_uploader_prm
+        description: |
+          {{ doc("payroll_packages__is_uploader_prm") }}
+
+      - name: is_uploader_bopt
+        description: |
+          {{ doc("payroll_packages__is_uploader_bopt") }}
