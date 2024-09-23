@@ -30,7 +30,7 @@ default_args = {
     "owner": get_owner("data_platform"),
     "params": {
         "table_name": Param(
-            "table name", type="string", enum=list(TABLE_CONFIGS.keys())
+            default=list(TABLE_CONFIGS.keys())[0], type="string", enum=list(TABLE_CONFIGS.keys())
         ),
         "start_date": Param(default="YYYY-MM-DD", type="string"),
         "end_date": Param(default="YYYY-MM-DD", type="string"),
