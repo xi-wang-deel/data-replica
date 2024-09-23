@@ -252,6 +252,12 @@ view: revenues {
     description: "Deel Region based on the Organization's Legal Entity country code."
   }
 
+  dimension: governing_company {
+    type: string
+    sql: ${TABLE}."GOVERNING_COMPANY" ;;
+    description: "The internal company (Deel, PayGroup, or PaySpace) that manages this revenue stream."
+  }
+
 
   ####### CUSTOM DIMENSIONS #######
 

@@ -96,6 +96,12 @@ view: dim_revenue_stream {
     description: "The source field used for determining Revenue Date."
   }
 
+  dimension: governing_company {
+    type: string
+    sql: ${TABLE}."GOVERNING_COMPANY" ;;
+    description: "The internal company (Deel, PayGroup, or PaySpace) that manages this revenue stream."
+  }
+
   measure: count {
     type: count_distinct
     sql: ${revenue_stream} ;;
