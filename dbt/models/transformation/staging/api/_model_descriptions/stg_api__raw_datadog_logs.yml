@@ -6,7 +6,7 @@ models:
       group: connectivity
     description: |
       Deel API logs from Datadog, starting from 2022-12-22.
-    tests:
+    data_tests:
       - dbt_utils.recency:
           datepart: day
           field: record_synced_on

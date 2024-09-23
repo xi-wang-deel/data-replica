@@ -20,7 +20,6 @@ snapshot-paths: ["snapshots"]
 packages-install-path: "packages"
 
 target-path: "target" # directory which will store compiled SQL files
-log-path: "/tmp/dbt_logs"
 
 clean-targets: # directories to be removed by `dbt clean`
   # - "/tmp/dbt_target"

@@ -20,7 +20,7 @@ models:
       - name: vendor_bank_account_id
         description: |
           {{ doc("stg_deel_treasury__vendor_bank_accounts__vendor_bank_account_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

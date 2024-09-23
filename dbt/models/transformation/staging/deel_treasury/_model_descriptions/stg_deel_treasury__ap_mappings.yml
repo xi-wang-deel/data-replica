@@ -24,7 +24,7 @@ models:
       - name: ap_mapping_id
         description: |
           {{ doc("stg_deel_treasury__ap_mappings__ap_mapping_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

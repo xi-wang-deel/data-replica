@@ -13,7 +13,7 @@ models:
       - name: {{ unique_key_column_name }}
         description: |
           {{ unique_key_doc_block_reference }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

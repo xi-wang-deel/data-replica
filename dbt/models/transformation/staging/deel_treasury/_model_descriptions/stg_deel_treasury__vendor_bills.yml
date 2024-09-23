@@ -16,7 +16,7 @@ models:
       - name: vendor_bill_id
         description: |
           {{ doc("stg_deel_treasury__vendor_bills__vendor_bill_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

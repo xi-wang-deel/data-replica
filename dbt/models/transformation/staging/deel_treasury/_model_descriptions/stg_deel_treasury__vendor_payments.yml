@@ -40,7 +40,7 @@ models:
       - name: vendor_payment_id
         description: |
           {{ doc("stg_deel_treasury__vendor_payments__vendor_payment_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 

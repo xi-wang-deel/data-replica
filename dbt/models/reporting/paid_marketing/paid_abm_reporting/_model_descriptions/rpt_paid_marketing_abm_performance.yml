@@ -15,7 +15,7 @@ models:
       - name: date_campaign_company_id
         description: |
           {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__date_campaign_company_id") }}
-        tests:
+        data_tests:
           - unique
           - not_null
 

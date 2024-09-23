@@ -16,7 +16,7 @@ models:
       - name: vendor_entity_relationship_id
         description: |
           {{ doc("stg_deel_treasury__vendor_deel_legal_entity_relationships__vendor_entity_relationship_id") }}
-        tests:
+        data_tests:
           - not_null
           - unique
 
