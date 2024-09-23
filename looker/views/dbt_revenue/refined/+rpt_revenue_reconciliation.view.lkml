@@ -55,6 +55,38 @@ view: +rpt_revenue_reconciliation {
     description: "If either FR Revenue Date or NS Revenue Date are within the Min/Max Date Parameters."
   }
 
+  dimension: is_fr_revenue_date_and_invoice_issued_date_match {
+    type: yesno
+    sql: ${fr_revenue_date} = ${fact_invoices.issued_date} ;;
+    group_label: "Match Booleans"
+    label: "Is FR Date and Invoice Issued Date Match"
+    description: ""
+  }
+
+  dimension: is_fr_revenue_date_and_invoice_paid_date_match {
+    type: yesno
+    sql: ${fr_revenue_date} = ${fact_invoices.paid_date} ;;
+    group_label: "Match Booleans"
+    label: "Is FR Date and Invoice Paid Date Match"
+    description: ""
+  }
+
+  dimension: is_ns_revenue_date_and_invoice_issued_date_match {
+    type: yesno
+    sql: ${ns_revenue_date} = ${fact_invoices.issued_date} ;;
+    group_label: "Match Booleans"
+    label: "Is NS Date and Invoice Issued Date Match"
+    description: ""
+  }
+
+  dimension: is_ns_revenue_date_and_invoice_issued_date_match {
+    type: yesno
+    sql: ${ns_revenue_date} = ${fact_invoices.paid_date} ;;
+    group_label: "Match Booleans"
+    label: "Is NS Date and Invoice Paid Date Match"
+    description: ""
+  }
+
 #}
 
 #########################
