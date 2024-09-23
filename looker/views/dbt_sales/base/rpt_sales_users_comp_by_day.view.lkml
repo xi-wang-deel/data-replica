@@ -17,6 +17,10 @@ view: rpt_sales_users_comp_by_day {
 
 #}
 
+  set: detail {
+    fields: [credited_date, sales_rep_name, organization_id, primary_product_code, arr, arr_expansion, arr_new_business, acv_cross_sell, acv_lock_in]
+  }
+
 ##################
 #---DIMENSIONS---#
 ##################
@@ -58,6 +62,10 @@ view: rpt_sales_users_comp_by_day {
     hidden: yes
     sql: ${TABLE}.organization_id ;;
     description: "Organization_id from the rpt_sales_crediting_arr and rpt_sales_crediting_bookings tables"
+    link: {
+      label: "See it in Admin"
+      url: "https://admin.deel.network/organizations/{{ value }}/overview"
+    }
   }
 
   dimension: primary_product_code {

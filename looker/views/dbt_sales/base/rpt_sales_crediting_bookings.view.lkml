@@ -24,8 +24,25 @@ view: rpt_sales_crediting_bookings {
 #{
 
   set: detail {
-    fields: [
-    ]
+    fields: [id,
+      credited_owner_name,
+      account_id,
+      organization_id,
+      company_name,
+      opportunity_id,
+      quote_number,
+      quote_status,
+      product_name_sfdc,
+      credited_date,
+      prepaid_contract_ids,
+      total_commitment_usd,
+      prior_commitment_usd,
+      incremental_commitment_usd,
+      year_1,
+      year_2,
+      year_3,
+      year_4,
+      year_5]
   }
 
 #}
@@ -105,6 +122,10 @@ view: rpt_sales_crediting_bookings {
     type: string
     sql: ${TABLE}.account_id ;;
     description: "SFDC Account ID for the credited organization"
+    link: {
+      label: "See it in Salesforce"
+      url: "https://deel.lightning.force.com/{{ value }}"
+    }
   }
 
   dimension: organization_id {
@@ -112,6 +133,10 @@ view: rpt_sales_crediting_bookings {
     type: number
     sql: ${TABLE}.organization_id ;;
     description: "Organization ID of the credited organization"
+    link: {
+      label: "See it in Admin"
+      url: "https://admin.deel.network/organizations/{{ value }}/overview"
+    }
   }
 
   dimension: company_name {
@@ -126,6 +151,10 @@ view: rpt_sales_crediting_bookings {
     type: string
     sql: ${TABLE}.opportunity_id ;;
     description: "Opportunity ID associated with the Order Form"
+    link: {
+      label: "See it in Salesforce"
+      url: "https://deel.lightning.force.com/{{ value }}"
+    }
   }
 
   dimension: quote_number {

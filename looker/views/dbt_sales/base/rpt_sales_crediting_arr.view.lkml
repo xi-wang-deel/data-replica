@@ -24,8 +24,7 @@ view: rpt_sales_crediting_arr {
 #{
 
   set: detail {
-    fields: [
-    ]
+    fields: [id, account_id, organization_id, company_name, revenue_stream.new_revenue_stream, credited_date, credit_status, credited_mrr,credited_arr, credited_owner_name]
   }
 
 #}
@@ -63,6 +62,10 @@ view: rpt_sales_crediting_arr {
     type: string
     sql: ${TABLE}.account_id ;;
     description: "SFDC Account ID for the credited organization"
+    link: {
+      label: "See it in Salesforce"
+      url: "https://deel.lightning.force.com/{{ value }}"
+    }
   }
 
   dimension: company_name {
@@ -84,6 +87,11 @@ view: rpt_sales_crediting_arr {
     type: number
     sql: ${TABLE}.organization_id ;;
     description: "Organization ID of the credited organization"
+    link: {
+      label: "See it in Admin"
+      url: "https://admin.deel.network/organizations/{{ value }}/overview"
+    }
+
   }
 
   dimension: contract_id {
@@ -270,6 +278,7 @@ view: rpt_sales_crediting_arr {
   }
 
   dimension: audit_file_row {
+    group_label: "Crediting Details"
     hidden: yes
     type: number
     sql: ${TABLE}.audit_file_row ;;
@@ -304,6 +313,8 @@ view: rpt_sales_crediting_arr {
     type: count
     drill_fields: [detail*]
   }
+
+
 
 #}
 

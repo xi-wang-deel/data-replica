@@ -3,6 +3,32 @@ include: "/looker/views/dbt_sales/base/rpt_sales_crediting_bookings.view.lkml"
 
 view: +rpt_sales_crediting_bookings {
 
+
+  dimension: crediting_role  {
+    group_label: "Sales Rep"
+    type: string
+    sql: case when ${TABLE}.credited_owner_job_title != 'Global Workforce Consultant' then 'New Business'
+    else 'Expansion' end
+    ;;
+    description: "Role defined based on the Job Title. If GWC then expansion, else New Business"
+  }
+
+  dimension: audit_source {
+    group_label: "Crediting Details"
+    type: number
+    sql: case when ${audit_file_row} is not null and ${is_audit_override} then 'My Sales'
+        when ${is_audit_override} then 'Gsheet'
+        else 'Not Audited' end;;
+    description: "Describes if the row was audited in My Sales or in a Google Sheet."
+  }
+
+
+  measure: count_distinct {
+    hidden: no
+    type: count_distinct
+    drill_fields: [detail*]
+  }
+
   ########################
   #        SUM           #
   ########################
@@ -13,6 +39,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_1 ;;
     description: "Amount planned for Year 1 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: sum_year_2 {
@@ -21,6 +48,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_2 ;;
     description: "Amount planned for Year 2 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: sum_year_3 {
@@ -29,6 +57,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_3 ;;
     description: "Amount planned for Year 3 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: sum_year_4 {
@@ -45,6 +74,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_5 ;;
     description: "Amount planned for Year 5 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: sum_all_years {
@@ -54,6 +84,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ifnull(${total_commitment_usd}, ifnull(${TABLE}.year_1,0) + ifnull(${TABLE}.year_2,0) + ifnull(${TABLE}.year_3,0) + ifnull(${TABLE}.year_4,0) + ifnull(${TABLE}.year_5,0)) ;;
     description: "Sum of total commitment. If null, then sum of amount planned for All 5 Years in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: sum_total_commitment {
@@ -62,6 +93,7 @@ view: +rpt_sales_crediting_bookings {
     type: sum
     sql: ${total_commitment_usd}  ;;
     value_format_name: usd
+    drill_fields: [detail*]
     description: "Sum of Total Committed amount in Order Form"
   }
 
@@ -71,6 +103,7 @@ view: +rpt_sales_crediting_bookings {
     type: sum
     sql: ${incremental_commitment_usd}  ;;
     value_format_name: usd
+    drill_fields: [detail*]
     description: "Only for Superseending Order Forms. It represents the sum of incremental amount compared with the previous Order Form."
   }
 
@@ -80,6 +113,7 @@ view: +rpt_sales_crediting_bookings {
     type: sum
     sql: ${prior_commitment_usd}  ;;
     value_format_name: usd
+    drill_fields: [detail*]
     description: "For superseding Order Forms, the sum of prior Committed amount in Order Form"
   }
 
@@ -94,6 +128,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_1 ;;
     description: "Amount planned for Year 1 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: avg_year_2 {
@@ -102,6 +137,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_2 ;;
     description: "Amount planned for Year 2 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: avg_year_3 {
@@ -110,6 +146,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_3 ;;
     description: "Amount planned for Year 3 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: avg_year_4 {
@@ -118,6 +155,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_4 ;;
     description: "Amount planned for Year 4 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: avg_year_5 {
@@ -126,6 +164,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_5 ;;
     description: "Amount planned for Year 5 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: avg_all_years {
@@ -135,6 +174,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ifnull(${total_commitment_usd}, ifnull(${TABLE}.year_1,0) + ifnull(${TABLE}.year_2,0) + ifnull(${TABLE}.year_3,0) + ifnull(${TABLE}.year_4,0) + ifnull(${TABLE}.year_5,0)) ;;
     description: "Average of total commitment. If null, then average of the sum of amount planned for All 5 Years in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: avg_total_commitment {
@@ -144,6 +184,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${total_commitment_usd}  ;;
     value_format_name: usd
     description: "Average of Total Committed amount in Order Form"
+    drill_fields: [detail*]
   }
 
   measure: avg_incremental_commitment_usd {
@@ -152,6 +193,7 @@ view: +rpt_sales_crediting_bookings {
     type: average
     sql: ${incremental_commitment_usd}  ;;
     value_format_name: usd
+    drill_fields: [detail*]
     description: "Only for Superseending Order Forms. It represents the average of incremental amount compared with the previous Order Form."
   }
 
@@ -161,6 +203,7 @@ view: +rpt_sales_crediting_bookings {
     type: average
     sql: ${prior_commitment_usd}  ;;
     value_format_name: usd
+    drill_fields: [detail*]
     description: "For superseding Order Forms, the average of prior Committed amount in Order Form"
   }
 
@@ -176,6 +219,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_1 ;;
     description: "Amount planned for Year 1 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: median_year_2 {
@@ -184,6 +228,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_2 ;;
     description: "Amount planned for Year 2 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: median_year_3 {
@@ -192,6 +237,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_3 ;;
     description: "Amount planned for Year 3 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: median_year_4 {
@@ -207,6 +253,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ${TABLE}.year_5 ;;
     description: "Amount planned for Year 5 in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: median_all_years {
@@ -216,6 +263,7 @@ view: +rpt_sales_crediting_bookings {
     sql: ifnull(${total_commitment_usd}, ifnull(${TABLE}.year_1,0) + ifnull(${TABLE}.year_2,0) + ifnull(${TABLE}.year_3,0) + ifnull(${TABLE}.year_4,0) + ifnull(${TABLE}.year_5,0)) ;;
     description: "Median of total commitment. If null, then median of the sum of amount planned for All 5 Years in Order Form"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: median_incremental_commitment_usd {
@@ -224,6 +272,7 @@ view: +rpt_sales_crediting_bookings {
     type: median
     sql: ${incremental_commitment_usd}  ;;
     value_format_name: usd
+    drill_fields: [detail*]
     description: "Median of Total Committed amount in Order Form"
   }
 
@@ -233,6 +282,7 @@ view: +rpt_sales_crediting_bookings {
     type: median
     sql: ${total_commitment_usd}  ;;
     value_format_name: usd
+    drill_fields: [detail*]
     description: "Only for Superseending Order Forms. It represents the median of incremental amount compared with the previous Order Form."
   }
 
@@ -242,6 +292,7 @@ view: +rpt_sales_crediting_bookings {
     type: median
     sql: ${prior_commitment_usd}  ;;
     value_format_name: usd
+    drill_fields: [detail*]
     description: "For superseding Order Forms, the median of prior Committed amount in Order Form"
   }
 

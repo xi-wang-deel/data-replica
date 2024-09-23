@@ -14,6 +14,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${arr} ;;
     description: "Sum of Crediting ARR and Bookings Year 1 ACV."
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: sum_arr_expansion {
@@ -23,6 +24,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${arr_expansion} ;;
     description: "Sum of Credited ARR, where Credit Status = 'Expansion'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: sum_arr_new_business {
@@ -32,6 +34,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${arr_new_business} ;;
     description: "Sum of Credited ARR, where Credit Status = 'New Business'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: sum_acv_cross_sell {
@@ -41,6 +44,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${acv_cross_sell} ;;
     description: "Sum of Bookings Year 1 ACV, where Product Credit Type = 'Cross Sell'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: sum_acv_lock_in {
@@ -50,6 +54,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${acv_lock_in} ;;
     description: "Sum of Bookings Year 1 ACV, where Product Credit Type = 'existing_product'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
 
@@ -64,6 +69,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${arr} ;;
     description: "Average of Crediting ARR and Bookings Year 1 ACV."
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: avg_arr_expansion {
@@ -73,6 +79,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${arr_expansion} ;;
     description: "Average of Credited ARR, where Credit Status = 'Expansion'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: avg_arr_new_business {
@@ -82,6 +89,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${arr_new_business} ;;
     description: "Average of Credited ARR, where Credit Status = 'New Business'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: avg_acv_cross_sell {
@@ -91,6 +99,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${acv_cross_sell} ;;
     description: "Average of Bookings Year 1 ACV, where Product Credit Type = 'Cross Sell'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: avg_acv_lock_in {
@@ -100,6 +109,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${acv_lock_in} ;;
     description: "Average of Bookings Year 1 ACV, where Product Credit Type = 'existing_product'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
 
@@ -114,6 +124,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${arr} ;;
     description: "Median  of Crediting ARR and Bookings Year 1 ACV."
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: median_arr_expansion {
@@ -123,6 +134,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${arr_expansion} ;;
     description: "Median  of Credited ARR, where Credit Status = 'Expansion'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: median_arr_new_business {
@@ -132,6 +144,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${arr_new_business} ;;
     description: "Median  of Credited ARR, where Credit Status = 'New Business'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: median_acv_cross_sell {
@@ -141,6 +154,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${acv_cross_sell} ;;
     description: "Median  of Bookings Year 1 ACV, where Product Credit Type = 'Cross Sell'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
   measure: median_acv_lock_in {
@@ -150,6 +164,7 @@ view: +rpt_sales_users_comp_by_day {
     sql: ${acv_lock_in} ;;
     description: "Median  of Bookings Year 1 ACV, where Product Credit Type = 'existing_product'"
     value_format_name: usd
+    drill_fields: [detail*]
   }
 
 
