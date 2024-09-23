@@ -9,43 +9,13 @@
   )
 }}
 
-with union_seeds as (
-    select *
-    from {{ ref('march24_revenue_line_stats') }}
-
-    union all
-
-    select *
-    from {{ ref('april24_revenue_line_stats') }}
-
-    union all
-
-    select *
-    from {{ ref('may24_revenue_line_stats') }}
-
-    union all
-
-    select *
-    from {{ ref('june24_revenue_line_stats') }}
-
-    union all
-
-    select *
-    from {{ ref('july24_revenue_line_stats') }}
-
-    union all
-
-    select *
-    from {{ ref('august24_revenue_line_stats') }}
-),
-
-final as (
+with final as (
     select
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['companygroupid', 'companyid', 'transyearmonth', 'lineitemdescription',
             'lineitemdescriptionmanual']) }} as unique_key,
         companygroupid as payspace_organization_id,
-        companyid as payspace_entity_id,
+        companyid::integer as payspace_entity_id,
 
         -- Strings
         companyname as payspace_entity_name,
@@ -59,14 +29,15 @@ final as (
 
         -- Numerics
         qty as payslips_billed,
-        amount as amount_local,
+        amount::float as amount_local,
 
         -- Dates
         transyearmonth::date as transaction_month
 
-    from union_seeds
+    from {{ source('payspace_s3', 'revenue_line_stats') }}
     where transyearmonth is not null
 )
 
 select *
+
 from final

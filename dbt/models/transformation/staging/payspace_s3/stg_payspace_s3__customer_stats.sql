@@ -9,41 +9,11 @@
   )
 }}
 
-with union_seeds as (
-    select *
-    from {{ ref('march24_customer_stats') }}
-
-    union all
-
-    select *
-    from {{ ref('april24_customer_stats') }}
-
-    union all
-
-    select *
-    from {{ ref('may24_customer_stats') }}
-
-    union all
-
-    select *
-    from {{ ref('june24_customer_stats') }}
-
-    union all
-
-    select *
-    from {{ ref('july24_customer_stats') }}
-
-    union all
-
-    select *
-    from {{ ref('august24_customer_stats') }}
-),
-
-final as (
+with final as (
     select
         -- IDs
         companygroupid as payspace_organization_id,
-        companyid as payspace_entity_id,
+        companyid::int as payspace_entity_id,
 
         -- Strings
         companyname as payspace_entity_name,
@@ -69,13 +39,13 @@ final as (
         end as is_active,
 
         -- Numerics
-        empcount as employees_active,
+        empcount::integer as employees_active,
         sum(amount) as amount_local,
 
         -- Dates
-        transyearmonth as transaction_month
+        transyearmonth::date as transaction_month
 
-    from union_seeds
+    from {{ source('payspace_s3', 'customer_stats') }}
     where transyearmonth is not null
     group by all
 )

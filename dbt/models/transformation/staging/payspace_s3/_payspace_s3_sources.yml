@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: payspace_s3
+    database: RAW
+    tables:
+      - name: customer_stats
+      - name: revenue_line_stats
