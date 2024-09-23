@@ -503,7 +503,7 @@ aggregated_results as (
             when not has_workforce_data
                 then
                     case
-                        when cross_join.company_size_segment = '1. Lower SMB: 1-50' then 1
+                        when cross_join.company_size_segment = '1. Lower SMB: 1-50' then 10
                         when cross_join.company_size_segment = '2. Upper SMB: 51-200' then 51
                         when cross_join.company_size_segment = '3. MM: 201-2000' then 201
                         when cross_join.company_size_segment = '4. Ent: 2000+' then 2000
