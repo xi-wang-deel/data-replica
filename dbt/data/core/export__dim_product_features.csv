@@ -13,7 +13,7 @@ client_payment_billing_credits,FALSE
 client_payment_psp,FALSE
 client_payment_pull_methods,FALSE
 client_payment_push_methods,FALSE
-client_payment_client_balances,FALSE
+client_balances,FALSE
 client_late_payment_fee,FALSE
 client_payment_prefunding,TRUE
 client_payment_netx_fee,FALSE
@@ -45,8 +45,9 @@ deel_hr_time_off_payments,FALSE
 deel_hr_time_off_sick_leave,FALSE
 deel_hr_time_off_errors,FALSE
 deel_hr_time_off,TRUE
+deel_hr_time_off_usage,FALSE
 deel_advance,FALSE
-deel_hr_mass_editing,FALSE
+deel_hr_mass_editing,TRUE
 deel_hr_workflows,TRUE
 deel_hr_profile_creation,FALSE
 deel_hr_direct_employee_onboarding,TRUE
@@ -272,3 +273,6 @@ hris_contracts,TRUE
 cmod_contracts,FALSE
 peo_autopayroll,FALSE
 misclassification_assessment,TRUE
+gp_expenses,TRUE
+deel_hr_org_chart_relationships,TRUE
+
