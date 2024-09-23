@@ -924,6 +924,225 @@ contracts__contracts_wework_cte2 as (
     from contracts__contracts_wework_cte1
 ),
 
+hr__deel_hr_time_off__cte1 as ( -- final calculation for Deel HR Time Off metrics
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_time_off' as feature_name,
+        'count_time_off_requestors_30d' as input_metric_1_name,
+        'contracts_active' as input_metric_2_name,
+        'pct_active_workers_requested_time_off_30d' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        max(acc.total_contracts_active) as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric >= .2 then 'adopted'
+            when output_metric > 0 then 'early_adoption' -- Confirm with Penko
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_hr_time_off'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_time_off_usage__cte1 as ( -- final calculation for Deel HR Time Off metrics
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_time_off_usage' as feature_name,
+        'count_time_off_uses_30d' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'pct_active_workers_requested_time_off_30d' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric >= 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_hr_time_off_usage'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_mass_editing__cte1 as ( -- final calculation for Deel HR Mass Editing metrics
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_mass_editing' as feature_name,
+        'count_mass_edits_30d' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'count_mass_edits_30d' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when output_metric >= 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_hr_mass_editing'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_workflows__cte1 as ( -- final calculation for Deel HR Workflow metrics
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_workflows' as feature_name,
+        'count_workflows_30d' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'count_workflows_30d' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when output_metric >= 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_hr_workflows'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_direct_employee_onboarding__cte1 as ( -- final calculation for Deel Direct Employee Onboarding metrics
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_direct_employee_onboarding' as feature_name,
+        'count_direct_employees_onboarded_30d' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'count_direct_employees_onboarded_30d' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when output_metric >= 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_hr_direct_employee_onboarding'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_dashboards__cte1 as ( -- final calculation for Deel Direct Employee Onboarding metrics
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_dashboards' as feature_name,
+        'count_dashboard_usage_30d' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'count_dashboard_usage_30d' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when output_metric >= 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_hr_dashboards'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_custom_reports__cte1 as (
+
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_custom_reports' as feature_name,
+        'count_custom_reports_30d' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'count_custom_reports_30d' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when output_metric >= 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_hr_custom_reports'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_org_chart_relationships__cte1 as (
+
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'deel_hr_org_chart_relationships' as feature_name,
+        'count_org_chart_relationships_30d' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'ratio_relationships_to_workers_30d' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when output_metric >= 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'deel_hr_org_chart_relationships'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
 equity__equity_grants_cte1 as (
     select
         acc.date,
@@ -1117,7 +1336,7 @@ fintech__client_balances__cte1 as (
     where acc.total_contracts_active > 0
 ),
 
-hr__background_checks_cte as ( -- final calculation for HR background checks CTE
+hr__background_checks_cte1 as ( -- final calculation for HR background checks CTE
     select
         acc.date,
         acc.organization_id,
@@ -1317,6 +1536,27 @@ feature_metric_union as (
     from fintech__client_payment_netx_fee__cte1
 
     union all
+
+    select *
+    from fintech__client_late_payment_fee__cte1
+
+    union all
+
+    select *
+    from fintech__client_balances__cte1
+
+    union all
+
+    select *
+    from fintech_ic_profiles_w_approved_advance_cte_1
+
+    union all
+
+    select *
+    from fintech__gp_expenses_cte_2
+
+    union all
+
     select *
     from integrations__integration_categories__count_active_orgs__cte1
 
@@ -1337,40 +1577,69 @@ feature_metric_union as (
     from contracts__contracts_travel_insurance_cte2
 
     union all
+
     select *
     from contracts__contracts_wework_cte2
 
     union all
+
     select *
     from equity__equity_grants_cte2
 
     union all
+
     select *
     from equity__eor_equity_service_cte2
 
     union all
+
+    select *
+    from hr__deel_hr_time_off__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_time_off_usage__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_mass_editing__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_workflows__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_direct_employee_onboarding__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_custom_reports__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_dashboards__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_org_chart_relationships__cte1
+
+    union all
+
     select *
     from ai__misclassification_assessments_cte
 
     union all
     select *
-    from fintech_ic_profiles_w_approved_advance_cte_1
+    from hr__background_checks_cte1
 
-    union all
-    select *
-    from fintech__client_late_payment_fee__cte1
-
-    union all
-    select *
-    from fintech__client_balances__cte1
-
-    union all
-    select *
-    from hr__background_checks_cte
-
-    union all
-    select *
-    from fintech__gp_expenses_cte_2
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

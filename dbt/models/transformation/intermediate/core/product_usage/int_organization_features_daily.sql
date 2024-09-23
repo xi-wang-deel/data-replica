@@ -256,6 +256,336 @@ fintech__count_invoices_paid_w_netx_fee as (
     group by all
 ),
 
+hr__count_time_off_requestors_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_time_off' as feature_name,
+        'count_time_off_requestors_30d' as metric_name,
+        count(distinct time_offs.requestor_profile_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('time_off_requests') }} as time_offs
+            on
+                org.organization_id = time_offs.organization_id
+                and date_trunc(day, time_offs.created_at) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+hr__count_time_off_uses_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_time_off_usage' as feature_name,
+        'count_time_off_uses_30d' as metric_name,
+        count(distinct time_offs.event_id) as metric_result -- Double-check if this is correct
+    from daily_organization_spine as org
+        inner join
+            ( -- combining the created and updated time off events for each organization
+                -- requested time off requests
+                select
+                    profiles.organization_id,
+                    time_offs.requested_at as event_date,
+                    time_offs.time_off_id as event_id
+                from {{ ref('stg_deel_time_off__time_offs') }} as time_offs
+                    left join {{ ref('stg_deel_time_off__profiles') }} as profiles
+                        on time_offs.requester_profile_id = profiles.time_off_profile_id
+
+                union all
+
+                -- approved & rejected time off requests
+                select
+                    profiles.organization_id as organization_id,
+                    time_offs.updated_at::date as event_date,
+                    time_offs.time_off_id as event_id
+                from {{ ref('stg_deel_time_off__time_offs') }} as time_offs
+                    left join {{ ref('stg_deel_time_off__profiles') }} as profiles
+                        on time_offs.requester_profile_id = profiles.time_off_profile_id
+                where lower(time_offs.status) in ('approved', 'rejected')
+
+                union all
+
+                -- created time off policies
+                select
+                    p.organization_id,
+                    p.created_at as event_date,
+                    p.policy_id as event_id
+                from {{ ref('stg_deel_time_off__policies') }} as p
+                where policy_origin_type = 'CLIENT'
+
+            ) as time_offs
+            on
+                org.organization_id = time_offs.organization_id
+                and date_trunc(day, time_offs.event_date) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+hr__count_mass_edits_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_mass_editing' as feature_name,
+        'count_mass_edits_30d' as metric_name,
+        count(distinct mer.mass_edit_request_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('stg_deel_hr__mass_edit_requests') }} as mer
+            on
+                org.organization_id = mer.organization_id
+                and date_trunc(day, mer.created_at) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+hr__count_workflows_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_workflows' as feature_name,
+        'count_workflows_30d' as metric_name,
+        count(distinct hw.workflow_id) as metric_result
+    from daily_organization_spine as org
+        inner join (
+            select
+                hris_workflows.organization_id as organization_id,
+                hris_workflows.created_at::date as event_date,
+                hris_workflows.hris_workflow_id as workflow_id
+            from transformation.stg_deel_public.stg_deel_public__hris_workflows as hris_workflows
+
+            union all
+
+            select
+                hris_workflows.organization_id as organization_id,
+                workflow_histories.execution_date::date as event_date,
+                workflow_histories.hris_workflow_execution_id as workflow_id
+            from {{ ref('stg_deel_public__hris_workflows') }} as hris_workflows
+                inner join {{ ref('stg_deel_public__hris_workflow_histories') }} as workflow_histories
+                    on
+                        hris_workflows.hris_workflow_id = workflow_histories.hris_workflow_id
+                        and workflow_histories.status = 'SUCCESS'
+        ) as hw
+            on
+                org.organization_id = hw.organization_id
+                and date_trunc(day, hw.event_date) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+hr__count_direct_employees_onboarded_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_direct_employee_onboarding' as feature_name,
+        'count_direct_employees_onboarded_30d' as metric_name,
+        count(distinct c.contract_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_contracts') }} as c
+            on
+                org.organization_id = c.organization_id
+                and c.contract_type_main = 'hris'
+                and date_trunc(day, c.activated_at) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+hr__count_dashboard_usage_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_dashboards' as feature_name,
+        'count_dashboard_usage_30d' as metric_name,
+        count(distinct events.event_id) as metric_result
+    from daily_organization_spine as org
+        inner join (
+            select
+                coalesce(org.organization_id, events.organization_id)::number as organization_id,
+                events.event_uuid as event_id,
+                events.event_at::date as event_date
+            from {{ ref('int_amplitude_events') }} as events
+                left join {{ ref('stg_deel_public__organizations') }} as org
+                    on org.organization_uuid = events.organization_uuid
+            where
+                ((
+                    contains(lower(events.page_url), 'analytics')
+                    and not contains(lower(events.page_url), 'reports')
+                )
+                or contains(lower(events.page_url), 'dashboards'))
+                and events.page_domain = 'app.deel.com' -- there are also dashboards in admin
+                and events.is_deel_internal = false
+                and events.combined_profile_id is not null
+        ) as events
+            on
+                org.organization_id = events.organization_id
+                and date_trunc(day, events.event_date) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+hr__count_custom_reports_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_custom_reports' as feature_name,
+        'count_custom_reports_30d' as metric_name,
+        count(distinct reports.data_id) as metric_result
+    from daily_organization_spine as org
+        inner join
+            ( -- combining FE metrics (views and downloads) with BE metrics (created and updated) for custom data reports
+            -- created reports
+                select
+                    profile.last_organization_id as organization_id,
+                    custom_data.created_at::date as event_date,
+                    custom_data.custom_data_reports_id::varchar as data_id
+                from transformation.stg_deel_public.stg_deel_public__custom_data_reports as custom_data
+                    inner join transformation.stg_deel_public.stg_deel_public__profile as profile
+                        on custom_data.profile_id = profile.profile_id
+
+                union all
+
+                -- views and downloads
+                select
+                    coalesce(org.organization_id, events.organization_id)::number as organization_id,
+                    events.event_at::date as event_date,
+                    events.event_uuid as event_id
+                from transformation.marketing.int_amplitude_events as events
+                    left join transformation.stg_deel_public.stg_deel_public__organizations as org
+                        on events.organization_uuid = org.organization_uuid
+                where
+                    lower(events.event_action) in ('view as a report', 'download report')
+                    and events.page_domain = 'app.deel.com'
+                    and events.is_deel_internal = false
+
+                union all
+
+                -- page views
+                select
+                    coalesce(org.organization_id, events.organization_id)::number as organization_id,
+                    events.event_at::date as event_date,
+                    events.event_uuid as event_id
+                from transformation.marketing.int_amplitude_events as events
+                    left join transformation.stg_deel_public.stg_deel_public__organizations as org
+                        on events.organization_uuid = org.organization_uuid
+                where
+                    contains(lower(events.page_url), 'analytics/reports')
+                    and events.page_domain = 'app.deel.com'
+                    and events.is_deel_internal = false
+            ) as reports
+            on
+                org.organization_id = reports.organization_id
+                and date_trunc(day, reports.event_date) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+hr__count_org_chart_relationships_30d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'hr' as feature_category,
+        'deel_hr_org_chart_relationships' as feature_name,
+        'count_org_chart_relationships_30d' as metric_name,
+        count(distinct events.event_id) as metric_result
+    from daily_organization_spine as org
+        inner join
+            (
+                --create org structures
+                select
+                    organization_id as organization_id,
+                    created_at::date as event_date,
+                    hris_org_structure_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_org_structures') }}
+                where org_structure_type = 'DEFAULT' -- get only the ones that the org actually used as activity
+
+                union all
+
+                -- assigned a position - usage of org structures
+                select
+                    hos.organization_id as organization_id,
+                    hp.created_at::date as event_date,
+                    hp.hris_position_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_positions') }} as hp
+                    inner join {{ ref('stg_deel_public__hris_teams') }} as ht
+                        on hp.hris_team_id = ht.hris_team_id
+                    inner join {{ ref('stg_deel_public__hris_org_structures') }} as hos
+                        on ht.hris_org_structure_id = hos.hris_org_structure_id
+
+                union all
+
+                --create a relationships
+                select
+                    organization_id as organization_id,
+                    created_at::date as event_date,
+                    hris_relationship_type_id::varchar as event_id
+                from {{ ref('stg_deel_public__hris_relationship_types') }}
+                where is_default = false -- get only the ones that the org actually used as activity
+
+                union all
+
+                -- usage of relationships
+                select
+                    organization_id as organization_id,
+                    created_at::date as event_date,
+                    hris_relationship_id::varchar as event_id
+                from {{ ref('int_deel_hr__hris_relationships') }}
+
+                union all
+
+                --usage of org chart - original query
+                select
+                    profiles.last_organization_id as organization_id,
+                    events.event_at::date as event_date,
+                    events.event_uuid as event_id
+                from {{ ref('int_amplitude_events') }} as events
+                    inner join {{ ref('int_profile') }} as profiles
+                        on events.profile_id = profiles.profile_id
+                where
+                    contains(events.page_url, 'organization-chart')
+                    and events.is_deel_internal = false
+            ) as events
+            on
+                org.organization_id = events.organization_id
+                and date_trunc(day, events.event_date) between org.reporting_date::date - 30 and org.reporting_date::date
+    group by all
+),
+
+equity__count_hris_profiles_w_equity as (
+    select
+        min(first_equity_grant_at::date) as start_date,
+        coalesce(max(deactivated_at::date), current_date) as end_date,
+        organization_id,
+        'equity' as feature_category,
+        'equity_grants' as feature_name,
+        'count_hris_profiles_w_equity_grant' as metric_name,
+        count(distinct hris_profile_id) as metric_result
+    from {{ ref('int_hris_profile_monthly') }}
+    where
+        total_number_of_equity_grants > 0
+    group by all
+),
+
+equity__count_hris_profiles_eor_equity_enabled as (
+    select
+        min(activated_at::date) as start_date,
+        coalesce(max(deactivated_at::date), current_date) as end_date,
+        organization_id,
+        'equity' as feature_category,
+        'eor_equity_service' as feature_name,
+        'count_hris_profiles_eor_equity_enabled' as metric_name,
+        count(distinct hris_profile_id) as metric_result
+    from {{ ref('int_hris_profile_monthly') }}
+    where
+        is_hris_profile_eor_equity_enabled_on_date = true
+    group by all
+),
+
 fintech__count_orgs_w_lpf_fee as (
     select
         i.created_at::date as start_date,
@@ -339,22 +669,72 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
     union all
 
     select *
-    from integrations__count_active_orgs
-
-    union all
-
-    select *
-    from api__count_active_orgs
-
-    union all
-
-    select *
     from fintech__count_orgs_w_lpf_fee
 
     union all
 
     select *
     from fintech__count_orgs_w_client_balances
+
+    union all
+
+    select *
+    from integrations__count_active_orgs
+
+    union all
+
+    select *
+    from equity__count_hris_profiles_w_equity
+
+    union all
+
+    select *
+    from equity__count_hris_profiles_eor_equity_enabled
+
+    union all
+
+    select *
+    from hr__count_time_off_requestors_30d
+
+    union all
+
+    select *
+    from hr__count_time_off_uses_30d
+
+    union all
+
+    select *
+    from hr__count_mass_edits_30d
+
+    union all
+
+    select *
+    from hr__count_workflows_30d
+
+    union all
+
+    select *
+    from hr__count_direct_employees_onboarded_30d
+
+    union all
+
+    select *
+    from hr__count_dashboard_usage_30d
+
+    union all
+
+    select *
+    from hr__count_custom_reports_30d
+
+    union all
+
+    select *
+    from hr__count_org_chart_relationships_30d
+
+    union all
+
+    select *
+    from api__count_active_orgs
 
 ),
 
