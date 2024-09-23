@@ -837,3 +837,19 @@ def add_new_api_cols(ti, database: str, schema: str, table_name: str, csv_header
                 table_name=table_name,
                 col_name=col
             )
+
+
+def get_ae_oncall() -> list:
+    """
+    Get the oncall for the AE team.
+    """
+    query = """
+        select
+            slack_user_id
+        from transformation.dbt.ae_pipeline_schedule
+        where date_trunc(week, assignment_start_date) = date_trunc(week, current_date)
+    """
+    result = execute_query(query, returns_results=True)
+    oncall_users = [user["SLACK_USER_ID"] for user in result]
+
+    return oncall_users

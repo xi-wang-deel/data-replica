@@ -9,6 +9,7 @@ from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.dbt_utils import parse_dbt_run_log
 from deel_custom_packages.utils.snowflake_utils import (
     write_dbt_build_log_parser_snowflake,
+    get_ae_oncall
 )
 from datetime import timedelta
 from typing import Any, Dict, List, Tuple
@@ -228,7 +229,7 @@ class SlackMessages:
         """
         width = 30
         if row.name == "message":
-            width = 50
+            width = 70
         return row.map(
             lambda x: fill(str(x), width=width), na_action="ignore"
         )  # str(x) to avoid issues wrapping dtypes != str
@@ -240,23 +241,32 @@ class SlackMessages:
         data: A pandas data frame with the results of DBTLogParser
         context: Airflow context.
         """
-        msg = """<!here> A DBT model/test on {dag_id} DAG experienced a warning or failure. <{url}|*Log*>
-            ```\n{table} ```
-            """
         data = data.apply(self.wrap_pandas_text)
         for slack_channel in set(data["slack_id"]):
             filtered_df = data.loc[
                 data["slack_id"] == slack_channel,
                 ["path", "status", "models_skipped", "depends_on", "message", "model_owner",],
             ]
-            table = filtered_df.to_markdown(tablefmt="grid", index=False)
-            final_msg = msg.format(table=table, url=context.get("task_instance").log_url,
-                                   dag_id=context.get("task_instance").dag_id)
-            self.send_message(
-                message=final_msg,
-                context=context,
-                channel=slack_channel,
-            )
+            for i in range(len(filtered_df)):
+                row = filtered_df.iloc[[i]]
+                dag_id = context.get("task_instance").dag_id
+                log_url = context.get("task_instance").log_url
+                oncall = ", ".join(SlackFormatter.format_slack_id(slack_id) for slack_id in get_ae_oncall())
+                owner = row.iloc[0]["model_owner"] or "this team"
+                row_without_owner = row.drop(columns="model_owner")
+                table = row_without_owner.to_markdown(tablefmt="grid", index=False)
+                final_msg = (
+                    f"A DBT model/test on `{dag_id}` DAG owned by {owner} experienced a warning or failure. "
+                    f"<{log_url}|*Log*>"
+                    f"\ncc: {oncall} as oncalls."
+                    f"\n{SlackFormatter.format_slack_id('S07LYSCM3PZ')}"  # slack id for Data Platform AE team
+                    f"\n\n```\n{table} ```"
+                )
+                self.send_message(
+                    message=final_msg,
+                    context=context,
+                    channel=slack_channel,
+                )
 
     def send_dbt_failure_alert(self, context):
         """
