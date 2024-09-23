@@ -40,6 +40,14 @@ models:
         data_tests:
           - not_null
 
+      - name: one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__one_day_actual_usd") }}
+
+      - name: three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__three_day_actual_usd") }}
+
       - name: forecast_date
         description: |
           {{ doc("ic_forecast_model_output_daily_payout__forecast_date") }}

@@ -24,6 +24,14 @@ Forecasted payout value for this date, agg_type and agg_column.
 Forecasted payout value for this date and the 2 next days, agg_type and agg_column.
 {% enddocs %}
 
+{% docs deel_treasury__ic_forecast_model_output_daily_payout__one_day_actual_usd %}
+Actual payout value for this date, agg_type and agg_column. 
+{% enddocs %}
+
+{% docs deel_treasury__ic_forecast_model_output_daily_payout__three_day_actual_usd %}
+Actual payout value for this date and the 2 next days, agg_type and agg_column.
+{% enddocs %}
+
 {% docs deel_treasury__ic_forecast_model_output_daily_payout__forecast_date %}
 Date of the forecast.
 {% enddocs %}
