@@ -29,7 +29,7 @@ create-virtualenv:
 
 install-requirements:
 	@echo "Installing requirements..."
-	. venv/bin/activate && pip3 install -r dev_requirements.txt && pip install -e .
+	. venv/bin/activate && pip3 install -r dev_requirements.txt && pip install -e . && touch .env
 
 ####################################################################################################################
 # Setup dbt Environment

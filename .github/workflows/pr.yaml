@@ -17,6 +17,7 @@ env:
     SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: PR${{ github.event.number }}_OUTBOUND_INTEGRATIONS
     SNOWFLAKE_PEOPLE_ANALYTICS_DB: PR${{ github.event.number }}_PEOPLE_ANALYTICS
     PYTHONPATH: ${{ github.workspace }}
+    CI: 'true'  # Setting CI variable to true for DBT standard CI checks
 jobs:
   get_changed_files:
     runs-on: [global-general]
@@ -247,7 +248,6 @@ jobs:
         working-directory: ${{ github.workspace }}
     env:
       CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
-      CI: 'true'  # Setting CI variable to true for DBT standard CI checks
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4

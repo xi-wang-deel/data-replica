@@ -3,7 +3,7 @@ import snowflake.connector
 from concurrent.futures import ThreadPoolExecutor
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
-
+from dotenv import load_dotenv
 from orchestration.utils.secrets import (
     PR_NUMBER,
     PROD_DBS,
@@ -12,7 +12,9 @@ from orchestration.utils.secrets import (
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE,
 )
+import os
 
+load_dotenv()
 DB_PREFIX = f"PR{PR_NUMBER}_"
 
 
@@ -20,22 +22,52 @@ def snowflake_connection():
     """
     Create a connection to Snowflake
     """
-    with open(SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH, "rb") as key:
+    is_ci = os.environ.get("CI", "false").lower() == "true"
+    if is_ci:
+        user = SNOWFLAKE_DRONE_USER
+        account = SNOWFLAKE_ACCOUNT
+        private_key = get_private_key(
+            key_path=SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,
+            passphrase=SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+        )
+        config = {
+            "user": user,
+            "account": account,
+            "private_key": private_key,
+        }
+
+    else:
+        config = {
+            "user": os.getenv("EMAIL"),
+            "account": os.getenv("SNOWFLAKE_ACCOUNT"),
+            "role": os.getenv("ROLE"),
+            "warehouse": os.getenv("WAREHOUSE"),
+            "authenticator": "externalbrowser",
+        }
+    return snowflake.connector.connect(**config)
+
+
+def get_private_key(key_path: str, passphrase: str, key_content: str = "") -> bytes:
+    """Get the Snowflake Private Key"""
+    p_key = ""
+    if key_path:
+        with open(key_path, "rb") as key:
+            p_key = serialization.load_pem_private_key(
+                key.read(), password=passphrase.encode(), backend=default_backend()
+            )
+    else:
         p_key = serialization.load_pem_private_key(
-            key.read(),
-            password=SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE.encode(),
+            key_content.encode(),
+            password=passphrase.encode(),
             backend=default_backend(),
         )
 
-    pkb = p_key.private_bytes(
+    pk = p_key.private_bytes(
         encoding=serialization.Encoding.DER,
         format=serialization.PrivateFormat.PKCS8,
         encryption_algorithm=serialization.NoEncryption(),
     )
-
-    return snowflake.connector.connect(
-        user=SNOWFLAKE_DRONE_USER, account=SNOWFLAKE_ACCOUNT, private_key=pkb
-    )
+    return pk
 
 
 def execute_query(
