@@ -134,7 +134,7 @@ pre_audit as ( -- Adds crediting window exception rules
 
 audit_flow_adjustments as (
     select
-        pre.uid,
+        coalesce(pre.uid, post.unique_key) as uid,
         case
             when post.adjustment_type = 'addition' then post.crediting_month
             else pre.crediting_month
