@@ -223,25 +223,33 @@ view: payroll_packages {
     sql: ${TABLE}."DESCRIPTION" ;;
   }
 
-  dimension: is_payroll_entity_setting_active {
-    label: "Is Entity Active"
+  dimension: uploader_email {
+    label: "Uploader Email"
     group_label: "Payroll Information"
     type: string
+    description: "Email of the user that uploaded the payroll package"
+    sql: ${TABLE}.uploader_email ;;
+  }
+
+  dimension: is_payroll_entity_setting_active {
+    label: "Is Entity Active"
+    group_label: "Flags"
+    type: yesno
     sql: ${TABLE}."IS_PAYROLL_ENTITY_SETTING_ACTIVE" ;;
   }
 
   dimension: has_embedded_payroll_enabled {
     label: "Is Embedded Payroll Enabled"
-    group_label: "Payroll Information"
+    group_label: "Flags"
     description: "Inform if the entity of the payroll package has embedded payroll feature enabled"
-    type: string
+    type: yesno
     sql: ${TABLE}."HAS_EMBEDDED_PAYROLL_ENABLED" ;;
   }
 
   dimension: is_soft_gp_enabled {
     label: "Is Soft GP Enabled"
-    group_label: "Payroll Information"
-    type: string
+    group_label: "Flags"
+    type: yesno
     description: "Boolean field to identify whether the G2N Package was uploaded from a third party"
     sql: ${TABLE}."IS_SOFT_GP_ENABLED" ;;
   }
@@ -257,9 +265,25 @@ view: payroll_packages {
   dimension: has_payroll_vendor_integration {
     type: yesno
     label: "Has Payroll Vendor Integration"
-    group_label: "Payroll Information"
+    group_label: "Flags"
     sql: ${TABLE}.has_payroll_vendor_integration ;;
     description: "TRUE/Yes if the payslip package was uploaded through vendor integration. This is only valid for packages types GPPayslips and payslips"
+  }
+
+  dimension: is_uploader_prm {
+    label: "Is Uploader PRM"
+    description: "YES/TRUE if the package uploader is PRM"
+    group_label: "Flags"
+    type: yesno
+    sql: ${TABLE}.is_uploader_prm ;;
+  }
+
+  dimension: is_uploader_bopt {
+    label: "Is Uploader BOPT"
+    description: "YES/TRUE if the package uploader is from Backoffice Processing Team (BOPT)"
+    group_label: "Flags"
+    type: yesno
+    sql: ${TABLE}.is_uploader_bopt ;;
   }
 
 
