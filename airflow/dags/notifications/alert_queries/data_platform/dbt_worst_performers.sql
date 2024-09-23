@@ -45,12 +45,27 @@ compare_model_performance as (
         monthly_run_time as mrt
         left join last_week_run_time as lwrt
             using(model, schema, database)
+),
+
+node_attributes as (
+    select *
+    from transformation.data_internal.int_dbt_models
 )
 
-select *
-from compare_model_performance
+select
+    coalesce(na.group_name, 'no_group') as group_name,
+    coalesce(na.slack_group_id, 'S06H6R3UG7K') as slack_group_id,
+    cmp.model,
+    cmp.schema,
+    cmp.database,
+    cmp.monthly_run_time,
+    cmp.last_week_run_time,
+    cmp.pct_change
+from compare_model_performance as cmp
+    inner join node_attributes as na
+        on cmp.database || '.' || cmp.schema || '.' || cmp.model = na.table_reference
 where
-    pct_change >= .25
-    and greatest(monthly_run_time, last_week_run_time) >= 3
-    and database in ('analytics', 'transformation', 'outbound_integrations')
-order by pct_change desc
+    cmp.pct_change >= .25
+    and greatest(cmp.monthly_run_time, cmp.last_week_run_time) >= 3
+    and cmp.database in ('analytics', 'transformation')
+order by na.group_name, cmp.database, cmp.schema, cmp.model desc

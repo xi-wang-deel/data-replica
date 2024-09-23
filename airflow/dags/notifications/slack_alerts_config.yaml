@@ -57,13 +57,14 @@
 
 - name: dbt_worst_performers
   owner: data_platform
-  type: send_query_results
+  type: send_query_results_loop
   schedule_interval: '0 10 * * 1'
-  channel: C06FPFFQKS9
+  channel: C06E8Q1SF1R
   message: |
-    dbt runtime increases to review! cc: <!subteam^S07LYSCM3PZ|dp-analytics-engineering>
-      - Only considering increases over 25%, with a minimum runtime of 3 mins
+    A dbt model owned by your group showed a increase in model run-time last week. Please review the performance and report back any possible improvements.
+    cc: <!subteam^S06H6R3UG7K>
   query_path: alert_queries/data_platform/dbt_worst_performers.sql
+  slack_users_column: slack_group_id
 
 - name: fivetran_mar_delta_over_25_perc
   owner: data_platform
