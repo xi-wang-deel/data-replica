@@ -40,7 +40,7 @@ default_args = {
 
 @dag(
     dag_id=get_current_folder_name(),
-    schedule=None,
+    schedule="40 5 * * *",
     start_date=datetime(2024, 9, 13),
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
