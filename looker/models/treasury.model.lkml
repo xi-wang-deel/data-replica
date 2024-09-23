@@ -400,6 +400,22 @@ explore: dim_treasury_transfers {
     fields: []
   }
 }
+
+explore: ic_forecast_model_output_daily_payout {
+  label: "Treasury | IC Forecast"
+  view_label: "» Treasury | IC Forecast"
+  description: "https://deel.cloud.looker.com/projects/deel/documents/looker/views/dbt_treasury/ic_forecast_model.md"
+  join: ic_forecast_model_output_daily_payin {
+    from: ic_forecast_model_output_daily_payin
+    view_label: "01. IC Forecast Payin"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:  ${ic_forecast_model_output_daily_payout.agg_column} = ${ic_forecast_model_output_daily_payin.agg_column}
+      and ${ic_forecast_model_output_daily_payout.forecast_date} = ${ic_forecast_model_output_daily_payin.forecast_date}
+      and ${ic_forecast_model_output_daily_payout.agg_type} = ${ic_forecast_model_output_daily_payin.agg_type} ;;
+  }
+}
+
 #
 
 #######################
