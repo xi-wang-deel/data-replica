@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: int_dbt_model_columns
+    config:
+      group: data_platform
+    description: |      
+      This model is for flattening the model/columns object from the manifest data. This will provide a row per node and column combination. This table will then bring in information about column documentation, testing, and other attributes.
+    columns:
+      - name: unique_key
+        data_tests:
+          - not_null
+          - unique
+
+      - name: node_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__unique_id") }}
+
+      - name: node_name
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__name") }}
+
+      - name: column_name
+        description: |
+          {{ doc("int_dbt_model_columns__column_name") }}
+
+      - name: description
+        description: |
+          {{ doc("int_dbt_model_columns__description") }}
+
+      - name: has_unique_test
+        description: |
+          {{ doc("int_dbt_model_columns__has_unique_test") }}
+
+      - name: has_not_null_test
+        description: |
+          {{ doc("int_dbt_model_columns__has_not_null_test") }}
+
+      - name: is_primary_key_tested
+        description: |
+          {{ doc("int_dbt_model_columns__is_primary_key_tested") }}
+
+      - name: is_column_defined
+        description: |
+          {{ doc("int_dbt_model_columns__is_column_defined") }}
+
+      - name: is_column_described
+        description: |
+          {{ doc("int_dbt_model_columns__is_column_described") }}
+
+      - name: column_tests
+        description: |
+          {{ doc("int_dbt_model_columns__column_tests") }}
+
+      - name: column_test_type
+        description: |
+          {{ doc("int_dbt_model_columns__column_test_type") }}

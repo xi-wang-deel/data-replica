@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: int_dbt_models
+    config:
+      group: data_platform
+    description: |      
+      This model is intended to enhance the dbt nodes data set, by introducing additional information about columns, groups, etc. The granularity for this table remains at the node_id level.
+
+    columns:
+      - name: node_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__unique_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: group_name
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__group_name") }}
+
+      - name: slack_group_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__groups__slack_group_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__description") }}
+
+      - name: table_reference
+        description: |
+          {{ doc("int_dbt_models__table_reference") }}
+
+      - name: parent_directory
+        description: |
+          {{ doc("int_dbt_models__parent_directory") }}
+
+      - name: sub_directory
+        description: |
+          {{ doc("int_dbt_models__sub_directory") }}
+
+      - name: database
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__database") }}
+
+      - name: schema
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__schema") }}
+
+      - name: model
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__name") }}
+
+      - name: resource_type
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__resource_type") }}
+
+      - name: materialization_type
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__materialization_type") }}
+
+      - name: model_dependencies
+        description: |
+          {{ doc("int_dbt_models__model_dependencies") }}
+
+      - name: sources
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__sources") }}
+
+      - name: num_model_dependencies
+        description: |
+          {{ doc("int_dbt_models__num_model_dependencies") }}
+
+      - name: num_columns_defined
+        description: |
+          {{ doc("int_dbt_models__num_columns_defined") }}
+
+      - name: num_columns_described
+        description: |
+          {{ doc("int_dbt_models__num_columns_described") }}
+
+      - name: num_columns_undescribed
+        description: |
+          {{ doc("int_dbt_models__num_columns_undescribed") }}
+
+      - name: is_primary_key_tested
+        description: |
+          {{ doc("int_dbt_model_columns__is_primary_key_tested") }}
+
+      - name: is_described
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__is_described") }}
+
+      - name: tags
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__tags") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_dbt_manifest_deel__nodes__created_at") }}

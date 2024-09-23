@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_dbt_manifest_deel__groups
+    config:
+      group: data_platform
+    description: |
+      A table of groups, introduced in dbt v1.5, which allows models, sources, and tests to be logically grouped together for management and organizational purposes. Groups help in categorizing and organizing resources by domain, team, or function.
+
+    columns:
+      - name: group_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__groups__group_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invocation_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__groups__invocation_id") }}
+        
+      - name: group_name
+        description: |
+          {{ doc("stg_dbt_manifest_deel__groups__group_name") }}
+
+      - name: resource_type
+        description: |
+          {{ doc("stg_dbt_manifest_deel__groups__resource_type") }}
+
+      - name: slack_group_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__groups__slack_group_id") }}
+
+      - name: groups_file_path
+        description: |
+          {{ doc("stg_dbt_manifest_deel__groups__groups_file_path") }}
+
+      - name: owner
+        description: |
+          {{ doc("stg_dbt_manifest_deel__groups__owner") }}

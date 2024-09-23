@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_dbt_manifest_deel__child_map
+    config:
+      group: data_platform
+    description: |
+      A table that contains the first-order children of each resource. Children are the resources that depend on the current resource. For instance, if a model feeds into a downstream report, the report would be a child of the model.
+
+    columns:
+      - name: unique_record_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__child_map__unique_record_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: node_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__child_map__node_id") }}          
+
+      - name: child_node_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__child_map__child_node_id") }}
+
+      - name: invocation_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__child_map__invocation_id") }}

@@ -1,0 +1,86 @@
+-- int_dbt_models
+
+{{ config(
+    materialized = 'table',
+    schema = 'data_internal',
+    tags = ['dbt_manifest']
+) }}
+
+with model_nodes as (
+    select
+        *,
+        iff((
+            node_file_path like 'models/analytics/marts%'
+            or node_file_path like 'models/transformation/intermediate%'
+            or node_file_path like 'models/transformation/staging%'
+        ), split_part(split_part(node_file_path, '/', 3), '/', 1), null) as parent_directory,
+        iff(parent_directory is not null, split_part(split_part(node_file_path, '/', 4), '/', 1), null) as sub_directory,
+        array_size(depends_on['nodes']) as num_model_dependencies,
+        depends_on['nodes'] as model_dependencies,
+        database || '.' || schema || '.' || node_name as table_reference
+    from {{ ref('stg_dbt_manifest_deel__nodes') }}
+    where
+        resource_type = 'model'
+        and parent_directory is not null
+),
+
+dbt_groups as (
+    select *
+    from {{ ref('stg_dbt_manifest_deel__groups') }}
+),
+
+int_dbt_model_columns as (
+    select
+        node_id,
+        count_if(is_column_defined) as num_columns_defined,
+        count_if(is_column_described) as num_columns_described,
+        boolor_agg(is_primary_key_tested) as is_primary_key_tested
+    from {{ ref('int_dbt_model_columns') }}
+    group by 1
+),
+
+final as (
+    select
+        -- IDs
+        mn.node_id,
+        dg.slack_group_id,
+
+        -- Strings
+        dg.group_name,
+        mn.parent_directory,
+        mn.sub_directory,
+        mn.database,
+        mn.schema,
+        mn.table_reference,
+        mn.node_name as model,
+        mn.resource_type,
+        mn.materialization_type,
+        mn.description,
+
+        -- Numbers
+        mn.num_model_dependencies,
+        coalesce(dmc.num_columns_defined, 0) as num_columns_defined,
+        coalesce(dmc.num_columns_described, 0) as num_columns_described,
+        num_columns_defined - num_columns_described as num_columns_undescribed,
+
+        -- Booleans
+        coalesce(dmc.is_primary_key_tested, false) as is_primary_key_tested,
+        mn.is_described,
+
+        -- Timestamps
+        mn.created_at,
+
+        -- Semi-structured data
+        mn.model_dependencies,
+        mn.sources,
+        mn.tags
+    from
+        model_nodes as mn
+        left join int_dbt_model_columns as dmc
+            on mn.node_id = dmc.node_id
+        left join dbt_groups as dg
+            on mn.group_name = dg.group_name
+)
+
+select *
+from final

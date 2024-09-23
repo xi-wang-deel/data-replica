@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_dbt_manifest_deel__docs
+    config:
+      group: data_platform
+    description: |
+      A table of docs blocks, which are documentation entries for models, sources, metrics, and exposures. This contains user-defined descriptions and metadata for resources, making it easier to generate comprehensive documentation for the project.
+
+    columns:
+      - name: docs_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__docs__docs_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invocation_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__docs__invocation_id") }}
+        
+      - name: docs_name
+        description: |
+          {{ doc("stg_dbt_manifest_deel__docs__docs_name") }}
+
+      - name: resource_type
+        description: |
+          {{ doc("stg_dbt_manifest_deel__docs__resource_type") }}
+
+      - name: docs_file_path
+        description: |
+          {{ doc("stg_dbt_manifest_deel__docs__docs_file_path") }}
+
+      - name: docs_block_content
+        description: |
+          {{ doc("stg_dbt_manifest_deel__docs__docs_block_content") }}

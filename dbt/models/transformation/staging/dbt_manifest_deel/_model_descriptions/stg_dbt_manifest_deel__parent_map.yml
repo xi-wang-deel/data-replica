@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_dbt_manifest_deel__parent_map
+    config:
+      group: data_platform
+    description: |
+      A table that contains the first-order parents of each resource. Parents are the resources that a given model, test, or analysis depends on. For example, if a model is built from a source table, the source is its parent.
+
+    columns:
+      - name: unique_record_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__parent_map__unique_record_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: node_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__parent_map__node_id") }}
+
+      - name: parent_node_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__parent_map__parent_node_id") }}
+
+      - name: invocation_id
+        description: |
+          {{ doc("stg_dbt_manifest_deel__parent_map__invocation_id") }}          

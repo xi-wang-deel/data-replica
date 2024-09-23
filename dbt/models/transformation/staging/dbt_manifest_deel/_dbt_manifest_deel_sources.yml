@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: dbt_manifest
+    database: RAW
+    tables:
+      - name: metadata
+      - name: nodes
+      - name: sources
+      - name: docs
+      - name: disabled
+      - name: groups
+      - name: parent_map
+      - name: child_map
+      - name: group_map
