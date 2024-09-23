@@ -384,7 +384,7 @@ with a single user_id. This id is only used in the back-end of the app"
   dimension: state {
     group_label: "Contract Core Info"
     type: string
-    sql: ${TABLE}.state ;;
+    sql: coalesce(${TABLE}.state, ${TABLE}.employment_state_final) ;;
     description: "Country state (location) of the contract"
   }
 

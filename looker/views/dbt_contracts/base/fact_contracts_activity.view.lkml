@@ -169,7 +169,7 @@ view: fact_contracts_activity {
     dimension: state {
       type: string
       group_label: "Contract fields"
-      sql: ${TABLE}.state ;;
+      sql: coalesce(${TABLE}.state, ${TABLE}.employment_state_final) ;;
       description: "Country state (location) of the contract"
     }
 
