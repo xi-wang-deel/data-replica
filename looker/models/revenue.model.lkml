@@ -169,13 +169,6 @@ explore: revenues {
     sql_on: ${organization.csm_id} = ${customer_success_manager.user_id} ;;
   }
 
-  join: revenue_monthly_targets {
-    from:  revenue_summary_deprecated
-    type: full_outer
-    relationship: many_to_many
-    sql_on: ${revenue_stream.revenue_stream} = ${revenue_monthly_targets.revenue_stream}  ;;
-  }
-
   join: eor_revenue_details {
     from: fact_eor_revenues
     type: full_outer
