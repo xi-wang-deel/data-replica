@@ -242,10 +242,10 @@ def check_configs(**context):
             datetime.strptime(end_date, "%Y-%m-%d")
         except ValueError:
             raise ValueError("start_date and end_date must be in YYYY-MM-DD format")
-        return ["backfill.extract"]
+        return ["backfill.setup_snowflake_table"]
 
     return [
-        f"extract_and_load_{table_name}.extract" for table_name in TABLE_CONFIGS.keys()
+        f"extract_and_load_{table_name}.setup_snowflake_table" for table_name in TABLE_CONFIGS.keys()
     ]
 
 

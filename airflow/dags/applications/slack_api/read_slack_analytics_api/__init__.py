@@ -122,7 +122,7 @@ def main():
             )
             load.execute(context=context)
 
-        extract() >> setup_snowflake_table() >> load()
+        setup_snowflake_table() >> extract() >> load()
 
     groups = []
     for table_name, config in TABLE_CONFIGS.items():
@@ -197,9 +197,9 @@ def main():
             )
 
             (
-                extract(table_name)
+                setup_snowflake_table(table_name, cols_dict)
+                >> extract(table_name)
                 >> check_response(group_id)
-                >> setup_snowflake_table(table_name, cols_dict)
                 >> load
             )
 
