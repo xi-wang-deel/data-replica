@@ -1,0 +1,147 @@
+-- rpt_sales_crediting_new_logos
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'commissions',
+    tags = ['hourly']
+) }}
+
+with
+arr as (select * from {{ ref('rpt_sales_crediting_arr') }}),
+
+bookings as (select * from {{ ref('rpt_sales_crediting_bookings') }}),
+
+fact_invoices as (select * from {{ ref('fact_invoices') }}),
+
+fact_organization_monthly as (select * from {{ ref('fact_organization_monthly') }}),
+
+unified_credits as ( -- unified ARR and Bookings credits
+    select
+        'arr' as source,
+        uid as original_record_uid,
+        crediting_month,
+        account_id,
+        organization_id,
+        company_name,
+        null as opportunity_id,
+        contract_id::string as contract_ids,
+        credit_at,
+        contract_category,
+        case
+            when contract_category in ('contractor', 'eor', 'shield', 'gp')
+                then contract_category
+            else crediting_value_rule
+        end as product,
+        case
+            when contract_category = 'gp' then true
+            when crediting_value_rule in ('engage', 'us_payroll', 'peo') then true
+            else false
+        end as is_product_sor,
+        credited_owner_id,
+        credited_owner_name,
+        credited_owner_email
+    from arr
+    where
+        is_credited
+        and crediting_value_rule != 'hris' -- HRIS credit recors don't qualify for new logo credits
+
+    union all
+
+    select
+        'bookings' as source,
+        uid as original_record_id,
+        crediting_month,
+        account_id,
+        organization_id,
+        company_name,
+        opportunity_id,
+        prepaid_contract_ids as contract_ids,
+        credit_at,
+        'prepaid_billing' as contract_category,
+        lower(product_category_comp) as product,
+        coalesce(
+            is_product_sor,
+            product_category_comp in ('ENGAGE', 'GP', 'PEO', 'US_PAYROLL')
+        ) as is_product_sor,
+        original_credited_owner_id as credited_owner_id,
+        credited_owner_name,
+        credited_owner_email
+    from bookings
+    where
+        is_credited
+        and crediting_owner_type = 'CORE'
+),
+
+org_payment as ( -- Checks historical payments per org. Used to deifne if it's a returning org
+    select
+        date_trunc('month', paid_at::date) as paid_month,
+        organization_id,
+        min(paid_at) as first_payment,
+        max(paid_at) as last_payment,
+        lag(last_payment) over (partition by organization_id order by paid_month) as last_month_latest_payment
+    from fact_invoices
+    where
+        paid_at is not null
+        and status in ('paid', 'processing', 'pending')
+    group by all
+),
+
+monthly_org_payment as ( -- Monthly Org first and prior month's last payments
+    select
+        om.reporting_month,
+        om.organization_id,
+        op.first_payment,
+        lag(op.last_payment) ignore nulls over (partition by om.organization_id order by om.reporting_month) as last_payment
+    from fact_organization_monthly as om
+        left join org_payment as op
+            on
+                om.organization_id = op.organization_id::string
+                and om.reporting_month = op.paid_month
+    where om.organization_id != 'no_organization_attributed'
+),
+
+priority_records as ( -- Gets the highest point record for each org per month (SoR products generate more points)
+    select *
+    from unified_credits
+    qualify
+        row_number() over (
+            partition by organization_id, crediting_month
+            order by is_product_sor desc, source desc
+        ) = 1
+),
+
+credits as ( -- New Logo credits: First credit record for each new or returning (after 6 months) org
+    select
+        pr.*,
+        op.last_payment,
+        datediff('month', op.last_payment, pr.credit_at) as months_since_last_payment,
+        last_value(pr.credit_at)
+            over (
+                partition by pr.organization_id
+                order by pr.credit_at
+                rows between unbounded preceding and 1 preceding
+            ) as last_credit_at,
+        datediff('month', last_credit_at, pr.credit_at) as month_since_last_credit
+    from priority_records as pr
+        left join monthly_org_payment as op
+            on
+                pr.organization_id = op.organization_id
+                and date_trunc('month', pr.credit_at) = op.reporting_month
+    where
+        months_since_last_payment > 6 -- if org spends >6 months w/o payment it counts as new
+        or op.last_payment is null -- Accounts if there has never been a payment (brand new org)
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_month']) }} as uid,
+        *
+    from credits
+    where
+        month_since_last_credit > 6 -- Sanity validation: New logo credits should not be less than 7 months apart
+        or month_since_last_credit is null
+        and credit_at >= '2024-08-01' -- Started in MySales in Sep/24 (Also show Aug for reconciliation)
+)
+
+select * from final
