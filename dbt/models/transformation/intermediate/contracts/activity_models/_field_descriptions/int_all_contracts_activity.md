@@ -160,4 +160,6 @@ Derived field for where the hiring country of the contract is.
 Boolean flag to identify if the termination that occurred on a given date was due to an addressable reason. 
 {% enddocs %}
 
-
+{% docs int_all_contracts_activity__has_time_off_activity_last_90d %}
+Indicates whether there has been any time-off activity in the last 90 days for a given contract, using a rolling 90-day window
+{% enddocs %}

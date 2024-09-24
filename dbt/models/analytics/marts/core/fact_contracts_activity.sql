@@ -78,6 +78,7 @@ with final as (
         is_last_day_of_work,
         is_last_day_of_login,
         is_contract_ended_on_date,
+        has_time_off_activity_last_90d,
 
         -- Contract IC specific info
         -- Fields related to the contract itself and specific to IC contracts
@@ -197,11 +198,8 @@ with final as (
         cs_customer_tier,
         account_owner_manager_name
 
-    from
-        {{ ref('int_all_contracts_activity') }}
-
-    where
-        contract_id > 0
+    from {{ ref('int_all_contracts_activity') }}
+    where contract_id > 0
 )
 
 select *
