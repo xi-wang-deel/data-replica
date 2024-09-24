@@ -14,7 +14,6 @@ KEN-O-C-Monthly Submissions,gp,payroll,,FALSE,FALSE
 GBR-M-C-Request termination calculation using,gp,payroll,,FALSE,FALSE
 GP-T3,gp,payroll,,FALSE,FALSE
 PAY-MOD-OC,gp,payroll,,FALSE,FALSE
-PAY-RISK,gp,payroll,,FALSE,FALSE
 PAY-BANK,gp,payroll,,FALSE,FALSE
 PER-M-C-Income tax Reporting,gp,payroll,,FALSE,FALSE
 GBR-O-C-Employee enrollment and registration,gp,payroll,,FALSE,FALSE
@@ -49,7 +48,7 @@ GBR-O-C-Pension,gp,payroll,,FALSE,FALSE
 NOR-M-C-Liability payment report,gp,payroll,,FALSE,FALSE
 "PER-M-C-Process and payslips for Mandatory
  Explore
- Filter on ""PER-M-C-Process and payslips for Mandatory"",gp,payroll,,FALSE,FALSE"
+ Filter on "PER-M-C-Process and payslips for Mandatory"",gp,payroll,,FALSE,FALSE
 BEL-O-C-Accidents at Work Insurance,gp,payroll,,FALSE,FALSE
 NLD-O-C- ruling request,gp,payroll,,FALSE,FALSE
 PRT-M-C-registration on social security,gp,payroll,,FALSE,FALSE
@@ -133,3 +132,9 @@ MYS-O-C-Payment of monthly social,gp,payroll,,FALSE,FALSE
 Global rerun of payroll and reports,gp,payroll,,FALSE,FALSE
 SWE-O-C-Additional pension reporting,gp,payroll,,FALSE,FALSE
 JPN-O-C-Payment of monthly clients,gp,payroll,,FALSE,FALSE
+BGC,,,OTHER,FALSE,FALSE
+EAS,,,EQUITY,FALSE,TRUE
+GCS-1,,,CONSULTING,FALSE,TRUE
+GCS-2,,,CONSULTING,FALSE,TRUE
+Loyalty Credit,,,,FALSE,FALSE
+PAY-SU-PC,gp,payroll,GP,FALSE,FALSE
