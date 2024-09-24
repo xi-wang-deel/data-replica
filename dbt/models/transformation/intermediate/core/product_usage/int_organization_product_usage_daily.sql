@@ -1426,6 +1426,58 @@ fintech__gp_expenses_cte_2 as ( -- final calculation for GP Expense Feature metr
     from fintech__gp_expenses_cte_1
 ),
 
+fintech__orgs_w_push_payment_method__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'fintech' as feature_category,
+        'client_w_push_payment_method' as feature_name,
+        'cnt_client_push_payment_org' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'pct_orgs_w_push_payment_method' as output_metric_name_1,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when input_metric_1 = 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'client_w_push_payment_method'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+fintech__orgs_w_pull_payment_method__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'fintech' as feature_category,
+        'client_w_pull_payment_method' as feature_name,
+        'cnt_client_pull_payment_org' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'pct_orgs_w_pull_payment_method' as output_metric_name_1,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when input_metric_1 = 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'client_w_pull_payment_method'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
 feature_metric_union as (
     select *
     from eor__eor_contracts_cte1
@@ -1640,6 +1692,13 @@ feature_metric_union as (
     select *
     from hr__background_checks_cte1
 
+    union all
+    select *
+    from fintech__orgs_w_push_payment_method__cte1
+
+    union all
+    select *
+    from fintech__orgs_w_pull_payment_method__cte1
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
