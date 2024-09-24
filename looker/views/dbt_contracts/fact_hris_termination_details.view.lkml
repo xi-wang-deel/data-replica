@@ -37,8 +37,8 @@ view: fact_hris_termination_details {
             hris_termination_client_confirmed_at as client_confirmed_at,
             hris_termination_prm_confirmed_at as prm_confirmed_at
         from
-        -- if dev -- dev_analytics.deel_hr.fact_contract_terminations
-        -- if prod -- analytics.deel_hr.fact_contract_terminations
+        -- if dev -- dev_analytics.core.fact_contract_terminations
+        -- if prod -- analytics.core.fact_contract_terminations
         where termination_id is not null
         ;;
   }
