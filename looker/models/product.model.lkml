@@ -8,6 +8,7 @@ include: "../views/dbt_zendesk/*/*.view.lkml"
 include: "../views/dbt_jira/*/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
+include: "../views/dbt_postgres_rds/base/fact_profile_events.view.lkml"
 include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/api/*/*.view.lkml"
 include: "../views/dbt_product/integrations/*/*.view.lkml"
@@ -1321,6 +1322,25 @@ explore: fact_deel_ai_conversations {
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_deel_ai_conversations.profile_id} = ${dim_profile.profile_id} ;;
+  }
+}
+
+explore: fact_profile_events {
+  label: "» Profile Events"
+  description: "Table of profile events, usually triggered on Deel admin."
+
+  join: fact_user_daily {
+    view_label: "User Daily"
+    relationship: many_to_one
+    sql_on: ${fact_profile_events.profile_id} = ${fact_user_daily.user_id}
+      and ${fact_profile_events.created_at_date} = ${fact_user_daily.Reporting_date};;
+  }
+
+  join: dim_profile {
+    view_label: "Profile Type"
+    relationship: many_to_one
+    fields: [dim_profile.profile_type]
+    sql_on: ${fact_profile_events.profile_id} = ${dim_profile.profile_id} ;;
   }
 }
 
