@@ -159,20 +159,10 @@ addons_aggregated as (
 -- time off activity
 time_offs as (
     select
-        time_offs.id as time_off_id,
-        contracts.contract_id,
-        time_offs.status,
-        time_offs.updated_at::date as time_off_date
-    from {{ ref('deel_time_off__time_offs_snapshot') }} as time_offs
-        inner join {{ ref('stg_deel_time_off__profiles') }} as profile
-            on time_offs.requester_profile_id = profile.time_off_profile_id
-        inner join {{ ref('stg_deel_public__hris_profiles') }} as hris_profile
-            on profile.hris_profile_id = hris_profile.hris_profile_oid
-        inner join {{ ref('int_contracts') }} as contracts
-            on hris_profile.hris_profile_id = contracts.hris_profile_id
-    group by all
-    -- only want one row per day per time off activity
-    qualify row_number() over (partition by contracts.contract_id order by time_offs.updated_at::date desc) = 1
+        reporting_date,
+        contract_id,
+        has_time_off_activity_last_90d
+    from {{ ref('int_contract_time_off_daily') }}
 ),
 
 final as (
@@ -309,9 +299,7 @@ final as (
         contracts.worker_country,
         hris.date_of_birth as worker_date_of_birth,
         hris.nationality as worker_nationality,
-        count(time_offs.time_off_id)
-            over (partition by c.contract_id order by d.date range between 90 preceding and current row) > 0
-            as has_time_off_activity_last_90d,
+        time_offs.has_time_off_activity_last_90d,
 
         -- Client fields
         contracts.client_name,
@@ -400,7 +388,9 @@ final as (
                 c.contract_id = addons.contract_id
                 and d.date = addons.reporting_date
         left join time_offs
-            on contracts.contract_id = time_offs.contract_id
+            on
+                contracts.contract_id = time_offs.contract_id
+                and d.date = time_offs.reporting_date
     where d.date <= current_date
 )
 
