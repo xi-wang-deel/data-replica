@@ -318,6 +318,28 @@ org_chart_agg as (
     group by organization_id, event_date
 ),
 
+org_structure as ( -- calculating the number of org chart teams created
+    select
+        org_structs.organization_id,
+        team.created_at::date as team_created_date,
+        count(team.hris_team_id) as count_teams
+    from {{ ref('stg_deel_public__hris_org_structures') }} as org_structs
+        inner join {{ ref('stg_deel_public__hris_teams') }} as team
+            on org_structs.hris_org_structure_id = team.hris_org_structure_id
+    group by org_structs.organization_id, team.created_at::date
+),
+
+worker_relationships as ( -- calculating the number of worker relationships created
+    select
+        type.organization_id,
+        relationships.created_at::date as created_date,
+        count(distinct relationships.parent_hris_profile_id) as count_all_relationships
+    from {{ ref('stg_deel_public__hris_relationships') }} as relationships
+        inner join {{ ref('stg_deel_public__hris_relationship_types') }} as type
+            on relationships.hris_relationship_type_id = type.hris_relationship_type_id
+    group by type.organization_id, relationships.created_at::date
+),
+
 tfour_release as ( -- import tfour release data
     select
         organization_id,
@@ -554,9 +576,19 @@ aggregated_results as (
         coalesce(logins.count_logins, 0) as count_direct_employees_logged_in,
         (logins.count_logins > 0) as are_direct_employees_logged_in_on_date,
 
+        -- worker relationships
+        coalesce(worker_relationships.count_all_relationships, 0) as count_relationships_assigned,
+        sum(count_relationships_assigned)
+            over (partition by cross_join.organization_id order by cross_join.date)
+        >= deel_hr_usage.active_count * 0.5 as has_majority_worker_relationships,
+
+        -- org structure
+        coalesce(org_structure.count_teams, 0) as count_teams_created,
+
         -- org chart
         coalesce(org_chart_agg.count_relationships, 0) as count_org_chart,
         (org_chart_agg.count_relationships > 0) as is_org_chart_used_on_date,
+        has_majority_worker_relationships or count_teams_created >= 1 as has_org_structure_or_worker_relations_adopted,
 
         -- deel_hr activation
         deel_hr_usage.snapshot_date is not null as is_deel_hr_active_on_date,
@@ -602,7 +634,7 @@ aggregated_results as (
             or is_dashboards_used_on_date
             or are_direct_employees_logged_in_on_date
             or is_time_offs_used_on_date
-            or is_org_chart_used_on_date
+            or count_org_chart
             or is_mass_edits_used_on_date,
             true, false
         ) as is_deel_hr_feature_active_on_date,
@@ -655,10 +687,6 @@ aggregated_results as (
             on
                 cross_join.organization_id = dashboards_views.organization_id
                 and cross_join.date = dashboards_views.event_date
-        left join org_chart_agg
-            on
-                cross_join.organization_id = org_chart_agg.organization_id
-                and cross_join.date = org_chart_agg.event_date
         left join first_time_offs
             on
                 cross_join.organization_id = first_time_offs.organization_id
@@ -714,12 +742,26 @@ aggregated_results as (
             on
                 cross_join.organization_id = organization_contracts_daily.organization_id
                 and cross_join.date = organization_contracts_daily.reporting_date
-                {% for product in products %}
-            left join {{ product }}_product_events
-                on
-                    cross_join.organization_id = {{ product }}_product_events.organization_id
-                    and cross_join.date = {{ product }}_product_events.created_date
-                {% endfor %}
+        left join org_structure
+            on
+                cross_join.organization_id = org_structure.organization_id
+                and cross_join.date = org_structure.team_created_date
+        left join org_chart_agg
+            on
+                cross_join.organization_id = org_chart_agg.organization_id
+                and cross_join.date = org_chart_agg.event_date
+        left join worker_relationships
+            on
+                cross_join.organization_id = worker_relationships.organization_id
+                and cross_join.date = worker_relationships.created_date
+        --noqa: disable=LT02
+        {% for product in products %}
+        left join {{ product }}_product_events
+            on
+                cross_join.organization_id = {{ product }}_product_events.organization_id
+                and cross_join.date = {{ product }}_product_events.created_date
+        {% endfor %}
+        --noqa: enable=LT02
 ),
 
 -- window functions cannot be used as inputs or parameters to other window functions, so we need to create another CTE to use the sum_features_used_5d column
@@ -774,6 +816,13 @@ final as (
         is_deel_hr_feature_active_on_date,
         daily_sum_features_used,
         sum_features_used_5d,
+
+        has_majority_worker_relationships,
+        has_org_structure_or_worker_relations_adopted,
+        count_relationships_assigned,
+        count_teams_created,
+
+        -- habit moments
         conditional_true_event(
             active_count >= iff(
                 company_segment = 'SMB',

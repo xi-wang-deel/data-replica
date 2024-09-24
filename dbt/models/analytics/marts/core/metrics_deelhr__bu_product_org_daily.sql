@@ -32,7 +32,11 @@ with final as (
         count_time_offs,
         count_workflows_used,
         count_custom_role_assignments,
+        count_relationships_assigned,
+        count_teams_created,
 
+        has_org_structure_or_worker_relations_adopted,
+        has_majority_worker_relationships,
         is_organization_active_on_date,
         is_custom_data_reports_used_on_date,
         is_custom_fields_used_on_date,

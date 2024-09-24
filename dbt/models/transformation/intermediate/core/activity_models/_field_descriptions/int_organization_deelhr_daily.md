@@ -194,3 +194,18 @@ Indicates if an organization is active on a given date based on having positive 
 Indicates if any report load action has been has been triggered at least 1 time in the last 30 days
 {% enddocs %}
 
+{% docs int_organization_deelhr_daily__count_teams_created %}
+This metric counts the number of teams created within all departments for a given organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__count_relationships_assigned %}
+This metric counts the number of distinct parent-child relationships assigned within the organization. A parent typically represents a managerial or supervisory role, while the child represents a subordinate
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_majority_worker_relationships %}
+This is a rolling sum that tracks whether the number of distinct parent-child relationships assigned over time meets or exceeds 50% of the active worker count within an organization
+{% enddocs %}
+
+{% docs int_organization_deelhr_daily__has_org_structure_or_worker_relations_adopted %}
+This column tracks whether an organization has adopted either Org Structures or Worker Relations, or both
+{% enddocs %}

@@ -197,3 +197,19 @@ models:
       - name: has_retained_custom_report_last_30d
         description: |
           {{ doc('int_organization_deelhr_daily__has_retained_custom_report_last_30d') }}
+
+      - name: count_teams_created
+        description: |
+          {{ doc('int_organization_deelhr_daily__count_teams_created') }}
+
+      - name: count_relationships_assigned
+        description: |
+          {{ doc('int_organization_deelhr_daily__count_relationships_assigned') }}
+
+      - name: has_majority_worker_relationships
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_majority_worker_relationships') }}
+
+      - name: has_org_structure_or_worker_relations_adopted
+        description: |
+          {{ doc('int_organization_deelhr_daily__has_org_structure_or_worker_relations_adopted') }}
