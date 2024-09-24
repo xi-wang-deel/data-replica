@@ -48,3 +48,8 @@ models:
       - name: repeat_interval
         description: |
           {{ doc('deel_public_hris_triggers__repeat_interval') }}
+      
+      - name: condition_mapping
+        description: |
+          {{ doc('stg_deel_public__hris_triggers__condition_mapping') }}
+

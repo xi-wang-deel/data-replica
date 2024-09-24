@@ -19,6 +19,7 @@ with final as (
         tt.display_name as trigger_display_name,
         tt.parameters,
         t.hris_workflow_id,
+        t.condition_mapping,
         t.display_name,
         t.next_step_id,
         t.assigned_event,

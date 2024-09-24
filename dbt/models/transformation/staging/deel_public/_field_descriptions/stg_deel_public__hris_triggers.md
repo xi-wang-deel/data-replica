@@ -55,3 +55,13 @@ Number of executions remaining for this trigger
 {% docs deel_public_hris_triggers__recurrence_rule %}
 JSON field specifying the recurrence rule for the trigger's execution frequency
 {% enddocs %}
+
+{% docs stg_deel_public__hris_triggers__condition_mapping %}
+The `condition_scheme` column contains the underlying workflow trigger data, extracted from the JSON field `trigger_condition->>selectedConditionScheme`. This column categorizes the type of condition that triggers the workflow. The possible values are:
+
+- **DATA_CHANGE**: Corresponds to data changes in dropdown options (e.g., when a specific data field, such as job title, is modified)
+- **DATE_OFFSET**: Represents a time-based condition (e.g., "On <fieldname>", such as triggering a workflow based on a date offset)
+- **DATA_MATCH**: Refers to when a field matches a specified condition in the dropdown (e.g., triggering when a certain field value meets the condition)
+
+This column can be used in conjunction with the `display_name` field to provide insights into the specific conditions that trigger workflows
+{% enddocs %}
