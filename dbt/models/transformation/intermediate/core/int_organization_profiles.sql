@@ -41,6 +41,7 @@ final as (
         organization_profile.job_title,
         profile.name,
         profile.email,
+        profile.user_id,
 
         -- Numerics
         manager_sequence_number.sequence_number_of_manager_per_org,

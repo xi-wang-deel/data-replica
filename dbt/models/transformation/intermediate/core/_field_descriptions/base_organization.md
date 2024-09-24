@@ -381,3 +381,8 @@ TRUE If the organization has at least one entity with USP (embedded payroll) ena
 {% docs base_organization__is_deel_plugins_enabled %}
 A boolean which indicates if the Deel Engage Plugins activation flow has been completed
 {% enddocs %}
+
+{% docs base_organization__organization_admin_user_ids %}
+List of user IDs of all organization admin profiles.
+{% enddocs %}
+

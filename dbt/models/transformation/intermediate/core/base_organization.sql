@@ -87,7 +87,8 @@ organization_slack_settings as (
 org_admins as (
     select
         organization_id,
-        listagg(distinct email, ', ') as organization_admin_emails
+        listagg(distinct email, ', ') as organization_admin_emails,
+        listagg(distinct user_id, ', ') as organization_admin_user_ids
     from {{ ref('int_organization_profiles') }}
     where role = 'ORGANIZATION_ADMIN'
     group by 1
@@ -516,6 +517,7 @@ final as (
         org.type,
         org.deel_it_status,
         org_admins.organization_admin_emails,
+        org_admins.organization_admin_user_ids,
         org_team_managers.team_manager_emails,
         coalesce(ocfle.country_code, 'Unknown') as legal_entity_country_code,
         coalesce(ocfle.province, 'Unknown') as legal_entity_province,

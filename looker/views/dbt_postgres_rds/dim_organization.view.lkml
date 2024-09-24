@@ -118,6 +118,13 @@ view: dim_organization {
     sql: ${TABLE}."ORGANIZATION_ADMIN_EMAILS" ;;
   }
 
+  dimension: organization_admin_user_ids {
+    group_label: "1) Organization Dimensions"
+    type: string
+    sql: ${TABLE}."ORGANIZATION_ADMIN_USER_IDS" ;;
+    description: 'List of user IDs of all organization admin profiles.'
+  }
+
   dimension: team_manager_emails {
     group_label: "1) Organization Dimensions"
     type: string

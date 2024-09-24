@@ -957,3 +957,7 @@ models:
       - name: is_skip_sensitive_severance_deposit_enabled
         description: |
           {{ doc("deel_public_organization__is_skip_sensitive_severance_deposit_enabled") }}
+
+      - name: organization_admin_user_ids
+        description: |
+          {{ doc("base_organization__organization_admin_user_ids") }}

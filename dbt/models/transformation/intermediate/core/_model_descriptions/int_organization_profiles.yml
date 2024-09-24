@@ -9,3 +9,6 @@ models:
         data_tests:
           - unique
           - not_null
+      - name: user_id
+        description: |
+          {{ doc("int_organization_profiles__user_id") }}

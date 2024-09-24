@@ -287,6 +287,7 @@ final as (
         base_organization.domain,
         base_organization.type,
         base_organization.organization_admin_emails,
+        base_organization.organization_admin_user_ids,
         base_organization.team_manager_emails,
         base_organization.account_name,
         base_organization.account_type,
