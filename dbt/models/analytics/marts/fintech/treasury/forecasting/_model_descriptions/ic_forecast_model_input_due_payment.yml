@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_due_payment
+    config:
+      group: finance
+    description: |
+      
+      Supports ic forecast model. Table providing all expected due payments. Composed of both actuals due payment and synthetic due payments.
+
+    columns:
+      - name: payment_cycle_id
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__payment_cycle_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__contract_id") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__contract_type") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__contract_type_group") }}
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__payment_cycle_scale") }}
+
+      - name: previous_payout_financial_account_id
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__previous_payout_financial_account_id") }}
+
+      - name: estimated_paid_work_last_month_amount_usd
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__estimated_paid_work_last_month_amount_usd") }}
+
+      - name: is_due_payment_synthetic
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__is_due_payment_synthetic") }}
+
+      - name: payment_due_date
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__payment_due_date") }}
+
+      - name: payin_created_month
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__payin_created_month") }}
+
+      - name: payment_due_at
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__payment_due_at") }}
+
+      - name: payin_created_at
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__payin_created_at") }}

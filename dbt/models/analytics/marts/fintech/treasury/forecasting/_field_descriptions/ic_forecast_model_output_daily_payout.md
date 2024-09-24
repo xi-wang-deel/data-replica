@@ -17,6 +17,10 @@ Identifier of the targeted entity forecasted.
 * if agg_type=currency_and_method: agg_column is the concatenation of the currency code and the payment method.
 {% enddocs %}
 
+{% docs ic_forecast_model_output_daily_payout__agg_column_display_name %}
+Display name for the agg column.
+{% enddocs %}
+
 {% docs ic_forecast_model_output_daily_payout__one_day_forecast_usd %}
 Forecasted payout value for this date, agg_type and agg_column. 
 {% enddocs %}

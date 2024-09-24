@@ -1,4 +1,4 @@
--- ic_forecast_model_output_daily_payin.sql
+-- ic_forecast_model_output_daily_payin
 
 {{
   config(

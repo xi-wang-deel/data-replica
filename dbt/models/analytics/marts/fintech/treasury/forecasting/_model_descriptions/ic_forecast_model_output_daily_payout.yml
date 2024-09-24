@@ -28,6 +28,10 @@ models:
         data_tests:
           - not_null
 
+      - name: agg_column_display_name
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout__agg_column_display_name") }}
+
       - name: one_day_forecast_usd
         description: |
           {{ doc("ic_forecast_model_output_daily_payout__one_day_forecast_usd") }}

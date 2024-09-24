@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_payin_enriched
+    config:
+      group: finance
+    description: |
+      
+      Supports ic forecast model. Represents all the pay-in to contractors. Each pay-in is reporting the previous_payout_financial_account_id which helps use to associate each pay-in to a previous pay-out.
+
+    columns:
+      - name: transaction_id
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__transaction_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__contract_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__profile_id") }}
+
+      - name: transaction_currency
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__transaction_currency") }}
+
+      - name: transaction_subtype
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__transaction_subtype") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__contract_type") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__contract_type_group") }}
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__payment_cycle_scale") }}
+
+      - name: previous_payout_financial_account_id
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__previous_payout_financial_account_id") }}
+
+      - name: next_payout_financial_account
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__next_payout_financial_account") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__amount_usd") }}
+
+      - name: paid_work_last_complete_month_amount_usd
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__paid_work_last_complete_month_amount_usd") }}
+
+      - name: created_month
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__created_month") }}
+
+      - name: created_at
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__created_at") }}
