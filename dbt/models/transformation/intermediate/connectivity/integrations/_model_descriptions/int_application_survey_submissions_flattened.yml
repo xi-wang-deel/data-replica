@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: int_augmented_application_survey_submissions
+  - name: int_application_survey_submissions_flattened
     config:
       group: connectivity
     description: |
@@ -9,35 +9,44 @@ models:
       The grain of this model is 1 row per app submitted.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: survey_submission_id
         description: |
-          {{ doc("int_augmented_application_survey_submissions__survey_submission_id") }}
-        data_tests:
-          - not_null
+          {{ doc("stg_deel_integrations__survey_submissions__survey_submission_id") }}
 
       - name: organization_id
         description: |
           {{ doc("stg_deel_integrations__survey_submissions__organization_id") }}
-        data_tests:
-          - not_null
 
       - name: user_id
         description: |
           {{ doc("stg_deel_integrations__survey_submissions__user_id") }}
-        data_tests:
-          - not_null
 
       - name: survey_application_id
         description: |
-          {{ doc("int_augmented_application_survey_submissions__submission_application_id") }}
+          {{ doc("stg_deel_integrations__survey_applications__survey_application_id") }}
 
       - name: variant
         description: |
           {{ doc("stg_deel_integrations__survey_submissions__variant") }}
 
-      - name: submission_application_name
+      - name: application_name
         description: |
-          {{ doc("int_augmented_application_survey_submissions__submission_application_name") }}
+          {{ doc("stg_deel_integrations__survey_applications__name") }}
+
+      - name: additional_information_submitted
+        description: |
+          {{ doc("stg_deel_integrations__additional_information_submitted") }}
+      
+      - name: is_subscribed_to_email_list
+        description: |
+          {{ doc("stg_deel_integrations__is_subscribed_to_email_list") }}
 
       - name: created_at
         description: |

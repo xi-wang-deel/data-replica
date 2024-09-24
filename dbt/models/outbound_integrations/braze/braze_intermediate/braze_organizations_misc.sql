@@ -38,7 +38,7 @@ products_of_interest as (
 ),
 
 application_survey_submissions as (
-    select * from {{ ref('application_survey_submissions') }}
+    select * from {{ ref('fact_application_survey_submissions') }}
 ),
 
 eor_contracts as (

@@ -1,7 +1,7 @@
 # stg_deel_integrations__survey_applications
 
 {% docs stg_deel_integrations__survey_applications__survey_application_id %}
-Primary key
+The ID of the application.
 {% enddocs %}
 
 {% docs stg_deel_integrations__survey_applications__logo_url %}
@@ -18,8 +18,4 @@ Category of the application
 
 {% docs stg_deel_integrations__survey_applications__tier %}
 Application popularity tier
-{% enddocs %}
-
-{% docs stg_deel_integrations__survey_applications__is_postgres_deleted %}
-Whether the contract is deleted from the postgres database
 {% enddocs %}

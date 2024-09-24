@@ -5,8 +5,7 @@ models:
     config:
       group: connectivity
     description: |
-      Staging model for the deel_integrations.survey_submissions source.
-      Note, at the current time, this source data is meant for the applications survey only, and not all survey submissions (current and future).
+      This table returns applications submitted by the users on the App Store, where they can request new apps.
 
     columns:
       - name: survey_submission_id
@@ -32,9 +31,21 @@ models:
         description: |
           {{ doc("stg_deel_integrations__survey_submissions__variant") }}
 
+      - name: additional_information_submitted
+        description: |
+          {{ doc("stg_deel_integrations__additional_information_submitted") }}
+      
+      - name: is_subscribed_to_email_list
+        description: |
+          {{ doc("stg_deel_integrations__is_subscribed_to_email_list") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_integrations__survey_submissions__created_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          '{{ doc("common_fields__fivetran_synced_at") }}'
 
       - name: apps_survey_data
         description: |

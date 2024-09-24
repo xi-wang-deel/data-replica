@@ -10,21 +10,18 @@
 
 with final as (
     select
-        -- IDs
         id as survey_submission_id,
         organization_id,
         submitted_by as user_id,
 
-        -- Strings
         variant,
+        {{ nullify('additional_information') }} as additional_information_submitted,
 
-        -- Numerics
-        -- Booleans
-        -- Dates
-        -- Timestamps
+        subscribe_mailing_list as is_subscribed_to_email_list,
+
         created_at,
+        _fivetran_synced as fivetran_synced_at,
 
-        -- Semi-structured data
         apps as apps_survey_data
     from {{ source('deel_integrations', 'survey_submissions') }}
     where _fivetran_deleted = false

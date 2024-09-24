@@ -10,21 +10,15 @@
 
 with final as (
     select
-        -- IDs
         id as survey_application_id,
 
-        -- Strings
-        logo_url,
-        name,
-        category,
+        name as application_name,
+        category as application_category,
 
-        -- Numerics
-        tier
+        tier as application_tier,
 
-        -- Booleans
-        -- Dates
-        -- Timestamps
-        -- Semi-structured data
+        _fivetran_synced as fivetran_synced_at
+
     from {{ source('deel_integrations', 'survey_applications') }}
     where _fivetran_deleted = false
 )
