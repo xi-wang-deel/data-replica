@@ -127,9 +127,9 @@ In the `intermediate` and `marts` layers, we store models by `business domain`.
 * This grouping in our analytical layers enables us to better assign [CODEOWNERS](https://github.com/letsdeel/data/blob/master/CODEOWNERS) per business domain.
 
 ## Directory and Schema Validation
-In order to maintain a well organized Snowflake DB, we have CI testing to validate directory/schema definitions during the development phase.❗Note, this is currently only executed for models in the `INTERMEDIATE` directory. 
+In order to maintain a well organized Snowflake DB, we have CI testing to validate directory/schema definitions during the development phase. 
 
-During the CI workflow, we execute a step, `test schemas`, executing [`dbt-schema-test.py`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) which validated against a CSV of defined combinations of directory and schema that are permitted within the `TRANSFORMATION` database. We store these possible combinations on the [`schema_structure.csv`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv) file within our project. 
+During the CI workflow, we execute a step, `test schemas`, executing [`dbt-schema-test.py`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_schema_test.py) which validated against a CSV of defined combinations of directory and schema that are permitted within the `TRANSFORMATION` and `ANALYTICS` databases. We store these possible combinations on the [`schema_structure.csv`](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/schema_structure.csv) file within our project. 
 
 In the case that you have a new directory/schema to add to the defined list, please feel free to prepare the change on your existing PR and submit for review from a member of the @data-platform team.
 
