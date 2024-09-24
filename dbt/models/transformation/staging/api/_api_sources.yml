@@ -58,3 +58,4 @@ sources:
       - name: cal_bookings
       - name: cal_users
       - name: looker_views_sql_table_mapping
+      - name: pyg_management_operations_report

@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: fact_astute_company_data
+    config:
+      group: payroll
+    description: |
+
+      This model captures the general data from Astute company (part of Paygroup). Model represents the number of entities and employees. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: portal
+        description: |
+          {{ doc("fact_astute_company_data__portal") }}
+
+      - name: country_code
+        description: |
+          {{ doc("fact_astute_company_data__country_code") }}
+
+      - name: cnt_entities
+        description: |
+          {{ doc("fact_astute_company_data__cnt_entities") }}
+
+      - name: cnt_employees
+        description: |
+          {{ doc("fact_astute_company_data__cnt_employees") }}
+
+      - name: file_date
+        description: |
+          {{ doc("fact_astute_company_data__file_date") }}
+
+      - name: cnt_employees_total
+        description: |
+          {{ doc("fact_astute_company_data__cnt_employees_total") }}
