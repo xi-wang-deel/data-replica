@@ -16,10 +16,15 @@ default_args = {
 
 dag = DAG(
     dag_id=get_current_folder_name(),  # dbt_people_analytics
-    schedule_interval="0 */12 * * *",
+    schedule_interval=(
+        "30 */3 * * 1-5"
+        if datetime.datetime.utcnow().isoweekday() not in (6, 7)
+        else "30 */5 * * 6-7"
+    ),
     tags=["people"],
     default_args=default_args,
-    description="Runs models with People tag every 12 hours. This is for Deel People team internal HR analytics.",
+    description="Runs models with People tag 1.5 hour after production database sync is triggered. \
+                This is for Deel People team internal HR analytics.",
     catchup=False,
 )
 
