@@ -122,7 +122,7 @@ view: dim_organization {
     group_label: "1) Organization Dimensions"
     type: string
     sql: ${TABLE}."ORGANIZATION_ADMIN_USER_IDS" ;;
-    description: 'List of user IDs of all organization admin profiles.'
+    description: "List of user IDs of all organization admin profiles."
   }
 
   dimension: team_manager_emails {
