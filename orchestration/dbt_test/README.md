@@ -73,9 +73,10 @@ The dbt reference check is utilized to ensure that our DBs and directories are m
 Specifically, we validate the following referential constraints:
 1. `transformation` can reference `transformation`, `raw`, and shared DBs
 2. `analytics` can reference `analytics` and `transformation`
-3. `outbound_integrations` can reference `outbound_integrations`, `analytics`, and `transformation`
-4. `reporting` can reference `reporting`, `analytics`, and `transformation`
-5. `people_analytics` can reference `people_analytics`, `analytics`, and `transformation`
+3. `outbound_integrations` can reference `outbound_integrations`, `reporting`, `analytics`, and `transformation`
+4. `data_science` can reference `data_science`, `reporting`, `analytics`, and `transformation`
+5. `reporting` can reference `reporting`, `analytics`, and `transformation`
+6. `people_analytics` can reference `people_analytics`, `analytics`, and `transformation`
 </details>
 
 <details>

@@ -59,17 +59,22 @@ def dbt_model_reference_test(changed_files: list, is_ci: bool):
     valid_model_db_referencing_map = {
         # the key is the dbt folder and the value is a list of all DBs model in the folder can ref
         "analytics": ["transformation", "analytics"],
-        "reporting": ["transformation", "analytics"],
         "outbound_integrations": ["outbound_integrations", "analytics", "transformation"],
+        "data_science": ["data_science", "analytics", "transformation"],
         "people_analytics": ["people_analytics", "analytics", "transformation"],
     }
     invalid_model_db_referencing_map = {
         # the key is the dbt folder and the value is a list of all DBs model in the folder cannot ref
-        "transformation": ["analytics", "reporting", "people_analytics", "outbound_integrations"],
+        "transformation": ["data_science", "analytics", "people_analytics", "outbound_integrations"],
     }
     model_dir_referencing_map = {
         # the key is the target folder inside dbt folder and value is a list of all dbt folders models can ref
         "reporting": ["reporting"],
+    }
+    model_dbt_dir_referencing_map = {
+        # the key is the target DB and value is a list of all directories the DB can ref
+        "outbound_integrations": ["reporting"],
+        "data_science": ["reporting"],
     }
     wrong_model_refs = {}
     message = ""
@@ -81,6 +86,7 @@ def dbt_model_reference_test(changed_files: list, is_ci: bool):
             allowed_db_refs = valid_model_db_referencing_map.get(file_path_db, [])
             invalid_db_refs = invalid_model_db_referencing_map.get(file_path_db, [])
             allowed_dir_refs = model_dir_referencing_map.get(file_path_db, [])
+            allowed_db_dir_refs = model_dbt_dir_referencing_map.get(file_path_db, [])
             node_dtl = get_db_and_dir()
             wrong_refs = []
             nodes = MANIFEST["nodes"].values()
@@ -89,9 +95,13 @@ def dbt_model_reference_test(changed_files: list, is_ci: bool):
                     refs = node["depends_on"]["nodes"]
                     for ref in refs:
                         ref_dir = node_dtl[ref]["file_dir"]
-                        if ref_dir in model_dir_referencing_map and ref_dir not in allowed_dir_refs:
+
+                        if (ref_dir in model_dir_referencing_map
+                                and ref_dir not in allowed_dir_refs
+                                and ref_dir not in allowed_db_dir_refs):
                             wrong_refs.append(f"{ref.split('.')[-1]} - comes from {ref_dir.upper()} folder\n")
                             continue
+
                         ref_db = node_dtl[ref]["db"]
                         if (
                             file_path_db in valid_model_db_referencing_map and ref_db not in allowed_db_refs

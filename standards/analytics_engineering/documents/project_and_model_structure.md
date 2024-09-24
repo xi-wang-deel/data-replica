@@ -107,11 +107,16 @@ source → (snapshot) → (base) → staging → (intermediate) → mart → (ex
 # Model Referencing Standards
 To maintain consistency and ensure that models are referenced correctly within the dbt project, the following guidelines must be adhered to when referencing models across different directories and databases:
 
-* `TRANSFORMATION` models can reference models within both the Transformation and Raw databases. This ensures that transformations are based on raw data and other processed data within the same scope.
-* `ANALYTICS` models can reference models within the Analytics and Transformation databases. This allows analytics to be built on top of processed data or further refined analytics.
-* `REPORTING` models are permitted to reference models within the Analytics and Transformation databases. Reporting models should NOT be referenced outside the reporting directory.
-* `OUTBOUND_INTEGRATIONS` models can reference models within the Outbound Integrations, Analytics, and Transformation databases. We do NOT want to reference these models back in our analytics modeling.
-* `PEOPLE_ANALYTICS` models can reference models within the People Analytics, Analytics, and Transformation databases. 
+1. `transformation` can reference `transformation`, `raw`, and shared DBs
+   1. This ensures that transformations are based on raw data and other processed data within the same scope.
+2. `analytics` can reference `analytics` and `transformation`
+   1. This allows analytics to be built on top of processed data or further refined analytics.
+3. `outbound_integrations` can reference `outbound_integrations`, `reporting`, `analytics`, and `transformation`
+   1. We do NOT want to reference these models back in our analytics modeling.
+4. `data_science` can reference `data_science`, `reporting`, `analytics`, and `transformation`
+5. `reporting` can reference `reporting`, `analytics`, and `transformation`
+6. `people_analytics` can reference `people_analytics`, `analytics`, and `transformation`
+
 
 Note: If a model needs to be moved between directories, ensure that all references to this model are updated accordingly to avoid broken dependencies.
 
