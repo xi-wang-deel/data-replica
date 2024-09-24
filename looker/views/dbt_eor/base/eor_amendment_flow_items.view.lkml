@@ -1,5 +1,8 @@
 view: eor_amendment_flow_items {
-  sql_table_name: dbt_eor.eor_amendment_flow_items ;;
+  sql_table_name:
+    -- if dev -- dev_analytics.eor.eor_amendment_flow_items
+    -- if prod -- analytics.eor.eor_amendment_flow_items
+    ;;
 
 ##################
 #---VIEW ADMIN---#
