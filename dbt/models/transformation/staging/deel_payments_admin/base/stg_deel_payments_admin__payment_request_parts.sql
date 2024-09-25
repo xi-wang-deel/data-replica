@@ -33,6 +33,7 @@ with final as (
         -- Booleans
         is_manually_paid::boolean as is_manually_paid,
         is_debit_confirmed::boolean as is_debit_confirmed,
+        is_automation_triggered::boolean as is_automation_triggered,
 
         -- Dates
 

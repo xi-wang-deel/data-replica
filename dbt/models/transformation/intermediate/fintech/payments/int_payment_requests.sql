@@ -20,6 +20,7 @@ with payment_request_parts as (
         automation_result_name,
         automation_result_reason,
         automation_result,
+        is_automation_triggered,
         execution_date,
         initiated_at,
         is_debit_confirmed,
@@ -136,6 +137,7 @@ select
     (coalesce(prs.external_id, prp.external_id) is not null) as is_payment_executed_via_api,
     (prp.external_id is not null) as is_package_executed_via_api,
     prp.is_debit_confirmed,
+    prp.is_automation_triggered,
 
     -- Dates
     prs.payroll_cycle_start,

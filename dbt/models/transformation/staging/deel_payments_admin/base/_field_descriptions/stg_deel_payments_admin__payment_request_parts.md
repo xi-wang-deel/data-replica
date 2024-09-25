@@ -97,6 +97,10 @@ The date when the payment_request_part should be executed to reach the beneficia
 JSON with automation result
 {% enddocs %}
 
+{% docs stg_deel_payments_admin__payment_request_parts__is_automation_triggered %}
+Indicates if it was triggered by automation
+{% enddocs %}
+
 {% docs stg_deel_payments_admin__payment_request_parts__debtor_details %}
 <b>SENSITIVE</b> JSON with the debtor account details (Usually a deel account) where the money will be deducted, the format is defined by the payment provider
 {% enddocs %}
