@@ -147,8 +147,12 @@ class StripeReportsOperator(BaseOperator):
         query_string = urllib.parse.urlencode(params, safe="[]")
         url = f"{self.base_url}?{query_string}"
         log.info(f"Creating report {url}")
-        r = make_request(url=url, headers=self.headers, request_type="POST")
-        report_id = r.json()["id"]
+        try:
+            r = make_request(url=url, headers=self.headers, request_type="POST")
+            r.raise_for_status()
+            report_id = r.json()["id"]
+        except Exception as e:
+            raise AirflowException(f"Error in creating the report: {r.json()}, {e}")
 
         return report_id
 
@@ -161,8 +165,13 @@ class StripeReportsOperator(BaseOperator):
         status = "pending"
         report_file_url = None
         while status == "pending":
-            r = make_request(url=url, headers=self.headers)
-            status = r.json()["status"]
+            try:
+                r = make_request(url=url, headers=self.headers)
+                r.raise_for_status()
+                status = r.json()["status"]
+            except Exception as e:
+                raise AirflowException(f"Error in creating the report: {r.json()}, {e}")
+
             if status == "succeeded":
                 report_file_url = r.json()["result"]["url"]
                 has_more = r.json()["result"]["links"]["has_more"]
@@ -180,8 +189,13 @@ class StripeReportsOperator(BaseOperator):
         The report data is in csv format.
         """
         url = report_file_url
-        r = make_request(url=url, headers=self.headers)
-        results = r.text
+        try:
+            r = make_request(url=url, headers=self.headers)
+            r.raise_for_status()
+            results = r.text
+        except Exception as e:
+            raise AirflowException(f"Error in creating the report: {r.json()}, {e}")
+
         csv_header_reader = csv.reader(results.splitlines())
         csv_headers = next(csv_header_reader)
         csv_files = [

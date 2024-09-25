@@ -4,7 +4,7 @@ This DAG ingests the stripe_fees.itemized.1 report from stripe. In this DAG
 - Dedup the report by getting rows unique on balance_transaction_id, incurred_at, and amount.
 """
 import logging
-from datetime import datetime
+from datetime import datetime, timedelta
 from airflow.decorators import dag, task
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.slack_utils import slack
@@ -48,11 +48,11 @@ table_name = "stripe_fees_itemized_1"
 unique_keys = ["balance_transaction_id", "incurred_by", "amount"]
 default_args = {
     "owner": get_owner("payments"),
+    "retries": 2,
+    "retry_delay": timedelta(minutes=5),
     "params": {
         "start_date": pendulum.today(tz="UTC").subtract(days=6).strftime("%Y-%m-%d"),
         "end_date": pendulum.today(tz="UTC").subtract(days=5).strftime("%Y-%m-%d"),
-        "wait_time_seconds": 30,
-        "max_api_retry": 5,
     },
 }
 
