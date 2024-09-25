@@ -275,6 +275,21 @@ explore: fact_payslips {
     sql_on: ${fact_payslips.payroll_event_external_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
+  join: dim_entity_assignments {
+    view_label: "Current PRM Entity Assignment"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
+    sql_where:  ${dim_entity_assignments.assigned_role} = 'PRM' ;;
+    fields: [
+      dim_entity_assignments.assigned_email,
+      dim_entity_assignments.assigned_full_name,
+      dim_entity_assignments.assigned_role,
+      dim_entity_assignments.is_assigned_profile_active,
+      dim_entity_assignments.entity_assignment_updated_at_date,
+      dim_entity_assignments.entity_assignment_updated_at_month]
+  }
+
 }
 
 explore: payroll_packages {
@@ -967,6 +982,21 @@ explore: fact_payroll_cycles {
     type: left_outer
     relationship: one_to_one
     sql_on: ${dim_legal_entity.legal_entity_id} = TRY_CAST(${gainsight_success_plan.entity_id} as INTEGER)  ;;
+  }
+
+  join: dim_entity_assignments {
+    view_label: "Current PRM Entity Assignment"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
+    sql_where:  ${dim_entity_assignments.assigned_role} = 'PRM' ;;
+    fields: [
+      dim_entity_assignments.assigned_email,
+      dim_entity_assignments.assigned_full_name,
+      dim_entity_assignments.assigned_role,
+      dim_entity_assignments.is_assigned_profile_active,
+      dim_entity_assignments.entity_assignment_updated_at_date,
+      dim_entity_assignments.entity_assignment_updated_at_month]
   }
 
 }
