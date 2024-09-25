@@ -66,9 +66,9 @@
 
 - name: people_analytics
   owner: People Analytics
-  schedule_interval: "0 */12 * * *"
+  schedule_interval: "30 */3 * * *"
   dbt_models_tags: people
-  description: "Runs models with People tag every 12 hours. This is for Deel People team internal HR analytics."
+  description: "Runs models with People tag 1.5 hour after production database sync is triggered. This is for Deel People team internal HR analytics."
 
 - name: psps
   owner: Data Science
