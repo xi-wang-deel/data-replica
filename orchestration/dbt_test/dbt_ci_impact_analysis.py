@@ -67,34 +67,38 @@ def execute_snowflake_query(query, return_type="dataframe"):
         raise
 
 
-def run_impact_analysis(changed_models: list, model_arguments: list):
+def run_impact_analysis(changed_models: list, model_arguments: list, is_ci: bool):
     """
-    Performs an impact analysis by testing core metrics between the original and modified versions
-    of the 'fact_organization_product_monthly' table in Snowflake. The function compares data across
-    matching columns in the tables and identifies significant differences.
+    Performs impact analysis on Snowflake tables, comparing the original and modified versions.
+
+    This function compares the data between the old and modified versions of models based on
+    the configured 'impact_analysis_arguments' and identifies significant differences.
 
     Steps:
-    1. Retrieve the GitHub Pull Request number from the `GITHUB_PULL_REQUEST` environment variable.
-    2. Generate and execute a SQL query to compare the schema of the original and modified tables,
+    1. Generate and execute a SQL query to compare the schema of the original and modified tables,
        identifying matching columns with specific data types.
-    3. Use the matching columns to generate and execute a SQL query that compares aggregated data
+    2. Use the matching columns to generate and execute a SQL query that compares aggregated data
        between the original and modified tables over the last 6 months.
-    4. Analyze the results to identify columns with significant differences in their data.
-    5. Log the comparison results, including the number of matching columns and any significant differences.
-    6. Summarize the comparison results and post a comment on the pull request.
-
-    Raises:
-    ValueError: If the `GITHUB_PULL_REQUEST` environment variable is not set.
+    3. Analyze the results to identify columns with significant differences in their data.
+    4. Log the comparison results, including the number of matching columns and any significant differences.
+    5. Summarize the comparison results and post a comment on the pull request.
     """
-    dynamic_db = os.getenv('GITHUB_PULL_REQUEST')
-    if not dynamic_db:
-        raise ValueError("GITHUB_PULL_REQUEST environment variable is not set.")
-    dynamic_db = f"PR{dynamic_db}"
+
+    # enter keywords for mapping production databases
+    keywords = ["PEOPLE_ANALYTICS", "OUTBOUND_INTEGRATIONS", "ANALYTICS", "TRANSFORMATION"]
 
     for item in model_arguments:
         model = item['model']
         if model in changed_models:
-            database = item['database'].split('_', 1)[1]
+            database = None
+            dynamic_db = item['database']
+
+            # check if any keyword is part of the database value
+            for keyword in keywords:
+                if keyword in item['database']:
+                    database = keyword
+                    break  # stop checking once a match is found
+
             schema = item['schema']
             dimension = item['impact_analysis_arguments']['dimension']
             date_field = item['impact_analysis_arguments']['date_field']
@@ -122,7 +126,7 @@ def run_impact_analysis(changed_models: list, model_arguments: list):
                         ordinal_position as ordinal_position_new,
                         data_type as data_type_new,
                         concat(table_catalog_new, '.', table_schema_new, '.', column_name_new) as table_name_new
-                    from {{ dynamic_db }}_{{ database }}.information_schema.columns
+                    from {{ dynamic_db }}.information_schema.columns
                     where table_name ilike '{{ model }}'
                 ),
                 joined_data as (
@@ -201,7 +205,7 @@ def run_impact_analysis(changed_models: list, model_arguments: list):
                             {% endif %}
                             {% if not loop.last %}, {% endif %}
                         {% endfor %}
-                    from {{ dynamic_db }}_{{ database }}.{{ schema }}.{{ model }}
+                    from {{ dynamic_db }}.{{ schema }}.{{ model }}
                     where
                         {{ date_field }}::date >= date_trunc('month', current_date) - interval '7 months'
                         and {{ date_field }}::date < date_trunc('month', current_date)
@@ -265,7 +269,7 @@ def run_impact_analysis(changed_models: list, model_arguments: list):
             base_message = (
                 f"\nModels being compared:\n"
                 f" - Original: {database}.{schema}.{model}\n"
-                f" - Modified: {dynamic_db}_{database}.{schema}.{model}\n\n"
+                f" - Modified: {dynamic_db}.{schema}.{model}\n\n"
                 f"Total columns that match: {count_matched}\n"
                 f"Total columns with differences: {count_with_diff}\n"
             )
@@ -301,7 +305,7 @@ def run_impact_analysis(changed_models: list, model_arguments: list):
             else:
                 pr_message = base_message
 
-            if pr_message:
+            if pr_message and is_ci:
                 comment_on_pr(comment_body=pr_message)
 
 
@@ -311,11 +315,17 @@ if __name__ == "__main__":
         changed_files = changed_files_str.split()
         changed_sql_files = [path.split('/')[-1].replace('.sql', '') for path in changed_files if path.endswith('.sql')]
 
+        is_ci = os.environ.get("CI", "false").lower() == "true"
+
         models_w_args_list, models_impact_analysis_arguments = parse_ci_impact_analysis_config()
 
         filtered_sql_files = [model for model in changed_sql_files if model in models_w_args_list]
         if filtered_sql_files:
-            run_impact_analysis(changed_models=filtered_sql_files, model_arguments=models_impact_analysis_arguments)
+            run_impact_analysis(
+                changed_models=filtered_sql_files,
+                model_arguments=models_impact_analysis_arguments,
+                is_ci=is_ci
+            )
         else:
             log.info(
                 "No modified models qualify for Custom CI Testing.")

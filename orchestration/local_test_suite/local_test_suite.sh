@@ -34,6 +34,10 @@ while [[ $# -gt 0 ]]; do
       dbt_dir="$2"
       shift 2
       ;;
+    -i|--impact)
+      run_impact_analysis=true
+      shift
+      ;;
     *)
       echo "Unknown option: $1"
       exit 1
@@ -248,6 +252,21 @@ for script in "${test_scripts[@]}"; do
         print_colored RED "Warning: $script not found at $full_path. Skipping."
     fi
 done
+
+if [ "$run_impact_analysis" = true ]; then
+    print_colored MAGENTA ""
+    print_colored MAGENTA "Running dbt_ci_impact_analysis.py..."
+    output=$(CHANGED_FILES="$changed_files" python3 "$ORCHESTRATION_DIR/dbt_test/dbt_ci_impact_analysis.py" 2>&1)
+    exit_code=$?
+    echo "Full output of dbt_ci_impact_analysis.py:"
+    echo "$output"
+    if [ $exit_code -eq 0 ]; then
+        print_colored GREEN "Impact analysis config test passed."
+    else
+        failed_tests+=("dbt_test/dbt_ci_impact_analysis.py")
+        print_colored RED "Impact analysis config test failed."
+    fi
+fi
 
 # Print footer
 print_colored CYAN ""

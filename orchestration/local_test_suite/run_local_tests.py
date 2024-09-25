@@ -23,6 +23,11 @@ def main():
     parser = argparse.ArgumentParser(description="Run local tests with optional dbt parse and SQLFluff fix.")
     parser.add_argument('-p', '--parse', action='store_true', help="Run dbt parse before tests")
     parser.add_argument('-f', '--fix', action='store_true', help="Run SQLFluff fix on failed SQL models")
+    parser.add_argument('-i',
+                        '--impact',
+                        action='store_true',
+                        help="Run Impact Analysis Script for modified SQL models"
+                        )
 
     # Parse arguments
     args = parser.parse_args()
@@ -53,6 +58,10 @@ def main():
     # Add the -f flag if --fix was specified
     if args.fix:
         command.append('-f')
+
+    # Add the -ia flag if --impact-analysis was specified
+    if args.impact:
+        command.append('-i')
 
     # Add the path to the dbt directory
     command.extend(['--dbt-dir', dbt_dir])
