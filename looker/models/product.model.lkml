@@ -1326,7 +1326,8 @@ explore: fact_deel_ai_conversations {
 }
 
 explore: fact_profile_events {
-  label: "» Profile Events"
+  label: "Profile Events"
+  view_label: "» Profile Events"
   description: "Table of profile events, usually triggered on Deel admin."
 
   join: fact_user_daily {
