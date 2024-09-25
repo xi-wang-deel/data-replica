@@ -124,6 +124,7 @@ lead_contact as (
         coalesce(contacts.sales_working_at, leads.sales_working_at) as sales_working_at,
         coalesce(contacts.nurtured_at, leads.nurtured_at) as nurtured_at,
         contact_opportunity.opportunity_created_at
+
     from contacts
 
         full outer join leads

@@ -211,6 +211,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__parent_account_id") }}
 
+      - name: hofy_organization_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__hofy_organization_id") }}
+
       - name: potential_ics
         description: |
           {{ doc("stg_salesforce_deel_accounts__potential_ics") }}

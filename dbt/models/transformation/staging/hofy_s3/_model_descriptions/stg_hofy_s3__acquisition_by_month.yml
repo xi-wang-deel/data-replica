@@ -1,0 +1,42 @@
+version: 2
+
+models:
+
+  - name: stg_hofy_s3__acquisition_by_month
+    config:
+      group: deel_it
+    description: |
+      Data Owner: Pete Owlett
+
+      Slack Channel ID: C07GASGF128
+
+      Precomputed report of legacy Hofy customer acquisition by channel
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc('stg_hofy_s3__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: date_month
+        description: |
+          {{ doc('stg_hofy_s3__date_month') }}
+        data_tests:
+          - not_null
+
+      - name: customer_acquisition_channel_l1
+        description: |
+          {{ doc('stg_hofy_s3__customer_acquisition_channel_l1') }}
+
+      - name: metric_name
+        description: |
+          {{ doc('stg_hofy_s3__metric_name') }}
+        data_tests:
+          - not_null
+
+      - name: metric_value
+        description: |
+          {{ doc('stg_hofy_s3__metric_value') }}

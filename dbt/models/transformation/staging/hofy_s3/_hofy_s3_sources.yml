@@ -7,6 +7,8 @@ sources:
     tables:
       - name: rpt_revenues
       - name: dim_organizations
+      - name: fct_bookings
+      - name: rpt_acquisition_performance_by_month
     freshness:
       warn_after: { count: 24, period: hour }
 

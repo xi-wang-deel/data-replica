@@ -24,6 +24,7 @@ with final as (
         bdr_account_owner_c as bdr_account_owner_id,
         peo_obm_c as peo_obm_id,
         parent_id as parent_account_id,
+        hofy_organization_id_c as hofy_organization_id,
 
         -- Strings
         name as account_name,

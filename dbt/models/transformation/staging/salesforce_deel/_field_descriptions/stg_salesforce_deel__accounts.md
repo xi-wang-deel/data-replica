@@ -229,6 +229,10 @@ The number of crediting window exception days added to the account in Salesforce
 Salesforce Account ID for the Parent Account in the company hierarchy
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__hofy_organization_id %}
+The unique organization ID (UUID format) for the Deel IT platform. This field is the Foreign Key links to the Deel IT (legacy Hofy) platform and allows us to map won opportunities to revenue generate.
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__potential_ics %}
 Number of potential ICs to be sold for each Account. Mandatory field in the Account to move opportunities to the next Stage.
 {% enddocs %}

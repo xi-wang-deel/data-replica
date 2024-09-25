@@ -92,8 +92,7 @@ with final as (
         c_hampion_c as champion,
         details_champion_c as champion_details,
         next_step_c as next_step,
-
-
+        discount_rationale_c as discount_rationale,
 
         -- Booleans
         is_won,
