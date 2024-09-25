@@ -4,6 +4,7 @@ analytics,dbt/models/analytics/marts,connectivity,connectivity
 analytics,dbt/models/analytics/marts,connectivity,deel_ai
 analytics,dbt/models/analytics/marts,connectivity,platform
 analytics,dbt/models/analytics/marts,connectivity,product_growth
+analytics,dbt/models/analytics/marts,connectivity,ops_workbench
 analytics,dbt/models/analytics/marts,contracts,contracts
 analytics,dbt/models/analytics/marts,contracts,deel_framework
 analytics,dbt/models/analytics/marts,contracts,eor
@@ -28,7 +29,6 @@ analytics,dbt/models/analytics/marts,fintech,finance
 analytics,dbt/models/analytics/marts,fintech,payments
 analytics,dbt/models/analytics/marts,fintech,deel_cards
 analytics,dbt/models/analytics/marts,fintech,treasury
-analytics,dbt/models/analytics/marts,fintech,ops_workbench
 analytics,dbt/models/analytics/marts,mobile_app,mobile_app
 analytics,dbt/models/analytics/marts,mobility,deel_engine
 analytics,dbt/models/analytics/marts,mobility,mobility
