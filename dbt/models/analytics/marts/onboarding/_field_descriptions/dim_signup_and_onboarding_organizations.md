@@ -57,7 +57,7 @@ Indicates if first team created step was completed
 Indicates if first user verified step was completed
 {% enddocs %}
 
-{% docs dim_signup_and_onboarding_organizations__is_link_your_services_step_completed %}
+{% docs dim_signup_and_onboarding_organizations__is_connect_integrations_step_completed %}
 Indicates if link your services step was completed
 {% enddocs %}
 
@@ -133,7 +133,7 @@ Step completed at
 Step completed at
 {% enddocs %}
 
-{% docs dim_signup_and_onboarding_organizations__link_your_services_step_at %}
+{% docs dim_signup_and_onboarding_organizations__connect_integrations_step_at %}
 Step completed at
 {% enddocs %}
 

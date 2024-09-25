@@ -5,9 +5,7 @@ models:
     config:
       group: deelhr_engage_onboarding
     description: |
-  
       Dev Owner: Rafael Sobrinho
-
       dimensional model which tracks onboarding steps for each organization
 
     columns:
@@ -70,9 +68,9 @@ models:
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__is_first_user_verified_step_completed") }}
 
-      - name: is_link_your_services_step_completed
+      - name: is_connect_integrations_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_link_your_services_step_completed") }}
+          {{ doc("dim_signup_and_onboarding_organizations__is_connect_integrations_step_completed") }}
 
       - name: is_parallel_run_step_completed
         description: |
@@ -146,9 +144,9 @@ models:
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__first_user_verified_step_at") }}
 
-      - name: link_your_services_step_at
+      - name: connect_integrations_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__link_your_services_step_at") }}
+          {{ doc("dim_signup_and_onboarding_organizations__connect_integrations_step_at") }}
 
       - name: onboarding_completed_at
         description: |

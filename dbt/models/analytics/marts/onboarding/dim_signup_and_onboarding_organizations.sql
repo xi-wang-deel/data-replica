@@ -1,5 +1,4 @@
 -- dim_signup_and_onboarding_organizations.sql
-
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -25,7 +24,7 @@ with final as (
         dso.first_profile_completed_step_at,
         dso.first_team_created_step_at,
         dso.first_user_verified_step_at,
-        null as link_your_services_step_at,
+        dso.connect_integrations_step_at,
         dso.provide_your_company_details_step_at,
         dso.set_up_a_payment_method_step_at,
         dso.set_up_basics_completed_at as onboarding_completed_at,
@@ -43,7 +42,7 @@ with final as (
         dso.is_first_profile_completed_step_completed,
         dso.is_first_team_created_step_completed,
         dso.is_first_user_verified_step_completed,
-        null as is_link_your_services_step_completed,
+        dso.is_connect_integrations_step_completed,
         dso.is_provide_your_company_details_step_completed,
         dso.is_set_up_a_payment_method_step_completed,
         dso.is_set_up_basics_completed as is_onboarding_completed,
