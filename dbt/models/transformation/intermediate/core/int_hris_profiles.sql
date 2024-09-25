@@ -74,9 +74,9 @@ final as (
         ehp.has_active_contracts_from_multiple_countries,
         case
             -- profiles with only shield contracts are never equity eligible
-            when ehp.total_active_shield_contracts > 0 and ehp.total_active_contracts = 0 then false
+            when ehp.total_active_shield_contracts > 0 and ehp.total_active_shield_contracts = ehp.total_active_contracts then false
             -- profiles without any eor contracts are eligible
-            when ehp.total_active_shield_contracts > 0 and ehp.total_active_eor_contracts = 0 then true
+            when ehp.total_active_contracts > 0 and ehp.total_active_eor_contracts = 0 then true
             -- profiles with eor contracts that are not enabled is not equity eligible
             when ehp.total_active_eor_contracts > 0 and equity.is_enabled then true
             else false

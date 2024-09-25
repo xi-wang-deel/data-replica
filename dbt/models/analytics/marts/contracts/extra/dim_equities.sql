@@ -70,7 +70,7 @@ final as (
         e.cliff_period,
 
         -- Booleans
-        iff(mca.min_activated_at::date > e.created_at::date, true, false) as is_equity_grant_given_before_contract_activation,
+        iff(mca.min_activated_at::date > e.grant_date::date, true, false) as is_equity_grant_given_before_contract_activation,
         iff(pc.primary_contract_id is null, true, false) as has_hris_profile_no_active_contract,
 
         -- Dates
