@@ -43,7 +43,7 @@ view: fact_credit_control {
       is_contractor_payout_blocked,
       is_deposit_refund_blocked,
       is_current_state,
-      date,
+      day_date,
       paid_or_current_date,
       modified_due_date,
       issued_date
@@ -270,9 +270,18 @@ view: fact_credit_control {
     description: "If True — it shows currently overdue invoices."
   }
 
-  dimension: date {
+  dimension_group: day {
     group_label: "5) Dates and Timestamps"
-    type: date
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.date ;;
     description: "Day that the organization's activity occurred. We leverage multiple activity tables in building this final output, time based dimensionality may be specific to the metric included."
   }
