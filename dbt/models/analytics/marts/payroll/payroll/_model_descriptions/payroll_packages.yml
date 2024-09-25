@@ -164,3 +164,7 @@ models:
       - name: is_uploader_prm
         description: |
           {{ doc("payroll_packages__is_uploader_prm") }}
+
+      - name: uploader_job_title
+        description: |
+          {{ doc("payroll_packages__uploader_job_title") }}          
