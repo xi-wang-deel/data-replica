@@ -24,6 +24,7 @@ sso,jira
 sso,jumpcloud
 sso,open_id
 sso,saml2
+sftp,sftp
 accounting,fizard - datev sync
 accounting,puzzle
 aggregator,affix api
