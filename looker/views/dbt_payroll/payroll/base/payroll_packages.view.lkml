@@ -231,6 +231,14 @@ view: payroll_packages {
     sql: ${TABLE}.uploader_email ;;
   }
 
+  dimension: uploader_job_title {
+    label: "Uploader Job Title"
+    group_label: "Payroll Information"
+    type: string
+    description: "Job title of the payroll package uploader"
+    sql: ${TABLE}.uploader_job_title ;;
+  }
+
   dimension: is_payroll_entity_setting_active {
     label: "Is Entity Active"
     group_label: "Flags"
@@ -276,14 +284,6 @@ view: payroll_packages {
     group_label: "Flags"
     type: yesno
     sql: ${TABLE}.is_uploader_prm ;;
-  }
-
-  dimension: is_uploader_bopt {
-    label: "Is Uploader BOPT"
-    description: "YES/TRUE if the package uploader is from Backoffice Processing Team (BOPT)"
-    group_label: "Flags"
-    type: yesno
-    sql: ${TABLE}.is_uploader_bopt ;;
   }
 
 
