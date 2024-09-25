@@ -901,15 +901,16 @@ explore: tax_form_summaries {
   }
 }
 
-explore: application_survey_submissions {
-  from: application_survey_submissions
-  label: "App Store Survey Results"
-
+explore: fact_application_survey_submissions {
+  view_label: "» App Store Survey Results"
+  description: "This model provides application requests submitted on the App Store, with one row per submitted app."
+  group_label: "Connectivity - Integrations"
+  from: fact_application_survey_submissions
   join: organizations {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${application_survey_submissions.organization_id} = ${organizations.organization_id};;
+    sql_on: ${fact_application_survey_submissions.organization_id} = ${organizations.organization_id};;
   }
 }
 
