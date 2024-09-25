@@ -84,11 +84,11 @@ dbt/models/reporting/commissions @juliano-garcia-deel @floss-pearson-deel @elija
 /standards/github/ @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
 
 # Dbt Groups
-/dbt/models/groups.yml @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/dbt/models/groups.yml @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @juan-domingos-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
 
 # All ad hoc sql queries, airflow notifications, and github actions require Data Platform approval
-/airflow/dags/sql/adhoc/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
-/airflow/dags/notifications/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
-/.github @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
-/airflow/dags/dbt_dags @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
-/orchestration/dbt_test @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/airflow/dags/sql/adhoc/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @juan-domingos-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/airflow/dags/notifications/ @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @juan-domingos-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/.github @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @juan-domingos-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/airflow/dags/dbt_dags @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @juan-domingos-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
+/orchestration/dbt_test @leonardo-henriques-deel @muhammad-bilal-deel @martin-wanjiru-deel @juan-domingos-deel @trevor-pahigian-deel @thomas-couzineau-deel @elijah-evans-deel
