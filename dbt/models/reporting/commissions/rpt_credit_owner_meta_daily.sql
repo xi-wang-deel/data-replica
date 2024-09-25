@@ -47,7 +47,7 @@ current_user_assignment as (
         region_tier,
         role,
         team,
-        manager,
+        manager_name as manager,
         segment,
         partition_date
     from salesforce_users
@@ -66,7 +66,7 @@ current_user_assignment as (
         region_tier,
         role,
         team,
-        manager,
+        manager_name as manager,
         segment,
         current_date() as partition_date
     from salesforce_current
