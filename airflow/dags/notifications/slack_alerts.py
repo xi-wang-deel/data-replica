@@ -149,8 +149,9 @@ for alert in alert_configs:
                         )
             elif alert_type == "query_output_to_message":
                 if query_results:
-                    results = list(query_results[0].values())[0]
-                    slack.send_message(message=results, channel=channel, context=context)
+                    results = list(query_results[0].values())
+                    for result in results:
+                        slack.send_message(message=result, channel=channel, context=context)
                 else:
                     log.info("Query produced no results. Exiting without sending alert.")
 

@@ -124,6 +124,7 @@ On execution, two messages were sent, each tagging the user and attaching the da
 [//]: # (### query_output_to_message)
 <details>
 <summary>4) <code>query_output_to_message</code> This alert type will output a Slack message that contains <b>ONLY</b> the value of a SQL query output. No message is included, however you can dynamically send custom messaging through <code>SELECT</code> statements. <b>Click</b> for details on configuration and example uses in Slack.
+The framework expects a query with one column and any number of rows and it will send a message to the slack channel for each row.
 </summary><p></p>
 In the example below, we have an alert configured to send the output of the query. The message argument is left as an empty string, as the query output will represent the message.
 <pre>
