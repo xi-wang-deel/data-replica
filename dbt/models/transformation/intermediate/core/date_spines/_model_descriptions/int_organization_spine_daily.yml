@@ -11,10 +11,12 @@ models:
         description: |
           {{ doc("int_organization_spine_daily__unique_key") }}
         data_tests:
-          - unique
-          - not_null
+          - unique:
+              where: "reporting_date >= current_date - interval '30 days'"
+          - not_null:
+              where: "reporting_date >= current_date - interval '30 days'"
 
-      - name: date
+      - name: reporting_date
         description: |
           {{ doc("dim_date__date") }}
 

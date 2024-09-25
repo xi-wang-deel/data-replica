@@ -1,4 +1,4 @@
--- stg_zendesk_support_deel__tickets_tag_history.sql
+-- stg_zendesk_support_deel__tickets_tag_history
 
 {{ config(
     materialized = 'view',

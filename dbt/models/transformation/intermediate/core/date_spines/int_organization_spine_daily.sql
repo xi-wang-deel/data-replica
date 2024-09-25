@@ -1,4 +1,4 @@
--- int_organization_spine_daily
+-- int_organization_spine_daily.sql
 
 {{
   config(
