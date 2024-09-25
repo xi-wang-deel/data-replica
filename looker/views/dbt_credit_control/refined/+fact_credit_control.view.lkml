@@ -35,6 +35,12 @@ view: +fact_credit_control {
 
 #{
 
+dimension: days_after_issued_date_cnt {
+  type: number
+  group_label: "1) Invoice Details"
+  sql: datediff(day, ${issued_date}, ${day_date});;
+  description: "The number of days after issued date (in some cases issued date might be after due date)."
+}
 
 #}
 
