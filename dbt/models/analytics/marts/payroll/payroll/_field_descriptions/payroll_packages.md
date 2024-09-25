@@ -137,9 +137,5 @@ Payroll package uploader deel email
 {% enddocs %}
 
 {% docs payroll_packages__is_uploader_prm %}
-TRUE if the uploader of the payroll package is a PRM
-{% enddocs %}
-
-{% docs payroll_packages__is_uploader_bopt %}
-TRUE if the uploader of the payroll package work in the Backoffice Processing Team (BOPT)
+TRUE if the uploader of the payroll package is a PRM (present in the dim_country_assignments or have +prm in email)
 {% enddocs %}

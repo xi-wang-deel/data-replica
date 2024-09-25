@@ -17,17 +17,11 @@ with prms as (
     where assigned_role in ('PYG PRM', 'PRM PEO', 'PRM Backup', 'PRM')
 ),
 
-/* getting emails for all members of BOPT team to identify packages uploaded by them */
-backoffice_processing_team as (
-    select child_profile_work_email as profile_work_email
-    --getting work email for non manager BOPT members
-    from {{ ref('int_deel_hr__hris_relationships') }}
-    where parent_profile_work_email = 'kinga.milosz@deel.com'
-    union all
-    select child_profile_work_email as profile_work_email
-    --getting work email of the BOPT manager
-    from {{ ref('int_deel_hr__hris_relationships') }}
-    where child_profile_work_email = 'kinga.milosz@deel.com'
+uploader_job_title as (
+    select
+        work_email,
+        job_title
+    from {{ ref('dim_deelers_categorization') }}
 ),
 
 final as (
@@ -53,6 +47,7 @@ final as (
         packages.description,
         packages.vendor,
         uploader.email as uploader_email,
+        ujt.job_title as uploader_job_title,
 
         -- Numerics
         packages.number_of_employees,
@@ -64,8 +59,7 @@ final as (
         payroll_events.is_soft_gp_enabled,
         packages.is_correction,
         packages.has_payroll_vendor_integration,
-        prms.assigned_email is not null as is_uploader_prm,
-        bpt.profile_work_email is not null as is_uploader_bopt,
+        (prms.assigned_email is not null or uploader_email like '%+prm%') as is_uploader_prm,
 
         -- Dates
         packages.work_cycle_start_date,
@@ -92,8 +86,8 @@ final as (
             on packages.uploader_id = uploader.user_id
         left join prms
             on packages.uploader_id = prms.assigned_user_id
-        left join backoffice_processing_team as bpt
-            on uploader.email = bpt.profile_work_email
+        left join uploader_job_title as ujt
+            on uploader.email = ujt.work_email
 )
 
 select *
