@@ -124,6 +124,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__status") }}
 
+      - name: is_currently_draft
+        description: |
+          {{ doc("int_contracts__is_currently_draft") }}
+
       - name: eor_employee_contract_status
         description: |
           {{ doc("int_eor_contract_mapping__eor_employee_contract_status") }}
@@ -1179,3 +1183,7 @@ models:
       - name: is_contract_created_via_api
         description: |
           {{ doc("int_datadog_external_api_logs__is_contract_created") }}
+
+      - name: is_abandoned_contract
+        description: |
+          {{ doc("int_contracts__is_abandoned_contract") }}

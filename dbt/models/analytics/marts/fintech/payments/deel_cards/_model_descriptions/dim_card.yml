@@ -38,7 +38,7 @@ models:
 
       - name: num_approved_transactions
         description: |
-          {{ doc("dim_card__num_approved_transactions") }}
+          {{ doc("int_deel_card_cards__num_approved_transactions") }}
 
       - name: is_blocked
         description: |

@@ -391,6 +391,19 @@ contracts_through_api as (
     group by 1
 ),
 
+draft_contracts as (
+    select dc.contract_id
+    from {{ ref('stg_deel_public__draft_contracts') }} as dc
+    where dc.contract_id is not null
+    group by 1
+),
+
+abandoned_contracts as (
+    select ac.contract_id
+    from {{ ref('stg_deel_public__abandoned_contracts') }} as ac
+    group by 1
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -440,6 +453,8 @@ final as (
         contracts.contract_type_group,
         contracts.contract_type_main,
         contracts.status,
+        coalesce(dc.contract_id is not null, false) as is_currently_draft,
+        coalesce(ac.contract_id is not null, false) as is_abandoned_contract,
         last_stat_change.last_status_updated_at,
         milestones.is_active_now, -- this includes internal eors as well
         contracts.admin_dash_link,
@@ -947,6 +962,10 @@ final as (
             on coalesce(et.country, eor_contracts.employment_country) = employment_country.alpha_2
         left join {{ ref('int_contract_email_invitations') }} as inv
             on contracts.contract_id = inv.contract_id
+        left join draft_contracts as dc
+            on contracts.contract_id = dc.contract_id
+        left join abandoned_contracts as ac
+            on contracts.contract_id = ac.contract_id
 )
 
 select *

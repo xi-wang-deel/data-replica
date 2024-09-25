@@ -91,3 +91,7 @@ models:
       - name: card_issuer
         description: |
           {{ doc("stg_deel_cards__cards__card_issuer") }}  
+
+      - name: num_approved_transactions
+        description: |
+          {{ doc("int_deel_card_cards__num_approved_transactions") }}

@@ -27,6 +27,7 @@ final as (
         i.name,
         i.country,
         i.kyc,
+        i.is_demo_profile,
         i.job_title,
         i.is_compliance_review_confirmed,
         i.first_time_invoice_review_status,

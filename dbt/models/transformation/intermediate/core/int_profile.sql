@@ -214,7 +214,7 @@ blocked_contractors as (
     select
         entity_id as profile_id,
         created_at as profile_blocked_at
-    from {{ ref('fact_screenings') }}
+    from {{ ref('stg_deel_public__screenings') }}
     where
         true
         and status = 'blocked'
@@ -231,7 +231,7 @@ eligible_for_advance as (
         ei.contractor_id,
         ei.validity_start_at::date as validity_start_date,
         ei.validity_end_at::date as validity_end_date
-    from {{ ref('fact_advance_eligibility_intervals') }} as ei
+    from {{ ref('stg_deel_public__advance_eligibility_intervals') }} as ei
     where ei.validity_end_at is null
 ),
 
@@ -240,7 +240,7 @@ user_deel_card_metrics as (
         card_user_id,
         boolor_agg(is_active) as has_active_card,
         sum(num_approved_transactions) as num_approved_transactions
-    from {{ ref('dim_card') }}
+    from {{ ref('int_deel_card_cards') }}
     group by 1
 ),
 
@@ -307,6 +307,12 @@ internal_employees as (
         hp.organization_id = 3536
         and c.is_active_now = true
         and c.worker_profile_id is not null
+),
+
+demo_profiles as (
+    select demo.demo_profile_id
+    from {{ ref('stg_deel_demo__profile') }} as demo
+    group by 1
 )
 
 select distinct
@@ -323,6 +329,7 @@ select distinct
     bp.name,
     bp.country as country,
     bp.kyc,
+    coalesce(demo_profiles.demo_profile_id is not null, false) as is_demo_profile,
     bp.job_title,
     bp.is_compliance_review_confirmed,
     bp.first_time_invoice_review_status,
@@ -491,3 +498,4 @@ from
         on bp.profile_id = pi.employee_id
     left join internal_employees as int_emp
         on bp.profile_id = int_emp.profile_id
+    left join demo_profiles on bp.profile_id = demo_profiles.demo_profile_id

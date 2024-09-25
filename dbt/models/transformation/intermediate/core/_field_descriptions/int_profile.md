@@ -105,3 +105,7 @@ Last login date per email
 {% docs int_profile__email_onboarded_at %}
 Date when an email started to use the platform or was deemed Onboarded
 {% enddocs %}
+
+{% docs int_profile__is_demo_profile %}
+A profile is considered demo if it appears in stg_deel_demo__profile. 
+{% enddocs %}

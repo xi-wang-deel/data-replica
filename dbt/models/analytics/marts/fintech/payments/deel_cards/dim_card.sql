@@ -7,16 +7,7 @@
     tags = ['hourly']
 ) }}
 
-with approved_card_transactions as (
-    select
-        card_card_id,
-        count(transaction_id) as num_approved_transactions
-    from {{ ref('stg_deel_cards__transactions') }}
-    where status = 'approved'
-    group by 1
-),
-
-final as (
+with final as (
     select
         -- IDs
         c.card_id,
@@ -30,7 +21,7 @@ final as (
         c.card_issuer,
 
         -- Numerics
-        coalesce(apc.num_approved_transactions, 0) as num_approved_transactions,
+        c.num_approved_transactions,
 
         -- Booleans
         c.is_blocked,
@@ -45,8 +36,6 @@ final as (
 
     from
         {{ ref('int_deel_card_cards') }} as c
-        left join approved_card_transactions as apc
-            on c.card_id = apc.card_card_id
 )
 
 select *

@@ -5,7 +5,8 @@
     unique_key = 'contract_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'contracts',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
   )
 }}
 
@@ -33,7 +34,7 @@ with final as (
 
         -- Semi-structured data
 
-from {{ ref('stg_deel_public__abandoned_contracts') }}
+    from {{ ref('stg_deel_public__abandoned_contracts') }}
 
 )
 

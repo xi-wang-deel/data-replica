@@ -277,3 +277,7 @@ models:
       - name: onboarding_status
         description: |
           {{ doc("int_profile__onboarding_status") }}
+
+      - name: is_demo_profile
+        description: |
+          {{ doc("int_profile__is_demo_profile") }}

@@ -54,6 +54,8 @@ with final as (
         contracts.contract_type_group,
         contracts.contract_type_main,
         contracts.status,
+        contracts.is_currently_draft,
+        contracts.is_abandoned_contract,
         contracts.people_list_status,
         contracts.last_status_updated_at,
         contracts.is_active_now, -- this includes internal eors as well

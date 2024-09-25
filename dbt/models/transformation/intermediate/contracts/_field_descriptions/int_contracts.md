@@ -466,3 +466,12 @@ For EOR contracts, this is the eor_legal_entity_id.
 Reasons to skip the fields during contract creation flow entered in the admin platform.
 {% enddocs %}
 
+{% docs int_contracts__is_currently_draft %}
+Flag indicating if the contract is currently in draft. It is the case if the contract is in 
+stg_deel_public__draft_contracts model
+{% enddocs %}
+
+{% docs int_contracts__is_abandoned_contract %}
+Flag indicating if the contract is abandoned. It is the case if the contract is in 
+stg_deel_public__abandoned_contracts model
+{% enddocs %}
