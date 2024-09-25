@@ -431,6 +431,13 @@ view: fact_contracts_activity_new {
     description: "Boolean indicating if the contract was created on a given date."
   }
 
+  dimension: has_time_off_activity_last_90d {
+    type: yesno
+    group_label: "Contract Main Milestones"
+    sql: ${TABLE}.has_time_off_activity_last_90d ;;
+    description: "Boolean indicating whether there has been any time-off activity in the last 90 days for a given contract, using a rolling 90-day window"
+  }
+
   dimension: is_new_contract {
     type: yesno
     group_label: "Contract Main Milestones"

@@ -195,5 +195,53 @@ view: +fact_contracts_activity_new {
       sql: ${annualized_compensation_estimated_usd} ;;
     }
 
+    measure: count_gp_contracts_using_time_off_monthly {
+      group_label: "Time off measures"
+      type: count_distinct
+      sql: ${contract_id} ;;
+      description: "The number of gp contracts this month that have used time-off in the last 90 days"
+      filters: [contract_type_main: "gp", has_time_off_activity_last_90d: "yes"]
+    }
+
+    measure: count_eor_contracts_using_time_off_monthly {
+      group_label: "Time off measures"
+      type: count_distinct
+      sql: ${contract_id} ;;
+      description: "The number of eor contracts this month that have used time-off in the last 90 days"
+      filters: [contract_type_main: "eor", has_time_off_activity_last_90d: "yes"]
+    }
+
+    measure: count_gp_contracts_active_monthly {
+      group_label: "Time off measures"
+      type: count_distinct
+      sql: ${contract_id} ;;
+      description: "The number of gp contracts that are active in the given month"
+      filters: [contract_type_main: "gp", is_active_on_date: "yes"]
+    }
+
+    measure: count_eor_contracts_active_monthly {
+      group_label: "Time off measures"
+      type: count_distinct
+      sql: ${contract_id} ;;
+      description: "The number of eor contracts that are active in the given month"
+      filters: [contract_type_main: "eor", is_active_on_date: "yes"]
+    }
+
+    measure: ratio_gp_active_monthly {
+      group_label: "Time off measures"
+      type: number
+      value_format_name: percent_2
+      description: "The percentage of active gp contracts that used time-off in the given month"
+      sql: ${count_gp_contracts_using_time_off_monthly}/ NULLIF(${count_gp_contracts_active_monthly},0) ;;
+    }
+
+    measure: ratio_eor_active_monthly {
+      group_label: "Time off measures"
+      type: number
+      value_format_name: percent_2
+      description: "The percentage of active eor contracts that used time-off in the given month"
+      sql: ${count_eor_contracts_using_time_off_monthly}/ NULLIF(${count_eor_contracts_active_monthly},0) ;;
+    }
+
   #}
 }
