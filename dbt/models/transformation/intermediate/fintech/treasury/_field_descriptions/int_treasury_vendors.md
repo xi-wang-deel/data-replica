@@ -68,3 +68,7 @@ updated at date for vendor
 {% docs int_treasury_vendors___fivetran_synced %}
 Timestamp for fivetran sync
 {% enddocs %}
+
+{% docs int_treasury_vendors___unique_key %}
+Surrogate key - composite of vendor_id and vendor_bank_account_id as some vendors have more than one bank account
+{% enddocs %}

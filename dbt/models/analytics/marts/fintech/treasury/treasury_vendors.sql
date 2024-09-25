@@ -13,6 +13,7 @@
 with final as (
     select
         -- IDs
+        unique_key,
         vendor_id,
         vendor_bank_account_id,
         deel_legal_entity_id,

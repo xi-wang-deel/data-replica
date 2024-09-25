@@ -32,6 +32,10 @@ models:
       - name: vendor_id
         description: |
           {{ doc("int_treasury_vendors__vendor_id") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("int_treasury_vendors__vendor_id") }}
         data_tests:
           - unique
           - not_null
