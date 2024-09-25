@@ -68,7 +68,8 @@ def main():
         extra_flags = ""
         extra_flags += "--full-refresh" if 7422071686 in pr_labels() else ""
         dbt_clone = f"dbt clone -s {models_clone} {snapshots_clone} --resource-types model --state {prod_manifest};"
-        dbt_cmd += f"dbt build {extra_flags} -s {snapshots_str} {models_str}  --defer --state {prod_manifest}; "
+        dbt_cmd += \
+            f"dbt build {extra_flags} -s {snapshots_str} {models_str}  --defer --state {prod_manifest} --fail-fast; "
 
     with open(os.getenv("GITHUB_ENV"), "a") as f:
         f.write(f"DBT_CLONE_CMD={dbt_clone}\n")
@@ -108,9 +109,9 @@ def pr_dbt_files() -> tuple:
             continue
 
         if (
-            len(file["filename"].split("/")) > 3
-            and file["filename"].split("/")[3] == "adhoc"
-            and file["filename"][-4:] == ".sql"
+                len(file["filename"].split("/")) > 3
+                and file["filename"].split("/")[3] == "adhoc"
+                and file["filename"][-4:] == ".sql"
         ):
             adhoc = True
             break
@@ -147,9 +148,9 @@ def snapshot_str(snapshots: list) -> str:
     snapshot_names = []
     for node in manifest["nodes"]:
         if (
-            "snapshot.snowflake." in node
-            and manifest["nodes"][node]["original_file_path"].split("/")[-1]
-            in snapshots
+                "snapshot.snowflake." in node
+                and manifest["nodes"][node]["original_file_path"].split("/")[-1]
+                in snapshots
         ):
             snapshot_names.append(node.replace("snapshot.snowflake.", "") + "+")
 
