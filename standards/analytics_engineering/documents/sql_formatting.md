@@ -19,6 +19,7 @@ Below you can find a range of formatting guides. Please adhere to these during d
 
 * Ambiguous field names such as `id`, `name`, `type` or `status` should be prefixed with what they identify.
   * Example: `user_id`, `user_name`, `user_type`, `user_status`
+* Name surrogate key columns as `unique_key` for clarity and to distinguish them from natural keys.
 * Name **boolean** columns with prefix `is_`, `has_`, or `was_`
   * Example: `is_active`, `has_hr_integration`
 * Name **date** columns with proper suffix: `_date`, `_month`, etc.

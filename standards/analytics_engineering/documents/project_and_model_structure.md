@@ -250,12 +250,21 @@ If we break things up by business too early, we risk having overlap as we see in
 </details>
 
 <details>
-<summary> ✅ Document fields and set up model testing </summary><p></p>
+<summary> ✅ Document fields </summary><p></p>
 
 * Staging files should have a dedicated `[model_name].yml` file.
 * We should document all fields from the staging file in a single `[model_name].md` file.
-* The staging layer is the best layer to test simple data validation against our source data.
 </details>
+
+<details>
+<summary> ✅ Add unique and not_null tests </summary><p></p>
+
+* The staging layer is the best layer to test simple data validation against our source data.
+  * Ensure `unique` and `not_null` tests are included.
+  * If the source data doesn't come with a unique primary key, use the `dbt_utils.generate_surrogate_key` macro.
+</details>
+
+
 
 <details>
 <summary> ❌ Performing joins or aggregations in a staging file </summary><p></p>
