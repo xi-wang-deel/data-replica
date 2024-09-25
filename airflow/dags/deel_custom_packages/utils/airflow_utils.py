@@ -152,3 +152,33 @@ def exe_cmd(cmd: str, file_name: str = None) -> Tuple[int, str]:
         cmd_output = f.read().decode("utf-8")
 
     return cmd_run.returncode, cmd_output
+
+
+def write_csv_object(filename: str, csv_data: str) -> str:
+    """
+    Writes CSV data from a CSV object (string or file-like object) to a CSV file
+    and saves it into the /tmp directory.
+
+    :filename: Name of the file -> my_file.csv
+    :csv_data: CSV object (could be a string or file-like object containing CSV data)
+    """
+
+    file_path = os.path.join("/tmp", filename)
+    csv_lines = csv_data.splitlines() if isinstance(csv_data, str) else csv_data
+
+    with open(file_path, "w") as f:
+        csv_reader = csv.reader(csv_lines)
+        csv_writer = csv.writer(
+            f,
+            quotechar='"',
+            quoting=csv.QUOTE_NONNUMERIC,
+            escapechar="\\"
+        )
+
+        try:
+            for row in csv_reader:
+                csv_writer.writerow(row)
+        except Exception as e:
+            raise OSError(f'Failed writing file "{filename}". Error: {e}')
+
+    return file_path

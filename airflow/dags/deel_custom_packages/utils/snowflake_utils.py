@@ -12,7 +12,8 @@ from airflow.hooks.base import BaseHook
 from snowflake.connector.pandas_tools import write_pandas
 from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.airflow_utils import is_prod, log
-from typing import List, Tuple
+from jinja2 import Template
+from typing import List, Tuple, Any
 
 
 snowflake_config = BaseHook.get_connection("snowflake_conn")
@@ -646,11 +647,11 @@ def load_delta_table(task_id: str, ti, key: str = "return_value"):
     execute_query(query=query_list, log="Successfully executed all queries")
 
 
-def insert_delta_data(db: str, table_name: str, unique_key: str):
+def insert_delta_data(db: str, table_name: str, unique_key: Any):
     """
     Inserts data from delta table to the main table.
     Assumes that;
-        - unique_key is unique and only records missing in main table will be inserted
+        - unique_key is unique and only records missing in main table will be inserted and is either a list or a string
         - the delta table has the same name as the main table but has the prefix _delta
         - the two tables have the same structure, but main table has two extra columns _audit_created_date
             and _audit_created_by
@@ -662,18 +663,61 @@ def insert_delta_data(db: str, table_name: str, unique_key: str):
     )
     delta_col_str = ", ".join(delta_column_names)
     prefixed_delta_cols_str = ", ".join(f"delta.{col}" for col in delta_column_names)
-    query = f"""
-        insert into {db}.API.{table_name} ({delta_col_str}, _audit_created_date, _audit_created_by)
-        select {prefixed_delta_cols_str},
+    unique_keys = unique_key.split(", ") if isinstance(unique_key, str) else unique_key
+
+    query_template = Template(
+        """
+        insert into {{ db }}.API.{{table_name}} ({{ delta_col_str }}, _audit_created_date, _audit_created_by)
+        select
+            {{ prefixed_delta_cols_str }},
             current_timestamp() as _audit_created_date,
             'AIRFLOW' as _audit_created_by
-        from {db}.API.{table_name}_delta as delta
-        left join {db}.API.{table_name} as main
-            on delta.{unique_key} = main.{unique_key}
-        where main.{unique_key} is null;
-    """
+        from {{ db }}.API.{{ table_name }}_delta as delta
+        left join {{ db }}.API.{{ table_name }} as main
+            on true
+            {% for key in unique_keys %}
+                and delta.{{ key }} = main.{{ key }}
+            {% endfor %}
+        where true
+            {% for key in unique_keys %}
+                and main.{{ key }} is null
+            {% endfor %}
+        """
+    )
+    template_vars = {
+        "db": db,
+        "table_name": table_name,
+        "delta_col_str": delta_col_str,
+        "prefixed_delta_cols_str": prefixed_delta_cols_str,
+        "unique_keys": unique_keys,
+    }
+
+    query = query_template.render(template_vars)
     logging.info(f"Preparing merge, runing query: {query}")
     execute_query(query=query, log="Load finished, rows successfully inserted.")
+
+
+def dedup_table(db: str, schema: str, table_name: str, unique_keys: list, order_by: str):
+    """
+    Dedup a table based on a list of unique keys and an order by clause used to determine which rows to keep
+    """
+    dedup_query = f"""
+        create or replace table {db}.{schema}.{table_name}_dedup as (
+            select
+                *
+            from {db}.{schema}.{table_name}
+            qualify row_number() over (partition by {', '.join(unique_keys)} order by {order_by}) = 1
+        )
+    """
+    queries = [
+        f"USE DATABASE {db}",
+        f"USE SCHEMA {schema}",
+        dedup_query,
+        f"DROP TABLE IF EXISTS {db}.{schema}.{table_name}",
+        f"ALTER TABLE {db}.{schema}.{table_name}_dedup RENAME TO {db}.{schema}.{table_name}",
+    ]
+
+    execute_query(queries)
 
 
 def bulk_insert(sql: str, values: List[Tuple]):

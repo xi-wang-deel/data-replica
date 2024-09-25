@@ -1,11 +1,18 @@
+import csv
 import os
 import logging
+import urllib.parse
+import time
 from typing import Dict
+from airflow import AirflowException
 from airflow.models.baseoperator import BaseOperator
-
+from datetime import datetime
 from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
 from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
-from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv
+from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv, write_csv_object
+
+
+log = logging.getLogger("airflow.task")
 
 
 class StripeOperator(BaseOperator):
@@ -86,4 +93,106 @@ class StripeOperator(BaseOperator):
             "headers"
         ].update(data.keys())
         self.tables[table_name]["rows"].append(data)
+        return
+
+
+class StripeReportsOperator(BaseOperator):
+    """
+    This is a helper class to fetch reports from stripe.
+    Reports in stripe have a 3 step process to access
+    - POST request to create the report
+    - GET request to check the status of the report
+    - GET request to get the report data
+    """
+
+    def __init__(self, report_name: str, start_date: str, end_date: str, *args, **kwargs):
+        self.report_name = report_name
+        self.start_date = start_date
+        self.end_date = end_date
+        self.table_name = self.report_name.replace(".", "_")
+        self.base_url = "https://api.stripe.com/v1/reporting/report_runs"
+        self.api_key = Secrets.get_secret("STRIPE_API_TOKEN")
+        self.headers = {
+            "Authorization": "Bearer {}".format(self.api_key),
+            "Content-Type": "application/x-www-form-urlencoded",
+        }
+        super().__init__(*args, **kwargs)
+
+    def execute(self, context: dict):
+        log.info(f"Creating report {self.report_name} for dates from {self.start_date} to {self.end_date}")
+        report_id = self._create_report()
+        report_file_url = self._get_report_status(report_id)
+        if report_file_url:
+            return self._get_report_data(report_file_url, context)
+
+    def _str_to_unix(self, date: str):
+        date_object = datetime.strptime(date, "%Y-%m-%d")
+        unix_timestamp = int(date_object.timestamp())
+
+        return unix_timestamp
+
+    def _create_report(self) -> str:
+        """
+        Creates a report in stripe using the report name and start and end date parameters.
+        The POST cannot accept params, so they had to be pre-prepared in the URL
+        """
+        start_date = self._str_to_unix(self.start_date)
+        end_date = self._str_to_unix(self.end_date)
+
+        params = {
+            "report_type": self.report_name,
+            "parameters[interval_start]": start_date,
+            "parameters[interval_end]": end_date,
+        }
+        query_string = urllib.parse.urlencode(params, safe="[]")
+        url = f"{self.base_url}?{query_string}"
+        log.info(f"Creating report {url}")
+        r = make_request(url=url, headers=self.headers, request_type="POST")
+        report_id = r.json()["id"]
+
+        return report_id
+
+    def _get_report_status(self, report_id: str) -> str:
+        """
+        Get the report status using the report ID.
+        We wait for 5 minutes before checking the status again.
+        """
+        url = self.base_url + "/" + report_id
+        status = "pending"
+        report_file_url = None
+        while status == "pending":
+            r = make_request(url=url, headers=self.headers)
+            status = r.json()["status"]
+            if status == "succeeded":
+                report_file_url = r.json()["result"]["url"]
+                has_more = r.json()["result"]["links"]["has_more"]
+                if has_more:
+                    raise AirflowException("Report has more files to download, check on how to handle that!")
+                break
+            log.info(f"Report status is {status}. Waiting 5 minutes before checking again starting at {datetime.now()}")
+            time.sleep(60*5)
+
+        return report_file_url
+
+    def _get_report_data(self, report_file_url: str, context: dict = None):
+        """
+        Get the report data using the report file URL.
+        The report data is in csv format.
+        """
+        url = report_file_url
+        r = make_request(url=url, headers=self.headers)
+        results = r.text
+        csv_header_reader = csv.reader(results.splitlines())
+        csv_headers = next(csv_header_reader)
+        csv_files = [
+            write_csv_object(
+                filename=f"{self.table_name}_delta.csv",
+                csv_data=results
+                )
+            ]
+        log.info(csv_files)
+        s3 = S3Interface()
+        sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
+        context["ti"].xcom_push(key="sql_copy", value=sql_copy)
+        context["ti"].xcom_push(key="csv_headers", value=csv_headers)
         return
