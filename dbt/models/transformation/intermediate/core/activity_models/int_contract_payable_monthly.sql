@@ -103,7 +103,13 @@ payable_contract_ranges as (
         business_unit,
         primary_product_code,
         min(reporting_month)::date as min_payable_month,
-        max(reporting_month)::date as max_payable_month
+        max(reporting_month)::date as max_payable_month,
+        -- deactivation occurs in the month after the max_payable_month
+        -- this allows for counting payables in the current month, while excluding deactivations until after the month is completed
+        case
+            when max_payable_month >= dateadd(month, -1, date_trunc(month, current_date)) then max_payable_month
+            else dateadd(month, 1, max_payable_month)
+        end as adj_max_payable_month
     from payable_aggregation
     where invoices_payable > 0
     group by all
@@ -119,7 +125,7 @@ payable_contract_date_spine as (
         p.primary_product_code
     from dim_date as d
         left join payable_contract_ranges as p
-            on d.reporting_month between p.min_payable_month and p.max_payable_month
+            on d.reporting_month between p.min_payable_month and p.adj_max_payable_month
 ),
 
 final as (
