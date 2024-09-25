@@ -54,6 +54,22 @@ view: +ic_forecast_model_output_daily_payout {
     description: "Forecasted payout value for this date and the 2 next days, agg_type and agg_column."
   }
 
+  measure: sum_one_day_actual_usd {
+    label: "One Day Actual Amount USD"
+    type: sum
+    value_format_name: currency_value_format
+    sql: one_day_actual_usd ;;
+    description: "Actual payout value for this date, agg_type and agg_column."
+  }
+
+  measure: sum_three_day_actual_usd {
+    label: "Three Day Actual Amount USD"
+    type: sum
+    value_format_name: currency_value_format
+    sql: three_day_actual_usd ;;
+    description: "Actual payout value for this date and the 2 next days, agg_type and agg_column."
+  }
+
   measure: data_freshness {
     type: min
     group_label: "Metadata"

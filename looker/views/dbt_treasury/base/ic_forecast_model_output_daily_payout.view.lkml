@@ -46,6 +46,14 @@ view: ic_forecast_model_output_daily_payout {
     * if agg_type=currency_and_method: agg_column is the concatenation of the currency code and the payment method."
   }
 
+  dimension: agg_column_display_name {
+    type: string
+    sql: ${TABLE}.agg_column_display_name ;;
+    description: "Display name of the targeted entity forecasted.
+    * if agg_type=financial_account: agg_column is the name of the financial account.
+    * if agg_type=currency_and_method: agg_column is the concatenation of the currency code and the payment method."
+  }
+
   dimension: one_day_forecast_usd {
     type: number
     sql: ${TABLE}.one_day_forecast_usd ;;
@@ -58,6 +66,20 @@ view: ic_forecast_model_output_daily_payout {
     sql: ${TABLE}.three_day_forecast_usd ;;
     value_format_name: currency_value_format
     description: "Forecasted payout value for this date and the 2 next days, agg_type and agg_column."
+  }
+
+  dimension: one_day_actual_usd {
+    type: number
+    sql: ${TABLE}.one_day_actual_usd ;;
+    value_format_name: currency_value_format
+    description: "Actual payout value for this date, agg_type and agg_column."
+  }
+
+  dimension: three_day_actual_usd {
+    type: number
+    sql: ${TABLE}.three_day_actual_usd ;;
+    value_format_name: currency_value_format
+    description: "Actual payout value for this date and the 2 next days, agg_type and agg_column."
   }
 
   dimension_group: forecast {
