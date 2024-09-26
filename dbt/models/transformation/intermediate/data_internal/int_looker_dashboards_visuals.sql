@@ -51,7 +51,10 @@ board_items as ( -- filters dash metadata from boards table until we can get thi
     from
         {{ ref('stg_looker_deel__board_items') }}
     where dashboard_id is not null
-    group by 1, 2, 3
+    -- some dashboards (e.g. ID 574) have board items with different view count, we need to dedupe them.
+    -- taking the higher view count is arbitrary. at some point this CTE will need to be replaced by proper
+    -- dashboard metadata (instead of board metadata here)
+    qualify row_number() over (partition by dashboard_id order by item_view_count desc, item_favorite_count desc) = 1
 ),
 
 final as (
