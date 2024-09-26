@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'slack_deel',
-    tags = ['hourly'],
+    tags = ['hourly']
   )
 }}
 

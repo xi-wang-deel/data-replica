@@ -22,7 +22,8 @@ with unnested_errors as ( --Unnests Errors from Json
         c.value:dashboard:folder:name::string as dashboard_folder_name,
         c.value:dashboard:title::string as dashboard_title,
         c.value:dashboard_element:title::string as dashboard_element_title,
-        error.value as error
+        error.value as error,
+        error.index as error_index
     from
         {{ ref('stg_looker_deel__content_validation') }} as t,
         lateral flatten(input => t.content_with_errors) as c,
@@ -33,7 +34,7 @@ final as (
     select
 
         -- Primary Key
-        {{ dbt_utils.generate_surrogate_key(['error_id', 'error:explore_name::string', 'error:field_name::string']) }} as pk,
+        {{ dbt_utils.generate_surrogate_key(['error_id', 'error:explore_name::string', 'error:field_name::string', 'error_index']) }} as pk,
 
         -- IDs
         error_id,

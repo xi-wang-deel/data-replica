@@ -13,6 +13,7 @@ models:
         description: |
           {{ doc("int_looker_content_validation__pk") }}
         data_tests:
+          - unique
           - not_null
 
       - name: error_id

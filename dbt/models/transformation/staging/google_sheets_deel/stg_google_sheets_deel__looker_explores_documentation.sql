@@ -1,4 +1,4 @@
--- stg_google_sheets_deel__looker_explores_documentation.sql.sql
+-- stg_google_sheets_deel__looker_explores_documentation.sql
 
 {{ config(
     materialized = 'view',
@@ -22,9 +22,9 @@ with final as (
         explore_name,
         explore_label,
         team_owner,
-        team_owner_slack_group_id,
+        --team_owner_slack_group_id,
         data_owner_email_ as data_owner_email,
-        data_owner_slack_id,
+        --data_owner_slack_id,
         explore_wiki,
         description,
         use_case,

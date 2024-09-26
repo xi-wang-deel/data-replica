@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_slack_deel__gtm_fast_lane_requests
+    config:
+      group: ops
     description: |
       Data Owner: Javier Gamboa, Ops Data
 
@@ -16,15 +18,15 @@ models:
     columns:
       - name: channel_message_id
         description: |
-          {{ doc("stg_slack_deel__channel_messages__channel_message_id") }}
+          {{ doc("stg_slack_deel__knime_channel_messages__channel_message_id") }}
 
       - name: created_at
         description: |
-          {{ doc("stg_slack_deel__channel_messages__created_at") }}
+          {{ doc("stg_slack_deel__knime_channel_messages__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_slack_deel__channel_messages__updated_at") }}
+          {{ doc("stg_slack_deel__knime_channel_messages__updated_at") }}
 
       - name: requester_id
         description: |

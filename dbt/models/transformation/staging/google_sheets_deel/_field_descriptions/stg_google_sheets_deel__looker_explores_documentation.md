@@ -49,6 +49,10 @@ A link to the wiki page or documentation for the Explore, providing additional c
 The primary use case(s) for the Explore, outlining how and why it should be used.
 {% enddocs %}
 
+{% docs stg_google_sheets_deel__looker_explores_documentation__slack_channel %}
+This field represents the Slack channel where official communications and change requests regarding this Looker explore take place. It serves as the primary point of contact for discussions related to updates, modifications, and any inquiries concerning the data and its usage within the explore.
+{% enddocs %}
+
 {% docs stg_google_sheets_deel__looker_explores_documentation___fivetran_synced %}
 A timestamp indicating the last sync with Fivetran.
 {% enddocs %}

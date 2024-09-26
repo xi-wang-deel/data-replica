@@ -15,7 +15,7 @@ with final as (
         channel_message_id,
 
         -- Strings
-        concat(split_part(split_part(message_analytics['Requester:']::text, ' from', 1), '@',2), '@deel.com') as requester_email,
+        concat(split_part(split_part(message_analytics['Requester:']::text, ' from', 1), '@', 2), '@deel.com') as requester_email,
         split_part(message_analytics['Requester:']::text, 'from', 2) as department,
         message_analytics['Stage:']::text as opportunity_stage,
         replace(message_analytics['Channel:']::text, 'No', null) as slack_channel,
@@ -41,7 +41,7 @@ with final as (
 
         -- JSON
 
-    from {{ ref('stg_slack_deel__channel_messages') }}
+    from {{ ref("stg_slack_deel__knime_channel_messages") }}
     where slack_channel_name = 'gtm'
 )
 

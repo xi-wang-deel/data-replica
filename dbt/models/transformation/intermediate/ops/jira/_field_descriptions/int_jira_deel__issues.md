@@ -686,10 +686,24 @@ Source: JIRA  -customfield_14450 -
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 
-{% docs int_jira_deel_issues__trend_analysis_category_tech %}
+{% docs int_jira_deel_issues__customfield_15964_trend_analysis_category_tech %}
 RR Project: Trend analysis category tech-
 label: Trend analysis category tech- 
 Source: JIRA  -customfield_15964 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16614_trend_analysis_category_checkboxes %}
+ Project: Trend analysis category checkboxes-
+label: Trend analysis category checkboxes- 
+Source: JIRA  -customfield_16614 - 
+Business Owner: Jaafar Al Tell.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16615_trend_analysis_category_dropdown %}
+ Project: Trend analysis category dropdown-
+label: Trend analysis category dropdown- 
+Source: JIRA  -customfield_16615 - 
 Business Owner: Jaafar Al Tell.
 {% enddocs %}
 

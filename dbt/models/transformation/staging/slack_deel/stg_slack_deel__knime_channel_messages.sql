@@ -1,4 +1,4 @@
--- stg_slack_deel__channel_messages.sql
+-- stg_slack_deel__knime_channel_messages.sql
 
 {{
   config(
@@ -16,11 +16,11 @@ with channel_messages as (
 
 emoji_reactions as (
     select
-       channel_message_id::string as channel_message_id,
-       listagg(r.value['name'], ', ') as emoji_reactions
+        c.channel_message_id::string as channel_message_id,
+        listagg(r.value['name'], ', ') as emoji_reactions
     from
-        channel_messages,
-    lateral flatten(parse_json(message_analytics)['reactions']) as r
+        channel_messages as c,
+        lateral flatten(parse_json(c.message_analytics)['reactions']) as r
     {{ dbt_utils.group_by(n=1) }}
 ),
 
@@ -58,8 +58,8 @@ final as (
         parse_json(c.message_analytics) as message_analytics
 
     from channel_messages as c
-    left join emoji_reactions as e
-        on e.channel_message_id = c.channel_message_id
+        left join emoji_reactions as e
+            on c.channel_message_id = e.channel_message_id
 )
 
 select *

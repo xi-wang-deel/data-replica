@@ -1,10 +1,10 @@
--- stg_slack_deel__users
+-- stg_slack_deel__user_groups
 
 {{
   config(
     materialized = 'view',
     schema = 'slack_deel',
-    tags = ['hourly'],
+    tags = ['hourly']
   )
 }}
 

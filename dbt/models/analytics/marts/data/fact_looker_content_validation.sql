@@ -9,7 +9,7 @@
 
 with explore_owner as (
     select *
-    from {{ ref('stg_google_sheets_deel__looker_explores_documentation') }}
+    from {{ ref('fact_looker_model_explores') }}
 ),
 
 dashboards as (
@@ -72,7 +72,7 @@ final as (
         {{ ref('int_looker_content_validation') }} as cv
         left join explore_owner as eo
             on
-                cv.model_name = eo.explore_model
+                cv.model_name = eo.model_name
                 and cv.explore_name = eo.explore_name
         left join dashboards as d
             on

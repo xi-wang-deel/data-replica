@@ -15,8 +15,12 @@ with final as (
         channel_message_id,
 
         -- Strings
-        concat(split_part(split_part(message_analytics['Requester:']::text, ' from', 1), '@',2), '@deel.com') as requester_email,
-        iff(concat(split_part(split_part(message_analytics['Onboarding Manager:']::text, ' from', 1), '@',2), '@deel.com') = '@deel.com', null, concat(split_part(split_part(message_analytics['Onboarding Manager:']::text, ' from', 1), '@',2), '@deel.com')) as onboarding_manager_email,
+        concat(split_part(split_part(message_analytics['Requester:']::text, ' from', 1), '@', 2), '@deel.com') as requester_email,
+        iff(
+            concat(split_part(split_part(message_analytics['Onboarding Manager:']::text, ' from', 1), '@', 2), '@deel.com') = '@deel.com',
+            null,
+            concat(split_part(split_part(message_analytics['Onboarding Manager:']::text, ' from', 1), '@', 2), '@deel.com')
+        ) as onboarding_manager_email,
         message_analytics['Customer Name:']::text as customer_name,
         message_analytics['Business Unit:']::text as corresponding_business_unit,
         message_analytics['Type:']::text as type,
@@ -38,7 +42,7 @@ with final as (
 
         -- JSON
 
-    from {{ ref('stg_slack_deel__channel_messages') }}
+    from {{ ref("stg_slack_deel__knime_channel_messages") }}
     where slack_channel_name = 'onboarding'
 )
 

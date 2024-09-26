@@ -593,9 +593,17 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__trend_analysis_category") }}
 
-      - name: trend_analysis_category_tech
+      - name: customfield_15964_trend_analysis_category_tech
         description: |
-          {{ doc("int_jira_deel_issues__trend_analysis_category_tech") }}
+          {{ doc("int_jira_deel_issues__customfield_15964_trend_analysis_category_tech") }}
+
+      - name: customfield_16614_trend_analysis_category_checkboxes
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16614_trend_analysis_category_checkboxes") }}
+
+      - name: customfield_16615_trend_analysis_category_dropdown
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16615_trend_analysis_category_dropdown") }}
 
       - name: cxaa_request_type
         description: |

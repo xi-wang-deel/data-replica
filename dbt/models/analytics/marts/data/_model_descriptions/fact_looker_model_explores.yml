@@ -45,6 +45,34 @@ models:
         description: |
           {{ doc("stg_google_sheets_deel__looker_explores_documentation__data_owner_email") }}
 
+      - name: explore_wiki
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__explore_wiki") }}
+
+      - name: business_owner_email
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__business_owner_email") }}
+
+      - name: slack_channel
+        description: |
+          {{ doc("stg_google_sheets_deel__looker_explores_documentation__slack_channel") }}
+
       - name: is_explore_unused_last_90_days
         description: |
           {{ doc("stg_data_observability_looker_data_dictionary__is_field_unused_last_90_days") }}
+
+      - name: team_owner_slack_group_id
+        description: |
+          {{ doc("stg_slack_deel__user_groups__slack_team_id") }}
+
+      - name: slack_channel_id
+        description: |
+          {{ doc("stg_slack_deel__channel__slack_channel_id") }}
+
+      - name: data_owner_slack_id
+        description: |
+          {{ doc("stg_slack_deel__users__slack_user_id") }}
+
+      - name: business_owner_slack_id
+        description: |
+          {{ doc("stg_slack_deel__users__slack_user_id") }}

@@ -599,6 +599,8 @@ final as ( -- final to combine all CTEs
         aifhf.rr_quality_of_context,
         aifhf.trend_analysis_category,
         aifhf.customfield_15964_trend_analysis_category_tech,
+        aifhf.customfield_16614_trend_analysis_category_checkboxes,
+        aifhf.customfield_16615_trend_analysis_category_dropdown,
 
         --automation_project
         aifhf.cxaa_request_type,

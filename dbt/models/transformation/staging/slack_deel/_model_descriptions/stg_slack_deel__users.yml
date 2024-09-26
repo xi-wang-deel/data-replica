@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_slack_deel__users
+    config:
+      group: ops
     description:  |
         Data Owner: Hannah Webb [Central Ops]
 

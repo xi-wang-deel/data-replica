@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: slack_deel__public_channels_daily_activity
+    config:
+      group: ops
+    description: |
+
+      Table with daily messages sent through public slack channels, daily used by operations to manage messages volumes in channels shared with clients.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: slack_channel_id
+        description: |
+          {{ doc("stg_slack_deel__channel__slack_channel_id") }}
+
+      - name: channel_name
+        description: |
+          {{ doc("stg_slack_deel__channel__channel_name") }}
+
+      - name: total_members_count
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__total_members_count") }}
+
+      - name: full_members_count
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__full_members_count") }}
+
+      - name: guest_members_count
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__guest_members_count") }}
+
+      - name: messages_posted_count
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__messages_posted_count") }}
+
+      - name: messages_posted_by_members_count
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__messages_posted_by_members_count") }}
+
+      - name: members_who_viewed_count
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__members_who_viewed_count") }}
+
+      - name: reactions_added_count
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__reactions_added_count") }}
+
+      - name: is_externally_shared
+        description: |
+          {{ doc("stg_slack_deel__channel__is_externally_shared") }}
+
+      - name: is_org_shared
+        description: |
+          {{ doc("stg_slack_deel__channel__is_org_shared") }}
+
+      - name: is_cs_support_channel
+        description: |
+          {{ doc("slack_deel__api_public_channels_daily_activity__is_cs_support_channel") }}
+
+      - name: calendar_date
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__calendar_date") }}
+
+      - name: channel_created_at
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__channel_created_at") }}
+
+      - name: channel_last_active_at
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__channel_last_active_at") }}

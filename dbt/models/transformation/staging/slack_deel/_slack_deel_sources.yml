@@ -10,3 +10,4 @@ sources:
     tables:
       - name: users
       - name: user_group
+      - name: channel

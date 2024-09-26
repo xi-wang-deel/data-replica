@@ -59,3 +59,9 @@ sources:
       - name: cal_users
       - name: looker_views_sql_table_mapping
       - name: pyg_management_operations_report
+
+  - name: slack_api
+    database: RAW
+    tables:
+      - name: analytics_public_channels
+      - name: analytics_public_channels_metadata
