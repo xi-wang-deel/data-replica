@@ -1078,6 +1078,15 @@ explore: rpt_payroll_cycle_quality_framework {
     relationship: many_to_many
     sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
   }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${rpt_payroll_cycle_quality_framework.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+    fields: [fact_payroll_cycles.vendor,
+      fact_payroll_cycles.has_payroll_vendor_integration]
+  }
 }
 
 explore: fact_pcc_tasks {
