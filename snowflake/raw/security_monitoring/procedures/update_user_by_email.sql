@@ -1,10 +1,10 @@
 -- Owner: Martin
-CREATE OR REPLACE PROCEDURE RAW.SECURITY_MONITORING.update_user_by_email(email_id string, action_type string)
-  returns string 
-  language python
-  runtime_version = '3.8'
-  packages = ('snowflake-snowpark-python')
-  handler = 'update_user_by_email_handler'
+create or replace procedure RAW.SECURITY_MONITORING.update_user_by_email(email_id string, action_type string)
+returns string
+language python
+runtime_version = '3.8'
+packages = ('snowflake-snowpark-python')
+handler = 'update_user_by_email_handler'
 as
 
 $$
@@ -34,5 +34,4 @@ def update_user_by_email_handler(session, email_id, action_type):
     else:
         return 'Incorrect action_type provided. Must be on of the following: enable, disable, drop'
 
-$$
-;
+$$;
