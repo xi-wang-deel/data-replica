@@ -16,7 +16,7 @@ with core_product as (
     from
         {{ ref('int_all_contracts_activity') }}
     where
-        contract_type_group in ('gp', 'ic', 'eor', 'peo')
+        contract_type_main in ('gp', 'ic', 'eor', 'peo')
         and
         activated_at is not null
     group by
@@ -65,18 +65,20 @@ premium_activation as (
 ),
 
 deel_engage as (
+-- deel engage product is only activated when the three engage subproducts are activated, therefore we need the having clause
     select
         organization_id,
-        'deel_engage' as contract_type_group,
+        'engage' as contract_type_group,
         min(created_at::date) as first_activation
-    from
-        {{ ref('stg_deel_public__organization_events') }}
+    from {{ ref('stg_deel_public__organization_events') }}
     where
-        event_type = 'PRODUCT_ACTIVATION'
+        lower(event_type) = 'product_activation'
         and payload['activated']::boolean = true
-        and payload['product'] = 'DEEL_ENGAGE'
+        and lower(payload['product']::string) in ('deel_engage_performance', 'deel_engage_learning', 'deel_engage_career')
     group by
-        1
+        1, 2
+    having
+        count(distinct lower(payload['product']::string)) = 3
 ),
 
 deel_entities as (
@@ -254,6 +256,7 @@ final as (
         organization.created_date,
         product_union.first_activation as product_adoption_date,
         datediff(days, organization.created_date, product_union.first_activation) as days_to_activate,
+        row_number() over (partition by organization.organization_id order by product_union.first_activation asc) as product_adoption_order,
         first_adoption.org_first_activation_date,
         first_adoption.org_first_product
     from {{ ref('dim_organization') }} as organization

@@ -1,0 +1,93 @@
+version: 2
+
+models:
+  - name: stg_deel_form_builder__form_elements
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table containing data on the different elements of a form
+
+    columns:
+      - name: form_element_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__form_element_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_revision_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_revisions__form_revision_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__currency") }}
+
+      - name: data_binding
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__data_binding") }}
+
+      - name: date_limitation
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__date_limitation") }}
+
+      - name: helper
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__helper") }}
+
+      - name: is_range
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__is_range") }}
+
+      - name: max_value
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__max_value") }}
+
+      - name: min_length
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__min_length") }}
+
+      - name: min_value
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__min_value") }}
+
+      - name: multi_selection
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__multi_selection") }}
+
+      - name: node_type
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__node_type") }}
+
+      - name: number_type
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__number_type") }}
+
+      - name: position
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__position") }}
+
+      - name: preset_type
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__preset_type") }}
+
+      - name: required
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__required") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__title") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements___fivetran_synced") }}

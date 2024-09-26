@@ -9,3 +9,5 @@ sources:
       - name: forms
       - name: form_submissions
       - name: form_revisions
+      - name: form_answers
+      - name: form_elements

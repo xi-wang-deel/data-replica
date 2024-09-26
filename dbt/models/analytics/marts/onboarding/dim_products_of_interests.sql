@@ -7,12 +7,7 @@
     tags = ['hourly', 'product']
 ) }}
 
-with stg_deel_public__organization_events as (
-    select *
-    from {{ ref('stg_deel_public__organization_events') }}
-),
-
-core_product as (
+with core_product as (
     select
         organization_id,
         case
@@ -32,6 +27,7 @@ core_product as (
         1, 2
 ),
 
+
 deel_hr as (
     select
         organization_id,
@@ -46,16 +42,20 @@ deel_hr as (
 ),
 
 deel_engage as (
+-- deel engage product is only activated when the three engage subproducts are activated, therefore we need the having clause
     select
         organization_id,
-        payload:product::string as product_activated,
-        min(created_at)::timestamp_ntz as first_time_product_activated
-    from stg_deel_public__organization_events
+        'DEEL_ENGAGE' as product_activated,
+        min(created_at)::timestamp_ntz as first_activation
+    from {{ ref('stg_deel_public__organization_events') }}
     where
-        event_type = 'PRODUCT_ACTIVATION'
-        and payload:activated::boolean = true
-        and payload:product::string = 'DEEL_ENGAGE'
-    group by 1, 2
+        lower(event_type) = 'product_activation'
+        and payload['activated']::boolean = true
+        and lower(payload['product']::string) in ('deel_engage_performance', 'deel_engage_learning', 'deel_engage_career')
+    group by
+        1, 2
+    having
+        count(distinct lower(payload['product']::string)) = 3
 ),
 
 union_cte as (

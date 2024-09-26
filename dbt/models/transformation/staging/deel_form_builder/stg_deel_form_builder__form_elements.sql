@@ -1,0 +1,56 @@
+-- stg_deel_form_builder__form_elements.sql
+
+{{
+  config(
+    materialized = 'view',
+    schema = 'deel_form_builder',
+    unique_key = 'form_element_id',
+    tags = ['hourly']
+  )
+}}
+
+with final as (
+    select
+        -- IDs
+        id as form_element_id,
+        form_revision_id,
+
+
+        -- Strings
+        title,
+        helper,
+        required,
+        position,
+        node_type,
+        preset_type,
+        multi_selection,
+        data_binding,
+        currency,
+        min_value,
+        max_value,
+        number_type,
+        is_range,
+        date_limitation,
+        min_length,
+        max_length,
+
+        -- Numerics
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
+
+        created_at as created_at,
+        updated_at,
+        _fivetran_synced
+        -- Semi-structured data
+
+    from {{ source('deel_form_builder', 'form_elements') }}
+    where
+        _fivetran_deleted = false
+)
+
+select *
+from final

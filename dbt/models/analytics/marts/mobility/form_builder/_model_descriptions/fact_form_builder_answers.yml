@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: fact_form_builder_answers
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+
+      Table containing data on the answers given to forms
+      
+    columns:
+      - name: form_answer_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__form_answer_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: form_element_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__form_element_id") }}
+
+      - name: form_submission_id
+        description: |
+          {{ doc("stg_deel_form_builder__form_submissions__form_submission_id") }}
+
+      - name: answer
+        description: |
+          {{ doc("fact_form_builder_answers__answer") }}
+
+      - name: answer_type
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__answer_type") }}
+
+      - name: element_helper
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__helper") }}
+
+      - name: element_name
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__title") }}
+
+      - name: element_position
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__position") }}
+
+      - name: is_element_required
+        description: |
+          {{ doc("stg_deel_form_builder__form_elements__required") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_form_builder__form_answers__updated_at") }}
