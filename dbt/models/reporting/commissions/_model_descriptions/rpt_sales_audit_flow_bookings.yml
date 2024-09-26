@@ -1,0 +1,156 @@
+version: 2
+models:
+  - name: rpt_sales_audit_flow_bookings
+    config:
+      group: sales
+    description: |
+      Model contains the audit flow information from mysales for bookings
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_sales_audit_flow_bookings__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uid
+        description: |
+          {{ doc("rpt_sales_audit_flow_bookings__uid") }}
+
+      - name: adjustment_type
+        description: |
+          {{ doc("rpt_sales_audit_flow_bookings__adjustment_type") }}
+
+      - name: request_created_at
+        description: |
+          {{ doc("rpt_sales_audit_flow_bookings__request_created_at") }}
+
+      - name: is_product_credit_eligible
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__is_product_credit_eligible") }}
+
+      - name: is_signed
+
+      - name: is_closed_won
+
+      - name: is_synced
+
+      - name: is_payment_initiated
+
+      - name: has_valid_contract
+
+      - name: crediting_month
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__crediting_month") }}
+
+      - name: account_id
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__organization_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__company_name") }}
+
+      - name: opportunity_id
+
+      - name: opportunity_stage
+
+      - name: credited_owner_type
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_type") }}
+
+      - name: original_credited_owner_id
+        description: |
+          {{ doc("rpt_sales_audit_flow_bookings__original_credited_owner_id") }}
+
+      - name: product_name_sfdc
+
+      - name: product_code
+
+      - name: product_category_comp
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__product_category_comp") }}
+
+      - name: primary_product_code
+
+      - name: product_credit_type
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__product_credit_type") }}
+
+      - name: is_product_sor
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__is_product_sor") }}
+
+      - name: signed_date
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__signed_date") }}
+
+      - name: year_1
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__year_1") }}
+
+      - name: year_2
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__year_2") }}
+
+      - name: year_3
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__year_3") }}
+
+      - name: year_4
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__year_4") }}
+
+      - name: year_5
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__year_5") }}
+
+      - name: total_commitment_usd
+        description: |
+          {{ doc("rpt_sales_audit_flow_bookings__total_commitment_usd") }}
+
+      - name: segment
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__segment") }}
+
+      - name: region
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__sub_region") }}
+
+      - name: credited_owner_team
+
+      - name: credited_owner_name
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_name") }}
+
+      - name: credited_owner_email
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_email") }}
+
+      - name: credited_owner_manager
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_manager_sfdc") }}
+
+      - name: credited_owner_manager_email_deelhr
+        description: |
+          {{ doc("rpt_sales_crediting_bookings__credited_owner_manager_email_deelhr") }}
+
+      - name: snapshot_date
+        description: |
+          {{ doc("rpt_sales_audit_flow_bookings__snapshot_date") }}
+
+      - name: is_live
+        description: |
+          {{ doc("rpt_sales_audit_flow_bookings__is_live") }}
+
+      - name: is_audit_override
+        description: |
+          {{ doc("rpt_sales_audit_flow_bookings__is_audit_override") }}

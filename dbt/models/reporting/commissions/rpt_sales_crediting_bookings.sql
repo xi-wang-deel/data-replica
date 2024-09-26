@@ -20,6 +20,8 @@ rpt_sales_crediting_bookings_original_daily as (select * from {{ ref('rpt_sales_
 
 rpt_credit_owner_meta as (select * from {{ ref('rpt_credit_owner_meta_daily') }}),
 
+audit_requests_flow as (select * from {{ ref('rpt_sales_audit_flow_bookings') }}),
+
 override_mapped_audit_log_bookings as (select * from {{ ref('stg_google_sheets_deel__override_mapped_audit_log_bookings') }}),
 
 sales_crediting_bookings_frozen as ( -- Get the snapshot of each month on the 3 business day of the following month
@@ -199,7 +201,69 @@ pre_audit as (
     from sales_crediting_bookings
 ),
 
-audit_overrides as (
+audit_flow_adjustments as (
+    select
+        pre.uid,
+        coalesce(post.is_credited, pre.is_credited) as is_credited,
+        coalesce(post.is_superseding, pre.is_superseding) as is_superseding,
+        coalesce(post.is_product_credit_eligible, pre.is_product_credit_eligible) as is_product_credit_eligible,
+        coalesce(post.is_signed, pre.is_signed) as is_signed,
+        coalesce(post.is_closed_won, pre.is_closed_won) as is_closed_won,
+        coalesce(post.is_synced, pre.is_synced) as is_synced,
+        coalesce(post.is_payment_initiated, pre.is_payment_initiated) as is_payment_initiated,
+        coalesce(post.has_valid_contract, pre.has_valid_contract) as has_valid_contract,
+        coalesce(post.crediting_month, pre.crediting_month) as crediting_month,
+        coalesce(post.account_id, pre.account_id) as account_id,
+        coalesce(post.organization_id, pre.organization_id) as organization_id,
+        coalesce(post.company_name, pre.company_name) as company_name,
+        pre.opportunity_id,
+        pre.opportunity_stage,
+        pre.quote_number,
+        pre.quote_status,
+        pre.prepaid_contract_ids,
+        coalesce(post.credited_owner_type, pre.crediting_owner_type) as crediting_owner_type,
+        coalesce(post.original_credited_owner_id, pre.original_credited_owner_id) as original_credited_owner_id,
+        pre.quote_payment_frequency,
+        pre.quote_agreement_term,
+        coalesce(post.product_name_sfdc, pre.product_name_sfdc) as product_name_sfdc,
+        coalesce(post.product_code, pre.product_code) as product_code,
+        coalesce(post.primary_product_code, pre.primary_product_code) as primary_product_code,
+        coalesce(post.product_category_comp, pre.product_category_comp) as product_category_comp,
+        coalesce(post.product_credit_type, pre.product_credit_type) as product_credit_type,
+        coalesce(post.is_product_sor, pre.is_product_sor) as is_product_sor,
+        pre.closed_won_date,
+        coalesce(post.signed_date, pre.signed_date) as signed_date,
+        pre.first_contract_created_date,
+        coalesce(post.first_payment_date, pre.first_payment_date) as first_payment_date,
+        coalesce(post.credit_at_date, pre.credit_at) as credit_at,
+        coalesce(post.year_1, pre.year_1) as year_1,
+        coalesce(post.year_2, pre.year_2) as year_2,
+        coalesce(post.year_3, pre.year_3) as year_3,
+        coalesce(post.year_4, pre.year_4) as year_4,
+        coalesce(post.year_5, pre.year_5) as year_5,
+        coalesce(post.total_commitment_usd, pre.total_commitment_usd) as total_commitment_usd,
+        coalesce(post.prior_commitment_usd, pre.prior_commitment_usd) as prior_commitment_usd,
+        coalesce(post.incremental_commitment_usd, pre.incremental_commitment_usd) as incremental_commitment_usd,
+        coalesce(post.segment, pre.segment) as segment,
+        coalesce(post.region, pre.region) as region,
+        coalesce(post.sub_region, pre.sub_region) as sub_region,
+        coalesce(post.credited_owner_team, pre.credited_owner_team) as credited_owner_team,
+        coalesce(post.credited_owner_name, pre.credited_owner_name) as credited_owner_name,
+        coalesce(post.credited_owner_email, pre.credited_owner_email) as credited_owner_email,
+        coalesce(post.credited_owner_manager, pre.credited_owner_manager) as credited_owner_manager,
+        coalesce(post.credited_owner_manager_email_deelhr, pre.credited_owner_manager_email_deelhr) as credited_owner_manager_email_deelhr,
+        coalesce(post.credited_owner_job_title, pre.credited_owner_job_title) as credited_owner_job_title,
+        coalesce(post.snapshot_date, pre.snapshot_date) as snapshot_date,
+        coalesce(post.is_live, pre.is_live) as is_live,
+        coalesce(post.is_audit_override, pre.is_audit_override) as is_audit_override,
+        null as audit_file_row -- keeping this in so we can track the rows added in the googlesheet e.g. 50:50 splits
+    from pre_audit as pre
+        full outer join audit_requests_flow as post
+            on pre.uid = post.uid
+    where post.adjustment_type in ('overwrite', 'addition') or post.adjustment_type is null
+),
+
+google_sheet_overrides as (
     select
         la.uid,
         coalesce(la.is_credited, true) as is_credited,
@@ -269,9 +333,9 @@ audit_overrides as (
 
 
 unified as (
-    select * from pre_audit
+    select * from audit_flow_adjustments
     union all
-    select * from audit_overrides
+    select * from google_sheet_overrides
 ),
 
 final as (

@@ -16,11 +16,15 @@ models:
 
       - name: topic
         description: |
-          {{ doc("int_my_sales_audit_requests__topic") }}
+          {{ doc("stg_deel_public__my_sales_snowflake_audits__topic") }}
+
+      - name: adjustment_type
+        description: |
+          {{ doc("stg_deel_public__my_sales_snowflake_audits__adjustment_type") }}
 
       - name: request_created_at
         description: |
-          {{ doc("int_my_sales_audit_requests__request_created_at") }}
+          {{ doc("stg_deel_public__my_sales_snowflake_audits__request_created_at") }}
 
       - name: organization_id
         description: |
@@ -34,9 +38,9 @@ models:
         description: |
           {{ doc("int_my_sales_audit_requests__credited_arr") }}
 
-      - name: contract_category
+      - name: crediting_value_rule
         description: |
-          {{ doc("int_my_sales_audit_requests__contract_category") }}
+          {{ doc("int_my_sales_audit_requests__crediting_value_rule") }}
 
       - name: crediting_month
         description: |

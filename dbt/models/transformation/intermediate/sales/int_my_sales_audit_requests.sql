@@ -6,6 +6,12 @@
     tags = ['hourly']
 ) }}
 
+{% set fields_changed = ["crediting_value_rule", "organization_id", 
+"credited_arr", "credit_at", "product_credit_type", 
+"credited_owner_email", "first_payment_date", "credited_owner_type",
+"signed_date", "product_name_sfdc", "year_1", "year_2", "year_3", "year_4", "year_5"] %}
+
+
 with flattened_raw_audits as (
     select
         ra.topic,
@@ -39,14 +45,10 @@ final as (
         topic,
         adjustment_type,
         max(request_created_at) as request_created_at,
-        max(case when field_changed = 'crediting_value_rule' then value_changed end) as crediting_value_rule,
-        max(case when field_changed = 'organization_id' then value_changed end) as organization_id,
-        max(case when field_changed = 'credited_arr' then value_changed end) as credited_arr,
-        --  max(case when field_changed = 'crediting_month' then value_changed end) as crediting_month, -- will be added in later
-        --  max(case when field_changed = 'credit_at' then value_changed end) as credit_at,
-        max(case when field_changed = 'crediting_role' then value_changed end) as crediting_role,
-        max(case when field_changed in ('crediting_status', 'credit_status') then value_changed end) as crediting_status,
-        max(case when field_changed = 'credited_owner_email' then value_changed end) as credited_owner_email
+        {% for field_changed in fields_changed %}
+            max(case when field_changed = '{{ field_changed }}' then value_changed end) as {{ field_changed }},
+        {% endfor %}
+        max(case when field_changed in ('credit_status', 'crediting_status') then value_changed end) as crediting_status -- this is singled out due to the duplicated column names in the UI. Will be removed once this is fixed
     from dedupe_overwrites
     where dedupe_row_number = 1 -- only taking the latest approved request
     group by all

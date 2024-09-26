@@ -25,12 +25,6 @@ deelhr_static as ( -- CTE to get Deel workers name, email and manager ifnormatio
     qualify row_number() over (partition by hp.work_email order by hp.created_at desc) = 1
 ),
 
-deduped_owner_meta as ( -- Deduplicates Owner meta mapping to email level
-    select *
-    from {{ ref('rpt_credit_owner_meta_daily') }}
-    qualify row_number() over (partition by partition_date, owner_email order by credited_owner_job_title, user_id) = 1
-),
-
 final as (
 
     select
@@ -73,7 +67,7 @@ final as (
                 do.account_id = ad.account_id
                 and credit_at = ad.date
 
-        left join deduped_owner_meta as om
+        left join {{ ref('rpt_credit_owner_meta_daily') }} as om
             on
                 pd.credited_owner_email = om.owner_email
                 and credit_at = om.partition_date

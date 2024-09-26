@@ -1,0 +1,134 @@
+-- rpt_sales_audit_flow_bookings.sql
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'commissions',
+    tags = ['hourly']
+) }}
+
+with deelhr_static as ( -- CTE to get Deel workers name, email and manager ifnormation
+    select distinct
+        hp.work_email,
+        manager_information.work_email as manager_email,
+        hps.job_title,
+        hp.first_name || ' ' || hp.last_name as worker_name,
+        manager_information.first_name || ' ' || manager_information.last_name as manager_name
+    from {{ ref('stg_deel_public__hris_profiles') }} as hp
+        left join {{ ref('stg_deel_public__hris_profile_static') }} as hps
+            on hp.hris_profile_id = hps.hris_profile_id
+        inner join {{ ref('stg_deel_public__hris_profiles') }} as manager_information
+            on hps.direct_manager_id = manager_information.hris_profile_id
+    where
+        hp.organization_id = 3536
+        and hp.work_email is not null
+    qualify row_number() over (partition by hp.work_email order by hp.created_at desc) = 1
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['ad.uid','ad.request_created_at', 'ad.organization_id', 'ad.credited_owner_email']) }} as unique_key,
+        ad.uid,
+        ad.adjustment_type,
+        ad.request_created_at,
+        true as is_credited,
+        false as is_superseding,
+        true as is_product_credit_eligible,
+        true as is_signed,
+        true as is_closed_won, -- could we get this from SF, do we need to? 
+        true as is_synced,
+        true as is_payment_initiated,
+        true as has_valid_contract,
+        to_varchar(
+            case
+                when not is_credited and ad.credited_owner_type = 'CORE'
+                    then greatest_ignore_nulls(ad.signed_date, ad.first_payment_date)
+                when ad.credited_owner_type = 'CORE'
+                    then ad.first_payment_date
+                when ad.credited_owner_type = 'SPECIALIST'
+                    then coalesce(ad.signed_date, current_date)
+            end,
+            'yyyy-MM'
+        ) as crediting_month,
+        do.account_id,
+        ad.organization_id,
+        coalesce(do.account_name, do.name) as company_name,
+        null as opportunity_id,
+        null as opportunity_stage,
+        null as quote_number,
+        null as quote_status,
+        null as prepaid_contract_ids,
+        ad.credited_owner_type,
+        om.user_id as original_credited_owner_id,
+        null as quote_payment_frequency,
+        null as quote_agreement_term,
+        ad.product_name_sfdc,
+        p.product_code,
+        pcm.product_category_comp,
+        pcm.primary_product_code,
+        ad.product_credit_type,
+        pcm.is_product_sor,
+        null as closed_won_date,
+        ad.signed_date,
+        null as first_contract_created_date,
+        ad.first_payment_date,
+        case
+            when ad.credited_owner_type = 'CORE' then ad.first_payment_date
+            when ad.credited_owner_type = 'SPECIALIST' then ad.signed_date
+        end as credit_at_date,
+        coalesce(
+            credit_at_date,
+            greatest_ignore_nulls(
+                ad.first_payment_date::date, -- Uses UTC date for join
+                ad.signed_date
+            )
+        )::date as owner_meta_date, -- Used to avoid null dates for the owner meta table join
+        ad.year_1,
+        ad.year_2,
+        ad.year_3,
+        ad.year_4,
+        ad.year_5,
+        (ad.year_1 + ad.year_2 + ad.year_3 + ad.year_4 + ad.year_5) as total_commitment_usd,
+        null as prior_commitment_usd,
+        null as incremental_commitment_usd,
+        om.segment,
+        om.region,
+        om.sub_region,
+
+        om.owner_team as credited_owner_team,
+        coalesce(om.owner_name, hr.worker_name) as credited_owner_name,
+        ad.credited_owner_email,
+        coalesce(om.owner_manager_sfdc, hr.manager_name) as credited_owner_manager,
+        coalesce(om.owner_current_manager_email_deelhr, hr.manager_email) as credited_owner_manager_email_deelhr,
+        coalesce(om.credited_owner_job_title, 'Not Defined') as credited_owner_job_title,
+        current_date as snapshot_date,
+        true as is_live,
+        true as is_audit_override,
+        null as audit_file_row
+
+    from {{ ref('int_my_sales_audit_requests') }} as ad
+        left join {{ ref('dim_organization') }} as do
+            on ad.organization_id = do.organization_id
+
+        left join {{ ref('rpt_account_attribution_daily') }} as aad
+            on
+                do.account_id = aad.account_id
+                and credit_at_date = aad.date
+
+        left join {{ ref('rpt_credit_owner_meta_daily') }} as om
+            on
+                ad.credited_owner_email = om.owner_email
+                and owner_meta_date = om.partition_date
+
+        left join deelhr_static as hr
+            on ad.credited_owner_email = hr.work_email
+
+        left join {{ ref('stg_salesforce_deel__product_info') }} as p -- needed to match the selection chosen in the front end with the product code
+            on ad.product_name_sfdc = p.product_name
+
+        left join {{ ref('business_units_product_code_mapping') }} as pcm
+            on p.product_code = pcm.domain_product_name
+
+    where ad.topic = 'Bookings'
+)
+
+select * from final

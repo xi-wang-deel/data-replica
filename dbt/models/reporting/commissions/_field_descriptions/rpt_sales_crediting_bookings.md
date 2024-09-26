@@ -148,3 +148,23 @@ True if the crediting event falls inside a crediting window extension exception
 {% docs rpt_sales_crediting_bookings__requested_exception_days %}
 Number of days requested for the crediting window extension exception
 {% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__is_superseding %}
+Boolean to indicate if the order form is superseeding another
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__product_credit_type %}
+Existing or cross sell
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__is_product_sor %}
+Boolean for whether the product is defined as system of record
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__product_category_comp %}
+The compensation specific product category
+{% enddocs %}
+
+{% docs rpt_sales_crediting_bookings__is_product_credit_eligible %}
+Boolean for whether the product is credited or not
+{% enddocs %}

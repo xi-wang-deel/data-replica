@@ -97,6 +97,8 @@ final as (
     from current_user_assignment as su
         left join deelhr_static as m
             on su.email = m.work_email
+    qualify row_number() over (partition by su.partition_date, su.email order by su.role, su.user_id) = 1
+
 )
 
 select * from final
