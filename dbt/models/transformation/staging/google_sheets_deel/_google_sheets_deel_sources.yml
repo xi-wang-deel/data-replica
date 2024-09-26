@@ -38,3 +38,4 @@ sources:
       - name: region_segment_product_revenue_targets
       - name: region_segment_new_logo_targets
       - name: ops_urgent_requests
+      - name: paygroup_managed_payroll_input

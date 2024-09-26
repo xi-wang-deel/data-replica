@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__paygroup_managed_payroll_input
+    config:
+      group: payroll
+    description: |
+      Ingestion of this sheet: 
+      https://docs.google.com/spreadsheets/d/1iLEpPLbTc0ryIklV8jllWljTlKQ0TuTj0a-fFUx_SF4/edit?gid=1048445877#gid=1048445877
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_managed_payroll_input__legal_entity_name") }}
+
+      - name: legal_entity_country
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_managed_payroll_input__legal_entity_country") }}
+
+      - name: company_group_name
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_managed_payroll_input__company_group_name") }}
+
+      - name: pyg_subsidiary
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_managed_payroll_input__pyg_subsidiary") }}
+
+      - name: count_payslips
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_managed_payroll_input__count_payslips") }}
+
+      - name: count_employees
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_managed_payroll_input__count_employees") }}
+
+      - name: month
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_managed_payroll_input__month") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("stg_google_sheets_deel__paygroup_managed_payroll_input__fivetran_synced_at") }}
+

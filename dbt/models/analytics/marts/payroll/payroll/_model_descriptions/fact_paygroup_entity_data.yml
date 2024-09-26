@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: fact_paygroup_entity_data
+    config:
+      group: payroll
+    description: |
+      Ingestion of this sheet: 
+      https://docs.google.com/spreadsheets/d/1iLEpPLbTc0ryIklV8jllWljTlKQ0TuTj0a-fFUx_SF4/edit?gid=1048445877#gid=1048445877
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("fact_paygroup_entity_data__legal_entity_name") }}
+
+      - name: legal_entity_country
+        description: |
+          {{ doc("fact_paygroup_entity_data__legal_entity_country") }}
+
+      - name: company_group_name
+        description: |
+          {{ doc("fact_paygroup_entity_data__company_group_name") }}
+
+      - name: pyg_subsidiary
+        description: |
+          {{ doc("fact_paygroup_entity_data__pyg_subsidiary") }}
+
+      - name: count_payslips
+        description: |
+          {{ doc("fact_paygroup_entity_data__count_payslips") }}
+
+      - name: count_employees
+        description: |
+          {{ doc("fact_paygroup_entity_data__count_employees") }}
+
+      - name: month
+        description: |
+          {{ doc("fact_paygroup_entity_data__month") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("fact_paygroup_entity_data__fivetran_synced_at") }}
+
