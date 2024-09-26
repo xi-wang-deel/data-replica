@@ -84,6 +84,14 @@ models:
         description: |
           {{ doc("export_gainsight_organizations__count_days_ic_outstanding") }}
 
+      - name: count_days_gp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_gp_outstanding") }}
+
+      - name: count_invoices_peo_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_peo_outstanding") }}
+
       - name: company_size
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_company_size") }}

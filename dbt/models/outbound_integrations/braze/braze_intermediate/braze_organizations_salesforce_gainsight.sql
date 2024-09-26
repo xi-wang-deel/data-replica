@@ -114,7 +114,9 @@ gainsight_invoices as (
         count_invoices_gp_pending,
         count_invoices_eor_outstanding,
         count_invoices_ic_pending,
-        count_days_ic_outstanding
+        count_days_ic_outstanding,
+        count_days_gp_outstanding,
+        count_invoices_peo_outstanding
     from gainsight_organizations
 ),
 
