@@ -5,7 +5,3 @@ apache-airflow-providers-amazon==8.16.0
 python-dotenv==1.0.0
 nltk==3.8.1
 slack_bolt==1.20.1
-
-#ML Dependencies
-openai==1.47.1
-neuralprophet==0.9.0
