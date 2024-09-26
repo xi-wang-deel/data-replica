@@ -73,6 +73,18 @@ view: deel_hr_workflow_triggers {
     description: ""
   }
 
+  dimension: display_name {
+    type: string
+    sql: ${TABLE}.display_name ;;
+    description: "the name of the specific trigger that is selected and triggered"
+  }
+
+  dimension: condition_mapping {
+    type: string
+    sql: ${TABLE}.condition_mapping ;;
+    description: "the condition chosed when selecting a specific trigger"
+  }
+
   dimension: parameters {
     type: string
     sql: ${TABLE}.parameters ;;
