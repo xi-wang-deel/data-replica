@@ -59,7 +59,7 @@
   owner: data_platform
   type: send_query_results_loop
   schedule_interval: '0 10 * * 1'
-  channel: C06E8Q1SF1R
+  channel: C0514AZSN9Z
   message: |
     A dbt model owned by your group showed a increase in model run-time last week. Please review the performance and report back any possible improvements.
     cc: <!subteam^S06H6R3UG7K>
