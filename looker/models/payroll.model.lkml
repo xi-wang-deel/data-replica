@@ -999,6 +999,14 @@ explore: fact_payroll_cycles {
       dim_entity_assignments.entity_assignment_updated_at_month]
   }
 
+  join: dim_country {
+    view_label: "Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.country_code} = ${dim_country.alpha_2} ;;
+    fields: [dim_country.country]
+  }
+
 }
 
 explore: dim_gp_countries {
