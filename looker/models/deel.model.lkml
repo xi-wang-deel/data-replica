@@ -102,15 +102,12 @@ explore: contracts_activity {
     filters: [contracts_activity.is_active_on_date: "yes"]
   }
   from: fact_contracts_activity
-  join: derived_active_entity_count {
-    type: left_outer
-    sql_on: ${contracts_activity.eor_name} = ${derived_active_entity_count.eor_name} ;;
-    relationship: many_to_one
-  }
+  view_label: "» Contracts Activity"
+
   join: employment_country {
     from: dim_country
     type: left_outer
-    sql_on: ${contracts_activity.employment_country} = ${employment_country.alpha_2} ;;
+    sql_on: ${contracts_activity.eor_employment_country} = ${employment_country.alpha_2} ;;
     relationship: many_to_one
   }
   join: organization {
@@ -141,7 +138,7 @@ explore: contracts_activity {
     from: dim_profile
     type: left_outer
     relationship: many_to_one
-    sql_on: ${contracts_activity.contractor_profile_id} = ${contractor.profile_id} ;;
+    sql_on: ${contracts_activity.worker_profile_id} = ${contractor.profile_id} ;;
   }
   join: dim_eor_contracts {
     from: dim_eor_contracts

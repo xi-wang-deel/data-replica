@@ -1,6 +1,6 @@
-include: "/looker/views/dbt_contracts/base/fact_contracts_activity_new.view.lkml"
+include: "/looker/views/dbt_contracts/base/fact_contracts_activity.view.lkml"
 
-view: +fact_contracts_activity_new {
+view: +fact_contracts_activity {
 
 
 ##################
@@ -89,46 +89,10 @@ view: +fact_contracts_activity_new {
     sql: concat(${date_raw}, ${contract_id}) ;;
   }
 
-  # rename to is_worker_remote or remove if possible
-  dimension: is_remote {
+  dimension: is_worker_remote {
     type: yesno
     group_label: "Worker fields"
     sql: ${country} != ${hiring_country} ;;
-  }
-
-  #remove as redundant
-  dimension: is_start_date {
-    type: yesno
-    group_label: "Contract Core Info"
-    sql: date_trunc('month', ${date_raw}) = date_trunc('month', {% parameter timeframe_start_date %}) ;;
-  }
-
-  #remove as redundant
-  dimension: is_end_date {
-    type: yesno
-    group_label: "Contract Core Info"
-    sql: date_trunc('month', ${date_raw}) = date_trunc('month',{% parameter timeframe_end_date %}) ;;
-  }
-
-  #remove as redundant
-  dimension: is_between_start_end_date {
-    type: yesno
-    group_label: "Contract Core Info"
-    sql: ${date_raw} between date_trunc('month', {% parameter timeframe_start_date %}) and last_day({% parameter timeframe_end_date %}) ;;
-  }
-
-  #remove as redundant
-  dimension: is_new {
-    type: yesno
-    group_label: "Contract Core Info"
-    sql: ${first_work_date_date} = ${date_raw} ;;
-  }
-
-  #remove as redundant
-  dimension: is_ending {
-    type: yesno
-    group_label: "Contract Core Info"
-    sql: ${end_date_date} = ${date_raw} ;;
   }
 
 

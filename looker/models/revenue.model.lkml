@@ -217,7 +217,7 @@ explore: revenues {
 
   join: contracts_activity {
     from: fact_contracts_activity
-    fields: [contracts_activity.is_contract_payable_current_month]
+    fields: [contracts_activity.ic_is_contract_payable_current_month]
     type: left_outer
     relationship: many_to_one
     sql_on: ${revenues.contract_id} = ${contracts_activity.contract_id} ;;
