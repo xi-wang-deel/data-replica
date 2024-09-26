@@ -1,4 +1,3 @@
-import sys
 import logging
 
 from airflow.decorators import dag, task
@@ -8,10 +7,7 @@ from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.aws_utils import Secrets
 
 from ml.config import dag_default_args, tags
-
-sys.path.append("dags/external_packages/ai/projects/contractors_withdrawal_forecast")
-
-from src.infer import Infer  # noqa: E402
+from ml.contractors_withdrawal_forecast.infer import Infer
 
 snowflake_connection = Connection.get_connection_from_secrets("snowflake_conn")
 snowflake_connection_extras = snowflake_connection.extra_dejson
