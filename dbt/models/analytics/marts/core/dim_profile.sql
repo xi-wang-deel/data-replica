@@ -1,4 +1,4 @@
--- dim_profile.sql
+-- dim_profile
 
 {{ config(
     materialized = 'table',

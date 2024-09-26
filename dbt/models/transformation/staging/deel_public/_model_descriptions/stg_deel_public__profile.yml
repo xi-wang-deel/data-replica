@@ -4,6 +4,8 @@ models:
   - name: stg_deel_public__profile
     config:
       group: data_platform
+      contract:
+        enforced: true
     description: |
       
       DEV Owner: Platform Engineering      
@@ -14,6 +16,7 @@ models:
       - name: profile_id
         description: |
           {{ doc("stg_deel_public__profile__profile_id") }}
+        data_type: int
         data_tests:
           - unique
           - not_null
@@ -21,307 +24,396 @@ models:
       - name: profile_uuid
         description: |
           {{ doc("stg_deel_public__profile__profile_uuid") }}
+        data_type: string
 
       - name: user_id
         description: |
           {{ doc("stg_deel_public__profile__user_id") }}
+        data_type: int
 
       - name: employee_external_id
         description: |
           {{ doc("stg_deel_public__profile__employee_external_id") }}
+        data_type: string
 
       - name: team_id
         description: |
           {{ doc("stg_deel_public__profile__team_id") }}
+        data_type: int
 
       - name: last_team_id
         description: |
           {{ doc("stg_deel_public__profile__last_team_id") }}
+        data_type: int
 
       - name: last_organization_id
         description: |
           {{ doc("stg_deel_public__profile__last_organization_id") }}
+        data_type: int
 
       - name: company_id
         description: |
           {{ doc("stg_deel_public__profile__company_id") }}
+        data_type: int
 
       - name: address_id
         description: |
           {{ doc("stg_deel_public__profile__address_id") }}
+        data_type: int
 
       - name: stripe_customer_id
         description: |
           {{ doc("stg_deel_public__profile__stripe_customer_id") }}
+        data_type: string
+
+      - name: icp_id
+        data_type: int
 
       - name: stripe_gb_customer_id
         description: |
           {{ doc("stg_deel_public__profile__stripe_gb_customer_id") }}
+        data_type: string
 
       - name: pow_requirement_id
         description: |
           {{ doc("stg_deel_public__profile__pow_requirement_id") }}
+        data_type: variant
 
       - name: first_name
         description: |
           {{ doc("stg_deel_public__profile__first_name") }}
+        data_type: string
 
       - name: middle_name
         description: |
           {{ doc("stg_deel_public__profile__middle_name") }}
+        data_type: string
 
       - name: last_name
         description: |
           {{ doc("stg_deel_public__profile__last_name") }}
+        data_type: string
 
       - name: name_generated
         description: |
           {{ doc("stg_deel_public__profile__name_generated") }}
+        data_type: string
 
       - name: name
         description: |
           {{ doc("stg_deel_public__profile__name") }}
+        data_type: string
 
       - name: email
         description: |
           {{ doc("stg_deel_public__profile__email") }}
+        data_type: string
 
       - name: domain
         description: |
           {{ doc("stg_deel_public__profile__domain") }}
+        data_type: string
 
       - name: domain_type
         description: |
           {{ doc("stg_deel_public__profile__domain_type") }}
+        data_type: string
 
       - name: profile_type
         description: |
           {{ doc("stg_deel_public__profile__profile_type") }}
+        data_type: string
 
       - name: pic_url
         description: |
           {{ doc("stg_deel_public__profile__pic_url") }}
+        data_type: string
 
       - name: phone_number
         description: |
           {{ doc("stg_deel_public__profile__phone_number") }}
+        data_type: string
 
       - name: job_title
         description: |
           {{ doc("stg_deel_public__profile__job_title") }}
+        data_type: string
 
       - name: username
         description: |
           {{ doc("stg_deel_public__profile__username") }}
+        data_type: string
 
       - name: signature
         description: |
           {{ doc("stg_deel_public__profile__signature") }}
+        data_type: string
 
       - name: timezone
         description: |
           {{ doc("stg_deel_public__profile__timezone") }}
+        data_type: string
 
       - name: currency
         description: |
           {{ doc("stg_deel_public__profile__currency") }}
+        data_type: string
 
       - name: citizen_country
         description: |
           {{ doc("stg_deel_public__profile__citizen_country") }}
+        data_type: string
 
       - name: flags
         description: |
           {{ doc("stg_deel_public__profile__flags") }}
+        data_type: int
 
       - name: signature_url
         description: |
           {{ doc("stg_deel_public__profile__signature_url") }}
+        data_type: string
 
       - name: invitation_message
         description: |
           {{ doc("stg_deel_public__profile__invitation_message") }}
+        data_type: string
 
       - name: advance_approval_type
         description: |
           {{ doc("stg_deel_public__profile__advance_approval_type") }}
+        data_type: string
 
       - name: current_onboarding_step
         description: |
           {{ doc("stg_deel_public__profile__current_onboarding_step") }}
+        data_type: string
 
       - name: first_time_invoice_review_status
         description: |
           {{ doc("stg_deel_public__profile__first_time_invoice_review_status") }}
+        data_type: string
 
       - name: country
         description: |
           {{ doc("stg_deel_public__profile__country") }}
+        data_type: string
 
       - name: kyc
         description: |
           {{ doc("stg_deel_public__profile__kyc") }}
+        data_type: string
 
       - name: age
         description: |
           {{ doc("stg_deel_public__profile__age") }}
+        data_type: int
 
       - name: age_bracket
         description: |
           {{ doc("stg_deel_public__profile__age_bracket") }}
+        data_type: string
 
       - name: age_bracket_year
         description: |
           {{ doc("stg_deel_public__profile__age_bracket_year") }}
+        data_type: string
 
       - name: residential_country
         description: |
           {{ doc("stg_deel_public__profile__residential_country") }}
+        data_type: string
 
       - name: tax_residence_country
         description: |
           {{ doc("stg_deel_public__profile__tax_residence_country") }}
+        data_type: string
 
       - name: residential_province
         description: |
           {{ doc("stg_deel_public__profile__residential_province") }}
+        data_type: string
 
       - name: city
         description: |
           {{ doc("stg_deel_public__profile__city") }}
+        data_type: string
 
       - name: street
         description: |
           {{ doc("stg_deel_public__profile__street") }}
+        data_type: string
 
       - name: zip
         description: |
           {{ doc("stg_deel_public__profile__zip") }}
+        data_type: string
 
       - name: legal_company_name
         description: |
           {{ doc("stg_deel_public__profile__legal_company_name") }}
+        data_type: string
 
       - name: company_country
         description: |
           {{ doc("stg_deel_public__profile__company_country") }}
+        data_type: string
 
       - name: company_province
         description: |
           {{ doc("stg_deel_public__profile__company_province") }}
+        data_type: string
 
       - name: company_city
         description: |
           {{ doc("stg_deel_public__profile__company_city") }}
+        data_type: string
 
       - name: company_zip
         description: |
           {{ doc("stg_deel_public__profile__company_zip") }}
+        data_type: string
 
       - name: company_street
         description: |
           {{ doc("stg_deel_public__profile__company_street") }}
+        data_type: string
 
       - name: company_timezone
         description: |
           {{ doc("stg_deel_public__profile__company_timezone") }}
+        data_type: string
 
       - name: company_type
         description: |
           {{ doc("stg_deel_public__profile__company_type") }}
+        data_type: string
 
       - name: company_tax_id
         description: |
           {{ doc("stg_deel_public__profile__company_tax_id") }}
+        data_type: string
 
       - name: company_personal_citizen
         description: |
           {{ doc("stg_deel_public__profile__company_personal_citizen") }}
+        data_type: string
 
       - name: company_personal_id_type
         description: |
           {{ doc("stg_deel_public__profile__company_personal_id_type") }}
+        data_type: string
 
       - name: company_personal_id
         description: |
           {{ doc("stg_deel_public__profile__company_personal_id") }}
+        data_type: string
 
       - name: deel_fee_percent
         description: |
           {{ doc("stg_deel_public__profile__deel_fee_percent") }}
+        data_type: int
 
       - name: is_eor
         description: |
           {{ doc("stg_deel_public__profile__is_eor") }}
+        data_type: boolean
 
       - name: is_auto_withdraw_enabled
         description: |
           {{ doc("stg_deel_public__profile__is_auto_withdraw_enabled") }}
+        data_type: boolean
 
       - name: is_auto_pay_enabled
         description: |
           {{ doc("stg_deel_public__profile__is_auto_pay_enabled") }}
+        data_type: boolean
 
       - name: is_own_shareholder
         description: |
           {{ doc("stg_deel_public__profile__is_own_shareholder") }}
+        data_type: boolean
 
       - name: has_auto_approve_withdrawal
         description: |
           {{ doc("stg_deel_public__profile__has_auto_approve_withdrawal") }}
+        data_type: boolean
 
       - name: is_compliance_review_confirmed
         description: |
           {{ doc("stg_deel_public__profile__is_compliance_review_confirmed") }}
+        data_type: boolean
 
       - name: is_employee
         description: |
           {{ doc("stg_deel_public__profile__is_employee") }}
+        data_type: boolean
 
       - name: has_company
         description: |
           {{ doc("stg_deel_public__profile__has_company") }}
+        data_type: boolean
 
       - name: is_hris_beta_flag
         description: |
           {{ doc("stg_deel_public__profile__is_hris_beta_flag") }}
+        data_type: boolean
+
+      - name: has_accepted_get_hired_program
+        data_type: boolean
 
       - name: current_onboarding_step_date
         description: |
           {{ doc("stg_deel_public__profile__current_onboarding_step_date") }}
+        data_type: timestamp_tz
 
       - name: birth_date
         description: |
           {{ doc("stg_deel_public__profile__birth_date") }}
+        data_type: timestamp_ntz
 
       - name: pow_expiration_date
         description: |
           {{ doc("stg_deel_public__profile__pow_expiration_date") }}
+        data_type: timestamp_ntz
 
       - name: last_login
         description: |
           {{ doc("stg_deel_public__profile__last_login") }}
+        data_type: timestamp_tz
 
       - name: created_at
         description: |
           {{ doc("stg_deel_public__profile__created_at") }}
+        data_type: timestamp_ntz
 
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__profile__updated_at") }}
+        data_type: timestamp_tz
 
       - name: archived_at
         description: |
           {{ doc("stg_deel_public__profile__archived_at") }}
+        data_type: timestamp_tz
+
+      - name: _fivetran_synced
+        data_type: timestamp_tz
+
+      - name: _fivetran_deleted
+        data_type: boolean
 
       - name: dashboard
         description: |
           {{ doc("stg_deel_public__profile__dashboard") }}
+        data_type: variant
 
       - name: company_data
         description: |
           {{ doc("stg_deel_public__profile__company_data") }}
+        data_type: variant
 
       - name: data
         description: |
           {{ doc("stg_deel_public__profile__data") }}
+        data_type: variant

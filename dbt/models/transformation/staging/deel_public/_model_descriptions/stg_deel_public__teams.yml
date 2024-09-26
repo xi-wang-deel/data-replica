@@ -4,7 +4,11 @@ models:
   - name: stg_deel_public__teams
     config:
       group: data_platform
+      contract:
+        enforced: true
     description: |     
+
+      DEV Owner: Platform Engineering      
 
       This model is for staging the records from the deel_public.teams source.
 
@@ -14,7 +18,54 @@ models:
         data_tests:
           - unique
           - not_null
+        data_type: int
+
+      - name: company_id
+        data_type: int
+
+      - name: organization_id
+        data_type: int
+
+      - name: owner_id
+        data_type: int
+
+      - name: legal_entity_id
+        data_type: int
+
+      - name: name
+        data_type: string
+
+      - name: country
+        data_type: string
+
+      - name: pic_url
+        data_type: string
+
+      - name: deel_fee_percent
+        data_type: int
+
+      - name: invoicereviewdays
+        data_type: int
+
+      - name: is_deel_shield
+        data_type: boolean
+
+      - name: is_auto_pay_enabled
+        data_type: boolean
 
       - name: is_hris_approve_enabled
         description: |
           {{ doc("stg_deel_public__teams__is_hris_approve_enabled") }}
+        data_type: boolean
+
+      - name: created_at
+        data_type: timestamp_tz
+
+      - name: updated_at
+        data_type: timestamp_tz
+
+      - name: _fivetran_synced
+        data_type: timestamp_tz
+
+      - name: company
+        data_type: variant

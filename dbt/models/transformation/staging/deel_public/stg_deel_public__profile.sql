@@ -1,4 +1,4 @@
--- stg_deel_public__profile.sql
+-- stg_deel_public__profile
 
 {{
   config(

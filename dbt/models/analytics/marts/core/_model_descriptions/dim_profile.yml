@@ -26,7 +26,7 @@ models:
           e.g. a department or smaller - a team within a department. Up to managers to decide how they want to divide up their people"
 
       - name: profile_type
-        description: "The type of the profile - currently we have client, contractor, direct_employee, icp. EORs are define by column is_employee"
+        description: "The type of the profile - currently we have client, contractor, direct_employee, icp. EORs are defined by column is_employee"
 
       - name: is_employee
         description: "True/False - If the profile is an employee (EOR)"
@@ -38,10 +38,10 @@ models:
         description: "Email of the profile"
 
       - name: domain
-        description: "domain of the email of the profile"
+        description: "Domain of the email of the profile"
 
       - name: domain_type
-        description: "Is the domain professional of private."
+        description: "Is the domain professional or private."
         data_tests:
           - accepted_values:
               values: ["private_domain", "professional_domain"]
@@ -61,17 +61,27 @@ models:
       - name: is_compliance_review_confirmed
         description: "True/False - is the compliance review confirmed"
 
+      - name: first_time_invoice_review_status
+
+      - name: has_accepted_get_hired_program
+
       - name: last_organization_id
         description: "The id of the last organization of the profile"
+
+      - name: timezone
 
       - name: first_name
         description: "First name of the profile owner"
 
+      - name: middle_name
+
       - name: last_name
         description: "Last name of the profile owner"
 
+      - name: username
+
       - name: birth_date
-        description: "Birth data of the profile owner"
+        description: "Birth date of the profile owner"
 
       - name: age
         description: "Age of the profile owner"
@@ -79,11 +89,16 @@ models:
       - name: age_bracket
         description: "In which age diapason it falls into"
 
+      - name: age_bracket_year
+        description: ""
+
+      - name: citizen_country
+
       - name: residential_country
-        description: "Country code of residential country"
+
+      - name: tax_residence_country
 
       - name: residential_province
-        description: "Province code of residential province"
 
       - name: city
         description: "City of the profile registration"
@@ -100,113 +115,151 @@ models:
       - name: legal_company_name
         description: "Name of the legal company to which this profile belongs"
 
+      - name: company_country
+
+      - name: company_province
+
+      - name: company_city
+
+      - name: company_zip
+
+      - name: company_street
+
+      - name: company_timezone
+
+      - name: company_type
+        description: "Type of the company to which this profile belongs"
+
+      - name: company_tax_id
+        description: "Tax ID of the company"
+
+      - name: company_personal_citizen
+
+      - name: company_personal_id_type
+        description: "Type of personal ID for the company"
+
+      - name: company_personal_id
+        description: "Personal ID for the company"
+
       - name: is_auto_withdraw_enabled
-        description: |
-          {{ doc("stg_deel_public__profile__is_auto_withdraw_enabled") }}
+        description: "True/False - is automatic withdrawal enabled for the profile"
+
+      - name: is_deel_employee
+        description: "True/False - is the profile a Deel employee"
+
+      - name: last_saas_revenue_date
+        description: "The date of the last SaaS revenue entry"
 
       - name: is_churn
-        description: "True/False - if its a client profile and the last payment was made more than 2 months ago then it is considered churned"
+        description: "True/False - has the profile churned"
 
       - name: last_paid_invoice
-        description: "Timestamp of the last paid invoice (only consider type PAYMENT)"
+        description: "The date of the last paid invoice"
 
       - name: last_sf_contact_id
-        description: "Last salesforce contract id"
+        description: "Last Salesforce contact ID associated with the profile"
 
       - name: team_status
-        description: "The status of the team belonging. Accepted values are team_member, no_team, team_owner (manager)"
-        data_tests:
-          - accepted_values:
-              values: ["team_member", "no_team", "team_owner"]
+        description: "Current status of the team to which the profile belongs"
 
       - name: org_status
-        description: "The status of the organization belonging. Accepted values are org_member, org_owner, no_org"
-        data_tests:
-          - accepted_values:
-              values: ["org_member", "org_owner", "no_org"]
+        description: "Current status of the organization"
 
       - name: team_role_latest
-        description: |
-          {{ doc("deel_public__organization_profiles__team_role_latest") }}
+        description: "Latest role of the profile within the team"
 
       - name: org_role_latest
-        description: |
-          {{ doc("deel_public__organization_profiles__org_role_latest") }}
+        description: "Latest role of the profile within the organization"
 
       - name: last_login
-        description: "Last login of the profile in Deel's app"
+        description: "Timestamp of the last login"
 
       - name: is_opportunity_with_that_domain
-        description: ""
+        description: "True/False - is there an opportunity associated with the domain"
 
       - name: is_first_profile_with_domain
-        description: "True/False - checks if this is the first profile for this domain"
+        description: "True/False - is this the first profile created with this domain"
 
       - name: is_self_signup
-        description: "True/False - checks if the profile was self signed up. To be True, the check has to pass the following conditions domain_type = 'professional_domain' and team_status in ('no_team', 'team_owner') and org_status in ('no_org', 'org_owner') and is_opportunity_with_that_domain = false and is_first_profile_with_domain = true"
+        description: "True/False - did the profile sign up by themselves"
 
-      - name: card_user_id
-        description: "Deel card user id"
+      - name: days_from_dispute_to_cdd1_approval
+        description: "Number of days from dispute to CDD1 approval"
 
-      - name: is_deel_card_user
-        description: "Is the profile using a Deel card"
-
-      - name: got_deel_card_at
-        description: "Timestamp of when the profile got its Deel card"
-
-      - name: has_active_deel_card
-        description: "Does the profile have a Deel card and have at least one active Deel card"
-
-      - name: is_active_deel_card_user
-        description: "Does the profile have a Deel card, have at least one active Deel card, and at least one card transaction is approved"
-
-      - name: total_advances
-        description: "Total number of received advances for the profile"
-
-      - name: advance_user_type
-        description: "Type of the advance usage. Accepted values are : no advances, repeat (when multiple advances), one-time (got advance only once)"
-        data_tests:
-          - accepted_values:
-              values: ["no advances", "repeat", "one-time"]
-
-      - name: preferred_withdrawal_method
-        description: "The preferred method of withdrawal. Only for contractors"
-
-      - name: preferred_withdrawal_currency
-        description: "The currency of the preferred withdrawal. Only for contractors"
-
-      - name: total_contractor_uploaded_files
-        description: "Total number of uploaded files per contractor. Only for contractors"
-
-      - name: user_source_type
-        description: "Source of the user. Currently the source might be : referral and firstbase"
-        data_tests:
-          - accepted_values:
-              values: ["referral", "firstbase"]
-
-      - name: is_eligible_for_advance
-        description: "True if contractor is eligible for deel advance"
-
-      - name: engage_billing_status
-        description: "status of the billing situation of the engage plugin for a given company"
+      - name: cdd1_approval_date
+        description: "Date of CDD1 approval"
 
       - name: first_client_invoice_at
-        description: "The first instance when the user pays or gets paid through Deel"
+        description: "Timestamp of the first client invoice"
 
       - name: last_email_login_at
-        description: "Last login date per email"
+        description: "Timestamp of the last email login"
 
       - name: email_onboarded_at
-        description: "Date when an email started to use the platform or was deemed Onboarded"
+        description: "Timestamp of when the email was onboarded"
 
       - name: onboarding_status
-        description: |
-          {{ doc("int_profile__onboarding_status") }}
+        description: "Current status of onboarding for the profile"
+
+      - name: card_user_id
+        description: "User ID associated with the card"
+
+      - name: is_deel_card_user
+        description: "True/False - is the profile a Deel card user"
+
+      - name: got_deel_card_at
+        description: "Timestamp of when the Deel card was received"
+
+      - name: has_active_deel_card
+        description: "True/False - does the profile have an active Deel card"
+
+      - name: is_active_deel_card_user
+        description: "True/False - is the profile an active Deel card user"
+
+      - name: total_advances
+        description: "Total number of advances taken by the profile"
+
+      - name: advance_user_type
+        description: "Type of user for advances"
+
+      - name: preferred_withdrawal_method
+        description: "Preferred method for withdrawals"
+
+      - name: preferred_withdrawal_currency
+        description: "Preferred currency for withdrawals"
+
+      - name: total_contractor_uploaded_files
+        description: "Total files uploaded by the contractor"
+
+      - name: user_source_type
+        description: "Source type from which the user was onboarded"
+
+      - name: is_unsubscribed
+        description: "True/False - is the user unsubscribed"
+
+      - name: is_contractor_blocked
+        description: "True/False - is the contractor blocked"
+
+      - name: profile_blocked_at
+        description: "Timestamp when the profile was blocked"
+
+      - name: archived_at
+        description: "Timestamp when the profile was archived"
+
+      - name: employee_has_contractor_profile
+        description: "True/False - does the employee have a contractor profile"
+
+      - name: is_deel_community_user
+        description: "True/False - is the profile a Deel community user"
+
+      - name: is_deel_hr_enabled
+        description: "True/False - is HR enabled for Deel"
+
+      - name: is_global_payroll_enabled
+        description: "True/False - is global payroll enabled"
+
+      - name: is_eligible_for_advance
+        description: "True/False - is the profile eligible for advance"
 
       - name: profile_current_admin_tags
-        description: |
-          {{ doc("int_profile__profile_current_admin_tags") }}
-
-      - name: is_demo_profile
-        description: |
-          {{ doc("int_profile__is_demo_profile") }}
+        description: "Current admin tags associated with the profile"

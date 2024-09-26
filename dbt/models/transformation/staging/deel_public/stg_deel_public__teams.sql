@@ -1,4 +1,4 @@
--- stg_deel_public__teams.sql
+-- stg_deel_public__teams
 
 {{
   config(
