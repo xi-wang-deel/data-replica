@@ -54,7 +54,7 @@ load_payin_enriched as (
         sum(amount_usd) as amount_usd
     from {{ ref('ic_forecast_model_input_payin_enriched') }}
     where
-        created_at between dateadd(month, -18, current_date()) and dateadd('month', 3, dateadd(month, -18, current_date()))
+        created_at between dateadd(month, -6, date_trunc('month', current_date())) and date_trunc('month', current_date())
     group by all
 ),
 
