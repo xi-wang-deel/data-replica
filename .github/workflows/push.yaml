@@ -166,7 +166,20 @@ jobs:
           AWS_BUCKET_KEY_PATH: archives/adhoc_sql
       - name: sync dags
         run: |
-          aws s3 sync airflow/dags s3://deel-data/airflow/dags --delete
+          aws s3 sync airflow/dags s3://deel-data/airflow/dags --exclude "airflow/dags/external_packages/*" --delete
+      - name: sync external dependencies
+        run: |
+          AIRFLOW_EXTERNAL_PACKAGES_ROOT_PATH="airflow/dags/external_packages"
+          AIRFLOW_EXTERNAL_PACKAGES=$(<airflow/.external_packages) 
+
+          if [[ -z $AIRFLOW_EXTERNAL_PACKAGES ]]; then
+            echo "No external packages to move to S3. Skipping this Step."
+          else
+            for FILE in $AIRFLOW_EXTERNAL_PACKAGES; do
+              echo "Copying external dependency ${FILE} to S3"
+              aws s3 cp "$AIRFLOW_EXTERNAL_PACKAGES_ROOT_PATH/$FILE" s3://deel-data/airflow/dags/external_packages/$FILE --recursive
+            done;
+          fi;
   
       - name: sync modified DAGs and models
         env:
