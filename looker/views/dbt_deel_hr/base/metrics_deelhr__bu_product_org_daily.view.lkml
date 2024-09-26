@@ -259,6 +259,30 @@ view: metrics_deelhr__bu_product_org_daily {
     description: ""
   }
 
+  dimension: count_relationships_assigned {
+    type: number
+    sql: ${TABLE}.count_relationships_assigned ;;
+    description: "How many relationships were assigned to workers"
+  }
+
+  dimension: count_teams_created {
+    type: number
+    sql: ${TABLE}.count_teams_created ;;
+    description: "How many different teams the org has created"
+  }
+
+  dimension: has_org_structure_or_worker_relations_adopted {
+    type: yesno
+    sql: ${TABLE}.has_org_structure_or_worker_relations_adopted ;;
+    description: "Boolean for has the organization adopted the Org Structure or Relations Features"
+  }
+
+  dimension: has_majority_worker_relationships {
+    type: yesno
+    sql: ${TABLE}.has_majority_worker_relationships ;;
+    description: "Boolean for are the majority of the orgs workers assigned a relationship"
+  }
+
 #}
 
 ##################

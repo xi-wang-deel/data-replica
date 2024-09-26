@@ -172,6 +172,62 @@ measure: count_organizations_direct_employee_logged_in {
   filters: [are_direct_employees_logged_in_on_date: "Yes"]
 }
 
+  measure: count_organizations_relationships_structure_adopted {
+    group_label: "Deel HR Measures"
+    description: "Count of Organizations that have more than 50% of their workforce assigned to a relationship"
+    type: count_distinct
+    sql: case when ${has_org_structure_or_worker_relations_adopted} then ${organization_id} end;;
+  }
+
+  measure: count_organizations_relationships_assigned {
+    group_label: "Deel HR Measures"
+    description: "Count of Organizations that have more than 1 relationship created"
+    type: count_distinct
+    sql: case when ${count_relationships_assigned} > 1 then ${organization_id} end;;
+  }
+
+  measure: count_organizations_team_created {
+    group_label: "Deel HR Measures"
+    description: "Count of Organizations that have at least 1 team created"
+    type: count_distinct
+    sql: case when ${count_teams_created} > 0 then ${organization_id} end;;
+  }
+
+  measure: count_organizations_majority_worker_relationships {
+    group_label: "Deel HR Measures"
+    description: "Count of Organizations that have the majority of workers with an assigned relationship"
+    type: count_distinct
+    sql: case when ${has_majority_worker_relationships} then ${organization_id} end;;
+  }
+
+  measure: average_number_worker_relationships {
+    group_label: "Deel HR Measures"
+    description: "Average number of relationships created"
+    type: average
+    sql: ${count_relationships_assigned};;
+  }
+
+  measure: total_number_worker_relationships {
+    group_label: "Deel HR Measures"
+    description: "Total number of relationships created"
+    type: sum
+    sql: ${count_relationships_assigned};;
+  }
+
+  measure: average_number_teams {
+    group_label: "Deel HR Measures"
+    description: "Average number of teams created"
+    type: sum
+    sql: ${count_teams_created};;
+  }
+
+  measure: total_number_teams {
+    group_label: "Deel HR Measures"
+    description: "Total number of teams created"
+    type: sum
+    sql: ${count_teams_created};;
+  }
+
   measure: count_organizations_active {
     group_label: "General Measures"
     description: "Count of Organizations that were considered active (general active, not deel hr specific active) on date"
