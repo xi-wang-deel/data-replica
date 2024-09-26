@@ -206,7 +206,6 @@ with final as (
         contracts.worker_kyc,
         contracts.is_worker_invited,
         contracts.invited_worker_email,
-        contracts.worker_invited_at,
         contracts.worker_signature,
         contracts.worker_signed_at,
         contracts.worker_created_at,

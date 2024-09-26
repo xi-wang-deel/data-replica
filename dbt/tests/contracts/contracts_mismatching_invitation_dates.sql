@@ -30,7 +30,7 @@ contracts_filtered as (
 
 select
     coalesce(c.contract_id, act.contract_id, eor.contract_id, peo.deel_contract_id) as contract_id,
-    c.worker_invited_at,
+    c.invitation_date,
     act.invitation_date,
     eor.invitation_sent_at,
     peo.invitation_email_sent_at
@@ -45,8 +45,8 @@ where array_size(
         array_compact(
             array_distinct(
                 [
-                 coalesce(c.worker_invited_at::date, '2100-01-01'),
-                 iff(c.worker_invited_at between c.created_at::date
+                 coalesce(c.invitation_date::date, '2100-01-01'),
+                 iff(c.invitation_date between c.created_at::date
                     and least_ignore_nulls(c.termination_end_date, c.deactivated_at, current_date),
                     coalesce(act.invitation_date::date, '2100-01-01'), null),
                  iff(c.contract_type_main = 'eor', coalesce(eor.invitation_sent_at::date, '2100-01-01'), null),

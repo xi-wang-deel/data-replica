@@ -29,25 +29,23 @@ contract_milestone_details as (
     select
         c.contract_oid,
         c.contract_id,
-        mile.created_at,
-        mile.worker_signed_at,
-        mile.client_signed_at,
-        mile.first_work_date,
-        mile.last_work_date,
-        mile.activated_at,
-        mile.deactivated_at,
-        mile.actual_end_date,
-        mile.end_date,
-        mile.invitation_date,
-        mile.sign_up_date,
-        mile.additional_docs_submitted_date,
-        mile.compliance_docs_submitted_date,
-        mile.bank_details_completed_date,
-        date(least_ignore_nulls(c.created_at, mile.activated_at)) as custom_start_date,
-        date(greatest_ignore_nulls(c.termination_end_date, coalesce(mile.deactivated_at, current_date()))) as custom_end_date
+        c.created_at,
+        c.worker_signed_at,
+        c.client_signed_at,
+        c.start_date as first_work_date,
+        c.hris_termination_last_date_of_work as last_work_date,
+        c.activated_at,
+        c.deactivated_at,
+        c.actual_end_date,
+        c.end_date,
+        c.invitation_date,
+        c.sign_up_date,
+        c.additional_docs_submitted_date,
+        c.compliance_docs_submitted_date,
+        c.bank_details_completed_date,
+        date(least_ignore_nulls(c.created_at, c.activated_at)) as custom_start_date,
+        date(greatest_ignore_nulls(c.termination_end_date, coalesce(c.deactivated_at, current_date()))) as custom_end_date
     from {{ ref('int_contracts') }} as c
-        left join {{ ref('int_contract_milestone_dates') }} as mile
-            on c.contract_oid = mile.contract_oid
     where c.contract_type_main is not null
 ),
 

@@ -656,7 +656,6 @@ final as (
         worker_profiles.kyc as worker_kyc,
         coalesce(inv.invited_worker_email, contracts.invited_contractor_email) is not null as is_worker_invited,
         coalesce(inv.invited_worker_email, contracts.invited_contractor_email) as invited_worker_email,
-        inv.worker_invited_at,
         contracts.contractor_signature as worker_signature,
         coalesce(milestones.worker_signed_at, contracts.contractor_signed_at) as worker_signed_at,
         worker_profiles.created_at as worker_created_at,
