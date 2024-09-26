@@ -253,6 +253,7 @@ for script in "${test_scripts[@]}"; do
     fi
 done
 
+# run impact analysis script
 if [ "$run_impact_analysis" = true ]; then
     print_colored MAGENTA ""
     print_colored MAGENTA "Running dbt_ci_impact_analysis.py..."
@@ -261,10 +262,12 @@ if [ "$run_impact_analysis" = true ]; then
     echo "Full output of dbt_ci_impact_analysis.py:"
     echo "$output"
     if [ $exit_code -eq 0 ]; then
-        print_colored GREEN "Impact analysis config test passed."
+        print_colored YELLOW ""
+        print_colored YELLOW "Impact analysis test finished, see results above."
     else
         failed_tests+=("dbt_test/dbt_ci_impact_analysis.py")
-        print_colored RED "Impact analysis config test failed."
+        print_colored RED ""
+        print_colored RED "Impact analysis test failed."
     fi
 fi
 

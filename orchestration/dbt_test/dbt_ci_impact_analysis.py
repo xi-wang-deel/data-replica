@@ -1,6 +1,7 @@
 import os
 import pandas as pd
 import json
+import logging
 from jinja2 import Template
 from orchestration.utils.logging_utils import log
 from orchestration.utils.github_utils import comment_on_pr
@@ -55,6 +56,8 @@ def execute_snowflake_query(query, return_type="dataframe"):
     query (str): The SQL query to be executed.
     return_type (str, optional): Format of the result ("dataframe" or "array"). Default is "dataframe".
     """
+    logging.getLogger('snowflake.connector').setLevel(logging.ERROR)
+
     try:
         df = pd.DataFrame(execute_query(query=query, returns_results=True))
         if return_type == "array":
@@ -267,7 +270,7 @@ def run_impact_analysis(changed_models: list, model_arguments: list, is_ci: bool
             count_with_diff = len(columns_with_diff)
 
             base_message = (
-                f"\nModels being compared:\n"
+                f"\n\nModels being compared:\n"
                 f" - Original: {database}.{schema}.{model}\n"
                 f" - Modified: {dynamic_db}.{schema}.{model}\n\n"
                 f"Total columns that match: {count_matched}\n"
