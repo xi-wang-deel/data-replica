@@ -98,6 +98,7 @@ for dbt_run in dbt_configs:
             task_id="fivetran_refresh",
             fivetran_conn_id="fivetran_conn",
             connector_id=connector_id,
+            on_failure_callback=slack.send_task_failure_alert,
             deferrable=False,
             execution_timeout=timedelta(minutes=fivetran_timeout),
         )

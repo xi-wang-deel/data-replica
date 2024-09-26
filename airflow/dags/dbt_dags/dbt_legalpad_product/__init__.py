@@ -67,6 +67,7 @@ for source, conn_id in fivetran_ids.items():
         execution_timeout=timedelta(minutes=90),
         dag=dag,
         deferrable=False,
+        on_failure_callback=slack.send_task_failure_alert,
     )
     dbt_build = BashOperator(
         dag=dag,
