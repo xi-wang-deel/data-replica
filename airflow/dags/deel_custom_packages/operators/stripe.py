@@ -111,7 +111,7 @@ class StripeReportsOperator(BaseOperator):
         self.end_date = end_date
         self.table_name = self.report_name.replace(".", "_")
         self.base_url = "https://api.stripe.com/v1/reporting/report_runs"
-        self.api_key = Secrets.get_secret("STRIPE_API_TOKEN")
+        self.api_key = Secrets.get_secret("STRIPE_API_KEY")
         self.headers = {
             "Authorization": "Bearer {}".format(self.api_key),
             "Content-Type": "application/x-www-form-urlencoded",
