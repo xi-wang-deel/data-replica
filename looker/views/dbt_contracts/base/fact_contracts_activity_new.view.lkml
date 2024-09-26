@@ -755,35 +755,35 @@ view: fact_contracts_activity_new {
   }
 
   dimension: compensation_rate {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.compensation_rate ;;
     description: "The compensation rate (gross value) in contract payment currency"
   }
 
   dimension: compensation_rate_usd {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.compensation_rate_usd ;;
     description: "The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)"
   }
 
   dimension: annualized_compensation_estimated {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.annualized_compensation_estimated ;;
     description: "Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
 
   dimension: annualized_compensation_estimated_usd {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.annualized_compensation_estimated_usd ;;
     description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
 
   dimension: annualized_earnings {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.annualized_earnings ;;
     description: "It is the annualized amount, in local currency, for the contract's earnings based in the paid invoices
@@ -791,7 +791,7 @@ view: fact_contracts_activity_new {
   }
 
   dimension: annualized_earnings_usd {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.annualized_earnings_usd ;;
     description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices
@@ -799,7 +799,7 @@ view: fact_contracts_activity_new {
   }
 
   dimension: annualized_earnings_usd_365d_ago {
-    type: string
+    type: number
     group_label: "Employment Terms"
     sql: ${TABLE}.annualized_earnings_usd_365d_ago ;;
     description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices for the last three months from the last paid invoice.

@@ -625,6 +625,35 @@ view: fact_contracts_activity {
       description: "Contract compensation scale"
     }
 
+    dimension: annualized_compensation_estimated {
+      group_label: "Compensation fields"
+      type: number
+      sql: ${TABLE}.annualized_compensation_estimated ;;
+      description: "Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
+    }
+
+    dimension: annualized_compensation_estimated_usd {
+      group_label: "Compensation fields"
+      type: number
+      sql: ${TABLE}.annualized_compensation_estimated_usd ;;
+      description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
+    }
+
+    dimension: annualized_earnings {
+      group_label: "Compensation fields"
+      type: number
+      sql: ${TABLE}.annualized_earnings ;;
+      description: "It is the annualized amount, in local currency, for the contract's earnings based in the paid invoices
+      for the last three months from the last paid invoice.        "
+    }
+
+    dimension: annualized_earnings_usd {
+      group_label: "Compensation fields"
+      type: number
+      sql: ${TABLE}.annualized_earnings_usd ;;
+      description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices
+      for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd)"
+    }
 
     dimension_group: first_payment_at {
       type: time
@@ -873,6 +902,46 @@ view: fact_contracts_activity {
     value_format_name: percent_2
     description: "The percentage of active eor contracts that used time-off in the given month"
     sql: ${count_eor_contracts_using_time_off_monthly}/ NULLIF(${count_eor_contracts_active_monthly},0) ;;
+  }
+
+  measure: avg_annualized_earnings_usd {
+    type: average
+    label: "Average annualized earnings USD"
+    group_label: "Compensation measures"
+    sql: ${annualized_earnings_usd} ;;
+    value_format_name: currency_value_format
+    drill_fields: [detail*]
+    description: "Average annualized earnings in USD."
+  }
+
+  measure: median_annualized_earnings_usd {
+    type: median
+    label: "Median annualized earnings USD"
+    group_label: "Compensation measures"
+    sql: ${annualized_earnings_usd} ;;
+    value_format_name: currency_value_format
+    drill_fields: [detail*]
+    description: "Median annualized earnings in USD."
+  }
+
+  measure: avg_annualized_compensation_usd {
+    type: average
+    label: "Average annualized compensation USD"
+    group_label: "Compensation measures"
+    sql: ${annualized_compensation_estimated_usd} ;;
+    value_format_name: currency_value_format
+    drill_fields: [detail*]
+    description: "Average annualized compensation in USD."
+  }
+
+  measure: median_annualized_compensation_usd {
+    type: median
+    label: "Median annualized compensation USD"
+    group_label: "Compensation measures"
+    sql: ${annualized_compensation_estimated_usd} ;;
+    value_format_name: currency_value_format
+    drill_fields: [detail*]
+    description: "Median annualized compensation in USD."
   }
 
 }

@@ -243,5 +243,45 @@ view: +fact_contracts_activity_new {
       sql: ${count_eor_contracts_using_time_off_monthly}/ NULLIF(${count_eor_contracts_active_monthly},0) ;;
     }
 
+    measure: avg_annualized_earnings_usd {
+      type: average
+      label: "Average annualized earnings USD"
+      group_label: "Compensation measures"
+      sql: ${annualized_earnings_usd} ;;
+      value_format_name: currency_value_format
+      drill_fields: [detail*]
+      description: "Average annualized earnings in USD."
+    }
+
+    measure: median_annualized_earnings_usd {
+      type: median
+      label: "Median annualized earnings USD"
+      group_label: "Compensation measures"
+      sql: ${annualized_earnings_usd} ;;
+      value_format_name: currency_value_format
+      drill_fields: [detail*]
+      description: "Median annualized earnings in USD."
+    }
+
+    measure: avg_annualized_compensation_usd {
+      type: average
+      label: "Average annualized compensation USD"
+      group_label: "Compensation measures"
+      sql: ${annualized_compensation_estimated_usd} ;;
+      value_format_name: currency_value_format
+      drill_fields: [detail*]
+      description: "Average annualized compensation in USD."
+    }
+
+    measure: median_annualized_compensation_usd {
+      type: median
+      label: "Median annualized compensation USD"
+      group_label: "Compensation measures"
+      sql: ${annualized_compensation_estimated_usd} ;;
+      value_format_name: currency_value_format
+      drill_fields: [detail*]
+      description: "Median annualized compensation in USD."
+    }
+
   #}
 }
