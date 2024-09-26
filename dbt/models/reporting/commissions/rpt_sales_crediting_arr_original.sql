@@ -603,7 +603,7 @@ engage_usp_monthly_fee as ( -- Support CTE for aggregating USP and Engage revenu
         left join fact_invoices as i
             on r.invoice_id = i.invoice_id
     where
-        r.revenue_stream_id in (37, 63)
+        r.revenue_stream_id in (115, 63)
         and i.paid_at is not null
         and i.status not in ('failed', 'refunded')
     group by all
@@ -635,7 +635,7 @@ engage_crediting as ( -- Gets the Engage crediting values by organization based 
         ) as credited_mrr,
         {{ dbt_utils.generate_surrogate_key(['organization_id', 'crediting_value_rule', 'payment_month']) }} as uid
     from engage_usp_monthly_fee
-    where revenue_stream_id = 37
+    where revenue_stream_id = 115
     qualify credited_mrr > 0
 ),
 
