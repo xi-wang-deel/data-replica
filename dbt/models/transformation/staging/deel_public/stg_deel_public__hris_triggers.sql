@@ -20,7 +20,7 @@ with final as (
         offset_units,
         assigned_event,
         offset_direction,
-        trigger_condition['displayname']::varchar as display_name,
+        trigger_condition['displayName']::varchar as display_name,
         case
             when trigger_condition['selectedConditionScheme'] = 'DATA_CHANGE' then 'Data Changes Dropdown'
             when trigger_condition['selectedConditionScheme'] = 'DATE_OFFSET' then 'On <fieldname>'
