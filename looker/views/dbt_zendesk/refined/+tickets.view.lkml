@@ -4578,6 +4578,16 @@ view: +tickets {
     description: "Avg Hs to complete 'Next Reply Time' SLA."
   }
 
+  measure: median_hs_requester_wait_time {
+    label: "Requester Wait Time Median Hs"
+    group_label: "SLAs - Embedded"
+    type: median
+    value_format: "0.00"
+    sql: (${total_minutes_requester_wait_time}/60) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Hs to complete 'Requester Wait Time' SLA."
+  }
+
   measure: median_minutes_agent_work_time {
     label: "Resolution Median Minutes"
     group_label: "SLAs - Embedded"

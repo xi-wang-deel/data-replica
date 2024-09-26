@@ -1,0 +1,105 @@
+connection: "@{analytics_deel_connection}"
+include: "@{documentation_PATH}"
+
+# Standard includes
+
+include: "@{slack_PATH}/*/*.view.lkml"
+
+
+################
+#---EXPLORES---#
+################
+explore: slack_deel__gtm_fast_lane_requests {
+  label: "GTM Fast Lane Requests"
+  view_label: "» GMT Fast Lane Requests"
+  description: "h Monitor GTM fast lane requests in slack channel workflow #gtm-fast-lane"
+
+  join: fact_looker_model_explores {
+    view_label: "- Explore Documentation"
+    sql_where: ${fact_looker_model_explores.explore_name} in ('{{ _explore._name }}') ;;
+    relationship: one_to_one
+    fields: [fact_looker_model_explores.documentation_detail*]
+  }
+
+}
+
+explore: slack_deel__onboarding_fast_lane_requests {
+  label: "Onboarding Fast Lane Requests"
+  view_label: "» Onboarding Fast Lane Requests"
+  description: " Monitor Onboarding fast lane requests in slack channel workflow #onboarding-fast-lane"
+
+  join: fact_looker_model_explores {
+    view_label: "- Explore Documentation"
+    sql_where: ${fact_looker_model_explores.explore_name} in ('{{ _explore._name }}') ;;
+    relationship: one_to_one
+    fields: [fact_looker_model_explores.documentation_detail*]
+  }
+}
+
+explore: slack_deel__financial_doc_requests {
+  label: "Financial Doc Requests"
+  view_label: "» Financial Doc Requests"
+  description: " Monitor financial docs adhoc requests in slack channel workflow #financial-doc-requests"
+
+ join: fact_looker_model_explores {
+   view_label: "- Explore Documentation"
+   sql_where: ${fact_looker_model_explores.explore_name} in ('{{ _explore._name }}') ;;
+   relationship: one_to_one
+   fields: [fact_looker_model_explores.documentation_detail*]
+ }
+
+}
+
+explore: slack_deel__support_zd_issue_reporting {
+  label: "Support Zendesk Issue Reporting"
+  view_label: "» Support Zendesk Issue Reporting"
+  description: "Monitor Zendesk Issues requests in slack channel workflow #support-zendesk-issue-reporting"
+
+  join: fact_looker_model_explores {
+    view_label: "- Explore Documentation"
+    sql_where: ${fact_looker_model_explores.explore_name} in ('{{ _explore._name }}') ;;
+    relationship: one_to_one
+    fields: [fact_looker_model_explores.documentation_detail*]
+  }
+
+}
+
+explore: slack_deel__support_fast_lane_requests {
+  label: "Support Fast Lane Requests"
+  view_label: "» Support Fast Lane Requests"
+  description: "Model to monitor performance of tickets, identifying bottlenecks in workflows between teams and escalations."
+
+  join: fact_looker_model_explores {
+    view_label: "- Explore Documentation"
+    sql_where: ${fact_looker_model_explores.explore_name} in ('{{ _explore._name }}') ;;
+    relationship: one_to_one
+    fields: [fact_looker_model_explores.documentation_detail*]
+  }
+
+}
+
+explore: slack_deel__ops_urgent_requests {
+  label: "OPS Urgent Requests"
+  view_label: "» OPS Urgent Requests"
+
+  join: fact_looker_model_explores {
+    view_label: "- Explore Documentation"
+    sql_where: ${fact_looker_model_explores.explore_name} in ('{{ _explore._name }}') ;;
+    relationship: one_to_one
+    fields: [fact_looker_model_explores.documentation_detail*]
+  }
+
+}
+
+  explore: slack_deel__public_channels_daily_activity {
+    label: "Public Channels Activity"
+    view_label: "» Public Channels Activity"
+
+    join: fact_looker_model_explores {
+      view_label: "- Explore Documentation"
+      sql_where: ${fact_looker_model_explores.explore_name} in ('{{ _explore._name }}') ;;
+      relationship: one_to_one
+      fields: [fact_looker_model_explores.documentation_detail*]
+    }
+
+}

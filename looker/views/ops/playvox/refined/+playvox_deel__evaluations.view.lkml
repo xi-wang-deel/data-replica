@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_playvox/base/playvox_deel__evaluations.view.lkml"
+include: "../base/playvox_deel__evaluations.view.lkml"
 
 view: +playvox_deel__evaluations {
 
@@ -27,7 +27,7 @@ view: +playvox_deel__evaluations {
   }
 
   set: risk_score_detail {
-    fields: [evaluation_link, ZD_ticket_link, jira_issue_link, category_prioritization, evaluation_date_date, tickets.requester_name, requester_organization_postgres_db_details.company_name, tickets.zd_profile_type, tickets.sf_tier, agent_DSAT_impact, public_escalation_risk_score, tickets.solved_date]
+    fields: [evaluation_link, ZD_ticket_link, jira_issue_link, evaluation_date_date, requester_organization_postgres_db_details.company_name, agent_DSAT_impact]
 
   }
 
@@ -128,65 +128,65 @@ view: +playvox_deel__evaluations {
     description: "100- Evaluation QA Score"
   }
 
-  dimension: tier_impact {
-    type: number
-    group_label: "Evaluations"
-    sql: case
-            when ${tickets.sf_tier} in ('tier_1', 'strategic') then 1.6
-            when ${tickets.sf_tier} = 'tier_2' then 2
-            when ${tickets.sf_tier} = 'tier_3' then 1.2
-            when ${tickets.sf_tier} = 'tier_4' then 1
-          else 1
-        end;;
-    description: "Tier Impact Calculation"
-  }
+# dimension: tier_impact {
+#   type: number
+#   group_label: "Evaluations"
+#   sql: case
+#           when ${tickets.sf_tier} in ('tier_1', 'strategic') then 1.6
+#           when ${tickets.sf_tier} = 'tier_2' then 2
+#           when ${tickets.sf_tier} = 'tier_3' then 1.2
+#           when ${tickets.sf_tier} = 'tier_4' then 1
+#         else 1
+#       end;;
+#   description: "Tier Impact Calculation"
+# }
 
-  dimension: profile_type_impact {
-    type: number
-    group_label: "Evaluations"
-    sql: case
-            when ${tickets.zd_profile_type} in ('employee', 'direct', 'direct employee') then 1.5
-            when ${tickets.zd_profile_type} = 'client' then 2
-            when ${tickets.zd_profile_type} = 'contractor' then 1
-          else 1
-        end;;
-    description: "Profile Type Impact Calculation"
-  }
+# dimension: profile_type_impact {
+#   type: number
+#   group_label: "Evaluations"
+#   sql: case
+#           when ${tickets.zd_profile_type} in ('employee', 'direct', 'direct employee') then 1.5
+#           when ${tickets.zd_profile_type} = 'client' then 2
+#           when ${tickets.zd_profile_type} = 'contractor' then 1
+#         else 1
+#       end;;
+#   description: "Profile Type Impact Calculation"
+# }
 
-  dimension: csat_impact {
-    type: number
-    group_label: "Evaluations"
-    sql: case
-            when ${satisfaction_rating.csat_score} = 1 then 1.6
-            when ${satisfaction_rating.csat_score} = 2 then 1.1
-            when ${satisfaction_rating.csat_score} = 3 then 0.7
-          else 1
-        end;;
-    description: "CSAT Impact Calculation"
-  }
+# dimension: csat_impact {
+#   type: number
+#   group_label: "Evaluations"
+#   sql: case
+#           when ${satisfaction_rating.csat_score} = 1 then 1.6
+#           when ${satisfaction_rating.csat_score} = 2 then 1.1
+#           when ${satisfaction_rating.csat_score} = 3 then 0.7
+#         else 1
+#       end;;
+#   description: "CSAT Impact Calculation"
+# }
 
-  dimension: public_escalation_risk_score {
-    type: number
-    label: " Public Escalation Risk Score"
-    group_label: "Evaluations"
-    value_format: "0.00"
-    sql: ${agent_DSAT_impact}*${tier_impact}*${profile_type_impact}*${csat_impact};;
-    description: "Public Escalation Risk Score Calculation"
-  }
+# dimension: public_escalation_risk_score {
+#   type: number
+#   label: " Public Escalation Risk Score"
+#   group_label: "Evaluations"
+#   value_format: "0.00"
+#   sql: ${agent_DSAT_impact}*${tier_impact}*${profile_type_impact}*${csat_impact};;
+#   description: "Public Escalation Risk Score Calculation"
+# }
 
-  dimension: category_prioritization {
-    type: string
-    label: " Category Prioritization"
-    group_label: "Evaluations"
-    sql:
-      case
-        when ${public_escalation_risk_score}<=56 then 'Low'
-        when ${public_escalation_risk_score}<=114 then 'Medium'
-        when ${public_escalation_risk_score}<=204 then 'High'
-        else 'Extreme'
-      end;;
-    description: "Category Prioritization"
-  }
+# dimension: category_prioritization {
+#   type: string
+#   label: " Category Prioritization"
+#   group_label: "Evaluations"
+#   sql:
+#     case
+#       when ${public_escalation_risk_score}<=56 then 'Low'
+#       when ${public_escalation_risk_score}<=114 then 'Medium'
+#       when ${public_escalation_risk_score}<=204 then 'High'
+#       else 'Extreme'
+#     end;;
+#   description: "Category Prioritization"
+# }
 
   dimension_group: agent_cohort_week_number {
     type: duration
@@ -210,7 +210,7 @@ view: +playvox_deel__evaluations {
     group_label: "Evaluations"
     type: count
     drill_fields: [detail*]
-    link: {label: "risk_score_details"  url: "{{ sort_by_risk_score._link }}&sorts=evaluations.public_escalation_risk_score+desc"}
+    #link: {label: "risk_score_details"  url: "{{ sort_by_risk_score._link }}&sorts=evaluations.public_escalation_risk_score+desc"}
   }
 
   measure: count_distinct_ZD_tickets {

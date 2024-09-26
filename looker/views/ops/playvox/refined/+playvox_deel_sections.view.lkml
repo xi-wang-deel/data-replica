@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_playvox/base/playvox_deel__sections.view.lkml"
+include: "../base/playvox_deel__sections.view.lkml"
 
 view: +playvox_deel__sections {
 

@@ -1,7 +1,7 @@
 view: slack_deel__onboarding_fast_lane_requests {
   sql_table_name:
-    -- if dev -- dev_analytics.ops.slack_deel__onboarding_fast_lane_requests
-    -- if prod -- analytics.ops.slack_deel__onboarding_fast_lane_requests
+    -- if dev -- @{dev_DATABASE}.@{slack_SCHEMA}.slack_deel__onboarding_fast_lane_requests
+    -- if prod -- @{prod_DATABASE}.@{slack_SCHEMA}.slack_deel__onboarding_fast_lane_requests
     ;;
 ##################
 #---VIEW ADMIN---#

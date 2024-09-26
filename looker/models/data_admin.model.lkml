@@ -117,6 +117,17 @@ explore: fact_look_components {
 }
 
 
+####### BASE JOIN to add documentation to all Looker Explores #############
+
+explore: fact_looker_model_explores {
+  from: fact_looker_model_explores {
+    view_label: "- Explore Wiki"
+    sql_always_where: ${fact_looker_model_explores.explore_name} IN ('{{ _explore._name }}') ;;
+    fields: [fact_looker_model_explores.documentation_detail*]
+  }
+}
+####### ####### ####### ####### ####### ####### ####### ####### ####### #######
+
 
 
 

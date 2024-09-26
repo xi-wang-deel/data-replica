@@ -1,7 +1,7 @@
 view: playvox_deel__evaluations {
   sql_table_name:
-    -- if dev -- dev_analytics.ops.playvox_deel__evaluations
-    -- if prod -- analytics.ops.playvox_deel__evaluations
+    -- if dev -- @{dev_DATABASE}.@{playvox_SCHEMA}.playvox_deel__evaluations
+    -- if prod -- @{prod_DATABASE}.@{playvox_SCHEMA}.playvox_deel__evaluations
     ;;
 
 ##################

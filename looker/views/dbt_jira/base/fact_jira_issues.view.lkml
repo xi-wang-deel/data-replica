@@ -3625,6 +3625,28 @@ dimension_group: sla_starting_timer{
     Business Owner: Jaafar Al Tell"
   }
 
+  dimension: customfield_16614_trend_analysis_category_checkboxes {
+    type: string
+    label: "Trend analysis category checkboxes"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_16614_trend_analysis_category_checkboxes ;;
+    description: "RR Project: Trend analysis category checkboxes-
+    label: Trend analysis category checkboxes-
+    Source: JIRA  -customfield_16614 -
+    Business Owner: Jaafar Al Tell."
+  }
+
+  dimension: customfield_16615_trend_analysis_category_dropdown {
+    type: string
+    label: "Trend analysis category dropdown"
+    group_label: "Risk Reporting"
+    sql: ${TABLE}.customfield_16615_trend_analysis_category_dropdown ;;
+    description: "RR Project: Trend analysis category dropdown-
+    label: Trend analysis category dropdown-
+    Source: JIRA  -customfield_16615 -
+    Business Owner: Jaafar Al Tell."
+  }
+
 ################################
 #  PRODUCT FEEDBACK DIMENSIONS  #
 ################################

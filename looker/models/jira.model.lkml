@@ -14,12 +14,12 @@ include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "../views/dbt_contracts/*/dim_contracts.view.lkml"
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
-include: "../views/dbt_playvox/*/playvox_deel__evaluations.view.lkml"
-include: "../views/dbt_playvox/*/+playvox_deel__evaluations.view.lkml"
-include: "../views/dbt_playvox/*/playvox_deel__sections.view.lkml"
-include: "../views/dbt_playvox/*/+playvox_deel_sections.view.lkml"
-include: "../views/dbt_playvox/*/playvox_deel__questions.view.lkml"
-include: "../views/dbt_playvox/*/+playvox_deel_questions.view.lkml"
+#include: "../views/dbt_playvox/*/playvox_deel__evaluations.view.lkml"
+#include: "../views/dbt_playvox/*/+playvox_deel__evaluations.view.lkml"
+#include: "../views/dbt_playvox/*/playvox_deel__sections.view.lkml"
+#include: "../views/dbt_playvox/*/+playvox_deel_sections.view.lkml"
+#include: "../views/dbt_playvox/*/playvox_deel__questions.view.lkml"
+#include: "../views/dbt_playvox/*/+playvox_deel_questions.view.lkml"
 
 include: "../views/dbt_zendesk/*/groups.view.lkml"
 include: "../views/dbt_zendesk/*/satisfaction_rating.view.lkml"
@@ -55,6 +55,12 @@ explore: fact_jira_issues {
   join: dim_jira_issue_labels {
     type: left_outer
     sql_on: ${fact_jira_issues.issue_id} = ${dim_jira_issue_labels.issue_id} ;;
+    relationship: one_to_many
+  }
+
+  join: dim_jira_issue_countries {
+    type: left_outer
+    sql_on: ${fact_jira_issues.issue_id} = ${dim_jira_issue_countries.issue_id} ;;
     relationship: one_to_many
   }
 
@@ -262,32 +268,32 @@ explore: fact_jira_issues {
     relationship: many_to_one
   }
 
-   join: evaluations {
-    from: playvox_deel__evaluations
-    view_label: "Playvox"
-    type: left_outer
-    sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
-    relationship: one_to_one
-  }
+ # join: evaluations {
+ #  from: playvox_deel__evaluations
+ #  view_label: "Playvox"
+ #  type: left_outer
+ #  sql_on: ${evaluations.zendesk_ticket_id} = ${tickets.id} ;;
+ #  relationship: one_to_one
+ #}
 
-  join: sections {
-    from: playvox_deel__sections
-    view_label: "Playvox"
-    type: left_outer
-    sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
-      and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
-    relationship: one_to_one
-  }
+ #join: sections {
+ #  from: playvox_deel__sections
+ #  view_label: "Playvox"
+ #  type: left_outer
+ #  sql_on: ${sections.evaluation_id} = ${evaluations.evaluation_id}
+ #    and ${sections.scorecard_id} = ${evaluations.scorecard_id};;
+ #  relationship: one_to_one
+ #}
 
-  join: questions {
-    from: playvox_deel__questions
-    view_label: "Playvox"
-    type: left_outer
-    sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
-           and ${questions.scorecard_id} = ${sections.scorecard_id}
-           and ${questions.section_id} = ${sections.section_id} ;;
-    relationship: one_to_one
-  }
+ #join: questions {
+ #  from: playvox_deel__questions
+ #  view_label: "Playvox"
+ #  type: left_outer
+ #  sql_on: ${questions.evaluation_id} = ${sections.evaluation_id}
+ #         and ${questions.scorecard_id} = ${sections.scorecard_id}
+ #         and ${questions.section_id} = ${sections.section_id} ;;
+ #  relationship: one_to_one
+ #}
 
   join: fact_admin_tags {
     view_label: "Organization Tag"

@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_slack/base/slack_deel__ops_urgent_requests.view.lkml"
+include: "../base/slack_deel__ops_urgent_requests.view.lkml"
 
 
 view: +slack_deel__ops_urgent_requests {
