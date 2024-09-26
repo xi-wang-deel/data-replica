@@ -13,42 +13,42 @@ models:
           - unique
           - not_null
 
-  - name: revenue_month
-    description: |
-      {{ doc("int_ic_revenue_landing__landing_forecast_month") }}
+      - name: revenue_month
+        description: |
+          {{ doc("int_ic_revenue_landing__landing_forecast_month") }}
 
-  - name: new_revenue_stream
-    description: |
-      {{ doc("int_ic_revenue_landing__new_revenue_stream") }}
+      - name: new_revenue_stream
+        description: |
+          {{ doc("int_ic_revenue_landing__new_revenue_stream") }}
 
-  - name: perc_new_contracts
-    description: |
-      {{ doc("ic_historic_rates_cohorts__perc_new_contracts") }}
+      - name: perc_new_contracts
+        description: |
+          {{ doc("ic_historic_rates_cohorts__perc_new_contracts") }}
 
-  - name: y3y2y1
-    description: |
-      {{ doc("ic_historic_rates_cohorts__y3y2y1") }}
+      - name: y3y2y1
+        description: |
+          {{ doc("ic_historic_rates_cohorts__y3y2y1") }}
 
-  - name: n3y2y1
-    description: |
-      {{ doc("ic_historic_rates_cohorts__n3y2y1") }}
+      - name: n3y2y1
+        description: |
+          {{ doc("ic_historic_rates_cohorts__n3y2y1") }}
 
-  - name: n2y1
-    description: |
-      {{ doc("ic_revenue_windows__has_m1_revenue") }}
+      - name: n2y1
+        description: |
+          {{ doc("ic_revenue_windows__has_m1_revenue") }}
 
-  - name: y2n1
-    description: |
-      {{ doc("ic_historic_rates_cohorts__n2y1") }}
+      - name: y2n1
+        description: |
+          {{ doc("ic_historic_rates_cohorts__n2y1") }}
 
-  - name: y2n1
-    description: |
-      {{ doc("ic_historic_rates_cohorts__y2n1") }}
+      - name: y2n1
+        description: |
+          {{ doc("ic_historic_rates_cohorts__y2n1") }}
 
-  - name: y3n2n1
-    description: |
-      {{ doc("ic_historic_rates_cohorts__y3n2n1") }}
+      - name: y3n2n1
+        description: |
+          {{ doc("ic_historic_rates_cohorts__y3n2n1") }}
 
-  - name: n3n2n1
-    description: |
-      {{ doc("ic_historic_rates_cohorts__n3n2n1") }}
+      - name: n3n2n1
+        description: |
+          {{ doc("ic_historic_rates_cohorts__n3n2n1") }}
