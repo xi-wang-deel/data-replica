@@ -1279,6 +1279,7 @@ fintech_ic_profiles_w_approved_advance_cte_1 as ( -- initial aggregation for dee
             on
                 acc.organization_id = ipfd.organization_id
                 and acc.date = ipfd.date
+                and feature_name = 'deel_advance'
     where acc.contractors_eligible_for_deel_advance > 0
     group by all
 ),
@@ -1424,6 +1425,34 @@ fintech__gp_expenses_cte_2 as ( -- final calculation for GP Expense Feature metr
         coalesce(adoption_status = 'adopted', false) as is_adopted
 
     from fintech__gp_expenses_cte_1
+),
+
+fintech_ic_profiles_w_approved_pos_tx_transaction_cte_1 as ( -- initial aggregation for deel advance Feature metrics
+    select
+        acc.date,
+        acc.organization_id,
+        'fintech' as feature_category,
+        'deel_card' as feature_name,
+        'count_ic_profiles_w_approved_pos_tx_transaction' as input_metric_1_name,
+        'ic_contracts_active' as input_metric_2_name,
+        'pct_ic_profiles_w_approved_pos_tx_transaction' as output_metric_name,
+        count(distinct ipfd.profile_id) as input_metric_1,
+        acc.ic_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .2 then 'early_adoption'
+            when output_metric >= .2 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_profile_features_daily') }} as ipfd
+            on
+                acc.organization_id = ipfd.organization_id
+                and acc.date = ipfd.date
+                and ipfd.feature_name = 'deel_card'
+    where acc.ic_contracts_active > 0
+    group by all
 ),
 
 fintech__orgs_w_push_payment_method__cte1 as (
@@ -1671,6 +1700,11 @@ feature_metric_union as (
     union all
 
     select *
+    from fintech_ic_profiles_w_approved_pos_tx_transaction_cte_1
+
+    union all
+
+    select *
     from hr__deel_hr_custom_reports__cte1
 
     union all
@@ -1689,14 +1723,17 @@ feature_metric_union as (
     from ai__misclassification_assessments_cte
 
     union all
+
     select *
     from hr__background_checks_cte1
 
     union all
+
     select *
     from fintech__orgs_w_push_payment_method__cte1
 
     union all
+
     select *
     from fintech__orgs_w_pull_payment_method__cte1
 ),
