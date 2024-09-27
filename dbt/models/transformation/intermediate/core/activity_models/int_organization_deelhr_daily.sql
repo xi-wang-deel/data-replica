@@ -655,8 +655,8 @@ aggregated_results as (
         sum(daily_sum_features_used) over (
             partition by cross_join.organization_id
             order by cross_join.date
-            rows between 4 preceding and current row
-        ) as sum_features_used_5d
+            rows between 28 preceding and current row
+        ) as sum_features_used_28d
 
     from cross_join
         left join custom_fields_agg
@@ -815,7 +815,7 @@ final as (
         has_retained_custom_report_last_30d,
         is_deel_hr_feature_active_on_date,
         daily_sum_features_used,
-        sum_features_used_5d,
+        sum_features_used_28d,
 
         has_majority_worker_relationships,
         has_org_structure_or_worker_relations_adopted,
@@ -840,7 +840,7 @@ final as (
         case
             when has_aha_moment_on_date
                 then
-                    conditional_true_event(sum_features_used_5d > 5) over (
+                    conditional_true_event(sum_features_used_28d > 5) over (
                         partition by organization_id
                         order by reporting_date
                     ) > 0
