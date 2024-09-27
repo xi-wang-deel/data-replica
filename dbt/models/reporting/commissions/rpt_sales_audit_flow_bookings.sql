@@ -26,25 +26,32 @@ with deelhr_static as ( -- CTE to get Deel workers name, email and manager ifnor
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['ad.uid','ad.request_created_at', 'ad.organization_id', 'ad.credited_owner_email']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['ad.uid','ad.request_created_at', 'ad.organization_id', 'credited_owner_email']) }} as unique_key,
         ad.uid,
         ad.adjustment_type,
         ad.request_created_at,
         true as is_credited,
         false as is_superseding,
         true as is_product_credit_eligible,
-        true as is_signed,
-        true as is_closed_won, -- could we get this from SF, do we need to? 
-        true as is_synced,
-        true as is_payment_initiated,
-        true as has_valid_contract,
+        null as is_signed,
+        (so.stage_name = 'Closed Won') as is_closed_won,
+        null as is_synced,
+        null as is_payment_initiated,
+        null as has_valid_contract,
+        case
+            when om.user_id = so.opportunity_owner_id then 'CORE'
+            when
+                om.user_id = so.global_payroll_solution_engineer_user_id then 'SPECIALIST'
+            when om.user_id = so.peo_solutions_consultant_id then 'SPECIALIST'
+            when om.user_id = so.opportunity_hr_solutions_consultant_id then 'SPECIALIST'
+        end as credited_owner_type,
         to_varchar(
             case
-                when not is_credited and ad.credited_owner_type = 'CORE'
+                when not is_credited and credited_owner_type = 'CORE'
                     then greatest_ignore_nulls(ad.signed_date, ad.first_payment_date)
-                when ad.credited_owner_type = 'CORE'
+                when credited_owner_type = 'CORE'
                     then ad.first_payment_date
-                when ad.credited_owner_type = 'SPECIALIST'
+                when credited_owner_type = 'SPECIALIST'
                     then coalesce(ad.signed_date, current_date)
             end,
             'yyyy-MM'
@@ -53,11 +60,10 @@ final as (
         ad.organization_id,
         coalesce(do.account_name, do.name) as company_name,
         null as opportunity_id,
-        null as opportunity_stage,
+        so.stage_name as opportunity_stage,
         null as quote_number,
         null as quote_status,
         null as prepaid_contract_ids,
-        ad.credited_owner_type,
         om.user_id as original_credited_owner_id,
         null as quote_payment_frequency,
         null as quote_agreement_term,
@@ -67,21 +73,15 @@ final as (
         pcm.primary_product_code,
         ad.product_credit_type,
         pcm.is_product_sor,
-        null as closed_won_date,
+        so.closed_won_date,
         ad.signed_date,
         null as first_contract_created_date,
         ad.first_payment_date,
+        coalesce(ad.first_payment_date, ad.signed_date) as owner_meta_date,
         case
-            when ad.credited_owner_type = 'CORE' then ad.first_payment_date
-            when ad.credited_owner_type = 'SPECIALIST' then ad.signed_date
+            when credited_owner_type = 'CORE' then ad.first_payment_date
+            when credited_owner_type = 'SPECIALIST' then ad.signed_date
         end as credit_at_date,
-        coalesce(
-            credit_at_date,
-            greatest_ignore_nulls(
-                ad.first_payment_date::date, -- Uses UTC date for join
-                ad.signed_date
-            )
-        )::date as owner_meta_date, -- Used to avoid null dates for the owner meta table join
         ad.year_1,
         ad.year_2,
         ad.year_3,
@@ -93,7 +93,6 @@ final as (
         om.segment,
         om.region,
         om.sub_region,
-
         om.owner_team as credited_owner_team,
         coalesce(om.owner_name, hr.worker_name) as credited_owner_name,
         ad.credited_owner_email,
@@ -109,11 +108,6 @@ final as (
         left join {{ ref('dim_organization') }} as do
             on ad.organization_id = do.organization_id
 
-        left join {{ ref('rpt_account_attribution_daily') }} as aad
-            on
-                do.account_id = aad.account_id
-                and credit_at_date = aad.date
-
         left join {{ ref('rpt_credit_owner_meta_daily') }} as om
             on
                 ad.credited_owner_email = om.owner_email
@@ -127,6 +121,9 @@ final as (
 
         left join {{ ref('business_units_product_code_mapping') }} as pcm
             on p.product_code = pcm.domain_product_name
+
+        left join {{ ref('salesforce_opportunities') }} as so
+            on ad.opportunity_id = so.opportunity_id
 
     where ad.topic = 'Bookings'
 )

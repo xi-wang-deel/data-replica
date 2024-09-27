@@ -8,7 +8,7 @@
 
 {% set fields_changed = ["crediting_value_rule", "organization_id", 
 "credited_arr", "credit_at", "product_credit_type", 
-"credited_owner_email", "first_payment_date", "credited_owner_type",
+"credited_owner_email", "first_payment_date", "opportunity_id",
 "signed_date", "product_name_sfdc", "year_1", "year_2", "year_3", "year_4", "year_5"] %}
 
 
