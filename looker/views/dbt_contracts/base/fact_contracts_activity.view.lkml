@@ -172,7 +172,7 @@ view: fact_contracts_activity {
   dimension: state {
     type: string
     group_label: "Contract Core Info"
-    sql: ${TABLE}.state ;;
+    sql: coalesce(${TABLE}.state, ${TABLE}.employment_state_final)  ;;
     description: "State of the contract. The state that the contract is based legally."
   }
 
