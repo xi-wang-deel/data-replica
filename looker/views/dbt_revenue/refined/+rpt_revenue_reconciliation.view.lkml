@@ -79,7 +79,7 @@ view: +rpt_revenue_reconciliation {
     description: ""
   }
 
-  dimension: is_ns_revenue_date_and_invoice_issued_date_match {
+  dimension: is_ns_revenue_date_and_invoice_paid_date_match {
     type: yesno
     sql: ${ns_revenue_date} = ${fact_invoices.paid_date} ;;
     group_label: "Match Booleans"
@@ -101,6 +101,7 @@ view: +rpt_revenue_reconciliation {
     label: "Diff NS to FR USD"
     sql: ${sum_ns_usd_amount} - ${sum_fr_usd_amount} ;;
     description: "NS USD Amount subtracted by FR USD Amount."
+    drill_fields: [detail*]
   }
 
   measure: diff_ns_to_fr_usd_within_parameters {
@@ -110,6 +111,7 @@ view: +rpt_revenue_reconciliation {
     label: "Diff NS to FR USD Within Parameters"
     sql: ${sum_ns_usd_amount_within_parameters} - ${sum_fr_usd_amount_within_parameters} ;;
     description: "NS USD Amount subtracted by FR USD Amount (Within Parameters)."
+    drill_fields: [detail*]
   }
 
   measure: pct_ns_to_fr_usd {
@@ -118,6 +120,7 @@ view: +rpt_revenue_reconciliation {
     label: "Pct NS vs FR USD"
     sql: div0(${sum_ns_usd_amount}, ${sum_fr_usd_amount}) ;;
     description: "NS USD Amount divided by FR USD Amount. Ideally it is 100% (when NS and FR are an exact match). This defaults to 0% if Revenue FR is $0."
+    drill_fields: [detail*]
   }
 
   measure: pct_ns_to_fr_usd_within_parameters {
@@ -127,6 +130,7 @@ view: +rpt_revenue_reconciliation {
     label: "Pct NS vs FR USD Within Parameters"
     sql: div0(${sum_ns_usd_amount_within_parameters}, ${sum_fr_usd_amount_within_parameters}) ;;
     description: "NS USD Amount divided by FR USD Amount (Within Parameters). Ideally it is 100% (when NS and FR are an exact match). This defaults to 0% if Revenue FR is $0."
+    drill_fields: [detail*]
   }
 
   measure: sum_fr_lc_amount_within_parameters {
