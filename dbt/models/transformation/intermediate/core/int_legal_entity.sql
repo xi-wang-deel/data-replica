@@ -81,6 +81,12 @@ first_peo_prospect_per_org as (
 
 ),
 
+deel_fin_account_factory_accounts_deduped as (
+    select *
+    from {{ ref('stg_deel_fin_account_factory__accounts') }}
+    qualify row_number() over (partition by legal_entity_id order by status asc) = 1 --TODO: hotfix to unblock dag. ticket for real fix: https://letsdeel.atlassian.net/browse/DTP-297
+),
+
 final as (
     select
         -- IDs
@@ -158,7 +164,7 @@ final as (
                 and gp_doc.value
         left join {{ ref('base_organization') }} as base_org
             on le.organization_id = base_org.organization_id
-        left join {{ ref('stg_deel_fin_account_factory__accounts') }} as fin_accounts
+        left join deel_fin_account_factory_accounts_deduped as fin_accounts
             on le.legal_entity_id = fin_accounts.legal_entity_id
         left join credit_score as cs
             on le.legal_entity_id = cs.legal_entity_id

@@ -207,13 +207,19 @@ gainsight_projects as (
     group by all
 ),
 
+deel_fin_account_factory_accounts_deduped as (
+    select *
+    from {{ ref('stg_deel_fin_account_factory__accounts') }}
+    qualify row_number() over (partition by legal_entity_id order by status asc) = 1 --TODO: hotfix to unblock dag. ticket for real fix: https://letsdeel.atlassian.net/browse/DTP-297
+),
+
 alivere_screening as (
     select
         a.legal_entity_id,
         a.status,
         f.created_at as alivere_screening_submitted_at
     from {{ ref('stg_deel_payroll_processing_api__sub_ledger_account') }} as a
-        left join {{ ref('stg_deel_fin_account_factory__accounts') }} as f
+        left join deel_fin_account_factory_accounts_deduped as f
             on a.legal_entity_id = f.legal_entity_id
 ),
 
