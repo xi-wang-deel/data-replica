@@ -1,5 +1,5 @@
-include:  "/looker/views/dbt_product/api/base/fact_webhook_subscriptions_daily.view.lkml"
-view: +fact_webhook_subscriptions_daily {
+include:  "/looker/views/dbt_product/api/base/fact_webhook_subscriptions_monthly.view.lkml"
+view: +fact_webhook_subscriptions_monthly {
 
 ##################
 #---VIEW ADMIN---#
@@ -7,7 +7,7 @@ view: +fact_webhook_subscriptions_daily {
 
 ## Owner: Marco Mong
 ## Created date: 2024-04-26
-## Updated date: yyyy-mm-dd
+## Updated date: 2024-09-27
 
 
 ##################

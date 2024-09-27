@@ -90,17 +90,17 @@ explore: fact_webhook_events {
 
 }
 
-explore: fact_webhook_subscriptions_daily {
-  label: "Webhook subscriptions daily"
+explore: fact_webhook_subscriptions_monthly {
+  label: "Webhook subscriptions monthly"
   group_label: "Connectivity - API"
-  view_label: "» Webhook subscriptions daily"
-  description: "This model returns active webhook subscriptions for each day, with one row per day per webhook."
+  view_label: "» Webhook subscriptions monthly"
+  description: "This model returns active webhook subscriptions for each month, with one row per month and webhook."
 
   join: organization {
     from: dim_organization
     type: left_outer
     relationship: many_to_one
-    sql_on: ${organization.id} = ${fact_webhook_subscriptions_daily.organization_id};;
+    sql_on: ${organization.id} = ${fact_webhook_subscriptions_monthly.organization_id};;
   }
 }
 

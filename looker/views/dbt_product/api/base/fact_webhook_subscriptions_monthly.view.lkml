@@ -1,7 +1,7 @@
-view: fact_webhook_subscriptions_daily {
+view: fact_webhook_subscriptions_monthly {
   sql_table_name:
-   -- if dev -- dev_analytics.connectivity.fact_webhook_subscriptions_daily
-   -- if prod -- analytics.connectivity.fact_webhook_subscriptions_daily
+   -- if dev -- dev_analytics.connectivity.fact_webhook_subscriptions_monthly
+   -- if prod -- analytics.connectivity.fact_webhook_subscriptions_monthly
    ;;
 
 ##################
@@ -12,8 +12,8 @@ view: fact_webhook_subscriptions_daily {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:04/26/24;;
-## Updated date:04/26/24;;
-## Description:'';;
+## Updated date:09/27/24;;
+## Description:'This model returns active webhook subscriptions for each month, with one row per month per webhook.';;
 
 #}
 
@@ -31,8 +31,9 @@ view: fact_webhook_subscriptions_daily {
 
 #{
 
-  dimension: pk {
+  dimension: unique_key {
     type: string
+    hidden: yes
     primary_key: yes
     sql: ${TABLE}.pk ;;
     description: "The primary key of the table, uniquely identifying each row."
