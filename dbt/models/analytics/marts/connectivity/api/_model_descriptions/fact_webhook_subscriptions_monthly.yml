@@ -1,23 +1,23 @@
 version: 2
 
 models:
-  - name: fact_webhook_subscriptions_daily
+  - name: fact_webhook_subscriptions_monthly
     config:
       group: connectivity
     description: |
-      This model returns active webhook subscriptions for each day, with one row per day per webhook.
+      This model returns active webhook subscriptions for each month, with one row per month per webhook.
 
     columns:
-      - name: pk
+      - name: unique_key
         description: |
           {{ doc("common_fields__pk") }}
         data_tests:
           - unique
           - not_null
 
-      - name: date
+      - name: activity_month
         description: |
-          {{ doc("common_fields__date_day") }}
+          {{ doc("common_fields__activity_month") }}
 
       - name: webhook_id
         description: |

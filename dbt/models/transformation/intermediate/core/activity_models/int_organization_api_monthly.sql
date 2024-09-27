@@ -36,42 +36,15 @@ active_orgs_api_monthly as (
 
 ),
 
-all_months as (
-
-    select distinct first_day_of_month as activity_month
-    from {{ ref('dim_date') }}
-    where
-        date between '2022-11-04' -- minimum created_at of webhooks
-        and current_date()
-
-),
-
-enabled_webhooks as (
-
-    select
-        organization_id,
-        webhook_type,
-        valid_from,
-        valid_to
-    from {{ ref('stg_deel_oauth2__webhooks') }}
-    where webhook_status = 'enabled'
-
-),
-
 -- active orgs subscribed to a webhook per month
 active_orgs_webhooks_monthly as (
 
-    select
-        all_months.activity_month,
-        webhooks.organization_id,
-        webhooks.webhook_type as request_type,
+    select distinct
+        activity_month,
+        organization_id,
+        webhook_type as request_type,
         true as is_org_subscribed_to_webhook
-    from all_months
-        left join enabled_webhooks as webhooks
-            on
-                all_months.activity_month >= date_trunc('month', webhooks.valid_from)
-                and all_months.activity_month < date_trunc('month', webhooks.valid_to)
-    group by 1, 2, 3
+    from {{ ref('int_webhook_subscriptions_monthly') }}
 
 ),
 
