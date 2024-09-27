@@ -437,7 +437,8 @@ view: salesforce_accounts {
       demandbase_qualification_score_label,
       potential_ics_discovery_notes,
       potential_ics,
-      parent_account_id
+      parent_account_id,
+      bda_account_status_date_date
     ]
   }
 }

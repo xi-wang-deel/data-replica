@@ -260,47 +260,6 @@ explore: salesforce_opportunities {
     sql_on: ${salesforce_accounts.sdr_owner_id} = ${account_sdr_owner.user_id};;
   }
 
-
-  # join: partner_account_partner_owner_manager{
-  #   fields: [name]
-  #   view_label: "Users"
-  #   from: salesforce_users
-  #   relationship: many_to_one
-  #   sql_on: ${partner_account_partner_relationship.partner_account_owner_manager_id} = ${partner_account_partner_owner_manager.user_id};;
-  # }
-
-  # join: partner_account_partner_owner{
-  #   fields: [name]
-  #   view_label: "Users"
-  #   from: salesforce_users
-  #   relationship: many_to_one
-  #   sql_on: ${partner_account_partner_relationship.partner_account_owner_id} = ${partner_account_partner_owner.user_id};;
-  # }
-
-  # join: opportunities_partner_relationship {
-  #   fields: []
-  #   from: salesforce_partner_relationship
-  #   relationship: many_to_one
-  #   sql_on: ${opportunities_partner_relationship.opportunity_id} = ${salesforce_opportunities.opportunity_id};;
-  # }
-
-  # join: opportunities_partner_owner_manager{
-  #   fields: [name]
-  #   view_label: "Users"
-  #   from: salesforce_users
-  #   relationship: many_to_one
-  #   sql_on: ${opportunities_partner_relationship.partner_account_owner_manager_id} = ${opportunities_partner_owner_manager.user_id};;
-  # }
-
-  # join: opportunities_partner_owner{
-  #   fields: [name]
-  #   view_label: "Users"
-  #   from: salesforce_users
-  #   relationship: many_to_one
-  #   sql_on: ${opportunities_partner_relationship.partner_account_owner_id} = ${opportunities_partner_owner.user_id};;
-  # }
-
-
   join: opportunity_partner_owner{
     fields: [name]
     view_label: "Users"
@@ -308,37 +267,6 @@ explore: salesforce_opportunities {
     relationship: many_to_one
     sql_on: ${account_partner_relationship.opportunity_partner_owner_id} = ${opportunity_partner_owner.user_id};;
   }
-
-  # join: partnership_manager {
-  #   fields: [name]
-  #   view_label: "Users"
-  #   from: salesforce_users
-  #   relationship: many_to_one
-  #   sql_on: ${salesforce_accounts.partnership_manager_id} = ${partnership_manager.user_id};;
-  # }
-
-  # join: opportunity_team_partnership_manager {
-  #   fields: []
-  #   from:  salesforce_users
-  #   relationship: many_to_one
-  #   sql_on: ${salesforce_accounts.opportunity_team_partnership_manager_id} = ${opportunity_team_partnership_manager.user_id} ;;
-  # }
-
-  # join: account_team_partnership_manager {
-  #   fields: []
-  #   view_label: "Users"
-  #   from:  salesforce_users
-  #   relationship: many_to_one
-  #   sql_on: ${salesforce_accounts.account_team_partnership_manager_id} = ${account_team_partnership_manager.user_id} ;;
-  # }
-
-  # join: true_partnership_manager {
-  #   fields: [name]
-  #   view_label: "Users"
-  #   from:  salesforce_users
-  #   relationship: many_to_one
-  #   sql_on: ${salesforce_accounts.true_partner_manager_id} = ${true_partnership_manager.user_id} ;;
-  # }
 
   join: bdr_account_owner {
     view_label: "Users"
@@ -455,6 +383,12 @@ explore: salesforce_prospects {
     relationship: many_to_one
     sql_on: ${salesforce_prospects.prospect_country_name} = ${dim_country.country} ;;
   }
+
+  join: salesforce_accounts {
+    relationship: many_to_one
+    fields: [salesforce_accounts.accounts_dimensions*]
+    sql_on: ${salesforce_prospects.account_id} = ${salesforce_accounts.account_id} ;;
+  }
 }
 
 explore: salesforce_opportunity_line_items {
@@ -493,6 +427,12 @@ explore: salesforce_opportunity_line_items {
     from:  salesforce_users
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.global_payroll_account_owner_id} = ${global_payroll_account_owner.user_id} ;;
+  }
+  join: sdr_opportunity_owner {
+    view_label: "Users"
+    from:  salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_sdr_owner_id} = ${sdr_opportunity_owner.user_id} ;;
   }
 }
 
