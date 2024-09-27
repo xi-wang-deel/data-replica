@@ -95,7 +95,7 @@ class CalComAPI:
             List[Dict[str, Any]]: A list of booking records for the specified page.
         """
         log.info(f"fetching page: {page}")
-        params = {"apiKey": API_KEY, "take": self.take, "page": page}
+        params = {"apiKey": API_KEY, "take": self.take, "page": page, "expand": "team"}
         async with session.get(
             self.url, params=params, raise_for_status=True
         ) as response:
