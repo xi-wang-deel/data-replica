@@ -1,4 +1,4 @@
--- int_paid_search_keywords
+-- int_paid_search_keywords.sql
 
 {{ config(
     schema = 'marketing',
