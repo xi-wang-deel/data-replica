@@ -2609,7 +2609,7 @@ view: +tickets {
     type: count
     filters: [is_solved: "Yes", are_hours_to_solve_less_6: "Yes"]
     drill_fields: [response_detail*]
-    description: "Count tickets in 'solved' status that took less than 6 hours from initially assigned to solved or closed"
+    description: "Count tickets in 'solved' status that took less than 6 hours from created to solved or closed"
   }
 
   measure: pct_solved_within_6hs {
@@ -2619,7 +2619,34 @@ view: +tickets {
     type: number
     sql: 1.00 * ${count_less_than_6_hs_to_solve}/nullif(${count_solved_tickets},0) * 100 ;;
     drill_fields: [response_detail*, hours_minutes_seconds_to_solve]
-    description: "Percentage of tickets that took less than 24 hours from initially assigned to solved or closed "
+    description: "Percentage of tickets that took less than 6 hours from created to solved or closed "
+  }
+
+  dimension: are_hours_to_solve_less_24 {
+    label: "TRT (24hs) is not breached?"
+    group_label: "SLAs - Manual"
+    type: yesno
+    sql: ${hours_minutes_seconds_to_solve} <= 1.00;;
+    description: "Hs between ticket Creation & Solved are less than 24hs"
+  }
+
+  measure: count_less_than_24_hs_to_solve {
+    label: "TRT (24hs) Adherence Count"
+    group_label: "SLAs - Manual"
+    type: count
+    filters: [is_solved: "Yes", are_hours_to_solve_less_24: "Yes"]
+    drill_fields: [response_detail*]
+    description: "Count tickets in 'solved' status that took less than 24 hours from created to solved or closed"
+  }
+
+  measure: pct_solved_within_24hs {
+    label: "TRT (24hs) Adherence %"
+    group_label: "SLAs - Manual"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_less_than_24_hs_to_solve}/nullif(${count_solved_tickets},0) * 100 ;;
+    drill_fields: [response_detail*, hours_minutes_seconds_to_solve]
+    description: "Percentage of tickets that took less than 24 hours from created to solved or closed "
   }
 
   #measure: my_avg_days_to_solve {
