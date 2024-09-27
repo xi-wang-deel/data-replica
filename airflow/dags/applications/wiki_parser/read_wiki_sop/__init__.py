@@ -1,5 +1,4 @@
 from datetime import datetime, timedelta
-import pendulum
 import logging
 
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
@@ -26,11 +25,6 @@ default_args = {
     "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
     "retry_delay": timedelta(minutes=1),
-    "params": {
-        "date_from": pendulum.today(tz="UTC").subtract(days=3).strftime("%Y-%m-%d"),
-        "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
-        "page_size": 1000,
-    },
     "concurrency": 1,
 }
 

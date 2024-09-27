@@ -8,7 +8,7 @@
 
 use role {{ role_ }};
 use warehouse {{ warehouse_ }};
-use schema dev_raw.api;
+use schema raw.api;
 
 create or replace temp table {{ sop_table }}_temp like {{ sop_table }};
 
