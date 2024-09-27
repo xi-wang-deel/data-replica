@@ -653,6 +653,26 @@ fintech__count_orgs_w_push_payment_method as (
     group by all
 ),
 
+contractors__count_orgs_w_mass_line_item_uploads_30_d as (
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'contractors' as feature_category,
+        'mass_line_item_uploads' as feature_name,
+        'count_orgs_w_mass_line_item_uploads_30d' as metric_name,
+        1 as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_profile') }} as p
+            on org.organization_id = p.last_organization_id
+        inner join {{ ref('stg_deel_public__async_tasks') }} as at
+            on
+                p.profile_id = at.profile_id
+                and date_trunc(day, at.created_at) between org.reporting_date::date - 30 and org.reporting_date::date
+                and at.task_type = 'IC_CSV_UPLOADS'
+    group by all
+),
+
 organization_feature_union as ( -- Union all organization feature CTE's into one table
     select *
     from deel_ai__count_deel_ai_conversations
@@ -781,6 +801,12 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from fintech__count_orgs_w_pull_payment_method
+
+
+    union all
+
+    select *
+    from contractors__count_orgs_w_mass_line_item_uploads_30_d
 
 
 

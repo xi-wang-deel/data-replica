@@ -1507,6 +1507,33 @@ fintech__orgs_w_pull_payment_method__cte1 as (
     group by all
 ),
 
+contractors__mass_line_item_uploads__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'contractors' as feature_category,
+        'mass_line_item_uploads' as feature_name,
+        'count_orgs_w_mass_line_item_uploads_30d' as input_metric_1_name,
+        'count_orgs_w_active_ic_contracts' as input_metric_2_name,
+        'pct_ic_orgs_with_mass_line_item_uploads_30_days' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when iofd.metric_result is not null then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(iofd.metric_result is not null, false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'mass_line_item_uploads'
+    where acc.ic_contracts_active > 0
+    qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+),
+
 feature_metric_union as (
     select *
     from eor__eor_contracts_cte1
@@ -1736,6 +1763,10 @@ feature_metric_union as (
 
     select *
     from fintech__orgs_w_pull_payment_method__cte1
+
+    union all
+    select *
+    from contractors__mass_line_item_uploads__cte1
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

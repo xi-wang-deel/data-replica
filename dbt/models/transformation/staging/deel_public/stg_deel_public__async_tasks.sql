@@ -13,6 +13,7 @@ with final as (
         -- IDs
         id as async_task_id,
         public_id,
+        profile_id,
 
         -- Strings
         description as task_description,
