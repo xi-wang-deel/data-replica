@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_calcom_bookings
+    config:
+      group: ops
     description: |
       Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
 
@@ -50,6 +52,10 @@ models:
       - name: booking_host_name
         description: |
           {{ doc("stg_api_calcom_deel__bookings__booking_host_name") }}
+
+      - name: booking_team_name
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__booking_team_name") }}
 
       - name: location
         description: |

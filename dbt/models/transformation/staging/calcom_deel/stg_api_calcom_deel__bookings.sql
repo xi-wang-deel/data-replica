@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'view',
     schema = 'calcom',
-    tags = ['daily'],
+    tags = ['daily']
 ) }}
 
 with final as (
@@ -22,6 +22,7 @@ with final as (
         user:"name"::string as booking_host_name,
         responses:"location":"value"::string as location,
         coalesce(responses:"location":"optionValue"::string, metadata:"videoCallUrl"::string) as location_details,
+        eventtype:"team":"name"::string as booking_team_name,
 
         -- Numerics
 

@@ -26,6 +26,7 @@ final as (
         b.additional_notes,
         b.status,
         b.booking_host_email,
+        b.booking_team_name,
         b.location,
         b.location_details,
         b.attendees_email_list,

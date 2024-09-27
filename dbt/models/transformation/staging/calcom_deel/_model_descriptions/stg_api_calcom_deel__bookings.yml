@@ -2,12 +2,10 @@ version: 2
 
 models:
   - name: stg_api_calcom_deel__bookings
+    config:
+      group: ops
     description: |
       Data Owner: Leo Henriques, Data Engineer / Javier, Central Ops Data Team
-
-      Slack Channel ID: 
-
-      DEV Owner: 
 
       This table stores Booking fields from the Cal.com API endpoint.
 
@@ -70,6 +68,10 @@ models:
       - name: user
         description: |
           {{ doc("stg_api_calcom_deel__bookings__user") }}
+
+      - name: booking_team_name
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__booking_team_name") }}
 
       - name: ended_at
         description: |

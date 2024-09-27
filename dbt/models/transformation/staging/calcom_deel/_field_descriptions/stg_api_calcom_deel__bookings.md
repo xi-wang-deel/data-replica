@@ -56,6 +56,10 @@ The title or name of the event or booking.
 Details about the user who made the booking, possibly including name, contact information, and other relevant data.
 {% enddocs %}
 
+{% docs stg_api_calcom_deel__bookings__booking_team_name %}
+This field represents the name of the team assigned to the call invite in the booking. It is extracted from the `team` field within the JSON object associated with the booking event.
+{% enddocs %}
+
 {% docs stg_api_calcom_deel__bookings__ended_at %}
 The date and time when the event is scheduled to end.
 {% enddocs %}

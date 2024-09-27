@@ -23,7 +23,7 @@ responses as ( --Aggregates in a list all the booking attendees
             ', '
         ) as attendees_name_list
     from bookings as b,
-        lateral flatten(attendees) as r
+        lateral flatten(b.attendees) as r
     group by 1
 ),
 
@@ -42,6 +42,7 @@ final as (
         b.status,
         b.booking_host_email,
         b.booking_host_name,
+        b.booking_team_name,
         case
             when b.location = 'integrations:google:meet' then 'Google Meet'
             when b.location = 'integrations:daily' then 'Cal Video'

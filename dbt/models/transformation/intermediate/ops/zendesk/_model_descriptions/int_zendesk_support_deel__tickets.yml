@@ -4,6 +4,14 @@ models:
   - name: int_zendesk_support_deel__tickets
     config:
       group: ops
+    meta:
+      impact_analysis_arguments: {
+        dimension: "custom_domain",
+        date_field: "created_at",
+        metrics: {
+          ticket_id: "count_distinct"
+        }
+      }
     description: |
       
       Intermediate model on a ticket id granularity (one row per ticket).
