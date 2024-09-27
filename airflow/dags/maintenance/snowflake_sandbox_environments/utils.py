@@ -91,16 +91,16 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
     """
 
     reporter_grants = """
-        grant usage on database IDENTIFIER($dev_env) to role reporter;
+        grant usage on database IDENTIFIER($dev_env) to role {role};
 
-        grant usage on all schemas in database IDENTIFIER($dev_env) to role reporter;
-        grant select on all tables in database IDENTIFIER($dev_env) to role reporter;
-        grant select on all views in database IDENTIFIER($dev_env) to role reporter;
+        grant usage on all schemas in database IDENTIFIER($dev_env) to role {role};
+        grant select on all tables in database IDENTIFIER($dev_env) to role {role};
+        grant select on all views in database IDENTIFIER($dev_env) to role {role};
 
         -- future grants
-        grant usage on future schemas in database IDENTIFIER($dev_env) to role reporter;
-        grant select on future tables in database IDENTIFIER($dev_env) to role reporter;
-        grant select on future views in database IDENTIFIER($dev_env) to role reporter;
+        grant usage on future schemas in database IDENTIFIER($dev_env) to role {role};
+        grant select on future tables in database IDENTIFIER($dev_env) to role {role};
+        grant select on future views in database IDENTIFIER($dev_env) to role {role};
     """
 
     dev_stage = f"""
@@ -150,13 +150,20 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
     sql = set_vars
     if db.lower() == "raw" and original_prefix == "dev":
         sql += dev_stage + developer_grants + reporter_grants
-    elif db.lower() in ("transformation", "people_analytics", "outbound_integrations"):
+    elif db.lower() in ("transformation", "outbound_integrations"):
         sql += clone_sql + developer_grants
+    # granting select on all tables for the people_analytics_reader for access from Looker.
+    elif db.lower() in ("people_analytics"):
+        sql += (
+            clone_sql
+            + developer_grants
+            + reporter_grants.format(role="PEOPLE_ANALYTICS_READER")
+        )
     elif db.lower() == "analytics":
         sql += (
             clone_sql
             + developer_grants
-            + reporter_grants
+            + reporter_grants.format(role="REPORTER")
             + deel_admin_panel_role_grants
         )
 
