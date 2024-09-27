@@ -1,10 +1,15 @@
 -- test_amplitude_profile_properties.sql
 
 {{ config(
+    materialized = 'table',
     transient = false,
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'amplitude',
-    tags = ['daily']
+    tags = ['daily'],
+    post_hook = [
+        'alter table {{ this }} set data_retention_time_in_days = 7',
+        'alter table {{ this }} set change_tracking = true'
+    ]
 ) }}
 
 with users as (
