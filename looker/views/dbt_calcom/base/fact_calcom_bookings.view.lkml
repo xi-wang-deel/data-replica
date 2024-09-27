@@ -86,6 +86,13 @@ view: fact_calcom_bookings {
     description: "Name or identifier of the person who created the booking."
   }
 
+  dimension: booking_team_name {
+    group_label: "3 - Host Details"
+    type: string
+    sql: ${TABLE}.booking_team_name ;;
+    description: "This field represents the name of the team assigned to the call invite in the booking. It is extracted from the `team` field within the JSON object associated with the booking event."
+  }
+
   dimension: location {
     group_label: "1 - Booking Details"
     type: string

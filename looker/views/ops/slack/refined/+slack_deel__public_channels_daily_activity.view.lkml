@@ -102,6 +102,14 @@ view: +slack_deel__public_channels_daily_activity {
 
 #{
 
+  dimension: is_channel_active_flag {
+    label: "Is Channel Active?"
+    group_label: "4 - Channel Details"
+    type: yesno
+    sql: ${messages_posted_count} > 0 ;;
+    description: "Flags the channel as inactive if no messages were posted."
+  }
+
 
  #}
 
@@ -193,6 +201,7 @@ view: +slack_deel__public_channels_daily_activity {
     label: "Average Total Members"
     group_label: "3 - Members Details"
     type: average
+    value_format: "0.0"
     sql: ${total_members_count} ;;
     drill_fields: [sum_detail*, avg_total_members_count]
     description: "Measure for the Average Number of Total Members Count"
@@ -202,6 +211,7 @@ view: +slack_deel__public_channels_daily_activity {
     label: "Average Full Members"
     group_label: "3 - Members Details"
     type: average
+    value_format: "0.0"
     sql: ${full_members_count} ;;
     drill_fields: [sum_detail*, avg_full_members_count]
     description: "Measure for the Average Number of Total Full Members Count"
@@ -211,6 +221,7 @@ view: +slack_deel__public_channels_daily_activity {
     label: "Average Guests Members"
     group_label: "3 - Members Details"
     type: average
+    value_format: "0.0"
     sql: ${guest_members_count} ;;
     drill_fields: [sum_detail*, avg_guests_members_count]
     description: "Measure for the Average Number of Total Guests Members Count"
@@ -220,6 +231,7 @@ view: +slack_deel__public_channels_daily_activity {
     label: "Average Messages Posted"
     group_label: "4 - Messages Details"
     type: average
+    value_format: "0.0"
     sql: ${messages_posted_count} ;;
     drill_fields: [sum_detail*, avg_messages_posted_count]
     description: "Measure for the Average Number of Total Messages Posted Count"
@@ -229,6 +241,7 @@ view: +slack_deel__public_channels_daily_activity {
     label: "Average Messages Posted by Members"
     group_label: "4 - Messages Details"
     type: average
+    value_format: "0.0"
     sql: ${messages_posted_by_members_count} ;;
     drill_fields: [sum_detail*, avg_messages_posted_by_members_count]
     description: "Measure for the Average Number of Total Messages Posted by Members Count"
@@ -238,6 +251,7 @@ view: +slack_deel__public_channels_daily_activity {
     label: "Average Members who Viewed"
     group_label: "4 - Messages Details"
     type: average
+    value_format: "0.0"
     sql: ${members_who_viewed_count} ;;
     drill_fields: [sum_detail*, avg_members_who_viewed_count]
     description: "Measure for the Average Number of Members Who Viewed Count"
@@ -247,6 +261,7 @@ view: +slack_deel__public_channels_daily_activity {
     label: "Average Reactions Added"
     group_label: "4 - Messages Details"
     type: average
+    value_format: "0.0"
     sql: ${reactions_added_count} ;;
     drill_fields: [sum_detail*, avg_reactions_added_count]
     description: "Measure for the Average Number of Reactions Added to Messages"
