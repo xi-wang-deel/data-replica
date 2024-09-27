@@ -24,24 +24,12 @@ def main():
         system_site_packages=True
     )
     def infer():
-        from airflow.models.connection import Connection
-        from ml.contractors_withdrawal_forecast.infer import Infer
         from deel_custom_packages.utils.aws_utils import Secrets
-
-        snowflake_connection = Connection.get_connection_from_secrets("snowflake_conn")
-        snowflake_connection_extras = snowflake_connection.extra_dejson
-
-        snowflake_credentials = {
-            "username": snowflake_connection.login,
-            "password": snowflake_connection.password,
-            "private_key_path": snowflake_connection_extras["private_key_file"],
-            "account": f"{snowflake_connection_extras['account']}.{snowflake_connection_extras['region']}",
-            "warehouse": "DEV",  # A temporary role due to the current target of connection.
-            "role": "DEVELOPER"  # A temporary role due to the current target of connection.
-        }
+        from ml.contractors_withdrawal_forecast.infer import Infer
+        from ml.config import get_snowflake_credentials
 
         model_infer_engine = Infer(
-            snowflake_credentials=snowflake_credentials,
+            snowflake_credentials=get_snowflake_credentials(),
             s3_models_path=Secrets.get_secret("ML_S3_MODELS_PATH")
         )
 
