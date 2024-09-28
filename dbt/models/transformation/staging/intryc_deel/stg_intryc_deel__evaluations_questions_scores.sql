@@ -41,4 +41,5 @@ select
 
 from
     {{ source('api', 't_getsentify_evaluation_scores') }}
+where evaluation_score_id is not null
 qualify row_number() over (partition by evaluation_score_id order by run_timestamp desc) = 1
