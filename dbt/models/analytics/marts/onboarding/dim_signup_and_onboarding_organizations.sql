@@ -15,7 +15,7 @@ with final as (
         -- timestamps
         dso.organization_created_at,
         dso.add_your_people_step_at,
-        dso.create_a_time_off_policy_step_at,
+        dso.select_a_time_off_policy_step_at,
         dso.create_client_account_step_at,
         dso.deel_hr_completed_at,
         dso.earliest_deel_hr_step_completed_at,
@@ -35,7 +35,7 @@ with final as (
         dso.is_onboarded_using_new_framework,
         dso.is_deel_hr_onboarded_using_new_framework,
         dso.is_add_your_people_step_completed,
-        dso.is_create_a_time_off_policy_step_completed,
+        dso.is_select_a_time_off_policy_step_completed,
         dso.is_create_client_account_step_completed,
         dso.is_deel_hr_completed,
         dso.is_first_personal_details_completed_step_completed,

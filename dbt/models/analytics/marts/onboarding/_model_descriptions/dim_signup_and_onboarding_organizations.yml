@@ -40,9 +40,9 @@ models:
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__is_add_your_people_step_completed") }}
 
-      - name: is_create_a_time_off_policy_step_completed
+      - name: is_select_a_time_off_policy_step_completed
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__is_create_a_time_off_policy_step_completed") }}
+          {{ doc("dim_signup_and_onboarding_organizations__is_select_a_time_off_policy_step_completed") }}
 
       - name: is_create_client_account_step_completed
         description: |
@@ -112,9 +112,9 @@ models:
         description: |
           {{ doc("dim_signup_and_onboarding_organizations__add_your_people_step_at") }}
 
-      - name: create_a_time_off_policy_step_at
+      - name: select_a_time_off_policy_step_at
         description: |
-          {{ doc("dim_signup_and_onboarding_organizations__create_a_time_off_policy_step_at") }}
+          {{ doc("dim_signup_and_onboarding_organizations__select_a_time_off_policy_step_at") }}
 
       - name: create_client_account_step_at
         description: |

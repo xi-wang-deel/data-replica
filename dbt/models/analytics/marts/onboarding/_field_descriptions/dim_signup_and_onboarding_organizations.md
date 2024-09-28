@@ -29,7 +29,7 @@ Indicates if activate global payroll step was completed
 Indicates if add your people step was completed
 {% enddocs %}
 
-{% docs dim_signup_and_onboarding_organizations__is_create_a_time_off_policy_step_completed %}
+{% docs dim_signup_and_onboarding_organizations__is_select_a_time_off_policy_step_completed %}
 Indicates if create a time off policy step was completed
 {% enddocs %}
 
@@ -101,7 +101,7 @@ Step completed at
 Step completed at
 {% enddocs %}
 
-{% docs dim_signup_and_onboarding_organizations__create_a_time_off_policy_step_at %}
+{% docs dim_signup_and_onboarding_organizations__select_a_time_off_policy_step_at %}
 Step completed at
 {% enddocs %}
 
