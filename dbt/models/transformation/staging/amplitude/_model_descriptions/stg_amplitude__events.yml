@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: stg_amplitude__events
+    config:
+      group: marketing
     description: |
-      Data Owner: Petter Premberg
-
-      Slack Channel ID: C04SEHYPA85
-
       Event data from Amplitude, representing user actions on Deel's website
 
     columns:

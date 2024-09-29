@@ -10,6 +10,7 @@
 with source as (
     select *
     from {{ source('amplitude', 'events_100002313') }}
+    where uuid is not null  -- 2 id's null on 2024-09-28
 ),
 
 final as (
