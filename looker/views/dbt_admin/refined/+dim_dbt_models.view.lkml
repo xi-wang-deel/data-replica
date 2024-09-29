@@ -66,25 +66,54 @@ view: +dim_dbt_models {
     drill_fields: [detail*]
   }
 
-  measure: count_models_tested_pk {
+  measure: count_models_testing_required {
     type: count
-    filters: [is_pk_tested: "Yes"]
-    description: "Count of models that have a primary key tested, meaning at least one model has a column with both unique and not_null tests applied"
+    filters: [is_testing_required: "Yes"]
+    description: "Count of models that are either in the staging directory or contain multiple dependencies"
     drill_fields: [detail*]
   }
 
-  measure: count_models_untested_pk {
+  measure: count_models_assigned {
     type: count
-    filters: [is_pk_tested: "No"]
-    description: "Count of models without a column testing both unique and not_null"
+    filters: [is_group_assigned: "Yes"]
+    description: "Count of models that have a dbt group assigned"
     drill_fields: [detail*]
   }
 
-  measure: pct_models_tested_pk {
+  measure: count_models_unassigned {
+    type: count
+    filters: [is_group_assigned: "No"]
+    description: "Count of models that are missing a dbt group assignment"
+    drill_fields: [detail*]
+  }
+
+  measure: pct_models_assigned {
     type: number
     value_format_name: percent_2
-    sql: ${count_models_tested_pk} / nullif(${count_models}, 0) ;;
-    description: "Ratio of models that have a primary key tested, out of all models"
+    sql: ${count_models_assigned} / nullif(${count_models}, 0) ;;
+    description: "Ratio of models that have a dbt group assigned, out of all models"
+    drill_fields: [detail*]
+  }
+
+  measure: count_models_tested {
+    type: count
+    filters: [is_pk_tested: "Yes", is_testing_required: "Yes"]
+    description: "Count of models that have a primary key tested, meaning at least one model has a column with both unique and not_null tests applied. Only accounting for models with testing required."
+    drill_fields: [detail*]
+  }
+
+  measure: count_models_untested {
+    type: count
+    filters: [is_pk_tested: "No", is_testing_required: "Yes"]
+    description: "Count of models without a column testing both unique and not_null. Only accounting for models with testing required."
+    drill_fields: [detail*]
+  }
+
+  measure: pct_models_tested {
+    type: number
+    value_format_name: percent_2
+    sql: ${count_models_tested} / nullif(${count_models_testing_required}, 0) ;;
+    description: "Ratio of models that have a primary key tested, out of all models. Only accounting for models with testing required."
     drill_fields: [detail*]
   }
 

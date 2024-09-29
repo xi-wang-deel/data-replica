@@ -29,7 +29,9 @@ view: dim_dbt_models {
       table_reference,
       materialization_type,
       is_described,
-      is_pk_tested
+      is_testing_required,
+      is_pk_tested,
+      is_group_assigned
     ]
   }
 
@@ -145,6 +147,18 @@ view: dim_dbt_models {
     type: yesno
     sql: ${TABLE}.is_described ;;
     description: "Boolean field showing if a model has a description present"
+  }
+
+  dimension: is_testing_required {
+    type: yesno
+    sql: ${TABLE}.is_testing_required ;;
+    description: "Returns TRUE if a model is either in the staging directory or containing multiple model dependencies"
+  }
+
+  dimension: is_group_assigned {
+    type: yesno
+    sql: ${TABLE}.is_group_assigned ;;
+    description: "Returns TRUE if the model has a dbt group assigned"
   }
 
   dimension_group: created_at {
