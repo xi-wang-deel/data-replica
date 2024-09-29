@@ -91,6 +91,14 @@ models:
         description: |
           {{ doc("stg_dbt_manifest_deel__nodes__is_described") }}
 
+      - name: is_group_assigned
+        description: |
+          {{ doc("int_dbt_models__is_group_assigned") }}
+
+      - name: is_testing_required
+        description: |
+          {{ doc("int_dbt_models__is_testing_required") }}          
+
       - name: tags
         description: |
           {{ doc("stg_dbt_manifest_deel__nodes__tags") }}

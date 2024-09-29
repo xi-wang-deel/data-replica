@@ -16,6 +16,10 @@ with model_nodes as (
         ), split_part(split_part(node_file_path, '/', 3), '/', 1), null) as parent_directory,
         iff(parent_directory is not null, split_part(split_part(node_file_path, '/', 4), '/', 1), null) as sub_directory,
         array_size(depends_on['nodes']) as num_model_dependencies,
+        iff((
+            parent_directory = 'staging'
+            or num_model_dependencies > 1
+        ), true, false) as is_testing_required, -- todo: temp solution, should alter to using 'JOIN' keyword in compiled_sql
         depends_on['nodes'] as model_dependencies,
         database || '.' || schema || '.' || node_name as table_reference
     from {{ ref('stg_dbt_manifest_deel__nodes') }}
@@ -64,8 +68,10 @@ final as (
         num_columns_defined - num_columns_described as num_columns_undescribed,
 
         -- Booleans
+        mn.is_testing_required,
         coalesce(dmc.is_primary_key_tested, false) as is_primary_key_tested,
         mn.is_described,
+        dg.group_name is not null as is_group_assigned,
 
         -- Timestamps
         mn.created_at,

@@ -29,3 +29,11 @@ The number of defined columns with a description present
 {% docs int_dbt_models__num_columns_undescribed %}
 The difference between columns defined and columns described
 {% enddocs %}
+
+{% docs int_dbt_models__is_group_assigned %}
+Returns TRUE if the model has a dbt group assigned
+{% enddocs %}
+
+{% docs int_dbt_models__is_testing_required %}
+Returns TRUE if a model is either in the staging directory or containing multiple model dependencies
+{% enddocs %}

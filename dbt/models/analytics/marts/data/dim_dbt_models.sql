@@ -32,6 +32,8 @@ with final as (
         num_columns_undescribed,
 
         -- Booleans
+        is_group_assigned,
+        is_testing_required,
         is_primary_key_tested,
         is_described,
 
