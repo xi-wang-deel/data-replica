@@ -149,11 +149,11 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
     # TODO: Review this, Reporter has permisisons on all DEV_ dbs. Should this happen?
     sql = set_vars
     if db.lower() == "raw" and original_prefix == "dev":
-        sql += dev_stage + developer_grants + reporter_grants
-    elif db.lower() in ("transformation", "outbound_integrations"):
+        sql += dev_stage + developer_grants
+    elif db.lower() in ("transformation", "outbound_integrations", "data_science"):
         sql += clone_sql + developer_grants
     # granting select on all tables for the people_analytics_reader for access from Looker.
-    elif db.lower() in ("people_analytics"):
+    elif db.lower() == "people_analytics":
         sql += (
             clone_sql
             + developer_grants

@@ -7,6 +7,7 @@ SNOWFLAKE_ANALYTICS_DB=DEV_ANALYTICS
 SNOWFLAKE_TRANSFORMATION_DB=DEV_TRANSFORMATION
 SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB=DEV_OUTBOUND_INTEGRATIONS
 SNOWFLAKE_PEOPLE_ANALYTICS_DB=DEV_ANALYTICS
+SNOWFLAKE_DATA_SCIENCE_DB=DEV_DATA_SCIENCE
 
 ####################################################################################################################
 # Help
@@ -49,6 +50,7 @@ setup-env-vars: verify-zshrc
 	@echo "export SNOWFLAKE_TRANSFORMATION_DB=$(SNOWFLAKE_TRANSFORMATION_DB)" >> ~/.zshrc 
 	@echo "export SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB=$(SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB)" >> ~/.zshrc
 	@echo "export SNOWFLAKE_PEOPLE_ANALYTICS_DB=$(SNOWFLAKE_PEOPLE_ANALYTICS_DB)" >> ~/.zshrc
+	@echo "export SNOWFLAKE_DATA_SCIENCE_DB=$(SNOWFLAKE_DATA_SCIENCE_DB)" >> ~/.zshrc
 	@echo "export DBT_PROFILES_DIR=~/.dbt" >> ~/.zshrc 
 	@echo "Updated ~/.zshrc with Snowflake environment variables"
 
