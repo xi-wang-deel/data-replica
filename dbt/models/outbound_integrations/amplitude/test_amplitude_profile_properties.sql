@@ -48,7 +48,10 @@ final as (
         sha2_binary(users.normalized_email, 256) as hashed_email,
         sha2_binary(profiles.phone_number, 256) as hashed_phone_number,
         users.deel_user_id as deel_user_id,
-        'test cdc' as cq_label,
+        case
+            when users.user_uuid = 'ad47e779-35de-4b0c-bc18-675c286ff26b' then 'test cdc 1'
+            else 'test cdc'
+        end as cq_label,
         current_timestamp as updated_at
     from
         users
