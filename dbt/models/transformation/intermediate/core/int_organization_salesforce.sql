@@ -200,7 +200,7 @@ final as (
         null as account_owner_email,
         region as account_owner_region,
         sub_region as account_owner_sub_region,
-        null as account_owner_segment,
+        account_company_segment as account_owner_segment,
         null as account_owner_team,
         null as account_owner_manager_name,
         null as sf_onboarding_manager_name,
