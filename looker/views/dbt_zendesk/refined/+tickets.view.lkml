@@ -1826,13 +1826,33 @@ view: +tickets {
 
   ######### SLA by Instances ############
 
+  dimension: is_resolution_agent_work_time_breached {
+    label: "Is Resolution Instances Breached?"
+    group_label: "SLAs - Embedded"
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.count_agent_work_time_breach > 0 ;;
+    description: "Flags if  any Response Instance in a Ticket with 'agent work time' SLA was breached"
+  }
+
+
   measure: count_responses_resolution_sla_breached {
     label: "Resolution Instances Breach Count"
     group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_agent_work_time_breach;;
+    filters: [is_resolution_agent_work_time_breached: "Yes"]
     drill_fields: [sla_resolution_detail*]
     description: "Count each Instance in a Ticket where 'agent work time' SLA was breached"
+  }
+
+  dimension: is_requester_wait_time_breached {
+    label: "Is Requester Wait Time Instances Breached?"
+    group_label: "SLAs - Embedded"
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.count_requester_wait_time_breach > 0 ;;
+    description: "Flags if  any Response Instance in a Ticket with 'requester wait time' SLA was breached"
   }
 
   measure: count_responses_requester_wait_time_sla_breached {
@@ -1840,8 +1860,18 @@ view: +tickets {
     group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_requester_wait_time_breach;;
+    filters: [is_requester_wait_time_breached: "Yes"]
     drill_fields: [sla_requester_wait_time_detail*]
     description: "Count each Instance in a Ticket where 'requester wait time' SLA was breached"
+  }
+
+  dimension: is_first_reply_time_breached {
+    label: "Is First Reply Instances Breached?"
+    group_label: "SLAs - Embedded"
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.count_first_reply_time_breach > 0 ;;
+    description: "Flags if  any Response Instance in a Ticket with 'first reply time' SLA was breached"
   }
 
   measure: count_responses_first_reply_sla_breached {
@@ -1849,8 +1879,18 @@ view: +tickets {
     group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_first_reply_time_breach;;
+    filters: [is_first_reply_time_breached: "Yes"]
     drill_fields: [sla_first_reply_detail*]
     description: "Count each Response Instance in a Ticket where 'first reply time' SLA was breached"
+  }
+
+  dimension: is_next_reply_time_breached {
+    label: "Next Reply Instances Breached?"
+    group_label: "SLAs - Embedded"
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.count_next_reply_time_breach > 0 ;;
+    description: "Flags if  any Response Instance in a Ticket with 'next reply time' SLA was breached"
   }
 
   measure: count_responses_next_reply_sla_breached {
@@ -1858,8 +1898,18 @@ view: +tickets {
     group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_next_reply_time_breach;;
+    filters: [is_next_reply_time_breached: "Yes"]
     drill_fields: [sla_next_reply_detail*]
     description: "Count each Instance in a Ticket where 'next reply time' SLA was breached"
+  }
+
+  dimension: is_periodic_update_time_breached {
+    label: "Periodic Update Time Instances Breached?"
+    group_label: "SLAs - Embedded"
+    hidden: yes
+    type: yesno
+    sql: ${TABLE}.count_periodic_update_time_breach > 0 ;;
+    description: "Flags if  any Response Instance in a Ticket with 'periodic update time' SLA was breached"
   }
 
   measure: count_responses_periodic_update_time_sla_breached {
@@ -1867,6 +1917,7 @@ view: +tickets {
     group_label: "SLAs - Embedded"
     type: sum
     sql:  ${TABLE}.count_periodic_update_time_breach;;
+    filters: [is_periodic_update_time_breached: "Yes"]
     drill_fields: [sla_periodic_update_time_detail*]
     description: "Count each Instance in a Ticket where 'periodic update time' SLA was breached"
   }

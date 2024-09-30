@@ -22,14 +22,14 @@ view: +slack_deel__public_channels_daily_activity {
 #{
 
   set: count_detail {
-    fields: [calendar_date_date, slack_channel_id, channel_name, is_cs_support_channel, sum_total_members_count,
+    fields: [calendar_date_date, slack_channel_id, channel_name, is_cs_support_channel, organization_id, organization_name, sum_total_members_count,
             sum_messages_posted_count, sum_messages_posted_by_members_count, sum_reactions_added_count,
             sum_members_who_viewed_count
     ]
   }
 
   set: sum_detail {
-    fields: [calendar_date_date, slack_channel_id, channel_name, is_cs_support_channel
+    fields: [calendar_date_date, slack_channel_id, channel_name, is_cs_support_channel, organization_id, organization_name
     ]
   }
 

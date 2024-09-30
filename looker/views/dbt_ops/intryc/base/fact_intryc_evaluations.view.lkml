@@ -41,7 +41,7 @@ view: fact_intryc_evaluations {
     group_label: "1 - Evaluation Details"
     type: string
     sql: ${TABLE}.intryc_ticket_id ;;
-    html: <a href="https://app-dev.getsentify.ai/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.getsentify.ai" height=16 width=16> {{ value }}</a> ;;
+    html: <a href="https://deel.intryc.com/tickets/{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.getsentify.ai" height=16 width=16> {{ value }}</a> ;;
     description: "Unique identifier for the ticket within the Intryc system. This ID links the evaluation to the specific ticket that was handled by the agent and reviewed by the team lead."
   }
 

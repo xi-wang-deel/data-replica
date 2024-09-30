@@ -38,7 +38,17 @@ view: slack_deel__public_channels_daily_activity {
     group_label: "1 - Channel Details"
     type: string
     sql: ${TABLE}.slack_channel_id ;;
+    html: <a href="https://letsdeel.slack.com/archives/{{ value }}" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Identifier of the slack channel"
+  }
+
+  dimension: organization_id {
+    label: "Organization ID"
+    group_label: "1 - Channel Details"
+    type: string
+    sql: ${TABLE}.organization_id ;;
+    html: <a href="https://admin.deel.network/organizations/{{ value }}" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "Identifier of the organization in admin"
   }
 
   dimension: channel_name {
@@ -46,7 +56,25 @@ view: slack_deel__public_channels_daily_activity {
     group_label: "1 - Channel Details"
     type: string
     sql: ${TABLE}.channel_name ;;
+    html: <a href="https://letsdeel.slack.com/archives/{{ slack_channel_id._value }}" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d5/Slack_icon_2019.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Name of the Slack channel"
+  }
+
+  dimension: organization_name {
+    label: "Organization Name"
+    group_label: "1 - Channel Details"
+    type: string
+    sql: ${TABLE}.organization_name ;;
+    html: <a href="https://admin.deel.network/organizations/{{ organization_id._value }}" target="_blank"><img src="https://www.deel.com/favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    description: "Name of the organization supported in the Slack channel"
+  }
+
+  dimension: slack_node {
+    label: "Node"
+    group_label: "1 - Channel Details"
+    type: string
+    sql: ${TABLE}.slack_node ;;
+    description: "Node of the Slack channel"
   }
 
   dimension: total_members_count {
@@ -127,6 +155,22 @@ view: slack_deel__public_channels_daily_activity {
     type: yesno
     sql: ${TABLE}.is_cs_support_channel ;;
     description: "Indicates whether the Slack channel is a Customer Support (CS) channel. A channel is considered a CS support channel if its name starts with 'cs-' and ends with '-deel'."
+  }
+
+  dimension: was_active_on_this_day {
+    label: "Was Channel Active on this day?"
+    group_label: "4 - Channel Details"
+    type: yesno
+    sql: ${TABLE}.was_active_on_this_day ;;
+    description: "This field indicates whether a public channel was active on a specific day. The value is determined by checking the number of messages posted in the channel on that day. If no messages were posted, the channel is flagged as inactive ('No'); otherwise, it is marked as active ('Yes')."
+  }
+
+  dimension: was_active_last_30_days {
+    label: "Was Channel Active on the last 30 days?"
+    group_label: "4 - Channel Details"
+    type: yesno
+    sql: ${TABLE}.was_active_last_30_days ;;
+    description: "This field indicates whether a public channel was active for in the last 30-day period, including the current day. If the channel was inactive for all 30 days, it is flagged as inactive for the period ('No'); otherwise, if at least one day had messages it is marked as active ('Yes')."
   }
 
   dimension_group: calendar_date {

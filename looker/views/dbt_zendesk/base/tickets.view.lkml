@@ -1433,7 +1433,13 @@ view: tickets{
     group_label: "» Tickets"
     type: string
     sql: ${TABLE}.inbound_or_outbound;;
-    description: "Indicates if Ticket is originated from inside or outside the organization"
+    description: "Indicates whether the ticket is inbound or outbound based on the role of the ticket submitter and the recipient email.
+
+    - If the submitter's role is either 'agent' or 'admin', the ticket is considered outbound if the recipient email is not null; otherwise, it is considered inbound.
+    - The logic evaluates as follows:
+      - `is_submitter_agent`: True if the submitter's role is 'agent'.
+      - `is_submitter_admin`: True if the submitter's role is 'admin'.
+      - `inbound_or_outbound`: 'outbound' if the submitter is either an agent or admin and the recipient email is not null; otherwise, 'inbound'."
   }
 
   dimension: support_internal_help_request_type {

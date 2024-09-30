@@ -4,6 +4,7 @@ include: "@{documentation_PATH}"
 # Standard includes
 
 include: "@{slack_PATH}/*/*.view.lkml"
+include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
 
 
 ################
@@ -94,6 +95,13 @@ explore: slack_deel__ops_urgent_requests {
   explore: slack_deel__public_channels_daily_activity {
     label: "Public Channels Activity"
     view_label: "» Public Channels Activity"
+
+    join: organizations {
+      from: dim_organization
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${slack_deel__public_channels_daily_activity.organization_id} = ${organizations.id} ;;
+    }
 
     join: fact_looker_model_explores {
       view_label: "- Explore Documentation"
