@@ -1,9 +1,14 @@
 import logging
 import json
 from copy import deepcopy
+from datetime import date, timedelta, datetime
+import re
+
+from snowflake.connector.errors import ProgrammingError
 
 from deel_custom_packages.utils.aws_utils import S3Interface
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
+from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 
 from airflow.models import Variable
 
@@ -21,6 +26,100 @@ TABLES_CONFIG = {
     "child_map": True,
     "group_map": True,
 }
+
+OBSOLETE_TABLES = """
+with cte_latest_invocation as (
+  select
+    distinct invocation_id
+  from
+    raw.dbt_manifest.metadata
+  where
+    run_timestamp = (
+      select
+        max(run_timestamp)
+      from
+        raw.dbt_manifest.metadata
+    )
+),
+cte_disabled as (
+  select
+    distinct unique_id
+  from
+    raw.dbt_manifest.disabled
+  where
+    invocation_id = (
+      select
+        invocation_id
+      from        cte_latest_invocation
+    )
+),
+cte_dbt_nodes as (
+  select
+    *
+  from
+    raw.dbt_manifest.nodes a
+  where
+    a.DATABASE in (
+      {databases}
+    )
+    and a.RESOURCE_TYPE in ('model', 'snapshot', 'seed')
+    and a.unique_id not in (
+      select
+        unique_id
+      from
+        cte_disabled
+    )
+    and invocation_id = (
+      select
+        invocation_id
+      from
+        cte_latest_invocation
+    )
+),
+cte_db_snapshot as (
+  select
+    *
+  from
+    raw.snowflake_monitoring.snowflake_tables
+  where
+    TABLE_CATALOG in (
+      {databases}
+    )
+    and TABLE_OWNER = 'TRANSFORMER'
+    and run_timestamp = (
+      select
+        max(run_timestamp)
+      from
+        raw.snowflake_monitoring.snowflake_tables
+    )
+)
+select
+  a.*
+from
+  cte_db_snapshot a
+  left join cte_dbt_nodes b on a.TABLE_CATALOG ilike b.DATABASE
+  and a.TABLE_SCHEMA ilike b.SCHEMA
+  and a.TABLE_NAME ilike b.NAME
+where
+  b.NAME is null
+"""
+
+create_schema = """
+create schema if not exists {archive_db}.{target_schema};
+"""
+
+backup_table = """
+create table if not exists {archive_db}.{target_schema}.{table_name}_{current_date}_{expirydate} as
+select * from {database}.{schema}.{table_name};
+"""
+
+role_selection = """
+use role monitoring;
+use warehouse monitoring;
+"""
+
+drop_table = """drop table if exists {database}.{schema}.{table_name};"""
+drop_view = """drop view if exists {database}.{schema}.{view_name};"""
 
 
 def get_columns_list(data: dict):
@@ -91,3 +190,303 @@ def parse_manifest():
             hook.load_string(
                 jsonl_dict[key], target_path + key + ".json", bucket_name, True
             )
+
+
+def run_multiple_queries(conn, queries):
+    for query in queries.split(";"):
+        conn.cursor().execute(query)
+
+
+def obsolete_objects_cleanup(
+    databases="'TRANSFORMATION', 'ANALYTICS', 'OUTBOUND_INTEGRATIONS'",
+    ttl=30,
+    make_permanent_backup=False,
+):
+    sql_query = OBSOLETE_TABLES.format(databases=databases)
+    archive_db = "snowflake_archive"
+    results = []
+    objects_to_drop = []
+    with snowflake_connection() as conn:
+        cursor = conn.cursor()
+        log.info(role_selection)
+        run_multiple_queries(conn, role_selection)
+        log.info(sql_query)
+        results = cursor.execute(sql_query).fetchall()
+
+        for row in results:
+            drop_table_sql = ""
+            database, schema, table, table_type = row[0], row[1], row[2], row[4]
+            sql_query = create_schema.format(
+                archive_db=archive_db, target_schema=database + "_" + schema
+            )
+            logging.info(sql_query)
+            cursor.execute(sql_query)
+            current_date = date.today()
+            expiry_date = current_date + timedelta(days=ttl)
+            formatted_date = current_date.strftime("%Y%m%d")
+            formatted_expiry_date = (
+                "BACKUP" if make_permanent_backup else expiry_date.strftime("%Y%m%d")
+            )
+            backup_sql = backup_table.format(
+                archive_db=archive_db,
+                target_schema=database + "_" + schema,
+                table_name=table,
+                database=database,
+                schema=schema,
+                current_date=formatted_date,
+                expirydate=formatted_expiry_date,
+            )
+
+            logging.info(backup_sql)
+            cursor.execute(backup_sql)
+            objects_to_drop.append(database + "." + schema + "." + table)
+
+            if table_type == "VIEW":
+                drop_table_sql = drop_view.format(
+                    database=database,
+                    schema=schema,
+                    table_name=table,
+                )
+            else:
+                drop_table_sql = drop_table.format(
+                    database=database,
+                    schema=schema,
+                    table_name=table,
+                )
+            logging.info(drop_table_sql)
+            # cursor.execute(drop_table_sql)
+            return objects_to_drop
+
+
+def find_broken_views_across_databases(role, warehouse, databases):
+    """
+    Function to find broken views in multiple Snowflake databases.
+
+    Parameters:
+    - role: Role to use on sf
+    - warehouse: warehouse to use on sf
+    - databases: List of Snowflake databases to search for broken views
+
+    Returns:
+    - Dictionary containing the database names and the corresponding list of broken views
+    """
+
+    broken_views = {}
+    # Establish a Snowflake connection
+    with snowflake_connection() as conn:
+        cursor = conn.cursor()
+        try:
+            conn.cursor().execute(f"USE ROLE {role}")
+            conn.cursor().execute(f"USE warehouse {warehouse}")
+            for database in databases:
+                # Step 1: Switch to the database
+
+                conn.cursor().execute(f"USE DATABASE {database}")
+
+                print(f"Checking views in database: {database}")
+
+                # Step 2: Retrieve all views in the specified schema for the current database
+                cursor.execute(
+                    """
+                    SELECT table_name , table_schema
+                    FROM information_schema.views
+                    WHERE upper(table_schema) not in ('INFORMATION_SCHEMA')
+                """
+                )
+
+                views = cursor.fetchall()
+
+                # Step 3: Try to run a simple query on each view to check for validity
+                broken_views_in_database = []
+                for view in views:
+                    view_name = view[0]
+                    schema_name = view[1]
+
+                    try:
+                        # Attempt to run a simple query on the view to check if it's working
+                        cursor.execute(
+                            f"SELECT 1 FROM {schema_name}.{view_name} LIMIT 1"
+                        )
+                    except ProgrammingError as e:
+                        # If there is a programming error, the view is likely broken
+                        print(
+                            f"Broken view: {view_name} in database {database} - Error: {e}"
+                        )
+                        broken_views_in_database.append(
+                            database + "." + schema_name + "." + view_name
+                        )
+
+                # Step 4: Add broken views from this database to the dictionary
+                if broken_views_in_database:
+                    broken_views[database] = broken_views_in_database
+
+        except ProgrammingError as e:
+            print(f"Failed to retrieve views in database {database}. Error: {e}")
+
+        finally:
+            # Close the cursor and connection
+            cursor.close()
+            conn.close()
+
+    return broken_views
+
+
+def find_empty_schemas_across_databases(role, warehouse, databases):
+    """
+    Function to find empty schemas across multiple Snowflake databases.
+
+    Parameters:
+    - role: Snowflake role to use
+    - warehouse: Snowflake warehouse to use
+    - databases: List of Snowflake databases to search for empty schemas
+
+    Returns:
+    - Dictionary containing the database names and the corresponding list of empty schemas
+    """
+
+    empty_schemas = {}
+
+    # Establish a Snowflake connection
+
+    with snowflake_connection() as conn:
+
+        cursor = conn.cursor()
+
+        conn.cursor().execute(f"USE ROLE {role}")
+        conn.cursor().execute(f"USE warehouse {warehouse}")
+
+        try:
+            for database in databases:
+                # Step 1: Switch to the database
+                conn.cursor().execute(f"USE DATABASE {database}")
+
+                print(f"Checking schemas in database: {database}")
+
+                # Step 2: Retrieve all schemas in the specified database
+                cursor.execute(
+                    """
+                    SELECT schema_name
+                    FROM information_schema.schemata
+                """
+                )
+
+                schemas = cursor.fetchall()
+
+                # Step 3: Check each schema if it's empty
+                empty_schemas_in_database = []
+                for schema in schemas:
+                    schema_name = schema[0]
+                    if schema_name.upper() in ["INFORMATION_SCHEMA"]:
+                        continue
+
+                    # Check if the schema contains any tables or views
+                    cursor.execute(
+                        f"""
+                        SELECT COUNT(*)
+                        FROM information_schema.tables
+                        WHERE table_schema = '{schema_name}'
+                    """
+                    )
+                    table_count = cursor.fetchone()[0]
+
+                    cursor.execute(
+                        f"""
+                        SELECT COUNT(*)
+                        FROM information_schema.views
+                        WHERE table_schema = '{schema_name}'
+                    """
+                    )
+                    view_count = cursor.fetchone()[0]
+
+                    # If there are no tables or views, consider the schema empty
+                    if table_count == 0 and view_count == 0:
+                        print(f"Empty schema: {schema_name} in database {database}")
+                        empty_schemas_in_database.append(database + "." + schema_name)
+
+                # Step 4: Add empty schemas from this database to the dictionary
+                if empty_schemas_in_database:
+                    empty_schemas[database] = empty_schemas_in_database
+
+        except ProgrammingError as e:
+            print(f"Failed to retrieve schemas in database {database}. Error: {e}")
+
+        finally:
+            # Close the cursor and connection
+            cursor.close()
+            conn.close()
+
+    return empty_schemas
+
+
+def drop_expired_tables(role, warehouse, database):
+    """
+    Function to drop tables in Snowflake where the suffix of the table name contains a date
+    and number of days. If the sum of the date and number of days is greater than the current date,
+    the table is dropped.
+
+    Parameters:
+    - role: Snowflake role to use
+    - warehouse: Snowflake warehouse to use
+    - database: Snowflake database to query tables
+    """
+    # Establish a Snowflake connection
+    with snowflake_connection() as conn:
+
+        cursor = conn.cursor()
+
+        conn.cursor().execute(f"USE ROLE {role}")
+        conn.cursor().execute(f"USE warehouse {warehouse}")
+        conn.cursor().execute(f"USE DATABASE {database}")
+
+        # Get current date
+        current_date = datetime.now().date()
+
+        # Regular expression to match table suffix pattern (YYYYMMDD)
+        table_name_pattern = re.compile(
+            r"(\d{8})$"
+        )  # Expecting the date to be at the end of the table name
+
+        try:
+            # Retrieve all table names in the specified schema
+            cursor.execute(
+                f"""
+                SELECT table_name, table_schema
+                FROM {database}.information_schema.tables
+                WHERE upper(table_schema) not in ('INFORMATION_SCHEMA')
+            """
+            )
+
+            tables = cursor.fetchall()
+
+            for table in tables:
+                table_name = table[0]
+                schema_name = table[1]
+
+                # Match the table name against the pattern for the date suffix (YYYYMMDD)
+                match = table_name_pattern.search(table_name)
+                if match:
+                    date_str = match.group(1)  # Extract the date (YYYYMMDD)
+
+                    # Convert the date string (YYYYMMDD) to a date object
+                    table_date = datetime.strptime(date_str, "%Y%m%d").date()
+
+                    # If the table date is less than the current date, drop the table
+                    if table_date <= current_date:
+                        print(f"Dropping table: {table_name}, Table Date: {table_date}")
+                        cursor.execute(
+                            f"DROP TABLE {database}.{schema_name}.{table_name}"
+                        )
+                    else:
+                        print(
+                            f"Table {table_name} is not expired. Table Expiry Date: {table_date}"
+                        )
+                else:
+                    print(f"Table {table_name} does not match the naming convention.")
+
+        except ProgrammingError as e:
+            print(f"Error while querying tables: {e}")
+
+        finally:
+            # Close the cursor and connection
+            cursor.close()
+            conn.close()

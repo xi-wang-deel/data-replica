@@ -56,8 +56,8 @@ def main():
     )
 
     @task_group(
-        group_id="manifest_processing",
-        tooltip="This task group is responsible for parsing and loading manifest into raw.manifest",
+        group_id="wiki_processing",
+        tooltip="This task group is responsible for parsing and loading wiki page into SF",
     )
     def wiki_processing():
 
@@ -70,10 +70,10 @@ def main():
         @task
         def load_json():
             """
-            Task to parse manifest
+            Task to parse page
             """
             convert_html_to_json_with_relationship()
-            log.info("load_manifest run successfully.")
+            log.info("load_json run successfully.")
 
         dbt_build = BashOperator(
             task_id="dbt_build",

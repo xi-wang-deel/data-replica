@@ -9,7 +9,13 @@ from airflow.utils.dates import days_ago
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from airflow.operators.bash import BashOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from maintenance.snowflake_cleanup.snowflake_cleanup_utils import parse_manifest
+from maintenance.snowflake_cleanup.snowflake_cleanup_utils import (
+    parse_manifest,
+    obsolete_objects_cleanup,
+    find_broken_views_across_databases,
+    find_empty_schemas_across_databases,
+    drop_expired_tables,
+)
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.slack_utils import slack
@@ -32,6 +38,8 @@ default_args = {
     "doc_md": "README.md",
     "params": {
         "cleanup_dbs": ["'ANALYTICS'", "'TRANSFORMATION'", "'OUTBOUND_INTEGRATIONS'"],
+        "backup_tables_ttl": 30,
+        "make_permanent_backup": False,
     },
 }
 
@@ -119,6 +127,62 @@ def main():
 
         create_manifest_schema >> load_manifest() >> load_manifest_tables >> dbt_build
 
+    @task_group(
+        group_id="objects_cleanup",
+        tooltip="This task group is responsible for backing up and dropping obsolete objects",
+    )
+    def objects_cleanup():
+
+        @task
+        def backup_drop_obsolete_objects(params=None):
+            """
+            drop obsolete objects after backup
+            """
+            obsolete_objects = obsolete_objects_cleanup(",".join(params["cleanup_dbs"]))
+            log.info(obsolete_objects)
+            log.info("backup_drop_obsolete_objects run successfully.")
+
+        @task
+        def drop_broken_views(params=None):
+            """
+            drop broken views
+            """
+            broken_views = find_broken_views_across_databases(
+                "monitoring",
+                "monitoring",
+                [db.replace("'", "") for db in params["cleanup_dbs"]],
+            )
+            log.info(broken_views)
+            log.info("drop_broken_views run successfully.")
+
+        @task
+        def drop_empty_schemas(params=None):
+            """
+            drop empty schemas
+            """
+            empty_schemas = find_empty_schemas_across_databases(
+                "monitoring",
+                "monitoring",
+                [db.replace("'", "") for db in params["cleanup_dbs"]],
+            )
+            log.info(empty_schemas)
+            log.info("drop_empty_schemas run successfully.")
+
+        @task
+        def drop_expired_archive_tables():
+            """
+            Task to drop archived/backedup tables that have expired
+            """
+            drop_expired_tables("monitoring", "monitoring", "snowflake_archive")
+            log.info("Task run successfully.")
+
+        (
+            backup_drop_obsolete_objects()
+            >> drop_broken_views()
+            >> drop_empty_schemas()
+            >> drop_expired_archive_tables()
+        )
+
     @task
     def end_task():
         """
@@ -130,6 +194,7 @@ def main():
         start_task()
         >> create_schema
         >> [load_snapshots(), manifest_processing()]
+        >> objects_cleanup()
         >> end_task()
     )
 

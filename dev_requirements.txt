@@ -14,4 +14,4 @@ github
 pydantic==2.5.3
 python-dotenv==1.0.0
 pandas==2.2.2
-beautifulsoup4==4.12.3
+beautifulsoup4==4.12.2

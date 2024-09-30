@@ -55,7 +55,7 @@ create or replace view {{ snowflake_snapshot_tables_view }} as
 select
     *
 from {{ snowflake_snapshot_tables_tbl }}
-qualify row_number() over (partition by table_catalog,table_schema,table_name  order by run_timestamp desc) = 1;
+where run_timestamp = (select max(run_timestamp) from {{ snowflake_snapshot_tables_tbl }});
 
 
 create table if not exists {{ snowflake_snapshot_schemas_tbl }}
@@ -83,7 +83,7 @@ create or replace view {{ snowflake_snapshot_schemas_view }} as
 select
     *
 from {{ snowflake_snapshot_schemas_tbl }}
-qualify row_number() over (partition by catalog_name,schema_name order by run_timestamp desc) = 1;
+where run_timestamp = (select max(run_timestamp) from {{ snowflake_snapshot_schemas_tbl }});
 
 
 create table if not exists {{ snowflake_snapshot_databases_tbl }}
@@ -110,4 +110,4 @@ create or replace view {{ snowflake_snapshot_databases_view }} as
 select
     *
 from {{ snowflake_snapshot_databases_tbl }}
-qualify row_number() over (partition by name order by run_timestamp desc) = 1;
+where run_timestamp = (select max(run_timestamp) from {{ snowflake_snapshot_databases_tbl }});
