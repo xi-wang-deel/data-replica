@@ -201,6 +201,34 @@ jobs:
       #   if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
       #   uses: ./.github/actions/cancel-workflow
 
+  validate_requirements:
+    runs-on: [global-general]
+    needs: get_changed_files
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      AIRFLOW_VERSION: "2.8.1"
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      AIRFLOW_REQUIREMENTS_FILE: 'airflow/requirements.txt'
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.10.8
+      - uses: ./.github/actions/install-uv
+
+      - name: validate airflow requirements
+        run: |
+          if [[ $CHANGED_FILES[[@]] =~ $AIRFLOW_REQUIREMENTS_FILE ]]
+          then
+            uv pip install --upgrade pip
+            # We are referencing the constraints 3.8 files, because on the 3.11 version there is an incompatibility between two core requirements, and our MWAA instance seems to be using this reference
+            uv pip install --dry-run -r airflow/requirements.txt -c https://raw.githubusercontent.com/apache/airflow/constraints-${AIRFLOW_VERSION}/constraints-3.8.txt
+          else
+            echo "No changed detected in the Airflow requirements file."
+          fi
+
   validate_configs:
     runs-on: [global-general]
     needs: get_changed_files
