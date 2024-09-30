@@ -313,6 +313,17 @@ demo_profiles as (
     select demo.demo_profile_id
     from {{ ref('stg_deel_demo__profile') }} as demo
     group by 1
+),
+
+mass_uploads as (
+    select
+        ej.creator_id as profile_id,
+        count(distinct edr.job_id) as count_ic_mass_work_uploads,
+        count(distinct case when edr.errors is not null then edr.job_id end) as count_ic_mass_work_uploads_with_errors
+    from {{ ref('stg_deel_public__etl_jobs') }} as ej
+        left join {{ ref('stg_deel_public__etl_data_rows') }} as edr
+            on ej.etl_job_id = edr.job_id
+    group by 1
 )
 
 select distinct
@@ -406,6 +417,8 @@ select distinct
         and is_first_profile_with_domain = true, true, false
     ) as is_self_signup,
     dd2.days_from_dispute_to_cdd1_approval,
+    mass_uploads.count_ic_mass_work_uploads,
+    mass_uploads.count_ic_mass_work_uploads_with_errors,
     dd2.cdd1_approval_date,
     fci.first_client_invoice_at,
     cea.last_email_login_at,
@@ -498,4 +511,7 @@ from
         on bp.profile_id = pi.employee_id
     left join internal_employees as int_emp
         on bp.profile_id = int_emp.profile_id
-    left join demo_profiles on bp.profile_id = demo_profiles.demo_profile_id
+    left join demo_profiles
+        on bp.profile_id = demo_profiles.demo_profile_id
+    left join mass_uploads as mass_uploads
+        on bp.profile_id = mass_uploads.profile_id

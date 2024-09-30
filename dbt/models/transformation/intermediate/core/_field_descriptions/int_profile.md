@@ -1,5 +1,3 @@
-
-
 # int_profile
 
 {% docs int_profile__is_churn %}
@@ -108,4 +106,12 @@ Date when an email started to use the platform or was deemed Onboarded
 
 {% docs int_profile__is_demo_profile %}
 A profile is considered demo if it appears in stg_deel_demo__profile. 
+{% enddocs %}
+
+{% docs int_profile__count_ic_mass_work_uploads %}
+Number of csv uploads made by the client for mass work statement upload feature
+{% enddocs %}
+
+{% docs int_profile__count_ic_mass_work_uploads_with_errors %}
+Number of csv uploads that returned errors after upload that is made by the client for mass work statement upload feature.
 {% enddocs %}

@@ -79,6 +79,8 @@ final as (
         i.is_first_profile_with_domain,
         i.is_self_signup,
         i.days_from_dispute_to_cdd1_approval,
+        i.count_ic_mass_work_uploads,
+        i.count_ic_mass_work_uploads_with_errors,
         i.cdd1_approval_date,
         i.first_client_invoice_at,
         i.last_email_login_at,

@@ -281,3 +281,19 @@ models:
       - name: is_demo_profile
         description: |
           {{ doc("int_profile__is_demo_profile") }}
+
+      - name: onboarding_status
+        description: |
+          {{ doc("int_profile__onboarding_status") }}
+
+      - name: is_demo_profile
+        description: |
+          {{ doc("int_profile__is_demo_profile") }}
+
+      - name: count_ic_mass_work_uploads
+        description: |
+          {{ doc("int_profile__count_ic_mass_work_uploads") }}
+
+      - name: count_ic_mass_work_uploads_with_errors
+        description: |
+          {{ doc("int_profile__count_ic_mass_work_uploads_with_errors") }}
