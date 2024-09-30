@@ -546,6 +546,7 @@ final as (
         salesforce_accounts.account_owner_region,
         salesforce_accounts.account_owner_sub_region,
         salesforce_accounts.account_owner_segment,
+        salesforce_accounts.account_owner_manager_name,
         salesforce_accounts.sf_onboarding_manager_name,
         salesforce_accounts.csm,
         salesforce_accounts.csm_email,

@@ -306,6 +306,7 @@ final as (
         base_organization.account_owner_region,
         base_organization.account_owner_sub_region,
         base_organization.account_owner_segment,
+        base_organization.account_owner_manager_name,
         base_organization.sf_onboarding_manager_name,
         base_organization.csm,
         base_organization.csm_email,
