@@ -140,6 +140,14 @@ explore: sales_crediting_bookings {
     relationship: many_to_one
     sql_on: ${sales_crediting_bookings.organization_id} = ${organization.organization_id} ;;
   }
+
+    join: salesforce_opportunities {
+    view_label: "2.3. Opportunity"
+    from: salesforce_opportunities
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${sales_crediting_bookings.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+  }
 }
 
 

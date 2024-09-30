@@ -868,7 +868,7 @@ view: salesforce_opportunities {
 
   dimension_group: medicc_last_updated {
     group_label: "MEDDICC Dates"
-    view_label: "Salesforce Opportunities"
+    #view_label: "Salesforce Opportunities"
     label: "MEDDICC Last Update"
     type: time
     description: "The last date any of the MEDDICC fields was updated"
@@ -885,7 +885,7 @@ view: salesforce_opportunities {
 
   dimension_group: next_step {
     group_label: "MEDDICC Dates"
-    view_label: "Salesforce Opportunities"
+    #view_label: "Salesforce Opportunities"
     label: "Next Step"
     type: time
     description: "The date of the next step"

@@ -7,10 +7,13 @@ view: +rpt_sales_crediting_bookings {
   dimension: crediting_role  {
     group_label: "Sales Rep"
     type: string
-    sql: case when ${TABLE}.credited_owner_job_title != 'Global Workforce Consultant' then 'New Business'
-    else 'Expansion' end
+    sql: case when ${TABLE}.credited_owner_job_title = 'Global Workforce Consultant' then 'Expansion'
+              when ${TABLE}.credited_owner_job_title = 'Account Executive' then 'New Business'
+               when (${TABLE}.credited_owner_job_title in ('Head of Sales', 'Account Executive (Hybrid)', 'Country Leader')
+                  or ${TABLE}.credited_owner_job_title like any ('Team Lead, %', 'Manager, %', 'Director, %'))
+                  then 'Both' end
     ;;
-    description: "Role defined based on the Job Title. If GWC then expansion, else New Business"
+    description: "Role defined based on the Job Title. If GWC then expansion, if AE then New Business, if other then Both, excluding non Sales roles."
   }
 
   dimension: audit_source {
