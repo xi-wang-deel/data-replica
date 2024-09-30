@@ -577,9 +577,9 @@ view: gainsight_success_plan_history {
 
   dimension: is_benefit_included {
     group_label: "Success Plan Booleans"
-    type: yesno
+    type: string
     sql: ${TABLE}.is_benefit_included ;;
-    description: "This is defined whether or not there are benefits for PEO."
+    description: "This is defined whether or not there are benefits for PEO. It's defined as string as we need to check whether the OBMs have missed to assign a Yes/No value."
   }
 
   dimension: is_high_potential_account {

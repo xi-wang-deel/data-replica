@@ -13,6 +13,7 @@ view: +gainsight_success_plan_history {
     type: count_distinct
     sql: ${success_plan_id};;
     description: "Count distinct success plans"
+    drill_fields: [success_plan_id]
   }
 
 }
