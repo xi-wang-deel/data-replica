@@ -201,7 +201,14 @@ Duration in hours for which the ticket was on hold.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__inbound_or_outbound %}
-Indicates whether the ticket is inbound or outbound.
+
+Indicates whether the ticket is inbound or outbound based on the role of the ticket submitter and the recipient email. 
+
+- If the submitter's role is either 'agent' or 'admin', the ticket is considered outbound if the recipient email is not null; otherwise, it is considered inbound. 
+- The logic evaluates as follows:
+  - `is_submitter_agent`: True if the submitter's role is 'agent'.
+  - `is_submitter_admin`: True if the submitter's role is 'admin'.
+  - `inbound_or_outbound`: 'outbound' if the submitter is either an agent or admin and the recipient email is not null; otherwise, 'inbound'.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__internal_help_requester_cohort %}

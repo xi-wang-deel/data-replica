@@ -64,6 +64,14 @@ models:
         description: |
           {{ doc("slack_deel__api_public_channels_daily_activity__is_cs_support_channel") }}
 
+      - name: was_active_on_this_day
+        description: |
+          {{ doc("slack_deel__api_public_channels_daily_activity__was_active_on_this_day") }}
+
+      - name: was_active_last_30_days
+        description: |
+          {{ doc("slack_deel__api_public_channels_daily_activity__was_active_last_30_days") }}
+
       - name: calendar_date
         description: |
           {{ doc("stg_slack_deel__api_public_channels_daily_activity__calendar_date") }}
@@ -75,3 +83,15 @@ models:
       - name: channel_last_active_at
         description: |
           {{ doc("stg_slack_deel__api_public_channels_daily_activity__channel_last_active_at") }}
+
+      - name: slack_node
+        description: |
+          {{ doc("stg_deel_public__organization_slack_settings__slack_node") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: name
+        description: |
+          {{ doc("deel_public_organization__name") }}

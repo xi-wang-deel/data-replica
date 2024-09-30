@@ -10,13 +10,20 @@
 }}
 
 with channels_activity as (
-    select *
+    select
+        *,
+        iff(messages_posted_count > 0, true, false) as was_active_on_this_day
     from {{ ref('stg_slack_deel__api_public_channels_daily_activity') }}
 ),
 
 channels as (
     select *
     from {{ ref('stg_slack_deel__channel') }}
+),
+
+base_organization as (
+    select *
+    from {{ ref('base_organization') }}
 ),
 
 final as (
@@ -30,6 +37,9 @@ final as (
 
         -- Strings
         ch.channel_name,
+        bo.slack_node,
+        bo.name as organization_name,
+        bo.organization_id,
 
         -- Numerics
         ca.total_members_count,
@@ -44,7 +54,16 @@ final as (
         -- Booleans
         ch.is_externally_shared,
         ch.is_org_shared,
+        ca.was_active_on_this_day,
         iff(ch.channel_name like 'cs-%-deel', true, false) as is_cs_support_channel,
+        iff(count_if(ca.was_active_on_this_day = false)
+            over (
+                order by ca.calendar_date
+                rows between 29 preceding and current row
+            )
+        = 30,
+        false,
+        true) as was_active_last_30_days,
 
 
         -- Dates
@@ -60,6 +79,8 @@ final as (
         channels_activity as ca
         left join channels as ch
             on ca.slack_channel_id = ch.slack_channel_id
+        left join base_organization as bo
+            on ca.slack_channel_id = bo.slack_channel_id
 )
 
 select *

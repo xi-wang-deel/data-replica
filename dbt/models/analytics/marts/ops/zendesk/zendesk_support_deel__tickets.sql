@@ -390,7 +390,12 @@ select
     submitter.name as submitter_name,
     submitter.role as submitter_role,
     iff(submitter.role = 'agent', true, false) as is_submitter_agent,
-    iff(is_submitter_agent = true, 'outbound', 'inbound') as inbound_or_outbound,
+    iff(submitter.role = 'admin', true, false) as is_submitter_admin,
+    iff(submitter.role in ('agent', 'admin'), true, false) as is_submitter_deel,
+    iff(
+        is_submitter_agent = true or is_submitter_admin and t.recipient_email is not null,
+        'outbound', 'inbound'
+    ) as inbound_or_outbound,
     submitter.email as submitter_email,
     iff(submitter.email like '%@deel.com%', 'internal', 'customer') as submitter_category,
     submitter.support_team_lead as submitter_team_lead,
