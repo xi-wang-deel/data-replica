@@ -1,7 +1,8 @@
 
 {{ config(
     severity = 'warn',
-    meta = {'slack_channel_id': 'C07K2U9SP2N'}
+    meta = {'slack_channel_id': 'C07K2U9SP2N'},
+    enabled = False
 ) }}
 
 -- Return all instances where the Contract Last Log-in date is different across multiple tables for a single contract

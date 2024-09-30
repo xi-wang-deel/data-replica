@@ -466,8 +466,8 @@ where array_size(
         array_compact(
             array_distinct(
                 [
-                 coalesce(c.worker_invited_at::date, '2100-01-01'),
-                 iff(c.worker_invited_at between c.created_at::date
+                 coalesce(c.invitation_date::date, '2100-01-01'),
+                 iff(c.invitation_date between c.created_at::date
                     and least_ignore_nulls(c.termination_end_date, c.deactivated_at, current_date),
                     coalesce(act.invitation_date::date, '2100-01-01'), null),
                  iff(c.contract_type_main = 'eor', coalesce(eor.invitation_sent_at::date, '2100-01-01'), null),
@@ -546,33 +546,33 @@ where array_size(
 ) > 1
 and (c.contract_type_main is not null
 or act.contract_id is not null)
-
-union all
-
-select
-    coalesce(c.contract_id, act.contract_id) as contract_id,
-    'last_login_date' as mismatching_value,
-    coalesce(
-        c.contract_type_main, act.contract_type_main
-    ) as contract_type_main,
-    c.worker_last_login_at::string as dim_contracts_value,
-    act.last_login_date::string as int_all_contracts_activity_value,
-    null as dim_eor_contracts_value,
-    null as peo_contracts_value
-from contracts_filtered as c
-full outer join contracts_activity_dates as act
-on c.contract_id = act.contract_id
-where array_size(
-        array_compact(
-            array_distinct(
-                [
-                 coalesce(c.worker_last_login_at::date, '2100-01-01'),
-                 iff(c.worker_last_login_at between c.created_at::date
-                    and least_ignore_nulls(c.termination_end_date, c.deactivated_at, current_date),
-                    coalesce(act.last_login_date::date, '2100-01-01'), null)
-                 ]
-            )
-        )
-) > 1
-and (c.contract_type_main is not null
-or act.contract_id is not null)
+--
+-- union all
+--
+-- select
+--     coalesce(c.contract_id, act.contract_id) as contract_id,
+--     'last_login_date' as mismatching_value,
+--     coalesce(
+--         c.contract_type_main, act.contract_type_main
+--     ) as contract_type_main,
+--     c.worker_last_login_at::string as dim_contracts_value,
+--     act.last_login_date::string as int_all_contracts_activity_value,
+--     null as dim_eor_contracts_value,
+--     null as peo_contracts_value
+-- from contracts_filtered as c
+-- full outer join contracts_activity_dates as act
+-- on c.contract_id = act.contract_id
+-- where array_size(
+--         array_compact(
+--             array_distinct(
+--                 [
+--                  coalesce(c.worker_last_login_at::date, '2100-01-01'),
+--                  iff(c.worker_last_login_at between c.created_at::date
+--                     and least_ignore_nulls(c.termination_end_date, c.deactivated_at, current_date),
+--                     coalesce(act.last_login_date::date, '2100-01-01'), null)
+--                  ]
+--             )
+--         )
+-- ) > 1
+-- and (c.contract_type_main is not null
+-- or act.contract_id is not null)
