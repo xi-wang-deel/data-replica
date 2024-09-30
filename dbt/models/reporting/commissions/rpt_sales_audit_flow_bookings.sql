@@ -59,7 +59,7 @@ final as (
         do.account_id,
         ad.organization_id,
         coalesce(do.account_name, do.name) as company_name,
-        null as opportunity_id,
+        ad.opportunity_id,
         so.stage_name as opportunity_stage,
         null as quote_number,
         null as quote_status,
@@ -125,7 +125,7 @@ final as (
         left join {{ ref('salesforce_opportunities') }} as so
             on ad.opportunity_id = so.opportunity_id
 
-    where ad.topic = 'Bookings'
+    where lower(ad.topic) = 'bookings'
 )
 
 select * from final
