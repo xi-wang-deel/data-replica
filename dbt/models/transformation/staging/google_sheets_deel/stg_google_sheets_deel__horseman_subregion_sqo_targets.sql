@@ -16,6 +16,21 @@ with final as (
         sub_region as subregion,
         segment,
         horseman as qualifying_source_category,
+        case
+            when horseman in ('Inbound Marketing Direct', 'Inbound Product')
+                then 'Marketing'
+            when horseman = 'Outbound AE'
+                then 'AE'
+            when
+                horseman in (
+                    'Outbound SDR', 'Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo',
+                    'Inbound Partner Influenced'
+                )
+                then 'SDR'
+            when horseman = 'Inbound Partner'
+                then 'Partner'
+            else 'Other'
+        end as qualifying_horseman,
         product,
         -- Numerics
         sqo_target,
