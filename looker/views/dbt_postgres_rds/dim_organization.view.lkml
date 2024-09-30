@@ -175,6 +175,13 @@ view: dim_organization {
     description: "The segment (segment_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
   }
 
+  dimension: account_owner_manager_name {
+    group_label: "1) Organization Dimensions"
+    type: string
+    #hidden:  yes
+    sql: ${TABLE}.account_owner_manager_name ;;
+    description: "The Manager (manager_c) currently assigned to the account_owner of the organization / account. This is pulled from the Salesforce User source."
+  }
   dimension: company_name {
     group_label: "1) Organization Dimensions"
     type: string
