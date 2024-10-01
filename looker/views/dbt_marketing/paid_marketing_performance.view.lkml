@@ -173,8 +173,10 @@ view: paid_marketing_performance {
             when lower(replace(${utm_content},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'EOR'
               when lower(replace(${utm_content},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'DHR'
                 when lower(replace(${utm_content},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'PEO / USP'
-            when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'GP'
-          else 'General / Other' end;;
+              when lower(replace(${utm_content},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'GP'
+            when lower(replace(${utm_content},'_','-')) like any ('%-it-%','%deelit%','%hofy%','%equipment%') then 'IT'
+          else 'General / Other'
+        end;;
   }
 #}
 
@@ -343,7 +345,7 @@ view: paid_marketing_performance {
     description: "Dynamic traffic date. It will be updated with Period Component parameter."
     sql:
       case
-        when {% parameter period_component %} = 'Day' then date_trunc(day, ${TABLE}."TRAFFIC_DATE")
+        when {% parameter period_component %} = 'Date' then date_trunc(day, ${TABLE}."TRAFFIC_DATE")
         when {% parameter period_component %} = 'Week' then date_trunc(week, ${TABLE}."TRAFFIC_DATE")
         when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."TRAFFIC_DATE")
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."TRAFFIC_DATE")

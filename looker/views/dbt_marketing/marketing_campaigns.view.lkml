@@ -117,8 +117,10 @@ view: marketing_campaigns {
             when lower(replace(${campaign_name},'_','-')) like any ('%gheor%','%eor%','%countryhire%')  then 'EOR'
               when lower(replace(${campaign_name},'_','-')) like any ('%-hr-%','%hris%','%hrms%','%deelhr%','%hcm%','%hr-rtgall%')  then 'DHR'
                 when lower(replace(${campaign_name},'_','-')) like any ('%-peo-%','%usp%','%ghpeo%','%peo-%','%benefitsadmin%') then 'PEO / USP'
-            when lower(replace(${campaign_name},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'GP'
-          else 'General / Other' end;;
+              when lower(replace(${campaign_name},'_','-')) like any ('%-gp-%','%payroll%','%gp-rtgall%') then 'GP'
+            when lower(replace(${campaign_name},'_','-')) like any ('%-it-%','%deelit%','%hofy%','%equipment%') then 'IT'
+          else 'General / Other'
+        end;;
   }
 
   dimension_group: campaign_created {
