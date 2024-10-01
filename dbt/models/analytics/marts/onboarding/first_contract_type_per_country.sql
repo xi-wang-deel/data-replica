@@ -32,7 +32,7 @@ with final as (
                 ('hris', 'gp', 'eor')
                 then int_contract_milestone_dates.activated_at
         end) as ic_first_contract_activated_at
-    from {{ ref('int_all_contracts_activity') }} as all_contracts_activity
+    from {{ ref('int_contract_activity_daily') }} as all_contracts_activity
         inner join {{ ref('int_contract_milestone_dates') }} as int_contract_milestone_dates
             on all_contracts_activity.contract_oid = int_contract_milestone_dates.contract_oid
         inner join {{ ref('int_contracts') }} as fact_contracts

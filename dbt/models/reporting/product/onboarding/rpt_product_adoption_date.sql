@@ -14,7 +14,7 @@ with core_product as (
         contract_type_group,
         min(activated_at::date) as first_activation
     from
-        {{ ref('int_all_contracts_activity') }}
+        {{ ref('int_contract_activity_daily') }}
     where
         contract_type_main in ('gp', 'ic', 'eor', 'peo')
         and

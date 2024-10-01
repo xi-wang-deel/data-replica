@@ -41,9 +41,9 @@ union all
 
 select distinct
     contract_id as contract_id,
-    'int_all_contracts_activity' as source,
+    'int_contract_activity_daily' as source,
     date as termination_end_date,
     end_date::date as end_date
-from {{ ref('int_all_contracts_activity') }}
+from {{ ref('int_contract_activity_daily') }}
 where is_terminated = true
 and end_date::date != date

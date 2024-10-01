@@ -63,7 +63,7 @@ contracts_activity as (
     select
         cd.*,
         cam.account_csm_id as sf_owner_id
-    from {{ ref('int_all_contracts_activity') }} as cd
+    from {{ ref('int_contract_activity_daily') }} as cd
         left join cs_assignments_monthly as cam -- move join upstream
             on
                 date_trunc(month, cd.date) = cam.date

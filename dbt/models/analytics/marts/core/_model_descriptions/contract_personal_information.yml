@@ -13,7 +13,7 @@ models:
     columns:
       - name: contract_id
         description: |
-          {{ doc("int_all_contracts_activity__contract_id") }}
+          {{ doc("int_contract_activity_daily__contract_id") }}
         data_tests:
           - unique
           - not_null

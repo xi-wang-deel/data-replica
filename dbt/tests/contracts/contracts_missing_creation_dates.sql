@@ -32,6 +32,6 @@ union all
 
 select distinct
     contract_id as contract_id,
-    'int_all_contracts_activity' as source
-from {{ ref('int_all_contracts_activity') }}
+    'int_contract_activity_daily' as source
+from {{ ref('int_contract_activity_daily') }}
 where created_at is null

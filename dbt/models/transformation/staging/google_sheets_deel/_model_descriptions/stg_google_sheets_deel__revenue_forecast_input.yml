@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__revenue_forecast_input
+    config:
+      group: revenue
+    description: |
+      Data Owner: Sales Analytics Team
+
+    columns:
+      - name: row_id
+        description: |
+          {{ doc("stg_google_sheets_deel__revenue_forecast_input__row_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: month
+        description: |
+          {{ doc("stg_google_sheets_deel__revenue_forecast_input__month") }}
+
+      - name: revenue_stream
+        description: |
+          {{ doc("stg_google_sheets_deel__revenue_forecast_input__revenue_stream") }}
+
+      - name: internal_target
+        description: |
+          {{ doc("stg_google_sheets_deel__revenue_forecast_input__internal_target") }}
+
+      - name: bod_target
+        description: |
+          {{ doc("stg_google_sheets_deel__revenue_forecast_input__bod_target") }}
+
+      - name: data_ingested_at
+        description: |
+          {{ doc("stg_google_sheets_deel__revenue_forecast_input__data_ingested_at") }}

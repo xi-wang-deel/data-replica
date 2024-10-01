@@ -13,7 +13,7 @@ with contracts_activity_dates as (
         date as termination_end_date,
         contract_id,
         contract_type_main
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
     where is_terminated = true
 
 ),

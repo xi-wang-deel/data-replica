@@ -53,7 +53,7 @@ models:
 
       - name: worker_name
         description: |
-          '{{ doc("int_all_contracts_activity__worker_name") }}'
+          '{{ doc("int_contract_activity_daily__worker_name") }}'
     
       - name: worker_assessment_result
         description: |

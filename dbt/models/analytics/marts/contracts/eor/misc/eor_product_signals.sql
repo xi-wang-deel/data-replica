@@ -76,7 +76,7 @@ signal_4_pre_cte as (
     select
         organization_id,
         min(activated_at) as first_creation_date
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
     where is_active_on_date = true
     group by 1
 
@@ -89,7 +89,7 @@ signal_4 as (
         {{ dbt_utils.generate_surrogate_key(['signal_name']) }} as signal_id,
         count(distinct c.contract_id) as unit_ct,
         listagg(distinct c.contract_oid, ', ') as unit_details
-    from {{ ref('int_all_contracts_activity') }} as c
+    from {{ ref('int_contract_activity_daily') }} as c
         inner join signal_4_pre_cte as pre
             on
                 c.organization_id = pre.organization_id

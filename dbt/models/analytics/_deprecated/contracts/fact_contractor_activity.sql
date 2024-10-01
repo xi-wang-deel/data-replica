@@ -42,7 +42,7 @@ with active_contractor_contracts as (
             end
         ) as count_nonexclusive_eor_contracts_effective
     from
-        {{ ref('int_all_contracts_activity') }} as aca
+        {{ ref('int_contract_activity_daily') }} as aca
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
             on aca.contract_id = ec.contract_id
     where

@@ -50,7 +50,7 @@ eor_volume as (
         date_trunc('month', aca.date) as date_month,
         count(distinct aca.contract_id) as count_of_eors
     from
-        {{ ref('int_all_contracts_activity') }} as aca
+        {{ ref('int_contract_activity_daily') }} as aca
         inner join {{ ref('int_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec
@@ -80,7 +80,7 @@ global_payroll as (
         count(distinct gpa.contract_oid) as count_gp_active_contracts,
         count(distinct gpa.client_legal_entity_id) as count_gp_active_entities
     from
-        {{ ref('int_all_contracts_activity') }} as gpa
+        {{ ref('int_contract_activity_daily') }} as gpa
         left join {{ ref('dim_gp_entities') }} as ee
             on gpa.client_legal_entity_id = ee.payroll_legal_entity_id
     where gpa.is_active_on_date = true

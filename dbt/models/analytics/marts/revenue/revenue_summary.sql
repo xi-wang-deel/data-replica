@@ -56,7 +56,7 @@ eor_contracts_input as (
             date_trunc('month', date) as month,
             count(distinct contract_id) as monthly_count
         from
-            transformation.contracts.int_all_contracts_activity
+            {{ ref('int_contract_activity_daily') }}
         where
             date > date_trunc('month', current_timestamp - interval '3 months')
             and contract_type_main = 'eor'
@@ -104,7 +104,7 @@ final as (
             else 0
         end as eom_projected_revenue
     from
-        {{ source('google_sheets', 'revenue_forecast_input') }} as rf
+        {{ ref('stg_google_sheets_deel__revenue_forecast_input') }} as rf
         full join rev_stats as rs
             on
                 rf.revenue_stream = rs.revenue_stream

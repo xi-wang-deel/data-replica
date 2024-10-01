@@ -63,7 +63,7 @@ active_contract_counts as ( -- CTE for daily count of active contracts per org
             as hris_profiles_with_eor_contracts_active,
         count(distinct case when ac.is_active_on_date = true then ac.hris_profile_id end)
             as hris_profiles_active
-    from {{ ref('int_all_contracts_activity') }} as ac
+    from {{ ref('int_contract_activity_daily') }} as ac
     group by all
 ),
 

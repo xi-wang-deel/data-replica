@@ -114,7 +114,7 @@ active_contract_stats as (
             as count_hourly_eor_contracts_active,
         count(distinct iff(aca.is_usp_embedded_contract = true, aca.contract_oid, null)) as count_usp_contracts_active
     from
-        {{ ref('int_all_contracts_activity') }} as aca
+        {{ ref('int_contract_activity_daily') }} as aca
         inner join {{ ref('int_contracts') }} as fc
             on aca.contract_oid = fc.contract_oid
         left join {{ ref('dim_eor_contracts') }} as fec

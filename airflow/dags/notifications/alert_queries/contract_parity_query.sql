@@ -16,7 +16,7 @@ with contracts_activity_dates as (
         min(case when is_worker_invited_on_date = true then date end) as invitation_date,
         min(case when is_last_day_of_work = true then date end) as last_date_of_work,
         min(case when is_last_day_of_login = true then date end) as last_login_date
-    from TRANSFORMATION.CONTRACTS.INT_ALL_CONTRACTS_ACTIVITY
+    from TRANSFORMATION.CONTRACTS.int_contract_activity_daily
     group by 1,2
 
 ),
@@ -40,7 +40,7 @@ select
     'dummy' as mismatching_value,
     'dummy' as contract_type_main,
     null as dim_contracts_value,
-    null as int_all_contracts_activity_value,
+    null as int_contract_activity_daily_value,
     null as dim_eor_contracts_value,
     null as peo_contracts_value
 
@@ -55,7 +55,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.created_at::string as dim_contracts_value,
-    act.created_at::string as int_all_contracts_activity_value,
+    act.created_at::string as int_contract_activity_daily_value,
     eor.created_at::string as dim_eor_contracts_value,
     peo.created_at::string as peo_contracts_value
 from contracts_filtered as c
@@ -93,7 +93,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.worker_signed_at::string as dim_contracts_value,
-    act.worker_signed_at::string as int_all_contracts_activity_value,
+    act.worker_signed_at::string as int_contract_activity_daily_value,
     eor.employee_sign_ea_at::string as dim_eor_contracts_value,
     peo.worker_signed_at::string as peo_contracts_value
 from contracts_filtered as c
@@ -131,7 +131,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.client_signed_at::string as dim_contracts_value,
-    act.client_signed_at::string as int_all_contracts_activity_value,
+    act.client_signed_at::string as int_contract_activity_daily_value,
     eor.client_sign_sow_at::string as dim_eor_contracts_value,
     peo.client_signed_at::string as peo_contracts_value
 from contracts_filtered as c
@@ -169,7 +169,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.start_date::string as dim_contracts_value,
-    act.start_date::string as int_all_contracts_activity_value,
+    act.start_date::string as int_contract_activity_daily_value,
     eor.actual_start_date::string as dim_eor_contracts_value,
     peo.start_date::string as peo_contracts_value
 from contracts_filtered as c
@@ -207,7 +207,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.termination_end_date::string as dim_contracts_value,
-    act.termination_end_date::string as int_all_contracts_activity_value,
+    act.termination_end_date::string as int_contract_activity_daily_value,
     eor.termination_end_date::string as dim_eor_contracts_value,
     peo.termination_end_date::string as peo_contracts_value
 from contracts_filtered as c
@@ -245,7 +245,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.end_date::string as dim_contracts_value,
-    act.end_date::string as int_all_contracts_activity_value,
+    act.end_date::string as int_contract_activity_daily_value,
     eor.end_date::string as dim_eor_contracts_value,
     peo.end_date::string as peo_contracts_value
 from contracts_filtered as c
@@ -283,7 +283,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.created_at::string as dim_contracts_value,
-    act.created_at::string as int_all_contracts_activity_value,
+    act.created_at::string as int_contract_activity_daily_value,
     eor.created_at::string as dim_eor_contracts_value,
     peo.created_at::string as peo_contracts_value
 from contracts_filtered as c
@@ -310,7 +310,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.contract_id::string as dim_contracts_value,
-    'N/A' as int_all_contracts_activity_value,
+    'N/A' as int_contract_activity_daily_value,
     eor.contract_id::string as dim_eor_contracts_value,
     peo.deel_contract_id::string as peo_contracts_value
 from ANALYTICS.CORE.DIM_CONTRACTS as c
@@ -338,7 +338,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.additional_docs_submitted_date::string as dim_contracts_value,
-    act.additional_docs_submitted_date::string as int_all_contracts_activity_value,
+    act.additional_docs_submitted_date::string as int_contract_activity_daily_value,
     eor.step_additional_details_completed_at::string as dim_eor_contracts_value,
     peo.step_additional_details_completed_at::string as peo_contracts_value
 from contracts_filtered as c
@@ -376,7 +376,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.bank_details_completed_date::string as dim_contracts_value,
-    act.bank_details_completed_date::string as int_all_contracts_activity_value,
+    act.bank_details_completed_date::string as int_contract_activity_daily_value,
     eor.step_bank_details_completed_at::string as dim_eor_contracts_value,
     peo.step_bank_details_completed_at::string as peo_contracts_value
 from contracts_filtered as c
@@ -414,7 +414,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.compliance_docs_submitted_date::string as dim_contracts_value,
-    act.compliance_docs_submitted_date::string as int_all_contracts_activity_value,
+    act.compliance_docs_submitted_date::string as int_contract_activity_daily_value,
     eor.step_compliance_docs_completed_at::string as dim_eor_contracts_value,
     peo.step_compliance_documents_completed_at::string as peo_contracts_value
 from contracts_filtered as c
@@ -452,7 +452,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.invitation_date::string as dim_contracts_value,
-    act.invitation_date::string as int_all_contracts_activity_value,
+    act.invitation_date::string as int_contract_activity_daily_value,
     eor.invitation_sent_at::string as dim_eor_contracts_value,
     peo.invitation_email_sent_at::string as peo_contracts_value
 from contracts_filtered as c
@@ -490,7 +490,7 @@ select
         case when peo.deel_contract_id is not null then 'peo' end
     ) as contract_type_main,
     c.sign_up_date::string as dim_contracts_value,
-    act.sign_up_date::string as int_all_contracts_activity_value,
+    act.sign_up_date::string as int_contract_activity_daily_value,
     eor.step_sign_up_completed_at::string as dim_eor_contracts_value,
     peo.step_sign_up_completed_at::string as peo_contracts_value
 from contracts_filtered as c
@@ -526,7 +526,7 @@ select
         c.contract_type_main, act.contract_type_main
     ) as contract_type_main,
     c.hris_termination_last_date_of_work::string as dim_contracts_value,
-    act.last_date_of_work::string as int_all_contracts_activity_value,
+    act.last_date_of_work::string as int_contract_activity_daily_value,
     null as dim_eor_contracts_value,
     null as peo_contracts_value
 from contracts_filtered as c

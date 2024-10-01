@@ -42,7 +42,7 @@ active_contracts as (
         ca.contract_type_main,
         ca.contract_oid,
         ic.country
-    from {{ ref('int_all_contracts_activity') }} as ca
+    from {{ ref('int_contract_activity_daily') }} as ca
         left join {{ ref('int_contracts') }} as ic
             on ca.contract_oid = ic.contract_oid
     where

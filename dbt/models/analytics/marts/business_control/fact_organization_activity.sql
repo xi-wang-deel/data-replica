@@ -748,7 +748,7 @@ active_contracts_input as (
         ) as eor_contracts_w_mob_mgmt_fee_subscription_active
 
     from
-        {{ ref('int_all_contracts_activity') }} as ca
+        {{ ref('int_contract_activity_daily') }} as ca
         left join one_owner_per_month as a
             on
                 ca.organization_id = a.organization_id

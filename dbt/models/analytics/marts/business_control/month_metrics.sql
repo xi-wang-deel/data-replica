@@ -20,7 +20,7 @@ active_contractors as (
     select
         date_trunc('month', date) as month,
         count(distinct worker_profile_id) as active_contractors
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
     where
         worker_profile_id is not null
         and is_active_on_date = true
@@ -53,7 +53,7 @@ active_contracts as (
                     then contract_oid
             end
         ) as total_nonexclusive_eor_contracts_effective
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
     where
         is_month_last_day_or_now = 1
         and is_active_on_date

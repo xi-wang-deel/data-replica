@@ -20,7 +20,7 @@ with daily_hris_profile_spine as ( -- import date / hris_profile_id values for d
         -- Example Flags that might be helpful
         ihp.is_hris_profile_active
 
-    from {{ ref('int_all_contracts_activity') }} as iac
+    from {{ ref('int_contract_activity_daily') }} as iac
         left join {{ ref('int_hris_profiles') }} as ihp
             on iac.hris_profile_id = ihp.hris_profile_id
     where

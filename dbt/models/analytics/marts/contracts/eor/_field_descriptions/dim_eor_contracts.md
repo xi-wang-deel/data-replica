@@ -1,3 +1,7 @@
+{% docs dim_eor_contracts__unique_key %}
+Unique key
+{% enddocs %}
+
 {% docs dim_eor_contracts__active_eor_sow_id %}
 ID of the contract's active SOW (foreign key to fact_eor_sow table).
 {% enddocs %}

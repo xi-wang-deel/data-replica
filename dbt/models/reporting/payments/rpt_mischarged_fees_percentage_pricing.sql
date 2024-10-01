@@ -115,7 +115,7 @@ base as (
     from teams_with_percentange_pricing as t
         inner join {{ ref('int_contracts') }} as c
             on t.team_id = c.team_id
-        inner join {{ ref('int_all_contracts_activity') }} as ca
+        inner join {{ ref('int_contract_activity_daily') }} as ca
             on
                 c.contract_id = ca.contract_id
                 and ca.date between date_trunc('month', dateadd('month', -1, current_date)) and last_day(dateadd('month', -1, current_date))

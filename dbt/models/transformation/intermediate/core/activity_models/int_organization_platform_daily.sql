@@ -67,7 +67,7 @@ active_contracts_with_bgc_agg as (-- aggregating the number of active cases with
         count(distinct case when cont_act.is_active_on_date and background_checks.background_check_id is not null then cont_act.contract_id end)
             as active_contracts_with_bgc
     from
-        {{ ref('int_all_contracts_activity') }} as cont_act
+        {{ ref('int_contract_activity_daily') }} as cont_act
         left join {{ ref('stg_deel_verifications__background_checks') }} as background_checks
             on
                 cont_act.contract_oid = background_checks.contract_oid

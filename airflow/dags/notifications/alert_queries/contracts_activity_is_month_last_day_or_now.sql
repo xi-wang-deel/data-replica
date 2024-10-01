@@ -11,7 +11,7 @@ with check_dates as (
             -- otherwise, it should be 0
             else 0
         end as expected_value
-    from transformation.contracts.int_all_contracts_activity
+    from transformation.contracts.int_contract_activity_daily
     where date > '2024-08-01' -- start the check from august, the month incremental logic is implemented
 ),
 

@@ -21,13 +21,13 @@ These tables are often owned by a group of Analytics Engineers across many teams
 * `int_profile`
 
 ### 2. Foundational Intermediate Activity Tables
-**Purpose:** These tables model the lifecycle of a product or service over time by recording one row per day for each active instance of an object. The most important example at Deel is `int_all_contracts_activity`, which prints one record per day for each active `contract_id`. These tables operate at the granularity of date and ID, capturing the "active" lifecycle of a product/service at Deel and monitoring slowly changing dimensions over time.
+**Purpose:** These tables model the lifecycle of a product or service over time by recording one row per day for each active instance of an object. The most important example at Deel is `int_contract_activity_daily`, which prints one record per day for each active `contract_id`. These tables operate at the granularity of date and ID, capturing the "active" lifecycle of a product/service at Deel and monitoring slowly changing dimensions over time.
 
 These models typically include supporting documentation with canonical activity definitions, such as the "All Contracts - Activity Rules." The tables are essential for tracking the activity status of records over time and analyzing how they evolve.
 
 **Examples:**
 * `int_contracts_payable_monthly`
-* `int_all_contracts_activity`
+* `int_contract_activity_daily`
 
 ### 3. Intermediate Core Metric Activity Tables
 **Purpose:** These are fact tables at the granularity of date and ID. They serve as the building blocks for modeling aggregations over time. For example, the `int_organization_gmv_daily` table models GMV (Gross Merchandise Value) facts against a date and `organization_id`. For each organization, the model aggregates daily GMV for every day that the organization has existed, including all GMV at Deel.

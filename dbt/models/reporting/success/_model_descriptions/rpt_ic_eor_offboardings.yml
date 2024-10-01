@@ -49,7 +49,7 @@ models:
 
       - name: is_shielded
         description: |
-          {{ doc("int_all_contracts_activity__is_shielded") }}
+          {{ doc("int_contract_activity_daily__is_shielded") }}
 
       - name: termination_created_date
         description: "Date that the IC or EOR termination was created"

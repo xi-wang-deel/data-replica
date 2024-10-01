@@ -71,7 +71,7 @@ base_contracts as (--on fact_org_activity, we don't have contract info for premi
         count(case when payable_flags.is_shielded = 'TRUE' then pc.contract_id end) as payable_shield_contracts,
         count(case when payable_flags.ic_is_premium_active = 'TRUE' then pc.contract_id end) as payable_premium_contracts
 
-    from {{ ref('int_all_contracts_activity') }} as aca
+    from {{ ref('int_contract_activity_daily') }} as aca
         left join payable_contracts as pc
             on
                 aca.contract_id = pc.contract_id

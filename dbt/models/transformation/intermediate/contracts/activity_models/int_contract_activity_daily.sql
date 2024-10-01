@@ -1,4 +1,4 @@
--- int_all_contracts_activity.sql
+-- int_contract_activity_daily.sql
 
 {{ config(
     materialized = 'incremental',

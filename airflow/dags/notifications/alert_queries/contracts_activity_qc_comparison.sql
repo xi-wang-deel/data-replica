@@ -2,7 +2,7 @@ with incremental_metrics as (
     select
         date,
         count(distinct contract_id) as active_contract_count
-    from transformation.contracts.int_all_contracts_activity
+    from transformation.contracts.int_contract_activity_daily
     where contract_type_main is not null
     and date between '2024-01-01' and current_date()
     and is_active

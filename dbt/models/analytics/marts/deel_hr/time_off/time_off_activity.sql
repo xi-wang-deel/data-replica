@@ -85,7 +85,7 @@ final as (
             on
                 db.date = dhru.snapshot_date
                 and db.organization_id = dhru.organization_id
-        left join {{ ref('int_all_contracts_activity') }} as contracts
+        left join {{ ref('int_contract_activity_daily') }} as contracts
             on
                 db.organization_id = contracts.organization_id
                 and db.contract_type = contracts.contract_type_main

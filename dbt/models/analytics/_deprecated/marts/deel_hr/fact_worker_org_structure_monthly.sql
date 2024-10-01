@@ -21,7 +21,7 @@ active_contract_stats as (
         aca.organization_id,
         count(distinct aca.contract_id) as count_total_contracts_active
     from
-        {{ ref('int_all_contracts_activity') }} as aca
+        {{ ref('int_contract_activity_daily') }} as aca
     group by aca.organization_id
 ),
 
@@ -31,7 +31,7 @@ active_workers as (
         date_trunc(month, date) as activated_month,
         count(distinct worker_profile_id) as active_count
     from
-        {{ ref('int_all_contracts_activity') }}
+        {{ ref('int_contract_activity_daily') }}
     where organization_id is not null
     group by organization_id, date_trunc(month, date)
 ),

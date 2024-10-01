@@ -16,7 +16,7 @@ with daily_clients as (
         b.has_insights_enabled,
         b.default_insights_enabled_at
 
-    from {{ ref( 'int_all_contracts_activity' ) }} as a
+    from {{ ref('int_contract_activity_daily') }} as a
         left join {{ ref('dim_organization') }} as b
             on a.organization_id = b.organization_id
     where

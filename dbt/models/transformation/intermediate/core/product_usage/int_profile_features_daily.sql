@@ -16,7 +16,7 @@ with daily_profile_spine as ( -- import date / profile_id values for date spine
         iac.date::date as date,
         iac.worker_profile_id as profile_id,
         iac.organization_id
-    from {{ ref('int_all_contracts_activity') }} as iac
+    from {{ ref('int_contract_activity_daily') }} as iac
     where
         iac.contract_type_main = 'ic'
         and iac.worker_profile_id is not null

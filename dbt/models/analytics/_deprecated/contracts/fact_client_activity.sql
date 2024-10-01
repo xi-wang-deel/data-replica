@@ -53,7 +53,9 @@ active_client_contracts as (
         ) as count_active_shielded_contracts_new,
         count(
             case
-                when contract.ic_is_premium_active = true and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at) then aca.contract_oid
+                when
+                    contract.ic_is_premium_active = true and date_trunc('month', aca.date) = date_trunc('month', aca.activated_at)
+                    then aca.contract_oid
             end
         ) as count_active_premium_contracts_new,
 
@@ -107,7 +109,7 @@ active_client_contracts as (
         ) as count_gp_contracts_active_new
 
     from
-        {{ ref('int_all_contracts_activity') }} as aca
+        {{ ref('int_contract_activity_daily') }} as aca
         left join contract_flags as contract
             on aca.contract_oid = contract.contract_oid
         left join {{ ref('stg_deel_public__eor_contracts') }} as ec

@@ -18,7 +18,7 @@ with daily_contract_spine as ( -- import date / contract_id values for date spin
         contract_id,
         organization_id,
         contract_type_main
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
 ),
 
 eor_expenses__count_expenses as ( -- CTE for the count_expenses metric

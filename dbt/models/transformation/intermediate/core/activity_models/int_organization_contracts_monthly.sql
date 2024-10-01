@@ -27,7 +27,7 @@ active_contracts as (
     select
         * exclude organization_id,
         organization_id::numeric::text as organization_id
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
 ),
 
 contracts_payable as (

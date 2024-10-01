@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: int_all_contracts_activity
+  - name: int_contract_activity_daily
     config:
       group: contracts
     description: |
@@ -38,22 +38,22 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("int_all_contracts_activity__unique_key") }}
+          {{ doc("int_contract_activity_daily__unique_key") }}
         data_tests:
           - unique
           - not_null
 
       - name: date
         description: |
-          {{ doc("int_all_contracts_activity__date") }}
+          {{ doc("int_contract_activity_daily__date") }}
 
       - name: is_month_last_day_or_now
         description: |
-          {{ doc("int_all_contracts_activity__is_month_last_day_or_now") }}
+          {{ doc("int_contract_activity_daily__is_month_last_day_or_now") }}
 
       - name: contract_id
         description: |
-          {{ doc("int_all_contracts_activity__contract_id") }}
+          {{ doc("int_contract_activity_daily__contract_id") }}
 
       - name: contract_oid
         description: |
@@ -63,31 +63,31 @@ models:
 
       - name: client_profile_id
         description: |
-          {{ doc("int_all_contracts_activity__client_profile_id") }}
+          {{ doc("int_contract_activity_daily__client_profile_id") }}
 
       - name: client_legal_entity_id
         description: |
-          {{ doc("int_all_contracts_activity__client_legal_entity_id") }}
+          {{ doc("int_contract_activity_daily__client_legal_entity_id") }}
 
       - name: worker_profile_id
         description: |
-          {{ doc("int_all_contracts_activity__worker_profile_id") }}
+          {{ doc("int_contract_activity_daily__worker_profile_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("int_all_contracts_activity__organization_id") }}
+          {{ doc("int_contract_activity_daily__organization_id") }}
 
       - name: team_id
         description: |
-          {{ doc("int_all_contracts_activity__team_id") }}
+          {{ doc("int_contract_activity_daily__team_id") }}
 
       - name: hris_profile_id
         description: |
-          {{ doc("int_all_contracts_activity__hris_profile_id") }}
+          {{ doc("int_contract_activity_daily__hris_profile_id") }}
 
       - name: eor_id
         description: |
-          {{ doc("int_all_contracts_activity__eor_id") }}
+          {{ doc("int_contract_activity_daily__eor_id") }}
 
       - name: contract_type
         description: |
@@ -103,7 +103,7 @@ models:
 
       - name: status
         description: |
-          {{ doc("int_all_contracts_activity__status") }}
+          {{ doc("int_contract_activity_daily__status") }}
 
       - name: admin_dash_link
         description: |
@@ -111,15 +111,15 @@ models:
 
       - name: job_title_name
         description: |
-          {{ doc("int_all_contracts_activity__job_title_name") }}
+          {{ doc("int_contract_activity_daily__job_title_name") }}
 
       - name: country
         description: |
-          {{ doc("int_all_contracts_activity__country") }}
+          {{ doc("int_contract_activity_daily__country") }}
 
       - name: state
         description: |
-          {{ doc("int_all_contracts_activity__state") }}
+          {{ doc("int_contract_activity_daily__state") }}
 
       - name: business_unit
         description: |
@@ -175,7 +175,7 @@ models:
 
       - name: last_login_date
         description: |
-          {{ doc("int_all_contracts_activity__last_login_date") }}
+          {{ doc("int_contract_activity_daily__last_login_date") }}
 
       - name: actual_end_date
         description: |
@@ -199,11 +199,11 @@ models:
 
       - name: is_new_on_date
         description: |
-          {{ doc("int_all_contracts_activity__is_new_on_date") }}   
+          {{ doc("int_contract_activity_daily__is_new_on_date") }}   
 
       - name: is_active_on_date
         description: |
-          {{ doc("int_all_contracts_activity__is_active_on_date") }}
+          {{ doc("int_contract_activity_daily__is_active_on_date") }}
 
       - name: is_worker_invited_on_date
         description: |
@@ -235,23 +235,23 @@ models:
 
       - name: is_first_day_of_work
         description: |
-          {{ doc("int_all_contracts_activity__is_first_day_of_work") }}   
+          {{ doc("int_contract_activity_daily__is_first_day_of_work") }}   
 
       - name: is_last_day_of_work
         description: |
-          {{ doc("int_all_contracts_activity__is_last_day_of_work") }}
+          {{ doc("int_contract_activity_daily__is_last_day_of_work") }}
 
       - name: is_last_day_of_login
         description: |
-          {{ doc("int_all_contracts_activity__is_last_day_of_login") }}
+          {{ doc("int_contract_activity_daily__is_last_day_of_login") }}
 
       - name: is_contract_ended_on_date
         description: |
-          {{ doc("int_all_contracts_activity__is_contract_ended") }}  
+          {{ doc("int_contract_activity_daily__is_contract_ended") }}  
 
       - name: is_abandoned_ic_contract_on_date
         description: |
-          {{ doc("int_all_contracts_activity__is_abandoned_ic_contract_on_date") }}
+          {{ doc("int_contract_activity_daily__is_abandoned_ic_contract_on_date") }}
 
       - name: ic_has_misclassification_signal
         description: |
@@ -263,7 +263,7 @@ models:
 
       - name: count_total_invoices_paid_at_per_worker
         description: |
-          {{ doc("int_all_contracts_activity__count_total_invoices_paid_at_per_worker") }}
+          {{ doc("int_contract_activity_daily__count_total_invoices_paid_at_per_worker") }}
 
       - name: eor_name
         description: |
@@ -284,11 +284,11 @@ models:
 
       - name: eor_is_payroll_active
         description: |
-          {{ doc("int_all_contracts_activity__eor_is_payroll_active") }} 
+          {{ doc("int_contract_activity_daily__eor_is_payroll_active") }} 
 
       - name: eor_is_internal
         description: |
-          {{ doc("int_all_contracts_activity__eor_is_internal") }} 
+          {{ doc("int_contract_activity_daily__eor_is_internal") }} 
 
       - name: eor_exclusivity_end
         description: |
@@ -296,11 +296,11 @@ models:
 
       - name: is_shielded
         description: |
-          {{ doc("int_all_contracts_activity__is_shielded") }}
+          {{ doc("int_contract_activity_daily__is_shielded") }}
 
       - name: ic_is_premium_active_on_date
         description: |
-          {{ doc("int_all_contracts_activity__ic_is_premium_active_on_date") }}    
+          {{ doc("int_contract_activity_daily__ic_is_premium_active_on_date") }}    
 
       - name: has_mobility_management_fee_subscription
         description: |
@@ -312,7 +312,7 @@ models:
 
       - name: ic_is_eligible_for_advance_on_date
         description: |
-          {{ doc("int_all_contracts_activity__ic_is_eligible_for_advance_on_date") }}        
+          {{ doc("int_contract_activity_daily__ic_is_eligible_for_advance_on_date") }}        
 
       - name: has_nda_active_on_date
         description: |
@@ -408,11 +408,11 @@ models:
 
       - name: is_first_day_of_payment
         description: |
-          {{ doc("int_all_contracts_activity__is_first_day_of_payment") }}
+          {{ doc("int_contract_activity_daily__is_first_day_of_payment") }}
 
       - name: is_last_day_of_payment
         description: |
-          {{ doc("int_all_contracts_activity__is_last_day_of_payment") }}      
+          {{ doc("int_contract_activity_daily__is_last_day_of_payment") }}      
 
       - name: worker_date_of_birth
         description: |
@@ -424,27 +424,27 @@ models:
 
       - name: worker_name
         description: |
-          {{ doc("int_all_contracts_activity__worker_name") }}
+          {{ doc("int_contract_activity_daily__worker_name") }}
 
       - name: worker_email
         description: |
-          {{ doc("int_all_contracts_activity__worker_email") }}
+          {{ doc("int_contract_activity_daily__worker_email") }}
 
       - name: worker_country
         description: |
-          {{ doc("int_all_contracts_activity__worker_country") }}
+          {{ doc("int_contract_activity_daily__worker_country") }}
 
       - name: client_name
         description: |
-          {{ doc("int_all_contracts_activity__client_name") }}
+          {{ doc("int_contract_activity_daily__client_name") }}
 
       - name: client_email
         description: |
-          {{ doc("int_all_contracts_activity__client_email") }}
+          {{ doc("int_contract_activity_daily__client_email") }}
 
       - name: client_country
         description: |
-          {{ doc("int_all_contracts_activity__client_country") }}
+          {{ doc("int_contract_activity_daily__client_country") }}
 
       - name: company_name
         description: |
@@ -452,7 +452,7 @@ models:
 
       - name: hiring_country
         description: |
-          {{ doc("int_all_contracts_activity__hiring_country") }}          
+          {{ doc("int_contract_activity_daily__hiring_country") }}          
 
       - name: organization_country_code
         description: |
@@ -512,11 +512,11 @@ models:
 
       - name: is_terminated
         description: |
-          {{ doc("int_all_contracts_activity__is_terminated") }}                  
+          {{ doc("int_contract_activity_daily__is_terminated") }}                  
 
       - name: is_termination_addressable
         description: |
-          {{ doc("int_all_contracts_activity__is_termination_addressable") }}
+          {{ doc("int_contract_activity_daily__is_termination_addressable") }}
 
       - name: is_contract_created_via_api
         description: |

@@ -43,7 +43,7 @@ active_hris_profiles as (
         count(distinct case when i.contract_type_main = 'hris' then i.contract_id end) as total_active_hris_contracts,
         count(distinct case when i.contract_type_main = 'cmod' then i.contract_id end) as total_active_cmod_contracts
     from hris_profiles as hp
-        inner join {{ ref('int_all_contracts_activity') }} as i
+        inner join {{ ref('int_contract_activity_daily') }} as i
             on hp.hris_profile_id = i.hris_profile_id
     where i.is_active_on_date = true
     group by 1, 2

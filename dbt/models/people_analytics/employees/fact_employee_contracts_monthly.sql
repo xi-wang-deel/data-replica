@@ -47,7 +47,7 @@ contracts_monthly as (
         iac.deactivated_at as deactivated_at,
         t.termination_end_date as termination_end_date,
         {{ is_last_day_or_now('month') }}
-    from {{ ref('int_all_contracts_activity') }} as iac
+    from {{ ref('int_contract_activity_daily') }} as iac
         inner join deel_employees as de
             on iac.contract_oid = de.contract_oid
         left join terminations as t

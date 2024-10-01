@@ -33,7 +33,7 @@ profiles as (
             on nps.customer_email = lower(tp.email)
         left join {{ ref('int_profile') }} as p
             on nps.customer_email = lower(p.email)
-        left join {{ ref('int_all_contracts_activity') }} as aca
+        left join {{ ref('int_contract_activity_daily') }} as aca
             on
                 p.profile_id = aca.worker_profile_id
                 and nps.created::date = aca.date

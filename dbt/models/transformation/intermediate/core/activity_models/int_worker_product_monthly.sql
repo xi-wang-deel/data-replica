@@ -67,7 +67,7 @@ contract_active_monthly as (
         {{ dbt_utils.generate_surrogate_key(['reporting_month', 'hris_profile_id_clean', 'organization_id',
             'business_unit', 'primary_product_code']) }} as unique_key,
         boolor_agg(is_active_on_date) as has_contract_active
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
     group by all
 ),
 

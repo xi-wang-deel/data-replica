@@ -187,7 +187,7 @@ monthly_active_contracts as (
     select distinct
         date_trunc(month, date) as month,
         contract_id
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
     where is_active_on_date = true
 
 ),

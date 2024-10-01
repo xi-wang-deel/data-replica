@@ -12,7 +12,7 @@ with contracts_activity_dates as (
     select
         date as invitation_date,
         contract_id
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
     where is_worker_invited_on_date = true
 
 ),

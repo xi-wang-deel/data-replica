@@ -27,7 +27,7 @@ contracts_monthly as (
         date_trunc('month', date) as reporting_month,
         contract_type_main,
         count(distinct contract_id) as n_active_contracts
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
     where
         organization_id is not null
         and is_active_on_date = true

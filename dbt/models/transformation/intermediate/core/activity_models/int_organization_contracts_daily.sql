@@ -13,7 +13,7 @@ with active_contracts as (
     select
         * exclude organization_id,
         coalesce(organization_id::numeric::text, 'no_organization_attributed') as organization_id
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
 ),
 
 final as ( -- aggregate and define KPIs for organization active contracts

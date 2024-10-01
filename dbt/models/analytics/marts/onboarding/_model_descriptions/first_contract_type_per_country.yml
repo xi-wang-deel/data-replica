@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: first_contract_type_per_country
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Owner: Orest Tokovenko, Platform Team
       Slack Channel ID: C053J8H89K2

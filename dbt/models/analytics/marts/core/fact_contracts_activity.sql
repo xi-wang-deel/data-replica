@@ -198,7 +198,7 @@ with final as (
         cs_customer_tier,
         account_owner_manager_name
 
-    from {{ ref('int_all_contracts_activity') }}
+    from {{ ref('int_contract_activity_daily') }}
     where contract_id > 0
 )
 
