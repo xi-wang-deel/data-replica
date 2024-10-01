@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: rev_eor_revenues_service_report
+    config:
+      group: revenue
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

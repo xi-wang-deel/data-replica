@@ -20,6 +20,8 @@ with final as (
         cycle_identifier,
 
         -- Numerics
+        json_extract_path_text(metadata, 'EOR_MONTHLY_FEE') as eor_monthly_fee,
+        json_extract_path_text(metadata, 'MOBILITY_FEE') as mobility_monthly_fee,
         -- Booleans
 
         -- Dates

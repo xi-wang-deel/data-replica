@@ -37,6 +37,14 @@ with platform_fees as (
         and service_report_id is not null
 ),
 
+invoice_billing as (
+    select
+        invoice_oid,
+        eor_monthly_fee,
+        mobility_monthly_fee
+    from {{ ref('stg_deel_billing__fee_billing_invoices') }}
+),
+
 conversion_for_pricing_amount as (
     select
         from_currency,
@@ -80,7 +88,7 @@ eor_invoices as (
                 es.eor_management_fee_usd, es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate)
             )
         ) as management_fee_usd,
-        coalesce(mobility_pf.amount, 0) as mobility_management_fee_usd,
+        coalesce(mobility_pf.amount, ib.mobility_monthly_fee, 0) as mobility_management_fee_usd,
         inv.currency_rates,
         iff(
             inv.currency_rates['rates'][inv.currency] is null
@@ -96,7 +104,7 @@ eor_invoices as (
             and lower(sr.description) in ('local payment service')
         ) as has_local_collection_line_item,
         sum(iff(
-            sr.type = 'eor_management_fee', eor_pf.amount, 0
+            sr.type = 'eor_management_fee', coalesce(eor_pf.amount, ib.eor_monthly_fee), 0
         ))
         + sum(
             iff(
@@ -204,7 +212,7 @@ eor_invoices as (
             on eor_c.eor_contract_id = erev.eor_contract_id
         left join conversion_for_pricing_amount as cfpa
             on c.currency = cfpa.to_currency
-        left join {{ ref('dim_eors') }} as eor
+        left join {{ ref('int_eors') }} as eor
             on eor.eor_id = eor_c.eor_id
         left join platform_fees as eor_pf
             on
@@ -219,6 +227,8 @@ eor_invoices as (
             on
                 i.reactivated_invoice_id = inv.invoice_id
                 and i.invoice_id != 2022772    -- TODO: #806 Remove this filter -> https://letsdeel.slack.com/archives/C67KH2S7J/p1642081082347700
+        left join invoice_billing as ib
+            on inv.invoice_oid = ib.invoice_oid
     where
         inv.contract_id in (-233, -234, -235)
         and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
@@ -301,74 +311,75 @@ eor_comission as (
 )
 
 select
-    ec.report_id,
-    ec.transaction_id,
-    ec.invoice_id,
-    ec.invoice_oid,
-    ec.invoice_amount,
-    ec.invoice_currency,
-    ec.contract_id,
-    ec.contract_oid,
-    ec.invoice_status,
-    ec.invoice_issued_at,
-    ec.profile_id,
-    ec.team_id,
-    ec.organization_id,
-    ec.contract_currency,
-    ec.eor_country,
-    ec.eor_type,
-    ec.employee_legal_name,
-    ec.employee_email,
-    ec.eor_email,
-    ec.eor_name,
-    ec.fx_rate_from_invoice,
-    ec.fx_rate,
-    ec.has_management_line_item,
-    ec.has_local_collection_line_item,
-    ec.management_fee_usd,
-    ec.eor_management_commission,
-    ec.original_eor_management_commission,
-    ec.has_work_visa,
-    ec.mgmt_fee_from_eor_sow,
-    ec.adjustments_usd,
-    ec.mobility_management_fee_usd,
+    {{ dbt_utils.generate_surrogate_key(['invoice_id', 'report_id', 'contract_id']) }} as unique_key,
+    report_id,
+    transaction_id,
+    invoice_id,
+    invoice_oid,
+    invoice_amount,
+    invoice_currency,
+    contract_id,
+    contract_oid,
+    invoice_status,
+    invoice_issued_at,
+    profile_id,
+    team_id,
+    organization_id,
+    contract_currency,
+    eor_country,
+    eor_type,
+    employee_legal_name,
+    employee_email,
+    eor_email,
+    eor_name,
+    fx_rate_from_invoice,
+    fx_rate,
+    has_management_line_item,
+    has_local_collection_line_item,
+    management_fee_usd,
+    eor_management_commission,
+    original_eor_management_commission,
+    has_work_visa,
+    mgmt_fee_from_eor_sow,
+    adjustments_usd,
+    mobility_management_fee_usd,
     -- old fields that Elijah removed from model (DR-7189)
     --iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as mobility_management_fee_old,
     --iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as mobility_management_fee_usd_old,
-    ec.imm_fees_usd + ec.mobility_management_fee_usd as immigration_fees_usd,
-    ec.imm_fees_usd as immigration_fees_usd_split,
-    ec.expense_fees_usd,
-    ec.documentation_fee_usd,
+    imm_fees_usd + mobility_management_fee_usd as immigration_fees_usd,
+    imm_fees_usd as immigration_fees_usd_split,
+    expense_fees_usd,
+    documentation_fee_usd,
     -- standalone_fees,
     -- standalone_fees_usd,
     -- revenue stream id 56
-    ec.local_collection_fee_usd,
+    local_collection_fee_usd,
 
     -- revenue stream id 38
-    immigration_fees_usd + ec.expense_fees_usd + ec.documentation_fee_usd as mobility_revenue_usd,
+    immigration_fees_usd + expense_fees_usd + documentation_fee_usd as mobility_revenue_usd,
 
     -- revenue stream id 57
-    ec.off_boarding_fee_usd,
+    off_boarding_fee_usd,
 
     -- revenue stream id 58
-    ec.anytime_payroll_fee_usd,
+    anytime_payroll_fee_usd,
 
     -- revenue stream id 59
-    ec.setup_fee_usd,
+    setup_fee_usd,
 
     -- revenue stream id 60
-    ec.wet_ink_fee_usd,
+    wet_ink_fee_usd,
 
     -- revenue stream id 62
-    ec.foreign_currency_contract_fee_usd,
+    foreign_currency_contract_fee_usd,
 
     -- revenue stream id 75
-    ec.eor_mass_termination_fee_usd,
+    eor_mass_termination_fee_usd,
 
     -- revenue stream id 9
-    ec.management_fee_usd * ec.eor_management_commission + ec.adjustments_usd
-    - iff(ec.has_work_visa and ec.mgmt_fee_from_eor_sow = 899 and ec.management_fee_usd > 300, 300, 0) as amount_usd
+    management_fee_usd * eor_management_commission + adjustments_usd
+    - iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as amount_usd
 from
-    eor_comission as ec
+    eor_comission
 
 order by 2
