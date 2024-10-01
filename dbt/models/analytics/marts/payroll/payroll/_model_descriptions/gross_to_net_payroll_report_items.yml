@@ -80,6 +80,30 @@ models:
         description: |
           {{ doc("gross_to_net_payroll_report_items__total_severance_pay") }}
 
+      - name: bonus___country_specific
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__bonus___country_specific") }}
+
+      - name: eor_ops_employer_contributions
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__eor_ops_employer_contributions") }}
+
+      - name: wage_additions___country_specific
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__wage_additions___country_specific") }}
+
+      - name: expense_reimbursement_not_taxable
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__expense_reimbursement_not_taxable") }}
+
+      - name: net_addition
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__net_addition") }}
+
+      - name: remote_working_expenses
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__remote_working_expenses") }}
+
       - name: created_at
         description: |
           {{ doc("gross_to_net_payroll_report_items__created_at") }}

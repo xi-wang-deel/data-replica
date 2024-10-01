@@ -87,3 +87,27 @@ models:
       - name: updated_at
         description: |
           {{ doc("int_g2n_report_items_flattened__updated_at") }}           
+
+      - name: bonus___country_specific
+        description: |
+          {{ doc("int_g2n_report_items_flattened__bonus___country_specific") }}
+
+      - name: eor_ops_employer_contributions
+        description: |
+          {{ doc("int_g2n_report_items_flattened__eor_ops_employer_contributions") }}
+
+      - name: wage_additions___country_specific
+        description: |
+          {{ doc("int_g2n_report_items_flattened__wage_additions___country_specific") }}
+
+      - name: expense_reimbursement_not_taxable
+        description: |
+          {{ doc("int_g2n_report_items_flattened__expense_reimbursement_not_taxable") }}
+
+      - name: net_addition
+        description: |
+          {{ doc("int_g2n_report_items_flattened__net_addition") }}
+
+      - name: remote_working_expenses
+        description: |
+          {{ doc("int_g2n_report_items_flattened__remote_working_expenses") }}

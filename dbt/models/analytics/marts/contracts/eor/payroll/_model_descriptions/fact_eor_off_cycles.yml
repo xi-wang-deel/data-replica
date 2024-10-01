@@ -2,14 +2,12 @@ version: 2
 
 models:
   - name: fact_eor_off_cycles
+    config:
+      group: payroll
     description:  |
-      Data Owner: Joao Ducatti, Payroll Team
-
-      Slack Channel ID: C05BGTUMZ9Q
-
       DEV Owner: Core Payroll Latam
 
-      Fact model for one-off invoices
+      Fact model for one-off EOR cycles and their connection with invoices
 
     columns:
       - name: eor_off_cycle_id
@@ -18,3 +16,47 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_eor_off_cycles__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("fact_eor_off_cycles__invoice_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("fact_eor_off_cycles__payroll_event_external_id") }}
+
+      - name: due
+        description: |
+          {{ doc("fact_eor_off_cycles__due") }}
+
+      - name: has_upfront_adjustment_invoice
+        description: |
+          {{ doc("fact_eor_off_cycles__has_upfront_adjustment_invoice") }}
+
+      - name: invoice_type
+        description: |
+          {{ doc("fact_eor_off_cycles__invoice_type") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_eor_off_cycles__status") }}
+
+      - name: type
+        description: |
+          {{ doc("fact_eor_off_cycles__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_eor_off_cycles__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("fact_eor_off_cycles__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_eor_off_cycles__updated_at") }}

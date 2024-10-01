@@ -31,7 +31,9 @@
         'Total Severance Pay', 'EOR-Ops Current Pay Cycle Base Salary',
         'EOR-Ops Severance Payout', 'EOR-Ops Net Salary',
         'EOR-Ops Vacation Accrual Payout', 'EOR-Ops Employer Contributions',
-        'EE - Income Tax', 'Total Taxes', 'Total Wage Additions'
+        'EE - Income Tax', 'Total Taxes', 'Total Wage Additions',
+        'Net Addition','Remote Working Expenses', 'Bonus - country specific',
+        'Expense Reimbursement (not taxable)', 'Wage additions - country specific'
     ]
 -%}
 
@@ -54,7 +56,7 @@
     The set will be used in CTEs to clean and transform numerical data fields  */
 {% set numerical_column_names = [] %}
 {% for field in data_numerical_fields %}
-    {% set new_field = field.lower().replace(' ', '_').replace('-', '_') %}
+    {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '') %}
     {% do numerical_column_names.append(new_field) %}
 {% endfor %}
 
@@ -93,21 +95,21 @@ with g2n_items_source as (
 numerical_fields_transformed as (
     select
         g2n_report_item_id,
-        {% for field in data_numerical_fields %}
-            {% set new_field = field.lower().replace(' ', '_').replace('-', '_') %}
-            replace(
-                case
-                    /* Check if there are two or more periods in the value,
+    {% for field in data_numerical_fields %}
+        {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '') %}
+        replace(
+            case
+                /* Check if there are two or more periods in the value,
                         which indicates that it is not used to separate decimals
                      */
-                    when regexp_count(data['{{ field }}']::variant, '\\.') >= 2 --if the value has 2 or more periods it is because it is separating thousands, eg 1.000.000
-                        then replace(data['{{ field }}']::variant, '.', '')
-                    else data['{{ field }}']::variant
-                end,
-                '$', ''
-            ) as {{ new_field }}
-            {% if not loop.last %},{% endif %}
-        {% endfor %}
+                when regexp_count(data['{{ field }}']::variant, '\\.') >= 2 --if the value has 2 or more periods it is because it is separating thousands, eg 1.000.000
+                    then replace(data['{{ field }}']::variant, '.', '')
+                else data['{{ field }}']::variant
+            end,
+            '$', ''
+        ) as {{ new_field }}
+        {% if not loop.last %},{% endif %} --noqa
+    {% endfor %}
     from g2n_items_source
 ),
 
@@ -115,17 +117,17 @@ numerical_fields_transformed as (
 numerical_fields_transformed_no_commas as (
     select
         g2n_report_item_id,
-        {% for field in numerical_column_names %}
-            replace(
-                case
-                    when {{ field }} like '%,%' and charindex(',', reverse({{ field }})) = 3 -- changing the decimal separator to be period instead of comma
-                        then replace({{ field }}, ',', '.')
-                    else {{ field }}
-                end,
-                ',', ''
-            ) as {{ field }}
-            {% if not loop.last %},{% endif %}
-        {% endfor %}
+    {% for field in numerical_column_names %}
+        replace(
+            case
+                when {{ field }} like '%,%' and charindex(',', reverse({{ field }})) = 3 -- changing the decimal separator to be period instead of comma
+                    then replace({{ field }}, ',', '.')
+                else {{ field }}
+            end,
+            ',', ''
+        ) as {{ field }}
+        {% if not loop.last %},{% endif %} --noqa
+    {% endfor %}
     from numerical_fields_transformed
 ),
 
@@ -133,10 +135,10 @@ numerical_fields_transformed_no_commas as (
 casted_numerical_fields as (
     select
         g2n_report_item_id,
-        {% for field in numerical_column_names %}
-            try_cast({{ field }} as number(22, 2)) as {{ field }}
-            {% if not loop.last %},{% endif %}
-        {% endfor %}
+    {% for field in numerical_column_names %}
+        try_cast({{ field }} as number(22, 2)) as {{ field }}
+        {% if not loop.last %},{% endif %} --noqa
+    {% endfor %}
     from numerical_fields_transformed_no_commas
 ),
 
@@ -150,10 +152,10 @@ End of CTEs to clean and standardize numerical fields from json 'data' field
 string_fields_transformed as (
     select
         g2n_report_item_id,
-        {% for field in data_string_fields %}
-            rtrim(data['{{ field }}']::string, ' ') as {{ string_column_names[loop.index0] }}
-            {% if not loop.last %},{% endif %}
-        {% endfor %}
+    {% for field in data_string_fields %}
+        rtrim(data['{{ field }}']::string, ' ') as {{ string_column_names[loop.index0] }}
+        {% if not loop.last %},{% endif %} --noqa
+    {% endfor %}
     from g2n_items_source
 ),
 
@@ -168,14 +170,14 @@ all_transformed_fields as (
         -- string transformed fields
         {% for field in string_column_names %}
             string.{{ field }}
-            {% if not loop.last %},{% endif %}
+            {% if not loop.last %},{% endif %} --noqa
         {% endfor %},
 
         -- numerical transformed fields
-        {% for field in numerical_column_names %}
-            numerical.{{ field }}
-            {% if not loop.last %},{% endif %}
-        {% endfor %}
+    {% for field in numerical_column_names %}
+        numerical.{{ field }}
+        {% if not loop.last %},{% endif %} --noqa
+    {% endfor %}
 
     from g2n_items_source as g2ni
         left join casted_numerical_fields as numerical
@@ -202,7 +204,12 @@ coalescing_transformed_fields as (
         eor_ops_vacation_accrual_payout,
         not_paid_through_deel,
         paid_through_deel,
-        employer_cost
+        employer_cost,
+        remote_working_expenses,
+        net_addition,
+        expense_reimbursement_not_taxable,
+        wage_additions___country_specific,
+        bonus___country_specific
     from all_transformed_fields
 ),
 
@@ -230,6 +237,12 @@ final as (
         coalesce(ctf.eor_ops_vacation_accrual_payout, 0) as eor_ops_vacation_accrual_payout,
         coalesce(ctf.not_paid_through_deel, 0) as not_paid_through_deel,
         coalesce(ctf.paid_through_deel, 0) as paid_through_deel,
+        coalesce(ctf.remote_working_expenses, 0) as remote_working_expenses,
+        coalesce(ctf.net_addition, 0) as net_addition,
+        coalesce(ctf.expense_reimbursement_not_taxable, 0) as expense_reimbursement_not_taxable,
+        coalesce(ctf.wage_additions___country_specific, 0) as wage_additions___country_specific,
+        coalesce(ctf.eor_ops_employer_contributions, 0) as eor_ops_employer_contributions,
+        coalesce(ctf.bonus___country_specific, 0) as bonus___country_specific,
 
         -- Booleans
 

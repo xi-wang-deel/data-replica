@@ -34,6 +34,12 @@ with final as (
         total_severance_pay,
         eor_ops_severance_payout,
         eor_ops_vacation_accrual_payout,
+        remote_working_expenses,
+        net_addition,
+        expense_reimbursement_not_taxable,
+        wage_additions___country_specific,
+        eor_ops_employer_contributions,
+        bonus___country_specific,
 
         -- Booleans
         -- Dates

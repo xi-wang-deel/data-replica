@@ -85,3 +85,28 @@ Date when the g2n report item was created in database
 {% docs int_g2n_report_items_flattened__updated_at %}
 Date when the g2n report item was updated last time in database
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened__bonus___country_specific %}
+Bonus added as earnings to pay employee in specific countries
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened__eor_ops_employer_contributions %}
+EOR employer contributions refer to the amounts paid by the employer towards benefits such as social security, health insurance, pension funds, and other statutory or voluntary benefits
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened__wage_additions___country_specific %}
+Wage additions as earning to pay employees
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened__expense_reimbursement_not_taxable %}
+Employee's expenses added to compensation
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened__net_addition %}
+Net additions
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened__remote_working_expenses %}
+Work from home or other remote working expenses paid by companies, usually added to gross pay 
+{% enddocs %}
+

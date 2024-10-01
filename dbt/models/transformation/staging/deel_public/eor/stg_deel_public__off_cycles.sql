@@ -14,6 +14,7 @@ with final as (
         id as eor_off_cycle_id,
         contract_id,
         invoice_id,
+        payroll_event_external_id,
 
         -- Strings
         type,
@@ -23,6 +24,7 @@ with final as (
         -- Numerics
         -- Booleans
         upfront_adjustment_invoice as has_upfront_adjustment_invoice,
+        is_eor_odp_termination,
         -- Dates
         -- Timestamps
         due,

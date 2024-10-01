@@ -3,16 +3,71 @@ version: 2
 models:
   - name: stg_deel_public__off_cycles
     config:
-      group: contracts
+      group: payroll
     description:  |
-
-      DEV Owner: 
 
       Staging file containing source data from deel_public.off_cycles
 
     columns:
       - name: eor_off_cycle_id
-        description: ""
+        description: |
+          {{ doc("stg_deel_public__off_cycles__eor_off_cycle_id") }}
         data_tests:
           - unique
           - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_deel_public__off_cycles__contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_public__off_cycles__invoice_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("stg_deel_public__off_cycles__payroll_event_external_id") }}
+
+      - name: due
+        description: |
+          {{ doc("stg_deel_public__off_cycles__due") }}
+
+      - name: has_upfront_adjustment_invoice
+        description: |
+          {{ doc("stg_deel_public__off_cycles__has_upfront_adjustment_invoice") }}
+
+      - name: invoice_type
+        description: |
+          {{ doc("stg_deel_public__off_cycles__invoice_type") }}
+
+      - name: is_eor_odp_termination
+        description: |
+          {{ doc("stg_deel_public__off_cycles__is_eor_odp_termination") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_public__off_cycles__status") }}
+
+      - name: type
+        description: |
+          {{ doc("stg_deel_public__off_cycles__type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__off_cycles__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_public__off_cycles__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__off_cycles__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("stg_deel_public__off_cycles___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_public__off_cycles___fivetran_synced") }}

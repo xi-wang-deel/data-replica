@@ -1,0 +1,101 @@
+# rpt_reconciliation_eor_chile
+
+{% docs rpt_reconciliation_eor_chile__unique_key %}
+Table unique key. It is the concatenation of first_day_of_month, contract_id, g2n_report_item_id, invoice_id and invoice_component_type.
+Need all fields because for the same month, the same contract, for the same invoice, can have more than one g2n report item in off cycles.
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__first_day_of_month %}
+Represents the first day of the month in the date format yyyy-mm-dd
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__contract_id %}
+Contract identification
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__contract_oid %}
+Hashed ID for the contract, used on Deel Platform.
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__payroll_legal_entity_id %}
+Legal entity identification
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__legal_entity_name %}
+Legal entity name
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__invoice_id %}
+Invoice identification
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__invoice_oid %}
+Hashed ID for the invoice, used on Deel Platform
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__g2n_report_item_id %}
+FK to public.g2n_report_item database. Identifies the contract for a specific G2N report
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__g2n_report_id %}
+G2N report identification
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__payroll_event_external_id %}
+Payroll cycle identification
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__payroll_event_type %}
+Type of payroll cycle. It could be REGULAR or OFF CYCLE
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__invoice_currency %}
+Currency of the invoice
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__invoice_currency_fx_rate %}
+FX rate of the invoice currency and USD 
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__is_invoice_paid %}
+TRUE if the invoice was paid
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__invoice_paid_at %}
+Timestamp when the invoice was paid
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__start_plain_date %}
+First date of the payroll cycle
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__end_plain_date %}
+Last date of the payroll cycle
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__invoice_component_type %}
+Component of the invoice. "TOTAL" represents the sum of all invoice components
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__invoice_component_amount %}
+Invoice component amount. For TOTAL, it is the invoice amount
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__g2n_amount %}
+The amount employer should be invoices for a specific cycle
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__diff_invoice_g2n %}
+Difference between the invoice component and g2n component, in local currency
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__diff_invoice_g2n_usd %}
+Difference between the invoice component and g2n component, in USD
+{% enddocs %}
+
+{% docs rpt_reconciliation_eor_chile__reconciliation_status %}
+Status of the difference between invoice component and g2n component.
+"invoiced_correctly" means that the invoice is at the same value as the g2n, 
+"over_invoiced" for invoices with a value higher than the G2N and 
+"under_invoiced" for invoices with a value lower than the G2N
+{% enddocs %}

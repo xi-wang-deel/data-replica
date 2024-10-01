@@ -13,6 +13,7 @@ with final as (
         eor_off_cycle_id,
         contract_id,
         invoice_id,
+        payroll_event_external_id,
 
         -- Strings
         type,
