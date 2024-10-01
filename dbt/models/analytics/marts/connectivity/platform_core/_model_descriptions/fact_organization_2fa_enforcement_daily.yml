@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: fact_organization_2fa_enforcement_daily
+    config:
+      group: connectivity
+    description: |
+      This model provides organizations with 2FA enforced, with one row per day.
+
+    columns:
+      - name: unique_key
+        description: |
+          '{{ doc("common_fields__pk") }}'
+        data_tests:
+          - not_null
+          - unique
+
+      - name: date
+        description: |
+          '{{ doc("common_fields__date_day") }}'
+
+      - name: role_setting_id
+        description: |
+          '{{ doc("stg_deel_public__organization_role_settings__role_setting_id") }}'
+
+      - name: role_id
+        description: |
+          '{{ doc("stg_deel_public__organization_role_settings__role_id") }}'
+
+      - name: organization_id
+        description: |
+          '{{ doc("deel_public_organization__id") }}'
+
+      - name: role_name
+        description: |
+          '{{ doc("stg_deel_public__roles__role_name") }}'
+
+      - name: role_scope
+        description: |
+          '{{ doc("stg_deel_public__roles__role_scope") }}'
+
+      - name: is_2fa_enforced
+        description: |
+          '{{ doc("stg_deel_public__organization_role_settings__is_2fa_enforced") }}'
+
+      - name: role_setting_created_at
+        description: |
+          '{{ doc("stg_deel_public__organization_role_settings__role_setting_created_at") }}'
+
+      - name: role_setting_updated_at
+        description: |
+          '{{ doc("common_fields__updated_at") }}'
+
+      - name: valid_from
+        description: |
+          {{ doc("common_fields__dbt_valid_from") }}
+
+      - name: valid_to
+        description: |
+          {{ doc("common_fields__dbt_valid_to") }}

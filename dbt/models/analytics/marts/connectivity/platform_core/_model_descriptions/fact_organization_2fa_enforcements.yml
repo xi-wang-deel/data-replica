@@ -5,7 +5,7 @@ models:
     config:
       group: connectivity
     description: |
-      This table provides 2FA enforcements for roles within organizations, including the status and validity periods.
+      This model provides the current 2FA enforcement status for each organization and role setting.
 
     columns:
       - name: unique_key
@@ -39,18 +39,10 @@ models:
         description: |
           '{{ doc("stg_deel_public__organization_role_settings__is_2fa_enforced") }}'
 
-      - name: is_most_recent_version
-        description: |
-          '{{ doc("common_fields__is_current_version") }}'
-
       - name: role_setting_created_at
         description: |
           '{{ doc("stg_deel_public__organization_role_settings__role_setting_created_at") }}'
 
-      - name: valid_from
+      - name: role_setting_updated_at
         description: |
-          '{{ doc("common_fields__dbt_valid_from") }}'
-
-      - name: valid_to
-        description: |
-          '{{ doc("common_fields__dbt_valid_to") }}'
+          '{{ doc("common_fields__updated_at") }}'
