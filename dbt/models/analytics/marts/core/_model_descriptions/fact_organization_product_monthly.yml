@@ -195,6 +195,10 @@ models:
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}
 
+      - name: saas_revenue_deel_governed_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_deel_governed_usd") }}
+
       - name: revenue_usd
         description: |
           {{ doc("int_contract_revenue_daily__revenue_usd") }}

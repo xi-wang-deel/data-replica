@@ -70,6 +70,7 @@ revenue_metrics_monthly as ( -- group by month and list key revenue KPIs at orga
         r.business_unit,
         r.primary_product_code,
         sum(r.saas_revenue_usd) as saas_revenue_usd,
+        sum(r.saas_revenue_deel_governed_usd) as saas_revenue_deel_governed_usd,
         sum(r.service_revenue_usd) as service_revenue_usd,
         sum(r.revenue_usd) as revenue_usd,
         sum(r.arr_usd) as arr_usd
@@ -100,6 +101,7 @@ final as ( -- combine date spine and key revenue metrics at organization level
 
         rcm.contracts_generating_revenue,
         round(rmd.saas_revenue_usd, 2) as saas_revenue_usd,
+        round(rmd.saas_revenue_deel_governed_usd, 2) as saas_revenue_deel_governed_usd,
         round(rmd.service_revenue_usd, 2) as service_revenue_usd,
         round(rmd.revenue_usd, 2) as revenue_usd,
         round(rmd.arr_usd, 2) as arr_usd,

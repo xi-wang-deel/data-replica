@@ -1,4 +1,4 @@
--- fact_region_segment_product_monthly.sql
+-- fact_region_segment_product_monthly
 
 {{
   config(
@@ -43,6 +43,7 @@ core_metrics_monthly as ( -- Creates monthly rollups for core metrics
         sum(contracts_generating_revenue) as contracts_generating_revenue,
         sum(revenue_usd) as revenue_usd,
         sum(saas_revenue_usd) as saas_revenue_usd,
+        sum(saas_revenue_deel_governed_usd) as saas_revenue_deel_governed_usd,
         count(distinct case when is_organization_active_monthly = true then organization_id end) as active_organizations,
         count(distinct case when is_organization_generating_revenue_monthly = true then organization_id end) as rev_contributing_organizations,
         count(distinct case when is_organization_payable_monthly = true then organization_id end) as payable_organizations,
@@ -184,6 +185,7 @@ final as (
         cmm.contracts_generating_revenue,
         cmm.revenue_usd,
         cmm.saas_revenue_usd,
+        cmm.saas_revenue_deel_governed_usd,
         cmm.active_organizations,
         cmm.rev_contributing_organizations,
         cmm.payable_organizations,

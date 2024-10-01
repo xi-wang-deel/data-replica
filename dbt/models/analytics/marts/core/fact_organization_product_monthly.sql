@@ -1,4 +1,4 @@
--- fact_organization_product_monthly.sql
+-- fact_organization_product_monthly
 
 {{
   config(
@@ -217,6 +217,7 @@ final as ( -- join all aggregations together and use date spine to represent all
 
         -- revenues, MRR, & ARR
         rc.saas_revenue_usd,
+        rc.saas_revenue_deel_governed_usd,
         rc.service_revenue_usd,
         rc.revenue_usd,
         rc.arr_usd,

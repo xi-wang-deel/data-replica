@@ -22,6 +22,7 @@ aggregation_daily as ( -- group by day and list key revenue KPIs at organization
         primary_product_code,
         reporting_date,
         round(sum(saas_revenue_usd), 2) as saas_revenue_usd,
+        round(sum(saas_revenue_deel_governed_usd), 2) as saas_revenue_deel_governed_usd,
         round(sum(service_revenue_usd), 2) as service_revenue_usd,
         round(sum(revenue_usd), 2) as revenue_usd,
         round(sum(arr_usd), 2) as arr_usd
