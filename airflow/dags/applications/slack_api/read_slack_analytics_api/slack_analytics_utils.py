@@ -67,6 +67,35 @@ TABLE_CONFIGS = {
             "_ingested_at": "timestamp_ntz default current_timestamp",
         },
     },
+    "analytics_members": {
+        "type": "member",
+        "columns": {
+            "channel_messages_posted_count": "int",
+            "date": "date",
+            "date_claimed": "bigint",
+            "email_address": "varchar",
+            "enterprise_id": "varchar",
+            "files_added_count": "int",
+            "is_active": "boolean",
+            "is_active_android": "boolean",
+            "is_active_apps": "boolean",
+            "is_active_desktop": "boolean",
+            "is_active_ios": "boolean",
+            "is_active_slack_connect": "boolean",
+            "is_active_workflows": "boolean",
+            "is_billable_seat": "boolean",
+            "is_guest": "boolean",
+            "messages_posted_count": "int",
+            "reactions_added_count": "int",
+            "search_count": "int",
+            "slack_calls_count": "int",
+            "slack_huddles_count": "int",
+            "team_id": "varchar",
+            "total_calls_count": "int",
+            "user_id": "varchar",
+            "_ingested_at": "timestamp_ntz default current_timestamp",
+        },
+    },
 }
 
 STAGE_NAME = f"{DB}.{SCHEMA_NAME}.{SCHEMA_NAME}_stage"
@@ -245,7 +274,8 @@ def check_configs(**context):
         return ["backfill.setup_snowflake_table"]
 
     return [
-        f"extract_and_load_{table_name}.setup_snowflake_table" for table_name in TABLE_CONFIGS.keys()
+        f"extract_and_load_{table_name}.setup_snowflake_table"
+        for table_name in TABLE_CONFIGS.keys()
     ]
 
 
