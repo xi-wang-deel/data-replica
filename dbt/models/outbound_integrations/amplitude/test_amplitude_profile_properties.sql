@@ -1,8 +1,9 @@
 -- test_amplitude_profile_properties.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
     transient = false,
+    unique_key='user_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'amplitude',
     tags = ['daily'],
@@ -11,7 +12,7 @@
         'alter table {{ this }} set change_tracking = true'
     ]
 ) }}
-
+ -- noqa: disable=LT02
 with users as (
     select distinct
         user_uuid::string as user_uuid,
@@ -33,6 +34,9 @@ profiles as (
     from {{ ref('dim_profile') }}
     where
         phone_number is not null
+        {% if is_incremental() %}
+            and created_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
+        {% endif %}
 ),
 
 amplitude_events as (
@@ -40,6 +44,9 @@ amplitude_events as (
     from {{ ref('int_amplitude_events') }}
     where
         user_uuid is not null
+        {% if is_incremental() %}
+            and event_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
+        {% endif %}
 ),
 
 final as (
