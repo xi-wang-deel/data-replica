@@ -26,9 +26,13 @@ models:
         description: |
           {{ doc("int_organization_product_usage_daily__feature_name") }}
 
-      - name: onboarding_completed_date
+      - name: platform_created_date
         description: |
-          {{ doc("dim_organization_product_adoption__onboarding_completed_date") }}
+          {{ doc("dim_organization_product_adoption__platform_created_date") }}
+
+      - name: platform_created_date
+        description: |
+          {{ doc("dim_organization_product_adoption__feature_created_date") }}
 
       - name: first_adopted_date
         description: |

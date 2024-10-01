@@ -9,39 +9,62 @@
   )
 }}
 
-with adoption_data as (
+with adoption_data_per_feature as (
+    select
+        feature_name,
+        min(reporting_date) as feature_created_date
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        output_metric > 0
+        or is_adopted = true
+    group by all
+),
+
+adoption_data_per_org as (
     select
         organization_id,
         feature_category,
         feature_name,
-        reporting_date,
         is_adopted,
-        row_number() over (partition by organization_id, feature_category, feature_name order by reporting_date asc) as rn
+        min(reporting_date) as first_adopted_date
     from {{ ref('int_organization_product_usage_daily') }}
     where is_adopted = true
+    group by all
 ),
 
 aggregation as (
     select
-        {{ dbt_utils.generate_surrogate_key(['ad.organization_id', 'ad.feature_name']) }} as unique_key,
-        ad.organization_id,
-        ad.feature_category,
-        ad.feature_name,
-        dsoo.signup_completed_at::date as signup_completed_date,
-        min(ad.reporting_date) as first_adopted_date
-    from adoption_data as ad
-        left join {{ ref('int_organization_onboarding_pivoted') }} as dsoo
-            on ad.organization_id = dsoo.organization_id
-    where ad.rn = 1
+        {{ dbt_utils.generate_surrogate_key(['adpo.organization_id', 'adpo.feature_name']) }} as unique_key,
+        adpo.organization_id,
+        adpo.feature_category,
+        adpo.feature_name,
+        bo.platform_created_at::date as platform_created_date,
+        adpf.feature_created_date,
+        adpo.first_adopted_date
+    from adoption_data_per_org as adpo
+        left join adoption_data_per_feature as adpf
+            on adpo.feature_name = adpf.feature_name
+        left join {{ ref('base_organization') }} as bo
+            on adpo.organization_id = bo.organization_id
     group by all
 ),
 
 final as (
     select
         *,
-        datediff(day, signup_completed_date, first_adopted_date) as days_to_value
+        datediff(day, iff(platform_created_date > feature_created_date, platform_created_date, feature_created_date), first_adopted_date) as days_to_value, -- take moment when org was created when feature was created earlier
+        iff(days_to_value >= 0, days_to_value, null) as days_to_value_clean
     from aggregation
 )
 
-select *
+select
+    unique_key,
+    organization_id,
+    feature_category,
+    feature_name,
+    platform_created_date,
+    feature_created_date,
+    first_adopted_date,
+    days_to_value_clean as days_to_value
+
 from final

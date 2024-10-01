@@ -4,9 +4,12 @@
 Unique key for each row. Unique at intersection of Organization ID and Feature Name.
 {% enddocs %}
 
-{% docs dim_organization_product_adoption__onboarding_completed_date %}
-Date field indicating when that Organization first completed onboarding. It is the smallest non-null value between
-Onboarding completed at and Signup completed at
+{% docs dim_organization_product_adoption__platform_created_date %}
+Date field indicating when that Organization was created on platform.
+{% enddocs %}
+
+{% docs dim_organization_product_adoption__feature_created_date %}
+Date field indicating when a feature first appeared in the product data hub model. We use it to calculate time to adopt whenever feature was created after an org was created in our system.
 {% enddocs %}
 
 {% docs dim_organization_product_adoption__first_adopted_date %}
@@ -14,5 +17,7 @@ Date field indicating the first date an Organization's usage of a feature entere
 {% enddocs %}
 
 {% docs dim_organization_product_adoption__days_to_value %}
-This is the delta, in days, between the First Adopted Date and Onboarding Completed Date fields.
+This is the delta, in days, between:
+- first adopted date and organization created date, when organization was created after feature
+- first adopted date and feature created date, when organization was created before feature
 {% enddocs %}
