@@ -38,7 +38,7 @@ with final as (
         ieor.adjuster_type,
         ieor.status,
         ieor.payroll_event_reference,
-        ieor.title,
+        ieor.adjustment_title as title,
         ieor.payroll_verification_status,
         ieor.decline_reason,
         ieor.adjustment_category_name,

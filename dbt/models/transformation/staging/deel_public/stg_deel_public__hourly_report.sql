@@ -22,7 +22,7 @@ with final as (
         recurring_report_id,
         invoice_report_category_id,
         service_report_id,
-
+        adjustment_service_id,
         -- Strings
         description,
         status,

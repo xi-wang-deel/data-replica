@@ -156,3 +156,7 @@ models:
       - name: accounting_integrations_data
         description: |
           {{ doc("stg_deel_public__hourly_report__accounting_integrations_data") }}
+
+      - name: adjustment_service_id
+        description: |
+          {{ doc("stg_deel_public__hourly_report__adjustment_service_id") }}

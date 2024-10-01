@@ -6,7 +6,9 @@
     full_refresh = false,
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
-    tags = ['risky_payments']
+    tags = ['risky_payments'],
+    enabled = false
+
 ) }}
 
 with enriched_contracts as (

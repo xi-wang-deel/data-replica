@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__payroll_verification_details
+    config:
+      group: payments
+    description: |
+      
+      Table containing the details of each verification
+
+    columns:
+      - name: adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_verification_details__adjustment_id") }}
+
+      - name: payroll_verification_detail_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_verification_details__payroll_verification_detail_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: previous_adjustment_category_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_verification_details__previous_adjustment_category_id") }}
+
+      - name: reviewed_user_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_verification_details__reviewed_user_id") }}
+
+      - name: description
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_verification_details__description") }}
+
+      - name: reason
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_verification_details__reason") }}
+
+      - name: is_reviewed_by_ai
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_verification_details__is_reviewed_by_ai") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_verification_details__status") }}
+
+      - name: zendesk_ticket_link
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_verification_details__zendesk_ticket_link") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_verification_details__reviewed_at") }}

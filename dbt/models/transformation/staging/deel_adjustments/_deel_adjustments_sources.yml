@@ -12,3 +12,7 @@ sources:
       - name: adjustments
       - name: payroll_event_adjustments
       - name: vendors
+      - name: country_adjustment_categories
+      - name: payroll_verification_details
+      - name: adjustment_attachments
+      - name: attachments

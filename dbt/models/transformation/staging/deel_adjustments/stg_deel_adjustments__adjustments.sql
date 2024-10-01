@@ -18,21 +18,25 @@ with final as (
         recurring_adjustment_id,
         legacy_adjustment_id,
         integration_id,
+        fixed_adjustment_id,
+        on_demand_payroll_id,
         -- Strings
         contract_type,
         status as adjustment_status,
         title as adjustment_title,
         description,
-        cycle_reference,
+        cycle_reference as payroll_event_reference,
         adjuster_type,
+        adjustment_type,
         original_currency,
         vendor_name,
         integration_name,
+        payroll_verification_status,
         -- Numerics
         original_currency_amount
             as adjustment_amount,
         -- Booleans
-
+        recurring_adjustment_id is not null as is_recurring,
         -- Dates
 
         -- Timestamps

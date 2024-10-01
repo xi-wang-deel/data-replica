@@ -39,6 +39,10 @@ models:
         description: |
           {{ doc("stg_deel_adjustments__adjustments__recurring_adjustment_id") }}
 
+      - name: fixed_adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__fixed_adjustment_id") }}
+
       - name: adjuster_type
         description: |
           {{ doc("stg_deel_adjustments__adjustments__adjuster_type") }}
@@ -90,3 +94,7 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_adjustments__adjustments__updated_at") }}
+
+      - name: payroll_verification_status
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__payroll_verification_status") }}

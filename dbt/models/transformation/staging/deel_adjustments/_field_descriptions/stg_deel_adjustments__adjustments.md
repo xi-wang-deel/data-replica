@@ -79,3 +79,11 @@ Timestamp of when the record was created.
 {% docs stg_deel_adjustments__adjustments__updated_at %}
 Timestamp of when the record was updated.
 {% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__fixed_adjustment_id %}
+Reference to the fixed adjustment.
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__payroll_verification_status %}
+Payroll verification status for the adjustments
+{% enddocs %}

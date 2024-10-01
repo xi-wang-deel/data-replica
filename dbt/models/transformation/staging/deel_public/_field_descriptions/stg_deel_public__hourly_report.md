@@ -143,3 +143,7 @@ Accounting integrations data JSON
 {% docs stg_deel_public__hourly_report__deposit_accrual_type %}
 Defines accrual type; standard or severance
 {% enddocs %}
+
+{% docs stg_deel_public__hourly_report__adjustment_service_id %}
+External key to adjustments.Adjustment.id
+{% enddocs %}
