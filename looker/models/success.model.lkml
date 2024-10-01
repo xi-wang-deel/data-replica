@@ -286,6 +286,28 @@ explore: cs_onboarding {
   }
 }
 
+explore: cs_engagement {
+  label: "[IN DEVELOPMENT] CS Engagement"
+  view_label: "CS Engagement"
+  always_filter:  {
+    filters:  [reporting_timeframe: "month"]
+  }
+  sql_always_where: ${is_active_timeframe} ;;
+  join: dim_organization {
+    view_label: "Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_engagement.organization_id} = ${dim_organization.organization_id} ;;
+  }
+  join: dim_salesforce_user {
+    from: salesforce_users
+    view_label: "Salesforce CSM Owner"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_engagement.account_csm_id} = ${dim_salesforce_user.user_id} ;;
+  }
+}
+
 explore: rpt_big_dot_gtm_pipeline {
   label: "BigDOT GTM"
   view_label: "BigDOT GTM"
