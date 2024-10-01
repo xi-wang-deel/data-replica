@@ -1,4 +1,4 @@
--- stg_dbt_manifest_deel__docs
+-- stg_dbt_manifest_deel__docs.sql
 
 {{ config(
     materialized = 'view',

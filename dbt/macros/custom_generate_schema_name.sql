@@ -18,8 +18,6 @@ For the cases below, we have altered this to EXCLUDE the default dbt_ prefix:
         {{ custom_schema_name | trim }}
     {%- elif 'analytics/marts' in node.path -%}
         {{ custom_schema_name | trim }}
-    {%- elif node.path[:13] == 'data_science/' -%}
-        {{ custom_schema_name | trim }}
     {%- else -%}
         {{ default_schema }}_{{ custom_schema_name | trim }}
     {%- endif -%}
