@@ -22,6 +22,10 @@ models:
       - name: reporting_month
         description: |
           {{ doc("common_fields__reporting_month") }}
+
+      - name: client_category
+        description: |
+          {{ doc("dim_whitelabel_resellers__client_category") }}
     
       - name: revenue_usd
         description: |

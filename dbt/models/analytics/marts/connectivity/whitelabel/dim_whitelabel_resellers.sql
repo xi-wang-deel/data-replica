@@ -29,11 +29,16 @@ orgs_enabled_wl as (
 
 combined as (
 
-    select organization_id
+    select
+        coalesce(resellers.organization_id, wl.organization_id) as organization_id,
+        case
+            when resellers.organization_id is not null and wl.organization_id is not null then 'white-label reseller'
+            when resellers.organization_id is not null then 'reseller only'
+            when wl.organization_id is not null then 'white-label only'
+        end as client_category
     from resellers
-    union  /* unioning as some orgs enabled WL do not have a reseller tag */
-    select organization_id
-    from orgs_enabled_wl
+        full outer join orgs_enabled_wl as wl
+            on resellers.organization_id = wl.organization_id
 
 ),
 
@@ -43,6 +48,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['combined.organization_id', 'org.created_at']) }} as pk,
         combined.organization_id,
         org.name as organization_name,
+        combined.client_category,
         org.legal_entity_country_code,
         org.company_segment,
         org.company_size_segment,

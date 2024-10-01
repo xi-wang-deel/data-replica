@@ -13,6 +13,7 @@ with resellers as (
 
     select
         organization_id,
+        client_category,
         is_whitelabel_enabled,
         whitelabel_enabled_at
     from {{ ref('dim_whitelabel_resellers') }}
@@ -78,6 +79,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['resellers.organization_id', 'calendar.reporting_month']) }} as pk,
         resellers.organization_id,
         calendar.reporting_month,
+        resellers.client_category,
         coalesce(revenue_monthly.revenue_usd, 0) as revenue_usd,
         coalesce(revenue_monthly.arr_usd, 0) as arr_usd,
         coalesce(contract_count_aggregated.total_n_active_contracts, 0) as count_active_contracts,

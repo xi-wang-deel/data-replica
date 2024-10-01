@@ -25,6 +25,12 @@ models:
         description: |
           {{ doc("base_organization__name") }}
 
+      - name: client_category
+        description: |
+          {{ doc("dim_whitelabel_resellers__client_category") }}
+        data_tests:
+          - not_null
+
       - name: legal_entity_country_code
         description: |
           {{ doc("base_organization__legal_entity_country_code") }}
