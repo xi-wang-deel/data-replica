@@ -402,6 +402,13 @@ view: fact_payment_requests {
     description: "JSON with automation result"
   }
 
+  dimension: is_automation_triggered {
+    type: yesno
+    sql: ${TABLE}."IS_AUTOMATION_TRIGGERED" ;;
+    group_label: "Automation details"
+    description: "Indicates if it was triggered by automation"
+  }
+
   dimension_group: execution {
     type: time
     timeframes: [
@@ -461,6 +468,12 @@ view: fact_payment_requests {
     hidden: yes
     type: yesno
     sql: automation_status = 'SUCCEEDED' and is_package_executed_via_api;;
+    description: "Boolean field indicates whether the payout package has been successfully executed automatically and via API"
+  }
+
+  dimension: is_true_automated {
+    type: yesno
+    sql: automation_status = 'SUCCEEDED' and is_package_executed_via_api and ${is_automation_triggered};;
     description: "Boolean field indicates whether the payout package has been successfully executed automatically and via API"
   }
 
