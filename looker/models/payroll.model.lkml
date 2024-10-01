@@ -1655,3 +1655,9 @@ explore: fact_payroll_calendar_change_log {
     fields: [dim_organization.company_name, dim_organization.company_name, dim_organization.company_size]
   }
 }
+
+explore: derived_acquired_companies_data {
+  label: "Payroll Acquired Companies Measures"
+  view_label: "» Payroll Acquired Companies Measures"
+  description: "Explore with high-level metrics for payroll aquired companies like PayGroup or PaySpace"
+}
