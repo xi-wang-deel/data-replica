@@ -890,7 +890,7 @@ def get_ae_oncall() -> list:
     query = """
         select
             slack_user_id
-        from transformation.dbt.ae_pipeline_schedule
+        from transformation.seeds.ae_pipeline_schedule
         where date_trunc(week, assignment_start_date) = date_trunc(week, current_date)
     """
     result = execute_query(query, returns_results=True)

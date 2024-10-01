@@ -24,7 +24,7 @@ models:
 
       - name: is_month_last_day_or_now
         description: |
-          {{ doc("dim_date__is_month_last_day_or_now") }}
+          {{ doc("int_date__is_month_last_day_or_now") }}
 
       - name: business_unit
         description: |

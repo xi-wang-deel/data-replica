@@ -64,7 +64,7 @@ previously_paid_advances as (
             over (partition by contract_id order by ddate asc rows between unbounded preceding and current row) as running_total_overdue,
         lag(ddate) over (partition by contract_id order by ddate desc) as next_ddate
     from
-        analytics.dbt.dim_date dt
+        analytics.utils.dim_date dt
             left join advances_clean ac
             on coalesce(date_trunc(day, settled_at), current_date()) = dt.date
     group by 1, 2, 3
@@ -175,7 +175,7 @@ active_contracts_per_client as (
             csh.last_status_updated_at
 
 
-    from analytics.dbt.dim_date d
+    from analytics.utils.dim_date d
     left join contract_statuses_history csh on (d.date >= date_trunc(day, csh.previous_status_updated_at) and d.date < date_trunc(day, csh.status_updated_at))
     where previous_status in ('in_progress', 'processing_payment')
 
@@ -190,7 +190,7 @@ active_contracts_per_client as (
         csh.status,
         csh.last_status_updated_at
 
-    from analytics.dbt.dim_date d
+    from analytics.utils.dim_date d
     left join contract_statuses_history csh on (d.date >= date_trunc(day, csh.status_updated_at) and d.date < current_timestamp)
     where status in ('in_progress', 'processing_payment')
     and csh.status_updated_at = csh.last_status_updated_at

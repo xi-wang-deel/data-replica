@@ -1,7 +1,7 @@
 view: dim_country {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt.dim_country
-    -- if prod -- analytics.dbt.dim_country
+    -- if dev -- dev_analytics.utils.dim_country
+    -- if prod -- analytics.utils.dim_country
     ;;
 
   dimension: alpha_2 {

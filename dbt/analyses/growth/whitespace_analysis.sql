@@ -100,7 +100,7 @@ gp_pricing as ( -- Gets the GP pricing per employee for breakpoint 1 and minimal
         dim_legal_entity as le
         using(legal_entity_id)
     left join
-        analytics.dbt.dim_country as c
+        analytics.utils.dim_country as c
         on le.country_code = c.alpha_2 
     group by all
 ),

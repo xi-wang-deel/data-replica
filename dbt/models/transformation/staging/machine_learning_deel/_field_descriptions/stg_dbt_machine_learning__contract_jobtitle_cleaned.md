@@ -5,7 +5,7 @@ Reference to public.contract table
 {% enddocs %}
 
 {% docs stg_dbt_machine_learning__contract_jobtitle_cleaned__is_job_title_extracted %}
-True if job title is extracted from transformation.dbt.internal_jobtitles, False if not
+True if job title is extracted from transformation.seeds.internal_jobtitles, False if not
 {% enddocs %}
 
 {% docs stg_dbt_machine_learning__contract_jobtitle_cleaned__is_seniority_level_extracted %}

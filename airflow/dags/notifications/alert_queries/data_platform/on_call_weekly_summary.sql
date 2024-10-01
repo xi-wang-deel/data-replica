@@ -36,7 +36,7 @@ weekly_assignments as ( -- get weekly assignments for pipeline (current week)
         max(assignment_start_date) as assignment_start_date,
         max(assignment_end_date) as assignment_end_date,
         listagg('<@' || slack_user_id || '>', ' and ') as assignees
-    from transformation.dbt.ae_pipeline_schedule
+    from transformation.seeds.ae_pipeline_schedule
     where date_trunc(week, assignment_start_date) = date_trunc(week, current_date + interval '1 day')
 ),
 

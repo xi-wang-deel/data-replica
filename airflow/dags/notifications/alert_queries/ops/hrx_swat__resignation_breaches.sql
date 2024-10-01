@@ -26,7 +26,7 @@ from
     analytics.eor.dim_eor_contracts as eor_contracts_base
 left join analytics.core.dim_contracts as contract
     on eor_contracts_base.contract_id = contract.contract_id
-left join analytics.dbt.dim_country as country
+left join analytics.utils.dim_country as country
     on eor_contracts_base.eor_country_code = country.alpha_2
 left join admin_profile
     on eor_contracts_base.eor_contract_id = admin_profile.eor_contract_id

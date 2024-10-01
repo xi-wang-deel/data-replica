@@ -53,7 +53,7 @@ def check_deprecated_files(changed_files: list, is_ci: bool):
                 models_wrong_directory.append(file)
                 continue  # skip enabled check for files in wrong directories
 
-            if file.endswith(".sql"):
+            if file.endswith(".sql") or file.endswith(".md"):
                 base_name = os.path.basename(file).replace(".sql", "")
             elif any(file.endswith(ext) for ext in ["yaml", "yml"]):
                 base_name = os.path.splitext(os.path.basename(file))[0]

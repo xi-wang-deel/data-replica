@@ -9,7 +9,7 @@
     o.count_eor_contracts_active
 from 
     analytics.core.dim_organization as o
-    left join analytics.dbt.dim_country as c
+    left join analytics.utils.dim_country as c
         on o.billing_country_code = c.alpha_2
 where
     o.count_eor_contracts_active > 0

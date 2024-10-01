@@ -13,7 +13,7 @@ source_metrics as (
     select
         d.date,
         count(distinct c.contract_id) as active_contract_count
-    from analytics.dbt.dim_date as d
+    from analytics.utils.dim_date as d
         inner join transformation.contracts.int_contract_milestone_dates as c
             on d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date)
     where c.contract_type_main is not null

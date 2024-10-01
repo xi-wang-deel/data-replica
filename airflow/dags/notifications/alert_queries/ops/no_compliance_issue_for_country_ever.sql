@@ -12,7 +12,7 @@ country_mapping as ( -- remaps some country names that have accents or different
             else webflow_name
         end as country_name
     from
-        analytics.dbt.dim_country
+        analytics.utils.dim_country
 ),
 slack_user_groups as ( -- get the slack group information for country team slack groups abd extract and format the country name
     select

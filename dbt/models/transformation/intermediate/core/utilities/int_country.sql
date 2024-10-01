@@ -2,7 +2,8 @@
 
 {{ config(
     materialized = 'table',
-    tags = ['daily']
+    tags = ['daily'],
+    schema = 'utils'
 ) }}
 
 with final as (

@@ -10,7 +10,7 @@
 
 with dim_date as (
     select distinct date_trunc('month', date)::date as reporting_month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date_trunc('month', date) <= date_trunc(month, current_date())
 ),
 

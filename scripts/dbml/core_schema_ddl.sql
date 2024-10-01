@@ -2358,7 +2358,7 @@ with date_base as ( -- import date values for date spine
     select
         date,
         is_month_last_day_or_now
-    from TRANSFORMATION.DBT.dim_date
+    from TRANSFORMATION.utils.int_date
     where date <= current_date()
 ),
 
@@ -2413,7 +2413,7 @@ with date_base as ( -- import date values for date spine
         date,
         'hris_people_software' as business_unit,
         'eng' as primary_product_code
-    from TRANSFORMATION.DBT.dim_date
+    from TRANSFORMATION.utils.int_date
     where date <= current_date()
 ),
 
@@ -2470,7 +2470,7 @@ with date_base as ( -- import month values for date spine
         date_trunc(month, date) as date,
         'hris_people_software' as business_unit,
         'eng' as primary_product_code
-    from TRANSFORMATION.DBT.dim_date
+    from TRANSFORMATION.utils.int_date
     where date <= current_date()
 ),
 

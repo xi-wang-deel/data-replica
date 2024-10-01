@@ -3,7 +3,7 @@ view: gp_zendesk_tickets_per_gp_contract_in_onboarding {
   derived_table: {
     sql: with dates as (
           select date_trunc(month, date) as month
-          from analytics.dbt.dim_date
+          from analytics.utils.dim_date
           where date <= current_date
           group by 1
       ),

@@ -26,7 +26,7 @@ contracts_filtered as (
 
     select c.*
     from ANALYTICS.CORE.DIM_CONTRACTS as c
-    left join TRANSFORMATION.DBT.CONTRACT_PARITY_KNOWN_EXCEPTIONS as k
+    left join TRANSFORMATION.seeds.CONTRACT_PARITY_KNOWN_EXCEPTIONS as k
     on c.contract_id = k.contract_id
     where k.contract_id is null
 
@@ -318,7 +318,7 @@ full outer join ANALYTICS.EOR.DIM_EOR_CONTRACTS as eor
 on c.contract_id = eor.contract_id
 full outer join ANALYTICS.PEO.PEO_CONTRACTS as peo
 on c.contract_id = peo.deel_contract_id
-full outer join TRANSFORMATION.DBT.CONTRACT_PARITY_KNOWN_EXCEPTIONS as k
+full outer join TRANSFORMATION.seeds.CONTRACT_PARITY_KNOWN_EXCEPTIONS as k
 on c.contract_id = k.contract_id
 where k.contract_id is null -- Remove all known exceptions
 and (

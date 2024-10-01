@@ -85,7 +85,7 @@ select distinct
     ss.unique_users_with_sessions as initial_landing_page_sessions,
     ses.count_sessions as total_core_sessions,
     sep.count_pageviews as total_core_pageviews
-from analytics.dbt.dim_date as dd
+from analytics.utils.dim_date as dd
     left join demo_events_per_initial_landing_page as de on de.event_date = date_trunc(month, dd.date)
     left join sessions_per_initial_landing_page as ss on ss.session_date = date_trunc(month, dd.date)
     left join pageviews_per_session_sessions as ses on ses.session_date = date_trunc(month, dd.date)

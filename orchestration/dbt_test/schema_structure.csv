@@ -15,7 +15,7 @@ analytics,dbt/models/analytics/marts,contracts,extras
 analytics,dbt/models/analytics/marts,contracts,sorted
 analytics,dbt/models/analytics/marts,contracts,core
 analytics,dbt/models/analytics/marts,core,core
-analytics,dbt/models/analytics/marts,core,dbt
+analytics,dbt/models/analytics/marts,core,utils
 analytics,dbt/models/analytics/marts,core,platform
 analytics,dbt/models/analytics/marts,data,data_internal
 analytics,dbt/models/analytics/marts,deel_growth,marketing
@@ -47,6 +47,7 @@ transformation,dbt/models/transformation/intermediate,business_control,business_
 transformation,dbt/models/transformation/intermediate,connectivity,connectivity
 transformation,dbt/models/transformation/intermediate,contracts,contracts
 transformation,dbt/models/transformation/intermediate,core,core
+transformation,dbt/models/transformation/intermediate,core,utils
 transformation,dbt/models/transformation/intermediate,customer_success,customer_success
 transformation,dbt/models/transformation/intermediate,data_internal,data_internal
 transformation,dbt/models/transformation/intermediate,deel_hr,deel_hr

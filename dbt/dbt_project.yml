@@ -73,6 +73,9 @@ dispatch:
       - dbt_snowflake_monitoring
       - dbt
 
+seeds:
+  +schema: seeds
+
 query-comment:
   comment: "{{ dbt_snowflake_monitoring.get_query_comment(node) }}"
   append: true # Snowflake removes prefixed comments.
