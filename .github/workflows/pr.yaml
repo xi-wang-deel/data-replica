@@ -14,6 +14,7 @@ env:
     PRIVATE_KEY_PATH: ${{ github.workspace }}/dbt/rsa_key.p8
     SNOWFLAKE_TRANSFORMATION_DB: PR${{ github.event.number }}_TRANSFORMATION
     SNOWFLAKE_ANALYTICS_DB: PR${{ github.event.number }}_ANALYTICS
+    SNOWFLAKE_DATA_SCIENCE_DB: PR${{ github.event.number }}_DATA_SCIENCE
     SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: PR${{ github.event.number }}_OUTBOUND_INTEGRATIONS
     SNOWFLAKE_PEOPLE_ANALYTICS_DB: PR${{ github.event.number }}_PEOPLE_ANALYTICS
     PYTHONPATH: ${{ github.workspace }}
