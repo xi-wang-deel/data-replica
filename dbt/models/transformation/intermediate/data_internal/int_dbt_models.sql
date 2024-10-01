@@ -1,4 +1,4 @@
--- int_dbt_models
+-- int_dbt_models.sql
 
 {{ config(
     materialized = 'table',
