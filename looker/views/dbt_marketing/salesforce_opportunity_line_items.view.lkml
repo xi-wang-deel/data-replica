@@ -286,7 +286,8 @@ view: salesforce_opportunity_line_items {
     label: "# Closed Won Opportunities"
     type: count_distinct
     sql: ${opportunity_id} ;;
-    filters: [salesforce_opportunities.opportunity_close_date: "-NULL"
+    filters: [salesforce_opportunities.opportunity_close_date: "-NULL",
+      salesforce_opportunities.is_won: "Yes"
     ]
     description: "Count of closed won opportunities"
     drill_fields: [salesforce_opportunities.opportunity_name, salesforce_opportunities.opportunity_created_date, salesforce_opportunities.first_demo_date, salesforce_opportunities.sales_qualified_date, salesforce_opportunities.opportunity_close_date, salesforce_opportunities.stage_name, total_unit_price]
