@@ -40,8 +40,16 @@ view: +dim_whitelabel_resellers {
 
   measure: count_resellers {
     type: count_distinct
+    filters: [client_category: "reseller only, white-label reseller"]
     sql: ${organization_id} ;;
     description: "Count distinct number of reseller organizations"
+  }
+
+  measure: count_resellers_only_orgs {
+    type: count_distinct
+    filters: [client_category: "reseller only"]
+    sql: ${organization_id} ;;
+    description: "Count distinct number of reseller only organizations"
   }
 
   measure: count_white_label_orgs {
@@ -49,6 +57,13 @@ view: +dim_whitelabel_resellers {
     filters: [is_whitelabel_enabled: "yes"]
     sql: ${organization_id} ;;
     description: "Count distinct number of organizations enabled white label"
+  }
+
+  measure: count_white_label_only_orgs {
+    type: count_distinct
+    filters: [client_category: "white-label only"]
+    sql: ${organization_id} ;;
+    description: "Count distinct number of organizations that are white label only"
   }
 
 

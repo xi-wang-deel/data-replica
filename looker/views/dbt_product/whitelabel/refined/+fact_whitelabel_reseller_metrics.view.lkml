@@ -39,15 +39,30 @@ include:  "/looker/views/dbt_product/whitelabel/base/fact_whitelabel_reseller_me
 #{
     measure: count_resellers {
       type: count_distinct
+      filters: [client_category: "reseller only, white-label reseller"]
       sql: ${organization_id} ;;
       description: "Count distinct number of reseller organizations"
     }
 
+    measure: count_resellers_only_orgs {
+      type: count_distinct
+      filters: [client_category: "reseller only"]
+      sql: ${organization_id} ;;
+      description: "Count distinct number of reseller only organizations"
+    }
+
     measure: count_white_label_orgs {
       type: count_distinct
-      sql: ${organization_id} ;;
       filters: [is_whitelabel_enabled: "yes"]
-      description: "Count distinct number of white label enabled organizations"
+      sql: ${organization_id} ;;
+      description: "Count distinct number of organizations enabled white label"
+    }
+
+    measure: count_white_label_only_orgs {
+      type: count_distinct
+      filters: [client_category: "white-label only"]
+      sql: ${organization_id} ;;
+      description: "Count distinct number of organizations that are white label only"
     }
 
     measure: total_revenue_usd {

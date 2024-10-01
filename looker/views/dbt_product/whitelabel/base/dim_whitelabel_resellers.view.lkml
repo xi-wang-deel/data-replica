@@ -12,7 +12,7 @@ view: dim_whitelabel_resellers {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:07/22/24;;
-## Updated date:07/22/24;;
+## Updated date:10/01/24;;
 ## Description:' This table returns resellers that are potential clients of the Deel Whitelabel product, including their current enablement status and the time of enablement. ';;
 
 #}
@@ -42,6 +42,15 @@ view: dim_whitelabel_resellers {
     sql: ${TABLE}.organization_name ;;
     description: "The name of the organization when registering on Deel platform"
     }
+
+  dimension: client_category {
+    type: string
+    sql: ${TABLE}.client_category ;;
+    description: "The category of Whitelabel client. Can be one of:
+    'white-label reseller': organizations that are both resellers and have white-label product enabled;
+    'reseller only': organizations that are resellers, but do not have white-label enabled;
+    'white-label only': organizations that have white-label enabled but are not resellers"
+  }
 
     dimension: legal_entity_country_code {
     type: string

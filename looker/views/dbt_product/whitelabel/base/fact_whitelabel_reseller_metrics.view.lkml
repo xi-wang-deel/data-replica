@@ -12,7 +12,7 @@ view: fact_whitelabel_reseller_metrics {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:07/22/24;;
-## Updated date:07/22/24;;
+## Updated date:10/01/24;;
 ## Description:' This table returns monthly metrics for potential Whitelabel resellers, including active contract counts, contract details, revenue, and ARR. ';;
 
 #}
@@ -46,6 +46,15 @@ view: fact_whitelabel_reseller_metrics {
      ]
     sql: ${TABLE}.reporting_month ;;
     description: "The reporting month / quarter / year."
+  }
+
+  dimension: client_category {
+    type: string
+    sql: ${TABLE}.client_category ;;
+    description: "The category of Whitelabel client. Can be one of:
+    'white-label reseller': organizations that are both resellers and have white-label product enabled;
+    'reseller only': organizations that are resellers, but do not have white-label enabled;
+    'white-label only': organizations that have white-label enabled but are not resellers"
   }
 
   dimension: revenue_usd {
