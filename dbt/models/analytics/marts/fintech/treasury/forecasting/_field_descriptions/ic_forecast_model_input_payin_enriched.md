@@ -32,11 +32,19 @@ Type group of the contract (one of: milestone, payg, fixed)
 Payment cycle scale of the contract (one of monthly, weekly, biweekly, semimonthly).
 {% enddocs %}
 
+{% docs ic_forecast_model_input_payin_enriched__previous_payout_custom_payment_method_and_currency %}
+Payment method and currency mapped to this payin considering the previous payout for this given profile.
+{% enddocs %}
+
+{% docs ic_forecast_model_input_payin_enriched__next_payout_custom_payment_method_and_currency %}
+Payment method and currency that will be used for this payin. Not used for the forecast but only for validation purposes.
+{% enddocs %}
+
 {% docs ic_forecast_model_input_payin_enriched__previous_payout_financial_account_id %}
 Financial account id mapped to this payin considering the previous payout for this given profile.
 {% enddocs %}
 
-{% docs ic_forecast_model_input_payin_enriched__next_payout_financial_account %}
+{% docs ic_forecast_model_input_payin_enriched__next_payout_financial_account_id %}
 Next financial account id that will be used for this payin. Not used for the forecast but only for validation purposes.
 {% enddocs %}
 

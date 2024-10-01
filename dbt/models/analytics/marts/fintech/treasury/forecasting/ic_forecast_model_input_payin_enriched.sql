@@ -31,7 +31,39 @@ with load_contractor_balances as (
 load_withdrawals as (
     select
         transaction_id,
-        tms_financial_account_id
+        tms_financial_account_id,
+        cashout_currency,
+        case
+            -- Bank transfer
+            when payment_method = 'bank_transfer' then 'BANK_TRANSFER'
+            -- Instant Card Transfer
+            when payment_method = 'instant_card_transfer' and payment_provider_name = 'paysend' then 'INSTANT_CARD_TRANSFER'
+            -- Wallet
+            when payment_method = 'pay_pal' and payment_provider_name = 'paypal' then 'WALLET'
+            when payment_method = 'payoneer' and payment_provider_name = 'payoneer' then 'WALLET'
+            when payment_method = 'pix' and payment_provider_name = 'dlocal' then 'WALLET'
+            when payment_method = 'dolarapp' and payment_provider_name = 'dolarapp' then 'WALLET'
+            -- Wise
+            when payment_method = 'transferwise' and payment_provider_name = 'wise' then 'WISE'
+            -- Revolut
+            when payment_method = 'revolut' and payment_provider_name = 'revolut' then 'REVOLUT'
+            -- Cryptos
+            when payment_method = 'binance' and payment_provider_name = 'binance' then 'CRYPTO'
+            when payment_method = 'coinbase' and payment_provider_name = 'coinbase' then 'CRYPTO'
+            -- Astropay
+            when payment_method = 'astropay' and payment_provider_name = 'astropay' then 'ASTROPAY'
+            -- Revolut
+            when payment_method = 'revolut' and payment_provider_name = 'revolut' then 'REVOLUT'
+            -- BVNK
+            when payment_method = 'bvnk' and payment_provider_name = 'bvnk' then 'BVNK'
+            -- Airwallex
+            when payment_method = 'deel_card' and payment_provider_name = 'airwallex' then 'AIRWALLEX'
+            -- Nium
+            when payment_method = 'deel_card' and payment_provider_name = 'nium' then 'NIUM'
+            else 'OTHER'
+        end as custom_payment_method,
+        concat(custom_payment_method, '_', cashout_currency) as custom_payment_method_and_currency
+
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
     where
@@ -51,7 +83,10 @@ load_contractor_balances_with_withdrawals_financial_account as (
         cb.cumulative_sum_amount_usd,
         cb.created_at,
         cb.created_month,
-        wi.tms_financial_account_id
+        wi.tms_financial_account_id,
+        wi.custom_payment_method,
+        wi.cashout_currency,
+        wi.custom_payment_method_and_currency
 
     from load_contractor_balances as cb
         left join load_withdrawals as wi on cb.transaction_id = wi.transaction_id
@@ -75,7 +110,13 @@ balance_suroundings_pay_out as (
     select
         *,
         lag(tms_financial_account_id) ignore nulls over (partition by profile_id order by created_at) as previous_payout_financial_account_id,
-        lead(tms_financial_account_id) ignore nulls over (partition by profile_id order by created_at) as next_payout_financial_account_id
+        lead(tms_financial_account_id) ignore nulls over (partition by profile_id order by created_at) as next_payout_financial_account_id,
+        lag(custom_payment_method_and_currency) ignore nulls
+            over (partition by profile_id order by created_at)
+            as previous_payout_custom_payment_method_and_currency,
+        lead(custom_payment_method_and_currency) ignore nulls
+            over (partition by profile_id order by created_at)
+            as next_payout_custom_payment_method_and_currency
 
     from load_contractor_balances_with_withdrawals_financial_account
 ),
@@ -106,13 +147,15 @@ pay_in_enriched as (
         b.created_month,
         b.previous_payout_financial_account_id,
         b.next_payout_financial_account_id,
+        b.previous_payout_custom_payment_method_and_currency,
+        b.next_payout_custom_payment_method_and_currency,
         c.contract_type,
         c.contract_type_group,
         c.contract_type_main,
         c.payment_cycle_scale,
         c.compensation_scale,
         cp.cycle_end_date,
-        cp.paid_work_last_complete_month_amount_usd,
+        cp.paid_work_last_complete_month_amount_usd::number(10, 2) as paid_work_last_complete_month_amount_usd,
         datediff('h', cp.cycle_end_date, b.created_at) as datediff_payin_cycle_end,
         row_number() over (partition by b.contract_id, b.transaction_id order by datediff_payin_cycle_end) as rn
 
@@ -138,6 +181,8 @@ final as (
         contract_type,
         contract_type_group,
         payment_cycle_scale,
+        previous_payout_custom_payment_method_and_currency,
+        next_payout_custom_payment_method_and_currency,
 
         -- Numerics
         previous_payout_financial_account_id,

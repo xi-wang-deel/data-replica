@@ -82,13 +82,26 @@ load_contracts as (
         contract_type_group in ('fixed', 'payg', 'milestone')
 ),
 
-average_monthly_pay_in as (
+average_monthly_pay_in_financial_account as (
     select
         created_month,
         previous_payout_financial_account_id,
         contract_type_group,
         payment_cycle_scale,
-        avg(amount_usd) as avg_pay_in_amount_usd
+        avg(amount_usd)::number(10, 2) as avg_pay_in_financial_account_amount_usd
+
+    from {{ ref('ic_forecast_model_input_payin_enriched') }}
+    where created_at >= dateadd(month, -18, current_date())
+    group by all
+),
+
+average_monthly_pay_in_payment_method_and_currency as (
+    select
+        created_month,
+        previous_payout_custom_payment_method_and_currency,
+        contract_type_group,
+        payment_cycle_scale,
+        avg(amount_usd)::number(10, 2) as avg_pay_in_payment_method_and_currency_amount_usd
 
     from {{ ref('ic_forecast_model_input_payin_enriched') }}
     where created_at >= dateadd(month, -18, current_date())
@@ -100,20 +113,38 @@ load_pay_in as (
         pi.contract_id,
         pi.profile_id,
         pi.previous_payout_financial_account_id,
+        pi.previous_payout_custom_payment_method_and_currency,
         pi.created_at,
         pi.created_month as payin_created_month,
-        ampi.avg_pay_in_amount_usd,
-        iff(pi.paid_work_last_complete_month_amount_usd != 0, pi.paid_work_last_complete_month_amount_usd, ampi.avg_pay_in_amount_usd)
-            as estimated_paid_work_last_month_amount_usd
+        ampifa.avg_pay_in_financial_account_amount_usd,
+        iff(
+            pi.paid_work_last_complete_month_amount_usd != 0,
+            pi.paid_work_last_complete_month_amount_usd,
+            ampifa.avg_pay_in_financial_account_amount_usd
+        )
+            as estimated_paid_work_last_month_financial_account_amount_usd,
+        ampipmc.avg_pay_in_payment_method_and_currency_amount_usd,
+        iff(
+            pi.paid_work_last_complete_month_amount_usd != 0,
+            pi.paid_work_last_complete_month_amount_usd,
+            ampipmc.avg_pay_in_payment_method_and_currency_amount_usd)
+            as estimated_paid_work_last_month_payment_method_and_currency_amount_usd
 
     from {{ ref('ic_forecast_model_input_payin_enriched') }} as pi
         left join
-            average_monthly_pay_in as ampi
+            average_monthly_pay_in_financial_account as ampifa
             on
-                pi.created_month = ampi.created_month
-                and pi.previous_payout_financial_account_id = ampi.previous_payout_financial_account_id
-                and pi.payment_cycle_scale = ampi.payment_cycle_scale
-                and pi.contract_type_group = ampi.contract_type_group
+                pi.created_month = ampifa.created_month
+                and pi.previous_payout_financial_account_id = ampifa.previous_payout_financial_account_id
+                and pi.payment_cycle_scale = ampifa.payment_cycle_scale
+                and pi.contract_type_group = ampifa.contract_type_group
+        left join
+            average_monthly_pay_in_payment_method_and_currency as ampipmc
+            on
+                pi.created_month = ampipmc.created_month
+                and pi.previous_payout_custom_payment_method_and_currency = ampipmc.previous_payout_custom_payment_method_and_currency
+                and pi.payment_cycle_scale = ampipmc.payment_cycle_scale
+                and pi.contract_type_group = ampipmc.contract_type_group
     where pi.created_at >= dateadd(month, -18, current_date())
 ),
 
@@ -132,10 +163,13 @@ due_payment_with_closest_pay_in as (
         c.compensation_scale,
         pi.profile_id,
         pi.previous_payout_financial_account_id,
+        pi.previous_payout_custom_payment_method_and_currency,
         pi.created_at,
         pi.payin_created_month,
-        pi.avg_pay_in_amount_usd,
-        pi.estimated_paid_work_last_month_amount_usd,
+        pi.avg_pay_in_financial_account_amount_usd,
+        pi.estimated_paid_work_last_month_financial_account_amount_usd,
+        pi.avg_pay_in_payment_method_and_currency_amount_usd,
+        pi.estimated_paid_work_last_month_payment_method_and_currency_amount_usd,
         abs(datediff('m', dp.due_at, pi.created_at)) as diff_due_date_and_pay_in,
         row_number() over (partition by dp.contract_id, dp.payment_due_date order by diff_due_date_and_pay_in) as row_number_closest_pay_in
 
@@ -156,11 +190,14 @@ final as (
         contract_type,
         contract_type_group,
         payment_cycle_scale,
+        previous_payout_custom_payment_method_and_currency,
 
         -- Numerics
         previous_payout_financial_account_id,
-        avg_pay_in_amount_usd,
-        estimated_paid_work_last_month_amount_usd,
+        avg_pay_in_financial_account_amount_usd,
+        estimated_paid_work_last_month_financial_account_amount_usd,
+        avg_pay_in_payment_method_and_currency_amount_usd,
+        estimated_paid_work_last_month_payment_method_and_currency_amount_usd,
 
         -- Booleans
         is_due_payment_synthetic,

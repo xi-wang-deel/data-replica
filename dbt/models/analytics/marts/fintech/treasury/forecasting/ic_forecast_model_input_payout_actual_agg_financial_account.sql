@@ -46,7 +46,7 @@ payout_per_day as (
     select
         tms_financial_account_id as agg_column,
         date_trunc('day', created_at)::date as payout_date,
-        sum(initial_withdrawal_amount_usd) as sum_one_day_actual_usd
+        sum(initial_withdrawal_amount_usd)::number(10, 2) as sum_one_day_actual_usd
 
     from load_payout_enriched
     where agg_column is not null

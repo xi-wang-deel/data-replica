@@ -1,4 +1,4 @@
--- ic_forecast_model_input_payin_to_payout
+-- ic_forecast_model_input_payin_to_payout_agg_financial_account
 
 {{
   config(

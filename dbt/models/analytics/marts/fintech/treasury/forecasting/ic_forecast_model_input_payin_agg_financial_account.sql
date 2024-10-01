@@ -15,7 +15,7 @@ with load_payin as (
         previous_payout_financial_account_id,
         coalesce(payment_cycle_scale, 'not_available') as payment_cycle_scale,
         coalesce(contract_type_group, 'not_available') as contract_type_group,
-        date_trunc('day', created_at) as created_date,
+        date_trunc('day', created_at)::date as created_date,
         amount_usd,
         contract_id
 

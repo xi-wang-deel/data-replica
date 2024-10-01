@@ -22,7 +22,7 @@ load_due_payments as (
         payment_cycle_scale,
         previous_payout_financial_account_id,
         contract_type_group,
-        estimated_paid_work_last_month_amount_usd,
+        estimated_paid_work_last_month_financial_account_amount_usd,
         payment_due_at,
         payment_due_date
 
@@ -44,9 +44,9 @@ due_payments_per_day as (
             case
                 when
                     dp.payment_due_at between dateadd(day, 1, dr.generated_date) and dateadd(day, 2, dr.generated_date)
-                    then dp.estimated_paid_work_last_month_amount_usd
+                    then dp.estimated_paid_work_last_month_financial_account_amount_usd
             end
-        ) as avg_payment_due_next_day
+        )::number(10, 2) as avg_payment_due_next_day
 
     from date_range as dr
         left join load_due_payments as dp on dp.payment_due_date between dr.generated_date and dateadd(day, 14, dr.generated_date)
