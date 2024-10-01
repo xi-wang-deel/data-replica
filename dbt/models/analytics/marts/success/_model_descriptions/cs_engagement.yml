@@ -1,0 +1,111 @@
+version: 2
+
+models:
+  - name: cs_engagement
+    config:
+      group: customer_success
+    description: |
+      This table represents a daily engagement status for organizations based on a variety of factors such as revenue, product usage, and activity interactions.
+      It combines data from several sources including Gainsight activities, order forms, golden status, and retention data, and classifies each organization’s engagement level (disengaged, low engagement, high engagement, or golden expanding) on a daily basis.
+      The table also captures key dates, organization-specific attributes, and engagement-related metrics such as days since last activity, revenue growth, and product expansion.
+      This data is updated daily to enable daily and weekly tracking.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_engagement_daily__unique_key") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: account_csm_id
+        description: |
+          {{ doc("int_organization_engagement_daily__account_csm_id") }}
+
+      - name: csm_client_segment_at_date
+        description: |
+          {{ doc("int_organization_engagement_daily__csm_client_segment_at_date") }}
+
+      - name: engagement_status
+        description: |
+          {{ doc("int_organization_engagement_daily__client_engagement_status") }}
+
+      - name: csm_engagement_framework_status
+        description: |
+          {{ doc("cs_engagement__csm_engagement_framework_status") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_date__date") }}
+
+      - name: last_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_activity_date") }}
+
+      - name: last_non_email_activity_date
+        description: |
+          {{ doc("int_organization_engagement_daily__last_non_email_activity_date") }}
+
+      - name: engagement_window_length
+        description: |
+          {{ doc("int_organization_engagement_daily__engagement_window_length") }}
+
+      - name: days_since_last_activity
+        description: |
+          {{ doc("int_organization_engagement_daily__days_since_last_activity") }}
+
+      - name: days_since_last_non_email_activity
+        description: |
+          {{ doc("int_organization_engagement_daily__days_since_last_non_email_activity") }}
+
+      - name: csm_engagement_framework_score
+        description: |
+          {{ doc("cs_engagement__csm_engagement_framework_score") }}
+
+      - name: is_week_last_day_or_now
+        description: |
+          {{ doc("int_date__is_week_last_day_or_now") }}
+
+      - name: is_month_last_day_or_now
+        description: |
+          {{ doc("int_date__is_month_last_day_or_now") }}
+
+      - name: is_quarter_last_day_or_now
+        description: |
+          {{ doc("int_date__is_quarter_last_day_or_now") }}
+
+      - name: is_year_last_day_or_now
+        description: |
+          {{ doc("int_date__is_year_last_day_or_now") }}
+
+      - name: is_disengaged
+        description: |
+          {{ doc("int_organization_engagement_daily__is_disengaged") }}
+
+      - name: is_low_engagement
+        description: |
+          {{ doc("int_organization_engagement_daily__is_low_engagement") }}
+
+      - name: is_high_engagement
+        description: |
+          {{ doc("int_organization_engagement_daily__is_high_engagement") }}
+
+      - name: is_golden_organization
+        description: |
+          {{ doc("int_organization_engagement_daily__is_golden_organization") }}
+
+      - name: has_slack_channel
+        description: |
+          {{ doc("int_organization_engagement_daily__has_slack_channel") }}
+
+      - name: has_new_saas_primary_product_added
+        description: |
+          {{ doc("int_organization_engagement_daily__has_new_saas_primary_product_added") }}
+
+      - name: has_saas_expansion
+        description: |
+          {{ doc("int_organization_engagement_daily__has_saas_expansion") }}
+
+      - name: has_order_form
+        description: |
+          {{ doc("int_organization_engagement_daily__has_order_form") }}

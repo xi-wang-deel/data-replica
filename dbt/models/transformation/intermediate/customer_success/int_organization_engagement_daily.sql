@@ -1,0 +1,313 @@
+-- int_organization_engagement_daily.sql
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'customer_success',
+    tags = ['daily']
+  )
+}}
+
+with
+/*********************************************************************************************
+**                                  IMPORTING CTES SECTION                                  **
+*********************************************************************************************/
+
+retention_organization_spine as ( -- Defines the same spine as the retention model, but daily
+    select
+        -- rm.reporting_month,
+        dd.date as reporting_date,
+        dd.is_week_last_day_or_now,
+        dd.is_month_last_day_or_now,
+        dd.is_quarter_last_day_or_now,
+        dd.is_year_last_day_or_now,
+        rm.organization_id,
+        rm.saas_revenue_activity_type,
+        rm.saas_revenue_activity_type not in ('pre_saas', 'churned', 'churn') as is_active_in_month  -- TODO: Move this definition upstream
+    from {{ ref('int_retention_organization_monthly') }} as rm
+        left join {{ ref('int_date') }} as dd
+            on rm.reporting_month = date_trunc('month', dd.date)
+    where dd.date < current_date
+),
+
+activities as ( -- Get the Gainsight activities related to the disengaged clients definition
+    select
+        organization_id,
+        activity_id,
+        type_name,
+        activity_date
+    from {{ ref('int_gainsight_activity_timeline') }}
+    where type_name in ( -- Event types defined in the Disengaged Clients definition
+        'Meeting', 'Email', 'Call',
+        'Client Business Review',
+        'Success Plan & Meeting',
+        'Client Visit', 'Slack/Whatsapp'
+    )
+),
+
+order_forms as ( -- Check the dates where each org had a valid order form in admin
+    select distinct
+        dd.date as reporting_date,
+        cc.organization_id,
+        true as has_order_form
+    from {{ ref('stg_deel_public__prepaid_billing_client_contracts') }} as cc
+        left join {{ ref('int_date') }} as dd
+            on
+                cc.start_date <= dd.date
+                and dd.date <= coalesce(cc.canceled_at, cc.end_date)
+),
+
+golden_deel as ( -- Checks if org is golden each day
+    select
+        observed_at::date as reporting_date,
+        organization_id,
+        max(is_golden_organization) as is_golden_organization
+    from {{ ref('int_golden_deel_history') }}
+    group by all
+),
+
+daily_csm_owner as (
+    select
+        account_id,
+        partition_date,
+        account_csm_id
+    from {{ ref('int_salesforce_accounts_daily') }}
+),
+
+revenue_monthly as ( -- Monthly revenue and number of rev generating primary products
+    select
+        reporting_month,
+        organization_id,
+        count(
+            distinct
+            iff(
+                (
+                    primary_product_code not in ('no_primary_product_attributed', 'pysp', 'pyg')
+                    and saas_revenue_usd > 0
+                ),
+                primary_product_code,
+                null
+            )
+        ) as num_saas_primary_products_m0,
+        coalesce(sum(saas_revenue_usd), 0) as saas_revenue_usd_m0
+    from {{ ref('int_organization_revenue_monthly') }}
+    group by all
+),
+
+first_gainsight_snapshot as ( -- Used to get CS segment before Gainsight daily snapshots started
+    select *
+    from {{ ref('stg_gainsight_deel__company_history') }}
+    qualify row_number() over (partition by organization_id_2_gc order by partition_date) = 1
+),
+
+/*********************************************************************************************
+**                                     CALCULATION CTES                                     **
+*********************************************************************************************/
+
+daily_clients as ( -- Joins org daily spine to GS clients history
+    select
+        ros.*,
+        gch.sfdc_account_id,
+        case
+            when ros.reporting_date < fgs.partition_date then fgs.csm_client_segment_gc
+            else gch.csm_client_segment_gc
+        end as csm_client_segment_gc,
+        case
+            when ros.reporting_date < fgs.partition_date then fgs.slack_channel_id_gc
+            else gch.slack_channel_id_gc
+        end is not null as has_slack_channel
+
+    from retention_organization_spine as ros
+        left join {{ ref('stg_gainsight_deel__company_history') }} as gch
+            on
+                ros.organization_id = gch.organization_id_2_gc
+                and ros.reporting_date = gch.partition_date
+        left join first_gainsight_snapshot as fgs
+            on
+                ros.organization_id = fgs.organization_id_2_gc
+),
+
+daily_clients_segment_lagged as ( -- Takes the last available segment if a GS snapshot is unavailable for the reporting date
+    select
+        *,
+        coalesce(
+            csm_client_segment_gc,
+            lag(csm_client_segment_gc) ignore nulls over (partition by organization_id order by reporting_date)
+        ) as csm_client_segment_at_date
+    from daily_clients
+),
+
+daily_clients_with_activities_and_owners as ( -- Joins daily clients with GS activities
+    select
+        dc.*,
+        co.account_csm_id,
+        max(ac.activity_date) as last_activity_date,
+        max(iff(ac.type_name != 'Email', ac.activity_date, null)) as last_non_email_activity_date
+    from daily_clients_segment_lagged as dc
+        left join activities as ac
+            on
+                dc.organization_id = ac.organization_id
+                and dc.reporting_date >= ac.activity_date
+        left join daily_csm_owner as co
+            on
+                dc.sfdc_account_id = co.account_id
+                and dc.reporting_date = co.partition_date
+    group by all
+),
+
+lagged_revenue_monthly as ( -- Check revenus and products for a 12-month window or first month of less than 12
+    select
+        *,
+        lag(saas_revenue_usd_m0) over (partition by organization_id order by reporting_month) as saas_revenue_usd_m1,
+        -- Uses `first_value` because in case the org doesn't have the full window yet, we take from its first available month
+        first_value(num_saas_primary_products_m0, 12)
+            over (
+                partition by organization_id
+                order by reporting_month
+                rows between 12 preceding and current row
+            ) as num_saas_primary_products_window_start,
+
+        first_value(saas_revenue_usd_m0, 12)
+            over (
+                partition by organization_id
+                order by reporting_month
+                rows between 12 preceding and current row
+            ) as saas_revenue_usd_window_start,
+
+        case
+            when saas_revenue_usd_window_start = 0 and saas_revenue_usd_m0 = 0 then 0
+            when saas_revenue_usd_window_start = 0 and saas_revenue_usd_m0 > 0 then 1
+            when saas_revenue_usd_window_start = 0 and saas_revenue_usd_m0 < 0 then -1
+            else div0(saas_revenue_usd_m0, saas_revenue_usd_window_start) - 1
+        end as saas_growth,
+
+        num_saas_primary_products_m0 - num_saas_primary_products_window_start > 0 as has_new_saas_primary_product_added,
+        saas_growth > 0.25 as has_saas_expansion -- 25% growth as defined by Luke, Head of CS
+    from revenue_monthly
+),
+
+daily_client_engagement_base as ( -- Defines required fields on Org daily used for the engagement status classification
+    select
+        dc.*,
+        datediff('day', dc.last_activity_date, dc.reporting_date) as days_since_last_activity,
+        datediff('day', dc.last_non_email_activity_date, dc.reporting_date) as days_since_last_non_email_activity,
+
+        coalesce(os.has_order_form, false) as has_order_form,
+        coalesce(gd.is_golden_organization, false) as is_golden_organization,
+        coalesce(rm.has_new_saas_primary_product_added, false) as has_new_saas_primary_product_added,
+        coalesce(rm.has_saas_expansion, false) as has_saas_expansion,
+        dc.saas_revenue_activity_type,
+        rm.saas_revenue_usd_m0,
+        rm.saas_revenue_usd_m1,
+
+        case
+            when dc.csm_client_segment_at_date is null then 45
+            when dc.csm_client_segment_at_date like '% Scale' then 45
+            when dc.csm_client_segment_at_date like '% L1' then 15
+            when dc.csm_client_segment_at_date like '% L3' then 45
+            when dc.csm_client_segment_at_date like '% L2' and coalesce(rm.saas_revenue_usd_m1, 0) * 12 < 25000 then 45
+            when dc.csm_client_segment_at_date like '% L2' and coalesce(rm.saas_revenue_usd_m1, 0) * 12 >= 25000 then 30
+            when dc.csm_client_segment_at_date like '% L2' then 45
+        end as engagement_window_length
+
+    from daily_clients_with_activities_and_owners as dc
+        left join order_forms as os
+            on
+                dc.organization_id = os.organization_id
+                and dc.reporting_date = os.reporting_date
+        left join golden_deel as gd
+            on
+                dc.organization_id = gd.organization_id
+                and dc.reporting_date = gd.reporting_date
+        left join lagged_revenue_monthly as rm
+            on
+                dc.organization_id = rm.organization_id
+                and
+                -- We join on the same month if month is complete or the last month if it's current month
+                case
+                    when date_trunc('month', dc.reporting_date) = date_trunc('month', current_date)
+                        then date_trunc('month', dc.reporting_date) - interval '1 month'
+                    else date_trunc('month', dc.reporting_date)
+                end = rm.reporting_month
+),
+
+daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
+    select
+        *,
+
+        (
+            is_active_in_month
+            and not has_slack_channel
+            and coalesce(
+                days_since_last_activity > engagement_window_length,
+                true -- Default to true if no activity is found in GS
+            )
+        ) as is_disengaged,
+        (
+            is_active_in_month
+            and not has_slack_channel
+            and coalesce(
+                days_since_last_non_email_activity > engagement_window_length,
+                true -- Default to true if no activity is found in GS
+            )
+            and not is_disengaged
+        ) as is_low_engagement,
+        (
+            is_active_in_month
+            and not is_disengaged
+            and not is_low_engagement
+        ) as is_high_engagement
+
+    from daily_client_engagement_base
+),
+
+final as ( -- Classify the engagement status on daily level
+    select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['reporting_date', 'organization_id']) }} as unique_key,
+        organization_id,
+        account_csm_id,
+        -- Strings
+        csm_client_segment_at_date,
+        case
+            when not is_active_in_month
+                then 'not_active'
+            when not is_disengaged and is_golden_organization and has_saas_expansion and has_new_saas_primary_product_added
+                then 'golden_expanding'
+            when not is_disengaged and is_golden_organization and has_saas_expansion
+                then 'golden_growing'
+            when not is_disengaged and is_golden_organization
+                then 'golden_flat'
+            when is_high_engagement
+                then 'high_engagement'
+            when is_low_engagement
+                then 'low_engagement'
+            when is_disengaged
+                then 'disengaged'
+        end as client_engagement_status,
+        -- Dates
+        reporting_date,
+        last_activity_date,
+        last_non_email_activity_date,
+        -- Numerics
+        engagement_window_length,
+        days_since_last_activity,
+        days_since_last_non_email_activity,
+        --Booleans
+        is_week_last_day_or_now::boolean as is_week_last_day_or_now,
+        is_month_last_day_or_now::boolean as is_month_last_day_or_now,
+        is_quarter_last_day_or_now::boolean as is_quarter_last_day_or_now,
+        is_year_last_day_or_now::boolean as is_year_last_day_or_now,
+        is_active_in_month,
+        is_disengaged,
+        is_low_engagement,
+        is_high_engagement,
+        is_golden_organization,
+        has_slack_channel,
+        has_new_saas_primary_product_added,
+        has_saas_expansion,
+        has_order_form
+    from daily_client_engagement_base_enriched
+)
+
+select * from final
