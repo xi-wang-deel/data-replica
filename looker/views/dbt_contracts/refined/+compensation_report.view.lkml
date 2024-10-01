@@ -102,11 +102,22 @@ view: +compensation_report {
     group_label: "Contract fields"
     sql: case
             when ${contract_type_group} in ('fixed') then 'IC'
-            when ${contract_type_group} in ('eor', 'gp') then 'FTE'
+            when ${contract_type_group} in ('eor', 'gp', 'peo') then 'FTE'
           end ;;
     description: "Worker employment type:
                     - IC: IC fixed
-                    - FTE: EOR, GP"
+                    - FTE: EOR, GP, PEO"
+  }
+
+  dimension: pct_yoy_change_annualized_earnings_usd {
+    type: number
+    group_label: "Compensation fields"
+    sql: case
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then null
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null and ${annualized_earnings_usd_365d_ago} > 0 then ${annualized_earnings_usd} / nullif(${annualized_earnings_usd_365d_ago}, 0) - 1
+          end;;
+    description: "Percentage year-over-year change of annualized earnings. Dimension compares current earnings and earning from 365 days ago."
+    value_format_name: percent_1
   }
 
 #}
@@ -147,6 +158,15 @@ view: +compensation_report {
           end;;
     drill_fields: [detail*]
     description: "Count active contracts - please use date dimension to break down the data."
+  }
+
+  measure: avg_pct_yoy_change_annualized_earnings_usd {
+    type: average
+    label: "AVG % YoY change annualized earnings USD"
+    sql: ${pct_yoy_change_annualized_earnings_usd} ;;
+    description: "AVG Percentage year-over-year change of annualized earnings. Measure calculates average out of % YoY change annualized earnings USD."
+    value_format_name: percent_1
+    drill_fields: [detail*]
   }
 
 # ANNUALIZED EARNINGS

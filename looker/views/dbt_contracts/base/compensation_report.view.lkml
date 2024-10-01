@@ -46,6 +46,17 @@ view: compensation_report {
     description: "Any day from 2018 until current date"
   }
 
+  dimension_group: date {
+    group_label: "Dates"
+    label: "Observed date"
+    type: time
+    timeframes: [
+      month
+    ]
+    sql: ${TABLE}.date ;;
+    description: "Any day from 2018 until current date"
+  }
+
   dimension: is_month_last_day_or_now {
     label: "Is Month Last Day or Now"
     group_label: "Dates"

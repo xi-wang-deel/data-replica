@@ -79,7 +79,10 @@ explore: compensation_report {
   view_label: "» Compensation Report"
 
 # default to having internal deel eors excluded.
-  sql_always_where: ${compensation_report.eor_is_internal} is null or ${compensation_report.eor_is_internal} = false;;
+# Exclude outliers with earnings below 1k USD and above 500k USD. Also exlude outliers with annualized_earnings_usd_last_365d_ago with earnings below 1k USD and above 500k USD.
+  sql_always_where: (${compensation_report.eor_is_internal} is null or ${compensation_report.eor_is_internal} = false)
+                    and ${compensation_report.annualized_earnings_usd} between 1000 and 500000
+                    and ((${compensation_report.annualized_earnings_usd_365d_ago} between 1000 and 500000) or ${compensation_report.annualized_earnings_usd_365d_ago} is null ) ;;
   from: compensation_report
   always_filter: {
     filters: [compensation_report.annualized_earnings_usd: "NOT NULL", compensation_report.is_active_on_date: "yes"]
