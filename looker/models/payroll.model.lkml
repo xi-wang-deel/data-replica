@@ -1661,3 +1661,9 @@ explore: derived_acquired_companies_data {
   view_label: "» Payroll Acquired Companies Measures"
   description: "Explore with high-level metrics for payroll aquired companies like PayGroup or PaySpace"
 }
+
+explore: rpt_reconciliation_eor_chile {
+  label: " Reconciliation EOR CHILE"
+  view_label: "» Reconciliation EOR CHILE"
+  description: "Explore with amount reconciliation for EOR CHILE using G2N report data and invoice data"
+}
