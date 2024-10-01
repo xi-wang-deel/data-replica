@@ -546,6 +546,15 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     value_format_name: usd_0
   }
 
+  measure: saas_revenue_deel_governed_usd {
+    group_label: "Revenue"
+    label: "$ SaaS Revenue - Deel Governed"
+    type: sum
+    sql: ${TABLE}."SAAS_REVENUE_DEEL_GOVERNED_USD" ;;
+    description: "Total amount of SaaS revenue for Deel governed revenue streams in USD (e.g. excluding PYSP, PYG). This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
+    value_format_name: usd_0
+  }
+
   measure: revenue_usd {
     group_label: "Revenue"
     label: "$ Revenue"

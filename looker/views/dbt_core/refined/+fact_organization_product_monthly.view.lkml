@@ -269,6 +269,15 @@ dimension: has_product {
     drill_fields: [detail*, sum_saas_revenue_usd]
   }
 
+  measure: sum_saas_revenue_deel_governed_usd {
+    group_label: "Revenue"
+    label: "$ SaaS Revenue - Deel Governed"
+    type: number
+    value_format_name: currency_value_format
+    sql: ${saas_revenue_deel_governed_usd_m} ;;
+    description: "Total amount of SaaS revenue for Deel governed revenue streams in USD (e.g. excluding PYSP, PYG). This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
+  }
+
   measure: sum_service_revenue_usd {
     group_label: "Revenue"
     label: "$ Service Revenue"

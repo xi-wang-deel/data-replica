@@ -913,6 +913,16 @@ view: fact_organization_product_monthly {
     description: "Total amount of SaaS revenue we receive from our customer, measured in USD. This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
   }
 
+  measure: saas_revenue_deel_governed_usd_m {
+    group_label: "Revenue"
+    label: "$ SaaS Revenue - Deel Governed"
+    hidden: yes
+    type: sum
+    sql: ${TABLE}."SAAS_REVENUE_DEEL_GOVERNED_USD" ;;
+    description: "Total amount of SaaS revenue for Deel governed revenue streams in USD (e.g. excluding PYSP, PYG). This includes revenue from revenue streams where revenue_type = 'SaaS Subscription'."
+    value_format_name: usd_0
+  }
+
   measure: service_revenue_usd_m {
     label: "Service Revenue USD"
     hidden: yes
