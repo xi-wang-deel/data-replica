@@ -45,7 +45,7 @@ view: derived_acquired_companies_data {
                         when count_employees::string = '109 + 2' then 111
                         when count_employees::string = '108 + 2' then 110 else count_employees end) as count_employees
     from analytics.payroll.fact_paygroup_entity_data pg
-        left join analytics.dbt.dim_country c
+        left join analytics.utils.dim_country c
             on lower(c.name) = lower(pg.legal_entity_country)
 
     group by all)
@@ -62,9 +62,9 @@ view: derived_acquired_companies_data {
             , alpha_2 as country
             , count(distinct case when is_managed_payspace = true then payspace_organization_id else null end) as count_organizations
             , count(distinct case when is_managed_payspace = true then payspace_entity_id else null end) as count_entities
-            , sum(case when rn = 1 and is_managed_payspace = true then employees_active else null end) as count_employees
+            , sum(case when is_managed_payspace = true and revenue_type = 'Recurring'then employees_active else null end) as count_employees
     from raw_payspace
-        left join analytics.dbt.dim_country c
+        left join analytics.utils.dim_country c
             on c.name = raw_payspace.country
     group by all)
 
