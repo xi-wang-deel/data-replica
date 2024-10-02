@@ -121,10 +121,12 @@ adjustments as (
         rv.status,
         rv.reason,
         rv.created_at as reviewed_at,
-        c.contract_id
+        ce.eor_contract_id
     from {{ ref('stg_deel_adjustments__adjustments') }} as a
         left join {{ ref('stg_deel_public__contract') }} as c
             on a.contract_oid = c.contract_oid
+        left join {{ ref('stg_deel_public__eor_contracts') }} as ce
+            on c.contract_id = ce.contract_id
         left join {{ ref('stg_deel_adjustments__payroll_event_adjustments') }} as pr
             on a.adjustments_id = pr.adjustment_id
         left join {{ ref('stg_deel_adjustments__reviews') }} as rv
@@ -145,7 +147,7 @@ final as (
     select
         -- IDs
         ar.adjustments_id as adjustment_request_id,
-        ar.contract_id as eor_contract_id,
+        ar.eor_contract_id,
         ar.adjuster_profile_id,
         ar.reviewer_profile_id,
         ar.payroll_report_column_id,
@@ -316,7 +318,7 @@ final as (
         left join last_awaiting_review as lar
             on ar.adjustments_id = lar.adjustment_id
         left join eor_contract as eorc
-            on ar.contract_id = eorc.eor_contract_id
+            on ar.eor_contract_id = eorc.eor_contract_id
         left join new_supporting_docs_uploaded as nsdu
             on ar.adjustments_id = nsdu.adjustment_request_id
         left join forex
