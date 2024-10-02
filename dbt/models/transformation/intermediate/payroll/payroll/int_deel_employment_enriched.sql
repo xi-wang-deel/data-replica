@@ -44,6 +44,7 @@ active_employment_payroll_setting as (
         eps.deleted_at is null
         and eps.deleted_by_profile_id is null
         and ps.is_payroll_entity_setting_active
+    qualify row_number() over (partition by eps.employment_id order by eps.payroll_settings_id) = 1
 ),
 
 /*
