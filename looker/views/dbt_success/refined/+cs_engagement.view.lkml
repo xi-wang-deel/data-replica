@@ -36,6 +36,25 @@ view: +cs_engagement {
 
 #}
 
+##################
+#------SETS------#
+##################
+
+#{
+
+  set: detail {
+    fields: [
+      dim_organization.admin_org_link,
+      dim_organization.company_name,
+      cs_engagement.csm_client_segment_at_date,
+      dim_salesforce_user.name,
+      cs_engagement.csm_engagement_framework_status,
+      cs_engagement.csm_engagement_framework_score
+    ]
+  }
+
+#}
+
 #########################
 #---CUSTOM DIMENSIONS---#
 #########################
@@ -194,6 +213,7 @@ view: +cs_engagement {
     sql:${csm_engagement_framework_score_sum} / nullif(${total_active_clients}, 0) ;;
     type: number
     value_format_name: decimal_3
+    drill_fields: [detail*]
   }
 
 
