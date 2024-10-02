@@ -257,7 +257,7 @@ all_predicts as (
 
 select
     {{ dbt_utils.generate_surrogate_key(['ap.contract_oid', 'ap.active_month']) }} as unique_key,
-    c.client_legal_entity_id as legal_entity_id,
+    c.payroll_legal_entity_id as legal_entity_id,
     c.organization_id,
     ap.active_month,
     ap.contract_id,
