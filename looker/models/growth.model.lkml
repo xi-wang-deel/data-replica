@@ -355,23 +355,23 @@ explore: horseman_subregion_sqo_targets {
 
 explore: salesforce_prospects {
   label: "Salesforce Prospects"
-  join: prospect_owner {
-    view_label: "Users: Prospect Owner - Current"
+  join: prospect_owner_current {
+    view_label: "Users"
     from: salesforce_users_daily
     relationship: many_to_one
-    sql_on: ${salesforce_prospects.prospect_owner_id} = ${prospect_owner.user_id}
-            and ${salesforce_prospects.prospect_created_date} = ${prospect_owner.partition_date};;
+    sql_on: ${salesforce_prospects.prospect_owner_id} = ${prospect_owner_current.user_id}
+            and ${salesforce_prospects.prospect_created_date} = ${prospect_owner_current.partition_date};;
   }
 
   join: prospect_sdr_owner {
-    view_label: "Users: Prospect SDR Owner"
+    view_label: "Users"
     from: salesforce_users
     relationship: many_to_one
     sql_on: ${salesforce_prospects.prospect_sdr_owner_id} = ${prospect_sdr_owner.user_id} ;;
   }
 
   join: prospect_qualifying_sdr {
-    view_label: "Users: Qualifying SDR"
+    view_label: "Users"
     from: salesforce_users
     relationship: many_to_one
     sql_on: ${salesforce_prospects.prospect_qualifying_sdr_id} = ${prospect_qualifying_sdr.user_id} ;;
@@ -381,7 +381,7 @@ explore: salesforce_prospects {
     view_label: "Prospect Owner Geo"
     from: dim_country
     relationship: many_to_one
-    sql_on: ${prospect_owner.country} = ${prospect_owner_geo.country} ;;
+    sql_on: ${prospect_owner_current.country} = ${prospect_owner_geo.country} ;;
   }
 
   join: dim_country {
@@ -395,6 +395,13 @@ explore: salesforce_prospects {
     relationship: many_to_one
     fields: [salesforce_accounts.accounts_dimensions*]
     sql_on: ${salesforce_prospects.account_id} = ${salesforce_accounts.account_id} ;;
+  }
+
+  join: prospect_account_owner_current {
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${prospect_account_owner_current.user_id} ;;
   }
 }
 

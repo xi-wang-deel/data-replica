@@ -417,6 +417,7 @@ view: salesforce_accounts {
   set: accounts_dimensions {
     fields: [
       account_id,
+      account_owner_id_current,
       account_billing_country_name,
       account_company_size,
       account_company_size_segment,
