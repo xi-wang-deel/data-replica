@@ -53,7 +53,7 @@ Indicates if the Slack channel is public
 Indicates if the Slack channel is shared externally
 {% enddocs %}
 
-{% docs stg_slack_deel__api_public_channels_daily_activity__calendar_date %}
+{% docs stg_slack_deel__api_public_channels_daily_activity__channel_activity_date %}
 The calendar date associated with the data
 {% enddocs %}
 

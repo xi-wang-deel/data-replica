@@ -12,13 +12,19 @@
 with channels_activity as (
     select
         *,
-        iff(messages_posted_count > 0, true, false) as was_active_on_this_day
+        iff(messages_posted_count > 0, true, false) as were_messages_posted_on_this_day,
+        iff(messages_posted_by_members_count > 0, true, false) as were_messages_posted_by_members_on_this_day
     from {{ ref('stg_slack_deel__api_public_channels_daily_activity') }}
 ),
 
 channels as (
     select *
-    from {{ ref('stg_slack_deel__channel') }}
+    from {{ ref('base_slack_deel__channels') }}
+),
+
+base_organization as (
+    select *
+    from {{ ref('base_organization') }}
 ),
 
 base_organization as (
@@ -54,22 +60,32 @@ final as (
         -- Booleans
         ch.is_externally_shared,
         ch.is_org_shared,
-        ca.was_active_on_this_day,
-        iff(ch.channel_name like 'cs-%-deel', true, false) as is_cs_support_channel,
-        iff(count_if(ca.was_active_on_this_day = false)
+        ch.is_private,
+        ca.were_messages_posted_on_this_day as was_active_on_this_day,
+        ca.were_messages_posted_by_members_on_this_day as were_members_active_on_this_day,
+        ch.is_cs_support_channel,
+        iff(count_if(ca.were_messages_posted_on_this_day = false)
             over (
-                order by ca.calendar_date
+                order by ca.channel_activity_date
                 rows between 29 preceding and current row
             )
         = 30,
         false,
         true) as was_active_last_30_days,
+        iff(count_if(ca.were_messages_posted_by_members_on_this_day = false)
+            over (
+                order by ca.channel_activity_date
+                rows between 29 preceding and current row
+            )
+        = 30,
+        false,
+        true) as were_members_active_last_30_days,
 
 
         -- Dates
 
         -- Timestamps
-        ca.calendar_date,
+        ca.channel_activity_date,
         ca.channel_created_at,
         ca.channel_last_active_at
 

@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_slack_deel__api_public_channels
+    config:
+      group: ops
+    description: |
+      Data Owner: Javier Gamboa, Ops Data
+
+      Dev Owner: Leo Henriques (leonardo.henriques@deel.com)
+
+      Table with daily messages sent through public slack channels metadata.
+
+    columns:
+      - name: slack_channel_id
+        description: |
+          {{ doc("stg_slack_deel__knime_channel_messages__slack_channel_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: channel_name
+        description: |
+          {{ doc("stg_slack_deel__channel__channel_name") }}
+
+      - name: topic_value
+        description: |
+          {{ doc("stg_slack_deel__channel__topic_value") }}
+
+      - name: channel_description
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels__channel_description") }}
+
+      - name: channel_updated_date
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__channel_activity_date") }}
+
+      - name: api_ingested_at
+        description: |
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__api_ingested_at") }}

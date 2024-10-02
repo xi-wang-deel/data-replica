@@ -71,9 +71,9 @@ models:
         description: |
           {{ doc("stg_slack_deel__api_public_channels_daily_activity__is_shared_externally") }}
 
-      - name: calendar_date
+      - name: channel_activity_date
         description: |
-          {{ doc("stg_slack_deel__api_public_channels_daily_activity__calendar_date") }}
+          {{ doc("stg_slack_deel__api_public_channels_daily_activity__channel_activity_date") }}
 
       - name: channel_created_at
         description: |

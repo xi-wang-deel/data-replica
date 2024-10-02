@@ -36,9 +36,9 @@ with final as (
         is_shared_externally,
 
         -- Dates
+        "DATE" as channel_activity_date,
 
         -- Timestamps
-        to_timestamp("DATE") as calendar_date,
         to_timestamp(date_created) as channel_created_at,
         to_timestamp(date_last_active) as channel_last_active_at,
         to_timestamp(_ingested_at) as api_ingested_at,
