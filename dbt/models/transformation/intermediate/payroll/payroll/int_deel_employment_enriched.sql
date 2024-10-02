@@ -41,10 +41,8 @@ active_employment_payroll_setting as (
         inner join {{ ref('stg_deel_employment__payroll_settings') }} as ps
             on eps.payroll_settings_id = ps.payroll_settings_id
     where
-        eps.deleted_at is null
-        and eps.deleted_by_profile_id is null
+        eps.deactivated_at is null
         and ps.is_payroll_entity_setting_active
-    qualify row_number() over (partition by eps.employment_id order by eps.payroll_settings_id) = 1
 ),
 
 /*

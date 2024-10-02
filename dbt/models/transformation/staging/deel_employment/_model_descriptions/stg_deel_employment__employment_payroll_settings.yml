@@ -19,10 +19,6 @@ models:
           - not_null
           - unique
 
-      - name: deleted_by_profile_id
-        description: |
-          {{ doc("stg_deel_employment__employment_payroll_settings__deleted_by_profile_id") }}
-
       - name: employment_id
         description: |
           {{ doc("stg_deel_employment__employment_payroll_settings__employment_id") }}
@@ -35,10 +31,6 @@ models:
         description: |
           {{ doc("stg_deel_employment__employment_payroll_settings__created_at") }}
 
-      - name: deleted_at
-        description: |
-          {{ doc("stg_deel_employment__employment_payroll_settings__deleted_at") }}
-
       - name: effective_date
         description: |
           {{ doc("stg_deel_employment__employment_payroll_settings__effective_date") }}
@@ -46,3 +38,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_employment__employment_payroll_settings__updated_at") }}
+
+      - name: deactivated_by_profile_id
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_settings__deactivated_by_profile_id") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("stg_deel_employment__employment_payroll_settings__deactivated_at") }}          
