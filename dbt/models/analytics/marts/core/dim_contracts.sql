@@ -121,6 +121,7 @@ with final as (
         contracts.ic_is_paid_outside_of_deel,
         contracts.is_abandoned_ic_contract,
         iff(cpm.contract_id is not null, true, false) as is_contract_payable_current_month,
+        contracts.ic_is_multirate_active,
 
         -- Contract EOR specific info
         -- Fields related to the contract itself and specific to EOR contracts

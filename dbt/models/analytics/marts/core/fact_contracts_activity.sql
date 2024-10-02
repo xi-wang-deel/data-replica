@@ -86,6 +86,7 @@ with final as (
         is_abandoned_ic_contract_on_date,
         ic_has_misclassification_signal,
         ic_is_paid_outside_of_deel,
+        ic_is_multirate_active_on_date,
         count_total_invoices_paid_at_per_worker,
 
         -- Contract EOR specific info

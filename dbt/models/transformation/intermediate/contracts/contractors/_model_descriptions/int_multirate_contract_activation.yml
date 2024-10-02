@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_multirate_contract_activation
+    config:
+      group: contractors
+    description: |
+      Int model for storing activation and deactivation periods of ic multirate contracts.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_multirate_contract_activation__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("int_multirate_contract_activation__contract_id") }}
+
+      - name: activated_at
+        description: |
+          {{ doc("int_multirate_contract_activation__activated_at") }}
+
+      - name: deactivated_at
+        description: |
+          {{ doc("int_multirate_contract_activation__deactivated_at") }}

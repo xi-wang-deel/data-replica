@@ -1187,3 +1187,7 @@ models:
       - name: is_abandoned_contract
         description: |
           {{ doc("int_contracts__is_abandoned_contract") }}
+
+      - name: ic_is_multirate_active
+        description: |
+          {{ doc("int_contracts__ic_is_multirate_active") }}

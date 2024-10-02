@@ -475,3 +475,8 @@ stg_deel_public__draft_contracts model
 Flag indicating if the contract is abandoned. It is the case if the contract is in 
 stg_deel_public__abandoned_contracts model
 {% enddocs %}
+
+{% docs int_contracts__ic_is_multirate_active %}
+Flag indicating if the ic contract has a multi rate nature active at the moment.
+{% enddocs %}
+

@@ -404,6 +404,14 @@ abandoned_contracts as (
     group by 1
 ),
 
+multirate_contracts as (
+    select
+        contract_id,
+        iff(count(deactivated_at) = 0 or max(activated_at) > max(deactivated_at), true, false) as ic_is_multirate_active
+    from {{ ref('int_multirate_contract_activation') }}
+    group by 1
+),
+
 final as (
     select
         -- Grouping is made according to context except IDs.
@@ -553,6 +561,7 @@ final as (
             when milestones.is_active_now and contracts.contract_type_main = 'ic' then true
             else false
         end as is_contract_misclassification_assesment_eligible,
+        mrc.ic_is_multirate_active,
 
 
         -- Contract EOR specific info
@@ -922,6 +931,8 @@ final as (
             on contracts.contract_id = sr.contract_id
         left join contracts_through_api as api
             on contracts.contract_oid = api.contract_oid
+        left join multirate_contracts as mrc
+            on contracts.contract_id = mrc.contract_id
 
         -- Joins on Intermediate Models
         left join {{ ref('int_contract_milestone_dates') }} as milestones

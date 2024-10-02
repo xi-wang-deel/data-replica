@@ -159,3 +159,7 @@ Derived field for where the hiring country of the contract is.
 {% docs int_contract_activity_daily__is_termination_addressable %}
 Boolean flag to identify if the termination that occurred on a given date was due to an addressable reason. 
 {% enddocs %}
+
+{% docs int_contract_activity_daily__ic_is_multirate_active_on_date %}
+Boolean flag to identify if the ic contract has multirate active on the given date
+{% enddocs %}

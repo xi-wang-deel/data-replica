@@ -236,6 +236,7 @@ final as (
         ) as is_abandoned_ic_contract_on_date,
         contracts.ic_has_misclassification_signal,
         contracts.ic_is_paid_outside_of_deel,
+        iff(mca.contract_id is not null, true, false) as ic_is_multirate_active_on_date,
         coalesce(ci.count_total_invoices_paid_at, 0) as count_total_invoices_paid_at_per_worker,
 
         -- Contract EOR specific info
@@ -389,6 +390,10 @@ final as (
             on
                 contracts.contract_id = time_offs.contract_id
                 and d.date = time_offs.reporting_date
+        left join {{ ref('int_multirate_contract_activation') }} as mca
+            on
+                contracts.contract_id = mca.contract_id
+                and d.date between mca.activated_at and coalesce(mca.deactivated_at, current_date)
     where d.date <= current_date
 )
 

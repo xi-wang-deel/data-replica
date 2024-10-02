@@ -329,5 +329,6 @@ sources:
       - name: coworking_accesses
       - name: admin_profile_eor_contracts
       - name: organization_role_settings
+      - name: contract_hourly_report_preset_events
       - name: etl_data_rows
       - name: etl_jobs
