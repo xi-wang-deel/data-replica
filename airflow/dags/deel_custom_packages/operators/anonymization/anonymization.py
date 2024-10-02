@@ -5,17 +5,13 @@ from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.snowflake_utils import (
     create_table,
     execute_query,
-    snowflake_connection,
     get_table_column_names,
 )
 from jinja2 import Template
-from snowflake.connector.pandas_tools import write_pandas
 from typing import Dict
-import hashlib
 import json
 import os
-import pandas as pd
-import snowflake.connector
+import textwrap
 
 WAREHOUSE = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
 RAW_DB = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
@@ -79,7 +75,7 @@ class AnonymizationOperator(BaseOperator):
         self.schema_name = table['SCHEMA_NAME']
         self.table_name = table['TABLE_NAME']
         self.full_table_name_ = f"{table['TABLE_DATABASE']}.{table['SCHEMA_NAME']}.{table['TABLE_NAME']}"
-        self.ref_name = f"{self.table_name}__{self.schema_name}__{self.table_name}".lower()
+        self.ref_name = f"{self.table_database}__{self.schema_name}__{self.table_name}".lower()
         self.full_table_name = self.full_table_name_.lower()
         self.table_mapping = f"{self.full_table_name}_mapping"
         self.table_mapping_temp = f"{self.table_mapping}_temp"
@@ -110,7 +106,6 @@ class AnonymizationOperator(BaseOperator):
         self.analytics_rid_mapping = f"{ANALYTICS_DB}.security.rid_mapping"
         self.analytics_rid_mapping_cols = {
             "rid": "varchar",
-            "unhashed_value": "varchar",
             "source_table": "varchar",
             "source_column": "varchar",
         }
@@ -132,6 +127,7 @@ class AnonymizationOperator(BaseOperator):
 
     def execute(self, context):
         log.info("running anonymization")
+        self._run_full_refresh()
         self._create_raw_mapping_table()
         self._load_raw_mapping_table()
         self._create_analytics_mapping_table()
@@ -139,7 +135,25 @@ class AnonymizationOperator(BaseOperator):
         self._create_anon_table()
         self._load_anon_table()
         self._test_anonymization()
-        self.apply_data_masking()
+        # self.apply_data_masking()
+
+    def _table_exists(self, table_name: str, schema_name: str = None, db: str = RAW_DB) -> bool:
+        """
+        Helper function to check if a table exists
+        """
+        schema = schema_name if schema_name else self.schema_name
+        table_exist_query = f"""
+            select
+                count(*) > 0 as table_exist
+            from {db}.information_schema.tables
+            where lower(table_schema) = lower('{schema}')
+            and lower(table_name) = lower('{table_name}')
+            """
+        table_exist = execute_query(
+            table_exist_query, warehouse=WAREHOUSE, returns_results=True,
+        )[0]["TABLE_EXIST"]
+
+        return table_exist
 
     def _recreate_rid_cols_queries(self, table_name) -> None:
         """
@@ -148,17 +162,7 @@ class AnonymizationOperator(BaseOperator):
         queries = []
         short_table_name = table_name.split(".")[-1]
         table_empty = False
-        table_exist_query = f"""
-            select
-                count(*) > 0 as table_exist
-            from {RAW_DB}.information_schema.tables
-            where lower(table_schema) = lower('{self.schema_name}')
-            and lower(table_name) = lower('{short_table_name}')
-            """
-
-        table_exist = execute_query(
-            table_exist_query, warehouse=WAREHOUSE, returns_results=True,
-        )[0]["TABLE_EXIST"]
+        table_exist = self._table_exists(table_name=short_table_name)
 
         if table_exist:
             table_empty = execute_query(
@@ -180,6 +184,36 @@ class AnonymizationOperator(BaseOperator):
                 queries.append(f"alter table {table_name} add column {col} VARCHAR")
 
         return queries
+
+    def _run_full_refresh(self) -> None:
+        """
+        Helper function to run a full refresh if there is a new pii column
+        """
+        pii_cols = set(col.lower() for col in self.cols_with_policy)
+        mapping_table_cols = get_table_column_names(
+            warehouse=WAREHOUSE,
+            database=RAW_DB,
+            schema_name=self.schema_name,
+            table_name=f"{self.table_name}_mapping",
+        )
+        mapping_table_unhashed_cols = set(
+            col.lower().removesuffix("_unhashed") for col in mapping_table_cols if col.endswith("_UNHASHED")
+        )
+        run_full_refresh = pii_cols != mapping_table_unhashed_cols
+        rid_mapping = self.analytics_rid_mapping.split(".")[-1]
+        table_exist = self._table_exists(table_name=rid_mapping)
+        queries = []
+        queries.append(f"DROP TABLE IF EXISTS {self.table_mapping}")
+        queries.append(f"DROP TABLE IF EXISTS {self.table_anon}")
+        if table_exist:
+            queries.append(
+                f"DELETE FROM {self.analytics_rid_mapping} WHERE source_table = upper('{self.analytics_table_mapping}')"
+            )
+        if run_full_refresh:
+            log.info("running full refresh")
+            execute_query(queries, warehouse=WAREHOUSE)
+        else:
+            log.info("no full refresh needed")
 
     def _create_raw_mapping_table(self) -> None:
         """
@@ -217,134 +251,95 @@ class AnonymizationOperator(BaseOperator):
         """
         load _mapping table
         """
-        def hash_data(value, salt):
-            """Hash the given value using SHA-256 with a salt."""
-            if value:
-                hashed_value = hashlib.sha256((value + salt).encode()).hexdigest()
-                return hashed_value
-            else:
-                return None
+        create_hashing_udf = f"""
+            CREATE OR REPLACE SECURE FUNCTION {self.table_database}.{self.schema_name}.hash_{self.ref_name}(val STRING)
+            RETURNS STRING
+            LANGUAGE PYTHON
+            RUNTIME_VERSION = '3.10'
+            HANDLER = 'hash_data'
+            AS
+            $$
+            import hashlib
+            def hash_data(val):
+                if val:
+                    hashed_value = hashlib.sha256(
+                        (val + %s).encode()
+                    ).hexdigest()
+                    return hashed_value
+                else:
+                    return None
+            $$
+        """
 
-        log.info(f"create mapping table for {self.full_table_name}")
-        # execute_query(f"create table if not exists {table_mapping_temp} like {table_mapping}")
-        pii_and_pk_columns_template = AnonQueries.pii_and_pk_columns()
-        data_query = pii_and_pk_columns_template.render(
-            combined_columns=self.primary_keys+self.cols_with_policy,
-            full_table_name=self.full_table_name,
-            table_mapping=self.table_mapping,
-            custom_column_dict=self.custom_column_dict,
-            primary_keys=self.primary_keys
+        execute_query(
+            query=textwrap.dedent(create_hashing_udf),
+            data={get_or_create_table_salt(self.full_table_name)},
+            warehouse=WAREHOUSE
         )
 
-        data = pd.DataFrame(execute_query(data_query, returns_results=True, warehouse=WAREHOUSE))
-        log.info(f"the length of the df is {len(data)}")
-        if data.empty:
-            log.info("no changes on the table. Exiting...")
-            return
-
-        log.info("creating _rid columns")
-        for col in self.cols_with_policy_list:
-            col_name = list(col.keys())[0]
-            policy = list(col.values())[0]
-            if policy in self.secure_policies:
-                data[f"{col_name}_UNHASHED"] = data[col_name]
-                data[f"{col_name}"] = data[col_name].apply(
-                    hash_data,
-                    args=([get_or_create_table_salt(table_name=self.full_table_name)])
-                )
-        log.info(f"hashed columns for {self.full_table_name} successfully created")
-
-        log.info(f"copying data to {self.table_mapping_temp_df}")
-        try:
-            with snowflake_connection(database=RAW_DB) as con:
-                cursor = con.cursor()
-                cursor.execute(f"USE WAREHOUSE {WAREHOUSE}")
-                cursor.execute(f"USE DATABASE {RAW_DB}")
-                cursor.execute(f"drop table if exists {self.table_mapping_temp_df}")
-                write_pandas(
-                    conn=con,
-                    df=data,
-                    database=self.table_database,
-                    schema=self.schema_name,
-                    table_name=(f"{self.table_name}_mapping_temp_df").upper(),
-                    auto_create_table=True,
-                    overwrite=True
-                )
-        except snowflake.connector.errors.ProgrammingError as e:
-            error = f"An error occurred while executing the query: {e}"
-            raise Exception(error)
-
-        log.info(f"copying data to {self.table_mapping_temp_df} successful")
-
-        log.info(f"merging data from {self.table_mapping_temp} to {self.table_mapping} table")
         render_context = {
             "table_mapping_temp": self.table_mapping_temp,
             "table_col_names": self.table_col_names,
             "cols_with_policy": self.cols_with_policy,
             "primary_keys": self.primary_keys,
-            "table_mapping_temp_df": self.table_mapping_temp_df,
             "full_table_name": self.full_table_name,
             "table_mapping": self.table_mapping,
             "mapping_table_col_names": self.mapping_table_col_names,
             "custom_columns": self.custom_columns,
-            "custom_column_list": self.custom_column_list,
             "secure_policies": self.secure_policies,
+            "hashing_udf": f"{self.table_database}.{self.schema_name}.hash_{self.ref_name}",
         }
         create_mapping_temp_template = Template(
             """
-            CREATE TABLE {{ table_mapping_temp }} AS (
-                WITH temp_df AS (
+            CREATE OR REPLACE TABLE {{ table_mapping_temp }} AS (
+                WITH unprocessed AS (
                     SELECT
-                        {%- for col in primary_keys  %}
-                            temp_df.{{ col }},
+                        {%- for col in primary_keys %}
+                            main.{{ col }},
                         {%- endfor %}
-                        {%- for col in cols_with_policy %}
-                            temp_df.{{ col }},
+                    FROM {{ full_table_name }} main
+                    LEFT JOIN {{ table_mapping }} mapping
+                        ON true
+                        {%- for col in primary_keys %}
+                            and main.{{ col }} = mapping.{{ col }}
                         {%- endfor %}
-                    FROM {{ table_mapping_temp_df }} temp_df
+                    WHERE
+                        (main._fivetran_synced > mapping._fivetran_synced or mapping._fivetran_synced is null)
                 )
-                ,main as (
+                ,main AS (
                     SELECT
-                        {%- for col in table_col_names %}
-                            {%- if col in cols_with_policy %}
-                                {{ col }} as {{ col }}_unhashed,
-                            {%- else %}
-                                {{ col }},
-                            {%- endif %}
-                        {%- endfor %}
-                        {%- for col in custom_columns %}
+                        main.*,
+                        {% for col in custom_columns %}
                             {{ col.sql }} as {{ col.name }},
                         {%- endfor %}
                     FROM {{ full_table_name }} main
+                    JOIN unprocessed
+                        ON true
+                        {%- for col in primary_keys %}
+                            and main.{{ col }} = unprocessed.{{ col }}
+                        {%- endfor %}
                 )
                 SELECT
-                    {%- for col in primary_keys  %}
-                        temp_df.{{ col }},
+                    {%- for col in table_col_names %}
+                        {%- if col in cols_with_policy %}
+                            {{ col }} as {{ col }}_unhashed,
+                        {%- else %}
+                            {{ col }},
+                        {%- endif %}
                     {%- endfor %}
                     {%- for col in cols_with_policy %}
-                        temp_df.{{ col }},
-                    {%- endfor %}
-                    {%- for col in table_col_names if col not in primary_keys %}
-                        {%- if col in cols_with_policy %}
-                            main.{{ col }}_unhashed,
-                        {%- else %}
-                            main.{{ col }},
-                        {%- endif %}
+                        {{ hashing_udf }}({{ col }}) as {{ col }},
                     {%- endfor %}
                     {%- for col in custom_columns %}
                         {%- if col.policy in secure_policies %}
-                            main.{{ col.name }} as {{ col.name }}_unhashed,
+                            {{ col.name }} as {{ col.name }}_unhashed,
                         {%- else %}
-                            main.{{ col.name }},
+                            {{ col.name }},
                         {%- endif %}
                     {%- endfor %}
                     CURRENT_TIMESTAMP AS _mapping_created_at,
                     NULL AS retention_valid_to
-                FROM temp_df
-                JOIN main ON
-                    {%- for col in primary_keys %}
-                        main.{{ col }} = temp_df.{{ col }}{% if not loop.last %} AND {% endif %}
-                    {%- endfor %}
+                FROM main
             )
             """
         )
@@ -384,12 +379,10 @@ class AnonymizationOperator(BaseOperator):
             """
         )
         merge_queries = []
-        merge_queries.append(f"drop table if exists {self.table_mapping_temp}")
         merge_queries.append(create_mapping_temp_template.render(render_context))
         merge_queries.append(merge_mapping_table_template.render(render_context))
         merge_queries.append(update_deleted_rows_template.render(render_context))
-        merge_queries.append(f"drop table {self.table_mapping_temp}")
-        merge_queries.append(f"drop table {self.table_mapping_temp_df}")
+        merge_queries.append(f"DROP TABLE {self.table_mapping_temp}")
         log.info(merge_queries)
 
         execute_query(merge_queries, warehouse=WAREHOUSE)
@@ -417,27 +410,6 @@ class AnonymizationOperator(BaseOperator):
         Load data into the _mapping table in analytics schema. We only append unique records to the rid_mapping table.
         """
         merge_queries = []
-        for col in self.cols_with_policy:
-            merge_queries.append(
-                f"""
-                merge into {self.analytics_rid_mapping} as rid_mapping
-                using (
-                    select
-                        {col} as rid,
-                        {col}_unhashed as unhashed_value,
-                        upper('{self.table_mapping}') as source_table,
-                        upper('{col}') as source_column
-                    from {self.table_mapping}
-                    group by all
-                ) as table_rids
-                on rid_mapping.rid = table_rids.rid
-                and rid_mapping.source_table = table_rids.source_table
-                and rid_mapping.source_column = table_rids.source_column
-                when not matched then
-                insert ({", ".join(list(self.analytics_rid_mapping_cols.keys()))})
-                values ({", ".join(["table_rids." + col for col in list(self.analytics_rid_mapping_cols.keys())])})
-                """
-            )
         merge_queries.append(
             f"""
             create or replace table {self.analytics_table_mapping} as (
@@ -448,6 +420,26 @@ class AnonymizationOperator(BaseOperator):
             )
             """
         )
+        for col in self.cols_with_policy:
+            merge_queries.append(
+                f"""
+                merge into {self.analytics_rid_mapping} as rid_mapping
+                using (
+                    select
+                        {col} as rid,
+                        upper('{self.analytics_table_mapping}') as source_table,
+                        upper('{col}') as source_column
+                    from {self.analytics_table_mapping}
+                    group by all
+                ) as table_rids
+                on rid_mapping.rid = table_rids.rid
+                and rid_mapping.source_table = table_rids.source_table
+                and rid_mapping.source_column = table_rids.source_column
+                when not matched then
+                insert ({", ".join(list(self.analytics_rid_mapping_cols.keys()))})
+                values ({", ".join(["table_rids." + col for col in list(self.analytics_rid_mapping_cols.keys())])})
+                """
+            )
         execute_query(
             query=merge_queries,
             warehouse=ANALYTICS_WAREHOUSE,

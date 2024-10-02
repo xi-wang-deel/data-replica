@@ -89,42 +89,6 @@ class AnonQueries():
         return qry
 
     @staticmethod
-    def pii_and_pk_columns() -> Template:
-        """
-        Returns the PII columns to be anonymized and the PK columns to be used for joins.
-        """
-        qry = Template(
-            """
-            with main as (
-                select
-                    {%- for col in combined_columns %}
-                        {%- if col in custom_column_dict %}
-                            {{ custom_column_dict[col] }} as {{ col }},
-                        {%- else %}
-                            {{ col }},
-                        {%- endif %}
-                    {%- endfor %}
-                    _fivetran_synced
-                from {{ full_table_name }}
-            )
-            select
-                main.*
-            from main
-            left join {{ table_mapping }} mapping
-                on true
-                {%- for col in primary_keys %}
-                    and main.{{ col }} = mapping.{{ col }}
-                {%- endfor %}
-            where
-                (main._fivetran_synced > mapping._fivetran_synced or mapping._fivetran_synced is null)
-                order by main._fivetran_synced
-                limit 500000
-            """
-        )
-
-        return qry
-
-    @staticmethod
     def test_queries(**kwargs) -> list[Dict]:
         queries = []
         dups_query = Template(

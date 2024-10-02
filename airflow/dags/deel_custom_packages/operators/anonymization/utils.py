@@ -1,6 +1,7 @@
 from nltk.corpus import wordnet
 from deel_custom_packages.utils.airflow_utils import log
 from deel_custom_packages.utils.aws_utils import Secrets
+from deel_custom_packages.utils.airflow_utils import is_prod
 from typing import Dict, List
 import nltk
 import json
@@ -37,9 +38,11 @@ def get_or_create_table_salt(table_name):
     table_salt = all_table_salts_dict.get(table_name.upper())
     if table_salt:
         return table_salt
-    else:
+    elif is_prod():
         all_table_salts_dict[table_name.upper()] = get_random_verbs()
         return Secrets.create_or_update_secret(secret_id=secret_id, new_value=all_table_salts_dict)
+    else:
+        raise Exception(f"Could not find table salt for {table_name}.")
 
 
 def load_custom_transformations(schema_name: str, table_name: str) -> List[Dict]:
