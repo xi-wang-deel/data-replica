@@ -23,7 +23,8 @@ The state of payroll event that is reflected to GP clients
 {% enddocs %}
 
 {% docs stg_deel_employment__payroll_events__is_created_by_admin %}
-TRUE when the payroll event was created by an admin, and FALSE on all other cases. It can be uses to distinguish whether an off-cycle was created by an admin or the client 
+TRUE when the payroll event was created by an admin, and FALSE on all other cases. 
+Valid for GP and PEO off cycles and RECONCILIATION cycles
 {% enddocs %}
 
 {% docs stg_deel_employment__payroll_events__payroll_cycle_reference %}

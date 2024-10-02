@@ -351,6 +351,7 @@ final as (
         pe.has_gl_generation_error, --flag with accurate information from 16th Feb, the date when the database in the backend was created
         pe.is_payroll_entity_setting_active,
         pe.has_embedded_payroll_enabled,
+        pe.is_created_by_admin,
         coalesce(calendar.is_liability_payment_uploaded, false) as is_liability_payment_uploaded,
         coalesce(calendar.is_deel_liabilities_report_uploaded, false) as is_deel_liabilities_report_uploaded,
         coalesce(calendar.is_salary_payment_uploaded, false) as is_salary_payment_uploaded,

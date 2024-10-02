@@ -436,4 +436,8 @@ models:
 
       - name: vendor
         description: |
-          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor") }}          
+          {{ doc("stg_deel_payroll_processing_api__vendor_mapping_history__vendor") }}
+
+      - name: is_created_by_admin
+        description: |
+          {{ doc("int_payroll_events__payroll_is_created_by_admin") }}          

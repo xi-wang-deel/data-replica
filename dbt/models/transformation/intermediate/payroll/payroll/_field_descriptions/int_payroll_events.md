@@ -113,7 +113,8 @@ Date when the payroll settings was deactivated. Each payroll cycle has a payroll
 {% enddocs %}
 
 {% docs int_payroll_events__payroll_is_created_by_admin %}
-TRUE when the payroll event is created by an admin, and FALSE on all other cases. It can be uses to distinguish whether an off-cycle was created by an admin or the client
+TRUE when the payroll event was created by an admin, and FALSE on all other cases. 
+Valid for GP and PEO off cycles and RECONCILIATION cycles
 {% enddocs %}
 
 {% docs int_payroll_events__payroll_cycle_closed_at %}
