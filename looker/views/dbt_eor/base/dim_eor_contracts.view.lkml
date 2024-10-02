@@ -1284,6 +1284,13 @@ view: dim_eor_contracts {
 
   }
 
+  dimension: is_duplicate {
+    type: yesno
+    group_label: "Contract Core Info"
+    description: "Boolean showing whether the quote is a duplication of an existing quote "
+    sql: ${TABLE}.is_duplicate ;;
+  }
+
   dimension_group: end_of_probation_period {
     type: time
     timeframes: [
