@@ -46,7 +46,7 @@ daily_ic_profiles_w_ongoing_advances as (
         'count_ic_profiles_w_ongoing_approved_advance' as metric_name,
         1 as metric_result
     from daily_profile_spine as spine
-        left join ic_profiles_w_ongoing_advances as ipwoa
+        inner join ic_profiles_w_ongoing_advances as ipwoa
             on
                 spine.date between ipwoa.start_date and ipwoa.end_date
                 and spine.profile_id = ipwoa.profile_id
@@ -81,7 +81,7 @@ daily_ic_profiles_w_approved_pos_tx_card_transactions as (
         'count_ic_profiles_w_approved_pos_tx_transaction' as metric_name,
         1 as metric_result
     from daily_profile_spine as spine
-        left join ic_profiles_w_approved_pos_tx_card_transactions as ipwat
+        inner join ic_profiles_w_approved_pos_tx_card_transactions as ipwat
             on
                 spine.date between ipwat.start_date and ipwat.end_date
                 and spine.profile_id = ipwat.profile_id
