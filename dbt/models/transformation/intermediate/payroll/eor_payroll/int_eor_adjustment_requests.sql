@@ -23,8 +23,8 @@ with last_verification as (
         u.email as last_verifier_email
     from
         {{ ref('stg_deel_adjustments__payroll_verification_details') }} as b
-        left join {{ ref('stg_deel_public__users') }} as u
-            on b.reviewed_user_id = u.user_id
+        left join {{ ref('stg_deel_public__profile') }} as u
+            on b.reviewed_user_id = u.profile_id
     qualify row_number() over (partition by b.adjustment_id order by b.reviewed_at desc) = 1
 ),
 
@@ -39,8 +39,8 @@ fist_bop_action as (
         u.email as bop_first_verifier_email
     from
         {{ ref('stg_deel_adjustments__payroll_verification_details') }} as b
-        left join {{ ref('stg_deel_public__users') }} as u
-            on b.reviewed_user_id = u.user_id
+        left join {{ ref('stg_deel_public__profile') }} as u
+            on b.reviewed_user_id = u.profile_id
     where b.status in ('APPROVED', 'ESCALATED', 'RECLASSIFIED_AS_ALLOWANCE', 'REQUIRES_CLARIFICATION')
     qualify row_number() over (partition by b.adjustment_id order by b.reviewed_at asc) = 1
 ),
@@ -49,10 +49,7 @@ last_awaiting_review as (
     select
         b.adjustment_id,
         b.reviewed_at as last_awaiting_review_verified_at
-    from
-        {{ ref('stg_deel_adjustments__payroll_verification_details') }} as b
-        left join {{ ref('stg_deel_public__users') }} as u
-            on b.reviewed_user_id = u.user_id
+    from {{ ref('stg_deel_adjustments__payroll_verification_details') }} as b
     where b.status in ('AWAITING_REVIEW')
     qualify row_number() over (partition by b.adjustment_id order by b.reviewed_at desc) = 1
 ),

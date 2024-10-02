@@ -308,7 +308,10 @@ Timestamp when the invoice was issued
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__paid_at %}
-timestamp when client paid
+Timestamp when:
+a) If payment_method_type = pull, then Deel initiated payment or
+b) If payment_method_type = push, then the client finished payment flow
+To see when the payment landed in the Deel account, you should use money_received_at.
 {% enddocs %}
 
 {% docs stg_deel_public__invoice__money_received_at %}
