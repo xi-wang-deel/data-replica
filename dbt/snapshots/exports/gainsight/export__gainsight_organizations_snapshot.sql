@@ -464,6 +464,14 @@
             career_enabled_at,
         from {{ ref('stg_deel_public__hr_suite_organization_configurations') }}
     ),
+
+    gp_soft_hard_churn as ( -- pull the count of soft and hard gp entities churn per organization
+        select
+            organization_id,
+            count_gp_entity_soft_churn,
+            count_gp_entity_hard_churn
+        from {{ ref('fact_gp_organization') }}
+    ),
     -----------------------
     -----------------------
 
@@ -512,6 +520,8 @@
             l1_l2.csat_l2_support_num_responses_last30d,
             l1_l2.weighted_average_csat_l1_l2_last30d,
             o.slack_node,
+            gp_churn.count_gp_entity_soft_churn,
+            gp_churn.count_gp_entity_hard_churn,
 
             -- Contracts
             o.count_total_contracts_active as count_contracts_active_total,
@@ -665,6 +675,8 @@
                 on o.organization_id = ic_overdue.organization_id
             left join ic_pending
                 on o.organization_id = ic_pending.organization_id
+            left join gp_soft_hard_churn as gp_churn
+                on o.organization_id = gp_churn.organization_id
     )
 
     select *

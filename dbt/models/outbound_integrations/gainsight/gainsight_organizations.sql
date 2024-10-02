@@ -88,6 +88,8 @@ final as (
         csat_l2_support_num_responses_last30d,
         weighted_average_csat_l1_l2_last30d,
         slack_node,
+        count_gp_entity_soft_churn,
+        count_gp_entity_hard_churn,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,

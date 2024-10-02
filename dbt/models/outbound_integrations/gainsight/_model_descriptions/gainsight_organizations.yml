@@ -491,3 +491,11 @@ models:
       - name: slack_channel_id
         description: |
           {{ doc("stg_deel_public__organization_slack_settings__slack_channel_id") }}
+
+      - name: count_gp_entity_soft_churn
+        description: |
+          {{ doc("fact_gp_organizations__count_gp_entity_soft_churn") }}
+
+      - name: count_gp_entity_hard_churn
+        description: |
+          {{ doc("fact_gp_organizations__count_gp_entity_hard_churn") }}

@@ -129,6 +129,8 @@ final as (
         org.first_regular_payroll_approved_at,
         frc.count_gp_entity_onboarded,
         frc.count_gp_employees_onboarded,
+        org.count_entity_soft_churn as count_gp_entity_soft_churn,
+        org.count_entity_hard_churn as count_gp_entity_hard_churn,
         --all entities are is_gp_soft_churn
         org.count_entity = org.count_entity_soft_churn as is_gp_soft_churn,
         --all entities are is_gp_hard_churn
