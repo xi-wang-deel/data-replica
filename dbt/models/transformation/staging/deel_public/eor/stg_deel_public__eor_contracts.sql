@@ -70,6 +70,9 @@ with final as (
         is_early_invoice_enabled,
         is_consultant_contract,
 
+        work_arrangement,
+        work_arrangement_description,
+
         --Health insurance enrollment dimensions
         healthallowance as health_allowance,
         healthinsuranceplanstatus as health_insurance_plan_status,

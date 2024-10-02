@@ -554,6 +554,8 @@ final as (
         ec.origin,
         ec.is_employee_onboarding_delayed,
         ec.is_early_invoice_enabled,
+        ec.work_arrangement,
+        ec.work_arrangement_description,
 
         -- SOW Data
         es.effective_date as sow_effective_date,

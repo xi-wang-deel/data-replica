@@ -195,3 +195,11 @@ models:
       - name: origin
         description: |
           {{ doc("stg_deel_public__eor_contracts__origin") }}
+
+      - name: work_arrangement
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__work_arrangement") }}
+
+      - name: work_arrangement_description
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__work_arrangement_description") }}

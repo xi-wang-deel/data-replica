@@ -246,3 +246,11 @@ Applicable only to EORs that are transferred. Transfer settings must be enabled 
 {% docs stg_deel_public__eor_contracts__origin %}
 Inidicates whether or not EOR Contract was created through the link in the EOR Cost Calculator.
 {% enddocs %}
+
+{% docs stg_deel_public__eor_contracts__work_arrangement %}
+This column specifies the work arrangement type (e.g., REMOTE, ON_SITE_OR_HYBRID)
+{% enddocs %}
+
+{% docs stg_deel_public__eor_contracts__work_arrangement_description %}
+This column provides a description of the work arrangement, with a maximum length of 1000 characters
+{% enddocs %}
