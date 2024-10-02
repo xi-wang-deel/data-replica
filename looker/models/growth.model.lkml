@@ -80,6 +80,13 @@ explore: existing_business_attribution {
     sql_on: ${existing_business_attribution.account_id} = ${salesforce_accounts.account_id} ;;
   }
 
+  join: account_owner_current {
+    view_label: "Users"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner_current.user_id} ;;
+  }
+
   join: salesforce_opportunities {
     relationship: many_to_one
     sql_on: ${existing_business_attribution.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
@@ -96,11 +103,11 @@ explore: new_business_attribution {
     sql_on: ${new_business_attribution.account_id} = ${salesforce_accounts.account_id} ;;
   }
 
-  join: dim_country {
-    view_label: "Account Billing Geo"
-    type: left_outer
+  join: account_owner_current {
+    view_label: "Users"
+    from: salesforce_users
     relationship: many_to_one
-    sql_on: ${salesforce_accounts.account_billing_country_name} = ${dim_country.country} ;;
+    sql_on: ${salesforce_accounts.account_owner_id_current} = ${account_owner_current.user_id} ;;
   }
 
   join: marketing_campaigns {

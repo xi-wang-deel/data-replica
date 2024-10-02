@@ -144,7 +144,7 @@ view: new_business_attribution {
     description: "The time the user was influenced by the campaign in question"
   }
 
-  dimension_group: first_contact_created {
+  dimension_group: last_new_business_opportunity_created {
     type: time
     timeframes: [
       raw,
@@ -155,23 +155,8 @@ view: new_business_attribution {
       quarter,
       year
     ]
-    sql: ${TABLE}.first_contact_created_at ;;
-    description: "Timestamp when the account's first contact was created"
-  }
-
-  dimension_group: first_opportunity_created {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.first_opportunity_created_at ;;
-    description: "Timestamp when the account's first New Business opportunity was created"
+    sql: ${TABLE}.last_new_business_opportunity_created_at ;;
+    description: "Timestamp when the account's last New Business opportunity was created"
   }
 
   dimension_group: first_sales_qualified {
