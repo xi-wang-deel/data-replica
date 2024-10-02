@@ -38,10 +38,12 @@ final as (
         null as is_synced,
         null as is_payment_initiated,
         null as has_valid_contract,
+        so.opportunity_owner_id,
         case
             when om.user_id = so.opportunity_owner_id then 'CORE'
             when
                 om.user_id = so.global_payroll_solution_engineer_user_id then 'SPECIALIST'
+            when om.user_id = so.global_payroll_account_owner_id then 'SPECIALIST'
             when om.user_id = so.peo_solutions_consultant_id then 'SPECIALIST'
             when om.user_id = so.opportunity_hr_solutions_consultant_id then 'SPECIALIST'
         end as credited_owner_type,
@@ -77,7 +79,7 @@ final as (
         ad.signed_date,
         null as first_contract_created_date,
         ad.first_payment_date,
-        coalesce(ad.first_payment_date, ad.signed_date) as owner_meta_date,
+        least_ignore_nulls(ad.first_payment_date, ad.signed_date) as owner_meta_date,-- Used to avoid null dates for the owner meta table join
         case
             when credited_owner_type = 'CORE' then ad.first_payment_date
             when credited_owner_type = 'SPECIALIST' then ad.signed_date

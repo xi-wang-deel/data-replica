@@ -58,6 +58,7 @@ daily_users as (
 
 union_credits as (
     select
+        {{ dbt_utils.generate_surrogate_key(['uid', 'is_audit_override', 'credit_at']) }} as credit_unique_key, -- noqa
         uid,
         credit_at,
         crediting_month,
@@ -91,6 +92,7 @@ union_credits as (
     union all
 
     select
+        {{ dbt_utils.generate_surrogate_key(['uid', 'is_audit_override', 'credit_at']) }} as credit_unique_key, -- noqa
         uid,
         credit_at,
         crediting_month,
@@ -124,7 +126,7 @@ union_credits as (
 
 final as (
     select
-    {{ dbt_utils.generate_surrogate_key(['u.partition_date', 'u.user_id', 'ac.credited_segment','ac.organization_id', 'ac.prod_category', 'ac.primary_product']) }} as unique_key, -- noqa
+        {{ dbt_utils.generate_surrogate_key(['u.partition_date', 'u.user_id', 'prod_category', 'organization_id', 'credit_unique_key']) }} as unique_key, -- noqa
         u.partition_date as date,
         u.user_id as sales_rep_user_id,
         u.name as sales_rep_name,
@@ -154,4 +156,3 @@ final as (
 )
 
 select * from final
-qualify row_number() over (partition by unique_key order by 1) = 1

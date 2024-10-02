@@ -39,3 +39,7 @@ True for all
 {% docs rpt_sales_audit_flow_bookings__is_audit_override %}
 True for all 
 {% enddocs %}
+
+{% docs rpt_sales_audit_flow_bookings__owner_meta_date %}
+First date of signed or payment date given in the audit - used to join onto the user table
+{% enddocs %}

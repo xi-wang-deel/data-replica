@@ -154,3 +154,9 @@ models:
       - name: is_audit_override
         description: |
           {{ doc("rpt_sales_audit_flow_bookings__is_audit_override") }}
+
+      - name: owner_meta_date
+        description: |
+          {{ doc("rpt_sales_audit_flow_bookings__owner_meta_date") }}
+
+          
