@@ -12,7 +12,7 @@
 -- Importing CTEs
 with date_base as ( -- import month values for date spine
     select distinct date_trunc(month, date) as month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date <= current_date()
 ),
 

@@ -36,7 +36,7 @@
 
 with date_base as (
     select *
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where
         date >= '2018-11-11'
         and date <= current_date() - interval '1 day'

@@ -171,5 +171,5 @@ select
     {{ dbt_utils.generate_surrogate_key(['d.date', 'p.profile_id', 'p.team_id', 'p.profile_type']) }} as daily_key
 from
     profiles p
-    join {{ ref('dim_date') }} d
+    join {{ ref('int_date') }} d
         on d.date between p.valid_from and p.valid_to

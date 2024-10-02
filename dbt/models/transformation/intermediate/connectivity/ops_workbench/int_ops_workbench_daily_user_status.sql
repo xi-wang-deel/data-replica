@@ -14,7 +14,7 @@ dim_date as (
         date,
         date_time as date_start_at,
         to_timestamp(dateadd(day, 1, date)) as date_end_at
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where
         date >= '2024-03-21' -- when activity logs table was started
         and date <= current_date()

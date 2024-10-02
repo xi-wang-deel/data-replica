@@ -49,7 +49,7 @@ issue_comments as (
 
 date_spine as (
     select *
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date <= current_date
 ),
 

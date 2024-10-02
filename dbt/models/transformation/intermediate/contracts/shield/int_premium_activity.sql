@@ -21,7 +21,7 @@ date_base as (
     select
         date,
         is_month_last_day_or_now
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date between '2021-10-07' and current_date -- this is the earliest date of premium contracts.
 
 ),

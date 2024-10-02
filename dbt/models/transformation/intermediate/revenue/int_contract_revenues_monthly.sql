@@ -23,7 +23,7 @@
 
 with date_base as ( -- import date fields, use distinct months
     select distinct date_trunc(month, date) as month_date
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
 ),
 
 monthly_revenue as ( -- import all revenue data and define KPIs

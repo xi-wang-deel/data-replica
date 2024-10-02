@@ -15,7 +15,7 @@ with opportunities as (
 ),
 
 dim_date as (
-    select * from {{ ref('dim_date') }}
+    select * from {{ ref('int_date') }}
 ),
 
 quotes as (

@@ -11,7 +11,7 @@
 
 with date as (
     select distinct date_trunc('month', date) as date_month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where
         date >= '2024-03-01' --historical data from seed file ends in Feb-24
         and date <= current_date()

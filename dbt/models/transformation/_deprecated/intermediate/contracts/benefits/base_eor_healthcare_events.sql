@@ -44,7 +44,7 @@ first_time_offered as (
 -- ENROLLMENTS
 dates as (
     select distinct date_trunc(month, date) as date_month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date >= '2022-07-01' and date < current_date()
 ),
 

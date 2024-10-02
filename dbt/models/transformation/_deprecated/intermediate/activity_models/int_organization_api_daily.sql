@@ -13,7 +13,7 @@ with date_base as ( -- import date values for date spine
     select
         date,
         is_month_last_day_or_now
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
 ),
 
 api_usage_by_org_by_day as ( -- define KPIs for api usage by day

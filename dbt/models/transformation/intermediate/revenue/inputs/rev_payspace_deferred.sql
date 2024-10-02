@@ -19,7 +19,7 @@ with conversion as (
 
 date_spine as (
     select date_trunc(month, date) as month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where
         date >= '2024-03-01'
         and date <= current_date

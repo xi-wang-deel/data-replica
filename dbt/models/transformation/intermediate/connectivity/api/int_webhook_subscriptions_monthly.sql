@@ -11,7 +11,7 @@
 with all_months as (
 
     select distinct first_day_of_month as activity_month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where
         date between '2022-11-04' -- minimum created_at of webhooks
         and current_date()

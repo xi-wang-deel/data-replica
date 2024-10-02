@@ -31,7 +31,7 @@ profile_events as ( -- importing specific profile event types that were carried 
 
 date_base as ( -- import date values for date spine
     select date
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date <= current_date()
 ),
 

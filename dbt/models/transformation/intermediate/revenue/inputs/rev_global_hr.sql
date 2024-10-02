@@ -8,7 +8,7 @@
 
 with dates as (
     select distinct date_trunc('month', date) as date_month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
 ),
 
 transactions as (

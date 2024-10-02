@@ -9,7 +9,7 @@
 
 with dim_date as (
     select distinct date as date
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date <= current_date()
 ),
 

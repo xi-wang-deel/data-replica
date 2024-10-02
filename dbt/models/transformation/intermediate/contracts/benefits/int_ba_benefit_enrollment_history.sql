@@ -21,7 +21,7 @@ with fx_conversion as (
 months as (
 
     select distinct date_trunc(month, date) as month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date between '2023-08-01' and current_date
 
 ),

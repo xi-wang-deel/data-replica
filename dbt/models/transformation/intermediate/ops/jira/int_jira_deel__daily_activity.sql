@@ -60,7 +60,7 @@ dates as (
         dates.day as d_day_number
 
     from
-        {{ ref('dim_date') }} as dates
+        {{ ref('int_date') }} as dates
     where dates.date between '2023-06-14' and dateadd(day, -1, current_date())
 ),
 

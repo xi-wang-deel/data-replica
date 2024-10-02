@@ -141,7 +141,7 @@ overdue_invoices_history as (
             when overdue_days_cnt > 120 then '9. 121+'
         end as overdue_days_bucket,
         overdue_invoices.*
-    from {{ ref('dim_date') }} as dim_date
+    from {{ ref('int_date') }} as dim_date
         left join overdue_invoices
             on
                 dim_date.date > overdue_invoices.modified_due_date

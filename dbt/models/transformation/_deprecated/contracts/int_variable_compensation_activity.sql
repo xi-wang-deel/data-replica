@@ -18,7 +18,7 @@ with date_base as (
             when date = current_date() then 1
             else 0
         end as is_month_last_day_or_now
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date between '2022-01-01' and current_date()
 
 ),

@@ -11,7 +11,7 @@
 with date_base as (
 -- import date values for date spine, only from August 2024, when the mobile app was launched
     select distinct date_trunc(day, date) as date
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where
         date <= current_date()
         and date > '2024-08-01'

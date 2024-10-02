@@ -8,7 +8,7 @@
 
 with dim_date as (
     select distinct date_trunc('month', date)::date as date_month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
 ),
 
 revenue as (

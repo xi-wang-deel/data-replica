@@ -24,7 +24,7 @@ with revenue as ( -- Gets only revenues
 
 month_spine as ( -- Constructs a monthly date spine
     select distinct date_trunc(month, date) as revenue_month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
 ),
 
 spine as ( -- Cross join monthly spine with contracts

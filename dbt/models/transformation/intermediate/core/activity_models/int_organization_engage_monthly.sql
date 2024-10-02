@@ -13,7 +13,7 @@ with date_base as ( -- import month values for date spine
         date_trunc(month, date) as date,
         'hris_people_software' as business_unit,
         'eng' as primary_product_code
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date <= current_date()
 ),
 

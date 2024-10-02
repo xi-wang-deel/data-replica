@@ -45,7 +45,7 @@ final as (
         c.team_id
     from
         contractor_team as c
-        inner join {{ ref('dim_date') }} as d
+        inner join {{ ref('int_date') }} as d
             on
                 c.start_date <= d.date
                 and coalesce(c.end_date, current_date()) > d.date

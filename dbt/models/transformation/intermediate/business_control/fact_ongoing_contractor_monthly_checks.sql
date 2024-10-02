@@ -49,7 +49,7 @@ base as (
         fee.amount_usd - contract_fee.amount as impact,
         -(49 - contract_fee.amount) as standard_price_deviation
     from
-        {{ ref('dim_date') }} as dd
+        {{ ref('int_date') }} as dd
         left join {{ ref('saasfees_snapshot') }} as contract_fee
         --this is a snapshot join with cohorts, so here is a few info to help us understand better the join:
         --first, once the contract it's created, it will check month over month to if we charged correctly

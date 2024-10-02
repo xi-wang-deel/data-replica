@@ -15,7 +15,7 @@ with
 
 date_spine as (
     select date
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date <= current_date
 ),
 

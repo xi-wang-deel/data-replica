@@ -15,7 +15,7 @@
 -- import date values for date spine
 with date_base as (
     select distinct date_trunc('month', date) as month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where
         date <= current_date()
     {% if is_incremental() %} --noqa

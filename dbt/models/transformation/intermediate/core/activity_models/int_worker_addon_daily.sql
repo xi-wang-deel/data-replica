@@ -16,7 +16,7 @@ with date_base as ( -- import date values for date spine
     select
         date,
         is_month_last_day_or_now
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     {% if is_incremental() %}
         where date >= (select max(reporting_date) from {{ this }})
     {% endif %}

@@ -187,7 +187,7 @@ select
     {{ dbt_utils.generate_surrogate_key(['c.contract_id', 'd.date']) }} as contract_key
 from
     contracts c
-    join {{ ref('dim_date') }} d
+    join {{ ref('int_date') }} d
         on d.date >= c.valid_from::date
         and d.date < ifnull(c.valid_to::date, dateadd(d, 1, current_date))
 

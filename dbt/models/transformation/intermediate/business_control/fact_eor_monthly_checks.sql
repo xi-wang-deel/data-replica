@@ -79,7 +79,7 @@ base_model as (
         fc.total_eor_original_amount,
         fc.total_eor_usd_amount
     from
-        {{ ref('dim_date') }} as dd
+        {{ ref('int_date') }} as dd
         left join
             invoices_contracts as fc
             on

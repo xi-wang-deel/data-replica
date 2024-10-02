@@ -41,7 +41,7 @@ with integrations as (
 calendar as (
 
     select distinct date_trunc('month', date) as date_month
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date between '2021-02-12' and current_date
 
 ),

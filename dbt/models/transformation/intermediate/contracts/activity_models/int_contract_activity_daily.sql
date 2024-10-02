@@ -16,7 +16,7 @@ with date_base as (
     select
         date,
         is_month_last_day_or_now
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where
         date <= current_date()
     {% if is_incremental() %} --noqa
@@ -109,7 +109,7 @@ active_eor_payrolls as (
         d.date,
         p.eor_contract_id
     from {{ ref('stg_deel_public__payrolls') }} as p
-        inner join {{ ref('dim_date') }} as d
+        inner join {{ ref('int_date') }} as d
             on d.date between p.start_at and p.ends_at
     where
         p.status in ('completed', 'locked', 'active')

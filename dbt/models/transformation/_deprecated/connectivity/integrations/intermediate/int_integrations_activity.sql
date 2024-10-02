@@ -16,7 +16,7 @@ with integrations as (
 
 calendar as (
     select *
-    from {{ ref('dim_date') }}
+    from {{ ref('int_date') }}
     where date between '2021-06-07' and current_date()
 ),
 

@@ -13,7 +13,7 @@ with orgs_and_dates as (
         date_trunc('month', dates.date) as month
     from
         {{ ref('base_organization') }} as organ
-        cross join {{ ref('dim_date') }} as dates
+        cross join {{ ref('int_date') }} as dates
     where
         dates.date <= current_date
 ),

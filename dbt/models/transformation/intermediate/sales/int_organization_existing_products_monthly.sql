@@ -54,7 +54,7 @@ existing_product_spine as ( -- Creates a monthly spine per org and existing prod
         products.account_id,
         dd.date as interval_month,
         products.product_category_comp
-    from {{ ref('dim_date') }} as dd,
+    from {{ ref('int_date') }} as dd,
         lateral (select distinct
             organization_id,
             account_id,

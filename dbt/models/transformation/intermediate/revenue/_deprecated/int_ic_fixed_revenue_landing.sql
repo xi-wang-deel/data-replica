@@ -30,7 +30,7 @@ contracts as (
 ),
 
 period as (
-    select distinct date_trunc('month', date) as month from {{ ref('dim_date') }}
+    select distinct date_trunc('month', date) as month from {{ ref('int_date') }}
 ),
 
 periods_charges as (
