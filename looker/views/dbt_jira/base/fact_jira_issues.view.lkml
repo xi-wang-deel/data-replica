@@ -431,11 +431,35 @@ view: fact_jira_issues {
   }
 
   dimension: all_countries_multiselect {
+    label: "All Countries Multiselect 1 & 2 Combined"
+    group_label: "All Countries Multiselect"
     type: string
     sql: ${TABLE}.all_countries_multiselect ;;
     description: "Service Desk: OSHD: All Countries Multiselect -
     label: All Countries Multiselect
     Source: JIRA  - 'customfield_10919', 'customfield_10920' -
+    Business Owner: jaafar.altell@deel.com."
+  }
+
+  dimension: all_countries_multiselect_1 {
+    label: "All Countries Multiselect 1"
+    group_label: "All Countries Multiselect"
+    type: string
+    sql: ${TABLE}.all_countries_multiselect_1 ;;
+    description: "Service Desk: OSHD: All Countries Multiselect - 1 -
+    label: All Countries Multiselect - 1
+    Source: JIRA  - 'customfield_10919'' -
+    Business Owner: jaafar.altell@deel.com."
+  }
+
+  dimension: all_countries_multiselect_2 {
+    label: "All Countries Multiselect 2"
+    group_label: "All Countries Multiselect"
+    type: string
+    sql: ${TABLE}.all_countries_multiselect_2 ;;
+    description: "Service Desk: OSHD: All Countries Multiselect - 2 -
+    label: All Countries Multiselect - 2
+    Source: JIRA  - 'customfield_10920'' -
     Business Owner: jaafar.altell@deel.com."
   }
 

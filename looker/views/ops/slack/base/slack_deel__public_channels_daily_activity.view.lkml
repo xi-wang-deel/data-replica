@@ -170,7 +170,15 @@ view: slack_deel__public_channels_daily_activity {
     group_label: "4 - Channel Details"
     type: yesno
     sql: ${TABLE}.was_active_last_30_days ;;
-    description: "This field indicates whether a public channel was active for in the last 30-day period, including the current day. If the channel was inactive for all 30 days, it is flagged as inactive for the period ('No'); otherwise, if at least one day had messages it is marked as active ('Yes')."
+    description: "This field indicates whether a public channel was active for in the last 30-day period, including the current day. If the channel was inactive for all 30 days, it is flagged as inactive for the period ('No'); otherwise, if at least one day had messages (human or automated messages) it is marked as active ('Yes')."
+  }
+
+  dimension: were_members_active_last_30_days {
+    label: "Were members Active on the last 30 days?"
+    group_label: "4 - Members Details"
+    type: yesno
+    sql: ${TABLE}.were_members_active_last_30_days ;;
+    description: "This field indicates whether members in a public channel were active for in the last 30-day period, including the current day. If the channel was inactive for all 30 days, it is flagged as inactive for the period ('No'); otherwise, if at least one day had messages it is marked as active ('Yes')."
   }
 
   dimension_group: calendar_date {
