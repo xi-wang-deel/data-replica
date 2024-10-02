@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: stg_dbt_machine_learning__eor_contract_duplicates
+    config:
+      group: eor
+    description:  |
+        This table stores flags to identify EOR Contract duplicates.
+        Results are computed and owned by the AI / Data Science Team.
+
+    columns:
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__eor_contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__contract_id") }}
+
+      - name: duplicate_original_eor_contract_id
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__duplicate_original_eor_contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__organization_id") }}
+
+      - name: is_duplicate
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__is_duplicate") }}
+
+      - name: is_or_has_duplicates
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__is_or_has_duplicates") }}
+
+      - name: sow_employee_legal_name
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__sow_employee_legal_name") }}
+
+      - name: sow_employee_legal_name_clean
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__sow_employee_legal_name_clean") }}
+
+      - name: sow_job_title
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__sow_job_title") }}
+
+      - name: sow_job_title_clean
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__sow_job_title_clean") }}
+
+      - name: worker_email
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__worker_email") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__created_at") }}
+
+      - name: deel_countersign_ea_at
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__deel_countersign_ea_at") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__saved_at") }}

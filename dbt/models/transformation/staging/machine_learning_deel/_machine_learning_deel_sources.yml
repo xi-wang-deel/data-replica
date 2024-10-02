@@ -15,3 +15,4 @@ sources:
       - name: last_month_active_contracts
       - name: all_active_contracts_org
       - name: contract_jobtitle_cleaned
+      - name: eor_duplicates

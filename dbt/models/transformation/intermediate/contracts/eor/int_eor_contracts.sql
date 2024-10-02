@@ -800,7 +800,12 @@ final as (
             as is_probable_fake_quote,
 
         -- Boolean: Is EOR Contract from a Draft Quote?
-        dq.contract_id is not null as is_quote_from_draft
+        dq.contract_id is not null as is_quote_from_draft,
+
+        -- Identify Duplicate Contracts
+        coalesce(dupes.is_duplicate, false) as is_duplicate,
+        coalesce(dupes.is_or_has_duplicates, false) as is_or_has_duplicates,
+        dupes.duplicate_original_eor_contract_id
 
     from
         -- Primary Joins
@@ -893,6 +898,8 @@ final as (
             on ec.contract_id = dq.contract_id
         left join {{ ref('int_contract_milestone_dates') }} as mile
             on ec.contract_id = mile.contract_id
+        left join {{ ref('stg_dbt_machine_learning__eor_contract_duplicates') }} as dupes
+            on ec.eor_contract_id = dupes.eor_contract_id
 
 )
 
@@ -915,6 +922,7 @@ select
     country_data_version_id,
     refund_client_method_id,
     employee_personal_id,
+    duplicate_original_eor_contract_id,
 
     -- Strings
     status,
@@ -1095,6 +1103,8 @@ select
     has_background_check,
     was_in_mass_upload,
     is_termination_executed,
+    is_duplicate,
+    is_or_has_duplicates,
 
     -- Dates
     contract_effective_date,

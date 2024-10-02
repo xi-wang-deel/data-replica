@@ -3185,3 +3185,15 @@ models:
       - name: work_arrangement_description
         description: |
           {{ doc("stg_deel_public__eor_contracts__work_arrangement_description") }}
+
+      - name: is_duplicate
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__is_duplicate") }}
+
+      - name: is_or_has_duplicates
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__is_or_has_duplicates") }}
+
+      - name: duplicate_original_eor_contract_id
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__duplicate_original_eor_contract_id") }}
