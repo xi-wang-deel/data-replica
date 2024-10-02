@@ -22,14 +22,14 @@ view: +slack_deel__public_channels_daily_activity {
 #{
 
   set: count_detail {
-    fields: [calendar_date_date, slack_channel_id, channel_name, is_cs_support_channel, organization_id, organization_name, sum_total_members_count,
+    fields: [channel_activity_date_date, slack_channel_id, channel_name, is_cs_support_channel, organization_id, organization_name, sum_total_members_count,
             sum_messages_posted_count, sum_messages_posted_by_members_count, sum_reactions_added_count,
             sum_members_who_viewed_count
     ]
   }
 
   set: sum_detail {
-    fields: [calendar_date_date, slack_channel_id, channel_name, is_cs_support_channel, organization_id, organization_name
+    fields: [channel_activity_date_date, slack_channel_id, channel_name, is_cs_support_channel, organization_id, organization_name
     ]
   }
 
@@ -52,16 +52,16 @@ view: +slack_deel__public_channels_daily_activity {
     description: "Filter to define the Dynamic Timeframe aggregation desired. To be Only used with fields indicated as Dynamic Timeframe"
   }
 
-  dimension: dynamic_timeframe_calendar_date {
+  dimension: dynamic_timeframe_activity_date {
     label: "Channel Activity Dynamic Timeframe"
     group_label: "2 - Channel Activity Timeframes"
     type: string
     sql:
     CASE
-    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${calendar_date_date})
-    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${calendar_date_week})
-    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${calendar_date_month})
-    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${calendar_date_quarter})
+    WHEN {% parameter timeframe_picker %} = 'Date' THEN to_char(${channel_activity_date_date})
+    WHEN {% parameter timeframe_picker %} = 'Week' THEN to_char(${channel_activity_date_week})
+    WHEN {% parameter timeframe_picker %} = 'Month' THEN to_char(${channel_activity_date_month})
+    WHEN {% parameter timeframe_picker %} = 'Quarter' THEN to_char(${channel_activity_date_quarter})
     END ;;
     description: "Dynamic field that allows diverse timeframes agregation for the field calendar_date. Insert the Timeframe Aggregation Filter to make it work"
   }

@@ -181,20 +181,18 @@ view: slack_deel__public_channels_daily_activity {
     description: "This field indicates whether members in a public channel were active for in the last 30-day period, including the current day. If the channel was inactive for all 30 days, it is flagged as inactive for the period ('No'); otherwise, if at least one day had messages it is marked as active ('Yes')."
   }
 
-  dimension_group: calendar_date {
+  dimension_group: channel_activity_date {
     label: "Channel Activity"
     group_label: "2 - Channel Activity Timeframes"
     type: time
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
       quarter,
       year
     ]
-    sql: ${TABLE}.calendar_date ;;
+    sql: ${TABLE}.channel_activity_date ;;
     description: "The calendar date associated with the data"
   }
 
