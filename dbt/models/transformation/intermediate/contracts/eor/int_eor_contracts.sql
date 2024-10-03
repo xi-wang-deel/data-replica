@@ -487,10 +487,10 @@ final as (
 
         -- Data Derived from Signature/Onboarding Timestamps
         iff(
-            deel_sign_sow_at is not null
-            and client_sign_sow_at is not null
-            and employee_sign_ea_at is not null
-            and deel_countersign_ea_at is not null,
+            c.eor_signed_sow_at is not null
+            and c.client_signed_at is not null
+            and c.worker_signed_at is not null
+            and c.eor_signed_ea_at is not null,
             true, false
         ) as is_fully_countersigned,
         case
