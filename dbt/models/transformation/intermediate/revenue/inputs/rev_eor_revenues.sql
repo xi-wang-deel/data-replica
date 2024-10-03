@@ -147,7 +147,7 @@ eor_invoices as (
             on eor_c.eor_contract_id = erev.eor_contract_id
         left join conversion_for_pricing_amount as cfpa
             on c.currency = cfpa.to_currency
-        left join {{ ref('dim_eors') }} as eor
+        left join {{ ref('int_eors') }} as eor
             on eor_c.eor_id = eor.eor_id
         left join {{ ref('stg_deel_public__hourly_report') }} as hr
             on inv.invoice_id = hr.invoice_id
@@ -161,7 +161,7 @@ eor_invoices as (
         inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
 
-    {{ dbt_utils.group_by(30) }} --noqa
+    group by all
 ),
 
 eor_conversion as (
@@ -192,16 +192,24 @@ eor_conversion as (
         e.has_management_line_item,
         e.has_local_collection_line_item,
         e.original_management_fee,
+        (e.original_management_fee > coalesce(
+            e.mgmt_fee_from_eor_sow,
+            e.mgmt_fee_from_eor_sow_usd * (nullif(e.mobility_management_fee, 0) / nullif(e.mobility_management_fee_usd, 0)),
+            e.mgmt_fee_from_eor_sow_usd * fx_rate
+        ))
+        and mobility_management_fee is not null as mobility_fee_charged,
         round(case
-            when
-                e.original_management_fee > e.mgmt_fee_from_eor_sow
-                and mobility_management_fee is not null then (e.original_management_fee - e.mobility_management_fee)
+            when mobility_fee_charged
+                then greatest(0, e.original_management_fee - coalesce(nullif(e.mobility_management_fee, 0), e.mobility_management_fee_usd * fx_rate))
             else e.original_management_fee
         end, 2) as management_fee,
         round(case
-            when
-                e.original_management_fee / fx_rate > e.mgmt_fee_from_eor_sow_usd
-                and mobility_management_fee is not null then (e.original_management_fee / fx_rate - e.mobility_management_fee_usd)
+            when mobility_fee_charged
+                then
+                    greatest(
+                        0,
+                        e.original_management_fee / fx_rate - coalesce(nullif(e.mobility_management_fee_usd, 0), e.mobility_management_fee / fx_rate)
+                    )
             else e.original_management_fee / fx_rate
         end, 2) as management_fee_usd,
         coalesce(e.adjustments, 0) as adjustments,
