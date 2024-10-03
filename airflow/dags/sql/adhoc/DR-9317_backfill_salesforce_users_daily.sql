@@ -9,7 +9,7 @@ insert into transformation.salesforce_deel.stg_salesforce_deel__users_daily
         from
             transformation.dbt_salesforce.sf_users_snapshot a
             -- Fill in missing dates, every date should get assigned the values of the snapshot that was active that day
-            join analytics.dbt.dim_date b
+            join analytics.utils.dim_date b
                 on b.date between a.dbt_valid_from::date and dateadd(day, -1, coalesce(dbt_valid_to::date, current_date))
         where b.date < (
             select min(stg_salesforce_deel__users_daily.partition_date)

@@ -26,7 +26,7 @@ select
     b.date
 from accounts a
     -- Join to dim_date to fill in missing dates
-    join analytics.dbt.dim_date b
+    join analytics.utils.dim_date b
         on b.date between a.valid_from_date and a.valid_to_date
 -- Only insert rows that have not been covered in the existing daily staging table
 where b.date < (
