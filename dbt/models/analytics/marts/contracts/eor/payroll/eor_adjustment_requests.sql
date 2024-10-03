@@ -15,6 +15,8 @@ with final as (
     select
         -- IDs
         ieor.adjustment_request_id,
+        ieor.adjustment_request_oid,
+        ieor.legacy_eor_adjustment_id,
         ieor.eor_contract_id,
         ieor.hourly_report_id,
         ieor.adjuster_profile_id,

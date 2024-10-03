@@ -144,6 +144,8 @@ final as (
     select
         -- IDs
         ar.adjustments_id as adjustment_request_id,
+        ar.adjustment_request_oid,
+        ar.legacy_eor_adjustment_id,
         ar.eor_contract_id,
         ar.adjuster_profile_id,
         ar.reviewer_profile_id,

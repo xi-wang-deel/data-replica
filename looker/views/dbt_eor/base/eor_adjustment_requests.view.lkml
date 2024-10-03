@@ -394,6 +394,18 @@ view: eor_adjustment_requests {
     sql: ${TABLE}."LAST_AWAITING_REVIEW_VERIFIED_AT" ;;
   }
 
+  dimension: legacy_eor_adjustment_id {
+    type: string
+    sql: ${TABLE}."LEGACY_EOR_ADJUSTMENT_ID" ;;
+    description: "Reference to migrated EOR adjustment id."
+  }
+
+  dimension: adjustment_request_oid {
+    type: string
+    sql: ${TABLE}."ADJUSTMENT_REQUEST_OID" ;;
+    description: "Unique public uuid identifier."
+  }
+
 #}
 
 #########################
@@ -402,8 +414,10 @@ view: eor_adjustment_requests {
 
 
   dimension: expense_admin_link {
+    label: "PRM/Admin Expense Link"
     type: string
-    sql: concat('https://admin.deel.network/payroll/eor/expenses/', ${adjustment_request_id}) ;;
+    sql: case when legacy_eor_adjustment_id is not null then concat('https://admin.deel.network/payroll/eor/expenses/', ${legacy_eor_adjustment_id})
+        else concat('https://prm.deel.com/verify-expenses/', ${adjustment_request_oid}) end ;;
   }
 
   dimension: is_verified_by_bop {
@@ -416,6 +430,12 @@ view: eor_adjustment_requests {
   dimension: is_expense_reclasified {
     type: yesno
     sql: IFF(${payroll_verification_status} = 'RECLASSIFIED_AS_ALLOWANCE', true, false) ;;
+  }
+
+  dimension: adjustment_source {
+    type: string
+    sql: iff(${legacy_eor_adjustment_id} is not null, 'Admin', 'PRM') ;;
+    description: "If legacy_eor_adjustment_id is not null then Admin, else PRM"
   }
 
   dimension: amount_usd_buckets {

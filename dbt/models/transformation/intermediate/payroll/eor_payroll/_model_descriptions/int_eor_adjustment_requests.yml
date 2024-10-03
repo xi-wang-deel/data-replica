@@ -13,3 +13,11 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: legacy_eor_adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__legacy_eor_adjustment_id") }}
+
+      - name: adjustment_request_oid
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__adjustment_request_oid") }}

@@ -87,3 +87,11 @@ Reference to the fixed adjustment.
 {% docs stg_deel_adjustments__adjustments__payroll_verification_status %}
 Payroll verification status for the adjustments
 {% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__legacy_eor_adjustment_id %}
+Reference to migrated EOR adjustment id.
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__adjustment_request_oid %}
+Unique public uuid identifier.
+{% enddocs %}

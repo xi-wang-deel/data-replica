@@ -17,6 +17,8 @@ with final as (
         adjustment_category_id,
         recurring_adjustment_id,
         legacy_adjustment_id,
+        legacy_eor_adjustment_id,
+        public_id as adjustment_request_oid,
         integration_id,
         fixed_adjustment_id,
         on_demand_payroll_id,

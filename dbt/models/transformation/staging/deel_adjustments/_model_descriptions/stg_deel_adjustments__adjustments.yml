@@ -98,3 +98,12 @@ models:
       - name: payroll_verification_status
         description: |
           {{ doc("stg_deel_adjustments__adjustments__payroll_verification_status") }}
+
+      - name: legacy_eor_adjustment_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__legacy_eor_adjustment_id") }}
+
+      - name: adjustment_request_oid
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__adjustment_request_oid") }}
+          
