@@ -10,28 +10,32 @@
 with final as (
     select
         -- IDs
-        equity_organization_agreement_id,
-        public_id,
-        organization_id,
-        file_id,
+        eoa.equity_organization_agreement_id,
+        eoa.public_id,
+        eoa.organization_id,
+        eoa.file_id,
 
         -- Strings
-        type,
-        status,
-        created_as_type,
-        exhibit_letter,
-        section_number,
+        eoa.type,
+        eoa.status,
+        eoa.created_as_type,
+        eoa.exhibit_letter,
+        eoa.section_number,
 
         -- Numbers
-        price_per_eor,
+        eoa.price_per_eor,
+        count(distinct eoahp.hris_profile_id) as count_hris_profiles,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        signed_at,
-        date_of_msa
+        eoa.created_at,
+        eoa.updated_at,
+        eoa.signed_at,
+        eoa.date_of_msa
 
-    from {{ ref('stg_deel_public__equity_organization_agreements') }}
+    from {{ ref('stg_deel_public__equity_organization_agreements') }} as eoa
+        left join {{ ref('stg_deel_public__equity_organization_agreements_hris_profiles') }} as eoahp
+            on eoa.equity_organization_agreement_id = eoahp.equity_organization_agreement_id
+    group by all
 )
 
 select *

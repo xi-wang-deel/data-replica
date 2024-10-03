@@ -97,3 +97,7 @@ models:
       - name: disabled_as_deel_grant_date
         description: |
           {{ doc("stg_deel_public__equity_enabled_organizations__disabled_as_deel_grant_date") }}
+
+      - name: count_hris_profiles
+        description: |
+          {{ doc("dim_equity_organization_agreements__count_hris_profiles") }}
