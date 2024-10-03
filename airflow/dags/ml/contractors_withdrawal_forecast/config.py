@@ -3,16 +3,26 @@
 ##################
 IS_RUN_MODE_FORECAST = True  # Parameters defining if we should forecast or compare vs actuals.
 FLUSH_OUTPUT = False
-IS_SAVE_TO_SNOWFLAKE = True
-AGG_COLUMN_FORCE_RUN = []
-N_TOP_ACCOUNTS = 3
+IS_SAVE_TO_SNOWFLAKE = False
 
 ###################
 ### DATA INPUTS ###
 ###################
-# or currencies - Define which aggregation are we using(financial_account or currencies)
-REQUIRED_AGG = 'financial_account'
-AGG_COLUMN = 'previous_payout_financial_account_id'  # Column used for the aggregation
+LIST_EXEC_PARAMS = [
+    {
+        'required_agg': 'payment_method_and_currency',
+        'agg_column': 'previous_payout_custom_payment_method_and_currency',
+        'agg_column_force_run': [],
+        'n_top_records': 1,
+    },
+    {
+        'required_agg': 'financial_account',
+        'agg_column': 'previous_payout_financial_account_id',
+        'agg_column_force_run': [],
+        'n_top_records': 1,
+    }
+]
+
 TARGET_COLUMN = 'sum_amount_usd'  # Target column of the forecast
 
 ############
@@ -21,6 +31,11 @@ TARGET_COLUMN = 'sum_amount_usd'  # Target column of the forecast
 VERSION_NAME = 'mvp'  # Name of the version - used for tree structure.
 DISPLAY_PLOT = False
 
+####################
+### DATA INPUTS ###
+####################
+INPUT_DB = 'analytics'
+INPUT_SCHEMA = 'treasury'
 ####################
 ### DATA OUTPUTS ###
 ####################
@@ -51,16 +66,15 @@ OUTPUT_PATH_LIST = {
 ### DATES ###
 #############
 DATE_START_TRAINING = '2023-01-01'  # Start date of the dataset
-# Filter to determine which are the financial account to forecast from
-TOP_FINANCIAL_ACCOUNT_DATE_FILTER = ('2024-06-01', '2024-07-01')
+TOP_AGG_COLUMN_DATE_FILTER = ('2024-06-01', '2024-07-01')  # Filter to determine the list of agg to forecast
 LIST_DATE_FORECAST_INTERVAL = [
-                                # ('2024-03-01', '2024-04-01'),
-                                ('2024-04-01', '2024-05-01'),
-                                # ('2024-05-01', '2024-06-01'),
-                                # ('2024-06-01', '2024-07-01'),
-                                # ('2024-07-01', '2024-08-01'),
-                                # ('2024-08-01', '2024-09-01'),
-                                # ('2024-09-01', '2024-10-01'),
-                                # ('2024-10-01', '2024-11-01'),
-                                # ('2024-11-01', '2024-12-01'),
-                               ]
+    # ('2024-03-01', '2024-04-01'),
+    # ('2024-04-01', '2024-05-01'),
+    # ('2024-05-01', '2024-06-01'),
+    # ('2024-06-01', '2024-07-01'),
+    # ('2024-07-01', '2024-08-01'),
+    # ('2024-08-01', '2024-09-01'),
+    # ('2024-09-01', '2024-10-01'),
+    ('2024-10-01', '2024-11-01'),
+    # ('2024-11-01', '2024-12-01'),
+]

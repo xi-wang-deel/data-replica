@@ -8,13 +8,11 @@ from ml.contractors_withdrawal_forecast.data_operations.data_operations_utils im
 from ml.contractors_withdrawal_forecast.contractors_forecast_model import ContractorsForecastModel
 from ml.contractors_withdrawal_forecast.utils.log.log_utils import get_logger
 from ml.contractors_withdrawal_forecast.config import (
-    REQUIRED_AGG,
     DISPLAY_PLOT,
     DATE_START_TRAINING,
-    TARGET_COLUMN,
     LIST_DATE_FORECAST_INTERVAL,
-    AGG_COLUMN_FORCE_RUN,
-    N_TOP_ACCOUNTS
+    TARGET_COLUMN,
+    LIST_EXEC_PARAMS
 )
 
 
@@ -36,97 +34,112 @@ class Train():
             snowflake_credentials=snowflake_credentials
         )
 
+    def __set_exec_params(self, exec_params: dict) -> None:
+        self.logger.info(f'Setting new exec params ({exec_params})')
+        self.data_operations_payin.set_exec_params(exec_params)
+        self.contractors_forecast_model.set_exec_params(exec_params)
+
     def run(self):
         self.logger.info('==> Starting Model Training run()')
 
-        # Load the data
-        df_payin_grouped = self.data_operations_payin.load_and_prepare_pay_in()
-
-        # Prepare the list of iteration.
-        list_agg, list_payment_cycle_scale, list_contract_type = self.data_operations_payin.get_iter_list(
-            df_payin_grouped,
-            n_top=N_TOP_ACCOUNTS
-        )
-
-        if len(AGG_COLUMN_FORCE_RUN) > 0:
-            list_agg = AGG_COLUMN_FORCE_RUN
-        else:
-            list_agg = list_agg
-
         list_errors = []
+        for exec_params in LIST_EXEC_PARAMS:
 
-        for agg_iter in list_agg:
-            df_payin_filter_grouped = self.data_operations_payin.filter_inactive_agg(df_payin_grouped, agg_iter)
+            self.logger.info(f'====== EXEC PARAMS {exec_params} ======')
+            self.__set_exec_params(exec_params)
 
-            for date_forecast_interval_tuple in LIST_DATE_FORECAST_INTERVAL:
-                date_forecast_lower_bound, date_forecast_upper_bound = date_forecast_interval_tuple
+            # Load the data
+            df_payin_grouped = self.data_operations_payin.load_and_prepare_pay_in()
 
-                for payment_cycle_scale in list_payment_cycle_scale:
+            # Prepare the list of iteration.
+            list_agg, list_payment_cycle_scale, list_contract_type = self.data_operations_payin.get_iter_list(
+                df_payin_grouped,
+                n_top=exec_params['n_top_records']
+            )
 
-                    for contract_type in list_contract_type:
-                        if contract_type == 'milestone':
-                            payment_cycle_scale = 'not_available'
+            if len(exec_params['agg_column_force_run']) > 0:
+                list_agg = exec_params['agg_column_force_run']
+            else:
+                list_agg = list_agg
 
-                        self.logger.info(
-                            f'-- Start process for date_forecast_lower_bound: {date_forecast_lower_bound}, date_forecast_upper_bound: {date_forecast_upper_bound}, agg_iter: {agg_iter}, payment_cycle_scale: {payment_cycle_scale}, contract_type: {contract_type}'  # noqa E501
-                        )
-                        # We are only training a model of the payment cycle scale monthly and contract type payg
-                        if not self.contractors_forecast_model.is_iter_to_train(payment_cycle_scale, contract_type):
-                            self.logger.info('Payment cycle scale and contract type not matching with expected filter. Continue.')  # noqa E501
-                            continue
+            list_errors = []
 
-                        df_payin_current = self.data_operations_payin.filter_current_iter(
-                            df_payin_filter_grouped,
-                            agg_iter,
-                            payment_cycle_scale,
-                            contract_type
-                        )
+            for agg_iter in list_agg:
+                df_payin_filter_grouped = self.data_operations_payin.filter_inactive_agg(df_payin_grouped, agg_iter)
 
-                        try:
-                            # Case where we want to train the model for milestone contract
+                for date_forecast_interval_tuple in LIST_DATE_FORECAST_INTERVAL:
+                    date_forecast_lower_bound, date_forecast_upper_bound = date_forecast_interval_tuple
+
+                    for payment_cycle_scale in list_payment_cycle_scale:
+
+                        for contract_type in list_contract_type:
                             if contract_type == 'milestone':
-                                df_train, df_test = split_train_and_test(
-                                    df_payin_current,
-                                    date_forecast_lower_bound,
-                                    date_forecast_upper_bound
-                                )
-                                trained_model = self.contractors_forecast_model.fit_neural_prophet_milestone(
-                                    df_train,
-                                    date_forecast_interval_tuple,
-                                    display_plot=DISPLAY_PLOT
-                                )
-                            else:  # Otherwise, we train the model for payg monthly
-                                df_payin_current = extract_payday(df_payin_current, 'created_day', TARGET_COLUMN,
-                                                                  payment_cycle_scale, DATE_START_TRAINING,
-                                                                  date_forecast_upper_bound)
-                                df_payin_current = group_payin_per_month(df_payin_current)
-                                df_train, df_test = split_train_and_test(df_payin_current, date_forecast_lower_bound,
-                                                                         date_forecast_upper_bound)
-                                trained_model = self.contractors_forecast_model.train_neural_prophet_payday(
-                                    df_train,
-                                    display_plot=DISPLAY_PLOT
-                                )
+                                payment_cycle_scale = 'not_available'
 
-                            self.contractors_forecast_model.save_model(
-                                trained_model,
-                                model_name=self.contractors_forecast_model.build_model_name(
-                                    date_forecast_lower_bound,
-                                    date_forecast_upper_bound,
-                                    REQUIRED_AGG,
-                                    agg_iter,
-                                    payment_cycle_scale,
-                                    contract_type
-                                )
-                            )
-                        except Exception as e:
                             self.logger.info(
-                                f'Error in the inference of date_forecast_lower_bound: {date_forecast_lower_bound}, date_forecast_upper_bound: {date_forecast_upper_bound}, agg_iter: {agg_iter}, payment_cycle_scale: {payment_cycle_scale}, contract_type: {contract_type}'  # noqa E501
+                                f'-- Start process for date_forecast_lower_bound: {date_forecast_lower_bound}, date_forecast_upper_bound: {date_forecast_upper_bound}, agg_iter: {agg_iter}, payment_cycle_scale: {payment_cycle_scale}, contract_type: {contract_type}'  # noqa E501
                             )
-                            self.logger.info(e)
-                            list_errors.append({'date_forecast_lower_bound': date_forecast_lower_bound,
-                                                'date_forecast_upper_bound': date_forecast_upper_bound,
-                                                'agg_iter': agg_iter,
-                                                'payment_cycle_scale': payment_cycle_scale,
-                                                'contract_type': contract_type})
+                            # We are only training a model of the payment cycle scale monthly and contract type payg
+                            if not self.contractors_forecast_model.is_iter_to_train(payment_cycle_scale, contract_type):
+                                self.logger.info('Payment cycle scale and contract type not matching with expected filter. Continue.')  # noqa E501
+                                continue
+
+                            df_payin_current = self.data_operations_payin.filter_current_iter(
+                                df_payin_filter_grouped,
+                                agg_iter,
+                                payment_cycle_scale,
+                                contract_type
+                            )
+
+                            try:
+                                # Case where we want to train the model for milestone contract
+                                if contract_type == 'milestone':
+                                    df_train, df_test = split_train_and_test(
+                                        df_payin_current,
+                                        date_forecast_lower_bound,
+                                        date_forecast_upper_bound
+                                    )
+                                    trained_model = self.contractors_forecast_model.fit_neural_prophet_milestone(
+                                        df_train,
+                                        date_forecast_interval_tuple,
+                                        display_plot=DISPLAY_PLOT
+                                    )
+                                else:  # Otherwise, we train the model for payg monthly
+                                    df_payin_current = extract_payday(df_payin_current,
+                                                                      'created_day',
+                                                                      TARGET_COLUMN,
+                                                                      payment_cycle_scale,
+                                                                      DATE_START_TRAINING,
+                                                                      date_forecast_upper_bound)
+                                    df_payin_current = group_payin_per_month(df_payin_current)
+                                    df_train, df_test = split_train_and_test(df_payin_current,
+                                                                             date_forecast_lower_bound,
+                                                                             date_forecast_upper_bound)
+                                    trained_model = self.contractors_forecast_model.train_neural_prophet_payday(
+                                        df_train,
+                                        display_plot=DISPLAY_PLOT
+                                    )
+
+                                self.contractors_forecast_model.save_model(
+                                    trained_model,
+                                    model_name=self.contractors_forecast_model.build_model_name(
+                                        date_forecast_lower_bound,
+                                        date_forecast_upper_bound,
+                                        exec_params['required_agg'],
+                                        agg_iter,
+                                        payment_cycle_scale,
+                                        contract_type
+                                    )
+                                )
+                            except Exception as e:
+                                self.logger.info(
+                                    f'Error in the inference of date_forecast_lower_bound: {date_forecast_lower_bound}, date_forecast_upper_bound: {date_forecast_upper_bound}, agg_iter: {agg_iter}, payment_cycle_scale: {payment_cycle_scale}, contract_type: {contract_type}'  # noqa E501
+                                )
+                                self.logger.info(e)
+                                list_errors.append({'date_forecast_lower_bound': date_forecast_lower_bound,
+                                                    'date_forecast_upper_bound': date_forecast_upper_bound,
+                                                    'agg_iter': agg_iter,
+                                                    'payment_cycle_scale': payment_cycle_scale,
+                                                    'contract_type': contract_type})
         self.logger.info(f'Errors in the training - number of errors: {len(list_errors)} - {list_errors}')
         self.logger.info(f' ==> End of run() -- {getrusage(RUSAGE_SELF).ru_maxrss} bytes used {getrusage(RUSAGE_SELF).ru_maxrss / 10 ** 9} GB')  # noqa E501

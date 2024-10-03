@@ -6,7 +6,7 @@ from ml.contractors_withdrawal_forecast.config_construct import (
 )
 from ml.contractors_withdrawal_forecast.queries import (
     PAY_IN_QUERY_AGG_FINANCIAL_ACCOUNT,
-    PAY_IN_QUERY_AGG_CURRENCY_AND_METHOD
+    PAY_IN_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY
 )
 
 from ml.contractors_withdrawal_forecast.utils.log.log_utils import get_logger
@@ -20,14 +20,20 @@ class DataOperationsPayin(ConfigConstruct):
 
         self.logger = get_logger()
 
+    def set_exec_params(self, exec_param: dict):
+        self.required_agg = exec_param['required_agg']
+        self.agg_column = exec_param['agg_column']
+        self.agg_column_force_run = exec_param['agg_column_force_run']
+
     def load_and_prepare_pay_in(self) -> pd.DataFrame:
         self.logger.info(' -- Start of load_and_prepare_pay_in')
         if self.required_agg == 'financial_account':
             df_payin = self.snowflake_client.query(PAY_IN_QUERY_AGG_FINANCIAL_ACCOUNT)
         else:
-            df_payin = self.snowflake_client.query(PAY_IN_QUERY_AGG_CURRENCY_AND_METHOD)
+            df_payin = self.snowflake_client.query(PAY_IN_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY)
 
         df_payin.columns = df_payin.columns.str.lower()
+        df_payin['created_date'] = pd.to_datetime(df_payin['created_date'])
         df_payin['created_day'] = df_payin['created_date'].dt.floor('d')
         df_payin['created_week'] = df_payin['created_date'].dt.floor('7D')
         df_payin['created_3day'] = df_payin['created_date'].dt.floor('3D')
@@ -40,23 +46,20 @@ class DataOperationsPayin(ConfigConstruct):
             df_payin[self.agg_column] = df_payin[self.agg_column].astype(int, errors='ignore')
         return df_payin
 
-    def __get_top_financial_account(self, df, n_top):
-        df_last_month = df[(df['created_day'] >= self.top_financial_account_date_filter[0]) & (
-                    df['created_day'] <= self.top_financial_account_date_filter[1])]
+    def __get_top_current_agg_column(self, df, n_top):
+        df_last_month = df[(df['created_day'] >= self.top_agg_column_date_filter[0]) & (
+                    df['created_day'] <= self.top_agg_column_date_filter[1])]
         return df_last_month[[self.agg_column, self.target_column]] \
             .groupby(self.agg_column, as_index=False) \
             .sum() \
             .sort_values(by=self.target_column, ascending=False) \
             .head(n_top)[self.agg_column] \
-            .astype(int) \
+            .apply(lambda val: int(val) if self.required_agg == 'financial_account' else val) \
             .to_list()
 
     def __get_list_agg(self, df_payin, n_top):
         self.logger.info(' -- Start of get_list_agg_iter')
-        if self.required_agg == 'financial_account':
-            list_agg_iter = self.__get_top_financial_account(df_payin, n_top=n_top)
-        else:
-            list_agg_iter = ['TBD']
+        list_agg_iter = self.__get_top_current_agg_column(df_payin, n_top=n_top)
 
         return list_agg_iter
 

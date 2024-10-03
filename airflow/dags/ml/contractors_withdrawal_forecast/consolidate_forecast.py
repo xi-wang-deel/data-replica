@@ -8,8 +8,9 @@ from ml.contractors_withdrawal_forecast.data_operations.data_operations_utils im
 from ml.contractors_withdrawal_forecast.utils.log.log_utils import get_logger
 from ml.contractors_withdrawal_forecast.queries import (
     PAY_OUT_QUERY_AGG_FINANCIAL_ACCOUNT,
-    PAY_OUT_QUERY_AGG_CURRENCY_AND_METHOD,
-    PAYIN_TO_PAYOUT_QUERY
+    PAY_OUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY,
+    PAYIN_TO_PAYOUT_QUERY_AGG_FINANCIAL_ACCOUNT,
+    PAYIN_TO_PAYOUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY
 )
 
 from ml.contractors_withdrawal_forecast.utils.os.os_utils import OsUtils
@@ -32,6 +33,11 @@ class ConsolidateForecast(ConfigConstruct):
         self.monthly_payout_three_day_error_file_name = 'monthly_payout_error_3d.csv'
 
         self.peak_correction_ratio = 0.7
+
+    def set_exec_params(self, exec_param: dict):
+        self.required_agg = exec_param['required_agg']
+        self.agg_column = exec_param['agg_column']
+        self.agg_column_force_run = exec_param['agg_column_force_run']
 
     def cleanup_temp_files(self, is_run_mode_forecast: bool):
         """
@@ -120,16 +126,7 @@ class ConsolidateForecast(ConfigConstruct):
         df_valley = self.__read_all_files_from_directory_to_df(path_valley)
         df_peak = self.__read_all_files_from_directory_to_df(path_peak)
         df = pd.concat([df_valley, df_peak])
-        if self.is_save_to_snowflake:
-            self.snowflake_client.write(
-                df,
-                table_name=self.output_table_monthly_payin,
-                schema=self.output_schema,
-                database=self.output_db,
-                overwrite=True
-            )
-        else:
-            df.to_csv(consolidated_path + self.daily_payin_file_name, index=False)
+        df.to_csv(consolidated_path + f'{self.required_agg}_' + self.monthly_payin_file_name, index=False)
 
     def __prepare_and_save_daily_payout(self, df, consolidated_path):
         df['date_lag'] = df['date_lag'].astype(str)
@@ -141,7 +138,7 @@ class ConsolidateForecast(ConfigConstruct):
             },
             inplace=True
         )
-        df['agg_type'] = 'financial_account'
+        df['agg_type'] = self.required_agg
         df['one_day_actual_usd'] = df['sum_one_day_actual_usd'].fillna(0)
         df['one_day_forecast_usd'] = df['one_day_forecast_usd'].astype(int)
         df['three_day_forecast_usd'] = df['three_day_forecast_usd'].astype(int)
@@ -157,25 +154,14 @@ class ConsolidateForecast(ConfigConstruct):
                 'three_day_actual_usd'
             ]
         ]
-
-        # Dump to daily
-        if self.is_save_to_snowflake:
-            self.snowflake_client.write(
-                df,
-                table_name=self.output_table_daily_payout,
-                schema=self.output_schema,
-                database=self.output_db,
-                overwrite=True
-            )
-        else:
-            df.to_csv(consolidated_path + self.daily_payout_file_name, index=False)
+        df.to_csv(consolidated_path + f'{self.required_agg}_' + self.daily_payout_file_name, index=False)
 
     def __prepare_and_save_daily_payin(self, df, consolidated_path):
         df.rename(columns={'date': 'forecast_day',
                            'forecast': 'forecast_usd',
                            'forecast_start_date': 'batch_forecast_start_date',
                            'forecast_end_date': 'batch_forecast_end_date'}, inplace=True)
-        df['agg_type'] = 'financial_account'
+        df['agg_type'] = self.required_agg
         df['forecast_usd'] = df['forecast_usd'].fillna(0).astype(int)
         df['ic_payin_forecast_id'] = df.apply(lambda row: '_'.join(
             [
@@ -192,23 +178,16 @@ class ConsolidateForecast(ConfigConstruct):
             [
                 'ic_payin_forecast_id', 'agg_type', 'agg_column', 'forecast_day', 'is_eom_peak_heuristic',
                 'payment_cycle_scale', 'contract_type', 'forecast_type', 'train_start_date', 'train_end_date',
-                'batch_forecast_start_date', 'batch_forecast_end_date', 'forecast_usd'
+                'batch_forecast_start_date', 'batch_forecast_end_date', 'forecast_usd', 'count_contract_due_next_day',
+                'average_pay_in_previous_month', 'ratio_contracts_inactive', 'average_correction_ratio_previous_month'
             ]
         ]
-        if self.is_save_to_snowflake:
-            self.snowflake_client.write(
-                df,
-                table_name=self.output_table_daily_payin,
-                schema=self.output_schema,
-                database=self.output_db,
-                overwrite=True
-            )
-        else:
-            df.to_csv(consolidated_path + self.daily_payin_file_name, index=False)
+        df.to_csv(consolidated_path + f'{self.required_agg}_' + self.daily_payin_file_name, index=False)
 
     def __read_all_files_from_directory_to_df(self, path):
         all_files = glob.glob(os.path.join(path, "*.csv"))
-        df = pd.concat((pd.read_csv(f) for f in all_files), ignore_index=True)
+        all_files_current_agg = list(filter(lambda file_name: self.required_agg in file_name, all_files))
+        df = pd.concat((pd.read_csv(f) for f in all_files_current_agg), ignore_index=True)
         return df
 
     def __compute_forecast_merged(self, line, df_number_days_eom_heuristic):
@@ -295,7 +274,12 @@ class ConsolidateForecast(ConfigConstruct):
 
     def __load_pay_in_to_pay_out(self):
         logger.info(' -- Start of __load_pay_in_to_pay_out')
-        df_payin_to_payout_density_function = self.snowflake_client.query(PAYIN_TO_PAYOUT_QUERY)
+        if self.required_agg == 'financial_account':
+            df_payin_to_payout_density_function = (
+                self.snowflake_client.query(PAYIN_TO_PAYOUT_QUERY_AGG_FINANCIAL_ACCOUNT))
+        else:
+            df_payin_to_payout_density_function = (
+                self.snowflake_client.query(PAYIN_TO_PAYOUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY))
         return df_payin_to_payout_density_function
 
     def __compute_rolling_sum_following_days(self, df_lag, date_col_name, measure_col_name, output_col_name):
@@ -337,7 +321,6 @@ class ConsolidateForecast(ConfigConstruct):
             'sum_one_day_actual_usd',
             'three_day_actual_usd'
         )
-
         self.__prepare_and_save_daily_payout(df_forecast_lag, consolidated_path)
         return df_forecast_lag
 
@@ -351,32 +334,14 @@ class ConsolidateForecast(ConfigConstruct):
         df_error_monthly_one_day = self.__compute_one_day_forecast_error(df_forecast_lag, df_actual_payout)
         df_error_monthly_three_day = self.__compute_three_day_forecast_error(df_forecast_lag, df_actual_payout)
 
-        if self.is_save_to_snowflake:
-            # Write error monthly three day to snowflake
-            self.snowflake_client.write(
-                df_error_monthly_one_day,
-                table_name=self.output_table_monthly_payout_1d,
-                schema=self.output_schema,
-                database=self.output_db,
-                overwrite=True
-            )
-            # Write error monthly three day to snowflake
-            self.snowflake_client.write(
-                df_error_monthly_three_day,
-                table_name=self.output_table_monthly_payout_3d,
-                schema=self.output_schema,
-                database=self.output_db,
-                overwrite=True
-            )
-        else:
-            df_error_monthly_one_day.to_csv(
-                self.consolidated_path + self.monthly_payout_one_day_error_file_name,
-                index=False
-            )
-            df_error_monthly_three_day.to_csv(
-                self.consolidated_path + self.monthly_payout_three_day_error_file_name,
-                index=False
-            )
+        df_error_monthly_one_day.to_csv(
+            self.consolidated_path + f'{self.required_agg}_' + self.monthly_payout_one_day_error_file_name,
+            index=False
+        )
+        df_error_monthly_three_day.to_csv(
+            self.consolidated_path + f'{self.required_agg}_' + self.monthly_payout_three_day_error_file_name,
+            index=False
+        )
 
     def __compute_one_day_forecast_error(self, df_forecast_lag, df_actual_payout):
         df_error = df_forecast_lag.merge(df_actual_payout, left_on=['agg_column', 'date_lag'],
@@ -499,7 +464,7 @@ class ConsolidateForecast(ConfigConstruct):
         if self.required_agg == 'financial_account':
             df_payout = self.snowflake_client.query(PAY_OUT_QUERY_AGG_FINANCIAL_ACCOUNT)
         else:
-            df_payout = self.snowflake_client.query(PAY_OUT_QUERY_AGG_CURRENCY_AND_METHOD)
+            df_payout = self.snowflake_client.query(PAY_OUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY)
 
         df_payout['payout_date'] = pd.to_datetime(df_payout['payout_date'])
 
@@ -515,3 +480,39 @@ class ConsolidateForecast(ConfigConstruct):
     def __filter_agg_column(self, df_daily_balance, df_forecast_lag):
         list_agg_column = df_forecast_lag['agg_column'].unique().tolist()
         return df_daily_balance[df_daily_balance['agg_column'].isin(list_agg_column)]
+
+    def __save_local_to_snowflake(self, table_name, file_name, list_exec_params, consolidated_path):
+
+        list_df = []
+        for exec_params in list_exec_params:
+            logger.info('Read file ' + consolidated_path + f'{exec_params["required_agg"]}_' + file_name)
+            df_current = pd.read_csv(consolidated_path + f'{exec_params["required_agg"]}_' + file_name)
+            df_current['agg_column'] = df_current['agg_column'].astype(str)
+            list_df.append(df_current)
+
+        df = pd.concat(list_df, ignore_index=True)
+        self.snowflake_client.write(
+            df,
+            table_name=table_name,
+            schema=self.output_schema,
+            database=self.output_db,
+            overwrite=True
+        )
+
+    def save_forecast_to_snowflake(self, list_exec_params, is_run_mode_forecast):
+        if is_run_mode_forecast:
+            consolidated_path = self.consolidated_path_without_actuals
+        else:
+            consolidated_path = self.consolidated_path_with_actuals
+        if self.is_save_to_snowflake is True:
+            logger.info('Saving forecast to snowflake - is_save_to_snowflake == True')
+            self.__save_local_to_snowflake(self.output_table_daily_payin,
+                                           self.daily_payin_file_name,
+                                           list_exec_params,
+                                           consolidated_path)
+            self.__save_local_to_snowflake(self.output_table_daily_payout,
+                                           self.daily_payout_file_name,
+                                           list_exec_params,
+                                           consolidated_path)
+        else:
+            logger.info('Not saving forecast to snowflake - is_save_to_snowflake == False')

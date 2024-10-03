@@ -157,7 +157,8 @@ class SnowflakeDBUtils():
         table_name: str,
         database: str,
         schema: str,
-        overwrite: bool = False
+        overwrite: bool = False,
+        auto_create_table: bool = True
     ) -> None:
         """
         Write a Pandas Dataframe to Snowflake using the given credentials
@@ -168,6 +169,7 @@ class SnowflakeDBUtils():
             database: Database to write to. Default is 'analytics'.
             schema: Schema inside database to write to. Default is 'dbt_machine_learning'.
             overwrite: Overwrite (replace) table if True, else append.
+            auto_create_table: Automatically create table if it doesn't exist.
             verbose: Verbosity level, set to 0 to remove any log. Default is 1.
 
         Returns:
@@ -190,7 +192,8 @@ class SnowflakeDBUtils():
                 conn=snowflake_conn,
                 df=df_data,
                 table_name=table_name.upper(),
-                auto_create_table=overwrite,
+                auto_create_table=auto_create_table,
+                overwrite=overwrite,
                 database=database.upper(),
                 schema=schema.upper()
             )

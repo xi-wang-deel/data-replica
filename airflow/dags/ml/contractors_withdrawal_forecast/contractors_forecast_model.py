@@ -38,6 +38,11 @@ class ContractorsForecastModel(ConfigConstruct):
         # Local Directory where the models will be stored
         self.relative_model_path = "model"
 
+    def set_exec_params(self, exec_param: dict):
+        self.required_agg = exec_param['required_agg']
+        self.agg_column = exec_param['agg_column']
+        self.agg_column_force_run = exec_param['agg_column_force_run']
+
     def __create_output_directory(self):
         self.logger.info(' -- Start of __create_output_directory')
         [
@@ -61,7 +66,7 @@ class ContractorsForecastModel(ConfigConstruct):
         return newframe
 
     def __get_model_from_s3(
-        self, model_name: str, s3_models_path: str, model_destination_path: str
+            self, model_name: str, s3_models_path: str, model_destination_path: str
     ) -> None:
         """
         Retrieves the ML model from S3 and store it locally to be used by
@@ -77,11 +82,14 @@ class ContractorsForecastModel(ConfigConstruct):
             None
         """
         s3_models_path = f"{s3_models_path}/{model_name}.pkl"
+        self.logger.info(f'Model path: {s3_models_path}')
+        self.logger.info(f'Model destination: {model_destination_path}')
 
         self.aws_client.from_S3_to_local(
             s3_file_path=s3_models_path,
             folder=model_destination_path
         )
+        self.logger.info('Model loaded from s3')
 
     def cleanup_temp_files(self):
         """
@@ -93,10 +101,10 @@ class ContractorsForecastModel(ConfigConstruct):
         OsUtils.remove(self.relative_model_path)
 
     def infer_neural_prophet_payday(
-        self,
-        df_payin_current,
-        model_name,
-        s3_models_path: str = None
+            self,
+            df_payin_current,
+            model_name,
+            s3_models_path: str = None
     ):
         self.logger.info(' -- Start of infer_neural_prophet_payday')
 
@@ -127,12 +135,12 @@ class ContractorsForecastModel(ConfigConstruct):
 
     # Function to infer from previously trained NeuralProphet model
     def infer_neural_prophet_milestone(
-        self,
-        df_payin_current,
-        date_forecast_lower_bound,
-        date_forecast_upper_bound,
-        model_name,
-        s3_models_path: str = None
+            self,
+            df_payin_current,
+            date_forecast_lower_bound,
+            date_forecast_upper_bound,
+            model_name,
+            s3_models_path: str = None
     ):
         self.logger.info(' -- Start of infer_neural_prophet_milestone')
 
@@ -211,10 +219,10 @@ class ContractorsForecastModel(ConfigConstruct):
         return model
 
     def __get_previous_month_threshold_filter(
-        self,
-        date_forecast_lower_bound,
-        date_forecast_upper_bound,
-        nb_months=1
+            self,
+            date_forecast_lower_bound,
+            date_forecast_upper_bound,
+            nb_months=1
     ):
         today_date = datetime.today().date()
 
@@ -235,10 +243,10 @@ class ContractorsForecastModel(ConfigConstruct):
         return filter_lower_bound, filter_upper_bound
 
     def __compute_average_pay_in_previous_month(
-        self,
-        df_current_grouped,
-        date_forecast_lower_bound,
-        date_forecast_upper_bound
+            self,
+            df_current_grouped,
+            date_forecast_lower_bound,
+            date_forecast_upper_bound
     ):
         self.logger.info(' -- Start of __compute_average_pay_in_previous_month')
         filter_lower_bound, filter_upper_bound = self.__get_previous_month_threshold_filter(
@@ -249,22 +257,23 @@ class ContractorsForecastModel(ConfigConstruct):
         df_filter = df_current_grouped[
             (df_current_grouped['created_day'] >= pd.to_datetime(filter_lower_bound))
             & (df_current_grouped['created_day'] < pd.to_datetime(filter_upper_bound))
-        ]
+            ]
         # Compute the average payment per contract
         average_last_month = (df_filter['sum_amount_usd'].sum() / df_filter['count_contract_id'].sum())
-        self.logger.info(f"Average Last Month: {average_last_month} from {df_filter['created_day'].min()} to {df_filter['created_day'].max()}")  # noqa E501
+        self.logger.info(
+            f"Average Last Month: {average_last_month} from {df_filter['created_day'].min()} to {df_filter['created_day'].max()}")  # noqa E501
         return average_last_month
 
     # Function computing the correction ratio from previous month.
     # This correction ratio is the difference between what would have been the forecast and the actuals.
     # This only applies to heuristics
     def __compute_average_correction_ratio_previous_month(
-        self,
-        df_current_grouped,
-        df_current_due_payments,
-        average_pay_in_previous_month,
-        date_forecast_lower_bound,
-        date_forecast_upper_bound
+            self,
+            df_current_grouped,
+            df_current_due_payments,
+            average_pay_in_previous_month,
+            date_forecast_lower_bound,
+            date_forecast_upper_bound
     ):
         self.logger.info(' -- Start of __compute_average_correction_ratio_previous_month')
         filter_lower_bound, filter_upper_bound = self.__get_previous_month_threshold_filter(
@@ -277,25 +286,26 @@ class ContractorsForecastModel(ConfigConstruct):
             df_current_grouped[
                 (df_current_grouped['created_day'] >= pd.to_datetime(filter_lower_bound))
                 & (df_current_grouped['created_day'] < pd.to_datetime(filter_upper_bound))
-            ]
+                ]
         )
 
         df_merge = pd.merge(df_filter, df_current_due_payments, left_on=['created_day'], right_on=['created_day'])
         df_merge['correction_ratio'] = (
-            df_merge[self.target_column] / (df_merge['count_contract_due_next_day'] * average_pay_in_previous_month)
+                df_merge[self.target_column] / (df_merge['count_contract_due_next_day'] * average_pay_in_previous_month)
         )
         average_correction_ration = df_merge['correction_ratio'].mean()
-        self.logger.info(f"Correction Ratio Last 3 Months: {average_correction_ration} from {df_filter['created_day'].min()} to {df_filter['created_day'].max()}")  # noqa E501
+        self.logger.info(
+            f"Correction Ratio Last 3 Months: {average_correction_ration} from {df_filter['created_day'].min()} to {df_filter['created_day'].max()}")  # noqa E501
         return average_correction_ration
 
     # Compute the ratio of inactive contract - only applies for payg
     def __compute_ratio_contracts_inactive(
-        self,
-        df_payin,
-        df_due_payments,
-        contract_type,
-        date_forecast_lower_bound,
-        date_forecast_upper_bound
+            self,
+            df_payin,
+            df_due_payments,
+            contract_type,
+            date_forecast_lower_bound,
+            date_forecast_upper_bound
     ):
         if contract_type != 'payg':
             self.logger.info(f"Ratio contracts inactive: 1 - contract type not applicable ({contract_type})")
@@ -309,27 +319,28 @@ class ContractorsForecastModel(ConfigConstruct):
         df_filter_payin = df_payin[
             (df_payin['created_day'] >= pd.to_datetime(filter_lower_bound))
             & (df_payin['created_day'] < pd.to_datetime(filter_upper_bound))
-        ]
+            ]
         df_filter_due_payments = df_due_payments[
             (df_due_payments['created_day'] >= pd.to_datetime(filter_lower_bound))
             & (df_due_payments['created_day'] < pd.to_datetime(filter_upper_bound))
-        ]
+            ]
 
         count_contracts_paid = df_filter_payin['count_contract_id'].sum()
         count_contracts_active = df_filter_due_payments['count_contract_due_next_day'].sum()
         ratio_contracts_inactive = count_contracts_paid / count_contracts_active
-        self.logger.info(f"Ratio contracts inactive: {ratio_contracts_inactive} from {df_filter_payin['created_day'].min()} to {df_filter_payin['created_day'].max()}")  # noqa E501
+        self.logger.info(
+            f"Ratio contracts inactive: {ratio_contracts_inactive} from {df_filter_payin['created_day'].min()} to {df_filter_payin['created_day'].max()}")  # noqa E501
         return ratio_contracts_inactive
 
     # Main function computing the forecast using the heuristic - applicable for payg and fixed (except monthly)
     def heuristic_forecast_due_payments_next_day(
-        self,
-        df_payin_current,
-        df_due_current,
-        contract_type,
-        is_peak,
-        date_forecast_lower_bound,
-        date_forecast_upper_bound
+            self,
+            df_payin_current,
+            df_due_current,
+            contract_type,
+            is_peak,
+            date_forecast_lower_bound,
+            date_forecast_upper_bound
     ):
         self.logger.info(' -- Start of heuristic_forecast_due_payments_next_day')
         average_pay_in_previous_month = self.__compute_average_pay_in_previous_month(
@@ -363,21 +374,34 @@ class ContractorsForecastModel(ConfigConstruct):
         df_filter = df_due_current[
             (df_due_current['created_day'] >= date_forecast_lower_bound)
             & (df_due_current['created_day'] < date_forecast_upper_bound)
-        ]
+            ]
 
         # Rename the columns to fit the same format as NeuralProphet - simplify the computation later
         df_filter = df_filter.rename(columns={'created_day': 'ds'})
 
         # Compute the forecast
         df_filter['yhat'] = (
-            df_filter['count_contract_due_next_day']
-            * average_pay_in_previous_month
-            * ratio_contracts_inactive
-            * average_correction_ratio_previous_month
+                df_filter['count_contract_due_next_day']
+                * average_pay_in_previous_month
+                * ratio_contracts_inactive
+                * average_correction_ratio_previous_month
         )
-        self.logger.info(f"Forecasted amount for {date_forecast_lower_bound} to {date_forecast_upper_bound}: {df_filter['yhat'].iloc[0]}.") # noqa E501
-        self.logger.info(f"Individual granularity: {df_filter['avg_payment_due_next_day'].mean()}, Total Granularity: {average_pay_in_previous_month}")  # noqa E501
-        return df_filter[['yhat', 'ds']]
+        df_filter['average_pay_in_previous_month'] = average_pay_in_previous_month
+        df_filter['ratio_contracts_inactive'] = ratio_contracts_inactive
+        df_filter['average_correction_ratio_previous_month'] = average_correction_ratio_previous_month
+        self.logger.info(f"Forecasted amount "
+                         f"for {date_forecast_lower_bound} to {date_forecast_upper_bound}:"
+                         f" {df_filter['yhat'].iloc[0]}.")
+        self.logger.info(f"Individual granularity: {df_filter['avg_payment_due_next_day'].mean()}, "
+                         f"Total Granularity: {average_pay_in_previous_month}")
+
+        return df_filter[['yhat',
+                          'ds',
+                          'count_contract_due_next_day',
+                          'average_pay_in_previous_month',
+                          'ratio_contracts_inactive',
+                          'average_correction_ratio_previous_month'
+                          ]]
 
     # Correct the forecast by setting to 0 all the negative forecast - only applicable for NeuralProphet forecasts.
     def correct_forecast(self, df_forecast):
@@ -386,21 +410,21 @@ class ContractorsForecastModel(ConfigConstruct):
 
     # Function to clean the forecast in the case where we want to forecast without actuals
     def clean_forecast_without_actuals(
-        self,
-        df_forecast,
-        agg_iter,
-        payment_cycle_scale,
-        contract_type,
-        is_peak,
-        date_start_training,
-        date_forecast_lower_bound,
-        date_forecast_upper_bound
+            self,
+            df_forecast,
+            agg_iter,
+            payment_cycle_scale,
+            contract_type,
+            is_peak,
+            date_start_training,
+            date_forecast_lower_bound,
+            date_forecast_upper_bound
     ):
         self.logger.info(' -- Start of clean_forecast_without_actuals')
         df_forecast_in_dates = (
             df_forecast[
                 (df_forecast['ds'] >= date_forecast_lower_bound) & (df_forecast['ds'] < date_forecast_upper_bound)
-            ]
+                ]
         )
         df_forecast_in_dates['is_payday'] = (
             df_forecast_in_dates['ds'].apply(lambda x: is_payday(x, payment_cycle_scale))
@@ -446,31 +470,32 @@ class ContractorsForecastModel(ConfigConstruct):
             [
                 'date', 'is_eom_peak_heuristic', 'agg_column', 'payment_cycle_scale', 'contract_type',
                 'forecast_type', 'agg_level', 'train_start_date', 'train_end_date', 'forecast_start_date',
-                'forecast_end_date', 'forecast'
+                'forecast_end_date', 'forecast', 'count_contract_due_next_day', 'average_pay_in_previous_month',
+                'ratio_contracts_inactive', 'average_correction_ratio_previous_month'
             ]
         ]
         return df_forecast_performance_agg_monthly, df_forecast_performance_daily
 
     # Function to clean the forecast in the case where we want to forecast with actuals
     def evaluate_forecast_with_actuals(
-        self,
-        df_forecast,
-        df_test,
-        agg_column,
-        payment_cycle_scale,
-        contract_type,
-        is_peak,
-        date_start_training,
-        date_forecast_lower_bound,
-        date_forecast_upper_bound,
-        display_plot=True
+            self,
+            df_forecast,
+            df_test,
+            agg_column,
+            payment_cycle_scale,
+            contract_type,
+            is_peak,
+            date_start_training,
+            date_forecast_lower_bound,
+            date_forecast_upper_bound,
+            display_plot=True
     ):
         self.logger.info(' -- Start of evaluate_forecast_with_actuals')
         # Filter to get similar dates
         df_forecast_in_dates = (
             df_forecast[
                 (df_forecast['ds'] >= date_forecast_lower_bound) & (df_forecast['ds'] < date_forecast_upper_bound)
-            ]
+                ]
         )
         df_test = df_test[:-1]
 
@@ -483,7 +508,7 @@ class ContractorsForecastModel(ConfigConstruct):
 
         # Compute relative error
         df_comparison['relative_error'] = (
-            (df_comparison['yhat_corrected'] - df_comparison['sum_amount_usd']) / df_comparison['sum_amount_usd']
+                (df_comparison['yhat_corrected'] - df_comparison['sum_amount_usd']) / df_comparison['sum_amount_usd']
         )
         df_comparison['relative_error'] = df_comparison['relative_error'].fillna(0)
         df_comparison['error'] = (df_comparison['yhat_corrected'] - df_comparison['sum_amount_usd'])
@@ -503,14 +528,18 @@ class ContractorsForecastModel(ConfigConstruct):
         mean_absolute_percentage_error = df_comparison['absolute_relative_error'].mean()
         mean_absolute_percentage_error_weighted = sum(
             df_comparison['absolute_relative_error'] * df_comparison['sum_amount_usd']) / (
-                                                              sum(df_comparison['sum_amount_usd']) + 0.0001)
+                                                          sum(df_comparison['sum_amount_usd']) + 0.0001)
 
         # Print results
         self.logger.info(
-            f'On the period {date_forecast_lower_bound} to {date_forecast_upper_bound} forecast: {total_forecast:.0f} USD actual: {total_actual:.0f} USD relative_error: {total_relative_error:.2f} %'  # noqa E501
+            f'On the period {date_forecast_lower_bound} to {date_forecast_upper_bound} '
+            f'forecast: {total_forecast:.0f} USD '
+            f'actual: {total_actual:.0f} USD relative_error: {total_relative_error:.2f} %'
         )
         self.logger.info(
-            f'MAPE: {mean_absolute_percentage_error * 100:.2f} %  Weighted MAPE: {mean_absolute_percentage_error_weighted * 100:.2f} %  MAE: {mean_absolute_error}'  # noqa E501
+            f'MAPE: {mean_absolute_percentage_error * 100:.2f} %  '
+            f'Weighted MAPE: {mean_absolute_percentage_error_weighted * 100:.2f} %  '
+            f'MAE: {mean_absolute_error}'
         )
 
         # Build performance dict
@@ -564,13 +593,13 @@ class ContractorsForecastModel(ConfigConstruct):
         return df_forecast_performance_agg_monthly, df_forecast_performance_daily
 
     def build_model_name(
-        self,
-        date_forecast_lower_bound,
-        date_forecast_upper_bound,
-        required_agg,
-        agg_iter,
-        payment_cycle_scale,
-        contract_type
+            self,
+            date_forecast_lower_bound,
+            date_forecast_upper_bound,
+            required_agg,
+            agg_iter,
+            payment_cycle_scale,
+            contract_type
     ) -> str:
         self.logger.info(' -- Start of build_model_name')
         return f'model_{self.version_name}_date_forecast_lower_bound_{date_forecast_lower_bound}_date_forecast_upper_bound_{date_forecast_upper_bound}_agg_column_{agg_iter}_payment_cycle_scale_{payment_cycle_scale}_contract_type_{contract_type}'  # noqa E501
@@ -589,14 +618,15 @@ class ContractorsForecastModel(ConfigConstruct):
             pickle.dump(model, f)
 
     def build_output_path_daily_and_monthly(
-        self,
-        agg_iter,
-        payment_cycle_scale,
-        contract_type,
-        is_peak,
-        is_run_mode_forecast,
-        date_forecast_lower_bound,
-        date_forecast_upper_bound
+            self,
+            agg_iter,
+            required_agg,
+            payment_cycle_scale,
+            contract_type,
+            is_peak,
+            is_run_mode_forecast,
+            date_forecast_lower_bound,
+            date_forecast_upper_bound
     ):
         self.logger.info(' -- Start of build_output_path_daily_and_monthly_valley')
         if is_peak:
@@ -609,15 +639,15 @@ class ContractorsForecastModel(ConfigConstruct):
             daily_path = (
                 self.daily_path_valley_without_actuals if is_run_mode_forecast else self.daily_path_valley_with_actuals
             )
-        file_name = f'forecast_type_{forecast_type}_version_{self.version_name}_agg_column_{agg_iter}_payment_cycle_scale_{payment_cycle_scale}_contract_type_{contract_type}_date_forecast_lower_bound_{date_forecast_lower_bound}_date_forecast_upper_bound_{date_forecast_upper_bound}.csv'  # noqa E501
+        file_name = f'forecast_type_{forecast_type}_version_{self.version_name}_agg_type_{required_agg}_agg_column_{agg_iter}_payment_cycle_scale_{payment_cycle_scale}_contract_type_{contract_type}_date_forecast_lower_bound_{date_forecast_lower_bound}_date_forecast_upper_bound_{date_forecast_upper_bound}.csv'  # noqa E501
         return daily_path + file_name, monthly_path + file_name
 
     def save_forecast(
-        self,
-        df_forecast_performance_daily,
-        df_forecast_performance_agg_monthly,
-        output_path_daily,
-        output_path_monthly
+            self,
+            df_forecast_performance_daily,
+            df_forecast_performance_agg_monthly,
+            output_path_daily,
+            output_path_monthly
     ):
         self.logger.info(f' -- Start of save_forecast - save in {output_path_daily} and {output_path_monthly}')
         df_forecast_performance_agg_monthly.to_csv(output_path_monthly, index=False)

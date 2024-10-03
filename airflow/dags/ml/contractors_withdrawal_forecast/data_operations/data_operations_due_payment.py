@@ -1,7 +1,10 @@
 import pandas as pd
 import numpy as np
 
-from ml.contractors_withdrawal_forecast.queries import DUE_PAYMENT_QUERY
+from ml.contractors_withdrawal_forecast.queries import (
+    DUE_PAYMENT_QUERY_AGG_FINANCIAL_ACCOUNT,
+    DUE_PAYMENT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY
+)
 from ml.contractors_withdrawal_forecast.config_construct import ConfigConstruct
 
 from ml.contractors_withdrawal_forecast.utils.log.log_utils import get_logger
@@ -14,13 +17,17 @@ class DataOperationsDuePayment(ConfigConstruct):
 
         self.logger = get_logger()
 
+    def set_exec_params(self, exec_param: dict):
+        self.required_agg = exec_param['required_agg']
+        self.agg_column = exec_param['agg_column']
+        self.agg_column_force_run = exec_param['agg_column_force_run']
+
     def load_and_prepare_due_payment(self):
         self.logger.info(' -- Start of load_and_prepare_due_payment')
         if self.required_agg == 'financial_account':
-            # df_due_payment = pd.read_csv('data/due_payments_agg_financial_account.csv')
-            df_due_payment = self.snowflake_client.query(DUE_PAYMENT_QUERY)
+            df_due_payment = self.snowflake_client.query(DUE_PAYMENT_QUERY_AGG_FINANCIAL_ACCOUNT)
         else:
-            df_due_payment = pd.read_csv('data/due_payments_agg_currencies.csv')
+            df_due_payment = self.snowflake_client.query(DUE_PAYMENT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY)
 
         df_due_payment.columns = df_due_payment.columns.str.lower()
 

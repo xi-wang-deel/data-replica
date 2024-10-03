@@ -1,9 +1,7 @@
 from ml.contractors_withdrawal_forecast.config import (
-    REQUIRED_AGG,
-    AGG_COLUMN,
     TARGET_COLUMN,
     FLUSH_OUTPUT,
-    TOP_FINANCIAL_ACCOUNT_DATE_FILTER,
+    TOP_AGG_COLUMN_DATE_FILTER,
     VERSION_NAME,
     IS_SAVE_TO_SNOWFLAKE,
     OUTPUT_DB,
@@ -19,11 +17,15 @@ from ml.contractors_withdrawal_forecast.utils.db.snowflake_db_utils import (
 
 class ConfigConstruct():
     def __init__(self, snowflake_credentials: dict):
-        self.required_agg = REQUIRED_AGG
-        self.agg_column = AGG_COLUMN
+        # self.required_agg = REQUIRED_AGG
+        # self.agg_column = AGG_COLUMN
+        self.required_agg = 'set_at_runtime'
+        self.agg_column = 'set_at_runtime'
+        self.agg_column_force_run = 'set_at_runtime'
+
         self.target_column = TARGET_COLUMN
         self.flush_output = FLUSH_OUTPUT
-        self.top_financial_account_date_filter = TOP_FINANCIAL_ACCOUNT_DATE_FILTER
+        self.top_agg_column_date_filter = TOP_AGG_COLUMN_DATE_FILTER
         self.version_name = VERSION_NAME
 
         # Snowflake parameters
