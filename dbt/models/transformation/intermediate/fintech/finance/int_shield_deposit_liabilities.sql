@@ -229,6 +229,14 @@ shield_deposit_refunds as (
         )
 ),
 
+invoice_conversion as (
+    select
+        fx_rate,
+        conversion_date,
+        to_currency
+    from {{ ref('int_forex') }}
+),
+
 unioned as (
     select
         sd.contract_id,
@@ -293,15 +301,21 @@ final as (
         -- Numerics
         u.payment_amount,
         u.amount,
+        round((u.amount / fx.fx_rate), 2) as invoice_amount_usd,
         iff(u.amount > 0, 'deposit', 'refund') as transaction_type,
         -- Booleans
         u.is_money_received_at_missing,
         -- Dates
+        coalesce(i.paid_at, i.updated_at) as invoice_conversion_date,
         to_date(u.transacted_at) as transacted_date
 
     from unioned as u
         left join invoices as i
             on u.invoice_id = i.invoice_id
+        left join invoice_conversion as fx
+            on
+                date_trunc(day, invoice_conversion_date) = fx.conversion_date
+                and u.deposit_currency = fx.to_currency
 )
 
 select *

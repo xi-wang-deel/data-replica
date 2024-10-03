@@ -11,7 +11,7 @@ models:
     columns:
       - name: payout_payslip_id
         description: |
-          {{ doc("deposit_liabilities__deposits_liability_key") }}
+          {{ doc("int_deposit_liabilities__deposits_liability_key") }}
         data_tests:
           - not_null
           - unique

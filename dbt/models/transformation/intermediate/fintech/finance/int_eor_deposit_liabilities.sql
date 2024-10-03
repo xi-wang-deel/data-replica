@@ -53,7 +53,9 @@ invoices as (
         child.currency,
         child.payment_currency,
         child.issued_at,
-        child.money_received_at
+        child.money_received_at,
+        child.paid_at,
+        child.updated_at
     from {{ ref('stg_deel_public__invoice') }} as child
         left join {{ ref('stg_deel_public__invoice') }} as parent
             on child.root_invoice_id = parent.invoice_id
@@ -232,6 +234,14 @@ missed_deposit_paid_refund as (
     group by all
 ),
 
+invoice_conversion as (
+    select
+        fx_rate,
+        conversion_date,
+        to_currency
+    from {{ ref('int_forex') }}
+),
+
 unioned as (
     select
         contract_oid,
@@ -320,17 +330,22 @@ final as (
         -- numerics
         u.payment_amount,
         u.amount,
-
+        round((u.amount / fx.fx_rate), 2) as invoice_amount_usd,
         -- booleans
         u.is_contract_refunded_off_platform,
         u.is_money_received_at_missing,
 
         -- dates
+        coalesce(i.paid_at, i.updated_at) as invoice_conversion_date,
         date_trunc(day, to_date(u.transacted_date)) as transacted_date
 
     from unioned as u
         left join invoices as i
             on u.invoice_id = i.invoice_id
+        left join invoice_conversion as fx
+            on
+                date_trunc(day, invoice_conversion_date) = fx.conversion_date
+                and deposit_currency = fx.to_currency
 )
 
 select *

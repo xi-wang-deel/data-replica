@@ -13,7 +13,9 @@ with invoices as (
         child.invoice_id,
         child.root_invoice_id as parent_invoice_id,
         child.status,
-        parent.status as parent_invoice_status
+        parent.status as parent_invoice_status,
+        child.updated_at,
+        child.paid_at
     from {{ ref('stg_deel_public__invoice') }} as child
         left join {{ ref('stg_deel_public__invoice') }} as parent
             on child.root_invoice_id = parent.invoice_id
@@ -96,6 +98,14 @@ refunds as (
         and i.refunded_invoice_type in ('GP_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
 ),
 
+invoice_conversion as (
+    select
+        fx_rate,
+        conversion_date,
+        to_currency
+    from {{ ref('int_forex') }}
+),
+
 unioned as (
     select
         contract_id,
@@ -167,17 +177,23 @@ final as (
         -- Numerics
         u.payment_amount,
         u.amount,
+        round((u.amount / fx.fx_rate), 2) as invoice_amount_usd,
         u.transaction_type,
         -- Booleans
         iff(u.transaction_type = 'deposit', u.is_money_received_at_missing, null) as is_money_received_at_missing,
         -- Dates
         -- Timestamps
+        coalesce(i.paid_at, i.updated_at) as invoice_conversion_date,
         u.transacted_date
     -- Semi-structured data
 
     from unioned as u
         left join invoices as i
             on u.invoice_id = i.invoice_id
+        left join invoice_conversion as fx
+            on
+                date_trunc(day, invoice_conversion_date) = fx.conversion_date
+                and u.deposit_currency = fx.to_currency
 )
 
 select *
