@@ -228,7 +228,10 @@ with revenue_union as (
         invoice_id,
         invoice_oid,
         contract_id,
-        37 as revenue_stream_id,
+        case
+            when revenue_product = 'plugins' then 37
+            when revenue_product = 'deel_engage' then 115
+        end as revenue_stream_id,
         null as payment_method,
         profile_id,
         team_id,
@@ -236,15 +239,15 @@ with revenue_union as (
         false as is_card_transaction,
         issued_at::date as revenue_date,
         paid_at::date as sales_revenue_date,
-        'deel_engage' as type,
+        revenue_product as type,
         currency,
-        deel_engage_fee_usd,
-        deel_engage_fee as amount_in_local_currency,
+        amount,
+        amount as amount_in_local_currency,
         fx_rate as fx_rate,
         status as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_deel_engage') }}
-    where deel_engage_fee_usd > 0
+    where amount > 0
 
     union all
 

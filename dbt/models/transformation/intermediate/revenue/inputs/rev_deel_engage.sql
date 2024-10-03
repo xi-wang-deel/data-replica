@@ -6,24 +6,23 @@
     tags = ['hourly', 'revenue']
 ) }}
 
-with conversion as (
-    select
-        conversion_date,
-        from_currency,
-        to_currency,
-        fx_rate as fx_rate_from_forex
-    from {{ ref('int_forex') }}
-),
-
-service_reports as (
+with service_reports as (
     select
         servicereports_id as report_id,
         travel_insurance_id,
         invoice_id,
-        amount as deel_engage_fee
+        case
+            when type in ('engage_monthly_subscription_fee', 'engage_plugins_subscription_fee') then 'plugins'
+            when type in ('engage_zavvy_legacy_subscription_fee', 'engage_hr_suite_subscription_fee') then 'deel_engage'
+        end as revenue_product,
+        amount
+
     from {{ ref('stg_deel_public__service_reports') }}
     where
-        type in ('engage_monthly_subscription_fee')
+        type in (
+            'engage_monthly_subscription_fee', 'engage_plugins_subscription_fee',
+            'engage_zavvy_legacy_subscription_fee', 'engage_hr_suite_subscription_fee'
+        )
         and status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
 ),
 
@@ -43,15 +42,14 @@ invoices as (
         currency_rates
     from {{ ref('stg_deel_public__invoice') }}
     where
-        status in ('pending', 'preprocessing', 'processing', 'paid', 'open', 'credited')
-        and contract_id in (-236)
-        and type in ('PAYMENT')
+        status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
+        and contract_id in (-236, -233)
+        and type in ('PAYMENT', 'ENGAGE_PLUGINS')
 ),
 
 transactions as (
     select
         transaction_id,
-        currency,
         transaction_type,
         item_id
     from {{ ref('stg_deel_public__transactions') }}
@@ -78,11 +76,9 @@ deel_engage as (
         inv.issued_at,
         inv.status,
         'USD' as currency, --service reports just works in USD
-        coalesce(inv.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as rate,
-        inv.currency_rates['risks'][tr.currency]::numeric(38, 8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as _fx_rate,
-        sr.deel_engage_fee
+        sr.revenue_product,
+        sr.amount
+
     from
         service_reports as sr
         inner join invoices as inv
@@ -111,21 +107,12 @@ final as (
         de.issued_at,
         de.status,
         de.currency,
-        'deel_engage' as type,
-        de.deel_engage_fee,
-        de.rate,
-        de.fx_risks,
-        de.fx_risk,
-        de._fx_rate,
-        c.fx_rate_from_forex,
-        iff(de.currency not like 'USD%' and de.rate = 1, c.fx_rate_from_forex, de._fx_rate) as fx_rate,
-        de.deel_engage_fee / iff(de.currency not like 'USD%' and de.rate = 1, c.fx_rate_from_forex, de._fx_rate) as deel_engage_fee_usd
+        1 as fx_rate,
+        de.revenue_product,
+        de.amount,
+        de.amount as amount_usd
     from
         deel_engage as de
-        left join conversion as c
-            on
-                de.currency = c.to_currency
-                and de.paid_at::date = c.conversion_date
 )
 
 select *
