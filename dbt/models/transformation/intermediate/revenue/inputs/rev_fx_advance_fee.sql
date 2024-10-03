@@ -6,9 +6,6 @@
     tags = ['hourly', 'revenue']
 ) }}
 
--- TODO move 0.006 do a separate table with historical values
--- 12
-
 with conversion as (
     select
         conversion_date,
@@ -18,30 +15,58 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
+org_map as (
+    select
+        date,
+        contractor_profile_id,
+        contract_id,
+        organization_id,
+        count(*) over (partition by contractor_profile_id, date) as org_count
+    from {{ ref('temp_contract_profile_org_mapping') }}
+    group by 1, 2, 3, 4
+),
+
 final as (
     select
+        -- IDs
+        {{ dbt_utils.generate_surrogate_key(['tr.transaction_id', 'om.contract_id']) }} as unique_key,
+        null as line_item_id,
         tr.transaction_id,
         tr.invoice_id,
-        tr.invoice_oid,
-        tr.profile_id,
-        tr.team_id,
-        tr.created_at,
-        tr.currency,
+        om.contract_id,
+        om.organization_id as organization_id,
+        12 as revenue_stream_id,
         a.advance_id,
-        abs(tr.amount)::float * 0.006 as rev_amount,
-        ifnull(r.currency_rates['rates'][tr.currency], 1)::numeric(38, 8) as tr_rate,
-        c.fx_rate_from_forex,
-        iff(tr.currency not like 'USD%' and tr_rate = 1, c.fx_rate_from_forex, tr_rate) as fx_rate,
-        rev_amount / fx_rate as amount_usd
+
+        -- Strings
+        tr.currency,
+        null as line_item_type,
+        null as invoice_status,
+        tr.used_psp as payment_method,
+
+        -- Numbers
+        iff(tr.currency not like 'USD%' and tr.currency_fx_rate = 1, c.fx_rate_from_forex, tr.currency_fx_rate) as fx_rate,
+        div0null(abs(tr.amount), coalesce(om.org_count, 1)) * 0.006 as amount_in_local_currency,
+        amount_in_local_currency / fx_rate as revenue_in_usd,
+
+        -- Timestamps
+        tr.created_at::date as revenue_date,
+        tr.created_at::date as sales_revenue_date
+
     from
-        {{ ref('int_transactions') }} tr
-        join {{ ref('stg_deel_public__repayments') }} r
-            on r.repayment_id = tr.repayment_id
-        join {{ ref('stg_deel_public__advances') }} a
-            on a.advance_id = r.advance_id
-        left join conversion c
-            on tr.currency = c.to_currency
-            and tr.created_at::date = c.conversion_date
+        {{ ref('int_transactions') }} as tr
+        inner join {{ ref('stg_deel_public__repayments') }} as r
+            on tr.repayment_id = r.repayment_id
+        inner join {{ ref('stg_deel_public__advances') }} as a
+            on r.advance_id = a.advance_id
+        left join conversion as c
+            on
+                tr.currency = c.to_currency
+                and tr.created_at::date = c.conversion_date
+        left join org_map as om
+            on
+                tr.created_at::date = om.date::date
+                and tr.profile_id = om.contractor_profile_id
     where
         tr.contract_id = -206
         and tr.transaction_type = 'pay_out'

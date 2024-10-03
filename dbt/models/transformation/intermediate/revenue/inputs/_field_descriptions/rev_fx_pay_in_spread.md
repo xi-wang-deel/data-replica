@@ -16,6 +16,10 @@ Transaction identifier coming from the payment statement/child invoices
 Identifier of the payment statement/parent invoice that is the source of this revenue
 {% enddocs %}
 
+{% docs rev_fx_pay_in_spread__profile_id %}
+Profile identifier linked to the invoice
+{% enddocs %}
+
 {% docs rev_fx_pay_in_spread__contract_id %}
 Contract ID that is source of this revenue stream. Important to mention that 
 we don't have the contract ID on payment statements/parent invoice, so we identify what are the 

@@ -49,7 +49,7 @@ withdrawals as (
 revenue as (
     select
         advance_id,
-        sum(amount_usd) as fx_revenue_usd
+        sum(revenue_in_usd) as fx_revenue_usd
     from {{ ref('rev_fx_advance_fee') }}
     where advance_id is not null
     group by 1

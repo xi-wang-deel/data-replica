@@ -132,6 +132,7 @@ final as (
         contract_id,
         organization_id,
         16 as revenue_stream_id,
+        profile_id,
 
         -- Strings
         currency,

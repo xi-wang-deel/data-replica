@@ -3,7 +3,8 @@
   config(
     materialized = 'view',
     schema = 'deel_revenue',
-    tags = ['hourly', 'revenue']
+    tags = ['hourly', 'revenue'],
+    enabled = false
   )
 }}
 

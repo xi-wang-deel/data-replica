@@ -5,11 +5,6 @@ models:
     config:
       group: revenue
     description: |
-      Data Owner: Kevyn Borges, GTM Analytics team
-      Slack Channel ID: C04SEHYPA85
-
-      DEV Owner: Kevyn Borges, Revenue
-
       The purpose of this model is to storage all the data revenue shifts requested by executive stakeholders
 
     columns:
