@@ -24,6 +24,12 @@ with deelhr_static as ( -- CTE to get Deel workers name, email and manager ifnor
     qualify row_number() over (partition by hp.work_email order by hp.created_at desc) = 1
 ),
 
+salesforce_products as (
+    select *
+    from {{ ref('stg_salesforce_deel__product_info') }}
+    qualify row_number() over (partition by product_name order by product_created_at asc) = 1
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['ad.uid','ad.request_created_at', 'ad.organization_id', 'credited_owner_email']) }} as unique_key,
@@ -118,7 +124,7 @@ final as (
         left join deelhr_static as hr
             on ad.credited_owner_email = hr.work_email
 
-        left join {{ ref('stg_salesforce_deel__product_info') }} as p -- needed to match the selection chosen in the front end with the product code
+        left join salesforce_products as p -- needed to match the selection chosen in the front end with the product code
             on ad.product_name_sfdc = p.product_name
 
         left join {{ ref('business_units_product_code_mapping') }} as pcm
