@@ -2,12 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_eor_experience__termination_flows
-    description: |
-      Data Owner: Charlie Verrell, Payroll Data Team
-      Slack Channel ID: C05C6K760TA
-
-      DEV Owner: EOR
-
+    config:
+      group: eor
+    description:  |
       This staging file is for preparing termination flows for downstream modelling
 
     columns:
@@ -306,3 +303,11 @@ models:
       - name: termination_is_deel_pto_confirmed
         description: |
             {{ doc("stg_deel_eor_experience__termination_flows__is_deel_pto_confirmed") }}
+
+      - name: is_pto_auto_confirmed
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__is_pto_auto_confirmed") }}
+
+      - name: pto_auto_confirmed_at
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__pto_auto_confirmed_at") }}

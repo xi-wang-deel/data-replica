@@ -106,6 +106,7 @@ with final as (
         client_documents_sent_offline,
         employee_documents_sent_offline,
         is_deel_pto_confirmed,
+        is_pto_auto_confirmed,
 
         --dates
         desired_end_date,
@@ -132,6 +133,7 @@ with final as (
         off_cycle_or_fee_and_adjustments_step__confirmed,
         confirmed_severance_time,
         notice_end,
+        pto_auto_confirmed_at,
 
         --semi structured data
         request_step__time_off_used_in_days_by_year,

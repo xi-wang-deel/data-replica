@@ -159,6 +159,7 @@ base_termination_flows as (
         termination_flows.employee_documents_sent_offline,
         termination_flows.is_deel_pto_confirmed,
         termination_flows.is_employee_sign_off_enabled_on_country,
+        termination_flows.is_pto_auto_confirmed,
 
         --dates
         termination_flows.desired_end_date,
@@ -181,6 +182,7 @@ base_termination_flows as (
         termination_flows.fee_and_adjustments_step__confirmed_at,
         termination_flows.deposit_refund_step__confirmed_at,
         termination_logs.deposit_refund_step__sent_at,
+        termination_flows.pto_auto_confirmed_at,
 
         --semi structured data
         termination_flows.request_step__time_off_used_in_days_by_year,
@@ -834,6 +836,7 @@ final as (
             when base_termination_flows.is_employee_sign_off_enabled_on_country = false then true
         end as employee_documents_sent_offline,
         base_termination_flows.is_deel_pto_confirmed,
+        base_termination_flows.is_pto_auto_confirmed,
 
         --dates
         base_termination_flows.desired_end_date,
@@ -856,6 +859,7 @@ final as (
         base_termination_flows.fee_and_adjustments_step__confirmed_at,
         base_termination_flows.deposit_refund_step__confirmed_at,
         base_termination_flows.deposit_refund_step__sent_at,
+        base_termination_flows.pto_auto_confirmed_at,
         steps_duration.last_step_confirmed_at,
         coalesce(base_termination_flows.fee_and_adjustments_step__confirmed_at, base_termination_flows.off_cycle_step__confirmed_at)
             as off_cycle_or_fee_and_adjustments_step__confirmed,

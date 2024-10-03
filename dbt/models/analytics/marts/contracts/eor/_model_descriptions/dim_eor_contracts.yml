@@ -3178,6 +3178,14 @@ models:
         description: |
           {{ doc("stg_deel_public__eor_contracts__origin") }}
 
+      - name: termination_is_pto_auto_confirmed
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__is_pto_auto_confirmed") }}
+
+      - name: termination_pto_auto_confirmed_at
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__pto_auto_confirmed_at") }}
+
       - name: work_arrangement
         description: |
           {{ doc("stg_deel_public__eor_contracts__work_arrangement") }}

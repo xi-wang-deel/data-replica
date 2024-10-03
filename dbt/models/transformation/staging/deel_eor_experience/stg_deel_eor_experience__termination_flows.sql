@@ -131,6 +131,7 @@ with final as (
         strip_null_value(employee_sign_off_data['documentsSentOffline'])::boolean as employee_documents_sent_offline,
 
         strip_null_value(employee_sign_off_data['isEmployeeSignOffEnabledOnCountry'])::boolean as is_employee_sign_off_enabled_on_country,
+        coalesce(strip_null_value(request_data['ptoAutoconfirmed'])::boolean, false) as is_pto_auto_confirmed,
 
         --dates
         desired_end_date,
@@ -188,6 +189,7 @@ with final as (
                 ] like '%\+00' then deposit_refund_data['confirmedAt'] || ':00'
             else deposit_refund_data['confirmedAt']
         end::timestamp as deposit_refund_step__confirmed_at,
+        strip_null_value(request_data['ptoAutoconfirmedAt'])::timestamp as pto_auto_confirmed_at,
 
         --semi structured data
         machine_instance,

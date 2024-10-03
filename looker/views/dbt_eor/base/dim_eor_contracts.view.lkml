@@ -1473,6 +1473,19 @@ view: dim_eor_contracts {
 
   }
 
+    dimension_group: termination_pto_auto_confirmed_at {
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    group_label: "Termination Timestamps"
+    sql: ${TABLE}.TERMINATION_PTO_AUTO_CONFIRMED_AT ;;
+
+  }
+
   dimension_group: proof_of_work_expiration {
     type: time
     timeframes: [
@@ -5608,6 +5621,13 @@ view: dim_eor_contracts {
     description: "Boolean field to mark whether the client validated the PTO amount during the termination process"
     group_label: "Termination Flags"
     sql: ${TABLE}."TERMINATION_IS_DEEL_PTO_CONFIRMED" ;;
+  }
+
+  dimension: termination_is_pto_auto_confirmed {
+    type: yesno
+    description: "Boolean indicating whether EOR resignation was auto-confirmed"
+    group_label: "Termination Flags"
+    sql: ${TABLE}."TERMINATION_IS_PTO_AUTO_CONFIRMED" ;;
   }
 
   dimension: is_quote_from_draft {

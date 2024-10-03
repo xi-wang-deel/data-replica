@@ -299,3 +299,11 @@ Indicates if client provided consent to get hired
 {% docs stg_deel_eor_experience__termination_flows__is_deel_pto_confirmed %}
 Boolean field to mark whether the client validated the PTO amount during the termination process
 {% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows__is_pto_auto_confirmed %}
+Boolean indicating whether EOR resignation was auto-confirmed
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows__pto_auto_confirmed_at %}
+Timestamp indicating when EOR resignation was auto-confirmed
+{% enddocs %}
