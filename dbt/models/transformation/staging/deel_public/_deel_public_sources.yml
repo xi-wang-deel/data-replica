@@ -332,3 +332,5 @@ sources:
       - name: contract_hourly_report_preset_events
       - name: etl_data_rows
       - name: etl_jobs
+      - name: wallet_transactions
+      - name: wallets
