@@ -1,7 +1,6 @@
 name: sync-master-s3
 on:
-  schedule:
-    - cron: '0 0 * * *'
+  workflow_dispatch: 
 permissions:
   id-token: write
   contents: read
@@ -15,6 +14,7 @@ jobs:
       SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
       SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: OUTBOUND_INTEGRATIONS
       SNOWFLAKE_PEOPLE_ANALYTICS_DB: PEOPLE_ANALYTICS
+      SNOWFLAKE_DATA_SCIENCE_DB: DATA_SCIENCE
     steps:
     - uses: actions/checkout@v3
     - uses: actions/setup-python@v4
@@ -24,21 +24,65 @@ jobs:
     - uses: ./.github/actions/get-secrets
     - uses: ./.github/actions/prod-dbt-sf-conn
 
-    - name: copy dbt and sql folders to airflow
-      id: copy-dbt-sql
-      run: | 
+    - name: pre dbt config
+      id: pre_dbt_config
+      run: |
+        touch dbt/rsa_dbt_enc_key.p8
+        chmod 777 dbt/rsa_dbt_enc_key.p8
+        echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY }}" >> dbt/rsa_dbt_enc_key.p8
+
+    - name: dbt config
+      id: dbt_config
+      env:
+        RAW_DB: RAW
+      run: |
+          sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys CC86BB64
+          sudo add-apt-repository ppa:rmescandon/yq
+          sudo apt update -y
+          sudo apt install yq -y
+          yq eval '.snowflake.outputs.transformation.threads = 12' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
+          yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i dbt/profiles.yml
+          yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
+
+    - name: post dbt config
+      id: post_dbt_config
+      run: |
         cp -a dbt/. airflow/dags/dbt/
         cp -a sql/. airflow/dags/sql/
 
-    - name: dbt packages and target
-      id: dbt_packages_and_manifest
+    - name: build dbt          
       run: |
         uv pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt
-        dbt clean --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-        dbt deps --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
-        dbt parse --project-dir airflow/dags/dbt --profiles-dir airflow/dags/dbt
+        cd airflow/dags/dbt
+        echo "Running dbt clean..."
+        dbt clean
+        echo "Running dbt deps..."
+        dbt deps                   
+        echo "Running dbt parse..." 
+        dbt parse
 
-    - name: sync DAGs and models
-      id: sync-dags-models
+    - name: set key path
+      env:
+        DBT_TARGET: /tmp/dbt_target
       run: |
-        aws s3 sync airflow/dags s3://deel-data/airflow_test_sync/dags --delete
+          sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys CC86BB64
+          sudo add-apt-repository ppa:rmescandon/yq
+          sudo apt update -y
+          sudo apt install yq -y
+          yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i airflow/dags/dbt/profiles.yml
+          yq eval '.target-path = "${{ env.DBT_TARGET }}"' -i airflow/dags/dbt/dbt_project.yml
+
+    - name: sync airflow files
+      id: sync-airflow-files
+      run: |
+        cd airflow/plugins
+        chmod -R 755 .
+        zip -r plugins.zip .
+        cd -
+        aws s3 sync airflow/dags s3://deel-data/airflow/dags --delete
+        aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow/requirements.txt"
+        aws s3 cp "airflow/startup.sh" "s3://deel-data/airflow/startup.sh"
+        aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow/plugins.zip"

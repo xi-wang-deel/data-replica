@@ -165,9 +165,6 @@ jobs:
           AWS_REGION: eu-west-1
           AWS_BUCKET: deel-data
           AWS_BUCKET_KEY_PATH: archives/adhoc_sql
-      - name: sync dags
-        run: |
-          aws s3 sync airflow/dags s3://deel-data/airflow/dags --delete
   
       - name: sync modified DAGs and models
         env:
@@ -176,17 +173,17 @@ jobs:
           if [ "${CHANGED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             for file in $CHANGED_FILES; do
               if [[ "$file" == airflow/dags/* ]]; then
-                aws s3 cp "$file" "s3://deel-data/airflow_test_sync/${file#airflow/}"
+                aws s3 cp "$file" "s3://deel-data/airflow/${file#airflow/}"
               elif [[ "$file" == dbt/* ]]; then
-                aws s3 cp "$file" "s3://deel-data/airflow_test_sync/dags/dbt/${file#dbt/}"
+                aws s3 cp "$file" "s3://deel-data/airflow/dags/dbt/${file#dbt/}"
               fi
             done
           else
             echo "Found no added or modified files"
           fi
           echo "copying the manifest and packages"
-            aws s3 cp airflow/dags/dbt/target s3://deel-data/airflow_test_sync/dags/dbt/target  --recursive
-            aws s3 cp airflow/dags/dbt/packages s3://deel-data/airflow_test_sync/dags/dbt/packages  --recursive
+            aws s3 cp airflow/dags/dbt/target s3://deel-data/airflow/dags/dbt/target  --recursive
+            aws s3 cp airflow/dags/dbt/packages s3://deel-data/airflow/dags/dbt/packages  --recursive
 
       - name: sync deleted  DAGs and models
         env:
@@ -196,28 +193,25 @@ jobs:
           if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             for file in $DELETED_FILES; do
               if [[ "$file" == airflow/* ]]; then
-                aws s3 rm "s3://deel-data/airflow_test_sync/${file#airflow/}"
+                aws s3 rm "s3://deel-data/airflow/${file#airflow/}"
               elif [[ "$file" == dbt/* ]]; then
-                aws s3 rm "s3://deel-data/airflow_test_sync/dags/dbt/${file#dbt/}"
+                aws s3 rm "s3://deel-data/airflow/dags/dbt/${file#dbt/}"
               fi
             done
           else
             echo "Found no deleted or renamed files"
           fi
 
-      - name: sync requirements.txt
-        run: |
-          aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "requirements.txt"
-          aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "startup_requirements.txt"
-          aws s3 sync airflow s3://deel-data/airflow --exclude "*" --include "startup.sh"
-      - name: zip plugins
+      - name: copy airflow files
         run: |
           cd airflow/plugins
           chmod -R 755 .
           zip -r plugins.zip .
-      - name: sync plugins.zip
-        run: |
-          aws s3 sync airflow/plugins s3://deel-data/airflow --exclude "*" --include "plugins.zip"
+          cd -
+          aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow/requirements.txt"
+          aws s3 cp "airflow/startup.sh" "s3://deel-data/airflow/startup.sh"
+          aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow/plugins.zip"
+
       - name: dbt clean
         run: |
           touch "${{ env.PRIVATE_KEY_PATH }}"
@@ -227,10 +221,6 @@ jobs:
           python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
         env:
           PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
-      - name: cat config files
-        run: |
-          cat airflow/dags/dbt/profiles.yml
-          cat airflow/dags/dbt/dbt_project.yml
 
       - name: notify slack
         id: slack
