@@ -58,7 +58,7 @@ view: rpt_sales_crediting_arr {
   }
 
   dimension: account_id {
-    hidden: yes
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.account_id ;;
     description: "SFDC Account ID for the credited organization"
@@ -76,14 +76,14 @@ view: rpt_sales_crediting_arr {
   }
 
   dimension: credited_owner_id {
-    hidden: yes
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.credited_owner_id ;;
     description: "SFDC User ID of the credited owner. Assigned Account owner at the date of the crediting event."
   }
 
   dimension: organization_id {
-    hidden: yes
+    group_label: "IDs"
     type: number
     sql: ${TABLE}.organization_id ;;
     description: "Organization ID of the credited organization"
@@ -95,7 +95,7 @@ view: rpt_sales_crediting_arr {
   }
 
   dimension: contract_id {
-    hidden: yes
+    group_label: "IDs"
     type: number
     sql: ${TABLE}.contract_id ;;
     description: "Contract ID of the credit line, when contract-related. Null if organization level."
@@ -116,7 +116,7 @@ view: rpt_sales_crediting_arr {
   }
 
   dimension: revenue_stream_id {
-    hidden: yes
+    group_label: "IDs"
     type: number
     sql: ${TABLE}.revenue_stream_id ;;
     description: "Revenue stream ID assotiated with the crediting line"
@@ -279,7 +279,6 @@ view: rpt_sales_crediting_arr {
 
   dimension: audit_file_row {
     group_label: "Crediting Details"
-    hidden: yes
     type: number
     sql: ${TABLE}.audit_file_row ;;
     description: "Describes the row in the audit file that relates to the credit row."
@@ -294,7 +293,6 @@ view: rpt_sales_crediting_arr {
 
   dimension: is_credited {
     group_label: "Booleans"
-    hidden: yes #already filtered in the refined view
     type: yesno
     sql: ${TABLE}.is_credited ;;
     description: "Defines if the credit was already paid."

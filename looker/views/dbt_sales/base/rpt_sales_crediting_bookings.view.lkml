@@ -69,7 +69,7 @@ view: rpt_sales_crediting_bookings {
   }
 
   dimension: is_credited {
-    hidden: yes
+    group_label: "Booleans"
     type: yesno
     sql: ${TABLE}.is_credited ;;
     description: "If the credit status is true and is in the primary territory, then true."
@@ -118,7 +118,7 @@ view: rpt_sales_crediting_bookings {
   }
 
   dimension: account_id {
-    hidden: yes
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.account_id ;;
     description: "SFDC Account ID for the credited organization"
@@ -129,7 +129,7 @@ view: rpt_sales_crediting_bookings {
   }
 
   dimension: organization_id {
-    hidden: yes
+    group_label: "IDs"
     type: number
     sql: ${TABLE}.organization_id ;;
     description: "Organization ID of the credited organization"
@@ -147,7 +147,7 @@ view: rpt_sales_crediting_bookings {
   }
 
   dimension: opportunity_id {
-    hidden: yes
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.opportunity_id ;;
     description: "Opportunity ID associated with the Order Form"
@@ -172,7 +172,7 @@ view: rpt_sales_crediting_bookings {
   }
 
   dimension: prepaid_contract_ids {
-    hidden: yes
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.prepaid_contract_ids ;;
     description: "Lists the prepaid contract IDs linked to the order form."
@@ -186,7 +186,7 @@ view: rpt_sales_crediting_bookings {
   }
 
   dimension: original_credited_owner_id {
-    hidden: yes
+    group_label: "IDs"
     type: string
     sql: ${TABLE}.original_credited_owner_id ;;
     description: "SFDC Id of the credit owner"
