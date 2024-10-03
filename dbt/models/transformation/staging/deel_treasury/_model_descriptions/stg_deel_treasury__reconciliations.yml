@@ -30,6 +30,10 @@ models:
         description: |
           {{ doc("deel_treasury__treasury__reconciliations__deel_platform_id") }}
 
+      - name: payments_transaction_id
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__payments_transaction_id") }}          
+
       - name: explanation
         description: |
           {{ doc("deel_treasury__treasury__reconciliations__explanation") }}
@@ -56,7 +60,7 @@ models:
 
       - name: attachment_currency
         description: |
-          {{ doc("deel_treasury__treasury__reconciliations__attachment_currency") }}
+          {{ doc("deel_treasury__treasury__reconciliations__attachment_currency") }}          
 
       - name: deel_platform_type
         description: |

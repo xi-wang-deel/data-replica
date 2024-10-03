@@ -1,0 +1,177 @@
+-- int_invoice_payments_allocation
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'fintech',
+    tags = ['hourly']
+  )
+}}
+
+with base_ipt as ( -- payment_transaction and invoice allocated amount
+    select
+        i.invoice_payments_transaction_id,
+        i.invoice_id,
+        i.payments_transaction_id,
+        i.amount as allocated_amount,
+        i.amount * bi.amount_usd / bi.amount as allocated_amount_usd,
+        sum(allocated_amount) over (partition by i.payments_transaction_id) as total_allocated_amount,
+        tr.created_at
+    from {{ ref('stg_deel_public__invoice_payments_transactions') }} as i
+        left join {{ ref('base_invoices') }} as bi
+            on i.invoice_id = bi.invoice_id
+        left join {{ ref('base_deel_payments__payment_transactions') }} as tr
+            on i.payments_transaction_id = tr.payment_transaction_id
+    where
+        i.amount is not null
+    order by i.payments_transaction_id asc
+),
+
+base_ipt_flag as ( -- classify if the payment_transaction is Invoice (1:1) or InvoicePaymentTransaction (1:many or many:many)
+    select
+        payments_transaction_id,
+        count(distinct invoice_id) as count_invoices,
+        iff(count_invoices > 1, 'InvoicePaymentTransaction', 'Invoice') as deel_platform_type,
+        iff(count_invoices > 1, 'ipt', 'for_one_invoice') as payment_transaction_type
+    from base_ipt
+    group by all
+),
+
+base_tms as (-- join TMS transaction & reconciliation
+    select
+        t.financial_transaction_id,
+        t.reconciliation_id,
+        r.deel_platform_id,
+        r.deel_platform_type,
+        t.financial_account_id,
+        r.netsuite_journal_entry_id,
+        r.payments_transaction_id,
+
+        t.provider,
+        ta.name,
+        ta.currency_code,
+        t.direction,
+
+        t.amount,
+        t.usd_amount,
+        t.fee,
+        t.fee * t.usd_amount / t.amount as usd_fee,
+        t.created_at,
+        r.created_at as reconciled_at
+
+    from
+        {{ ref('int_treasury_reconciliations') }} as r
+        left join {{ ref('int_treasury_transactions') }} as t
+            on r.reconciliation_id = t.reconciliation_id
+        left join {{ ref('int_treasury_account') }} as ta
+            on t.financial_account_id = ta.financial_account_id
+),
+
+final as ( -- join IPT (InvoicePaymentTransaction) with TMS
+    select
+        -- IDs
+        bi.invoice_payments_transaction_id,
+        bi.payments_transaction_id,
+        bi.invoice_id,
+        coalesce(bt_p.financial_transaction_id, bt_ip.financial_transaction_id, bt_i.financial_transaction_id) as financial_transaction_id,
+        coalesce(bt_p.reconciliation_id, bt_ip.reconciliation_id, bt_i.reconciliation_id) as reconciliation_id,
+        coalesce(bt_p.deel_platform_id, bt_ip.deel_platform_id, bt_i.deel_platform_id) as deel_platform_id,
+        coalesce(bt_p.financial_account_id, bt_ip.financial_account_id, bt_i.financial_account_id) as financial_account_id,
+        coalesce(bt_p.netsuite_journal_entry_id, bt_ip.netsuite_journal_entry_id, bt_i.netsuite_journal_entry_id) as netsuite_journal_entry_id,
+        -- Strings
+        bif.payment_transaction_type,
+        coalesce(bt_p.deel_platform_type, bt_ip.deel_platform_type, bt_i.deel_platform_type) as deel_platform_type,
+        coalesce(bt_p.provider, bt_ip.provider, bt_i.provider) as tms_provider,
+        coalesce(bt_p.name, bt_ip.name, bt_i.name) as financial_account_name,
+        coalesce(bt_p.currency_code, bt_ip.currency_code, bt_i.currency_code) as financial_account_currency,
+        coalesce(bt_p.direction, bt_ip.direction, bt_i.direction) as direction,
+
+        -- Numerics
+        bi.allocated_amount,
+        bi.allocated_amount_usd,
+        bi.total_allocated_amount,
+        coalesce(bt_p.amount, bt_ip.amount, bt_i.amount) as tms_amount,
+        coalesce(bt_p.fee, bt_ip.fee, bt_i.fee) as tms_fee,
+        coalesce(bt_p.usd_amount, bt_ip.usd_amount, bt_i.usd_amount) as tms_usd_amount,
+        coalesce(bt_p.usd_fee, bt_ip.usd_fee, bt_i.usd_fee) as tms_usd_fee,
+        (tms_amount + tms_fee) - bi.total_allocated_amount as to_be_allocated_amount,
+        case
+            when to_be_allocated_amount is null then 'missing_treasury_amount'
+            when to_be_allocated_amount >= -1 then 'no_issues_allocation_amount'
+            else 'issues_with_allocation_amount'
+        end as status,
+        -- Booleans
+        -- Dates
+        -- Timestamps
+        bi.created_at,
+        coalesce(bt_p.created_at, bt_ip.created_at, bt_i.created_at) as tms_created_at,
+        coalesce(bt_p.reconciled_at, bt_ip.reconciled_at, bt_i.reconciled_at) as tms_reconciled_at
+
+    -- Semi-structured data
+
+    from base_ipt as bi
+        left join base_ipt_flag as bif
+            on bi.payments_transaction_id = bif.payments_transaction_id
+        /*
+        The IPT can be joined using three different formats:
+        1.	bt_p: for a many-to-many relationship, when deel_platform_type = 'InvoicePaymentTransaction'.
+        2.1. bt_ip: for a 1:1 join, using the IPT payments_transaction_id as the key.
+        2.2. bt_i: for a 1:1 join, using the TMS deel_platform_id as the key.
+            The bt_ip format (2.1) was introduced in 2024 and is more reliable, taking priority over the bt_i format (2.2).
+            There may be some overlap between 2.1 and 2.2 for certain transactions, which is why null checks for bt_ip.payments_transaction_id were included.
+        */
+        left join base_tms as bt_p
+            on
+                bi.payments_transaction_id = bt_p.deel_platform_id
+                and bif.deel_platform_type = bt_p.deel_platform_type
+                and bt_p.deel_platform_type = 'InvoicePaymentTransaction'
+        left join base_tms as bt_ip
+            on
+                bi.payments_transaction_id = bt_ip.payments_transaction_id
+                and bt_ip.deel_platform_type = 'Invoice'
+                and bif.deel_platform_type = bt_ip.deel_platform_type
+        left join base_tms as bt_i
+            on
+                bi.invoice_id = bt_i.deel_platform_id
+                and bt_i.deel_platform_type = 'Invoice'
+                and bif.deel_platform_type = bt_i.deel_platform_type
+                and bt_ip.payments_transaction_id is null
+)
+
+select
+    {{ dbt_utils.generate_surrogate_key(['invoice_payments_transaction_id' , 'financial_transaction_id']) }} as unique_key,
+    -- IDs
+    invoice_payments_transaction_id,
+    payments_transaction_id,
+    invoice_id,
+    financial_transaction_id,
+    reconciliation_id,
+    deel_platform_id,
+    financial_account_id,
+    netsuite_journal_entry_id,
+    -- Strings
+    status,
+    payment_transaction_type,
+    deel_platform_type,
+    tms_provider,
+    financial_account_name,
+    financial_account_currency,
+    direction,
+    -- Numerics
+    allocated_amount,
+    allocated_amount_usd,
+    total_allocated_amount,
+    tms_amount,
+    tms_fee,
+    tms_usd_amount,
+    tms_usd_fee,
+    to_be_allocated_amount,
+    -- Booleans
+    -- Dates
+    -- Timestamps
+    created_at,
+    tms_created_at,
+    tms_reconciled_at
+
+    -- Semi-structured data
+from final

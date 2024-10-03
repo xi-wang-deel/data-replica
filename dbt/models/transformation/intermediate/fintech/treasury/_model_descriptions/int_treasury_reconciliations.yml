@@ -24,6 +24,10 @@ models:
         description: |
           {{ doc("treasury_int_treasury_reconciliations__receiver_id") }}
 
+      - name: payments_transaction_id
+        description: |
+          {{ doc("deel_treasury__treasury__reconciliations__payments_transaction_id") }}          
+
       - name: explanation
         description: |
           {{ doc("treasury_int_treasury_reconciliations__explanation") }}

@@ -8,6 +8,10 @@
 External Financial Account
 {% enddocs %}
 
+{% docs deel_treasury__treasury__reconciliations__payments_transaction_id %}
+Unique identifier for the Payments Transaction
+{% enddocs %}
+
 {% docs deel_treasury__treasury__reconciliations__receiver_id %}
 
 {% enddocs %}

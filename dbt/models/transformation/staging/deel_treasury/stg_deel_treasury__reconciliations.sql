@@ -17,6 +17,7 @@ with final as (
         netsuitejournalentryid as netsuite_journal_entry_id,
         deelplatformid as deel_platform_id,
         reconciled_by as reconciled_by_id,
+        conditions['paymentTransaction']['lastState']['id']::string as payments_transaction_id,
         -- Strings
         explanation,
         type,

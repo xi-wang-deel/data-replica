@@ -14,6 +14,7 @@ select
     r.receiver_id,
     r.deel_platform_id,
     r.netsuite_journal_entry_id,
+    r.payments_transaction_id,
     -- Strings
     u.email as reconciled_by,
     r.explanation,
