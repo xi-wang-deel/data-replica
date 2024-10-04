@@ -1,22 +1,19 @@
-from setuptools import setup
+from setuptools import setup, find_packages
 
 setup(
-    name='data',
-    version='0.1',
-    packages=['orchestration', 'orchestration.utils', 'orchestration.dbt_cd', 'orchestration.dbt_cd.clean_dbt_test',
-              'orchestration.dbt_test', 'orchestration.sql_lint', 'orchestration.adhoc_sql',
-              'orchestration.looker_test'],
-    url='',
-    license='',
-    author='elijahevans',
-    author_email='',
-    description='',
+    name="data",
+    version="0.1",
+    packages=find_packages(),
+    author="Data Platform",
+    author_email="data-platform@deel.com ",
+    description="Data Platform packages",
     install_requires=[
-        'colorama',
+        "colorama",
     ],
     entry_points={
-        'console_scripts': [
-            'run_local_tests=orchestration.local_test_suite.run_local_tests:main',
+        "console_scripts": [
+            "run_local_tests=orchestration.local_test_suite.run_local_tests:main",
+            "run_dbt_nodes=orchestration.run_dbt_nodes_pkg.run_dbt_nodes:main",
         ],
     },
 )
