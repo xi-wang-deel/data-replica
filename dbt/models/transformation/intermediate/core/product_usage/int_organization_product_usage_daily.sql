@@ -166,7 +166,7 @@ ic__ic_contracts_cte1 as ( -- final calculation for IC Contracts product metrics
         'pct_active_ic_contracts' as output_metric_name,
         ic_contracts_active as input_metric_1,
         total_contracts_active as input_metric_2,
-        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        round(input_metric_1 / nullif(input_metric_2, 0), 4) as output_metric,
         case
             when output_metric > 0 then 'adopted'
             else 'no_adoption'
@@ -672,7 +672,7 @@ deel_ai__conversations__cte1 as (
     select
         acc.date,
         acc.organization_id::string as organization_id,
-        'ai' as feature_category,
+        'connectivity' as feature_category,
         'deel_ai' as feature_name,
         'count_deel_ai_conversations_last_30_days' as input_metric_1_name,
         'orgs_active' as input_metric_2_name,
@@ -702,7 +702,7 @@ integrations__integration_categories__count_active_orgs__cte1 as (
     select
         acc.date,
         acc.organization_id::string as organization_id,
-        'integrations' as feature_category,
+        'connectivity' as feature_category,
         integration_features.feature_name,
         integration_features.metric_name as input_metric_1_name,
         'orgs_active' as input_metric_2_name,
@@ -735,7 +735,7 @@ api__api_requests__cte1 as (
     select
         acc.date,
         acc.organization_id::string as organization_id,
-        'api' as feature_category,
+        'connectivity' as feature_category,
         'api_requests' as feature_name,
         'count_active_api_adopted_org' as input_metric_1_name,
         'orgs_active' as input_metric_2_name,
@@ -1230,7 +1230,7 @@ ai__misclassification_assessments_cte as ( -- final calculation for AI Misclassi
     select
         acc.date,
         acc.organization_id,
-        'ai' as feature_category,
+        'contracts' as feature_category,
         'misclassification_assessment' as feature_name,
         'count_hris_profiles_w_misclassification_assessment_365d' as input_metric_1_name,
         'hris_profiles_w_ic_contracts_active' as input_metric_2_name,
@@ -1511,7 +1511,7 @@ contractors__mass_line_item_uploads__cte1 as (
     select
         acc.date,
         acc.organization_id::string as organization_id,
-        'contractors' as feature_category,
+        'contracts' as feature_category,
         'mass_line_item_uploads' as feature_name,
         'count_orgs_w_mass_line_item_uploads_30d' as input_metric_1_name,
         'count_orgs_w_active_ic_contracts' as input_metric_2_name,
