@@ -481,112 +481,72 @@
 
 - name: hrx_swat__resignation_breaches
   owner: ops
-  type: send_query_results_loop
+  type: query_output_to_message
   schedule_interval: '0 7,19 * * 1-5'
   channel: C07L3SGU90S
-  message: |
-     Heads-up for this user regarding the following:
-     * Heads up Type: Admin breach
-     * Breach Description: Off-boarding Breach
-     * Link to the case: Details about the case are in the file below
-
+  message: None
   query_path: alert_queries/ops/hrx_swat__resignation_breaches.sql
   slack_users_column: slack_user_id
 
 - name: hrx_swat__onboarding_breaches
   owner: ops
-  type: send_query_results_loop
+  type: query_output_to_message
   schedule_interval: '0 7,19 * * 1-5'
   channel: C07L3SGU90S
-  message: |
-     Heads-up for this user regarding the following:
-     * Heads up Type: Admin breach
-     * Breach Description: Onboarding Breach
-     * Link to the case: Details about the case are in the file below
-
+  message: None
   query_path: alert_queries/ops/hrx_swat__onboarding_breaches.sql
   slack_users_column: slack_user_id
 
 - name: hrx_swat__info_and_docs_change_breaches
   owner: ops
-  type: send_query_results_loop
+  type: query_output_to_message
   schedule_interval: '0 7,19 * * 1-5'
   channel: C07L3SGU90S
-  message: |
-     Heads-up for this user regarding the following:
-     * Heads up Type: Admin breach
-     * Breach Description: Change request
-     * Link to the case: Details about the case are in the file below
-
+  message: None
   query_path: alert_queries/ops/hrx_swat__info_and_docs_change_breaches.sql
   slack_users_column: slack_user_id
 
 - name: hrx_swat__fastlane
   owner: ops
-  type: send_query_results_loop
+  type: query_output_to_message
   schedule_interval: '0 7,19 * * 1-5'
   channel: C07L3SGU90S
-  message: |
-     Heads-up for this user regarding the following:
-     * Heads up Type: Jira breach
-     * Breach Description: Fastlane ticket - Passed the 24hour mark, please action and resolve
-     * Link to the case: Details about the case are in the file below
-
+  message: None
   query_path: alert_queries/ops/hrx_swat__fastlane.sql
   slack_users_column: slack_user_id
 
 - name: hrx_swat__frt_breaches
   owner: ops
-  type: send_query_results_loop
+  type: query_output_to_message
   schedule_interval: '0 7,19 * * 1-5'
   channel: C07L3SGU90S
-  message: |
-     Heads-up for this user regarding the following:
-     * Heads up Type: Zendesk breach
-     * Breach Description: FRT Breach - Please action
-     * Link to the case: Details about the case are in the file below
-
+  message: None
   query_path: alert_queries/ops/hrx_swat__frt_breaches.sql
   slack_users_column: slack_user_id
 
 - name: hrx_swat__nrt_breaches
   owner: ops
-  type: send_query_results_loop
+  type: query_output_to_message
   schedule_interval: '0 7,19 * * 1-5'
   channel: C07L3SGU90S
-  message: |
-     Heads-up for this user regarding the following:
-     * Heads up Type: Zendesk breach
-     * Breach Description: NRT Breach - Please action
-     * Link to the case: Details about the case are in the file below
-
+  message: None
   query_path: alert_queries/ops/hrx_swat__nrt_breaches.sql
   slack_users_column: slack_user_id
 
 - name: hrx_swat__tpt_breaches
   owner: ops
-  type: send_query_results_loop
+  type: query_output_to_message
   schedule_interval: '0 7,19 * * 1-5'
   channel: C07L3SGU90S
-  message: |
-    Heads-up for this user regarding the following:
-    * Heads up Type: Jira breach
-    * Breach Description: TPT Breach - Please action & resolve the ticket
-    * Link to the case: Details about the case are in the file below
-
+  message: None
   query_path: alert_queries/ops/hrx_swat__tpt_breaches.sql
   slack_users_column: slack_user_id
 
 - name: hrx_swat__trt_breaches
   owner: ops
-  type: send_query_results_loop
+  type: query_output_to_message
   schedule_interval: '0 7,19 * * 1-5'
   channel: C07L3SGU90S
-  message: |
-     Heads-up for this user regarding the following:
-     * Heads up Type: Zendesk breach
-     * Breach Description: TRT Breach/Aged ticket - Please close or create an outbound and merge
-     * Link to the case: Details about the case are in the file below
-
+  message: None
   query_path: alert_queries/ops/hrx_swat__trt_breaches.sql
   slack_users_column: slack_user_id

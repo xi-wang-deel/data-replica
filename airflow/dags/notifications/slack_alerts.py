@@ -3,9 +3,9 @@ from airflow.operators.python_operator import BranchPythonOperator
 from airflow.utils.dag_parsing_context import get_parsing_context
 from dag_owners.owners import get_owner
 from datetime import timedelta, datetime
-from deel_custom_packages.utils.airflow_utils import log
+from deel_custom_packages.utils.airflow_utils import log, is_prod
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
-from deel_custom_packages.utils.slack_utils import slack, SlackFormatter
+from deel_custom_packages.utils.slack_utils import slack, SlackFormatter, TEST_SLACK_CHANNEL
 from deel_custom_packages.utils.snowflake_utils import execute_query
 import os
 import subprocess
@@ -149,7 +149,7 @@ for alert in alert_configs:
                         )
             elif alert_type == "query_output_to_message":
                 if query_results:
-                    results = list(query_results[0].values())
+                    results = [list(d.values())[0] for d in query_results]
                     for result in results:
                         slack.send_message(message=result, channel=channel, context=context)
                 else:
@@ -187,7 +187,7 @@ for alert in alert_configs:
         t_send_alert = send_slack_alert(
             alert_type=alert["type"],
             comment=alert["message"],
-            channel=alert["channel"],
+            channel=alert["channel"] if is_prod() else TEST_SLACK_CHANNEL,
             tagged_users=alert.get("slack_users_column"),
             file_name=alert["name"]
         )

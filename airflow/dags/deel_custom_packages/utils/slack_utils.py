@@ -19,6 +19,9 @@ import uuid
 import requests
 
 
+TEST_SLACK_CHANNEL = "C06E8Q1SF1R"  # test-airflow-alert
+
+
 class SlackMessages:
     """
     Class for all the alerts and messages types we send to slack.
@@ -27,7 +30,7 @@ class SlackMessages:
         self.default_api_conn = "slack_conn_api"
         self.token = Secrets.get_secret("SLACK_AIRFLOW_TOKEN")
         self.is_prod = Variable.get("is_prod", "false").lower() == "true"
-        self.default_channel = "C02CWS21V5G" if self.is_prod else "C06E8Q1SF1R"  # airflow -prod test-airflow-alert -dev
+        self.default_channel = "C02CWS21V5G" if self.is_prod else TEST_SLACK_CHANNEL  # airflow -prod
 
     def send_message(self, message: str, context:  Dict[str, Any], channel: str = None, kwargs: Dict = {}):
         """
@@ -275,7 +278,7 @@ class SlackMessages:
         dbt_target = os.getenv("DBT_TARGET_PATH")
         ti = context["task_instance"]
         log_url = context.get("dag_run").get_task_instance(ti.task_id).log_url
-        channel = "C06BXR86VJ7" if self.is_prod else "C06E8Q1SF1R"  # data-pipeline-error-alerts
+        channel = "C06BXR86VJ7" if self.is_prod else TEST_SLACK_CHANNEL  # data-pipeline-error-alerts
         msg = (
             f"The DAG *_{ti.dag_id}_* failed!\n"
             f"Task: *_{ti.task_id}_*\n"
