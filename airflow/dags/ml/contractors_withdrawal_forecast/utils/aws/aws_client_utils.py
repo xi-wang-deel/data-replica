@@ -1,4 +1,5 @@
 import os
+import re
 
 import boto3
 import botocore
@@ -30,6 +31,27 @@ class AwsClientUtils:
         self.aws_session = boto3.session.Session(region_name=self.aws_region)
         self.s3_client = self.get_s3_client()
 
+    def __get_split_s3_path(self, s3_file_path: str) -> tuple[str, str, str]:
+        """
+        Decompose an S3 file path into bucket, file key and document name
+
+        Args:
+            s3_file_path: A string containing S3 full file path
+
+        Returns:
+            (bucket_name, file_key, file_name): A tuple containing bucket name, file key
+                                                and file name in this order.
+        """
+
+        split_s3_file_path = re.sub("([S|s])3://", "", s3_file_path)
+        split_s3_file_path = split_s3_file_path.split("/")
+
+        return (
+            split_s3_file_path[0],
+            "/".join(split_s3_file_path[1:]),
+            split_s3_file_path[-1]
+        )
+
     def get_s3_client(self) -> botocore.client.BaseClient:
         """
         Initialize and return standard S3 client.
@@ -57,12 +79,8 @@ class AwsClientUtils:
             folder: Target folder to store files after downloading
             overwrite_if_exists: If True, overwrite target files when exists.
         """
-
-        splited_s3_file_path = s3_file_path.lower().replace("s3://", "")
-        splited_s3_file_path = splited_s3_file_path.split("/")
-
-        bucket_name, file_key, document_name = (
-            splited_s3_file_path[0], "/".join(splited_s3_file_path[1:]), splited_s3_file_path[-1]
+        bucket_name, file_key, document_name = self.__get_split_s3_path(
+            s3_file_path=s3_file_path
         )
 
         file_path = os.path.join(folder, document_name)
@@ -78,6 +96,31 @@ class AwsClientUtils:
             target_file.write(s3_content)
 
         return open(file_path, "rb")
+
+    def from_local_to_s3(
+        self,
+        local_file_path: str,
+        s3_file_path: str
+    ) -> None:
+        """
+        Uploads local files to S3
+
+        Args:
+            local_file_path: A string containing the local file path
+            s3_file_path: A string containing the target S3 file path
+
+        Returns:
+            None
+        """
+        bucket_name, file_key, file_name = self.__get_split_s3_path(
+            s3_file_path=s3_file_path
+        )
+
+        self.s3_client.upload_file(
+            local_file_path,
+            bucket_name,
+            file_key
+        )
 
     def get_s3_object_reader(self, key, bucket):
         try:

@@ -604,18 +604,40 @@ class ContractorsForecastModel(ConfigConstruct):
         self.logger.info(' -- Start of build_model_name')
         return f'model_{self.version_name}_date_forecast_lower_bound_{date_forecast_lower_bound}_date_forecast_upper_bound_{date_forecast_upper_bound}_agg_column_{agg_iter}_payment_cycle_scale_{payment_cycle_scale}_contract_type_{contract_type}'  # noqa E501
 
-    def save_model(self, model, model_name: str):
+    def save_model(
+        self,
+        model,
+        model_name: str,
+        s3_models_path: str = None
+    ):
         self.logger.info(' -- Start of save_model')
         model.history = 0
         model.history_dates = 0
         model.stan_backend = None
 
         if not os.path.exists("model/"):
+            self.logger.info("Creating local models directory")
             os.mkdir("model/")
 
+        local_model_path = f"model/{model_name}.pkl"
+
+        self.logger.info(f"Saving model locally at {local_model_path}")
         with open(f'model/{model_name}.pkl', "wb") as f:
             # dump information to that file
             pickle.dump(model, f)
+
+        if s3_models_path:
+            s3_model_path = f"{s3_models_path}/{model_name}.pkl"
+
+            self.logger.info(f'Moving Model from {local_model_path} to {s3_model_path}.')
+
+            self.aws_client.from_local_to_s3(
+                local_file_path=local_model_path,
+                s3_file_path=s3_model_path
+            )
+
+            self.logger.info("Removing local files after successfully upload.")
+            OsUtils.remove_file(path=local_model_path)
 
     def build_output_path_daily_and_monthly(
             self,

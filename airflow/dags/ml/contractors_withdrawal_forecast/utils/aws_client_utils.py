@@ -57,11 +57,11 @@ class AwsClientUtils:
             overwrite_if_exists: If True, overwrite target files when exists.
         """
 
-        splited_s3_file_path = s3_file_path.lower().replace("s3://", "")
-        splited_s3_file_path = splited_s3_file_path.split("/")
+        split_s3_file_path = s3_file_path.lower().replace("s3://", "")
+        split_s3_file_path = split_s3_file_path.split("/")
 
         bucket_name, file_key, document_name = (
-            splited_s3_file_path[0], "/".join(splited_s3_file_path[1:]), splited_s3_file_path[-1]
+            split_s3_file_path[0], "/".join(split_s3_file_path[1:]), split_s3_file_path[-1]
         )
 
         file_path = os.path.join(folder, document_name)

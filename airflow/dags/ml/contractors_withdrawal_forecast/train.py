@@ -21,10 +21,12 @@ class Train():
     Contractors Withdrawal Forecast model training class.
     """
 
-    def __init__(self, snowflake_credentials: dict) -> None:
+    def __init__(self, snowflake_credentials: dict, s3_models_path: str = None) -> None:
         self.snowflake_credentials = snowflake_credentials
 
         self.logger = get_logger()
+
+        self.s3_models_path = s3_models_path
 
         # Build the data operation class, supporting on data wrangling
         self.data_operations_payin = DataOperationsPayin(
@@ -129,7 +131,8 @@ class Train():
                                         agg_iter,
                                         payment_cycle_scale,
                                         contract_type
-                                    )
+                                    ),
+                                    s3_models_path=self.s3_models_path
                                 )
                             except Exception as e:
                                 self.logger.info(

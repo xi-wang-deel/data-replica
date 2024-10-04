@@ -19,6 +19,8 @@ dag_default_args = {
 
 tags = ["data_science", "ml"]
 
+requirements = ["neuralprophet==0.9.0"]
+
 
 def get_snowflake_credentials():
     """

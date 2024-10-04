@@ -4,7 +4,7 @@ from airflow.decorators import dag, task
 
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
-from ml.config import dag_default_args, tags
+from ml.config import dag_default_args, tags, requirements
 
 
 @dag(
@@ -20,7 +20,7 @@ def main():
         logging.info("Staring ML Model Infer Workflow")
 
     @task.virtualenv(
-        requirements="ml_requirements.txt",
+        requirements=requirements,
         system_site_packages=True
     )
     def infer():
