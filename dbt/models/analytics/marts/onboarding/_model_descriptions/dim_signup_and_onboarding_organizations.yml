@@ -198,4 +198,4 @@ models:
 
       - name: is_onboarded_using_new_framework
         description: |
-          {{ doc("int_organization_onboarding_steps__is_new_setup_basics_onboarding") }}
+          {{ doc("int_organization_onboarding_steps__is_new_basic_set_up_onboarding") }}

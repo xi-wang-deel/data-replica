@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: int_organization_onboarding_steps
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
       Dev Owner: Rafael Sobrinho
 
       This table is for storing organization onboarding steps
@@ -47,6 +47,6 @@ models:
         description: |
           {{ doc("int_organization_onboarding_steps__is_new_deel_hr_onboarding") }}
 
-      - name: is_new_setup_basics_onboarding
+      - name: is_new_basic_set_up_onboarding
         description: |
-          {{ doc("int_organization_onboarding_steps__is_new_setup_basics_onboarding") }}
+          {{ doc("int_organization_onboarding_steps__is_new_basic_set_up_onboarding") }}

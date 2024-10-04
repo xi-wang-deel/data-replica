@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: weekly_onboarding_and_activation_metrics
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
-      Dev Owner: None
-
       Table description: This table captures the number of manual screenings per active contractor per month
 
     columns:

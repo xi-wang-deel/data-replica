@@ -2,11 +2,10 @@ version: 2
 
 models:
   - name: dim_signup_and_onboarding_organization_steps
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-      Slack Channel ID: C05B5SLE8CX
       Dev Owner: Rafael Sobrinho
-
       dimensional model which tracks current and previous historical onboarding steps for each organization
 
     columns:
@@ -73,6 +72,6 @@ models:
         description: |
           {{ doc("int_organization_onboarding_steps__is_new_deel_hr_onboarding") }}
 
-      - name: is_new_setup_basics_onboarding
+      - name: is_new_basic_set_up_onboarding
         description: |
-          {{ doc("int_organization_onboarding_steps__is_new_setup_basics_onboarding") }}
+          {{ doc("int_organization_onboarding_steps__is_new_basic_set_up_onboarding") }}
