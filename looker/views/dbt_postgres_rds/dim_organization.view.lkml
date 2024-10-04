@@ -442,6 +442,27 @@ view: dim_organization {
     sql: ${TABLE}."EOR_EARLY_INVOICE_CURRENCY" ;;
   }
 
+  dimension: is_eor_early_invoice_enabled {
+    group_label: "1) Organization Booleans"
+    description: "Whether the organization has early invoices enabled for its EOR employees"
+    type: yesno
+    sql: ${TABLE}.is_eor_early_invoice_enabled ;;
+  }
+
+  dimension_group: eor_early_invoice_enabled {
+    description: "Time when EOR Early Invoices were enabled for the organization"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.eor_early_invoice_enabled_at ;;
+  }
+
   dimension: screening_status {
     group_label: "1) Organization Dimensions"
     description: "Indicates the screening result of the organization"
