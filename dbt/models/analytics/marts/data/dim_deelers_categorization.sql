@@ -11,7 +11,7 @@
 
 
 with final as (
-    select
+    select distinct
         hris_profile_id,
         hris_employment_id,
         worker_id,
@@ -37,7 +37,7 @@ with final as (
         region,
         is_on_pto_now
     from {{ ref('dim_deel_employees_hris') }}
-
+    where is_primary
 )
 
 select * from final

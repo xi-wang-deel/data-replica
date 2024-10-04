@@ -261,7 +261,7 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
             on ws.contract_id = c2.contract_id
         left join {{ ref('stg_deel_public__hris_profiles') }} as hp2
             on c2.hris_profile_id = hp2.hris_profile_id
-    where hp1.organization_id = 3536 or hp2.organization_id = 3536
+    where (hp1.organization_id = 3536 or hp2.organization_id = 3536) and lower(cvc.status) = 'active'
 
     union all
 
@@ -302,7 +302,7 @@ bonuses as ( -- CTE to extract out just Bonuses from variable compensation base 
         updated_at
     from variable_compensation_base
     where title = 'Bonus'
-    qualify row_number() over (partition by hris_profile_id order by effective_date desc, updated_at desc) = 1
+    qualify row_number() over (partition by contract_oid order by effective_date desc, updated_at desc) = 1
 ),
 
 commission as ( -- CTE to extract out just Commissions from variable compensation base and apply transformations
@@ -318,7 +318,7 @@ commission as ( -- CTE to extract out just Commissions from variable compensatio
         updated_at
     from variable_compensation_base
     where lower(title) = 'commission' or lower(title) = 'commissions'
-    qualify row_number() over (partition by hris_profile_id order by effective_date desc, updated_at desc) = 1
+    qualify row_number() over (partition by contract_oid order by effective_date desc, updated_at desc) = 1
 ),
 
 direct_report_count as ( -- Counts the number of direct reports per Manager
@@ -404,8 +404,103 @@ managers_multilayers as (
             {%- endfor %}
 ),
 
+employment_terms_base as (
+    select
+        employment_terms_id,
+        work_statement_id,
+        contract_id,
+        contract_oid,
+        team_id,
+        contract_type,
+        contract_type_main,
+        employment_term_status,
+        job_title,
+        job_title_clean,
+        seniority_level_clean,
+        scope,
+        state as et_state,
+        country as et_country,
+        compensation_scale,
+        compensation_currency,
+        compensation_rate,
+        annualized_compensation_estimated,
+        compensation_rate_usd,
+        annualized_compensation_estimated_usd,
+        annualized_earnings,
+        annualized_earnings_usd,
+        is_active_employment_term,
+        is_missing_contract,
+        expected_end_date,
+        actual_end_date,
+        end_date,
+        employment_term_effective_date,
+        min(employment_term_effective_date) as effective_from
+
+    from {{ ref('int_employment_terms') }}
+    where
+        organization_id = 3536
+        and employment_term_effective_date <= current_date
+    group by all
+    qualify row_number() over (partition by contract_id, effective_from order by is_active_employment_term desc) = 1
+
+),
+
+employment_terms_active_effective_from as (
+    select
+        contract_id,
+        max(effective_from) as max_effective_from
+    from employment_terms_base
+    where is_active_employment_term = true
+    group by all
+),
+
+employment_terms as (
+    select
+        base.work_statement_id,
+        base.employment_terms_id,
+        base.contract_id,
+        base.contract_oid,
+        base.team_id,
+        base.contract_type,
+        base.contract_type_main,
+        base.employment_term_status,
+        base.job_title,
+        base.job_title_clean,
+        base.seniority_level_clean,
+        base.scope,
+        base.et_state,
+        base.et_country,
+        base.compensation_scale,
+        base.compensation_currency,
+        base.compensation_rate,
+        base.annualized_compensation_estimated,
+        base.compensation_rate_usd,
+        base.annualized_compensation_estimated_usd,
+        base.annualized_earnings,
+        base.annualized_earnings_usd,
+        base.is_active_employment_term,
+        base.is_missing_contract,
+        base.expected_end_date,
+        base.actual_end_date,
+        base.end_date,
+        base.employment_term_effective_date,
+        base.effective_from,
+        case
+            when base.is_active_employment_term then null
+            else
+                lag(base.effective_from) over (partition by base.contract_id order by base.effective_from desc) - interval '1 day'
+        end as effective_to
+    from employment_terms_base as base
+        left join employment_terms_active_effective_from as aef
+            on base.contract_id = aef.contract_id
+        left join hris_employees as he
+            on base.contract_oid = he.contract_oid
+    where base.effective_from <= aef.max_effective_from
+),
+
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['he.worker_id','he.contract_oid','et.employment_terms_id','et.work_statement_id'] ) }} as unique_key,
         he.hris_profile_id,
         he.hris_employment_id,
         he.client_legal_entity_id,
@@ -481,11 +576,17 @@ final as (
         he.completion_date,
         he.hiring_status as status,
         coalesce(
-            he.start_date < current_date
+            he.contract_start_date < current_date
             and (
                 coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) >= current_date
             ), false
         ) as is_worker_active,
+        coalesce(
+            he.contract_start_date < current_date
+            and (
+                coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) >= current_date
+            ), false
+        ) as is_worker_active_today_contract,
         he.is_contract_active_now,
         case
             when he.start_date > current_date or he.start_date is null then 0
@@ -575,8 +676,54 @@ final as (
         daily_pto_logs.max_pto_date_last_4_weeks,
         coalesce(daily_pto_logs.is_on_pto_now = 1, false) as is_on_pto_now,
         coalesce(daily_pto_logs.min_pto_date_last_4_weeks < current_date, false) as was_on_pto_in_past_4_weeks,
-        coalesce(daily_pto_logs.max_pto_date_last_4_weeks > current_date, false) as has_pto_in_next_4_weeks
+        coalesce(daily_pto_logs.max_pto_date_last_4_weeks > current_date, false) as has_pto_in_next_4_weeks,
 
+        -- Employment Terms
+        et.employment_terms_id,
+        et.work_statement_id,
+        et.team_id as employment_team_id,
+        et.employment_term_status,
+        et.job_title as employment_job_title,
+        et.job_title_clean,
+        et.seniority_level_clean,
+        et.scope,
+        et.et_state,
+        et.et_country,
+        et.compensation_scale as et_compensation_scale,
+        et.compensation_currency as et_compensation_currency,
+        et.compensation_rate as et_compensation_rate,
+        et.annualized_compensation_estimated as et_annualized_compensation_estimated,
+        et.compensation_rate_usd as et_compensation_rate_usd,
+        et.annualized_compensation_estimated_usd as et_annualized_compensation_estimated_usd,
+        et.annualized_earnings as et_annualized_earnings,
+        et.annualized_earnings_usd as et_annualized_earnings_usd,
+        et.is_active_employment_term,
+        et.is_missing_contract,
+        et.expected_end_date,
+        et.actual_end_date,
+        et.end_date,
+        et.employment_term_effective_date::date as employment_term_effective_date,
+        (case when he.contract_type_main = 'hris' then he.contract_start_date else et.effective_from end)::date as et_effective_from,
+        et.effective_to::date as et_effective_to,
+        (he.contract_start_date > current_date) as is_future_contract,
+        case
+            when et_effective_from > current_date then false
+            when
+                et_effective_from <= current_date
+                and (et_effective_to > current_date or et_effective_to is null) then true
+            else false
+        end as is_worker_active_today_amendment,
+        coalesce(is_worker_active_today_contract and is_worker_active_today_amendment, false) as is_worker_active_today_row,
+        row_number()
+            over (
+                partition by he.worker_id
+                order by
+                    is_worker_active_today_row desc,
+                    he.contract_start_date desc,
+                    coalesce(he.completion_date, current_date) desc,
+                    et_effective_from desc
+            )
+        = 1 as is_last_record
 
     from hris_employees as he
         left join last_hris_compensation as lhc
@@ -588,9 +735,9 @@ final as (
         left join custom_fields as cf
             on he.hris_profile_id = cf.hris_profile_id
         left join bonuses as bonus
-            on he.hris_profile_id = bonus.hris_profile_id
+            on he.contract_oid = bonus.contract_oid
         left join commission
-            on he.hris_profile_id = commission.hris_profile_id
+            on he.contract_oid = commission.contract_oid
         left join direct_report_count as drc
             on he.hris_profile_id = drc.manager_hris_profile_id
         left join daily_pto_logs
@@ -605,7 +752,9 @@ final as (
             on he.work_email = sf.email
         left join managers_multilayers as mm
             on he.worker_id = mm.worker_id
-    where he.is_primary = true
+        left join employment_terms as et
+            on he.contract_oid = et.contract_oid
+
 )
 
 select *

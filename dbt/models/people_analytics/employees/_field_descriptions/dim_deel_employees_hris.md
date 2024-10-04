@@ -483,3 +483,32 @@ The preferred name of the worker ninth level manager
 {% docs dim_deel_employees_hris__manager_level_10 %}
 The preferred name of the worker tenth level manager
 {% enddocs %}
+
+{% docs dim_deel_employees_hris__is_future_contract %}
+Boolean to indicate if the contract start date is in a future date
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__is_worker_active_today_amendment %}
+Boolean to indicate if the workers amendment is active, that is, it began in the past and has not yet been terminated
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__is_worker_active_today_row %}
+Boolean to indicate what is the active row for an worker that is active today, that means flagging the row where both the contract and amendment is active for a given worker
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__is_worker_active_today_contract %}
+Boolean to indicate if the workers contract is active, that is, it began in the past and has not yet been terminated
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__is_last_record %}
+Boolean to indicate if that is the last record that we have for a given worker, whether they are still active or not. In case of a terminated worker, it indicates what was the contract that was terminated last, along with its amendment. There is only one last record for each worker ID
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__et_effective_to %}
+The date in where the employment term/work statement/amendment stops being valid
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__unique_key %}
+The unique key for the table. It is made from the worker ID, contract oid, employment terms ID and work statement ID
+{% enddocs %}
+

@@ -12,11 +12,10 @@ view: dim_deel_employees_ssot {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:07/09/24;;
-## Updated date:09/09/24;;
+## Updated date:10/03/24;;
 ## Description:'';;
 
 #}
-
 ##################
 #------SETS------#
 ##################
@@ -42,9 +41,15 @@ view: dim_deel_employees_ssot {
     
 #{
 
+  dimension: unique_key {
+    primary_key: yes
+    type: string
+    sql: ${TABLE}.unique_key ;;
+    description: "The profile id of a worker on Deel HRIS."
+  }
+
   dimension: hris_profile_id {
     type: number
-    primary_key: yes
     sql: ${TABLE}.hris_profile_id ;;
     description: "The profile id of a worker on Deel HRIS."
   }
@@ -155,6 +160,12 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.personal_email ;;
     description: "The worker personal email"
+  }
+
+  dimension: slack_user_id {
+    type: string
+    sql: ${TABLE}.slack_user_id ;;
+    description: ""
   }
 
   dimension: phone_number {
@@ -446,6 +457,12 @@ view: dim_deel_employees_ssot {
     description: "Boolean indicating if the worker is active. Checks if they have already started and didn't terminate yet."
   }
 
+  dimension: is_worker_active_today_contract {
+    type: yesno
+    sql: ${TABLE}.is_worker_active_today_contract ;;
+    description: "Boolean to indicate if the workers contract is active, that is, it began in the past and has not yet been terminated"
+  }
+
   dimension: is_contract_active_now {
     type: yesno
     sql: ${TABLE}.is_contract_active_now ;;
@@ -582,6 +599,12 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.hr_business_partner ;;
     description: "The HR Business Partner (HRBP) assigned to the worker"
+  }
+
+  dimension: hrbp_email {
+    type: string
+    sql: ${TABLE}.hrbp_email ;;
+    description: ""
   }
 
   dimension: team_name {
@@ -977,18 +1000,187 @@ view: dim_deel_employees_ssot {
     description: "Boolean indicating if worker will have PTO in the next 4 weeks"
   }
 
-#}
+  dimension: employment_terms_id {
+    type: string
+    sql: ${TABLE}.employment_terms_id ;;
+    description: "Reference to employment.employment_terms data source"
+  }
 
-##################
-#----MEASURES----#
-##################
+  dimension: work_statement_id {
+    type: string
+    sql: ${TABLE}.work_statement_id ;;
+    description: "Reference to public.workStatements data source"
+  }
 
-#{
+  dimension: employment_team_id {
+    type: number
+    sql: ${TABLE}.employment_team_id ;;
+    description: ""
+  }
 
-  measure: count {
-    hidden: no
-    type: count
-    drill_fields: [detail*]
+  dimension: employment_term_status {
+    type: string
+    sql: ${TABLE}.employment_term_status ;;
+    description: "The status of the employment contract. Active means the records refers to the most current employment term, even for an inactive contract"
+  }
+
+  dimension: employment_job_title {
+    type: string
+    sql: ${TABLE}.employment_job_title ;;
+    description: ""
+  }
+
+  dimension: job_title_clean {
+    type: string
+    sql: ${TABLE}.job_title_clean ;;
+    description: "Includes clean job title from the steps in salary insights pipeline. Null when job_title is null"
+  }
+
+  dimension: seniority_level_clean {
+    type: string
+    sql: ${TABLE}.seniority_level_clean ;;
+    description: "Includes the final seniority level to be used, which is either the one from dim_contracts table or the one extracted from job_title. 
+In the cases where neither of this information is available, it is assumed to be '2' (mid seniority level)"
+  }
+
+  dimension: scope {
+    type: string
+    sql: ${TABLE}.scope ;;
+    description: "Employment scope"
+  }
+
+  dimension: et_state {
+    type: string
+    sql: ${TABLE}.et_state ;;
+    description: ""
+  }
+
+  dimension: et_country {
+    type: string
+    sql: ${TABLE}.et_country ;;
+    description: ""
+  }
+
+  dimension: et_compensation_scale {
+    type: string
+    sql: ${TABLE}.et_compensation_scale ;;
+    description: "Contract compensation scale"
+  }
+
+  dimension: et_compensation_currency {
+    type: string
+    sql: ${TABLE}.et_compensation_currency ;;
+    description: "Currency chosen by the contract in the term of employment to receive the money"
+  }
+
+  dimension: et_compensation_rate {
+    type: string
+    sql: ${TABLE}.et_compensation_rate ;;
+    description: "The compensation rate (gross value) in contract payment currency"
+  }
+
+  dimension: et_annualized_compensation_estimated {
+    type: string
+    sql: ${TABLE}.et_annualized_compensation_estimated ;;
+    description: "Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
+  }
+
+  dimension: et_compensation_rate_usd {
+    type: string
+    sql: ${TABLE}.et_compensation_rate_usd ;;
+    description: "The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)"
+  }
+
+  dimension: et_annualized_compensation_estimated_usd {
+    type: string
+    sql: ${TABLE}.et_annualized_compensation_estimated_usd ;;
+    description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
+  }
+
+  dimension: et_annualized_earnings {
+    type: string
+    sql: ${TABLE}.et_annualized_earnings ;;
+    description: "It is the annualized amount, in local currency, for the contract's earnings based in the paid invoices 
+for the last three months from the last paid invoice.        "
+  }
+
+  dimension: et_annualized_earnings_usd {
+    type: string
+    sql: ${TABLE}.et_annualized_earnings_usd ;;
+    description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices 
+for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd)"
+  }
+
+  dimension: is_active_employment_term {
+    type: yesno
+    sql: ${TABLE}.is_active_employment_term ;;
+    description: ""
+  }
+
+  dimension: is_missing_contract {
+    type: yesno
+    sql: ${TABLE}.is_missing_contract ;;
+    description: "TRUE if the contract is missing in public.hris_employments data source (source of the active employment term records)"
+  }
+
+  dimension: expected_end_date {
+    type: date
+    sql: ${TABLE}.expected_end_date ;;
+    description: "Date when the employment is expected to end"
+  }
+
+  dimension: actual_end_date {
+    type: date
+    sql: ${TABLE}.actual_end_date ;;
+    description: "Date when the employment ends"
+  }
+
+  dimension: end_date {
+    type: date
+    sql: ${TABLE}.end_date ;;
+    description: "Date when the employment ends. In case of missing the end date, the expected end date will be stored"
+  }
+
+  dimension: employment_term_effective_date {
+    type: date
+    sql: ${TABLE}.employment_term_effective_date ;;
+    description: "The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts"
+  }
+
+  dimension: et_effective_from {
+    type: date
+    sql: ${TABLE}.et_effective_from ;;
+    description: "The first date on which the employment contract takes effect. It is null for HRIS contract type and missing contracts"
+  }
+
+  dimension: et_effective_to {
+    type: date
+    sql: ${TABLE}.et_effective_to ;;
+    description: "The date in where the employment term/work statement/amendment stops being valid"
+  }
+
+  dimension: is_future_contract {
+    type: yesno
+    sql: ${TABLE}.is_future_contract ;;
+    description: "Boolean to indicate if the contract start date is in a future date"
+  }
+
+  dimension: is_worker_active_today_amendment {
+    type: yesno
+    sql: ${TABLE}.is_worker_active_today_amendment ;;
+    description: "Boolean to indicate if the workers amendment is active, that is, it began in the past and has not yet been terminated"
+  }
+
+  dimension: is_worker_active_today_row {
+    type: yesno
+    sql: ${TABLE}.is_worker_active_today_row ;;
+    description: "Boolean to indicate what is the active row for an worker that is active today, that means flagging the row where both the contract and amendment is active for a given worker"
+  }
+
+  dimension: is_last_record {
+    type: yesno
+    sql: ${TABLE}.is_last_record ;;
+    description: "Boolean to indicate if that is the last record that we have for a given worker, whether they are still active or not. In case of a terminated worker, it indicates what was the contract that was terminated last, along with its amendment. There is only one last record for each worker ID."
   }
 
 #}

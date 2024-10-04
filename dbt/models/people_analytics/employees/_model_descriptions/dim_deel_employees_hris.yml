@@ -8,13 +8,17 @@ models:
       Table of all Deel Employees pulling from Deel HRIS system
 
     columns:
-      - name: hris_profile_id
+      - name: unique_key
         description: |
-          {{ doc('dim_deel_employees_hris__hris_profile_id') }}
+          {{ doc('dim_deel_employees_hris__unique_key') }}
         data_tests:
           - unique
           - not_null
-      
+
+      - name: hris_profile_id
+        description: |
+          {{ doc('dim_deel_employees_hris__hris_profile_id') }}
+
       - name: hris_employment_id
         description: |
           {{ doc('dim_deel_employees_hris__hris_employment_id') }}
@@ -602,3 +606,111 @@ models:
       - name: manager_level_10
         description: |
           {{ doc('dim_deel_employees_hris__manager_level_10') }}
+
+      - name: employment_terms_id
+        description: |
+          {{ doc("int_employment_terms__employment_terms_id") }}
+
+      - name: work_statement_id
+        description: |
+          {{ doc("int_employment_terms__work_statement_id") }}
+
+      - name: et_annualized_compensation_estimated
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated") }}
+
+      - name: et_annualized_compensation_estimated_usd
+        description: |
+          {{ doc("int_employment_terms__annualized_compensation_estimated_usd") }}
+
+      - name: et_compensation_currency
+        description: |
+          {{ doc("int_employment_terms__compensation_currency") }}
+
+      - name: et_compensation_rate
+        description: |
+          {{ doc("int_employment_terms__compensation_rate") }}
+
+      - name: et_compensation_rate_usd
+        description: |
+          {{ doc("int_employment_terms__compensation_rate_usd") }}
+
+      - name: et_compensation_scale
+        description: |
+          {{ doc("int_employment_terms__compensation_scale") }}
+
+      - name: employment_term_status
+        description: |
+          {{ doc("int_employment_terms__employment_term_status") }}
+
+      - name: is_missing_contract
+        description: |
+          {{ doc("int_employment_terms__is_missing_contract") }}
+
+      - name: scope
+        description: |
+          {{ doc("int_employment_terms__scope") }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc("int_employment_terms__actual_end_date") }}
+
+      - name: employment_term_effective_date
+        description: |
+          {{ doc("int_employment_terms__employment_term_effective_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("int_employment_terms__end_date") }}
+
+      - name: expected_end_date
+        description: |
+          {{ doc("int_employment_terms__expected_end_date") }}
+
+      - name: job_title_clean
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean") }}
+
+      - name: job_title_clean_grouped
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__job_title_clean_grouped") }}          
+
+      - name: seniority_level_clean
+        description: |
+          {{ doc("stg_dbt_machine_learning__contract_jobtitle_cleaned__seniority_level_clean") }}
+
+      - name: et_annualized_earnings
+        description: |
+          {{ doc("int_employment_terms__annualized_earnings") }}        
+
+      - name: et_annualized_earnings_usd
+        description: |
+          {{ doc("int_employment_terms__annualized_earnings_usd") }}
+
+      - name: is_future_contract
+        description: |
+          {{ doc("dim_deel_employees_hris__is_future_contract") }}
+
+      - name: is_worker_active_today_amendment
+        description: |
+          {{ doc("dim_deel_employees_hris__is_worker_active_today_amendment") }}
+
+      - name: is_worker_active_today_row
+        description: |
+          {{ doc("dim_deel_employees_hris__is_worker_active_today_row") }}
+
+      - name: is_worker_active_today_contract
+        description: |
+          {{ doc("dim_deel_employees_hris__is_worker_active_today_contract") }}
+
+      - name: is_last_record
+        description: |
+          {{ doc("dim_deel_employees_hris__is_last_record") }}
+
+      - name: et_effective_from
+        description: |
+          {{ doc("int_employment_terms__employment_term_effective_date") }}
+
+      - name: et_effective_to
+        description: |
+          {{ doc("dim_deel_employees_hris__et_effective_to") }}

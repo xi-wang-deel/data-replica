@@ -1,6 +1,7 @@
 connection: "people_analytics"
 
 include: "../views/people_analytics/base/*.view.lkml"
+include: "../views/people_analytics/refined/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
 
 

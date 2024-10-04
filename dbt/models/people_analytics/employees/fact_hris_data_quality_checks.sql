@@ -242,6 +242,7 @@ and
 {{hris_column | lower}}_check 
 {%- endif %} as (
     select
+    distinct 
         hris.worker_id::varchar as worker_id,
         ssot.work_email as ssot_email,
         hris.work_email as hris_email,
@@ -282,7 +283,7 @@ and
         inner join filtered_ssot_data as ssot on 
         (ssot.work_email IS NOT NULL AND trim(hris.work_email) = trim(ssot.work_email)) 
      OR (ssot.worker_number IS NOT NULL AND ssot.worker_number = hris.worker_id::varchar)
-     
+     where hris.is_primary
 ) {%- if not loop.last -%}, {% endif %} 
 {% endfor %}
 
