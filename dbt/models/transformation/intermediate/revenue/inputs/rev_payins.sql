@@ -1,4 +1,4 @@
--- rev_fx_pay_in_spread.sq
+-- rev_payins.sq
 
 {{ config(
     materialized = 'table',
@@ -44,7 +44,9 @@ fx_spread_invoices as (
         currency_rates,
         created_at,
         status as invoice_status,
-        payment_method
+        payment_method,
+        provider_fixed,
+        provider_variable
     from {{ ref('stg_deel_public__invoice') }}
     --For rules of recognition, we use paid invoices or invoices in status processing or refunded where we have a paid_at filled
     --We are recognizing refunded because we keep the fx revenues and just refund the original amount of the invoice to the client
@@ -64,17 +66,17 @@ contract_attribution as (
     --Once the source of fx revenues is the payment statements/parent invoices and by standard they don't have the attribution by contract_id
     --We use this CTE to calculate the % attribution between the invoices that contributes to the Payin Spread.
     select
-        root_invoice_id,
+        parent_invoice_id,
         contract_id,
-        sum(amount) as root_and_contract_total,
-        sum(root_and_contract_total) over (partition by root_invoice_id) as root_total,
+        sum(amount_usd) as root_and_contract_total,
+        sum(root_and_contract_total) over (partition by parent_invoice_id) as root_total,
         div0null(root_and_contract_total, root_total) as perc_attribution
-    from {{ ref('stg_deel_public__invoice') }}
+    from {{ ref('base_invoices') }}
 
     where
         --The invoices that contributes to the Payin Spread is when the payment currency is different from the invoice currency
         payment_currency != currency
-        and root_invoice_id is not null
+        and parent_invoice_id is not null
         and contract_id > 0
         and (
             is_paid = true
@@ -109,23 +111,25 @@ spread as (
         coalesce(att.perc_attribution, 1) as perc_attribution,
         att.contract_id,
         inv.invoice_status,
-        inv.payment_method
+        inv.payment_method,
+        inv.provider_fixed,
+        inv.provider_variable
     from
         transactions as tr
         left join fx_spread_invoices as inv
             on tr.transaction_id = inv.transaction_id
         left join contract_attribution as att
-            on inv.invoice_id = att.root_invoice_id
+            on inv.invoice_id = att.parent_invoice_id
         left join conversion as c
             on
                 tr.currency = c.to_currency
                 and inv.paid_date = c.conversion_date
+    where inv.organization_id not in (3536, 18019, 24217) --removing deel orgs, we don't charge employees for payin spread
 ),
 
-final as (
+unioned as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id', 'contract_id']) }} as unique_key,
         null as line_item_id,
         transaction_id,
         invoice_id,
@@ -151,9 +155,77 @@ final as (
 
     from spread
     where
-        exchange_fee
-        and organization_id not in (3536, 18019, 24217) --removing deel orgs, we don't charge employees for payin spread
+        exchange_fee > 0
+
+    union all
+
+    select
+        -- IDs
+        null as line_item_id,
+        transaction_id,
+        invoice_id,
+        contract_id,
+        organization_id,
+        18 as revenue_stream_id,
+        profile_id,
+
+        -- Strings
+        currency,
+        null as line_item_type,
+        invoice_status,
+        payment_method,
+
+        -- Numbers
+        fx_rate,
+        provider_fixed * perc_attribution as amount_in_local_currency,
+        amount_in_local_currency / fx_rate as revenue_in_usd,
+
+        -- Timestamps
+        paid_date as revenue_date,
+        paid_date as sales_revenue_date
+
+    from spread
+    where
+        provider_fixed > 0
+
+    union all
+
+    select
+        -- IDs
+        null as line_item_id,
+        transaction_id,
+        invoice_id,
+        contract_id,
+        organization_id,
+        19 as revenue_stream_id,
+        profile_id,
+
+        -- Strings
+        currency,
+        null as line_item_type,
+        invoice_status,
+        payment_method,
+
+        -- Numbers
+        fx_rate,
+        provider_variable * perc_attribution as amount_in_local_currency,
+        amount_in_local_currency / fx_rate as revenue_in_usd,
+
+        -- Timestamps
+        paid_date as revenue_date,
+        paid_date as sales_revenue_date
+
+    from spread
+    where
+        provider_variable > 0
+
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id', 'contract_id', 'revenue_stream_id']) }} as unique_key,
+        *
+    from unioned
 )
 
-select *
-from final
+select * from final

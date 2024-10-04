@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'revenue',
-    tags = ['hourly', 'revenue']
+    tags = ['daily']
 ) }}
 
 with conversion as (
@@ -81,7 +81,7 @@ final as (
         fx_rate,
         provider_fixed / fx_rate as amount_usd
     from providers
-    where provider_fixed != 0
+    where provider_fixed = 0
 
     union all
 
@@ -104,10 +104,10 @@ final as (
         fx_rate,
         provider_variable / fx_rate as amount_usd
     from providers
-    where provider_variable != 0
+    where provider_variable = 0
 )
 
 select
     *,
-    {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id', 'provider_type']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id', 'provider_type']) }} as unique_key
 from final

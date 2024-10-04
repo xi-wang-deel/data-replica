@@ -4,8 +4,77 @@ models:
   - name: rev_fx_deel_card
     config:
       group: revenue
+    description: |
+      Input model responsible for bringing the revenue stream id 44 - Background check. This revenue stream is produced 
+      when the client request a background check within the Deel platform. Each background check costs $49.
     columns:
-      - name: transaction_id
+      - name: unique_key
+        description: |
+          {{ doc("rev_fx_deel_card__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: line_item_id
+        description: |
+          {{ doc("rev_fx_deel_card__line_item_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("rev_fx_deel_card__transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("rev_fx_deel_card__invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("rev_fx_deel_card__contract_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rev_fx_deel_card__organization_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("rev_fx_deel_card__revenue_stream_id") }}
+
+      - name: currency
+        description: |
+          {{ doc("rev_fx_deel_card__currency") }}
+
+      - name: line_item_type
+        description: |
+          {{ doc("rev_fx_deel_card__line_item_type") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rev_fx_deel_card__invoice_status") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("rev_fx_deel_card__payment_method") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("rev_fx_deel_card__fx_rate") }}
+
+      - name: amount_in_local_currency
+        description: |
+          {{ doc("rev_fx_deel_card__amount_in_local_currency") }}
+        data_tests:
+          - not_null
+
+      - name: revenue_in_usd
+        description: |
+          {{ doc("rev_fx_deel_card__revenue_in_usd") }}
+        data_tests:
+          - not_null
+
+      - name: revenue_date
+        description: |
+          {{ doc("rev_fx_deel_card__revenue_date") }}
+
+      - name: sales_revenue_date
+        description: |
+          {{ doc("rev_fx_deel_card__sales_revenue_date") }}

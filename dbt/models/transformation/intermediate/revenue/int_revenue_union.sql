@@ -855,23 +855,20 @@ with revenue_union as (
         transaction_id,
         null as invoice_id,
         null as invoice_oid,
-        null as contract_id,
-        case revenue_type
-            when 'deel_card' then 13
-            when 'expenditure' then 14
-        end as revenue_stream_id,
+        contract_id,
+        revenue_stream_id,
         null as payment_method,
-        profile_id,
-        team_id,
-        null as organization_id,
+        null as profile_id,
+        null as team_id,
+        organization_id,
         true as is_card_transaction,
-        created_at::date as revenue_date,
-        created_at::date as sales_revenue_date,
-        revenue_type as type,
+        revenue_date,
+        sales_revenue_date,
+        null as type,
         currency,
-        amount_usd,
-        amount_usd as amount_in_local_currency,
-        div0null(amount, coalesce(coalesce(amount_usd, 0), 1)) as fx_rate,
+        revenue_in_usd,
+        amount_in_local_currency,
+        fx_rate,
         null as status,
         'Regular revenue' as modification_category
     from {{ ref('rev_fx_deel_card') }}
@@ -924,7 +921,7 @@ with revenue_union as (
         fx_rate,
         invoice_status as status,
         'Regular revenue' as modification_category
-    from {{ ref('rev_fx_pay_in_spread') }}
+    from {{ ref('rev_payins') }}
 
     union all
 
@@ -951,33 +948,6 @@ with revenue_union as (
         'Regular revenue' as modification_category
     from {{ ref('rev_fx_pay_out') }}
 
-    union all
-
-    select
-        null as report_id,
-        transaction_id,
-        invoice_id,
-        invoice_oid,
-        null as contract_id,
-        case provider_type
-            when 'Fixed' then 18
-            when 'Variable' then 19
-        end as revenue_stream_id,
-        null as payment_method,
-        profile_id,
-        team_id,
-        organization_id,
-        false as is_card_transaction,
-        paid_at::date as revenue_date,
-        paid_at::date as sales_revenue_date,
-        provider_type as type,
-        currency,
-        amount_usd,
-        amount as amount_in_local_currency,
-        fx_rate,
-        status,
-        'Regular revenue' as modification_category
-    from {{ ref('rev_pay_in_provider') }}
 
     union all
 

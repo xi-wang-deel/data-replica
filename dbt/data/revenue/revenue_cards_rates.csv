@@ -1,0 +1,10 @@
+revenue_stream,card_issuer,start_date,end_date,primary_multiplier_rate,secundary_multiplier_rate,minimum_transaction_amount,divider_rate
+card_load_fx,NIUM,2020-01-01,2023-12-05,0.006,,,0.994
+card_load_fx,AWX,2020-01-01,2023-12-05,0.006,,,0.994
+card_load_fx,NIUM,2023-12-06,,0.007,,,0.993
+card_load_fx,AWX,2023-12-06,,0.007,,,0.993
+card_interchange,NIUM,2020-01-01,2023-08-31,0.0025,0.005,50,
+card_interchange,NIUM,2023-09-01,,0.003,,,
+card_interchange,AWX ,2020-01-01,,0,,,
+card_spend_fx,NIUM,2020-01-01,,0.01,,,
+card_spend_fx,AWX,2020-01-01,,0.01,,,

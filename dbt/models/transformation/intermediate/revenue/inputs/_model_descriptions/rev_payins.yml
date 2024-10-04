@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: rev_fx_pay_in_spread
+  - name: rev_payins
     config:
       group: revenue
     description: |
@@ -11,79 +11,75 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("rev_fx_pay_in_spread__unique_key") }}
+          {{ doc("rev_payins__unique_key") }}
         data_tests:
           - unique
           - not_null
 
       - name: line_item_id
         description: |
-          {{ doc("rev_fx_pay_in_spread__line_item_id") }}
+          {{ doc("rev_payins__line_item_id") }}
 
       - name: transaction_id
         description: |
-          {{ doc("rev_fx_pay_in_spread__transaction_id") }}
+          {{ doc("rev_payins__transaction_id") }}
 
       - name: line_item_id
         description: |
-          {{ doc("rev_fx_pay_in_spread__line_item_id") }}
+          {{ doc("rev_payins__line_item_id") }}
 
       - name: invoice_id
         description: |
-          {{ doc("rev_fx_pay_in_spread__invoice_id") }}
-
-      - name: profile_id
-        description: |
-          {{ doc("rev_fx_pay_in_spread__profile_id") }}
+          {{ doc("rev_payins__invoice_id") }}
 
       - name: contract_id
         description: |
-          {{ doc("rev_fx_pay_in_spread__contract_id") }}
+          {{ doc("rev_payins__contract_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("rev_fx_pay_in_spread__organization_id") }}
+          {{ doc("rev_payins__organization_id") }}
 
       - name: revenue_stream_id
         description: |
-          {{ doc("rev_fx_pay_in_spread__revenue_stream_id") }}
+          {{ doc("rev_payins__revenue_stream_id") }}
 
       - name: currency
         description: |
-          {{ doc("rev_fx_pay_in_spread__currency") }}
+          {{ doc("rev_payins__currency") }}
 
       - name: line_item_type
         description: |
-          {{ doc("rev_fx_pay_in_spread__line_item_type") }}
+          {{ doc("rev_payins__line_item_type") }}
 
       - name: invoice_status
         description: |
-          {{ doc("rev_fx_pay_in_spread__invoice_status") }}
+          {{ doc("rev_payins__invoice_status") }}
 
       - name: payment_method
         description: |
-          {{ doc("rev_fx_pay_in_spread__payment_method") }}
+          {{ doc("rev_payins__payment_method") }}
 
       - name: fx_rate
         description: |
-          {{ doc("rev_fx_pay_in_spread__fx_rate") }}
+          {{ doc("rev_payins__fx_rate") }}
 
       - name: amount_in_local_currency
         description: |
-          {{ doc("rev_fx_pay_in_spread__amount_in_local_currency") }}
+          {{ doc("rev_payins__amount_in_local_currency") }}
         data_tests:
           - not_null
 
       - name: revenue_in_usd
         description: |
-          {{ doc("rev_fx_pay_in_spread__revenue_in_usd") }}
+          {{ doc("rev_payins__revenue_in_usd") }}
         data_tests:
           - not_null
 
       - name: revenue_date
         description: |
-          {{ doc("rev_fx_pay_in_spread__revenue_date") }}
+          {{ doc("rev_payins__revenue_date") }}
 
       - name: sales_revenue_date
         description: |
-          {{ doc("rev_fx_pay_in_spread__sales_revenue_date") }}
+          {{ doc("rev_payins__sales_revenue_date") }}
