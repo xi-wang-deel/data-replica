@@ -21,7 +21,8 @@ def main():
 
     @task.virtualenv(
         requirements=requirements,
-        system_site_packages=True
+        system_site_packages=True,
+        pip_install_options=["--no-cache-dir"]
     )
     def train():
         from deel_custom_packages.utils.aws_utils import Secrets
