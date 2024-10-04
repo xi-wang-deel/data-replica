@@ -98,6 +98,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_breach_count_by_agent") }}
 
+      - name: resolution_time_breach_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_count_by_agent") }}
+
       - name: ticket_agent_day_key
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ticket_agent_day_key") }}
@@ -140,3 +144,19 @@ models:
       - name: is_first_escalated_by_agent
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__is_first_escalated_by_agent") }}
+
+      - name: days_since_frt_first_breached_and_still_unreplied
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_frt_first_breached_and_still_unreplied") }}
+
+      - name: days_since_nrt_first_breached_and_still_unreplied
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_nrt_first_breached_and_still_unreplied") }}
+
+      - name: days_since_first_unreplied_in_3_days
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_unreplied_in_3_days") }}
+
+      - name: days_since_first_unsolved_in_5_days
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_unsolved_in_5_days") }}

@@ -48,9 +48,17 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__slas__is_sla_breached") }}
 
+      - name: is_core_sla_metric
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__is_core_sla_metric") }}
+
       - name: is_metric_fulfilled
         description: |
           {{ doc("int_zendesk_support_deel__slas__is_metric_fulfilled") }}
+
+      - name: is_metric_timer_still_counting
+        description: |
+          {{ doc("int_zendesk_support_deel__embedded_slas__is_metric_timer_still_counting") }}
 
       - name: metric
         description: |
@@ -86,7 +94,7 @@ models:
 
       - name: metric_fulfilled_at
         description: |
-          {{ doc("int_zendesk_support_deel__embedded_slas__metric_fulfilled_at") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__metric_last_fulfilled_at") }}
 
       - name: sla_breached_at
         description: |

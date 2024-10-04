@@ -38,6 +38,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__is_sla_policy_applied") }}
 
+      - name: is_metric_timer_still_counting
+        description: |
+          {{ doc("int_zendesk_support_deel__embedded_slas__is_metric_timer_still_counting") }}
+
       - name: metric
         description: |
           {{ doc("api_zendesk_support_deel_all_metric_events__instance_id") }}
@@ -74,9 +78,9 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__metric_activated_at") }}
 
-      - name: metric_fulfilled_at
+      - name: metric_last_fulfilled_at
         description: |
-          {{ doc("int_zendesk_support_deel__embedded_slas__metric_fulfilled_at") }}
+          {{ doc("int_zendesk_support_deel__embedded_slas__metric_last_fulfilled_at") }}
 
       - name: sla_breached_at
         description: |

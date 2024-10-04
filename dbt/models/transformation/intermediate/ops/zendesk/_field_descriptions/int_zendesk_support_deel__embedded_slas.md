@@ -53,7 +53,7 @@ TRT - when the ticket was created
 TPT - when the ticket was created
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__embedded_slas__metric_fulfilled_at %}
+{% docs int_zendesk_support_deel__embedded_slas__metric_last_fulfilled_at %}
 Timestamp when the metric was last fulfilled for this instance on this ticket.
 eg.
 FRT - agent sends public reply
@@ -68,5 +68,9 @@ Timestamp was the ticket was first breached on this instance on this ticket.
 
 {% docs int_zendesk_support_deel__embedded_slas__sla_target_at %}
 Timestamp when the SLA should be fulfilled by. Metric activated time + SLA target minutes.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__embedded_slas__is_metric_timer_still_counting %}
+Boolean to indicate if the metric is still counting ie. it is currently unfulfilled. Metrics can be fulfilled (moved to solved) but then unfulfilled (moved to open again), so this boolean indicates the current status.
 {% enddocs %}
 

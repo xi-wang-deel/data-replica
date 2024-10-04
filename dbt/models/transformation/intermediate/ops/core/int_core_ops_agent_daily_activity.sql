@@ -49,6 +49,9 @@ jira_agent_issues_daily as (
  */
 
 daily_agent_zendesk_events as (
+/*
+    CTE to aggregate zendesk ticket events on an "agent_user_id" level
+    */
     select
         agent_user_id,
         d_date as date,
@@ -65,10 +68,32 @@ daily_agent_zendesk_events as (
         sum(ticket_csat_score_for_agent) as csat_total,
         sum(agent_qa_score) as qa_score_total,
         csat_total / nullif(tickets_with_csat, 0) as avg_csat_score,
-        qa_score_total / nullif(tickets_with_qa, 0) as avg_qa_score
+        qa_score_total / nullif(tickets_with_qa, 0) as avg_qa_score,
+        sum(first_reply_breach_count_by_agent) as first_reply_time_breaches,
+        sum(next_reply_breach_count_by_agent) as next_reply_time_breaches,
+        sum(requester_wait_time_breach_count_by_agent) as requester_wait_time_breaches,
+        sum(resolution_time_breach_count_by_agent) as resolution_time_breaches
 
     from zendesk_agent_tickets_daily
     where agent_user_id != 'no_user_attributed'
+    group by all
+),
+
+daily_assigned_zendesk_events as (
+/*
+    CTE to aggregate zendesk ticket levels that are linked to the EOD assigned user
+    TO DO: these will eventually be merged with the agent_user_id but this requires more fiddly work and creating a tickets daily SCD model
+    */
+    select
+        eod_assigned_agent_id,
+        d_date as date,
+        count(distinct case when days_since_frt_first_breached_and_still_unreplied > 1 then ticket_id end) as tickets_with_frt_still_unreplied,
+        count(distinct case when days_since_nrt_first_breached_and_still_unreplied > 1 then ticket_id end) as tickets_with_nrt_still_unreplied,
+        count(distinct case when days_since_first_unreplied_in_3_days > 1 then ticket_id end) as tickets_with_3_days_still_unreplied,
+        count(distinct case when days_since_first_unsolved_in_5_days > 1 then ticket_id end) as tickets_with_5_days_still_unsolved
+
+    from zendesk_agent_tickets_daily
+    where eod_assigned_agent_id is not null
     group by all
 ),
 
@@ -124,6 +149,26 @@ user_activity_ranges as ( -- join min and max activity dates from ZD and Jira fo
         left join deel_employees
             on daily_agent_jira_events.agent_user_id = deel_employees.jira_user_id
     group by all
+
+    union
+
+    select
+        daily_assigned_zendesk_events.eod_assigned_agent_id::string as zendesk_user_id,
+        deel_employees.jira_user_id::string as jira_user_id,
+        deel_employees.deel_user_id,
+        deel_employees.deel_work_email,
+        deel_employees.name,
+        deel_employees.job_title,
+        deel_employees.department,
+        deel_employees.team,
+        deel_employees.contract_end_date,
+        min(daily_assigned_zendesk_events.date)::date as start_date,
+        max(daily_assigned_zendesk_events.date)::date as end_date
+    from
+        daily_assigned_zendesk_events
+        left join deel_employees
+            on daily_assigned_zendesk_events.eod_assigned_agent_id = deel_employees.zendesk_user_id
+    group by all
 ),
 
 combined_user_ranges as ( -- gets the ultimate max and min activity dates per user across both tools
@@ -173,6 +218,15 @@ final as (
         z.avg_csat_score as zd_avg_csat_score,
         z.qa_score_total as zd_qa_score_total,
         z.avg_qa_score as zd_avg_qa_score,
+        coalesce(z.first_reply_time_breaches, 0) as zd_first_reply_time_breaches,
+        coalesce(z.next_reply_time_breaches, 0) as zd_next_reply_time_breaches,
+        coalesce(z.requester_wait_time_breaches, 0) as zd_requester_wait_time_breaches,
+        coalesce(z.resolution_time_breaches, 0) as zd_resolution_time_breaches,
+        coalesce(z_eod_assigned.tickets_with_frt_still_unreplied, 0) as zd_tickets_with_frt_still_unreplied,
+        coalesce(z_eod_assigned.tickets_with_nrt_still_unreplied, 0) as zd_tickets_with_nrt_still_unreplied,
+        coalesce(z_eod_assigned.tickets_with_3_days_still_unreplied, 0) as zd_tickets_with_3_days_still_unreplied,
+        coalesce(z_eod_assigned.tickets_with_5_days_still_unsolved, 0) as zd_tickets_with_5_days_still_unsolved,
+
         coalesce(j.issues_touched, 0) as jira_issues_touched,
         coalesce(j.issues_assigned, 0) as jira_issues_assigned,
         coalesce(j.issues_finally_resolved, 0) as jira_issues_finally_resolved,
@@ -200,6 +254,11 @@ final as (
             on
                 date_spine.date = j.date
                 and u.jira_user_id = j.agent_user_id
+        -- join below to be removed with refactoring later on
+        left join daily_assigned_zendesk_events as z_eod_assigned
+            on
+                date_spine.date = z_eod_assigned.date
+                and u.zendesk_user_id = z_eod_assigned.eod_assigned_agent_id
 )
 
 select *

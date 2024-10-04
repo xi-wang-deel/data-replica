@@ -6,24 +6,72 @@
     tags = ['zendesk_support']
 ) }}
 
-with embedded_slas as (
+/*
+ Below are the core SLA policies that we want to track. These should cover all tickets
+ */
+{% set core_sla_names =
+    (
+    'L2 SLA',
+    '5 Days - Long Process SLA',
+    'Support SLA (Client & Country Chats)',
+    'Support SLA (Client & Country Emails)',
+    'Support SLA (Client & Country Emails) (For Internal Help)',
+    'Support SLA (Core Emails)',
+    'Support SLA (Core Emails) (For Internal Help)',
+    'Support SLA (Core chats)',
+    'Support L1 Reopenings'
+    )
+%}
+
+/*
+ Below are the core 4 SLA metrics that we want to track for each ticket.
+ Requester wait time = Total processing time
+ */
+{% set core_sla_metrics =
+    (
+    'first_reply_time',
+    'next_reply_time',
+    'requester_wait_time',
+    'resolution_time'
+    )
+%}
+
+with comments as (
+    select *
+    from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
+    -- only agent public comments count towards SLA fulfillment see documentation here https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies
+    where is_public = true and role = 'agent'
+),
+
+embedded_slas as (
     select
-        ticket_id,
-        instance_id,
-        metric,
-        sla_name,
-        sla_target_in_minutes,
-        calendar_minutes_used_to_fulfill_sla,
-        business_minutes_used_to_fulfill_sla,
-        paused_minutes,
-        metric_duration_minutes,
-        metric_activated_at,
-        metric_fulfilled_at,
-        sla_breached_at,
-        is_sla_policy_applied,
+        slas.ticket_id,
+        null as event_history_unique_id,
+        slas.instance_id,
+        slas.metric,
+        slas.sla_name,
+        slas.sla_target_in_minutes,
+        iff(slas.is_metric_timer_still_counting, null, slas.last_calendar_minutes_used_to_fulfill_sla) as calendar_minutes_used_to_fulfill_sla,
+        iff(slas.is_metric_timer_still_counting, null, slas.last_business_minutes_used_to_fulfill_sla) as business_minutes_used_to_fulfill_sla,
+        slas.paused_minutes,
+        slas.metric_duration_minutes,
+        slas.metric_activated_at,
+        iff(slas.is_metric_timer_still_counting, null, slas.metric_last_fulfilled_at) as metric_fulfilled_at_base,
+        slas.sla_breached_at,
+        slas.is_sla_policy_applied,
+        slas.is_metric_timer_still_counting,
         'sla_policy' as metric_source,
-        unique_key
-    from {{ ref('int_zendesk_support_deel__embedded_slas') }}
+        slas.unique_key,
+        min(comments.created) as first_comment
+    from {{ ref('int_zendesk_support_deel__embedded_slas') }} as slas
+
+        left join comments
+            on
+                slas.ticket_id = comments.ticket_id
+                and slas.metric = 'first_reply_time'
+                and slas.metric_activated_at < comments.created
+
+    group by all
 ),
 
 events_history as ( -- CTE to bring in events history. This is mainly used to pull the cx_volume flag and timestamps for response for CX FRT, as well as get breach assignees.
@@ -31,24 +79,25 @@ events_history as ( -- CTE to bring in events history. This is mainly used to pu
     from {{ ref('int_zendesk_support_deel__events_history') }}
 ),
 
-tickets_base as ( -- CTE to get the channel for the ticket. Used to assign the target FRT for CX.
+tickets_base as ( -- CTE to get the channel for the ticket. Used to assign the target action time for CX.
     select
         ticket_id,
         via_channel_category
     from {{ ref('base_zendesk_support_deel__tickets') }}
 ),
 
-cx_frt as (
+cx_action_times as (
 /*
-    This CTE calculates some manual SLAs that are specific to CX FRT.
-    This is because the team wants to measure each time the ticket is reopened from solved, not just when its first opened.
+    This CTE calculates some manual SLAs that are specific to CX.
+    This is because the team wants to measure the time taken for the agent to action each time the ticket is opened.
     Therefore this CTE uses the events history data to calculate the SLA data for "cx volume" events (ie. reopenings)
     */
     select
         events.ticket_id,
+        events.event_history_unique_id,
         row_number() over (partition by events.ticket_id order by events.event_started_at) as instance_id,
-        'first_reply_time' as metric,
-        'Support L1 Manual Reopened' as sla_name,
+        'action_time' as metric,
+        'Support L1 Reopenings' as sla_name,
         case
             when tickets.via_channel_category = 'email'
                 then 480
@@ -61,13 +110,14 @@ cx_frt as (
         0 as paused_minutes,
         calendar_minutes_used_to_fulfill_sla as metric_duration_minutes,
         events.event_started_at as metric_activated_at,
-        events.agent_response_at as metric_fulfilled_at,
+        events.agent_response_at as metric_fulfilled_at_base,
         dateadd(minute, sla_target_in_minutes, events.event_started_at) as sla_target_at,
         iff(coalesce(events.agent_response_at, current_timestamp) > sla_target_at, sla_target_at, null) as sla_breached_at,
         false as is_sla_policy_applied,
+        events.agent_response_at is null as is_metric_timer_still_counting,
         'manual' as metric_source,
-        {{ dbt_utils.generate_surrogate_key(['events.ticket_id', 'instance_id', 'metric']) }} as unique_key
-
+        {{ dbt_utils.generate_surrogate_key(['events.ticket_id', 'instance_id', 'metric']) }} as unique_key,
+        null as first_comment
 
     from
         events_history as events
@@ -76,7 +126,9 @@ cx_frt as (
 
     where
         events.is_cx_volume = true
-
+        -- we only want the events where the author of the event is not an end user.
+        -- This is because events triggered by the end-user should always be replies, therefore this will be captured by reply time metrics.
+        and events.author_role != 'end-user'
 ),
 
 merged_slas as (
@@ -86,8 +138,7 @@ merged_slas as (
     union all
 
     select * exclude sla_target_at
-    from cx_frt
-    where instance_id > 1
+    from cx_action_times
 ),
 
 final as (
@@ -99,7 +150,6 @@ final as (
         slas.ticket_id,
         slas.instance_id,
         breach_assignee.event_starting_value_raw::string as sla_breach_assignee_id,
-
 
         -- Strings
         slas.metric,
@@ -120,15 +170,22 @@ final as (
 
         -- Booleans
         (slas.sla_breached_at is not null) as is_sla_breached,
-        (slas.metric_fulfilled_at is not null) as is_metric_fulfilled,
+        -- comments are brought in to fix any occasions where the SLA events have not accurately captured first replies
+        (coalesce(slas.metric_fulfilled_at_base, slas.first_comment) is not null) as is_metric_fulfilled,
+        slas.is_metric_timer_still_counting,
         (slas.sla_target_in_minutes is not null) as has_sla_target,
+        case
+            when slas.sla_name in {{ core_sla_names }} and slas.metric in {{ core_sla_metrics }}
+                then true
+            else false
+        end as is_core_sla_metric,
 
         -- Dates
 
 
         -- Timestamps
         slas.metric_activated_at,
-        slas.metric_fulfilled_at,
+        coalesce(slas.metric_fulfilled_at_base, slas.first_comment) as metric_fulfilled_at,
         slas.sla_breached_at
 
     -- Semi-structured data
@@ -137,6 +194,7 @@ final as (
     from
         merged_slas as slas
 
+        -- join to get the assigned user at the time that the metric was breached
         left join events_history as breach_assignee
             on
                 breach_assignee.event_category = 'assign'

@@ -9,7 +9,13 @@
 with all_metric_events as (
     select
         *,
-        iff(metric = 'reply_time' and instance_id = 1, 'first_reply_time', metric) as metric_base,
+        case
+            when metric = 'reply_time' and instance_id = 1
+                then 'first_reply_time'
+            when metric = 'reply_time' and instance_id > 1
+                then 'next_reply_time'
+            else metric
+        end as metric_base,
         iff(metric = 'reply_time' and instance_id > 1, instance_id - 1, instance_id) as instance_id_base,
         datediff(second, event_at, next_event_at) as event_duration_seconds
     from {{ ref('stg_api_zendesk_support_deel__all_metric_events') }}
@@ -32,7 +38,8 @@ base_events as (
         max(iff(event_type = 'update_status' and metric_instance_event_order_desc = 1, status, null)) as last_status,
         max(iff(event_type = 'apply_sla', sla, null)) as sla,
         -- converts to minutes and floors to align with embedded sla calculations
-        floor(sum(iff(event_type = 'pause', event_duration_seconds, null)) / 60) as paused_minutes
+        floor(sum(iff(event_type = 'pause', event_duration_seconds, null)) / 60) as paused_minutes,
+        max_by(event_type, event_at) as last_event_type
     from
         all_metric_events
     group by all
@@ -52,9 +59,9 @@ final as (
 
         -- Numerics
         floor(datediff(second, event_instance_activated_at, event_instance_last_fulfilled_at) / 60) as metric_duration_minutes, -- floor to align with embedded calc
-        parse_json(replace(sla, 'None', 'null')):target::number as sla_target_in_minutes,
-        parse_json(replace(last_status, 'None', 'null')):calendar::number as calendar_minutes_used_to_fulfill_sla,
-        parse_json(replace(last_status, 'None', 'null')):business::number as business_minutes_used_to_fulfill_sla,
+        parse_json(replace(sla, 'None', 'null'))['target']::number as sla_target_in_minutes,
+        parse_json(replace(last_status, 'None', 'null'))['calendar']::number as last_calendar_minutes_used_to_fulfill_sla,
+        parse_json(replace(last_status, 'None', 'null'))['business']::number as last_business_minutes_used_to_fulfill_sla,
         times_paused,
         times_fulfilled,
         times_breached,
@@ -62,13 +69,14 @@ final as (
 
         -- Booleans
         is_sla_policy_applied,
+        last_event_type not in ('fulfill', 'update_status') as is_metric_timer_still_counting,
 
         -- Dates
 
 
         -- Timestamps
         event_instance_activated_at as metric_activated_at,
-        event_instance_last_fulfilled_at as metric_fulfilled_at,
+        event_instance_last_fulfilled_at as metric_last_fulfilled_at,
         dateadd(minute, sla_target_in_minutes, metric_activated_at) as sla_target_at,
         event_instance_first_breached_at as sla_breached_at
 

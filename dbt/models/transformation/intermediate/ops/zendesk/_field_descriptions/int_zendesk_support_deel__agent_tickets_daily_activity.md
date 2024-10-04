@@ -69,7 +69,11 @@ Number of NRT breached by the agent on the ticket on each day.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_breach_count_by_agent %}
-Number of Requester Wait Time breached by the agent on the ticket on each day.
+Number of Requester Wait Time breached by the agent on the ticket on each day (should never be more than 1)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_count_by_agent %}
+Number of Resolution Time breached by the agent on the ticket on each day (should never be more than 1)
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__ticket_agent_day_key %}
@@ -110,4 +114,21 @@ Number of internal comments made by the agent on each day.
 
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__is_first_escalated_by_agent %}
 Boolean to indicate the date that the ticket was first escalated and by which agent (the assignee at the time of escalation)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__days_since_frt_first_breached_and_still_unreplied %}
+Number of days since FRT breach has been flagged on this ticket. This is 1 on the day that the FRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__days_since_nrt_first_breached_and_still_unreplied %}
+Number of days since NRT breach has been flagged on this ticket. This is 1 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_unreplied_in_3_days %}
+Number of days that the ticket has been flagged as unreplied for 3 days. This is 1 on the first day that the ticket is unreplied for 3 days then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_unsolved_in_5_days %}
+Number of days that the ticket has been flagged as unresolved for 5 days. This is 1 if on 5 days since created, the ticket is still unsolved, then increases by 1 each day until the breach is fulfilled (ie. the ticket is solved). 
+If the ticket is then reopened, the count will continue as though it hadn't stopped. ie. it might flag 1,2,3,4 then null for 3 days then flag 8,9,10.
 {% enddocs %}

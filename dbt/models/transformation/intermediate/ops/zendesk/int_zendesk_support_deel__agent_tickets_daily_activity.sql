@@ -24,9 +24,19 @@ tickets_base as (
 ),
 
 slas as (
-    select *
+    select
+        *,
+        lead(sla_breached_at) over (partition by ticket_id, metric order by sla_breached_at) as next_instance_breached_at,
+        date_trunc('day', sla_breached_at) as sla_breached_date,
+        -- next_instance_breached_at needs to be included in this coalesce for the edge cases where two SLAs overlap in a day
+        coalesce(metric_fulfilled_at, next_instance_breached_at, current_timestamp) as sla_end_at,
+        case
+            when date(sla_end_at) = date(next_instance_breached_at)
+                then date(sla_end_at) - interval '1 day'
+            else date(sla_end_at)
+        end as sla_end_date
     from {{ ref('int_zendesk_support_deel__slas') }}
-    where metric in ('first_reply_time', 'reply_time', 'requester_wait_time') and is_sla_breached = true
+    where is_core_sla_metric = true and is_sla_breached = true
 ),
 
 events_history as (
@@ -74,13 +84,37 @@ ticket_sla_count as ( -- aggregates SLA breach count on a ticket x assignee x da
         ticket_id,
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
         coalesce(nullif(sla_breach_assignee_id, '-1'), 'no_user_attributed') as sla_breach_assignee_id,
-        date_trunc('day', sla_breached_at) as sla_breach_date,
+        sla_breached_date,
         count(iff(metric = 'first_reply_time', true, null)) as first_reply_breach_count,
-        count(iff(metric = 'reply_time', true, null)) as next_reply_breach_count,
-        count(iff(metric = 'requester_wait_time', true, null)) as requester_wait_time_breach_count
+        count(iff(metric = 'next_reply_time', true, null)) as next_reply_breach_count,
+        count(iff(metric = 'requester_wait_time', true, null)) as requester_wait_time_breach_count,
+        count(iff(metric = 'resolution_time', true, null)) as resolution_time_breach_count
     from
         slas
     group by 1, 2, 3
+),
+
+overdues_reflags as (
+    select
+        date_spine.date,
+        overdues.ticket_id,
+        case
+            when overdues.metric = 'first_reply_time'
+                then row_number() over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
+        end as days_since_frt_first_breached,
+        case
+            when overdues.metric = 'next_reply_time'
+                then row_number() over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
+        end as days_since_nrt_first_breached
+
+    from date_spine
+
+        left join slas as overdues
+            on
+                date_spine.date between date(overdues.sla_breached_date) and date(overdues.sla_end_date)
+                and datediff('hour', overdues.sla_breached_at, overdues.sla_end_at) > 24
+                and overdues.metric in ('first_reply_time', 'next_reply_time')
+-- has to be done as two separate joins  because both SLAs can breach in one day (targets can be as little as 2 min)
 ),
 
 assigned_users as (-- aggregates  ticket assignments x assignee x date
@@ -232,7 +266,7 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
     select
         ticket_id,
         sla_breach_assignee_id::string as user_id,
-        sla_breach_date as date
+        sla_breached_date as date
     from
         ticket_sla_count
     union
@@ -310,6 +344,7 @@ final as (
         coalesce(sla.first_reply_breach_count, 0) as first_reply_breach_count_by_agent,
         coalesce(sla.next_reply_breach_count, 0) as next_reply_breach_count_by_agent,
         coalesce(sla.requester_wait_time_breach_count, 0) as requester_wait_time_breach_count_by_agent,
+        coalesce(sla.resolution_time_breach_count, 0) as resolution_time_breach_count_by_agent,
         coalesce(solved.times_solved_by_agent, 0) as times_solved_by_agent,
         coalesce(assigned.times_assigned_to_agent, 0) as times_assigned_to_agent,
         coalesce(assigned.times_handled_by_agent, 0) as times_handled_by_agent,
@@ -320,6 +355,16 @@ final as (
             t.agent_csat_score, null
         ) as ticket_csat_score_for_agent,
         qa.qa_score as agent_qa_score,
+        max(overdues.days_since_frt_first_breached) as days_since_frt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
+        max(overdues.days_since_nrt_first_breached) as days_since_nrt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
+        case
+            when greatest_ignore_nulls(days_since_nrt_first_breached_and_still_unreplied, days_since_frt_first_breached_and_still_unreplied) > 2
+                then greatest_ignore_nulls(days_since_nrt_first_breached_and_still_unreplied, days_since_frt_first_breached_and_still_unreplied) - 2
+        end as days_since_first_unreplied_in_3_days,
+        case
+            when daily_update.ticket_status not in ('solved', 'closed', 'deleted') and days_since_created >= 5
+                then days_since_created - 4
+        end as days_since_first_unsolved_in_5_days,
 
         -- Booleans
         (t.created_date = date_spine.date) as is_ticket_created,
@@ -330,7 +375,8 @@ final as (
             true, false
         ) as is_first_escalated_by_agent,
         (qa.ticket_id is not null) as has_qa,
-        qa.is_qa_passed
+        qa.is_qa_passed,
+        coalesce(agent_user_id = daily_update.assigned_user_id, false) as is_agent_assigned
 
     from
         date_spine
@@ -351,7 +397,7 @@ final as (
         left join ticket_sla_count as sla
             on
                 t.ticket_id = sla.ticket_id
-                and date_spine.date = sla.sla_breach_date
+                and date_spine.date = sla.sla_breached_date
                 and ta.user_id = sla.sla_breach_assignee_id
         -- joins solved tickets count for each ticket x user on the day that it happened
         left join solved_tickets as solved
@@ -382,8 +428,15 @@ final as (
             on
                 t.ticket_id = daily_update.ticket_id
                 and date_spine.date between date(daily_update.valid_from_date) and date(daily_update.valid_to_date)
+        -- joins the overdue flags for each ticket x day
+        left join overdues_reflags as overdues
+            on
+                t.ticket_id = overdues.ticket_id
+                and date_spine.date = overdues.date
 
     where t.ticket_id is not null
+
+    group by all
 )
 
 select *

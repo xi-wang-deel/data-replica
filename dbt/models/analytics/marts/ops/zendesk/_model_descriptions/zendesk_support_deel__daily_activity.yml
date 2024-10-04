@@ -39,10 +39,6 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_escalated") }}
 
-      - name: days_since_first_tagged_no_activity_for_3_days
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_tagged_no_activity_for_3_days") }}
-
       - name: group_assigned
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__eod_group_name") }}
@@ -122,7 +118,6 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__d_date") }}
 
-
       - name: total_assignee_changes_to_date
         description: |
           {{ doc("zendesk_support_deel__daily_activity__total_assignee_changes_to_date") }}
@@ -134,4 +129,20 @@ models:
       - name: total_handlings_to_date
         description: |
           {{ doc("zendesk_support_deel__daily_activity__total_handlings_to_date") }}
+
+      - name: days_since_frt_first_breached_and_still_unreplied
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_frt_first_breached_and_still_unreplied") }}
+
+      - name: days_since_nrt_first_breached_and_still_unreplied
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_nrt_first_breached_and_still_unreplied") }}
+
+      - name: days_since_first_unreplied_in_3_days
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_unreplied_in_3_days") }}
+
+      - name: days_since_first_unsolved_in_5_days
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_unsolved_in_5_days") }}
 

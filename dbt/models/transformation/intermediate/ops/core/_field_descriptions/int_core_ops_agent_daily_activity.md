@@ -100,6 +100,38 @@ Number of Zendesk tickets with QA evaluations that passed on this day
 Number of Zendesk tickets with QA evaluations on this day
 {% enddocs %}
 
+{% docs int_core_ops_agent_daily_activity__zd_first_reply_time_breaches %}
+Number of times the agent breached the FRT SLA on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_next_reply_time_breaches %}
+Number of times the agent breached the NRT SLA on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_requester_wait_time_breaches %}
+Number of times the agent breached the TPT SLA on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_resolution_time_breaches %}
+Number of times the agent breached the TRT SLA on this day
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied %}
+Number of times the agent has had an FRT reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the FRT breached.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_nrt_still_unreplied %}
+Number of times the agent has had an NRT reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the NRT breached.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_3_days_still_unreplied %}
+Number of times the agent has had a 3 days unreplied reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the ticket was flagged as unreplied for 3 days.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_5_days_still_unsolved %}
+Number of times the agent has had a 5 days unsolved reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the ticket was flagged as unsolved after 5 days.
+{% enddocs %}
+
 {% docs int_core_ops_agent_daily_activity__is_agent_active %}
 Boolean to indicate if the agent is active on this day. 
 This is true if the 'contract end date' of the agent is after this day.
