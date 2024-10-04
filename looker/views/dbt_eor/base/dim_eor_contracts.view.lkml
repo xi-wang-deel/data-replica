@@ -2595,7 +2595,6 @@ view: dim_eor_contracts {
     group_label: "Onboarding Timestamps"
     description: "Estimated resume date for onboarding while work eligibility data is on-hold"
     sql: ${TABLE}.onboarding_work_eligibility_data_onhold_eta_resume_date ;;
-
     label: "Work Eligibility On-hold ETA Resume At"
   }
 
@@ -2604,7 +2603,6 @@ view: dim_eor_contracts {
     group_label: "Onboarding Info"
     description: "Technical flag indicating reason for putting work eligibility data on hold in onboarding."
     sql: ${TABLE}.onboarding_work_eligibility_data_onhold_reason ;;
-
     label: "Work Eligibility On-hold ETA Resume At"
   }
 
@@ -2613,8 +2611,53 @@ view: dim_eor_contracts {
     group_label: "Onboarding Info"
     description: "Reason for EA signing being paused during onboarding."
     sql: ${TABLE}.onboarding_ea_signing_paused_reason ;;
-
     label: "EA Signing Paused Reason"
+  }
+
+  dimension: onboarding_ea_country_code {
+    type: string
+    group_label: "Onboarding Info"
+    description: "Country code of the EA; extracted from EA Signing Data."
+    sql: ${TABLE}.onboarding_ea_country_code ;;
+    label: "EA Signing Country Code"
+  }
+
+  dimension_group: onboarding_ea_created_at {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month
+    ]
+    group_label: "Onboarding Timestamps"
+    description: "Timestamp of when the EA was created; extracted from EA Signing Data."
+    sql: ${TABLE}.onboarding_ea_created_at ;;
+    label: "EA Signing Created At"
+  }
+
+  dimension: onboarding_ea_contract_title {
+    type: string
+    group_label: "Onboarding Info"
+    description: "Contract title of the EA; extracted from EA Signing Data."
+    sql: ${TABLE}.onboarding_ea_contract_title ;;
+    label: "EA Signing Contract Title"
+  }
+
+  dimension: onboarding_is_ea_sent {
+    type: yesno
+    group_label: "Onboarding flags"
+    description: "Boolean to indicate if the EA was sent; extracted from EA Signing Data."
+    sql: ${TABLE}.onboarding_is_ea_sent ;;
+    label: "Is EA Sent?"
+  }
+
+  dimension: onboarding_ea_template_id {
+    type: string
+    group_label: "IDs"
+    description: "Template ID of the EA; extracted from EA Signing Data."
+    sql: ${TABLE}.onboarding_ea_template_id ;;
   }
 
   dimension: onboarding_ea_signing_paused_estimated_resume_date {
@@ -2622,7 +2665,6 @@ view: dim_eor_contracts {
     group_label: "Onboarding Timestamps"
     description: "Estimated resume date of onboarding after EA signing has been paused"
     sql: ${TABLE}.onboarding_ea_signing_paused_estimated_resume_date ;;
-
     label: "EA Signing Paused ETA Resume At"
   }
 
@@ -2631,7 +2673,6 @@ view: dim_eor_contracts {
     group_label: "Onboarding Info"
     description: "Current status of compliance docs check - Only applies when contract is already active"
     sql: ${TABLE}.onboarding_active_compliance_docs_status ;;
-
     label: "Compliance Docs Status"
   }
 
@@ -2640,7 +2681,6 @@ view: dim_eor_contracts {
     group_label: "Onboarding Info"
     description: "Current status of employment info step - Only applies when contract is already active"
     sql: ${TABLE}.onboarding_active_employment_info_update_status ;;
-
     label: "Employment Info Update Status"
   }
 
@@ -2649,7 +2689,6 @@ view: dim_eor_contracts {
     group_label: "Onboarding Info"
     description: "Current status of payroll info step - Only applies when contract is already active"
     sql: ${TABLE}.onboarding_active_payroll_info_update_status ;;
-
     label: "Payroll Info Update Status"
   }
 
@@ -2658,7 +2697,6 @@ view: dim_eor_contracts {
     group_label: "Onboarding Info"
     description: "Current status of missing onboarding data step - Only applies when contract is already active"
     sql: ${TABLE}.onboarding_active_missing_onboarding_data_status ;;
-
     label: "Missing Data Status"
   }
 
