@@ -168,7 +168,7 @@ final as (
         eof.work_eligibility_data['onHoldEtaResumeDate']::text as work_eligibility_data_onhold_eta_resume_date,
         eof.work_eligibility_data['onHoldReason']::text as work_eligibility_data_onhold_reason,
 
-        -- EA signing paused
+        -- EA signing data
         case
             when
                 eof.ea_signing_data['pausedReason']::text is null
@@ -179,6 +179,11 @@ final as (
         case
             when onboarding_ea_signing_status = 'Paused' and current_step = 'Onboarding' then eof.ea_signing_data['estimatedResumeDate']::date
         end as ea_signing_paused_estimated_resume_date,
+        eof.ea_signing_data['eaAutoSend']['countryCode']::text as ea_country_code,
+        eof.ea_signing_data['eaAutoSend']['createdAt']::text as ea_created_at,
+        eof.ea_signing_data['eaAutoSend']['name']::text as ea_contract_title,
+        eof.ea_signing_data['eaAutoSend']['templateId']::text as ea_template_id,
+        eof.ea_signing_data['eaAutoSend']['sent']::boolean as is_ea_sent,
 
         -- Post - active steps
         eof.state_machine_instance['historyValue']['current']['Active']['ComplianceDocs']::text as active_compliance_docs_status,

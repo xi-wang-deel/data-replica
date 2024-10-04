@@ -3006,6 +3006,26 @@ models:
         description: |
             {{ doc("fact_eor_employee_onboarding_flows__number_of_work_eligibility_rejections") }}
 
+      - name: onboarding_ea_template_id
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_template_id") }}
+
+      - name: onboarding_ea_country_code
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_country_code") }}
+
+      - name: onboarding_ea_created_at
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_created_at") }}
+
+      - name: onboarding_ea_contract_title
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_contract_title") }}
+
+      - name: onboarding_is_ea_sent
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__is_ea_sent") }}
+
       - name: sow_effective_timezone
         description: |
             {{ doc("fact_eor_sow__effective_timezone") }}

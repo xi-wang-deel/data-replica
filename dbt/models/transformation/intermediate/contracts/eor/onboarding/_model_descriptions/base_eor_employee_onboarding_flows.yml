@@ -22,3 +22,23 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: ea_template_id
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_template_id") }}
+
+      - name: ea_country_code
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_country_code") }}
+
+      - name: ea_created_at
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_created_at") }}
+
+      - name: ea_contract_title
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__ea_contract_title") }}
+
+      - name: is_ea_sent
+        description: |
+          {{ doc("base_eor_employee_onboarding_flows__is_ea_sent") }}
