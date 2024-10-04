@@ -130,6 +130,66 @@ view: +fact_ops_agent_activity_daily {
     group_label: "ZD QA"
   }
 
+  measure: sum_zd_frt_breaches {
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${zd_frt_breaches} ;;
+    description: "Number of FRT breaches by the agent"
+  }
+
+  measure: sum_zd_nrt_breaches {
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${zd_nrt_breaches} ;;
+    description: "Number of NRT breaches by the agent"
+  }
+
+  measure: sum_zd_tpt_breaches {
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${zd_tpt_breaches} ;;
+    description: "Number of TPT breaches by the agent"
+  }
+
+  measure: sum_zd_trt_breaches {
+    group_label: "ZD SLA Breaches"
+    type: sum
+    sql: ${zd_trt_breaches} ;;
+    description: "Number of TRT breaches by the agent"
+  }
+
+  measure: sum_zd_tickets_with_frt_still_unreplied {
+    label: "Count ZD Tickets with FRT Falcon Reflags"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: sum
+    sql: ${zd_tickets_with_frt_still_unreplied} ;;
+    description: "Total number of times the agent has had an FRT reflag. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the FRT breached."
+  }
+
+  measure: sum_zd_tickets_with_nrt_still_unreplied {
+    label: "Count ZD Tickets with NRT Falcon Reflags"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: sum
+    sql: ${zd_tickets_with_nrt_still_unreplied} ;;
+    description: "Total number of times the agent has had an NRT reflag. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the NRT breached."
+  }
+
+  measure: sum_zd_tickets_with_3_days_still_unreplied {
+    label: "Count ZD Tickets with 3 days No Reply Falcon Reflags"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: sum
+    sql: ${zd_tickets_with_3_days_still_unreplied} ;;
+    description: "Total number of times the agent has had a 3 days unreplied reflag. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the ticket was flagged as unreplied for 3 days."
+  }
+
+  measure: sum_zd_tickets_with_5_days_still_unsolved {
+    label: "Count ZD Tickets with 5 days Unsolved Falcon Reflags"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: sum
+    sql: ${zd_tickets_with_5_days_still_unsolved} ;;
+    description: "Total number of times the agent has had a 5 days unsolved reflag. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the ticket was flagged as unsolved after 5 days."
+  }
+
   measure: sum_jira_issues_assigned {
     type: sum
     sql: ${jira_issues_assigned} ;;
@@ -187,4 +247,4 @@ view: +fact_ops_agent_activity_daily {
 #{
 #}
 
-  }
+}

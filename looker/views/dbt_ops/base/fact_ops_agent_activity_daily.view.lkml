@@ -190,6 +190,66 @@ view: fact_ops_agent_activity_daily {
     group_label: "ZD QA"
   }
 
+  dimension: zd_frt_breaches {
+    group_label: "ZD SLA Breaches"
+    type: number
+    sql: ${TABLE}.zd_frt_breaches ;;
+    description: "Number of times the agent breached the FRT SLA on this day"
+  }
+
+  dimension: zd_nrt_breaches {
+    group_label: "ZD SLA Breaches"
+    type: number
+    sql: ${TABLE}.zd_nrt_breaches ;;
+    description: "Number of times the agent breached the NRT SLA on this day"
+  }
+
+  dimension: zd_tpt_breaches {
+    group_label: "ZD SLA Breaches"
+    type: number
+    sql: ${TABLE}.zd_tpt_breaches ;;
+    description: "Number of times the agent breached the TPT SLA on this day"
+  }
+
+  dimension: zd_trt_breaches {
+    group_label: "ZD SLA Breaches"
+    type: number
+    sql: ${TABLE}.zd_trt_breaches ;;
+    description: "Number of times the agent breached the TRT SLA on this day"
+  }
+
+  dimension: zd_tickets_with_frt_still_unreplied {
+    label: "# ZD Tickets with FRT Falcon Reflags"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: number
+    sql: ${TABLE}.zd_tickets_with_frt_still_unreplied ;;
+    description: "Number of times the agent has had an FRT reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the FRT breached."
+  }
+
+  dimension: zd_tickets_with_nrt_still_unreplied {
+    label: "# ZD Tickets with NRT Falcon Reflags"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: number
+    sql: ${TABLE}.zd_tickets_with_nrt_still_unreplied ;;
+    description: "Number of times the agent has had an NRT reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the NRT breached."
+  }
+
+  dimension: zd_tickets_with_3_days_still_unreplied {
+    label: "# ZD Tickets with 3 days No Reply Falcon Reflags"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: number
+    sql: ${TABLE}.zd_tickets_with_3_days_still_unreplied ;;
+    description: "Number of times the agent has had a 3 days unreplied reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the ticket was flagged as unreplied for 3 days."
+  }
+
+  dimension: zd_tickets_with_5_days_still_unsolved {
+    label: "# ZD Tickets with 5 days Unsolved Falcon Reflags"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: number
+    sql: ${TABLE}.zd_tickets_with_5_days_still_unsolved ;;
+    description: "Number of times the agent has had a 5 days unsolved reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the ticket was flagged as unsolved after 5 days."
+  }
+
   dimension: jira_issues_assigned {
     type: number
     sql: ${TABLE}.jira_issues_assigned ;;

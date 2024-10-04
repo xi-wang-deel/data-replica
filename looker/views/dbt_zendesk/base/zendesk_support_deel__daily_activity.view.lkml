@@ -23,171 +23,204 @@ view: zendesk_support_deel__daily_activity {
 
 #{
 
-  dimension: key {
-    group_label: "PK"
-    hidden: yes
-    primary_key: yes
-    type: number
-    sql: ${TABLE}.key ;;
-    description: "Primary Key"
-  }
-
-  dimension: ticket_id {
-    type: number
-    sql: ${TABLE}.ticket_id ;;
-    description: "Ticket ID"
-  }
-
-  dimension: ticket_link {
-  type: string
-  sql: ${ticket_id}  ;;
-  html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
-}
-
-  dimension: assigned_agent_id {
-    group_label: "Agent"
-    type: number
-    hidden: yes
-    sql: ${TABLE}.assigned_agent_id ;;
-    description: "Agent assigned to the Ticket at EOD"
-  }
-
-  dimension_group: calendar_date {
-    type: time
-    timeframes: [
-      raw,
-      date,
-      week,
-      month
-    ]
-    sql: ${TABLE}.d_date ;;
-    description: "Calendar Date of the Aggregation"
-  }
-
-  dimension: date_day_number {
-    type: number
-    hidden: yes
-    sql: ${TABLE}.d_day_number ;;
-  }
-
-  dimension: status {
-    type: string
-    sql: ${TABLE}.status ;;
-    description: "Status of the ticket at EOD. Allowed values are new, open, hold or pending"
-  }
-
-  dimension: group_assigned {
-    type: string
-    sql: ${TABLE}.group_assigned ;;
-    description: "Group Assigned to the ticket at EOD"
-  }
-
-  dimension: group_assigned_category {
-    type: string
-    sql: ${TABLE}.group_assigned_category ;;
-    description: "Category (L1,L2, etc) of Group Assigned to the ticket at EOD"
-  }
-
-  dimension: assigned_agent {
-    group_label: "Agent"
-    type: string
-    sql: ${TABLE}.assigned_agent ;;
-    description: "Agent assigned to the ticket at EOD"
-  }
-
-  dimension: days_since_created {
-    type: number
-    sql: ${TABLE}.days_since_created ;;
-    description: "Days since ticket has been created"
-  }
-
-  dimension: days_since_first_escalated {
-    type: number
-    sql: ${TABLE}.days_since_first_escalated ;;
-    description: "Days since ticket was first Escalated"
-  }
-
-  dimension: days_since_first_tagged_no_activity_for_3_days {
-    hidden: yes
-    type: number
-    sql: ${TABLE}.days_since_first_tagged_no_activity_for_3_days ;;
-    description: "Days since ticket was first tagged as no_activity_for_3_days"
-  }
-
-  dimension: total_distinct_assignees_to_date {
-    label: "Count Total Distinct Assignees up to Date"
-    hidden: yes
-    type: number
-    sql: ${TABLE}.total_distinct_assignees_to_date ;;
-    description: "Calculates the total number of unique assignees the ticket has had up to the current point in time."
-    link: {
-      label: "View Distinct Assignees Up to Date"
-      url: "/explore/zendesk/tickets?fields=tickets.ticket_link,agent.name&f[zendesk_support_deel__events_history.ticket_id]={{ ticket_id._value }}&f[zendesk_support_deel__events_history.event_started_at_date]=before+{{ calendar_date_plus_one._value }}"
+    dimension: key {
+      group_label: "PK"
+      hidden: yes
+      primary_key: yes
+      type: number
+      sql: ${TABLE}.key ;;
+      description: "Primary Key"
     }
-  }
 
-  dimension: is_tpt_sla_breached {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_tpt_sla_breached;;
-    description: "Flags if TPT SLA has been breached"
-  }
+    dimension: ticket_id {
+      type: number
+      sql: ${TABLE}.ticket_id ;;
+      description: "Ticket ID"
+    }
 
-  dimension: is_created {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_created ;;
-    description: "True if Ticket is created at that point in Time."
-  }
+    dimension: ticket_link {
+      type: string
+      sql: ${ticket_id}  ;;
+      html: <a href="https://letsdeel.zendesk.com/agent/tickets/{{ value }}" target="_blank"><img src="https://d1eipm3vz40hy0.cloudfront.net/images/logos/zendesk-favicon.ico" height=16 width=16> {{ value }}</a> ;;
+    }
 
-  dimension: is_reopened {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_reopened_today ;;
-    description: "True if Ticket is reopened at that point in Time."
-  }
+    dimension: assigned_agent_id {
+      group_label: "Agent"
+      type: number
+      hidden: yes
+      sql: ${TABLE}.assigned_agent_id ;;
+      description: "Agent assigned to the Ticket at EOD"
+    }
 
-  dimension: is_backlog {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_backlog ;;
-    description: "True if Ticket is considered backlog at that point in Time."
-  }
+    dimension_group: calendar_date {
+      type: time
+      timeframes: [
+        raw,
+        date,
+        week,
+        month
+      ]
+      sql: ${TABLE}.d_date ;;
+      description: "Calendar Date of the Aggregation"
+    }
 
-  dimension: is_solved {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_solved_today ;;
-    description: "True if Ticket is solved at that point in Time."
-  }
+    dimension: date_day_number {
+      type: number
+      hidden: yes
+      sql: ${TABLE}.d_day_number ;;
+    }
 
-  dimension: has_been_transferred_from_another_group {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.has_been_transferred_from_another_group ;;
-    description: "True if Ticket has been transferred from another group since the day before"
-  }
+    dimension: status {
+      type: string
+      sql: ${TABLE}.status ;;
+      description: "Status of the ticket at EOD. Allowed values are new, open, hold or pending"
+    }
 
-  dimension: has_been_transferred_from_another_group_category {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.has_been_transferred_from_another_group_category ;;
-    description: "True if Ticket has been transferred from another group category since the day before."
-  }
+    dimension: group_assigned {
+      type: string
+      sql: ${TABLE}.group_assigned ;;
+      description: "Group Assigned to the ticket at EOD"
+    }
 
-  dimension: is_transferred_to_another_group_tomorrow {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.has_been_transferred_from_another_group_category ;;
-    description: "True if Ticket is transferring from this group to another tomorrow"
-  }
+    dimension: group_assigned_category {
+      type: string
+      sql: ${TABLE}.group_assigned_category ;;
+      description: "Category (L1,L2, etc) of Group Assigned to the ticket at EOD"
+    }
 
-  dimension: is_transferred_to_another_group_category_tomorrow {
-    type: yesno
-    hidden: yes
-    sql: ${TABLE}.is_transferred_to_another_group_category_tomorrow ;;
-    description: "True if Ticket is transferring from this group category to another tomorrow"
-  }
+    dimension: assigned_agent {
+      group_label: "Agent"
+      type: string
+      sql: ${TABLE}.assigned_agent ;;
+      description: "Agent assigned to the ticket at EOD"
+    }
+
+    dimension: days_since_created {
+      type: number
+      sql: ${TABLE}.days_since_created ;;
+      description: "Days since ticket has been created"
+    }
+
+    dimension: days_since_first_escalated {
+      type: number
+      sql: ${TABLE}.days_since_first_escalated ;;
+      description: "Days since ticket was first Escalated"
+    }
+
+    dimension: days_since_frt_first_breached_and_still_unreplied {
+      label: "FRT Breach Reflags"
+      type: number
+      sql: ${TABLE}.days_since_frt_first_breached_and_still_unreplied ;;
+      group_label: "Falcon Overdues"
+      description: "Number of days since FRT breach has been flagged on this ticket. This is 1 on the day that the FRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer)."
+    }
+
+    dimension: days_since_nrt_first_breached_and_still_unreplied {
+      label: "NRT Breach Reflags"
+      type: number
+      sql: ${TABLE}.days_since_nrt_first_breached_and_still_unreplied ;;
+      group_label: "Falcon Overdues"
+      description: "Number of days since NRT breach has been flagged on this ticket. This is 1 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer)."
+    }
+
+    dimension: days_since_first_unreplied_in_3_days {
+      label: "3 days Unreplied Reflags"
+      type: number
+      sql: ${TABLE}.days_since_first_unreplied_in_3_days ;;
+      group_label: "Falcon Overdues"
+      description: "Number of days that the ticket has been flagged as unreplied for 3 days. This is 1 on the first day that the ticket is unreplied for 3 days then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer)."
+    }
+
+    dimension: days_since_first_unsolved_in_5_days {
+      label: "5 days Unsolved Reflags"
+      type: number
+      sql: ${TABLE}.days_since_first_unsolved_in_5_days ;;
+      group_label: "Falcon Overdues"
+      description: "Number of days that the ticket has been flagged as unresolved for 5 days. This is 1 if on 5 days since created, the ticket is still unsolved, then increases by 1 each day until the breach is fulfilled (ie. the ticket is solved).
+      If the ticket is then reopened, the count will continue as though it hadn't stopped. ie. it might flag 1,2,3,4 then null for 3 days then flag 8,9,10."
+    }
+
+    dimension: days_since_first_tagged_no_activity_for_3_days {
+      hidden: yes
+      type: number
+      sql: ${TABLE}.days_since_first_tagged_no_activity_for_3_days ;;
+      description: "Days since ticket was first tagged as no_activity_for_3_days"
+    }
+
+    dimension: total_distinct_assignees_to_date {
+      label: "Count Total Distinct Assignees up to Date"
+      hidden: yes
+      type: number
+      sql: ${TABLE}.total_distinct_assignees_to_date ;;
+      description: "Calculates the total number of unique assignees the ticket has had up to the current point in time."
+      link: {
+        label: "View Distinct Assignees Up to Date"
+        url: "/explore/zendesk/tickets?fields=tickets.ticket_link,agent.name&f[zendesk_support_deel__events_history.ticket_id]={{ ticket_id._value }}&f[zendesk_support_deel__events_history.event_started_at_date]=before+{{ calendar_date_plus_one._value }}"
+      }
+    }
+
+    dimension: is_tpt_sla_breached {
+      type: yesno
+      hidden: yes
+      sql: ${TABLE}.is_tpt_sla_breached;;
+      description: "Flags if TPT SLA has been breached"
+    }
+
+    dimension: is_created {
+      type: yesno
+      hidden: yes
+      sql: ${TABLE}.is_created ;;
+      description: "True if Ticket is created at that point in Time."
+    }
+
+    dimension: is_reopened {
+      type: yesno
+      hidden: yes
+      sql: ${TABLE}.is_reopened_today ;;
+      description: "True if Ticket is reopened at that point in Time."
+    }
+
+    dimension: is_backlog {
+      type: yesno
+      hidden: yes
+      sql: ${TABLE}.is_backlog ;;
+      description: "True if Ticket is considered backlog at that point in Time."
+    }
+
+    dimension: is_solved {
+      type: yesno
+      hidden: yes
+      sql: ${TABLE}.is_solved_today ;;
+      description: "True if Ticket is solved at that point in Time."
+    }
+
+    dimension: has_been_transferred_from_another_group {
+      type: yesno
+      hidden: yes
+      sql: ${TABLE}.has_been_transferred_from_another_group ;;
+      description: "True if Ticket has been transferred from another group since the day before"
+    }
+
+    dimension: has_been_transferred_from_another_group_category {
+      type: yesno
+      hidden: yes
+      sql: ${TABLE}.has_been_transferred_from_another_group_category ;;
+      description: "True if Ticket has been transferred from another group category since the day before."
+    }
+
+    dimension: is_transferred_to_another_group_tomorrow {
+      type: yesno
+      hidden: yes
+      sql: ${TABLE}.has_been_transferred_from_another_group_category ;;
+      description: "True if Ticket is transferring from this group to another tomorrow"
+    }
+
+    dimension: is_transferred_to_another_group_category_tomorrow {
+      type: yesno
+      hidden: yes
+      sql: ${TABLE}.is_transferred_to_another_group_category_tomorrow ;;
+      description: "True if Ticket is transferring from this group category to another tomorrow"
+    }
 
 
 #}
