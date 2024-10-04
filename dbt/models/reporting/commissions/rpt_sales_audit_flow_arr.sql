@@ -28,57 +28,73 @@ deelhr_static as ( -- CTE to get Deel workers name, email and manager ifnormatio
 final as (
 
     select
-        {{ dbt_utils.generate_surrogate_key(['pd.uid', 'pd.topic', 'pd.request_created_at', 'pd.organization_id']) }} as unique_key,
-        pd.uid,
-        pd.topic,
-        pd.request_created_at,
-        pd.adjustment_type,
-        pd.organization_id,
+        {{ dbt_utils.generate_surrogate_key(['ar.uid', 'ar.credited_owner_email', 'ar.request_created_at', 'ar.organization_id']) }} as unique_key,
+        ar.uid,
+        ar.topic,
+        ar.request_created_at,
+        ar.adjustment_type,
+        ar.split_credit_rank,
+        case
+            when ar.request_created_at <= '2024-09-20' then to_date('2024-08-31') --removing techdebt of hardcoded date due to the date not being previosuly available in the UI
+            else ar.credit_at::date
+        end as credit_date,
+        to_varchar(credit_date, 'yyyy-MM') as crediting_month, --keeping in same varchar format for now due to the 'frozen' daily data
         do.account_id,
         coalesce(do.account_name, do.name) as company_name,
-        pd.credited_owner_email,
         om.user_id as credited_owner_id,
-        om.crediting_role,
-        pd.credited_arr,
-        pd.credited_arr / 12 as credited_mrr,
-        -- the following will be null for overwrites
-        pd.crediting_value_rule,
+        ar.organization_id,
+        null as contract_id,
         rs.contract_category,
+        ar.crediting_value_rule,
         rs.revenue_stream_id,
-        to_date('2024-08-31') as credit_at,
-        '2024-08' as crediting_month,
+        do.crediting_window_start,
+        do.crediting_window_end,
+        ar.credited_arr * (ar.split_proportion) as credited_arr, --asking for the raw data to be given as proportion to avoid /100
+        credited_arr / 12 as credited_mrr,
+        om.segment,
+        om.region,
+        om.sub_region,
+        om.owner_team as credited_owner_team,
+        coalesce(om.owner_name, hr.worker_name) as credited_owner_name,
+        ar.credited_owner_email,
+        coalesce(om.owner_manager_sfdc, hr.manager_name) as credited_owner_manager,
+        coalesce(om.owner_current_manager_email_deelhr, hr.manager_email) as credited_owner_current_manager_email_deelhr,
+        om.crediting_role,
+        coalesce(om.credited_owner_job_title, 'Not Defined') as credited_owner_job_title,
         case
-            when pd.crediting_status = 'new' then 'New'
-            when pd.crediting_status = 'expansion' then 'Expansion'
+            when ar.crediting_status = 'new' then 'New'
+            when ar.crediting_status = 'expansion' then 'Expansion'
         end as credit_status,
         coalesce((ad.ae_territory_designation is null or ad.ae_territory_designation = 'Primary Territory'), false) as is_primary_territory,
-        coalesce(om.owner_manager_sfdc, hr.manager_name) as credited_owner_manager,
-        coalesce(om.owner_name, hr.worker_name) as credited_owner_name,
-        coalesce(om.owner_current_manager_email_deelhr, hr.manager_email) as credited_owner_current_manager_email_deelhr,
-        coalesce(om.credited_owner_job_title, 'Not Defined') as credited_owner_job_title,
-        true as is_audit_override
-    from {{ ref('int_my_sales_audit_requests') }} as pd
+        current_date as snapshot_date,
+        true as is_live,
+        true as is_admin_synced,
+        false as is_window_exception,
+        null as requested_exception_days,
+        true as is_audit_override,
+        null as audit_file_row
+    from {{ ref('int_my_sales_audit_requests') }} as ar
 
         left join {{ ref('dim_organization') }} as do
-            on pd.organization_id = do.organization_id
+            on ar.organization_id = do.organization_id
 
         left join {{ ref('rpt_account_attribution_daily') }} as ad
             on
                 do.account_id = ad.account_id
-                and credit_at = ad.date
+                and credit_date = ad.date
 
         left join {{ ref('rpt_credit_owner_meta_daily') }} as om
             on
-                pd.credited_owner_email = om.owner_email
-                and credit_at = om.partition_date
+                ar.credited_owner_email = om.owner_email
+                and credit_date = om.partition_date
 
         left join deelhr_static as hr
-            on pd.credited_owner_email = hr.work_email
+            on ar.credited_owner_email = hr.work_email
 
         left join {{ ref('crediting_value_rev_streams') }} as rs
-            on pd.crediting_value_rule = rs.crediting_value_rule
+            on ar.crediting_value_rule = rs.crediting_value_rule
 
-    where pd.topic = 'ARR'
+    where ar.topic = 'ARR'
 )
 
 select * from final

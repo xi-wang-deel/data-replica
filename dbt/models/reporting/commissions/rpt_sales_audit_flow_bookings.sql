@@ -36,6 +36,7 @@ final as (
         ad.uid,
         ad.adjustment_type,
         ad.request_created_at,
+        ad.split_credit_rank,
         true as is_credited,
         false as is_superseding,
         true as is_product_credit_eligible,
@@ -52,18 +53,18 @@ final as (
             when om.user_id = so.global_payroll_account_owner_id then 'SPECIALIST'
             when om.user_id = so.peo_solutions_consultant_id then 'SPECIALIST'
             when om.user_id = so.opportunity_hr_solutions_consultant_id then 'SPECIALIST'
-        end as credited_owner_type,
+        end as crediting_owner_type,
         to_varchar(
             case
-                when not is_credited and credited_owner_type = 'CORE'
+                when not is_credited and crediting_owner_type = 'CORE'
                     then greatest_ignore_nulls(ad.signed_date, ad.first_payment_date)
-                when credited_owner_type = 'CORE'
+                when crediting_owner_type = 'CORE'
                     then ad.first_payment_date
-                when credited_owner_type = 'SPECIALIST'
+                when crediting_owner_type = 'SPECIALIST'
                     then coalesce(ad.signed_date, current_date)
             end,
             'yyyy-MM'
-        ) as crediting_month,
+        ) as crediting_month, --keeping in same varchar format for now due to the 'frozen' daily data
         do.account_id,
         ad.organization_id,
         coalesce(do.account_name, do.name) as company_name,
@@ -72,7 +73,7 @@ final as (
         null as quote_number,
         null as quote_status,
         null as prepaid_contract_ids,
-        om.user_id as original_credited_owner_id,
+        om.user_id as credited_owner_id,
         null as quote_payment_frequency,
         null as quote_agreement_term,
         ad.product_name_sfdc,
@@ -87,15 +88,15 @@ final as (
         ad.first_payment_date,
         least_ignore_nulls(ad.first_payment_date, ad.signed_date) as owner_meta_date,-- Used to avoid null dates for the owner meta table join
         case
-            when credited_owner_type = 'CORE' then ad.first_payment_date
-            when credited_owner_type = 'SPECIALIST' then ad.signed_date
-        end as credit_at_date,
-        ad.year_1,
-        ad.year_2,
-        ad.year_3,
-        ad.year_4,
-        ad.year_5,
-        (ad.year_1 + ad.year_2 + ad.year_3 + ad.year_4 + ad.year_5) as total_commitment_usd,
+            when crediting_owner_type = 'CORE' then ad.first_payment_date
+            when crediting_owner_type = 'SPECIALIST' then ad.signed_date
+        end as credit_date,
+        ad.year_1 * (ad.split_proportion) as year_1,
+        ad.year_2 * (ad.split_proportion) as year_2,
+        ad.year_3 * (ad.split_proportion) as year_3,
+        ad.year_4 * (ad.split_proportion) as year_4,
+        ad.year_5 * (ad.split_proportion) as year_5,
+        (year_1 + year_2 + year_3 + year_4 + year_5) as total_commitment_usd,
         null as prior_commitment_usd,
         null as incremental_commitment_usd,
         om.segment,

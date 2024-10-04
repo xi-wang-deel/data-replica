@@ -108,7 +108,7 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
         signed_date,
         coalesce(contract_created_at::date, first_contract_created_date) as first_contract_created_date,
         coalesce(first_payment_at::date, first_payment_date) as first_payment_date,
-        credit_at,
+        credit_at as credit_date,
         year_1,
         year_2,
         year_3,
@@ -167,7 +167,7 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
         signed_date,
         first_contract_created_date,
         first_payment_date,
-        credit_at,
+        credit_at as credit_date,
         year_1,
         year_2,
         year_3,
@@ -221,8 +221,8 @@ audit_flow_adjustments as (
         pre.quote_number,
         pre.quote_status,
         pre.prepaid_contract_ids,
-        coalesce(post.credited_owner_type, pre.crediting_owner_type) as crediting_owner_type,
-        coalesce(post.original_credited_owner_id, pre.original_credited_owner_id) as original_credited_owner_id,
+        coalesce(post.crediting_owner_type, pre.crediting_owner_type) as crediting_owner_type,
+        coalesce(post.credited_owner_id, pre.original_credited_owner_id) as credited_owner_id,
         pre.quote_payment_frequency,
         pre.quote_agreement_term,
         coalesce(post.product_name_sfdc, pre.product_name_sfdc) as product_name_sfdc,
@@ -235,7 +235,7 @@ audit_flow_adjustments as (
         coalesce(post.signed_date, pre.signed_date) as signed_date,
         pre.first_contract_created_date,
         coalesce(post.first_payment_date, pre.first_payment_date) as first_payment_date,
-        coalesce(post.credit_at_date, pre.credit_at) as credit_at,
+        coalesce(post.credit_date, pre.credit_date) as credit_date,
         coalesce(post.year_1, pre.year_1) as year_1,
         coalesce(post.year_2, pre.year_2) as year_2,
         coalesce(post.year_3, pre.year_3) as year_3,
@@ -258,9 +258,11 @@ audit_flow_adjustments as (
         coalesce(post.is_audit_override, pre.is_audit_override) as is_audit_override,
         null as audit_file_row -- keeping this in so we can track the rows added in the googlesheet e.g. 50:50 splits
     from pre_audit as pre
-        full outer join audit_requests_flow as post
-            on pre.uid = post.uid
-    where post.adjustment_type in ('overwrite', 'addition') or post.adjustment_type is null
+        left join audit_requests_flow as post
+            on
+                pre.uid = post.uid
+                and post.adjustment_type = 'overwrite'
+                and post.split_credit_rank = 1
 ),
 
 google_sheet_overrides as (
@@ -297,7 +299,7 @@ google_sheet_overrides as (
         la.signed_date,
         la.contract_created_at::date as first_contract_created_date,
         la.first_payment_at::date as first_payment_date,
-        la.credit_at,
+        la.credit_at as credit_date,
         la.year_1,
         la.year_2,
         la.year_3,
@@ -306,7 +308,6 @@ google_sheet_overrides as (
         null as total_commitment_usd,
         null as prior_commitment_usd,
         null as incremental_commitment_usd,
-
         om.segment,
         om.region,
         om.sub_region,
@@ -316,7 +317,6 @@ google_sheet_overrides as (
         om.owner_manager_sfdc as credited_owner_manager,
         om.owner_current_manager_email_deelhr as credited_owner_manager_email_deelhr,
         om.credited_owner_job_title,
-
         current_date as snapshot_date,
         true as is_live,
         true as is_audit_override,
@@ -331,21 +331,83 @@ google_sheet_overrides as (
                 end) -- logic here due to first_payment_date only being relevant for core
 ),
 
+additional_credits as (
+    select
+        unique_key as uid,
+        is_credited,
+        is_superseding,
+        is_product_credit_eligible,
+        is_signed,
+        is_closed_won,
+        is_synced,
+        is_payment_initiated,
+        has_valid_contract,
+        crediting_month,
+        account_id,
+        organization_id,
+        company_name,
+        opportunity_id,
+        opportunity_stage,
+        quote_number,
+        quote_status,
+        prepaid_contract_ids,
+        crediting_owner_type,
+        credited_owner_id,
+        quote_payment_frequency,
+        quote_agreement_term,
+        product_name_sfdc,
+        product_code,
+        primary_product_code,
+        product_category_comp,
+        product_credit_type,
+        is_product_sor,
+        closed_won_date,
+        signed_date,
+        first_contract_created_date,
+        first_payment_date,
+        credit_date,
+        year_1,
+        year_2,
+        year_3,
+        year_4,
+        year_5,
+        total_commitment_usd,
+        prior_commitment_usd,
+        incremental_commitment_usd,
+        segment,
+        region,
+        sub_region,
+        credited_owner_team,
+        credited_owner_name,
+        credited_owner_email,
+        credited_owner_manager,
+        credited_owner_manager_email_deelhr,
+        credited_owner_job_title,
+        snapshot_date,
+        is_live,
+        is_audit_override,
+        audit_file_row
+    from audit_requests_flow
+    where (adjustment_type = 'overwrite' and split_credit_rank > 1) or (adjustment_type = 'addition')
+),
+
 
 unified as (
     select * from audit_flow_adjustments
+    union all
+    select * from additional_credits
     union all
     select * from google_sheet_overrides
 ),
 
 final as (
     select
-        row_number() over (order by crediting_month, credit_at, opportunity_id, product_name_sfdc, crediting_owner_type, audit_file_row) as id,
+        row_number() over (order by crediting_month, credit_date, opportunity_id, product_name_sfdc, crediting_owner_type, audit_file_row) as id,
         *
     from unified
     where (
-        credit_at >= '2024-06-01' -- Show only June forward
-        or credit_at is null
+        credit_date >= '2024-06-01' -- Show only June forward
+        or credit_date is null
     )
 )
 

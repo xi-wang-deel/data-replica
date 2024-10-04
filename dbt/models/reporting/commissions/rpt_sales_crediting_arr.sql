@@ -43,13 +43,70 @@ sales_crediting_arr_frozen as ( -- Get the snapshot of each month on the 3 busin
 ),
 
 sales_crediting_arr as ( -- Fallback for all months where we don't have a frozen month
-    select *
+    select
+        uid,
+        id,
+        crediting_month,
+        credit_at as credit_date,
+        account_id,
+        company_name,
+        original_credited_owner_id,
+        organization_id,
+        contract_id,
+        contract_category,
+        crediting_value_rule,
+        revenue_stream_id,
+        crediting_window_start,
+        crediting_window_end,
+        credited_mrr,
+        credited_arr,
+        segment,
+        region,
+        sub_region,
+        credited_owner_team,
+        credited_owner_name,
+        credited_owner_email,
+        credited_owner_manager,
+        credited_owner_manager_email_deelhr,
+        credited_owner_job_title,
+        credit_status,
+        ae_territory_designation,
+        is_admin_synced,
+        snapshot_date,
+        is_live
     from sales_crediting_arr_frozen
 
     union all
 
     select
-        *,
+        uid,
+        id,
+        crediting_month,
+        credit_at as credit_date,
+        account_id,
+        company_name,
+        original_credited_owner_id,
+        organization_id,
+        contract_id,
+        contract_category,
+        crediting_value_rule,
+        revenue_stream_id,
+        crediting_window_start,
+        crediting_window_end,
+        credited_mrr,
+        credited_arr,
+        segment,
+        region,
+        sub_region,
+        credited_owner_team,
+        credited_owner_name,
+        credited_owner_email,
+        credited_owner_manager,
+        credited_owner_manager_email_deelhr,
+        credited_owner_job_title,
+        credit_status,
+        ae_territory_designation,
+        is_admin_synced,
         current_date as snapshot_date,
         true as is_live
     from rpt_sales_crediting_arr_original
@@ -66,13 +123,13 @@ greatest_exception as ( -- Support CTE to deduplicate exception requests in case
 pre_audit as ( -- Adds crediting window exception rules
     select
         o.uid,
-        o.crediting_month,
+        to_varchar((o.credit_date::date), 'yyyy-MM') as crediting_month, --keeping in same varchar format for now due to the 'frozen' daily data
         o.account_id,
         o.company_name,
         case
-            when e.exception_days is null
-                then o.original_credited_owner_id
-            when o.credit_at::date > o.crediting_window_end and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+            when e.exception_days is null then o.original_credited_owner_id
+            when
+                o.credit_date::date > o.crediting_window_end and o.credit_date::date <= dateadd('day', e.exception_days, o.crediting_window_end)
                 then coalesce(ad.account_owner_id, o.original_credited_owner_id)
             else o.original_credited_owner_id
         end as credited_owner_id,
@@ -83,7 +140,7 @@ pre_audit as ( -- Adds crediting window exception rules
         o.revenue_stream_id,
         o.crediting_window_start,
         dateadd('day', coalesce(e.exception_days, 0), o.crediting_window_end) as crediting_window_end,
-        o.credit_at,
+        o.credit_date,
         o.credited_mrr,
         o.credited_arr,
         om.segment,
@@ -99,7 +156,7 @@ pre_audit as ( -- Adds crediting window exception rules
         case
             when e.exception_days is null
                 then o.credit_status
-            when o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+            when o.credit_date::date <= dateadd('day', e.exception_days, o.crediting_window_end)
                 then 'New'
             else 'Expansion'
         end as credit_status,
@@ -110,7 +167,8 @@ pre_audit as ( -- Adds crediting window exception rules
         case
             when e.exception_days is null
                 then false
-            when o.credit_at::date > o.crediting_window_end and o.credit_at::date <= dateadd('day', e.exception_days, o.crediting_window_end)
+            when
+                o.credit_date::date > o.crediting_window_end and o.credit_date::date <= dateadd('day', e.exception_days, o.crediting_window_end)
                 then true
             else false
         end as is_window_exception,
@@ -129,16 +187,14 @@ pre_audit as ( -- Adds crediting window exception rules
         left join rpt_credit_owner_meta as om
             on
                 credited_owner_id = om.user_id
-                and o.credit_at::date = om.partition_date
+                and o.credit_date::date = om.partition_date
 ),
 
 audit_flow_adjustments as (
     select
         coalesce(pre.uid, post.unique_key) as uid,
-        case
-            when post.adjustment_type = 'addition' then post.crediting_month
-            else pre.crediting_month
-        end as crediting_month,
+        pre.credit_date::date as credit_date,
+        pre.crediting_month,
         coalesce(post.account_id, pre.account_id) as account_id,
         coalesce(post.company_name, pre.company_name) as company_name,
         coalesce(post.credited_owner_id, pre.credited_owner_id) as credited_owner_id,
@@ -149,26 +205,21 @@ audit_flow_adjustments as (
         coalesce(post.revenue_stream_id, pre.revenue_stream_id) as revenue_stream_id,
         pre.crediting_window_start,
         pre.crediting_window_end,
-        case
-            when post.adjustment_type = 'addition' then post.credit_at
-            else pre.credit_at
-        end as credit_at,
         coalesce(post.credited_mrr, pre.credited_mrr) as credited_mrr,
         coalesce(post.credited_arr, pre.credited_arr) as credited_arr,
-        pre.segment,
-        pre.region,
-        pre.sub_region,
-        pre.credited_owner_team,
-        iff(post.credited_owner_email is not null, post.credited_owner_name, pre.credited_owner_name) as credited_owner_name,
+        coalesce(om.segment, pre.segment) as segment,
+        coalesce(om.region, pre.region) as region,
+        coalesce(om.sub_region, pre.sub_region) as sub_region,
+        coalesce(om.owner_team, pre.credited_owner_team) as credited_owner_team,
+        coalesce(om.owner_name, pre.credited_owner_name) as credited_owner_name,
         coalesce(post.credited_owner_email, pre.credited_owner_email) as credited_owner_email,
-        iff(post.credited_owner_email is not null, post.credited_owner_manager, pre.credited_owner_manager) as credited_owner_manager,
-        iff(
-            post.credited_owner_email is not null,
-            post.credited_owner_current_manager_email_deelhr,
+        coalesce(om.owner_manager_sfdc, pre.credited_owner_manager) as credited_owner_manager,
+        coalesce(
+            om.owner_current_manager_email_deelhr,
             pre.credited_owner_current_manager_email_deelhr
         ) as credited_owner_current_manager_email_deelhr,
-        iff(post.credited_owner_email is not null, post.crediting_role, pre.crediting_role) as crediting_role,
-        iff(post.credited_owner_email is not null, post.credited_owner_job_title, pre.credited_owner_job_title) as credited_owner_job_title,
+        coalesce(om.crediting_role, pre.crediting_role) as crediting_role,
+        coalesce(om.credited_owner_job_title, pre.credited_owner_job_title) as credited_owner_job_title,
         coalesce(post.credit_status, pre.credit_status) as credit_status,
         coalesce(post.is_primary_territory, pre.is_primary_territory) as is_primary_territory,
         coalesce(pre.snapshot_date, current_date) as snapshot_date,
@@ -180,14 +231,62 @@ audit_flow_adjustments as (
         null as audit_file_row -- keeping this in so we can track the rows added in the googlesheet e.g. 50:50 splits
 
     from pre_audit as pre
-        full outer join audit_requests_flow as post
-            on pre.uid = post.uid
-    where post.adjustment_type in ('overwrite', 'addition') or post.adjustment_type is null
+        left join audit_requests_flow as post
+            on
+                pre.uid = post.uid
+                and post.adjustment_type = 'overwrite'
+                and post.split_credit_rank = 1
+
+        left join rpt_credit_owner_meta as om
+            on
+                post.credited_owner_email = om.owner_email
+                and pre.credit_date = om.partition_date
+),
+
+additional_credits as (
+    select
+        uid,
+        credit_date,
+        crediting_month,
+        account_id,
+        company_name,
+        credited_owner_id,
+        organization_id,
+        contract_id,
+        contract_category,
+        crediting_value_rule,
+        revenue_stream_id,
+        crediting_window_start,
+        crediting_window_end,
+        credited_mrr,
+        credited_arr,
+        segment,
+        region,
+        sub_region,
+        credited_owner_team,
+        credited_owner_name,
+        credited_owner_email,
+        credited_owner_manager,
+        credited_owner_current_manager_email_deelhr,
+        crediting_role,
+        credited_owner_job_title,
+        credit_status,
+        is_primary_territory,
+        snapshot_date,
+        is_live,
+        is_admin_synced,
+        is_window_exception,
+        requested_exception_days,
+        is_audit_override,
+        audit_file_row
+    from audit_requests_flow
+    where (adjustment_type = 'overwrite' and split_credit_rank > 1) or (adjustment_type = 'addition')
 ),
 
 google_sheet_overrides as (
     select
         {{ dbt_utils.generate_surrogate_key(['la.organization_id', 'la.crediting_value_rule', 'la.credit_at', 'la.uid']) }} as uid,
+        to_date(la.credit_at) as credit_date,
         la.crediting_month,
         la.account_id,
         coalesce(do.account_name, do.name) as company_name,
@@ -199,7 +298,6 @@ google_sheet_overrides as (
         la.revenue_stream_id,
         la.crediting_window_start,
         la.crediting_window_end as crediting_window_end_adjusted,
-        la.credit_at,
         la.credited_mrr,
         la.credited_mrr * 12 as credited_arr,
         om.segment,
@@ -250,12 +348,14 @@ google_sheet_overrides as (
 unified as (
     select * from audit_flow_adjustments
     union all
+    select * from additional_credits
+    union all
     select * from google_sheet_overrides
 ),
 
 final as (
     select
-        row_number() over (order by credit_at, organization_id, contract_id, crediting_value_rule, uid) as id,
+        row_number() over (order by credit_date, organization_id, contract_id, crediting_value_rule, uid) as id,
         *,
         case
             when crediting_role = 'Expansion' and credit_status = 'Expansion' then true
@@ -265,7 +365,7 @@ final as (
         end as is_credit_status_due,
         is_credit_status_due and is_primary_territory as is_credited
     from unified
-    where credit_at >= '2024-05-01' -- Show only May forward
+    where credit_date >= '2024-05-01' -- Show only May forward
 )
 
 select * from final

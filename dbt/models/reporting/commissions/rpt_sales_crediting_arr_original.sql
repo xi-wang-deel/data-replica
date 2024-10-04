@@ -910,8 +910,6 @@ original as (
 
         left join dim_organization as do
             on u.organization_id = do.organization_id
-
-
 )
 
 select * from original

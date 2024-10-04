@@ -58,11 +58,11 @@ daily_users as (
 
 union_credits as (
     select
-        {{ dbt_utils.generate_surrogate_key(['uid', 'is_audit_override', 'credit_at']) }} as credit_unique_key, -- noqa
+        {{ dbt_utils.generate_surrogate_key(['uid', 'is_audit_override', 'credit_date']) }} as credit_unique_key, -- noqa
         uid,
-        credit_at,
+        credit_date,
         crediting_month,
-        original_credited_owner_id as credited_owner_id,
+        credited_owner_id,
         organization_id,
         year_1 as arr,
         primary_product,
@@ -92,9 +92,9 @@ union_credits as (
     union all
 
     select
-        {{ dbt_utils.generate_surrogate_key(['uid', 'is_audit_override', 'credit_at']) }} as credit_unique_key, -- noqa
+        {{ dbt_utils.generate_surrogate_key(['uid', 'is_audit_override', 'credit_date']) }} as credit_unique_key, -- noqa
         uid,
-        credit_at,
+        credit_date,
         crediting_month,
         credited_owner_id,
         organization_id,
@@ -151,7 +151,7 @@ final as (
         left join union_credits as ac
             on
                 u.user_id = ac.credited_owner_id
-                and u.partition_date = ac.credit_at
+                and u.partition_date = ac.credit_date
     group by all
 )
 
