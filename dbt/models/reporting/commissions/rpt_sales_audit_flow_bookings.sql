@@ -54,16 +54,19 @@ final as (
             when om.user_id = so.peo_solutions_consultant_id then 'SPECIALIST'
             when om.user_id = so.opportunity_hr_solutions_consultant_id then 'SPECIALIST'
         end as crediting_owner_type,
-        to_varchar(
-            case
-                when not is_credited and crediting_owner_type = 'CORE'
-                    then greatest_ignore_nulls(ad.signed_date, ad.first_payment_date)
-                when crediting_owner_type = 'CORE'
-                    then ad.first_payment_date
-                when crediting_owner_type = 'SPECIALIST'
-                    then coalesce(ad.signed_date, current_date)
-            end,
-            'yyyy-MM'
+        coalesce(
+            ad.crediting_month,
+            to_varchar(
+                case
+                    when not is_credited and crediting_owner_type = 'CORE'
+                        then greatest_ignore_nulls(ad.signed_date, ad.first_payment_date)
+                    when crediting_owner_type = 'CORE'
+                        then ad.first_payment_date
+                    when crediting_owner_type = 'SPECIALIST'
+                        then coalesce(ad.signed_date, current_date)
+                end,
+                'yyyy-MM'
+            )
         ) as crediting_month, --keeping in same varchar format for now due to the 'frozen' daily data
         do.account_id,
         ad.organization_id,

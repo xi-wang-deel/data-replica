@@ -38,7 +38,10 @@ final as (
             when ar.request_created_at <= '2024-09-20' then to_date('2024-08-31') --removing techdebt of hardcoded date due to the date not being previosuly available in the UI
             else ar.credit_at::date
         end as credit_date,
-        to_varchar(credit_date, 'yyyy-MM') as crediting_month, --keeping in same varchar format for now due to the 'frozen' daily data
+        coalesce(
+            ar.crediting_month,
+            to_varchar(credit_date, 'yyyy-MM')
+        ) as crediting_month, --keeping in same varchar format for now due to the 'frozen' daily data
         do.account_id,
         coalesce(do.account_name, do.name) as company_name,
         om.user_id as credited_owner_id,
