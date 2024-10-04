@@ -26,7 +26,7 @@ with final as (
         sow_job_title_clean,
 
         -- Booleans
-        is_duplicate,
+        is_duplicate_1 or is_duplicate_2 as is_duplicate,
         is_or_has_duplicates,
 
         -- Timestamps
