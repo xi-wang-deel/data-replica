@@ -1,4 +1,4 @@
--- stg_slack_deel__public_channels_daily_activity
+-- stg_slack_deel__api_public_channels_daily_activity
 
 {{
   config(

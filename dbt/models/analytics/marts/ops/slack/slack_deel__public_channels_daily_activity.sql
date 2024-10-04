@@ -64,22 +64,22 @@ final as (
         ca.were_messages_posted_on_this_day as was_active_on_this_day,
         ca.were_messages_posted_by_members_on_this_day as were_members_active_on_this_day,
         ch.is_cs_support_channel,
-        iff(count_if(ca.were_messages_posted_on_this_day = false)
+        iff(sum(ca.messages_posted_count)
             over (
+                partition by ca.slack_channel_id
                 order by ca.channel_activity_date
                 rows between 29 preceding and current row
             )
-        = 30,
-        false,
-        true) as was_active_last_30_days,
-        iff(count_if(ca.were_messages_posted_by_members_on_this_day = false)
+        = 0,
+        false, true) as was_active_last_30_days,
+        iff(sum(ca.messages_posted_by_members_count)
             over (
+                partition by ca.slack_channel_id
                 order by ca.channel_activity_date
                 rows between 29 preceding and current row
             )
-        = 30,
-        false,
-        true) as were_members_active_last_30_days,
+        = 0,
+        false, true) as were_members_active_last_30_days,
 
 
         -- Dates
