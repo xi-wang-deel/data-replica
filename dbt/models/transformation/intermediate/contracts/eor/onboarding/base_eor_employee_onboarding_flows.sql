@@ -180,7 +180,7 @@ final as (
             when onboarding_ea_signing_status = 'Paused' and current_step = 'Onboarding' then eof.ea_signing_data['estimatedResumeDate']::date
         end as ea_signing_paused_estimated_resume_date,
         eof.ea_signing_data['eaAutoSend']['countryCode']::text as ea_country_code,
-        eof.ea_signing_data['eaAutoSend']['createdAt']::text as ea_created_at,
+        to_timestamp(eof.ea_signing_data['eaAutoSend']['createdAt']::text) as ea_created_at,
         eof.ea_signing_data['eaAutoSend']['name']::text as ea_contract_title,
         eof.ea_signing_data['eaAutoSend']['templateId']::text as ea_template_id,
         eof.ea_signing_data['eaAutoSend']['sent']::boolean as is_ea_sent,
