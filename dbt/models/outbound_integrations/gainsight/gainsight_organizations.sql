@@ -141,6 +141,8 @@ final as (
         total_arr,
         total_arr_saas,
         total_arr_non_saas,
+        deel_it_arr_saas,
+        total_arr_saas_without_deel_it,
         max_arr_in_usd_in_1m_over_lifetime,
         max_saas_arr_in_usd_in_1m_over_lifetime,
         -- Invoices

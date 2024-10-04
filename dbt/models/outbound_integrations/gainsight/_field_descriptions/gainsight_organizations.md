@@ -259,3 +259,11 @@ Earliest due_date across current pending invoices for IC contacts. That does not
 {% docs export_gainsight_organizations__count_invoices_ic_pending  %}
 Total number of pending invoices for IC contracts. That does not include outstanding invoices with status = pending.
 {% enddocs %}
+
+{% docs export_gainsight_organizations__deel_it_arr_saas  %}
+ARR SaaS revenue from Deel IT. Only reflecting revenue values from the previous month.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__total_arr_saas_without_deel_it  %}
+Total ARR SaaS revenue minus ARR SaaS revenue from Deel IT. Only reflecting revenue values from the previous month.
+{% enddocs %}

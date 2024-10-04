@@ -137,6 +137,22 @@
         where month_date = date_trunc(month, current_date) - interval '6 Month'
     ),
 
+    deel_it_revenue as (
+        select
+            base.organization_id,
+            sum(base.arr_in_usd) as deel_it_arr_saas
+        
+        from 
+            {{ ref('fact_revenues_base') }} as base
+            inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rev_stream
+                on base.revenue_stream_id = rev_stream.revenue_stream_id
+        where 
+            lower(rev_stream.business_unit) = 'deel it'
+            and rev_stream.is_saas = true
+            and date_trunc(month, base.revenue_date) = date_trunc(month, current_date) - interval '1 Month'
+        group by all
+    ),
+
     --------- Import contract core model ---------
     -- Todo: All of this logic should be moved to fact_contracts  - or have it added to an activity model
     --  -- possibly a column for is_terminated and a timestamp for creation
@@ -582,6 +598,16 @@
             round(o.total_arr, 2) as total_arr,
             round(o.total_arr_saas, 2) as total_arr_saas,
             round(o.total_arr_non_saas, 2) as total_arr_non_saas,
+            round(deel_it.deel_it_arr_saas, 2) as deel_it_arr_saas,
+            total_arr_saas - coalesce(deel_it_arr_saas, 0) as total_arr_saas_without_deel_it,
+            /* 
+             * These are temporary fields required by Customer Success as they assign CSMs based on an ARR SaaS revenue threshold, 
+             * which has changed significantly since the Deel IT integration. They are still determining the best approach for handling 
+             * this revenue and need to separate the Deel IT revenue from the rest of the SaaS revenue to do so.
+             * 
+             * This fields, like total ARR revenue in the dim_organization, are only reflecting revenue values from the previous month.
+             * Please note: Deel IT revenue isn't loaded until the 5th of the month, as revenue journal entries are not fully processed until that time.
+             */
             round(ma.max_arr_in_usd_in_1m_over_lifetime, 2) as max_arr_in_usd_in_1m_over_lifetime,
             round(ma.max_saas_arr_in_usd_in_1m_over_lifetime, 2) as max_saas_arr_in_usd_in_1m_over_lifetime,
             -- Invoices
@@ -677,6 +703,8 @@
                 on o.organization_id = ic_pending.organization_id
             left join gp_soft_hard_churn as gp_churn
                 on o.organization_id = gp_churn.organization_id
+            left join deel_it_revenue as deel_it
+                on o.organization_id = deel_it.organization_id
     )
 
     select *
