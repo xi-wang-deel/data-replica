@@ -1355,7 +1355,7 @@ explore: organization_2fa_enforcement_daily {
 explore: organization_2fa_enforcements {
   view_label: "Organization 2FA Enforcements"
   description: "This model provides the current 2FA status of organization roles."
-  from: organization_2fa_enforcements
+  from: fact_organization_2fa_enforcements
 }
 
 # VALUE FORMATS
