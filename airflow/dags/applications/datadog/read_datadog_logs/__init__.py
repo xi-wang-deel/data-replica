@@ -132,12 +132,12 @@ def read_datadog_logs():
     def api_logs_v1():
         @task
         def read_v1_logs():
-            main()
+            return main()
 
         load = SnowflakeOperator(
             task_id="stage_v1_data",
             snowflake_conn_id="snowflake_load_conn",
-            sql="{{ task_instance.xcom_pull(task_ids='read_logs') }}",
+            sql="{{ task_instance.xcom_pull(task_ids='api_logs_v1.read_v1_logs') }}",
         )
         read_v1_logs() >> load
 
