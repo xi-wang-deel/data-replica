@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_contract_personal_information
+    config:
+      group: eor
     description:  |
         
         This model holds PII data related to contracts

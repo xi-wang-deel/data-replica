@@ -18,7 +18,7 @@ select
     es.employee_legal_name as full_employee_legal_name,
     us_employee_profile.first_name as first_name,
     us_employee_profile.last_name as last_name,
-    es.employee_email as employee_email,
+    int_c.worker_email as employee_email,
     c.gender as gender,
     c.data:additionalInfo:socialSecurity::text as ssn,
     c.data:additionalInfo:nameChinese::text as name_chinese,
@@ -364,6 +364,7 @@ select
     us_employee_bank_info.updated_at as bank_info_updated_at
 
 from {{ ref('stg_deel_public__contract') }} as c
+    left join {{ ref('int_contracts') }} as int_c on c.contract_id = int_c.contract_id
     left join {{ ref('stg_deel_public__eor_contracts') }} as eor_contract on c.contract_id = eor_contract.employee_contract_id
     left join {{ ref('int_eor_sow') }} as es on eor_contract.eor_contract_id = es.eor_contract_id and es.status = 'active'
     left join {{ ref('stg_deel_eor_experience__termination_flows') }} as tf
