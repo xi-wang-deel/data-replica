@@ -173,7 +173,11 @@ models:
 
       - name: mql_reason
         description: |
-          {{ doc("stg_salesforce_deel_contacts__mql_reason") }}
+          {{ doc("stg_salesforce_deel_leads__mql_reason") }}
+
+      - name: mql_reason_details
+        description: |
+          {{ doc("stg_salesforce_deel_leads__mql_reason_details") }}
 
       - name: sales_ready_date
         description: |

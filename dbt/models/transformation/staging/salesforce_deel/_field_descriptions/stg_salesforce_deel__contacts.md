@@ -157,6 +157,10 @@ The last time the contact reached marketing_qualified status (overwritten if it 
 Reason for a contact being given its marketing_qualified status 
 {% enddocs %}
 
+{% docs stg_salesforce_deel_contacts__mql_reason_details %}
+Reason details for a contact being given its marketing_qualified status 
+{% enddocs %}
+
 {% docs stg_salesforce_deel_contacts__sales_ready_date %}
 The first time the lead reached sales_ready status - (Sales Ready means A or B graded MQLs)
 It is casted as date because logic runs once a day

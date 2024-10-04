@@ -2,9 +2,9 @@ version: 2
 
 models:
   - name: salesforce_prospects
+    config:
+      group: marketing
     description: |
-      Data Owner: Petter Premberg, Revenue & Growth
-      Slack Channel ID: C04SEHYPA85
 
       This model holds customer lifecycle data for Deel prospects (leads/contacts). Each field will be taken from the 
       contact object if there is one, from lead if not. Some additional info:
@@ -159,6 +159,10 @@ models:
       - name: mql_reason
         description: |
           {{ doc("stg_salesforce_deel_contacts__mql_reason") }}
+
+      - name: mql_reason_details
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__mql_reason_details") }}
 
       - name: company_size
         description: |

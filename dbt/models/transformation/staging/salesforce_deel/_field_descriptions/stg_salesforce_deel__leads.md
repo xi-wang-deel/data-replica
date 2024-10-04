@@ -38,6 +38,14 @@ The company's website
 The lead's phone number, if we have it
 {% enddocs %}
 
+{% docs stg_salesforce_deel_leads__mql_reason %}
+Reason for a lead being given its marketing_qualified status 
+{% enddocs %}
+
+{% docs stg_salesforce_deel_leads__mql_reason_details %}
+Reason details for a lead being given its marketing_qualified status 
+{% enddocs %}
+
 {% docs stg_salesforce_deel_leads__status %}
 
 | Lead Status         | description                                               |

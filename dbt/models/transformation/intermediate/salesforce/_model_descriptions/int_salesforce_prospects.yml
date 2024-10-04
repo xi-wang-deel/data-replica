@@ -99,6 +99,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_contacts__mql_reason") }}
 
+      - name: mql_reason_details
+        description: |
+          {{ doc("stg_salesforce_deel_contacts__mql_reason_details") }}
+
       - name: status
         description: |
           {{ doc("stg_salesforce_deel_contacts__status") }}

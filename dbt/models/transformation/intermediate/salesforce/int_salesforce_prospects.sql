@@ -88,6 +88,7 @@ lead_contact as (
         coalesce(contacts.account_website, leads.website) as prospect_company_website,
         coalesce(contacts.frontier_score, leads.frontier_score) as prospect_frontier_score,
         coalesce(contacts.mql_reason, leads.mql_reason) as mql_reason,
+        coalesce(contacts.mql_reason_details, leads.mql_reason_details) as mql_reason_details,
         contacts.bda_account_status,
 
         -- Numerics

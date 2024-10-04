@@ -59,6 +59,8 @@ with final as (
         end as lead_company_size_segment,
         frontier_score_c as frontier_score,
         email_validation_detail_c as email_validation_detail,
+        mql_reason_c as mql_reason,
+        mql_reason_details_c as mql_reason_details,
 
         -- Ints
         of_scheduled_demos_c as num_scheduled_demos,
@@ -74,7 +76,6 @@ with final as (
         created_date as lead_created_at,
         last_marketing_engagement_date_c as marketing_engaged_date,
         mql_date_c as marketing_qualified_at,
-        mql_reason_c as mql_reason,
         sales_ready_lead_date_c::date as sales_ready_date,
         sales_working_date_c as sales_working_at,
         first_demo_date_c as first_demo_date,
