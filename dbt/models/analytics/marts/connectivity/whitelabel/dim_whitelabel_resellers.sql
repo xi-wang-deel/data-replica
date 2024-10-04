@@ -15,7 +15,9 @@ with resellers as (
         tag_name,
         tag_created_at
     from {{ ref('product_admin_tags') }}
-    where tag_id = 499  /* returning reseller tag */
+    where
+        tag_id = 499  /* returning reseller tag */
+        and organization_id != '40379' /* excluding whitelabel QA org */
 
 ),
 
@@ -23,7 +25,9 @@ orgs_enabled_wl as (
 
     select organization_id::string as organization_id
     from {{ ref('base_organization') }}
-    where is_whitelabel_enabled = true
+    where
+        is_whitelabel_enabled = true
+        and organization_id != '40379' /* excluding whitelabel QA org */
 
 ),
 
