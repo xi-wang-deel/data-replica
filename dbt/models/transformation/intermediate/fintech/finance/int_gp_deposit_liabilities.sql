@@ -79,7 +79,8 @@ refunds as (
         i.payment_amount,
         i.created_at as transacted_date,
         i.refund_for,
-        i.money_received_at is null as is_money_received_at_missing
+        i.money_received_at is null as is_money_received_at_missing,
+        drct.refund_for_contract_termination_from_date
     from {{ ref('base_invoices') }} as i
         inner join {{ ref('stg_deel_public__contract') }} as c
             on i.contract_id = c.contract_id
@@ -93,6 +94,9 @@ refunds as (
             on i.invoice_id = hr.invoice_id
         inner join refund_payables as rp
             on i.refund_for = rp.invoice_id
+        left join {{ ref('int_deposit_refunds_contract_termination') }} as drct
+            on
+                c.contract_id = drct.contract_id
     where
         i.type = 'CREDIT_NOTE'
         and i.refunded_invoice_type in ('GP_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
@@ -125,6 +129,7 @@ unioned as (
         payment_amount,
         amount,
         transacted_date,
+        refund_for_contract_termination_from_date,
         is_money_received_at_missing
     from refunds
 
@@ -148,6 +153,7 @@ unioned as (
         payment_amount,
         amount,
         transacted_date,
+        null as refund_for_contract_termination_from_date,
         is_money_received_at_missing
     from deposits
 ),
@@ -184,7 +190,8 @@ final as (
         -- Dates
         -- Timestamps
         coalesce(i.paid_at, i.updated_at) as invoice_conversion_date,
-        u.transacted_date
+        u.transacted_date,
+        u.refund_for_contract_termination_from_date
     -- Semi-structured data
 
     from unioned as u

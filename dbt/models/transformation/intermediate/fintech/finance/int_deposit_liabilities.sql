@@ -46,6 +46,7 @@ eor as (
         invoice_amount_usd,
         transaction_type,
         transacted_date,
+        refund_for_contract_termination_from_date,
         is_contract_refunded_off_platform,
         is_money_received_at_missing,
         deposit_type
@@ -73,6 +74,7 @@ shield as (
         invoice_amount_usd,
         transaction_type,
         transacted_date,
+        refund_for_contract_termination_from_date,
         false as is_contract_refunded_off_platform,
         is_money_received_at_missing,
         deposit_type
@@ -100,6 +102,7 @@ gp as (
         invoice_amount_usd,
         transaction_type,
         transacted_date,
+        refund_for_contract_termination_from_date,
         null as is_contract_refunded_off_platform,
         is_money_received_at_missing,
         deposit_type
@@ -156,7 +159,8 @@ final as (
         u.is_money_received_at_missing,
 
         -- Dates
-        u.transacted_date
+        u.transacted_date,
+        u.refund_for_contract_termination_from_date
     -- Timestamps
 
     from unioned as u

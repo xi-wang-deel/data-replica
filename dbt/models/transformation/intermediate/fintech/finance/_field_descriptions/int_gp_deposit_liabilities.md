@@ -34,6 +34,10 @@ this will be helpful for downstream models - set to GP for all EOR related depos
 Date which is derived from money_received_at
 {% enddocs %}
 
+{% docs int_gp_deposit_liabilities__refund_for_contract_termination_from_date %}
+Date after which deposit's refunds from contract end are expected.
+{% enddocs %}
+
 {% docs int_gp_deposit_liabilities__is_money_received_at_missing %}
 Whether or not money received at info (i.e. transacted_date) is null
 {% enddocs %}

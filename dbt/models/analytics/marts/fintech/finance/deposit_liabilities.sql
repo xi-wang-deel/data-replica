@@ -43,7 +43,8 @@ with final as (
         is_money_received_at_missing,
 
         -- Dates
-        transacted_date
+        transacted_date,
+        refund_for_contract_termination_from_date
         -- Timestamps
 
     from {{ ref('int_deposit_liabilities') }}

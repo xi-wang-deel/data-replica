@@ -176,7 +176,8 @@ shield_deposit_refunds as (
         le.legal_entity_id,
         le.name as legal_entity_name,
         teams.organization_id,
-        o.name as organization_name
+        o.name as organization_name,
+        drct.refund_for_contract_termination_from_date
     from
         invoices as msa_i
         inner join contracts as msa_c
@@ -199,6 +200,9 @@ shield_deposit_refunds as (
             on sadc.shield_agreement_datum_id = sad.shield_agreement_id
         inner join legal_entities as le
             on sad.client_legal_entity_id = le.legal_entity_id
+        left join {{ ref('int_deposit_refunds_contract_termination') }} as drct
+            on
+                shield_c.contract_id = drct.contract_id
     where
         msa_c.contract_type = 'shield_msa'
         and msa_hr.type = 'deposit'
@@ -252,6 +256,7 @@ unioned as (
         sd.deposit_currency,
         sd.amount,
         sd.transacted_at,
+        null as refund_for_contract_termination_from_date,
         'standard' as deposit_type,
         sd.is_money_received_at_missing
     from shield_deposits as sd
@@ -272,6 +277,7 @@ unioned as (
         sdr.deposit_currency,
         sdr.amount,
         sdr.transacted_at,
+        sdr.refund_for_contract_termination_from_date,
         null as deposit_type,
         null as is_money_received_at_missing
     from shield_deposit_refunds as sdr
@@ -307,7 +313,8 @@ final as (
         u.is_money_received_at_missing,
         -- Dates
         coalesce(i.paid_at, i.updated_at) as invoice_conversion_date,
-        to_date(u.transacted_at) as transacted_date
+        to_date(u.transacted_at) as transacted_date,
+        u.refund_for_contract_termination_from_date
 
     from unioned as u
         left join invoices as i

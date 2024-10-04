@@ -44,6 +44,10 @@ this will be helpful for downstream models - set to shield for all EOR related d
 Date which is derived from money_received_at
 {% enddocs %}
 
+{% docs int_shield_deposit_liabilities__refund_for_contract_termination_from_date %}
+Date after which deposit's refunds from contract end are expected.
+{% enddocs %}
+
 {% docs int_shield_deposit_liabilities__organization_id %}
 organization id
 {% enddocs %}

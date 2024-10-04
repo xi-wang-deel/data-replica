@@ -89,6 +89,10 @@ this will be helpful for downstream models - set to GP for all EOR related depos
 Date which is derived from money_received_at
 {% enddocs %}
 
+{% docs int_deposit_liabilities__refund_for_contract_termination_from_date %}
+Date after which deposit's refunds from contract end are expected.
+{% enddocs %}
+
 {% docs int_deposit_liabilities__deposits_liability_key %}
 Surrogate key generated from contract_id and invoice_id
 {% enddocs %}

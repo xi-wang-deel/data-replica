@@ -36,6 +36,10 @@ this will be helpful for downstream models - set to EOR for all EOR related depo
 Date which is money_received_at (deposit), and issued_at (refund)
 {% enddocs %}
 
+{% docs int_eor_deposit_liabilities__refund_for_contract_termination_from_date %}
+Date after which deposit's refunds from contract end are expected.
+{% enddocs %}
+
 {% docs int_eor_deposit_liabilities__is_contract_refunded_off_platform %}
 Whether or not the contract for the given deposit/refund was refunded off platform
 {% enddocs %}

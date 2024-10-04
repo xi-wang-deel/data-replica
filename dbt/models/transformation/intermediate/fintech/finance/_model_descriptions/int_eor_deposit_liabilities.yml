@@ -48,6 +48,10 @@ models:
         description: |
           {{ doc("int_eor_deposit_liabilities__transacted_date") }}
 
+      - name: refund_for_contract_termination_from_date
+        description: |
+          {{ doc("int_eor_deposit_liabilities__refund_for_contract_termination_from_date") }}
+
       - name: organization_id
         description: |
           {{ doc("int_shield_deposit_liabilities__organization_id") }}

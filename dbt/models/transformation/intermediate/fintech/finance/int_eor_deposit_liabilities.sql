@@ -20,7 +20,8 @@ with contracts_joined as (
         le.legal_entity_id,
         le.name as legal_entity_name,
         ec.eor_contract_id,
-        ec.refunded_off_platform_at as contract_refunded_off_platform_at
+        ec.refunded_off_platform_at as contract_refunded_off_platform_at,
+        drct.refund_for_contract_termination_from_date
     from {{ ref('stg_deel_public__contract') }} as c
         inner join {{ ref('stg_deel_public__teams') }} as teams
             on c.team_id = teams.team_id
@@ -36,6 +37,9 @@ with contracts_joined as (
             on
                 teams.organization_id = le.organization_id
                 and c.client_legal_entity_id = le.legal_entity_id
+        left join {{ ref('int_deposit_refunds_contract_termination') }} as drct
+            on
+                c.contract_id = drct.contract_id
     where c.contract_type = 'eor'
 ),
 
@@ -173,6 +177,7 @@ deposit_refund as (
         cj.organization_name,
         cj.legal_entity_id,
         cj.legal_entity_name,
+        cj.refund_for_contract_termination_from_date,
         crop.contract_id is not null as is_contract_refunded_off_platform
     from contracts_joined as cj
         left join contracts_refunded_off_platform as crop
@@ -211,6 +216,7 @@ missed_deposit_paid_refund as (
         cj.organization_name,
         cj.legal_entity_id,
         cj.legal_entity_name,
+        cj.refund_for_contract_termination_from_date,
         d.is_contract_refunded_off_platform
     from contracts_joined as cj
         inner join deposit_paid as d
@@ -251,6 +257,7 @@ unioned as (
         deposit_payment_amount as payment_amount,
         deposit_paid as amount,
         date_trunc(day, to_date(invoice_money_received_at)) as transacted_date,
+        null as refund_for_contract_termination_from_date,
         payment_currency,
         organization_id,
         organization_name,
@@ -272,6 +279,7 @@ unioned as (
         refund_payment_amount as payment_amount,
         credit_note_amount as amount,
         date_trunc(day, to_date(credit_note_issue_date)) as transacted_date,
+        refund_for_contract_termination_from_date,
         payment_currency,
         organization_id,
         organization_name,
@@ -293,6 +301,7 @@ unioned as (
         refund_payment_amount as payment_amount,
         credit_note_amount as amount,
         date_trunc(day, to_date(credit_note_issue_date)) as transacted_date,
+        refund_for_contract_termination_from_date,
         payment_currency,
         organization_id,
         organization_name,
@@ -334,10 +343,10 @@ final as (
         -- booleans
         u.is_contract_refunded_off_platform,
         u.is_money_received_at_missing,
-
         -- dates
         coalesce(i.paid_at, i.updated_at) as invoice_conversion_date,
-        date_trunc(day, to_date(u.transacted_date)) as transacted_date
+        date_trunc(day, to_date(u.transacted_date)) as transacted_date,
+        u.refund_for_contract_termination_from_date
 
     from unioned as u
         left join invoices as i
