@@ -22,13 +22,10 @@ from deel_custom_packages.utils.os_utils import get_current_folder_name
 def main():
     file_limit = int(Variable.get("DATADOG_FILES_READ_LIMIT", "100"))
     s3_prefix = Variable.get("DATADOG_FILES_S3_PREFIX", "staging/datadog")
-    s3_v2_prefix = Variable.get("DATADOG_V2_FILES_S3_PREFIX", "staging/datadog_v2")
     s3 = S3Interface("deel-data")
 
-    s3_keys_list_v1 = s3.get_keys_list(prefix=s3_prefix, max_items=file_limit)
-    s3_keys_list_v2 = s3.get_keys_list(prefix=s3_v2_prefix, max_items=file_limit)
+    s3_keys_list = s3.get_keys_list(prefix=s3_prefix, max_items=file_limit)
 
-    s3_keys_list = s3_keys_list_v1 + s3_keys_list_v2
     logging.info(s3_keys_list)
 
     if s3_prefix in s3_keys_list:
