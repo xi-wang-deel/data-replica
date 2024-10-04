@@ -32,6 +32,7 @@ os.environ["SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB"] = f"{db_prefix}OUTBOUND_INTEGRA
 os.environ["SNOWFLAKE_RAW_DB"] = f"{db_prefix}RAW"
 os.environ["SNOWFLAKE_PEOPLE_ANALYTICS_DB"] = f"{db_prefix}PEOPLE_ANALYTICS"
 os.environ["SNOWFLAKE_DATA_SCIENCE_DB"] = f"{db_prefix}DATA_SCIENCE"
+os.environ["SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB"] = f"{db_prefix}CUSTOMER_ANALYTICS_REPORTING"
 
 
 class EnvVarPlugin(AirflowPlugin):

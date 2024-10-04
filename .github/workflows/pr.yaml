@@ -17,6 +17,7 @@ env:
     SNOWFLAKE_DATA_SCIENCE_DB: PR${{ github.event.number }}_DATA_SCIENCE
     SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: PR${{ github.event.number }}_OUTBOUND_INTEGRATIONS
     SNOWFLAKE_PEOPLE_ANALYTICS_DB: PR${{ github.event.number }}_PEOPLE_ANALYTICS
+    SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB: PR${{ github.event.number }}_CUSTOMER_ANALYTICS_REPORTING
     PYTHONPATH: ${{ github.workspace }}
     CI: 'true'  # Setting CI variable to true for DBT standard CI checks
 jobs:

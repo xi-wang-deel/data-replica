@@ -12,7 +12,8 @@ import logging
 
 
 log = logging.getLogger("airflow.task")
-sand_dbs = ["TRANSFORMATION", "ANALYTICS", "OUTBOUND_INTEGRATIONS", "PEOPLE_ANALYTICS", "DATA_SCIENCE"]
+sand_dbs = ["TRANSFORMATION", "ANALYTICS", "OUTBOUND_INTEGRATIONS", "PEOPLE_ANALYTICS", "DATA_SCIENCE",
+            "CUSTOMER_ANALYTICS_REPORTING"]
 dev_dbs = sand_dbs + ["RAW"]
 
 

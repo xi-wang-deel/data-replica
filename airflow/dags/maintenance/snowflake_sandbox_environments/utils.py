@@ -150,7 +150,7 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
     sql = set_vars
     if db.lower() == "raw" and original_prefix == "dev":
         sql += dev_stage + developer_grants
-    elif db.lower() in ("transformation", "outbound_integrations", "data_science"):
+    elif db.lower() in ("transformation", "outbound_integrations", "data_science", "customer_analytics_reporting"):
         sql += clone_sql + developer_grants
     # granting select on all tables for the people_analytics_reader for access from Looker.
     elif db.lower() == "people_analytics":
