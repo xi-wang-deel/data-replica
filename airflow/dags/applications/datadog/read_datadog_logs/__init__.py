@@ -2,10 +2,11 @@ import logging
 import os
 import json
 from datetime import datetime
+import pendulum
+from dateutil import rrule
 
 from airflow.models import Variable
-from airflow import DAG
-from airflow.operators.python import PythonOperator
+from airflow.decorators import dag, task, task_group
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file
@@ -78,6 +79,15 @@ def main():
     return sql_command
 
 
+def generate_dates(start_date, end_date):
+    start_date = datetime.strptime(start_date, "%Y-%m-%d")
+    end_date = datetime.strptime(end_date, "%Y-%m-%d")
+    return [
+        dt.strftime("%Y-%m-%d")
+        for dt in list(rrule.rrule(rrule.DAILY, dtstart=start_date, until=end_date))
+    ]
+
+
 def get_json(data_str: str, column_list: set, api_version: str = "v1"):
 
     final_list = []
@@ -95,26 +105,60 @@ def get_json(data_str: str, column_list: set, api_version: str = "v1"):
 default_args = {
     "owner": get_owner("data_platform"),
     "start_date": datetime(2023, 1, 4),
+    "params": {
+        "date_from": pendulum.today(tz="UTC").subtract(days=1).strftime("%Y-%m-%d"),
+        "date_to": pendulum.today(tz="UTC").strftime("%Y-%m-%d"),
+        "force_load": False,
+    },
     "on_failure_callback": slack.send_dag_failure_alert,
 }
 
-dag = DAG(
+
+@dag(
     dag_id=get_current_folder_name(),  # read_datadog_logs
     schedule_interval="*/30 * * * *" if is_prod() else None,
     tags=["api", "datadog", "s3"],
     default_args=default_args,
     max_active_runs=1,
+    user_defined_macros={
+        "generate_dates": generate_dates,
+    },
     description="Load datadog logs from s3 location",
     catchup=False,
 )
+def read_datadog_logs():
 
-extract = PythonOperator(task_id="read_logs", dag=dag, python_callable=main)
+    @task_group(group_id="api_logs_v1")
+    def api_logs_v1():
+        @task
+        def read_v1_logs():
+            main()
 
-load = SnowflakeOperator(
-    task_id="stage_data",
-    snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='read_logs') }}",
-    dag=dag,
-)
+        load = SnowflakeOperator(
+            task_id="stage_v1_data",
+            snowflake_conn_id="snowflake_load_conn",
+            sql="{{ task_instance.xcom_pull(task_ids='read_logs') }}",
+        )
+        read_v1_logs() >> load
 
-extract >> load
+    @task_group(group_id="api_logs_v2")
+    def api_logs_v2():
+        create_schema = SnowflakeOperator(
+            task_id="create_schema",
+            snowflake_conn_id="snowflake_load_conn",
+            sql="sql/create_schema.sql",
+        )
+
+        load_v2 = SnowflakeOperator(
+            task_id="load_v2_data",
+            snowflake_conn_id="snowflake_load_conn",
+            sql="sql/load_datadog.sql",
+        )
+
+        create_schema >> load_v2
+
+    api_logs_v1()
+    api_logs_v2()
+
+
+read_datadog_logs()
