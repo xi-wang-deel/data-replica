@@ -3,9 +3,8 @@ from airflow import DAG
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
-from deel_custom_packages.utils.airflow_utils import exe_cmd
+from deel_custom_packages.utils.airflow_utils import exe_cmd, is_prod
 from deel_custom_packages.utils.slack_utils import slack
-from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from airflow.exceptions import AirflowException
 from airflow.models import Variable
@@ -53,6 +52,13 @@ TABLES_TO_EXPORT = {
         "is_delta": False,
         "file_size": 5242880,
     },
+    "rpt_payroll_forecast_full": {
+        "s3_path": "external_data/payroll_forecast",
+        "is_delta": False,
+        "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "json_format",
+        "compression": "None",
+    },
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
@@ -60,36 +66,47 @@ TABLES_TO_EXPORT = {
 #       or separate into different dags??
 
 
-def extract_delta(start_date, end_date, table_name, s3_path, is_delta, file_size=10485760):
+def extract_delta(start_date, end_date, table_name, file_size=10485760, **context):
     """Runs the dbt model to build the daily extraction table and outputs unload to s3 query"""
     # imports inside the function according to AF's best practices
     import os
     import logging
 
+    s3_path = TABLES_TO_EXPORT[table_name].get("s3_path")
+    is_delta = TABLES_TO_EXPORT[table_name].get("is_delta")
+    file_format = TABLES_TO_EXPORT[table_name].get("file_format", "csv_pipe_separated")
+    raw_db = os.getenv("SNOWFLAKE_RAW_DB", "DEV_RAW")
+    outbound_integrations_db = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB")
+    add_date_folder = TABLES_TO_EXPORT[table_name].get("add_date_folder", False)
+    compression = TABLES_TO_EXPORT[table_name].get("compression", "NONE")
     logging.info(f"Extracting: {table_name}")
     logging.info(f"S3 PATH: {s3_path}")
-    outbound_integrations_db = os.getenv("SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB")
+
     if is_delta:
         dbt_vars = (
             '{{ "start_date": "{start_date}", "end_date": "{end_date}" }}'.format(
                 start_date=start_date, end_date=end_date
             )
         )
-        dbt_cmd = f"dbt run --vars '{dbt_vars}' -m {table_name} {DBT_CONFIG}"
+        dbt_cmd = f"dbt run --vars '{dbt_vars}' -m {table_name}"
+        # TODO: When revamping this, remove that '.csv' at the end of the string.
         csv_file_name = f"{table_name}_{start_date.replace('-','')}.csv"
     else:
-        dbt_cmd = f"dbt run -s {table_name} {DBT_CONFIG}"
+        dbt_cmd = f"dbt run -s {table_name}"
         csv_file_name = f"{table_name}"
 
     # max file size = 100 MB
-    raw_db = "RAW" if Variable.get("is_prod") == "true" else "DEV_RAW"
+    if add_date_folder:
+        s3_path = f"{s3_path}/{start_date.replace('-','')}"
+
     unload_sql = f"""
         USE SCHEMA {raw_db}.API;
         COPY INTO @S3_STAGE_LOOKER_EXPORTS/{s3_path}/{csv_file_name}
         from {outbound_integrations_db}.dbt_s3_unload.{table_name}
-        FILE_FORMAT = (FORMAT_NAME ='csv_pipe_separated' )
+        FILE_FORMAT = (FORMAT_NAME = '{file_format}'
+                      {f'COMPRESSION = {compression}' if compression else '' } )
         OVERWRITE = TRUE
-        HEADER=TRUE
+        HEADER = {'TRUE' if 'csv' in file_format.lower() else 'FALSE'}
         max_file_size={file_size};
     """
     logging.info(f"DBT Command:  {dbt_cmd}")
@@ -113,7 +130,7 @@ default_args = {
 
 dag = DAG(
     dag_id=get_current_folder_name(),  # send_fincrime_s3
-    schedule_interval="30 3 * * *",  # every day at 3:30 UTC
+    schedule_interval="30 3 * * *" if is_prod() else None,  # every day at 3:30 UTC
     tags=["fincrime", "extraction", "s3_dump", "daily"],
     default_args=default_args,
     description="Daily dag to unload",
@@ -134,10 +151,7 @@ for table, configs in TABLES_TO_EXPORT.items():
             "start_date": "{{ data_interval_start | ds }}",
             "end_date": "{{ data_interval_end | ds }}",
             "table_name": table,
-            "s3_path": configs["s3_path"],
-            "is_delta": configs["is_delta"],
-            "file_size": configs.get("file_size", 10485760)
-
+            "file_size": configs.get("file_size", 10485760),
         },
     )
 
