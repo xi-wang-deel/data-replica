@@ -65,3 +65,7 @@ True if the organization has had a time-off request
 {% docs braze_users_organizations__has_used_workflows %}
 True if the organization has used the workflows feature
 {% enddocs %}
+
+{% docs braze_users_organizations__is_deel_engage_enabled %}
+True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin
+{% enddocs %}

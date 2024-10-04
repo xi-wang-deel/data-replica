@@ -23,7 +23,7 @@
     'current_domestic_payroll_provider', 'is_in_onboarding', 'eor_hiring_objectives_list', 'is_churned',
     'profile_country', 'job_title', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'is_employee', 'count_invoices_gp_outstanding',
     'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_days_ic_outstanding', 'count_days_gp_outstanding',
-    'count_invoices_peo_outstanding'] %}
+    'count_invoices_peo_outstanding', 'is_deel_engage_enabled'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -115,6 +115,7 @@ organization_properties as (
         misc.has_embedded_payroll_enabled,
         right(organizations.organization_id::varchar, 1) = '0' as is_scale_control_group,
         organizations.deel_hr_enabled,
+        organizations.is_deel_engage_enabled,
         organization_contracts.has_active_eor,
         organization_contracts.has_active_ic,
         organization_contracts.has_active_gp,
@@ -197,6 +198,7 @@ users_all_orgs as (
         coalesce(organization_properties.has_had_timeoff_request, false) as has_had_timeoff_request,
         coalesce(organization_properties.has_used_workflows, false) as has_used_workflows,
         coalesce(organization_properties.deel_hr_enabled, false) as deel_hr_enabled,
+        coalesce(organization_properties.is_deel_engage_enabled, false) as is_deel_engage_enabled,
         coalesce(organization_properties.has_active_eor, false) as has_active_eor,
         coalesce(organization_properties.has_active_ic, false) as has_active_ic,
         coalesce(organization_properties.has_active_gp, false) as has_active_gp,
