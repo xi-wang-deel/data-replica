@@ -80,7 +80,7 @@ view: fact_organization_2fa_enforcement_daily {
   }
 
   dimension_group: reporting_date {
-    type: date
+    type: time
     description: "The date of activity."
     sql: ${TABLE}."DATE" ;;
   }

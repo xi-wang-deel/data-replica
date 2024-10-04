@@ -216,6 +216,12 @@ view: salesforce_prospects {
     sql: ${TABLE}."MQL_REASON" ;;
   }
 
+  dimension: mql_reason_details {
+    group_label: "Prospect Details"
+    type: string
+    sql: ${TABLE}."MQL_REASON_DETAILS" ;;
+  }
+
   dimension: is_demandbase_lifecycle_abm_account {
     group_label: "Acccount Details"
     description: "Boolean (Yes / No) to identify Salesforce Account IDs, which are being targeted by lifecycle marketing using Demandbase."
