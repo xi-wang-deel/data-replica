@@ -22,9 +22,13 @@ from deel_custom_packages.utils.os_utils import get_current_folder_name
 def main():
     file_limit = int(Variable.get("DATADOG_FILES_READ_LIMIT", "100"))
     s3_prefix = Variable.get("DATADOG_FILES_S3_PREFIX", "staging/datadog")
+    s3_v2_prefix = Variable.get("DATADOG_V2_FILES_S3_PREFIX", "staging/datadog_v2")
     s3 = S3Interface("deel-data")
 
     s3_keys_list = s3.get_keys_list(prefix=s3_prefix, max_items=file_limit)
+    s3_keys_list = s3_keys_list.extend(
+        s3.get_keys_list(prefix=s3_v2_prefix, max_items=file_limit)
+    )
     if s3_prefix in s3_keys_list:
         s3_keys_list.remove(s3_prefix)
     if s3_prefix + "/" in s3_keys_list:
@@ -75,12 +79,13 @@ def main():
     return sql_command
 
 
-def get_json(data_str: str, column_list: set):
+def get_json(data_str: str, column_list: set, api_version: str = "v1"):
 
     final_list = []
     for x in data_str.split("\n"):
         if x:
             fx = json.loads(x)
+            fx["api_version"] = api_version
             final_list.append(fx)
             for key in fx.keys():
                 column_list.add(key)
