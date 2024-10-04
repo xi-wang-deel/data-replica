@@ -19,7 +19,6 @@ view: +dim_deel_employees_ssot {
   }
 
   dimension: client_legal_entity_id {
-    hidden: yes
     group_label: "ID"
   }
 
@@ -104,11 +103,9 @@ view: +dim_deel_employees_ssot {
   }
 
   dimension: ssn {
-    hidden: yes
   }
 
   dimension: passport_number {
-    hidden: yes
   }
 
   dimension: full_address {
@@ -148,7 +145,6 @@ view: +dim_deel_employees_ssot {
   }
 
   dimension: year_end_compensation_increase_pct {
-    hidden: yes
   }
 
   dimension: base_pay_currency {
