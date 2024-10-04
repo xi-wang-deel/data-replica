@@ -403,7 +403,8 @@ unified as (
 final as (
     select
         row_number() over (order by crediting_month, credit_date, opportunity_id, product_name_sfdc, crediting_owner_type, audit_file_row) as id,
-        *
+        *,
+        credit_date as credit_at -- the engineers need this in the front end but we will remove this when they move the dates over
     from unified
     where (
         credit_date >= '2024-06-01' -- Show only June forward

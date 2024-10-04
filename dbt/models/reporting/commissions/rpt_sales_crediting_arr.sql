@@ -357,6 +357,7 @@ final as (
     select
         row_number() over (order by credit_date, organization_id, contract_id, crediting_value_rule, uid) as id,
         *,
+        credit_date as credit_at, -- the engineers need this in the front end but we will remove this when they move the dates over
         case
             when crediting_role = 'Expansion' and credit_status = 'Expansion' then true
             when crediting_role = 'New Business' and credit_status = 'New' then true
