@@ -8,7 +8,7 @@
   )
 }}
 
-with base_ipt as ( -- payment_transaction and invoice allocated amount
+with base_ipt as (/* payment_transaction and invoice allocated amount */
     select
         i.invoice_payments_transaction_id,
         i.invoice_id,
@@ -27,7 +27,7 @@ with base_ipt as ( -- payment_transaction and invoice allocated amount
     order by i.payments_transaction_id asc
 ),
 
-base_ipt_flag as ( -- classify if the payment_transaction is Invoice (1:1) or InvoicePaymentTransaction (1:many or many:many)
+base_ipt_flag as (/* classify if the payment_transaction is Invoice (1:1) or InvoicePaymentTransaction (1:many or many:many) */
     select
         payments_transaction_id,
         count(distinct invoice_id) as count_invoices,
@@ -37,7 +37,7 @@ base_ipt_flag as ( -- classify if the payment_transaction is Invoice (1:1) or In
     group by all
 ),
 
-base_tms as (-- join TMS transaction & reconciliation
+base_tms as (/* join TMS transaction & reconciliation */
     select
         t.financial_transaction_id,
         t.reconciliation_id,
@@ -67,7 +67,7 @@ base_tms as (-- join TMS transaction & reconciliation
             on t.financial_account_id = ta.financial_account_id
 ),
 
-final as ( -- join IPT (InvoicePaymentTransaction) with TMS
+final as (/* join IPT (InvoicePaymentTransaction) with TMS */
     select
         -- IDs
         bi.invoice_payments_transaction_id,
@@ -79,6 +79,11 @@ final as ( -- join IPT (InvoicePaymentTransaction) with TMS
         coalesce(bt_p.financial_account_id, bt_ip.financial_account_id, bt_i.financial_account_id) as financial_account_id,
         coalesce(bt_p.netsuite_journal_entry_id, bt_ip.netsuite_journal_entry_id, bt_i.netsuite_journal_entry_id) as netsuite_journal_entry_id,
         -- Strings
+        case
+            when bt_p.financial_transaction_id is not null then 'ipt'
+            when bt_ip.financial_transaction_id is not null then 'invoice__payments_transaction_id'
+            when bt_i.financial_transaction_id is not null then 'invoice__invoice_id'
+        end as ipt_join_type,
         bif.payment_transaction_type,
         coalesce(bt_p.deel_platform_type, bt_ip.deel_platform_type, bt_i.deel_platform_type) as deel_platform_type,
         coalesce(bt_p.provider, bt_ip.provider, bt_i.provider) as tms_provider,
@@ -101,6 +106,7 @@ final as ( -- join IPT (InvoicePaymentTransaction) with TMS
             else 'issues_with_allocation_amount'
         end as status,
         -- Booleans
+        count(*) over (partition by bi.invoice_payments_transaction_id) > 1 as is_duplicated_ipt,
         -- Dates
         -- Timestamps
         bi.created_at,
@@ -112,14 +118,12 @@ final as ( -- join IPT (InvoicePaymentTransaction) with TMS
     from base_ipt as bi
         left join base_ipt_flag as bif
             on bi.payments_transaction_id = bif.payments_transaction_id
-        /*
-        The IPT can be joined using three different formats:
+        /* The IPT can be joined using three different formats:
         1.	bt_p: for a many-to-many relationship, when deel_platform_type = 'InvoicePaymentTransaction'.
         2.1. bt_ip: for a 1:1 join, using the IPT payments_transaction_id as the key.
         2.2. bt_i: for a 1:1 join, using the TMS deel_platform_id as the key.
             The bt_ip format (2.1) was introduced in 2024 and is more reliable, taking priority over the bt_i format (2.2).
-            There may be some overlap between 2.1 and 2.2 for certain transactions, which is why null checks for bt_ip.payments_transaction_id were included.
-        */
+            There may be some overlap between 2.1 and 2.2 for certain transactions, which is why null checks for bt_ip.payments_transaction_id were included. */
         left join base_tms as bt_p
             on
                 bi.payments_transaction_id = bt_p.deel_platform_id
@@ -150,6 +154,7 @@ select
     financial_account_id,
     netsuite_journal_entry_id,
     -- Strings
+    ipt_join_type,
     status,
     payment_transaction_type,
     deel_platform_type,
@@ -167,6 +172,7 @@ select
     tms_usd_fee,
     to_be_allocated_amount,
     -- Booleans
+    is_duplicated_ipt,
     -- Dates
     -- Timestamps
     created_at,

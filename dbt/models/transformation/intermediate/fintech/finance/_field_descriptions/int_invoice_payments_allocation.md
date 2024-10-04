@@ -66,6 +66,12 @@ If payment transaction is different from the invoice relationship:
 - one-to-one: Invoice
 {% enddocs %}
 
+{% docs int_invoice_payments_allocation__ipt_join_type %}
+Identify how the IPT is joined with tms:
+- Using deel_platform_type = 'InvoicePaymentTransaction', will use IPT 
+- Using deel_platform_type = 'Invoice', it can use invoice_id or IPT
+{% enddocs %}
+
 {% docs int_invoice_payments_allocation__status %}
 missing_treasury_amount: wasn't able to join with the treasury transaction
 no_issues_allocation_amount: no issues, amount to be allocated is positive
@@ -102,6 +108,10 @@ Sum of the allocated amount per payments_transaction_id
 
 {% docs int_invoice_payments_allocation__unique_key %}
 Surrogate key generated using invoice_payments_transaction_id and financial_transaction_id
+{% enddocs %}
+
+{% docs int_invoice_payments_allocation__is_duplicated_ipt %}
+Boolean, true if count of invoice_payments_transaction_id > 1
 {% enddocs %}
 
 {% docs int_invoice_payments_allocation__created_at %}

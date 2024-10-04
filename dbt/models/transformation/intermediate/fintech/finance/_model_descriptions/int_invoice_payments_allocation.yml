@@ -80,6 +80,10 @@ models:
         description: |
           {{ doc("int_invoice_payments_allocation__payment_transaction_type") }}
 
+      - name: ipt_join_type
+        description: |
+          {{ doc("int_invoice_payments_allocation__ipt_join_type") }}
+
       - name: status
         description: |
           {{ doc("int_invoice_payments_allocation__status") }}
@@ -111,6 +115,10 @@ models:
       - name: total_allocated_amount
         description: |
           {{ doc("int_invoice_payments_allocation__total_allocated_amount") }}
+
+      - name: is_duplicated_ipt
+        description: |
+          {{ doc("int_invoice_payments_allocation__is_duplicated_ipt") }}       
 
       - name: created_at
         description: |
