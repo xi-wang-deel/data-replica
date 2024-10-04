@@ -6,19 +6,49 @@
     tags = ['salesforce']
   ) }}
 
-with linkedin_company_data as (
-    select * from {{ ref('rpt_int_paid_platforms_linkedin_company_breakdown') }}
+with linkedin_account_data as (
+    select
+        traffic_date,
+        campaign_id,
+        campaign_name,
+        account_id,
+        account_name,
+        platform_source,
+        platform_medium,
+        num_clicks,
+        num_lp_clicks,
+        num_impressions,
+        cost
+    from {{ ref('rpt_int_paid_platforms_linkedin_account_breakdown') }}
+),
+
+demandbase_account_data as (
+    select
+        traffic_date,
+        null as campaign_id,
+        campaign_name,
+        account_id,
+        account_name,
+        platform_source,
+        platform_medium,
+        num_clicks,
+        null as num_lp_clicks,
+        num_impressions,
+        cost
+    from {{ ref('rpt_int_paid_platforms_demandbase_account_breakdown') }}
 ),
 
 platform_data_unioned as (
-    select * from linkedin_company_data
+    select * from linkedin_account_data
+    union all
+    select * from demandbase_account_data
 ),
 
 platform_data_agg as (
     select
         traffic_date,
         lower(campaign_name) as campaign_name,
-        lower(company_name) as company_name,
+        lower(account_name) as account_name,
         platform_source,
         platform_medium,
         sum(num_clicks) as num_clicks,
@@ -35,9 +65,9 @@ final as (
                                     'platform_source',
                                     'platform_medium',
                                     'campaign_name',
-                                    'company_name'
+                                    'account_name'
                                     ]
-                                      ) }} as date_campaign_company_id,
+                                      ) }} as date_campaign_account_id,
         *
     from platform_data_agg
 )

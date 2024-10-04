@@ -1,4 +1,4 @@
--- rpt_int_paid_platforms_linkedin_company_breakdown.sql
+-- rpt_int_paid_platforms_linkedin_account_breakdown.sql
 
 {{ config(
     schema = 'marketing',
@@ -7,7 +7,7 @@
   ) }}
 
 with campaign_stats as (
-    select * from {{ ref('stg_paid_platforms__funnel_data_linkedin_company_breakdown') }}
+    select * from {{ ref('stg_paid_platforms__funnel_data_linkedin_account_breakdown') }}
 ),
 
 final as (
@@ -16,8 +16,8 @@ final as (
         traffic_date,
         campaign_id,
         campaign_name,
-        company_id,
-        lower(company_name) as company_name,
+        account_id,
+        lower(account_name) as account_name,
         'linkedin' as platform_source,
         case
             when split_part(split_part(campaign_name, '_', 6), '-', 3) = 'ctv' then 'ctv' else 'paid-social'

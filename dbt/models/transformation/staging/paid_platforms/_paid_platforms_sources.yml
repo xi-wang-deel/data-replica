@@ -26,6 +26,7 @@ sources:
     tables:
       - name: linkedin_creative_id
       - name: paid_platforms_manual_inputs
+      - name: paid_platforms_manual_inputs_demandbase_company_breakdown
 
   - name: funnel__nig9bo63rtl_nmjzfyy
     database: FUNNEL_RAW_IMPORT

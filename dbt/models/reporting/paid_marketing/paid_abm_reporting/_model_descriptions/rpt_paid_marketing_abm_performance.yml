@@ -12,9 +12,9 @@ models:
       marketing channels, as well as attributed conversion data relevant to ABM marketing efforts.
 
     columns:
-      - name: date_campaign_company_id
+      - name: date_campaign_account_id
         description: |
-          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__date_campaign_company_id") }}
+          {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__date_campaign_account_id") }}
         data_tests:
           - unique
           - not_null

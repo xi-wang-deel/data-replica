@@ -2,7 +2,7 @@
 
 {{ config(
     schema = 'marketing',
-    unique_key = 'date_campaign_company_id',
+    unique_key = 'date_campaign_account_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     tags = ['salesforce']
@@ -19,9 +19,9 @@ conversions_abm as (
 final as (
     select
         coalesce(
-            platform_stats_abm.date_campaign_company_id,
-            conversions_abm.date_campaign_company_id
-        ) as date_campaign_company_id,
+            platform_stats_abm.date_campaign_account_id,
+            conversions_abm.date_campaign_account_id
+        ) as date_campaign_account_id,
         coalesce(
             platform_stats_abm.traffic_date,
             conversions_abm.touched_date
@@ -39,7 +39,7 @@ final as (
             conversions_abm.utm_medium
         ) as utm_medium,
         coalesce(
-            platform_stats_abm.company_name,
+            platform_stats_abm.account_name,
             conversions_abm.prospect_company
         ) as company_name,
         platform_stats_abm.num_clicks,
@@ -65,7 +65,7 @@ final as (
     from
         platform_stats_abm
         full outer join conversions_abm
-            on platform_stats_abm.date_campaign_company_id = conversions_abm.date_campaign_company_id
+            on platform_stats_abm.date_campaign_account_id = conversions_abm.date_campaign_account_id
 )
 
 select * from final

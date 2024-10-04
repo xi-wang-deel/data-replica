@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: rpt_int_paid_platforms_linkedin_company_breakdown
+  - name: rpt_int_paid_platforms_linkedin_account_breakdown
     config:
       group: marketing
     description: |
@@ -13,7 +13,7 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("stg_paid_platforms_funnel_data_linkedin_company_breakdown__unique_key") }}
+          {{ doc("stg_paid_platforms_funnel_data_linkedin_account_breakdown__unique_key") }}
         data_tests:
           - unique
           - not_null

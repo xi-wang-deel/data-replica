@@ -1,6 +1,6 @@
 # rpt_paid_marketing_abm_performance
-{% docs reporting_paid_marketing_rpt_paid_marketing_abm_performance__date_campaign_company_id %}
-Hash of traffic_date, platform_source, platform_medium, campaign_name + company_name, the grain of the 
+{% docs reporting_paid_marketing_rpt_paid_marketing_abm_performance__date_campaign_account_id %}
+Hash of traffic_date, platform_source, platform_medium, campaign_name + account_name, the grain of the 
 paid_marketing_performance model
 {% enddocs %}
 

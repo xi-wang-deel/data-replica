@@ -1,0 +1,36 @@
+-- stg_paid_platforms__paid_platforms_manual_inputs_demandbase_account_breakdown.sql
+
+{{ config(
+    materialized = 'view',
+    schema = 'paid_platforms_deel',
+    tags = ['salesforce']
+  )
+}}
+
+with demandbase_company_breakdown as (
+    select distinct
+        try_to_date(date) as traffic_date,
+        source as platform_source,
+        medium as platform_medium,
+        campaign as campaign_name,
+        salesforce_account_id as account_id,
+        salesforce_company_name as account_name,
+        click as num_clicks,
+        impression as num_impressions,
+        cost
+    from {{ source('google_sheets', 'paid_platforms_manual_inputs_demandbase_company_breakdown') }}
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key([
+            'traffic_date',
+            'campaign_name',
+            'account_id'
+            ]
+        ) }} as unique_key,
+        *
+    from demandbase_company_breakdown
+)
+
+select * from final

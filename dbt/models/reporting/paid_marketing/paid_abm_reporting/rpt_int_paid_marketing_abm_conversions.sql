@@ -52,7 +52,7 @@ final as (
                                     'utm_campaign',
                                     'prospect_company'
                                     ]
-                                    ) }} as date_campaign_company_id,
+                                    ) }} as date_campaign_account_id,
         *
     from aggregated
 )

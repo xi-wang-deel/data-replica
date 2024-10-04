@@ -11,9 +11,9 @@ models:
       and country 
 
     columns:
-      - name: date_campaign_company_id
+      - name: date_campaign_account_id
         description: |
-          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__date_campaign_company_id") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__date_campaign_account_id") }}
         data_tests:
           - unique
           - not_null
@@ -28,7 +28,7 @@ models:
 
       - name: company_name
         description: |
-          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__company_name") }}
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__account_name") }}
 
       - name: platform_source
         description: |

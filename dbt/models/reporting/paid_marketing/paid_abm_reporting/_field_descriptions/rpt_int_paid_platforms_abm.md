@@ -1,5 +1,5 @@
 # rpt_int_paid_platforms_abm
-{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__date_campaign_company_id %}
+{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__date_campaign_account_id %}
 Surrogate key of date, source, medium, campaign join key (name or ID), and company, to test uniqueness of the 
 int_paid_platforms_abm table 
 {% enddocs %}
@@ -12,7 +12,7 @@ Traffic date corresponds to the date the add was shown / date the cost was booke
 Name of the marketing campaign
 {% enddocs %}
 
-{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__company_name %}
+{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__account_name %}
 Name of the company
 {% enddocs %}
 
