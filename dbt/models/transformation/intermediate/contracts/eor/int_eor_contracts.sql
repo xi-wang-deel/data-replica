@@ -898,7 +898,7 @@ final as (
             on ec.contract_id = dq.contract_id
         left join {{ ref('int_contract_milestone_dates') }} as mile
             on ec.contract_id = mile.contract_id
-        left join {{ ref('stg_dbt_machine_learning__eor_contract_duplicates') }} as dupes
+        left join {{ ref('int_eor_duplicate_contracts') }} as dupes
             on ec.eor_contract_id = dupes.eor_contract_id
 
 )

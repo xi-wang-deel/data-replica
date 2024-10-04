@@ -13,10 +13,10 @@ with final as (
     select
 
         -- IDs
-        eor_contract_id,
-        contract_id,
-        organization_id,
-        original_id as duplicate_original_eor_contract_id,
+        eor_contract_id::string as eor_contract_id,
+        contract_id::string as contract_id,
+        organization_id::string as organization_id,
+        original_id::string as duplicate_original_eor_contract_id,
 
         -- Strings
         sow_employee_legal_name,
@@ -26,8 +26,9 @@ with final as (
         sow_job_title_clean,
 
         -- Booleans
-        is_duplicate_1 or is_duplicate_2 as is_duplicate,
+        is_original_id = false as is_duplicate,
         is_or_has_duplicates,
+        is_original_id,
 
         -- Timestamps
         created_at,

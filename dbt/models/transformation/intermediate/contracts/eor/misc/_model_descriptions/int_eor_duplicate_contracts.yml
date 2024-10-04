@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_eor_duplicate_contracts
+    config:
+      group: eor
+    description:  |
+      Dev Owner: None
+
+      Shows EOR contracts that have been flagged as duplicates of other contracts
+
+    columns:
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__eor_contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: duplicate_original_eor_contract_id
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__duplicate_original_eor_contract_id") }}
+
+      - name: is_duplicate
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__is_duplicate") }}
+
+      - name: is_or_has_duplicates
+        description: |
+          {{ doc("stg_dbt_machine_learning__eor_contract_duplicates__is_or_has_duplicates") }}
