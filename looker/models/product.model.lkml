@@ -1346,6 +1346,18 @@ explore: fact_profile_events {
   }
 }
 
+explore: organization_2fa_enforcement_daily {
+  view_label: "Organization 2FA Enforcement Daily"
+  description: "This model provides organizations with 2FA enforced, with one row per day."
+  from: fact_organization_2fa_enforcement_daily
+}
+
+explore: organization_2fa_enforcements {
+  view_label: "Organization 2FA Enforcements"
+  description: "This model provides the current 2FA status of organization roles."
+  from: organization_2fa_enforcements
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
