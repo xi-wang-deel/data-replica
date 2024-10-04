@@ -576,7 +576,10 @@ original as ( -- Joins owner data and stipulates crediting rules
             when dc.crediting_owner_type = 'SPECIALIST'
                 then (
                     dc.is_product_credit_eligible
-                    and dc.has_valid_contract
+                    and (
+                        dc.is_signed
+                        or dc.is_synced
+                    )
                 )
         end as is_credited,
         dc.is_superseding,
