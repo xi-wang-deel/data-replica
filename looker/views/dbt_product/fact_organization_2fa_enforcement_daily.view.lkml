@@ -79,8 +79,11 @@ view: fact_organization_2fa_enforcement_daily {
     sql: ${TABLE}."VALID_TO" ;;
   }
 
-  dimension_group: reporting_date {
+  dimension_group: reporting {
     type: time
+    timeframes: [
+      date
+    ]
     description: "The date of activity."
     sql: ${TABLE}."DATE" ;;
   }
