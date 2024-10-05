@@ -15,6 +15,7 @@
 
 with revenue_union as (
     select
+        null as unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -40,6 +41,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         null as report_id,
         transaction_id,
         null as invoice_id,
@@ -68,6 +70,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         null as report_id,
         transaction_id,
         null as invoice_id,
@@ -93,6 +96,59 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
+        null as report_id,
+        null as transaction_id,
+        null as invoice_id,
+        null as invoice_oid,
+        null as contract_id,
+        revenue_stream_id as revenue_stream_id,
+        null as payment_method,
+        null as profile_id,
+        null as team_id,
+        null as organization_id,
+        false as is_card_transaction,
+        revenue_month as revenue_date,
+        revenue_month as sales_revenue_date,
+        'payspace' as type,
+        currency,
+        revenue_usd,
+        amount_local as amount_in_local_currency,
+        fx_rate,
+        null as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_payspace') }}
+
+    union all
+
+    select
+        unique_key,
+        null as report_id,
+        null as transaction_id,
+        null as invoice_id,
+        null as invoice_oid,
+        null as contract_id,
+        revenue_stream_id,
+        null as payment_method,
+        null as profile_id,
+        null as team_id,
+        null as organization_id,
+        false as is_card_transaction,
+        month as revenue_date,
+        month as sales_revenue_date,
+        'payspace' as type,
+        currency,
+        revenue_usd,
+        monthly_amount_local as amount_in_local_currency,
+        fx_rate,
+        null as status,
+        'Regular revenue' as modification_category
+    from {{ ref('rev_payspace_deferred') }}
+
+    union all
+
+    select
+        null as unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -118,6 +174,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -143,6 +200,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -168,6 +226,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -196,6 +255,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -223,6 +283,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -252,6 +313,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -278,6 +340,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -304,6 +367,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -330,6 +394,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -356,6 +421,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -382,6 +448,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -408,6 +475,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -434,6 +502,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -460,6 +529,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -486,6 +556,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -513,6 +584,7 @@ with revenue_union as (
 
     union all
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -539,6 +611,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -565,6 +638,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -591,6 +665,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -618,6 +693,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -644,6 +720,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -670,6 +747,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -696,6 +774,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -722,6 +801,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -748,6 +828,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -774,6 +855,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -800,6 +882,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -826,6 +909,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -851,6 +935,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         null as report_id,
         transaction_id,
         null as invoice_id,
@@ -876,6 +961,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -901,6 +987,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -926,6 +1013,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -948,10 +1036,10 @@ with revenue_union as (
         'Regular revenue' as modification_category
     from {{ ref('rev_fx_pay_out') }}
 
-
     union all
 
     select
+        null as unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -977,6 +1065,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1006,6 +1095,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1031,6 +1121,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1056,6 +1147,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1081,6 +1173,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1106,6 +1199,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1131,6 +1225,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1157,6 +1252,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1183,6 +1279,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1209,6 +1306,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1235,6 +1333,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1261,6 +1360,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1287,6 +1387,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1312,6 +1413,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1337,6 +1439,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         null as report_id,
         null as transaction_id,
         invoice_id,
@@ -1358,11 +1461,15 @@ with revenue_union as (
         null as status,
         'Regular revenue' as modification_category
     from {{ source('google_sheets', 'revenues_manual_input') }}
-    where _row != '617'
+    --remove payspace revenues for every month but February. Other months are automated now
+    where not
+        (revenue_date between '2024-02-26' and current_date
+        and revenue_stream_id  in (86, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110))
 
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1389,6 +1496,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1415,6 +1523,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1441,6 +1550,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1467,6 +1577,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1493,6 +1604,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1519,6 +1631,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1545,6 +1658,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1571,6 +1685,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1597,6 +1712,7 @@ with revenue_union as (
     union all
 
     select
+        unique_key,
         null as report_id,
         transaction_id,
         invoice_id,
@@ -1622,6 +1738,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1659,6 +1776,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1693,6 +1811,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1727,6 +1846,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         report_id,
         transaction_id,
         invoice_id,
@@ -1759,6 +1879,7 @@ with revenue_union as (
     union all
 
     select
+        null as unique_key,
         null as report_id,
         null as transaction_id,
         null as invoice_id,
@@ -1889,7 +2010,8 @@ final as (
         rs.business_unit,
         rs.primary_product_code,
         rs.new_revenue_type,
-        rs.governing_company
+        rs.governing_company,
+        revenue_union.unique_key
     from
         revenue_union
         left join {{ ref('stg_deel_public__profile') }} as profile
@@ -1933,7 +2055,8 @@ select
             'revenue_stream_type',
             'report_id',
             'revenue_in_usd',
-            'organization_id']
+            'organization_id',
+            'unique_key']
         ) }} as revenue_key,
     *
 from final

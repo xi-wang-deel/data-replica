@@ -14,8 +14,11 @@ with final as (
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['companygroupid', 'companyid', 'transyearmonth', 'lineitemdescription',
             'lineitemdescriptionmanual']) }} as unique_key,
-        companygroupid as payspace_organization_id,
-        companyid::integer as payspace_entity_id,
+        case
+            when companygroupid = '-' then null
+            else round(companygroupid)
+        end as payspace_organization_id,
+        companyid as payspace_entity_id,
 
         -- Strings
         companyname as payspace_entity_name,

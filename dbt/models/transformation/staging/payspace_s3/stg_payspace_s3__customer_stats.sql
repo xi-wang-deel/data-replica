@@ -12,8 +12,11 @@
 with final as (
     select
         -- IDs
-        companygroupid as payspace_organization_id,
-        companyid::int as payspace_entity_id,
+        case
+            when companygroupid = '-' then null
+            else round(companygroupid)
+        end as payspace_organization_id,
+        companyid as payspace_entity_id,
 
         -- Strings
         companyname as payspace_entity_name,

@@ -17,6 +17,11 @@ with conversion as (
     from {{ ref('int_forex') }}
 ),
 
+payspace_line_item_mapping as (
+    select *
+    from {{ ref('payspace_line_item_mapping') }}
+),
+
 date_spine as (
     select date_trunc(month, date) as month
     from {{ ref('int_date') }}
@@ -28,18 +33,21 @@ date_spine as (
 
 historical_amortized_revenue as (
     select
-        month::date as month,
-        {{ dbt_utils.generate_surrogate_key(['month', 'currency', 'line_item_description']) }} as unique_key,
+        r.month::date as month,
+        {{ dbt_utils.generate_surrogate_key(['r.month', 'r.currency', 'r.line_item_description']) }} as unique_key,
         null as payspace_entity_id,
-        currency,
-        line_item_description,
+        r.currency,
+        rs.revenue_stream_id,
+        r.line_item_description,
         null as amount_local,
         null as transaction_month,
         null as start_date,
         null as end_date,
         null as amortization_divisor,
-        amount_local::float as monthly_amount_local
-    from {{ ref('payspace_historical_amortized_revenue') }}
+        r.amount_local::float as monthly_amount_local
+    from {{ ref('payspace_historical_amortized_revenue') }} as r
+        left join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
+            on r.line_item_description = rs.revenue_stream
 ),
 
 customer_stats as (
@@ -122,11 +130,12 @@ enriched_invoices as (
         rev.amount_local,
         rev.transaction_month,
         cs.billing_currency as currency,
+        plim.deel_revenue_stream_id as revenue_stream_id,
         rev.line_item_description,
         s.start_date,
         s.end_date,
         datediff(month, s.start_date, s.end_date) as amortization_divisor,
-        rev.amount_local / amortization_divisor as monthly_amount_local
+        nullifzero(rev.amount_local) / nullifzero(amortization_divisor) as monthly_amount_local
     from revenue_line_details as rev
         left join standardizing_parsed_dates as s
             on rev.unique_key = s.unique_key
@@ -135,6 +144,10 @@ enriched_invoices as (
                 rev.payspace_entity_id = cs.payspace_entity_id
                 and rev.transaction_month = cs.transaction_month
                 and rev.revenue_type = cs.revenue_type
+        left join payspace_line_item_mapping as plim
+            on
+                rev.line_item_description = plim.line_item_description
+                and cs.is_managed_payspace = plim.is_outsourced_customer
     where
         s.start_date is not null
         or s.end_date is not null
@@ -146,6 +159,7 @@ amortization_spine as (
         inv.unique_key,
         inv.payspace_entity_id,
         inv.currency,
+        inv.revenue_stream_id,
         inv.line_item_description,
         inv.amount_local,
         inv.transaction_month,
@@ -174,7 +188,7 @@ final as (
         hist.month,
         null as payspace_organization_id,
         hist.payspace_entity_id,
-        null as revenue_stream_id,
+        hist.revenue_stream_id,
         hist.line_item_description,
         hist.amount_local,
         hist.transaction_month,
@@ -184,7 +198,7 @@ final as (
         hist.monthly_amount_local,
         hist.currency,
         iff(hist.currency not like 'USD%', conv.fx_rate_from_forex, 1) as fx_rate,
-        round(hist.monthly_amount_local / fx_rate, 2) as revenue_usd
+        round(nullifzero(hist.monthly_amount_local) / nullifzero(fx_rate), 2) as revenue_usd
     from combine_historicals as hist
         left join conversion as conv
             on
