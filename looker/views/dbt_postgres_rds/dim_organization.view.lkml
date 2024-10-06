@@ -1169,6 +1169,34 @@ view: dim_organization {
     description: "True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin"
   }
 
+  dimension: is_deel_engage_learning_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_DEEL_ENGAGE_LEARNING_ENABLED" ;;
+    description: "True if organization has Deel Engage Learning enabled, as displayed in Product Activation tab in Admin"
+  }
+
+  dimension: is_deel_engage_performance_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_DEEL_ENGAGE_PERFORMANCE_ENABLED" ;;
+    description: "True if organization has Deel Engage Performance enabled, as displayed in Product Activation tab in Admin"
+  }
+
+  dimension: is_deel_engage_career_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_DEEL_ENGAGE_CAREER_ENABLED" ;;
+    description: "True if organization has Deel Engage Career enabled, as displayed in Product Activation tab in Admin"
+  }
+
+  dimension: is_deel_engage_survey_enabled {
+    group_label: "2) Organization Booleans"
+    type: yesno
+    sql: ${TABLE}."IS_DEEL_ENGAGE_SURVEY_ENABLED" ;;
+    description: "True if organization has Deel Engage Survey enabled, as displayed in Product Activation tab in Admin"
+  }
+
   dimension: is_deel_peo_enabled {
     group_label: "2) Organization Booleans"
     type: yesno
@@ -1759,6 +1787,63 @@ view: dim_organization {
     ]
     sql: CAST(${TABLE}.global_payroll_last_enabled_at AS TIMESTAMP_NTZ) ;;
   }
+
+  dimension_group: deel_engage_learning_last_enabled {
+    description: "Timestamp for when Deel Engage Learning was enabled for the Organization, as shown in Product Activation tab in Admin"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.deel_engage_learning_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deel_engage_career_last_enabled {
+    description: "Timestamp for when Deel Engage Career was enabled for the Organization, as shown in Product Activation tab in Admin"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.deel_engage_career_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deel_engage_performance_last_enabled {
+    description: "Timestamp for when Deel Engage Performance was enabled for the Organization, as shown in Product Activation tab in Admin"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.deel_engage_performance_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
+  dimension_group: deel_engage_survey_last_enabled {
+    description: "Timestamp for when Deel Engage Survey was enabled for the Organization, as shown in Product Activation tab in Admin"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}.deel_engage_survey_last_enabled_at AS TIMESTAMP_NTZ) ;;
+  }
+
 
   dimension_group: deel_engage_last_enabled {
     description: "Timestamp for when Deel Engage was enabled for the Organization, as shown in Product Activation tab in Admin"
