@@ -1,0 +1,26 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_legal_entity
+    config:
+        group: marketing
+    description: |
+      Outbound integration model to send data on legal entities from admin to sync to the Account object in Salesforce. 
+      account_id is taken from the admin UI.
+
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("outbound_salesforce_legal_entity__legal_entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+          
