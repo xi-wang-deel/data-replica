@@ -20,6 +20,7 @@ final as (
     -- maintain line item granularity
     select
         ma.reporting_month,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'prepaid_contract_id', 'line_item_id']) }} as unique_key,
         li.source,
         li.sync_status,
         li.organization_id,

@@ -4,6 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'order_forms',
+    unique_key = 'unique_key',
     tags = ['hourly']
 ) }}
 
@@ -233,8 +234,14 @@ sfdc_of_line_items as (
             when cc.opportunity_id is not null then 'Synced'
             else 'Salesforce only'
         end as sync_status,
-        coalesce(do.organization_id, a.organization_id) as organization_id,
-        coalesce(do.name, a.account_name) as organization_name,
+        case
+            when cc.opportunity_id is not null then do.organization_id
+            else a.organization_id
+        end as organization_id,
+        case
+            when cc.opportunity_id is not null then do.name
+            else a.account_name
+        end as organization_name,
         a.account_owner_id,
         account_owner.name as account_owner_name,
         account_owner.region as account_owner_region,
@@ -338,6 +345,8 @@ union_sources as (
 final as (
     select
         * exclude (total_amount, quantity, calculated_product_duration_months),
+
+        {{ dbt_utils.generate_surrogate_key(['prepaid_contract_id', 'line_item_id']) }} as unique_key,
 
         quantity as committed_quantity,
 

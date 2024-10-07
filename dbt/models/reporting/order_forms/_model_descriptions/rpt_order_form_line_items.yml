@@ -8,3 +8,9 @@ models:
       Data Owner: GTM Analytics
 
       Description: Every order form line item, which includes Salesforce line items and synthetic Admin-only order form line items.
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
