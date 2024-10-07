@@ -1,4 +1,5 @@
 import logging
+import os
 
 from orchestration.utils.github_utils import get_pr_files, exe_cmd
 
@@ -32,7 +33,7 @@ def pr_dbt_files() -> tuple:
             and file_parts[1] in wanted
             and file_parts[-1][-4:] == ".csv"
         ):
-            dbt_files.append(file["filename"].removeprefix("data/"))
+            dbt_files.append(os.path.splitext(os.path.basename(file))[0])  # the file name without extension
     return dbt_files
 
 
