@@ -2,7 +2,7 @@
 # run_dbt_nodes
 
 **run_dbt_nodes** is a CLI tool designed to help you run changed dbt models based on your Git diff. The tool provides flexibility to run models with upstream (parents) and downstream (children) dependencies and supports full-refresh operations.
-For accurate results (to ensure it picks the corrrect changes), please merge master in to your branch before running the commmand.
+For accurate results (to ensure it picks the correct changes), please merge master in to your branch before running the commmand.
 
 ## Features
 

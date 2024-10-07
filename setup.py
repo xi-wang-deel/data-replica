@@ -14,6 +14,7 @@ setup(
         "console_scripts": [
             "run_local_tests=orchestration.local_test_suite.run_local_tests:main",
             "run_dbt_nodes=orchestration.run_dbt_nodes_pkg.run_dbt_nodes:main",
+            "run_dbt_checks=orchestration.run_dbt_checks_pkg.run_dbt_checks:main",
         ],
     },
 )
