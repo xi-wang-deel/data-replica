@@ -183,6 +183,13 @@ view: deposit_liabilities {
     sql: ${TABLE}.transacted_date ;;
   }
 
+  dimension_group: refund_for_contract_termination_from {
+    type: time
+    description: "date after which a refund is considered due to contract termination"
+    timeframes: [date]
+    sql: ${TABLE}.refund_for_contract_termination_from_date ;;
+  }
+
   dimension: deposit_type {
     type: string
     sql: ${TABLE}.deposit_type ;;
