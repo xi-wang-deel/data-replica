@@ -37,7 +37,8 @@ sales_crediting_bookings_frozen as ( -- Get the snapshot of each month on the 3 
 
 post_cancelled_deals as ( -- Gets a list of the delas credited in past months that now are cancelled
     select
-        * exclude (crediting_month, is_credited, year_1, year_2, year_3, year_4, year_5),
+        {{ dbt_utils.generate_surrogate_key(['organization_id', 'opportunity_id', 'product_name_sfdc', 'product_credit_type', 'crediting_month']) }} as unique_key, -- creating a separate uid as this adds another line to the exisitng data to remove the revenue
+        * exclude (uid, crediting_month, is_credited, year_1, year_2, year_3, year_4, year_5),
         to_varchar((select max(credit_at) from sales_crediting_bookings_frozen) + interval '1 month', 'yyyy-MM') as crediting_month,
         true as is_credited,
         year_1 * -1 as year_1,
@@ -131,6 +132,7 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
         false as is_live
 
     from sales_crediting_bookings_frozen
+    qualify row_number() over (partition by uid order by snapshot_date) = 1 -- Takes the earliest date if there are 2 in the frozen
 
     union all
 
@@ -190,7 +192,9 @@ sales_crediting_bookings as ( -- Fallback for all months where we don't have a f
         true as is_live
 
     from sales_crediting_bookings_live
-    where crediting_month not in (select distinct crediting_month from sales_crediting_bookings_frozen)
+    where
+        crediting_month not in (select distinct crediting_month from sales_crediting_bookings_frozen)
+        and uid not in (select distinct uid from sales_crediting_bookings_frozen)
 ),
 
 pre_audit as (

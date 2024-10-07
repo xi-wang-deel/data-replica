@@ -16,6 +16,12 @@ models:
         data_tests:
           - unique
 
+      - name: uid
+        description: |
+            {{ doc("rpt_sales_crediting_bookings__uid") }}
+        data_tests:
+          - unique
+
       - name: crediting_month
         description: |
             {{ doc("rpt_sales_crediting_bookings__crediting_month") }}

@@ -5,6 +5,11 @@
 Ordered ID used for sorting and filtering in Deel Admin
 {% enddocs %}
 
+
+{% docs rpt_sales_crediting_bookings__uid %}
+Unique ID for the credits. Used in the UI of MySales to identify each credit.
+{% enddocs %}
+
 {% docs rpt_sales_crediting_bookings__crediting_month %}
 Month of the crediting event
 {% enddocs %}

@@ -75,6 +75,8 @@ sales_crediting_arr as ( -- Fallback for all months where we don't have a frozen
         snapshot_date,
         is_live
     from sales_crediting_arr_frozen
+    qualify row_number() over (partition by uid order by snapshot_date) = 1 -- Takes the earliest date if there are 2 in the frozen
+
 
     union all
 
@@ -110,7 +112,9 @@ sales_crediting_arr as ( -- Fallback for all months where we don't have a frozen
         current_date as snapshot_date,
         true as is_live
     from rpt_sales_crediting_arr_original
-    where crediting_month not in (select distinct crediting_month from sales_crediting_arr_frozen)
+    where
+        crediting_month not in (select distinct crediting_month from sales_crediting_arr_frozen)
+        and uid not in (select distinct uid from sales_crediting_arr_frozen)
 ),
 
 greatest_exception as ( -- Support CTE to deduplicate exception requests in case more than 1 for each org
@@ -245,7 +249,7 @@ audit_flow_adjustments as (
 
 additional_credits as (
     select
-        uid,
+        unique_key as uid,
         credit_date,
         crediting_month,
         account_id,
