@@ -150,6 +150,7 @@ for alert in alert_configs:
             elif alert_type == "query_output_to_message":
                 if query_results:
                     results = [list(d.values())[0] for d in query_results]
+                    results = [r for r in results if r is not None]  # remove None values to avoid slack API errors
                     for result in results:
                         slack.send_message(message=result, channel=channel, context=context)
                 else:
