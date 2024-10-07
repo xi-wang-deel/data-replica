@@ -17,7 +17,26 @@ Name of the epic assignee
 Description which belongs to the epic ticket
 {% enddocs %}
 
+{% docs jira_roadmap__initiative_issue_id %} 
+Issue ID of the initiative
+{% enddocs %}
 
+{% docs jira_roadmap__initiative_issue_key %} 
+Issue key of the initiative
+{% enddocs %}
 
+{% docs jira_roadmap__initiative_assignee_name %} 
+Assignee name of the initiative
+{% enddocs %}
 
+{% docs jira_roadmap__initiative_summary %} 
+Summary of the initiative
+{% enddocs %}
 
+{% docs jira_roadmap__initiative_description %} 
+Description of the initiative
+{% enddocs %}
+
+{% docs jira_roadmap__initiative_link %} 
+Link of the initiative
+{% enddocs %}

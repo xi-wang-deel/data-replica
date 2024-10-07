@@ -8,7 +8,17 @@
 ) }}
 
 
-with epic_issues_count as (
+with issues as (
+    select *
+    from {{ ref('int_jira_deel__issues') }}
+),
+
+multiselect_history as (
+    select *
+    from {{ ref('stg_jira_deel__issue_multiselect_history') }}
+),
+
+epic_issues_count as (
     select
         epic_issue_id,
         count(distinct issue_id) as ct_issues,
@@ -27,6 +37,7 @@ epic_status as (
 )
 
 select
+    {{ dbt_utils.generate_surrogate_key(['epics.issue_id', 'issues.issue_id', 'multi_issue.value', 'multi_epic.value']) }} as unique_key,
     issues.issue_id,
     issues.created_at,
     issues.issue_key,
@@ -49,7 +60,7 @@ select
     issues.created_date_category,
     issues.bug_discovered_on,
     issues.epic_name,
-    issues.epic_issue_id,
+    epics.issue_id as epic_issue_id,
     issues.has_code_changes,
     issues.issue_category,
     issues.team_handling,
@@ -62,6 +73,8 @@ select
     issues.production_bug,
     concat('https://letsdeel.atlassian.net/browse/', issues.issue_key) as issue_link,
     epics.issue_description as epic_description,
+    epics.parent_id as epic_parent_issue_id,
+    epics.issue_key as epic_issue_key,
     epics.assignee_name as epic_assignee_name,
     epics.issue_summary as epic_summary,
     epics.epic_name as epic_name_needed,
@@ -82,29 +95,28 @@ select
     epics.components_health,
     epics.des_figma_status,
     epics.des_deel_ui_status,
-    epics.des_documentation_status
+    epics.des_documentation_status,
+    initiatives.issue_id as initiative_issue_id,
+    initiatives.issue_key as initiative_issue_key,
+    initiatives.assignee_name as initiative_assignee_name,
+    initiatives.issue_summary as initiative_summary,
+    initiatives.issue_description as initiative_description,
+    concat('https://letsdeel.atlassian.net/browse/', initiatives.issue_key) as initiative_link
 from
-    {{ ref('int_jira_deel__issues') }} as epics
-    left join {{ ref('int_jira_deel__issues') }} as issues
+    issues as epics
+    left join issues as issues
         on epics.issue_id = issues.epic_issue_id
-    left join {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi_epic
+    left join issues as initiatives
+        on
+            epics.parent_id = initiatives.issue_id
+            and initiatives.issue_type = 'Initiative'
+    left join multiselect_history as multi_epic
         on
             epics.issue_id = multi_epic.issue_id
             and lower(multi_epic.field_id) like '%label%'
-            and (
-                lower(multi_epic.value) like '%q4_2021%'
-                or lower(multi_epic.value) like '%q1_2022%'
-                or lower(multi_epic.value) like '%q2_2022%'
-                or lower(multi_epic.value) like '%q3_2022%'
-                or lower(multi_epic.value) like '%q4_2022%'
-                or lower(multi_epic.value) like '%q1_2023%'
-                or lower(multi_epic.value) like '%q2_2023%'
-                or lower(multi_epic.value) like '%q3_2023%'
-                or lower(multi_epic.value) like '%q4_2023%'
-                or lower(multi_epic.value) like '%q1_2024%'
-            )
+            and rlike(lower(multi_epic.value), '.*q[1-4]_202[0-9].*', 'i')
             and multi_epic.is_active ilike '%true%'
-    left join {{ ref('stg_jira_deel__issue_multiselect_history') }} as multi_issue
+    left join multiselect_history as multi_issue
         on
             issues.issue_id = multi_issue.issue_id
             and lower(multi_issue.field_id) like '%label%'
@@ -124,8 +136,3 @@ from
         on epics.issue_id = epic_status.epic_issue_id
 where
     epics.issue_type = 'Epic'
---         and (lower(epics.label_tag) like '%q4_2021%'
---             or lower(epics.label_tag) like '%q1_2022%'
---             or lower(epics.label_tag) like '%q2_2022%'
---             or lower(epics.label_tag) like '%q3_2022%'
---             or lower(epics.label_tag) like '%q4_2022%')

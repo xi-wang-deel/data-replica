@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: jira_roadmap
+    config:
+      group: ops
     description: |
       Data Owner: Elijah Evans, Platform Team
       Slack Channel ID: C05B5SLE8CX
@@ -9,6 +11,11 @@ models:
       Model Description: Custom Table for Product team showing JIRA Issues containing a Product Roadmap label (i.e: q4_2023) with their EPICs. The table only shows records since 2022-12-01.
 
     columns:
+      - name: unique_key
+        data_tests:
+          - not_null
+          - unique
+
       - name: issue_id
         description: |
           {{ doc("jira_deel_issue__issue_id") }}
@@ -256,3 +263,27 @@ models:
       - name: epic_description
         description: |
           {{ doc("jira_roadmap__epic_description") }}
+
+      - name: initiative_issue_id
+        description: |
+          {{ doc("jira_roadmap__initiative_issue_id") }}
+
+      - name: initiative_issue_key
+        description: |
+          {{ doc("jira_roadmap__initiative_issue_key") }}
+
+      - name: initiative_assignee_name
+        description: |
+          {{ doc("jira_roadmap__initiative_assignee_name") }}
+
+      - name: initiative_summary
+        description: |
+          {{ doc("jira_roadmap__initiative_summary") }}
+
+      - name: initiative_description
+        description: |
+          {{ doc("jira_roadmap__initiative_description") }}
+
+      - name: initiative_link
+        description: |
+          {{ doc("jira_roadmap__initiative_link") }}
