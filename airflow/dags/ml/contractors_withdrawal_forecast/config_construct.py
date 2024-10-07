@@ -36,8 +36,7 @@ class ConfigConstruct():
         self.output_table_daily_payin = OUTPUT_TABLE_LIST['daily_payin']
         self.output_table_daily_payout = OUTPUT_TABLE_LIST['daily_payout']
         self.output_table_monthly_payin = OUTPUT_TABLE_LIST['monthly_payin']
-        self.output_table_monthly_payout_1d = OUTPUT_TABLE_LIST['monthly_payout_1d']
-        self.output_table_monthly_payout_3d = OUTPUT_TABLE_LIST['monthly_payout_3d']
+        self.output_table_monthly_payout = OUTPUT_TABLE_LIST['monthly_payout']
         self.snowflake_client = SnowflakeDBUtils(**snowflake_credentials)
 
         # Local files parameters

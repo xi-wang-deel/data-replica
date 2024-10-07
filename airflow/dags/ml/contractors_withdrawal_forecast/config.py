@@ -3,7 +3,7 @@
 ##################
 IS_RUN_MODE_FORECAST = True  # Parameters defining if we should forecast or compare vs actuals.
 FLUSH_OUTPUT = False
-IS_SAVE_TO_SNOWFLAKE = False
+IS_SAVE_TO_SNOWFLAKE = True
 
 ###################
 ### DATA INPUTS ###
@@ -13,13 +13,13 @@ LIST_EXEC_PARAMS = [
         'required_agg': 'payment_method_and_currency',
         'agg_column': 'previous_payout_custom_payment_method_and_currency',
         'agg_column_force_run': [],
-        'n_top_records': 1,
+        'n_top_records': 5,
     },
     {
         'required_agg': 'financial_account',
         'agg_column': 'previous_payout_financial_account_id',
         'agg_column_force_run': [],
-        'n_top_records': 1,
+        'n_top_records': 5,
     }
 ]
 
@@ -45,8 +45,7 @@ OUTPUT_TABLE_LIST = {
     'daily_payin': 'ic_forecast_model_output_daily_payin',
     'daily_payout': 'ic_forecast_model_output_daily_payout',
     'monthly_payin': 'ic_forecast_model_output_monthly_payin',
-    'monthly_payout_1d': 'ic_forecast_model_output_monthly_payout_error_one_day',
-    'monthly_payout_3d': 'ic_forecast_model_output_monthly_payout_error_three_day',
+    'monthly_payout': 'ic_forecast_model_output_monthly_payout'
 }
 
 OUTPUT_PATH_LIST = {
@@ -71,10 +70,10 @@ LIST_DATE_FORECAST_INTERVAL = [
     # ('2024-03-01', '2024-04-01'),
     # ('2024-04-01', '2024-05-01'),
     # ('2024-05-01', '2024-06-01'),
-    # ('2024-06-01', '2024-07-01'),
-    # ('2024-07-01', '2024-08-01'),
-    # ('2024-08-01', '2024-09-01'),
-    # ('2024-09-01', '2024-10-01'),
+    ('2024-06-01', '2024-07-01'),
+    ('2024-07-01', '2024-08-01'),
+    ('2024-08-01', '2024-09-01'),
+    ('2024-09-01', '2024-10-01'),
     ('2024-10-01', '2024-11-01'),
     # ('2024-11-01', '2024-12-01'),
 ]

@@ -335,16 +335,10 @@ class Infer():
 
             # Once we are done with all of the forecast, we have a function doing the consolidation of these forecast.
             # This is the step where we are computing payouts.
-            if IS_RUN_MODE_FORECAST is True:
-                self.consolidate_forecast.consolidate_results_without_actuals(
-                    IS_RUN_MODE_FORECAST,
-                    df_payin=df_payin_grouped
-                )
-            else:
-                self.consolidate_forecast.consolidate_results_with_actuals(
-                    IS_RUN_MODE_FORECAST,
-                    df_payin=df_payin_grouped
-                )
+            self.consolidate_forecast.consolidate_results(
+                IS_RUN_MODE_FORECAST,
+                df_payin=df_payin_grouped
+            )
 
         # Save all newly created file in snowflake.
         self.consolidate_forecast.save_forecast_to_snowflake(LIST_EXEC_PARAMS, IS_RUN_MODE_FORECAST)

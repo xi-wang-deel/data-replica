@@ -1,3 +1,4 @@
+import numpy as np
 import pandas as pd
 from datetime import timedelta
 import glob
@@ -28,6 +29,7 @@ class ConsolidateForecast(ConfigConstruct):
         self.daily_payin_file_name = 'daily_payin.csv'
         self.daily_payout_file_name = 'daily_payout.csv'
 
+        self.monthly_payout_file_name = 'monthly_payout.csv'
         self.monthly_payin_file_name = 'monthly_payin.csv'
         self.monthly_payout_one_day_error_file_name = 'monthly_payout_error_1d.csv'
         self.monthly_payout_three_day_error_file_name = 'monthly_payout_error_3d.csv'
@@ -70,30 +72,79 @@ class ConsolidateForecast(ConfigConstruct):
 
         [OsUtils.remove(path=path) for path in paths_to_cleanup]
 
-    def consolidate_results_without_actuals(self, is_run_mode_forecast, df_payin):
+    def consolidate_results(self, is_run_mode_forecast, df_payin):
         logger.info('==> Start of consolidate_results_without_actuals')
         self.__consolidate_monthly_payin(is_run_mode_forecast)
         df_daily_valley, df_daily_peak = self.__consolidate_daily_payin(is_run_mode_forecast, df_payin=df_payin)
         df_actual_payout = self.__load_actual_payout()
-        df_forecast_lag = self.__consolidate_payin_to_payout(
+        df_daily_payout_prepared = self.__consolidate_payin_to_payout(
             df_valley=df_daily_valley,
             df_peak=df_daily_peak,
             df_payout=df_actual_payout,
             is_run_mode_forecast=is_run_mode_forecast
         )
-        df_forecast_lag
+        self.__consolidate_monthly_error(df_daily_payout_prepared, is_run_mode_forecast=is_run_mode_forecast)
 
-    def consolidate_results_with_actuals(self, is_run_mode_forecast, df_payin):
-        logger.info('==> Start of consolidate_results_with_actuals')
-        self.__consolidate_monthly_payin(is_run_mode_forecast)
-        df_daily_valley, df_daily_peak = self.__consolidate_daily_payin(is_run_mode_forecast)
-        df_forecast_lag = self.__consolidate_payin_to_payout(
-            df_valley=df_daily_valley,
-            df_peak=df_daily_peak,
-            is_run_mode_forecast=is_run_mode_forecast
-        )
+    def __consolidate_monthly_error(self, df_daily_payout, is_run_mode_forecast):
+        logger.info('==> Start of __consolidate_monthly_error')
+        if is_run_mode_forecast:
+            consolidated_path = self.consolidated_path_without_actuals
+        else:
+            consolidated_path = self.consolidated_path_with_actuals
 
-        self.__compute_errors(df_forecast_lag)
+        # Compute one day APE
+        df_daily_payout['one_day_error_usd'] = (df_daily_payout['one_day_forecast_usd']
+                                                - df_daily_payout['one_day_actual_usd'])
+        df_daily_payout['one_day_absolute_error_usd'] = df_daily_payout['one_day_error_usd'].abs()
+        df_daily_payout['one_day_percentual_error'] = (df_daily_payout['one_day_error_usd']
+                                                       / df_daily_payout['one_day_actual_usd'])
+        df_daily_payout['one_day_absolute_percentual_error'] = (df_daily_payout['one_day_absolute_error_usd']
+                                                                / df_daily_payout['one_day_actual_usd'])
+
+        # Compute three days APE
+        df_daily_payout['three_day_error_usd'] = (df_daily_payout['three_day_forecast_usd']
+                                                  - df_daily_payout['three_day_actual_usd'])
+        df_daily_payout['three_day_absolute_error_usd'] = df_daily_payout['three_day_error_usd'].abs()
+        df_daily_payout['three_day_percentual_error'] = (df_daily_payout['three_day_error_usd']
+                                                         / df_daily_payout['three_day_actual_usd'])
+        df_daily_payout['three_day_absolute_percentual_error'] = (df_daily_payout['three_day_absolute_error_usd']
+                                                                  / df_daily_payout['three_day_actual_usd'])
+
+        df_daily_payout.replace([np.inf, -np.inf], np.nan, inplace=True)
+
+        logger.info('Aggregate data monthly')
+        # Compute Monthly Aggregated
+        df_daily_payout['forecast_month'] = df_daily_payout['forecast_day'].apply(lambda date_str: date_str[:7] + '-01')
+        df_monthly_payout = df_daily_payout.groupby(['agg_type', 'agg_column', 'forecast_month'], as_index=False) \
+            .agg({'one_day_forecast_usd': 'sum',
+                  'one_day_actual_usd': 'sum',
+                  'one_day_absolute_error_usd': 'sum',
+                  # MAPE
+                  'one_day_absolute_percentual_error': 'mean',
+                  # Highest errors percentual & Relative
+                  'one_day_percentual_error': ['min', p05, p10],
+                  'one_day_error_usd': ['min', p05, p10],
+
+                  # Three Days
+                  'three_day_forecast_usd': 'sum',
+                  'three_day_actual_usd': 'sum',
+                  'three_day_absolute_error_usd': 'sum',
+                  # MAPE
+                  'three_day_absolute_percentual_error': 'mean',
+                  # Highest errors percentual & Relative
+                  'three_day_percentual_error': ['min', p05, p10],
+                  'three_day_error_usd': ['min', p05, p10],
+                  })
+
+        df_monthly_payout.columns = [f'{col[1]}_{col[0]}' if len(col[1]) > 0 else col[0] for col in
+                                     df_monthly_payout.columns]
+
+        logger.info('Save consolidated data')
+        df_monthly_payout[[col for col in df_monthly_payout.columns if col.endswith('_usd')]] = df_monthly_payout[
+            [col for col in df_monthly_payout.columns if col.endswith('_usd')]].astype(int)
+
+        df_monthly_payout.to_csv(consolidated_path + f'{self.required_agg}_' + self.monthly_payout_file_name,
+                                 index=False)
 
     def __consolidate_daily_payin(self, is_run_mode_forecast, df_payin):
         logger.info(' -- Start of __consolidate_daily_payin')
@@ -155,6 +206,7 @@ class ConsolidateForecast(ConfigConstruct):
             ]
         ]
         df.to_csv(consolidated_path + f'{self.required_agg}_' + self.daily_payout_file_name, index=False)
+        return df
 
     def __prepare_and_save_daily_payin(self, df, consolidated_path):
         df.rename(columns={'date': 'forecast_day',
@@ -173,7 +225,7 @@ class ConsolidateForecast(ConfigConstruct):
                 str(row["contract_type"]),
                 str(row["forecast_type"])
             ]).lower(), axis=1
-        )
+                                              )
         df = df[
             [
                 'ic_payin_forecast_id', 'agg_type', 'agg_column', 'forecast_day', 'is_eom_peak_heuristic',
@@ -220,7 +272,8 @@ class ConsolidateForecast(ConfigConstruct):
             .value_counts()
             .drop_duplicates()
         )
-        df_number_days_eom_heuristic = df_number_days_eom_heuristic[df_number_days_eom_heuristic['is_eom_peak_heuristic'] == True]  # noqa E501
+        df_number_days_eom_heuristic = df_number_days_eom_heuristic[
+            df_number_days_eom_heuristic['is_eom_peak_heuristic'] == True]  # noqa E501
         return df_number_days_eom_heuristic
 
     def __get_shifted_eom_heuristic(self, df_valley_and_peak, shift_value):
@@ -264,7 +317,7 @@ class ConsolidateForecast(ConfigConstruct):
         df_daily_with_density_function['date_lag'] = df_daily_with_density_function['date'] + pd.to_timedelta(
             df_daily_with_density_function['diff_day_payin_to_payout'].astype(str) + "day")
         df_daily_with_density_function['forecast_lag'] = (
-            df_daily_with_density_function['forecast_merged'] * df_daily_with_density_function['pct_payout_per_day']
+                df_daily_with_density_function['forecast_merged'] * df_daily_with_density_function['pct_payout_per_day']
         )
         df_forecast_lag = df_daily_with_density_function[['agg_column', 'date_lag', 'forecast_lag']] \
             .groupby(['agg_column', 'date_lag'], as_index=False) \
@@ -284,10 +337,10 @@ class ConsolidateForecast(ConfigConstruct):
 
     def __compute_rolling_sum_following_days(self, df_lag, date_col_name, measure_col_name, output_col_name):
         df_lag[output_col_name] = df_lag[['agg_column', date_col_name, measure_col_name]][::-1] \
-                                            .groupby('agg_column')[measure_col_name] \
-                                            .rolling(window=3, min_periods=0) \
-                                            .sum() \
-                                            .reset_index(level=0, drop=True)
+            .groupby('agg_column')[measure_col_name] \
+            .rolling(window=3, min_periods=0) \
+            .sum() \
+            .reset_index(level=0, drop=True)
 
         return df_lag
 
@@ -321,144 +374,8 @@ class ConsolidateForecast(ConfigConstruct):
             'sum_one_day_actual_usd',
             'three_day_actual_usd'
         )
-        self.__prepare_and_save_daily_payout(df_forecast_lag, consolidated_path)
-        return df_forecast_lag
-
-    def __compute_errors(self, df_forecast_lag):
-        logger.info(' -- Start of __compute_errors')
-
-        df_actual_payout = self.__load_actual_payout()
-        df_daily_balance = self.__load_daily_balance()
-        df_daily_balance = self.__filter_agg_column(df_daily_balance, df_forecast_lag)
-
-        df_error_monthly_one_day = self.__compute_one_day_forecast_error(df_forecast_lag, df_actual_payout)
-        df_error_monthly_three_day = self.__compute_three_day_forecast_error(df_forecast_lag, df_actual_payout)
-
-        df_error_monthly_one_day.to_csv(
-            self.consolidated_path + f'{self.required_agg}_' + self.monthly_payout_one_day_error_file_name,
-            index=False
-        )
-        df_error_monthly_three_day.to_csv(
-            self.consolidated_path + f'{self.required_agg}_' + self.monthly_payout_three_day_error_file_name,
-            index=False
-        )
-
-    def __compute_one_day_forecast_error(self, df_forecast_lag, df_actual_payout):
-        df_error = df_forecast_lag.merge(df_actual_payout, left_on=['agg_column', 'date_lag'],
-                                         right_on=['agg_column', 'payout_date'])
-        df_error['error'] = df_error['forecast_lag'] - df_error['total_withdrawal_amount']
-        df_error['absolute_error'] = abs(df_error['error'])
-        df_error['absolute_percentual_error'] = df_error['absolute_error'] / df_error['total_withdrawal_amount']
-        df_error['percentual_error'] = df_error['error'] / df_error['total_withdrawal_amount']
-
-        df_error_monthly = df_error[
-            ['agg_column', 'payout_month', 'error', 'absolute_error', 'absolute_percentual_error',
-             'total_withdrawal_amount', 'forecast_lag', 'percentual_error']] \
-            .groupby(['agg_column', 'payout_month'], as_index=False) \
-            .agg({'absolute_error': 'mean',
-                  'absolute_percentual_error': 'mean',
-                  'total_withdrawal_amount': ['mean', 'sum'],
-                  'forecast_lag': 'sum',
-                  'percentual_error': ['min', p05, p10],
-                  'error': ['min', p05, p10],
-                  })
-        df_error_monthly.columns = ['_'.join(col) if len(col[1]) > 0 else col[0] for col in df_error_monthly.columns]
-        df_error_monthly.rename(columns={'absolute_error_mean': 'mean_absolute_error',
-                                         'absolute_percentual_error_mean': 'mean_absolute_percentual_error',
-                                         'total_withdrawal_amount_mean': 'mean_payout',
-                                         'total_withdrawal_amount_sum': 'total_payout',
-                                         'forecast_lag_sum': 'total_forecast'},
-                                inplace=True
-                                )
-        df_error_monthly['monthly_percentual_error'] = (
-            (df_error_monthly['total_forecast'] - df_error_monthly['total_payout']) / df_error_monthly['total_payout']
-        )
-        df_error_monthly = df_error_monthly[[
-            'agg_column',
-            'payout_month',
-            'mean_absolute_error',
-            'mean_payout',
-            'total_payout',
-            'total_forecast',
-            'mean_absolute_percentual_error',
-            'monthly_percentual_error',
-            'percentual_error_min',
-            'percentual_error_p05',
-            'percentual_error_p10',
-            'error_min',
-            'error_p05',
-            'error_p10'
-        ]]
-        return df_error_monthly
-
-    # TODO - Compute the 3 Days Window forecast before in the script to have it in the payout file.
-    def __compute_three_day_forecast_error(self, df_forecast_lag, df_actual_payout):
-        # MVP - 3 Days Error
-        def compute_rolling_sum_following_days(df_error):
-            df_error['rolling_sum_3d_forecast'] = (
-                df_error[['agg_column', 'date_lag', 'forecast_lag']][::-1]
-                .groupby('agg_column')['forecast_lag']
-                .rolling(window=3)
-                .sum()
-                .reset_index(level=0, drop=True)
-            )
-
-            df_error['rolling_sum_3d_actuals'] = (
-                df_error[['agg_column', 'date_lag', 'total_withdrawal_amount']][::-1]
-                .groupby('agg_column')['total_withdrawal_amount']
-                .rolling(window=3)
-                .sum()
-                .reset_index(level=0, drop=True)
-            )
-
-            return df_error
-        df_error = df_forecast_lag.merge(df_actual_payout, left_on=['agg_column', 'date_lag'],
-                                         right_on=['agg_column', 'payout_date'])
-        df_error = compute_rolling_sum_following_days(df_error)
-        df_error['error'] = df_error['rolling_sum_3d_forecast'] - df_error['rolling_sum_3d_actuals']
-        df_error['absolute_error'] = abs(df_error['error'])
-        df_error['absolute_percentual_error'] = df_error['absolute_error'] / df_error['rolling_sum_3d_actuals']
-        df_error['percentual_error'] = df_error['error'] / df_error['rolling_sum_3d_actuals']
-
-        df_error_monthly = df_error[
-            ['agg_column', 'payout_month', 'error', 'absolute_error', 'absolute_percentual_error',
-             'rolling_sum_3d_actuals', 'rolling_sum_3d_forecast', 'percentual_error']] \
-            .groupby(['agg_column', 'payout_month'], as_index=False) \
-            .agg({'absolute_error': 'mean',
-                  'absolute_percentual_error': 'mean',
-                  'rolling_sum_3d_actuals': ['mean', 'sum'],
-                  'rolling_sum_3d_forecast': 'sum',
-                  'percentual_error': ['min', p05, p10],
-                  'error': ['min', p05, p10],
-                  })
-        df_error_monthly.columns = ['_'.join(col) if len(col[1]) > 0 else col[0] for col in df_error_monthly.columns]
-        df_error_monthly.rename(columns={'absolute_error_mean': 'mean_absolute_error',
-                                         'absolute_percentual_error_mean': 'mean_absolute_percentual_error',
-                                         'rolling_sum_3d_actuals_mean': 'mean_payout',
-                                         'rolling_sum_3d_actuals_sum': 'total_payout',
-                                         'rolling_sum_3d_forecast_sum': 'total_forecast'},
-                                inplace=True
-                                )
-        df_error_monthly['monthly_percentual_error'] = (df_error_monthly['total_forecast'] - df_error_monthly[
-            'total_payout']) / df_error_monthly['total_payout']
-        df_error_monthly = df_error_monthly[[
-            'agg_column',
-            'payout_month',
-            'mean_absolute_error',
-            'mean_payout',
-            'total_payout',
-            'total_forecast',
-            'mean_absolute_percentual_error',
-            'monthly_percentual_error',
-            'percentual_error_min',
-            'percentual_error_p05',
-            'percentual_error_p10',
-            'error_min',
-            'error_p05',
-            'error_p10'
-        ]]
-
-        return df_error_monthly
+        df_daily_payout_prepared = self.__prepare_and_save_daily_payout(df_forecast_lag, consolidated_path)
+        return df_daily_payout_prepared
 
     def __load_actual_payout(self):
         if self.required_agg == 'financial_account':
@@ -469,17 +386,6 @@ class ConsolidateForecast(ConfigConstruct):
         df_payout['payout_date'] = pd.to_datetime(df_payout['payout_date'])
 
         return df_payout
-
-    def __load_daily_balance(self):
-        df_daily_balance = pd.read_csv('data/daily_balance.csv')
-        df_daily_balance.columns = df_daily_balance.columns.str.lower()
-        df_daily_balance['balance_date'] = pd.to_datetime(df_daily_balance['balance_date'])
-
-        return df_daily_balance
-
-    def __filter_agg_column(self, df_daily_balance, df_forecast_lag):
-        list_agg_column = df_forecast_lag['agg_column'].unique().tolist()
-        return df_daily_balance[df_daily_balance['agg_column'].isin(list_agg_column)]
 
     def __save_local_to_snowflake(self, table_name, file_name, list_exec_params, consolidated_path):
 
@@ -512,6 +418,10 @@ class ConsolidateForecast(ConfigConstruct):
                                            consolidated_path)
             self.__save_local_to_snowflake(self.output_table_daily_payout,
                                            self.daily_payout_file_name,
+                                           list_exec_params,
+                                           consolidated_path)
+            self.__save_local_to_snowflake(self.output_table_monthly_payout,
+                                           self.monthly_payout_file_name,
                                            list_exec_params,
                                            consolidated_path)
         else:
