@@ -77,6 +77,10 @@ view: +fact_organization_product_usage_daily {
     allowed_value: {label: "Feature: Deel HR Time Off" value: "deel_hr_time_off"}
     allowed_value: {label: "Feature: Deel HR Time Off usage" value: "deel_hr_time_off_usage"}
     allowed_value: {label: "Feature: Deel HR Workflows" value: "deel_hr_workflows"}
+    allowed_value: {label: "Feature: Mass Line Item Uploads" value: "mass_line_item_uploads"}
+    allowed_value: {label: "Feature: Client with pull payment method" value: "client_w_pull_payment_method"}
+    allowed_value: {label: "Feature: Client with push payment method" value: "client_w_push_payment_method"}
+    allowed_value: {label: "Feature: Deel Card" value: "deel_card"}
     allowed_value: {label: "All features" value: "all"}
     description: "Use this parameter to select a product item to track."
   }
@@ -195,6 +199,10 @@ view: +fact_organization_product_usage_daily {
           when ${feature_name} = 'deel_hr_time_off' then 'Feature: Deel HR Time Off'
           when ${feature_name} = 'deel_hr_time_off_usage' then 'Feature: Deel HR Time Off usage'
           when ${feature_name} = 'deel_hr_workflows' then 'Feature: Deel HR Workflows'
+          when ${feature_name} = 'mass_line_item_uploads' then 'Feature: Mass Line Item Uploads'
+          when ${feature_name} = 'client_w_pull_payment_method' then 'Feature: Client with pull payment method'
+          when ${feature_name} = 'client_w_push_payment_method' then 'Feature: Client with push payment method'
+          when ${feature_name} = 'deel_card' then 'Feature: Deel Card'
           else ${feature_name}
         end ;;
     description: "Clean version of an feature name with indication whether it is feature, product or integration."
@@ -256,6 +264,10 @@ view: +fact_organization_product_usage_daily {
           when ${output_metric_name} = 'ratio_relationships_to_workers_30d' then '% Ratio relationships to workers - last 30 days'
           when ${output_metric_name} = 'pct_active_workers_requested_time_off_30d' then '% Active workers requested time off - last 30 days'
           when ${output_metric_name} = 'count_workflows_30d' then 'Count workflows - last 30 days'
+          when ${output_metric_name} = 'pct_ic_orgs_with_mass_line_item_uploads_30_days' then '% IC Orgs with mass line item uploads - last 30 days'
+          when ${output_metric_name} = 'pct_orgs_w_pull_payment_method' then '% Orgs with pull payment method'
+          when ${output_metric_name} = 'pct_orgs_w_push_payment_method' then '% Orgs with push payment method'
+          when ${output_metric_name} = 'pct_ic_profiles_w_approved_pos_tx_transaction' then '% IC Profiles with approved pos TX transaction'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
