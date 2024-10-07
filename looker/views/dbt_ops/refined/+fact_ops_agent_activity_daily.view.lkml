@@ -38,34 +38,39 @@ view: +fact_ops_agent_activity_daily {
 
 #{
   measure: sum_zd_handlings {
+    label: "Total # Ticket Handlings"
+    group_label: "ZD Actions"
     type: sum
     sql: ${zd_handlings} ;;
     description: "Number of times the agent handled Zendesk tickets"
-    group_label: "ZD Actions"
   }
 
   measure: sum_zd_tickets_assigned {
+    label: "Total # Tickets Assigned"
+    group_label: "ZD Actions"
     type: sum
     sql: ${zd_tickets_assigned} ;;
     description: "Number of tickets the agent has been assigned to"
-    group_label: "ZD Actions"
   }
 
   measure: sum_zd_tickets_solved {
+    label: "Total # Tickets Solved"
+    group_label: "ZD Actions"
     type: sum
     sql: ${zd_tickets_solved} ;;
     description: "Number of tickets solved by the agent (and not reopened again)"
-    group_label: "ZD Actions"
   }
 
   measure: sum_zd_tickets_with_csat {
+    label: "Total # Tickets with CSAT"
+    group_label: "ZD CSAT"
     type: sum
     sql: ${zd_tickets_with_csat} ;;
     description: "Number of tickets with CSAT evaluations"
-    group_label: "ZD CSAT"
   }
 
   measure: sum_zd_tickets_with_positive_csat {
+    label: "Total # Positive CSAT Tickets"
     type: sum
     sql: ${zd_tickets_with_positive_csat} ;;
     description: "Number of tickets with positive CSAT evaluations"
@@ -73,31 +78,35 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_zd_tickets_with_neutral_csat {
+    label: "Total # Neutral CSAT Tickets"
+    group_label: "ZD CSAT"
     type: sum
     sql: ${zd_tickets_with_neutral_csat} ;;
     description: "Number of tickets with neutral CSAT evaluations"
-    group_label: "ZD CSAT"
   }
 
   measure: sum_zd_tickets_with_negative_csat {
+    label: "Total # Negative CSAT Tickets"
+    group_label: "ZD CSAT"
     type: sum
     sql: ${zd_tickets_with_negative_csat} ;;
     description: "Number of tickets with negative CSAT evaluations"
-    group_label: "ZD CSAT"
   }
 
   measure: sum_zd_tickets_with_qa {
+    label: "Total # Tickets with QA"
+    group_label: "ZD QA"
     type: sum
     sql: ${zd_tickets_with_qa} ;;
     description: "Number of Zendesk tickets with QA evaluations"
-    group_label: "ZD QA"
   }
 
   measure: sum_zd_tickets_with_passed_qa {
+    label: "Total # Passed QA Tickets"
+    group_label: "ZD QA"
     type: sum
     sql: ${zd_tickets_with_passed_qa} ;;
     description: "Number of Zendesk tickets with QA evaluations that passed"
-    group_label: "ZD QA"
   }
 
   measure: sum_zd_csat_total {
@@ -117,20 +126,23 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: avg_zd_csat_score {
+    label: "Avg CSAT Score"
+    group_label: "ZD CSAT"
     type: number
     sql: ${sum_zd_csat_total}/nullif(${sum_zd_tickets_with_csat}, 0) ;;
     description: "Average Zendesk CSAT score"
-    group_label: "ZD CSAT"
   }
 
   measure: avg_zd_qa_score {
+    label: "Avg QA Score"
+    group_label: "ZD QA"
     type: number
     sql: ${sum_zd_qa_score_total}/nullif(${sum_zd_tickets_with_qa}, 0) ;;
     description: "Average Zendesk QA score"
-    group_label: "ZD QA"
   }
 
   measure: sum_zd_frt_breaches {
+    label: "Total # FRT Breaches"
     group_label: "ZD SLA Breaches"
     type: sum
     sql: ${zd_frt_breaches} ;;
@@ -138,6 +150,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_zd_nrt_breaches {
+    label: "Total # NRT Breaches"
     group_label: "ZD SLA Breaches"
     type: sum
     sql: ${zd_nrt_breaches} ;;
@@ -145,6 +158,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_zd_tpt_breaches {
+    label: "Total # TPT Breaches"
     group_label: "ZD SLA Breaches"
     type: sum
     sql: ${zd_tpt_breaches} ;;
@@ -152,6 +166,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_zd_trt_breaches {
+    label: "Total # TRT Breaches"
     group_label: "ZD SLA Breaches"
     type: sum
     sql: ${zd_trt_breaches} ;;
@@ -159,7 +174,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_zd_tickets_with_frt_still_unreplied {
-    label: "Count ZD Tickets with FRT Falcon Reflags"
+    label: "Total # FRT Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: sum
     sql: ${zd_tickets_with_frt_still_unreplied} ;;
@@ -167,7 +182,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_zd_tickets_with_nrt_still_unreplied {
-    label: "Count ZD Tickets with NRT Falcon Reflags"
+    label: "Total # NRT Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: sum
     sql: ${zd_tickets_with_nrt_still_unreplied} ;;
@@ -175,7 +190,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_zd_tickets_with_3_days_still_unreplied {
-    label: "Count ZD Tickets with 3 days No Reply Falcon Reflags"
+    label: "Total # 3 days No Reply Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: sum
     sql: ${zd_tickets_with_3_days_still_unreplied} ;;
@@ -183,7 +198,7 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_zd_tickets_with_5_days_still_unsolved {
-    label: "Count ZD Tickets with 5 days Unsolved Falcon Reflags"
+    label: "Total # 5 days Unsolved Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: sum
     sql: ${zd_tickets_with_5_days_still_unsolved} ;;
@@ -191,24 +206,27 @@ view: +fact_ops_agent_activity_daily {
   }
 
   measure: sum_jira_issues_assigned {
+    label: "Total # Issues Assigned"
+    group_label: "Jira Actions"
     type: sum
     sql: ${jira_issues_assigned} ;;
     description: "Number of Jira issues the agent was assigned"
-    group_label: "Jira Actions"
   }
 
   measure: sum_jira_issues_finally_resolved {
+    label: "Total # Issues Resolved"
+    group_label: "Jira Actions"
     type: sum
     sql: ${jira_issues_finally_resolved} ;;
     description: "Number of Jira issues resolved (and not reopened)"
-    group_label: "Jira Actions"
   }
 
   measure: sum_jira_handlings {
+    label: "Total # Issue Handlings"
+    group_label: "Jira Actions"
     type: sum
     sql: ${jira_handlings} ;;
     description: "Number of times the agent handled Jira tickets"
-    group_label: "Jira Actions"
   }
 
   measure: pct_zd_tickets_with_passed_qa {

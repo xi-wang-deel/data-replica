@@ -100,97 +100,111 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_assigned {
+    label: "# Tickets Assigned"
+    group_label: "ZD Actions"
     type: number
     sql: ${TABLE}.zd_tickets_assigned ;;
     description: "Number of Zendesk tickets the agent was assigned to on this day"
-    group_label: "ZD Actions"
   }
 
   dimension: zd_tickets_solved {
+    label: "# Tickets Solved"
+    group_label: "ZD Actions"
     type: number
     sql: ${TABLE}.zd_tickets_finally_solved ;;
     description: "Number of Zendesk tickets the agent solved (and were not reopened again) on this day"
-    group_label: "ZD Actions"
   }
 
   dimension: zd_tickets_with_csat {
+    label: "# Tickets with CSAT"
+    group_label: "ZD CSAT"
     type: number
     sql: ${TABLE}.zd_tickets_with_csat ;;
     description: "Number of Zendesk tickets with CSAT scores on this day"
-    group_label: "ZD CSAT"
   }
 
   dimension: zd_tickets_with_positive_csat {
+    label: "# Positive CSAT Tickets"
+    group_label: "ZD CSAT"
     type: number
     sql: ${TABLE}.zd_tickets_with_positive_csat ;;
     description: "Number of Zendesk tickets with positive CSAT scores on this day (4 or 5)"
-    group_label: "ZD CSAT"
   }
 
   dimension: zd_tickets_with_neutral_csat {
+    label: "# Neutral CSAT Tickets"
+    group_label: "ZD CSAT"
     type: number
     sql: ${TABLE}.zd_tickets_with_neutral_csat ;;
     description: "Number of Zendesk tickets with neutral CSAT scores on this day (3)"
-    group_label: "ZD CSAT"
   }
 
   dimension: zd_tickets_with_negative_csat {
+    label: "# Negative CSAT Tickets"
+    group_label: "ZD CSAT"
     type: number
     sql: ${TABLE}.zd_tickets_with_negative_csat ;;
     description: "Number of Zendesk tickets with negative CSAT scores on this day (1 or 2)"
-    group_label: "ZD CSAT"
   }
 
   dimension: zd_tickets_with_qa {
+    label: "# Tickets with QA"
+    group_label: "ZD QA"
     type: number
     sql: ${TABLE}.zd_tickets_with_qa ;;
     description: "Number of Zendesk tickets with QA evaluations on this day"
-    group_label: "ZD QA"
   }
 
   dimension: zd_tickets_with_passed_qa {
+    label: "# Passed QA Tickets"
+    group_label: "ZD QA"
     type: number
     sql: ${TABLE}.zd_tickets_with_passed_qa ;;
     description: "Number of Zendesk tickets with QA evaluations that passed on this day"
-    group_label: "ZD QA"
   }
 
   dimension: zd_handlings {
+    label: "# Ticket Handlings"
+    group_label: "ZD Actions"
     type: number
     sql: ${TABLE}.zd_handlings ;;
     description: "Number of times the agent handled Zendesk tickets during this day"
-    group_label: "ZD Actions"
   }
 
   dimension: zd_csat_total {
+    group_label: "ZD CSAT"
+    hidden: yes
     type: number
     sql: ${TABLE}.zd_csat_total ;;
     description: "Total of CSAT score for this agent on this day"
-    group_label: "ZD CSAT"
   }
 
   dimension: zd_avg_csat_score {
+    label: "Avg Daily CSAT Score"
+    group_label: "ZD CSAT"
     type: number
     sql: ${TABLE}.zd_avg_csat_score ;;
     description: "Average CSAT score of Zendesk tickets for this agent on this day"
-    group_label: "ZD CSAT"
   }
 
   dimension: zd_qa_score_total {
+    group_label: "ZD QA"
+    hidden: yes
     type: number
     sql: ${TABLE}.zd_qa_score_total ;;
     description: "Total of QA scores for this agent on this day"
-    group_label: "ZD QA"
   }
 
   dimension: zd_avg_qa_score {
+    label: "Avg Daily QA Score"
+    group_label: "ZD QA"
     type: number
     sql: ${TABLE}.zd_avg_qa_score ;;
     description: "Average QA score for this agent on this day"
-    group_label: "ZD QA"
   }
 
   dimension: zd_frt_breaches {
+    label: "# ZD FRT Breaches"
     group_label: "ZD SLA Breaches"
     type: number
     sql: ${TABLE}.zd_frt_breaches ;;
@@ -198,6 +212,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_nrt_breaches {
+    label: "# ZD NRT Breaches"
     group_label: "ZD SLA Breaches"
     type: number
     sql: ${TABLE}.zd_nrt_breaches ;;
@@ -205,6 +220,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tpt_breaches {
+    label: "# ZD TPT Breaches"
     group_label: "ZD SLA Breaches"
     type: number
     sql: ${TABLE}.zd_tpt_breaches ;;
@@ -212,6 +228,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_trt_breaches {
+    label: "# ZD TRT Breaches"
     group_label: "ZD SLA Breaches"
     type: number
     sql: ${TABLE}.zd_trt_breaches ;;
@@ -219,7 +236,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_frt_still_unreplied {
-    label: "# ZD Tickets with FRT Falcon Reflags"
+    label: "# FRT Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: number
     sql: ${TABLE}.zd_tickets_with_frt_still_unreplied ;;
@@ -227,7 +244,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_nrt_still_unreplied {
-    label: "# ZD Tickets with NRT Falcon Reflags"
+    label: "# NRT Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: number
     sql: ${TABLE}.zd_tickets_with_nrt_still_unreplied ;;
@@ -235,7 +252,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_3_days_still_unreplied {
-    label: "# ZD Tickets with 3 days No Reply Falcon Reflags"
+    label: "# 3 days No Reply Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: number
     sql: ${TABLE}.zd_tickets_with_3_days_still_unreplied ;;
@@ -243,7 +260,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_5_days_still_unsolved {
-    label: "# ZD Tickets with 5 days Unsolved Falcon Reflags"
+    label: "# 5 days Unsolved Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: number
     sql: ${TABLE}.zd_tickets_with_5_days_still_unsolved ;;
@@ -251,24 +268,27 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: jira_issues_assigned {
+    label: "# Issues Assigned"
+    group_label: "Jira Actions"
     type: number
     sql: ${TABLE}.jira_issues_assigned ;;
     description: "Number of Jira issues the agent was assigned to on this day"
-    group_label: "Jira Actions"
   }
 
   dimension: jira_issues_finally_resolved {
+    label: "# Issues Resolved"
+    group_label: "Jira Actions"
     type: number
     sql: ${TABLE}.jira_issues_finally_resolved ;;
     description: "Number of Jira issues resolved (and not reopened) on this day"
-    group_label: "Jira Actions"
   }
 
   dimension: jira_handlings {
+    label: "# Issue Handlings"
+    group_label: "Jira Actions"
     type: number
     sql: ${TABLE}.jira_handlings ;;
     description: "Number of times the agent handled Jira tickets during this day"
-    group_label: "Jira Actions"
   }
 
 #}
