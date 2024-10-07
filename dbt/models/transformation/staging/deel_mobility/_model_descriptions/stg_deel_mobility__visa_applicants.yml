@@ -11,9 +11,9 @@ models:
       Table storing Deel Mobility visa applicant data
 
     columns:
-      - name: id
+      - name: visa_applicant_id
         description: |
-          {{ doc("deel_mobility_visa_applicants__id") }}
+          {{ doc("deel_mobility_visa_applicants__visa_applicant_id") }}
         data_tests:
           - unique
           - not_null

@@ -129,7 +129,7 @@ with final as (
         contracts.eor_country_specific_check_items_done,
         contracts.eor_signature_on_sow,
         --ec.employment_type,
-        contracts.eor_has_work_visa,
+        -- contracts.eor_has_work_visa,
         contracts.eor_start_date_buffer,
         ec.probation_period as eor_probation_period,
         contracts.time_to_countersign_eor_ea,
@@ -325,7 +325,7 @@ with final as (
         -- Fields that explain the migration status of the contractor
         contracts.has_work_visa,
         contracts.is_visa_sponsored_by_deel,
-        contracts.visa_type,
+        contracts.case_type_name,
 
         -- Contract Revenue
         -- Fields for revenue gerneated by the contract

@@ -2,18 +2,16 @@ version: 2
 
 models:
   - name: stg_deel_mobility__visa_immigration_assessment_questions
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
-
       Dev Owner: Mikita Manichau, Mobility Engineering Team
-
       Table storing data from the Deel mobility postgres table called visa_immigration_assessment_questions
 
     columns:
-      - name: id
+      - name: via_question_id
         description: |
-          {{ doc("deel_mobility_visa_immigration_assessment_questions__id") }}
+          {{ doc("deel_mobility_visa_immigration_assessment_questions__via_question_id") }}
         data_tests:
           - unique
           - not_null

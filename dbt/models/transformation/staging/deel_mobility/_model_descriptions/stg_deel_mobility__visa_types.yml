@@ -9,9 +9,9 @@ models:
       This model captures the different visa types that deel offers, and the requirements of those types
       
     columns:
-      - name: id
+      - name: visa_type_id
         description: |
-          {{ doc("stg_deel_mobility__visa_types__id") }}
+          {{ doc("stg_deel_mobility__visa_types__visa_type_id") }}
         data_tests:
           - unique
           - not_null

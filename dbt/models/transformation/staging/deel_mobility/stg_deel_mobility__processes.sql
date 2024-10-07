@@ -9,7 +9,6 @@
   )
 }}
 
-
 with final as (
     select
         -- IDs
@@ -22,6 +21,8 @@ with final as (
         gm_agent_id,
         csm_agent_id,
         last_process_status_update_id,
+        document_type_id,
+        legal_entity_id,
 
         -- Strings
         rejection_reason,

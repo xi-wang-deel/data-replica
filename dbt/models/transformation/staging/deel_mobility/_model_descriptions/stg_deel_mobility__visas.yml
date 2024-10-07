@@ -2,18 +2,16 @@ version: 2
 
 models:
   - name: stg_deel_mobility__visas
+    config:
+      group: deelhr_engage_onboarding
     description: |
-      Data Owner: Elijah Evans, Platform Team
-      Slack Channel ID: C05B5SLE8CX
-
       Dev Owner: Mikita Manichau, Mobility Engineering Team
-
       Table storing Deel Mobility contract data
 
     columns:
-      - name: id
+      - name: visa_id
         description: |
-          {{ doc("deel_mobility_visas__id") }}
+          {{ doc("deel_mobility_visas__visa_id") }}
         data_tests:
           - unique
           - not_null

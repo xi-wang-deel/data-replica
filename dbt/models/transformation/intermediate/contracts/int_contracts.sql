@@ -212,6 +212,17 @@ payg_work_submitted as (
         and type not in ('deduction', 'time_off')
 ),
 
+int_mobility_contract_documents as (
+    select
+        contract_oid,
+        case_type_name,
+        is_eor_mobility_document as is_visa_sponsored_by_deel
+    from {{ ref('int_mobility_contract_documents') }}
+    where is_eor_mobility_document
+    -- fetching only one mobility document per contract, grabbing the latest one
+    qualify row_number() over (partition by contract_oid order by case_created_at) = 1
+),
+
 has_benefit_flag as (
     select distinct contract_id
     from {{ ref('stg_deel_public__ba_contract_benefits') }}
@@ -804,9 +815,9 @@ final as (
 
         -- Visa Data
         -- Fields that explain the migration status of the contractor
-        coalesce(c_visas.has_work_visa, eor_contracts.has_work_visa, false) as has_work_visa,
-        c_visas.is_sponsored_by_deel as is_visa_sponsored_by_deel,
-        c_visas.visa_type,
+        coalesce(c_visas.is_visa_sponsored_by_deel, eor_contracts.has_work_visa, false) as has_work_visa,
+        c_visas.is_visa_sponsored_by_deel,
+        c_visas.case_type_name,
 
         -- Contract Revenue
         -- Fields for revenue gerneated by the contract
@@ -957,8 +968,8 @@ final as (
                 and et.is_active_employment_term
         left join int_contract_payment_aggregates as contract_payments
             on contracts.contract_id = contract_payments.contract_id
-        left join {{ ref('int_deel_mobility__contract_visas') }} as c_visas
-            on contracts.contract_id = c_visas.contract_id
+        left join int_mobility_contract_documents as c_visas
+            on contracts.contract_oid = c_visas.contract_oid
         left join {{ ref('int_eors') }} as eors
             on contracts.eor_id = eors.eor_id
         -- Joins on Seeds

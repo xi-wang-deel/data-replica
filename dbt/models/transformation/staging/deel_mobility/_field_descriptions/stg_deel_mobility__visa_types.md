@@ -1,6 +1,6 @@
  # stg_deel_mobility__visa_types
 
-{% docs stg_deel_mobility__visa_types__id %}
+{% docs stg_deel_mobility__visa_types__visa_type_id %}
 Unique Id for the record
 {% enddocs %}
 

@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'mobility',
-    tags = ['daily']
+    tags = ['daily', 'mobility']
 ) }}
 
 with eor_invoices as (
@@ -18,7 +18,7 @@ with eor_invoices as (
         sum(expense_fees_usd) as expense_fees_usd
     from {{ ref('fact_eor_revenues') }}
     where mobility_revenue_usd > 300
-    group by 1, 2
+    group by all
 ),
 
 hr_agg as (
@@ -47,7 +47,7 @@ hr_agg as (
             'mobility_expense_government_fees', 'mobility_expense_mail_transportation',
             'mobility_expense_printing', 'mobility_expense_translation', 'mobility_expense_other', 'off-cycle'
         )
-    group by 1, 2
+    group by all
 ),
 
 line_items as (
@@ -55,7 +55,7 @@ line_items as (
         hr.invoice_id,
         object_agg(distinct hr.type, hr.total_usd) as line_items
     from hr_agg as hr
-    group by 1
+    group by all
 ),
 
 invoices as (
@@ -63,7 +63,7 @@ invoices as (
         r.invoice_id,
         r.invoice_issued_at,
         q.quote_id,
-        coalesce(q.related_ticket_type, pr.process_type_name, 'process off-platform') as related_ticket_type,
+        coalesce(pr.process_type_name, 'process off-platform') as related_ticket_type,
         hr.line_items,
         r.mobility_revenue_usd,
         r.immigration_fees_usd_split,
@@ -72,12 +72,10 @@ invoices as (
         r.expense_fees_usd
     from
         eor_invoices as r
-        left join {{ ref('deel_mobility_quotes') }} as q
+        left join {{ ref('fact_mobility_process_quotes') }} as q
             on r.invoice_id = q.invoice_id
-        left join {{ ref('deel_mobility_process_quotes') }} as pq
-            on r.invoice_id = pq.invoice_id
-        left join {{ ref('deel_mobility_processes') }} as pr
-            on pq.process_id = pr.process_id
+        left join {{ ref('fact_mobility_processes') }} as pr
+            on q.process_id = pr.process_id
         left join line_items as hr
             on r.invoice_id = hr.invoice_id
 )

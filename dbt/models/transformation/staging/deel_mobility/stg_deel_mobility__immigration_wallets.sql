@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'deel_mobility',
-    unique_key = '',
+    unique_key = 'immigration_wallet_id',
     tags = ['hourly']
   )
 }}
@@ -13,7 +13,9 @@ with final as (
     select
         -- IDs
         id as immigration_wallet_id,
+        immigration_document_requirement_id,
         document_type_id,
+        document_name,
         latest_version_id,
 
         -- Strings

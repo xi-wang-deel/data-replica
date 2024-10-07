@@ -9,7 +9,6 @@
   )
 }}
 
-
 with final as (
     select
         -- IDs

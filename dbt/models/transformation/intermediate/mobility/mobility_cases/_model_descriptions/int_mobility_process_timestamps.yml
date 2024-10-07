@@ -1,0 +1,390 @@
+version: 2
+
+models:
+  - name: int_mobility_process_timestamps
+    config:
+      group: deelhr_engage_onboarding
+    description:
+      Int table that contains data for the timestamp of each status of a process
+    
+
+    columns:
+      - name: process_id
+        description: |
+          {{ doc("int_mobility_process_timestamps__process_id") }}
+
+      - name: accepted_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__accepted_first_timestamp") }}
+
+      - name: accepted_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__accepted_last_timestamp") }}
+
+      - name: application_preparation_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__application_preparation_first_timestamp") }}
+
+      - name: application_preparation_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__application_preparation_last_timestamp") }}
+
+      - name: approved_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__approved_first_timestamp") }}
+
+      - name: approved_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__approved_last_timestamp") }}
+
+      - name: awaiting_applicant_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__awaiting_applicant_first_timestamp") }}
+
+      - name: awaiting_applicant_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__awaiting_applicant_last_timestamp") }}
+
+      - name: awaiting_documents_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__awaiting_documents_first_timestamp") }}
+
+      - name: awaiting_documents_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__awaiting_documents_last_timestamp") }}
+
+      - name: awaiting_information_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__awaiting_information_first_timestamp") }}
+
+      - name: awaiting_information_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__awaiting_information_last_timestamp") }}
+
+      - name: awaiting_payment_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__awaiting_payment_first_timestamp") }}
+
+      - name: awaiting_payment_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__awaiting_payment_last_timestamp") }}
+
+      - name: awaiting_review_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__awaiting_review_first_timestamp") }}
+
+      - name: awaiting_review_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__awaiting_review_last_timestamp") }}
+
+      - name: backlog_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__backlog_first_timestamp") }}
+
+      - name: backlog_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__backlog_last_timestamp") }}
+
+      - name: cancelled_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__cancelled_first_timestamp") }}
+
+      - name: cancelled_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__cancelled_last_timestamp") }}
+
+      - name: closed_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__closed_first_timestamp") }}
+
+      - name: closed_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__closed_last_timestamp") }}
+
+      - name: complete_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__complete_first_timestamp") }}
+
+      - name: complete_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__complete_last_timestamp") }}
+
+      - name: completed_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__completed_first_timestamp") }}
+
+      - name: completed_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__completed_last_timestamp") }}
+
+      - name: declined_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__declined_first_timestamp") }}
+
+      - name: declined_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__declined_last_timestamp") }}
+
+      - name: document_review_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__document_review_first_timestamp") }}
+
+      - name: document_review_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__document_review_last_timestamp") }}
+
+      - name: done_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__done_first_timestamp") }}
+
+      - name: done_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__done_last_timestamp") }}
+
+      - name: draft_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__draft_first_timestamp") }}
+
+      - name: draft_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__draft_last_timestamp") }}
+
+      - name: eligible_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__eligible_first_timestamp") }}
+
+      - name: eligible_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__eligible_last_timestamp") }}
+
+      - name: employee_update_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__employee_update_first_timestamp") }}
+
+      - name: employee_update_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__employee_update_last_timestamp") }}
+
+      - name: fee_rejected_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__fee_rejected_first_timestamp") }}
+
+      - name: fee_rejected_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__fee_rejected_last_timestamp") }}
+
+      - name: in_progress_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__in_progress_first_timestamp") }}
+
+      - name: in_progress_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__in_progress_last_timestamp") }}
+
+      - name: in_review_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__in_review_first_timestamp") }}
+
+      - name: in_review_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__in_review_last_timestamp") }}
+
+      - name: ineligible_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__ineligible_first_timestamp") }}
+
+      - name: ineligible_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__ineligible_last_timestamp") }}
+
+      - name: local_procedures_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__local_procedures_first_timestamp") }}
+
+      - name: local_procedures_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__local_procedures_last_timestamp") }}
+
+      - name: new_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__new_first_timestamp") }}
+
+      - name: new_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__new_last_timestamp") }}
+
+      - name: not_started_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__not_started_first_timestamp") }}
+
+      - name: not_started_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__not_started_last_timestamp") }}
+
+      - name: open_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__open_first_timestamp") }}
+
+      - name: open_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__open_last_timestamp") }}
+
+      - name: paid_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__paid_first_timestamp") }}
+
+      - name: paid_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__paid_last_timestamp") }}
+
+      - name: pending_approval_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__pending_approval_first_timestamp") }}
+
+      - name: pending_approval_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__pending_approval_last_timestamp") }}
+
+      - name: processing_request_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__processing_request_first_timestamp") }}
+
+      - name: processing_request_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__processing_request_last_timestamp") }}
+
+      - name: rejected_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__rejected_first_timestamp") }}
+
+      - name: rejected_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__rejected_last_timestamp") }}
+
+      - name: removed_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__removed_first_timestamp") }}
+
+      - name: removed_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__removed_last_timestamp") }}
+
+      - name: reopened_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__reopened_first_timestamp") }}
+
+      - name: reopened_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__reopened_last_timestamp") }}
+
+      - name: requested_cancellation_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__requested_cancellation_first_timestamp") }}
+
+      - name: requested_cancellation_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__requested_cancellation_last_timestamp") }}
+
+      - name: submitted_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__submitted_first_timestamp") }}
+
+      - name: submitted_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__submitted_last_timestamp") }}
+
+      - name: visa_declined_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__visa_declined_first_timestamp") }}
+
+      - name: visa_declined_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__visa_declined_last_timestamp") }}
+
+      - name: waiting_assignment_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_assignment_first_timestamp") }}
+
+      - name: waiting_assignment_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_assignment_last_timestamp") }}
+
+      - name: waiting_employee_document_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_employee_document_first_timestamp") }}
+
+      - name: waiting_employee_document_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_employee_document_last_timestamp") }}
+
+      - name: waiting_employee_info_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_employee_info_first_timestamp") }}
+
+      - name: waiting_employee_info_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_employee_info_last_timestamp") }}
+
+      - name: waiting_fee_approval_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_fee_approval_first_timestamp") }}
+
+      - name: waiting_fee_approval_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_fee_approval_last_timestamp") }}
+
+      - name: waiting_fee_payment_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_fee_payment_first_timestamp") }}
+
+      - name: waiting_fee_payment_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_fee_payment_last_timestamp") }}
+
+      - name: waiting_information_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_information_first_timestamp") }}
+
+      - name: waiting_information_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_information_last_timestamp") }}
+
+      - name: waiting_legal_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_legal_first_timestamp") }}
+
+      - name: waiting_legal_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_legal_last_timestamp") }}
+
+      - name: waiting_partner_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_partner_first_timestamp") }}
+
+      - name: waiting_partner_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_partner_last_timestamp") }}
+
+      - name: waiting_submission_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_submission_first_timestamp") }}
+
+      - name: waiting_submission_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_submission_last_timestamp") }}
+
+      - name: waiting_vendor_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_vendor_first_timestamp") }}
+
+      - name: waiting_vendor_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__waiting_vendor_last_timestamp") }}
+
+      - name: with_authorities_first_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__with_authorities_first_timestamp") }}
+
+      - name: with_authorities_last_timestamp
+        description: |
+          {{ doc("int_mobility_process_timestamps__with_authorities_last_timestamp") }}

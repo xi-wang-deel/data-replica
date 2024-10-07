@@ -9,7 +9,7 @@
 with final as (
     select
         --ids
-        id,
+        id as visa_id,
         applicant_id,
         type_id,
         contract_id,

@@ -24,7 +24,7 @@ models:
       - name: type
         description: "Indicates whether ticket is from Jira or Platform"
 
-      - name: process
+      - name: process_type
         description: "Indicates the type of Jira or Platform ticket (ie wav, via, visa, etc)"
 
       - name: project_key

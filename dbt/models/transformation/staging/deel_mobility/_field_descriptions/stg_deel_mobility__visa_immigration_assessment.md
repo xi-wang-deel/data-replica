@@ -1,6 +1,6 @@
 # stg_deel_mobility__visa_immigration_assessment
 
-{% docs deel_mobility_visa_immigration_assessment_questions__id %}
+{% docs deel_mobility_visa_immigration_assessment_questions__via_question_id %}
 VIA question primary key id
 {% enddocs %}
 

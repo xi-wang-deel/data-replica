@@ -19,7 +19,7 @@ models:
 
       - name: applicant_id
         description: |
-          {{ doc("deel_mobility_visa_applicants__id") }}
+          {{ doc("deel_mobility_visa_applicants__visa_applicant_id") }}
 
       - name: case_type_id
         description: |

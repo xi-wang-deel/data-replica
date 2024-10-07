@@ -7,14 +7,16 @@
 ) }}
 
 with source as (
-    select *
+    select
+        *
+        rename (id as visa_type_id)
     from {{ source('deel_mobility', 'visa_types') }}
     where _fivetran_deleted = false
 ),
 
 requirements_1 as (
     select
-        s.id,
+        s.visa_type_id,
         f.value:requirement::string as visa_requirements,
         f.value:sector::string as sector,
         f.value:timeline:max::float as maximum_timeline,
@@ -25,7 +27,7 @@ requirements_1 as (
     from
         source as s,
         lateral flatten(input => s.requirements) as f
-    qualify row_number() over (partition by s.id order by salary_minimum) = 1
+    qualify row_number() over (partition by s.visa_type_id order by salary_minimum) = 1
 ),
 
 
@@ -51,7 +53,7 @@ requirements_2 as (
 final as (
     select
         --ids
-        types.id,
+        types.visa_type_id,
 
         --strings
         types.country_code,
@@ -83,7 +85,7 @@ final as (
     from
         source as types
         left join requirements_1 as requir
-            on types.id = requir.id
+            on types.visa_type_id = requir.visa_type_id
 )
 
 select *

@@ -476,7 +476,10 @@ Flag indicating if the contract is abandoned. It is the case if the contract is 
 stg_deel_public__abandoned_contracts model
 {% enddocs %}
 
-{% docs int_contracts__ic_is_multirate_active %}
-Flag indicating if the ic contract has a multi rate nature active at the moment.
+{% docs int_contracts_eor_has_work_visa %}
+Indicates if eor contract has work visa associated with it
 {% enddocs %}
 
+{% docs int_contracts__ic_is_multirate_active %}
+Flag indicating if the ic contract has a multi rate nature active at the moment
+{% enddocs %}

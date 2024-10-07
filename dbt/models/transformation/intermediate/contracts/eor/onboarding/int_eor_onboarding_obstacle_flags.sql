@@ -52,60 +52,63 @@ amendments_pre_ea as (
 ),
 
 mobility_visas as (
+    select distinct contracts.contract_id
+    from {{ ref('int_mobility_contract_documents') }} as mobility_cases
+        inner join {{ ref('int_contracts') }} as contracts
+            on mobility_cases.contract_oid = contracts.contract_oid
+),
 
-    select distinct contract_id
-    from {{ ref('deel_mobility_visas') }}
+final as (
+    select
 
+        -- Primary key
+        ec.eor_contract_id,
+
+        -- IDs
+        onb.onboarding_id as onboarding_flow_id,
+
+        -- Numerics
+        onb.onboarding_duration_days,
+        qes.qes_count,
+        ntile(10) over (order by onb.onboarding_duration_days) as onboarding_duration_percentile_group,
+
+        -- Booleans
+        coalesce(ec.is_ea_wet_ink_signature_required, false) as is_ea_wet_ink_signature_required,
+        rl.eor_contract_id is not null as has_redline,
+        qes.eor_contract_id is not null as has_qes,
+        he.contract_id is not null as is_hourly,
+        v.contract_id is not null as has_mobility_visa,
+        ecr.eor_contract_id is not null as has_ea_client_review,
+        ape.eor_contract_id is not null as has_amendment_pre_ea,
+        iff(
+            coalesce(ec.is_ea_wet_ink_signature_required, false) = false
+            and has_redline = false
+            and has_qes = false
+            and is_hourly = false
+            and has_mobility_visa = false
+            and has_ea_client_review = false
+            and has_amendment_pre_ea = false, true, false
+        ) as has_no_obstacles,
+
+        -- Timestamps
+        rl.first_redline_requested_at
+
+    from {{ ref('int_eor_contracts') }} as ec
+        inner join {{ ref('base_eor_employee_onboarding_flows') }} as onb
+            on ec.eor_contract_id = onb.eor_contract_id
+        left join redlines as rl
+            on ec.eor_contract_id = rl.eor_contract_id
+        left join qes
+            on ec.eor_contract_id = qes.eor_contract_id
+        left join hourly_eor as he
+            on ec.contract_id = he.contract_id
+        left join mobility_visas as v
+            on ec.contract_id = v.contract_id
+        left join ea_client_review as ecr
+            on ec.eor_contract_id = ecr.eor_contract_id
+        left join amendments_pre_ea as ape
+            on ec.eor_contract_id = ape.eor_contract_id
+    where onb.is_ea_countersigned
 )
 
-
-select
-
-    -- Primary key
-    ec.eor_contract_id,
-
-    -- IDs
-    onb.onboarding_id as onboarding_flow_id,
-
-    -- Numerics
-    onb.onboarding_duration_days,
-    qes.qes_count,
-    ntile(10) over (order by onb.onboarding_duration_days) as onboarding_duration_percentile_group,
-
-    -- Booleans
-    coalesce(ec.is_ea_wet_ink_signature_required, false) as is_ea_wet_ink_signature_required,
-    rl.eor_contract_id is not null as has_redline,
-    qes.eor_contract_id is not null as has_qes,
-    he.contract_id is not null as is_hourly,
-    v.contract_id is not null as has_mobility_visa,
-    ecr.eor_contract_id is not null as has_ea_client_review,
-    ape.eor_contract_id is not null as has_amendment_pre_ea,
-    iff(
-        coalesce(ec.is_ea_wet_ink_signature_required, false) = false
-        and has_redline = false
-        and has_qes = false
-        and is_hourly = false
-        and has_mobility_visa = false
-        and has_ea_client_review = false
-        and has_amendment_pre_ea = false, true, false
-    ) as has_no_obstacles,
-
-    -- Timestamps
-    rl.first_redline_requested_at
-
-from {{ ref('int_eor_contracts') }} as ec
-    inner join {{ ref('base_eor_employee_onboarding_flows') }} as onb
-        on ec.eor_contract_id = onb.eor_contract_id
-    left join redlines as rl
-        on ec.eor_contract_id = rl.eor_contract_id
-    left join qes
-        on ec.eor_contract_id = qes.eor_contract_id
-    left join hourly_eor as he
-        on ec.contract_id = he.contract_id
-    left join mobility_visas as v
-        on ec.contract_id = v.contract_id
-    left join ea_client_review as ecr
-        on ec.eor_contract_id = ecr.eor_contract_id
-    left join amendments_pre_ea as ape
-        on ec.eor_contract_id = ape.eor_contract_id
-where onb.is_ea_countersigned
+select * from final

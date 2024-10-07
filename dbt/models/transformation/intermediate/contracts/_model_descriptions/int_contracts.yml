@@ -314,7 +314,7 @@ models:
 
       - name: eor_has_work_visa
         description: |
-          {{ doc("int_contracts__has_work_visa") }}
+          {{ doc("int_contracts_eor_has_work_visa") }}
 
       - name: has_mobility_management_fee_subscription
         description: |
@@ -1130,15 +1130,15 @@ models:
 
       - name: has_work_visa
         description: |
-          {{ doc("int_deel_mobility__contract_visas__has_work_visa") }}
+          {{ doc("int_contracts__has_work_visa") }}
 
       - name: is_visa_sponsored_by_deel
         description: |
-          {{ doc("int_deel_mobility__contract_visas__is_sponsored_by_deel") }}
+          {{ doc("int_mobility_contract_documents__is_eor_mobility_document") }}
 
-      - name: visa_type
+      - name: case_type_name
         description: |
-          {{ doc("int_deel_mobility__contract_visas__visa_type") }}
+          {{ doc("int_mobility_contract_documents__case_type_name") }}
 
       - name: eor_has_mobility_management_fee_revenue
         description: |

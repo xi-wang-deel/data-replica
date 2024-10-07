@@ -1,6 +1,6 @@
 # stg_deel_mobility__visas
 
-{% docs deel_mobility_visas__id %}
+{% docs deel_mobility_visas__visa_id %}
 Visa id
 {% enddocs %}
 

@@ -9,7 +9,7 @@
 with final as (
     select
         --ids
-        id,
+        id as via_question_id,
         assessment_id,
 
         --strings

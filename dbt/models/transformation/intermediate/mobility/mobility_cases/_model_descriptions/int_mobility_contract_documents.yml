@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: int_mobility_contract_documents
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+        Int table that contains data for contract documents for mobility cases
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_mobility_contract_documents__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("int_mobility_contract_documents__contract_oid") }}
+
+      - name: document_id
+        description: |
+          {{ doc("int_mobility_contract_documents__document_id") }}
+
+      - name: case_type_name
+        description: |
+          {{ doc("int_mobility_contract_documents__case_type_name") }}
+
+      - name: document_type_name
+        description: |
+          {{ doc("int_mobility_contract_documents__document_type_name") }}
+
+      - name: is_eor_mobility_document
+        description: |
+          {{ doc("int_mobility_contract_documents__is_eor_mobility_document") }}
+
+      - name: case_created_at
+        description: |
+          {{ doc("int_mobility_contract_documents__case_created_at") }}
