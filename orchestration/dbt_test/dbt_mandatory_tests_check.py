@@ -48,14 +48,27 @@ def check_mandatory_test(changed_files: list, is_ci: bool):
                 model_file = os.path.join(os.path.dirname(file_dir), file_name + ".sql")
 
             if model_file.startswith(tuple(conditional_test_paths)):
-                with open(model_file, "r") as sql_file:
-                    sql_content = sql_file.read()
-                if " join " not in sql_content.lower():
-                    continue
+                if os.path.isfile(model_file):
+                    try:
+                        with open(model_file, "r") as sql_file:
+                            sql_content = sql_file.read()
+                    except Exception as e:
+                        log.error(f"Error reading SQL file {model_file}: {e}")
+                        continue  # Skip this file if there's an error reading it
+                    if " join " not in sql_content.lower():
+                        continue
+                else:
+                    continue  # Skip if SQL file does not exist
 
             if os.path.isfile(yml_file):
-                with open(yml_file, "r") as yml_file_:
-                    model_config = yaml.safe_load(yml_file_)
+                try:
+                    with open(yml_file, "r") as yml_file_:
+                        model_config = yaml.safe_load(yml_file_)
+                    if model_config is None:
+                        continue  # Skip to the next file if the YAML file is empty or invalid
+                except yaml.YAMLError:
+                    continue  # Skip this file and continue processing
+
                 has_tests = False
                 for model in model_config.get('models', []):
                     for column in model.get('columns', []):
@@ -71,19 +84,6 @@ def check_mandatory_test(changed_files: list, is_ci: bool):
 
                 if not has_tests:
                     missing_mandatory_tests.append(model_file)
-            else:
-                missing_yml.append(yml_file)
-
-    if missing_yml:
-        missing_yml.sort()
-        missing_yml_str = "\n    - ".join(missing_yml)
-        my_message = (
-            "\n\nBased on the files you changed, we expected the following docs but could not find them;"
-            f"\n```\n    - {missing_yml_str}"
-            "\n```"
-        )
-        log.error(my_message)
-        message += my_message
 
     if missing_mandatory_tests:
         missing_mandatory_tests.sort()

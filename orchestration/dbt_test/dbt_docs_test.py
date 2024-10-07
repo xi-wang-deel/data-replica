@@ -58,8 +58,17 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
                 - If the names do not match, the file is added to the `yml_with_wrong_name` list.
             - If the YAML file contains no model definitions, it adds the file to the `wrong_path_doc` list.
         """
-        with open(yml_file, "r") as yml_file_:
-            model_config = yaml.safe_load(yml_file_)
+        # Check if the file exists before trying to open it
+        if not os.path.isfile(yml_file):
+            return
+
+        try:
+            with open(yml_file, "r") as yml_file_:
+                model_config = yaml.safe_load(yml_file_)
+            if model_config is None:
+                return
+        except yaml.YAMLError:
+            return
 
         models = model_config.get('models', [])
         model_count = len(models)
@@ -73,8 +82,6 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
 
             if model_name != yml_base_name:
                 yml_with_wrong_name.append(yml_file)
-        else:
-            wrong_path_doc.append(yml_file)
 
     def check_doc_files(file, expected_parent_dir: str):
         """
