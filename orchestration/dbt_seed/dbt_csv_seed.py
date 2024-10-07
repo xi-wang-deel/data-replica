@@ -32,13 +32,13 @@ def pr_dbt_files() -> tuple:
             and file_parts[1] in wanted
             and file_parts[-1][-4:] == ".csv"
         ):
-            dbt_files.append("data/" + file_parts[-1])
+            dbt_files.append(file["filename"].removeprefix("data/"))
     return dbt_files
 
 
 def get_command(dbt_files):
     """Get the command for dbt seed"""
-    return "dbt seed -m " + " ".join(dbt_files) + " --full-refresh"
+    return f"dbt seed --full-refresh -s {' '.join(dbt_files)}"
 
 
 def seed_csv(command_str):

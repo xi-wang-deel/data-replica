@@ -48,6 +48,7 @@ def main():
     if seed_files:
         seed_str = " ".join(seed_files)
         dbt_cmd += f"dbt seed --full-refresh -s {seed_str}; "
+        dbt_clone = "echo 'no changed models, just seeds, skipping clone'"
 
     if models_str or snapshots_str:
         # first we need to clone all incremental models

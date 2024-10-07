@@ -67,11 +67,11 @@ jobs:
           echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
           changed_models=()
           for file in ${CHANGED_FILES[@]}; do
-            if [[ $file == "dbt/models/"* ]]; then
+            if [[ $file == "dbt/"* ]]; then
                 changed_models+=($(echo "$file" | sed 's|^dbt/||'))
             fi
           done
-          echo "Found ${#changed_models[@]} dbt models."
+          echo "Found ${#changed_models[@]} dbt file."
           echo "changed_dbt_models=${changed_models[@]}" >> "$GITHUB_OUTPUT"
           if [ "${changed_models[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             echo "run_dbt_checks=true" >> "$GITHUB_OUTPUT"
