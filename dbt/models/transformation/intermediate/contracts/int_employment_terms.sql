@@ -106,6 +106,8 @@ base_work_statements as ( --could have multiples rows per contract
     from {{ ref('int_work_statements') }} as i_ws
         left join contracts as c
             on i_ws.contract_id = c.contract_id
+    qualify row_number() over (partition by i_ws.contract_id, i_ws.status order by i_ws.created_at desc) = 1
+    -- this filter is for pipeline bug on 10-07-2024 due to two work statements for contractid (1183950) being active at the same time
 ),
 
 base_hourly_eor as ( --to be fix scale and rate for HOURLY EOR contracts
