@@ -111,13 +111,13 @@ view: product_roadmap_labels {
     sql: ${TABLE}.assignee_name ;;
     description: "User Name assigned in JIRA."
   }
-  
+
   dimension: epic_description {
     type: string
     sql: ${TABLE}.epic_description ;;
     description: "Description which belongs to the epic ticket"
   }
-  
+
   dimension: epic_assignee_name {
     type: string
     sql: ${TABLE}.epic_assignee_name ;;
@@ -326,7 +326,7 @@ view: product_roadmap_labels {
     type: string
     sql: ${TABLE}.epic_link;;
     html: <a href="{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
-    label: "View in Jira"
+    label: "View Epic in Jira"
   }
 
   dimension: epic_summary_with_link {
@@ -410,7 +410,43 @@ view: product_roadmap_labels {
     description: "Service Desk:  Array with all Labels -
     Source: JIRA  - labels aggregated in an array in issue_multiselect_history -
     Business Owner: ."
+  }
 
+  dimension: initiative_issue_id {
+    type: string
+    sql: ${TABLE}.initiative_issue_id ;;
+    description: "Issue ID of the initiative of this issue"
+  }
+
+  dimension: initiative_issue_key {
+    type: string
+    sql: ${TABLE}.initiative_issue_key ;;
+    description: "Issue Key of the initiative of this issue"
+  }
+
+  dimension: initiative_assignee_name {
+    type: string
+    sql: ${TABLE}.initiative_assignee_name ;;
+    description: "Assignee of the initiative of this issue"
+  }
+
+  dimension: initiative_summary {
+    type: string
+    sql: ${TABLE}.initiative_summary ;;
+    description: "Summary of the initiative of this issue"
+  }
+
+  dimension: initiative_description {
+    type: string
+    sql: ${TABLE}.initiative_description ;;
+    description: "Description of the initiative of this issue"
+  }
+
+  dimension: initiative_link {
+    label: "View Initiative in Jira"
+    type: string
+    sql: ${TABLE}.initiative_link ;;
+    html: <a href="{{ value }}" target="_blank"><img src="http://www.google.com/s2/favicons?domain=www.atlassian.com" height=16 width=16> {{ value }}</a> ;;
   }
 
   dimension: components_health {
