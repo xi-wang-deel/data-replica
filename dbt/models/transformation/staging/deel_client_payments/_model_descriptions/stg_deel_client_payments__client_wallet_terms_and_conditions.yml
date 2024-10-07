@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_client_payments__client_wallet_terms_and_conditions
+    config:
+      group: payments
+    description: |
+      
+      Client wallet account information.
+
+    columns:
+      - name: client_wallet_account_id
+        description: |
+          {{ doc("stg_deel_client_payments__client_wallet_terms_and_conditions__client_wallet_account_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_client_payments__client_wallet_terms_and_conditions__legal_entity_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_client_payments__client_wallet_terms_and_conditions__created_at") }}
+
+      - name: terms_and_condition_accepted_at
+        description: |
+          {{ doc("stg_deel_client_payments__client_wallet_terms_and_conditions__terms_and_condition_accepted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_client_payments__client_wallet_terms_and_conditions__updated_at") }}
+
+      - name: terms_and_condition_accepted_by
+        description: |
+          {{ doc("stg_deel_client_payments__client_wallet_terms_and_conditions__terms_and_condition_accepted_by") }}

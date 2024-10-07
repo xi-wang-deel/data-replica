@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: client_wallets
+    config:
+      group: payments
+    description: |
+      
+      Tracks client wallets at the 'account' granularity. Dimension table
+
+    columns:
+      - name: legal_entity_id
+        description: |
+          {{ doc("int_client_wallets__legal_entity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: provider_wallet_id
+        description: |
+          {{ doc("int_client_wallets__provider_wallet_id") }}
+
+      - name: has_accepted_tnc
+        description: |
+          {{ doc("int_client_wallets__has_accepted_tnc") }}
+
+      - name: provider
+        description: |
+          {{ doc("int_client_wallets__provider") }}
+
+      - name: status_or_stage
+        description: |
+          {{ doc("int_client_wallets__status_or_stage") }}
+
+      - name: terms_and_condition_accepted_at
+        description: |
+          {{ doc("int_client_wallets__terms_and_condition_accepted_at") }}
+
+      - name: wallet_created_at
+        description: |
+          {{ doc("int_client_wallets__wallet_created_at") }}

@@ -52,6 +52,10 @@ entity type
 is shielded
 {% enddocs %}
 
+{% docs stg_deel_public__legal_entities__is_peo %}
+Used to identity if the entity is a PEO entity
+{% enddocs %}
+
 {% docs stg_deel_public__legal_entities__is_gp_expenses_enabled %}
 boolean are gp expenses enabled
 {% enddocs %}

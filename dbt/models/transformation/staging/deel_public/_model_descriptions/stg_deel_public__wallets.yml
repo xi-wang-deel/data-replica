@@ -44,3 +44,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("stg_deel_public__wallets__updated_at") }}
+
+      - name: has_accepted_tnc
+        description: |
+          {{ doc("stg_deel_public__wallets__has_accepted_tnc") }}
+
+      - name: tnc_accepted_at
+        description: |
+          {{ doc("stg_deel_public__wallets__tnc_accepted_at") }}

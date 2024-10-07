@@ -20,9 +20,11 @@ with final as (
         provider_ref,
         provider,
         -- Booleans
+        tnc_accepted_at is not null as has_accepted_tnc,
         -- Integers
         -- Timestamps
         created_at,
+        tnc_accepted_at,
         updated_at
 
     from {{ source('deel_public', 'wallets') }}

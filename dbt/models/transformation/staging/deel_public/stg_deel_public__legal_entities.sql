@@ -57,6 +57,7 @@ with final as (
         le.debughash,
         -- Booleans
         le.isdeelshield as is_deel_shield,
+        le.is_peo,
         le.useaddressaspostaladdress as is_use_addressas_postal_address,
         le.is_gp_expenses_enabled,
         le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,

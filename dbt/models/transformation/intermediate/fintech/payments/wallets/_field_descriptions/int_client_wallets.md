@@ -1,0 +1,29 @@
+ # int_client_wallets
+
+{% docs int_client_wallets__legal_entity_id %}
+Foreign key referencing the LegalEntities table.
+{% enddocs %}
+
+{% docs int_client_wallets__provider_wallet_id %}
+Screening provider wallet id
+{% enddocs %}
+
+{% docs int_client_wallets__has_accepted_tnc %}
+terms_and_condition_accepted_at is not null ie accepted t&cs
+{% enddocs %}
+
+{% docs int_client_wallets__provider %}
+Provider name
+{% enddocs %}
+
+{% docs int_client_wallets__status_or_stage %}
+stage of account; action required, verification, suspended ...
+{% enddocs %}
+
+{% docs int_client_wallets__terms_and_condition_accepted_at %}
+Timestamp when the terms and conditions were accepted.
+{% enddocs %}
+
+{% docs int_client_wallets__wallet_created_at %}
+account created timestamp
+{% enddocs %}

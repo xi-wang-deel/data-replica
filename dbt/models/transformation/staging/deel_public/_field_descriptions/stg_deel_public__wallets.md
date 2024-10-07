@@ -31,3 +31,11 @@ when wallet was created
 {% docs stg_deel_public__wallets__updated_at %}
 updated at field of wallet record
 {% enddocs %}
+
+{% docs stg_deel_public__wallets__has_accepted_tnc %}
+Considered to have an accepted tnc as tnc_accepted_at field is not null
+{% enddocs %}
+
+{% docs stg_deel_public__wallets__tnc_accepted_at %}
+Date when the TNC was accepted
+{% enddocs %}
