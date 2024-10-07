@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: dim_worker_terminations
+    config:
+      group: data_platform
+    description: |
+      This model represents contract terminations and their details
+
+    columns:
+      - name: contract_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: termination_impact
+        description: |
+          {{ doc("ddd_int_terminations__termination_impact") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("ddd_int_terminations__contract_type_main") }}
+
+      - name: termination_description
+        description: |
+          {{ doc("ddd_int_terminations__termination_description") }}
+
+      - name: termination_reason
+        description: |
+          {{ doc("ddd_int_terminations__termination_reason") }}
+
+      - name: termination_reason_id
+        description: |
+          {{ doc("ddd_int_terminations__termination_reason_id") }}
+
+      - name: termination_created_at
+        description: |
+          {{ doc("ddd_int_terminations__termination_created_at") }}
+
+      - name: termination_updated_at
+        description: |
+          {{ doc("ddd_int_terminations__termination_updated_at") }}
+
+      - name: is_termination_executed
+        description: |
+          {{ doc("ddd_int_terminations__is_termination_executed") }}
+
+      - name: termination_initiated_by
+        description: |
+          {{ doc("ddd_int_terminations__termination_initiated_by") }}

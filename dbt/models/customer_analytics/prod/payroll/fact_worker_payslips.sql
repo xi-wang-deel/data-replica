@@ -1,0 +1,97 @@
+-- fact_worker_payslips.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
+    schema = 'ddd_payroll',
+    tags = ['ddd'],
+    )
+}}
+
+with payslips_source as (
+    select
+        payslips.* exclude (global_payroll_contract_id, peo_contract_id, hris_contract_id, from_date, to_date),
+        contracts.contract_id,
+        contracts.contract_oid,
+        contracts.hris_profile_id,
+        contracts.contract_type_main
+    from {{ ref('stg_deel_public__payslips') }} as payslips
+        left join {{ ref('stg_deel_public__eor_contracts') }} as eorc
+            on payslips.eor_contract_id = eorc.eor_contract_id
+        left join {{ ref('stg_deel_public__contract') }} as contracts
+            on
+                coalesce(eorc.contract_id, payslips.global_payroll_contract_id, payslips.peo_contract_id, payslips.hris_contract_id)
+                = contracts.contract_id
+    where payslips.payslip_deleted_at is null
+),
+
+g2n as (
+    select
+        g2n_report_id,
+        payroll_event_external_id
+    from {{ ref('stg_deel_public__g2n_report') }}
+    qualify row_number() over (partition by g2n_report_id order by g2n_created_at desc) = 1
+),
+
+g2n_amount as (
+    select
+        items.contract_id,
+        g2n.payroll_event_external_id,
+        sum(items.net_pay) as net_pay
+    from {{ ref('ddd_int_g2n_report_items_flattened') }} as items
+        left join g2n
+            on items.g2n_report_id = g2n.g2n_report_id
+    group by 1, 2
+),
+
+payroll_events as (
+    select
+        payroll_event_id,
+        payroll_calendar_id,
+        cycle_start_date,
+        cycle_end_date,
+        payroll_event_type
+    from {{ ref('stg_deel_employment__payroll_events') }}
+),
+
+final as (
+    select
+        -- IDs
+        payslips.payslip_id,
+        payslips.contract_id,
+        payslips.contract_oid,
+        payslips.hris_profile_id,
+
+        -- Strings
+        payslips.contract_type_main,
+        payslips.payslip_status,
+
+        -- Numerics
+        g2n_amount.net_pay,
+
+        -- Dates
+        payroll_events.cycle_start_date,
+        payroll_events.cycle_end_date,
+
+        -- Timestamps
+        payslips.payslip_created_at,
+        payslips.payslip_rejected_at,
+        payslips.payslip_uploaded_at,
+        payslips.payslip_published_at,
+        payslips.payslip_updated_at
+
+    from payslips_source as payslips
+        left join g2n_amount
+            -- 1 G2N record per contract per cycle for 1 payslip
+            on
+                payslips.contract_id = g2n_amount.contract_id
+                and payslips.payroll_event_external_id = g2n_amount.payroll_event_external_id
+        left join payroll_events
+            -- N payslip for 1 payroll cycle
+            on payslips.payroll_event_external_id = payroll_events.payroll_event_id
+
+)
+
+select *
+from final

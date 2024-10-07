@@ -1,0 +1,113 @@
+version: 2
+
+models:
+  - name: ddd_int_g2n_report_items_flattened
+    config:
+      group: data_platform
+    description: |
+        
+        This template enriches stg_deel_public__g2n_report_items model flattening the 'data' json field and cleans up the data, formatting it in the appropriate format, ready for use in downstream models.
+
+    columns:
+      - name: g2n_report_item_id
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__g2n_report_item_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__contract_oid") }}
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__g2n_report_id") }}
+
+      - name: base_salary
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__base_salary") }}
+
+      - name: employee_name
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__employee_name") }}
+
+      - name: employer_contribution
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__employer_contribution") }}
+
+      - name: employer_cost
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__employer_cost") }}
+
+      - name: employer_other_liabilities
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__employer_other_liabilities") }}
+
+      - name: eor_ops_severance_payout
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__eor_ops_severance_payout") }}
+
+      - name: eor_ops_vacation_accrual_payout
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__eor_ops_vacation_accrual_payout") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__funding_amount") }}
+
+      - name: gross_pay
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__gross_pay") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__net_pay") }}
+
+      - name: not_paid_through_deel
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__not_paid_through_deel") }}
+
+      - name: paid_through_deel
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__paid_through_deel") }}
+
+      - name: total_severance_pay
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__total_severance_pay") }}
+
+      - name: created_at
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__updated_at") }}           
+
+      - name: bonus___country_specific
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__bonus___country_specific") }}
+
+      - name: eor_ops_employer_contributions
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__eor_ops_employer_contributions") }}
+
+      - name: wage_additions___country_specific
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__wage_additions___country_specific") }}
+
+      - name: expense_reimbursement_not_taxable
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__expense_reimbursement_not_taxable") }}
+
+      - name: net_addition
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__net_addition") }}
+
+      - name: remote_working_expenses
+        description: |
+          {{ doc("ddd_int_g2n_report_items_flattened__remote_working_expenses") }}

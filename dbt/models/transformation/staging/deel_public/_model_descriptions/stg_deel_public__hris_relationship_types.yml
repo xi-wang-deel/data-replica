@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_deel_public__hris_relationship_types
+    config:
+      group: deelhr_engage_onboarding
     description:  |
     columns:
       - name: hris_relationship_type_id

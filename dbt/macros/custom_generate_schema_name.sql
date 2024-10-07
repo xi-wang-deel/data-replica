@@ -16,6 +16,8 @@ For the cases below, we have altered this to EXCLUDE the default dbt_ prefix:
         stg_{{ custom_schema_name | trim }}
     {%- elif 'transformation/intermediate' in node.path -%}
         {{ custom_schema_name | trim }}
+    {%- elif node.path[:19] == 'customer_analytics/' -%}
+        {{ custom_schema_name | trim }}
     {%- elif 'analytics/marts' in node.path -%}
         {{ custom_schema_name | trim }}
     {%- elif node.path[:13] == 'data_science/' -%}

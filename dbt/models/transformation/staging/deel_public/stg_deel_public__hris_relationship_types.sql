@@ -16,6 +16,8 @@ with final as (
 
         -- Strings
         name,
+        parent_name,
+        child_name,
 
         -- Booleans
         is_default,
