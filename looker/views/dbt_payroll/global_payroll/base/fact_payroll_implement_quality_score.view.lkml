@@ -6,7 +6,7 @@ view: fact_payroll_implement_quality_score {
       select payroll_legal_entity_id,
              min(cycle_start_date) as first_parallel_not_approved
 
-      from DBT_PAYROLL.FACT_PAYROLL_CYCLES
+      from PAYROLL.FACT_PAYROLL_CYCLES
       where experience_type = 'GP'
       and payroll_event_type = 'PARALLEL'
       and first_payroll_approved_at is null
@@ -14,7 +14,7 @@ view: fact_payroll_implement_quality_score {
       ),
       csat as (
       select *
-      from DBT_SUCCESS.CSAT_TYPEFORM
+      from CUSTOMER_SUCCESS.CSAT_TYPEFORM
       where ( question_category = 'Onboarding Rating' or  question_id = 'aJNqxMVmOb2F')
       ),
       handover as (
@@ -22,7 +22,7 @@ view: fact_payroll_implement_quality_score {
              handover_file_link,
              handover_status,
              handover_outcome
-      from DBT_POSTGRES_RDS.DIM_LEGAL_ENTITY
+      from CORE.DIM_LEGAL_ENTITY
       ),
       merge_query as (
       select f.*,
@@ -38,11 +38,11 @@ view: fact_payroll_implement_quality_score {
              coalesce(g.pim_1_email,g.pim_2_email) as pim_email,
              coalesce(csat_q.unique_record_id,csat_bu.unique_record_id) as csat_id
        from DBT_PAYROLL.RPT_PAYROLL_CYCLE_QUALITY_FRAMEWORK f
-      left join DBT_PAYROLL.FACT_PAYROLL_CYCLES c
+      left join PAYROLL.FACT_PAYROLL_CYCLES c
       on f.payroll_event_id = c.payroll_event_id
-      left join DBT_PAYROLL.DIM_GP_ENTITIES gp
+      left join PAYROLL.DIM_GP_ENTITIES gp
       on c.payroll_legal_entity_id = gp.payroll_legal_entity_id
-      left join DBT_SUCCESS.GAINSIGHT_SUCCESS_PLAN g
+      left join CUSTOMER_SUCCESS.GAINSIGHT_SUCCESS_PLAN g
       on TRY_CAST(g.entity_id as INTEGER) = c.payroll_legal_entity_id
       left join parallel p
       on p.payroll_legal_entity_id = f.payroll_legal_entity_id
