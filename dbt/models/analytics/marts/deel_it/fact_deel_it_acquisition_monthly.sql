@@ -7,7 +7,33 @@
     tags = ["daily", "hofy"],
 ) }}
 
-with sqls as (
+with mqls as (
+
+    select
+        marketing_qualified_at::date as date_month,
+        case
+            when split(lead_source_category, '-')[1] = 'Partner'
+                then 'Partner'
+            when split(lead_source_category, '-')[0] = 'Inbound'
+                then 'Inbound'
+            when split(lead_source_category, '-')[0] = 'Outbound'
+                then 'Outbound'
+            when lead_source_category = 'Referral'
+                then 'Inbound'
+            else 'Outbound'
+        end as customer_acquisition_channel_l1,
+        '3. MQL Count' as metric_name,
+        count(distinct lead_id) as metric_value
+    from {{ ref('salesforce_prospects') }}
+    where
+        products_of_interest like '%Deel IT%'
+        and marketing_qualified_at is not null
+        and marketing_qualified_at::date > date('2024-09-15')
+    group by all
+
+),
+
+sqls as (
 
     select
         date_trunc('month', sales_qualified_date)::date as date_month,
@@ -68,6 +94,7 @@ pre_migration_history as (
         metric_value
     from {{ ref('stg_hofy_s3__acquisition_by_month') }}
     where metric_name in (
+        '3. MQL Count',
         '5. SQL Count',
         '7. Win Count',
         '8. Avg F3M TCV (GBP)',
@@ -81,6 +108,14 @@ pre_migration_history as (
 
 metrics_with_source as (
 
+    select
+        date_month,
+        customer_acquisition_channel_l1,
+        'deel' as source_system,
+        metric_name,
+        metric_value
+    from mqls
+    union all
     select
         date_month,
         customer_acquisition_channel_l1,
@@ -149,6 +184,25 @@ metrics_without_source as (
 
 ),
 
+mql_conversion as (
+
+    select
+        mqls.date_month,
+        mqls.customer_acquisition_channel_l1,
+        '4. MQL Conversion' as metric_name,
+        div0(sqls.metric_value, mqls.metric_value) as metric_value
+    from metrics_without_source as mqls
+        left join metrics_without_source as sqls
+            on
+                mqls.date_month = sqls.date_month
+                and mqls.customer_acquisition_channel_l1
+                = sqls.customer_acquisition_channel_l1
+    where
+        mqls.metric_name = '3. MQL Count'
+        and sqls.metric_name = '5. SQL Count'
+
+),
+
 sql_conversion as (
 
     select
@@ -176,6 +230,13 @@ metrics_with_rates as (
         metric_name,
         metric_value
     from metrics_without_source
+    union all
+    select
+        date_month,
+        customer_acquisition_channel_l1,
+        metric_name,
+        metric_value
+    from mql_conversion
     union all
     select
         date_month,
