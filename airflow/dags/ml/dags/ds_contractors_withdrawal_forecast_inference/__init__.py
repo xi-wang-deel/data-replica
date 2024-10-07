@@ -4,7 +4,7 @@ from airflow.decorators import dag, task
 
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
-from ml.config import dag_default_args, tags, requirements
+from ml.config import dag_default_args, tags, requirements, venv_cache_path
 
 
 @dag(
@@ -22,7 +22,8 @@ def main():
     @task.virtualenv(
         requirements=requirements,
         system_site_packages=True,
-        pip_install_options=["--no-cache-dir"]
+        pip_install_options=["--no-cache-dir"],
+        venv_cache_path=venv_cache_path
     )
     def infer():
         from deel_custom_packages.utils.aws_utils import Secrets

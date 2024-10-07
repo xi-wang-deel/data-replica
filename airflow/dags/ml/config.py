@@ -21,6 +21,8 @@ tags = ["data_science", "ml"]
 
 requirements = ["neuralprophet==0.9.0"]
 
+venv_cache_path = "/tmp/virtual-envs/data_science/"
+
 
 def get_snowflake_credentials():
     """
