@@ -24,7 +24,6 @@ with users as (
         ) as deel_user_id,
         normalized_email
     from {{ ref('dim_user') }}
-    where user_uuid in ('19fc8f33-9914-4c93-9718-1fd7c7e0cb91', 'ad47e779-35de-4b0c-bc18-675c286ff26b')
 ),
 
 profiles as (
