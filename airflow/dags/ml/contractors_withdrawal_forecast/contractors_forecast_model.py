@@ -466,6 +466,15 @@ class ContractorsForecastModel(ConfigConstruct):
         df_forecast_in_dates['forecast_start_date'] = date_forecast_lower_bound
         df_forecast_in_dates['forecast_end_date'] = date_forecast_upper_bound
 
+        if 'count_contract_due_next_day' not in df_forecast_in_dates.columns:
+            df_forecast_in_dates['count_contract_due_next_day'] = 0
+        if 'average_pay_in_previous_month' not in df_forecast_in_dates.columns:
+            df_forecast_in_dates['average_pay_in_previous_month'] = 0
+        if 'ratio_contracts_inactive' not in df_forecast_in_dates.columns:
+            df_forecast_in_dates['ratio_contracts_inactive'] = 0
+        if 'average_correction_ratio_previous_month' not in df_forecast_in_dates.columns:
+            df_forecast_in_dates['average_correction_ratio_previous_month'] = 0
+
         df_forecast_performance_daily = df_forecast_in_dates[
             [
                 'date', 'is_eom_peak_heuristic', 'agg_column', 'payment_cycle_scale', 'contract_type',
