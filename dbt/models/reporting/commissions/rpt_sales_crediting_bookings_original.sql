@@ -597,12 +597,13 @@ original as ( -- Joins owner data and stipulates crediting rules
         -- Fields for OF meta & crediting rules
         to_varchar(
             case
-                when not is_credited and dc.crediting_owner_type = 'CORE'
-                    then greatest_ignore_nulls(dc.signed_date, dc.first_contract_created_date, dc.first_payment_date)
-                when dc.crediting_owner_type = 'CORE'
-                    then dc.first_payment_date
                 when dc.crediting_owner_type = 'SPECIALIST'
                     then coalesce(least_ignore_nulls(dc.signed_date, dc.first_contract_created_date), current_date)
+                when dc.crediting_owner_type = 'CORE' and is_credited
+                    then dc.first_payment_date
+                when not is_credited and not dc.is_payment_initiated
+                    then current_date
+                else dc.first_payment_date
             end,
             'yyyy-MM'
         ) as crediting_month,
