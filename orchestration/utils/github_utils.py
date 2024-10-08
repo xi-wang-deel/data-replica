@@ -304,7 +304,7 @@ def get_pr_owner_slack_id(repo_name: str = REPO, pr_number: str = PR_NUMBER) -> 
         group by all
     """
     query_results = execute_query(query, returns_results=True)
-    pr_owner_slack_id = query_results[0]["SLACK_ID"]
+    pr_owner_slack_id = query_results[0]["SLACK_ID"] if query_results else None
 
     return pr_owner_slack_id
 
