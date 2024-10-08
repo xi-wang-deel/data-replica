@@ -24,7 +24,9 @@ with final as (
         _fivetran_deleted,
         _fivetran_synced
     from {{ source('deel_public', 'organizationprofiles') }}
-    where _fivetran_deleted = false
+    where
+        _fivetran_deleted = false
+        and id != 315818 -- temporarily excluded row because of duplicate of id 327975
 )
 
 select *
