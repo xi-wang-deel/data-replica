@@ -51,3 +51,15 @@ models:
       - name: is_services_revenue_generating
         description: |
           {{ doc("int_worker_product_monthly__is_services_revenue_generating") }}
+
+      - name: service_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__service_revenue_usd") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__revenue_usd") }}
+
+      - name: saas_revenue_usd
+        description: |
+          {{ doc("int_contract_revenue_daily__saas_revenue_usd") }}

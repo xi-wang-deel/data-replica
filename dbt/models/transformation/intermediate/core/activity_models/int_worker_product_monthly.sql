@@ -136,12 +136,20 @@ worker_org_date_spine as ( -- create spine using start and end dates for each or
 
 final as ( -- combine date spine and key revenue metrics at organization level
     select
+        -- IDs
         wods.unique_key,
         wods.reporting_month,
         wods.hris_profile_id,
         wods.organization_id,
+
+        -- Strings
         wods.business_unit,
         wods.primary_product_code,
+
+        -- Numerics
+        crm.revenue_usd,
+        crm.saas_revenue_usd,
+        crm.service_revenue_usd,
 
         -- Worker activity booleans
         coalesce(cpm.has_contracts_payable_monthly, false) as has_contracts_payable_monthly,
