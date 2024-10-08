@@ -11,7 +11,7 @@ view: +fact_contracts_activity {
 
 ## Owner:'EOR & IC Data Analytics Team' ;;
 ## Created date:07/05/24;;
-## Updated date:07/05/24;;
+## Updated date:08/10/24;;
 ## Description: 'This view consolidates main data points that exists at Contract granularity for each given calendar day';;
 
 #}
@@ -23,40 +23,6 @@ view: +fact_contracts_activity {
 
 #{
 
-  parameter: timeframe_picker {
-    group_label: "Date Aggregation"
-    label: "Date Aggregation"
-    type: string
-    allowed_value: { value: "Date" }
-    allowed_value: { value: "Week" }
-    allowed_value: { value: "Month" }
-    allowed_value: { value: "Quarter" }
-    default_value: "Date"
-  }
-
-  parameter: timeframe_start_date {
-    group_label: "Date Aggregation"
-    type: date_time
-    description: "Timeframe start date."
-  }
-
-  parameter: timeframe_end_date {
-    type: date_time
-    group_label: "Date Aggregation"
-    description: "Timeframe end date."
-  }
-
-  dimension: dynamic_timeframe_date {
-    type: string
-    group_label: "Date Aggregation"
-    sql:
-        CASE
-        WHEN {% parameter timeframe_picker %} = 'Date' THEN ${date_raw}
-        WHEN {% parameter timeframe_picker %} = 'Week' THEN ${date_week}
-        WHEN {% parameter timeframe_picker %} = 'Month' THEN ${date_month}
-        WHEN {% parameter timeframe_picker %} = 'Quarter' THEN ${date_quarter}
-        END ;;
-  }
 
 #}
 
