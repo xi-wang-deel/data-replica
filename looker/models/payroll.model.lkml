@@ -801,9 +801,9 @@ explore: fact_gp_employments_activity {
 }
 
 explore: fact_gp_offcycle_payroll_requests {
-  label: "GP Offcycle Payroll Requests"
-  view_label: "» GP Offcycle Payroll Requests"
-  description: "This explore stores data on GP off-cycle payroll requests along with their related dimension data on contracts and entities"
+  label: "Offcycle Payroll Requests"
+  view_label: "» Offcycle Payroll Requests"
+  description: "This explore stores data on GP and PEO off-cycle payroll requests along with their related dimension data on contracts and entities"
 
   join: dim_deel_employment_employments {
     view_label: "Employments"

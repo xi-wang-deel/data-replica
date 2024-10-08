@@ -168,6 +168,12 @@ view: fact_gp_offcycle_payroll_requests {
     sql: ${TABLE}."CYCLE_CLOSED_AT" ;;
   }
 
+  dimension: experience_type {
+    type: string
+    description: "GP or PEO"
+    sql: ${TABLE}."EXPERIENCE_TYPE" ;;
+  }
+
   measure: count {
     type: count
   }
