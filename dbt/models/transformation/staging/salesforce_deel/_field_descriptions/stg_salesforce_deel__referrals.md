@@ -47,5 +47,17 @@ For product qualified leads, a concatenated list of the signals that triggered t
 {% enddocs %} 
 
 {% docs stg_salesforce_deel_referrals__products_of_interest %}
-Time when a referral was created
+List of products referral interested in
+{% enddocs %}
+
+{% docs stg_salesforce_deel_referrals__status %}
+Status of a referral
+{% enddocs %}
+
+{% docs stg_salesforce_deel_referrals__call_result %}
+Result of the call
+{% enddocs %}
+
+{% docs stg_salesforce_deel_referrals__reason %}
+Reason for referral
 {% enddocs %}

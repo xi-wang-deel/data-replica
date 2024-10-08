@@ -25,6 +25,9 @@ with final as (
         products_of_interest_c as products_of_interest,
         signals_c as pql_signal_list,
         details_c as details,
+        status_c as status,
+        call_result_c as call_result,
+        reason_c as reason,
 
         -- Timestamps
         created_date as referral_created_at
