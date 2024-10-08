@@ -60,7 +60,8 @@ view: paid_search_keywords {
             when ${primary_product_code} = 'eor' then 'EOR'
               when ${primary_product_code} = 'mob' then 'MOB'
                 when ${primary_product_code} in ('peo','usp') then 'PEO / USP'
-              when ${primary_product_code} = 'dhr' then 'DHR'
+                when ${primary_product_code} = 'dhr' then 'DHR'
+              when ${primary_product_code} = 'it' then 'IT'
             else 'General / Other'
           end;;
   }
