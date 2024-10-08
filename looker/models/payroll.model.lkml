@@ -1085,6 +1085,14 @@ explore: rpt_payroll_cycle_quality_framework {
     relationship: one_to_one
     sql_on: ${rpt_payroll_cycle_quality_framework.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
+
+  join: dim_country {
+    view_label: "Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.country_code} = ${dim_country.alpha_2} ;;
+    fields: [dim_country.country]
+  }
 }
 
 explore: fact_pcc_tasks {
@@ -1468,6 +1476,14 @@ explore: rpt_eor_payroll_cycle_quality {
     type: left_outer
     relationship: many_to_one
     sql_on: ${rpt_eor_payroll_cycle_quality.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_country {
+    view_label: "Country"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.country_code} = ${dim_country.alpha_2} ;;
+    fields: [dim_country.country]
   }
 }
 
