@@ -26,7 +26,7 @@ with requests as (
         resource_amount as amount_usd,
         iff(resource = 'timesheets', resource_quantity, null) as timesheet_hours,
         requested_at
-    from {{ ref('int_datadog_external_api_logs') }}
+    from {{ ref('int_api_logs_unioned') }}
     where
         is_success = true
         and method = 'post'

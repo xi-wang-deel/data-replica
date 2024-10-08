@@ -292,7 +292,7 @@ ticket_sentiment_indicator as (
 
 api_usage as (
     select distinct organization_id
-    from {{ ref('int_datadog_external_api_logs') }}
+    from {{ ref('int_api_logs_unioned') }}
 ),
 
 tier_four_release_tag as (

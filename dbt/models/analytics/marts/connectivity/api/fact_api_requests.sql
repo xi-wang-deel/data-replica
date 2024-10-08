@@ -48,7 +48,7 @@ with final as (
         response_at,
         {{ dbt.current_timestamp() }} as dbt_processed_at
 
-    from {{ ref('int_datadog_external_api_logs') }}
+    from {{ ref('int_api_logs_unioned') }}
 
     {% if is_incremental() %}
         where requested_at >= (select dateadd(day, -1, max(requested_at)::date) from {{ this }})

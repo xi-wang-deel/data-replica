@@ -8,7 +8,7 @@ models:
       This model returns API requests (calls) to Deel API, with one row per request.
     data_tests:
       - dbt_utils.equal_rowcount: # to check if incremental run is correct
-            compare_model: ref('int_datadog_external_api_logs')
+            compare_model: ref('int_api_logs_unioned')
             config:
               severity: warn
 
@@ -38,7 +38,7 @@ models:
 
       - name: hris_profile_id
         description: |
-          {{ doc("int_datadog_external_api_logs__hris_profile_id") }}
+          {{ doc("int_api_logs_unioned__hris_profile_id") }}
 
       - name: oauth_client_id
         description: |
@@ -50,7 +50,7 @@ models:
 
       - name: worker_id
         description: |
-          {{ doc("int_datadog_external_api_logs__worker_id") }}
+          {{ doc("int_api_logs_unioned__worker_id") }}
 
       - name: api_endpoint
         description: |
@@ -90,19 +90,19 @@ models:
 
       - name: is_contract_created
         description: |
-          {{ doc("int_datadog_external_api_logs__is_contract_created") }}
+          {{ doc("int_api_logs_unioned__is_contract_created") }}
 
       - name: is_contract_terminated
         description: |
-          {{ doc("int_datadog_external_api_logs__is_contract_terminated") }}
+          {{ doc("int_api_logs_unioned__is_contract_terminated") }}
 
       - name: is_employee_cost_calculator
         description: |
-          {{ doc("int_datadog_external_api_logs__is_employee_cost_calculator") }}
+          {{ doc("int_api_logs_unioned__is_employee_cost_calculator") }}
 
       - name: is_adjustment
         description: |
-          {{ doc("int_datadog_external_api_logs__is_adjustment") }}
+          {{ doc("int_api_logs_unioned__is_adjustment") }}
 
       - name: requested_at
         description: |

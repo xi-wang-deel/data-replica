@@ -28,7 +28,7 @@ with successful_api_requests as (
             over (partition by activity_month, organization_id)
             as count_monthly_distinct_worker_id
 
-    from {{ ref('int_datadog_external_api_logs') }}
+    from {{ ref('int_api_logs_unioned') }}
     where
         is_success = true
         and method in ('post', 'patch', 'delete', 'put', 'get')

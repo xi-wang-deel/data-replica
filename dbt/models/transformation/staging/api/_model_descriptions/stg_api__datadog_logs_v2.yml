@@ -1,0 +1,98 @@
+version: 2
+
+models:
+  - name: stg_api__datadog_logs_v2
+    config:
+      group: connectivity
+    description: |
+      Deel (internal) backend-API logs from Datadog, showing requests to Deel API, starting from 2024-10-04.
+    data_tests:
+      - dbt_utils.recency:
+          datepart: day
+          field: record_synced_on
+          interval: 1
+          severity: warn
+
+    columns:
+      - name: request_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: user_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__user_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__organization_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__profile_id") }}
+
+      - name: oauth_client_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__oauth_client_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("dim_eor_contracts__contract_oid") }}
+
+      - name: resource_id
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource_id") }}     
+
+      - name: raw_endpoint
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__raw_endpoint") }}     
+
+      - name: base_url
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__base_url") }}
+
+      - name: method
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__method") }}
+
+      - name: api_version
+        description: |
+          {{ doc("fact_api_org_daily_activity__api_version") }}
+
+      - name: status_code
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__status_code") }}
+
+      - name: resource_amount 
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource_amount") }}
+
+      - name: resource_quantity
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__resource_quantity") }}
+
+      - name: is_success
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__is_success") }}
+
+      - name: requested_at
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__requested_at") }}
+
+      - name: responsed_at
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__response_at") }}
+
+      - name: record_synced_on
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__record_synced_on") }}
+
+      - name: request
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__request") }}
+
+      - name: response
+        description: |
+          {{ doc("stg_api__raw_datadog_logs__response") }}

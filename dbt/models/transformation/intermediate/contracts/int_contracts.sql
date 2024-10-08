@@ -398,7 +398,7 @@ contracts_through_api as (
     select
         contract_oid,
         boolor_agg(is_contract_created) as is_contract_created_via_api
-    from {{ ref('int_datadog_external_api_logs') }}
+    from {{ ref('int_api_logs_unioned') }}
     group by 1
 ),
 

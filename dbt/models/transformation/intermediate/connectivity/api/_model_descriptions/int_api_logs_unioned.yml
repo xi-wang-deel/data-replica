@@ -1,11 +1,11 @@
 version: 2
 
 models:
-  - name: int_datadog_external_api_logs
+  - name: int_api_logs_unioned
     config:
       group: connectivity
     description: |
-      This table returns Deel API logs from Datadog.
+      This model unifies external (old) and internal (new) Deel API logs into a single table.
 
     columns:
       - name: request_id
@@ -37,7 +37,7 @@ models:
 
       - name: worker_id
         description: |
-          {{ doc("int_datadog_external_api_logs__worker_id") }}
+          {{ doc("int_api_logs_unioned__worker_id") }}
 
       - name: contract_oid
         description: |
@@ -45,7 +45,7 @@ models:
 
       - name: hris_profile_id
         description: |
-          {{ doc("int_datadog_external_api_logs__hris_profile_id") }}
+          {{ doc("int_api_logs_unioned__hris_profile_id") }}
 
       - name: base_url
         description: |
@@ -93,19 +93,19 @@ models:
 
       - name: is_contract_created
         description: |
-          {{ doc("int_datadog_external_api_logs__is_contract_created") }}
+          {{ doc("int_api_logs_unioned__is_contract_created") }}
 
       - name: is_contract_terminated
         description: |
-          {{ doc("int_datadog_external_api_logs__is_contract_terminated") }}
+          {{ doc("int_api_logs_unioned__is_contract_terminated") }}
 
       - name: is_employee_cost_calculator
         description: |
-          {{ doc("int_datadog_external_api_logs__is_employee_cost_calculator") }}
+          {{ doc("int_api_logs_unioned__is_employee_cost_calculator") }}
 
       - name: is_adjustment
         description: |
-          {{ doc("int_datadog_external_api_logs__is_adjustment") }}
+          {{ doc("int_api_logs_unioned__is_adjustment") }}
 
       - name: requested_at
         description: |

@@ -7,6 +7,8 @@ sources:
       - name: forex_rates
       - name: zd_jira_links
       - name: raw_datadog_logs
+      - name: datadog_logs_v2
+        identifier: t_datadog_v2_logs
       - name: zd_ticket_audit
       - name: zd_ticket_audit_metadata
       - name: zd_ticket_audit_event_history

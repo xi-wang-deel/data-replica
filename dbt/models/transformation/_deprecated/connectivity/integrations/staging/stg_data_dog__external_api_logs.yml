@@ -2,11 +2,9 @@ version: 2
 
 models:
   - name: stg_data_dog__external_api_logs
+    config:
+      group: connectivity
     description: |
-      Data Owner: Kadir Senkaya, Connectivity & Fintech
-
-      Slack Channel ID: C05BE04PLTF
-
       Storing Deel API logs from Datadog, returning data between 2022-10-31 and 2022-12-08.
 
     columns:
@@ -70,7 +68,7 @@ models:
 
       - name: is_contract_created
         description: |
-          {{ doc("int_datadog_external_api_logs__is_contract_created") }}  
+          {{ doc("int_api_logs_unioned__is_contract_created") }}  
 
       - name: requested_at
         description: |

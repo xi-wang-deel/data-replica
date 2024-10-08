@@ -23,7 +23,7 @@ api_usage_by_org_by_day as ( -- define KPIs for api usage by day
         'connectivity' as business_unit,
         count(request_id) as api_calls_requested,
         listagg(distinct resource, ', ') as daily_api_resource_list
-    from {{ ref('int_datadog_external_api_logs') }}
+    from {{ ref('int_api_logs_unioned') }}
     group by 1, 2, 3
 ),
 

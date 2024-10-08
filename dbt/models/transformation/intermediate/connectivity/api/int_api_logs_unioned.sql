@@ -1,4 +1,4 @@
--- int_datadog_external_api_logs.sql
+-- int_api_logs_unioned.sql
 
 {{
   config(
@@ -9,10 +9,20 @@
   )
 }}
 
-with api_logs as (
+with api_logs_unioned as (
+
+    select * exclude (request, response, record_synced_on)
+    from {{ ref('stg_api__raw_datadog_logs') }}
+    union all
+    select * exclude (request, response, record_synced_on)
+    from {{ ref('stg_api__datadog_logs_v2') }}
+
+),
+
+api_logs_enriched as (
 
     select
-        * exclude (request, response, record_synced_on),
+        *,
         regexp_substr(raw_endpoint, '\/workers\/([^\/]+)', 1, 1, 'i', 1) as worker_id,
 
         case
@@ -86,10 +96,10 @@ with api_logs as (
         )
         and is_success = true, true, false) as is_adjustment
 
-    from {{ ref('stg_api__raw_datadog_logs') }}
+    from api_logs_unioned
     where
-        try_to_number(organization_id) is not null
-        and organization_id != '72665'  /* internal org to exclude */
+        {{ filter_out_test_org_id('organization_id') }}
+        and {{ filter_out_test_profile_id('profile_id') }}
 
 ),
 
@@ -143,7 +153,7 @@ final as (
         api_logs.requested_at,
         api_logs.responsed_at as response_at
 
-    from api_logs
+    from api_logs_enriched as api_logs
         left join contracts on api_logs.contract_oid_filled = contracts.contract_oid
 
 )

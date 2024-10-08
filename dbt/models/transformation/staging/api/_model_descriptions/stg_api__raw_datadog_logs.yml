@@ -5,7 +5,7 @@ models:
     config:
       group: connectivity
     description: |
-      Deel API logs from Datadog, starting from 2022-12-22.
+      Deel external-API logs from Datadog, showing requests to Deel API, starting from 2022-12-22.
     data_tests:
       - dbt_utils.recency:
           datepart: day
