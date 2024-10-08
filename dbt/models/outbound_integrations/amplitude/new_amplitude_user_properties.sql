@@ -18,21 +18,19 @@ with users as (
             lpad(user_id, 5, '@'),
             user_id::varchar
         ) as deel_user_id,
-        normalized_email
+        normalized_email,
+        updated_at
     from {{ ref('dim_user') }}
 ),
 
 profiles as (
     select
         user_id,
-        phone_number
+        phone_number,
+        created_at
     from {{ ref('dim_profile') }}
     where
         phone_number is not null
-        {% if is_incremental() %}
-            and created_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
-        {% endif %}
-    qualify row_number() over (partition by user_id order by created_at desc) = 1
 ),
 
 amplitude_events as (
@@ -40,9 +38,9 @@ amplitude_events as (
     from {{ ref('int_amplitude_events') }}
     where
         user_uuid is not null
-        {% if is_incremental() %}
+    {% if is_incremental() %}
             and event_at >= (select dateadd(day, -1, max(updated_at)) from {{ this }})
-        {% endif %}
+    {% endif %}
 ),
 
 final as (
@@ -57,10 +55,12 @@ final as (
     from
         users
         left join profiles
-            on users.internal_user_id = profiles.user_id
+            on
+                users.internal_user_id = profiles.user_id
         inner join amplitude_events
             on
                 users.user_uuid = amplitude_events.user_uuid
+    qualify row_number() over (partition by user_id order by users.updated_at desc, profiles.created_at desc) = 1
 )
 
 select * from final

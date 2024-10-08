@@ -22,6 +22,7 @@ models:
           {{ doc("new_amplitude_user_properties__user_uuid") }}
         data_tests:
           - not_null
+          - unique
 
       - name: user_properties
         description: |
