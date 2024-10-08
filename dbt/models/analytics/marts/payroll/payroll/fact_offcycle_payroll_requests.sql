@@ -1,4 +1,4 @@
--- fact_gp_offcycle_payroll_requests.sql
+-- fact_offcycle_payroll_requests.sql
 
 {{ config(
     materialized = 'table',
@@ -10,9 +10,7 @@
 with payroll_events as (
     select *
     from {{ ref('int_deel_employment_payroll_events_joined') }}
-    where
-        payroll_event_type = 'OFFCYCLE'
-        and experience_type = 'GP'
+    where payroll_event_type = 'OFFCYCLE'
 ),
 
 payment_request as (
@@ -23,14 +21,10 @@ payment_request as (
 payroll_event_steps as (
     select
         payroll_event_id,
-        max(iff(action = 'SUBMIT_REPORT', created_at, null)) as report_submitted_at,
-        max(iff(action = 'COMPLETE_REPORT', created_at, null)) as report_completed_at,
-        max(iff(action = 'PUBLISH', created_at, null)) as published_at,
-        max(iff(action = 'APPROVE', created_at, null)) as approved_at,
-        max(iff(action in ('DEEL_PAYMENT', 'SELF_PAYMENT'), created_at, null)) as payment_request_issued_at,
-        max(iff(action = 'MARK_PAID', created_at, null)) as marked_paid_at
-    from {{ ref('stg_deel_employment__payroll_event_steps') }}
-    group by 1
+        last_payroll_submitted_at as report_submitted_at,
+        last_payroll_published_at as published_at,
+        last_payroll_approved_at as approved_at
+    from {{ ref('int_payroll_event_steps_mapped') }}
 ),
 
 final as (
@@ -48,6 +42,7 @@ final as (
         payment_request.request_id as payment_request_id,
 
         -- Strings
+        payroll_events.experience_type,
         payroll_events.payroll_cycle_reference,
         payroll_events.employee_status,
         payroll_events.cycle_state,
@@ -55,7 +50,6 @@ final as (
         payroll_events.cycle_action_state,
 
         -- Numerics
-        --anytime_payroll_fees.anytime_payroll_fee_usd,
         iff(
             pes.published_at is null,
             {{ datediff_hours_excluding_weekends('pes.report_submitted_at', 'current_timestamp()') }},
@@ -63,19 +57,31 @@ final as (
         ) as hours_open_prm_calculation,
         iff(
             pes.approved_at is null,
-            {{ datediff_hours_excluding_weekends('pes.approved_at', 'current_timestamp()') }},
-            {{ datediff_hours_excluding_weekends('pes.approved_at', 'pes.payment_request_issued_at') }}
+            {{ datediff_hours_excluding_weekends('pes.published_at', 'current_timestamp()') }},
+            {{ datediff_hours_excluding_weekends('pes.published_at', 'pes.approved_at') }}
         ) as hours_open_prm_processing,
-        iff(
-            payment_request.request_created_at is not null and payment_request.request_completed_at is null,
-            {{ datediff_hours_excluding_weekends('payment_request.request_created_at', 'current_timestamp()') }},
-            {{ datediff_hours_excluding_weekends('payment_request.request_created_at', 'payment_request.request_completed_at') }}
-        ) as hours_open_payment,
-        iff(
-            payment_request.request_completed_at is null,
-            {{ datediff_hours_excluding_weekends('pes.report_submitted_at', 'current_timestamp()') }},
-            {{ datediff_hours_excluding_weekends('pes.report_submitted_at', 'payment_request.request_completed_at') }}
-        ) as hours_open_total,
+
+        case
+            when payroll_events.experience_type = 'GP'
+                then
+                    case
+                        when payment_request.request_created_at is not null and payment_request.request_completed_at is null
+                            then {{ datediff_hours_excluding_weekends('payment_request.request_created_at', 'current_timestamp()') }}
+                        else {{ datediff_hours_excluding_weekends('payment_request.request_created_at', 'payment_request.request_completed_at') }}
+                    end
+            else {{ datediff_hours_excluding_weekends('payment_request.request_created_at', 'payroll_events.cycle_closed_at') }}
+        end as hours_open_payment,
+
+        case
+            when payroll_events.experience_type = 'GP'
+                then
+                    case
+                        when payment_request.request_completed_at is null
+                            then {{ datediff_hours_excluding_weekends('pes.report_submitted_at', 'current_timestamp()') }}
+                        else {{ datediff_hours_excluding_weekends('pes.report_submitted_at', 'payment_request.request_completed_at') }}
+                    end
+            else {{ datediff_hours_excluding_weekends('pes.report_submitted_at', 'payroll_events.cycle_closed_at') }}
+        end as hours_open_total,
 
         -- Booleans
         payroll_events.cycle_state = 'CLOSED' as is_payroll_cycle_closed,
@@ -91,7 +97,6 @@ final as (
         pes.report_submitted_at,
         pes.published_at,
         pes.approved_at,
-        pes.payment_request_issued_at,
         payment_request.request_created_at as payment_created_at,
         payment_request.request_completed_at as payment_completed_at
 
