@@ -1036,6 +1036,12 @@ view: peo_contracts {
     sql: ${TABLE}.termination_desired_contract_end_date ;;
   }
 
+  dimension: days_missed_past_72_sla {
+    type: number
+    sql: ${TABLE}.days_missed_past_72_sla ;;
+    description: "Number of days (excluding weekends) past the 72-hour SLA from the contract's creation date"
+  }
+
   dimension_group: address_updated {
     type: time
     group_label: "Employee details"

@@ -472,6 +472,13 @@ final as (
         base_contracts.annualized_compensation_estimated,
         base_contracts.annualized_compensation_estimated_usd,
 
+        -- Only apply datediff (excluding weekends) if resulting value >= 4 days
+        iff(
+            {{ datediff_hours_excluding_weekends('base_contracts.created_at::date', 'current_date()') }} / 24 >= 4,
+            {{ datediff_hours_excluding_weekends('base_contracts.created_at::date', 'current_date()') }} / 24 - 3,
+            0
+        ) as days_missed_past_72_sla,
+
         -- Booleans
         base_contracts.is_hourly_compensation,
         base_contracts.is_employee_profile_created,

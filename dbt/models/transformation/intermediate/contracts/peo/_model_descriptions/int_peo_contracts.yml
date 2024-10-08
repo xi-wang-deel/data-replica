@@ -589,3 +589,7 @@ models:
       - name: compensation_currency
         description: |
           {{ doc("int_employment_terms__compensation_currency") }}
+
+      - name: days_missed_past_72_sla
+        description: |
+          {{ doc("int_peo_contracts__days_missed_past_72_sla") }}

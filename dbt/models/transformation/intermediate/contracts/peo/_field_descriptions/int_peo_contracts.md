@@ -267,3 +267,7 @@ Timestamp when the invitation email was sent to the PEO worker.
 {% docs int_peo_contracts__compensation_effective_date %}
 The first date on which the employment contract takes effect
 {% enddocs %}
+
+{% docs int_peo_contracts__days_missed_past_72_sla %}
+Number of days (excluding weekends) past the 72-hour SLA from the contract's creation date
+{% enddocs %}
