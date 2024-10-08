@@ -4,7 +4,8 @@
     schema = 'salesforce',
     materialized = "table",
     tags = ["salesforce"]
-) }}
+    )
+}}
 
 with opportunities as (
     select
@@ -20,6 +21,10 @@ dim_date as (
 
 quotes as (
     select * from {{ ref('stg_salesforce_deel__quotes') }}
+),
+
+dealhub_workflows as (
+    select * from {{ ref('stg_salesforce_deel__deal_hub_quote_workflows') }}
 ),
 
 opportunity_owner as (
@@ -119,6 +124,45 @@ sqo_to_closed_won as (
     group by 1, 2, 3
 ),
 
+quote_status_changes as (
+    select
+        quote_id,
+        first_value(case when dealhub_workflow_status = 'APPROVED' then dealhub_workflow_status_changed_at end)
+            over (partition by quote_id order by dealhub_workflow_status_changed_at) as first_quote_approval_at,
+        last_value(case when dealhub_workflow_status = 'APPROVED' then dealhub_workflow_status_changed_at end)
+            over (partition by quote_id order by dealhub_workflow_status_changed_at) as last_quote_approval_at,
+        first_value(case when dealhub_workflow_status = 'APPROVED' then dealhub_workflow_user_name end)
+            over (partition by quote_id order by dealhub_workflow_status_changed_at) as first_quote_approver,
+        last_value(case when dealhub_workflow_status = 'APPROVED' then dealhub_workflow_user_name end)
+            over (partition by quote_id order by dealhub_workflow_status_changed_at) as last_quote_approver,
+        first_value(case when dealhub_workflow_status = 'APPROVED' then dealhub_workflow_reasons end)
+            over (partition by quote_id order by dealhub_workflow_status_changed_at) as first_quote_approval_reason,
+        last_value(case when dealhub_workflow_status = 'APPROVED' then dealhub_workflow_reasons end)
+            over (partition by quote_id order by dealhub_workflow_status_changed_at) as last_quote_approval_reason,
+        auto_approver,
+        last_value(
+            dealhub_workflow_status) over (partition by quote_id order by dealhub_workflow_status_changed_at
+        ) as final_quote_approval_status,
+        is_auto_approved
+    from dealhub_workflows
+),
+
+quote_approvals as (
+    select
+        quote_id,
+        final_quote_approval_status,
+        first_quote_approval_at,
+        last_quote_approval_at,
+        first_quote_approver,
+        last_quote_approver,
+        first_quote_approval_reason,
+        last_quote_approval_reason,
+        max(auto_approver) as auto_approver,
+        max(case when final_quote_approval_status = 'APPROVED' then is_auto_approved end) as has_auto_approved_quote
+    from quote_status_changes
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -129,6 +173,8 @@ final as (
         opportunities.opportunity_main_poc_contact_id,
         opportunities.account_id,
         quotes.quote_number,
+        quotes.quote_id,
+        quotes.quote_owner_id,
         opportunities.global_payroll_account_owner_id,
         opportunities.opportunity_hr_solutions_consultant_id,
         opportunities.global_payroll_solution_engineer_user_id,
@@ -187,6 +233,12 @@ final as (
         opportunities.champion,
         opportunities.champion_details,
         opportunities.next_step,
+        quote_approvals.final_quote_approval_status,
+        quote_approvals.first_quote_approver,
+        quote_approvals.last_quote_approver,
+        quote_approvals.first_quote_approval_reason,
+        quote_approvals.last_quote_approval_reason,
+        quote_approvals.auto_approver,
 
         -- Numeric
         opportunity_line_items.num_products,
@@ -227,6 +279,8 @@ final as (
         opportunities.superseding_quote = 'Yes' as is_superseding_quote,
         opportunity_line_items.num_products > 1 as is_multi_product,
         quotes.opportunity_id is not null as has_quote,
+        quote_approvals.final_quote_approval_status = 'APPROVED' as has_approved_quote,
+        datediff(seconds, quote_approvals.first_quote_approval_at, quote_approvals.last_quote_approval_at) < 60 as has_auto_approved_quote,
 
         -- Dates
         opportunities.first_demo_date,
@@ -235,7 +289,7 @@ final as (
         opportunities.opportunity_close_date,
         case
             when has_quote and opportunities.deal_room_status = 'WON' then opportunities.order_form_signed_date
-            when not has_quote and opportunities.stage_name = 'Closed Won' then opportunities.opportunity_close_date
+            when opportunities.stage_name = 'Closed Won' then opportunities.opportunity_close_date
         end as opportunity_won_date,
         case
             when opportunities.stage_name = 'Closed Won'
@@ -248,7 +302,11 @@ final as (
         opportunities.next_step_date,
 
         -- Timestamps
-        opportunities.opportunity_created_at
+        opportunities.opportunity_created_at,
+        quotes.quote_created_at,
+        quotes.quote_last_modified_at,
+        quote_approvals.first_quote_approval_at,
+        quote_approvals.last_quote_approval_at
 
     from opportunities
         left join opportunity_owner
@@ -266,6 +324,8 @@ final as (
                 and opportunities.is_new_business = sqo_to_closed_won.is_new_business
         left join quotes
             on opportunities.opportunity_id = quotes.opportunity_id
+        left join quote_approvals
+            on quotes.quote_id = quote_approvals.quote_id
 )
 
 select * from final

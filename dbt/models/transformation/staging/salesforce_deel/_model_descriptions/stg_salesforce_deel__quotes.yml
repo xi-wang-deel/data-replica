@@ -52,3 +52,15 @@ models:
       - name: discount
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_discount") }} 
+
+      - name: quote_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_owner_id") }} 
+
+      - name: quote_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_created_at") }} 
+
+      - name: quote_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_last_modified_at") }}

@@ -55,3 +55,15 @@ Payment term:
 {% docs stg_salesforce_deel_quotes__quote_discount %}
 Total discount for a quote, in USD
 {% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_owner_id %}
+User ID of the quote's owner
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_created_at %}
+Time when the quote was created
+{% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__quote_last_modified_at %}
+Time when the quote was last modified
+{% enddocs %}

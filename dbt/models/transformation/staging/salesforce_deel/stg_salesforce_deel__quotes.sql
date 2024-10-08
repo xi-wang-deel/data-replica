@@ -12,6 +12,7 @@ with final as (
         id as quote_id,
         opportunity_id,
         quote_number,
+        owner_id as quote_owner_id,
 
         -- Strings
         name as quote_name,
@@ -28,7 +29,11 @@ with final as (
 
         -- Dates
         start_date_c as quote_start_date,
-        end_date_c as quote_end_date
+        end_date_c as quote_end_date,
+
+        -- Timestamps
+        created_date as quote_created_at,
+        last_modified_date as quote_last_modified_at
 
     from {{ source('salesforce', 'quote') }}
     where is_deleted = false and is_syncing = true

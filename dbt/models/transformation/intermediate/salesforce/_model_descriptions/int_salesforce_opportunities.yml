@@ -193,4 +193,44 @@ models:
 
       - name: opportunity_won_date
         description: |
-          {{ doc("int_salesforce_opportunities__opportunity_won_date") }}         
+          {{ doc("int_salesforce_opportunities__opportunity_won_date") }}    
+
+      - name: final_quote_approval_status
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_status") }}
+
+      - name: auto_approver
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__quote_auto_approver") }}
+
+      - name: has_auto_approved_quote
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__is_auto_approved") }}
+
+      - name: first_quote_approval_at
+        description: |
+          {{ doc("int_salesforce_opportunities__first_quote_approval_at") }}
+
+      - name: last_quote_approval_at
+        description: |
+          {{ doc("int_salesforce_opportunities__last_quote_approval_at") }}       
+
+      - name: first_quote_approver
+        description: |
+          {{ doc("int_salesforce_opportunities__first_quote_approver") }}
+
+      - name: last_quote_approver
+        description: |
+          {{ doc("int_salesforce_opportunities__last_quote_approver") }}
+
+      - name: quote_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_owner_id") }} 
+
+      - name: quote_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_created_at") }} 
+
+      - name: quote_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_last_modified_at") }}
