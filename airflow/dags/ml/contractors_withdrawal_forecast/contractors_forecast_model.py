@@ -119,6 +119,10 @@ class ContractorsForecastModel(ConfigConstruct):
         with open(f"{self.relative_model_path}/{model_name}.pkl", "rb") as f:
             model = pickle.load(f)
 
+        if s3_models_path:
+            self.logger.info(f'Clean model from local on path {self.relative_model_path}/{model_name}.pkl')
+            OsUtils.remove_file(path=f"{self.relative_model_path}/{model_name}.pkl")
+
         # Create a dataframe fitting NeuralProphet requirements
         df_pre = pd.DataFrame({'ds': df_payin_current['created_day'], 'y': df_payin_current[self.target_column]})
 
@@ -154,6 +158,10 @@ class ContractorsForecastModel(ConfigConstruct):
         # Read the model pickle
         with open(f"{self.relative_model_path}/{model_name}.pkl", "rb") as f:
             model = pickle.load(f)
+
+        if s3_models_path:
+            self.logger.info(f'Clean model from local on path {self.relative_model_path}/{model_name}.pkl')
+            OsUtils.remove_file(path=f"{self.relative_model_path}/{model_name}.pkl")
 
         # Create a dataframe fitting NeuralProphet requirements
         df_pre = pd.DataFrame({'ds': df_payin_current['created_day'], 'y': df_payin_current[self.target_column]})

@@ -344,7 +344,7 @@ class Infer():
         self.consolidate_forecast.save_forecast_to_snowflake(LIST_EXEC_PARAMS, IS_RUN_MODE_FORECAST)
 
         # Cleanup Temporary Files after Running the Consolidation Job
-        # self.consolidate_forecast.cleanup_temp_files(IS_RUN_MODE_FORECAST)
+        self.consolidate_forecast.cleanup_temp_files(IS_RUN_MODE_FORECAST)
         # self.contractors_forecast_model.cleanup_temp_files()
 
         self.logger.info(f'Errors in the inference - number of errors: {len(list_errors)} - {list_errors}')
