@@ -481,6 +481,7 @@ explore: eor_contracts {
     , -employee_contract.worker_profile_id
     , -contract.worker_user_id
     , -employee_contract.worker_user_id
+    , -eor_tax_reduction.eor_contract_id
   ]
 
   join: changes_in_employee_contract_additional_info {
@@ -755,6 +756,11 @@ explore: eor_contracts {
     view_label: "Start Date changes"
     relationship: one_to_many
     sql_on: ${fact_eor_sow_start_date_changes.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
+  }
+  join: eor_tax_reduction {
+    view_label: "EOR Tax Reduction"
+    relationship: one_to_one
+    sql_on: ${eor_tax_reduction.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
   }
 }
 
