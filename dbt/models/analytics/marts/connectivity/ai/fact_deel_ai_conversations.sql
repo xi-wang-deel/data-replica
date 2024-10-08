@@ -59,6 +59,7 @@ final as (
         messages.items_in_interest,
         messages.business_lines,
         messages.country_codes,
+        messages.reason_for_chat,
 
         messages.feedback_score,
         messages.routing_cost,
@@ -82,6 +83,11 @@ final as (
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
         messages.is_tagged,
+        messages.has_asked_for_documents,
+        messages.has_asked_for_knowledge,
+        messages.has_flagged_problem,
+        messages.has_wanted_perform_action,
+        messages.is_chat_support_tagged,
 
         messages.message_created_at as created_at,
         messages.conversation_initiated_at,

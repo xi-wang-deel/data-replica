@@ -157,6 +157,26 @@ models:
         description: |
           {{ doc("stg_deel_wiki__conversation_tags__is_tagged") }}
 
+      - name: has_asked_for_documents
+        description: |
+         {{ doc("stg_deel_wiki__conversation_chat_support_tags__has_asked_for_documents") }}
+
+      - name: has_asked_for_knowledge
+        description: |
+         {{ doc("stg_deel_wiki__conversation_chat_support_tags__has_asked_for_knowledge") }}
+
+      - name: has_flagged_problem
+        description: |
+         {{ doc("stg_deel_wiki__conversation_chat_support_tags__has_flagged_problem") }}
+
+      - name: has_wanted_perform_action
+        description: |
+         {{ doc("stg_deel_wiki__conversation_chat_support_tags__has_wanted_perform_action") }}
+
+      - name: reason_for_chat
+        description: |
+         {{ doc("stg_deel_wiki__conversation_chat_support_tags__reason_for_chat") }}
+
       - name: is_first_question_in_conversation
         description: |
           {{ doc("fact_deel_ai_conversations__conversation_is_first_question_in_conversation") }}

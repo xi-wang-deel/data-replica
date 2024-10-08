@@ -24,3 +24,4 @@ sources:
     database: transformation
     tables:
       - name: deel_ai_conversation_tag
+      - name: deel_ai_conversation_chat_support_tag

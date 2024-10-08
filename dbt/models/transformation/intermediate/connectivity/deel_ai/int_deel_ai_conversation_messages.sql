@@ -37,6 +37,20 @@ conversation_tags as (
 
 ),
 
+conversation_chat_support_tags as (
+
+    select
+        conversation_id,
+        has_asked_for_documents,
+        has_asked_for_knowledge,
+        has_flagged_problem,
+        has_wanted_perform_action,
+        reason_for_chat,
+        is_chat_support_tagged
+    from {{ ref('stg_deel_wiki__conversation_chat_support_tags') }}
+
+),
+
 conversation_messages as (
 
     select *
@@ -72,6 +86,7 @@ final as (
         tags.items_in_interest,
         tags.business_lines,
         tags.country_codes,
+        chat_support_tags.reason_for_chat,
 
         -- Numerics
         messages.feedback_score,
@@ -90,6 +105,11 @@ final as (
         messages.is_gpt_type_advanced,
         messages.is_answer_cached,
         tags.is_tagged,
+        chat_support_tags.has_asked_for_documents,
+        chat_support_tags.has_asked_for_knowledge,
+        chat_support_tags.has_flagged_problem,
+        chat_support_tags.has_wanted_perform_action,
+        chat_support_tags.is_chat_support_tagged,
         conversation_content_rank = 1 as is_first_question_in_conversation,
         conversation_content_rank_desc = 1 as is_last_question_in_conversation,
 
@@ -107,6 +127,8 @@ final as (
             on conversations.conversation_id = messages.conversation_id
         left join conversation_tags as tags
             on messages.conversation_content_id = tags.conversation_content_id
+        left join conversation_chat_support_tags as chat_support_tags
+            on conversations.conversation_id = chat_support_tags.conversation_id
 
 )
 
