@@ -550,3 +550,17 @@
   message: None
   query_path: alert_queries/ops/hrx_swat__trt_breaches.sql
   slack_users_column: slack_user_id
+
+- name: treasury_financial_account_quality_control_flag
+  owner: finance
+  type: send_query_results_loop
+  schedule_interval: '@daily'
+  channel: C07RBKFTBPT
+  message: |
+    :bell: Daily Reminder: Please review these financial accounts:
+    
+    Check the <https://deel.cloud.looker.com/dashboards/2249?Financial+Account+ID=&Name=&Account+Type=&Account+Use=&Display+Name=&Provider=&Account+Status=Active&Quality+Control+Flag=&Opening+Date=not+null&Account+Deel+Group=&Is+Finance+Analytics+Tracked=Yes|Financial Account Balances Dashboard> for the complete list of errors    
+    or use the link in the file below to access the Financial Account Balance Diff Dashboard
+
+  query_path: alert_queries/fintech/treasury_financial_account_quality_control_flag.sql
+  slack_users_column: slack_user_id
