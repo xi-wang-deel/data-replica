@@ -13,13 +13,13 @@ LIST_EXEC_PARAMS = [
         'required_agg': 'payment_method_and_currency',
         'agg_column': 'previous_payout_custom_payment_method_and_currency',
         'agg_column_force_run': [],
-        'n_top_records': 5,
+        'n_top_records': 1,
     },
     {
         'required_agg': 'financial_account',
         'agg_column': 'previous_payout_financial_account_id',
         'agg_column_force_run': [],
-        'n_top_records': 5,
+        'n_top_records': 15,
     }
 ]
 
