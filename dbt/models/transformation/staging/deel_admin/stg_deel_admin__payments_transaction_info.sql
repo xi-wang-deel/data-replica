@@ -15,7 +15,8 @@ with final as (
 
         -- Strings
         payment_type,
-        review_status
+        review_status,
+        allocation_status
 
         -- Numerics
 

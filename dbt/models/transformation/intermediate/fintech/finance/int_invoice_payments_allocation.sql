@@ -15,13 +15,20 @@ with base_ipt as (/* payment_transaction and invoice allocated amount */
         i.payments_transaction_id,
         i.amount as allocated_amount,
         i.amount * bi.amount_usd / bi.amount as allocated_amount_usd,
+        cb.amount as allocated_to_balance,
         sum(allocated_amount) over (partition by i.payments_transaction_id) as total_allocated_amount,
-        tr.created_at
+        tr.created_at,
+        pt.allocation_status
     from {{ ref('stg_deel_public__invoice_payments_transactions') }} as i
         left join {{ ref('base_invoices') }} as bi
             on i.invoice_id = bi.invoice_id
         left join {{ ref('base_deel_payments__payment_transactions') }} as tr
             on i.payments_transaction_id = tr.payment_transaction_id
+        left join {{ ref('int_client_balance_transactions') }} as cb
+            on i.payments_transaction_id = cb.item_id
+        left join {{ ref('stg_deel_admin__payments_transaction_info') }} as pt
+            on i.payments_transaction_id = pt.payments_transaction_id
+
     where
         i.amount is not null
     order by i.payments_transaction_id asc
@@ -67,7 +74,7 @@ base_tms as (/* join TMS transaction & reconciliation */
             on t.financial_account_id = ta.financial_account_id
 ),
 
-final as (/* join IPT (InvoicePaymentTransaction) with TMS */
+base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
     select
         -- IDs
         bi.invoice_payments_transaction_id,
@@ -90,8 +97,9 @@ final as (/* join IPT (InvoicePaymentTransaction) with TMS */
         coalesce(bt_p.name, bt_ip.name, bt_i.name) as financial_account_name,
         coalesce(bt_p.currency_code, bt_ip.currency_code, bt_i.currency_code) as financial_account_currency,
         coalesce(bt_p.direction, bt_ip.direction, bt_i.direction) as direction,
-
+        bi.allocation_status,
         -- Numerics
+        bi.allocated_to_balance,
         bi.allocated_amount,
         bi.allocated_amount_usd,
         bi.total_allocated_amount,
@@ -99,14 +107,7 @@ final as (/* join IPT (InvoicePaymentTransaction) with TMS */
         coalesce(bt_p.fee, bt_ip.fee, bt_i.fee) as tms_fee,
         coalesce(bt_p.usd_amount, bt_ip.usd_amount, bt_i.usd_amount) as tms_usd_amount,
         coalesce(bt_p.usd_fee, bt_ip.usd_fee, bt_i.usd_fee) as tms_usd_fee,
-        (tms_amount + tms_fee) - bi.total_allocated_amount as to_be_allocated_amount,
-        case
-            when to_be_allocated_amount is null then 'missing_treasury_amount'
-            when to_be_allocated_amount >= -1 then 'no_issues_allocation_amount'
-            else 'issues_with_allocation_amount'
-        end as status,
         -- Booleans
-        count(*) over (partition by bi.invoice_payments_transaction_id) > 1 as is_duplicated_ipt,
         -- Dates
         -- Timestamps
         bi.created_at,
@@ -140,6 +141,63 @@ final as (/* join IPT (InvoicePaymentTransaction) with TMS */
                 and bt_i.deel_platform_type = 'Invoice'
                 and bif.deel_platform_type = bt_i.deel_platform_type
                 and bt_ip.payments_transaction_id is null
+),
+
+duplicated_financial_transaction as ( /*find duplicated financial transactions, this is an error in tms*/
+    select
+        financial_transaction_id,
+        count(distinct payments_transaction_id) as count_payments_transaction_id,
+        count_payments_transaction_id > 1 as is_financial_transaction_duplicated
+    from base_ipt_tms
+    group by all
+),
+
+final as ( /* calculated fields */
+    select
+        -- IDs
+        bt.invoice_payments_transaction_id,
+        bt.payments_transaction_id,
+        bt.invoice_id,
+        bt.financial_transaction_id,
+        bt.reconciliation_id,
+        bt.deel_platform_id,
+        bt.financial_account_id,
+        bt.netsuite_journal_entry_id,
+        -- Strings
+        bt.ipt_join_type,
+        bt.payment_transaction_type,
+        bt.deel_platform_type,
+        bt.tms_provider,
+        bt.financial_account_name,
+        bt.financial_account_currency,
+        bt.direction,
+        bt.allocation_status,
+        -- Numerics
+        bt.allocated_to_balance,
+        bt.allocated_amount,
+        bt.allocated_amount_usd,
+        bt.total_allocated_amount,
+        bt.tms_amount,
+        bt.tms_fee,
+        bt.tms_usd_amount,
+        bt.tms_usd_fee,
+        (bt.tms_amount + bt.tms_fee) - (bt.total_allocated_amount + bt.allocated_to_balance) as to_be_allocated_amount,
+        case
+            when to_be_allocated_amount is null then 'missing_treasury_amount'
+            when to_be_allocated_amount >= -1 then 'no_issues_allocation_amount'
+            else 'issues_with_allocation_amount'
+        end as status,
+        -- Booleans
+        count(*) over (partition by bt.invoice_payments_transaction_id) > 1 as is_duplicated_ipt,
+        ft.is_financial_transaction_duplicated,
+        -- Dates
+        -- Timestamps
+        bt.created_at,
+        bt.tms_created_at,
+        bt.tms_reconciled_at
+    from base_ipt_tms as bt
+        left join duplicated_financial_transaction as ft
+            on bt.financial_transaction_id = ft.financial_transaction_id
 )
 
 select
@@ -162,7 +220,9 @@ select
     financial_account_name,
     financial_account_currency,
     direction,
+    allocation_status,
     -- Numerics
+    allocated_to_balance,
     allocated_amount,
     allocated_amount_usd,
     total_allocated_amount,
@@ -173,6 +233,7 @@ select
     to_be_allocated_amount,
     -- Booleans
     is_duplicated_ipt,
+    is_financial_transaction_duplicated,
     -- Dates
     -- Timestamps
     created_at,

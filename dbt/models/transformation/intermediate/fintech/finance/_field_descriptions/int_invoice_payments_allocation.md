@@ -32,6 +32,11 @@ Foreign key. References public.transaction.id
 Unique identifier of each TMS Reconciliation
 {% enddocs %}
 
+{% docs int_invoice_payments_allocation__allocated_to_balance %}
+Amount in local currency allocated to the client balance
+Uses the client_balance_transactions to capture the amount
+{% enddocs %}
+
 {% docs int_invoice_payments_allocation__allocated_amount %}
 Amount in LC that the payments_transaction_id paid for each invoice_id
     One payment_transaction_id can pay a percentage or the full invoice amount
@@ -112,6 +117,11 @@ Surrogate key generated using invoice_payments_transaction_id and financial_tran
 
 {% docs int_invoice_payments_allocation__is_duplicated_ipt %}
 Boolean, true if count of invoice_payments_transaction_id > 1
+{% enddocs %}
+
+{% docs int_invoice_payments_allocation__is_financial_transaction_duplicated %}
+Boolean, true if the count of financial_transaction_id > 1
+If true, this typically indicates an error in the TMS reconciliation process
 {% enddocs %}
 
 {% docs int_invoice_payments_allocation__created_at %}

@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("int_invoice_payments_allocation__reconciliation_id") }}
 
+      - name: allocated_to_balance
+        description: |
+          {{ doc("int_invoice_payments_allocation__allocated_to_balance") }}
+
       - name: allocated_amount
         description: |
           {{ doc("int_invoice_payments_allocation__allocated_amount") }}
@@ -88,6 +92,10 @@ models:
         description: |
           {{ doc("int_invoice_payments_allocation__status") }}
 
+      - name: allocation_status
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__allocation_status") }}          
+
       - name: tms_amount
         description: |
           {{ doc("int_invoice_payments_allocation__tms_amount") }}
@@ -118,7 +126,11 @@ models:
 
       - name: is_duplicated_ipt
         description: |
-          {{ doc("int_invoice_payments_allocation__is_duplicated_ipt") }}       
+          {{ doc("int_invoice_payments_allocation__is_duplicated_ipt") }}
+
+      - name: is_financial_transaction_duplicated
+        description: |
+          {{ doc("int_invoice_payments_allocation__is_financial_transaction_duplicated") }}          
 
       - name: created_at
         description: |

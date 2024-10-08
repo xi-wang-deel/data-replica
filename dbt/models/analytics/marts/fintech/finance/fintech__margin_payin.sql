@@ -36,7 +36,7 @@ int_invoice_payments_allocation as (/* Allocation of transaction amount to invoi
         direction
     from {{ ref('int_invoice_payments_allocation') }}
     where
-        status = 'no_issues_allocation_amount'
+        allocation_status is not null
         and is_duplicated_ipt = false
 ),
 
@@ -241,6 +241,7 @@ tms_reconciliations_invoices as (
     (3) [InvoicePaymentsAllocation] new method created in 2024, that will allocate how much of the payment transaction paid each invoice
         This method is more reliable, so it will be prioritized */
     select
+        'tms_only' as reconciliation_approach,
         rec_inv.deel_platform_id,
         rec_inv.invoice_id,
         rec_inv.deel_platform_type,
@@ -272,6 +273,7 @@ tms_reconciliations_invoices as (
     /* there are cases where one invoice is paid with many transactions with different accounts with different currencies.
     For cases with different currencies, we'll convert the transaction_amount (local currency) to USD */
     select
+        'tms_only' as reconciliation_approach,
         rec_inv.deel_platform_id,
         rec_inv.invoice_id,
         rec_inv.deel_platform_type,
@@ -301,6 +303,7 @@ tms_reconciliations_invoices as (
     union all
 
     select
+        'platform_allocation' as reconciliation_approach,
         null as deel_platform_id,
         invoice_id,
         'InvoicePaymentsAllocation' as deel_platform_type,
@@ -347,6 +350,7 @@ tms_base_table as (
         tmt.invoice_payment_amount,
         tmt.deel_platform_type,
         tmt.count_currency,
+        tmt.reconciliation_approach,
         ria.provider,
         tmt.count_financial_accounts,
         tmt.has_outgoing_tms_transaction,
@@ -408,6 +412,7 @@ final as (
         t.name,
         t.provider,
         iff(t.count_currency > 1, 'USD', t.currency_code) as account_currency,
+        t.reconciliation_approach,
         t.deel_platform_type,
         case
             when t.deel_platform_type = 'Invoice' and t.total_financial_transactions = 1
@@ -585,6 +590,7 @@ select
     provider,
     name,
     account_currency,
+    reconciliation_approach,
     deel_platform_type,
     client_payment_invoice_type,
     case

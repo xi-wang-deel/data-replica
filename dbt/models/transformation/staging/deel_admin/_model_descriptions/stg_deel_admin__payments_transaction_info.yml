@@ -23,3 +23,7 @@ models:
       - name: review_status
         description: |
           {{ doc("stg_deel_admin__payments_transaction_info__review_status") }}
+
+      - name: allocation_status
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__allocation_status") }}          

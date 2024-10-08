@@ -41,6 +41,12 @@ treasury account name
 the accounts denomination of currency
 {% enddocs %}
 
+{% docs fintech_margin_payin__reconciliation_approach %}
+Indicate the method applied to link the invoice with TMS:
+- platform_allocation: uses the int_invoice_payments_allocation as an intermediary table to determine the correct financial transaction amount.
+- tms_only: links directly using the TMS deel_platform_type and deel_platform_id. 
+{% enddocs %}
+
 {% docs fintech_margin_payin__amount %}
 amount of pay in
 {% enddocs %}
