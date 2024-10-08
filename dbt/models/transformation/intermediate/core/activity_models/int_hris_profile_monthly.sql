@@ -71,15 +71,16 @@ hris_profiles_w_activity_information as (
             and coalesce(date_trunc('month', e.disabled_at), current_date), true, false
         ) as is_hris_profile_eor_equity_enabled_on_date,
         hp.eor_equity_enabled_as_type,
-        iff(c.total_active_contracts = 1, true, false) as has_active_contract_on_date,
-        iff(c.total_active_eor_contracts = 1, true, false) as has_active_eor_contract_on_date,
-        iff(c.total_active_gp_contracts = 1, true, false) as has_active_gp_contract_on_date,
-        iff(c.total_active_ic_contracts = 1, true, false) as has_active_ic_contract_on_date,
-        iff(c.total_active_shield_contracts = 1, true, false) as has_active_shield_contract_on_date,
-        iff(c.total_active_peo_contracts = 1, true, false) as has_active_peo_contract_on_date,
-        iff(c.total_active_hris_contracts = 1, true, false) as has_active_hris_contract_on_date,
-        iff(c.total_active_eor_contracts > 1, true, false) as has_multiple_active_eor_contracts_on_date,
-        iff(c.total_active_eor_contracts > 0 and c.total_active_eor_contracts = 0, true, false) as has_active_non_eor_contracts_on_date
+        iff(coalesce(c.total_active_contracts, 0) >= 1, true, false) as has_active_contract_on_date,
+        iff(coalesce(c.total_active_eor_contracts, 0) >= 1, true, false) as has_active_eor_contract_on_date,
+        iff(coalesce(c.total_active_gp_contracts, 0) >= 1, true, false) as has_active_gp_contract_on_date,
+        iff(coalesce(c.total_active_ic_contracts, 0) >= 1, true, false) as has_active_ic_contract_on_date,
+        iff(coalesce(c.total_active_shield_contracts, 0) >= 1, true, false) as has_active_shield_contract_on_date,
+        iff(coalesce(c.total_active_peo_contracts, 0) >= 1, true, false) as has_active_peo_contract_on_date,
+        iff(coalesce(c.total_active_hris_contracts, 0) >= 1, true, false) as has_active_hris_contract_on_date,
+        iff(coalesce(c.total_active_eor_contracts, 0) > 1, true, false) as has_multiple_active_eor_contracts_on_date,
+        iff(coalesce(c.total_active_eor_contracts, 0) > 0 and coalesce(c.total_active_eor_contracts, 0) = 0, true, false)
+            as has_active_non_eor_contracts_on_date
     from hris_profiles as hp
         left join active_hris_profiles as c
             on hp.hris_profile_id = c.hris_profile_id
@@ -110,17 +111,17 @@ final as (
         sum(case when equity.source != 'MANUAL' then 1 else 0 end) as number_of_equity_grants_from_third_party,
 
         -- Booleans
-        max(hpai.is_hris_profile_equity_eligible_on_date) as is_hris_profile_equity_eligible_on_date,
-        max(hpai.is_hris_profile_eor_equity_enabled_on_date) as is_hris_profile_eor_equity_enabled_on_date,
-        max(hpai.has_active_contract_on_date) as has_active_contract_on_date,
-        max(hpai.has_active_eor_contract_on_date) as has_active_eor_contract_on_date,
-        max(hpai.has_multiple_active_eor_contracts_on_date) as has_multiple_active_eor_contracts_on_date,
-        max(hpai.has_active_non_eor_contracts_on_date) as has_active_non_eor_contracts_on_date,
-        max(hpai.has_active_gp_contract_on_date) as has_active_gp_contract_on_date,
-        max(hpai.has_active_ic_contract_on_date) as has_active_ic_contract_on_date,
-        max(hpai.has_active_shield_contract_on_date) as has_active_shield_contract_on_date,
-        max(hpai.has_active_peo_contract_on_date) as has_active_peo_contract_on_date,
-        max(hpai.has_active_hris_contract_on_date) as has_active_hris_contract_on_date,
+        max(coalesce(hpai.is_hris_profile_equity_eligible_on_date, 0)) as is_hris_profile_equity_eligible_on_date,
+        max(coalesce(hpai.is_hris_profile_eor_equity_enabled_on_date, 0)) as is_hris_profile_eor_equity_enabled_on_date,
+        max(coalesce(hpai.has_active_contract_on_date, 0)) as has_active_contract_on_date,
+        max(coalesce(hpai.has_active_eor_contract_on_date, 0)) as has_active_eor_contract_on_date,
+        max(coalesce(hpai.has_multiple_active_eor_contracts_on_date, 0)) as has_multiple_active_eor_contracts_on_date,
+        max(coalesce(hpai.has_active_non_eor_contracts_on_date, 0)) as has_active_non_eor_contracts_on_date,
+        max(coalesce(hpai.has_active_gp_contract_on_date, 0)) as has_active_gp_contract_on_date,
+        max(coalesce(hpai.has_active_ic_contract_on_date, 0)) as has_active_ic_contract_on_date,
+        max(coalesce(hpai.has_active_shield_contract_on_date, 0)) as has_active_shield_contract_on_date,
+        max(coalesce(hpai.has_active_peo_contract_on_date, 0)) as has_active_peo_contract_on_date,
+        max(coalesce(hpai.has_active_hris_contract_on_date, 0)) as has_active_hris_contract_on_date,
 
         -- Timestamps
         hp.activated_at,
