@@ -226,7 +226,7 @@ audit_flow_adjustments as (
         pre.quote_status,
         pre.prepaid_contract_ids,
         coalesce(post.crediting_owner_type, pre.crediting_owner_type) as crediting_owner_type,
-        coalesce(post.credited_owner_id, pre.original_credited_owner_id) as credited_owner_id,
+        coalesce(post.credited_owner_id, om.user_id, pre.original_credited_owner_id) as credited_owner_id,
         pre.quote_payment_frequency,
         pre.quote_agreement_term,
         coalesce(post.product_name_sfdc, pre.product_name_sfdc) as product_name_sfdc,
@@ -248,15 +248,15 @@ audit_flow_adjustments as (
         coalesce(post.total_commitment_usd, pre.total_commitment_usd) as total_commitment_usd,
         coalesce(post.prior_commitment_usd, pre.prior_commitment_usd) as prior_commitment_usd,
         coalesce(post.incremental_commitment_usd, pre.incremental_commitment_usd) as incremental_commitment_usd,
-        coalesce(post.segment, pre.segment) as segment,
-        coalesce(post.region, pre.region) as region,
-        coalesce(post.sub_region, pre.sub_region) as sub_region,
-        coalesce(post.credited_owner_team, pre.credited_owner_team) as credited_owner_team,
-        coalesce(post.credited_owner_name, pre.credited_owner_name) as credited_owner_name,
-        coalesce(post.credited_owner_email, pre.credited_owner_email) as credited_owner_email,
-        coalesce(post.credited_owner_manager, pre.credited_owner_manager) as credited_owner_manager,
+        coalesce(post.segment, om.segment, pre.segment) as segment,
+        coalesce(post.region, om.region, pre.region) as region,
+        coalesce(post.sub_region, om.sub_region, pre.sub_region) as sub_region,
+        coalesce(post.credited_owner_team, om.owner_team, pre.credited_owner_team) as credited_owner_team,
+        coalesce(om.owner_name, post.credited_owner_name, pre.credited_owner_name) as credited_owner_name,
+        coalesce(om.owner_email, post.credited_owner_email, pre.credited_owner_email) as credited_owner_email,
+        coalesce(om.owner_manager_sfdc, post.credited_owner_manager, pre.credited_owner_manager) as credited_owner_manager,
         coalesce(post.credited_owner_manager_email_deelhr, pre.credited_owner_manager_email_deelhr) as credited_owner_manager_email_deelhr,
-        coalesce(post.credited_owner_job_title, pre.credited_owner_job_title) as credited_owner_job_title,
+        coalesce(om.credited_owner_job_title, post.credited_owner_job_title, pre.credited_owner_job_title) as credited_owner_job_title,
         coalesce(post.snapshot_date, pre.snapshot_date) as snapshot_date,
         coalesce(post.is_live, pre.is_live) as is_live,
         coalesce(post.is_audit_override, pre.is_audit_override) as is_audit_override,
@@ -267,6 +267,10 @@ audit_flow_adjustments as (
                 pre.uid = post.uid
                 and post.adjustment_type = 'overwrite'
                 and post.split_credit_rank = 1
+        left join rpt_credit_owner_meta as om
+            on
+                post.credited_owner_email = om.owner_email
+                and pre.credit_date = om.partition_date
 ),
 
 google_sheet_overrides as (

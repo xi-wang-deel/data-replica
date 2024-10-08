@@ -201,7 +201,7 @@ audit_flow_adjustments as (
         pre.crediting_month,
         coalesce(post.account_id, pre.account_id) as account_id,
         coalesce(post.company_name, pre.company_name) as company_name,
-        coalesce(post.credited_owner_id, pre.credited_owner_id) as credited_owner_id,
+        coalesce(post.credited_owner_id, om.user_id, pre.credited_owner_id) as credited_owner_id,
         coalesce(post.organization_id, pre.organization_id) as organization_id,
         pre.contract_id,
         coalesce(post.contract_category, pre.contract_category) as contract_category,
