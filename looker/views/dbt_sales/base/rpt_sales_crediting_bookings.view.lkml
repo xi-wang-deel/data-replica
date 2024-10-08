@@ -85,28 +85,28 @@ view: rpt_sales_crediting_bookings {
   dimension: is_signed {
     group_label: "Booleans"
     type: yesno
-    sql: ${TABLE}.is_signed ;;
+    sql:  coalesce(${TABLE}.is_signed,false) = true  ;;
     description: "Checks if the contract linked to this credit is signed"
   }
 
   dimension: is_synced {
     group_label: "Booleans"
     type: yesno
-    sql: ${TABLE}.is_synced ;;
+    sql:  coalesce(${TABLE}.is_synced,false) = true  ;;
     description: "True if the contract comes from an order form."
   }
 
   dimension: is_payment_initiated {
     group_label: "Booleans"
     type: yesno
-    sql: ${TABLE}.is_payment_initiated ;;
+    sql: coalesce(${TABLE}.is_payment_initiated,false) = true ;;
     description: "True if the contract in the order form has a payment date."
   }
 
   dimension: has_valid_contract {
     group_label: "Booleans"
     type: yesno
-    sql: ${TABLE}.has_valid_contract ;;
+    sql:  coalesce(${TABLE}.has_valid_contract,false) = true  ;;
     description: "True if the contract in the order form is considered valid (not cancelled or terminated)."
   }
 
@@ -185,10 +185,10 @@ view: rpt_sales_crediting_bookings {
     description: "Defines the Owner type of the credit. Can be Core or Specialist."
   }
 
-  dimension: original_credited_owner_id {
+  dimension: credited_owner_id {
     group_label: "IDs"
     type: string
-    sql: ${TABLE}.original_credited_owner_id ;;
+    sql: ${TABLE}.credited_owner_id ;;
     description: "SFDC Id of the credit owner"
   }
 

@@ -130,7 +130,7 @@ explore: sales_crediting_bookings {
     from: salesforce_users
     type: left_outer
     relationship: many_to_one
-    sql_on: ${sales_crediting_bookings.original_credited_owner_id} = ${salesforce_user.user_id};;
+    sql_on: ${sales_crediting_bookings.credited_owner_id} = ${salesforce_user.user_id};;
   }
 
   join: organization {
