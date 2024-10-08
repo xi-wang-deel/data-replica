@@ -12,6 +12,10 @@ amount of the invoice pay-in in USD
 Definition from revenue: EOR, IC, GP or Others
 {% enddocs %}
 
+{% docs rpt_fintech_revenue_monthly_rev_shift__month_diff_type %}
+Define if the invoice was paid and if it had revenue shift  
+{% enddocs %}
+
 {% docs rpt_fintech_revenue_monthly_rev_shift__fx_payin_spread_usd %}
 Revenue stream id 16 realized by deel, in USD (converted at the moment the payin is processed by Deel)
 {% enddocs %}

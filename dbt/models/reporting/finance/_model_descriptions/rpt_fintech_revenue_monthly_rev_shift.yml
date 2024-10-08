@@ -26,6 +26,10 @@ models:
         description: |
           {{ doc("rpt_fintech_revenue_monthly_rev_shift__contract_aggregation") }}
 
+      - name: month_diff_type
+        description: |
+          {{ doc("rpt_fintech_revenue_monthly_rev_shift__month_diff_type") }}          
+
       - name: fx_payin_spread_usd
         description: |
           {{ doc("rpt_fintech_revenue_monthly_rev_shift__fx_payin_spread_usd") }}
