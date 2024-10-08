@@ -269,6 +269,28 @@ jobs:
             echo "No changes in dbt_dynamic_dags/config.yaml. Exiting..."
           fi
 
+  airflow-infra-changes-check:
+    runs-on: [global-general]
+    needs: get_changed_files
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      GITHUB_WORKFLOW: ${{ github.workflow }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.10.8
+      - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/get-secrets
+      - uses: ./.github/actions/dbt-sf-conn
+
+      - name: send airflow infra changes alert
+        run: |
+          uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
+          python3 orchestration/airflow/alert_airflow_infra_changes.py
+
   dbt-file-and-schema-test:
     runs-on: [global-general]
     needs: get_changed_files

@@ -223,6 +223,14 @@ jobs:
         env:
           PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
 
+      - name: send airflow infra changes alert
+        env:
+          PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
+          GITHUB_WORKFLOW: ${{ github.workflow }}
+        run: |
+          uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
+          python3 orchestration/airflow/alert_airflow_infra_changes.py
+
       - name: notify slack
         id: slack
         uses: slackapi/slack-github-action@v1.25.0

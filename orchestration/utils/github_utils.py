@@ -8,11 +8,14 @@ from urllib3 import __version__ as urllib3_version
 from urllib3.util import Retry
 
 from orchestration.utils.secrets import PR_NUMBER, COMMIT_SHA, GIT_BUILD_EVENT, GITHUB_AUTH_TOKEN  # noqa
+from orchestration.utils.snowflake_utils import execute_query
 
 logging.basicConfig(
     level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s: %(message)s"
 )
 log = logging.getLogger(__name__)
+
+REPO = "data"
 
 
 class BColors:
@@ -160,7 +163,7 @@ def exe_cmd(file_name: str, cmd: str, output: bool = True):
 
 def comment_on_pr(
         token: str = GITHUB_AUTH_TOKEN,
-        repo_name: str = "data",
+        repo_name: str = REPO,
         pr_number: str = PR_NUMBER,
         comment_body: str = None
         ):
@@ -217,7 +220,7 @@ def comment_on_pr(
 
 def get_pr_labels(
         token: str = GITHUB_AUTH_TOKEN,
-        repo_name: str = "data",
+        repo_name: str = REPO,
         pr_number: str = PR_NUMBER
         ):
     """
@@ -246,3 +249,68 @@ def get_pr_labels(
         log.error(f"HTTP error occurred: {http_err}")
     except Exception as err:
         log.error(f"An error occurred: {err}")
+
+
+def get_pr_owner_slack_id(repo_name: str = REPO, pr_number: str = PR_NUMBER) -> str:
+    """
+    Returns slack ID of the owner of the PR
+    """
+    pr_url = f"https://api.github.com/repos/letsdeel/{repo_name}/pulls/{pr_number}"
+    headers = {
+        "Authorization": f"token {GITHUB_AUTH_TOKEN}",
+        "Content-Type": "application/json"
+    }
+
+    pr_owner_login = None
+    try:
+        pr = requests.get(pr_url, headers=headers)
+        pr_data = pr.json()
+        pr_owner_login = pr_data["user"]["login"]
+
+    except Exception as err:
+        log.error(f"An error occurred: {err}")
+
+    query = f"""
+        with deel_domain as (
+            select
+                user_id,
+                replace(email, 'letsdeel.com', 'deel.com') as deel_email,
+            from raw.github.user_email
+            where
+                (split_part(email, '@', 2) = 'deel.com' or split_part(email, '@', 2) = 'letsdeel.com')
+            qualify row_number() over(partition by user_id order by _fivetran_synced) = 1
+        )
+        ,github as (
+            select
+                main.user_id,
+                u.login,
+                replace(main.email, 'letsdeel.com', 'deel.com') as email,
+                deel_domain.deel_email
+            from raw.github.user_email main
+            join raw.github.user u on u.id = main.user_id
+            join deel_domain on deel_domain.user_id = main.user_id
+        )
+        ,base as (
+            select
+                github.login,
+                slack.id as slack_id,
+            from github
+            left join raw.slack.users slack on slack.profile_email = github.deel_email
+        )
+        select
+            slack_id
+            from base
+        where login = '{pr_owner_login}'
+        group by all
+    """
+    query_results = execute_query(query, returns_results=True)
+    pr_owner_slack_id = query_results[0]["SLACK_ID"]
+
+    return pr_owner_slack_id
+
+
+def get_pr_link(repo_name: str = REPO, pr_number: str = PR_NUMBER) -> str:
+    """
+    Returns link of the PR
+    """
+    return f"https://github.com/letsdeel/{repo_name}/pull/{pr_number}"
