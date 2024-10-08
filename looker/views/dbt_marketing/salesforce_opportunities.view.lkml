@@ -58,10 +58,24 @@ view: salesforce_opportunities {
   }
 
   dimension: has_quote {
-    group_label: "Boolean Filters"
+    view_label: "Quotes/Order Forms"
     type: yesno
     sql: ${TABLE}.has_quote ;;
     description: "True if the opportunity is connected to a quote"
+  }
+
+  dimension: has_approved_quote {
+    view_label: "Quotes/Order Forms"
+    type: yesno
+    sql: ${TABLE}.has_approved_quote ;;
+    description: "True if the opportunity is connected to a quote with final approval status = APPROVED in Dealhub"
+  }
+
+  dimension: has_auto_approved_quote {
+    view_label: "Quotes/Order Forms"
+    type: yesno
+    sql: ${TABLE}.has_auto_approved_quote ;;
+    description: "True if the opportunity is connected to a quote with final approval status = APPROVED in Dealhub where comment contains 'automatically approved'"
   }
 
   dimension_group: opportunity_close {
@@ -251,6 +265,7 @@ view: salesforce_opportunities {
 
   dimension_group: order_form_signed {
     label: "Opportunity Signed"
+    view_label: "Quotes/Order Forms"
     type: time
     description: "The date when the opportunity was signed (Deal room status moved to WON)"
     timeframes: [
@@ -294,7 +309,73 @@ view: salesforce_opportunities {
     sql: COALESCE(${TABLE}."MIN_ONBOARDING_DATE" , ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) ;;
   }
 
+  dimension_group: first_quote_approval {
+    type: time
+    view_label: "Quotes/Order Forms"
+    description: "Time when the quote was first approved"
+    timeframes: [
+      raw,
+      time,
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."FIRST_QUOTE_APPROVAL_AT" ;;
+  }
 
+  dimension_group: last_quote_approval {
+    type: time
+    view_label: "Quotes/Order Forms"
+    description: "Time when the quote was last approved (final approval)"
+    timeframes: [
+      raw,
+      time,
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."LAST_QUOTE_APPROVAL_AT" ;;
+  }
+
+  dimension_group: quote_created {
+    type: time
+    view_label: "Quotes/Order Forms"
+    description: "Time when the quote was created"
+    timeframes: [
+      raw,
+      time,
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."QUOTE_CREATED_AT" ;;
+  }
+
+  dimension_group: quote_last_modified {
+    type: time
+    view_label: "Quotes/Order Forms"
+    description: "Time when the quote was last modified"
+    timeframes: [
+      raw,
+      time,
+      date,
+      day_of_month,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."QUOTE_LAST_MODIFIED_AT" ;;
+  }
 
   dimension: forecasting_category {
     group_label: "Source / Category"
@@ -337,9 +418,21 @@ view: salesforce_opportunities {
   }
 
   dimension: quote_number {
-    group_label: "Quote Details"
+    view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."QUOTE_NUMBER" ;;
+  }
+
+  dimension: quote_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."QUOTE_ID" ;;
+  }
+
+  dimension: quote_owner_id {
+    group_label: "IDs"
+    type: string
+    sql: ${TABLE}."QUOTE_OWNER_ID" ;;
   }
 
   dimension: missing_product_features {
@@ -355,25 +448,62 @@ view: salesforce_opportunities {
   }
 
   dimension: quote_status {
-    group_label: "Quote Details"
+    view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."QUOTE_STATUS" ;;
   }
 
+  dimension: final_quote_approval_status {
+    view_label: "Quotes/Order Forms"
+    type: string
+    sql: ${TABLE}."FINAL_QUOTE_APPROVAL_STATUS" ;;
+  }
+
+  dimension: first_quote_approver {
+    view_label: "Quotes/Order Forms"
+    type: string
+    sql: ${TABLE}."FIRST_QUOTE_APPROVER" ;;
+  }
+
+  dimension: last_quote_approver {
+    view_label: "Quotes/Order Forms"
+    type: string
+    sql: ${TABLE}."LAST_QUOTE_APPROVER" ;;
+  }
+
+  dimension: first_quote_approval_reason {
+    view_label: "Quotes/Order Forms"
+    type: string
+    sql: ${TABLE}."FIRST_QUOTE_APPROVAL_REASON" ;;
+  }
+
+  dimension: last_quote_approval_reason {
+    view_label: "Quotes/Order Forms"
+    type: string
+    sql: ${TABLE}."LAST_QUOTE_APPROVAL_REASON" ;;
+  }
+
+  dimension: auto_approver {
+    view_label: "Quotes/Order Forms"
+    description: "Quote comment contains: This quote was automatically approved by a senior manager. Quote was approved by X"
+    type: string
+    sql: ${TABLE}."AUTO_APPROVER" ;;
+  }
+
   dimension: quote_agreement_term {
-    group_label: "Quote Details"
+    view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."QUOTE_AGREEMENT_TERM" ;;
   }
 
   dimension: discount_justification {
-    group_label: "Quote Details"
+    view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."DISCOUNT_JUSTIFICATION" ;;
   }
 
   dimension: discount_rationale {
-    group_label: "Quote Details"
+    view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."DISCOUNT_RATIONALE" ;;
   }
@@ -394,19 +524,19 @@ view: salesforce_opportunities {
   }
 
   dimension: deal_type {
-    group_label: "Quote Details"
+    view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."DEAL_TYPE" ;;
   }
 
   dimension: quote_payment_frequency {
-    group_label: "Quote Details"
+    view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."QUOTE_PAYMENT_FREQUENCY" ;;
   }
 
   dimension: quote_payment_term {
-    group_label: "Quote Details"
+    view_label: "Quotes/Order Forms"
     type: string
     sql: ${TABLE}."QUOTE_PAYMENT_TERM" ;;
   }
@@ -1584,6 +1714,66 @@ view: salesforce_opportunities {
     type: average
     value_format_name: decimal_1
     sql: DATEDIFF(day, ${sales_qualified_date}, ${opportunity_close_date}) ;;
+  }
+
+  measure: avg_first_quote_approval_time_hours {
+    view_label: "Quotes/Order Forms"
+    label: "Avg First Approval Time - Hours"
+    value_format_name: decimal_1
+    type: average
+    sql: datediff('hours', ${quote_created_raw}, ${first_quote_approval_raw}) ;;
+  }
+
+  measure: avg_final_quote_approval_time_hours {
+    view_label: "Quotes/Order Forms"
+    label: "Avg Final Approval Time - Hours"
+    value_format_name: decimal_1
+    type: average
+    sql: datediff('hours', ${quote_created_raw}, ${last_quote_approval_raw}) ;;
+  }
+
+  measure: num_quotes {
+    view_label: "Quotes/Order Forms"
+    label: "# Quotes"
+    type: count
+    filters: [
+      quote_id: "-NULL"
+    ]
+  }
+
+  measure: num_approved_quotes {
+    view_label: "Quotes/Order Forms"
+    label: "# Approved Quotes"
+    type: count
+    filters: [
+      final_quote_approval_status: "APPROVED"
+    ]
+  }
+
+  measure: num_rejected_quotes {
+    view_label: "Quotes/Order Forms"
+    label: "# Rejected Quotes"
+    type: count
+    filters: [
+      final_quote_approval_status: "REJECTED"
+    ]
+  }
+
+  measure: num_waiting_quotes {
+    view_label: "Quotes/Order Forms"
+    label: "# Waiting Quotes"
+    type: count
+    filters: [
+      final_quote_approval_status: "WAITING"
+    ]
+  }
+
+  measure: quote_approval_rate {
+    view_label: "Quotes/Order Forms"
+    label: "% Quote Approval Rate"
+    type: number
+    value_format_name: percent_1
+    sql: 1.0 * ${num_approved_quotes} / nullif(coalesce(${num_approved_quotes}, 0) + coalesce(${num_rejected_quotes}, 0), 0) ;;
   }
 
   set: opportunities_dimensions {
