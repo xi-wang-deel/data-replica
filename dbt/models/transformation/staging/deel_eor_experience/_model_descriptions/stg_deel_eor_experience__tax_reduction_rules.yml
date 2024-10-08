@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__tax_reduction_rules
+    config:
+      group: eor
+    description:  |
+        
+        Table containing data on each specific rule applied to EOR tax reductions 
+
+    columns:
+      - name: tax_reduction_rule_id
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__tax_reduction_rule_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__country") }}
+
+      - name: customer_fee
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__customer_fee") }}
+
+      - name: is_employee_confirmation_needed
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__is_employee_confirmation_needed") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__is_enabled") }}
+
+      - name: more_info_url
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__more_info_url") }}
+
+      - name: notification_email
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__notification_email") }}
+
+      - name: percentage
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__percentage") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__deleted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__tax_reduction_rules__updated_at") }}

@@ -27,6 +27,7 @@ sources:
       - name: one_off_payments
       - name: payroll_verification_details
       - name: taxreduction
+      - name: taxreductionrule
       - name: templates
       - name: template_events
       - name: template_instances

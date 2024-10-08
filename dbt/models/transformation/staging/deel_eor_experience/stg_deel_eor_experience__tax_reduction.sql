@@ -1,4 +1,4 @@
---stg_deel_eor_experience__tax_reduction
+--stg_deel_eor_experience__tax_reduction.sql
 {{
   config(
     materialized = 'view',
