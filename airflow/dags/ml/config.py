@@ -37,8 +37,8 @@ def get_snowflake_credentials():
         "username": snowflake_connection.login,
         "password": snowflake_connection.password,
         "account": f"{snowflake_connection_extras['account']}.{snowflake_connection_extras['region']}",
-        "warehouse": "DEV",  # A temporary role due to the current target of connection.
-        "role": "DEVELOPER"  # A temporary role due to the current target of connection.
+        "warehouse": "ML",
+        "role": "ML"
     }
 
     if Variable.get("is_prod", "false") != "true":
