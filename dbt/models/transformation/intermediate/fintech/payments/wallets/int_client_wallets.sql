@@ -48,11 +48,7 @@ final as (
         account.legal_entity_id,
         -- Strings
         account.provider,
-        case
-            when account.status = 'ACTION_REQUIRED' and account.provider_account_id is not null
-                then coalesce(account.status_reason_data['account']['stage'], account.status::text)
-            else account.status::text
-        end as status_or_stage,
+        account.status,
         -- Booleans
         cwtnc.terms_and_condition_accepted_at is not null as has_accepted_tnc,
         -- Integers

@@ -28,9 +28,9 @@ models:
         description: |
           {{ doc("int_client_wallets__provider") }}
 
-      - name: status_or_stage
+      - name: status
         description: |
-          {{ doc("int_client_wallets__status_or_stage") }}
+          {{ doc("int_client_wallets__status") }}
 
       - name: terms_and_condition_accepted_at
         description: |

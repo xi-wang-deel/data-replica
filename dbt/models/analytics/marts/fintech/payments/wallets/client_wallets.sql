@@ -17,7 +17,7 @@ with final as (
         legal_entity_id,
         -- Strings
         provider,
-        status_or_stage,
+        status,
         -- Booleans
         has_accepted_tnc,
         -- Integers
