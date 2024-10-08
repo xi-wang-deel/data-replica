@@ -961,14 +961,14 @@ A contract is payable if it has any invoice issued in a given month (open, pendi
 
   dimension: compensation_rate {
     group_label: "Employment Terms"
-    type: string
+    type: number
     sql: ${TABLE}.compensation_rate ;;
     description: "The compensation rate (gross value) in contract payment currency"
   }
 
   dimension: compensation_rate_usd {
     group_label: "Employment Terms"
-    type: string
+    type: number
     sql: ${TABLE}.compensation_rate_usd ;;
     description: "The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)"
   }
