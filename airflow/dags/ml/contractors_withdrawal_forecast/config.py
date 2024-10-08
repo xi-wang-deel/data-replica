@@ -39,7 +39,7 @@ INPUT_SCHEMA = 'treasury'
 ####################
 ### DATA OUTPUTS ###
 ####################
-OUTPUT_DB = 'dev_transformation'
+OUTPUT_DB = 'transformation'
 OUTPUT_SCHEMA = 'machine_learning_deel'
 OUTPUT_TABLE_LIST = {
     'daily_payin': 'ic_forecast_model_output_daily_payin',
