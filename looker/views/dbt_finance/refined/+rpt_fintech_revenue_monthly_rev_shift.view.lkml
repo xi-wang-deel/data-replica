@@ -48,7 +48,14 @@ view: +rpt_fintech_revenue_monthly_rev_shift {
     type: yesno
     group_label: " Boolean"
     description: "revenue_shift_type = 'Revenue shift'"
-    sql: ${revenue_shift_type} = 'Revenue shift' ;;
+    sql: ${revenue_shift_type} = 'revenue_shift' ;;
+  }
+
+  dimension: is_not_paid {
+    type: yesno
+    group_label: " Boolean"
+    description: "revenue_shift_type = 'not_paid'"
+    sql: ${revenue_shift_type} = 'not_paid' ;;
   }
 
   dimension: shift_amount_usd {
@@ -88,12 +95,52 @@ view: +rpt_fintech_revenue_monthly_rev_shift {
     sql: ${amount_usd} ;;
     description: "Sum amount_usd"
   }
+
+  measure: net_amount_usd_paid {
+    type: sum
+    group_label: "Amount USD"
+    label: "Amount USD (Paid)"
+    value_format_name: decimal_2
+    sql: iff(${is_not_paid} = 'No', ${shift_amount_usd}, 0);;
+    description: "Sum amount_usd, where the invoice is paid"
+  }
+
   measure: net_amount_usd {
     type: sum
+    group_label: "Amount USD"
+    label: "Amount USD (Paid + Not paid)"
     value_format_name: decimal_2
     sql: ${shift_amount_usd};;
-    description: "Sum amount_usd"
+    description: "Sum amount_usd, paid + not paid (pendind and processing)"
   }
+
+  measure: shift_from_amount_usd {
+    type: sum
+    group_label: "Amount USD"
+    label: "Amount USD (Issued | Shifted | Paid)"
+    value_format_name: decimal_2
+    sql: iff(${type} = 'issued' and ${is_revenue_shift} = 'Yes', ${shift_amount_usd}, 0);;
+    description: "Sum amount_usd, where type = 'issued' and is_revenue_shift = Yes"
+  }
+
+  measure: not_paid_shift_from_amount_usd {
+    type: sum
+    group_label: "Amount USD"
+    label: "Amount USD (Issued | Shifted | Not Paid)"
+    value_format_name: decimal_2
+    sql: iff(${type} = 'issued' and ${is_not_paid} = 'Yes', ${shift_amount_usd}, 0);;
+    description: "Sum amount_usd, where type = 'issued' and is_revenue_shift = Yes, and invoice is not paid"
+  }
+
+  measure: paid_at_amount_usd {
+    type: sum
+    group_label: "Amount USD"
+    label: "Amount USD (Paid | Shifted)"
+    value_format_name: decimal_2
+    sql: iff(${type} = 'paid' and ${is_revenue_shift} = 'Yes', ${shift_amount_usd}, 0);;
+    description: "Sum amount_usd, where type = 'paid' and is_revenue_shift = Yes"
+  }
+
   measure: total_fx_payin_spread_usd {
     type: sum
     group_label: "FX pay-in spread USD"
@@ -110,15 +157,33 @@ view: +rpt_fintech_revenue_monthly_rev_shift {
     sql: iff(${type} = 'paid', ${fx_payin_spread_usd}, 0);;
     description: "Sum fx_payin_spread_usd, where  type = 'paid' "
   }
-  measure: net_fx_payin_spread_usd {
+  measure: net_fx_payin_spread_usd_paid {
     type: sum
     group_label: "FX pay-in spread USD"
-    label: "FX Pay-in spread USD (Net)"
+    label: "Net FX Pay-in spread USD (Paid)"
     value_format_name: decimal_2
     sql: ${shift_fx_payin_spread_usd};;
-    filters: [is_revenue_shift: "Yes"]
+    filters: [is_revenue_shift: "Yes", is_not_paid: "No"]
+    description: "Sum fx_payin_spread_usd, where is_revenue_shift = Yes and invoice is paid"
+  }
+  measure: net_fx_payin_spread_usd_not_paid {
+    type: sum
+    group_label: "FX pay-in spread USD"
+    label: "Net FX Pay-in spread USD (Not Paid)"
+    value_format_name: decimal_2
+    sql: ${shift_fx_payin_spread_usd};;
+    filters: [is_not_paid: "Yes"]
+    description: "Sum fx_payin_spread_usd, where is_revenue_shift = Yes and invoice is not paid (status = pending)"
+  }
+  measure: net_fx_payin_spread_usd {
+    type: number
+    group_label: "FX pay-in spread USD"
+    label: "Net FX Pay-in spread USD (Paid + Not Paid)"
+    value_format_name: decimal_2
+    sql: ${net_fx_payin_spread_usd_paid} + ${net_fx_payin_spread_usd_not_paid};;
     description: "Sum fx_payin_spread_usd, where is_revenue_shift = Yes"
   }
+
   measure: pct_net_fx_payin_spread_usd {
     type: number
     label: "% FX Pay-in spread USD (net / total)"
@@ -131,10 +196,19 @@ view: +rpt_fintech_revenue_monthly_rev_shift {
   measure: shift_from_fx_payin_spread_usd {
     type: sum
     group_label: "FX pay-in spread USD"
-    label: "FX Pay-in spread USD (Issued | Shifted)"
+    label: "FX Pay-in spread USD (Issued | Shifted | Paid)"
     value_format_name: decimal_2
     sql: iff(${type} = 'issued' and ${is_revenue_shift} = 'Yes', ${shift_fx_payin_spread_usd}, 0);;
-    description: "Sum amount_usd, where type = 'issued' and is_revenue_shift = Yes"
+    description: "Sum fx_payin_spread_usd, where type = 'issued' and is_revenue_shift = Yes"
+  }
+
+  measure: not_paid_shift_from_fx_payin_spread_usd {
+    type: sum
+    group_label: "FX pay-in spread USD"
+    label: "FX Pay-in spread USD (Issued | Shifted | Not Paid)"
+    value_format_name: decimal_2
+    sql: iff(${type} = 'issued' and ${is_not_paid} = 'Yes', ${shift_fx_payin_spread_usd}, 0);;
+    description: "Sum fx_payin_spread_usd, where type = 'issued' and is_revenue_shift = Yes and invoice is not paid (processing)"
   }
 
   measure: paid_at_fx_payin_spread_usd {
@@ -143,7 +217,7 @@ view: +rpt_fintech_revenue_monthly_rev_shift {
     label: "FX Pay-in spread USD (Paid | Shifted)"
     value_format_name: decimal_2
     sql: iff(${type} = 'paid' and ${is_revenue_shift} = 'Yes', ${shift_fx_payin_spread_usd}, 0);;
-    description: "Sum amount_usd, where type = 'paid' and is_revenue_shift = Yes"
+    description: "Sum fx_payin_spread_usd, where type = 'paid' and is_revenue_shift = Yes"
   }
 #}
 
