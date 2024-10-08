@@ -81,9 +81,9 @@ organization_revenue_generating_contracts_monthly as ( -- group by month and cou
         count(distinct contract_id) as contracts_generating_revenue
     from {{ ref('int_contract_revenue_daily') }}
     {% if is_incremental() %}
-    where
+        where
         reporting_month >= '{{ max_date }}' -- noqa
-        and revenue_usd > 0
+            and revenue_usd > 0
     {% endif %}
     group by 1, 2
 ),
@@ -99,6 +99,14 @@ organization_golden_deel_monthly as (
 organization_retention_monthly as (
     select *
     from {{ ref('int_retention_organization_monthly') }}
+    {% if is_incremental() %}
+    where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
+organization_connectivity_product_metrics_monthly as (
+    select *
+    from {{ ref('int_connectivity_metrics_monthly') }}
     {% if is_incremental() %}
     where reporting_month >= '{{ max_date }}' -- noqa
     {% endif %}
@@ -128,6 +136,15 @@ final as ( -- join all aggregations together and use date spine to represent all
         efm.is_eor_equity_enabled_as_direct_grant_monthly,
         efm.is_eor_equity_enabled_as_deel_grant_monthly,
         efm.is_eor_equity_enabled_monthly,
+
+        -- Connectivity metrics
+        ocpmm.has_active_deel_integration,
+        ocpmm.has_active_partner_integration,
+        ocpmm.has_active_api_usage,
+        ocpmm.count_active_deel_integrations,
+        ocpmm.count_active_partner_integrations,
+        ocpmm.count_api_requests,
+        ocpmm.count_webhook_subs,
 
         -- Closed Won, Expected MRR, and Line Item Quantity metrics
         ocwm.opportunities_closed_won,
@@ -177,6 +194,8 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = orgcm.unique_key
         left join organization_golden_deel_monthly as ogdm
             on acods.unique_key = ogdm.unique_key
+        left join organization_connectivity_product_metrics_monthly as ocpmm
+            on acods.unique_key = ocpmm.unique_key
 )
 
 select *

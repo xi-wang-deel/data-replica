@@ -22,29 +22,31 @@ with active_orgs_monthly as (
 -- active orgs using API per month
 active_orgs_api_monthly as (
 
-    select distinct
+    select
         date_trunc('month', activity_date) as activity_month,
         organization_id,
         request_type,
         is_org_monthly_active as is_org_actively_using_api,
-        is_org_monthly_using_gp_endpoint as is_org_monthly_using_gp_endpoint
+        is_org_monthly_using_gp_endpoint as is_org_monthly_using_gp_endpoint,
+        sum(count_post + count_patch + count_delete + count_put + count_get) as count_api_requests
 
     from {{ ref('int_api_successful_requests_daily') }}
-    where
-        is_org_monthly_active = true
-        or is_org_monthly_using_gp_endpoint = true
+    where is_org_monthly_active = true
+    group by all
 
 ),
 
 -- active orgs subscribed to a webhook per month
 active_orgs_webhooks_monthly as (
 
-    select distinct
+    select
         activity_month,
         organization_id,
         webhook_type as request_type,
-        true as is_org_subscribed_to_webhook
+        true as is_org_subscribed_to_webhook,
+        count(*) as count_webhook_subs
     from {{ ref('int_webhook_subscriptions_monthly') }}
+    group by all
 
 ),
 
@@ -52,11 +54,13 @@ api_activity as (
 
     select
         coalesce(api.organization_id::varchar, webhook.organization_id::varchar) as organization_id,
-        coalesce(api.activity_month, webhook.activity_month)::date as activity_month,
+        coalesce(api.activity_month, webhook.activity_month)::date as reporting_month,
         coalesce(api.request_type, webhook.request_type) as request_type,
         coalesce(api.is_org_actively_using_api, false) as is_org_actively_using_api,
         coalesce(webhook.is_org_subscribed_to_webhook, false) as is_org_subscribed_to_webhook,
-        coalesce(api.is_org_monthly_using_gp_endpoint, false) as is_org_monthly_using_gp_endpoint
+        coalesce(api.is_org_monthly_using_gp_endpoint, false) as is_org_monthly_using_gp_endpoint,
+        coalesce(api.count_api_requests, 0) as count_api_requests,
+        coalesce(webhook.count_webhook_subs, 0) as count_webhook_subs
     from active_orgs_api_monthly as api
         full join active_orgs_webhooks_monthly as webhook  -- orgs that meet either condition
             on
@@ -72,20 +76,22 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['active_orgs_monthly.reporting_month', 'active_orgs_monthly.organization_id', 
             'api_activity.request_type']) }} as unique_key,
         active_orgs_monthly.organization_id,
+        active_orgs_monthly.reporting_month,
         api_activity.request_type,
         iff(api_activity.is_org_actively_using_api = true or api_activity.is_org_subscribed_to_webhook = true, true, false)
             as has_active_api_usage,
         api_activity.is_org_actively_using_api,
         api_activity.is_org_subscribed_to_webhook,
         api_activity.is_org_monthly_using_gp_endpoint,
-        active_orgs_monthly.reporting_month,
-        min(api_activity.activity_month) over (partition by api_activity.organization_id) as first_active_month,
-        max(api_activity.activity_month) over (partition by api_activity.organization_id) as last_active_month
+        api_activity.count_api_requests,
+        api_activity.count_webhook_subs,
+        min(api_activity.reporting_month) over (partition by api_activity.organization_id) as first_active_month,
+        max(api_activity.reporting_month) over (partition by api_activity.organization_id) as last_active_month
     from active_orgs_monthly
         left join api_activity  /* left joining to get all orgs with active contract as the denominator of adoption metric */
             on
                 active_orgs_monthly.organization_id = api_activity.organization_id
-                and active_orgs_monthly.reporting_month = api_activity.activity_month
+                and active_orgs_monthly.reporting_month = api_activity.reporting_month
 
 )
 
