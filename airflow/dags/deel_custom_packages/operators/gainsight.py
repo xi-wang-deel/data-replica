@@ -29,7 +29,7 @@ class GainsightApiOperator(BaseOperator):
     ):
         super().__init__(**kwargs)
 
-        self.log = logging.getLogger(__name__)
+        self.custom_logger = logging.getLogger(__name__)
 
         self.endpoint_type = endpoint_type
         self.columns_list = columns_list
@@ -76,7 +76,7 @@ class GainsightApiOperator(BaseOperator):
                 S3Interface(), [csv_files], "gainsight", do_truncate=False
             )
         else:
-            self.log.info(f"No data found from {self.endpoint_type}")
+            self.custom_logger.info(f"No data found from {self.endpoint_type}")
 
     def _get_export(self):
         response = requests.post(
