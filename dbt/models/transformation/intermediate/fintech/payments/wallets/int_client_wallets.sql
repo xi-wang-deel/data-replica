@@ -53,8 +53,8 @@ final as (
         cwtnc.terms_and_condition_accepted_at is not null as has_accepted_tnc,
         -- Integers
         -- Timestamps
-        account.created_at as wallet_created_at,
-        cwtnc.terms_and_condition_accepted_at
+        account.created_at,
+        cwtnc.terms_and_condition_accepted_at as tnc_accepted_at
     from {{ ref('stg_deel_fin_account_factory__accounts') }} as account
         inner join us_contractor_clients as clients
             on account.legal_entity_id = clients.legal_entity_id

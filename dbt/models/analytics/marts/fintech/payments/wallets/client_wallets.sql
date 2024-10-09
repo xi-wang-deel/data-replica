@@ -22,8 +22,8 @@ with final as (
         has_accepted_tnc,
         -- Integers
         -- Timestamps
-        terms_and_condition_accepted_at,
-        wallet_created_at
+        tnc_accepted_at,
+        created_at
 
     from {{ ref('int_client_wallets') }}
 )

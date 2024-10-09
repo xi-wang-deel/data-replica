@@ -32,10 +32,10 @@ models:
         description: |
           {{ doc("int_client_wallets__status") }}
 
-      - name: terms_and_condition_accepted_at
+      - name: tnc_accepted_at
         description: |
-          {{ doc("int_client_wallets__terms_and_condition_accepted_at") }}
+          {{ doc("int_client_wallets__tnc_accepted_at") }}
 
-      - name: wallet_created_at
+      - name: created_at
         description: |
-          {{ doc("int_client_wallets__wallet_created_at") }}
+          {{ doc("int_client_wallets__created_at") }}

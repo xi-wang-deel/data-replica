@@ -20,10 +20,10 @@ Provider name
 Status of account; action required, verification, suspended ...
 {% enddocs %}
 
-{% docs int_client_wallets__terms_and_condition_accepted_at %}
+{% docs int_client_wallets__tnc_accepted_at %}
 Timestamp when the terms and conditions were accepted.
 {% enddocs %}
 
-{% docs int_client_wallets__wallet_created_at %}
+{% docs int_client_wallets__created_at %}
 Account created timestamp
 {% enddocs %}
