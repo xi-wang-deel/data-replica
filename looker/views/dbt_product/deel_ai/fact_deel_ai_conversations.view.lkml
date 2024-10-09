@@ -512,6 +512,47 @@ sql_table_name:
     description: "Flags if user accepts the suggestion to escalate to a support agent."
   }
 
+  dimension: has_asked_for_documents {
+    type: yesno
+    sql: ${TABLE}.has_asked_for_documents ;;
+    group_label: "Chat Support Content Dimensions"
+    description: "Yes if users asked for documents ; measure per conversation"
+  }
+
+  dimension: has_asked_for_knowledge {
+    type: yesno
+    sql: ${TABLE}.has_asked_for_knowledge ;;
+    group_label: "Chat Support Content Dimensions"
+    description: "Yes if users asked for knowledge ; measure per conversation"
+  }
+
+  dimension: has_flagged_problem {
+    type: yesno
+    sql: ${TABLE}.has_flagged_problem ;;
+    group_label: "Chat Support Content Dimensions"
+    description: "Yes if users flagged problems in the conversations ; measure per conversation"
+  }
+
+  dimension: has_wanted_perform_action {
+    type: yesno
+    sql: ${TABLE}.has_wanted_perform_action ;;
+    group_label: "Chat Support Content Dimensions"
+    description: "Yes if users wants Deel AI to perform actions ; measure per conversation"
+  }
+
+  dimension: is_chat_support_tagged {
+    type: yesno
+    sql: ${TABLE}.is_chat_support_tagged ;;
+    group_label: "Chat Support Content Dimensions"
+    description: "Yes if chat support conversation is tagged ; measure per conversation "
+  }
+
+  dimension: reason_for_chat {
+    type: string
+    sql: ${TABLE}.reason_for_chat ;;
+    group_label: "Chat Support Content Dimensions"
+    description: "Reasons why users engage a support chat conversation; measure per conversation"
+  }
 
 #################
 #--- MEASURES ---#
@@ -519,13 +560,15 @@ sql_table_name:
 
   measure: count_question_answer_pair {
     type: count_distinct
+    label: "»Count Messages"
     sql: ${conversation_content_id} ;;
-    description: "» Count of question/answer"
+    description: "» Count of messages in the conversation"
     drill_fields: [detail*]
   }
 
   measure: count_conversation {
     type: count_distinct
+    label: "»Count Conversation"
     sql: ${conversation_id} ;;
     description: "» Count of conversations. 1 conversation can contain multiple questions/answers"
     drill_fields: [detail*]
