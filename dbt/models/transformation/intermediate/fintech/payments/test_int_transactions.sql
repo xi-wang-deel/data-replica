@@ -42,7 +42,7 @@ with transactions as (
         t.deleted_at is null
 
     {% if is_incremental() %}
-            and t._fivetran_synced::date >= '{{ max_date }}' -- noqa
+            and t._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -58,7 +58,7 @@ invoices as (
     from {{ ref('stg_deel_public__invoice') }} as i
 
     {% if is_incremental() %}
-        where i._fivetran_synced::date >= '{{ max_date }}' -- noqa
+        where i._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -71,7 +71,7 @@ contracts as (
     from {{ ref('stg_deel_public__contract') }} as c
 
     {% if is_incremental() %}
-        where c._fivetran_synced::date >= '{{ max_date }}' -- noqa
+        where c._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -93,7 +93,7 @@ withdrawals as (
     from {{ ref('stg_deel_public__withdrawal') }} as w
 
     {% if is_incremental() %}
-        where w._fivetran_synced::date >= '{{ max_date }}' -- noqa
+        where w._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -102,7 +102,7 @@ team as (
     from {{ ref('stg_deel_public__teams') }} as te
 
     {% if is_incremental() %}
-        where te._fivetran_synced::date >= '{{ max_date }}' -- noqa
+        where te._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -111,7 +111,7 @@ profile as (
     from {{ ref('stg_deel_public__profile') }} as p
 
     {% if is_incremental() %}
-        where p._fivetran_synced::date >= '{{ max_date }}' -- noqa
+        where p._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -120,7 +120,7 @@ withdraw_method as (
     from {{ ref('stg_deel_public__withdraw_method') }} as wm
 
     {% if is_incremental() %}
-        where wm._fivetran_synced::date >= '{{ max_date }}' -- noqa
+        where wm._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}
 ),
 
@@ -214,7 +214,7 @@ final as (
         t.created_at,
         t.updated_at,
         t.deleted_at,
-        greatest_ignore_nulls(
+        least_ignore_nulls(
             t.t_fivetran_synced,
             t.c_fivetran_synced,
             t.i_fivetran_synced,
@@ -222,7 +222,7 @@ final as (
             t.wm_fivetran_synced,
             t.p_fivetran_synced,
             bt._fivetran_synced
-        )::date as _fivetran_synced
+        ) as _fivetran_synced
 
         -- Semi-structured data
     from joined_cte as t
