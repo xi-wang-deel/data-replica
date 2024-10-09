@@ -213,6 +213,10 @@ models:
         description: |
           {{ doc("stg_deel_wiki__conversation_chat_support_tags__reason_for_chat") }}
 
+      - name: is_chat_support_tagged
+        description: |
+          {{ doc("stg_deel_wiki__conversation_chat_support_tags__is_chat_support_tagged") }}
+
       - name: message_created_at
         description: |
           {{ doc("deel_wiki_conversation_content__created_at") }}

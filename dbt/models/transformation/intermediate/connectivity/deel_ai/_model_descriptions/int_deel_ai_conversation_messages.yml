@@ -177,6 +177,10 @@ models:
         description: |
          {{ doc("stg_deel_wiki__conversation_chat_support_tags__reason_for_chat") }}
 
+      - name: is_chat_support_tagged
+        description: |
+          {{ doc("stg_deel_wiki__conversation_chat_support_tags__is_chat_support_tagged") }}
+
       - name: is_first_question_in_conversation
         description: |
           {{ doc("fact_deel_ai_conversations__conversation_is_first_question_in_conversation") }}
