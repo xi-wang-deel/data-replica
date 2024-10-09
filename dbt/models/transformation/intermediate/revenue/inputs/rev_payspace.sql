@@ -1,4 +1,4 @@
--- rev_payspace
+-- rev_payspace.sql
 
 {{ config(
     materialized = 'table',
@@ -55,6 +55,8 @@ payspace_revenue_adjustments as (
             on
                 adj.line_item_description = plim.line_item_description
                 and plim.is_outsourced_customer = false
+
+
 ),
 
 final as (
@@ -84,7 +86,8 @@ final as (
         left join payspace_line_item_mapping as plim
             on
                 rls.line_item_description = plim.line_item_description
-                and cs.is_managed_payspace = plim.is_outsourced_customer
+                and coalesce(cs.is_managed_payspace, false) = plim.is_outsourced_customer
+
     group by all
 
     union all

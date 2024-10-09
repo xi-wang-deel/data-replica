@@ -9,7 +9,6 @@ TRUE,Tax Module Monthly Per Payslip (Master),PYSP - Serviced Payroll Platform - 
 TRUE,Impl - Projects - Go-Live,PYSP - Payroll Implementation,106
 TRUE,Monthly Per Payslip (Premier),PYSP - Serviced Payroll Platform - Master,104
 TRUE,Training,PYSP - Learning and Education,105
-TRUE,PM Per Employee - Master (New),PYSP - Payroll Platform HR Add-Ons,99
 TRUE,Monthly Per Employee (Master),PYSP - Serviced Payroll Platform - Master,104
 TRUE,Monthly Per Payslip (Lite New),PYSP - Serviced Payroll Platform - Master,104
 TRUE,Impl - Projects - Analysis & Design,PYSP - Payroll Implementation,106
@@ -83,7 +82,6 @@ FALSE,Backdated Revenue,PYSP - Payroll Platform Subscription - Master,86
 FALSE,Billing in Advance,PYSP - Payroll Platform Subscription - Master,86
 FALSE,Monthly Per Payslip (Premier New),PYSP - Payroll Platform Subscription - Premier,103
 FALSE,Impl - Consulting,PYSP - Payroll Implementation,106
-FALSE,Tax Module Monthly Per Payslip (Master),PYSP - Payroll Platform Subscription - Master,86
 FALSE,Impl - Projects - Go-Live,PYSP - Payroll Implementation,106
 FALSE,Monthly Per Payslip (Premier),PYSP - Payroll Platform Subscription - Premier,103
 FALSE,Training,PYSP - Learning and Education,105
@@ -179,3 +177,36 @@ TRUE,Activation Fee,PYSP - Payroll Platform Add-Ons,101
 FALSE,Tax Module Weekly Per Payslip (Master),PYSP - Payroll Platform Subscription - Master,86
 FALSE,Tax Module Fortnightly Per Payslip (Premier),PYSP - Payroll Platform Subscription - Premier,103
 FALSE,Impl - HR - Train/Skills/Quals,PYSP - Payroll Implementation,106
+FALSE,Monthly Per Pd Emp (Lite),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Weekly Per Employee (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Monthly Per Pd Emp (Premier),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Monthly Per Pd Emp (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,EFT Fee,PYSP - Payroll Platform Add-Ons,101
+FALSE,Weekly Per Employee (Lite),PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Master - Basic Tax Ctry,PYSP - Payroll Platform Subscription - Master,86
+TRUE,Master - Basic Tax Ctry,PYSP - Payroll Platform Subscription - Master,86
+FALSE,SMS Fee,PYSP - Payroll Platform Add-Ons,101
+FALSE,Per Employee,PYSP - Payroll Platform HR Add-Ons,99
+FALSE,PYSP - Payroll Implementation,PYSP - Payroll Implementation,106
+,PYSP - Payroll Platform HR Add-Ons,PYSP - Payroll Platform HR Add-Ons,99
+FALSE,PYSP - Payroll Platform Subscription - Master,PYSP - Payroll Platform Subscription - Master,86
+TRUE,PYSP - Serviced Payroll Platform - Master,PYSP - Serviced Payroll Platform - Master,104
+,PYSP - Payroll Platform Add-Ons,PYSP - Payroll Platform Add-Ons,101
+FALSE,Premier - Moderate Tax Ctry,PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Master - Moderate Tax Ctry,PYSP - Payroll Platform Subscription - Master,86
+FALSE,PYSP - Payroll Platform Subscription - Lite,PYSP - Payroll Platform Subscription - Lite,102
+FALSE,Premier - Basic Tax Ctry,PYSP - Payroll Platform Subscription - Premier,103
+TRUE,PM Per Employee - Master (New),PYSP - Serviced Payroll Platform - Master,104
+FALSE,Tax Module Monthly Per Payslip (Master),PYSP - Payroll Platform Subscription - Master,86
+TRUE,Fortnightly Per Payslip Ancillary Fees,PYSP - Serviced Payroll Platform - Master,104
+,Pacey (SA),PYSP - Payroll Platform Add-Ons,101
+FALSE,Implementation Fee 5,PYSP - Payroll Implementation,106
+,Performance Management Per Employee,PYSP - Payroll Platform HR Add-Ons,99
+,Weekly Per Payslip (Premier V2.0),PYSP - Payroll Platform Subscription - Premier,103
+FALSE,Performance Management Per Review,PYSP - Payroll Platform HR Add-Ons,99
+TRUE,Weekly Per Employee (Master),PYSP - Payroll Platform Subscription - Master,86
+FALSE,Fortnightly Per Payslip Ancillary Fees,PYSP - Serviced Payroll Platform - Master,104
+TRUE,Analytics Flat Fee,PYSP - Payroll Platform Add-Ons,101
+FALSE,PYSP - Serviced Payroll Platform - Master,PYSP - Serviced Payroll Platform - Master,104
+FALSE,PYSP - Payroll Platform HR Add-Ons,PYSP - Payroll Platform HR Add-Ons,99
+FALSE,PYSP - Payroll Platform Add-Ons,PYSP - Payroll Platform Add-Ons,101
