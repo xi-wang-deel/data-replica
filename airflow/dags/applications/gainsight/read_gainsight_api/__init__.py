@@ -47,6 +47,15 @@ gainsight_endpoints = ["task", "cta", "successPlan", "activity"]
 
 logger = logging.getLogger()
 
+dag_docs = """
+    **Read Gainsight Api DAG**
+
+    This dag fetches the data for gainsight from API with following params
+
+    1. date_from : date from where to start the data ingestion
+    2. date_to : date where to end the data ingestion
+"""
+
 
 @dag(
     dag_id=get_current_folder_name(),  # read_gainsight_api
@@ -55,7 +64,7 @@ logger = logging.getLogger()
     default_args=default_args,
     max_active_runs=1,
     concurrency=1,
-    doc_md="README.md",
+    doc_md=dag_docs,
     description="Fetch gainsight data and create data models",
     catchup=False,
 )
@@ -67,7 +76,7 @@ def main():
         snowflake_conn_id="snowflake_load_conn",
     )
 
-    @task()
+    @task
     def end():
         logger.info("Finishing DAG execution.")
 
@@ -91,26 +100,19 @@ def main():
                 page_size="{{ params.page_size }}",
             )
 
-            @task.branch()
-            def load(sql_command: str = None):
+            @task
+            def stage(sql_command: str = None, **context):
                 if sql_command:
                     logger.info("Data found from Gainsight API, going to run Snowflake load.")
-                    return "stage"
+                    SnowflakeOperator(
+                        task_id="stage",
+                        snowflake_conn_id="snowflake_load_conn",
+                        sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
+                    ).execute(context)
                 else:
                     logger.info("There is no data coming from Gainsight API to process. Skiping Snowflake load.")
-                    return "skip_stage"
 
-            @task()
-            def skip_stage():
-                logger.info("Skip Stage Dry Run task")
-
-            stage = SnowflakeOperator(
-                task_id="stage",
-                snowflake_conn_id="snowflake_load_conn",
-                sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
-            )
-
-            load(extract.output) >> [stage, skip_stage()]
+            stage(extract.output)
 
         task_groups.append(endpoint_tasks())
 

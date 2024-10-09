@@ -77,6 +77,7 @@ class GainsightApiOperator(BaseOperator):
             )
         else:
             self.custom_logger.info(f"No data found from {self.endpoint_type}")
+            return None
 
     def _get_export(self):
         response = requests.post(
