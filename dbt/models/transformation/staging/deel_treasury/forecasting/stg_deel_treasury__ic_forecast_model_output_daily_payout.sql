@@ -5,7 +5,7 @@
     materialized = 'view',
     unique_key = 'ic_payout_forecast_id',
     schema = 'deel_treasury',
-    tags = ['hourly']
+    tags = ['daily']
   )
 }}
 

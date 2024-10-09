@@ -6,7 +6,7 @@
     unique_key = 'ic_payout_forecast_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
-    tags = ['hourly']
+    tags = ['daily']
   )
 }}
 
@@ -45,7 +45,7 @@ final as (
         -- Semi-structured data
 
     from
-        {{ ref("stg_deel_treasury__ic_forecast_model_output_daily_payout") }} as po
+        {{ ref('stg_deel_treasury__ic_forecast_model_output_daily_payout') }} as po
         left join load_treasury_account as ta
             on
                 try_to_number(po.agg_column) = ta.financial_account_id
