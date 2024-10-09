@@ -12,3 +12,4 @@ sources:
       - name: payslip_status_tracking
       - name: profile
       - name: tracking_task_actions
+      - name: cycle_activity
