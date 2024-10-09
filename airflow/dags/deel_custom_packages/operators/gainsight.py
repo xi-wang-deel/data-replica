@@ -1,4 +1,6 @@
 import requests
+import logging
+
 from typing import Sequence, List, Tuple, Dict, Any, Set
 from airflow.models.baseoperator import BaseOperator
 
@@ -26,6 +28,8 @@ class GainsightApiOperator(BaseOperator):
         **kwargs,
     ):
         super().__init__(**kwargs)
+
+        self.log = logging.getLogger(__name__)
 
         self.endpoint_type = endpoint_type
         self.columns_list = columns_list
@@ -64,12 +68,15 @@ class GainsightApiOperator(BaseOperator):
             if self.endpoint_type == "activity"
             else self._fetch_records()
         )
-        if data:
+
+        if data.get("rows", []) != []:
             csv_files = write_dict_csv(f"{table_name}.csv", data)
 
             return prep_copy_file(
                 S3Interface(), [csv_files], "gainsight", do_truncate=False
             )
+        else:
+            self.log.info(f"No data found from {self.endpoint_type}")
 
     def _get_export(self):
         response = requests.post(
@@ -207,5 +214,4 @@ class GainsightApiOperator(BaseOperator):
                     column_list = self._make_headers(column_list, data.get("content"))
             else:
                 break
-        if result_json:
-            return {"headers": column_list, "rows": result_json}
+        return {"headers": column_list, "rows": result_json}

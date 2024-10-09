@@ -1,20 +1,18 @@
-from datetime import datetime, timedelta
-from airflow import DAG
 import pendulum
+import logging
+
+from datetime import datetime, timedelta
+
+from airflow.decorators import task, task_group, dag
 
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
-# from airflow.operators.bash import BashOperator
+from deel_custom_packages.operators.gainsight import GainsightApiOperator
 
 from dag_owners.owners import get_owner
-from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.operators.gainsight import GainsightApiOperator
 from deel_custom_packages.utils.slack_utils import slack
-
-# from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
-from airflow.utils.task_group import TaskGroup
 from deel_custom_packages.utils.airflow_utils import is_prod
-
+from deel_custom_packages.utils.os_utils import get_current_folder_name
 
 default_args = {
     "owner": get_owner("data_platform"),
@@ -44,7 +42,13 @@ columns_dict = {
         "ModifiedById",
     ],
 }
-with DAG(
+
+gainsight_endpoints = ["task", "cta", "successPlan", "activity"]
+
+logger = logging.getLogger()
+
+
+@dag(
     dag_id=get_current_folder_name(),  # read_gainsight_api
     schedule_interval="@daily" if is_prod() else None,
     tags=["gainsight", "api", "dbt"],
@@ -54,24 +58,26 @@ with DAG(
     doc_md="README.md",
     description="Fetch gainsight data and create data models",
     catchup=False,
-) as dag:
+)
+def main():
 
     create_schema = SnowflakeOperator(
         task_id="create_schema",
-        dag=dag,
         sql="ddl/create_schema.sql",
         snowflake_conn_id="snowflake_load_conn",
     )
 
-    # transform = BashOperator(
-    #     dag=dag,
-    #     task_id="dbt_build",
-    #     bash_command=f"dbt --use-experimental-parser build -s tag:api_gainsight {DBT_CONFIG}",
-    #     on_failure_callback=send_dbt_failure_alert,
-    # )
-    groups = []
-    for endpoint in ["task", "cta", "successPlan", "activity"]:
-        with TaskGroup(group_id=endpoint, dag=dag) as tg:
+    @task()
+    def end():
+        logger.info("Finishing DAG execution.")
+
+    task_groups = []
+
+    for endpoint in gainsight_endpoints:
+
+        @task_group(group_id=endpoint)
+        def endpoint_tasks():
+
             extract = GainsightApiOperator(
                 task_id="fetch",
                 endpoint_type=endpoint,
@@ -85,11 +91,30 @@ with DAG(
                 page_size="{{ params.page_size }}",
             )
 
-            load = SnowflakeOperator(
+            @task.branch()
+            def load(sql_command: str = None):
+                if sql_command:
+                    logger.info("Data found from Gainsight API, going to run Snowflake load.")
+                    return "stage"
+                else:
+                    logger.info("There is no data coming from Gainsight API to process. Skiping Snowflake load.")
+                    return "skip_stage"
+
+            @task()
+            def skip_stage():
+                logger.info("Skip Stage Dry Run task")
+
+            stage = SnowflakeOperator(
                 task_id="stage",
                 snowflake_conn_id="snowflake_load_conn",
                 sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
             )
 
-            create_schema >> extract >> load
-            groups.append(tg)
+            load(extract.output) >> [stage, skip_stage()]
+
+        task_groups.append(endpoint_tasks())
+
+    create_schema >> task_groups >> end()
+
+
+dag = main()
