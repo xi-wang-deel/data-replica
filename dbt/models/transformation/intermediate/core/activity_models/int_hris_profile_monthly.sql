@@ -79,7 +79,7 @@ hris_profiles_w_activity_information as (
         iff(coalesce(c.total_active_peo_contracts, 0) >= 1, true, false) as has_active_peo_contract_on_date,
         iff(coalesce(c.total_active_hris_contracts, 0) >= 1, true, false) as has_active_hris_contract_on_date,
         iff(coalesce(c.total_active_eor_contracts, 0) > 1, true, false) as has_multiple_active_eor_contracts_on_date,
-        iff(coalesce(c.total_active_eor_contracts, 0) > 0 and coalesce(c.total_active_eor_contracts, 0) = 0, true, false)
+        iff(coalesce(c.total_active_contracts, 0) > 0 and coalesce(c.total_active_eor_contracts, 0) = 0, true, false)
             as has_active_non_eor_contracts_on_date
     from hris_profiles as hp
         left join active_hris_profiles as c
