@@ -227,6 +227,30 @@ view: dim_gp_entities {
     sql: ${TABLE}."COUNT_GP_EMPLOYEES_IN_LAST_APPROVED_CYCLE" ;;
   }
 
+  dimension: entity_prm {
+    label: "Entity PRM"
+    group_label: "Assigned roles"
+    description: "List of PRMs assigned to the entity. Assigned roles considered: PRM"
+    type: string
+    sql: ${TABLE}.entity_prm ;;
+  }
+
+  dimension: entity_pim {
+    label: "Entity PIM"
+    group_label: "Assigned roles"
+    description: "List of PIMs assigned to the entity. Assigned roles considered: PIM"
+    type: string
+    sql: ${TABLE}.entity_pim ;;
+  }
+
+  dimension: country_cfm {
+    label: "Entity CFM"
+    group_label: "Assigned roles"
+    description: "List of CFMs assigned to the entity's country. Assigned roles considered: CFM, CFM Backup, CFM Regional Controller, CFM Team Lead"
+    type: string
+    sql: ${TABLE}.country_cfm ;;
+  }
+
   dimension_group: created {
     group_label: "Date Fields"
     description: "Creation date of the entity"

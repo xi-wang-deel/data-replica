@@ -177,6 +177,22 @@ view: fact_payroll_cycles {
     description: "Payroll software vendor integration used in the payroll cycle"
   }
 
+  dimension: payroll_cycle_prm {
+    label: "Payroll Cycle PRM"
+    type: string
+    group_label: "Payroll Information"
+    sql: ${TABLE}.payroll_cycle_prm ;;
+    description: "List of PRMs that executed at least ony action (payroll step) for each payroll cycle.The roles considered as PRM are: PRM, PRM Backup, PRM PEO, PYG PRM"
+  }
+
+  dimension: payroll_cycle_pim {
+    label: "Payroll Cycle PIM"
+    type: string
+    group_label: "Payroll Information"
+    sql: ${TABLE}.payroll_cycle_pim ;;
+    description: "List of PIMs that executed at least ony action (payroll step) for each payroll cycle. The roles considered as PIM are: PIM, PIM Backup and PIM Team Lead"
+  }
+
   dimension: employments_w_recurring_items {
     type: number
     group_label: "Recurring Items"

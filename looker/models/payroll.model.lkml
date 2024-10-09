@@ -1093,6 +1093,19 @@ explore: rpt_payroll_cycle_quality_framework {
     sql_on: ${dim_legal_entity.country_code} = ${dim_country.alpha_2} ;;
     fields: [dim_country.country]
   }
+
+  join: dim_gp_entities {
+    view_label: "GP Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_cycle_quality_framework.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
+    fields: [
+              dim_gp_entities.entity_prm,
+              dim_gp_entities.entity_pim,
+              dim_gp_entities.country_cfm
+            ]
+  }
+
 }
 
 explore: fact_pcc_tasks {
