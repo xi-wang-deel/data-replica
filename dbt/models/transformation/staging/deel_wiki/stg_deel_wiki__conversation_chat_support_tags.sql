@@ -41,10 +41,10 @@ final as (
         has_flagged_problem,
         has_wanted_perform_action,
         coalesce(
-            has_asked_for_documents,
-            has_asked_for_knowledge,
-            has_flagged_problem,
-            has_wanted_perform_action,
+            has_asked_for_documents is not null,        --if these booleans are false, is_chat_support_tagged will still be true
+            has_asked_for_knowledge is not null,
+            has_flagged_problem is not null,
+            has_wanted_perform_action is not null,
             reason_for_chat is not null
         ) as is_chat_support_tagged,
 
