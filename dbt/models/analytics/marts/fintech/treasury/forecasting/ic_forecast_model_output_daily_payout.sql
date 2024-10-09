@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     unique_key = 'ic_payout_forecast_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
@@ -25,7 +25,7 @@ final as (
 
         -- Strings
         po.agg_type,
-        po.agg_column,
+        try_to_number(po.agg_column) as agg_column,
         ta.name as agg_column_display_name,
 
         -- Numerics
@@ -46,7 +46,10 @@ final as (
 
     from
         {{ ref("stg_deel_treasury__ic_forecast_model_output_daily_payout") }} as po
-        left join load_treasury_account as ta on po.agg_column = ta.financial_account_id and po.agg_type = 'financial_account'
+        left join load_treasury_account as ta
+            on
+                try_to_number(po.agg_column) = ta.financial_account_id
+                and po.agg_type = 'financial_account'
 )
 
 select *

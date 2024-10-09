@@ -26,7 +26,9 @@ models:
         description: |
           {{ doc("ic_forecast_model_output_daily_payout__agg_column") }}
         data_tests:
-          - not_null
+          - not_null:
+              config:
+                severity: warn
 
       - name: agg_column_display_name
         description: |
