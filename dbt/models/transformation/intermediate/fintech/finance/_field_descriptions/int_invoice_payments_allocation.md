@@ -107,8 +107,12 @@ Financial Transaction fee in USD
 Difference between (TMS Amount + TMS fee) - total_allocated_amount
 {% enddocs %}
 
-{% docs int_invoice_payments_allocation__total_allocated_amount %}
+{% docs int_invoice_payments_allocation__total_allocated_to_invoices_amount %}
 Sum of the allocated amount per payments_transaction_id
+{% enddocs %}
+
+{% docs int_invoice_payments_allocation__total_allocated_amount %}
+Sum of total_allocated_to_invoices_amount + allocated_to_balance
 {% enddocs %}
 
 {% docs int_invoice_payments_allocation__unique_key %}

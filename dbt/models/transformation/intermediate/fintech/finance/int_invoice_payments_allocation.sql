@@ -15,8 +15,8 @@ with base_ipt as (/* payment_transaction and invoice allocated amount */
         i.payments_transaction_id,
         i.amount as allocated_amount,
         i.amount * bi.amount_usd / bi.amount as allocated_amount_usd,
-        cb.amount as allocated_to_balance,
-        sum(allocated_amount) over (partition by i.payments_transaction_id) as total_allocated_amount,
+        coalesce(cb.amount, 0) as allocated_to_balance,
+        sum(allocated_amount) over (partition by i.payments_transaction_id) as total_allocated_to_invoices_amount,
         tr.created_at,
         pt.allocation_status
     from {{ ref('stg_deel_public__invoice_payments_transactions') }} as i
@@ -31,6 +31,7 @@ with base_ipt as (/* payment_transaction and invoice allocated amount */
 
     where
         i.amount is not null
+        and pt.allocation_status is not null
     order by i.payments_transaction_id asc
 ),
 
@@ -102,7 +103,7 @@ base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
         bi.allocated_to_balance,
         bi.allocated_amount,
         bi.allocated_amount_usd,
-        bi.total_allocated_amount,
+        bi.total_allocated_to_invoices_amount,
         coalesce(bt_p.amount, bt_ip.amount, bt_i.amount) as tms_amount,
         coalesce(bt_p.fee, bt_ip.fee, bt_i.fee) as tms_fee,
         coalesce(bt_p.usd_amount, bt_ip.usd_amount, bt_i.usd_amount) as tms_usd_amount,
@@ -176,14 +177,15 @@ final as ( /* calculated fields */
         bt.allocated_to_balance,
         bt.allocated_amount,
         bt.allocated_amount_usd,
-        bt.total_allocated_amount,
+        bt.total_allocated_to_invoices_amount,
         bt.tms_amount,
         bt.tms_fee,
         bt.tms_usd_amount,
         bt.tms_usd_fee,
-        (bt.tms_amount + bt.tms_fee) - (bt.total_allocated_amount + bt.allocated_to_balance) as to_be_allocated_amount,
+        bt.total_allocated_to_invoices_amount + bt.allocated_to_balance as total_allocated_amount,
+        (bt.tms_amount + bt.tms_fee) - total_allocated_amount as to_be_allocated_amount,
         case
-            when to_be_allocated_amount is null then 'missing_treasury_amount'
+            when bt.tms_amount is null then 'missing_treasury_amount'
             when to_be_allocated_amount >= -1 then 'no_issues_allocation_amount'
             else 'issues_with_allocation_amount'
         end as status,
@@ -225,11 +227,12 @@ select
     allocated_to_balance,
     allocated_amount,
     allocated_amount_usd,
-    total_allocated_amount,
+    total_allocated_to_invoices_amount,
     tms_amount,
     tms_fee,
     tms_usd_amount,
     tms_usd_fee,
+    total_allocated_amount,
     to_be_allocated_amount,
     -- Booleans
     is_duplicated_ipt,

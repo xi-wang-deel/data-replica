@@ -97,10 +97,6 @@ models:
         description: |
           {{ doc("fintech_margin_payin__reconciliation_approach") }}
 
-      - name: deel_platform_type
-        description: |
-          {{ doc("treasury_int_treasury_reconciliations__deel_platform_type") }}
-
       - name: amount
         description: |
           {{ doc("fintech_margin_payin__amount") }}

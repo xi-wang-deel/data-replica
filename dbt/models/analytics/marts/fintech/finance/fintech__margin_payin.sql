@@ -36,8 +36,7 @@ int_invoice_payments_allocation as (/* Allocation of transaction amount to invoi
         direction
     from {{ ref('int_invoice_payments_allocation') }}
     where
-        allocation_status is not null
-        and is_duplicated_ipt = false
+        is_duplicated_ipt = false
 ),
 
 aggregated_payin_revenue as (/* Aggregated revenue per parent invoice */
@@ -591,7 +590,6 @@ select
     name,
     account_currency,
     reconciliation_approach,
-    deel_platform_type,
     client_payment_invoice_type,
     case
         when is_paired_tms_transaction = false and coalesce(net_payment_amount, 0) > 0 and coalesce(payment_from_client_balance, 0) = 0 then 'unpaid'

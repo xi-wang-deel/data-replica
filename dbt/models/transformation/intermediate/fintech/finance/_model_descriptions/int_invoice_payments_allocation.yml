@@ -124,6 +124,10 @@ models:
         description: |
           {{ doc("int_invoice_payments_allocation__total_allocated_amount") }}
 
+      - name: total_allocated_to_invoices_amount
+        description: |
+          {{ doc("int_invoice_payments_allocation__total_allocated_to_invoices_amount") }}          
+
       - name: is_duplicated_ipt
         description: |
           {{ doc("int_invoice_payments_allocation__is_duplicated_ipt") }}
