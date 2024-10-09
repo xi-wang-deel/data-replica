@@ -15,7 +15,7 @@ SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB=DEV_CUSTOMER_ANALYTICS_REPORTING
 
 help: ## Print all commands (including this one)
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
-	
+
 ####################################################################################################################
 # Create a Virtual Environment
 
@@ -46,16 +46,14 @@ init-dbt-dir:
 	@echo "To edit the profiles.yml file, run `open ~/.dbt/profiles.yml`"
 
 setup-env-vars: verify-zshrc
-	@echo "Exporting Snowflake environment variables to ~/.zshrc..." 
-	@echo "export SNOWFLAKE_ANALYTICS_DB=$(SNOWFLAKE_ANALYTICS_DB)" >> ~/.zshrc 
-	@echo "export SNOWFLAKE_TRANSFORMATION_DB=$(SNOWFLAKE_TRANSFORMATION_DB)" >> ~/.zshrc 
-	@echo "export SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB=$(SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB)" >> ~/.zshrc
-	@echo "export SNOWFLAKE_PEOPLE_ANALYTICS_DB=$(SNOWFLAKE_PEOPLE_ANALYTICS_DB)" >> ~/.zshrc
-	@echo "export SNOWFLAKE_DATA_SCIENCE_DB=$(SNOWFLAKE_DATA_SCIENCE_DB)" >> ~/.zshrc
-	@echo "export SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB=$(SNOWFLAKE_CUSTOMER_ANALYTICS_DB)" >> ~/.zshrc
-	@echo "export DBT_PROFILES_DIR=~/.dbt" >> ~/.zshrc
-	@echo "export DBT_PROJECT_DIR=$(shell pwd)/dbt" >> ~/.zshrc
-	@echo "Updated ~/.zshrc with Snowflake environment variables"
+	@echo "Exporting Snowflake environment variables to ~/.zshrc..."
+	@for var in SNOWFLAKE_ANALYTICS_DB SNOWFLAKE_TRANSFORMATION_DB SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB SNOWFLAKE_PEOPLE_ANALYTICS_DB SNOWFLAKE_DATA_SCIENCE_DB SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB; do \
+		grep -q "export $$var=" ~/.zshrc || echo "export $$var=$${!var}" >> ~/.zshrc; \
+	done
+	@grep -q "export DBT_PROFILES_DIR=" ~/.zshrc || echo "export DBT_PROFILES_DIR=~/.dbt" >> ~/.zshrc
+	@grep -q "export DBT_PROJECT_DIR=" ~/.zshrc || echo "export DBT_PROJECT_DIR=$(shell pwd)/dbt" >> ~/.zshrc
+	@grep -q "alias dbtc=" ~/.zshrc || echo "alias dbtc='dbt --cache-selected-only'" >> ~/.zshrc
+	@echo "Updated ~/.zshrc with Snowflake environment variables (if not already present)"
 
 verify-zshrc:
 	@test -f ~/.zshrc || (echo "Creating ~/.zshrc file..." && touch ~/.zshrc)
