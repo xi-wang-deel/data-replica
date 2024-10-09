@@ -51,8 +51,9 @@ default_args = {
     "retries": 2,
     "retry_delay": timedelta(minutes=5),
     "params": {
-        "start_date": pendulum.today(tz="UTC").subtract(days=6).strftime("%Y-%m-%d"),
-        "end_date": pendulum.today(tz="UTC").subtract(days=5).strftime("%Y-%m-%d"),
+        # According to stripe via email, the data latency for this report is 8 days
+        "start_date": pendulum.today(tz="UTC").subtract(days=8).strftime("%Y-%m-%d"),
+        "end_date": pendulum.today(tz="UTC").subtract(days=7).strftime("%Y-%m-%d"),
     },
 }
 
