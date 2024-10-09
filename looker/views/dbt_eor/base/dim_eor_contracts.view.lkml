@@ -1470,10 +1470,9 @@ view: dim_eor_contracts {
     ]
     group_label: "Termination Timestamps"
     sql: ${TABLE}.termination_completed_end_date ;;
-
   }
 
-    dimension_group: termination_pto_auto_confirmed_at {
+  dimension_group: termination_pto_auto_confirmed_at {
     type: time
     timeframes: [
       time,
@@ -1483,7 +1482,20 @@ view: dim_eor_contracts {
     ]
     group_label: "Termination Timestamps"
     sql: ${TABLE}.TERMINATION_PTO_AUTO_CONFIRMED_AT ;;
+  }
 
+  dimension_group: termination_client_accepted_resignation_at {
+    label: "Client Accepted Resignation At"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month
+    ]
+    group_label: "Termination Timestamps"
+    description: "Timestamp indicating when EOR resignation was accepted by the client"
+    sql: ${TABLE}.termination_client_accepted_resignation_at ;;
   }
 
   dimension_group: proof_of_work_expiration {
@@ -3925,8 +3937,7 @@ view: dim_eor_contracts {
   }
 
   dimension: termination_triggered_by {
-    hidden: yes
-    group_label: "Termination details"
+    group_label: "Termination Info"
     type: string
     description: "Enum to show if flow was triggered by client or employee, defaults to client"
     sql: ${TABLE}.termination_triggered_by ;;
@@ -5666,6 +5677,14 @@ view: dim_eor_contracts {
     description: "Boolean indicating whether EOR resignation was auto-confirmed"
     group_label: "Termination Flags"
     sql: ${TABLE}."TERMINATION_IS_PTO_AUTO_CONFIRMED" ;;
+  }
+
+  dimension: termination_has_client_accepted_resignation_request {
+    label: "Has Client Accepted Resignation Request?"
+    type: yesno
+    description: "Boolean indicating whether EOR resignation was accepted by the client"
+    group_label: "Termination Flags"
+    sql: ${TABLE}.termination_has_client_accepted_resignation_request ;;
   }
 
   dimension: is_quote_from_draft {
