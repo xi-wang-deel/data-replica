@@ -132,6 +132,7 @@ with final as (
 
         strip_null_value(employee_sign_off_data['isEmployeeSignOffEnabledOnCountry'])::boolean as is_employee_sign_off_enabled_on_country,
         coalesce(strip_null_value(request_data['ptoAutoconfirmed'])::boolean, false) as is_pto_auto_confirmed,
+        request_data['hasClientAcceptedResignationRequest']::boolean as has_client_accepted_resignation_request,
 
         --dates
         desired_end_date,
@@ -190,6 +191,7 @@ with final as (
             else deposit_refund_data['confirmedAt']
         end::timestamp as deposit_refund_step__confirmed_at,
         strip_null_value(request_data['ptoAutoconfirmedAt'])::timestamp as pto_auto_confirmed_at,
+        request_data['clientSubmittedPtoAt']::timestamp as client_submitted_pto_at,
 
         --semi structured data
         machine_instance,

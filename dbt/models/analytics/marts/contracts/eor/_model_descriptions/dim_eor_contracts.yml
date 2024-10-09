@@ -3054,6 +3054,14 @@ models:
         description: |
             {{ doc("stg_deel_eor_experience__termination_flows__request_step__confirmed_at") }}
 
+      - name: termination_has_client_accepted_resignation_request
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__has_client_accepted_resignation_request") }}
+
+      - name: termination_client_accepted_resignation_at
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__client_submitted_pto_at") }}   
+
       - name: resubmitted_at
         description: |
             {{ doc("stg_deel_public__eor_contracts__resubmitted_at") }}

@@ -304,6 +304,14 @@ Boolean field to mark whether the client validated the PTO amount during the ter
 Boolean indicating whether EOR resignation was auto-confirmed
 {% enddocs %}
 
+{% docs stg_deel_eor_experience__termination_flows__has_client_accepted_resignation_request %}
+Boolean indicating whether EOR resignation was accepted by the client
+{% enddocs %}
+
 {% docs stg_deel_eor_experience__termination_flows__pto_auto_confirmed_at %}
 Timestamp indicating when EOR resignation was auto-confirmed
+{% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows__client_submitted_pto_at %}
+Timestamp indicating when EOR resignation was accepted by the client
 {% enddocs %}

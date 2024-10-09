@@ -311,3 +311,11 @@ models:
       - name: pto_auto_confirmed_at
         description: |
             {{ doc("stg_deel_eor_experience__termination_flows__pto_auto_confirmed_at") }}
+
+      - name: has_client_accepted_resignation_request
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__has_client_accepted_resignation_request") }}
+
+      - name: client_submitted_pto_at
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__client_submitted_pto_at") }}    
