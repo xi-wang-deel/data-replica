@@ -89,6 +89,39 @@ daily_ic_profiles_w_approved_pos_tx_card_transactions as (
     group by all
 ),
 
+ic_profiles_used_early_withdrawal as (
+    select
+        i.money_received_at::date as start_date,
+        dateadd('day', 30, i.money_received_at)::date as end_date, -- measuring occurrence as instance in time
+        i.contractor_profile_id as profile_id,
+        c.organization_id
+    from {{ ref('stg_deel_public__invoice') }} as i
+        inner join {{ ref('int_contracts') }} as c
+            on i.contract_id = c.contract_id
+    where
+        i.is_early_paid = true
+        and i.status = 'paid'
+    group by all
+),
+
+daily_ic_profiles_used_early_withdrawal as (
+    select
+        spine.date,
+        spine.profile_id,
+        spine.organization_id,
+        'fintech' as feature_category,
+        'early_withdrawals' as feature_name,
+        'count_ic_profiles_used_early_withdrawal' as metric_name,
+        1 as metric_result
+    from daily_profile_spine as spine
+        inner join ic_profiles_used_early_withdrawal as ipuew
+            on
+                spine.date between ipuew.start_date and ipuew.end_date
+                and spine.profile_id = ipuew.profile_id
+                and spine.organization_id = ipuew.organization_id
+    group by all
+),
+
 profile_feature_measures_union as ( -- Union all profile feature CTE's into one table
     select *
     from daily_ic_profiles_w_ongoing_advances
@@ -97,6 +130,11 @@ profile_feature_measures_union as ( -- Union all profile feature CTE's into one 
 
     select *
     from daily_ic_profiles_w_approved_pos_tx_card_transactions
+
+    union all
+
+    select *
+    from daily_ic_profiles_used_early_withdrawal
 ),
 
 final as (

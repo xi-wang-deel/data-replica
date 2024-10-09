@@ -1427,7 +1427,7 @@ fintech__gp_expenses_cte_2 as ( -- final calculation for GP Expense Feature metr
     from fintech__gp_expenses_cte_1
 ),
 
-fintech_ic_profiles_w_approved_pos_tx_transaction_cte_1 as ( -- initial aggregation for deel advance Feature metrics
+fintech_ic_profiles_w_approved_pos_tx_transaction_cte_1 as (
     select
         acc.date,
         acc.organization_id,
@@ -1451,6 +1451,34 @@ fintech_ic_profiles_w_approved_pos_tx_transaction_cte_1 as ( -- initial aggregat
                 acc.organization_id = ipfd.organization_id
                 and acc.date = ipfd.date
                 and ipfd.feature_name = 'deel_card'
+    where acc.ic_contracts_active > 0
+    group by all
+),
+
+fintech_ic_profiles_used_early_withdrawal as (
+    select
+        acc.date,
+        acc.organization_id,
+        'fintech' as feature_category,
+        'early_withdrawals' as feature_name,
+        'count_ic_profiles_used_early_withdrawal' as input_metric_1_name,
+        'ic_contracts_active' as input_metric_2_name,
+        'pct_count_ic_profiles_used_early_withdrawal' as output_metric_name,
+        count(distinct ipfd.profile_id) as input_metric_1,
+        acc.ic_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .2 then 'early_adoption'
+            when output_metric >= .2 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_profile_features_daily') }} as ipfd
+            on
+                acc.organization_id = ipfd.organization_id
+                and acc.date = ipfd.date
+                and ipfd.feature_name = 'early_withdrawals'
     where acc.ic_contracts_active > 0
     group by all
 ),
@@ -1765,6 +1793,12 @@ feature_metric_union as (
     from fintech__orgs_w_pull_payment_method__cte1
 
     union all
+
+    select *
+    from fintech_ic_profiles_used_early_withdrawal
+
+    union all
+
     select *
     from contractors__mass_line_item_uploads__cte1
 ),
