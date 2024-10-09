@@ -6,6 +6,10 @@ view: +dim_deel_employees_ssot {
     type: date
   }
 
+  dimension: filtered_date {
+    type: date
+    sql: {% date_start timerange %} ;;
+  }
   parameter: group_hybrids{
     type: yesno
   }
@@ -735,7 +739,9 @@ view: +dim_deel_employees_ssot {
   }
 
   dimension: active_row_in_given_date {
+    label: "Was active row in selected date"
     type: yesno
+    group_label: "Checks"
     sql: coalesce(${was_active_in_timerange} and ${et_effective_from}<= {% date_start timerange %} and
       (${et_effective_to} is null or ${et_effective_to} > {% date_start timerange %}),false);;
     description: "Boolean to indicate if a given row (contract + amendment) was active in the selected date"
@@ -750,7 +756,14 @@ view: +dim_deel_employees_ssot {
       {% else %}
       ${job_title}
     {% endif %};;
-    description: "Use this field together with the 'Group Hybrids' filter to return just one row for them"
+    description: "Use this field together with the 'Group Hybrids' filter to return just one job title for them"
+  }
+
+  measure: collapsed_legal_entity {
+    label: "Collapsed Legal Entity Name"
+    type:  string
+    sql: listagg(distinct ${legal_entity_name},' / ') within group (order by  ${legal_entity_name});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of legal entities for them"
   }
 
   measure: count {
@@ -759,7 +772,7 @@ view: +dim_deel_employees_ssot {
     drill_fields: [detail*]
     description: "Count of the number of rows"
   }
-  
+
   measure: number_of_workers {
     type: count_distinct
     sql: ${worker_id} ;;
@@ -796,5 +809,12 @@ view: +dim_deel_employees_ssot {
     sql: SUM(SUM(${et_annualized_compensation_estimated_usd})) OVER (PARTITION BY ${worker_id}) ;;
     value_format: "#,##0.00"
     description: "The total Annual Base Compensation in USD. For hybrid workers it sums all their base compensations"
+  }
+
+  measure: collapsed_contract {
+    type: string
+    label: "Collapsed Contract Type"
+    sql: listagg(distinct ${contract_type_main},' / ') within group (order by  ${contract_type_main});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of contract types for them"
   }
    }
