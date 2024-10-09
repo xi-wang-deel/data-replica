@@ -120,7 +120,7 @@ hris_employees as ( -- Get all HRIS employments for Deel HRIS Profiles + add add
 
 ),
 
-org_structure_base as (
+org_structure_base as ( -- The base of org structure, regarding deparments and teams
     select
         hp.hris_profile_id,
         hp.first_name,
@@ -203,7 +203,7 @@ hris_terminations as ( -- CTE for Terminations
     from {{ ref('int_contract_terminations') }}
 ),
 
-custom_fields as ( -- CTE to get custom field data for 3 key fields
+custom_fields as ( -- CTE to get custom field data
     select
         cf.hris_profile_id,
         max(case when f.custom_field_id = 310034 then cf.value end) as region,
@@ -287,38 +287,44 @@ variable_compensation_base as ( -- CTE to build variable compensation base for D
 
 bonuses as ( -- CTE to extract out just Bonuses from variable compensation base and apply transformations
     select
-        hris_profile_id,
-        contract_oid,
-        frequency,
-        status,
-        type,
-        compensation_amount as target_bonus_amount,
+        vcb.hris_profile_id,
+        vcb.contract_oid,
+        vcb.frequency,
+        vcb.status,
+        vcb.type,
+        vcb.compensation_amount as target_bonus_amount,
         case
-            when frequency = 'QUARTERLY' then compensation_amount * 4
-            else compensation_amount
+            when vcb.frequency = 'QUARTERLY' then vcb.compensation_amount * 4
+            else vcb.compensation_amount
         end as target_bonus_annual_amount,
-        currency,
-        effective_date,
-        updated_at
-    from variable_compensation_base
-    where title = 'Bonus'
-    qualify row_number() over (partition by contract_oid order by effective_date desc, updated_at desc) = 1
+        vcb.currency,
+        round(target_bonus_annual_amount / fx_t.fx_rate, 2) as target_bonus_annual_amount_estimated_usd,
+        vcb.effective_date,
+        vcb.updated_at
+    from variable_compensation_base as vcb
+        left join {{ ref('int_forex') }} as fx_t
+            on vcb.currency = fx_t.to_currency and current_date() = fx_t.conversion_date
+    where vcb.title = 'Bonus' and fx_t.from_currency = 'USD'
+    qualify row_number() over (partition by vcb.contract_oid order by vcb.effective_date desc, vcb.updated_at desc) = 1
 ),
 
 commission as ( -- CTE to extract out just Commissions from variable compensation base and apply transformations
     select
-        hris_profile_id,
-        contract_oid,
-        frequency,
-        status,
-        type,
-        compensation_amount as target_commission_amount,
-        currency,
-        effective_date,
-        updated_at
-    from variable_compensation_base
-    where lower(title) = 'commission' or lower(title) = 'commissions'
-    qualify row_number() over (partition by contract_oid order by effective_date desc, updated_at desc) = 1
+        vcb.hris_profile_id,
+        vcb.contract_oid,
+        vcb.frequency,
+        vcb.status,
+        vcb.type,
+        vcb.compensation_amount as target_commission_amount,
+        vcb.currency,
+        round(target_commission_amount / fx_t.fx_rate, 2) as target_commission_amount_estimated_usd,
+        vcb.effective_date,
+        vcb.updated_at
+    from variable_compensation_base as vcb
+        left join {{ ref('int_forex') }} as fx_t
+            on vcb.currency = fx_t.to_currency and current_date() = fx_t.conversion_date
+    where (lower(vcb.title) = 'commission' or lower(vcb.title) = 'commissions') and fx_t.from_currency = 'USD'
+    qualify row_number() over (partition by vcb.contract_oid order by vcb.effective_date desc, vcb.updated_at desc) = 1
 ),
 
 direct_report_count as ( -- Counts the number of direct reports per Manager
@@ -351,7 +357,7 @@ daily_pto_logs as ( -- PTO Logs in 8 week window for each Deel Employee
     group by all
 ),
 
-countries as (
+countries as ( -- Get informations about country codes and their region and tier
     select
         alpha_2 as country_code,
         webflow_name as country_name,
@@ -359,7 +365,7 @@ countries as (
     from {{ ref('dim_country') }}
 ),
 
-salesforce as (
+salesforce as ( -- Get information regarding Salesforce users
     select
         user_id as sfdc_user_id,
         email,
@@ -370,7 +376,7 @@ salesforce as (
     qualify row_number() over (partition by email order by user_last_modified_at desc) = 1
 ),
 
-managers_base as (
+managers_base as ( -- CTE to get information related to managers to be used as a base to other CTEs
     select
         he.worker_id,
         he.preferred_name,
@@ -387,7 +393,7 @@ managers_base as (
 
 ),
 
-managers_multilayers as (
+managers_multilayers as ( -- CTE to get information about the 1st manager all the way up to the CEO
     select
         m1.worker_id,
         m1.preferred_name,
@@ -404,7 +410,7 @@ managers_multilayers as (
             {%- endfor %}
 ),
 
-employment_terms_base as (
+employment_terms_base as ( -- Get information in amendment/work statement/employment terms level
     select
         employment_terms_id,
         work_statement_id,
@@ -445,7 +451,7 @@ employment_terms_base as (
 
 ),
 
-employment_terms_active_effective_from as (
+employment_terms_active_effective_from as ( -- CTE to emulate scd from employment terms
     select
         contract_id,
         max(effective_from) as max_effective_from
@@ -454,7 +460,7 @@ employment_terms_active_effective_from as (
     group by all
 ),
 
-employment_terms as (
+employment_terms as ( -- CTE to bring all information about employment terms together
     select
         base.work_statement_id,
         base.employment_terms_id,
@@ -558,6 +564,7 @@ final as (
         bonus.frequency as bonus_frequency,
         bonus.target_bonus_amount,
         bonus.target_bonus_annual_amount as target_annual_bonus,
+        bonus.target_bonus_annual_amount_estimated_usd,
         round(div0(bonus.target_bonus_annual_amount, base_annual_compensation), 2) as target_annual_bonus_pct_base_pay,
         round(div0(bonus.target_bonus_annual_amount, (base_annual_compensation + bonus.target_bonus_annual_amount)), 2)
             as target_annual_bonus_pct_total_compensation,
@@ -566,6 +573,7 @@ final as (
         commission.type as commission_type,
         commission.frequency as commission_frequency,
         commission.target_commission_amount as on_target_commission,
+        commission.target_commission_amount_estimated_usd,
         round(div0(commission.target_commission_amount, base_annual_compensation), 2) as commission_pct_base_pay,
         round(div0(commission.target_commission_amount, (base_annual_compensation + commission.target_commission_amount)), 2) as commission_pct_ote,
         -- coalesce(commission.target_commission_amount,0) + coalesce(base_annual_compensation,0) + coalesce(bonus.target_bonus_annual_amount,0) as total_cash_compensation, --will be refactored to take into consideration different currencies
@@ -575,12 +583,6 @@ final as (
         null as original_start_date,
         he.completion_date,
         he.hiring_status as status,
-        coalesce(
-            he.contract_start_date < current_date
-            and (
-                coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) >= current_date
-            ), false
-        ) as is_worker_active,
         coalesce(
             he.contract_start_date < current_date
             and (
@@ -714,6 +716,7 @@ final as (
             else false
         end as is_worker_active_today_amendment,
         coalesce(is_worker_active_today_contract and is_worker_active_today_amendment, false) as is_worker_active_today_row,
+        max(is_worker_active_today_row) over (partition by he.worker_id) as is_worker_active,
         row_number()
             over (
                 partition by he.worker_id
