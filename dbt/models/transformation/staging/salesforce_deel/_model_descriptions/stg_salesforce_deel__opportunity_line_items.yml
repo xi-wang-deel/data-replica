@@ -96,3 +96,7 @@ models:
       - name: expected_mrr
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_end_date") }}
+
+      - name: cross_sell_eligibility
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__cross_sell_eligibility") }}

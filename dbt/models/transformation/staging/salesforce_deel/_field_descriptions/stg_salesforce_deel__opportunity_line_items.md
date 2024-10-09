@@ -79,3 +79,7 @@ The first date for which the deal is active
 {% docs stg_salesforce_deel_opportunity_line_items__order_form_end_date %}
 The last date for which the deal is active
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunity_line_items__cross_sell_eligibility %}
+Stamp that defines if product is considered `Existing` or `Cross-Sell` to the Account, at the time of line item creation
+{% enddocs %}

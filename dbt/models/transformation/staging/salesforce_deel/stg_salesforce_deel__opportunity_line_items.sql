@@ -19,6 +19,7 @@ with final as (
         name as line_item_name,
         country_c as line_item_country_name,
         year_c as order_form_year,
+        cross_sell_eligibility_c as cross_sell_eligibility,
 
         -- Numerics
         dealhub_quantity_c as dealhub_quantity,

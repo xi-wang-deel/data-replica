@@ -81,6 +81,14 @@ models:
         description: |
           {{ doc("stg_deel_public__sync_reference") }}
 
+      - name: superseding_sync_reference
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__superseding_sync_reference") }}
+
       - name: creation_method
         description: |
           {{ doc("stg_deel_public__creation_method") }}
+
+      - name: is_superseding
+        description: |
+          {{ doc("stg_deel_public__prepaid_billing_client_contracts__is_superseding") }}

@@ -22,6 +22,7 @@ with final as (
         status,
         billing_frequency,
         sync_reference,
+        superseding_sync_reference,
         creation_method,
 
         -- Numerics
@@ -29,6 +30,7 @@ with final as (
         amount_granted::number(10, 2) as amount_granted,
 
         -- Booleans
+        is_superseding,
 
         -- Dates
         start_date::timestamp_tz as start_date,

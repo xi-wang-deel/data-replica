@@ -67,3 +67,11 @@ The Salesforce synchronization reference key to match each contract with its opp
 {% docs stg_deel_public__creation_method %}
 Can get two values AUTOMATICALLY and MANUALLY
 {% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__superseding_sync_reference %}
+The Salesforce synchronization reference key of the superseded deal to match each contract with its opportunity. Only applicable when `is_superseding` is `true`.
+{% enddocs %}
+
+{% docs stg_deel_public__prepaid_billing_client_contracts__is_superseding %}
+Boolean that marks if the contract is originated by a superseding deal
+{% enddocs %}
