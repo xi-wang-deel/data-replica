@@ -128,3 +128,15 @@ models:
       - name: alivere_screening_submitted_at
         description: |
           The timestamp of when the alivere screening is submitted for a US Payroll (USP) entity
+
+      - name: entity_prm
+        description: |
+          {{ doc("dim_gp_entities_historical__entity_prm") }}
+
+      - name: entity_pim
+        description: |
+          {{ doc("dim_gp_entities_historical__entity_pim") }}
+
+      - name: country_cfm
+        description: |
+          {{ doc("dim_gp_entities_historical__country_cfm") }}

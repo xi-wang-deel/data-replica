@@ -440,4 +440,12 @@ models:
 
       - name: is_created_by_admin
         description: |
-          {{ doc("int_payroll_events__payroll_is_created_by_admin") }}          
+          {{ doc("int_payroll_events__payroll_is_created_by_admin") }}
+
+      - name: payroll_cycle_prm
+        description: |
+          {{ doc("int_payroll_events__payroll_cycle_prm") }}
+
+      - name: payroll_cycle_pim
+        description: |
+          {{ doc("int_payroll_events__payroll_cycle_pim") }}          

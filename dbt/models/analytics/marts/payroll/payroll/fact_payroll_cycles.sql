@@ -305,6 +305,8 @@ final as (
         pe.cycle_type,
         pe.experience_type,
         pe.payroll_event_type,
+        pe.payroll_cycle_prm,
+        pe.payroll_cycle_pim,
         gll.type as gl_log_type,
         calendar_comparison.payroll_submission_status,
         calendar_comparison.payroll_publishing_status,

@@ -223,6 +223,33 @@ alivere_screening as (
             on a.legal_entity_id = f.legal_entity_id
 ),
 
+/* int_entity_assignments is the model to identify the PRMs and PIMs at entity level for GP entities */
+entity_assignments as (
+    select distinct
+        ea.legal_entity_id,
+        ea.assigned_role,
+        listagg(distinct u.email, ' | ') within group (order by u.email) over (partition by ea.legal_entity_id, ea.assigned_role) as list_emails
+    from {{ ref('int_entity_assignments') }} as ea
+        left join {{ ref('stg_deel_public__admin_profile') }} as ap -- to get user IDs
+            on ea.admin_profile_id = ap.admin_profile_id
+        left join {{ ref('stg_deel_public__users') }} as u
+            on ap.user_id = u.user_id
+),
+
+/* getting the CFM assigned to each country. The CFM for an specific entity will be the CFM of the entity's country  */
+country_cfms as (
+    select
+        ca.country_code,
+        listagg(distinct u.email, ' | ') within group (order by u.email) as country_cfm
+    from {{ ref('int_country_assignments') }} as ca
+        left join {{ ref('stg_deel_public__admin_profile') }} as ap -- to get user IDs
+            on ca.admin_profile_id = ap.admin_profile_id
+        left join {{ ref('stg_deel_public__users') }} as u
+            on ap.user_id = u.user_id
+    where ca.assigned_role in ('CFM', 'CFM Backup', 'CFM Regional Controller', 'CFM Team Lead')
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -238,6 +265,9 @@ final as (
         entities.payment_method,
         icp.name as icp_name,
         alivere.status as alivere_screening_status,
+        entity_prm.list_emails as entity_prm,
+        entity_pim.list_emails as entity_pim,
+        country_cfms.country_cfm,
 
         -- Booleans
         gp_pricing.legal_entity_id is not null as has_pricing_set,
@@ -408,6 +438,20 @@ final as (
             on entities.organization_id = gain.organization_id
         left join alivere_screening as alivere
             on settings.payroll_legal_entity_id = alivere.legal_entity_id
+
+        /* adding list as string of PRM and PIMs assigned to GP entities */
+        left join entity_assignments as entity_prm
+            on
+                settings.payroll_legal_entity_id = entity_prm.legal_entity_id
+                and entity_prm.assigned_role = 'PRM'
+        left join entity_assignments as entity_pim
+            on
+                settings.payroll_legal_entity_id = entity_pim.legal_entity_id
+                and entity_pim.assigned_role = 'PIM'
+
+        /* adding list as string of CFMs assigned to GP entity's country */
+        left join country_cfms
+            on entities.country_code = country_cfms.country_code
 )
 
 select * exclude row_num

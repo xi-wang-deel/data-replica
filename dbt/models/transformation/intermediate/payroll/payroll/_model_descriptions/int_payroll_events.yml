@@ -130,4 +130,12 @@ models:
 
       - name: cycle_closed_at
         description: |
-          {{ doc("int_payroll_events__payroll_cycle_closed_at") }}    
+          {{ doc("int_payroll_events__payroll_cycle_closed_at") }}
+
+      - name: payroll_cycle_prm
+        description: |
+          {{ doc("int_payroll_events__payroll_cycle_prm") }}
+
+      - name: payroll_cycle_pim
+        description: |
+          {{ doc("int_payroll_events__payroll_cycle_pim") }}

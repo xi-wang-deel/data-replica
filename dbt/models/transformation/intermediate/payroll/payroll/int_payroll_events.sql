@@ -17,6 +17,71 @@ with general_ledger_report as (
     group by payroll_event_id
 ),
 
+stg_payroll_event_steps as (
+    select
+        payroll_event_id,
+        user_id
+    from {{ ref('stg_deel_employment__payroll_event_steps') }}
+),
+
+stg_users as (
+    select
+        user_id,
+        email
+    from {{ ref('stg_deel_public__users') }}
+),
+
+/* int_country_assignments is the model to identify all PRMs and PIMs for EOR, GP and PEO */
+country_assignments as (
+    select
+        ca.assigned_role,
+        ca.country_code,
+        ap.user_id
+    from {{ ref('int_country_assignments') }} as ca
+        left join {{ ref('stg_deel_public__admin_profile') }} as ap -- to get user IDs
+            on ca.admin_profile_id = ap.admin_profile_id
+),
+
+/* getting the full list of PRMs */
+assigned_prms as (
+    select distinct user_id
+    from country_assignments
+    where assigned_role in ('PRM', 'PRM Backup', 'PRM PEO', 'PYG PRM')
+),
+
+/* getting the full list of PIMs */
+assigned_pims as (
+    select distinct user_id
+    from country_assignments
+    where assigned_role in ('PIM', 'PIM Backup', 'PIM Team Lead')
+),
+
+/* identifying the PRMs that had action in payroll cycle */
+cycle_steps_prm_users as (
+    select
+        pes.payroll_event_id,
+        listagg(distinct u.email, ' | ') within group (order by u.email) as payroll_cycle_prm
+    from stg_payroll_event_steps as pes
+        inner join assigned_prms
+            on pes.user_id = assigned_prms.user_id
+        left join stg_users as u
+            on pes.user_id = u.user_id
+    group by pes.payroll_event_id
+),
+
+/* identifying the PIMs that had action in payroll cycle */
+cycle_steps_pim_users as (
+    select
+        pes.payroll_event_id,
+        listagg(distinct u.email, ' | ') within group (order by u.email) as payroll_cycle_pim
+    from stg_payroll_event_steps as pes
+        inner join assigned_pims
+            on pes.user_id = assigned_pims.user_id
+        left join stg_users as u
+            on pes.user_id = u.user_id
+    group by pes.payroll_event_id
+),
+
 final as (
     select
         -- IDs
@@ -40,6 +105,8 @@ final as (
         ps.cycle_type,
         pe.payroll_event_type,
         ps.experience_type,
+        cycle_steps_prm_users.payroll_cycle_prm,
+        cycle_steps_pim_users.payroll_cycle_pim,
 
         -- Numerics
         pe.payroll_current_version,
@@ -70,6 +137,10 @@ final as (
             on ps.payroll_legal_entity_id = le.legal_entity_id
         left join general_ledger_report as gl
             on pe.payroll_event_id = gl.payroll_event_id
+        left join cycle_steps_prm_users
+            on pe.payroll_event_id = cycle_steps_prm_users.payroll_event_id
+        left join cycle_steps_pim_users
+            on pe.payroll_event_id = cycle_steps_pim_users.payroll_event_id
 )
 
 select *
