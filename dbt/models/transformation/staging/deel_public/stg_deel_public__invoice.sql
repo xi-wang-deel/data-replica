@@ -38,7 +38,10 @@
     'client_balance',
     'internal',
     'fee_credits',
-    'bt_card'
+    'bt_card',
+    'adyen_card',
+    'alviere_ach',
+    'eor_funding_balance'
 ) %}
 
 {% set push_payment_methods = (
