@@ -52,6 +52,21 @@ view: rpt_paid_marketing_abm_performance {
     sql: ${salesforce_users.name} ;;
   }
 
+  dimension: salesforce_users_manager_name {
+    group_label: "Account Details"
+    label: "Account: Manager Name"
+    type: string
+    sql: ${salesforce_users.manager_name} ;;
+  }
+
+  dimension: salesforce_users_region {
+    group_label: "Account Details"
+    label: "Account: Region"
+    type: string
+    sql: ${salesforce_users.region} ;;
+  }
+
+
   dimension: account_name_merged {
     group_label: "Account Details"
     label: "Account: Name"
