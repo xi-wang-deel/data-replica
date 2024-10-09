@@ -236,7 +236,6 @@ explore: eor_contracts {
     , -contract_hourly_report.contract_id
     , -contract_invoice.contract_id
     , -contract_personal_information.contract_id
-    , -deposits.contract_id
     , -eor_benefit_revenues.contract_id
     , -eor_contract_statuses_history.contract_id
     , -eor_off_cycle_hourly_report.contract_id
@@ -250,7 +249,6 @@ explore: eor_contracts {
 
     , -eor_amendment_flows.eor_contract_id
     , -eor_sow.eor_contract_id
-    , -deposits.eor_contract_id
     , -employee_tax_documents.eor_contract_id
     , -eor_adjustment_requests.eor_contract_id
     , -eor_compliance_documents.eor_contract_id
@@ -671,18 +669,12 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.contract_id} = ${eor_benefit_revenues.contract_id} ;;
     relationship: one_to_many
   }
-  join: deposits { # to be replaced by contract_deposits
-    from: deposits
-    type: left_outer
-    sql_on: ${eor_contracts_base.eor_contract_id} = ${deposits.eor_contract_id} ;;
-    relationship: one_to_one
-  }
   join: contract_deposits {
     from: contract_deposits
     type: left_outer
     sql_on:
-      ${eor_contracts_base.eor_contract_id} = ${contract_deposits.contract_id}
-      and ${contract_deposits.type} = 'eor';;
+      ${eor_contracts_base.contract_id} = ${contract_deposits.contract_id}
+      and ${contract_deposits.type} = 'eor' ;;
     relationship: one_to_one
   }
   join: simplesat_hrx_nps_surveys {

@@ -240,8 +240,6 @@ explore: dim_contracts {
     -contract_personal_information.contract_id,
     -contract_personal_information.contract_type,
     -contract_personal_information.job_title,
-    -deposits.contract_id,
-    -deposits.eor_contract_id,
     -fact_ba_change_report.contract_id,
     -fact_ba_change_report.contract_oid,
     -fact_ba_change_report.contract_type,
@@ -316,11 +314,12 @@ explore: dim_contracts {
     sql_on: ${dim_contracts.organization_id} =  ${fact_saas_fees.organization_id}
       or ${dim_contracts.team_id} =  ${fact_saas_fees.team_id};;
   }
-  join: deposits {
-    from: deposits
+  join: contract_deposits {
+    from: contract_deposits
     type: left_outer
+    sql_on:
+      ${dim_contracts.contract_id} = ${contract_deposits.contract_id};;
     relationship: one_to_one
-    sql_on: ${dim_contracts.contract_id} = ${deposits.contract_id} ;;
   }
   join: i9_sections_1 {
     from: i9_sections_1
