@@ -1358,6 +1358,19 @@ explore: organization_2fa_enforcements {
   from: fact_organization_2fa_enforcements
 }
 
+explore: fact_user_daily {
+  label: "User Daily"
+  view_label: "User Daily"
+  description: "Table that contains daily information about users."
+
+  join: dim_profile {
+    view_label: "Profile Type"
+    relationship: many_to_one
+    fields: [dim_profile.profile_type]
+    sql_on: ${fact_user_daily.user_id} = ${dim_profile.users_id} ;;
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
