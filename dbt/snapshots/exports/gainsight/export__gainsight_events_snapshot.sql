@@ -11,11 +11,11 @@
 }}
 
     with list_of_main_poc as ( -- pulling a list of all main client POCs
-        select distinct
-            profile_id -- distinct POC profile_id, not tied to the organization
+        select distinct profile_id
+        -- distinct POC profile_id, not tied to the organization
         from {{ ref('stg_deel_public__organization_main_pocs') }}
     ),
-    
+
     eor_terminations as (
         select
             fc.organization_id,
@@ -51,12 +51,12 @@
             eor.is_addressable,
             eor.contract_oid,
             eor.request_step__reason
-        from 
+        from
             eor_terminations as eor
             inner join list_of_main_poc as poc
                 on eor.requester_id = poc.profile_id
         where lower(eor.status) != 'cancelled'
-        qualify row_number() over(partition by eor.requester_id order by eor.created_at asc) = 1
+        qualify row_number() over (partition by eor.requester_id order by eor.created_at asc) = 1
     ),
 
     ic_terminations as (
@@ -73,8 +73,9 @@
             is_shielded,
             termination_created_at as created_at
         from {{ ref('int_contracts') }}
-        where contract_type_main = 'ic'
-        and termination_id is not null
+        where
+            contract_type_main = 'ic'
+            and termination_id is not null
 
     ),
 
@@ -160,26 +161,26 @@
             eor.tech_id,
             eor.contract_oid,
             eor.created_at
-        from 
+        from
             eor_signed as eor
             inner join list_of_main_poc as poc
                 on eor.creator_profile_id = poc.profile_id
-        qualify row_number() over(partition by eor.creator_profile_id order by eor.created_at asc) = 1
+        qualify row_number() over (partition by eor.creator_profile_id order by eor.created_at asc) = 1
     ),
 
-   peo_first_time_contract_creation_by_poc as ( -- pulling the first time a main client POC has submitted a contract creation for PEO
+    peo_first_time_contract_creation_by_poc as ( -- pulling the first time a main client POC has submitted a contract creation for PEO
         select
             peo.organization_id,
             peo.creator_profile_id as profile_id,
             peo.contract_id as tech_id,
             peo.contract_oid,
             peo.created_at
-        from 
+        from
             {{ ref('int_contracts') }} as peo
             inner join list_of_main_poc as poc
                 on peo.creator_profile_id = poc.profile_id
         where lower(peo.contract_type_main) = 'peo'
-        qualify row_number() over(partition by peo.creator_profile_id order by peo.created_at asc) = 1
+        qualify row_number() over (partition by peo.creator_profile_id order by peo.created_at asc) = 1
     ),
 
     employee_agreement as (
@@ -208,7 +209,7 @@
     organization_churn_and_return as (
         select distinct
             organization_id,
-            (replace(analysed_month,'-') || organization_id)::int as tech_id, -- due to snapshot having tech id as int, we utilize this field as a unique identifier
+            (replace(analysed_month, '-') || organization_id)::int as tech_id, -- due to snapshot having tech id as int, we utilize this field as a unique identifier
             analysed_month,
             organization_activity_type,
             prev_org_churn_month
@@ -290,15 +291,15 @@
         select
             organization_id,
             profile_id,
-            (profile_id || replace(event_at::date,'-'))::int as tech_id,
+            (profile_id || replace(to_char(event_at, 'MI:SS:FF3'), ':'))::int as tech_id,
             event_at::date as event_date,
             count(*) as num_of_downloads,
             max(event_at::timestamp_tz) as timestamp
         from {{ ref('int_amplitude_events') }}
-        where 
+        where
             lower(event_type) in ('gp payment - download', 'gp reports - download', 'gp payroll - download report')
             and is_deel_internal = false
-            and event_at::date < current_date -- look into complete days
+            and event_at::date = current_date - interval '1 day' -- look into previous complete day
         group by all
 
     ),
@@ -306,7 +307,7 @@
     gp_pending_deactivation as (
         select
             organization_id,
-            (organization_id || replace(gp_hard_churn_date,'-'))::int as tech_id,
+            (organization_id || replace(gp_hard_churn_date, '-'))::int as tech_id,
             gp_hard_churn_date,
             payroll_legal_entity_id,
             legal_entity_name,
@@ -329,7 +330,7 @@
             profile_id,
             question,
             answer,
-            feedback_score,
+            feedback_score
         from {{ ref('fact_deel_ai_conversations') }}
         where
             organization_id != 0 -- the 0 is generally for workers we only need clients 
@@ -341,7 +342,7 @@
     client_moving_to_own_entity as (
         select
             organization_id,
-            (organization_id || replace(created_at::date,'-'))::int as tech_id,
+            (organization_id || replace(created_at::date, '-'))::int as tech_id,
             signal_id,
             signal_name,
             unit_details as contract_oid_list,
@@ -453,7 +454,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
-            NULL as events_count,
+            null as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -475,7 +476,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
-            NULL as events_count,
+            null as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -497,7 +498,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
-            NULL as events_count,
+            null as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -518,7 +519,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
-            NULL as events_count,
+            null as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -539,7 +540,7 @@
             et.organization_id,
             et.profile_id,
             et.tech_id,
-            NULL as events_count,
+            null as events_count,
             'https://admin.deel.network/eor/termination_v3/' || et.tech_id || '/requested' as admin_link,
             object_construct(
                 'Date Requested', et.created_at::date,
@@ -560,7 +561,7 @@
             ea.organization_id,
             ea.client_profile_id as profile_id,
             ea.tech_id,
-            NULL as events_count,
+            null as events_count,
             'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
             object_construct(
                 'Document Type', ea.document_type,
@@ -582,7 +583,7 @@
             ea.organization_id,
             ea.client_profile_id as profile_id,
             ea.tech_id,
-            NULL as events_count,
+            null as events_count,
             'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
             object_construct(
                 'Document Type', ea.document_type,
@@ -604,7 +605,7 @@
             ea.organization_id,
             ea.client_profile_id as profile_id,
             ea.tech_id,
-            NULL as events_count,
+            null as events_count,
             'https://admin.deel.network/eor/' || ea.tech_id || '/amendment' as admin_link,
             object_construct(
                 'Document Type', ea.document_type,
