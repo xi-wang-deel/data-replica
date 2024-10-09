@@ -1,12 +1,92 @@
-from airflow.models import Variable
-from deel_custom_packages.utils.snowflake_utils import execute_query
-import logging
 import json
-import time
+import logging
 import os
+import time
+from airflow.models import Variable
+from urllib.parse import urlparse
+from deel_custom_packages.utils.snowflake_utils import execute_query
 
 
 log = logging.getLogger("airflow.task")
+
+
+def re_create_stages(destination_db, all_stages):
+    """
+    Generate SQL statements to re-create Prod stages in the development db and update the stages
+    to point to its corresponding url, in the dev s3 buckets.
+
+    Parameters:
+        destination_db (str): The destination database to create the stages in.
+        all_stages (List[Dict[str, str]]): List of dictionaries containing information about the stages to be re-created
+            Each dictionary should have the following keys:
+                - STAGE_CATALOG
+                - STAGE_SCHEMA
+                - STAGE_NAME
+                - STAGE_URL
+
+    Returns:
+        List[str]: List of SQL statements to re-create the stages in the destination db.
+    """
+    log.info("Generating Stage re-creation scripts.")
+    clone_sql = "CREATE OR REPLACE STAGE {dev_stage_name} CLONE {source_stage};"
+    alter_stage_sql = "alter stage {dev_stage_name} set storage_integration = S3_DEEL_DATA_INTEG_DEV, url = '{url}';"
+    all_sql = []
+    for stage in all_stages:
+        source_stage = ".".join(
+            [stage["STAGE_CATALOG"], stage["STAGE_SCHEMA"], stage["STAGE_NAME"]]
+        )
+        dev_stage_name = ".".join(
+            [destination_db, stage["STAGE_SCHEMA"], stage["STAGE_NAME"]]
+        )
+        url = stage["STAGE_URL"].replace(
+            urlparse(stage["STAGE_URL"]).netloc,
+            urlparse(stage["STAGE_URL"]).netloc + "-dev",
+        )
+        all_sql.append(
+            clone_sql.format(dev_stage_name=dev_stage_name, source_stage=source_stage)
+        )
+        all_sql.append(alter_stage_sql.format(dev_stage_name=dev_stage_name, url=url))
+
+    return all_sql
+
+
+def create_dev_stages(db, destination_db=None):
+    """
+    Generate the necessary SQL statements to create the Prod stages in the specified dev database.
+
+    Parameters:
+        db (str): The source database to create the stages in.
+        destination_db (str, optional): The destination database to create the stages in.
+            If not specified, will be 'dev_' + db.
+
+    Returns:
+        str: The SQL statements to create the stages in the destination db.
+    """
+    if not destination_db:
+        destination_db = "dev_" + db
+
+    # dev_db = "dev_raw"
+    sql = f"""select STAGE_CATALOG, STAGE_SCHEMA,STAGE_NAME,STAGE_URL, STORAGE_INTEGRATION
+    from snowflake.account_usage.stages
+    where deleted is null
+    and storage_integration = 'S3_DEEL_DATA_INTEG'
+    and lower(stage_catalog) = '{db}'
+    """
+    all_stages = execute_query(sql, returns_results=True)
+    if not all_stages:
+        log.info("No stages to re-create.")
+        return ""
+
+    schemas = {
+        f"CREATE SCHEMA IF NOT EXISTS {destination_db}.{schema['STAGE_SCHEMA']};"
+        for schema in all_stages
+    }
+    final_sql = "\n".join(schemas)
+    stages_sql = re_create_stages(
+        destination_db=destination_db,
+        all_stages=all_stages,
+    )
+    return final_sql + "\n" + "\n".join(stages_sql)
 
 
 def get_individual_dev_environment_prefixes(db_list: list, **ti):
@@ -90,6 +170,11 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         grant ownership on future views in database IDENTIFIER($dev_env) to role {role};
     """
 
+    # Platform developer should be the owner of every stage.
+    # No need to add create stage for now as it developer owns the schemas.
+    stage_grants = """
+        grant ownership on all stages in database IDENTIFIER($dev_env) to role PLATFORM_DEVELOPER revoke current grants;
+    """
     reporter_grants = """
         grant usage on database IDENTIFIER($dev_env) to role {role};
 
@@ -110,6 +195,7 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         create database if not exists IDENTIFIER($dev_env);
         grant ownership on database IDENTIFIER($dev_env) to role cloner revoke current grants;
         grant ownership on all schemas in database IDENTIFIER($dev_env) to role cloner revoke current grants;
+        grant ownership on all stages in database IDENTIFIER($dev_env) to role cloner revoke current grants;
         create schema if not exists IDENTIFIER($api_schema) clone {db}.api;
     """
 
@@ -146,11 +232,16 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
         row["PREFIX"].strip().lower() for row in people_analytics_qry_res
     ]
 
-    # TODO: Review this, Reporter has permisisons on all DEV_ dbs. Should this happen?
     sql = set_vars
     if db.lower() == "raw" and original_prefix == "dev":
-        sql += dev_stage + developer_grants
-    elif db.lower() in ("transformation", "outbound_integrations", "data_science", "customer_analytics_reporting"):
+        stages_creation_script = create_dev_stages(db, destination_db=dev_env_name)
+        sql += dev_stage + stages_creation_script + developer_grants + stage_grants
+    elif db.lower() in (
+        "transformation",
+        "outbound_integrations",
+        "data_science",
+        "customer_analytics_reporting",
+    ):
         sql += clone_sql + developer_grants
     # granting select on all tables for the people_analytics_reader for access from Looker.
     elif db.lower() == "people_analytics":
