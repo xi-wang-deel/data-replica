@@ -142,8 +142,7 @@ quote_status_changes as (
         auto_approver,
         last_value(
             dealhub_workflow_status) over (partition by quote_id order by dealhub_workflow_status_changed_at
-        ) as final_quote_approval_status,
-        is_auto_approved
+        ) as final_quote_approval_status
     from dealhub_workflows
 ),
 
@@ -157,8 +156,7 @@ quote_approvals as (
         last_quote_approver,
         first_quote_approval_reason,
         last_quote_approval_reason,
-        max(auto_approver) as auto_approver,
-        max(case when final_quote_approval_status = 'APPROVED' then is_auto_approved end) as has_auto_approved_quote
+        max(auto_approver) as auto_approver
     from quote_status_changes
     group by all
 ),
@@ -281,6 +279,7 @@ final as (
         quotes.opportunity_id is not null as has_quote,
         quote_approvals.final_quote_approval_status = 'APPROVED' as has_approved_quote,
         datediff(seconds, quote_approvals.first_quote_approval_at, quote_approvals.last_quote_approval_at) < 60 as has_auto_approved_quote,
+        quotes.is_syncing as has_syncing_quote,
 
         -- Dates
         opportunities.first_demo_date,
@@ -323,7 +322,9 @@ final as (
                 and opportunities.is_big_deal_size = sqo_to_closed_won.is_big_deal_size
                 and opportunities.is_new_business = sqo_to_closed_won.is_new_business
         left join quotes
-            on opportunities.opportunity_id = quotes.opportunity_id
+            on
+                opportunities.opportunity_id = quotes.opportunity_id
+                and quotes.is_syncing
         left join quote_approvals
             on quotes.quote_id = quote_approvals.quote_id
 )

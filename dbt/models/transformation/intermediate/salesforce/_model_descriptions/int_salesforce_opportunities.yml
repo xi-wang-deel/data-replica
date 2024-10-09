@@ -234,3 +234,7 @@ models:
       - name: quote_last_modified_at
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_last_modified_at") }}
+
+      - name: has_syncing_quote
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__is_syncing") }}

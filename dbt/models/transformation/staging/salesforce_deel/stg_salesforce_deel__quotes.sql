@@ -27,6 +27,9 @@ with final as (
         -- Numerics
         discount as quote_discount,
 
+        -- Booleans
+        is_syncing,
+
         -- Dates
         start_date_c as quote_start_date,
         end_date_c as quote_end_date,
@@ -36,7 +39,7 @@ with final as (
         last_modified_date as quote_last_modified_at
 
     from {{ source('salesforce', 'quote') }}
-    where is_deleted = false and is_syncing = true
+    where is_deleted = false
 )
 
 select * from final

@@ -67,3 +67,8 @@ Time when the quote was created
 {% docs stg_salesforce_deel_quotes__quote_last_modified_at %}
 Time when the quote was last modified
 {% enddocs %}
+
+{% docs stg_salesforce_deel_quotes__is_syncing %}
+Matches the value of is_syncing in Salesforce.Quote for the relevant quote
+{% enddocs %}
+

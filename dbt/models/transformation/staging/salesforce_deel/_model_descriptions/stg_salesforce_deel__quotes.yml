@@ -13,13 +13,13 @@ models:
       - name: quote_id
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_id") }}
+        data_tests:
+          - unique
+          - not_null
 
       - name: opportunity_id
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
-        data_tests:
-          - unique
-          - not_null
 
       - name: quote_status
         description: |
@@ -64,3 +64,7 @@ models:
       - name: quote_last_modified_at
         description: |
           {{ doc("stg_salesforce_deel_quotes__quote_last_modified_at") }}
+
+      - name: is_syncing
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__is_syncing") }}

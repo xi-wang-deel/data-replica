@@ -20,8 +20,8 @@ with final as (
         deal_hub_status_c as dealhub_workflow_status,
         split_part(deal_hub_comment_c, 'Quote was approved by ', 2) as auto_approver,
 
-        -- Booleans
-        dealhub_workflow_comment like '%automatically approved%' as is_auto_approved,
+        -- Numerics
+        deal_hub_step_c as dealhub_workflow_step,
 
         -- Timestamps
         created_date as dealhub_workflow_created_at,

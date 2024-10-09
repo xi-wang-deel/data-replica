@@ -1,0 +1,120 @@
+version: 2
+
+models:
+  - name: salesforce_quotes
+    config:
+      group: marketing
+    description: |
+
+      Analytics model with information about quotes and approval workflows, the grain being dealhub_workflow_id (
+      i.e. one row per approval workflow). A quote can have multiple workflows but not all quotes need an approval, 
+      so dealhub_workflow_id can be null. More info about the approval process can be found here:
+      
+      https://wiki.deel.network/i/13951
+
+    columns:
+      - name: quote_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_id") }}
+        data_tests:
+          - not_null
+
+      - name: dealhub_workflow_id
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_id") }}
+        data_tests:
+          - unique
+
+      - name: dealhub_workflow_user_id
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_user_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+
+      - name: quote_status
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_status") }}     
+
+      - name: quote_agreement_term
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_agreement_term") }}   
+
+      - name: discount_justification
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__discount_justification") }}     
+
+      - name: discount_rationale
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__discount_rationale") }} 
+
+      - name: deal_type
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__deal_type") }}
+
+      - name: quote_payment_frequency
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_frequency") }}     
+
+      - name: quote_payment_term
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_payment_term") }}    
+
+      - name: quote_discount
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_discount") }} 
+
+      - name: quote_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_owner_id") }} 
+
+      - name: quote_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_created_at") }} 
+
+      - name: quote_last_modified_at
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__quote_last_modified_at") }}
+
+      - name: is_syncing
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__is_syncing") }}
+
+
+
+      - name: dealhub_workflow_user_name
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_user_name") }}
+
+      - name: dealhub_workflow_comment
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_comment") }}
+
+      - name: dealhub_workflow_reasons
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_reasons") }}
+
+      - name: dealhub_workflow_status
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_status") }}
+
+      - name: quote_auto_approver
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__quote_auto_approver") }}
+
+      - name: is_auto_approved
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__is_auto_approved") }}
+
+      - name: dealhub_workflow_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_created_at") }}
+
+      - name: dealhub_workflow_status_changed_at
+        description: |
+          {{ doc("stg_salesforce_deel_deal_hub_quote_workflows__dealhub_workflow_status_changed_at") }}
+
+      - name: has_auto_approved_workflow
+        description: |
+          {{ doc("int_salesforce_quotes_has_auto_approved_workflow") }}
