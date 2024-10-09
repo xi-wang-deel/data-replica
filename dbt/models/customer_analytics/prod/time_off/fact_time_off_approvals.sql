@@ -1,0 +1,57 @@
+-- fact_time_off_approvals.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
+    schema = 'ddd_time_off',
+    tags = ['ddd'],
+    )
+}}
+
+with time_off_approvals as (
+    select
+        time_off_approval_id,
+        time_off_id,
+        reviewer_profile_id,
+        approval_status,
+        comment as approval_comment,
+        iff(approval_status = 'APPROVED', updated_at, null) as approved_at,
+        updated_at,
+        created_at
+    from {{ ref('stg_deel_time_off__time_off_approvals') }}
+),
+
+time_off_profiles as (
+    select
+        time_off_profile_id,
+        hris_profile_id
+    from {{ ref('stg_deel_time_off__profiles') }}
+),
+
+hris_profiles as (
+    select
+        hris_profile_id,
+        hris_profile_oid
+    from {{ ref('stg_deel_public__hris_profiles') }}
+),
+
+final as (
+    select
+        approvals.time_off_approval_id,
+        approvals.time_off_id,
+        reviewer_hris.hris_profile_id as reviewer_hris_profile_id,
+        approvals.approval_status,
+        approvals.approval_comment,
+        approvals.approved_at,
+        approvals.updated_at,
+        approvals.created_at
+    from time_off_approvals as approvals
+        left join time_off_profiles as reviewer
+            on approvals.reviewer_profile_id = reviewer.time_off_profile_id
+        left join hris_profiles as reviewer_hris
+            on reviewer.hris_profile_id = reviewer_hris.hris_profile_oid
+)
+
+select *
+from final

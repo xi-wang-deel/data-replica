@@ -4,7 +4,7 @@
   config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
-    schema = 'ddd_people',
+    schema = 'ddd_time_off',
     tags = ['ddd'],
     )
 }}
@@ -33,10 +33,10 @@ time_off_approval_base as (
     select
         time_off_id,
         time_off_approval_id,
-        reviewer_profile_id,
+        reviewer_hris_profile_id,
         approval_status,
-        iff(approval_status = 'APPROVED', updated_at, null) as approved_at
-    from {{ ref('stg_deel_time_off__time_off_approvals') }}
+        approved_at
+    from {{ ref('fact_time_off_approvals') }}
 ),
 
 time_off_approval_object as (
@@ -45,7 +45,7 @@ time_off_approval_object as (
         array_agg(
             object_construct(
                 'time_off_approval_id', time_off_approval_id,
-                'reviewer_profile_id', reviewer_profile_id,
+                'reviewer_hris_profile_id', reviewer_hris_profile_id,
                 'approval_status', approval_status,
                 'approved_at', approved_at
             )
