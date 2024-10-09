@@ -87,6 +87,24 @@ view: salesforce_referrals {
     description: "Stage the referral is in"
   }
 
+  dimension: status {
+    type: string
+    sql: ${TABLE}.status ;;
+    description: "Status of the referral"
+  }
+
+  dimension: call_result {
+    type: string
+    sql: ${TABLE}.call_result ;;
+    description: "Result of the call"
+  }
+
+  dimension: reason {
+    type: string
+    sql: ${TABLE}.reason ;;
+    description: "Reason of the result"
+  }
+
   dimension_group: referral_created_at {
     type: time
     timeframes: [
