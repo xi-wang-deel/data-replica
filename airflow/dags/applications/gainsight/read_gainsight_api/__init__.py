@@ -107,7 +107,7 @@ def main():
                     SnowflakeOperator(
                         task_id="stage",
                         snowflake_conn_id="snowflake_load_conn",
-                        sql=f"""{{{{ task_instance.xcom_pull(task_ids='{endpoint}.fetch') }}}}""",
+                        sql=sql_command,
                     ).execute(context)
                 else:
                     logger.info("There is no data coming from Gainsight API to process. Skiping Snowflake load.")
