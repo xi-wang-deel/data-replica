@@ -59,6 +59,13 @@ TABLES_TO_EXPORT = {
         "file_format": "json_format",
         "compression": "None",
     },
+    "ic_forecast_model_output_daily_payout_full": {
+        "s3_path": "external_data/ic_payout_forecast",
+        "is_delta": False,
+        "add_date_folder": True,  # adds a date folder to the s3 path (YYYYMMDD)
+        "file_format": "json_format",
+        "compression": "None",
+    }
 }
 
 # TODO: Check possibility of sending file compressed. if so, create a new SF Stage.
@@ -90,21 +97,21 @@ def extract_delta(start_date, end_date, table_name, file_size=10485760, **contex
         )
         dbt_cmd = f"dbt run --vars '{dbt_vars}' -m {table_name}"
         # TODO: When revamping this, remove that '.csv' at the end of the string.
-        csv_file_name = f"{table_name}_{start_date.replace('-','')}.csv"
+        csv_file_name = f"{table_name}_{start_date.replace('-', '')}.csv"
     else:
         dbt_cmd = f"dbt run -s {table_name}"
         csv_file_name = f"{table_name}"
 
     # max file size = 100 MB
     if add_date_folder:
-        s3_path = f"{s3_path}/{start_date.replace('-','')}"
+        s3_path = f"{s3_path}/{start_date.replace('-', '')}"
 
     unload_sql = f"""
         USE SCHEMA {raw_db}.API;
         COPY INTO @S3_STAGE_LOOKER_EXPORTS/{s3_path}/{csv_file_name}
         from {outbound_integrations_db}.dbt_s3_unload.{table_name}
         FILE_FORMAT = (FORMAT_NAME = '{file_format}'
-                      {f'COMPRESSION = {compression}' if compression else '' } )
+                      {f'COMPRESSION = {compression}' if compression else ''} )
         OVERWRITE = TRUE
         HEADER = {'TRUE' if 'csv' in file_format.lower() else 'FALSE'}
         max_file_size={file_size};
