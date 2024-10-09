@@ -1106,6 +1106,17 @@ explore: rpt_payroll_cycle_quality_framework {
             ]
   }
 
+  join: dim_organization {
+    view_label: "Organizations"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id} ;;
+    fields: [
+      dim_organization.csm_id,
+      dim_organization.csm_email
+    ]
+  }
+
 }
 
 explore: fact_pcc_tasks {
