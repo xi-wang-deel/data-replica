@@ -7,7 +7,7 @@
   )
 }}
 
-with final as (
+with stg_capterra as (
     select
         date as traffic_date,
         location as country_name,
@@ -33,6 +33,8 @@ with final as (
             when category_name = 'Attendance Tracking' then 'ww_acq_prosp_cpt_reviewsites_attendancetracking-capterra-_hr_all'
             when category_name = 'Employee Engagement' then 'ww_acq_prosp_cpt_reviewsites_employeeengagement-capterra-_hr-eng_all'
             when category_name = 'Performance Management' then 'ww_acq_prosp_cpt_reviewsites_perfmgmt-capterra-_hr-eng_all'
+            when category_name = 'Performance Management System' then 'ww_acq_prosp_cpt_reviewsites_perfmgmt-capterra-_hr-eng_all'
+            when category_name = 'PEO' then 'ww_acq_prosp_cpt_reviewsites_peosoftware-capterra-_us-peo_all'
         end as campaign_name,
         case
             when category_name = 'Benefits Administration' then 'acq__reviewsites_mainprofile-benefitsadmin-capterra_en'
@@ -56,11 +58,26 @@ with final as (
             when category_name = 'Attendance Tracking' then 'acq_hr_reviewsites_mainprofile-attendancetracking-capterra_en'
             when category_name = 'Employee Engagement' then 'acq_hr-eng_reviewsites_mainprofile-employeeengagement-capterra_en'
             when category_name = 'Performance Management' then 'acq_hr-eng_reviewsites_mainprofile-perfmgmt-capterra_en'
+            when category_name = 'Performance Management System' then 'acq_hr-eng_reviewsites_mainprofile-perfmgmt-capterra_en'
+            when category_name = 'PEO' then 'acq_us-peo_reviewsites_mainprofile-peosoftware-capterra_en'
         end as ad_name,
-        clicks as num_clicks,
-        impressions as num_impressions,
-        spend as cost
+        sum(clicks) as num_clicks,
+        sum(impressions) as num_impressions,
+        sum(spend) as cost
     from {{ source('funnel__nig9bo63rtl_nmjzfyy', 'capterra') }}
+    group by all
+),
+
+final as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['traffic_date',
+                                    'country_name',
+                                    'campaign_name',
+                                    'ad_name'
+                                    ]
+                                      ) }} as unique_key,
+        *
+    from stg_capterra
 )
 
 select * from final
