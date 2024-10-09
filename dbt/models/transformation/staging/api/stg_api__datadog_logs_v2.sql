@@ -53,7 +53,7 @@ final as (
 
         -- Numerics
         response['status']::number as status_code,
-        request:body:data:amount::float as resource_amount,
+        try_to_double(request['body']['data']['amount']::string) as resource_amount,
         request['body']['data']['quantity']::float as resource_quantity,
 
         -- Booleans
