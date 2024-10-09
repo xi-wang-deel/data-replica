@@ -1,0 +1,105 @@
+view: wallets {
+  sql_table_name:
+  -- if dev -- dev_analytics.payments.wallets
+  -- if prod -- analytics.payments.wallets
+  ;;
+
+  ##################
+  #---VIEW ADMIN---#
+  ##################
+
+  ## Owner: Marc Ballbé
+  ## Created date: 2024-10-09
+  ## Updated date: 2024-10-09
+  ## Description: One row of data illustrates "account" like data. Account id, provider and so on. This can be connected to wallet transactions for more data on individual transactions
+
+  ##################
+  #---DIMENSIONS---#
+  ##################
+
+  dimension: wallet_id {
+    primary_key: yes
+    type: string
+    description: "Wallet ID"
+    sql: ${TABLE}."WALLET_ID" ;;
+  }
+
+  dimension: profile_id {
+    type: number
+    description: "Contractor's Profile ID"
+    sql: ${TABLE}."PROFILE_ID" ;;
+  }
+
+  dimension: account_id {
+    type: number
+    description: "Contractor's Account ID"
+    sql: ${TABLE}."ACCOUNT_ID" ;;
+  }
+
+  dimension: status {
+    type: string
+    description: "Status of the Wallet"
+    sql: ${TABLE}."STATUS" ;;
+  }
+
+  dimension: provider {
+    type: string
+    description: "Provider of the Wallet"
+    sql: ${TABLE}."PROVIDER" ;;
+  }
+
+  dimension: has_accepted_tnc {
+    label: "Has Accepted T&C"
+    type: yesno
+    description: "True if user has accepted Wallet's Terms and Conditions"
+    sql: ${TABLE}."HAS_ACCEPTED_TNC" ;;
+  }
+
+  dimension_group: created {
+    type: time
+    description: "Time when the wallet was created"
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."CREATED_AT" ;;
+  }
+
+  dimension_group: tnc_accepted {
+    label: "T&C Accepted"
+    description: "Time when the Terms and Contitions were accepted"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}."TNC_ACCEPTED_AT" ;;
+  }
+
+  ##################
+  #--- MEASURES ---#
+  ##################
+
+
+  measure: count_wallets {
+    type: count_distinct
+    description: "Count of distinct Wallet ID"
+    sql: ${wallet_id}  ;;
+    value_format_name: decimal_0
+  }
+
+  measure: count_users {
+    type: count_distinct
+    description: "Count of distinct Profile ID"
+    sql: ${profile_id}  ;;
+    value_format_name: decimal_0
+  }
+}

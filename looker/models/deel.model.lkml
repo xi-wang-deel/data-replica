@@ -2018,6 +2018,52 @@ explore: hris_and_gp_contract_amendments {
   view_label: "» HRIS and GP Contract Amendments"
 }
 
+explore: wallets {
+  view_label: "» Wallets"
+}
+
+explore: client_wallets {
+  view_label: "» Client Wallets"
+
+  join: dim_legal_entity {
+    view_label: "Legal Entity"
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${client_wallets.legal_entity_id};;
+    fields: [
+      dim_legal_entity.created_at_date,
+      dim_legal_entity.country_code,
+      dim_legal_entity.legal_entity_name,
+      dim_legal_entity.organization_id]
+    relationship: one_to_one
+  }
+
+  join: dim_organization {
+    view_label: "Organization"
+    sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id};;
+    fields: [
+      dim_organization.created_at_date,
+      dim_organization.organization_id,
+      dim_organization.company_name,
+      dim_organization.csm,
+      dim_organization.csm_email,
+      dim_organization.count_ic_contracts_active]
+    relationship: many_to_one
+  }
+
+  join: dim_contracts {
+    view_label: "Contracts"
+    sql_on: ${client_wallets.legal_entity_id} = ${dim_contracts.client_legal_entity_id}
+        and ${dim_contracts.contract_type_main} = 'ic' and ${dim_contracts.is_active_now};;
+    fields: [
+      dim_contracts.worker_profile_id,
+      dim_contracts.count,
+      dim_contracts.worker_email,
+      dim_contracts.worker_kyc,
+      dim_contracts.country,
+      dim_contracts.worker_tax_residence_country]
+    relationship: one_to_many
+  }
+}
+
 # VALUE FORMATS
 
 named_value_format: currency_value_format {
