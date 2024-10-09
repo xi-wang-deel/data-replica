@@ -9,6 +9,7 @@ include: "../views/dbt_contracts/base/contract_personal_information.view.lkml"
 include: "../views/dbt_deel_employment/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
+include: "../views/dbt_finance/*/*.view.lkml"
 include: "../views/dbt_mobility/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../models/eor.model.lkml"
@@ -670,10 +671,18 @@ explore: eor_contracts {
     sql_on: ${eor_contracts_base.contract_id} = ${eor_benefit_revenues.contract_id} ;;
     relationship: one_to_many
   }
-  join: deposits {
+  join: deposits { # to be replaced by contract_deposits
     from: deposits
     type: left_outer
     sql_on: ${eor_contracts_base.eor_contract_id} = ${deposits.eor_contract_id} ;;
+    relationship: one_to_one
+  }
+  join: contract_deposits {
+    from: contract_deposits
+    type: left_outer
+    sql_on:
+      ${eor_contracts_base.eor_contract_id} = ${contract_deposits.contract_id}
+      and ${contract_deposits.type} = 'eor';;
     relationship: one_to_one
   }
   join: simplesat_hrx_nps_surveys {

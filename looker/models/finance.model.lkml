@@ -5,6 +5,7 @@ include: "../views/dbt/*.view.lkml"
 include: "../views/dbt_postgres_rds/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt/dim_country.view.lkml"
+include: "../views/dbt_finance/base/contract_deposits.view.lkml"
 include: "../views/dbt_finance/base/contractor_withdrawals_fintech_margin.view.lkml"
 include: "../views/dbt_finance/base/contractor_balances_daily.view.lkml"
 include: "../views/dbt_finance/base/deposit_liabilities.view.lkml"
@@ -18,7 +19,7 @@ include: "../views/dbt_finance/base/rpt_fintech_revenue_monthly_org_contract.vie
 include: "../views/dbt_finance/base/rpt_fintech_revenue_monthly_rev_shift.view.lkml"
 include: "../views/dbt_finance/base/fintech_margin_all_payin.view.lkml"
 
-
+include: "../views/dbt_finance/refined/+contract_deposits.view.lkml"
 include: "../views/dbt_finance/refined/+contractor_withdrawals_fintech_margin.view.lkml"
 include: "../views/dbt_finance/refined/+contractor_balances_daily.view.lkml"
 include: "../views/dbt_finance/refined/+deposit_liabilities.view.lkml"
@@ -173,6 +174,11 @@ explore: rpt_fintech_revenue_monthly_rev_shift {
   view_label: "» Fintech Pay-in Revenue Shift"
 }
 
+explore: contract_deposits {
+  description: "A list of all deposits and refunds, for EOR, GP and SHIELD at the contract granularity"
+  label: "Finance | Contract Deposits"
+  view_label: "» Contract Deposits"
+}
 
 # VALUE FORMATS
 named_value_format: currency_value_format {
