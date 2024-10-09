@@ -97,7 +97,7 @@ On execution, all the columns except the <code>slack_user_id</code> are sent in 
 
 [//]: # (### send_query_results_loop)
 <details>
-<summary>3) <code>send_query_results_loop</code> Very similar to <code>send_query_results_loop</code> above, this type expects a <code>slack_users_column</code> and sends separate message for each user. This enables you to start individual slack threads for each user.
+<summary>3) <code>send_query_results_loop</code> Very similar to <code>send_query_results</code> above, this type expects a <code>slack_users_column</code> and sends separate message for each user. This enables you to start individual slack threads for each user.
 </summary><p></p>
 
 * Below is an example in which we have the confurations set to run the `send_query_results.sql` query and send the results with a message to channel `C06E8Q1SF1R`. 
@@ -121,9 +121,24 @@ On execution, two messages were sent, each tagging the user and attaching the da
 <br><br>
 </details>
 
+[//]: # (### send_query_results_dm)
+<details>
+<summary>4) <code>send_query_results_dm</code> This type of alert is exactly the same as <code>send_query_results_loop</code>. The only difference is, instead of sending the messages for each user in slack_user_id column, it sends each slack user a DM with their relevant data. For this reason, in this alert, we set <code>channel: None</code>. See the example below.
+<pre>
+    - name: test_send_query_results_dm
+      owner: data_platform
+      type: send_query_results_dm
+      schedule_interval: '@weekly'
+      channel: None
+      message: This is a test
+      query_path: alert_queries/examples/send_query_results_dm.sql
+      slack_users_column: slack_user_id
+</pre>
+There is less visibility with this type of alert, so make sure you really need to use it, and check the logs to see what happened when the alert runs.
+
 [//]: # (### query_output_to_message)
 <details>
-<summary>4) <code>query_output_to_message</code> This alert type will output a Slack message that contains <b>ONLY</b> the value of a SQL query output. No message is included, however you can dynamically send custom messaging through <code>SELECT</code> statements. <b>Click</b> for details on configuration and example uses in Slack.
+<summary>5) <code>query_output_to_message</code> This alert type will output a Slack message that contains <b>ONLY</b> the value of a SQL query output. No message is included, however you can dynamically send custom messaging through <code>SELECT</code> statements. <b>Click</b> for details on configuration and example uses in Slack.
 The framework expects a query with one column and any number of rows and it will send a message to the slack channel for each row.
 </summary><p></p>
 In the example below, we have an alert configured to send the output of the query. The message argument is left as an empty string, as the query output will represent the message.
