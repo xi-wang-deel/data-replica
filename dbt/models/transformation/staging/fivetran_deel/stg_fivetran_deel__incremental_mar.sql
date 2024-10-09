@@ -4,7 +4,7 @@
   config(
     materialized = 'view',
     schema = 'fivetran_deel',
-    tags = ['daily']
+    tags = ['fivetran']
   )
 }}
 

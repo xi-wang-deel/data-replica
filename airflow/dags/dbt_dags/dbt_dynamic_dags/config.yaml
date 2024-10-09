@@ -131,3 +131,10 @@
   description: "DAG to run the dbt_project evaluator package, as well as downstream tables with the dbt_project_evaluator tag. This DAG is scheudled to execute Weekly @ 8am UTC on Monday."
   dbt_models_tags: dbt_project_evaluator
   custom_dbt_command: "dbt --use-experimental-parser build -s package:dbt_project_evaluator tag:dbt_project_evaluator"
+
+- name: fivetran
+  owner: Data Platform
+  schedule_interval: "@daily"
+  description: "DAG for fivetran log tables"
+  dbt_models_tags: fivetran
+  connector_id: standstill_excepting
