@@ -34,7 +34,7 @@ def generate_slack_message(workflow: str, slack_user_id: str) -> dict:
             f"Hi <@{slack_user_id}>\n"
             f"You just {action} an Airflow infra change in this <{pr_link}|PR>.\n"
             f"Please restart Airflow {env} to test your changes. "
-            f"Ensure you select the latest S3file versions before restarting.\n"
+            f"Ensure you select the latest S3 file versions before restarting.\n"
             "cc: <!subteam^S06H6R3UG7K>"  # data_platform
         )
 

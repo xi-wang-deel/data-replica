@@ -11,7 +11,6 @@ jobs:
 
     runs-on: [ global-general ]
     env:
-      GITHUB_PULL_REQUEST: ${{ github.event.number }}
       SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: ${{ github.workspace }}/airflow/dags/dbt/rsa_dbt_enc_key.p8
       SNOWFLAKE_ANALYTICS_DB: ANALYTICS
       SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
@@ -49,6 +48,13 @@ jobs:
       # - name: sync
       #   run: |
       #     aws s3 sync scripts_etl_glue  s3://deel-data/deel-dataetl/scripts --exclude "*.sql" --exclude "*.ipynb"
+
+      - name: Get PR number
+        env:
+          GITHUB_TOKEN: ${{ env.DATA_PROD_DOPPLER_GITHUB_AUTH_TOKEN }}
+        run: |
+          GITHUB_PULL_REQUEST=$(echo "${{ github.event.head_commit.message }}" | awk -F"[\#)]" '{print $2}')
+          echo "GITHUB_PULL_REQUEST=$GITHUB_PULL_REQUEST" >> $GITHUB_ENV
 
       - name: Get changed files
         id: changed-files
