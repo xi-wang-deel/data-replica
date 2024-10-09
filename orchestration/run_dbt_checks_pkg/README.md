@@ -1,75 +1,112 @@
-# run_dbt_checks
+# `run_dbt_checks`
 
-**run_dbt_checks** is a Python CLI tool designed to run specified dbt checks on models within you project directory. It provides the ability to run all dbt CI tests or a specific test file, as well as customizable paths for the target dbt models.
+**`run_dbt_checks`** is a Python CLI tool designed to streamline and automate checks on your dbt models. It offers flexible options for running dbt parsing, validating model files, and executing tests across your project. 
 
-## Features
+## Key Features
 
-- Executes a dbt parse to ensure all models configurations are updated.
-- Collects all `.sql`, `.md`, and `.yml` files .
-- Run dbt checks with option to execute models within a specific path.
-- Runs dbt tests with option to execute all tests or a specific test file.
-- Provides colored console output for better visibility of test results.
-- Utilizes the `subprocess` module for running tests and parsing the dbt project.
-
+- **Automated `dbt parse`:** Ensures all model configurations are up-to-date.
+- **File Collection:** Automatically finds `.sql`, `.md`, and `.yml` files in the specified path or in the default `dbt/models/` directory.
+- **Selective Test Execution:** Run all tests, specific tests, or only tests for changed models.
+- **Colored Output:** Uses colored text to enhance readability of results.
+- **Git Integration:** Identifies changed models using Git commands for targeted testing.
+  
 ## Installation
 
-To install the package, from the root folder, run
+Make sure to set up the necessary Python environment and dependencies by running the following command from the project's root directory:
 
-   ```bash
-   pip install .
-   ```
-However, this is done as part of the `make venv-setup` command
+```bash
+make venv-setup
+```
+
+If you encounter any issues during installation, reach out to the @data-platform team for support.
 
 ## Usage
 
-Once installed, you can use the `run_dbt_checks` command from the `data/` directory in the command line.
-
-### Running the Command
+After setting up, run the command from the project's root directory (`data/`):
 
 ```bash
 run_dbt_checks [OPTIONS]
 ```
 
-### Options:
+### Command-Line Options:
 
-- **`-p, --dbt-models-path <path>`**  
-  Specifies the path to search for dbt model files. Defaults to `dbt/models/analytics/marts/data`.
+- **`-f, --dbt-filepath <path>`**  
+  Specifies the path where dbt models are located. Defaults to `dbt/models/analytics/marts/data`.
 
+  Example:
   ```bash
-  run_dbt_checks --dbt-models-path /path/to/models
+  run_dbt_checks --dbt-filepath /path/to/models
   ```
 
 - **`-t, --test-file <file>`**  
-  Specifies a specific test file to run. If provided, only this test will be executed.
+  Specifies a specific test file to execute. Only the given test will be run.
 
+  Example:
   ```bash
-  run_dbt_checks --test-file dbt_docs_test.py
+  run_dbt_checks --test-file dbt_test/dbt_docs_test.py
+  ```
+
+- **`-c, --changed-files`**  
+  Runs tests only on dbt models that have changed according to Git. Automatically fetches the list of changed files.
+
+  Example:
+  ```bash
+  run_dbt_checks --changed-files
+  ```
+
+- **`-l, --list-file <files>`**  
+  Provide a custom list of files to treat as changed files for testing. This allows you to specify dbt models even if they have not been modified according to Git.
+
+  Example:
+  ```bash
+  run_dbt_checks --list-file dbt/models/mymodel.sql dbt/models/othermodel.sql
+  ```
+
+- **`-p, --parse`**  
+  Runs `dbt parse` before executing any tests to ensure the project's model configurations are valid.
+
+  Example:
+  ```bash
+  run_dbt_checks --parse
+  ```
+
+- **`-s, --status <status>`**  
+  Specifies which test types to run. Options include:
+  - `all`: Runs all available tests (default).
+  - `active`: Runs only active tests.
+  - `disabled`: Runs disabled tests.
+  - `test`: Runs tests marked as "test".
+
+  Example:
+  ```bash
+  run_dbt_checks --status active
   ```
 
 ### Example Commands:
 
-1. **Run tests in the default path:**
+1. **Run all tests on the default dbt models path:**
    ```bash
    run_dbt_checks
    ```
 
-2. **Run tests in a specific directory:**
+2. **Run tests for a specific directory of dbt models:**
    ```bash
-   run_dbt_checks -p /path/to/models
+   run_dbt_checks --dbt-filepath dbt/models/analytics/marts/contracts
    ```
 
-3. **Run a specific test file:**
+3. **Run only tests for models that have changed:**
    ```bash
-   run_dbt_checks -t dbt_schema_test.py
+   run_dbt_checks --changed-files
    ```
 
-### How It Works
+4. **Run tests on a specific test file:**
+   ```bash
+   run_dbt_checks --test-file dbt_test/dbt_schema_test.py
+   ```
 
-1. **Collecting Model Files:**  
-   The tool traverses the specified directory to find all `.sql`, `.md`, and `.yml` files using the `get_all_files` function.
+## Exit Codes
 
-2. **Parsing the dbt Project:**  
-   Before running any tests, it executes the `dbt parse` command to check for issues in the dbt project.
+- **`0`**: All tests passed successfully.
+- **`1`**: One or more tests failed.
 
-3. **Running Tests:**  
-   It executes specified dbt test files on the collected model files using the `subprocess` module, capturing and displaying the results in colored output.
+Make sure to review the console output for details on any failed tests.

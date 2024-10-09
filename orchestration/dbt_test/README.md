@@ -141,6 +141,32 @@ Notes:
 * This test cannot be executed locally at the moment
 </details>
 
+<br>
+
+<details>
+<summary>The following checks are in <code>development</code></summary><p></p>
+
+<details>
+<summary> <code>test dbt file</code> | <a href ="https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/dbt_syntax_check.py"> dbt_syntax_check.py </a></a> </summary><p></p>
+
+This check is for validation SQL file syntax to ensure it meets certain standards and contains all needed arguments. 
+
+Below are the items we currently check for:
+1. Check if `schema` is present in the model config block
+2. Check if `materialized` is present in the model config block
+3. Check for double quotes in config/ref blocks 
+4. Validate `database` declaration based on directory 
+   1. the `analytics` directory requires the `SNOWFLAKE_ANALYTICS_DB` env variable 
+   2. the `reporting` directory requires the `SNOWFLAKE_ANALYTICS_DB` env variable 
+   3. the `data_science` directory requires the `SNOWFLAKE_DATA_SCIENCE_DB` env variable 
+   4. the `outbound_integrations` directory requires the `SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB` env variable 
+   5. the `people_analytics directory` new the `SNOWFLAKE_PEOPLE_ANALYTICS_DB` env variable 
+   6. the `transformation` directory new the `None`
+
+`</details>
+
+</details>
+
 ## dbt Test Feedback
 During the development process, you may find issues or possible improvements for the existing dbt CI Tests. If you have any feedback/suggestions to log, please do so on this [CI Check Feedback](https://docs.google.com/spreadsheets/d/1Vbs3v9BUFEOzLjAaxjRBnY_1ni_MLCWbE4cIWTm_0CA/edit?gid=0#gid=0) spreadsheet.
 1. Use the dropdown in the `ci_test_name` column to select a given test

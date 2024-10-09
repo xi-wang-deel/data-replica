@@ -123,7 +123,7 @@ On execution, two messages were sent, each tagging the user and attaching the da
 
 [//]: # (### send_query_results_dm)
 <details>
-<summary>4) <code>send_query_results_dm</code> This type of alert is exactly the same as <code>send_query_results_loop</code>. The only difference is, instead of sending the messages for each user in slack_user_id column, it sends each slack user a DM with their relevant data. For this reason, in this alert, we set <code>channel: None</code>. See the example below.
+<summary>4) <code>send_query_results_dm</code> This type of alert is exactly the same as <code>send_query_results_loop</code>. The only difference is, instead of sending the messages for each user in slack_user_id column, it sends each slack user a DM with their relevant data. For this reason, in this alert, we set <code>channel: None</code>. See the example below.</summary>
 <pre>
     - name: test_send_query_results_dm
       owner: data_platform
@@ -135,6 +135,8 @@ On execution, two messages were sent, each tagging the user and attaching the da
       slack_users_column: slack_user_id
 </pre>
 There is less visibility with this type of alert, so make sure you really need to use it, and check the logs to see what happened when the alert runs.
+<br><br>
+</details>
 
 [//]: # (### query_output_to_message)
 <details>
