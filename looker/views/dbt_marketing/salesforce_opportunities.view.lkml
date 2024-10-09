@@ -29,6 +29,12 @@ view: salesforce_opportunities {
     sql: ${TABLE}."IS_WON" ;;
   }
 
+  dimension: has_syncing_quote {
+    view_label: "Quotes/Order Forms"
+    type: yesno
+    sql: ${TABLE}."HAS_SYNCING_QUOTE" ;;
+  }
+
   dimension: is_opportunity_won {
     group_label: "Boolean Filters"
     type: yesno

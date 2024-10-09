@@ -510,6 +510,20 @@ explore: salesforce_account_products {
   }
 }
 
+explore: salesforce_quotes {
+  join: salesforce_opportunities {
+    fields: [salesforce_opportunities.opportunity_owner_id, salesforce_opportunities.opportunity_type, salesforce_opportunities.lifecycle_opportunity_type,
+      salesforce_opportunities.product_code_list]
+    relationship: many_to_one
+    sql_on: ${salesforce_quotes.quote_id} = ${salesforce_opportunities.quote_id} ;;
+  }
+  join: salesforce_users {
+    view_label: "Opportunity Owner"
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${salesforce_users.user_id} ;;
+  }
+}
+
 explore: search_keywords {}
 
 explore: unsubscribe_list {}
