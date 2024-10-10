@@ -27,10 +27,12 @@ jobs:
       run_py_checks: ${{ steps.set-branching-checkers.outputs.run_py_checks }}
       run_sql_checks: ${{ steps.set-branching-checkers.outputs.run_sql_checks }}
       run_dbt_checks: ${{ steps.changed-dbt-models.outputs.run_dbt_checks }}
+      run_airflow_checks: ${{ steps.changed-airflow-files.outputs.run_airflow_checks }}
       changed_files: ${{ steps.changed-files.outputs.all_changed_files }}
       changed_sql_files: ${{ steps.changed-sql-files.outputs.all_changed_files }}
       changed_py_files: ${{ steps.changed-py-files.outputs.all_changed_files }}
       changed_dbt_models: ${{ steps.changed-dbt-models.outputs.changed_dbt_models }}
+      changed_airflow_files: ${{ steps.changed-airflow-files.outputs.changed_airflow_files }}
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -79,6 +81,27 @@ jobs:
             echo "run_dbt_checks=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Get changed airflow files
+        id: changed-airflow-files
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+        run: |
+          EMPTY_ARRAY=()
+          echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
+          changed_airflow_files=()
+          for file in ${CHANGED_FILES[@]}; do
+            if [[ $file == "airflow/"* ]]; then
+                changed_airflow_files+=($(echo "$file" | sed 's|^airflow/||'))
+            fi          
+          done
+          if [ "${changed_airflow_files[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            echo "run_airflow_checks=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run_airflow_checks=false" >> "$GITHUB_OUTPUT"
+          fi
+          echo "Found ${#changed_airflow_files[@]} airflow file."
+          echo "changed_airflow_files=${changed_airflow_files[@]}" >> "$GITHUB_OUTPUT"
+
       - name: set branching checkers
         id: set-branching-checkers
         env:
@@ -96,6 +119,27 @@ jobs:
           else
             echo "run_sql_checks=false" >> "$GITHUB_OUTPUT"
           fi
+  
+  airflow_tests:
+    runs-on: [global-general]
+    needs: get_changed_files
+    if: ${{ needs.get_changed_files.outputs.run_airflow_checks == 'true' }}
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    env:
+      CHANGED_AIRFLOW_FILES: ${{ needs.get_changed_files.outputs.changed_airflow_files }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.10.8
+      - uses: ./.github/actions/install-uv
+      - uses: ./.github/actions/get-secrets
+      - name: airflow tests
+        run: |
+          echo "Hello! Here are the Airflow changed files!!"
+          echo ${{ env.CHANGED_AIRFLOW_FILES }}
 
   dbt_tests:
     runs-on: [global-general]

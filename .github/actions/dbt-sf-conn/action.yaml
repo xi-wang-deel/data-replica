@@ -23,7 +23,7 @@ runs:
         RAW_DB: RAW
         DB_PREFIX: "PR${{ env.GITHUB_PULL_REQUEST }}"
       run: |
-          sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys CC86BB64
+          
           sudo add-apt-repository ppa:rmescandon/yq
           sudo apt update -y
           sudo apt install yq -y
