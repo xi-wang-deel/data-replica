@@ -241,7 +241,7 @@ Total amount in USD for pending invoices on GP contracts. That does not include 
 {% enddocs %}
 
 {% docs export_gainsight_organizations__min_invoice_gp_pending_date %}
-Earliest due_date across current pending invoices for GP contacts. That does not include outstanding invoices with status = pending.
+Earliest issued_at across current pending invoices for GP contacts. That does not include outstanding invoices with status = pending.
 {% enddocs %}
 
 {% docs export_gainsight_organizations__count_invoices_gp_pending  %}
@@ -253,7 +253,7 @@ Total amount in USD for pending invoices on IC contracts. That does not include 
 {% enddocs %}
 
 {% docs export_gainsight_organizations__min_invoice_ic_pending_date %}
-Earliest due_date across current pending invoices for IC contacts. That does not include outstanding invoices with status = pending.
+Earliest issued_at across current pending invoices for IC contacts. That does not include outstanding invoices with status = pending.
 {% enddocs %}
 
 {% docs export_gainsight_organizations__count_invoices_ic_pending  %}
@@ -266,4 +266,12 @@ ARR SaaS revenue from Deel IT. Only reflecting revenue values from the previous 
 
 {% docs export_gainsight_organizations__total_arr_saas_without_deel_it  %}
 Total ARR SaaS revenue minus ARR SaaS revenue from Deel IT. Only reflecting revenue values from the previous month.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_days_ic_pending %}
+The highest number of days between the issued and current date, pulled from the oldest pending invoice.
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_days_gp_pending %}
+The highest number of days between the issued and current date, pulled from the oldest pending invoice.
 {% enddocs %}

@@ -499,3 +499,11 @@ models:
       - name: count_gp_entity_hard_churn
         description: |
           {{ doc("fact_gp_organizations__count_gp_entity_hard_churn") }}
+
+      - name: count_days_gp_pending
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_gp_pending") }}
+
+      - name: count_days_ic_pending
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_ic_pending") }}

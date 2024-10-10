@@ -90,7 +90,6 @@
             onboarding_check_list_completed_at,
             case
                 when churn_predicted_at::date between '1999-01-01' and '9999-01-01' then churn_predicted_at
-                else null
             end as churn_predicted_at, --removes invalid timestamps
             created_date,
             slack_channel_id,
@@ -141,12 +140,12 @@
         select
             base.organization_id,
             sum(base.arr_in_usd) as deel_it_arr_saas
-        
-        from 
+
+        from
             {{ ref('fact_revenues_base') }} as base
             inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rev_stream
                 on base.revenue_stream_id = rev_stream.revenue_stream_id
-        where 
+        where
             lower(rev_stream.business_unit) = 'deel it'
             and rev_stream.is_saas = true
             and date_trunc(month, base.revenue_date) = date_trunc(month, current_date) - interval '1 Month'
@@ -183,8 +182,9 @@
             count(distinct iff(is_shielded = false, contract_id, null)) as count_terminations_ic_requested_last30d,
             count(distinct iff(is_shielded = true, contract_id, null)) as count_terminations_shield_requested_last30d
         from {{ ref('int_contracts') }}
-        where termination_created_at >= current_date - interval '30 days'
-        and contract_type_main = 'ic'
+        where
+            termination_created_at >= current_date - interval '30 days'
+            and contract_type_main = 'ic'
         group by 1
     ),
 
@@ -230,7 +230,9 @@
             organization_id,
             {% for field in product %}
                 case
-                    when primary_product_code = '{{ field }}' then max(contracts_active_monthly) over (partition by organization_id, primary_product_code)
+                    when
+                        primary_product_code = '{{ field }}'
+                        then max(contracts_active_monthly) over (partition by organization_id, primary_product_code)
                 end as max_contracts_active_{{ field }}_in_1m_over_lifetime
                 {%- if not loop.last -%}
                     ,
@@ -264,13 +266,14 @@
             i.amount_usd,
             c.contract_type_main,
             dateadd('day', coalesce(org.count_netx_days_until_payment_due, 0), i.due_date)::date as modified_due_date,
-            i.money_received_at
+            i.money_received_at,
+            i.issued_at
         from {{ ref('base_invoices') }} as i
             left join organizations as org
                 on i.organization_id = org.organization_id
             left join {{ ref('int_contracts') }} as c
                 on i.contract_id = c.contract_id
-        where 
+        where
             i.amount > 0
             and lower(i.invoice_category) != 'deposit'
             and i.status in ('paid', 'pending', 'processing')
@@ -325,7 +328,7 @@
             organization_id,
             count(invoice_id) as count_invoices_gp_pending,
             sum(amount_usd) as total_amount_usd_invoices_gp_pending,
-            min(modified_due_date) as min_invoice_gp_pending_date
+            min(issued_at) as min_invoice_gp_pending_date
         from invoices
         where
             lower(product_category) = 'global payroll'
@@ -353,7 +356,7 @@
             organization_id,
             count(invoice_id) as count_invoices_ic_pending,
             sum(amount_usd) as total_amount_usd_invoices_ic_pending,
-            min(modified_due_date) as min_invoice_ic_pending_date
+            min(issued_at) as min_invoice_ic_pending_date
         from invoices
         where
             status = 'pending'
@@ -372,13 +375,14 @@
         from {{ ref('int_golden_deel') }} as gd
             left join {{ ref('golden_deel_max_adoption_per_org') }} as ad
                 on gd.organization_id = ad.organization_id
-            --todo: This data should ideally be added on org level (e.g. base_organization). Not easily achievable due to cyclical dependencies.
+    --todo: This data should ideally be added on org level (e.g. base_organization). Not easily achievable due to cyclical dependencies.
     ),
 
     nps_last_30_days as ( -- pull in nps score for the last 30 days
         select
             organization_id,
-            (count_if(lower(answer_label) = 'promoter')/count(*) - count_if(lower(answer_label) = 'detractor')/count(*))*100 as nps_score_last30d,
+            (count_if(lower(answer_label) = 'promoter') / count(*) - count_if(lower(answer_label) = 'detractor') / count(*))
+            * 100 as nps_score_last30d,
             count(*) as nps_num_responses_last30d
         from {{ ref('simplesat_hrx_nps_surveys') }}
         where created::date >= current_date - interval '29 days'
@@ -386,33 +390,37 @@
     ),
 
     csat_typeform as ( -- pull in obm/csm csat for last 30 days
-        select 
+        select
             organization_id,
             lower(question_category) as question_category,
             lower(question_category) as question_category1, -- temp column, relevant for the pivot function below
             {{ calculate_csat_score('answer_value_numeric') }} as csat_score,
             count(answer_value_numeric) as csat_num_responses
         from {{ ref('csat_typeform') }}
-        where 
+        where
             submitted_at::date >= current_date - interval '29 days'
             and lower(question_category) in ('csm rating', 'obm rating')
         group by all
-    ), 
-    
+    ),
+
     csat_obm_csm as ( -- pivot csm/obm csat
 
-        select 
+        select
             *,
-            round((zeroifnull(csat_csm_score_last30d * csat_csm_num_responses_last30d) 
-                + zeroifnull(csat_obm_score_last30d * csat_obm_num_responses_last30d))/
-                (zeroifnull(csat_csm_num_responses_last30d) + zeroifnull(csat_obm_num_responses_last30d)
-            ), 2) as weighted_average_csat_csm_obm_last30d,
+            round((
+                zeroifnull(csat_csm_score_last30d * csat_csm_num_responses_last30d)
+                + zeroifnull(csat_obm_score_last30d * csat_obm_num_responses_last30d)
+            )
+            / (zeroifnull(csat_csm_num_responses_last30d) + zeroifnull(csat_obm_num_responses_last30d)
+            ), 2) as weighted_average_csat_csm_obm_last30d
         from csat_typeform
-        pivot(sum(csat_score) for question_category in ('csm rating', 'obm rating'))
-        as p
-        pivot(sum(csat_num_responses) for question_category1 in ('csm rating', 'obm rating'))
-        as p1 (organization_id, csat_csm_score_last30d, csat_obm_score_last30d, csat_csm_num_responses_last30d, csat_obm_num_responses_last30d)
-    
+            pivot (sum(csat_score) for question_category in ('csm rating', 'obm rating'))
+                as p
+            pivot (sum(csat_num_responses) for question_category1 in ('csm rating', 'obm rating'))
+                as p1 (
+                    organization_id, csat_csm_score_last30d, csat_obm_score_last30d, csat_csm_num_responses_last30d, csat_obm_num_responses_last30d
+                )
+
     ),
 
     csat_support as ( -- pull in support csat 
@@ -434,9 +442,10 @@
             null as csat_l2_support_score_last30d,
             null as csat_l2_support_num_responses_last30d
         from csat_support
-        where csat_score is not null
-        and csat_inserted_at::date >= current_date() - interval '29 days'
-        and last_group_category_ever in ('L1 Support', 'L2 Support')
+        where
+            csat_score is not null
+            and csat_inserted_at::date >= current_date() - interval '29 days'
+            and last_group_category_ever in ('L1 Support', 'L2 Support')
         group by 1
 
         union
@@ -448,9 +457,10 @@
             {{ calculate_csat_score('csat_score') }} as csat_l2_support_score_last30d,
             count(csat_score) as csat_l2_support_num_responses_last30d
         from csat_support
-        where csat_score is not null
-        and csat_inserted_at::date >= current_date() - interval '29 days'
-        and last_group_category_ever not in ('L1 Support', 'L2 Support')
+        where
+            csat_score is not null
+            and csat_inserted_at::date >= current_date() - interval '29 days'
+            and last_group_category_ever not in ('L1 Support', 'L2 Support')
         group by 1
     ),
 
@@ -458,16 +468,18 @@
 
         select
             organization_id,
-            round(sum(csat_l1_support_score_last30d),2) as csat_l1_support_score_last30d,
-            round(sum(csat_l1_support_num_responses_last30d),2) as csat_l1_support_num_responses_last30d,
+            round(sum(csat_l1_support_score_last30d), 2) as csat_l1_support_score_last30d,
+            round(sum(csat_l1_support_num_responses_last30d), 2) as csat_l1_support_num_responses_last30d,
             round(sum(csat_l2_support_score_last30d), 2) as csat_l2_support_score_last30d,
             round(sum(csat_l2_support_num_responses_last30d), 2) as csat_l2_support_num_responses_last30d,
-            round((zeroifnull(sum(csat_l1_support_score_last30d) * sum(csat_l1_support_num_responses_last30d)) 
-                + zeroifnull(sum(csat_l2_support_score_last30d) * sum(csat_l2_support_num_responses_last30d)))/
-                (zeroifnull(sum(csat_l1_support_num_responses_last30d)) + zeroifnull(sum(csat_l2_support_num_responses_last30d))
+            round((
+                zeroifnull(sum(csat_l1_support_score_last30d) * sum(csat_l1_support_num_responses_last30d))
+                + zeroifnull(sum(csat_l2_support_score_last30d) * sum(csat_l2_support_num_responses_last30d))
+            )
+            / (zeroifnull(sum(csat_l1_support_num_responses_last30d)) + zeroifnull(sum(csat_l2_support_num_responses_last30d))
             ), 2) as weighted_average_csat_l1_l2_last30d
-        
-        from csat_l1_L2_support
+
+        from csat_l1_l2_support
         group by 1
 
     ),
@@ -477,7 +489,7 @@
             organization_id,
             performance_enabled_at,
             learning_enabled_at,
-            career_enabled_at,
+            career_enabled_at
         from {{ ref('stg_deel_public__hr_suite_organization_configurations') }}
     ),
 
@@ -600,11 +612,11 @@
             round(o.total_arr_non_saas, 2) as total_arr_non_saas,
             round(deel_it.deel_it_arr_saas, 2) as deel_it_arr_saas,
             total_arr_saas - coalesce(deel_it_arr_saas, 0) as total_arr_saas_without_deel_it,
-            /* 
-             * These are temporary fields required by Customer Success as they assign CSMs based on an ARR SaaS revenue threshold, 
-             * which has changed significantly since the Deel IT integration. They are still determining the best approach for handling 
+            /*
+             * These are temporary fields required by Customer Success as they assign CSMs based on an ARR SaaS revenue threshold,
+             * which has changed significantly since the Deel IT integration. They are still determining the best approach for handling
              * this revenue and need to separate the Deel IT revenue from the rest of the SaaS revenue to do so.
-             * 
+             *
              * This fields, like total ARR revenue in the dim_organization, are only reflecting revenue values from the previous month.
              * Please note: Deel IT revenue isn't loaded until the 5th of the month, as revenue journal entries are not fully processed until that time.
              */
@@ -620,11 +632,13 @@
             peo_overdue.total_amount_usd_invoices_peo_outstanding,
             gp_overdue.count_days_gp_outstanding,
             gp_overdue.count_invoices_gp_outstanding,
-            gp_overdue.total_amount_usd_invoices_gp_outstanding, 
+            gp_overdue.total_amount_usd_invoices_gp_outstanding,
             gp_pending.count_invoices_gp_pending,
             gp_pending.total_amount_usd_invoices_gp_pending,
+            datediff(day, gp_pending.min_invoice_gp_pending_date::date, current_date) as count_days_gp_pending,
             ic_pending.count_invoices_ic_pending,
             ic_pending.total_amount_usd_invoices_ic_pending,
+            datediff(day, ic_pending.min_invoice_ic_pending_date::date, current_date) as count_days_ic_pending,
             datediff(day, ic_overdue.min_invoice_ic_outstanding_date::date, current_date) as count_days_ic_outstanding,
             ic_overdue.count_invoices_ic_outstanding,
             ic_overdue.total_amount_usd_invoices_ic_outstanding,
@@ -637,7 +651,8 @@
             o.is_deel_peo_enabled,
             o.is_deel_shield_enabled,
             gd.is_deel_hr_adopted,
-            coalesce(deel_engage.learning_enabled_at, deel_engage.performance_enabled_at, deel_engage.career_enabled_at) is not null as is_deel_engage_activated,
+            coalesce(deel_engage.learning_enabled_at, deel_engage.performance_enabled_at, deel_engage.career_enabled_at) is not null
+                as is_deel_engage_activated,
             o.is_support_enabled,
 
             -- Dates
