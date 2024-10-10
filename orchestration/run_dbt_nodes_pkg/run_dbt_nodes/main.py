@@ -15,13 +15,11 @@ def get_changed_models():
     # Capture the output
     changed_files = result.stdout.strip().splitlines()
 
-    exclusions = [
-        "dbt/models/groups.yml",
+    changed_models = [
+        f for f in changed_files
+        if f.startswith("dbt/models") and f.endswith(".sql")
     ]
-
-    changed_models = [f for f in changed_files if f.startswith("dbt/") and f not in exclusions]
-
-    models = [os.path.splitext(os.path.basename(f))[0] for f in changed_models]
+    models = set(os.path.splitext(os.path.basename(f))[0] for f in changed_models)
 
     return models
 

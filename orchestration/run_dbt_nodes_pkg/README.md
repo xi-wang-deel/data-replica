@@ -113,7 +113,7 @@ run_dbt_nodes [OPTIONS]
 ### How It Works
 
 1. **Detecting Changed Models**:  
-   The tool runs a Git command to identify all files that have been modified since the `master` branch. It includes models with `.sql`, `.yml`, or `.md` extensions located in the `dbt/` directory (excluding certain predefined files).
+   The tool runs a Git command to identify all files that have been modified since the `master` branch. It includes ONLY `.sql` extensions located in the `dbt/models` directory (note this does not include Snapshot files).
 
 2. **Running dbt**:  
    The detected models are passed to the `dbt build` command with optional flags for full refresh, parent dependencies, and child dependencies. The command is optimized with the `--use-experimental-parser` and `--cache-selected-only` flags for faster execution.
