@@ -209,6 +209,8 @@ jobs:
 
       - name: copy airflow files
         run: |
+          sudo apt update -y
+          sudo apt install zip -y
           cd airflow/plugins
           chmod -R 755 .
           zip -r plugins.zip .
