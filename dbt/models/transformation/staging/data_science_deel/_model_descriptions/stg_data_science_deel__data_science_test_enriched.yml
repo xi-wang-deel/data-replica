@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: stg_data_science_deel__data_science_test_enriched
+    config:
+      group: data_platform
+    description: |
+      Test table for new data science development workflow
+    columns:
+      - name: test_column
+        description: |
+          {{ doc("stg_data_science_deel__data_science_test_enriched__test_column") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: test_enriched_column
+        description: |
+          {{ doc("stg_data_science_deel__data_science_test_enriched__test_enriched_column") }}
