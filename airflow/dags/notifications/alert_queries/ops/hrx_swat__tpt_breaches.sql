@@ -26,15 +26,15 @@ with base as (
         and jira_slas.is_sla_breached
 )
 
-select 'Hi ' || slack_user_id || ',
-    cc. ' || manager_slack_user_id || '
+select 'Hi ' || coalesce(slack_user_id, '') || ',
+    cc. ' || coalesce(manager_slack_user_id, '') || '
      Heads up for this user regarding the following:
      - Heads up Type: Jira breach
      - Breach Description: TPT Breach - Please action & resolve the ticket
-     - Jira status: ' || status_name || '
-     - Link to the case: ' || issue_link || '
+     - Jira status: ' || coalesce(status_name, '') || '
+     - Link to the case: ' || coalesce(issue_link, '') || '
      Details:
-     - Issue created: ' || to_char(created_at, 'YYYY-MM-DD HH24:MI:SS') || '
-     - OSHD Request Type: ' || oshd_request_type2
+     - Issue created: ' || coalesce(to_char(created_at, 'YYYY-MM-DD HH24:MI:SS'), '') || '
+     - OSHD Request Type: ' || coalesce(oshd_request_type2, '')
     as message
 from base

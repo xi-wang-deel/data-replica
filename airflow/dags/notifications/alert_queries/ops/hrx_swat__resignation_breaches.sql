@@ -47,16 +47,16 @@ base as (
         and contract.status in ('in_progress', 'processing_payment')
 )
 
-select 'Hi ' || slack_user_id || ',
-    cc. ' || manager_slack_user_id || '
+select 'Hi ' || coalesce(slack_user_id, '') || ',
+    cc. ' || coalesce(manager_slack_user_id, '') || '
      Heads up for this user regarding the following:
      - Heads up Type: Admin breach
      - Breach Description: Offboarding breach
-     - Link to the case: ' || contract_admin_dash_link || '
+     - Link to the case: ' || coalesce(contract_admin_dash_link, '') || '
      Details:
-     - Country: ' || country_name || '
-     - Termination type: ' || termination_type || '
-     - Termination Step: ' || termination_active_termination_step || '
-     - Processing Time: ' || processing_time::number || ' hours'
+     - Country: ' || coalesce(country_name, '') || '
+     - Termination type: ' || coalesce(termination_type, '') || '
+     - Termination Step: ' || coalesce(termination_active_termination_step, '') || '
+     - Processing Time: ' || coalesce(processing_time::number, 0) || ' hours'
     as message
 from base

@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: int_assignment_definitions
+    config:
+      group: ops
+    description: |
+
+      Model containing information about the types of role assignments. This model enriches the staging model by bringing the assignment team names in.
+      One row per type of assignment.
+
+    columns:
+      - name: admin_team_id
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__admin_team_id") }}
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: assignment_name
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_name") }}
+
+      - name: assignment_category
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_category") }}
+
+      - name: assignment_team
+        description: |
+          {{ doc("stg_deel_public__admin_teams__admin_team_name") }}
+
+      - name: is_required
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__is_required") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__updated_at") }}

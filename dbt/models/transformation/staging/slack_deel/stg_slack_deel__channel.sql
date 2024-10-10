@@ -46,13 +46,11 @@ with final as (
         to_timestamp(ch.topic_last_set) as topic_last_set_at,
         to_timestamp(ch.purpose_last_set) as purpose_last_set_at,
         ch._fivetran_synced
-    -- ch._fivetran_deleted not working as expected, using archived instead
 
     -- JSON
 
     from
         {{ source('slack', 'channel') }} as ch
-    where ch.is_archived = false
 )
 
 select *

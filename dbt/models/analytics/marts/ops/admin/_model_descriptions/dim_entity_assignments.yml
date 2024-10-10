@@ -42,6 +42,14 @@ models:
         description: |
           {{ doc("int_entity_assignments__assigned_role") }}
 
+      - name: assigned_role_category
+        description: |
+          {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_category") }}
+
+      - name: assigned_role_team
+        description: |
+          {{ doc("stg_deel_public__admin_teams__admin_team_name") }}
+
       - name: entity_assignment_type
         description: |
           {{ doc("stg_deel_public__admin_profile_entities__entity_assignment_type") }}

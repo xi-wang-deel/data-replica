@@ -50,6 +50,10 @@ models:
         description: |
           {{ doc("stg_deel_public__admin_team_assignment_definitions__assignment_category") }}
 
+      - name: assigned_role_team
+        description: |
+          {{ doc("stg_deel_public__admin_teams__admin_team_name") }}
+
       - name: country_code
         description: |
           {{ doc("stg_deel_public__country_assignments__country_code") }}

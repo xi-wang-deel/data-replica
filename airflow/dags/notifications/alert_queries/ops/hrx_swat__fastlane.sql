@@ -5,10 +5,7 @@ with base as (
         fact_jira_issues.created_at,
         fact_jira_issues.form_name,
         fact_jira_issues.status_name,
-        case
-            when fact_jira_issues.resolved_at is null
-                then datediff('minute',  fact_jira_issues.sla_starting_timer, current_timestamp)
-        end/60.0 as hours_from_created_to_now,
+        datediff('minute',  fact_jira_issues.sla_starting_timer, current_timestamp)/60.0 as hours_from_created_to_now,
         '<@' || employees.slack_user_id || '> ' as slack_user_id,
         '<@' || manager.slack_user_id || '> ' as manager_slack_user_id
     from
@@ -25,15 +22,15 @@ with base as (
         and hours_from_created_to_now > 24
 )
 
-select 'Hi ' || slack_user_id || ',
-    cc. ' || manager_slack_user_id || '
+select 'Hi ' || coalesce(slack_user_id, '') || ',
+    cc. ' || coalesce(manager_slack_user_id, '') || '
      Heads up for this user regarding the following:
      - Heads up Type: Jira breach
      - Breach Description: Fastlane ticket - Passed the 24hour mark, please action and resolve
-     - Jira status: ' || status_name || '
-     - Link to the case: ' || issue_link || '
+     - Jira status: ' || coalesce(status_name, '') || '
+     - Link to the case: ' || coalesce(issue_link, '') || '
      Details:
-     - Issue created: ' || to_char(created_at, 'YYYY-MM-DD HH24:MI:SS') || '
-     - Hours since created: ' || hours_from_created_to_now::number || ' hours'
+     - Issue created: ' || coalesce(to_char(created_at, 'YYYY-MM-DD HH24:MI:SS'), '') || '
+     - Hours since created: ' || coalesce(hours_from_created_to_now::number, 0) || ' hours'
     as message
 from base

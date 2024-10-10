@@ -43,14 +43,14 @@ base as (
         and (eor_contracts_base.termination_status != 'COMPLETED' or eor_contracts_base.termination_status is null)
 )
 
-select 'Hi ' || slack_user_id || ',
-    cc. ' || manager_slack_user_id || '
+select 'Hi ' || coalesce(slack_user_id, '') || ',
+    cc. ' || coalesce(manager_slack_user_id, '') || '
      Heads up for this user regarding the following:
      - Heads up Type: Admin breach
      - Breach Description: Change request
-     - Link to the case: ' || contract_admin_dash_link || '
+     - Link to the case: ' || coalesce(contract_admin_dash_link, '') || '
      Details:
-     - Country: ' || country_name || '
-     - Hours since oldest event actionable by Deel: ' || onboarding_active_duration_business_hours_since_oldest_event_actionable_by_deel::number || ' hours'
+     - Country: ' || coalesce(country_name, '') || '
+     - Hours since oldest event actionable by Deel: ' || coalesce(onboarding_active_duration_business_hours_since_oldest_event_actionable_by_deel::number, 0) || ' hours'
     as message
 from base

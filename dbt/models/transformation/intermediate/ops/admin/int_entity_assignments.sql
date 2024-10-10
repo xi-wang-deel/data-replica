@@ -18,7 +18,7 @@ legal_entities as (
 
 assignment_definitions as (
     select *
-    from {{ ref('stg_deel_public__admin_team_assignment_definitions') }}
+    from {{ ref('int_assignment_definitions') }}
 ),
 
 final as (
@@ -33,6 +33,7 @@ final as (
         e.entity_assignment_type,
         a.assignment_name as assigned_role,
         a.assignment_category as assigned_role_category,
+        a.assignment_team as assigned_role_team,
         l.country_code as entity_country_code,
         l.name as entity_name,
 

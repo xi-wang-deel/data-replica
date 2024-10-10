@@ -43,6 +43,7 @@ final as (
         e.entity_assignment_type,
         e.assigned_role,
         e.assigned_role_category,
+        e.assigned_role_team,
         e.entity_country_code,
         e.entity_name,
 

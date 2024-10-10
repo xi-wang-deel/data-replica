@@ -2860,6 +2860,13 @@ Source: JIRA  -customfield_10429-
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14447_is_client_in_onboarding %}
+POST Project:  -
+label: Is the Client in Onboarding? -
+Source: JIRA  -customfield_14447- 
+Business Owner: jaafar.altell@deel.com
+{% enddocs %}
+
 {% docs int_jira_deel_issues__is_oshd_related_to_gp_onboarding_hris %}
 Service Desk: Value inserted in OSHD form to flag issues related to GP Onboarding -
 label: Is this request related to GP Onboarding Integration (HRIS)? -

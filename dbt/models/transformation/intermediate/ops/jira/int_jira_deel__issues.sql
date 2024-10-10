@@ -981,6 +981,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_12636_reason_for_rejection,
         iff(aifhf.is_legal_local_franchise_registration_required = 'Yes', true, null) as is_legal_local_franchise_registration_required,
         iff(aifhf.is_legal_payroll_registration_required = 'Yes', true, null) as is_legal_payroll_registration_required,
+        lower(aifhf.customfield_14447_is_client_in_onboarding)::boolean as customfield_14447_is_client_in_onboarding,
 
 
         -- deel_ops_issue_log_project

@@ -41,14 +41,14 @@ base as (
         and (eor_contracts_base.termination_status != 'COMPLETED' or eor_contracts_base.termination_status is null)
 )
 
-select 'Hi ' || slack_user_id || ',
-    cc. ' || manager_slack_user_id || '
+select 'Hi ' || coalesce(slack_user_id, '') || ',
+    cc. ' || coalesce(manager_slack_user_id, '') || '
      Heads up for this user regarding the following:
      - Heads up Type: Admin breach
      - Breach Description: Onboarding breach
-     - Link to the case: ' || contract_admin_dash_link || '
+     - Link to the case: ' || coalesce(contract_admin_dash_link, '') || '
      Details:
-     - Start date: ' || date(start_date) || '
-     - Onboarding EA general status: ' || onboarding_onboarding_ea_general_status
+     - Start date: ' || coalesce(date(start_date), '2000-01-01') || '
+     - Onboarding EA general status: ' || coalesce(onboarding_onboarding_ea_general_status, '')
     as message
 from base

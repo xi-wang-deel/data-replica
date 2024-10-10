@@ -13,7 +13,7 @@ with country_assignments as (
 
 assignment_definitions as (
     select *
-    from {{ ref('stg_deel_public__admin_team_assignment_definitions') }}
+    from {{ ref('int_assignment_definitions') }}
 ),
 
 final as (
@@ -28,6 +28,7 @@ final as (
         c.country_code,
         a.assignment_name as assigned_role,
         a.assignment_category as assigned_role_category,
+        a.assignment_team as assigned_role_team,
 
         -- Numerics
         -- Booleans

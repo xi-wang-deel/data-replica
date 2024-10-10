@@ -718,6 +718,7 @@ final as (
         issues.gtm_release_require_comms_to_be_sent,
         issues.gtm_release_caused_by_compliance_reason,
         issues.is_pf_accepted,
+        issues.customfield_14447_is_client_in_onboarding,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,

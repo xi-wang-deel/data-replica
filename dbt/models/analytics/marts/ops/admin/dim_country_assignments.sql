@@ -45,6 +45,7 @@ final as (
         a.country_code,
         a.assigned_role,
         a.assigned_role_category,
+        a.assigned_role_team,
         p.admin_profile_email as assigned_email,
         p.admin_profile_full_name as assigned_full_name,
 

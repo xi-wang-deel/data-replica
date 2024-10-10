@@ -27,11 +27,6 @@ base_organization as (
     from {{ ref('base_organization') }}
 ),
 
-base_organization as (
-    select *
-    from {{ ref('base_organization') }}
-),
-
 final as (
     select
 
@@ -61,6 +56,7 @@ final as (
         ch.is_externally_shared,
         ch.is_org_shared,
         ch.is_private,
+        ch.is_archived as is_archived_now,
         ca.were_messages_posted_on_this_day as was_active_on_this_day,
         ca.were_messages_posted_by_members_on_this_day as were_members_active_on_this_day,
         ch.is_cs_support_channel,

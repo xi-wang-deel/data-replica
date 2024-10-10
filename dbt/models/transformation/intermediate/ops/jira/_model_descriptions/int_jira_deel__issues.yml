@@ -801,6 +801,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15990_is_revenue_at_risk_feedback_or_escalation") }}
 
+      - name: customfield_14447_is_client_in_onboarding
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14447_is_client_in_onboarding") }}
+
       - name: pf_times_duedate_updated
         description: |
           {{ doc("int_jira_deel_issues__pf_times_duedate_updated") }}

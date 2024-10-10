@@ -10,7 +10,7 @@
     'cfm': 'finance',
     'mobility': 'mobility',
     'visa': 'mobility',
-    'hrx': 'hrx',
+    'hr': 'hrx',
     'fintech': 'fintech',
     'prm': 'payroll',
     'pim': 'payroll',
@@ -20,7 +20,9 @@
     'support': 'customer_support',
     'regional team lead': 'hrx',
     'country owner': 'hrx',
-    'country follower': 'hrx'
+    'country follower': 'hrx',
+    'pyg': 'payroll',
+    'country manager': 'payroll'
 } %}
 
 with final as (

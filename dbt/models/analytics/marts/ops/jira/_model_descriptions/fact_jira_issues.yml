@@ -2380,3 +2380,7 @@ models:
       - name: verification_oshd_tier
         description: |
           {{ doc("fact_jira_issues__verification_oshd_tier") }}
+
+      - name: customfield_14447_is_client_in_onboarding
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14447_is_client_in_onboarding") }}

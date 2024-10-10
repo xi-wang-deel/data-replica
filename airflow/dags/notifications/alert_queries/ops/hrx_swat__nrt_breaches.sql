@@ -28,15 +28,15 @@ with base as (
         and groups.name in ('HR Experience', 'HR Experience Leads - NOT SUPPORT', 'Mobility EOR')
 )
 
-select 'Hi ' || slack_user_id || ',
-     cc. ' || manager_slack_user_id || '
+select 'Hi ' || coalesce(slack_user_id, '') || ',
+     cc. ' || coalesce(manager_slack_user_id, '') || '
     Heads up for this user regarding the following:
      - Heads up Type: Zendesk breach
      - Breach Description: NRT Breach - Please action
-     - Ticket status: ' || status || '
-     - Link to the case: ' || ticket_link || '
+     - Ticket status: ' || coalesce(status, '') || '
+     - Link to the case: ' || coalesce(ticket_link, '') || '
      Details:
-     - Ticket created: ' || to_char(created_at, 'YYYY-MM-DD HH24:MI:SS') || '
-     - Ticket subject: ' || subject
+     - Ticket created: ' || coalesce(to_char(created_at, 'YYYY-MM-DD HH24:MI:SS'), '') || '
+     - Ticket subject: ' || coalesce(subject, '')
     as message
 from base
