@@ -1,4 +1,4 @@
-{% snapshot contract_personal_information_snapshot %}
+{% snapshot contract_personal_information_snapshot %} -- noqa
 
 {{ config(
     tags = ['hourly', 'deel_snapshot', 'snapshot'],
@@ -10,9 +10,7 @@
 }}
 
 -- note this will only be run for 1-2 days for an investigation
-select
-    *
-from
-    {{ ref('contract_personal_information') }}
+select *
+from {{ ref('contract_personal_information') }}
 
 {% endsnapshot %}
