@@ -11,10 +11,14 @@
 
 with api_logs_unioned as (
 
-    select * exclude (request, response, record_synced_on)
+    select
+        * exclude (request, response, record_synced_on),
+        'external-api' as api_service
     from {{ ref('stg_api__raw_datadog_logs') }}
     union all
-    select * exclude (request, response, record_synced_on)
+    select
+        * exclude (request, response, record_synced_on),
+        'backend-api' as api_service
     from {{ ref('stg_api__datadog_logs_v2') }}
 
 ),
@@ -31,13 +35,12 @@ api_logs_enriched as (
             when contains(raw_endpoint, 'invoice-adjustments') then 'invoice-adjustments' -- invoice-adjustments takes precedent as it might overlaps with accounting
             when contains(raw_endpoint, '/rest/v2/adjustments') then 'adjustments'
             when
-                base_url in ('/rest/v1/invoices', '/rest/v2/invoices', '/rest/v1/billing', '/rest/v1/payments')
+                base_url in ('/rest/v1/invoices', '/rest/v2/invoices', '/rest/v1/billing', '/rest/v1/payments', '/rest/v2/payments')
                 or contains(raw_endpoint, 'accounting')
                 or contains(raw_endpoint, 'billing')
                 or contains(raw_endpoint, 'invoices') then 'accounting'
             when
-                contains(raw_endpoint, 'time-offs')
-                or (contains(raw_endpoint, 'time-offs') and base_url in ('/rest/v1/people', '/rest/v2/people')) then 'time-offs'  -- 'time-offs' priorised over 'people
+                contains(raw_endpoint, 'time-offs') or base_url in ('/rest/v1/people', '/rest/v2/people', '/rest/v1/time-offs', '/rest/v2/time_offs') then 'time-offs'  -- 'time-offs' is taken over 'people
             when
                 base_url in ('/rest/v1/people', '/rest/v2/people')
                 or (base_url in ('/rest/v1/people', '/rest/v2/people') and contains(raw_endpoint, 'eor'))
@@ -45,20 +48,23 @@ api_logs_enriched as (
 
             when base_url in ('/rest/v1/engage', '/rest/v2/engage') or contains(raw_endpoint, '/engage') then 'engage'
             when base_url = '/scim/v2' or contains(raw_endpoint, '/scim/v2') then 'scim'
-            when base_url = '/rest/v1/candidates' or contains(raw_endpoint, '/rest/v1/candidates') then 'onboarding'
+            when base_url in ('/rest/v1/candidates', '/rest/v2/candidates') then 'onboarding'
             when base_url = '/rest/v1/gp/workers' or contains(raw_endpoint, '/gp') then 'gp'
             when contains(raw_endpoint, 'eor') then 'eor'
             when contains(raw_endpoint, 'tasks') then 'tasks'
             when contains(raw_endpoint, 'timesheets') then 'timesheets'
             when contains(raw_endpoint, 'milestones') then 'milestones'
             when contains(raw_endpoint, 'off-cycle-payments') then 'off-cycle-payments'
-            when contains(raw_endpoint, 'time-offs') then 'time-offs'
             when contains(raw_endpoint, 'lookups') then 'lookups'
             when contains(raw_endpoint, 'webhooks') then 'webhooks'
-            when contains(raw_endpoint, '/rest/v1/departments') then 'hr'
+            when base_url in ('/rest/v1/departments', '/rest/v2/departments', '/rest/v2/hris') then 'hr'
             -- contracts or contract_templates
             when contains(raw_endpoint, 'contract') then 'contracts'
             when raw_endpoint like any ('%legal-entities%', '%organizations%', '%teams%') then 'organizations'
+            when base_url = '/rest/v2/background-checks' then 'background-checks'
+            when base_url = '/rest/v2/working-locations' then 'working-locations'
+            when base_url = '/rest/v2/equity' then 'equity'
+            when base_url = '/rest/v2/reports' then 'reports'
             else 'unknown'
         end as api_resource,
 
@@ -100,6 +106,7 @@ api_logs_enriched as (
     where
         {{ filter_out_test_org_id('organization_id') }}
         and {{ filter_out_test_profile_id('profile_id') }}
+    qualify row_number() over (partition by request_id order by requested_at desc) = 1 /* some requests are available in both API sources, hence selecting last one */
 
 ),
 
@@ -132,6 +139,7 @@ final as (
         api_logs.method,
         api_logs.api_resource as resource,
         api_logs.api_version,
+        api_logs.api_service,
         api_logs.request_type,
         api_logs.base_url,
         api_logs.raw_endpoint,

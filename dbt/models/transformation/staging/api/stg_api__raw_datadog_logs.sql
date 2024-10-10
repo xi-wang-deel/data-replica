@@ -17,6 +17,7 @@
 with logs_parsed as (
 
     select
+        reqid,
         parse_json(replace(request, ': None', ': null')) as request,
         parse_json(replace(response, ': None', ': null')) as response,
         created_on
@@ -32,32 +33,41 @@ final as (
 
     select
         -- IDs
-        request['extApiReqId']::string as request_id,
+        coalesce(request['extApiReqId']::string, reqid) as request_id,
         nullif(request['customerId']::string, 'undefined') as user_id,
-        request['reqHeaders']['x-deel-org-id']::string as organization_id,
-        request['reqHeaders']['x-deel-profile-id']::string as profile_id,
-        request['reqHeaders']['x-client-id']::string as oauth_client_id,
+        coalesce(request['reqHeaders']['x-deel-org-id']::string, request['orgId']::string) as organization_id,
+        coalesce(request['reqHeaders']['x-deel-profile-id']::string, request['profileId']::string) as profile_id,
+        coalesce(request['reqHeaders']['x-client-id']::string, request['oAuth2ClientId']::string) as oauth_client_id,
         request['body']['data']['contract_id']::string as contract_oid,
         response['body']['data']['id']::string as resource_id,
 
         -- Strings
-        request['baseUrl']::string as base_url_extracted,
-        {{ nullify('base_url_extracted') }} as base_url,
         request['endPoint']::string as raw_endpoint,
+        coalesce(
+            request['baseUrl']::string,  -- when not available, extract it from endpoint
+            lower(regexp_substr(split_part(raw_endpoint, '?', 1), '(/[^/]+){1,3}'))
+        ) as base_url_extracted,
+        {{ nullify('base_url_extracted') }} as base_url,
+
         lower(request['method'])::string as method,
-        regexp_substr(raw_endpoint, '\/(v[1-9])', 1, 1, 'i', 1) as api_version,
+
+        coalesce(
+            regexp_substr(raw_endpoint, '\/(v[1-9])', 1, 1, 'i', 1),  -- in rare cases, when endpoint doesn't contain version,
+            concat('v', request['reqHeaders']['x-api-version']::string), -- extract it from reqHeaders or apiVersion
+            concat('v', request['apiVersion']::string)
+        ) as api_version,
 
         -- Numerics
         response['status']::number as status_code,
-        try_to_double(request:body:data:amount::string) as resource_amount,
+        try_to_double(request['body']['data']['amount']::string) as resource_amount,
         request['body']['data']['quantity']::float as resource_quantity,
 
         -- Booleans
         iff(status_code in (201, 200), true, false) as is_success,
 
         -- Timestamps
-        request['reqHeaders']['x-request-utc']::timestamp as requested_at,
-        response['resHeaders']['x-response-utc']::timestamp as responsed_at,
+        coalesce(request['reqHeaders']['x-request-utc']::timestamp, request['requestDateUtc']::timestamp) as requested_at,
+        coalesce(response['resHeaders']['x-response-utc']::timestamp, response['responseDateUtc']::timestamp) as responsed_at,
         created_on as record_synced_on,
 
         -- Semi-structured
@@ -65,11 +75,15 @@ final as (
         response
 
     from logs_parsed
-    where try_to_number(organization_id) is not null  /* 5 cases, excluding non-numeric or null id's */
+    where
+        try_to_number(organization_id) is not null  /* 5 cases, excluding non-numeric or null id's */
+        and request_id is not null /* one row has null */
     qualify row_number() over (partition by request_id order by created_on desc) = 1
 
 )
 
 select * exclude (base_url_extracted)
 from final
-where {{ filter_out_test_org_id('organization_id') }}
+where
+    {{ filter_out_test_org_id('organization_id') }}
+    and {{ filter_out_test_profile_id('profile_id') }}

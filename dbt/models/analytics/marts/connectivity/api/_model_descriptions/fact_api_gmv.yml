@@ -44,6 +44,10 @@ models:
         description: |
           {{ doc("fact_api_org_daily_activity__api_version") }}
 
+      - name: api_service
+        description: |
+          {{ doc("int_api_logs_unioned__api_service") }}
+
       - name: request_type
         description: |
           {{ doc("fact_api_org_daily_activity__request_type") }}

@@ -27,6 +27,7 @@ with final as (
         resource,
         method,
         api_version,
+        api_service,
         request_type,
         contract_type_main,
         case
