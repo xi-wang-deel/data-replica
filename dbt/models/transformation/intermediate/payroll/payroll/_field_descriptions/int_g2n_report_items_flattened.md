@@ -110,3 +110,16 @@ Net additions
 Work from home or other remote working expenses paid by companies, usually added to gross pay 
 {% enddocs %}
 
+{% docs int_g2n_report_items_flattened__private_medical_insurance %}
+Component of the health allowance. Private Medical Insurance is categorized in the payroll report as a Net Deduction and the matching allowance is normally allocated to Other Salary Accruals category with other allowances.
+To differentiate the health allowance component from the other allowances, the Private Medical Insurance deduction is used downstream
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened__health_and_safety_training %}
+Employer cost added by H&S team to G2N to be paid to providers. This cost is not added by Payroll team
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___13th_14th_month %}
+Addition of gross taxable earnings to regular salary, specific to certain countries and months
+{% enddocs %}
+

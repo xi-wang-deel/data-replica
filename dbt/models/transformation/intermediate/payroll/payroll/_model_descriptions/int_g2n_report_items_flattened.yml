@@ -111,3 +111,15 @@ models:
       - name: remote_working_expenses
         description: |
           {{ doc("int_g2n_report_items_flattened__remote_working_expenses") }}
+
+      - name: private_medical_insurance
+        description: |
+          {{ doc("int_g2n_report_items_flattened__private_medical_insurance") }}
+
+      - name: health_and_safety_training
+        description: |
+          {{ doc("int_g2n_report_items_flattened__health_and_safety_training") }}
+
+      - name: _13th_14th_month
+        description: |
+          {{ doc("int_g2n_report_items_flattened___13th_14th_month") }}

@@ -33,7 +33,8 @@
         'EOR-Ops Vacation Accrual Payout', 'EOR-Ops Employer Contributions',
         'EE - Income Tax', 'Total Taxes', 'Total Wage Additions',
         'Net Addition','Remote Working Expenses', 'Bonus - country specific',
-        'Expense Reimbursement (not taxable)', 'Wage additions - country specific'
+        'Expense Reimbursement (not taxable)', 'Wage additions - country specific',
+        'Private Medical Insurance', 'Health and Safety Training', '13th/14th Month'
     ]
 -%}
 
@@ -57,6 +58,9 @@
 {% set numerical_column_names = [] %}
 {% for field in data_numerical_fields %}
     {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '') %}
+    {% if field[0].isdigit() %}
+        {% set new_field = '_' + new_field %}
+    {% endif %}
     {% do numerical_column_names.append(new_field) %}
 {% endfor %}
 
@@ -97,6 +101,9 @@ numerical_fields_transformed as (
         g2n_report_item_id,
     {% for field in data_numerical_fields %}
         {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '') %}
+        {% if field[0].isdigit() %}
+            {% set new_field = '_' + new_field %}
+        {% endif %}
         replace(
             case
                 /* Check if there are two or more periods in the value,
@@ -209,7 +216,11 @@ coalescing_transformed_fields as (
         net_addition,
         expense_reimbursement_not_taxable,
         wage_additions___country_specific,
-        bonus___country_specific
+        bonus___country_specific,
+        private_medical_insurance,
+        health_and_safety_training,
+        _13th_14th_month
+
     from all_transformed_fields
 ),
 
@@ -243,6 +254,9 @@ final as (
         coalesce(ctf.wage_additions___country_specific, 0) as wage_additions___country_specific,
         coalesce(ctf.eor_ops_employer_contributions, 0) as eor_ops_employer_contributions,
         coalesce(ctf.bonus___country_specific, 0) as bonus___country_specific,
+        coalesce(ctf.private_medical_insurance, 0) as private_medical_insurance,
+        coalesce(ctf.health_and_safety_training, 0) as health_and_safety_training,
+        coalesce(ctf._13th_14th_month, 0) as _13th_14th_month,
 
         -- Booleans
 

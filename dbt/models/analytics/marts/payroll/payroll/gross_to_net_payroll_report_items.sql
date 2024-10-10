@@ -40,6 +40,9 @@ with final as (
         wage_additions___country_specific,
         eor_ops_employer_contributions,
         bonus___country_specific,
+        private_medical_insurance,
+        health_and_safety_training,
+        _13th_14th_month,
 
         -- Booleans
         -- Dates

@@ -111,3 +111,15 @@ models:
       - name: updated_at
         description: |
           {{ doc("gross_to_net_payroll_report_items__updated_at") }}      
+
+      - name: private_medical_insurance
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__private_medical_insurance") }}
+
+      - name: health_and_safety_training
+        description: |
+          {{ doc("gross_to_net_payroll_report_items__health_and_safety_training") }}
+
+      - name: _13th_14th_month
+        description: |
+          {{ doc("gross_to_net_payroll_report_items___13th_14th_month") }}

@@ -171,7 +171,12 @@ invoice_joined_regular_g2n as (
         g2nrc.wage_additions___country_specific,
         g2nrc.eor_ops_employer_contributions,
         g2nrc.bonus___country_specific,
-        g2nrc.net_addition
+        g2nrc.net_addition,
+        g2nrc.eor_ops_vacation_accrual_payout,
+        g2nrc.eor_ops_severance_payout,
+        g2nrc.private_medical_insurance,
+        g2nrc.health_and_safety_training,
+        g2nrc._13th_14th_month
 
     from invoice_regular_cycle as i
         inner join g2n_regular_cycles as g2nrc
@@ -197,7 +202,12 @@ invoice_g2n_off_cycles as (
         g2noc.wage_additions___country_specific,
         g2noc.eor_ops_employer_contributions,
         g2noc.bonus___country_specific,
-        g2noc.net_addition
+        g2noc.net_addition,
+        g2noc.eor_ops_vacation_accrual_payout,
+        g2noc.eor_ops_severance_payout,
+        g2noc.private_medical_insurance,
+        g2noc.health_and_safety_training,
+        g2noc._13th_14th_month
 
     from invoice_off_cycle as i
         left join g2n_off_cycles as g2noc
@@ -255,15 +265,25 @@ reconciliation_eor_chile as (
                 ig2n.invoice_component_type = 'total'
                 then
                     ig2n.eor_ops_employer_contributions
-                    + ig2n.gross_pay
+                    + ig2n.gross_pay -- gross pay = base salary + wage additions country specific
                     + ig2n.net_addition
                     + ig2n.remote_working_expenses
                     + ig2n.expense_reimbursement_not_taxable
+                    + ig2n.health_and_safety_training
+                    + ig2n.eor_ops_vacation_accrual_payout
+                    + ig2n.eor_ops_severance_payout
+
             when ig2n.invoice_component_type = 'allowance' then ig2n.remote_working_expenses + ig2n.net_addition
-            when ig2n.invoice_component_type = 'employer_cost' then (ig2n.wage_additions___country_specific + ig2n.eor_ops_employer_contributions)
+            when
+                ig2n.invoice_component_type = 'employer_cost'
+                then (ig2n.wage_additions___country_specific + ig2n.eor_ops_employer_contributions + ig2n.health_and_safety_training)
             when ig2n.invoice_component_type = 'expense' then ig2n.expense_reimbursement_not_taxable
             when ig2n.invoice_component_type = 'work' then ig2n.base_salary
             when ig2n.invoice_component_type = 'bonus' then ig2n.bonus___country_specific
+            when ig2n.invoice_component_type = 'health_allowance' then ig2n.private_medical_insurance
+            when ig2n.invoice_component_type = 'accrued_holiday' then ig2n.eor_ops_vacation_accrual_payout
+            when ig2n.invoice_component_type = 'severance' then ig2n.eor_ops_severance_payout
+            when ig2n.invoice_component_type = '13th_14th_month_salary' then ig2n._13th_14th_month
             else 0
         end as g2n_amount,
 
