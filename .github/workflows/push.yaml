@@ -106,7 +106,6 @@ jobs:
         env:
           RAW_DB: RAW
         run: |
-            sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys CC86BB64
             sudo add-apt-repository ppa:rmescandon/yq
             sudo apt update -y
             sudo apt install yq -y
@@ -150,7 +149,6 @@ jobs:
           CHANGED_DBT_SEEDS: ${{ env.CHANGED_DBT_SEEDS }}
       - name: set key path
         run: |
-            sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys CC86BB64
             sudo add-apt-repository ppa:rmescandon/yq
             sudo apt update -y
             sudo apt install yq -y

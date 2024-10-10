@@ -37,7 +37,6 @@ jobs:
       env:
         RAW_DB: RAW
       run: |
-          sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys CC86BB64
           sudo add-apt-repository ppa:rmescandon/yq
           sudo apt update -y
           sudo apt install yq -y
@@ -69,7 +68,6 @@ jobs:
       env:
         DBT_TARGET: /tmp/dbt_target
       run: |
-          sudo apt-key adv --keyserver keyserver.ubuntu.com --recv-keys CC86BB64
           sudo add-apt-repository ppa:rmescandon/yq
           sudo apt update -y
           sudo apt install yq -y
