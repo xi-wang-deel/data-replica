@@ -83,7 +83,7 @@ with final as (
         sale_type_c as payspace_sale_type,
         superseding_quote_c as superseding_quote,
         discovery_sheet_c as discovery_sheet,
-        metrics_c as metrics,
+        m_etrics_c as metrics,
         economic_buyer_c as economic_buyer,
         decision_process_c as decision_process,
         decision_criteria_c as decision_criteria,
