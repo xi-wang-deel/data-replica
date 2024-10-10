@@ -153,6 +153,10 @@ models:
         description: |
           {{ doc("braze_users_organizations__is_deel_engage_enabled") }}
 
+      - name: has_usp_enabled
+        description: |
+          {{ doc("base_organization__is_usp_enabled") }}
+
       - name: has_active_eor
         description: ""
 
