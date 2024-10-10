@@ -38,7 +38,13 @@ view: wallets {
 
   dimension: status {
     type: string
-    description: "Status of the Wallet"
+    description: "Status of the Wallet.
+    NEW: Wallet has not been requested, most likely due to missing data/documents.
+    PENDING: Wallet has been requested and is being reviewed by Alviere.
+    ACTION_REQUIRED: Wallet has been reviewed and needs to be updated.
+    READY: Wallet has been approved, but is not being used yet.
+    ACTIVE: Wallet has been approved and is being used.
+    CLOSED (soon to be INACTIVE): Wallet has been deactivated."
     sql: ${TABLE}."STATUS" ;;
   }
 

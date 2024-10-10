@@ -2020,6 +2020,23 @@ explore: hris_and_gp_contract_amendments {
 
 explore: wallets {
   view_label: "» Wallets"
+
+  join: dim_contracts {
+    sql_on: ${wallets.profile_id} = ${dim_contracts.worker_profile_id} ;;
+    fields: [
+      dim_contracts.worker_email,
+      dim_contracts.country,
+      dim_contracts.worker_tax_residence_country,
+      dim_contracts.client_legal_entity_id
+    ]
+    relationship: one_to_many
+  }
+
+  join: dim_profile {
+    sql_on: ${dim_contracts.worker_profile_id} = ${dim_profile.profile_id} ;;
+    fields: [dim_profile.company_type]
+    relationship: one_to_one
+  }
 }
 
 explore: client_wallets {
