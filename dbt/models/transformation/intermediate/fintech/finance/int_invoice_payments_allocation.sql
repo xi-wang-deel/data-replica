@@ -10,16 +10,16 @@
 
 with base_ipt as (/* payment_transaction and invoice allocated amount */
     select
-        i.invoice_payments_transaction_id,
+        i.payments_transaction_allocations_id,
         i.invoice_id,
         i.payments_transaction_id,
         i.amount as allocated_amount,
-        i.amount * bi.amount_usd / bi.amount as allocated_amount_usd,
+        i.amount * div0(bi.amount_usd, bi.amount) as allocated_amount_usd,
         coalesce(cb.amount, 0) as allocated_to_balance,
         sum(allocated_amount) over (partition by i.payments_transaction_id) as total_allocated_to_invoices_amount,
         tr.created_at,
         pt.allocation_status
-    from {{ ref('stg_deel_public__invoice_payments_transactions') }} as i
+    from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }} as i
         left join {{ ref('base_invoices') }} as bi
             on i.invoice_id = bi.invoice_id
         left join {{ ref('base_deel_payments__payment_transactions') }} as tr
@@ -30,7 +30,8 @@ with base_ipt as (/* payment_transaction and invoice allocated amount */
             on i.payments_transaction_id = pt.payments_transaction_id
 
     where
-        i.amount is not null
+        i.resource_type = 'PAYMENT_STATEMENT'
+        and i.amount is not null
         and pt.allocation_status is not null
     order by i.payments_transaction_id asc
 ),
@@ -78,7 +79,7 @@ base_tms as (/* join TMS transaction & reconciliation */
 base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
     select
         -- IDs
-        bi.invoice_payments_transaction_id,
+        bi.payments_transaction_allocations_id,
         bi.payments_transaction_id,
         bi.invoice_id,
         coalesce(bt_p.financial_transaction_id, bt_ip.financial_transaction_id, bt_i.financial_transaction_id) as financial_transaction_id,
@@ -134,8 +135,7 @@ base_ipt_tms as (/* join IPT (InvoicePaymentTransaction) with TMS */
         left join base_tms as bt_ip
             on
                 bi.payments_transaction_id = bt_ip.payments_transaction_id
-                and bt_ip.deel_platform_type = 'Invoice'
-                and bif.deel_platform_type = bt_ip.deel_platform_type
+                and bt_ip.deel_platform_type in ('Invoice', 'InvoicePaymentTransaction')
         left join base_tms as bt_i
             on
                 bi.invoice_id = bt_i.deel_platform_id
@@ -156,7 +156,7 @@ duplicated_financial_transaction as ( /*find duplicated financial transactions, 
 final as ( /* calculated fields */
     select
         -- IDs
-        bt.invoice_payments_transaction_id,
+        bt.payments_transaction_allocations_id,
         bt.payments_transaction_id,
         bt.invoice_id,
         bt.financial_transaction_id,
@@ -183,14 +183,14 @@ final as ( /* calculated fields */
         bt.tms_usd_amount,
         bt.tms_usd_fee,
         bt.total_allocated_to_invoices_amount + bt.allocated_to_balance as total_allocated_amount,
-        (bt.tms_amount + bt.tms_fee) - total_allocated_amount as to_be_allocated_amount,
+        bt.tms_amount - total_allocated_amount as to_be_allocated_amount,
         case
             when bt.tms_amount is null then 'missing_treasury_amount'
             when to_be_allocated_amount >= -1 then 'no_issues_allocation_amount'
             else 'issues_with_allocation_amount'
         end as status,
         -- Booleans
-        count(*) over (partition by bt.invoice_payments_transaction_id) > 1 as is_duplicated_ipt,
+        count(*) over (partition by bt.payments_transaction_allocations_id) > 1 as is_duplicated_ipt,
         ft.is_financial_transaction_duplicated,
         -- Dates
         -- Timestamps
@@ -203,9 +203,9 @@ final as ( /* calculated fields */
 )
 
 select
-    {{ dbt_utils.generate_surrogate_key(['invoice_payments_transaction_id' , 'financial_transaction_id']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['payments_transaction_allocations_id' , 'financial_transaction_id']) }} as unique_key,
     -- IDs
-    invoice_payments_transaction_id,
+    payments_transaction_allocations_id,
     payments_transaction_id,
     invoice_id,
     financial_transaction_id,

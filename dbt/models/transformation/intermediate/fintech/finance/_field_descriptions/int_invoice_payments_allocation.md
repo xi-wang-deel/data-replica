@@ -16,8 +16,8 @@ Unique identifier of each TMS financial transaction
 Foreign key. References public.invoice.id
 {% enddocs %}
 
-{% docs int_invoice_payments_allocation__invoice_payments_transaction_id %}
-Unique id for invoice_payments_transactions
+{% docs int_invoice_payments_allocation__payments_transaction_allocations_id %}
+Unique id for payments_transaction_allocations_id
 {% enddocs %}
 
 {% docs int_invoice_payments_allocation__netsuite_journal_entry_id %}

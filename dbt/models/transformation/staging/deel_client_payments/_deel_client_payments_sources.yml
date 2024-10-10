@@ -7,3 +7,4 @@ sources:
       - name: payment_statement_fx_fees_comparisons
       - name: client_payment_settings
       - name: client_wallet_terms_and_conditions
+      - name: payments_transaction_allocations

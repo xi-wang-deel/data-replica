@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_deel_client_payments__payments_transaction_allocations
+    config:
+      group: payments
+    description: |
+      
+      Staging model for the deel_client_payments.payments_transaction_allocations source.
+
+    columns:
+      - name: payments_transaction_allocations_id
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__invoice_id") }}
+
+      - name: payments_transaction_id
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__payments_transaction_id") }}
+
+      - name: amount
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__amount") }}
+
+      - name: resource_type
+        description: |
+          {{ doc("stg_deel_client_payments__payments_transaction_allocations__resource_type") }}
+
+      - name: created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}

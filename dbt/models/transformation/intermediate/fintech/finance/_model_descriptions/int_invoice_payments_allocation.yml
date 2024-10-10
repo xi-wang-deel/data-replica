@@ -36,9 +36,9 @@ models:
         description: |
           {{ doc("int_invoice_payments_allocation__invoice_id") }}
 
-      - name: invoice_payments_transaction_id
+      - name: payments_transaction_allocations_id
         description: |
-          {{ doc("int_invoice_payments_allocation__invoice_payments_transaction_id") }}
+          {{ doc("int_invoice_payments_allocation__payments_transaction_allocations_id") }}
 
       - name: netsuite_journal_entry_id
         description: |
