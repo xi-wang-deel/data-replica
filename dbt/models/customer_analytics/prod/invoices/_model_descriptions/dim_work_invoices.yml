@@ -1,0 +1,413 @@
+version: 2
+
+models:
+  - name: dim_work_invoices
+    config:
+      group: data_platform
+    description: |
+        
+        Each line in this table represents 1 “work” invoice, which is an invoice issued for a specific service / contract related to a customer
+
+    columns:
+      - name: actual_amount_paid
+        description: |
+          {{ doc("dim_work_invoices__actual_amount_paid") }}
+
+      - name: automation_rule_id
+        description: |
+          {{ doc("dim_work_invoices__automation_rule_id") }}
+
+      - name: autopay_rule_id
+        description: |
+          {{ doc("dim_work_invoices__autopay_rule_id") }}
+
+      - name: autopilot_root_invoice_id
+        description: |
+          {{ doc("dim_work_invoices__autopilot_root_invoice_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("dim_work_invoices__contract_id") }}
+
+      - name: contractor_profile_id
+        description: |
+          {{ doc("dim_work_invoices__contractor_profile_id") }}
+
+      - name: contractor_tx_id
+        description: |
+          {{ doc("dim_work_invoices__contractor_tx_id") }}
+
+      - name: eor_team_id
+        description: |
+          {{ doc("dim_work_invoices__eor_team_id") }}
+
+      - name: external_transaction_id
+        description: |
+          {{ doc("dim_work_invoices__external_transaction_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("dim_work_invoices__invoice_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_oid
+        description: |
+          {{ doc("dim_work_invoices__invoice_oid") }}
+
+      - name: is_early_paid
+        description: |
+          {{ doc("dim_work_invoices__is_early_paid") }}
+
+      - name: is_paid
+        description: |
+          {{ doc("dim_work_invoices__is_paid") }}
+
+      - name: moved_to_processing_by_user_id
+        description: |
+          {{ doc("dim_work_invoices__moved_to_processing_by_user_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("dim_work_invoices__organization_id") }}
+
+      - name: organization_payment_terms_id
+        description: |
+          {{ doc("dim_work_invoices__organization_payment_terms_id") }}
+
+      - name: payment_method_id
+        description: |
+          {{ doc("dim_work_invoices__payment_method_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("dim_work_invoices__profile_id") }}
+
+      - name: proof_of_payment_file_id
+        description: |
+          {{ doc("dim_work_invoices__proof_of_payment_file_id") }}
+
+      - name: reactivated_invoice_id
+        description: |
+          {{ doc("dim_work_invoices__reactivated_invoice_id") }}
+
+      - name: recipient_legal_entity_id
+        description: |
+          {{ doc("dim_work_invoices__recipient_legal_entity_id") }}
+
+      - name: root_invoice_id
+        description: |
+          {{ doc("dim_work_invoices__root_invoice_id") }}
+
+      - name: sender_legal_entity_id
+        description: |
+          {{ doc("dim_work_invoices__sender_legal_entity_id") }}
+
+      - name: shield_msa_invoice_id
+        description: |
+          {{ doc("dim_work_invoices__shield_msa_invoice_id") }}
+
+      - name: team_id
+        description: |
+          {{ doc("dim_work_invoices__team_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("dim_work_invoices__transaction_id") }}
+
+      - name: adjustment
+        description: |
+          {{ doc("dim_work_invoices__adjustment") }}
+
+      - name: amount
+        description: |
+          {{ doc("dim_work_invoices__amount") }}
+
+      - name: approval_required_reason
+        description: |
+          {{ doc("dim_work_invoices__approval_required_reason") }}
+
+      - name: beneficiary_details
+        description: |
+          {{ doc("dim_work_invoices__beneficiary_details") }}
+
+      - name: can_release_funds
+        description: |
+          {{ doc("dim_work_invoices__can_release_funds") }}
+
+      - name: cancellation_reason
+        description: |
+          {{ doc("dim_work_invoices__cancellation_reason") }}
+
+      - name: charge_back
+        description: |
+          {{ doc("dim_work_invoices__charge_back") }}
+
+      - name: credit_reason
+        description: |
+          {{ doc("dim_work_invoices__credit_reason") }}
+
+      - name: currency
+        description: |
+          {{ doc("dim_work_invoices__currency") }}
+
+      - name: currency_rates
+        description: |
+          {{ doc("dim_work_invoices__currency_rates") }}
+
+      - name: deel_fee
+        description: |
+          {{ doc("dim_work_invoices__deel_fee") }}
+
+      - name: description
+        description: |
+          {{ doc("dim_work_invoices__description") }}
+
+      - name: exchange_fee
+        description: |
+          {{ doc("dim_work_invoices__exchange_fee") }}
+
+      - name: exchange_fees
+        description: |
+          {{ doc("dim_work_invoices__exchange_fees") }}
+
+      - name: fee
+        description: |
+          {{ doc("dim_work_invoices__fee") }}
+
+      - name: fee_credit_applied
+        description: |
+          {{ doc("dim_work_invoices__fee_credit_applied") }}
+
+      - name: filename
+        description: |
+          {{ doc("dim_work_invoices__filename") }}
+
+      - name: fx_fees_params
+        description: |
+          {{ doc("dim_work_invoices__fx_fees_params") }}
+
+      - name: is_auto
+        description: |
+          {{ doc("dim_work_invoices__is_auto") }}
+
+      - name: is_organization_payment
+        description: |
+          {{ doc("dim_work_invoices__is_organization_payment") }}
+
+      - name: is_paid_to_contractor
+        description: |
+          {{ doc("dim_work_invoices__is_paid_to_contractor") }}
+
+      - name: is_parent_invoice
+        description: |
+          {{ doc("dim_work_invoices__is_parent_invoice") }}
+
+      - name: is_payable_off_platform
+        description: |
+          {{ doc("dim_work_invoices__is_payable_off_platform") }}
+
+      - name: is_sealed
+        description: |
+          {{ doc("dim_work_invoices__is_sealed") }}
+
+      - name: is_written_off
+        description: |
+          {{ doc("dim_work_invoices__is_written_off") }}
+
+      - name: payment_amount
+        description: |
+          {{ doc("dim_work_invoices__payment_amount") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("dim_work_invoices__payment_currency") }}
+
+      - name: payment_fees
+        description: |
+          {{ doc("dim_work_invoices__payment_fees") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("dim_work_invoices__payment_method") }}
+
+      - name: payment_method_fees
+        description: |
+          {{ doc("dim_work_invoices__payment_method_fees") }}
+
+      - name: payment_method_type
+        description: |
+          {{ doc("dim_work_invoices__payment_method_type") }}
+
+      - name: period_end
+        description: |
+          {{ doc("dim_work_invoices__period_end") }}
+
+      - name: period_start
+        description: |
+          {{ doc("dim_work_invoices__period_start") }}
+
+      - name: preserve
+        description: |
+          {{ doc("dim_work_invoices__preserve") }}
+
+      - name: provider_variable
+        description: |
+          {{ doc("dim_work_invoices__provider_variable") }}
+
+      - name: reconciled_amount
+        description: |
+          {{ doc("dim_work_invoices__reconciled_amount") }}
+
+      - name: reconciliation_status
+        description: |
+          {{ doc("dim_work_invoices__reconciliation_status") }}
+
+      - name: ref
+        description: |
+          {{ doc("dim_work_invoices__ref") }}
+
+      - name: refund_for
+        description: |
+          {{ doc("dim_work_invoices__refund_for") }}
+
+      - name: sharing_enabled
+        description: |
+          {{ doc("dim_work_invoices__sharing_enabled") }}
+
+      - name: shield_exchange_fee
+        description: |
+          {{ doc("dim_work_invoices__shield_exchange_fee") }}
+
+      - name: shield_is_prepared
+        description: |
+          {{ doc("dim_work_invoices__shield_is_prepared") }}
+
+      - name: shield_shielded_status
+        description: |
+          {{ doc("dim_work_invoices__shield_shielded_status") }}
+
+      - name: skip_releasing_balance
+        description: |
+          {{ doc("dim_work_invoices__skip_releasing_balance") }}
+
+      - name: skipped_reason
+        description: |
+          {{ doc("dim_work_invoices__skipped_reason") }}
+
+      - name: source_of_revenue
+        description: |
+          {{ doc("dim_work_invoices__source_of_revenue") }}
+
+      - name: status
+        description: |
+          {{ doc("dim_work_invoices__status") }}
+
+      - name: sub_total
+        description: |
+          {{ doc("dim_work_invoices__sub_total") }}
+
+      - name: terminate_contract_after_payment
+        description: |
+          {{ doc("dim_work_invoices__terminate_contract_after_payment") }}
+
+      - name: total_tax
+        description: |
+          {{ doc("dim_work_invoices__total_tax") }}
+
+      - name: type
+        description: |
+          {{ doc("dim_work_invoices__type") }}
+
+      - name: user_rates
+        description: |
+          {{ doc("dim_work_invoices__user_rates") }}
+
+      - name: cancelled_at
+        description: |
+          {{ doc("dim_work_invoices__cancelled_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("dim_work_invoices__created_at") }}
+
+      - name: deleted_at
+        description: |
+          {{ doc("dim_work_invoices__deleted_at") }}
+
+      - name: due_date
+        description: |
+          {{ doc("dim_work_invoices__due_date") }}
+
+      - name: issued_at
+        description: |
+          {{ doc("dim_work_invoices__issued_at") }}
+
+      - name: money_received_at
+        description: |
+          {{ doc("dim_work_invoices__money_received_at") }}
+
+      - name: paid_at
+        description: |
+          {{ doc("dim_work_invoices__paid_at") }}
+
+      - name: payment_processed_at
+        description: |
+          {{ doc("dim_work_invoices__payment_processed_at") }}
+
+      - name: processed_at
+        description: |
+          {{ doc("dim_work_invoices__processed_at") }}
+
+      - name: released_by_date
+        description: |
+          {{ doc("dim_work_invoices__released_by_date") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("dim_work_invoices__updated_at") }}
+
+      - name: _fivetran_deleted
+        description: |
+          {{ doc("dim_work_invoices___fivetran_deleted") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("dim_work_invoices___fivetran_synced") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type") }}
+
+      - name: contract_type_group
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_group") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
+
+      - name: fx_exchange_fee_local_currency
+        description: |
+          {{ doc("dim_refund_statements__fx_exchange_fee_local_currency") }}
+
+      - name: conversion_rate
+        description: |
+          {{ doc("dim_refund_statements__conversion_rate") }}
+
+      - name: payment_conversion_rate
+        description: |
+          {{ doc("dim_refund_statements__payment_conversion_rate") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("dim_refund_statements__amount_usd") }}
+
+      - name: payment_amount_usd
+        description: |
+          {{ doc("dim_refund_statements__payment_amount_usd") }}
+
+      - name: fx_exchange_fee_usd
+        description: |
+          {{ doc("dim_refund_statements__fx_exchange_fee_usd") }}

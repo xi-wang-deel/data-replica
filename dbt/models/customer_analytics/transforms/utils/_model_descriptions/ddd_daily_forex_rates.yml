@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: ddd_daily_forex_rates
+    config:
+      group: data_platform
+    description: |
+
+      Calculates daily average currency exchange rates based on timestamp-level records.
+
+    columns:
+      - name: unique_key
+        description: "Primary Key created from the date and currencies (both to and from)."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: conversion_date
+        description: |
+          {{ doc("api_forex__effective_at") }}
+        data_tests:
+          - warn_if_date_has_gaps:
+              partitioning_columns: ["to_currency"]
+              date_granularity: "day"
+              warn_if: ">6"
+
+      - name: from_currency
+        description: |
+          {{ doc("api_forex__from_currency") }}
+
+      - name: to_currency
+        description: |
+          {{ doc("api_forex__to_currency") }}
+
+      - name: fx_rate
+        description: |
+          {{ doc("api_forex__rate") }}

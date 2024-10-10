@@ -1,4 +1,4 @@
--- stg_deel_public__invoice_test.sql
+-- stg_deel_public__invoice.sql
 
 {{
   config(
@@ -135,6 +135,12 @@ with final as (
                 )::string as number
             )
         ) as provider_variable,
+        case
+            when exchange_fees[payment_currency] = 'NaN' then null
+            else round(exchange_fees[payment_currency]::float, 2)
+        end as fx_exchange_fee_local_currency,
+        rates['rates'][currency]::float as invoice_local_currency_rate,
+        rates['rates'][payment_currency]::float as invoice_payment_local_currency_rate,
 
         -- Booleans
         coalesce(contract_id in (-200, -223, -218), false) as is_parent_invoice,
