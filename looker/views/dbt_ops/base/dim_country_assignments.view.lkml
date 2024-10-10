@@ -82,6 +82,23 @@ view: dim_country_assignments {
     These should align with the categories in Admin UI."
   }
 
+  dimension: assigned_role_team {
+    group_label: "Assigned Role"
+    type: string
+    sql: ${TABLE}.assigned_role_team ;;
+    description: "Name of the admin team for the assignment;
+    Mobility
+    Customer Support
+    Payroll Ops
+    Legal
+    Treasury
+    Fintech
+    HRX
+    Payroll Compliance
+    Finance - CFM
+    Payroll Implementation."
+  }
+
   dimension: assigned_email {
     type: string
     group_label: "Assigned Profile info"

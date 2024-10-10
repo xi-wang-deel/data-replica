@@ -88,6 +88,23 @@ view: dim_entity_assignments {
     description: "Category of the assignments. At the moment, entity assignment is only relevant for Payroll"
   }
 
+  dimension: assigned_role_team {
+    group_label: "Assigned Role"
+    type: string
+    sql: ${TABLE}.assigned_role_team ;;
+    description: "Name of the admin team for the assignment;
+    Mobility
+    Customer Support
+    Payroll Ops
+    Legal
+    Treasury
+    Fintech
+    HRX
+    Payroll Compliance
+    Finance - CFM
+    Payroll Implementation."
+  }
+
   dimension: entity_country_code {
     type: string
     group_label: "Entity info"

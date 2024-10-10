@@ -364,6 +364,18 @@ view: dim_organization {
     sql: ${TABLE}."FINANCIAL_POC_FULL_NAME" ;;
   }
 
+  dimension: peo_hrx_manager_full_name {
+    type: string
+    group_label: "1) Organization Dimensions"
+    sql: ${TABLE}.peo_hrx_manager_full_name ;;
+  }
+
+  dimension: peo_hrx_manager_email {
+    type: string
+    group_label: "1) Organization Dimensions"
+    sql: ${TABLE}.peo_hrx_manager_email ;;
+  }
+
   dimension: csm_email {
     group_label: "1) Organization Dimensions"
     type: string

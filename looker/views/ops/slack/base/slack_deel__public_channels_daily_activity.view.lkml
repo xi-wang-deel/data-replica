@@ -149,6 +149,14 @@ view: slack_deel__public_channels_daily_activity {
     description: "Indicates if the Slack channel is shared across the organization"
   }
 
+  dimension: is_archived_now {
+    label: "Is Archived?"
+    group_label: "1 - Channel Details"
+    type: yesno
+    sql: ${TABLE}.is_archived_now ;;
+    description: "Indicates if the Slack channel is currently archived (as of right now, regardless of activity date)"
+  }
+
   dimension: is_cs_support_channel {
     label: "Is CS Support Channel?"
     group_label: "1 - Channel Details"

@@ -4051,6 +4051,17 @@ dimension_group: sla_starting_timer{
     Business Owner: mihir.vibhu@deel.com."
   }
 
+  dimension: customfield_14447_is_client_in_onboarding {
+    type: yesno
+    label: "Is Client in Onboarding?"
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_14447_is_client_in_onboarding ;;
+    description: "POST Project:  -
+    label: Is the Client in Onboarding? -
+    Source: JIRA  -customfield_14447-
+    Business Owner: jaafar.altell@deel.com"
+  }
+
   dimension: customfield_15923_of_revenue_at_risk_amount {
     type: number
     label: "Order Form (OF) Revenue at Risk in USD $"
