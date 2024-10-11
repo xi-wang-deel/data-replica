@@ -10,7 +10,7 @@
 with mqls as (
 
     select
-        marketing_qualified_at::date as date_month,
+        date_trunc('month', marketing_qualified_at::date) as date_month,
         case
             when split(lead_source_category, '-')[1] = 'Partner'
                 then 'Partner'
