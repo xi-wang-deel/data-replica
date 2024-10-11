@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_public__organization_region_hrxes
+    config:
+      group: ops
+    description: |
+      
+      One row per organization per HRX assignment.
+
+    columns:
+      - name: admin_profile_id
+        description: |
+          {{ doc("stg_deel_public__organization_region_hrxes__admin_profile_id") }}
+
+      - name: organization_assignment_id
+        description: |
+          {{ doc("stg_deel_public__organization_region_hrxes__organization_assignment_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_public__organization_region_hrxes__organization_id") }}
+
+      - name: assignment_area
+        description: |
+          {{ doc("stg_deel_public__organization_region_hrxes__assignment_area") }}

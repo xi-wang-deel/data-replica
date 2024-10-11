@@ -97,6 +97,7 @@ sources:
       - name: organization_payment_terms
       - name: organizationcustomdomains
       - name: organizationprofiles
+      - name: organization_region_hrxes
       - name: payment_child_invoices
       - name: payment_cycle
       - name: payrollhourlyreport

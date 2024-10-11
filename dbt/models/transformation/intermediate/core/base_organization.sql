@@ -492,6 +492,17 @@ csm_journey_gainsight as (
     from {{ ref('stg_gainsight_deel__company') }}
 ),
 
+org_hrx_assignments as ( -- This CTE gets the HRX managers assigned to each org for PEO.
+    select
+        organization_id,
+        max(assigned_user_id) as peo_hrx_manager_id,
+        max(assigned_full_name) as peo_hrx_manager_full_name,
+        max(assigned_email) as peo_hrx_manager_email
+    from {{ ref('int_organization_assignments') }}
+    where assignment_area = 'PEO'
+    group by 1 -- taking max to ensure uniqueness per org. we have a test on the int model to warn if more then one assignee is created per region per org.
+),
+
 final as (
     select
         -- IDs
@@ -508,6 +519,7 @@ final as (
         salesforce_accounts.sf_onboarding_manager_id, -- OBM field CS
         salesforce_accounts.sf_main_poc_id,
         oss.slack_channel_id,
+        hrx.peo_hrx_manager_id,
 
         -- Strings
         org.name,
@@ -566,6 +578,8 @@ final as (
         eaa.engage_apps_active_list,
         org.screening_status,
         oss.slack_channel_name,
+        hrx.peo_hrx_manager_full_name,
+        hrx.peo_hrx_manager_email,
 
 
         -- Numbers
@@ -832,6 +846,8 @@ final as (
             on org.organization_id = gs.organization_id
         left join organization_slack_settings as oss
             on org.organization_id = oss.organization_id
+        left join org_hrx_assignments as hrx
+            on org.organization_id = hrx.organization_id
 
 )
 

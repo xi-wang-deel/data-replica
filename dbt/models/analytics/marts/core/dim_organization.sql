@@ -279,6 +279,7 @@ final as (
         base_organization.slack_channel_id,
         base_organization.deel_it_agreement_id,
         base_organization.deel_it_activated_by_id,
+        base_organization.peo_hrx_manager_id,
 
         -- Strings
         base_organization.name,
@@ -336,6 +337,8 @@ final as (
         base_organization.screening_status,
         gp_entities.active_gp_country_codes_list,
         base_organization.slack_channel_name,
+        base_organization.peo_hrx_manager_full_name,
+        base_organization.peo_hrx_manager_email,
 
         -- Numbers
         base_organization.count_entities,

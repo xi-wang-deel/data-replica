@@ -57,6 +57,10 @@ models:
         description: |
           {{ doc("stg_deel_public__organization_slack_settings__slack_channel_id") }}
 
+      - name: peo_hrx_manager_id
+        description: |
+          {{ doc("int_organization_assignments__assigned_user_id") }}
+
       - name: name
         description: |
           {{ doc("deel_public_organization__name") }}
@@ -192,6 +196,14 @@ models:
 
       - name: poc_phone_number
         description: ""
+
+      - name: peo_hrx_manager_full_name
+        description: |
+          {{ doc("int_organization_assignments__assigned_full_name") }}
+
+      - name: peo_hrx_manager_email
+        description: |
+          {{ doc("int_organization_assignments__assigned_email") }}
 
       - name: credit_control_email
         description: ""
