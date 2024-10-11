@@ -27,6 +27,40 @@ def check_missing_schema(sql_content: str) -> str:
     return None
 
 
+def check_hardcoded_references(sql_content: str, file_name: str) -> str:
+    """
+    Checks if there are hardcoded SQL references in the form of 'object.object.object'
+    in the SQL content, excluding commented lines, Jinja blocks, and URLs.
+    Returns a message with the found hardcoded references; otherwise, returns None.
+    """
+    # Remove SQL comments (single-line and multi-line)
+    single_line_comment_pattern = r"--.*"
+    multi_line_comment_pattern = r"/\*.*?\*/"
+    sql_without_comments = re.sub(single_line_comment_pattern, "", sql_content)
+    sql_without_comments = re.sub(multi_line_comment_pattern, "", sql_without_comments, flags=re.DOTALL)
+
+    # Remove Jinja blocks (both {% %} and {{ }} blocks)
+    jinja_block_pattern = r"{%.*?%}|{{.*?}}"
+    sql_without_comments_or_jinja = re.sub(jinja_block_pattern, "", sql_without_comments, flags=re.DOTALL)
+
+    # Remove URLs (http and https patterns)
+    url_and_string_pattern = r"https?://\S+|['\"].*?['\"]"
+    sql_without_comments_jinja_urls = re.sub(url_and_string_pattern, "", sql_without_comments_or_jinja)
+
+    # Regular expression to match hardcoded references in the format: object.object.object
+    # Excludes those wrapped in single or double quotes
+    hardcoded_pattern = r"\b(?<!['\"])\w+\.\w+\.\w+(?!['\"])\b"
+
+    hardcoded_references = re.findall(hardcoded_pattern, sql_without_comments_jinja_urls)
+
+    if hardcoded_references:
+        unique_references = sorted(set(hardcoded_references))
+        formatted_references = '\n'.join([f"        - {ref}" for ref in unique_references])
+        issue_message = "The following files contain `hardcoded SQL references`:"
+        return issue_message, formatted_references
+    return None, None
+
+
 def check_missing_materialized(sql_content: str) -> str:
     """
     Checks if the 'materialized' configuration is missing in the SQL content.
@@ -84,6 +118,59 @@ def check_incremental_transient(file_content: str) -> str:
     return None
 
 
+def run_syntax_checks(sql_content: str, file: str):
+    """
+    Loop through functions and execute for syntax validation.
+    This is the function to specify your checks to run and the alerting message.
+    There is an additional check for env var specification.
+    The output of this will store the offending files with the given issue message.
+    """
+    issues = []
+
+    checks = [
+        check_missing_materialized,
+        check_missing_schema,
+        check_double_quotes_in_config_or_ref,
+        check_incremental_transient,
+    ]
+
+    for check_function in checks:
+        issue = check_function(sql_content)
+        if issue:
+            issues.append(f"{issue}")
+
+    directory = next((dir_name for dir_name in expected_db_for_dirs if file.startswith(dir_name)), None)
+    if directory:
+        expected_db = expected_db_for_dirs[directory]
+        db_issue = check_database_declaration(sql_content, expected_db)
+        if db_issue:
+            issues.append(db_issue)
+
+    return issues
+
+
+def run_syntax_checks_with_details(sql_content: str, file: str):
+    """
+    Loop through functions and execute for syntax validation.
+    This function specifies checks for hardcoded references and returns issues with details.
+    The output will store the offending files with the given issue message and details.
+    """
+    issues_with_details = []
+
+    # List of issue check functions without specific error messages
+    checks_with_details = [
+        check_hardcoded_references,
+    ]
+
+    # Execute each check and append issues with details
+    for check_function in checks_with_details:
+        issue_message, details = check_function(sql_content, file)
+        if issue_message and details:
+            issues_with_details.append((issue_message, details, file))
+
+    return issues_with_details
+
+
 def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_patterns: list, is_ci: bool):
     """
     Processes SQL and YAML files in a dbt project to identify and log configuration issues.
@@ -99,6 +186,7 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
     """
     message = ""
     issue_to_files = {}  # Dictionary to map issues to the list of files with that issue
+    issue_with_details = {}  # Dictionary to map issues that contain sub-details
     processed_models = set()
 
     for file in changed_files:
@@ -121,35 +209,9 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
             with open(sql_file_path, "r") as sql_file:
                 sql_content = sql_file.read()
 
-                issues = []
-
-                # Check if 'schema' is missing
-                missing_materialized_issue = check_missing_materialized(sql_content)
-                if missing_materialized_issue:
-                    issues.append(missing_materialized_issue)
-
-                # Check if 'materialized' is missing
-                missing_schema_issue = check_missing_schema(sql_content)
-                if missing_schema_issue:
-                    issues.append(missing_schema_issue)
-
-                # Check for double quotes in config/ref blocks
-                double_quotes_issue = check_double_quotes_in_config_or_ref(sql_content)
-                if double_quotes_issue:
-                    issues.append(double_quotes_issue)
-
-                # Check for materialized='incremental' and transient=false
-                incremental_issue = check_incremental_transient(sql_content)
-                if incremental_issue:
-                    issues.append(incremental_issue)
-
-                # Validate database declaration based on directory
-                directory = next((dir_name for dir_name in expected_db_for_dirs if file.startswith(dir_name)), None)
-                if directory:
-                    expected_db = expected_db_for_dirs[directory]
-                    db_issue = check_database_declaration(sql_content, expected_db)
-                    if db_issue:
-                        issues.append(db_issue)
+                # Check for issues
+                issues = run_syntax_checks(sql_content, file)
+                issues_with_details = run_syntax_checks_with_details(sql_content, file)
 
                 # Add the issues to the issue_to_files dictionary
                 for issue in issues:
@@ -157,21 +219,40 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
                         issue_to_files[issue] = []
                     issue_to_files[issue].append(file)
 
+                # Aggregate and organize issues with their respective files and details
+                for issue_message, details, file in issues_with_details:
+                    if issue_message not in issue_with_details:
+                        issue_with_details[issue_message] = {}
+                    if file not in issue_with_details[issue_message]:
+                        issue_with_details[issue_message][file] = []
+                    issue_with_details[issue_message][file].append(details)
+
     # Log the error and list issues with their respective files
     if issue_to_files:
         issue_messages = []
         for issue, files in issue_to_files.items():
-            file_list_str = "\n    - ".join(files)
+            file_list_str = "\n    - ".join(set(files))
             issue_messages.append(f"{issue}:\n    - {file_list_str}")
 
         issue_output = (
             "\n\n" +
             "\n\n".join(issue_messages)
         )
-        log.error(issue_output)
         message += issue_output
 
+    if issue_with_details:
+        for issue, file_details in issue_with_details.items():
+            first_file = True  # Flag to track the first file for this issue
+            for file, references in file_details.items():
+                if first_file:
+                    message += f"\n\n{issue}\n"  # Add issue at the top for the first file only
+                    first_file = False
+
+                nested_references = "\n    - ".join(set(references))
+                message += f"   - {file}\n{nested_references}\n"
+
     if issue_to_files:
+        log.error(message)
         if is_ci:
             comment_on_pr(comment_body=message)
         sys.exit(1)

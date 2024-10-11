@@ -154,13 +154,16 @@ This check is for validation SQL file syntax to ensure it meets certain standard
 Below are the items we currently check for:
 1. Check if `schema` is present in the model config block
 2. Check if `materialized` is present in the model config block
-3. Check for double quotes in config/ref blocks 
-4. Validate `database` declaration based on directory 
+3. All incremental models have a `transient = false` configuration set
+4. Check for double quotes in config/ref blocks 
+5. Checks for hardcoded SQL references
+6. Validate `database` declaration based on directory 
    1. the `analytics` directory requires the `SNOWFLAKE_ANALYTICS_DB` env variable 
    2. the `reporting` directory requires the `SNOWFLAKE_ANALYTICS_DB` env variable 
    3. the `data_science` directory requires the `SNOWFLAKE_DATA_SCIENCE_DB` env variable 
    4. the `outbound_integrations` directory requires the `SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB` env variable 
-   5. the `people_analytics directory` new the `SNOWFLAKE_PEOPLE_ANALYTICS_DB` env variable 
+   5. the `people_analytics` directory new the `SNOWFLAKE_PEOPLE_ANALYTICS_DB` env variable 
+   5. the `customer_analytics` directory new the `SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB` env variable 
    6. the `transformation` directory new the `None`
 
 `</details>

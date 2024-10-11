@@ -263,7 +263,7 @@ def main():
     else:
         print_colored(f"Executing tests in directory: {os.path.abspath(args.dbt_filepath)}\n", colors["BLUE"])
         dbt_files = get_all_files(dbt_filepath=args.dbt_filepath)
-        print_dbt_files(dbt_files, "Files found in directory:")
+        # print_dbt_files(dbt_files, "Files found in directory:")
 
     # Run dbt parse if the --parse flag is set
     if args.parse:
