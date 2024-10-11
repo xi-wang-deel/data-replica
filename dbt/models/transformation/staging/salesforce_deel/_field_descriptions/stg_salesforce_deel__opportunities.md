@@ -335,3 +335,7 @@ The date when the opportunity was converted to Mutual Agreement Stage
 {% docs stg_salesforce_deel_opportunities__onboarding_date %}
 The date when the opportunity was converted to Onboarding Stage
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__is_from_legal_pad_migration %}
+True if the opportunity in Salesforce came from the Legal Pad migration on Oct 5th 2024.
+{% enddocs %}

@@ -294,3 +294,8 @@ models:
       - name: onboarding_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__onboarding_date") }}
+
+      - name: legal_pad_opportunity_migration
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__is_from_legal_pad_migration") }}
+          

@@ -98,6 +98,7 @@ with final as (
         is_won,
         no_show_c as is_no_show,
         order_form_c as order_form,
+        lp_opportunity_id_c is not null as is_from_legal_pad_migration,
 
         -- Numeric
         expected_contractors_c as num_expected_ic,
