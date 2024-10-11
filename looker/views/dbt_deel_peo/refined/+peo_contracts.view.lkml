@@ -177,7 +177,7 @@ view: +peo_contracts {
     type: median
     group_label: "Onboarding metrics"
     label: "Median days from client onboarding to first PEO contract"
-    sql: datediff('day',${salesforce_opportunities.min_onboarding_date},${org_first_peo_contract_created_at_date}) ;;
+    sql: datediff('day',${salesforce_opportunities.onboarding_date},${org_first_peo_contract_created_at_date}) ;;
     filters: [product_code_list: "%PEO%"]
     value_format_name: decimal_2
     drill_fields: [detail*]
@@ -188,7 +188,7 @@ view: +peo_contracts {
     type: average
     group_label: "Onboarding metrics"
     label: "Avg days from client onboarding to first PEO contract"
-    sql: datediff('day',${salesforce_opportunities.min_onboarding_date},${org_first_peo_contract_created_at_date}) ;;
+    sql: datediff('day',${salesforce_opportunities.onboarding_date},${org_first_peo_contract_created_at_date}) ;;
     filters: [product_code_list: "%PEO%"]
     value_format_name: decimal_2
     drill_fields: [detail*]

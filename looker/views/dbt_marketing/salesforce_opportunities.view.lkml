@@ -173,7 +173,7 @@ view: salesforce_opportunities {
     sql: COALESCE(${TABLE}."QUALIFIED_MEETING_DATE", ${TABLE}."SALES_QUALIFIED_DATE") ;;
   }
 
-  dimension_group: min_pre_qualification {
+  dimension_group: pre_qualification {
     view_label: "Pipeline Timing"
     label: "First Pre Qualification"
     type: time
@@ -186,10 +186,10 @@ view: salesforce_opportunities {
       quarter,
       year
     ]
-    sql: ${TABLE}."MIN_PRE_QUALIFICATION_DATE" ;;
+    sql: ${TABLE}."PRE_QUALIFICATION_DATE" ;;
   }
 
-  dimension_group: min_proposal_negotiation {
+  dimension_group: proposal_negotiation {
     view_label: "Pipeline Timing"
     label: "First Proposal/Negotiation"
     type: time
@@ -202,10 +202,10 @@ view: salesforce_opportunities {
       quarter,
       year
     ]
-    sql: ${TABLE}."MIN_PROPOSAL_NEGOTIATION_DATE" ;;
+    sql: ${TABLE}."PROPOSAL_NEGOTIATION_DATE" ;;
   }
 
-  dimension_group: min_onboarding {
+  dimension_group: onboarding {
     view_label: "Pipeline Timing"
     label: "First Onboarding"
     type: time
@@ -218,10 +218,10 @@ view: salesforce_opportunities {
       quarter,
       year
     ]
-    sql: ${TABLE}."MIN_ONBOARDING_DATE" ;;
+    sql: ${TABLE}."ONBOARDING_DATE" ;;
   }
 
-  dimension_group: min_mutual_agreement {
+  dimension_group: mutual_agreement {
     view_label: "Pipeline Timing"
     label: "First Mutual Agreement"
     type: time
@@ -234,26 +234,10 @@ view: salesforce_opportunities {
       quarter,
       year
     ]
-    sql: ${TABLE}."MIN_MUTUAL_AGREEMENT_DATE" ;;
+    sql: ${TABLE}."MUTUAL_AGREEMENT_DATE" ;;
   }
 
-  dimension_group: min_interest {
-    view_label: "Pipeline Timing"
-    label: "First Interest"
-    type: time
-    description: "The date when the opportunity first entered the Interest stage"
-    timeframes: [
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}."MIN_INTEREST_DATE" ;;
-  }
-
-  dimension_group: min_evaluation {
+  dimension_group: evaluation {
     view_label: "Pipeline Timing"
     label: "First Evaluation"
     type: time
@@ -266,7 +250,7 @@ view: salesforce_opportunities {
       quarter,
       year
     ]
-    sql: ${TABLE}."MIN_EVALUATION_DATE" ;;
+    sql: ${TABLE}."EVALUATION_DATE" ;;
   }
 
   dimension_group: order_form_signed {
@@ -312,7 +296,7 @@ view: salesforce_opportunities {
       quarter,
       year
     ]
-    sql: COALESCE(${TABLE}."MIN_ONBOARDING_DATE" , ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) ;;
+    sql: COALESCE(${TABLE}."ONBOARDING_DATE" , ${TABLE}."OPPORTUNITY_CLOSE_DATE" ) ;;
   }
 
   dimension_group: first_quote_approval {
@@ -769,6 +753,14 @@ view: salesforce_opportunities {
     description: "Count of IC products related to opportunity"
     type: number
     sql: ${TABLE}."IC_QUANTITY" ;;
+  }
+
+  dimension: it_quantity {
+    group_label: "Opportunity Products"
+    label: "# IT Contracts"
+    description: "Count of IT products related to opportunity"
+    type: number
+    sql: ${TABLE}."IT_QUANTITY" ;;
   }
 
   dimension: gp_quantity {
@@ -1246,6 +1238,15 @@ view: salesforce_opportunities {
     type: sum
     #description: "The total number of expected ICs, given for each opportunity at creation time"
     sql: ${TABLE}."IC_QUANTITY" ;;
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_it_contracts {
+    group_label: "Counts"
+    label: "# IT Contracts"
+    type: sum
+    #description: "The total number of expected ITs, given for each opportunity at creation time"
+    sql: ${TABLE}."IT_QUANTITY" ;;
     drill_fields: [drill_set*]
   }
 
@@ -1820,36 +1821,31 @@ view: salesforce_opportunities {
       sales_qualified_month,
       sales_qualified_quarter,
       sales_qualified_year,
-      min_pre_qualification_date,
-      min_pre_qualification_week,
-      min_pre_qualification_month,
-      min_pre_qualification_quarter,
-      min_pre_qualification_year,
-      min_proposal_negotiation_date,
-      min_proposal_negotiation_week,
-      min_proposal_negotiation_month,
-      min_proposal_negotiation_quarter,
-      min_proposal_negotiation_year,
-      min_onboarding_date,
-      min_onboarding_week,
-      min_onboarding_month,
-      min_onboarding_quarter,
-      min_onboarding_year,
-      min_mutual_agreement_date,
-      min_mutual_agreement_week,
-      min_mutual_agreement_month,
-      min_mutual_agreement_quarter,
-      min_mutual_agreement_year,
-      min_interest_date,
-      min_interest_week,
-      min_interest_month,
-      min_interest_quarter,
-      min_interest_year,
-      min_evaluation_date,
-      min_evaluation_week,
-      min_evaluation_month,
-      min_evaluation_quarter,
-      min_evaluation_year,
+      pre_qualification_date,
+      pre_qualification_week,
+      pre_qualification_month,
+      pre_qualification_quarter,
+      pre_qualification_year,
+      proposal_negotiation_date,
+      proposal_negotiation_week,
+      proposal_negotiation_month,
+      proposal_negotiation_quarter,
+      proposal_negotiation_year,
+      onboarding_date,
+      onboarding_week,
+      onboarding_month,
+      onboarding_quarter,
+      onboarding_year,
+      mutual_agreement_date,
+      mutual_agreement_week,
+      mutual_agreement_month,
+      mutual_agreement_quarter,
+      mutual_agreement_year,
+      evaluation_date,
+      evaluation_week,
+      evaluation_month,
+      evaluation_quarter,
+      evaluation_year,
       opportunity_signed_date,
       opportunity_signed_week,
       opportunity_signed_month,
@@ -1883,6 +1879,7 @@ view: salesforce_opportunities {
       is_multiple_product,
       eor_quantity,
       ic_quantity,
+      it_quantity,
       gp_quantity,
       shd_quantity,
       dhr_quantity,
@@ -1970,6 +1967,7 @@ view: salesforce_opportunities {
       is_multiple_product,
       eor_quantity,
       ic_quantity,
+      it_quantity,
       gp_quantity,
       shd_quantity,
       dhr_quantity,
