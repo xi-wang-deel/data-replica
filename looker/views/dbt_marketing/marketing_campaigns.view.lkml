@@ -107,6 +107,31 @@ view: marketing_campaigns {
     sql: ${TABLE}."VENDOR" ;;
   }
 
+  dimension: is_searchbrand_type {
+    type: yesno
+    sql: ${TABLE}.is_searchbrand_type ;;
+  }
+
+  dimension: is_abm_campaign {
+    type: yesno
+    sql: ${TABLE}.is_abm_campaign ;;
+  }
+
+  dimension: marketing_program_campaign_group {
+    type: string
+    sql: ${TABLE}.marketing_program_campaign_group ;;
+  }
+
+  dimension: marketing_program {
+    type: string
+    sql: ${TABLE}.marketing_program ;;
+  }
+
+  dimension: marketing_team {
+    type: string
+    sql: ${TABLE}.marketing_team ;;
+  }
+
   dimension: campaign_name_product {
     label: "Campaign Name: Product"
     description: "Product category extracted from the campaign-name."
