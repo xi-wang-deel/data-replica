@@ -17,15 +17,19 @@ with final as (
         document_type_id,
         case_id,
         document_id,
+        organization_id,
 
 
 
         -- Strings
+        lower(sponsored_by) as sponsored_by,
 
         -- Numerics
 
         -- Booleans
         has_expiration,
+        is_visible_to_applicant,
+        is_visible_to_client,
 
         -- Dates
         expiry_date::date as expiry_date,

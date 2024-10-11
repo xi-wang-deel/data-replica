@@ -2,7 +2,7 @@
 
 {{
   config(
-    materialized = 'table',
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'mobility',
     unique_key = 'document_type_id',
@@ -20,9 +20,18 @@ with final as (
         validity,
         fee_currency,
         fee,
+        uscis_filing_addresses,
+        classification_description,
+        visa_requirements,
+        sector,
+        salary_currency,
+        maximum_timeline,
+        minimum_timeline,
         is_available_to_sponsor,
         created_at,
-        updated_at
+        updated_at,
+        _fivetran_synced,
+        fees_json
     from {{ ref('stg_deel_mobility__document_types') }}
 )
 

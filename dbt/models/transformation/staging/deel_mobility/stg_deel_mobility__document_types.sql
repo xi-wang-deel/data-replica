@@ -9,39 +9,81 @@
   )
 }}
 
-with final as (
+
+with source as (
+    select
+        *
+        rename (id as document_type_id)
+    from {{ source('deel_mobility', 'document_types') }}
+    where _fivetran_deleted = false
+),
+
+country_support as (
+    select
+        country_code,
+        count_if(array_contains('EOR'::variant, support_type)) as country_eor_visa_supports,
+        count_if(array_contains('STANDALONE'::variant, support_type)) as country_standalone_visa_supports
+    from source
+    group by country_code
+),
+
+requirements as (
+    select
+        s.document_type_id,
+        f.value:requirement::string as visa_requirements,
+        f.value:sector::string as sector,
+        f.value:timeline:max::float as maximum_timeline,
+        f.value:timeline:min::float as minimum_timeline,
+        f.value:salary:currency::string as salary_currency,
+        f.value:salary:min::float as salary_minimum,
+        f.value:fees as fees_json
+    from
+        source as s,
+        lateral flatten(input => s.requirements) as f
+    qualify row_number() over (partition by s.document_type_id order by salary_minimum) = 1
+),
+
+final as (
     select
         -- IDs
-        id as document_type_id,
+        source.document_type_id,
 
         -- Strings
-        name as document_type_name,
-        country_code as country,
-        array_to_string(support_type, ',') as support_type,
-        estimated_timeline,
-        validity,
-        fee_currency,
+        source.name as document_type_name,
+        source.country_code as country,
+        source.support_type::array as support_type,
+        source.estimated_timeline,
+        source.validity,
+        source.fee_currency,
+        source.fee,
+        source.uscis_filing_addresses,
+        source.classification_description,
+        requirements.visa_requirements,
+        requirements.sector,
+        requirements.salary_currency,
 
         -- Numerics
-        fee,
+        requirements.maximum_timeline,
+        requirements.minimum_timeline,
+        country_support.country_eor_visa_supports,
+        country_support.country_standalone_visa_supports,
 
         -- Booleans
-        is_available_to_sponsor,
-
-        -- Dates
+        source.is_available_to_sponsor,
 
         -- Timestamps
-        created_at,
-        updated_at,
-        _fivetran_synced,
+        source.created_at,
+        source.updated_at,
+        source._fivetran_synced,
 
         -- Semi-structured data
-        requirements
+        requirements.fees_json
 
-    from {{ source('deel_mobility', 'document_types') }}
-    where
-        _fivetran_deleted = false
+    from source
+        left join requirements
+            on source.document_type_id = requirements.document_type_id
+        left join country_support
+            on source.country_code = country_support.country_code
 )
 
-select *
-from final
+select * from final

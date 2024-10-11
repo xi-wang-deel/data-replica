@@ -46,6 +46,8 @@ with final as (
         contracts.msa_contract_id,
         contracts.shield_msa_contract_id,
         contracts.msa_document_id,
+        contracts.case_type_id,
+        contracts.document_type_id,
 
         -- Contract Core Info
         -- This group collects info mainly from the source contract table and for mainly fields that are common to all contract types.
@@ -322,10 +324,9 @@ with final as (
         contracts.cdd2_updated_at,
 
         -- Visa Data
-        -- Fields that explain the migration status of the contractor
+        -- Fields that explain the migration status of the worker
         contracts.has_work_visa,
         contracts.is_visa_sponsored_by_deel,
-        contracts.case_type_name,
 
         -- Contract Revenue
         -- Fields for revenue gerneated by the contract

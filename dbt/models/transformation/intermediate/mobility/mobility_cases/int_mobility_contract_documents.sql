@@ -11,29 +11,24 @@
 
 with final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['cases.contract_oid', 'pds.document_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['cases.contract_oid', 'versions.document_id']) }} as unique_key,
         cases.contract_oid,
+        cases.case_type_id,
         cases.created_at as case_created_at,
-        pds.document_id,
-        document_types.document_type_name,
-        contains(types.case_type_name, 'EOR') as is_eor_mobility_document,
-        types.case_type_name
-    from {{ ref('stg_deel_mobility__process_document_submissions') }} as pds
-        inner join {{ ref('stg_deel_mobility__processes') }} as process
-            on pds.process_id = process.process_id
+        wallets.document_type_id,
+        versions.document_id,
+        versions.expiry_date,
+        versions.created_at as document_created_at,
+        versions.sponsored_by
+    from {{ ref('stg_deel_mobility__immigration_wallets') }} as wallets
+        inner join {{ ref('stg_deel_mobility__immigration_wallet_versions') }} as versions
+            on wallets.immigration_wallet_id = versions.immigration_wallet_id
         inner join {{ ref('stg_deel_mobility__cases') }} as cases
-            on process.case_id = cases.case_id
-        inner join {{ ref('stg_deel_mobility__documents') }} as documents
-            on pds.document_id = documents.document_id
-        inner join {{ ref('stg_deel_mobility__document_types') }} as document_types
-            on documents.document_type_id = document_types.document_type_id
-        left join {{ ref('stg_deel_mobility__case_types') }} as types
-            on cases.case_type_id = types.case_type_id
-    -- only fetching documents that are part of a closed case
-    where
-        cases.status = 'CLOSED'
-        and cases.new_case_id is null
-        and cases.closure_reason_type is null
+            on versions.case_id = cases.case_id
+        inner join {{ ref('stg_deel_mobility__immigration_document_requirements') }} as requirements
+            on
+                wallets.immigration_document_requirement_id = requirements.immigration_document_requirement_id
+                and lower(requirements.requirement_type) = 'visa_or_work_permit'
 )
 
 select * from final

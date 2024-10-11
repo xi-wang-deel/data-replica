@@ -215,12 +215,12 @@ payg_work_submitted as (
 int_mobility_contract_documents as (
     select
         contract_oid,
-        case_type_name,
-        is_eor_mobility_document as is_visa_sponsored_by_deel
+        case_type_id,
+        document_type_id,
+        sponsored_by = 'deel' as is_visa_sponsored_by_deel
     from {{ ref('int_mobility_contract_documents') }}
-    where is_eor_mobility_document
-    -- fetching only one mobility document per contract, grabbing the latest one
-    qualify row_number() over (partition by contract_oid order by case_created_at) = 1
+    -- fetching the latest document for each contract
+    qualify row_number() over (partition by contract_oid order by document_created_at desc) = 1
 ),
 
 has_benefit_flag as (
@@ -817,7 +817,8 @@ final as (
         -- Fields that explain the migration status of the contractor
         coalesce(c_visas.is_visa_sponsored_by_deel, eor_contracts.has_work_visa, false) as has_work_visa,
         c_visas.is_visa_sponsored_by_deel,
-        c_visas.case_type_name,
+        c_visas.case_type_id,
+        c_visas.document_type_id,
 
         -- Contract Revenue
         -- Fields for revenue gerneated by the contract

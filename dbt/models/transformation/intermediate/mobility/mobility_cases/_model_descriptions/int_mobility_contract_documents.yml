@@ -5,7 +5,7 @@ models:
     config:
       group: deelhr_engage_onboarding
     description:  |
-        Int table that contains data for contract documents for mobility cases
+       This table contains each contract which had a mobility case, and it's related documents (work permit, visa, etc)
 
     columns:
       - name: unique_key

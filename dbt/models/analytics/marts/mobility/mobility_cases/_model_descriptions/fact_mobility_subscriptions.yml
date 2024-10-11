@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: fact_mobility_subscriptions
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model is for storing the mobility subscriptions
+
+    columns:
+      - name: subscription_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: profile_id
+        description: |
+          {{ doc("fact_mobility_subscriptions__profile_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_mobility_subscriptions__contract_oid") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_mobility_subscriptions__contract_id") }}
+
+      - name: has_visa_management_fee_discount
+        description: |
+          {{ doc("fact_mobility_subscriptions__has_visa_management_fee_discount") }}
+
+      - name: management_fee_amount
+        description: |
+          {{ doc("fact_mobility_subscriptions__management_fee_amount") }}
+
+      - name: management_fee_amount_usd
+        description: |
+          {{ doc("fact_mobility_subscriptions__management_fee_amount_usd") }}
+
+      - name: management_fee_local_currency
+        description: |
+          {{ doc("fact_mobility_subscriptions__management_fee_local_currency") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_mobility_subscriptions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_mobility_subscriptions__updated_at") }}
