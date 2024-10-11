@@ -41,7 +41,9 @@ with final as (
         -- Semi-structured data
 
     from {{ source('deel_public', 'contract_terminations') }}
-    where _fivetran_deleted = false
+    where
+        coalesce(version_status, 'ACTUAL') = 'ACTUAL'
+        and _fivetran_deleted = false
 )
 
 select *
