@@ -10,6 +10,19 @@ with business_units as (
     select * from {{ ref('business_unit_campaign_category_mapping') }}
 ),
 
+marketing_programs as (
+    select
+        {{ dbt_utils.generate_surrogate_key(['utm_medium',
+                                'utm_source',
+                                'is_searchbrand_type',
+                                'is_abm_campaign',
+                                'marketing_program_campaign_group'
+                                ]
+                              ) }} as marketing_program_unique_key,
+        *
+    from {{ ref('marketing_program_mapping') }}
+),
+
 email_campaigns as (
     select
         utm_source,
@@ -133,7 +146,7 @@ with_extracted_fields as (
     from deduped
 ),
 
-final as (
+with_campaign_params as (
     select
         {{ dbt_utils.generate_surrogate_key(['utm_source',
                                 'utm_medium',
@@ -159,13 +172,31 @@ final as (
             when wef.company_size like '%ent%' then 'ENT'
             when wef.company_size like '%mm%' then 'MM'
             else 'no_segment_attributed'
-        end as segment
+        end as segment,
+        coalesce(wef.campaign_type ilike '%searchbrand%', false) as is_searchbrand_type,
+        coalesce(wef.campaign_name ilike '%abm%', false) as is_abm_campaign,
+        iff(lower(wef.campaign_group) in ('aware', 'cycle'), lower(wef.campaign_group), null) as marketing_program_campaign_group,
+        {{ dbt_utils.generate_surrogate_key(['wef.utm_medium',
+                                'wef.utm_source',
+                                'is_searchbrand_type',
+                                'is_abm_campaign',
+                                'marketing_program_campaign_group'
+                                ]
+                              ) }} as marketing_program_unique_key
     from
         with_extracted_fields as wef
         left join business_units as bu
             on wef.campaign_category = bu.domain_product_name
+),
 
-
+final as (
+    select
+        wcp.*,
+        coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team
+    from with_campaign_params as wcp
+        left join marketing_programs as mp
+            on wcp.marketing_program_unique_key = mp.marketing_program_unique_key
 )
 
 select * from final
