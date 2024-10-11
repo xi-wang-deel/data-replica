@@ -114,7 +114,12 @@ with final as (
         coalesce(qualified_meeting_date_c, sales_qualified_date_c) as qualified_meeting_date,
         signed_contract_date_c as order_form_signed_date,
         medicc_last_updated_c as medicc_last_updated,
-        next_step_date_c as next_step_date
+        next_step_date_c as next_step_date,
+        pre_qualification_date_c as pre_qualification_date,
+        evaluation_date_c as evaluation_date,
+        proposal_negotiation_date_c as proposal_negotiation_date,
+        mutual_agreement_date_c as mutual_agreement_date,
+        onboarding_date_c as onboarding_date
 
     from {{ source('salesforce', 'opportunity') }}
 

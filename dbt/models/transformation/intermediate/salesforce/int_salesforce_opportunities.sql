@@ -7,6 +7,8 @@
     )
 }}
 
+{% set product_codes = ['ic', 'eor', 'gp', 'shd', 'dhr', 'eng', 'mob', 'peo', 'usp', 'it'] %}
+
 with opportunities as (
     select
         *,
@@ -47,16 +49,13 @@ opportunity_line_items as ( -- Get line item info. Note - if an opportunity has 
             when primary_product_code not in ('dhr', 'no_primary_product_attributed')
                 then primary_product_code
         end) as num_products,
-        sum(case when primary_product_code = 'ic' then line_item_quantity end) as ic_quantity,
-        sum(case when primary_product_code = 'eor' then line_item_quantity end) as eor_quantity,
-        sum(case when primary_product_code = 'gp' then line_item_quantity end) as gp_quantity,
-        sum(case when primary_product_code = 'shd' then line_item_quantity end) as shd_quantity,
-        sum(case when primary_product_code = 'dhr' then line_item_quantity end) as dhr_quantity,
-        sum(case when primary_product_code = 'eng' then line_item_quantity end) as eng_quantity,
-        sum(case when primary_product_code = 'mob' then line_item_quantity end) as mob_quantity,
-        sum(case when primary_product_code = 'peo' then line_item_quantity end) as peo_quantity,
-        sum(case when primary_product_code = 'usp' then line_item_quantity end) as usp_quantity,
-        listagg(distinct primary_product_code, ' | ') within group (order by primary_product_code) as product_code_list
+        listagg(distinct primary_product_code, ' | ') within group (order by primary_product_code) as product_code_list,
+        {% for product_code in product_codes %}
+            sum(case when primary_product_code = '{{ product_code }}' then line_item_quantity end) as {{ product_code }}_quantity
+            {% if not loop.last %}
+                ,
+            {% endif %}
+        {% endfor %}
     from
         {{ ref('int_salesforce_opportunity_line_items') }}
     group by 1
@@ -242,6 +241,7 @@ final as (
         opportunity_line_items.num_products,
         opportunity_line_items.eor_quantity,
         opportunity_line_items.ic_quantity,
+        opportunity_line_items.it_quantity,
         opportunity_line_items.gp_quantity,
         opportunity_line_items.shd_quantity,
         opportunity_line_items.dhr_quantity,
@@ -299,6 +299,11 @@ final as (
         opportunities.order_form_signed_date,
         opportunities.medicc_last_updated,
         opportunities.next_step_date,
+        opportunities.pre_qualification_date,
+        opportunities.evaluation_date,
+        opportunities.proposal_negotiation_date,
+        opportunities.mutual_agreement_date,
+        opportunities.onboarding_date,
 
         -- Timestamps
         opportunities.opportunity_created_at,

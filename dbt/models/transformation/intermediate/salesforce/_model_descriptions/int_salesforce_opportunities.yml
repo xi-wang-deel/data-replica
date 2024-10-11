@@ -238,3 +238,23 @@ models:
       - name: has_syncing_quote
         description: |
           {{ doc("stg_salesforce_deel_quotes__is_syncing") }}
+
+      - name: pre_qualification_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__pre_qualification_date") }}
+
+      - name: evaluation_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__evaluation_date") }}
+
+      - name: proposal_negotiation_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__proposal_negotiation_date") }}
+
+      - name: mutual_agreement_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__mutual_agreement_date") }}
+
+      - name: onboarding_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__onboarding_date") }}

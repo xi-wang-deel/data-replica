@@ -316,4 +316,22 @@ Details about the next step required in the opportunity
 Date of the next step
 {% enddocs %}
 
-          
+{% docs stg_salesforce_deel_opportunities__pre_qualification_date %}
+The date when the opportunity was converted to Pre-Qualification Stage
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__evaluation_date %}
+The date when the opportunity was converted to Evaluation Stage
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__proposal_negotiation_date %}
+The date when the opportunity was converted to Proposal Negotiation Stage
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__mutual_agreement_date %}
+The date when the opportunity was converted to Mutual Agreement Stage
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__onboarding_date %}
+The date when the opportunity was converted to Onboarding Stage
+{% enddocs %}
