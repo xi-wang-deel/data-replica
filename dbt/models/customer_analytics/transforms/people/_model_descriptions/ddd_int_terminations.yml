@@ -8,7 +8,16 @@ models:
       This model represents contract terminations and their details
 
     columns:
+      - name: termination_id
+        description: | 
+          {{ doc("ddd_int_terminations__termination_id") }}
+        data_tests:
+          - unique
+          - not_null
+
       - name: contract_id
+        description: | 
+          {{ doc("ddd_int_terminations__contract_id") }}
         data_tests:
           - unique
           - not_null
