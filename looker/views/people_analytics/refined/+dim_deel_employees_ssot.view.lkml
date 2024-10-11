@@ -811,10 +811,26 @@ view: +dim_deel_employees_ssot {
     description: "The total Annual Base Compensation in USD. For hybrid workers it sums all their base compensations"
   }
 
+  measure: total_annual_commission_compensation_usd {
+    type: number
+    label: "Total Annual Commission Compensation in USD"
+    sql: SUM(SUM(${target_commission_amount_estimated_usd})) OVER (PARTITION BY ${worker_id}) ;;
+    value_format: "#,##0.00"
+    description: "The total Annual Commission Compensation in USD. For hybrid workers it sums all their commission compensations"
+  }
+
+  measure: total_annual_bonus_compensation_usd {
+    type: number
+    label: "Total Annual Bonus Compensation in USD"
+    sql: SUM(SUM(${target_bonus_annual_amount_estimated_usd})) OVER (PARTITION BY ${worker_id}) ;;
+    value_format: "#,##0.00"
+    description: "The total Annual Bonus Compensation in USD. For hybrid workers it sums all their bonus compensations"
+  }
+
   measure: collapsed_contract {
     type: string
     label: "Collapsed Contract Type"
     sql: listagg(distinct ${contract_type_main},' / ') within group (order by  ${contract_type_main});;
     description: "Use this field together with the 'Group Hybrids' filter to return the list of contract types for them"
   }
-   }
+}

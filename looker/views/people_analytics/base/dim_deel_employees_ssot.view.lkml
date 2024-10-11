@@ -1,5 +1,5 @@
 view: dim_deel_employees_ssot {
-  sql_table_name: 
+  sql_table_name:
    -- if dev -- dev_people_analytics.dbt_employees.dim_deel_employees_hris
    -- if prod -- people_analytics.dbt_employees.dim_deel_employees_hris
    ;;
@@ -7,7 +7,7 @@ view: dim_deel_employees_ssot {
 ##################
 #---VIEW ADMIN---#
 ##################
-    
+
 #{
 
 ## Owner:'MARLON_MORO' ;;
@@ -23,63 +23,69 @@ view: dim_deel_employees_ssot {
 #{
 
 # ----- Sets of fields for drilling ------
- set: detail {
-   fields: [
-  preferred_first_name,
-  preferred_last_name,
-  preferred_name,
-  department
+  set: detail {
+    fields: [
+      preferred_first_name,
+      preferred_last_name,
+      preferred_name,
+      department
 
-  ]
- }
+    ]
+  }
 
 #}
 
 ##################
 #---DIMENSIONS---#
 ##################
-    
+
 #{
 
   dimension: unique_key {
     primary_key: yes
     type: string
     sql: ${TABLE}.unique_key ;;
-    description: "The profile id of a worker on Deel HRIS."
+    description: "The unique key for the table. It is made from the worker ID, contract oid, employment terms ID and work statement ID."
   }
 
   dimension: hris_profile_id {
-    type: number
+    type: string
+    value_format_name: id
     sql: ${TABLE}.hris_profile_id ;;
     description: "The profile id of a worker on Deel HRIS."
   }
 
   dimension: hris_employment_id {
     type: string
+    value_format_name: id
     sql: ${TABLE}.hris_employment_id ;;
     description: "Reference to the hris employment"
   }
 
   dimension: client_legal_entity_id {
-    type: number
+    type: string
+    value_format_name: id
     sql: ${TABLE}.client_legal_entity_id ;;
     description: "Reference to the client legal entity"
   }
 
   dimension: team_id {
-    type: number
+    type: string
+    value_format_name: id
     sql: ${TABLE}.team_id ;;
     description: "Reference to Team"
   }
 
   dimension: contract_oid {
     type: string
+    value_format_name: id
     sql: ${TABLE}.contract_oid ;;
     description: "Reference to the contract"
   }
 
   dimension: contract_id {
-    type: number
+    type: string
+    value_format_name: id
     sql: ${TABLE}.contract_id ;;
     description: "The id of the contract"
   }
@@ -91,13 +97,15 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: worker_id {
-    type: number
+    type: string
+    value_format_name: id
     sql: ${TABLE}.worker_id ;;
     description: "Worker ID of the hris profile"
   }
 
   dimension: sfdc_user_id {
     type: string
+    value_format_name: id
     sql: ${TABLE}.sfdc_user_id ;;
     description: "The Salesforce user ID of that worker"
   }
@@ -164,6 +172,7 @@ view: dim_deel_employees_ssot {
 
   dimension: slack_user_id {
     type: string
+    value_format_name: id
     sql: ${TABLE}.slack_user_id ;;
     description: ""
   }
@@ -271,13 +280,13 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: base_pay_rate {
-    type: string
+    type: number
     sql: ${TABLE}.base_pay_rate ;;
     description: "The amount paid corresponding to the indicated scale"
   }
 
   dimension: base_annual_compensation {
-    type: string
+    type: number
     sql: ${TABLE}.base_annual_compensation ;;
     description: "The base pay amount standardized as an annual payment"
   }
@@ -411,7 +420,7 @@ view: dim_deel_employees_ssot {
     description: "Start date of the person linked to the hris profile"
   }
 
- dimension_group: contract_start_date {
+  dimension_group: contract_start_date {
     type: time
     timeframes: [
       date,
@@ -491,12 +500,12 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.contract_type_main ;;
     description: "Main contract type:
-1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
-2. EOR
-3. GP
-4. HRIS
-5. PEO
-6. CMOD"
+    1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
+    2. EOR
+    3. GP
+    4. HRIS
+    5. PEO
+    6. CMOD"
   }
 
   dimension: type {
@@ -650,7 +659,8 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: manager_hris_profile_id {
-    type: number
+    type: string
+    value_format_name: id
     sql: ${TABLE}.manager_hris_profile_id ;;
     description: "The hris profile id of the worker manager"
   }
@@ -680,7 +690,8 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: manager_worker_id {
-    type: number
+    type: string
+    value_format_name: id
     sql: ${TABLE}.manager_worker_id ;;
     description: "The worker id the worker manager"
   }
@@ -1002,18 +1013,21 @@ view: dim_deel_employees_ssot {
 
   dimension: employment_terms_id {
     type: string
+    value_format_name: id
     sql: ${TABLE}.employment_terms_id ;;
     description: "Reference to employment.employment_terms data source"
   }
 
   dimension: work_statement_id {
     type: string
+    value_format_name: id
     sql: ${TABLE}.work_statement_id ;;
     description: "Reference to public.workStatements data source"
   }
 
   dimension: employment_team_id {
-    type: number
+    type: string
+    value_format_name: id
     sql: ${TABLE}.employment_team_id ;;
     description: ""
   }
@@ -1039,8 +1053,8 @@ view: dim_deel_employees_ssot {
   dimension: seniority_level_clean {
     type: string
     sql: ${TABLE}.seniority_level_clean ;;
-    description: "Includes the final seniority level to be used, which is either the one from dim_contracts table or the one extracted from job_title. 
-In the cases where neither of this information is available, it is assumed to be '2' (mid seniority level)"
+    description: "Includes the final seniority level to be used, which is either the one from dim_contracts table or the one extracted from job_title.
+    In the cases where neither of this information is available, it is assumed to be '2' (mid seniority level)"
   }
 
   dimension: scope {
@@ -1074,41 +1088,55 @@ In the cases where neither of this information is available, it is assumed to be
   }
 
   dimension: et_compensation_rate {
-    type: string
+    type: number
     sql: ${TABLE}.et_compensation_rate ;;
     description: "The compensation rate (gross value) in contract payment currency"
   }
 
   dimension: et_annualized_compensation_estimated {
-    type: string
+    type: number
     sql: ${TABLE}.et_annualized_compensation_estimated ;;
     description: "Estimated annual gross compensation, based on compensation and salary scale. For conversion, a year has approximately 52,143 weeks, 12 months and 260 working days. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
 
   dimension: et_compensation_rate_usd {
-    type: string
+    type: number
     sql: ${TABLE}.et_compensation_rate_usd ;;
     description: "The compensation rate (gross value) in USD. The FX rate used for conversion is the most recent value (current_date)"
   }
 
   dimension: et_annualized_compensation_estimated_usd {
-    type: string
+    type: number
     sql: ${TABLE}.et_annualized_compensation_estimated_usd ;;
     description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
 
+  dimension: target_commission_amount_estimated_usd {
+    type: number
+    sql: ${TABLE}.target_commission_amount_estimated_usd ;;
+    description: "The estimated annual commission compensation in USD. The FX rate used for conversion is the most recent value (current_date)"
+  }
+
+
+  dimension: target_bonus_annual_amount_estimated_usd {
+    type: number
+    sql: ${TABLE}.target_bonus_annual_amount_estimated_usd ;;
+    description: "The estimated annual bonus compensation in USD. The FX rate used for conversion is the most recent value (current_date)"
+  }
+
+
   dimension: et_annualized_earnings {
-    type: string
+    type: number
     sql: ${TABLE}.et_annualized_earnings ;;
-    description: "It is the annualized amount, in local currency, for the contract's earnings based in the paid invoices 
-for the last three months from the last paid invoice.        "
+    description: "It is the annualized amount, in local currency, for the contract's earnings based in the paid invoices
+    for the last three months from the last paid invoice.        "
   }
 
   dimension: et_annualized_earnings_usd {
-    type: string
+    type: number
     sql: ${TABLE}.et_annualized_earnings_usd ;;
-    description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices 
-for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd)"
+    description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices
+    for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd)"
   }
 
   dimension: is_active_employment_term {
