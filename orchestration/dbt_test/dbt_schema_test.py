@@ -63,7 +63,7 @@ def dbt_schema_test(changed_files: list, is_ci: bool):
         wrong_database_lst = [f"{wd_file} - {wd_reason}" for wd_file, wd_reason in wrong_database_sorted.items()]
         wrong_database_str = "\n    - ".join(wrong_database_lst)
         wd_message = (
-            "\n\nThe following files write in schemas that are not allowed in the DB:\n"
+            "\n\nThe following files write in schemas that are not allowed in the DB:"
             f"\n```\n    - {wrong_database_str}"
             "\n```"
         )
@@ -75,7 +75,7 @@ def dbt_schema_test(changed_files: list, is_ci: bool):
         wrong_domain_lst = [f"{wd_file} - {wd_reason}" for wd_file, wd_reason in wrong_domain_sorted.items()]
         wrong_domain_str = "\n    - ".join(wrong_domain_lst)
         wdm_message = (
-            "\n\nThe following files write in schemas that are not allowed in the domain:\n"
+            "\n\nThe following files write in schemas that are not allowed in the domain:"
             f"\n```\n    - {wrong_domain_str}"
             "\n```"
         )

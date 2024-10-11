@@ -33,10 +33,9 @@ def test_expected_dirs(changed_files: list, is_ci: bool) -> None:
 
     if unexpected_files:
         sorted_by_keys = dict(sorted(unexpected_files.items()))
-        error_message = "\n\nThe following files were created in a directory that is not allowed:\n"
-        for file, reason in sorted_by_keys.items():
-            error_message += f"{file} - {reason}\n"
-
+        error_message = "\n\nThe following files were created in a directory that is not allowed:"
+        file_reason_str = "\n".join([f"    - {file} - {reason}" for file, reason in sorted_by_keys.items()])
+        error_message += f"\n```\n{file_reason_str}\n```"
         log.error(error_message)
 
         if is_ci:

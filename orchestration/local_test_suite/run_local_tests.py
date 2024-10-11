@@ -59,7 +59,7 @@ def main():
     if args.fix:
         command.append('-f')
 
-    # Add the -ia flag if --impact-analysis was specified
+    # Add the -i flag if --impact-analysis was specified
     if args.impact:
         command.append('-i')
 

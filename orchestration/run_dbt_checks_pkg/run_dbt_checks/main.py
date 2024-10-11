@@ -26,7 +26,7 @@ def print_colored(message, color_code, end='\n'):
     print(f"{color_code}{message}\033[0m", end=end)
 
 
-def get_all_files(dbt_filepath=None):
+def get_filepath_models(dbt_filepath=None):
     """
     Returns a list of all .sql, .md, and .yml files in the specified directory.
 
@@ -45,8 +45,9 @@ def get_all_files(dbt_filepath=None):
         os.path.join(dp, f) for dp, dn, filenames in os.walk(base_path)
         for f in filenames if f.endswith(('.sql', '.md', '.yml'))
     ]
+    dbt_files = [f for f in all_files if f.startswith("dbt/models/")]
 
-    return all_files
+    return dbt_files
 
 
 def get_changed_models():
@@ -66,7 +67,7 @@ def get_changed_models():
     )
 
     changed_files = result.stdout.strip().splitlines()
-    changed_models = [f for f in changed_files if f.startswith("dbt/")]
+    changed_models = [f for f in changed_files if f.startswith("dbt/models/")]
 
     return changed_models
 
@@ -118,6 +119,8 @@ def parse_dbt_project():
 
 
 # Dictionary to categorize tests
+# Utilize the key to define the file with data/orchestration
+# Utilize the value to define the status - active / test / disabled
 test_categories = {
     "dbt_test/dbt_docs_test.py": "active",
     "dbt_test/dbt_dir_test.py": "active",
@@ -149,14 +152,10 @@ def run_tests(dbt_models, specific_test_file=None, test_status="all"):
     if specific_test_file:
         test_files_to_run = [specific_test_file]
     else:
-        if test_status == "active":
-            test_files_to_run = [test for test, status in test_categories.items() if status == "active"]
-        elif test_status == "test":
-            test_files_to_run = [test for test, status in test_categories.items() if status == "test"]
-        elif test_status == "disabled":
-            test_files_to_run = [test for test, status in test_categories.items() if status == "disabled"]
-        elif test_status == "all":
+        if test_status == "all":
             test_files_to_run = list(test_categories.keys())
+        else:
+            test_files_to_run = [test for test, status in test_categories.items() if status == test_status]
 
     results_log = []
     failed_tests = []
@@ -164,7 +163,7 @@ def run_tests(dbt_models, specific_test_file=None, test_status="all"):
     for test_name in test_files_to_run:
         test_file = os.path.join(dbt_test_path, test_name)
         if os.path.isfile(test_file):
-            print_colored(f"\nRunning test: {test_file}...", colors["MAGENTA"])
+            print_colored(f"\nRunning test {test_file}...", colors["MAGENTA"])
 
             result = subprocess.run(
                 ['python3', test_file, " ".join(dbt_models)],
@@ -252,27 +251,29 @@ def main():
 
     # Determine the list of dbt files to process
     if args.list_file:
-        dbt_files = args.list_file
+        dbt_files = [f for f in args.list_file if f.startswith("dbt/models/")]
+        if not dbt_files:
+            print_colored("No changed dbt files found.", colors["YELLOW"])
+            sys.exit(0)
         print_dbt_files(dbt_files, "Provided file list:")
     elif args.changed_files:
         dbt_files = get_changed_models()
         if not dbt_files:
-            print("No changed dbt files found.")
-            return
+            print_colored("No changed dbt files found.", colors["YELLOW"])
+            sys.exit(0)
         print_dbt_files(dbt_files, "Changed dbt files:")
     else:
         print_colored(f"Executing tests in directory: {os.path.abspath(args.dbt_filepath)}\n", colors["BLUE"])
-        dbt_files = get_all_files(dbt_filepath=args.dbt_filepath)
+        dbt_files = get_filepath_models(dbt_filepath=args.dbt_filepath)
+        if not dbt_files:
+            print_colored("No changed dbt files found.", colors["YELLOW"])
+            sys.exit(0)
         # print_dbt_files(dbt_files, "Files found in directory:")
 
     # Run dbt parse if the --parse flag is set
     if args.parse:
         if not parse_dbt_project():
             return
-
-    if not dbt_files:
-        print("No dbt files found.")
-        return
 
     # Run tests on the collected dbt models and capture failing tests
     failing_tests = run_tests(dbt_models=dbt_files, specific_test_file=args.test_file, test_status=args.status)
@@ -287,7 +288,7 @@ def main():
             print_colored(f"- {test}", colors["RED"])
         sys.exit(1)
     else:
-        print_colored("All tests passed.", colors["GREEN"])
+        print_colored("\nAll tests passed.", colors["GREEN"])
 
 
 if __name__ == "__main__":

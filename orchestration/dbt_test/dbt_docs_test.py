@@ -177,8 +177,7 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
         wrong_path_doc.sort()
         wrong_path_doc_str = "\n    - ".join(wrong_path_doc)
         wpd_message = (
-            "\n\nThe following docs are not in the correct folder"
-            "\nEnsure that .yml files are in _model_descriptions and .md files are in _field_descriptions folders:"
+            "\n\nEnsure that .yml files are in _model_descriptions and .md files are in _field_descriptions folders:"
             f"\n```\n    - {wrong_path_doc_str}"
             "\n```"
         )

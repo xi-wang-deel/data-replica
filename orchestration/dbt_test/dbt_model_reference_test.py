@@ -115,7 +115,7 @@ def dbt_model_reference_test(changed_files: list, is_ci: bool):
 
     if wrong_model_refs:
         wrong_model_refs_sorted = dict(sorted(wrong_model_refs.items()))
-        wmr_message = "\nThe following models have references from DBs or folders that are not allowed:\n"
+        wmr_message = "\n\nThe following models have references from DBs or folders that are not allowed:\n"
         wmr_message += "```"
         for model, dbs in wrong_model_refs_sorted.items():
             wmr_message += f"\n{model}\n"
