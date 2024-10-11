@@ -97,7 +97,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: worker_id {
-    type: string
+    type: number
     value_format_name: id
     sql: ${TABLE}.worker_id ;;
     description: "Worker ID of the hris profile"
@@ -690,7 +690,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: manager_worker_id {
-    type: string
+    type: number
     value_format_name: id
     sql: ${TABLE}.manager_worker_id ;;
     description: "The worker id the worker manager"
