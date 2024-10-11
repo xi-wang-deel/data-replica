@@ -34,6 +34,20 @@ view: +cs_engagement {
     description: "Select the timeframe for reporting the metric"
   }
 
+  parameter: csm_owner_at {
+    type: unquoted
+    allowed_value: {
+      label: "Current"
+      value: "current"
+    }
+    allowed_value: {
+      label: "At Reporting Date"
+      value: "at_date"
+    }
+    default_value: "current"
+    description: "Select the time for CSM Owner assigned"
+  }
+
 #}
 
 ##################
@@ -95,6 +109,21 @@ view: +cs_engagement {
         else ${client_engagement_status_raw}
       end
     ;;
+  }
+
+  dimension: assigned_csm_owner_id {
+    description: "CSM Owner ID at the selected assignment time from `CSM Owner At` parameter"
+    hidden: yes
+    type: string
+    sql:
+      {% if csm_owner_at._parameter_value == 'current' %}
+        ${dim_organization.csm_id}
+      {% elsif csm_owner_at._parameter_value == 'at_date' %}
+        ${cs_engagement.account_csm_id}
+      {% else %}
+        ${dim_organization.csm_id}
+      {% endif %}
+      ;;
   }
 
 #}

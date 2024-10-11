@@ -301,10 +301,10 @@ explore: cs_engagement {
   }
   join: dim_salesforce_user {
     from: salesforce_users
-    view_label: "Salesforce CSM Owner"
+    view_label: "Assigned CSM Owner"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${cs_engagement.account_csm_id} = ${dim_salesforce_user.user_id} ;;
+    sql_on: ${cs_engagement.assigned_csm_owner_id} = ${dim_salesforce_user.user_id} ;;
   }
 }
 
