@@ -37,7 +37,7 @@ with final as (
         region,
         is_on_pto_now
     from {{ ref('dim_deel_employees_hris') }}
-    where is_primary
+    where is_last_record
 )
 
 select * from final

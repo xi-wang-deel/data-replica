@@ -757,6 +757,9 @@ final as (
             on he.worker_id = mm.worker_id
         left join employment_terms as et
             on he.contract_oid = et.contract_oid
+    qualify
+        row_number() over (partition by he.worker_id, he.contract_oid, et.employment_terms_id, et.work_statement_id order by et.effective_from desc)
+        = 1
 
 )
 
