@@ -106,6 +106,13 @@ view: equity_organization_agreements {
     description: "Price per EOR of the terms_and_conditions agreement type"
   }
 
+  dimension: count_hris_profiles {
+    type: number
+    group_label: "Equity organization agreement"
+    sql: ${TABLE}.count_hris_profiles ;;
+    description: "Number of hris profiles that organization's eor equity service agreement is tied to."
+  }
+
   dimension_group: created {
     type: time
     group_label: "Equity organization agreement"
