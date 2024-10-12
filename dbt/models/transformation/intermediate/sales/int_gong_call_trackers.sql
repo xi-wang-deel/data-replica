@@ -56,7 +56,7 @@ call_participants as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['gc.call_id', 'ct.tracker_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['gc.call_id', 'ct.tracker_name', 'ct.tracker_type']) }} as unique_key,
         gc.call_id,
         gc.conversation_key,
         cr.call_language,
