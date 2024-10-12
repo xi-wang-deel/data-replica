@@ -13,8 +13,8 @@ with gong_calls as (
 
 final as ( -- use the parsed opp id to bring opp results to call level data
     select
-        {{ dbt_utils.generate_surrogate_key(['ct.call_id', 'ct.opportunity_id', 'oli.line_item_id', 'ct.call_tracker_name', 'oli.product_code']) }}
-            as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['ct.call_id', 'ct.opportunity_id', 'oli.line_item_id', 'ct.call_tracker_name',
+            'ct.call_tracker_type', 'oli.product_code']) }} as unique_key,
         ct.*,
         oli.product_code,
         oli.line_item_id,

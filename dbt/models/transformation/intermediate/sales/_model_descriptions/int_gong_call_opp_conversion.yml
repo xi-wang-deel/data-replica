@@ -2,6 +2,9 @@ version: 2
 
 models:
   - name: int_gong_call_opp_conversion
+    config:
+      group: sales
+
     description: |
       Data Owner: Trevor Pahigian, Revenue & Growth
 

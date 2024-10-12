@@ -35,7 +35,7 @@ gong_conversation_trackers as (
 
 final as ( -- join call data to objects to get opp id, bring in tracker and phrase info per call, max aggregation used to remove duplicates due to multiple opps tied to a call
     select
-        {{ dbt_utils.generate_surrogate_key(['gc.call_id', 'gcco.object_id', 'gct.tracker_name']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['gc.call_id', 'gcco.object_id', 'gct.tracker_type', 'gct.tracker_name']) }} as unique_key,
         gc.call_id,
         gcco.object_id as opportunity_id,
         gu.email_address,
