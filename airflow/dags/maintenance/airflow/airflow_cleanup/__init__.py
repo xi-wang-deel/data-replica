@@ -13,6 +13,7 @@ from airflow.models import (
 )
 from dag_owners.owners import get_owner
 from datetime import datetime
+from pendulum import duration
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from maintenance.airflow.airflow_cleanup.utils import dagrun_maxdate
@@ -23,6 +24,8 @@ log = logging.getLogger("airflow.task")
 
 default_args = {
     "owner": get_owner("data_platform"),
+    "retries": 1,
+    "retry_delay": duration(minutes=5),
 }
 
 OBJECTS_TO_CLEAN = [
