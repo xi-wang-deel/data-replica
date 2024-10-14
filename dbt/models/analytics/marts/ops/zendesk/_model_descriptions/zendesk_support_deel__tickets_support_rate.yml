@@ -254,6 +254,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel__tickets_support_rate__total_active_contractors") }}
 
+      - name: total_active_payable_contractors
+        description: |
+          {{ doc("zendesk_support_deel__tickets_support_rate__total_active_payable_contractors") }}
+
       - name: total_distinct_card_users
         description: |
           {{ doc("zendesk_support_deel__tickets_support_rate__total_distinct_card_users") }}

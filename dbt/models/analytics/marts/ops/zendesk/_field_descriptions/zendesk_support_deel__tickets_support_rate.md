@@ -232,6 +232,10 @@ Count of active clients during the month that the ticket was created
 Count of active contractors during the month that the ticket was created
 {% enddocs %}
 
+{% docs zendesk_support_deel__tickets_support_rate__total_active_payable_contractors %}
+Count of active contractors during the month that the ticket was created that have paid at least one invoice
+{% enddocs %}
+
 {% docs zendesk_support_deel__tickets_support_rate__total_distinct_card_users %}
 Count of unique card users during the month that the ticket was created
 {% enddocs %}

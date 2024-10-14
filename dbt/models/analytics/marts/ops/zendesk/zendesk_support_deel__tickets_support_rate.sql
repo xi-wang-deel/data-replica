@@ -145,13 +145,15 @@ active_clients as (
 active_contractors as (
     select
         date_trunc('month', aca.date) as month,
+        count(distinct case when i.count_total_invoices_paid_at > 0 then aca.contract_id end) as total_active_payable_contractors,
         count(distinct aca.contract_id) as total_active_contractors
     from {{ ref('int_contract_activity_daily') }} as aca
-        full outer join contractor_invoices_paid_at as i
-            on aca.contract_id = i.contract_id and aca.date = i.date
+        left join contractor_invoices_paid_at as i
+            on
+                aca.contract_id = i.contract_id
+                and aca.date = i.date
     where
         aca.contract_type_main = 'ic'
-        and i.count_total_invoices_paid_at > 0
         and aca.is_active_on_date = true
     group by 1
 ),
@@ -267,6 +269,7 @@ final as (
         a.count_active_contracts_with_benefits,
         c.total_active_clients,
         d.total_active_contractors,
+        d.total_active_payable_contractors,
         ea.adjustment_count,
         ea.expense_count,
         f.count_total_terminations,

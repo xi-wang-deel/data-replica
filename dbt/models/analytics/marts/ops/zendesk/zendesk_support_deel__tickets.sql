@@ -445,7 +445,7 @@ select
             t.has_autoclosed_tag = false
             and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and t.last_group_category_ever in ('L1 Support', 'L2 Support')
-            and contains(t.all_tags_aggregated, 'escalated') = false
+            and t.is_cx_escalated is null
             and t.form_name != 'Support Internal requests' -- filter out internal help tickets
             then 'L1'
         when
@@ -453,7 +453,7 @@ select
             and inbound_or_outbound = 'inbound' -- is inbound by default
             and (t.custom_root_cause_support != 'other__random/spam__random/spam' or t.custom_root_cause_support is null)
             and t.last_group_category_ever not in ('L1 Support', 'L2 Support')
-            and contains(t.all_tags_aggregated, 'escalated') = true
+            and t.tags_escalated_from_support = true
             then 'L2'
     end as ticket_absorbed_by,
 
