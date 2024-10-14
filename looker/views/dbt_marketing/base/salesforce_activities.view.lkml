@@ -181,6 +181,11 @@ view: salesforce_activities {
     sql: ${TABLE}.has_contact ;;
   }
 
+  dimension: is_no_show {
+    type: yesno
+    sql: ${TABLE}.is_no_show ;;
+  }
+
   dimension: days_since_last_activity_date {
     type: number
     sql: ${TABLE}.days_since_last_activity_date ;;
