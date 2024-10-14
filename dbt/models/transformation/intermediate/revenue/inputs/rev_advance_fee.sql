@@ -12,6 +12,7 @@ with advances as (
         advance_amount,
         contract_id,
         discount_rate,
+        profile_id,
         discount_amount
     from {{ ref('stg_deel_public__advances') }}
 ),
@@ -21,7 +22,6 @@ transactions as (
         transaction_id,
         created_at::date as created_date,
         invoice_id,
-        profile_id,
         team_id,
         used_psp as payment_method,
         advance_id
@@ -39,10 +39,17 @@ org_map as (
     from {{ ref('base_team') }}
 ),
 
+contract_id_map as (
+    select
+        contract_id,
+        team_id
+    from {{ ref('stg_deel_public__contract') }}
+),
+
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['transaction_id', 'invoice_id', 'contract_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['tr.transaction_id', 'tr.invoice_id', 'a.contract_id']) }} as unique_key,
         null as line_item_id,
         tr.transaction_id,
         tr.invoice_id,
@@ -69,8 +76,10 @@ final as (
         transactions as tr
         inner join advances as a
             on tr.advance_id = a.advance_id
+        left join contract_id_map as c
+            on a.contract_id = c.contract_id
         left join org_map as om
-            on tr.team_id = om.team_id
+            on c.team_id = om.team_id
 )
 
 
