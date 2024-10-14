@@ -63,7 +63,11 @@ models:
 
       - name: location_details
         description: |
-          {{ doc("stg_api_calcom_deel__bookings__location_details") }}        
+          {{ doc("stg_api_calcom_deel__bookings__location_details") }}
+
+      - name: salesforce_opportunity_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__salesforce_opportunity_id") }}
 
       - name: attendees_email_list
         description: |

@@ -36,6 +36,11 @@ Details about the location of the booking, indicating where the booked event or 
 Additional details about the location of the booking, offering more specific information about the booked venue or meeting place.
 {% enddocs %}
 
+
+{% docs stg_api_calcom_deel__bookings__salesforce_opportunity_id %}
+ The Salesforce Opportunity associated with the call, primarily used by the Deal Desk team. 
+{% enddocs %}
+
 {% docs stg_api_calcom_deel__bookings__metadata %}
 Additional data related to the booking, typically stored in a JSON format.
 {% enddocs %}

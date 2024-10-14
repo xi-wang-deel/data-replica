@@ -49,6 +49,10 @@ models:
         description: |
           {{ doc("stg_api_calcom_deel__bookings__location_details") }}
 
+      - name: salesforce_opportunity_id
+        description: |
+          {{ doc("stg_api_calcom_deel__bookings__salesforce_opportunity_id") }}
+
       - name: metadata
         description: |
           {{ doc("stg_api_calcom_deel__bookings__metadata") }}

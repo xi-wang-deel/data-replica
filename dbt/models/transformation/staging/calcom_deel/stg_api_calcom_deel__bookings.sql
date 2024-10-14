@@ -18,11 +18,13 @@ with final as (
         title,
         description as additional_notes,
         initcap(status) as status,
-        user:"email"::string as booking_host_email,
-        user:"name"::string as booking_host_name,
-        responses:"location":"value"::string as location,
-        coalesce(responses:"location":"optionValue"::string, metadata:"videoCallUrl"::string) as location_details,
-        eventtype:"team":"name"::string as booking_team_name,
+        user['email']::string as booking_host_email,
+        user['name']::string as booking_host_name,
+        responses['location']['value']::string as location,
+        coalesce(responses['location']['optionValue']::string, metadata['videoCallUrl']::string) as location_details,
+        responses['salesforceopp']::string as salesforce_opportunity_id,
+        eventtype['team']['name']::string as booking_team_name,
+
 
         -- Numerics
 

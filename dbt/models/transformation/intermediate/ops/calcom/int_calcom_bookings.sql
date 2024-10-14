@@ -53,6 +53,7 @@ final as (
             when b.location = '""' then null
         end as location,
         b.location_details,
+        b.salesforce_opportunity_id,
         r.attendees_email_list,
         r.attendees_name_list,
 

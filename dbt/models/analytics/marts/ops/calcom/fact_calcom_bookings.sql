@@ -29,6 +29,7 @@ final as (
         b.booking_team_name,
         b.location,
         b.location_details,
+        b.salesforce_opportunity_id,
         b.attendees_email_list,
         b.attendees_name_list,
         org.name as booking_host_name,
