@@ -125,6 +125,14 @@ view: tickets{
  #   description: "This dimension groups the creating timestamp in 30 minutes intervals."
  # }
 
+  dimension: hofy_product_area {
+    label: "Hofy Product Area"
+    group_label: "Root Cause"
+    type: string
+    sql: ${TABLE}.hofy_product_area ;;
+    description: "Hofy Groups use this field to identify the ticket Root Cause, similar to 'Root Cause - Support field' used accross L1/L2 tickets."
+  }
+
   dimension: custom_root_cause_support {
     label: "Root Cause - Support"
     group_label: "Root Cause"
