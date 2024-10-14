@@ -825,6 +825,13 @@ explore: fact_gp_offcycle_payroll_requests {
     relationship: many_to_one
     sql_on: ${fact_gp_offcycle_payroll_requests.payroll_legal_entity_id} = ${dim_deel_employment_entities.payroll_legal_entity_id} ;;
   }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_gp_offcycle_payroll_requests.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
 }
 
 explore: dim_gp_expenses {
