@@ -85,6 +85,18 @@ class ConsolidateForecast(ConfigConstruct):
         )
         self.__consolidate_monthly_error(df_daily_payout_prepared, is_run_mode_forecast=is_run_mode_forecast)
 
+    def __compute_last_month_errors(self, df_monthly_payout, nb_lags, col_prefix):
+        df_monthly_payout_rolling = (df_monthly_payout.groupby(['agg_type', 'agg_column'])
+                                     .rolling(nb_lags, min_periods=1)
+                                     .agg({'min_one_day_error_usd': 'min',
+                                           'min_one_day_percentual_error': 'min',
+                                           'min_three_day_error_usd': 'min',
+                                           'min_three_day_percentual_error': 'min'})
+                                     .reset_index()
+                                     .drop(columns=['level_2', 'agg_type', 'agg_column'])
+                                     .rename(columns=lambda col: col_prefix + col))
+        return df_monthly_payout_rolling
+
     def __consolidate_monthly_error(self, df_daily_payout, is_run_mode_forecast):
         logger.info('==> Start of __consolidate_monthly_error')
         if is_run_mode_forecast:
@@ -139,10 +151,21 @@ class ConsolidateForecast(ConfigConstruct):
         df_monthly_payout.columns = [f'{col[1]}_{col[0]}' if len(col[1]) > 0 else col[0] for col in
                                      df_monthly_payout.columns]
 
-        logger.info('Save consolidated data')
+        logger.info('Compute last month and last 3 months minimum error')
+        df_monthly_payout_last_month_rolling = self.__compute_last_month_errors(df_monthly_payout,
+                                                                                2,
+                                                                                'last_month_')
+        df_monthly_payout_last_three_months_rolling = self.__compute_last_month_errors(df_monthly_payout,
+                                                                                       4,
+                                                                                       'last_three_months_')
+        df_monthly_payout = pd.concat([df_monthly_payout,
+                                       df_monthly_payout_last_month_rolling,
+                                       df_monthly_payout_last_three_months_rolling], axis=1)
+
         df_monthly_payout[[col for col in df_monthly_payout.columns if col.endswith('_usd')]] = df_monthly_payout[
             [col for col in df_monthly_payout.columns if col.endswith('_usd')]].astype(int)
 
+        logger.info('Save consolidated data')
         df_monthly_payout.to_csv(consolidated_path + f'{self.required_agg}_' + self.monthly_payout_file_name,
                                  index=False)
 
