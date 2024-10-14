@@ -11,7 +11,7 @@ with org_churn_date as (
         organization_id,
         min(analysed_month) as final_churn_month
     from
-        {{ ref('churn_and_retention') }}
+        {{ ref('int_churn_and_retention') }}
     where
         organization_activity_type = 'churn'
         and is_org_churn_final
@@ -48,34 +48,10 @@ org_monthly_analysis as (
         sum(cr.mrr_realized) as sum_mrr_realized,
         sum(cr.mrr_diff) as sum_mrr_diff
     from
-        {{ ref('churn_and_retention') }} as cr
+        {{ ref('int_churn_and_retention') }} as cr
         left join org_churn_date as ocd
             on cr.organization_id = ocd.organization_id
     group by 1, 2, 3, 4
-),
-
-contracts_activity as (
-    select
-        contract_oid,
-        organization_id,
-        date_trunc('month', date) as analysed_month,
-        boolor_agg(ic_is_contract_payable_current_month) as is_payable
-    from {{ ref('fact_contracts_activity') }}
-    where is_active_on_date = true
-    group by 1, 2, 3
-),
-
-contracts_payable as (
-    select
-        contract_oid,
-        organization_id,
-        analysed_month,
-        coalesce(is_payable, false) as is_payable,
-        coalesce(
-            lag(is_payable, 1) over (partition by contract_oid order by analysed_month),
-            false
-        ) as is_payable_last_month
-    from contracts_activity
 ),
 
 contracts as (
@@ -90,7 +66,7 @@ contracts as (
         c.created_at,
         c.activated_at::date as activation_date,
         c.deactivated_at::date as deactivation_date
-    from {{ ref('dim_contracts') }} as c
+    from {{ ref('int_contracts') }} as c
     where c.contract_id > 0
 ),
 
@@ -122,7 +98,7 @@ legal_entities as (
         sum(case when le.registration_number is not null then 1 else 0 end) as total_entities_with_registration
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_legal_entity') }} as le
+        left join {{ ref('int_legal_entity') }} as le
             on oma.organization_id = le.organization_id
     where le.created_at < oma.analysed_month
     group by 1, 2, 3
@@ -298,48 +274,88 @@ revenue_metrics as (
         org_monthly_analysis as oma
         left join {{ ref('fact_revenues_base') }} as fr
             on oma.organization_id = fr.organization_id
-        inner join {{ ref('dim_revenue_stream') }} as rs
+        inner join {{ ref('stg_deel_revenue__revenue_streams') }} as rs
             on fr.revenue_stream_id = rs.revenue_stream_id
     where fr.sales_revenue_date < oma.analysed_month
     group by 1, 2
 ),
 
+contracts_activity as (
+    select
+        contract_oid,
+        organization_id,
+        date_trunc('month', date) as analysed_month,
+        boolor_agg(ic_is_contract_payable_current_month) as is_payable
+    from {{ ref('int_contract_activity_daily') }}
+    where
+        is_active_on_date = true
+        and contract_id > 0
+    group by 1, 2, 3
+),
+
+contracts_payable as (
+    select
+        contract_oid,
+        organization_id,
+        analysed_month,
+        coalesce(is_payable, false) as is_payable,
+        coalesce(
+            lag(is_payable, 1) over (partition by contract_oid order by analysed_month),
+            false
+        ) as is_payable_last_month
+    from contracts_activity
+),
+
+organization_month_contracts_payable as (
+    select
+        organization_id,
+        analysed_month,
+        sum(iff(is_payable, 1, 0)) as active_payable_contracts,
+        sum(iff(is_payable, 0, 1)) as active_non_payable_contracts,
+        sum(iff(is_payable_last_month, 1, 0)) as active_payable_last_month_contracts,
+        sum(iff(is_payable_last_month, 0, 1)) as active_non_payable_last_month_contracts
+    from contracts_payable
+    group by 1, 2
+),
+
+active_contracts_metrics_without_payable_infos as (
+    select
+        organization_id,
+        reporting_month as analysed_month,
+        sum(contracts_active_monthly) as total_contracts,
+        round(sum(avg_days_to_deactivation * contracts_active_monthly) / nullifzero(sum(contracts_active_monthly)), 2)
+            as avg_contract_days_to_deactivation,
+        max(max_days_to_deactivation) as max_contract_days_to_deactivation,
+        max(months_since_first_active_contract_activated) as months_since_first_active_contract_activated,
+        min(months_since_last_active_contract_activated) as months_since_last_active_contract_activated,
+        sum(active_ic_contracts) as active_ic_contracts,
+        sum(active_eor_contracts) as active_eor_contracts,
+        sum(active_gp_contracts) as active_gp_contracts,
+        sum(active_hris_contracts) as active_hris_contracts,
+        sum(active_peo_contracts) as active_peo_contracts,
+        sum(active_shield_contracts) as active_shield_contracts,
+        sum(active_contracts_daily_frequency) as contracts_daily_frequency,
+        sum(active_contracts_weekly_frequency) as contracts_weekly_frequency,
+        sum(active_contracts_semimonthly_frequency) as contracts_semimonthly_frequency,
+        sum(active_contracts_monthly_frequency) as contracts_monthly_frequency,
+        sum(active_contracts_other_frequency) as contracts_other_frequency
+    from
+        {{ ref('int_organization_contracts_monthly') }}
+    where organization_id != 'no_organization_attributed'
+    group by 1, 2
+),
+
 active_contracts_metrics as (
     select
-        oma.organization_id,
-        oma.analysed_month,
-        count(*) as total_contracts,
-        avg(datediff('day', oma.analysed_month, c.deactivation_date)) as avg_contract_days_to_deactivation,
-        max(datediff('day', oma.analysed_month, c.deactivation_date)) as max_contract_days_to_deactivation,
-        max(datediff('month', oma.analysed_month, c.activation_date)) as months_since_first_active_contract_activated,
-        min(datediff('month', oma.analysed_month, c.activation_date)) as months_since_last_active_contract_activated,
-        sum(iff(p.is_payable, 1, 0)) as active_payable_contracts,
-        sum(iff(p.is_payable, 0, 1)) as active_non_payable_contracts,
-        sum(iff(p.is_payable_last_month, 1, 0)) as active_payable_last_month_contracts,
-        sum(iff(p.is_payable_last_month, 0, 1)) as active_non_payable_last_month_contracts,
-        sum(iff(c.contract_type_main = 'ic', 1, 0)) as active_ic_contracts,
-        sum(iff(c.contract_type_main = 'eor', 1, 0)) as active_eor_contracts,
-        sum(iff(c.contract_type_main = 'gp', 1, 0)) as active_gp_contracts,
-        sum(iff(c.contract_type_main = 'hris', 1, 0)) as active_hris_contracts,
-        sum(iff(c.contract_type_main = 'peo', 1, 0)) as active_peo_contracts,
-        sum(iff(c.is_shielded, 1, 0)) as active_shield_contracts,
-        sum(iff(c.payment_cycle_scale in ('daily', 'hourly'), 1, 0)) as contracts_daily_frequency,
-        sum(iff(c.payment_cycle_scale in ('weekly', 'biweekly'), 1, 0)) as contracts_weekly_frequency,
-        sum(iff(c.payment_cycle_scale in ('semimonthly'), 1, 0)) as contracts_semimonthly_frequency,
-        sum(iff(c.payment_cycle_scale in ('calendar-month', 'monthly'), 1, 0)) as contracts_monthly_frequency,
-        sum(iff(c.payment_cycle_scale is null, 1, 0)) as contracts_other_frequency
-    from
-        org_monthly_analysis as oma
-        left join contracts as c
-            on
-                oma.organization_id = c.organization_id
-                and oma.analysed_month between c.activation_date and coalesce(c.deactivation_date, current_date())
-        left join contracts_payable as p
-            on
-                oma.organization_id = p.organization_id
-                and oma.analysed_month = p.analysed_month
-    where c.created_at < oma.analysed_month
-    group by 1, 2
+        acm.*,
+        cp.active_payable_contracts,
+        cp.active_non_payable_contracts,
+        cp.active_payable_last_month_contracts,
+        cp.active_non_payable_last_month_contracts
+    from active_contracts_metrics_without_payable_infos as acm
+        left join organization_month_contracts_payable as cp
+            on acm.organization_id = cp.organization_id and acm.analysed_month = cp.analysed_month
+
 ),
 
 contract_created_metrics as (
@@ -431,7 +447,7 @@ csat_reviews as (
             when rating = 'good' then 1
             else 0
         end as csat_score
-    from {{ ref('fact_csat_ratings') }}
+    from {{ ref('stg_deel_public__product_reviews') }}
 ),
 
 csat_metrics as (
@@ -476,9 +492,9 @@ csat_metrics as (
         end) as csat_reviews_score_lag_3
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_team') }} as te
+        left join {{ ref('base_team') }} as te
             on oma.organization_id = te.organization_id
-        left join {{ ref('dim_team_profiles') }} as tp
+        left join {{ ref('int_team_profiles') }} as tp
             on te.team_id = tp.team_id
         left join csat_reviews as cr
             on tp.profile_id = cr.profile_id
@@ -534,7 +550,7 @@ team_metrics as (
         end) as teams_created_12_months
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_team') }} as te
+        left join {{ ref('base_team') }} as te
             on oma.organization_id = te.organization_id
     where te.created_at < oma.analysed_month
     group by 1, 2
@@ -588,11 +604,11 @@ profile_metrics as (
         end) as profiles_created_12_months
     from
         org_monthly_analysis as oma
-        left join {{ ref('dim_team') }} as te
+        left join {{ ref('base_team') }} as te
             on oma.organization_id = te.organization_id
-        left join {{ ref('dim_team_profiles') }} as tp
+        left join {{ ref('int_team_profiles') }} as tp
             on te.team_id = tp.team_id
-        left join {{ ref('dim_profile') }} as p
+        left join {{ ref('int_profile') }} as p
             on tp.profile_id = p.profile_id
         left join {{ ref('stg_deel_public__users') }} as u
             on p.user_id = u.user_id
@@ -626,7 +642,7 @@ active_integrations_metrics as (
         sum(iff(i.integration_category = 'sso', 1, 0)) as count_active_sso_integrations
     from
         org_monthly_analysis as oma
-        left join {{ ref('fact_integrations') }} as i
+        left join {{ ref('int_integrations_base') }} as i
             on
                 i.organization_id::int = oma.organization_id
                 and oma.analysed_month between
@@ -677,7 +693,7 @@ support_tickets as (
         m.organization_id,
         m.created_at,
         m.ai_sentiment as sentiment,
-        sr.csat_score,
+        sr.agent_csat_score as csat_score,
         t.custom_root_cause_support as last_chat_load_root_cause,
         count(case when sla.metric = 'requester_wait_time' then sla.ticket_id end) as count_requester_wait_time
     from
@@ -688,7 +704,7 @@ support_tickets as (
             on t.group_id = g.group_id
         left join {{ ref('int_zendesk_support_deel__slas') }} as sla
             on t.ticket_id = sla.ticket_id
-        left join {{ ref('zendesk_support_deel__satisfaction_rating') }} as sr --to be replaced in the future for zowie staging file
+        left join {{ ref('int_zendesk_support_deel__tickets') }} as sr --to be replaced in the future for zowie staging file
             on m.ticket_id = sr.ticket_id
     where
         t.status != 'deleted'
@@ -800,7 +816,7 @@ tickets_with_fastlane as (
         st.created_at
     from
         {{ ref('zd_tickets_org_mapping') }} as m
-        left join {{ ref('zendesk_support_deel__tickets') }} as t
+        left join {{ ref('int_zendesk_support_deel__tickets') }} as t
             on m.ticket_id = t.ticket_id
         left join support_tickets as st
             on t.internal_request_original_ticket_id = st.ticket_id
@@ -904,7 +920,7 @@ final as (
         invm.first_invoice_paid_at,
         invm.last_invoice_paid_at,
         -- Company and entities
-        org.created_date as org_deel_created_at,
+        org.created_at as org_deel_created_at,
         coalesce(org.name, '') as org_name,
         coalesce(org.domain, '') as org_domain,
         coalesce(org.type, '') as org_type,
@@ -912,7 +928,7 @@ final as (
         coalesce(org.industry, '') as org_industry,
         coalesce(org.billing_country_code, '') as billing_country_code,
         coalesce(datediff('month', org.first_payment_date, oma.analysed_month), 0) as months_since_first_payment,
-        coalesce(datediff('month', org.created_date, oma.analysed_month), 0) as months_since_creation,
+        coalesce(datediff('month', org.created_at, oma.analysed_month), 0) as months_since_creation,
         1 as has_sf_data,
         coalesce(le.country_code, '') as country_code,
         coalesce(le.total_entities, 0) as total_entities,
@@ -1095,7 +1111,7 @@ final as (
             on
                 oma.organization_id = oma_prev.organization_id
                 and oma_prev.analysed_month = oma.analysed_month - interval '1 month'
-        left join {{ ref('dim_organization') }} as org
+        left join {{ ref('base_organization') }} as org
             on oma.organization_id = org.organization_id
         left join legal_entities as le
             on

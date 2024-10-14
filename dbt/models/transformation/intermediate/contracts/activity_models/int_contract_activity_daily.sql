@@ -212,6 +212,7 @@ final as (
         c.end_date,
         c.activated_at,
         c.deactivated_at,
+        datediff('day', d.date, c.deactivated_at) as days_to_deactivation,
         d.date = c.created_at::date as is_contract_created_on_date,
         d.date = c.activated_at::date as is_new_on_date,
         iff(d.date between date(c.activated_at) and coalesce(date(c.deactivated_at), current_date()), true, false) as is_active_on_date,

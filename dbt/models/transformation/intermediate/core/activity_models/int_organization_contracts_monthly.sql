@@ -105,7 +105,21 @@ org_contracts_daily_aggregated_monthly as (
         sum(contracts_new) as contracts_new,
         sum(contracts_ended) as contracts_ended,
         sum(terminations_executed) as terminations_executed,
-        sum(terminations_addressable_executed) as terminations_addressable_executed
+        sum(terminations_addressable_executed) as terminations_addressable_executed,
+        sum(iff(primary_product_code = 'ic', contracts_active_daily, null)) as active_ic_contracts,
+        sum(iff(primary_product_code = 'eor', contracts_active_daily, null)) as active_eor_contracts,
+        sum(iff(primary_product_code in ('gp', 'usp'), contracts_active_daily, null)) as active_gp_contracts,
+        sum(iff(primary_product_code = 'dhr', contracts_active_daily, null)) as active_hris_contracts,
+        sum(iff(primary_product_code = 'peo', contracts_active_daily, null)) as active_peo_contracts,
+        sum(iff(primary_product_code = 'shd', contracts_active_daily, null)) as active_shield_contracts,
+        sum(active_contracts_daily_frequency) as active_contracts_daily_frequency,
+        sum(active_contracts_weekly_frequency) as active_contracts_weekly_frequency,
+        sum(active_contracts_semimonthly_frequency) as active_contracts_semimonthly_frequency,
+        sum(active_contracts_monthly_frequency) as active_contracts_monthly_frequency,
+        sum(active_contracts_other_frequency) as active_contracts_other_frequency,
+        min(min_days_to_deactivation) as min_days_to_deactivation,
+        max(max_days_to_deactivation) as max_days_to_deactivation,
+        round(sum(avg_days_to_deactivation * contracts_active_daily) / nullifzero(sum(contracts_active_daily)), 2) as avg_days_to_deactivation
     from contracts_daily
     group by 1, 2, 3, 4, 5
 ),
@@ -119,7 +133,9 @@ org_active_contracts_monthly as ( -- aggregate and define KPIs for organization 
         {{ dbt_utils.generate_surrogate_key(['date_c', 'organization_id_c', 'business_unit', 'primary_product_code']) }}
             as unique_key,
         count(distinct iff(is_active_on_date = true, contract_id, null)) as contracts_active_monthly,
-        count(distinct iff(is_active_on_date = true and is_month_last_day_or_now = 1, contract_id, null)) as contracts_active_eom
+        count(distinct iff(is_active_on_date = true and is_month_last_day_or_now = 1, contract_id, null)) as contracts_active_eom,
+        max(datediff('month', date_trunc('month', date), activated_at::date)) as months_since_first_active_contract_activated,
+        min(datediff('month', date_trunc('month', date), activated_at::date)) as months_since_last_active_contract_activated
     from active_contracts
     group by 1, 2, 3, 4, 5
 ),
@@ -133,10 +149,26 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.primary_product_code,
         oacm.contracts_active_monthly,
         oacm.contracts_active_eom,
+        oacm.months_since_first_active_contract_activated,
+        oacm.months_since_last_active_contract_activated,
         ocdam.contracts_new,
         ocdam.contracts_ended,
         ocdam.terminations_executed,
-        ocdam.terminations_addressable_executed
+        ocdam.terminations_addressable_executed,
+        ocdam.active_ic_contracts,
+        ocdam.active_eor_contracts,
+        ocdam.active_gp_contracts,
+        ocdam.active_hris_contracts,
+        ocdam.active_peo_contracts,
+        ocdam.active_shield_contracts,
+        ocdam.active_contracts_daily_frequency,
+        ocdam.active_contracts_weekly_frequency,
+        ocdam.active_contracts_semimonthly_frequency,
+        ocdam.active_contracts_monthly_frequency,
+        ocdam.active_contracts_other_frequency,
+        ocdam.min_days_to_deactivation,
+        ocdam.max_days_to_deactivation,
+        ocdam.avg_days_to_deactivation
     from
         active_org_date_spine as acods
         left join org_active_contracts_monthly as oacm
