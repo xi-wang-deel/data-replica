@@ -448,4 +448,23 @@ models:
 
       - name: payroll_cycle_pim
         description: |
-          {{ doc("int_payroll_events__payroll_cycle_pim") }}          
+          {{ doc("int_payroll_events__payroll_cycle_pim") }}
+
+      - name: is_pcc_cycle_deactivaded
+        description: |
+          {{ doc("fact_payroll_cycles__is_pcc_cycle_deactivaded") }}
+
+      - name: last_status_changed_at
+        description: |
+          {{ doc("fact_payroll_cycles__last_status_changed_at") }}
+      
+      - name: last_cycle_status_action
+        description: |
+          {{ doc("fact_payroll_cycles__last_cycle_status_action") }}
+
+      - name: last_status_changed_by_id
+        description: |
+          {{ doc("fact_payroll_cycles__last_status_changed_by_id") }}                
+                
+
+                

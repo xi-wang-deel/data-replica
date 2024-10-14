@@ -284,6 +284,20 @@ vendor_mapping as (
     qualify row_number() over (partition by pe.payroll_event_id order by vm.vendor_entity_created_at desc) = 1
 ),
 
+/* PCC cycle activity status */
+last_cycle_activity as (
+    select
+        c.cycle_id as payroll_event_id,
+        ca.action_by_id as last_status_changed_by_id,
+        ca.action_at as last_status_changed_at,
+        ca.is_active,
+        case when ca.is_active = true then 'activate' else 'deactivate' end as last_cycle_status_action
+    from transformation.stg_deel_payroll_control_center.stg_deel_payroll_control_center__cycle_activity as ca
+        left join transformation.stg_deel_payroll_control_center.stg_deel_payroll_control_center__payroll_tracking_cycles as c
+            on ca.tracking_cycle_id = c.pcc_payroll_tracking_cycles_id
+    qualify row_number() over (partition by ca.tracking_cycle_id order by ca.action_at desc nulls last) = 1
+),
+
 final as (
     select
         -- IDs
@@ -317,6 +331,9 @@ final as (
         prms.prm_list,
         prms.prm_backup_list,
         vm.vendor,
+        ca.last_cycle_status_action,
+        ca.last_status_changed_by_id,
+
 
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
@@ -390,6 +407,8 @@ final as (
         iff(has_payroll_milestone_overdue = true or has_payment_milestone_overdue = true, true, false) as has_milestone_overdue,
         coalesce(date_trunc(day, pe.payroll_setting_deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
         vm.legal_entity_id is not null as has_payroll_vendor_integration,
+        coalesce(ca.is_active = false, false) as is_pcc_cycle_deactivaded,
+
 
         -- Dates
         pe.cycle_start_date,
@@ -434,7 +453,8 @@ final as (
         pe.payroll_setting_deactivated_at,
         g.first_icp_g2n_uploaded_at,
         g.last_icp_g2n_uploaded_at,
-        vm.vendor_entity_created_at
+        vm.vendor_entity_created_at,
+        ca.last_status_changed_at
 
     from int_payroll_events as pe
         left join calendar
@@ -467,6 +487,8 @@ final as (
             on pe.payroll_event_id = g.payroll_event_external_id
         left join vendor_mapping as vm
             on pe.payroll_event_id = vm.payroll_event_id
+        left join last_cycle_activity as ca
+            on pe.payroll_event_id = ca.payroll_event_id
 )
 
 select *
