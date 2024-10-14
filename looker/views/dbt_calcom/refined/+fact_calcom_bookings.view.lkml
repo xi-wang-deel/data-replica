@@ -23,7 +23,7 @@ view: +fact_calcom_bookings {
 #{
 
   set: detail {
-    fields: [booking_link, booking_host_email, host_department, location, status, title, attendees_email_list, zendesk_ticket_link, started_at_time, ended_at_time, booking_duration_time]
+    fields: [booking_link, booking_host_email, host_department, location, status, title, attendees_email_list, zendesk_ticket_link, started_at_time, ended_at_time, booking_duration_time, salesforce_opp]
   }
 
   set: user_detail {

@@ -107,6 +107,13 @@ view: fact_calcom_bookings {
     description: "Additional details about the location of the booking, offering more specific information about the booked venue or meeting place."
   }
 
+  dimension: salesforce_opp {
+    group_label: "1 - Booking Details"
+    type: string
+    sql: ${TABLE}.salesforce_opp ;;
+    description: " The Salesforce Opportunity associated with the call, primarily used by the Deal Desk team."
+  }
+
   dimension: attendees_email_list {
     group_label: "3 - Attendees Details"
     type: string
