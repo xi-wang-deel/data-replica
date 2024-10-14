@@ -153,7 +153,6 @@ def main():
         def test_query_results(**context):
             ti = context["ti"]
             query_results = ti.xcom_pull(task_ids="test_query_db.run_query")
-            print(query_results)
             if not query_results:
                 raise AirflowException("Query produced no results")
 
