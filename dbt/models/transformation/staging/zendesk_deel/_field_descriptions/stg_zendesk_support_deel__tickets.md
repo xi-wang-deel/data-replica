@@ -340,6 +340,10 @@ Determines whether the support team can resolve the ticket without further escal
 Captures the specific value related to tracking long processes in workbench. It serves as a reference for monitoring and managing tickets that require extensive processing.
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__hofy_product_area %} 
+Hofy Groups use this field to identify the ticket Root Cause, similar to 'Root Cause - Support field' used accross L1/L2 tickets.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__long_process_tracker_status %} 
 Indicates whether the ticket is being tracked in the workbench as part of a long process or explains why is not being tracked:
 

@@ -142,6 +142,7 @@ with final as (
         tic.custom_credit_control_reason as credit_control_reason,
         tic.custom_long_process_tracker_status as long_process_tracker_status,
         tic.custom_long_process_tracker_workbench_link_create_and_paste_ as long_process_workbench_tracker_value,
+        tic.custom_hofy_product_area as hofy_product_area,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,

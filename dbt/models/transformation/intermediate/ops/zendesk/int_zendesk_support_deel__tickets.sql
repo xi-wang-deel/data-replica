@@ -388,6 +388,7 @@ final as (
         t.credit_control_reason,
         t.long_process_tracker_status,
         t.long_process_workbench_tracker_value,
+        t.hofy_product_area,
         proactive_call_assignee.first_proactive_call_assignee_name,
 
         active_features.deel_advance_decision,

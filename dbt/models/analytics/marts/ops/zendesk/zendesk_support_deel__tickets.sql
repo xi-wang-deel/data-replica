@@ -371,6 +371,7 @@ select
     t.credit_control_reason,
     t.long_process_tracker_status,
     t.long_process_workbench_tracker_value,
+    t.hofy_product_area,
 
     t.first_proactive_call_assignee_name,
     feedback_agent.name as agent_filling_ticket_name,

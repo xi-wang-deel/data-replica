@@ -321,6 +321,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__long_process_workbench_tracker_value") }}
 
+      - name: hofy_product_area
+        description: |
+          {{ doc("zendesk_support_deel_tickets__hofy_product_area") }}
+
       - name: long_process_tracker_status
         description: |
           {{ doc("zendesk_support_deel_tickets__long_process_tracker_status") }}

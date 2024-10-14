@@ -253,6 +253,7 @@ final as (
         tickets.credit_control_reason,
         tickets.long_process_tracker_status,
         tickets.long_process_workbench_tracker_value,
+        tickets.hofy_product_area,
 
         sft.sf_tier,
         sfz.sf_team_size,
