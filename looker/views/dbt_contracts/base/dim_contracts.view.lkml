@@ -2100,13 +2100,6 @@ eg. contract 1: ic and contract 2: eor ->> worker_profile_type = 'employee' as t
     description: "Whether or not the visa type is supported by deel"
   }
 
-  dimension: visa_type {
-    group_label: "Visa Dimensions"
-    type: string
-    sql: ${TABLE}.visa_type ;;
-    description: "what type of visa does the contractor have"
-  }
-
   dimension: is_employment_country_different_than_nationality {
     group_label: "Visa Dimensions"
     type: yesno

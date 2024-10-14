@@ -1,7 +1,7 @@
-view: deel_mobility_process_quote_items {
+view: fact_mobility_process_quote_items {
   sql_table_name:
-   -- if dev -- dev_analytics.mobility.deel_mobility_process_quote_items
-   -- if prod -- analytics.mobility.deel_mobility_process_quote_items
+   -- if dev -- dev_analytics.mobility.fact_mobility_process_quote_items
+   -- if prod -- analytics.mobility.fact_mobility_process_quote_items
    ;;
 
 ##################
@@ -54,13 +54,13 @@ view: deel_mobility_process_quote_items {
 
   dimension: amount {
     type: string
-    sql: ${TABLE}.amount ;;
+    sql: ${TABLE}.quote_item_amount ;;
     description: "Amount charged for this item"
   }
 
   dimension: usd_amount {
     type: number
-    sql: ${TABLE}.usd_amount ;;
+    sql: ${TABLE}.quote_item_usd_amount ;;
     description: "Amount charged for this item in USD"
   }
 
@@ -85,7 +85,7 @@ view: deel_mobility_process_quote_items {
     description: "The quote item type"
   }
 
-  dimension: description {
+  dimension: quote_item_type_description {
     type: string
     sql: ${TABLE}.description ;;
     description: "Quote Item Type description"
@@ -93,7 +93,7 @@ view: deel_mobility_process_quote_items {
 
   dimension: report_type {
     type: string
-    sql: ${TABLE}.report_type ;;
+    sql: ${TABLE}.quote_item_type_report_type ;;
     description: "Quote Item type report type"
   }
 

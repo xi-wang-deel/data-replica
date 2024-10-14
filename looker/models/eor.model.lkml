@@ -11,6 +11,7 @@ include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_finance/*/*.view.lkml"
 include: "../views/dbt_mobility/*.view.lkml"
+include: "../views/dbt_mobility/*/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
 include: "../models/eor.model.lkml"
 include: "../views/dbt_treasury/*/*.view.lkml"
@@ -224,7 +225,7 @@ explore: eor_contracts {
     ALL_FIELDS*
 
     , -contract.contract_id
-    , -deel_mobility_visas.contract_id
+    , -deel_mobility_visas.contract_oid
     , -employee_contract.contract_id
     , -i9_sections_1.contract_id
     , -i9_sections_2.contract_id
@@ -325,7 +326,6 @@ explore: eor_contracts {
     , -organization.account_id
     , -employee_contract.account_owner_id
     , -eor_amendment_flows.active_eor_sow_id
-    , -deel_mobility_visas.applicant_id
     , -contract_invoice.automation_rule_id
     , -eor_off_cycle_invoices.automation_rule_id
     , -invoices.automation_rule_id
@@ -710,10 +710,16 @@ explore: eor_contracts {
     sql_on: ${contract.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
   join: deel_mobility_visas {
-    from: deel_mobility_visas
+    from: fact_mobility_contract_documents
     type: left_outer
     relationship: one_to_many
-    sql_on: ${eor_contracts_base.contract_id} = ${deel_mobility_visas.contract_id} ;;
+    sql_on: ${eor_contracts_base.contract_oid} = ${deel_mobility_visas.contract_oid} ;;
+  }
+  join: dim_mobility_document_types {
+    from: dim_mobility_document_types
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${deel_mobility_visas.document_type_id} = ${dim_mobility_document_types.document_type_id} ;;
   }
   join: eor_amendment_flows {
     from: eor_amendment_flows

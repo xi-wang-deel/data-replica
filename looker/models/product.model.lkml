@@ -743,24 +743,6 @@ explore: total_products_per_organization{
   The data shown is for Total products, not for active ones."
 }
 
-explore: mobility_wait_list_subscriptions{
-  description: "This explore shows the number of events coming from the mobility wait list. Every record shows the answers the users give when they fill the
-  form for mobility/immigration feature in the app."
-
-  join: dim_profile {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${mobility_wait_list_subscriptions.profile_id} = ${dim_profile.profile_id} ;;
-  }
-
-  join: dim_organization {
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${dim_profile.last_organization_id} = ${dim_organization.organization_id} ;;
-  }
-
-}
-
 explore: deel_signed_ndas{
   description: "This explore shows the status of the Deel NDAs that every employee and contractor at Deel had to sign."
 }

@@ -1,7 +1,7 @@
-view: deel_mobility_ai_document_reviews {
+view: fact_mobility_ai_document_reviews {
   sql_table_name:
-   -- if dev -- dev_analytics.mobility.deel_mobility_ai_document_reviews
-   -- if prod -- analytics.mobility.deel_mobility_ai_document_reviews
+   -- if dev -- dev_analytics.mobility.fact_mobility_ai_document_reviews
+   -- if prod -- analytics.mobility.fact_mobility_ai_document_reviews
    ;;
 
 ##################

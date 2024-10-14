@@ -1,7 +1,7 @@
-view: deel_mobility_document_types {
+view: dim_mobility_document_types {
   sql_table_name:
-   -- if dev -- dev_analytics.mobility.deel_mobility_document_types
-   -- if prod -- analytics.mobility.deel_mobility_document_types
+   -- if dev -- dev_analytics.mobility.dim_mobility_document_types
+   -- if prod -- analytics.mobility.dim_mobility_document_types
    ;;
 
 ##################
@@ -88,6 +88,18 @@ view: deel_mobility_document_types {
     type: yesno
     sql: ${TABLE}.is_available_to_sponsor ;;
     description: "Boolean for can a company sponsor this document type"
+  }
+
+  dimension: country_eor_visa_supports {
+    type: yesno
+    sql: ${TABLE}.country_eor_visa_supports ;;
+    description: "Boolean for the country supporting EOR visa sponsorship"
+  }
+
+  dimension: country_standalone_visa_supports {
+    type: yesno
+    sql: ${TABLE}.country_standalone_visa_supports ;;
+    description: "Boolean for the country supporting Standalone visa sponsorship"
   }
 
   dimension_group: created_at {

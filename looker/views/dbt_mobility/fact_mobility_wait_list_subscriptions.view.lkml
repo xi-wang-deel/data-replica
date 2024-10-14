@@ -1,7 +1,7 @@
-view: mobility_wait_list_subscriptions {
+view: fact_mobility_wait_list_subscriptions {
   sql_table_name:
-    -- if dev -- dev_analytics.mobility.mobility_wait_list_subscriptions
-    -- if prod -- analytics.mobility.mobility_wait_list_subscriptions
+    -- if dev -- dev_analytics.mobility.fact_mobility_wait_list_subscriptions
+    -- if prod -- analytics.mobility.fact_mobility_wait_list_subscriptions
     ;;
 
   dimension_group: created {

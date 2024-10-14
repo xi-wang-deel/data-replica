@@ -1,0 +1,75 @@
+include: "/looker/views/dbt_mobility/base/dim_mobility_document_types.view.lkml"
+view: +dim_mobility_document_types {
+
+##################
+#------SETS------#
+##################
+
+#{
+  set: detail {
+    fields: [document_type_name,
+      support_type,
+      country
+      ]
+  }
+
+#}
+
+#######################
+#  CUSTOM DIMENSIONS  #
+#######################
+
+#{
+
+
+#}
+
+#######################
+#  CUSTOM MEASURES  #
+#######################
+
+#{
+
+  measure: number_visas {
+    type: count_distinct
+    sql: ${document_type_id} ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of visa types"
+  }
+
+  measure: number_eor_visas {
+    type: count_distinct
+    sql: case when contains(${support_type}::varchar, 'EOR') then ${document_type_id} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of visas that support EOR sponsorship"
+  }
+
+  measure: number_standalone_visas {
+    type: count_distinct
+    sql: case when contains(${support_type}::varchar, 'STANDALONE') then ${document_type_id} end  ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of visas that support Standalone sponsorship"
+  }
+
+  measure: number_countries {
+    type: count_distinct
+    sql: ${country} ;;
+    drill_fields: [detail*]
+    description: "Measure for the distinct number of countries"
+  }
+
+  measure: number_countries_eor {
+    type: count_distinct
+    sql: case when ${country_eor_visa_supports} then ${country} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the distinct number of countries that support EOR sponsored visas"
+  }
+
+  measure: number_countries_standalone {
+    type: count_distinct
+    sql: case when ${country_standalone_visa_supports} then ${country} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the distinct number of countries that support Standalone sponsored visas"
+  }
+
+}

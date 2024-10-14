@@ -1,7 +1,7 @@
-view: deel_mobility_cases {
+view: fact_mobility_cases {
   sql_table_name:
-   -- if dev -- dev_analytics.mobility.deel_mobility_cases
-   -- if prod -- analytics.mobility.deel_mobility_cases
+   -- if dev -- dev_analytics.mobility.fact_mobility_cases
+   -- if prod -- analytics.mobility.fact_mobility_cases
    ;;
 
 ##################
@@ -77,12 +77,6 @@ view: deel_mobility_cases {
     description: "Id of the user who created the case"
   }
 
-  dimension: visa_type_id {
-    type: string
-    sql: ${TABLE}.updated_by_id ;;
-    description: "Id of the visa type of the case"
-  }
-
   dimension: draft_contract_oid {
     type: string
     sql: ${TABLE}.draft_contract_oid ;;
@@ -111,12 +105,6 @@ view: deel_mobility_cases {
     type: string
     sql: ${TABLE}.case_type_name ;;
     description: "Name of the case type"
-  }
-
-  dimension: visa_type {
-    type: string
-    sql: ${TABLE}.visa_type ;;
-    description: "Type of visa the case relates to"
   }
 
   dimension: is_onboarding {

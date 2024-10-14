@@ -57,13 +57,13 @@ view: mobility_tickets_over_time_by_type {
   dimension: type {
     type: string
     sql: ${TABLE}."TYPE" ;;
-    description: "Type of request (VIA, WAV, Visa...)"
+    description: "Is the ticket Jira or Platform"
   }
 
   dimension: process {
     type: string
-    sql: ${TABLE}."PROCESS" ;;
-    description: "Is the ticket Jira or Platform"
+    sql: ${TABLE}."PROCESS_TYPE" ;;
+    description: "Type of request (VIA, WAV, Visa...)"
   }
 
   dimension: status {

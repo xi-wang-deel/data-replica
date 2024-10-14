@@ -1,5 +1,5 @@
-include: "/looker/views/dbt_mobility/base/deel_mobility_process_stage_duration.view.lkml"
-view: +deel_mobility_process_stage_duration {
+include: "/looker/views/dbt_mobility/base/fact_mobility_process_stage_duration.view.lkml"
+view: +fact_mobility_process_stage_duration {
 
 ##################
 #------SETS------#

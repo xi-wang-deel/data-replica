@@ -1,7 +1,7 @@
-view: deel_mobility_immigration_wallets {
+view: fact_mobility_immigration_wallets {
   sql_table_name:
-   -- if dev -- dev_analytics.mobility.deel_mobility_immigration_wallets
-   -- if prod -- analytics.mobility.deel_mobility_immigration_wallets
+   -- if dev -- dev_analytics.mobility.fact_mobility_immigration_wallets
+   -- if prod -- analytics.mobility.fact_mobility_immigration_wallets
    ;;
 
 ##################
@@ -72,12 +72,6 @@ view: deel_mobility_immigration_wallets {
     type: string
     sql: ${TABLE}.document_type_id ;;
     description: "Unique ID for the Record"
-  }
-
-  dimension: document_type_country {
-    type: string
-    sql: ${TABLE}.document_type_country ;;
-    description: "country of the document type"
   }
 
   dimension: case_id {
@@ -159,12 +153,6 @@ view: deel_mobility_immigration_wallets {
     type: string
     sql: ${TABLE}.process_type_name ;;
     description: "Name of the process type"
-  }
-
-  dimension: country {
-    type: string
-    sql: ifnull(${document_type_country}, ${country_requirements_country}) ;;
-    description: "Country of the document"
   }
 
 #}

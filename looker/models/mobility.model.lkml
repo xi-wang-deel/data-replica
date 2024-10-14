@@ -163,44 +163,36 @@ explore:  deel_mobility_visa_applicants {
 
   ######## Mobility #########
 
-  join: visa_applicants {
-    from: deel_mobility_visa_applicants
-    view_label: "MBP Visa Applicants"
-    type: left_outer
-    relationship: one_to_one
-    sql_on: ${visa_applicants.id} = ${cases.applicant_id};;
-  }
-
   join: applicant_profile {
     from: dim_profile
     view_label: "SP Profile"
     type: full_outer
     relationship: one_to_one
-    sql_on: ${visa_applicants.profile_id} = ${applicant_profile.profile_id} ;;
+    sql_on: ${deel_mobility_visa_applicants.worker_profile_id} = ${applicant_profile.profile_id} ;;
   }
 
   join: subscriptions {
-    from: deel_mobility_subscriptions
+    from: fact_mobility_subscriptions
     view_label: "MBP Subscriptions"
     type: left_outer
     relationship: one_to_one
     sql_on: ${deel_mobility_visa_applicants.contract_oid} = ${subscriptions.contract_oid};;
   }
 
-  join: cases {
-    from: deel_mobility_cases
-    view_label: "MBP Cases"
-    type: full_outer
-    relationship: one_to_many
-    sql_on: ${deel_mobility_visa_applicants.contract_oid} = ${cases.contract_oid};;
-  }
-
   join: wait_list_requests {
-    from: deel_mobility_wait_list_requests
+    from: fact_mobility_wait_list_requests
     view_label: "MBP Wait List Requests"
     type: left_outer
     relationship: one_to_many
     sql_on: ${applicant_profile.profile_id} = ${wait_list_requests.requestor_profile_id} ;;
+  }
+
+  join: cases {
+    from: fact_mobility_cases
+    view_label: "MBP Cases"
+    type: full_outer
+    relationship: one_to_many
+    sql_on: ${deel_mobility_visa_applicants.contract_oid} = ${cases.contract_oid};;
   }
 
   join: cases_country {
@@ -212,7 +204,7 @@ explore:  deel_mobility_visa_applicants {
   }
 
   join: processes {
-    from: deel_mobility_processes
+    from: fact_mobility_processes
     view_label: "MBP Processes"
     type: full_outer
     relationship: one_to_many
@@ -220,7 +212,7 @@ explore:  deel_mobility_visa_applicants {
   }
 
   join: process_stage_duration {
-    from: deel_mobility_process_stage_duration
+    from: fact_mobility_process_stage_duration
     view_label: "MBP Process Stage Duration"
     type: left_outer
     relationship: one_to_many
@@ -228,7 +220,7 @@ explore:  deel_mobility_visa_applicants {
   }
 
   join: process_quotes {
-    from: deel_mobility_process_quotes
+    from: fact_mobility_process_quotes
     view_label: "MBP Process Quotes"
     type: left_outer
     relationship: one_to_many
@@ -236,7 +228,7 @@ explore:  deel_mobility_visa_applicants {
   }
 
   join: process_quote_items {
-    from: deel_mobility_process_quote_items
+    from: fact_mobility_process_quote_items
     view_label: "MBP Process Quotes Items"
     type: left_outer
     relationship: one_to_many
@@ -253,7 +245,7 @@ explore:  deel_mobility_visa_applicants {
   }
 
   join: process_document_submissions {
-    from: deel_mobility_process_document_submissions
+    from: fact_mobility_process_document_submissions
     view_label: "MBP Process Document Submissions"
     type: left_outer
     relationship: one_to_many
@@ -261,7 +253,7 @@ explore:  deel_mobility_visa_applicants {
   }
 
   join: file_exports {
-    from: deel_mobility_file_exports
+    from: fact_mobility_file_exports
     view_label: "MBP File Exports"
     type: left_outer
     relationship: one_to_many
@@ -269,7 +261,7 @@ explore:  deel_mobility_visa_applicants {
   }
 
   join: ai_document_reviews {
-    from: deel_mobility_ai_document_reviews
+    from: fact_mobility_ai_document_reviews
     view_label: "MBP AI Document Reviews"
     type: full_outer
     relationship: one_to_many
@@ -277,7 +269,7 @@ explore:  deel_mobility_visa_applicants {
   }
 
   join: immigration_wallets {
-    from: deel_mobility_immigration_wallets
+    from: fact_mobility_immigration_wallets
     view_label: "MBP Immigration Wallets"
     type: full_outer
     relationship: one_to_many
@@ -285,19 +277,11 @@ explore:  deel_mobility_visa_applicants {
   }
 
   join: document_types {
-    from: deel_mobility_document_types
+    from: dim_mobility_document_types
     view_label: "MBP Document Types"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${immigration_wallets.document_type_id} = ${document_types.document_type_id};;
-  }
-
-  join: visa_types {
-    from: deel_mobility_visa_types
-    view_label: "MBP Visa Types"
     type: full_outer
     relationship: many_to_one
-    sql_on: ${cases.visa_type_id} = ${visa_types.id};;
+    sql_on: ${immigration_wallets.document_type_id} = ${document_types.document_type_id};;
   }
 
   join: mobility_invoicing_by_type {

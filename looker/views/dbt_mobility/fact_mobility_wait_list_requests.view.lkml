@@ -1,7 +1,7 @@
-view: deel_mobility_wait_list_requests {
+view: fact_mobility_wait_list_requests {
     sql_table_name:
-        -- if dev -- dev_analytics.mobility.deel_mobility_wait_list_requests
-        -- if prod -- analytics.mobility.deel_mobility_wait_list_requests
+        -- if dev -- dev_analytics.mobility.fact_mobility_wait_list_requests
+        -- if prod -- analytics.mobility.fact_mobility_wait_list_requests
     ;;
 
   dimension: visa_wait_list_request_id {

@@ -1,7 +1,7 @@
-view: deel_mobility_file_exports {
+view: fact_mobility_file_exports {
   sql_table_name:
-   -- if dev -- dev_analytics.mobility.deel_mobility_file_exports
-   -- if prod -- analytics.mobility.deel_mobility_file_exports
+   -- if dev -- dev_analytics.mobility.fact_mobility_file_exports
+   -- if prod -- analytics.mobility.fact_mobility_file_exports
    ;;
 
 ##################

@@ -1,5 +1,5 @@
-include: "/looker/views/dbt_mobility/base/deel_mobility_process_document_submissions.view.lkml"
-view: +deel_mobility_process_document_submissions {
+include: "/looker/views/dbt_mobility/base/fact_mobility_process_document_submissions.view.lkml"
+view: +fact_mobility_process_document_submissions {
 
 ##################
 #------SETS------#

@@ -1,5 +1,5 @@
-include: "/looker/views/dbt_mobility/base/deel_mobility_cases.view.lkml"
-view: +deel_mobility_cases {
+include: "/looker/views/dbt_mobility/base/fact_mobility_cases.view.lkml"
+view: +fact_mobility_cases {
 
 ##################
 #------SETS------#

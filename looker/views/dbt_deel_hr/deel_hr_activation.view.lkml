@@ -212,7 +212,7 @@ view: deel_hr_activation {
   dimension_group: signup_to_setup {
     type: duration
     group_label: "2) Duration dimensions"
-    label: "Signup to Setup moment"
+    label: "Deel HR Enabled to Setup moment"
     intervals: [day, week, month]
     sql_start: ${dhr_enabled_date} ;;
     sql_end: ${setup_date_date} ;;
@@ -221,7 +221,7 @@ view: deel_hr_activation {
   dimension_group: signup_to_aha {
     type: duration
     group_label: "2) Duration dimensions"
-    label: "Signup to AHA moment"
+    label: "Deel HR Enabled  to AHA moment"
     intervals: [day, week, month]
     sql_start: ${dhr_enabled_date} ;;
     sql_end: ${aha_date_date} ;;
@@ -230,7 +230,7 @@ view: deel_hr_activation {
   dimension_group: signup_to_habit {
     type: duration
     group_label: "2) Duration dimensions"
-    label: "Signup to Habit moment"
+    label: "Deel HR Enabled  to Habit moment"
     intervals: [day, week, month]
     sql_start: ${dhr_enabled_date} ;;
     sql_end: ${habit_date_date} ;;
@@ -293,6 +293,7 @@ view: deel_hr_activation {
     group_label: "Average Days to X"
     description: "Average number of days to reach the setup moment from signup moment"
     type: average
+    value_format_name: decimal_0
     sql: ${days_signup_to_setup} ;;
   }
 
@@ -307,6 +308,7 @@ view: deel_hr_activation {
     group_label: "Average Days to X"
     description: "Average number of days to reach the AHA moment from signup moment"
     type: average
+    value_format_name: decimal_0
     sql: ${days_signup_to_aha} ;;
   }
 
@@ -321,6 +323,7 @@ view: deel_hr_activation {
     group_label: "Average Days to X"
     description: "Average number of days to reach the HABIT moment from signup moment"
     type: average
+    value_format_name: decimal_0
     sql: ${days_signup_to_habit} ;;
   }
 
@@ -335,6 +338,7 @@ view: deel_hr_activation {
     group_label: "Average Days to X"
     description: "Average number of days to reach the AHA moment from setup moment"
     type: average
+    value_format_name: decimal_0
     sql: ${days_setup_to_aha} ;;
   }
 
@@ -349,6 +353,7 @@ view: deel_hr_activation {
     group_label: "Average Days to X"
     description: "Average number of days to reach the Habit moment from setup moment"
     type: average
+    value_format_name: decimal_0
     sql: ${days_setup_to_habit} ;;
   }
 
@@ -363,6 +368,7 @@ view: deel_hr_activation {
     group_label: "Average Days to X"
     description: "Average number of days to reach the Habit moment from AHA moment"
     type: average
+    value_format_name: decimal_0
     sql: ${days_aha_to_habit} ;;
   }
 

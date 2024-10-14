@@ -1,7 +1,7 @@
-view: deel_mobility_process_document_submissions {
+view: fact_mobility_process_document_submissions {
   sql_table_name:
-   -- if dev -- dev_analytics.mobility.deel_mobility_process_document_submissions
-   -- if prod -- analytics.mobility.deel_mobility_process_document_submissions
+   -- if dev -- dev_analytics.mobility.fact_mobility_process_document_submissions
+   -- if prod -- analytics.mobility.fact_mobility_process_document_submissions
    ;;
 
 ##################
