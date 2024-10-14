@@ -161,6 +161,8 @@ class ConsolidateForecast(ConfigConstruct):
         df_monthly_payout = pd.concat([df_monthly_payout,
                                        df_monthly_payout_last_month_rolling,
                                        df_monthly_payout_last_three_months_rolling], axis=1)
+        df_monthly_payout.rename(columns=lambda col: 'pct_' + col if col.endswith('_percentual_error') else col,
+                                 inplace=True)
 
         df_monthly_payout[[col for col in df_monthly_payout.columns if col.endswith('_usd')]] = df_monthly_payout[
             [col for col in df_monthly_payout.columns if col.endswith('_usd')]].astype(int)
