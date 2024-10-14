@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: deel_external_data
+    database: RAW
+    tables:
+      - name: legal_entity_document_requests

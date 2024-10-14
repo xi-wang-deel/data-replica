@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_deel_external_data__legal_entity_document_requests
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      
+      This table stores the requested documents for the Legal Entities compliance
+
+    columns:
+      - name: document_request_id
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__document_request_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_document_requirement_id
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__legal_entity_document_requirement_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__organization_id") }}
+
+      - name: legal_entity_document_submission_id
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__legal_entity_document_submission_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__legal_entity_id") }}
+
+      - name: matched_country
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__matched_country") }}
+
+      - name: time_to_be_submitted
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__time_to_be_submitted") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__status") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__reviewed_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__submitted_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_external_data__legal_entity_document_requests__updated_at") }}
