@@ -5315,6 +5315,18 @@ dimension_group: sla_starting_timer{
 ###########################################
 
 
+  dimension: pci_interview_date {
+    type: date
+    sql: ${TABLE}.pci_interview_date ;;
+    label: "Interview Date"
+    group_label: "Product Customer Interview"
+    description: "Product Customer Interview Project: Interview Date -
+    label: Interview Date -
+    Source: JIRA  -customfield_13470 -
+    Business Owner: ivan.ivanko@deel.com."
+  }
+
+
   dimension: pci_interview_type {
     type: string
     sql: ${TABLE}.pci_interview_type ;;
