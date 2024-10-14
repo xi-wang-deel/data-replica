@@ -12,8 +12,8 @@ view: fact_api_gmv {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:05/23/24;;
-## Updated date:05/23/24;;
-## Description:None;;
+## Updated date:10/14/24;;
+## Description:'This model returns GMV of transactions handled by Deel API. It includes various transactions like the amount of off-cycle payments, invoice adjustments, task payments or contract adjustments etc.';;
 
 #}
 
@@ -27,6 +27,7 @@ view: fact_api_gmv {
     fields: [
       api_resource,
       api_version,
+      api_service,
       request_type,
       api_endpoint,
       gmv_amount_usd,
@@ -91,6 +92,12 @@ view: fact_api_gmv {
     type: string
     sql: ${TABLE}.api_version ;;
     description: "The API version used e.g. v1, v2 or v3."
+  }
+
+  dimension: api_service {
+    type: string
+    sql: ${TABLE}.api_service ;;
+    description: "API service, can be external-api or backend-api."
   }
 
   dimension: request_type {

@@ -12,7 +12,7 @@ view: fact_api_org_monthly_activity {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:01/16/24;;
-## Updated date:10/10/24;;
+## Updated date:14/10/24;;
 ## Description:'This table returns active months of organizations using API with one row per organization_id and month. Active implies that organization is actively using Deel API or has a webhook subscription in a given month';;
 
 #}
@@ -147,13 +147,13 @@ view: fact_api_org_monthly_activity {
   measure: count_api_requests {
     type: sum
     sql: ${TABLE}.count_api_requests ;;
-    description: "Total number of API requests made by the organization in a given month"
+    description: "Total number of API requests made by the organization in a given month, including direct and indirect use."
   }
 
   measure: count_webhook_subs {
     type: sum
     sql: ${TABLE}.count_webhook_subs ;;
-    description: "Total number of webhook subscriptions by the organization in a given month"
+    description: "Total number of webhook subscriptions by the organization in a given month, including direct and indirect use."
   }
 #}
 

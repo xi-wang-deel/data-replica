@@ -12,8 +12,8 @@ view: fact_api_requests {
 
 ## Owner:'MARCO_MONG' ;;
 ## Created date:04/23/24;;
-## Updated date:04/23/24;;
-## Description:'';;
+## Updated date:10/14/24;;
+## Description:'This model returns API requests (calls) to Deel API, with one row per request.';;
 
 #}
 
@@ -111,6 +111,12 @@ view: fact_api_requests {
     type: string
     sql: ${TABLE}.api_version ;;
     description: "The API version used e.g. v1, v2 or v3."
+  }
+
+  dimension: api_service {
+    type: string
+    sql: ${TABLE}.api_service ;;
+    description: "API service, can be external-api or backend-api."
   }
 
   dimension: request_type {
