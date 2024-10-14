@@ -263,7 +263,6 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
 def check_sql_file(changed_files: list, is_ci: bool):
     """
     Check modified SQL files in specified dbt model directories for configuration issues.
-
     This function filters the changed files to include only relevant dbt model files
     and excludes deprecated directories. It then processes these files to identify
     any configuration issues.
@@ -281,16 +280,9 @@ def check_sql_file(changed_files: list, is_ci: bool):
         "dbt/models/people_analytics/",
         "dbt/models/customer_analytics/",
     ]
-    excluded_prefix_patterns = [
-        "dbt/models/analytics/_deprecated/",
-        "dbt/models/transformation/_deprecated/",
-        "dbt/models/outbound_integrations/_deprecated/",
-        "dbt/models/people_analytics/_deprecated/",
-        "dbt/models/reporting/_deprecated/",
-        "dbt/models/customer_analytics/_deprecated/",
-    ]
+    excluded_deprecated_patterns = [path for path in changed_files if "/_deprecated/" in path]
 
-    process_sql_files(changed_files, file_paths, excluded_prefix_patterns, is_ci)
+    process_sql_files(changed_files, file_paths, excluded_deprecated_patterns, is_ci)
 
 
 if __name__ == "__main__":

@@ -131,6 +131,7 @@ test_categories = {
     "dbt_test/dbt_model_reference_test.py": "active",
     "dbt_test/dbt_deprecation_test.py": "active",
     "dbt_test/dbt_syntax_check.py": "test",
+    "dbt_test/dbt_yml_check.py": "test",
 }
 
 
