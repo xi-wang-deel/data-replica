@@ -19,6 +19,7 @@ with final as (
 
         event_types.event_name,
         event_types.event_module_label,
+        events.is_deleted,
 
         events.event_created_at,
         events.event_updated_at,

@@ -23,6 +23,7 @@ with final as (
 
         is_internal,
         is_hidden,
+        is_deleted,
 
         created_at,
         updated_at

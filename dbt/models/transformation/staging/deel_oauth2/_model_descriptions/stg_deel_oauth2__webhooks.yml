@@ -71,6 +71,10 @@ models:
         description: |
           {{ doc("common_fields__is_current_version") }}
 
+      - name: is_deleted
+        description: |
+          {{ doc("common_fields__is_fivetran_deleted") }}
+
       - name: created_at
         description: |
           {{ doc("common_fields__created_at") }}

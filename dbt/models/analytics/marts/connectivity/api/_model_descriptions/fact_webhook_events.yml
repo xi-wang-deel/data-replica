@@ -31,6 +31,10 @@ models:
       - name: event_module_label
         description: |
           {{ doc("stg_deel_oauth2__event_types__event_module_label") }}
+      
+      - name: is_deleted
+        description: |
+          {{ doc("common_fields__is_fivetran_deleted") }}
 
       - name: event_created_at
         description: |

@@ -19,6 +19,7 @@ with final as (
         -- Strings
         -- Numerics
         -- Booleans
+        _fivetran_deleted as is_deleted,
         -- Dates
 
         -- Timestamps
@@ -31,8 +32,8 @@ with final as (
         payload as payload_json
 
     from {{ source('oauth2_webhooks', 'raw_events') }}
-    where _fivetran_deleted = false
 
 )
 
-select * from final
+select *
+from final

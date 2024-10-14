@@ -44,6 +44,7 @@ final as (
 
         webhooks.is_internal,
         webhooks.is_hidden,
+        webhooks.is_deleted,
 
         webhooks.created_at,
         webhooks.updated_at,

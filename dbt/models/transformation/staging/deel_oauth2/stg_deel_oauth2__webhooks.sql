@@ -39,6 +39,7 @@ with final as (
         internal as is_internal,
         hidden as is_hidden,
         dbt_valid_to is null as is_current_version,
+        _fivetran_deleted as is_deleted,
 
         -- Dates
 
@@ -51,10 +52,9 @@ with final as (
 
         -- Semi-structured data
     from {{ ref('deel_oauth2__webhooks_snapshot') }}
-    where
-        _fivetran_deleted = false
-        and deleted_at is null
+    where deleted_at is null /* no longer is populated */
 
 )
 
-select * from final
+select *
+from final
