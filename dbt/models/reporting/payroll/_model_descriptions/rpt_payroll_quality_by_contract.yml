@@ -1,0 +1,317 @@
+version: 2
+
+models:
+  - name: rpt_payroll_quality_by_contract
+    config:
+      group: payroll
+    description: |
+        
+        This table is the v0 attempt to measure payroll quality on a contract level.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__contract_oid") }}
+
+      - name: employment_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__employment_id") }}
+
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__employment_payroll_event_id") }}
+
+      - name: g2n_report_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__g2n_report_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__organization_id") }}
+
+      - name: payout_package_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payout_package_id") }}
+
+      - name: payout_request_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payout_request_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_event_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_legal_entity_id") }}
+
+      - name: payroll_package_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_package_id") }}
+
+      - name: payslip_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payslip_id") }}
+
+      - name: third_party_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__third_party_id") }}
+
+      - name: worker_profile_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__worker_profile_id") }}
+
+      - name: worker_user_id
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__worker_user_id") }}
+
+      - name: base_salary
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__base_salary") }}
+
+      - name: contract_payroll_quality
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__contract_payroll_quality") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__contract_type_main") }}
+
+      - name: count_deleted_g2n
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_deleted_g2n") }}
+
+      - name: count_g2n
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_g2n") }}
+
+      - name: count_g2n_after_payroll_published
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_g2n_after_payroll_published") }}
+
+      - name: count_items_adjusted_on_payslip
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_items_adjusted_on_payslip") }}
+
+      - name: count_payslips_deleted_after_publishing
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_payslips_deleted_after_publishing") }}
+
+      - name: count_pcc_messages_per_contract
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_pcc_messages_per_contract") }}
+
+      - name: count_rejected_by_client
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_rejected_by_client") }}
+
+      - name: count_rejection
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__count_rejection") }}
+
+      - name: cycle_action_state
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__cycle_action_state") }}
+
+      - name: cycle_state
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__cycle_state") }}
+
+      - name: employee_status
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__employee_status") }}
+
+      - name: employer_cost
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__employer_cost") }}
+
+      - name: error_pcc_messages_per_contract
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__error_pcc_messages_per_contract") }}
+
+      - name: experience_type
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__experience_type") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__funding_amount") }}
+
+      - name: gross_pay
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__gross_pay") }}
+
+      - name: has_customer_contact
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_customer_contact") }}
+
+      - name: has_embedded_payroll_enabled
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_embedded_payroll_enabled") }}
+
+      - name: has_g2n_blocking_errors
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_g2n_blocking_errors") }}
+
+      - name: has_g2n_generated_after_payroll_published
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_g2n_generated_after_payroll_published") }}
+
+      - name: has_payslip_published_ontime
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_payslip_published_ontime") }}
+
+      - name: is_payslip_published_on_time
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__is_payslip_published_on_time") }}
+
+      - name: is_soft_gp_enabled
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__is_soft_gp_enabled") }}
+
+      - name: last_payslip_status
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__last_payslip_status") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__net_pay") }}
+
+      - name: not_paid_through_deel
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__not_paid_through_deel") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__organization_name") }}
+
+      - name: paid_through_deel
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__paid_through_deel") }}
+
+      - name: payment_request_status
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payment_request_status") }}
+
+      - name: payout_request_amount
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payout_request_amount") }}
+
+      - name: payout_request_payment_timeliness
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payout_request_payment_timeliness") }}
+
+      - name: payout_request_status
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payout_request_status") }}
+
+      - name: payroll_approval_status
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_approval_status") }}
+
+      - name: payroll_current_version
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_current_version") }}
+
+      - name: payroll_cycle_reference
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_cycle_reference") }}
+
+      - name: payroll_event_type
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_event_type") }}
+
+      - name: payroll_legal_entity_country_code
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_legal_entity_country_code") }}
+
+      - name: payroll_legal_entity_name
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_legal_entity_name") }}
+
+      - name: payroll_payment_method
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_payment_method") }}
+
+      - name: payroll_publishing_status
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_publishing_status") }}
+
+      - name: payroll_submission_status
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_submission_status") }}
+
+      - name: payslip_publishing_status
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payslip_publishing_status") }}
+
+      - name: was_cycle_accurate
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_cycle_accurate") }}
+
+      - name: was_payment_ontime
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_payment_ontime") }}
+
+      - name: was_rejected
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_rejected") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__cycle_end_date") }}
+
+      - name: cycle_lock_at
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__cycle_lock_at") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__cycle_start_date") }}
+
+      - name: expected_pay_date
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__expected_pay_date") }}
+
+      - name: expected_payslips_published_date
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__expected_payslips_published_date") }}
+
+      - name: last_payslip_created_at
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__last_payslip_created_at") }}
+
+      - name: last_payslip_published_at
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__last_payslip_published_at") }}
+
+      - name: last_request_approved_at
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__last_request_approved_at") }}
+
+      - name: last_request_created_at
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__last_request_created_at") }}
+
+      - name: last_request_payment_done_at
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__last_request_payment_done_at") }}
+
+      - name: payout_request_due_date
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payout_request_due_date") }}
+
+      - name: payroll_event_created_at
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_event_created_at") }}
