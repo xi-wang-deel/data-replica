@@ -4,6 +4,8 @@ import logging
 from datetime import datetime, timedelta
 
 from airflow.decorators import task, task_group, dag
+from airflow.exceptions import AirflowSkipException
+
 
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
@@ -103,14 +105,19 @@ def main():
             @task
             def stage(sql_command: str = None, **context):
                 if sql_command:
-                    logger.info("Data found from Gainsight API, going to run Snowflake load.")
+                    logger.info(
+                        "Data found from Gainsight API, going to run Snowflake load."
+                    )
                     SnowflakeOperator(
                         task_id="stage",
                         snowflake_conn_id="snowflake_load_conn",
                         sql=sql_command,
                     ).execute(context)
                 else:
-                    logger.info("There is no data coming from Gainsight API to process. Skiping Snowflake load.")
+                    logger.info(
+                        "There is no data coming from Gainsight API to process. Skiping Snowflake load."
+                    )
+                    raise AirflowSkipException("Data not available for processing")
 
             stage(extract.output)
 
