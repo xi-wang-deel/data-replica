@@ -166,6 +166,8 @@ class ConsolidateForecast(ConfigConstruct):
             [col for col in df_monthly_payout.columns if col.endswith('_usd')]].astype(int)
 
         logger.info('Save consolidated data')
+        df_monthly_payout[[col for col in df_monthly_payout.columns if col.endswith('_percentual_error')]] = df_monthly_payout[[col for col in df_monthly_payout.columns if col.endswith('_percentual_error')]].round(4) # noqa E501
+
         df_monthly_payout.to_csv(consolidated_path + f'{self.required_agg}_' + self.monthly_payout_file_name,
                                  index=False)
 
