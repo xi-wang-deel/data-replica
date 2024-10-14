@@ -193,6 +193,8 @@ view: salesforce_quotes {
       time,
       date,
       week,
+      day_of_week_index,
+      day_of_week,
       month,
       quarter,
       year
@@ -207,6 +209,8 @@ view: salesforce_quotes {
       raw,
       time,
       date,
+      day_of_week_index,
+      day_of_week,
       week,
       month,
       quarter,
@@ -222,6 +226,8 @@ view: salesforce_quotes {
       raw,
       time,
       date,
+      day_of_week_index,
+      day_of_week,
       week,
       month,
       quarter,
@@ -237,6 +243,8 @@ view: salesforce_quotes {
       raw,
       time,
       date,
+      day_of_week_index,
+      day_of_week,
       week,
       month,
       quarter,
@@ -253,6 +261,8 @@ view: salesforce_quotes {
       time,
       date,
       week,
+      day_of_week_index,
+      day_of_week,
       month,
       quarter,
       year
@@ -268,6 +278,8 @@ view: salesforce_quotes {
       time,
       date,
       week,
+      day_of_week_index,
+      day_of_week,
       month,
       quarter,
       year
@@ -319,55 +331,79 @@ view: salesforce_quotes {
   }
 
   measure: num_quotes {
+    label: "# Quotes"
     type: count_distinct
     sql: ${quote_id} ;;
     drill_fields: [drill_set*]
+    description: "The total number of quotes from DealHub"
+  }
+
+  measure: num_finalized_quotes {
+    label: "# Finalized Quotes"
+    type: count_distinct
+    sql: ${quote_id} ;;
+    drill_fields: [drill_set*]
+    filters: [
+      quote_status: "-Archived, -Draft"
+    ]
+    description: "The number of quotes from DealHub, excluding those with status Draft, Archived"
   }
 
   measure: num_quotes_approved {
+    label: "# Approved Quotes"
     type: count_distinct
     sql: ${quote_id} ;;
     filters: [
       quote_status: "Approved, Won"
     ]
+    description: "The number of approved quotes from DealHub, quote status Approved, Won"
     drill_fields: [drill_set*]
   }
 
   measure: num_quotes_rejected {
+    label: "# Rejected Quotes"
     type: count_distinct
     sql: ${quote_id} ;;
     filters: [
       quote_status: "Rejected"
     ]
+    description: "The number of quotes from DealHub with quote status = Rejected"
     drill_fields: [drill_set*]
   }
 
   measure: num_quotes_manually_reviewed {
+    label: "# Manually Reviewed Quotes"
     type: count_distinct
     sql: ${quote_id} ;;
     filters: [
-      has_approval_workflow: "Yes"
+      has_approval_workflow: "Yes",
+      dealhub_workflow_status: "-WAITING"
     ]
+    description: "The number of quotes associated with a manual approval workflow"
     drill_fields: [drill_set*]
   }
 
   measure: num_quotes_manually_approved {
+    label: "# Won Manually Reviewed Quotes"
     type: count_distinct
     sql: ${quote_id} ;;
     filters: [
       has_approval_workflow: "Yes",
       quote_status: "Approved, Won"
     ]
+    description: "The number of approved quotes associated with a manual approval workflow"
     drill_fields: [drill_set*]
   }
 
   measure: num_workflow_quotes_auto_approved {
+    label: "# Auto Approved Manually Reviewed Quotes"
     type: count_distinct
     sql: ${quote_id} ;;
     filters: [
       has_automated_workflow: "Yes",
       quote_status: "Approved, Won"
     ]
+    description: "The number of approved quotes associated with a manual approval workflow, where the final approval happening within one minute of the first"
     drill_fields: [drill_set*]
   }
 
@@ -376,6 +412,9 @@ view: salesforce_quotes {
     sql: datediff('hours', ${quote_created_raw}, ${first_manual_decision_raw}) ;;
     value_format_name: decimal_1
     drill_fields: [drill_set*]
+    filters: [
+      quote_status: "-Archived, -Draft"
+    ]
   }
 
   measure: avg_hours_to_final_manual_decision {
@@ -383,18 +422,41 @@ view: salesforce_quotes {
     sql: datediff('hours', ${quote_created_raw}, ${final_manual_decision_raw}) ;;
     value_format_name: decimal_1
     drill_fields: [drill_set*]
+    filters: [
+      quote_status: "-Archived, -Draft"
+    ]
+  }
+
+  measure: avg_hours_to_first_manual_approval {
+    type: average
+    sql: datediff('hours', ${quote_created_raw}, ${first_manual_decision_raw}) ;;
+    value_format_name: decimal_1
+    drill_fields: [drill_set*]
+    filters: [
+      quote_status: "Approved, Won"
+    ]
+  }
+
+  measure: avg_hours_to_final_manual_approval {
+    type: average
+    sql: datediff('hours', ${quote_created_raw}, ${final_manual_decision_raw}) ;;
+    value_format_name: decimal_1
+    drill_fields: [drill_set*]
+    filters: [
+      quote_status: "Approved, Won"
+      ]
   }
 
   measure: approval_rate {
     type: number
-    sql: ${num_quotes_approved} / ${num_quotes}  ;;
+    sql: ${num_quotes_approved} / nullif(${num_finalized_quotes}, 0)  ;;
     value_format_name: percent_1
     drill_fields: [drill_set*]
   }
 
   measure: manual_approval_rate {
     type: number
-    sql: ${num_quotes_manually_approved} / ${num_quotes}  ;;
+    sql: ${num_quotes_manually_approved} / nullif(${num_quotes_manually_reviewed}, 0)  ;;
     value_format_name: percent_1
     drill_fields: [drill_set*]
   }
