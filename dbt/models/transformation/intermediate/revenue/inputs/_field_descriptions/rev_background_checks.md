@@ -1,13 +1,5 @@
 # rev_background_checks
 
-{% docs rev_background_checks__unique_key %}
-Surrogate key used as unique key made by transaction_id, invoice_id and contract_id
-{% enddocs %}
-
-{% docs rev_background_checks__line_item_id %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
-{% enddocs %}
-
 {% docs rev_background_checks__transaction_id %}
 Transaction identifier coming from the payment statement/child invoices 
 {% enddocs %}
@@ -26,16 +18,8 @@ connect with the contracts table to get the contract id and attribute to this re
 Organization ID that comes from the invoice
 {% enddocs %}
 
-{% docs rev_background_checks__revenue_stream_id %}
-Identifier of a revenue stream 
-{% enddocs %}
-
 {% docs rev_background_checks__currency %}
 Currency from the transaction linked to the invoice of this revenue 
-{% enddocs %}
-
-{% docs rev_background_checks__line_item_type %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
 {% enddocs %}
 
 {% docs rev_background_checks__invoice_status %}

@@ -1,14 +1,5 @@
 # rev_contractual_rev.md
 
-
-{% docs rev_contractual_rev__unique_key %}
-Surrogate key used as unique key made by transaction_id, invoice_id 
-{% enddocs %}
-
-{% docs rev_contractual_rev__line_item_id %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
-{% enddocs %}
-
 {% docs rev_contractual_rev__transaction_id %}
 Transaction identifier coming from the transaction linked to the invoice 
 {% enddocs %}
@@ -27,16 +18,8 @@ contractors, EOR and etc
 Organization ID linked to the invoice attributed to this revenue
 {% enddocs %}
 
-{% docs rev_contractual_rev__revenue_stream_id %}
-Identifier of a revenue stream 
-{% enddocs %}
-
 {% docs rev_contractual_rev__currency %}
 Currency from the invoice
-{% enddocs %}
-
-{% docs rev_contractual_rev__line_item_type %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
 {% enddocs %}
 
 {% docs rev_contractual_rev__invoice_status %}

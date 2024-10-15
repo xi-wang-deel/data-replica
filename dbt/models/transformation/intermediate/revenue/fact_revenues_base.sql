@@ -1,6 +1,5 @@
 -- fact_revenues_base.sq
 
-
 {{ config(
     materialized = "table",
     schema = 'revenue',

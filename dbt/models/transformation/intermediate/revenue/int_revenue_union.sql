@@ -75,19 +75,19 @@ with revenue_union as (
         transaction_id,
         null as invoice_id,
         null as invoice_oid,
-        null as contract_id,
-        3 as revenue_stream_id,
+        contract_id,
+        revenue_stream_id,
         null as payment_method,
-        profile_id,
-        team_id,
-        null as organization_id,
+        null as profile_id,
+        null as team_id,
+        organization_id,
         true as is_card_transaction,
-        created_at::date as revenue_date,
-        created_at::date as sales_revenue_date,
-        'card_interchange' as type,
+        revenue_date,
+        sales_revenue_date,
+        null as type,
         currency,
-        amount_usd,
-        amount as amount_in_local_currency,
+        revenue_in_usd,
+        amount_in_local_currency,
         fx_rate,
         null as status,
         'Regular revenue' as modification_category
@@ -1462,9 +1462,12 @@ with revenue_union as (
         'Regular revenue' as modification_category
     from {{ source('google_sheets', 'revenues_manual_input') }}
     --remove payspace revenues for every month but February. Other months are automated now
-    where not
-        (revenue_date between '2024-02-26' and current_date
-        and revenue_stream_id  in (86, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110))
+    where
+        not
+        (
+            revenue_date between '2024-02-26' and current_date
+            and revenue_stream_id in (86, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110)
+        )
 
     union all
 

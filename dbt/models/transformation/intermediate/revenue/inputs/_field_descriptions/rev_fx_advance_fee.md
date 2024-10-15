@@ -1,13 +1,5 @@
 # rev_fx_advance_fee
 
-{% docs rev_fx_advance_fee__unique_key %}
-Surrogate key used as unique key made by transaction_id, invoice_id and contract_id
-{% enddocs %}
-
-{% docs rev_fx_advance_fee__line_item_id %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
-{% enddocs %}
-
 {% docs rev_fx_advance_fee__transaction_id %}
 Transaction identifier coming from the payment statement/child invoices 
 {% enddocs %}
@@ -28,16 +20,8 @@ Organization ID linked to the contract that generated this revenue
 Advance identifier linked to the revenue transaction 
 {% enddocs %}
 
-{% docs rev_fx_advance_fee__revenue_stream_id %}
-Identifier of a revenue stream 
-{% enddocs %}
-
 {% docs rev_fx_advance_fee__currency %}
 Currency from the transaction linked to this revenue 
-{% enddocs %}
-
-{% docs rev_fx_advance_fee__line_item_type %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
 {% enddocs %}
 
 {% docs rev_fx_advance_fee__invoice_status %}

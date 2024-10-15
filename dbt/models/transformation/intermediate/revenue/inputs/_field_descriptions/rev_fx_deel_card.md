@@ -1,13 +1,5 @@
 # rev_fx_deel_card
 
-{% docs rev_fx_deel_card__unique_key %}
-Surrogate key used as unique key made by transaction_id, invoice_id and contract_id
-{% enddocs %}
-
-{% docs rev_fx_deel_card__line_item_id %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
-{% enddocs %}
-
 {% docs rev_fx_deel_card__transaction_id %}
 Transaction identifier coming from deel card transactions table
 {% enddocs %}
@@ -24,16 +16,8 @@ Contract ID active under the profile id in the day this transaction was generate
 Organization ID active under the profile id in the day this transaction was generated
 {% enddocs %}
 
-{% docs rev_fx_deel_card__revenue_stream_id %}
-Identifier of a revenue stream 
-{% enddocs %}
-
 {% docs rev_fx_deel_card__currency %}
 Currency from the transaction linked to the deel card transaction
-{% enddocs %}
-
-{% docs rev_fx_deel_card__line_item_type %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
 {% enddocs %}
 
 {% docs rev_fx_deel_card__invoice_status %}

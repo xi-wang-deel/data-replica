@@ -1,13 +1,5 @@
 # rev_payins
 
-{% docs rev_payins__unique_key %}
-Surrogate key used as unique key made by transaction_id, invoice_id and contract_id
-{% enddocs %}
-
-{% docs rev_payins__line_item_id %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
-{% enddocs %}
-
 {% docs rev_payins__transaction_id %}
 Transaction identifier coming from the payment statement/child invoices 
 {% enddocs %}
@@ -28,16 +20,8 @@ this split works under the amount in local currency or revenue in usd fields
 Organization ID that comes from the payment statement/parent invoice
 {% enddocs %}
 
-{% docs rev_payins__revenue_stream_id %}
-Identifier of a revenue stream 
-{% enddocs %}
-
 {% docs rev_payins__currency %}
 Currency from the payment statement/parent invoice id 
-{% enddocs %}
-
-{% docs rev_payins__line_item_type %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
 {% enddocs %}
 
 {% docs rev_payins__invoice_status %}

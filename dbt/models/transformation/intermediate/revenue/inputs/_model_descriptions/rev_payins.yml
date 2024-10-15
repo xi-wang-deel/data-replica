@@ -11,22 +11,18 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("rev_payins__unique_key") }}
+          {{ doc("rev_common_fields__unique_key") }}
         data_tests:
           - unique
           - not_null
 
       - name: line_item_id
         description: |
-          {{ doc("rev_payins__line_item_id") }}
+          {{ doc("rev_common_fields__line_item_id") }}
 
       - name: transaction_id
         description: |
           {{ doc("rev_payins__transaction_id") }}
-
-      - name: line_item_id
-        description: |
-          {{ doc("rev_payins__line_item_id") }}
 
       - name: invoice_id
         description: |
@@ -42,7 +38,7 @@ models:
 
       - name: revenue_stream_id
         description: |
-          {{ doc("rev_payins__revenue_stream_id") }}
+          {{ doc("rev_common_fields__revenue_stream_id") }}
 
       - name: currency
         description: |
@@ -50,7 +46,7 @@ models:
 
       - name: line_item_type
         description: |
-          {{ doc("rev_payins__line_item_type") }}
+          {{ doc("rev_common_fields__line_item_type") }}
 
       - name: invoice_status
         description: |

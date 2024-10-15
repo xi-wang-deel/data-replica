@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'revenue',
-    tags = ['hourly', 'revenue']
+    tags = ['do_not_run']
 ) }}
 
 -- Need to move this one outside of revenue

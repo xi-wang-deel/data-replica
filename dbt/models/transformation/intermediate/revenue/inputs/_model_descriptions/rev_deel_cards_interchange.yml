@@ -9,71 +9,67 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("rev_deel_cards_interchange__unique_key") }}
+          {{ doc("rev_common_fields__unique_key") }}
         data_tests:
           - unique
           - not_null
 
+      - name: line_item_id
+        description: |
+          {{ doc("rev_common_fields__line_item_id") }}
+
       - name: transaction_id
         description: |
-          {{ doc("rev_deel_cards_interchange__transaction_id") }}
+          {{ doc("rev_deel_cards_interchange__invoice_id") }}
 
-      - name: profile_id
+      - name: invoice_id
         description: |
-          {{ doc("rev_deel_cards_interchange__profile_id") }}
+          {{ doc("rev_deel_cards_interchange__invoice_id") }}
 
-      - name: card_id
+      - name: contract_id
         description: |
-          {{ doc("rev_deel_cards_interchange__card_id") }}
+          {{ doc("rev_deel_cards_interchange__contract_id") }}
 
-      - name: team_id
+      - name: organization_id
         description: |
-          {{ doc("rev_deel_cards_interchange__team_id") }}
+          {{ doc("rev_deel_cards_interchange__organization_id") }}
 
-      - name: created_at
+      - name: revenue_stream_id
         description: |
-          {{ doc("rev_deel_cards_interchange__created_at") }}          
-
-      - name: card_issuer
-        description: |
-          {{ doc("rev_deel_cards_interchange__card_issuer") }}
-
-      - name: total_transaction_amount_usd
-        description: |
-          {{ doc("rev_deel_cards_interchange__total_transaction_amount_usd") }}
-
-      - name: total_transaction_amount
-        description: |
-          {{ doc("rev_deel_cards_interchange__total_transaction_amount") }}
+          {{ doc("rev_common_fields__revenue_stream_id") }}
 
       - name: currency
         description: |
-          {{ doc("rev_deel_cards_interchange__currency") }}  
+          {{ doc("rev_deel_cards_interchange__currency") }}
+
+      - name: line_item_type
+        description: |
+          {{ doc("rev_common_fields__line_item_type") }}
+
+      - name: invoice_status
+        description: |
+          {{ doc("rev_deel_cards_interchange__invoice_status") }}
+
+      - name: payment_method
+        description: |
+          {{ doc("rev_deel_cards_interchange__payment_method") }}
 
       - name: fx_rate
         description: |
           {{ doc("rev_deel_cards_interchange__fx_rate") }}
 
-      - name: refunded_amount_usd
+      - name: amount_in_local_currency
         description: |
-          {{ doc("rev_deel_cards_interchange__refunded_amount_usd") }}
+          {{ doc("rev_deel_cards_interchange__amount_in_local_currency") }}
 
-      - name: refunded_amount
+      - name: revenue_in_usd
         description: |
-          {{ doc("rev_deel_cards_interchange__refunded_amount") }}          
+          {{ doc("rev_deel_cards_interchange__revenue_in_usd") }}
 
-      - name: refunded_currency
+      - name: revenue_date
         description: |
-          {{ doc("rev_deel_cards_interchange__refunded_currency") }}
+          {{ doc("rev_deel_cards_interchange__revenue_date") }}
 
-      - name: total_interchange_usd
+      - name: sales_revenue_date
         description: |
-          {{ doc("rev_deel_cards_interchange__total_interchange_usd") }}
-
-      - name: amount_usd
-        description: |
-          {{ doc("rev_deel_cards_interchange__amount_usd") }}
-
-      - name: amount
-        description: |
-          {{ doc("rev_deel_cards_interchange__amount") }}           
+          {{ doc("rev_deel_cards_interchange__sales_revenue_date") }}

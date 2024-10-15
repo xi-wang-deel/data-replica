@@ -1,13 +1,5 @@
 # rev_saas_fees_and_premium
 
-{% docs rev_saas_fees_and_premium__unique_key %}
-Surrogate key used as unique key made by transaction_id, invoice_id and contract_id
-{% enddocs %}
-
-{% docs rev_saas_fees_and_premium__line_item_id %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
-{% enddocs %}
-
 {% docs rev_saas_fees_and_premium__transaction_id %}
 Transaction identifier coming from the child invoice where this fee was charged
 {% enddocs %}
@@ -24,16 +16,8 @@ Contract ID extracted from the description of the invoice where this fee was gen
 Organization ID linked to the invoice 
 {% enddocs %}
 
-{% docs rev_saas_fees_and_premium__revenue_stream_id %}
-Identifier of a revenue stream 
-{% enddocs %}
-
 {% docs rev_saas_fees_and_premium__currency %}
 Currency from the invoice linked to this revenue 
-{% enddocs %}
-
-{% docs rev_saas_fees_and_premium__line_item_type %}
-Always null once this revenue stream use the invoice itself as a source and not the invoice line item
 {% enddocs %}
 
 {% docs rev_saas_fees_and_premium__invoice_status %}

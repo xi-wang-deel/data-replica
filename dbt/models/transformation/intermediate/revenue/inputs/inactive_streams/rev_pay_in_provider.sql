@@ -3,7 +3,7 @@
 {{ config(
     materialized = 'table',
     schema = 'revenue',
-    tags = ['daily']
+    tags = ['do_not_run']
 ) }}
 
 with conversion as (
