@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'contracts',
-    tags = ['hourly', 'eor']
+    tags = ['hourly', 'eor'],
+    enabled = false
 ) }}
 
 -- List of all EOR and shield contracts

@@ -74,6 +74,15 @@ all_tags as (
 
 ),
 
+deposits as (
+    select
+        contract_id,
+        deposit_currency
+    from {{ ref('deposit_liabilities') }}
+    where type in ('eor')
+    qualify row_number() over (partition by contract_id order by transacted_date desc) = 1
+),
+
 final as (
     select
 
@@ -165,10 +174,8 @@ final as (
                           except=['contract_id'],
                                   relation_alias = 'i9_2', prefix = 'I9_SECTIONS_2_') }},
         -- Deposit Fields
-        depo.currency as deposit_currency,
-        {{ dbt_utils.star(from=ref('int_master_eor_deposits'),
-                          except=['eor_contract_id', 'contract_id', 'currency'],
-                                  relation_alias = 'depo') }},
+        depo.deposit_currency,
+
 
         -- Onboarding fields
         onb.eor_contract_id is not null as has_onboarding_details,
@@ -228,7 +235,7 @@ final as (
             on ec.country_data_version_id = eorcountry.country_data_id
         left join {{ ref('base_team') }} as team
             on ec.team_id = team.team_id
-        left join {{ ref('master_eor_deposits') }} as depo
+        left join deposits as depo
             on ec.contract_id = depo.contract_id
         left join {{ ref('stg_deel_public__i9_sections_1') }} as i9_1
             on ec.employee_contract_id = i9_1.contract_id
