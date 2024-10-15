@@ -35,6 +35,10 @@ models:
       - name: description
         description: "Description of a document."
 
+      - name: required_type
+        description: |
+          {{ doc("fact_eor_compliance_documents__required_type") }}
+
       - name: type
         description: "Document type."
 

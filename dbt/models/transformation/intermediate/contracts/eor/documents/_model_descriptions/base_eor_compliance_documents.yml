@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: base_eor_compliance_documents
+    config:
+      group: eor
     description: Base eor compliance document table
     columns:
       - name: unique_key
