@@ -215,6 +215,11 @@ view: fact_eor_compliance_documents {
     sql: ${TABLE}."HAS_CUSTOM_FILLABLE_TEMPLATE" ;;
   }
 
+  dimension: required_type {
+    type: string
+    sql: ${TABLE}."REQUIRED_TYPE" ;;
+  }
+
 ############
 #---SETS---#
 ############
