@@ -22,7 +22,7 @@
     'current_contractor_eor_provider', 'current_domestic_payroll_provider', 'is_in_onboarding',
     'eor_hiring_objectives_list', 'is_churned', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'count_invoices_gp_outstanding',
     'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_days_ic_outstanding', 'count_days_gp_outstanding',
-    'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled'] %}
+    'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization'] %}
 
 {% set organization_time_properties = ['first_contract_start_date', 'first_shield_contractor_start_date'] %}
 

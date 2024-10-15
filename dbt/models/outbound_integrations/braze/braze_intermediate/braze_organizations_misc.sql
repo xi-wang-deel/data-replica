@@ -79,6 +79,14 @@ deel_hr_activation as (
         {{ ref('deel_hr_activation') }}
 ),
 
+golden_deel as (
+    select
+        organization_id,
+        is_golden_organization
+    from
+        {{ ref('golden_deel') }}
+),
+
 final as (
     select
         organizations.organization_id,
@@ -91,7 +99,8 @@ final as (
         eor_hiring_objectives.eor_hiring_objectives_list,
         deel_hr_activation.dhr_setup_date,
         deel_hr_activation.dhr_aha_date,
-        deel_hr_activation.dhr_habit_date
+        deel_hr_activation.dhr_habit_date,
+        golden_deel.is_golden_organization
     from
         organizations
         left join time_off_requests
@@ -110,6 +119,8 @@ final as (
             on organizations.organization_id = eor_hiring_objectives.organization_id
         left join deel_hr_activation
             on organizations.organization_id = deel_hr_activation.organization_id
+        left join golden_deel
+            on organizations.organization_id = golden_deel.organization_id
 )
 
 select * from final

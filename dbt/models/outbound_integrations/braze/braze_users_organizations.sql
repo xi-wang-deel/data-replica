@@ -23,7 +23,7 @@
     'current_domestic_payroll_provider', 'is_in_onboarding', 'eor_hiring_objectives_list', 'is_churned',
     'profile_country', 'job_title', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'is_employee', 'count_invoices_gp_outstanding',
     'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_days_ic_outstanding', 'count_days_gp_outstanding',
-    'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled'] %}
+    'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -113,6 +113,7 @@ organization_properties as (
         misc.has_used_workflows,
         misc.has_paid_invoice,
         misc.has_embedded_payroll_enabled,
+        misc.is_golden_organization,
         right(organizations.organization_id::varchar, 1) = '0' as is_scale_control_group,
         organizations.deel_hr_enabled,
         organizations.is_deel_engage_enabled,
@@ -212,6 +213,7 @@ users_all_orgs as (
         coalesce(organization_properties.has_paid_invoice, false) as has_paid_invoice,
         coalesce(organization_properties.has_embedded_payroll_enabled, false) as has_embedded_payroll_enabled,
         coalesce(organization_properties.is_scale_control_group, false) as is_scale_control_group,
+        coalesce(organization_properties.is_golden_organization, false) as is_golden_organization,
         organization_properties.first_contract_start_date as first_contract_start_date,
         organization_properties.first_shield_contractor_start_date as first_shield_contractor_start_date,
         organization_properties.dhr_setup_date as dhr_setup_date,

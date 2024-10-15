@@ -261,3 +261,8 @@ models:
       - name: dhr_habit_date
         description: |
           {{ doc("braze_users_organizations__dhr_habit_date") }}
+
+      - name: is_golden_organization
+        description: |
+          {{ doc("int_golden_deel__is_golden_organization") }}
+
