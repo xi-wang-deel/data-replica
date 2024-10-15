@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: deel_payroll_inputs_core
+    database: RAW
+    tables:
+      - name: payroll_components
+      - name: legal_entity_mapping_statuses

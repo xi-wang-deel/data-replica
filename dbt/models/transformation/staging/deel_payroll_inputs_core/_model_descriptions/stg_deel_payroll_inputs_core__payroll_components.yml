@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: stg_deel_payroll_inputs_core__payroll_components
+    config:
+      group: payroll
+    description: |
+      This staging table stores legal entities' payroll components and related information. A payroll component is all the possible payroll inputs for a specific entity, including information on the ICP G2N column and the type of data each component is.
+
+    columns:
+      - name: payroll_component_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__payroll_component_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: g2n_input_column_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__g2n_input_column_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__legal_entity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__organization_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__public_id") }}
+
+      - name: withholding_treatment_id
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__withholding_treatment_id") }}
+
+      - name: is_enabled
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__is_enabled") }}
+
+      - name: metadata
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__metadata") }}
+
+      - name: payroll_treatment_description
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__payroll_treatment_description") }}
+
+      - name: source
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__source") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__title") }}
+
+      - name: unit_of_measure
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__unit_of_measure") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_payroll_inputs_core__payroll_components__updated_at") }}
