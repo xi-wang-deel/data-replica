@@ -369,18 +369,6 @@ explore: dim_custom_data_reports {
 
 explore: salary_insights {
   from: fact_salary_insights
-  join: seniorities {
-    from: dim_seniority
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${seniorities.seniority_level} = ${salary_insights.seniority_level} ;;
-  }
-  join: country {
-    from: dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${country.alpha_2} = ${salary_insights.country};;
-  }
 }
 
 explore: fact_csat_ratings {
