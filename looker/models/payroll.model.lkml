@@ -1726,3 +1726,9 @@ explore: rpt_reconciliation_eor_chile {
   view_label: "» Reconciliation EOR CHILE"
   description: "Explore with amount reconciliation for EOR CHILE using G2N report data and invoice data"
 }
+
+explore: dim_payroll_employments {
+  label: "Employments"
+  view_label: "» Employments"
+  description: "This explore stores the current state of allpayroll employments (GP, PEO and EOR) at the level of employment granularity"
+}

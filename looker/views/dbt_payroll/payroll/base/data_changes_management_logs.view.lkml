@@ -56,11 +56,11 @@ view: data_changes_management_logs {
     sql: CAST(${TABLE}."AUDIT_CLK_AT" AS TIMESTAMP_NTZ) ;;
   }
 
-  dimension_group: updated_at {
+  dimension_group: synced_at {
     type: time
-    description: "Time at which change log updated"
+    description: "Time at which user synced the change log"
     timeframes: [raw,time,date,week,month,quarter,year]
-    sql: CAST(${TABLE}."UPDATED_AT" AS TIMESTAMP_NTZ) ;;
+    sql: CAST(${TABLE}.synced_at AS TIMESTAMP_NTZ) ;;
   }
 
   dimension_group: last_checked {
@@ -100,14 +100,32 @@ view: data_changes_management_logs {
 
   dimension: data_point_name {
     type: string
-    description: "The name of attribute that had the value changed. The name of the attribute that has had its value changed. Each attribute is a dimension of a database "
+    description: "The name of attribute that had the value changed. The name of the attribute that has had its value changed. Each attribute is a dimension of a database"
     sql: ${TABLE}."DATA_POINT_NAME" ;;
+  }
+
+  dimension: schema_name {
+    type: string
+    description: "The name of schema that had the value changed"
+    sql: ${TABLE}.schema_name ;;
+  }
+
+  dimension: data_point_full_path {
+    type: string
+    description: "Full path name that had the value changed"
+    sql: ${TABLE}.data_point_full_path ;;
   }
 
   dimension: data_changed_in_table {
     type: string
     description: "Identify the table name where the data changed"
     sql: ${TABLE}."DATA_CHANGED_IN_TABLE" ;;
+  }
+
+  dimension: vendor {
+    type: string
+    description: "Name of the payroll vendor"
+    sql: ${TABLE}.vendor ;;
   }
 
   dimension: is_checked_by_prm {

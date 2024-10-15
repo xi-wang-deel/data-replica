@@ -56,14 +56,14 @@ view: dim_payroll_employments {
     description: "Legal entity id"
   }
 
-  dimension: gp_contract_id {
-    type: number
-    sql: ${TABLE}.gp_contract_id ;;
+  dimension: contract_id {
+    type: string
+    sql: ${TABLE}.contract_id ;;
     description: "External ID of employment contract, in case employment refers to GP employee"
   }
 
   dimension: client_team_id {
-    type: number
+    type: string
     sql: ${TABLE}.client_team_id ;;
     description: ""
   }
@@ -90,6 +90,18 @@ view: dim_payroll_employments {
     type: string
     sql: ${TABLE}.contract_type ;;
     description: "Type of the contract, e.g, eor, global_payroll."
+  }
+
+  dimension: country {
+    type: string
+    sql: ${TABLE}.country ;;
+    description: "Contract country"
+  }
+
+  dimension: vendor {
+    type: string
+    sql: ${TABLE}.vendor ;;
+    description: "Vendor software where the contract was synced"
   }
 
   dimension: eor_pay_day {
@@ -163,7 +175,15 @@ view: dim_payroll_employments {
   dimension: registered_by_icp_date {
     type: date
     sql: ${TABLE}.registered_by_icp_date ;;
-    description: "Date of employee's registered in the ICP system. It can be used as a employee`s onboarding date    "
+    description: "Date of employee's registered in the ICP system. It can be used as a employee`s onboarding date"
+  }
+
+  dimension_group: synced_date {
+    type: time
+    timeframes: [date, week, month, quarter, year]
+    sql: ${TABLE}.synced_date ;;
+    description: "The creation date of register in synced entities database and the registered by ICP date when the synced entity record is missing.
+Synced date identifies the date when the contract was synced in the vendor software"
   }
 
 #}
