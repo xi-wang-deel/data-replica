@@ -467,7 +467,7 @@ background_checks_crediting as ( -- Gets the background checks crediting value b
         fr.revenue_stream_id,
         fi.paid_at as credit_at,
         fi.amount_usd as credited_mrr,
-        {{ dbt_utils.generate_surrogate_key(['fr.organization_id', 'crediting_value_rule', 'fr.invoice_id']) }} as uid
+        {{ dbt_utils.generate_surrogate_key(['fr.organization_id', 'crediting_value_rule', 'fr.invoice_id', 'fr.transaction_id']) }} as uid
     from fact_revenues as fr
         left join fact_invoices as fi
             on fr.invoice_id = fi.invoice_id
