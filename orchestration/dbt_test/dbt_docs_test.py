@@ -38,13 +38,10 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
         "README.md",
     ]
     excluded_prefix_patterns = [
-        "dbt/models/transformation/staging/paid_platforms",
         "dbt/models/transformation/staging/braze/",
-        "dbt/models/analytics/_deprecated/",
-        "dbt/models/transformation/_deprecated/",
-        "dbt/models/reporting/_deprecated/",
-        "dbt/models/outbound_integrations/_deprecated/",
-        "dbt/models/people_analytics/_deprecated/",
+    ]
+    excluded_deprecated_patterns = [
+        "/_deprecated/",
     ]
 
     def check_yml_model_config(yml_file):
@@ -105,7 +102,11 @@ def dbt_model_docs_test(changed_files: list, is_ci: bool):
             wrong_path_doc.append(file)
 
     for file in changed_files:
-        if not (file.startswith(tuple(excluded_prefix_patterns)) or file.endswith(tuple(excluded_suffix_patterns))):
+        if not (
+            file.startswith(tuple(excluded_prefix_patterns)) or
+            file.endswith(tuple(excluded_suffix_patterns)) or
+            any(deprecated_pattern in file for deprecated_pattern in excluded_deprecated_patterns)
+        ):
             if file.endswith(".sql") and file.startswith(tuple(target_paths)):
                 base_name = os.path.basename(file).replace(".sql", "")
                 dir_name = os.path.dirname(file)

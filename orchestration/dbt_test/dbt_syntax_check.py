@@ -232,7 +232,7 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
         issue_messages = []
         for issue, files in issue_to_files.items():
             file_list_str = "\n    - ".join(set(files))
-            issue_messages.append(f"{issue}:\n    - {file_list_str}")
+            issue_messages.append(f"{issue}:\n```\n    - {file_list_str}\n```")
 
         issue_output = (
             "\n\n" +
@@ -245,11 +245,13 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
             first_file = True  # Flag to track the first file for this issue
             for file, references in file_details.items():
                 if first_file:
-                    message += f"\n\n{issue}\n"  # Add issue at the top for the first file only
+                    message += f"\n\n{issue}\n```\n"  # Add issue at the top for the first file only
                     first_file = False
 
                 nested_references = "\n    - ".join(set(references))
                 message += f"   - {file}\n{nested_references}\n"
+
+            message += "```"
 
     if issue_to_files:
         log.error(message)

@@ -190,12 +190,10 @@ def check_yml_file(changed_files: list, is_ci: bool):
     if model_issues:
         issue_messages = []
         for issue, files in model_issues.items():
-            issue_message = f"{issue}:\n    - " + "\n    - ".join(files)
+            issue_message = f"\n\n{issue}:\n```\n    - " + "\n    - ".join(files) + "\n```"
             issue_messages.append(issue_message)
 
-        issue_output = (
-            "\n\n" + "\n\n".join(issue_messages)
-        )
+        issue_output = "".join(issue_messages)
         log.error(issue_output)
         message += issue_output
 
