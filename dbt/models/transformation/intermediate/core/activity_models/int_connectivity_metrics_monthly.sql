@@ -49,6 +49,17 @@ api_metrics as (
 
 ),
 
+api_gmv as (
+
+    select
+        organization_id,
+        date_trunc('month', processed_at) as reporting_month,
+        sum(gmv_amount_usd) as api_gmv_usd
+    from {{ ref('int_api_gmv') }}
+    group by all
+
+),
+
 final as (
 
     select
@@ -61,7 +72,8 @@ final as (
         coalesce(integration_metrics.count_active_partner_integrations, 0) as count_active_partner_integrations,
         coalesce(api_metrics.has_active_api_usage, false) as has_active_api_usage,
         coalesce(api_metrics.count_api_requests, 0) as count_api_requests,
-        coalesce(api_metrics.count_webhook_subs, 0) as count_webhook_subs
+        coalesce(api_metrics.count_webhook_subs, 0) as count_webhook_subs,
+        coalesce(api_gmv.api_gmv_usd, 0) as api_gmv_usd
     from active_orgs_monthly
         left join integration_metrics
             on
@@ -71,9 +83,14 @@ final as (
             on
                 active_orgs_monthly.organization_id = api_metrics.organization_id
                 and active_orgs_monthly.reporting_month = api_metrics.reporting_month
+        left join api_gmv
+            on
+                active_orgs_monthly.organization_id = api_gmv.organization_id
+                and active_orgs_monthly.reporting_month = api_gmv.reporting_month
     where
         integration_metrics.organization_id is not null
         or api_metrics.organization_id is not null
+        or api_gmv.organization_id is not null
 
 )
 
