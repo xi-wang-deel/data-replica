@@ -6,7 +6,7 @@
     unique_key = 'ic_payout_forecast_id',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'treasury',
-    tags = ['daily']
+    tags = ['hourly']
   )
 }}
 
