@@ -24,7 +24,7 @@ with load_payout as (
 load_withdrawals as (
     select
         transaction_id,
-        cashout_currency,
+        final_withdrawal_currency,
         case
             -- Bank transfer
             when payment_method = 'bank_transfer' then 'BANK_TRANSFER'
@@ -54,7 +54,7 @@ load_withdrawals as (
             when payment_method = 'deel_card' and payment_provider_name = 'nium' then 'NIUM'
             else 'OTHER'
         end as custom_payment_method,
-        concat(custom_payment_method, '_', cashout_currency) as custom_payment_method_and_currency,
+        concat(custom_payment_method, '_', final_withdrawal_currency) as custom_payment_method_and_currency,
         initial_withdrawal_amount_usd
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}

@@ -32,7 +32,7 @@ load_withdrawals as (
     select
         transaction_id,
         tms_financial_account_id,
-        cashout_currency,
+        final_withdrawal_currency,
         case
             -- Bank transfer
             when payment_method = 'bank_transfer' then 'BANK_TRANSFER'
@@ -62,7 +62,7 @@ load_withdrawals as (
             when payment_method = 'deel_card' and payment_provider_name = 'nium' then 'NIUM'
             else 'OTHER'
         end as custom_payment_method,
-        concat(custom_payment_method, '_', cashout_currency) as custom_payment_method_and_currency
+        concat(custom_payment_method, '_', final_withdrawal_currency) as custom_payment_method_and_currency
 
 
     from {{ ref('contractor_withdrawals_fintech_margin') }}
@@ -85,7 +85,7 @@ load_contractor_balances_with_withdrawals_financial_account as (
         cb.created_month,
         wi.tms_financial_account_id,
         wi.custom_payment_method,
-        wi.cashout_currency,
+        wi.final_withdrawal_currency,
         wi.custom_payment_method_and_currency
 
     from load_contractor_balances as cb
