@@ -65,3 +65,7 @@ models:
       - name: deletion_type
         description: |
           {{ doc("fact_profile_events__deletion_type") }}
+
+      - name: is_using_2fa
+        description: |
+          {{ doc("stg_deel_public__profile_events__is_using_2fa") }}

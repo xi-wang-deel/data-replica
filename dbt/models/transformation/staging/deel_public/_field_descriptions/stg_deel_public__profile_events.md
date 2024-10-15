@@ -79,3 +79,7 @@ fivetran deleted timestamp
 {% docs stg_deel_public__profile_events___fivetran_synced %}
 fivetran synced timestamp
 {% enddocs %}
+
+{% docs stg_deel_public__profile_events__is_using_2fa %}
+Indicates whether 2FA was used during login.
+{% enddocs %}

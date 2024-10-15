@@ -91,3 +91,7 @@ models:
       - name: withdrawal_id
         description: |
           {{ doc("stg_deel_public__profile_events__withdrawal_id") }}
+
+      - name: is_using_2fa
+        description: |
+          {{ doc("stg_deel_public__profile_events__is_using_2fa") }}

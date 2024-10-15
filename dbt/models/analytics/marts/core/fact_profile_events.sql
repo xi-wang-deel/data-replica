@@ -12,25 +12,30 @@ with final as (
         profile_event_id,
         profile_id,
         actor_id,
+        transaction_id,
+        payment_transaction_id,
+        withdrawal_id,
+
         actor_type,
         type,
         to_varchar(payload) as payload,
         previous_event_value,
         new_event_value,
-        payment_transaction_id,
-        transaction_id,
-        withdrawal_id,
         platform,
         device,
         operating_system,
-        device_screen_height,
-        device_screen_width,
-        created_at,
-        updated_at,
         case
             when actor_type = 'AdminAgent' and type = 'account.deletion' then 'Deleted by Admin'
             when actor_type = 'Profile' and type = 'account.deletion' then 'Deleted by User'
-        end as deletion_type
+        end as deletion_type,
+
+        device_screen_height,
+        device_screen_width,
+
+        is_using_2fa,
+
+        created_at,
+        updated_at
     from {{ ref('stg_deel_public__profile_events') }}
 )
 
