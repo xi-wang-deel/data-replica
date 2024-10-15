@@ -228,7 +228,7 @@ view: dim_gp_entities {
   }
 
   dimension: entity_prm {
-    label: "Entity PRM"
+    label: "List Entity PRM"
     group_label: "Assigned roles"
     description: "List of PRMs assigned to the entity. Assigned roles considered: PRM"
     type: string
@@ -236,7 +236,7 @@ view: dim_gp_entities {
   }
 
   dimension: entity_pim {
-    label: "Entity PIM"
+    label: "List Entity PIM"
     group_label: "Assigned roles"
     description: "List of PIMs assigned to the entity. Assigned roles considered: PIM"
     type: string
@@ -244,7 +244,7 @@ view: dim_gp_entities {
   }
 
   dimension: country_cfm {
-    label: "Entity CFM"
+    label: "List Entity CFM"
     group_label: "Assigned roles"
     description: "List of CFMs assigned to the entity's country. Assigned roles considered: CFM, CFM Backup, CFM Regional Controller, CFM Team Lead"
     type: string

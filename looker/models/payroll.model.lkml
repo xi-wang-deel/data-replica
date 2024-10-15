@@ -23,6 +23,7 @@ include: "../views/dbt_zendesk/base/zendesk_support_deel__events_history.view.lk
 include: "../views/dbt_zendesk/refined/+zendesk_support_deel__events_history.view.lkml"
 include: "../views/dbt_ops/base/*.view.lkml"
 include: "../views/dbt_success/base/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
 
 
 
@@ -636,6 +637,31 @@ explore: dim_gp_employments {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${fact_cdd2_screenings.legal_entity_id} ;;
+  }
+
+  join: dim_entity_assignments {
+    view_label: "Entity Assignement"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
+    fields: [
+              dim_entity_assignments.assigned_email,
+              dim_entity_assignments.assigned_full_name,
+              dim_entity_assignments.assigned_role,
+              dim_entity_assignments.assigned_role_team,
+              dim_entity_assignments.entity_assignment_created_at_date
+            ]
+  }
+
+  join: dim_deel_org_chart_relationships {
+    view_label: "Deel Org Chart Relationships"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_entity_assignments.assigned_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
+    fields: [
+              dim_deel_org_chart_relationships.parent_profile_work_email,
+              dim_deel_org_chart_relationships.custom_label_manager_name
+            ]
   }
 
 }
