@@ -1,4 +1,4 @@
--- stg_deel_treasury__ic_forecast_model_output_daily_payin.sql
+-- stg_deel_treasury__ic_forecast_model_output_daily_payin
 
 {{
   config(
