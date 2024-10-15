@@ -31,6 +31,8 @@ select
     -- Booleans
     is_first_status_change_duration_sla_breached,
     is_completed_duration_sla_breached,
+    is_manually_reviewed,
+    is_partially_manually_reviewed,
 
     -- Dates
 
@@ -45,4 +47,3 @@ select
     -- Semi-structured data
 from
     {{ ref('base_deel_payments__payment_transactions') }}
-

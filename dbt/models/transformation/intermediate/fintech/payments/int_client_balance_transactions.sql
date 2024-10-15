@@ -24,6 +24,7 @@ with client_balance_transactions as (
         available_at,
         created_at,
         cancelled_at
+
     from {{ ref('stg_deel_public__client_balance_transactions') }}
 ),
 

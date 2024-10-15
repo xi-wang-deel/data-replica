@@ -1,4 +1,4 @@
--- base_deel_payments__payment_transactions.sql
+-- base_deel_payments__payment_transactions
 
 {{ config(
     materialized = 'table',
@@ -29,12 +29,24 @@ agent_profile_events as (
             as status_changed_by_agent_to_completed_timestamp,
         max(case when pe.payload['present'] = 'in_progress' then pe.created_at end) as status_changed_by_agent_to_in_progress_timestamp,
         max(case when pe.payload['present'] = 'skipped' then pe.created_at end) as status_changed_by_agent_to_skipped_timestamp,
-        max(case when pe.payload['present'] = 'pending' then pe.created_at end) as status_changed_by_agent_to_pending_timestamp
+        max(case when pe.payload['present'] = 'pending' then pe.created_at end) as status_changed_by_agent_to_pending_timestamp,
+        count(distinct iff(pe.type = 'payments.transaction.linked', pe.profile_event_id, null)) as count_reviewed_by_admin_profile_events
     from {{ ref('stg_deel_public__profile_events') }} as pe
     where
         pe.payload['paymentsTransactionId'] is not null
         and pe.actor_type = 'AdminAgent'
         and pe.type in ('payments.transaction.linked', 'payments.transaction.review_status_changed')
+    group by 1
+),
+
+reconciliation_profile_events as (
+    select
+        pe.payload['paymentsTransactionId']::number as payments_transaction_id,
+        count(distinct pe.profile_event_id) as count_total_profile_events
+    from {{ ref('stg_deel_public__profile_events') }} as pe
+    where
+        pe.payload['paymentsTransactionId'] is not null
+        and pe.type = 'payments.transaction.linked'
     group by 1
 )
 
@@ -56,22 +68,30 @@ select
     -- Numerics
     (t.amount * -1) as amount,
     cs.fx_rate as fixerio_rate,
-    datediff(minute, t.created_at, pe.first_status_change_by_agent_timestamp) / 60 as hours_to_first_status_change_by_agent,
-    datediff(minute, t.created_at, pe.status_changed_by_agent_to_completed_timestamp) / 60 as hours_to_completed_by_agent,
+    datediff(minute, t.created_at, ape.first_status_change_by_agent_timestamp) / 60 as hours_to_first_status_change_by_agent,
+    datediff(minute, t.created_at, ape.status_changed_by_agent_to_completed_timestamp) / 60 as hours_to_completed_by_agent,
 
     -- Booleans
     iff(hours_to_first_status_change_by_agent >= 12, true, false) as is_first_status_change_duration_sla_breached,
     iff(hours_to_completed_by_agent >= 24, true, false) as is_completed_duration_sla_breached,
-
+    -- Logic provided by payments dev team —> it looks at two points:
+    -- a) legacy approach used mostly before September 2024 —> 0 profile events because transaction was linked via reconciliation tool
+    -- b) new approach where on/after September 2024 —> transaction was fully manually reconciled with invoice(s)
+    coalesce(rpe.count_total_profile_events, 0) = 0
+    or (ape.count_reviewed_by_admin_profile_events = rpe.count_total_profile_events and ape.count_reviewed_by_admin_profile_events > 0)
+        as is_manually_reviewed,
+        -- Custom logic that helps identify transactions that were partially reconciled manually with invoices
+    ape.count_reviewed_by_admin_profile_events != rpe.count_total_profile_events
+    and ape.count_reviewed_by_admin_profile_events > 0 as is_partially_manually_reviewed,
     -- Dates
 
     -- Timestamps
     t.created_at,
-    pe.first_status_change_by_agent_timestamp,
-    pe.status_changed_by_agent_to_completed_timestamp,
-    pe.status_changed_by_agent_to_in_progress_timestamp,
-    pe.status_changed_by_agent_to_skipped_timestamp,
-    pe.status_changed_by_agent_to_pending_timestamp
+    ape.first_status_change_by_agent_timestamp,
+    ape.status_changed_by_agent_to_completed_timestamp,
+    ape.status_changed_by_agent_to_in_progress_timestamp,
+    ape.status_changed_by_agent_to_skipped_timestamp,
+    ape.status_changed_by_agent_to_pending_timestamp
 
     -- Semi-structured data
 from
@@ -82,5 +102,7 @@ from
             and t.currency = cs.to_currency
     left join {{ ref('stg_deel_admin__payments_transaction_info') }} as apti
         on t.payment_transaction_id = apti.payments_transaction_id
-    left join agent_profile_events as pe
-        on t.payment_transaction_id = pe.payments_transaction_id
+    left join agent_profile_events as ape
+        on t.payment_transaction_id = ape.payments_transaction_id
+    left join reconciliation_profile_events as rpe
+        on t.payment_transaction_id = rpe.payments_transaction_id

@@ -99,3 +99,11 @@ models:
       - name: status_changed_by_agent_to_pending_timestamp
         description: |
           {{ doc("base_deel_payments__payment_transactions__status_changed_by_agent_to_pending_timestamp") }}
+
+      - name: is_manually_reviewed
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__is_manually_reviewed") }}  
+
+      - name: is_partially_manually_reviewed
+        description: |
+          {{ doc("base_deel_payments__payment_transactions__is_partially_manually_reviewed") }}
