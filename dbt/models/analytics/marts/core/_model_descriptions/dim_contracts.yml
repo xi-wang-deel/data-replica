@@ -380,7 +380,7 @@ models:
 
       - name: eor_expected_pay_date
         description: |
-          {{ doc("deel_employment__dim_deel_employment_employments__eor_expected_pay_date") }}
+          {{ doc("int_contracts__eor_expected_pay_date") }}
 
       - name: ic_paid_work_last_complete_month
         description: |

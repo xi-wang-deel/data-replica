@@ -18,6 +18,7 @@ with change_log as (
 data_points as (
     select
         data_point_id,
+        schema_name,
         table_name,
         data_point_name
     from {{ ref('stg_deel_payroll_change_logs__data_points') }}
@@ -37,8 +38,11 @@ final as (
         change_log.legal_entity_name,
         change_log.employment_country_code,
         change_log.status,
+        data_points.schema_name,
         data_points.table_name as data_changed_in_table,
         data_points.data_point_name,
+        data_points.schema_name || '.' || data_points.table_name || '.' || data_points.data_point_name as data_point_full_path,
+        veh.vendor,
 
         -- Numerics
         -- Booleans
@@ -48,17 +52,22 @@ final as (
 
         -- Dates
         -- Timestamps
+
         change_log.created_at,
         change_log.audit_clk_at,
-        change_log.updated_at,
+        coalesce(change_log.sync_updated_at, change_log.updated_at) as synced_at,
         change_log.last_checked_at
 
         -- Semi-structured data
 
 
     from change_log
-        left join data_points
+        inner join data_points
             on change_log.data_point_id = data_points.data_point_id
+        left join {{ ref('int_vendor_entities_history') }} as veh
+            on
+                change_log.legal_entity_id = veh.legal_entity_id
+                and veh.entity_vendor_order_desc = 1
 )
 
 select *

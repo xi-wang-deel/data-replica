@@ -43,6 +43,7 @@ final as (
         s.created_at,
         s.audit_timestamp_clk as audit_clk_at,
         s.updated_at,
+        s.sync_updated_at,
         checked_changes.last_checked_at
 
         -- Semi-structured data

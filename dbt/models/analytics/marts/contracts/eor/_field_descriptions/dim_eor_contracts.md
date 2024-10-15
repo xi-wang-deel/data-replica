@@ -625,3 +625,7 @@ Timestamp when email invitation was sent to employee
 {% docs dim_eor_contracts__is_from_draft_quote %}
 Flag indicating whether the contract was created from a pre-existing draft quote
 {% enddocs %}
+
+{% docs dim_eor_contracts__eor_expected_pay_date %}
+Date EOR contract expect to be paid. It is considering the regular cycle end date as the pay date 
+{% enddocs %}

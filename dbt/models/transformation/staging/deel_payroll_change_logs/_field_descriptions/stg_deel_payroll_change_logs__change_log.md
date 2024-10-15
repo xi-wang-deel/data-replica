@@ -59,3 +59,7 @@ Time at which change log updated
 {% docs stg_deel_payroll_change_logs_change_log__last_checked_at %}
 Last time the change was checked by a PRM
 {% enddocs %}
+
+{% docs stg_deel_payroll_change_logs_change_log__sync_updated_at %}
+Time at which user synced the change log
+{% enddocs %}

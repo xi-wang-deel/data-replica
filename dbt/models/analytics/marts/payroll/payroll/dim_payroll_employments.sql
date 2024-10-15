@@ -8,6 +8,7 @@
     tags = ['hourly']
 ) }}
 
+/* employment have data for GP, PEO and EOR contracts */
 with employments as (
     select *
     from {{ ref('int_deel_employment_enriched') }}
@@ -34,9 +35,16 @@ base_eor_contracts as (
         {{ ref('int_eor_contracts') }}
 ),
 
+/* only for GP and EOR contracts */
 onboarding_integration as (
-    select distinct contract_oid
+    select
+        contract_oid,
+        created_at as synced_at,
+        vendor
     from {{ ref('stg_deel_gp_integration__synced_entities') }}
+    where entity_type = 'contract'
+    /* getting the most recent vendor and synced_at date for each contract OID */
+    qualify row_number() over (partition by contract_oid order by created_at desc) = 1
 ),
 
 final as (
@@ -45,7 +53,7 @@ final as (
         employments.employment_id,
         employments.contract_oid,
         employments.payroll_legal_entity_id,
-        employments.contract_id as gp_contract_id,
+        employments.contract_id,
         employments.client_team_id,
         contracts.organization_id,
 
@@ -53,6 +61,9 @@ final as (
         contracts.status as contract_status,
         active_contracts.is_active_now,
         contracts.contract_type,
+        contracts.country,
+        onboarding_integration.vendor,
+
         -- Numerics
         base_eor_contracts.eor_pay_day,
 
@@ -68,7 +79,8 @@ final as (
         employments.leaver_cycle_start_date,
         employments.first_cycle_start_date,
         employments.last_cycle_start_date,
-        employments.registered_by_icp_date
+        employments.registered_by_icp_date,
+        coalesce(onboarding_integration.synced_at::date, employments.registered_by_icp_date) as synced_date
 
     from employments
         left join contracts

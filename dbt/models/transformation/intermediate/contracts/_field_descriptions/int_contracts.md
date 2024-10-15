@@ -483,3 +483,7 @@ Indicates if eor contract has work visa associated with it
 {% docs int_contracts__ic_is_multirate_active %}
 Flag indicating if the ic contract has a multi rate nature active at the moment
 {% enddocs %}
+
+{% docs int_contracts__eor_expected_pay_date %}
+Date EOR contract expect to be paid. It is considering the regular cycle end date as the pay date 
+{% enddocs %}
