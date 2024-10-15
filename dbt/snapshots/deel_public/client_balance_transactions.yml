@@ -59,3 +59,7 @@ snapshots:
       - name: type
         description: |
           {{ doc("deel_public_client_balance_transactions__type") }}
+
+      - name: available_at
+        description: |
+          {{ doc("stg_deel_public__client_balance_transactions__cancelled_at") }}

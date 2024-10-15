@@ -33,6 +33,7 @@ select
     -- Dates
 
     -- Timestamps
+    available_at,
     created_at,
     cancelled_at
 

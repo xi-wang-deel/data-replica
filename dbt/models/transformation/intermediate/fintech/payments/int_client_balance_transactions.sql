@@ -21,7 +21,7 @@ with client_balance_transactions as (
         type,
 
         amount,
-
+        available_at,
         created_at,
         cancelled_at
     from {{ ref('stg_deel_public__client_balance_transactions') }}
@@ -70,6 +70,7 @@ final as (
         -- Dates
 
         -- Timestamps
+        cbt.available_at,
         cbt.created_at,
         cbt.cancelled_at
 

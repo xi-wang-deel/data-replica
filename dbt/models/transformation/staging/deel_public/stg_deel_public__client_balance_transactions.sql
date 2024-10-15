@@ -22,7 +22,7 @@ with final as (
         type::text as type,
 
         -- Numerics
-        amount::number(12,2) as amount,
+        amount::number(12, 2) as amount,
 
         -- Booleans
 
@@ -30,7 +30,8 @@ with final as (
 
         -- Timestamps
         created_at::timestamp_tz as created_at,
-        cancelled_at::timestamp_tz as cancelled_at
+        cancelled_at::timestamp_tz as cancelled_at,
+        available_at
 
         -- Semi-structured data
 
