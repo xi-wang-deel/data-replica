@@ -1,6 +1,30 @@
 include: "/looker/views/dbt_marketing/base/salesforce_activities.view.lkml"
 view: +salesforce_activities {
 
+  dimension: d_completed_date {
+    group_label: "Dynamic Dimension"
+    sql:
+      case
+        when {% parameter salesforce_activities.period_component %} = 'Date' then  to_char(${completed_date})
+        when {% parameter salesforce_activities.period_component %} = 'Week' then  to_char(${completed_week})
+        when {% parameter salesforce_activities.period_component %} = 'Month' then to_char(${completed_month})
+        when {% parameter salesforce_activities.period_component %} = 'Quarter' then to_char(${completed_quarter})
+      end ;;
+  }
+
+  ########################
+  #---   PARAMETERS   ---#
+  ########################
+
+  parameter: period_component {
+    group_label: "Parameters"
+    type: string
+    allowed_value: {label: "Date" value: "Date"}
+    allowed_value: {label: "Week" value: "Week"}
+    allowed_value: {label: "Month" value: "Month"}
+    allowed_value: {label: "Quarter" value: "Quarter"}
+  }
+
 #######################
 #   CUSTOM MEASURES   #
 #######################
