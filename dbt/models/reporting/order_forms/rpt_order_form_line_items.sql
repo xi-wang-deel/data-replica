@@ -81,7 +81,8 @@ admin_prepaid_contracts as ( -- Retrieves prepaid contracts from admin not found
         cc.end_date::date as contract_end_date,
         cc.start_date::date as signed_at,
 
-        cc.prepaid_amount_total::number as prepaid_amount_total,
+        -- summation logic matches Order cost section in Admin
+        cc.prepaid_amount_total + cc.amount_granted + cc.loyalty_credits + cc.partner_credits as total_order_cost,
         nullif(oc.cost_amount_eor::number, 0) as eor,
         nullif(oc.cost_amount_contractor::number + oc.cost_amount_premium::number, 0) as ic,
         nullif(oc.cost_amount_shield::number, 0) as shd,
@@ -91,7 +92,7 @@ admin_prepaid_contracts as ( -- Retrieves prepaid contracts from admin not found
         nullif(oc.cost_amount_other::number, 0) as other,
         nullif(
             (
-                cc.prepaid_amount_total::number
+                total_order_cost
                 - coalesce(eor, 0)
                 - coalesce(ic, 0)
                 - coalesce(shd, 0)
@@ -240,7 +241,7 @@ sfdc_of_line_items as (
         end as organization_id,
         case
             when cc.opportunity_id is not null then do.name
-            else a.account_name
+            else ado.name
         end as organization_name,
         a.account_owner_id,
         account_owner.name as account_owner_name,
@@ -307,6 +308,8 @@ sfdc_of_line_items as (
             on oli.product_id = p2.product_name_id
         left join salesforce_account as a
             on o.account_id = a.account_id
+        left join dim_organization as ado
+            on a.organization_id = ado.organization_id
         left join admin_prepaid_contracts as cc
             on oli.opportunity_id = cc.opportunity_id
         left join admin_order_form_mapping as ofm
@@ -323,22 +326,26 @@ sfdc_of_line_items as (
             on oli.opportunity_id = sd.opportunity_id
 
     where
-        -- either the opp is already getting synced, or we have a closed won opp for an org with no OFs
-        -- this is to reduce double-counting unsynced OFs
+        -- either the opp is already getting synced,
+        -- or the opp has as a Committed Deal Type and has a WON DealRoom Status
         cc.opportunity_id is not null
         or (
             o.deal_type = 'Committed'
-            and o.stage_name = 'Closed Won'
-            and a.organization_id not in (select organization_id from prepaid_billing_client_contracts)
+            and o.deal_room_status = 'WON'
         )
 ),
 
 union_sources as (
     select * exclude (count_opportunity_id_used_min_1, primary_product_percentage) from sfdc_of_line_items
     union
-    select * from admin_of_line_items
-    where prepaid_contract_id not in (select distinct prepaid_contract_id from sfdc_of_line_items where prepaid_contract_id is not null)
-
+    select * from admin_of_line_items as a
+    -- avoid double counting: exclude admin contracts if it's already synced, or if the org has Salesforce only OFs
+    where not exists (
+        select 1 from sfdc_of_line_items as s
+        where
+            s.prepaid_contract_id = a.prepaid_contract_id
+            or s.organization_id = a.organization_id
+    )
 ),
 
 /*=============================================CALCULATE METRICS============================================*/

@@ -28,6 +28,8 @@ with final as (
         -- Numerics
         prepaid_amount_total::number(16, 2) as prepaid_amount_total,
         amount_granted::number(10, 2) as amount_granted,
+        loyalty_credits::number(10, 2) as loyalty_credits,
+        partner_credits::number(10, 2) as partner_credits,
 
         -- Booleans
         is_superseding,
