@@ -20,7 +20,7 @@ fees as (
         {{ dbt_utils.generate_surrogate_key(['fees.transaction_id', 'fees.invoice_id', 'fees.saas_fees_contract_id']) }} as unique_key,
         fees.transaction_id,
         fees.invoice_id,
-        fees.saas_fees_contract_id as contract_id,
+        cont.contract_id,
         fees.organization_id,
         fees.status as invoice_status,
         fees.paid_at::date as paid_date,
@@ -40,13 +40,15 @@ fees as (
                 and fees.paid_at::date = c.conversion_date
         left join {{ ref('stg_deel_public__teams') }} as te
             on fees.team_id = te.team_id
+        left join {{ ref('stg_deel_public__contract') }} as cont
+            on cont.contract_oid = fees.transformed_contract_oid
 
     where
         (
             (invoice_status = 'processing' and fees.paid_at is not null)
             or fees.is_paid = true
         )
-        and contract_id in (-207, -208, -221, -232)
+        and fees.contract_id in (-207, -208, -221, -232)
 ),
 
 final as (
