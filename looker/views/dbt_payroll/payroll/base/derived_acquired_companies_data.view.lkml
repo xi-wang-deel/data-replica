@@ -23,6 +23,7 @@ view: derived_acquired_companies_data {
             , count(distinct portal) as count_organizations
             , sum(count_entities) as count_entities
             , sum(count_employees) as count_employees
+            , sum(count_employees) as count_payslips
     from agg_astute
     group by all)
 
@@ -33,17 +34,8 @@ view: derived_acquired_companies_data {
             , alpha_2 as country
             , count(distinct company_group_name) as count_organizations
             , count(distinct legal_entity_name) as count_entities
-            , sum(case when count_employees::string = '183+11' then 194
-                        when count_employees::string = '185+11' then 196
-                        when count_employees::string = '186+11' then 197
-                        when count_employees::string = '105+2' then 107
-                        when count_employees::string = '105 + 2' then 107
-                        when count_employees::string = '107 + 2' then 109
-                        when count_employees::string = '106 + 2' then 108
-                        when count_employees::string = '15+5' then 20
-                        when count_employees::string = '108+2' then 110
-                        when count_employees::string = '109 + 2' then 111
-                        when count_employees::string = '108 + 2' then 110 else count_employees end) as count_employees
+            , sum(count_employees) as count_employees
+            , sum(count_payslips) as count_employees
     from analytics.payroll.fact_paygroup_entity_data pg
         left join analytics.utils.dim_country c
             on lower(c.name) = lower(pg.legal_entity_country)
@@ -63,10 +55,91 @@ view: derived_acquired_companies_data {
             , count(distinct case when is_managed_payspace = true then payspace_organization_id else null end) as count_organizations
             , count(distinct case when is_managed_payspace = true then payspace_entity_id else null end) as count_entities
             , sum(case when is_managed_payspace = true and revenue_type = 'Recurring'then employees_active else null end) as count_employees
+            , sum(case when is_managed_payspace = true and revenue_type = 'Recurring'then payslips_billed else null end) as count_payslips
     from raw_payspace
         left join analytics.utils.dim_country c
             on c.name = raw_payspace.country
     group by all)
+
+    ,  payslips_data as (
+    select date_trunc('month', p.cycle_start_date) as month
+            , pc.payroll_legal_entity_country_code as country
+            , count(distinct case when p.contract_type_main = 'gp' then p.payslip_id else null end) as count_gp_payslips
+            , count(distinct case when p.contract_type_main = 'eor' then p.payslip_id else null end) as count_eor_payslips
+    from analytics.payroll.fact_payslips p
+        left join analytics.payroll.fact_payroll_cycles pc
+            on pc.payroll_event_id = p.payroll_event_external_id
+    where 1=1
+        and p.payslip_status = 'published'
+        and month >= '2024-01-01'
+    group by all
+    order by 1,2
+
+    )
+
+
+    , eor_deel_data as (
+    select date_trunc('month', ca.date) as month
+            , 'Deel' as company_name
+            , 'EOR' as subsidiary_name
+            , ca.country as country
+            , count(distinct ca.organization_id) as count_organizations
+            , count(distinct c.eor_legal_entity_id) as count_entities
+            , count(distinct ca.contract_oid) as count_employees
+    from analytics.core.fact_contracts_activity ca
+        left join analytics.eor.dim_eor_contracts c
+            on c.contract_oid = ca.contract_oid
+    where 1=1
+        and ca.date >= '2024-01-01'
+        and ca.contract_type_main = 'eor'
+        and is_active_on_date = true
+    group by all)
+
+    , gp_deel_data as (
+
+    select date_trunc('month', ea.activity_date) as month
+            , 'Deel' as company_name
+            , 'GP' as subsidiary_name
+            , e.country_code as country
+            , count(distinct ea.organization_id) as count_organizations
+            , count(distinct ea.payroll_legal_entity_id) as count_entities
+            , count(distinct ea.contract_oid) as count_employees
+    from analytics.payroll.fact_gp_employments_activity ea
+        left join analytics.payroll.dim_gp_entities e
+            on e.payroll_legal_entity_id = ea.payroll_legal_entity_id
+    where 1=1
+        and is_soft_gp_enabled = false
+        and has_embedded_payroll_enabled = false
+        and month >= '2024-01-01'
+    group by all)
+
+    , eor_deel_final as (
+    select eor_deel_data.month
+        , eor_deel_data.company_name
+        , eor_deel_data.subsidiary_name
+        , eor_deel_data.country
+        , eor_deel_data.count_organizations
+        , eor_deel_data.count_entities
+        , eor_deel_data.count_employees
+        , payslips_data.count_eor_payslips as count_payslips
+    from eor_deel_data
+        left join payslips_data
+        on payslips_data.month = eor_deel_data.month and payslips_data.country = eor_deel_data.country
+    )
+
+    , gp_deel_final as (
+    select gp_deel_data.month
+        , gp_deel_data.company_name
+        , gp_deel_data.subsidiary_name
+        , gp_deel_data.country
+        , gp_deel_data.count_organizations
+        , gp_deel_data.count_entities
+        , gp_deel_data.count_employees
+        , payslips_data.count_gp_payslips as count_payslips
+    from gp_deel_data
+        left join payslips_data
+        on payslips_data.month = gp_deel_data.month and payslips_data.country = gp_deel_data.country
+    )
 
 
     select *
@@ -76,7 +149,13 @@ view: derived_acquired_companies_data {
     from final_paygroup
     union all
     select *
-    from final_payspace  ;;
+    from final_payspace
+    union all
+    select *
+    from eor_deel_final
+    union all
+    select *
+    from gp_deel_final;;
     }
 
     measure: count {
