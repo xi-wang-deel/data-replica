@@ -1301,17 +1301,10 @@ explore: fact_profile_events {
   view_label: "» Profile Events"
   description: "Table of profile events, usually triggered on Deel admin."
 
-  join: fact_user_daily {
-    view_label: "User Daily"
-    relationship: many_to_one
-    sql_on: ${fact_profile_events.profile_id} = ${fact_user_daily.user_id}
-      and ${fact_profile_events.created_at_date} = ${fact_user_daily.Reporting_date};;
-  }
-
   join: dim_profile {
     view_label: "Profile Type"
     relationship: many_to_one
-    fields: [dim_profile.profile_type]
+    fields: [dim_profile.profile_type,dim_profile.is_employee]
     sql_on: ${fact_profile_events.profile_id} = ${dim_profile.profile_id} ;;
   }
 }
@@ -1336,7 +1329,7 @@ explore: fact_user_daily {
   join: dim_profile {
     view_label: "Profile Type"
     relationship: many_to_one
-    fields: [dim_profile.profile_type]
+    fields: [dim_profile.profile_type,dim_profile.is_employee]
     sql_on: ${fact_user_daily.user_id} = ${dim_profile.users_id} ;;
   }
 }

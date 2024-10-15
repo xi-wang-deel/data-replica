@@ -59,6 +59,12 @@ view: fact_profile_events {
     description: ""
   }
 
+  dimension: is_using_2fa {
+    type: yesno
+    sql: ${TABLE}.is_using_2fa ;;
+    description: "Indicates whether 2FA was used during login."
+  }
+
   dimension: previous_event_value {
     type: string
     sql: ${TABLE}.previous_event_value ;;
