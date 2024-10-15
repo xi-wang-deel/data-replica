@@ -25,8 +25,8 @@ final as (
 
         -- Strings
         po.agg_type,
-        try_to_number(po.agg_column) as agg_column,
-        ta.name as agg_column_display_name,
+        po.agg_column as agg_column,
+        coalesce(ta.name, agg_column) as agg_column_display_name,
 
         -- Numerics
         po.one_day_forecast_usd,
@@ -48,8 +48,7 @@ final as (
         {{ ref('stg_deel_treasury__ic_forecast_model_output_daily_payout') }} as po
         left join load_treasury_account as ta
             on
-                try_to_number(po.agg_column) = ta.financial_account_id
-                and po.agg_type = 'financial_account'
+                iff(po.agg_type = 'financial_account', po.agg_column, null) = ta.financial_account_id
 )
 
 select *
