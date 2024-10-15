@@ -22,7 +22,13 @@ with final as (
         user['name']::string as booking_host_name,
         responses['location']['value']::string as location,
         coalesce(responses['location']['optionValue']::string, metadata['videoCallUrl']::string) as location_details,
-        responses['salesforceopp']::string as salesforce_opportunity_id,
+        case
+            when position('deel.lightning.force.com' in responses ['salesforceopp']::string) > 0
+                then
+                    regexp_substr(responses['salesforceopp']::string, 'Opportunity/([A-Za-z0-9]+)/view', 1, 1, 'e', 1)
+            when position('deel--dealhub.' in responses ['salesforceopp']::string) > 0 then
+                regexp_substr(responses['salesforceopp']::string, 'opportunityId=([A-Za-z0-9]+)&isdtp=', 1, 1, 'e', 1)
+        end as salesforce_opportunity_id,
         eventtype['team']['name']::string as booking_team_name,
 
 
