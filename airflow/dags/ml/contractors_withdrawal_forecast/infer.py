@@ -114,12 +114,14 @@ class Infer():
                                 try:
                                     self.logger.info(f'-- Start process for date_forecast_lower_bound: {date_forecast_lower_bound}, date_forecast_upper_bound: {date_forecast_upper_bound}, agg_iter: {agg_iter}, payment_cycle_scale: {payment_cycle_scale}, contract_type: {contract_type}, is_peak: {is_peak}')  # noqa E501
 
-                                    # As there is no payment cycle scale for milestone, force it to be not_available
-                                    if contract_type == 'milestone':
-                                        payment_cycle_scale = 'not_available'
+                                    # As there is no payment cycle scale for milestone, if we are on the iteration
+                                    # where we have a payment cycle we pass to avoid re-computation.
+                                    if contract_type == 'milestone' and payment_cycle_scale != 'not_available':
+                                        continue
                                     # Some of the pay-in do not have contract type mapped,
                                     # for these cases, skip this iteration
-                                    elif payment_cycle_scale == 'not_available' or contract_type == 'not_available':
+                                    elif ((payment_cycle_scale == 'not_available' and contract_type != 'milestone')
+                                          or contract_type == 'not_available'):
                                         continue
 
                                     # Filter both dataframe to only get the records matching the current iteration.

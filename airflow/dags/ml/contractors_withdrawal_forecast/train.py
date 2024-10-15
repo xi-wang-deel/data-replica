@@ -75,9 +75,6 @@ class Train():
                     for payment_cycle_scale in list_payment_cycle_scale:
 
                         for contract_type in list_contract_type:
-                            if contract_type == 'milestone':
-                                payment_cycle_scale = 'not_available'
-
                             self.logger.info(
                                 f'-- Start process for date_forecast_lower_bound: {date_forecast_lower_bound}, date_forecast_upper_bound: {date_forecast_upper_bound}, agg_iter: {agg_iter}, payment_cycle_scale: {payment_cycle_scale}, contract_type: {contract_type}'  # noqa E501
                             )

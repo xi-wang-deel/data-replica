@@ -171,6 +171,7 @@ class ContractorsForecastModel(ConfigConstruct):
 
         # Create the dataframe that will receive the forecast
         df_future = model.make_future_dataframe(df_pre, periods=number_days_forecast_period)
+        df_future = pd.concat([df_pre, df_future]).drop_duplicates(subset=['ds'])
 
         # Forecast
         df_forecast = model.predict(df_future)
@@ -694,4 +695,5 @@ class ContractorsForecastModel(ConfigConstruct):
 
     def is_iter_to_train(self, payment_cycle_scale, contract_type):
         self.logger.info(' -- Start of is_iter_to_train')
-        return ((payment_cycle_scale == 'monthly' and contract_type == 'payg') or (contract_type == 'milestone'))
+        return ((payment_cycle_scale == 'monthly' and contract_type == 'payg')
+                or (contract_type == 'milestone' and payment_cycle_scale == 'not_available'))
