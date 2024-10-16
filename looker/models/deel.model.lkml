@@ -2019,33 +2019,14 @@ explore: hris_and_gp_contract_amendments {
   view_label: "» HRIS and GP Contract Amendments"
 }
 
+
 explore: wallets {
-  view_label: "» Wallets"
-
-  join: dim_contracts {
-    sql_on: ${wallets.profile_id} = ${dim_contracts.worker_profile_id} ;;
-    fields: [
-      dim_contracts.worker_email,
-      dim_contracts.country,
-      dim_contracts.worker_tax_residence_country,
-      dim_contracts.client_legal_entity_id
-    ]
-    relationship: one_to_many
-  }
-
-  join: dim_profile {
-    sql_on: ${dim_contracts.worker_profile_id} = ${dim_profile.profile_id} ;;
-    fields: [dim_profile.company_type]
-    relationship: one_to_one
-  }
-}
-
-explore: client_wallets {
+  from: client_wallets
   view_label: "» Client Wallets"
 
   join: dim_legal_entity {
     view_label: "Legal Entity"
-    sql_on: ${dim_legal_entity.legal_entity_id} = ${client_wallets.legal_entity_id};;
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${wallets.legal_entity_id};;
     fields: [
       dim_legal_entity.created_at_date,
       dim_legal_entity.country_code,
@@ -2069,8 +2050,9 @@ explore: client_wallets {
 
   join: dim_contracts {
     view_label: "Contracts"
-    sql_on: ${client_wallets.legal_entity_id} = ${dim_contracts.client_legal_entity_id}
-        and ${dim_contracts.contract_type_main} = 'ic' and ${dim_contracts.is_active_now};;
+    type: full_outer
+    sql_on: ${wallets.legal_entity_id} = ${dim_contracts.client_legal_entity_id}
+      and ${dim_contracts.contract_type_main} = 'ic' and ${dim_contracts.is_active_now};;
     fields: [
       dim_contracts.worker_profile_id,
       dim_contracts.count,
@@ -2079,6 +2061,19 @@ explore: client_wallets {
       dim_contracts.country,
       dim_contracts.worker_tax_residence_country]
     relationship: one_to_many
+  }
+
+  join: contractor_wallets {
+    from: wallets
+    view_label: "Contractor Wallets"
+    sql_on: ${contractor_wallets.profile_id} = ${dim_contracts.worker_profile_id} ;;
+    relationship: one_to_many
+  }
+
+  join: dim_profile {
+    sql_on: ${dim_contracts.worker_profile_id} = ${dim_profile.profile_id} ;;
+    fields: [dim_profile.company_type]
+    relationship: one_to_one
   }
 }
 
