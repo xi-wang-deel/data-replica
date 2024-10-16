@@ -20,7 +20,8 @@ env:
     SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB: PR${{ github.event.number }}_CUSTOMER_ANALYTICS_REPORTING
     PYTHONPATH: ${{ github.workspace }}
     CI: 'true'  # Setting CI variable to true for DBT standard CI checks
-jobs:
+jobs:  
+  # Job to use the composite action to detect changed files and set check flags
   get_changed_files:
     runs-on: [global-general]
     outputs:
@@ -29,22 +30,19 @@ jobs:
       run_dbt_checks: ${{ steps.changed-dbt-models.outputs.run_dbt_checks }}
       run_airflow_checks: ${{ steps.changed-airflow-files.outputs.run_airflow_checks }}
       changed_files: ${{ steps.changed-files.outputs.all_changed_files }}
+      deleted_files: ${{ steps.append-renamed-files.outputs.deleted_files }}
       changed_sql_files: ${{ steps.changed-sql-files.outputs.all_changed_files }}
       changed_py_files: ${{ steps.changed-py-files.outputs.all_changed_files }}
       changed_dbt_models: ${{ steps.changed-dbt-models.outputs.changed_dbt_models }}
       changed_airflow_files: ${{ steps.changed-airflow-files.outputs.changed_airflow_files }}
-    defaults:
-      run:
-        working-directory: ${{ github.workspace }}
+      deleted_airflow_files: ${{ steps.changed-airflow-files.outputs.deleted_airflow_files }}
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
-        with:
-          python-version: 3.10.8
-
       - name: Get changed files
         id: changed-files
         uses: tj-actions/changed-files@v40
+        with:
+          include_all_old_new_renamed_files: true
 
       - name: Get changed sql files
         id: changed-sql-files
@@ -81,27 +79,53 @@ jobs:
             echo "run_dbt_checks=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Get changed airflow files
+      # Gets files old name/path that were renamed/moved and adds it to the deleted files list.
+      - name: Append renamed files
+        id: append-renamed-files
+        env:
+          DELETED_FILES: ${{ steps.changed-files.outputs.deleted_files }}
+          RENAMED_FILES: ${{ steps.changed-files.outputs.all_old_new_renamed_files }}
+        run: | 
+          IFS=' ' read -r -a array <<< "$RENAMED_FILES"
+          new_deleted_files=""
+          for element in "${array[@]}"; do
+            first_value=$(echo $element | cut -d',' -f1)
+            new_deleted_files="$new_deleted_files $first_value"
+          done
+          new_deleted_files=$(echo $new_deleted_files | xargs)
+          DELETED_FILES="$DELETED_FILES $new_deleted_files"
+          echo "deleted_files=${DELETED_FILES[@]}" >> "$GITHUB_OUTPUT"
+          echo "Renamed files: ${RENAMED_FILES[@]}"
+          echo "Deleted files: ${DELETED_FILES[@]}"
+
+      - name: Get changed Airflow files
         id: changed-airflow-files
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+          DELETED_FILES: ${{ steps.append-renamed-files.outputs.deleted_files }}
         run: |
           EMPTY_ARRAY=()
           echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
           changed_airflow_files=()
+          deleted_airflow_files=()          
           for file in ${CHANGED_FILES[@]}; do
             if [[ $file == "airflow/"* ]]; then
-                changed_airflow_files+=($(echo "$file" | sed 's|^airflow/||'))
+                changed_airflow_files+=($file)
             fi          
           done
-          if [ "${changed_airflow_files[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+          for file in ${DELETED_FILES[@]}; do
+            if [[ $file == "airflow/"* ]]; then
+                deleted_airflow_files+=($file)
+            fi          
+          done
+          if [ "${changed_airflow_files[*]}" != "${EMPTY_ARRAY[*]}" ] || [ "${deleted_airflow_files[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             echo "run_airflow_checks=true" >> "$GITHUB_OUTPUT"
-          else
+          else            
             echo "run_airflow_checks=false" >> "$GITHUB_OUTPUT"
           fi
           echo "Found ${#changed_airflow_files[@]} airflow file."
           echo "changed_airflow_files=${changed_airflow_files[@]}" >> "$GITHUB_OUTPUT"
-
+          echo "deleted_airflow_files=${deleted_airflow_files[@]}" >> "$GITHUB_OUTPUT"
       - name: set branching checkers
         id: set-branching-checkers
         env:
@@ -129,17 +153,63 @@ jobs:
         working-directory: ${{ github.workspace }}
     env:
       CHANGED_AIRFLOW_FILES: ${{ needs.get_changed_files.outputs.changed_airflow_files }}
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      DELETED_FILES: ${{ needs.get_changed_files.outputs.deleted_files }}
+      S3_PATH: s3://deel-data/airflow_ci/
     steps:
       - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
-        with:
-          python-version: 3.10.8
-      - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
-      - name: airflow tests
+
+      - name: airflow CI s3 sync
+        id: airflow-ci-s3-sync
         run: |
-          echo "Hello! Here are the Airflow changed files!!"
+          # TODO: handle deleted files, only upload current commit's changed files.
+          echo "Airflow changed files:"          
           echo ${{ env.CHANGED_AIRFLOW_FILES }}
+          echo "Airflow deleted files:"          
+          echo ${{ env.DELETED_FILES }}
+          restart_airflow="False"
+          zip_plugins="False"
+          for file in $CHANGED_FILES; do                      
+              if [[ "$file" == airflow/* ]]; then
+                if [[ "$file" == airflow/plugins/* ]]; then
+                  echo "Plugin changes detected."
+                  zip_plugins="True"
+                  restart_airflow="True"
+                fi
+                if [[ "$file" == airflow/requirements.txt ]] || [[ "$file" == airflow/startup.sh ]]; then
+                  restart_airflow="True"
+                fi
+                aws s3 cp "$file" "${S3_PATH}${file#airflow/}"
+              elif [[ "$file" == dbt/* ]]; then
+                aws s3 cp "$file" "${S3_PATH}dags/${file}"
+              fi
+          done
+          if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            for file in $DELETED_FILES; do
+              if [[ "$file" == airflow/* ]]; then
+                aws s3 rm "${S3_PATH}${file#airflow/}"
+              elif [[ "$file" == dbt/* ]]; then
+                aws s3 rm "${S3_PATH}dags/${file}"
+              fi
+            done
+          else
+            echo "Found no deleted or renamed files"
+          fi
+          if [[ "$zip_plugins" == "True" ]]; then
+            echo "Zipping plugins"
+            sudo apt update -y
+            sudo apt install zip -y
+            cd airflow/plugins
+            chmod -R 755 .
+            zip -r plugins.zip .
+            cd -
+            aws s3 cp airflow/plugins/plugins.zip "${S3_PATH}plugins.zip"
+          fi          
+          echo "Sync Airflow Files Complete!"
+          echo "Airflow restart needed? ${restart_airflow}"
+          echo "restart_airflow=${restart_airflow}" >> $GITHUB_OUTPUT
+          
 
   dbt_tests:
     runs-on: [global-general]
