@@ -10,10 +10,9 @@
   )
 }}
 
-select
-    {{ dbt_utils.star(source('deel_public', 'contract_terminations')) }},
-    cast(null as timestamptz) as deleted_at
-from
-    {{ source('deel_public', 'contract_terminations') }}
+    select
+        {{ dbt_utils.star(source('deel_public', 'contract_terminations')) }}
+    from
+        {{ source('deel_public', 'contract_terminations') }}
 
 {% endsnapshot %}
