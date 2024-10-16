@@ -2057,9 +2057,7 @@ explore: wallets {
       dim_contracts.worker_profile_id,
       dim_contracts.count,
       dim_contracts.worker_email,
-      dim_contracts.worker_kyc,
-      dim_contracts.country,
-      dim_contracts.worker_tax_residence_country]
+      dim_contracts.worker_kyc]
     relationship: one_to_many
   }
 
@@ -2072,7 +2070,11 @@ explore: wallets {
 
   join: dim_profile {
     sql_on: ${dim_contracts.worker_profile_id} = ${dim_profile.profile_id} ;;
-    fields: [dim_profile.company_type]
+    fields: [
+      dim_profile.company_type,
+      dim_profile.country,
+      dim_profile.tax_residence_country,
+      dim_profile.count_distinct]
     relationship: one_to_one
   }
 }
