@@ -19,15 +19,18 @@ with daily_organization_spine as ( -- import date / contract_id values for date 
 
 deel_ai__count_deel_ai_conversations as (
     select
-        created_at::date as start_date,
-        created_at::date as end_date, -- measuring occurrence as instance in time
+        conversation_initiated_at::date as start_date,
+        conversation_initiated_at::date as end_date, -- measuring occurrence as instance in time
         organization_id,
         'ai' as feature_category,
         'deel_ai' as feature_name,
         'count_deel_ai_conversations' as metric_name,
-        count(*) as metric_result
-    from {{ ref('stg_deel_wiki__conversations') }}
-    where user_category in ('client', 'worker')
+        count(distinct conversation_id) as metric_result
+    from {{ ref('int_deel_ai_conversation_messages') }}
+    where
+        user_category in ('client', 'worker')
+        and organization_id is not null
+        and organization_id != '0'  -- internal users excluded
     group by all
 ),
 
@@ -410,7 +413,7 @@ hr__count_dashboard_usage_30d as (
                 events.event_at::date as event_date
             from {{ ref('int_amplitude_events') }} as events
                 left join {{ ref('stg_deel_public__organizations') }} as org
-                    on events.organization_uuid = org.organization_uuid
+                    on org.organization_uuid = events.organization_uuid
             where
                 ((
                     contains(lower(events.page_url), 'analytics')
