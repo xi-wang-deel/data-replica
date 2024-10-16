@@ -363,6 +363,13 @@ explore: order_form_revenue_comparison_monthly {
     relationship: many_to_one
     sql_on: ${order_form_revenue_comparison_monthly.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: salesforce_opportunities {
+    view_label: "Salesforce Opportunity (Approximate)"
+    relationship: many_to_one
+    sql_on: ${order_form_revenue_comparison_monthly.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
+    fields: [salesforce_opportunities.opportunities_dimensions*]
+  }
 }
 
 
