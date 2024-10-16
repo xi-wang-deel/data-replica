@@ -300,6 +300,18 @@ peo_auto_payroll_per_org as (
         and deel_hr_hris_workflow_actions.action_display_name = 'Automate payroll'
 ),
 
+-- BACKGROUND CHECK
+background_checks_per_org as (
+    select organization_id
+    from {{ ref('int_background_checks_daily_adoption') }}
+    where
+        date = current_date()
+        and
+        bgc_name = 'background_checks'
+    group by 1
+    having count(distinct case when has_background_check then contract_oid end) > 0
+),
+
 -----------------------------------------
 -- FEATURES TRACKED ON CONTRACT LEVEL
 -----------------------------------------
@@ -408,15 +420,6 @@ time_off_per_contract as (
     group by 1
 ),
 
--- BACKGROUND CHECK
-background_checks_per_contract as (
-    select contract_oid
-    from {{ ref('stg_deel_verifications__background_checks') }}
-    where created_at >= current_date() - interval '6 months'
-    group by 1
-
-),
-
 -- BENEFITS
 enrolled_benefits_per_contract as (
     select contract_id
@@ -455,9 +458,6 @@ aggregate_contract_features_to_organization_level as (
         -- travel insurance - only EOR and IC Shield without mobility
         count(case when tipp.count_travel_insurances > 0 then ac.contract_id end) as active_contracts_with_travel_insurance,
 
-        -- background checks - all contract types
-        count(case when bcpc.contract_oid is not null then ac.contract_id end) as active_contracts_with_background_check,
-
         -- expenses - only EOR contracts
         count(case when expc.count_expenses > 0 then ac.contract_id end) as active_contracts_with_expenses,
 
@@ -490,8 +490,6 @@ aggregate_contract_features_to_organization_level as (
             on ac.contract_id = eqpc.contract_id
         left join time_off_per_contract as topc
             on ac.contract_id = topc.contract_id and ac.contract_type_main != 'ic' -- All except IC
-        left join background_checks_per_contract as bcpc
-            on ac.contract_oid = bcpc.contract_oid
         left join enrolled_benefits_per_contract as ebpc
             on ac.contract_id = ebpc.contract_id and ac.contract_type_main = 'eor' -- Only EOR
         left join misclassification_assessments_per_profile as mapp
@@ -659,6 +657,16 @@ aggregates as (
         end as peo_autopayroll_usage_level,
         peo_autopayroll_usage_level = 'adopted' as has_feature_peo_autopayroll_adopted,
 
+        -- background checks
+        bgc.organization_id is not null as is_background_check_adopted,
+        'number of contracts with BGC out of the last 3 contracts created per organization; no_adoption = 0; adopted >0'
+            as background_check_threshold_definition,
+        case
+            when is_background_check_adopted = true then 'adopted'
+            else 'no_adoption'
+        end as background_check_usage_level,
+        background_check_usage_level = 'adopted' as has_feature_background_check_adopted,
+
         -- CONTRACT LEVEL FEATURES
         -- equipment - all contract types
         acl.active_contracts_with_equipment,
@@ -708,16 +716,6 @@ aggregates as (
             when pct_active_contracts_with_travel_insurance >= 0.05 then 'adopted'
         end as travel_insurance_usage_level,
         travel_insurance_usage_level = 'adopted' as has_feature_travel_insurance_adopted,
-
-        -- background checks - all contract types
-        acl.active_contracts_with_background_check,
-        'number of active contracts with performed background check in the last 6 months; no_adoption = 0; adopted >0'
-            as background_check_threshold_definition,
-        case
-            when acl.active_contracts_with_background_check > 0 then 'adopted'
-            else 'no_adoption'
-        end as background_check_usage_level,
-        background_check_usage_level = 'adopted' as has_feature_background_check_adopted,
 
         -- expenses - EOR
         acl.active_contracts_with_expenses,
@@ -806,6 +804,8 @@ aggregates as (
             on org.organization_id = api.organization_id
         left join peo_auto_payroll_per_org as peoap
             on org.organization_id = peoap.organization_id
+        left join background_checks_per_org as bgc
+            on org.organization_id = bgc.organization_id
 
         -- PER CONTRACT CTEs
         left join aggregate_contract_features_to_organization_level as acl
@@ -899,7 +899,6 @@ final as (
         active_contracts_with_autopay,
         active_contracts_with_documents,
         active_contracts_with_travel_insurance,
-        active_contracts_with_background_check,
         active_contracts_with_expenses,
         active_contracts_with_equity,
         active_contracts_with_time_off,

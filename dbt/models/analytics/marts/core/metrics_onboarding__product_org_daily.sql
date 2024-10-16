@@ -1,4 +1,4 @@
--- metrics_platform__product_org_daily
+-- metrics_onboarding__product_org_daily
 
 {{
   config(
@@ -19,7 +19,7 @@ with final as (
 
         -- basic metrics
         -- revenues
-        platform.platform_services_revenue_usd,
+        platform.onboarding_services_revenue_usd,
         platform.mobility_revenue_usd,
         platform.background_checks_revenue_usd,
 
@@ -38,7 +38,7 @@ with final as (
 
         -- rolling metrics
         -- revenues
-        platform.total_platform_services_revenue_usd,
+        platform.total_onboarding_services_revenue_usd,
         platform.total_mobility_revenue_usd,
         platform.total_background_checks_revenue_usd,
 
@@ -54,6 +54,7 @@ with final as (
         platform.total_mobility_non_sponsored_cases,
 
         platform.is_background_checks_adopted,
+        platform.is_background_checks_client,
         platform.is_registration_adopted,
         platform.is_sv_files_adopted,
         platform.is_custom_documents_adopted,
@@ -62,7 +63,7 @@ with final as (
         platform.is_mobility_adopted
 
     from
-        {{ ref('int_organization_platform_daily') }} as platform
+        {{ ref('int_organization_onboarding_daily') }} as platform
 )
 
 select *

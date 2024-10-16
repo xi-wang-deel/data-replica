@@ -1,4 +1,4 @@
--- int_organization_platform_daily.sql
+-- int_organization_onboarding_daily.sql
 
 {{
   config(
@@ -77,6 +77,16 @@ active_contracts_with_bgc_agg as (-- aggregating the number of active cases with
         1, 2
 ),
 
+background_checks_adoption as (
+    select
+        date,
+        organization_id
+    from {{ ref('int_background_checks_daily_adoption') }}
+    where bgc_name = 'background_checks'
+    group by 1, 2
+    having count(distinct case when has_background_check then contract_oid end) > 0
+),
+
 custom_documents_created_agg as (-- aggregating the number of created custom documents for each organization by date
     select
         created_at::date as date,
@@ -137,11 +147,11 @@ termination_letters_created_agg as (-- aggregating the number of created termina
         1, 2
 ),
 
-platform_revenue_agg as (-- total revenue from mobility services and background checks
+onboarding_revenue_agg as (-- total revenue from mobility services and background checks
     select
         organization_id,
         revenue_date as date,
-        sum(revenue_in_usd) as platform_revenue_usd,
+        sum(revenue_in_usd) as onboarding_revenue_usd,
         sum(case when revenue_stream_id in (38, 39) then revenue_in_usd end) as mobility_revenue_usd,
         sum(case when revenue_stream_id = 44 then revenue_in_usd end) as bgc_revenue_usd
     from
@@ -193,13 +203,13 @@ final as (
         active_org_date_spine.primary_product_code,
 
         -- overall revenue
-        coalesce(plat_rev.platform_revenue_usd, 0) as platform_services_revenue_usd,
+        coalesce(plat_rev.onboarding_revenue_usd, 0) as onboarding_services_revenue_usd,
         coalesce(
-            sum(plat_rev.platform_revenue_usd)
+            sum(plat_rev.onboarding_revenue_usd)
                 over (partition by active_org_date_spine.organization_id order by active_org_date_spine.organization_id asc),
             0
         )
-            as total_platform_services_revenue_usd,
+            as total_onboarding_services_revenue_usd,
 
         -- background_checks
         coalesce(bgc_ad.num_background_checks, 0) as count_background_checks,
@@ -223,7 +233,8 @@ final as (
             as total_background_checks_revenue_usd,
 
         --background checks adoption
-        total_background_checks_revenue_usd > 0 or total_background_checks > 0 as is_background_checks_adopted,
+        bgc_gd.organization_id is not null as is_background_checks_adopted,
+        total_background_checks_revenue_usd > 0 or total_background_checks > 0 as is_background_checks_client,
 
         -- registration
         coalesce(reg_ad.num_registration_submissions, 0) as count_registration_submissions,
@@ -312,6 +323,10 @@ final as (
             on
                 active_org_date_spine.date = bgc_ad.date
                 and active_org_date_spine.organization_id = bgc_ad.organization_id
+        left join background_checks_adoption as bgc_gd
+            on
+                active_org_date_spine.date = bgc_gd.date
+                and active_org_date_spine.organization_id = bgc_gd.organization_id
         left join registration_submission_agg as reg_ad
             on
                 active_org_date_spine.date = reg_ad.date
@@ -332,7 +347,7 @@ final as (
             on
                 active_org_date_spine.date = terl_ad.date
                 and active_org_date_spine.organization_id = terl_ad.organization_id
-        left join platform_revenue_agg as plat_rev
+        left join onboarding_revenue_agg as plat_rev
             on
                 active_org_date_spine.date = plat_rev.date
                 and active_org_date_spine.organization_id = plat_rev.organization_id

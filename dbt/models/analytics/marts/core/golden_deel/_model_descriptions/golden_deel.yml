@@ -332,10 +332,6 @@ models:
         description: |
           {{ doc("int_golden_deel__active_contracts_with_travel_insurance") }}
 
-      - name: active_contracts_with_background_check
-        description: |
-          {{ doc("int_golden_deel__active_contracts_with_background_check") }}
-
       - name: active_contracts_with_expenses
         description: |
           {{ doc("int_golden_deel__active_contracts_with_expenses") }}

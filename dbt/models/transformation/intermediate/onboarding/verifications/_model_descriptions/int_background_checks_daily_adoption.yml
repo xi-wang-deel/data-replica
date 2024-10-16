@@ -1,0 +1,34 @@
+version: 2
+
+models:
+  - name: int_background_checks_daily_adoption
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      
+      Intermediate that contains the last 3 elegible contracts per date per organization that are eligible to perform a BGC divided by BGC type
+
+    columns:
+      - name: contract_oid
+        description: |
+          {{ doc("int_background_checks_daily_adoption__contract_oid") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_background_checks_daily_adoption__organization_id") }}
+
+      - name: date
+        description: |
+          {{ doc("int_background_checks_daily_adoption__date") }}
+
+      - name: name
+        description: |
+          {{ doc("int_background_checks_daily_adoption__name") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("int_background_checks_daily_adoption__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+

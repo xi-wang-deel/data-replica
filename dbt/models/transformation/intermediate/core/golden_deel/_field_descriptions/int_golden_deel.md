@@ -63,7 +63,7 @@ Usage level of travel insurance feature - % of active contracts with travel insu
 {% enddocs %}
 
 {% docs int_golden_deel__background_check_usage_level %}
-Usage level of background check feature - number of active contracts with performed background check in last 6 months; no_adoption = 0; adopted >0
+Usage level of background check feature - number of contracts with BGC out of the last 3 contracts created per organization; no_adoption = 0; adopted >0
 {% enddocs %}
 
 {% docs int_golden_deel__expenses_usage_level %}
@@ -292,10 +292,6 @@ Number of active contracts that engaged with document feature (signature, acknow
 
 {% docs int_golden_deel__active_contracts_with_travel_insurance %}
 Number of active contracts with travel insurance
-{% enddocs %}
-
-{% docs int_golden_deel__active_contracts_with_background_check %}
-Number of active contracts that have background check done in the last 6 months
 {% enddocs %}
 
 {% docs int_golden_deel__active_contracts_with_expenses %}

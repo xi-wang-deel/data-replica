@@ -676,6 +676,36 @@ contractors__count_orgs_w_mass_line_item_uploads_30_d as (
     group by all
 ),
 
+on__background_checks_types_last_3_contracts as (
+-- CTE for all different contract types adoption only taking into account eligible contracts
+    select
+        bgc_spine.date as start_date,
+        bgc_spine.date as end_date,
+        bgc_spine.organization_id,
+        'onboarding' as feature_category,
+        concat('bgc_', bgc_spine.bgc_name) as feature_name,
+        concat('count_contracts_w_bgc_', bgc_spine.bgc_name, '_last_3_contracts') as metric_name,
+        count(distinct case when bgc_spine.has_background_check then bgc_spine.contract_oid end) as metric_result
+    from {{ ref('int_background_checks_daily_adoption') }} as bgc_spine
+    where bgc_spine.bgc_name != 'background_checks'
+    group by 1, 2, 3, 4, 5, 6
+),
+
+on__background_checks_last_3_contracts as (
+-- CTE for BGC feature overall adoption (including all types)
+    select
+        bgc_spine.date as start_date,
+        bgc_spine.date as end_date,
+        bgc_spine.organization_id,
+        'onboarding' as feature_category,
+        'background_checks' as feature_name,
+        concat('count_contracts_w_bgc_last_3_contracts') as metric_name,
+        count(distinct case when bgc_spine.has_background_check then bgc_spine.contract_oid end) as metric_result
+    from {{ ref('int_background_checks_daily_adoption') }} as bgc_spine
+    where bgc_spine.bgc_name = 'background_checks'
+    group by 1, 2, 3, 4, 5, 6
+),
+
 organization_feature_union as ( -- Union all organization feature CTE's into one table
     select *
     from deel_ai__count_deel_ai_conversations
@@ -810,6 +840,16 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from contractors__count_orgs_w_mass_line_item_uploads_30_d
+
+    union all
+
+    select *
+    from on__background_checks_types_last_3_contracts
+
+    union all
+
+    select *
+    from on__background_checks_last_3_contracts
 
 
 
