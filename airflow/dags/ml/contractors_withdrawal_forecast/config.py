@@ -13,7 +13,7 @@ LIST_EXEC_PARAMS = [
         'required_agg': 'payment_method_and_currency',
         'agg_column': 'previous_payout_custom_payment_method_and_currency',
         'agg_column_force_run': [],
-        'n_top_records': 1,
+        'n_top_records': 15,
     },
     {
         'required_agg': 'financial_account',
@@ -69,11 +69,11 @@ TOP_AGG_COLUMN_DATE_FILTER = ('2024-06-01', '2024-07-01')  # Filter to determine
 LIST_DATE_FORECAST_INTERVAL = [
     # ('2024-03-01', '2024-04-01'),
     # ('2024-04-01', '2024-05-01'),
-    # ('2024-05-01', '2024-06-01'),
+    ('2024-05-01', '2024-06-01'),
     ('2024-06-01', '2024-07-01'),
     ('2024-07-01', '2024-08-01'),
     ('2024-08-01', '2024-09-01'),
     ('2024-09-01', '2024-10-01'),
     ('2024-10-01', '2024-11-01'),
-    # ('2024-11-01', '2024-12-01'),
+    ('2024-11-01', '2024-12-01'),
 ]
