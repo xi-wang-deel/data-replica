@@ -11,9 +11,24 @@
 
 with final as (
     select
+        -- IDs
+        product_feature_id,
+        feature_uuid,
+
+        -- Strings
         feature_name,
-        is_recommendable
-    from {{ ref('export__dim_product_features') }}
+        ownership,
+
+        -- Booleans
+        is_recommendable,
+        is_revenue_generating,
+
+        -- Timestamps
+        created_at,
+
+        -- Semi-structured
+        dependent_on_features_list
+    from {{ ref('stg_data_team__product_features') }}
 )
 
 select *

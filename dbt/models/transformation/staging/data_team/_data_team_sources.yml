@@ -5,3 +5,4 @@ sources:
     database: RAW
     tables:
       - name: hr_integrations_map
+      - name: manual_product_feature_ssot

@@ -1,0 +1,45 @@
+version: 2
+
+models:
+  - name: stg_data_team__product_features
+    config:
+      group: data_platform
+    description: |
+
+      This table is a SSOT for all product features included in PDH. It's manually maintained by Data Platform.
+
+    columns:
+      - name: product_feature_id
+        description: |
+          {{ doc("stg_data_team__product_features__product_feature_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: feature_uuid
+        description: |
+          {{ doc("stg_data_team__product_features__feature_uuid") }}
+
+      - name: feature_name
+        description: |
+          {{ doc("stg_data_team__product_features__feature_name") }}
+
+      - name: ownership
+        description: |
+          {{ doc("stg_data_team__product_features__ownership") }}
+
+      - name: is_recommendable
+        description: |
+          {{ doc("stg_data_team__product_features__is_recommendable") }}
+
+      - name: is_revenue_generating
+        description: |
+          {{ doc("stg_data_team__product_features__is_revenue_generating") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_data_team__product_features__created_at") }}
+
+      - name: dependent_on_features_list
+        description: |
+          {{ doc("stg_data_team__product_features__dependent_on_features_list") }}
