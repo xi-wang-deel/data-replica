@@ -107,10 +107,13 @@ view: derived_acquired_companies_data {
     from analytics.payroll.fact_gp_employments_activity ea
         left join analytics.payroll.dim_gp_entities e
             on e.payroll_legal_entity_id = ea.payroll_legal_entity_id
+        left join analytics.platform.fact_admin_tags t
+            on t.organization_id = e.organization_id
     where 1=1
         and is_soft_gp_enabled = false
         and has_embedded_payroll_enabled = false
         and month >= '2024-01-01'
+        and t.tag_name not in ('pay group customer', 'paygroup')
     group by all)
 
     , eor_deel_final as (
