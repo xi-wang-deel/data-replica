@@ -198,6 +198,11 @@ view: derived_acquired_companies_data {
       sql: ${TABLE}."COUNT_EMPLOYEES" ;;
     }
 
+  measure: count_payslips {
+    type: sum
+    sql: ${TABLE}."COUNT_PAYSLIPS" ;;
+  }
+
     set: detail {
       fields: [
         month,
