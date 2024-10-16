@@ -215,6 +215,21 @@ view: fact_payment_transactions {
     default_value: "Date"
   }
 
+  dimension: is_manually_reviewed {
+    type: yesno
+    sql: ${TABLE}."IS_MANUALLY_REVIEWED" ;;
+    description: "True if transaction was reconciled with invoice manually. Logic provided by payments dev team —> it looks at two points:
+    a) legacy approach used mostly before September 2024 —> 0 profile events because transaction was linked via reconciliation tool
+    b) new approach where on/after September 2024 —> transaction was fully manually reconciled with invoice(s)"
+  }
+
+  dimension: is_partially_manually_reviewed {
+    type: yesno
+    sql: ${TABLE}."IS_PARTIALLY_MANUALLY_REVIEWED" ;;
+    description: "True if transaction was reconciled with invoice partially manually. This happens with one invoice transaction was reconciled by auto rules with some invoices, but remaining amount was reconciled manually by agent."
+  }
+
+
   #######################
   #  CUSTOM DIMENSIONS  #
   #######################
@@ -292,6 +307,19 @@ view: fact_payment_transactions {
     sql: median(${hours_to_first_status_change_by_agent}) ;;
     value_format: "0.0"
     drill_fields: [detail*]
+  }
+
+  measure: count_manually_reviewed_transactions {
+    type: count_distinct
+    sql: ${payment_transaction_id} ;;
+    filters: [is_manually_reviewed: "true"]
+    description: "The number of manually reviewed payment transactions"
+  }
+
+  measure: pct_manually_reviewed_transactions {
+    type: number
+    sql: ${count_manually_reviewed_transactions}/${count} ;;
+    description: "The share of manually reviewed payment transactions"
   }
 
 ################

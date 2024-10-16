@@ -169,21 +169,25 @@ explore: monthly_cards_costs {
 }
 
 explore: payment_transactions {
+  view_label: "» Payment Transactions"
   from: fact_payment_transactions
   join: admin_payments_transaction_info {
     from: fact_admin_payment_transaction_info
+    view_label: "Admin Payment Transactions Info"
     type: left_outer
     relationship: one_to_one
     sql_on: ${payment_transactions.payment_transaction_id} = ${admin_payments_transaction_info.payments_transaction_id} ;;
   }
   join: invoice_payments_transactions {
     from: fact_invoice_payments_transactions
+    view_label: "Invoice Payment Transactions Map"
     type: left_outer
     relationship: one_to_many
     sql_on: ${invoice_payments_transactions.payments_transaction_id} = ${payment_transactions.payment_transaction_id} ;;
   }
   join: invoices {
     from: fact_invoices
+    view_label: "Invoices"
     type: left_outer
     relationship: many_to_one
     sql_on: ${invoice_payments_transactions.invoice_id} = ${invoices.invoice_id} ;;

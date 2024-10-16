@@ -12,7 +12,7 @@ view: client_balance_transactions {
 
 ## Owner:'Bohdan Karasov' ;;
 ## Created date: 01/23/24 ;;
-## Updated date: 01/23/24 ;;
+## Updated date: 10/16/24 ;;
 ## Description: 'This view was designed to store client balance transactions' ;;
 
 #}
@@ -133,6 +133,21 @@ view: client_balance_transactions {
     ]
     sql: ${TABLE}.cancelled_at ;;
     description: "The timestamp of when a transaction is cancelled"
+  }
+
+  dimension_group: available {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.available_at ;;
+    description: "The timestamp of when the transaction is available for use. A null value means it is not available yet"
   }
 
 #}

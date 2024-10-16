@@ -1908,6 +1908,7 @@ explore: dim_user {
 
 
 explore: client_balance_transactions {
+  view_label: "» Client Balance Transactions"
   join: withdrawals {
     type: left_outer
     relationship: one_to_one
