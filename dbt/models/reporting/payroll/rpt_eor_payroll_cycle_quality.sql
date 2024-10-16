@@ -244,6 +244,7 @@ final as (
         case
             when expected_pay_date is null then 'missing_calendar'
             when expected_pay_date::date > current_date() then 'in_progress'
+            when count_contracts_payroll_package = 0 then 'missing_payment'
             when was_payment_ontime = false then 'bad'
             when
                 was_payslip_ontime = true

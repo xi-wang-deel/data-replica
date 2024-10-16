@@ -145,16 +145,16 @@ quality_join as (
         pc.payroll_publishing_status,
         pc.payroll_approval_status,
         case
+            when pp.expected_payslips_published_date is null then 'missing_calendar'
             when pp.last_payslip_published_at <= pp.expected_payslips_published_date then 'on_time'
             when pp.last_payslip_published_at > pp.expected_payslips_published_date then 'late'
             when pp.last_payslip_published_at is null then 'overdue'
-            when pp.expected_payslips_published_date is null then 'missing_calendar'
         end as payslip_publishing_status,
         case
-            when date_trunc(day, pp.last_request_payment_done_at) <= pc.expected_pay_date then 'on_time'
-            when date_trunc(day, pp.last_request_payment_done_at) > pc.expected_pay_date then 'late'
-            when pp.last_request_payment_done_at is null then 'missing_payment'
             when pc.expected_pay_date is null then 'missing_calendar'
+            when date_trunc(day, pp.last_request_created_at) <= pc.expected_pay_date then 'on_time'
+            when date_trunc(day, pp.last_request_created_at) > pc.expected_pay_date then 'late'
+            when pp.last_request_created_at is null then 'missing_payment'
         end as payment_request_status,
         coalesce(payslip_publishing_status = 'on_time', false) as has_payslip_published_ontime,
         coalesce(gc.count_g2n_after_payroll_published > 0, false) as has_g2n_generated_after_payroll_published,
