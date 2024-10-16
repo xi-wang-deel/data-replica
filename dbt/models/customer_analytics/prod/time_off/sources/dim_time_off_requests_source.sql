@@ -1,0 +1,108 @@
+-- dim_time_off_requests_source.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
+    schema = 'ddd_time_off',
+    tags = ['ddd'],
+    )
+}}
+
+with timeoffs as (
+    select *
+    from {{ ref('stg_deel_time_off__time_offs') }}
+),
+
+time_off_profiles as (
+    select
+        time_off_profile_id,
+        hris_profile_id
+    from {{ ref('stg_deel_time_off__profiles') }}
+),
+
+time_off_types as (
+    select
+        id,
+        time_off_type,
+        policy_id
+    from {{ ref('stg_deel_time_off__time_off_types') }}
+),
+
+time_off_approval_base as (
+    select
+        time_off_id,
+        time_off_approval_id,
+        reviewer_hris_profile_id,
+        approval_status,
+        approved_at
+    from {{ ref('fact_time_off_approvals') }}
+),
+
+time_off_approval_object as (
+    select
+        time_off_id,
+        array_agg(
+            object_construct(
+                'time_off_approval_id', time_off_approval_id,
+                'reviewer_hris_profile_id', reviewer_hris_profile_id,
+                'approval_status', approval_status,
+                'approved_at', approved_at
+            )
+        ) as approval_details
+    from time_off_approval_base
+    group by all
+),
+
+timeoff_last_approved_at as (
+    select
+        time_off_id,
+        max(approved_at) as last_approved_at
+    from time_off_approval_base
+    where approval_status = 'APPROVED'
+    group by 1
+),
+
+hris_profiles as (
+    select
+        hris_profile_id,
+        hris_profile_oid,
+        organization_id
+    from {{ ref('stg_deel_public__hris_profiles') }}
+),
+
+final as (
+    select
+        timeoffs.time_off_id,
+        types.policy_id,
+        requestor_hris.organization_id,
+        requestor_hris.hris_profile_id as requestor_hris_profile_id,
+        recipient_hris.hris_profile_id as recipient_hris_profile_id,
+        types.time_off_type,
+        timeoffs.start_date,
+        timeoffs.end_date,
+        timeoffs.status,
+        timeoffs.reason,
+        timeoffs.amount,
+        timeoffs.requested_at,
+        iff(timeoffs.status in ('APPROVED', 'USED'), approved_at.last_approved_at, null) as last_approved_at,
+        approvals.approval_details
+    from timeoffs
+        left join time_off_profiles as requestor
+            on timeoffs.requester_profile_id = requestor.time_off_profile_id
+        left join time_off_profiles as recipient
+            on timeoffs.recipient_profile_id = recipient.time_off_profile_id
+        left join time_off_types as types
+            on timeoffs.time_off_type_id = types.id
+        left join timeoff_last_approved_at as approved_at
+            on timeoffs.time_off_id = approved_at.time_off_id
+        left join time_off_approval_object as approvals
+            on timeoffs.time_off_id = approvals.time_off_id
+        left join hris_profiles as requestor_hris
+            on requestor.hris_profile_id = requestor_hris.hris_profile_oid
+        left join hris_profiles as recipient_hris
+            on recipient.hris_profile_id = recipient_hris.hris_profile_oid
+)
+
+select *
+from final

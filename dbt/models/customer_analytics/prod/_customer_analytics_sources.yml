@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: customer_analytics
+    schema: ddd_admin
+    database: "{{ env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB')}}"
+    tables:
+      - name: organization_access_entitlements

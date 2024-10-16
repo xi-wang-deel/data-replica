@@ -150,12 +150,15 @@ final as (
     select
 
         -- Primary Key
-        t.termination_id,
+        {{ dbt_utils.generate_surrogate_key(['t.termination_id', 't.contract_id']) }} as termination_id,
 
         -- ID's
         t.contract_id,
+        workers.hris_profile_id,
         t.termination_reason_id,
         t.termination_impact_id,
+        workers.organization_id,
+        workers.organization_uuid,
 
         -- Strings
         -- To-Do: Include Worker Name
@@ -179,6 +182,9 @@ final as (
     from terminations as t
         left join {{ ref('stg_deel_public__termination_impacts') }} as term_impact
             on t.termination_impact_id = term_impact.termination_impact_id
+        left join {{ ref('ddd_int_workers') }} as workers
+            on t.contract_id = workers.contract_id
+
 )
 
 select *

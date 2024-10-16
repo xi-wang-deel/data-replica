@@ -76,3 +76,8 @@ seeds:
       - name: reason
         description: |
           Reason for excluding entity id from dbt templates
+
+  - name: organization_access_entitlements
+    config:
+      database: DEV_CUSTOMER_ANALYTICS_REPORTING
+      schema: DDD_ADMIN

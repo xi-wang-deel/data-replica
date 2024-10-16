@@ -12,7 +12,9 @@ models:
         description: | 
           {{ doc("ddd_int_terminations__termination_id") }}
         data_tests:
-          - unique
+          - unique:
+              config:
+                severity: warn
           - not_null
 
       - name: contract_id

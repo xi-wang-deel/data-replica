@@ -47,3 +47,7 @@ Flag indicating if termination has been executed
 {% docs ddd_int_terminations__termination_initiated_by %}
 Indicates whether termination was initiated by Client or Worker
 {% enddocs %}
+
+{% docs ddd_int_terminations__organization_id %}
+Identifier for the organization
+{% enddocs %}

@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: fact_worker_contracts_monthly
+    config:
+      group: data_platform
+    description: |
+      This model lists contracts on each month that they were active
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__unique_key') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: month
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__month') }}
+
+      - name: contract_id
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__contract_id') }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("fact_worker_contracts_monthly_source__hris_profile_id") }}
+
+      - name: is_on_deel
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__is_on_deel') }}
+
+      - name: first_work_date
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__first_work_date') }}
+
+      - name: expected_end_date
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__expected_end_date') }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__actual_end_date') }}
+
+      - name: end_date
+        description: |
+          {{ doc('fact_worker_contracts_monthly_source__end_date') }}

@@ -1,0 +1,226 @@
+version: 2
+
+models:
+  - name: dim_workers_source
+    config:
+      group: data_platform
+    description: |
+      This model represents worker information, including personal details, contract information, compensation, and organizational structure.
+
+    columns:
+      - name: hris_profile_id
+        data_tests:
+          - unique:
+              config:
+                severity: warn
+          - not_null
+        description: |
+          {{ doc('dim_workers_source__hris_profile_id') }}
+
+      - name: worker_id
+        description: |
+          {{ doc('dim_workers_source__worker_id') }}
+
+      - name: hris_employment_id
+        description: |
+          {{ doc('dim_workers_source__hris_employment_id') }}
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc('dim_workers_source__client_legal_entity_id') }}
+
+      - name: team_id
+        description: |
+          {{ doc('dim_workers_source__team_id') }}
+
+      - name: contract_oid
+        description: |
+          {{ doc('dim_workers_source__contract_oid') }}
+
+      - name: contract_id
+        description: |
+          {{ doc('dim_workers_source__contract_id') }}
+
+      - name: slack_user_id
+        description: |
+          {{ doc('dim_workers_source__slack_user_id') }}
+
+      - name: preferred_first_name
+        description: |
+          {{ doc('dim_workers_source__preferred_first_name') }}
+
+      - name: preferred_last_name
+        description: |
+          {{ doc('dim_workers_source__preferred_last_name') }}
+
+      - name: full_name
+        description: |
+          {{ doc('dim_workers_source__full_name') }}
+
+      - name: legal_first_name
+        description: |
+          {{ doc('dim_workers_source__legal_first_name') }}
+
+      - name: legal_last_name
+        description: |
+          {{ doc('dim_workers_source__legal_last_name') }}
+
+      - name: work_email
+        description: |
+          {{ doc('dim_workers_source__work_email') }}
+
+      - name: date_of_birth
+        description: |
+          {{ doc('dim_workers_source__date_of_birth') }}
+
+      - name: nationality
+        description: |
+          {{ doc('dim_workers_source__nationality') }}
+
+      - name: phone_number
+        description: |
+          {{ doc('dim_workers_source__phone_number') }}
+
+      - name: personal_email
+        description: |
+          {{ doc('dim_workers_source__personal_email') }}
+
+      - name: full_address
+        description: |
+          {{ doc('dim_workers_source__full_address') }}
+
+      - name: street
+        description: |
+          {{ doc('dim_workers_source__street') }}
+
+      - name: state_province
+        description: |
+          {{ doc('dim_workers_source__state_province') }}
+
+      - name: city
+        description: |
+          {{ doc('dim_workers_source__city') }}
+
+      - name: residence_country_code
+        description: |
+          {{ doc('dim_workers_source__residence_country_code') }}
+
+      - name: contract_country_code
+        description: |
+          {{ doc('dim_workers_source__contract_country_code') }}
+
+      - name: ethnicity
+        description: |
+          {{ doc('dim_workers_source__ethnicity') }}
+
+      - name: gender
+        description: |
+          {{ doc('dim_workers_source__gender') }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc('dim_workers_source__contract_type_main') }}
+
+      - name: contract_created_at
+        description: |
+          {{ doc('dim_workers_source__contract_created_at') }}
+
+      - name: start_date
+        description: |
+          {{ doc('dim_workers_source__start_date') }}
+
+      - name: contract_start_date
+        description: |
+          {{ doc('dim_workers_source__contract_start_date') }}
+
+      - name: contract_completed_at
+        description: |
+          {{ doc('dim_workers_source__contract_completed_at') }}
+
+      - name: worker_status
+        description: |
+          {{ doc('dim_workers_source__worker_status') }}
+
+      - name: contract_status
+        description: |
+          {{ doc('dim_workers_source__contract_status') }}
+
+      - name: contract_url
+        description: |
+          {{ doc('dim_workers_source__contract_url') }}
+
+      - name: contract_scope
+        description: |
+          {{ doc('dim_workers_source__contract_scope') }}
+
+      - name: compensation_currency
+        description: |
+          {{ doc('dim_workers_source__compensation_currency') }}
+
+      - name: compensation_period
+        description: |
+          {{ doc('dim_workers_source__compensation_period') }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc('dim_workers_source__compensation_rate') }}
+
+      - name: base_annual_compensation
+        description: |
+          {{ doc('dim_workers_source__base_annual_compensation') }}
+
+      - name: manager_preferred_name
+        description: |
+          {{ doc('dim_workers_source__manager_preferred_name') }}
+
+      - name: manager_first_name
+        description: |
+          {{ doc('dim_workers_source__manager_first_name') }}
+
+      - name: manager_last_name
+        description: |
+          {{ doc('dim_workers_source__manager_last_name') }}
+
+      - name: manager_work_email
+        description: |
+          {{ doc('dim_workers_source__manager_work_email') }}
+
+      - name: manager_worker_id
+        description: |
+          {{ doc('dim_workers_source__manager_worker_id') }}
+
+      - name: count_direct_reports
+        description: |
+          {{ doc('dim_workers_source__count_direct_reports') }}
+
+      - name: is_worker_active
+        description: |
+          {{ doc('dim_workers_source__is_worker_active') }}
+
+      - name: seniority_level
+        description: |
+          {{ doc('dim_workers_source__seniority_level') }}
+
+      - name: job_title
+        description: |
+          {{ doc('dim_workers_source__job_title') }}
+
+      - name: is_manager
+        description: |
+          {{ doc('dim_workers_source__is_manager') }}
+
+      - name: tenure_days
+        description: |
+          {{ doc('dim_workers_source__tenure_days') }}
+
+      - name: tenure_months
+        description: |
+          {{ doc('dim_workers_source__tenure_months') }}
+
+      - name: tenure_years
+        description: |
+          {{ doc('dim_workers_source__tenure_years') }}
+
+      - name: timezone
+        description: |
+          {{ doc('dim_workers_source__timezone') }}

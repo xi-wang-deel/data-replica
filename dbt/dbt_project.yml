@@ -45,6 +45,10 @@ models:
           +schema: alerting_system
           +enabled: false # This flag will disable all models in models/analytics/support_ticket_alerting/
 
+      customer_analytics:
+        secure_views:
+          +secure: true
+
   dbt_snowflake_monitoring:
     +schema: snowflake_monitoring # the dbt default macro adds the dbt_ prefix to the schema of all models in the models folder
     staging:

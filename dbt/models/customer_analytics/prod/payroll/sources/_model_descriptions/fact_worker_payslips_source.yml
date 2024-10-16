@@ -1,0 +1,72 @@
+version: 2
+
+models:
+  - name: fact_worker_payslips_source
+    config:
+      group: data_platform
+    description: |
+      This model represents worker payslips, combining information from various sources including payslips, contracts, and payroll events.
+
+    columns:
+      - name: payslip_id
+        description: |
+          {{ doc("fact_worker_payslips_source__payslip_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_worker_payslips_source__contract_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("fact_worker_payslips_source__contract_oid") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("fact_worker_payslips_source__hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_worker_payslips_source__organization_id") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("fact_worker_payslips_source__contract_type_main") }}
+
+      - name: payslip_status
+        description: |
+          {{ doc("fact_worker_payslips_source__payslip_status") }}
+
+      - name: net_pay
+        description: |
+          {{ doc("fact_worker_payslips_source__net_pay") }}
+
+      - name: cycle_start_date
+        description: |
+          {{ doc("fact_worker_payslips_source__cycle_start_date") }}
+
+      - name: cycle_end_date
+        description: |
+          {{ doc("fact_worker_payslips_source__cycle_end_date") }}
+
+      - name: payslip_created_at
+        description: |
+          {{ doc("fact_worker_payslips_source__payslip_created_at") }}
+
+      - name: payslip_rejected_at
+        description: |
+          {{ doc("fact_worker_payslips_source__payslip_rejected_at") }}
+
+      - name: payslip_uploaded_at
+        description: |
+          {{ doc("fact_worker_payslips_source__payslip_uploaded_at") }}
+
+      - name: payslip_published_at
+        description: |
+          {{ doc("fact_worker_payslips_source__payslip_published_at") }}
+
+      - name: payslip_updated_at
+        description: |
+          {{ doc("fact_worker_payslips_source__payslip_updated_at") }}

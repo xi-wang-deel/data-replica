@@ -1,0 +1,154 @@
+-- dim_work_invoices_source.sql
+
+{{
+  config(
+    materialized = 'incremental',
+    transient = false,
+    database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
+    unique_key = 'invoice_id',
+    incremental_strategy = 'merge',
+    schema = 'ddd_invoices',
+    on_schema_change = 'sync_all_columns',
+    tags = ['ddd'],
+    post_hook = ['delete from {{this}} where deleted_at is not null or _fivetran_deleted = true'],
+  )
+}}
+
+{%- if is_incremental() -%}
+    {%- set date_query -%}
+    select max(_fivetran_synced) from {{ this }} -- noqa
+    {% endset %}
+
+    {%- if execute -%}
+        {%- set date_result = run_query(date_query) -%}
+        {%- set max_date = date_result.columns[0].values()[0] -%}
+
+        {{ log("Max Date: " ~ max_date, True) }} -- noqa
+    {% endif %}
+{% endif %}
+
+with conversion as (
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('ddd_daily_forex_rates') }}
+),
+
+-- imports child invoices which by definition excludes payment statements (contracts -223 & -200), refund statements (contract -218), and is not a credit note or credit statement (as filtered by type)
+child_invoices as (
+    select *
+    from {{ ref('stg_deel_public__invoice') }}
+    where
+        type not in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
+        and contract_id not in (-223, -200, -218)
+),
+
+final as (
+    select
+        -- IDs
+        i.invoice_id,
+        i.contract_id,
+        i.contractor_profile_id,
+        i.profile_id,
+        i.root_invoice_id,
+        i.transaction_id,
+        i.contractor_tx_id,
+        i.organization_id,
+        i.team_id,
+        i.eor_team_id,
+        i.payment_method_id,
+        i.organization_payment_terms_id,
+        i.reactivated_invoice_id,
+        i.automation_rule_id,
+        i.autopay_rule_id,
+        i.invoice_oid,
+        i.autopilot_root_invoice_id,
+        i.recipient_legal_entity_id,
+        i.moved_to_processing_by_user_id,
+        i.sender_legal_entity_id,
+        i.proof_of_payment_file_id,
+        i.shield_msa_invoice_id,
+        i.external_transaction_id,
+        i.refund_for,
+
+        -- Strings
+        c.contract_type,
+        i.type,
+        i.status,
+        i.currency,
+        i.payment_currency,
+        i.payment_method,
+        i.description,
+        i.cancellation_reason,
+        i.payment_method_type,
+
+        -- Numerics
+        i.shield_exchange_fee,
+        i.sub_total,
+        i.total_tax,
+        i.amount,
+        i.payment_amount,
+        i.fx_exchange_fee_local_currency,
+        iff(i.currency in ('USD', 'USDC'), 1, coalesce(i.invoice_local_currency_rate, fx.fx_rate)) as conversion_rate,
+        iff(i.payment_currency in ('USD', 'USDC'), 1, coalesce(i.invoice_payment_local_currency_rate, fx2.fx_rate))
+            as payment_conversion_rate,
+        round(i.amount / conversion_rate, 2) as amount_usd,
+        i.payment_amount / payment_conversion_rate as payment_amount_usd,
+        round(i.fx_exchange_fee_local_currency / conversion_rate, 2) as fx_exchange_fee_usd,
+        i.actual_amount_paid,
+        i.exchange_fee,
+        i.fee,
+        i.deel_fee,
+        i.adjustment,
+        i.fee_credit_applied,
+
+        -- Booleans
+        i.is_organization_payment,
+        i.is_paid,
+        i.is_early_paid,
+        i.is_paid_to_contractor,
+        i.is_written_off,
+        i.is_payable_off_platform,
+        i._fivetran_deleted,
+
+        -- Dates
+        i.released_by_date,
+        i.period_start,
+        i.period_end,
+
+
+        -- Timestamps
+        i.due_date,
+        i.issued_at,
+        i.paid_at,
+        i.money_received_at,
+        i.payment_processed_at,
+        i.processed_at,
+        i.charge_back,
+        i.cancelled_at,
+        i.created_at,
+        i.updated_at,
+        i.deleted_at,
+        i._fivetran_synced
+
+    from child_invoices as i
+        left join {{ ref('stg_deel_public__contract') }} as c
+            on i.contract_id = c.contract_id
+        left join conversion as fx
+            on
+                i.currency = fx.to_currency
+                and coalesce(i.paid_at, i.updated_at)::date = fx.conversion_date
+        left join conversion as fx2
+            on
+                i.payment_currency = fx2.to_currency
+                and coalesce(i.paid_at, i.updated_at)::date = fx2.conversion_date
+    {% if is_incremental() %}
+    where i._fivetran_synced >= '{{ max_date }}' -- noqa
+    {% endif %}
+
+)
+
+select *
+from final
