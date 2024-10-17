@@ -10,15 +10,15 @@
 -- conversation per user, org, user_category, worker_type and date
 with conversations as (
 
-    select
+    select distinct
         conversation_id,
         user_id,
         organization_id,
         user_category,
         worker_type,
         true as has_activity,
-        created_at::date as activity_date
-    from {{ ref('stg_deel_wiki__conversations') }}
+        conversation_initiated_at::date as activity_date
+    from {{ ref('int_deel_ai_conversation_messages') }}
     where organization_id is not null
     qualify
         row_number() over (partition by user_id, organization_id, user_category, worker_type, activity_date order by activity_date) = 1

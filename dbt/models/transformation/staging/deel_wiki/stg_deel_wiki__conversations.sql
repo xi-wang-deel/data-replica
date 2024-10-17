@@ -17,7 +17,8 @@ with final as (
         user_ref::varchar as user_id,
 
         -- internal users mapped to org_id 0
-        iff(lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user'), 0, organization_id)::varchar as organization_id,
+        iff(lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user', 'slack_community_user'), 0, organization_id)::varchar
+            as organization_id,
 
         -- no profile_id before 2024-3-10 in the source, filling in with last non-null value
         case
