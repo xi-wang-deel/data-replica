@@ -17,7 +17,7 @@ select distinct
     nullif(chat_index, '') as chat_index,
     nullif(parent_message_id, '') as parent_message_id,
     nullif(visitor_id, '') as visitor_id,
-    nullif(actor_id, '') as actor_id,
+    nullif(replace(actor_id, 'agent:'), '') as actor_id,
     nullif(external_message_id, '') as external_message_id,
     nullif(support_attachment_id, '') as support_attachment_id,
     timestamp,
@@ -46,3 +46,4 @@ select distinct
     }} as audit_history_key
 from
     {{ source('api', 'zd_ticket_audit_event_history') }}
+where (try_to_number(actor_id) is not null and try_to_number(event_id) is not null) = true
