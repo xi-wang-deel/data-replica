@@ -12,6 +12,7 @@ include: "../views/dbt_product/integrations/*/*.view.lkml"
 include: "../views/dbt_workbench/base/*.view.lkml"
 include: "../views/dbt_workbench/refined/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -283,6 +284,13 @@ explore: cs_onboarding {
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${cs_onboarding.entity_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_onboarding.entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 }
 

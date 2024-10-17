@@ -320,6 +320,54 @@ view: dim_legal_entity {
     sql: CAST(${TABLE}."CLIENT_ADDED_TO_PEO_PROSPECT_TRACKER_TIMESTAMP" AS TIMESTAMP_NTZ) ;;
   }
 
+  dimension_group: first_gp_cycle_start_date {
+    label: "First GP cycle start"
+    type: time
+    description: "First Global Payroll cycle start date regardless of the type of payroll (regular, off cycle, etc...)"
+    timeframes: [date, month, year]
+    sql: ${TABLE}.first_gp_cycle_start_date ;;
+  }
+
+  dimension_group: first_gp_regular_cycle_start_date {
+    label: "First GP Regular cycle start"
+    type: time
+    description: "First Global Payroll regular cycle start date"
+    timeframes: [date, month, year]
+    sql: ${TABLE}.first_gp_regular_cycle_start_date ;;
+  }
+
+  dimension_group: first_eor_cycle_start_date {
+    label: "First EOR cycle start"
+    type: time
+    description: "First EOR cycle start date regardless of the type of payroll (regular, off cycle, etc...)"
+    timeframes: [date, month, year]
+    sql: ${TABLE}.first_eor_cycle_start_date ;;
+  }
+
+  dimension_group: first_eor_regular_cycle_start_date {
+    label: "First EOR Regular cycle start"
+    type: time
+    description: "First EOR regular cycle start date"
+    timeframes: [date, month, year]
+    sql: ${TABLE}.first_eor_regular_cycle_start_date ;;
+  }
+
+  dimension_group: first_peo_cycle_start_date {
+    label: "First PEO cycle start"
+    type: time
+    description: "First PEO cycle start date regardless of the type of payroll (regular, off cycle, etc...)"
+    timeframes: [date, month, year]
+    sql: ${TABLE}.first_peo_cycle_start_date ;;
+  }
+
+  dimension_group: first_peo_regular_cycle_start_date {
+    label: "First PEO Regular cycle start"
+    type: time
+    description: "First PEO regular cycle start date"
+    timeframes: [date, month, year]
+    sql: ${TABLE}.first_peo_regular_cycle_start_date ;;
+  }
+
   dimension: sequence_number_of_entity_per_org {
     type: number
     sql: ${TABLE}."SEQUENCE_NUMBER_OF_ENTITY_PER_ORG" ;;
