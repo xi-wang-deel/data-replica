@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: gainsight_task
+    config:
+      group: customer_success
+    description: |
+      This model contains the production ready data for Gainsight Tasks.
+
+    columns:
+      - name: task_id

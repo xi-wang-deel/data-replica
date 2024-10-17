@@ -1,6 +1,7 @@
 -- eor_quote_validation_logs.sql
 
 {{ config(
+    materialized = 'view',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'eor',
     tags = ['hourly', 'eor']

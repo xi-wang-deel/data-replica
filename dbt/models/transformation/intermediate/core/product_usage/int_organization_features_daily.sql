@@ -358,7 +358,7 @@ hr__count_workflows_30d as (
                 hris_workflows.organization_id as organization_id,
                 hris_workflows.created_at::date as event_date,
                 hris_workflows.hris_workflow_id as workflow_id
-            from transformation.stg_deel_public.stg_deel_public__hris_workflows as hris_workflows
+            from {{ ref('stg_deel_public__hris_workflows') }} as hris_workflows
 
             union all
 
@@ -447,8 +447,8 @@ hr__count_custom_reports_30d as (
                     profile.last_organization_id as organization_id,
                     custom_data.created_at::date as event_date,
                     custom_data.custom_data_reports_id::varchar as data_id
-                from transformation.stg_deel_public.stg_deel_public__custom_data_reports as custom_data
-                    inner join transformation.stg_deel_public.stg_deel_public__profile as profile
+                from {{ ref('stg_deel_public__custom_data_reports') }} as custom_data
+                    inner join {{ ref('stg_deel_public__profile') }} as profile
                         on custom_data.profile_id = profile.profile_id
 
                 union all
@@ -458,8 +458,8 @@ hr__count_custom_reports_30d as (
                     coalesce(org.organization_id, events.organization_id)::number as organization_id,
                     events.event_at::date as event_date,
                     events.event_uuid as event_id
-                from transformation.marketing.int_amplitude_events as events
-                    left join transformation.stg_deel_public.stg_deel_public__organizations as org
+                from {{ ref('int_amplitude_events') }} as events
+                    left join {{ ref('stg_deel_public__organizations') }} as org
                         on events.organization_uuid = org.organization_uuid
                 where
                     lower(events.event_action) in ('view as a report', 'download report')
@@ -473,8 +473,8 @@ hr__count_custom_reports_30d as (
                     coalesce(org.organization_id, events.organization_id)::number as organization_id,
                     events.event_at::date as event_date,
                     events.event_uuid as event_id
-                from transformation.marketing.int_amplitude_events as events
-                    left join transformation.stg_deel_public.stg_deel_public__organizations as org
+                from {{ ref('int_amplitude_events') }} as events
+                    left join {{ ref('stg_deel_public__organizations') }} as org
                         on events.organization_uuid = org.organization_uuid
                 where
                     contains(lower(events.page_url), 'analytics/reports')

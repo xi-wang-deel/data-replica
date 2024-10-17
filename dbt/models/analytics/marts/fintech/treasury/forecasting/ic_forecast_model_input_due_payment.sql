@@ -77,7 +77,7 @@ load_contracts as (
         payment_cycle_scale,
         compensation_scale
 
-    from analytics.core.dim_contracts
+    from {{ ref('dim_contracts') }}
     where
         contract_type_group in ('fixed', 'payg', 'milestone')
 ),

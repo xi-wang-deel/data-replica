@@ -1,8 +1,7 @@
--- salesforce_activities
+-- int_salesforce_activities
 
 {{ config(
     schema = 'salesforce',
-    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     tags = ['salesforce'],
     materialized = 'view',
 ) }}

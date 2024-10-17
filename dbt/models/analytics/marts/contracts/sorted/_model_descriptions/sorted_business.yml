@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: sorted_business
+    config:
+      group: contractors
+    description: |
+
+      Dev Owner: Victor Lombardi, Contractor Sorted team
+
+      TBD
+
+    columns:
+      - name: business_id

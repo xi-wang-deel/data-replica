@@ -292,8 +292,8 @@ last_cycle_activity as (
         ca.action_at as last_status_changed_at,
         ca.is_active,
         case when ca.is_active = true then 'activate' else 'deactivate' end as last_cycle_status_action
-    from transformation.stg_deel_payroll_control_center.stg_deel_payroll_control_center__cycle_activity as ca
-        left join transformation.stg_deel_payroll_control_center.stg_deel_payroll_control_center__payroll_tracking_cycles as c
+    from {{ ref('stg_deel_payroll_control_center__cycle_activity') }} as ca
+        left join {{ ref('stg_deel_payroll_control_center__payroll_tracking_cycles') }} as c
             on ca.tracking_cycle_id = c.pcc_payroll_tracking_cycles_id
     qualify row_number() over (partition by ca.tracking_cycle_id order by ca.action_at desc nulls last) = 1
 ),

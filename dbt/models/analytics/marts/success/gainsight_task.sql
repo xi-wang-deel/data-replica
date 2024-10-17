@@ -1,4 +1,4 @@
--- gainsight_task.sql
+-- gainsight_task
 
 {{
   config(
