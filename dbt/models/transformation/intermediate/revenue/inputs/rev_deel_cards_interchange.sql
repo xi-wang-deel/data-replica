@@ -37,7 +37,7 @@ refunds as (
 transactions as (
     select
         t.card_transaction_id,
-        c.card_user_id as profile_id,
+        t.contractor_id as profile_id,
         t.created_at::date as created_date,
         t.card_issuer,
         t.card_id,
@@ -134,6 +134,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['transaction_id', 'contract_id', 'total_interchange_usd']) }} as unique_key,
         null as line_item_id,
         transaction_id,
+        profile_id,
         null as invoice_id,
         contract_id,
         organization_id,
