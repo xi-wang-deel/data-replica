@@ -1,7 +1,7 @@
 --int_ba_benefits_change_report.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}

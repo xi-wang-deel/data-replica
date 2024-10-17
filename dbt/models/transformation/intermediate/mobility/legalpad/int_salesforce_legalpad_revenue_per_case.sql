@@ -30,8 +30,8 @@ cases as (
         p.product_name,
         p.unit_price
     from
-        {{ ref("int_salesforce_legalpad_cases") }} as c
-        left join {{ ref("int_salesforce_legalpad_products_pricebook") }} as p
+        {{ ref('int_salesforce_legalpad_cases') }} as c
+        left join {{ ref('int_salesforce_legalpad_products_pricebook') }} as p
             on c.primary_product_type = p.product_id
     where
         c.case_stage not in ('Payment Validation', 'Intakes', 'Case Strategy')
@@ -44,7 +44,7 @@ substage_field_history as (
         sf_case_id,
         date_trunc('day', min(created_date)) as field_change_date
     from
-        {{ ref("stg_salesforce_legalpad__casehistory") }}
+        {{ ref('stg_salesforce_legalpad__casehistory') }}
     where
         field = 'Substage__c'
         and new_value in ('Forms/Support Letter Drafted & Sent')
@@ -57,7 +57,7 @@ final_decision_field_history as (
         sf_case_id,
         date_trunc('day', min(created_date)) as field_change_date
     from
-        {{ ref("stg_salesforce_legalpad__casehistory") }}
+        {{ ref('stg_salesforce_legalpad__casehistory') }}
     where
         field = 'stage'
         and new_value in ('Approval Received', 'Denial Received')

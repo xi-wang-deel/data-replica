@@ -1,7 +1,7 @@
 -- int_ba_benefit_providers_per_country.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'contracts',
     tags = ['daily', 'eor']
 ) }}

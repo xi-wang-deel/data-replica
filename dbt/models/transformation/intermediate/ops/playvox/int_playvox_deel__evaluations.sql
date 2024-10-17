@@ -1,9 +1,9 @@
 -- int_playvox_deel__evaluations.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'ops',
-    tags = ["playvox"]
+    tags = ['playvox']
 ) }}
 
 with users as (

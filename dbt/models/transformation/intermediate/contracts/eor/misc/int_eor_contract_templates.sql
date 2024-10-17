@@ -1,7 +1,7 @@
 -- int_eor_contract_templates.sql
 
 {{ config(
-    materialized = "view",
+    materialized = 'view',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}

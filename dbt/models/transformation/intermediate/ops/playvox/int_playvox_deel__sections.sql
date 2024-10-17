@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'ops',
-    tags = ["playvox"]
+    tags = ['playvox']
 ) }}
 
 with final as (

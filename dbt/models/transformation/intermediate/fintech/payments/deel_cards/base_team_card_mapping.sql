@@ -1,9 +1,9 @@
 -- base_team_card_mapping.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'fintech',
-    tags = ["hourly", "revenue"]
+    tags = ['hourly', 'revenue']
   )
 }}
 

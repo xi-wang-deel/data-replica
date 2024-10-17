@@ -1,7 +1,7 @@
 -- int_contract_addresses
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'contracts',
     tags = ['hourly']
 ) }}

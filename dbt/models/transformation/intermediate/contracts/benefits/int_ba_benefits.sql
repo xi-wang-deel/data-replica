@@ -1,7 +1,7 @@
 -- int_ba_benefits
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}

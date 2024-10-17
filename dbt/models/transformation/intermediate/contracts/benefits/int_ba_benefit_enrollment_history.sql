@@ -1,7 +1,7 @@
 -- int_ba_benefit_enrollment_history
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'contracts',
     tags = ['daily', 'eor']
 ) }}

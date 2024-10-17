@@ -2,8 +2,8 @@
     materialized = 'incremental',
     transient = false,
     schema = 'core',
-    tags = ["hourly", "snapshot"],
-    unique_key = "daily_key",
+    tags = ['hourly', 'snapshot'],
+    unique_key = 'daily_key',
 ) }}
 
 {%- if is_incremental() -%}

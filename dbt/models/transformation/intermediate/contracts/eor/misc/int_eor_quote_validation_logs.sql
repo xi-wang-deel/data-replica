@@ -1,7 +1,7 @@
 -- int_eor_quote_validation_logs.sql
 
 {{ config(
-    materialized = "view",
+    materialized = 'view',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}

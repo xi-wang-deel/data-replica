@@ -1,7 +1,7 @@
 -- int_eor_duplicate_contracts.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}

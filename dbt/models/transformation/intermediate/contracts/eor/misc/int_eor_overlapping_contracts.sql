@@ -1,7 +1,7 @@
 -- int_eor_overlapping_contracts.sql
 
 {{ config(
-    materialized = "view",
+    materialized = 'view',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}

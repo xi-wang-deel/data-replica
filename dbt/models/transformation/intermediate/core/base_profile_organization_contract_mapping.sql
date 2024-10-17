@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'core',
-    tags = ["hourly", "snapshot"]
+    tags = ['hourly', 'snapshot']
 ) }}
 
 -- Should this be at the day level?

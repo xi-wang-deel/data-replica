@@ -1,9 +1,9 @@
 -- int_playvox_deel__questions.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'ops',
-    tags = ["playvox"]
+    tags = ['playvox']
 ) }}
 
 with feedback_aggregated_by_question as (

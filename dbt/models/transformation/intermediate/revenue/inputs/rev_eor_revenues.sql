@@ -151,7 +151,7 @@ eor_invoices as (
             on eor_c.eor_id = eor.eor_id
         left join {{ ref('stg_deel_public__hourly_report') }} as hr
             on inv.invoice_id = hr.invoice_id
-        left join {{ ref("stg_deel_mobility__subscriptions") }} as sub
+        left join {{ ref('stg_deel_mobility__subscriptions') }} as sub
             on c.contract_oid = sub.contract_oid
         left join {{ ref('stg_deel_public__invoice') }} as pi
             on

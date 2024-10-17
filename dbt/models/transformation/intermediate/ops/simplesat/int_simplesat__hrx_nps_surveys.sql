@@ -1,7 +1,7 @@
 --int_simplesat__hrx_nps_surveys.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'ops',
     tags = ['simplesat']
 ) }}

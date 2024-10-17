@@ -66,7 +66,7 @@ hris_invoices as (
         profile.profile_id as profile_id,
         min(all_contracts.activated_at) as first_invoice_paid_at
     from {{ ref('int_contract_activity_daily') }} as all_contracts
-        inner join {{ ref("stg_deel_public__profile") }} as profile
+        inner join {{ ref('stg_deel_public__profile') }} as profile
             on all_contracts.worker_profile_id = profile.profile_id
     where
         all_contracts.contract_type_main = 'hris'
@@ -81,7 +81,7 @@ gp_invoices as (
         profile.profile_id as profile_id,
         min(all_contracts.activated_at) as first_invoice_paid_at
     from {{ ref('int_contract_activity_daily') }} as all_contracts
-        inner join {{ ref("stg_deel_public__profile") }} as profile
+        inner join {{ ref('stg_deel_public__profile') }} as profile
             on all_contracts.worker_profile_id = profile.profile_id
     where
         all_contracts.contract_type_main = 'gp'

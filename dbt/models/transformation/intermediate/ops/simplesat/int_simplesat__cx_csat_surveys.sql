@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'ops',
-    tags = ["simplesat"]
+    tags = ['simplesat']
 ) }}
 --- This is for Customer Support CSATs Survey - has multiple questions per Survey consolidated here
 with cte as (

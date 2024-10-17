@@ -41,7 +41,7 @@ with final as (
 
         -- JSON
 
-    from {{ ref("stg_slack_deel__knime_channel_messages") }}
+    from {{ ref('stg_slack_deel__knime_channel_messages') }}
     where slack_channel_name = 'financial_doc'
 )
 

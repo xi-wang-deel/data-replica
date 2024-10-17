@@ -2,8 +2,8 @@
 
 {{ config(
     schema = 'salesforce',
-    materialized = "table",
-    tags = ["salesforce"]
+    materialized = 'table',
+    tags = ['salesforce']
     )
 }}
 

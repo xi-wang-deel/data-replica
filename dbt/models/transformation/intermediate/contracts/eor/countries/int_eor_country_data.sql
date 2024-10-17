@@ -1,7 +1,7 @@
 -- int_eor_country_data.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}

@@ -17,12 +17,12 @@
 with
 stg_salesforce_case as (
     select *
-    from {{ ref("stg_salesforce_legalpad__case") }}
+    from {{ ref('stg_salesforce_legalpad__case') }}
 ),
 
 sf_stage_order as (
     select *
-    from {{ ref("legalpad_sf_stage_order") }}
+    from {{ ref('legalpad_sf_stage_order') }}
 ),
 
 stg_salesforce_user_owner as (
@@ -31,28 +31,28 @@ stg_salesforce_user_owner as (
         stg_salesforce_legalpad__user.name as case_owner,
         stg_salesforce_legalpad__user.is_imm_spec,
         stg_salesforce_legalpad__user.title as job_title
-    from {{ ref("stg_salesforce_legalpad__user") }}
+    from {{ ref('stg_salesforce_legalpad__user') }}
 ),
 
 stg_salesforce_user_ea as (
     select
         stg_salesforce_legalpad__user.user_id as u_ea_id,
         stg_salesforce_legalpad__user.name as engaged_attorney_name
-    from {{ ref("stg_salesforce_legalpad__user") }}
+    from {{ ref('stg_salesforce_legalpad__user') }}
 ),
 
 stg_salesforce_user_ism as (
     select
         stg_salesforce_legalpad__user.user_id as u_ism_id,
         stg_salesforce_legalpad__user.name as ism_name
-    from {{ ref("stg_salesforce_legalpad__user") }}
+    from {{ ref('stg_salesforce_legalpad__user') }}
 ),
 
 stg_salesforce_recordtype as (
     select
         stg_salesforce_legalpad__recordtype.record_type_id as rt_id,
         stg_salesforce_legalpad__recordtype.name as record_type
-    from {{ ref("stg_salesforce_legalpad__recordtype") }}
+    from {{ ref('stg_salesforce_legalpad__recordtype') }}
 ),
 
 stg_salesforce_contact_ben as (
@@ -63,7 +63,7 @@ stg_salesforce_contact_ben as (
         stg_salesforce_legalpad__contact.last_name,
         stg_salesforce_legalpad__contact.email as beneficiary_email,
         stg_salesforce_legalpad__contact.phone
-    from {{ ref("stg_salesforce_legalpad__contact") }}
+    from {{ ref('stg_salesforce_legalpad__contact') }}
 ),
 
 stg_salesforce_contact_company_contact as (
@@ -72,7 +72,7 @@ stg_salesforce_contact_company_contact as (
         stg_salesforce_legalpad__contact.name as company_contact_name,
         stg_salesforce_legalpad__contact.first_name as company_contact_first_name,
         stg_salesforce_legalpad__contact.last_name as company_contact_last_name
-    from {{ ref("stg_salesforce_legalpad__contact") }}
+    from {{ ref('stg_salesforce_legalpad__contact') }}
 ),
 
 stg_salesforce_contact_els as (
@@ -82,14 +82,14 @@ stg_salesforce_contact_els as (
         stg_salesforce_legalpad__contact.first_name as els_firstname,
         stg_salesforce_legalpad__contact.last_name as els_lastname,
         stg_salesforce_legalpad__contact.email as els_email
-    from {{ ref("stg_salesforce_legalpad__contact") }}
+    from {{ ref('stg_salesforce_legalpad__contact') }}
 ),
 
 stg_salesforce_account as (
     select
         stg_salesforce_legalpad__account.account_id,
         stg_salesforce_legalpad__account.account_name
-    from {{ ref("stg_salesforce_legalpad__account") }}
+    from {{ ref('stg_salesforce_legalpad__account') }}
 ),
 
 join_all_objects as (

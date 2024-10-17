@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'ops',
-    tags = ["daily"],
+    tags = ['daily'],
 ) }}
 
 with events_base_table as (

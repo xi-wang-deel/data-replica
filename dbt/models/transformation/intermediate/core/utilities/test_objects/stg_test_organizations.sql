@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'core',
-    tags = ["hourly", "test_prod_data"]
+    tags = ['hourly', 'test_prod_data']
 ) }}
 
 select distinct

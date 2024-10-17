@@ -2,8 +2,8 @@
 
 {{ config(
     schema = 'salesforce',
-    materialized = "view",
-    tags = ["salesforce"]
+    materialized = 'view',
+    tags = ['salesforce']
 ) }}
 
 with partner_relationship as (

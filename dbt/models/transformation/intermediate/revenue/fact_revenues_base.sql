@@ -1,9 +1,9 @@
 -- fact_revenues_base.sq
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'revenue',
-    tags = ["hourly", "revenue"],
+    tags = ['hourly', 'revenue'],
 ) }}
 
 with account_owners as (

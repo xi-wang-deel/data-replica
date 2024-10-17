@@ -1,7 +1,7 @@
 -- int_eor_expected_pay_dates.sql
 
 {{ config(
-    materialized = "view",
+    materialized = 'view',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}

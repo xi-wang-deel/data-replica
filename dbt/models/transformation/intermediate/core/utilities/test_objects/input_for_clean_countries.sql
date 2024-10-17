@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'core',
-    tags = ["adhoc"]
+    tags = ['adhoc']
 ) }}
 
 with dim_country_input as (

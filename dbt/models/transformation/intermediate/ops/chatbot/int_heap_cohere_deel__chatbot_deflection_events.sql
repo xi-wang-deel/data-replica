@@ -1,9 +1,9 @@
 -- int_heap_cohere_deel__chatbot_deflection_events.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     schema = 'ops',
-    tags = ["daily"],
+    tags = ['daily'],
 ) }}
 
 with chatbot_events as (

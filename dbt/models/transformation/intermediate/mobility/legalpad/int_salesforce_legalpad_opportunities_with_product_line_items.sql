@@ -11,17 +11,17 @@
 
 with stg_salesforce_opportunitylineitem as (
     select *
-    from {{ ref("stg_salesforce_legalpad__opportunitylineitem") }}
+    from {{ ref('stg_salesforce_legalpad__opportunitylineitem') }}
 ),
 
 stg_salesforce_opportunity as (
     select *
-    from {{ ref("stg_salesforce_legalpad__opportunity") }}
+    from {{ ref('stg_salesforce_legalpad__opportunity') }}
 ),
 
 base_salesforce_products_pricebook as (
     select *
-    from {{ ref("int_salesforce_legalpad_products_pricebook") }}
+    from {{ ref('int_salesforce_legalpad_products_pricebook') }}
     where is_active = true
 ),
 
@@ -29,7 +29,7 @@ stg_salesforce_user as (
     select
         stg_salesforce_legalpad__user.user_id,
         stg_salesforce_legalpad__user.name
-    from {{ ref("stg_salesforce_legalpad__user") }}
+    from {{ ref('stg_salesforce_legalpad__user') }}
 ),
 
 join_opplineitems_with_opps_and_opp_owner as (

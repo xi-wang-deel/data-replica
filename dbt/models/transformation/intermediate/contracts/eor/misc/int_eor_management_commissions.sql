@@ -1,7 +1,7 @@
 -- int_eor_management_commissions.sql
 
 {{ config(
-    materialized = "view",
+    materialized = 'view',
     schema = 'contracts',
     tags = ['hourly', 'eor']
 ) }}
