@@ -1,8 +1,8 @@
 --stg_simplesat__surveys.sql
 
 {{ config(
-    materialized = "view",
-    schema = "simplesat",
+    materialized = 'view',
+    schema = 'simplesat',
     tags = ['simplesat']
 ) }}
 

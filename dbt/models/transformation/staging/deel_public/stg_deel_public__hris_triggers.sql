@@ -1,10 +1,10 @@
 -- stg_deel_public__hris_triggers.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_public",
-    unique_key = "hris_triggers_id",
-    tags = ["hourly", "hris_triggers"]
+    materialized = 'view',
+    schema = 'deel_public',
+    unique_key = 'hris_triggers_id',
+    tags = ['hourly', 'hris_triggers']
 ) }}
 
 

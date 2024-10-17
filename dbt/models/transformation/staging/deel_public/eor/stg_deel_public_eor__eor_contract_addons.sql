@@ -1,7 +1,7 @@
 -- stg_deel_public_eor__eor_contract_addons.sql
 {{ config(
-    materialized = "table",
-    schema = "deel_public",
+    materialized = 'table',
+    schema = 'deel_public',
     tags = ['hourly', 'eor']
 ) }}
 

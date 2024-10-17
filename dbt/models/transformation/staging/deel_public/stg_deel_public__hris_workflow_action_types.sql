@@ -1,9 +1,9 @@
 -- stg_model.sql
 
 {{ config(
-    materialized = "view",
-    schema = "deel_public",
-    tags = ["hourly", "transform"]
+    materialized = 'view',
+    schema = 'deel_public',
+    tags = ['hourly', 'transform']
 ) }}
 
 with final as (

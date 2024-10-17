@@ -1,9 +1,9 @@
 -- stg_outreach_email_event_stats.yml
 
 {{ config(
-    materialized = "table",
-    schema = "dbt_emails",
-    tags = ["daily", "emails"]
+    materialized = 'table',
+    schema = 'dbt_emails',
+    tags = ['daily', 'emails']
 ) }}
 
 select

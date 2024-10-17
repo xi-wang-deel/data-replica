@@ -1,9 +1,9 @@
 -- stg_sendgrid_email_event_stats.sql
 
 {{ config(
-    materialized = "table",
-    schema = "dbt_emails",
-    tags = ["daily", "emails"]
+    materialized = 'table',
+    schema = 'dbt_emails',
+    tags = ['daily', 'emails']
 ) }}
 
 select

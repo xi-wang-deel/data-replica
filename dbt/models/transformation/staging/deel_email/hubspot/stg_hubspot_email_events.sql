@@ -1,9 +1,9 @@
 -- stg_hubspot_email_events.sql
 
 {{ config(
-    materialized = "table",
-    schema = "dbt_emails",
-    tags = ["daily", "emails"]
+    materialized = 'table',
+    schema = 'dbt_emails',
+    tags = ['daily', 'emails']
 ) }}
 
 select distinct

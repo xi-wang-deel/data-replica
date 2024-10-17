@@ -1,9 +1,9 @@
 -- stg_sendgrid_campaigns.sql
 
 {{ config(
-    materialized = "table",
-    schema = "dbt_emails",
-    tags = ["daily", "emails"]
+    materialized = 'table',
+    schema = 'dbt_emails',
+    tags = ['daily', 'emails']
 ) }}
 
 select

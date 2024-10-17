@@ -1,9 +1,9 @@
 --stg_hubspot_emails.sql
 
 {{ config(
-    materialized = "table",
-    schema = "dbt_emails",
-    tags = ["daily", "emails"]
+    materialized = 'table',
+    schema = 'dbt_emails',
+    tags = ['daily', 'emails']
 ) }}
 
 with final as (

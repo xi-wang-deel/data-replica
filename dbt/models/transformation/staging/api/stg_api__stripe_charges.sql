@@ -2,8 +2,8 @@
 
 {{ config(
     materialized = 'view',
-    schema = "api_stripe",
-    tags = ["stripe_api"]
+    schema = 'api_stripe',
+    tags = ['stripe_api']
 ) }}
 
 with charges_casted as (
