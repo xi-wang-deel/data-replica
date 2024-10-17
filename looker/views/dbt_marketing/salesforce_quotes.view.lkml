@@ -172,6 +172,12 @@ view: salesforce_quotes {
     description: ""
   }
 
+  dimension: is_superseding {
+    type: yesno
+    sql: ${TABLE}.is_superseding ;;
+    description: ""
+  }
+
   dimension: quote_start_date {
     group_label: "Quote Details"
     type: date
@@ -357,6 +363,18 @@ view: salesforce_quotes {
       quote_status: "Approved, Won"
     ]
     description: "The number of approved quotes from DealHub, quote status Approved, Won"
+    drill_fields: [drill_set*]
+  }
+
+  measure: num_quotes_superseding {
+    label: "# Superseding Quotes"
+    type: count_distinct
+    sql: ${quote_id} ;;
+    filters: [
+      is_superseding: "Yes",
+      quote_status: "-Archived, -Draft"
+    ]
+    description: "The number of approved quotes from DealHub which are superseding an earlier quote (correcting its outcome)"
     drill_fields: [drill_set*]
   }
 
