@@ -60,14 +60,14 @@ view: +dim_mobility_document_types {
 
   measure: number_countries_eor {
     type: count_distinct
-    sql: case when ${country_eor_visa_supports} then ${country} end ;;
+    sql: case when ${country_eor_visa_supports} > 0 then ${country} end ;;
     drill_fields: [detail*]
     description: "Measure for the distinct number of countries that support EOR sponsored visas"
   }
 
   measure: number_countries_standalone {
     type: count_distinct
-    sql: case when ${country_standalone_visa_supports} then ${country} end ;;
+    sql: case when ${country_standalone_visa_supports} > 0 then ${country} end ;;
     drill_fields: [detail*]
     description: "Measure for the distinct number of countries that support Standalone sponsored visas"
   }

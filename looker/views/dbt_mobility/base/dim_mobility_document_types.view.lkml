@@ -91,15 +91,15 @@ view: dim_mobility_document_types {
   }
 
   dimension: country_eor_visa_supports {
-    type: yesno
+    type: number
     sql: ${TABLE}.country_eor_visa_supports ;;
-    description: "Boolean for the country supporting EOR visa sponsorship"
+    description: "Number EOR Visas the Country Supports"
   }
 
   dimension: country_standalone_visa_supports {
-    type: yesno
+    type: number
     sql: ${TABLE}.country_standalone_visa_supports ;;
-    description: "Boolean for the country supporting Standalone visa sponsorship"
+    description: "Number Standalone Visas the Country Supports"
   }
 
   dimension_group: created_at {
