@@ -5,11 +5,13 @@ import urllib.parse
 import time
 from typing import Dict
 from airflow import AirflowException
+from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
 from datetime import datetime
 from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
 from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv, write_csv_object
+from io import StringIO
 
 
 log = logging.getLogger("airflow.task")
@@ -96,7 +98,7 @@ class StripeOperator(BaseOperator):
         return
 
 
-class StripeReportsOperator(BaseOperator):
+class StripeReportsOperator(BaseOperator, SkipMixin):
     """
     This is a helper class to fetch reports from stripe.
     Reports in stripe have a 3 step process to access
@@ -105,11 +107,12 @@ class StripeReportsOperator(BaseOperator):
     - GET request to get the report data
     """
 
-    def __init__(self, report_name: str, start_date: str, end_date: str, *args, **kwargs):
+    def __init__(self, report_name: str, start_date: str, end_date: str, columns: list = None, *args, **kwargs):
         self.report_name = report_name
         self.start_date = start_date
         self.end_date = end_date
         self.table_name = self.report_name.replace(".", "_")
+        self.columns = columns
         self.base_url = "https://api.stripe.com/v1/reporting/report_runs"
         self.api_key = Secrets.get_secret("STRIPE_API_KEY")
         self.headers = {
@@ -145,6 +148,9 @@ class StripeReportsOperator(BaseOperator):
             "parameters[interval_end]": end_date,
         }
         query_string = urllib.parse.urlencode(params, safe="[]")
+        for col in self.columns:
+            query_string += f"&parameters[columns][]={col}"
+
         url = f"{self.base_url}?{query_string}"
         log.info(f"Creating report {url}")
         try:
@@ -196,17 +202,30 @@ class StripeReportsOperator(BaseOperator):
         except Exception as e:
             raise AirflowException(f"Error in creating the report: {r.json()}, {e}")
 
-        csv_header_reader = csv.reader(results.splitlines())
-        csv_headers = next(csv_header_reader)
-        csv_files = [
-            write_csv_object(
-                filename=f"{self.table_name}_delta.csv",
-                csv_data=results
+        csv_reader = csv.reader(StringIO(results))
+        try:
+            csv_headers = next(csv_reader)
+            has_data = bool(next(csv_reader, None))
+        except StopIteration:
+            csv_headers = None
+            has_data = False
+
+        if has_data:
+            csv_files = [
+                write_csv_object(
+                    filename=f"{self.table_name}_delta.csv",
+                    csv_data=results
                 )
             ]
-        log.info(csv_files)
-        s3 = S3Interface()
-        sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
-        context["ti"].xcom_push(key="sql_copy", value=sql_copy)
-        context["ti"].xcom_push(key="csv_headers", value=csv_headers)
+            log.info(csv_files)
+            s3 = S3Interface()
+            sql_copy = prep_copy_file(s3, csv_files, self.table_name, do_truncate=False)
+            context["ti"].xcom_push(key="sql_copy", value=sql_copy)
+            context["ti"].xcom_push(key="csv_headers", value=csv_headers)
+
+        else:
+            log.info("No data in report, skipping downstream tasks")
+            downstream_tasks = context["task"].get_flat_relatives(upstream=False)
+            self.skip(context["dag_run"], context["ti"].execution_date, downstream_tasks)
+
         return
