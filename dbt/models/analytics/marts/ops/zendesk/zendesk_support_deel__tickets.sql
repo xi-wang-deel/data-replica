@@ -394,7 +394,9 @@ select
     iff(submitter.role = 'admin', true, false) as is_submitter_admin,
     iff(submitter.role in ('agent', 'admin'), true, false) as is_submitter_deel,
     iff(
-        is_submitter_agent = true or is_submitter_admin and t.recipient_email is not null,
+        (is_submitter_agent = true or is_submitter_admin) --submitter is a DEEL Member
+        and t.recipient_email is not null -- Recipient must be a user to classify API-created tickets
+        and coalesce(t.tags_escalated_from_support, false) = false, -- for L2 API created tickets No escalation tag  are outbound, otherwise inbound escalated tickets
         'outbound', 'inbound'
     ) as inbound_or_outbound,
     submitter.email as submitter_email,
