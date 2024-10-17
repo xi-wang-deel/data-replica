@@ -10,7 +10,7 @@
 
 with int_golden_deel_history as (
     select *
-    from {{ ref('int_golden_deel_history') }}
+    from {{ ref('int_golden_deel_history_deduped') }}
 --     where -- below filters are defined by the Golden Deel Analytics Group
 --         total_active_contracts > 0
 --         and csm_journey = 'CSM Owned'
@@ -20,14 +20,14 @@ with int_golden_deel_history as (
 int_golden_deel_history_agg as (
     /* Note that this modeling is not specific to a business unit, we report golden deel on the organization level */
     select
-        date_trunc(month, observed_at::date) as reporting_month,
+        date_trunc(month, observed_date::date) as reporting_month,
         coalesce(organization_id::int::text, 'no_organization_attributed') as organization_id,
         avg(total_points)::int as golden_deel_points,
         max(is_golden_organization) as is_organization_golden
     from int_golden_deel_history
     where
-        observed_at::date = last_day(observed_at::date)
-        or observed_at::date = current_date() - interval '1 day'
+        observed_date::date = last_day(observed_date::date)
+        or observed_date::date = current_date() - interval '1 day'
     group by 1, 2
 ),
 

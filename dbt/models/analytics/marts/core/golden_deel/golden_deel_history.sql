@@ -1,34 +1,27 @@
 -- golden_deel_history.sql
 
 {{ config(
-    materialized = 'table',
+    materialized = 'incremental',
+    transient = false,
+    incremental_strategy='delete+insert',
+    unique_key=['golden_deel_history_id'],
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'core',
-    tags = ['daily', 'product'],
+    tags = ['daily', 'product']
 ) }}
 
-with versions as (
-    select
-        *,
-        coalesce(lead(version_date, 1) over (order by version_date), current_timestamp) as version_end_date
-    from {{ ref('inc_versions_golden_deel_history') }}
-),
-
--- Only keep records computed between valid version dates
-final as (
-    select distinct hist.*
-    from {{ ref('int_golden_deel_history') }} as hist
-        cross join versions as ver
+with final as (
+    select hist.*
+    from {{ ref('int_golden_deel_history_deduped') }} as hist
     where
-        ver.is_valid
-        and hist.observed_at between ver.version_date and ver.version_end_date
-        and hist.observed_at >= '2023-11-20'
-    -- Only keep the most recent record per day
-    qualify row_number() over (partition by hist.organization_id, hist.observed_at::date order by hist.observed_at desc) = 1
+        hist.observed_date >= '2023-11-20'
+    {% if is_incremental() %}
+        and hist.observed_date >= (select max(observed_date) from {{ this }})
+    {% endif %}
 )
 
 select
-    final.*,
+    final.* rename (unique_key as golden_deel_history_id),
 
     -- Golden Deel flag
     coalesce(final.is_golden_organization, false) = true
@@ -760,14 +753,14 @@ from final
     left join final as history_day
         on
             final.organization_id = history_day.organization_id
-            and date_trunc('day', final.observed_at) - interval '1 day' = date_trunc('day', history_day.observed_at)
+            and date_trunc('day', final.observed_date) - interval '1 day' = date_trunc('day', history_day.observed_date)
     left join final as history_week
         on
             final.organization_id = history_week.organization_id
-            and date_trunc('day', final.observed_at) - interval '1 week'
-            = date_trunc('day', history_week.observed_at)
+            and date_trunc('day', final.observed_date) - interval '1 week'
+            = date_trunc('day', history_week.observed_date)
     left join final as history_month
         on
             final.organization_id = history_month.organization_id
-            and date_trunc('day', final.observed_at) - interval '1 month'
-            = date_trunc('day', history_month.observed_at)
+            and date_trunc('day', final.observed_date) - interval '1 month'
+            = date_trunc('day', history_month.observed_date)

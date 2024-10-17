@@ -137,10 +137,10 @@ golden_deel_history as (
     select
         gd.*,
         cam.account_csm_id as sf_owner_id
-    from {{ ref('int_golden_deel_history') }} as gd
+    from {{ ref('int_golden_deel_history_deduped') }} as gd
         left join cs_assignments_monthly as cam -- move join upstream?
             on
-                date_trunc(month, gd.observed_at::date) = cam.date
+                date_trunc(month, gd.observed_date::date) = cam.date
                 and gd.organization_id = cam.organization_id
 ),
 --------------------
@@ -249,8 +249,8 @@ active_org_ranges as ( -- Union all datasets with start and end date per object
     select
         organization_id,
         sf_owner_id,
-        min(observed_at::date)::date as start_date,
-        max(observed_at::date)::date as end_date
+        min(observed_date::date)::date as start_date,
+        max(observed_date::date)::date as end_date
     from golden_deel_history
     group by 1, 2
 ),
@@ -507,13 +507,13 @@ contracts_active_agg as (
 
 golden_deel_agg as (
     select
-        date_trunc(month, observed_at::date) as date,
+        date_trunc(month, observed_date::date) as date,
         organization_id,
         sf_owner_id,
         max(is_golden_organization) as is_golden_organization,
         avg(total_points) as total_points
     from golden_deel_history
-    where (last_day(observed_at::date) = observed_at::date or current_date() = observed_at::date)
+    where (last_day(observed_date::date) = observed_date::date or current_date() = observed_date::date)
     group by 1, 2, 3
 ),
 

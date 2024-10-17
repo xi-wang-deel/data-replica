@@ -59,11 +59,10 @@ order_forms as ( -- Check the dates where each org had a valid order form in adm
 
 golden_deel as ( -- Checks if org is golden each day
     select
-        observed_at::date as reporting_date,
+        observed_date as reporting_date,
         organization_id,
-        max(is_golden_organization) as is_golden_organization
-    from {{ ref('int_golden_deel_history') }}
-    group by all
+        is_golden_organization
+    from {{ ref('int_golden_deel_history_deduped') }}
 ),
 
 daily_csm_owner as (

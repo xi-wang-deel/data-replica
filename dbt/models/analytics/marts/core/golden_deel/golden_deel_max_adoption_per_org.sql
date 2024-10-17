@@ -61,14 +61,14 @@ with final as (
         max(coalesce(gdh.engagement_points, 0)) as max_engagement_points,
 
         -- first adoption dates
-        min(case when gdh.deel_hr_usage_level = 'adopted' and gd.deel_hr_usage_level = 'adopted' then gdh.observed_at::date end)
+        min(case when gdh.deel_hr_usage_level = 'adopted' and gd.deel_hr_usage_level = 'adopted' then gdh.observed_date::date end)
             as deel_hr_first_adoption_date
 
 
-    from {{ ref('int_golden_deel_history') }} as gdh
+    from {{ ref('int_golden_deel_history_deduped') }} as gdh
         left join {{ ref('int_golden_deel') }} as gd on gdh.organization_id = gd.organization_id
     where
-        gdh.observed_at >= '2023-11-20'
+        gdh.observed_date >= '2023-11-20'
         and (gdh.is_organization_churned = false or gdh.is_organization_churned is null) -- org wasn't churned throughout Golden Deel existence
         and gdh.total_active_contracts > 0  -- org had at least 1 active contract throughout Golden Deel existence
     group by 1
