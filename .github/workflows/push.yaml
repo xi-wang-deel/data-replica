@@ -53,7 +53,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ env.DATA_PROD_DOPPLER_GITHUB_AUTH_TOKEN }}
         run: |
-          GITHUB_PULL_REQUEST=$(echo "${{ github.event.head_commit.message }}" | awk -F"[\#)]" '{print $2}')
+          GITHUB_PULL_REQUEST=$(echo "${{ github.event.head_commit.message }}" | awk -F '[#()]' '{for(i=1;i<=NF;i++) if($i ~ /^[0-9]+$/) print $i}')
           echo "GITHUB_PULL_REQUEST=$GITHUB_PULL_REQUEST" >> $GITHUB_ENV
 
       - name: Get changed files

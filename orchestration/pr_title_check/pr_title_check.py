@@ -27,6 +27,7 @@ def validate_pr_title(title):
     """
     regex = r'^[a-z]+:\s[A-Z]+-\d+\s\w*'
     allowed_prefixes = ['feat:', 'fix:', 'refactor:', 'docs:', 'style:', 'test:', 'chore:']
+    not_allowed_characters = ["(", ")", "#"]
     min_length = 17
 
     errors = []
@@ -46,6 +47,13 @@ def validate_pr_title(title):
     if len(title) < min_length:
         errors.append(f"PR title length is invalid. Length must be greater than {min_length} characters.")
 
+    # Check not allowed not_allowed_characters
+    if any(character in title for character in not_allowed_characters):
+        errors.append(
+            'PR title is invalid. The PR title can not contain the'
+            f'following characters {not_allowed_characters}'
+        )
+
     error_message = ""
 
     if errors:
@@ -54,7 +62,8 @@ def validate_pr_title(title):
             "A space must separate the prefix from the next part of the title",
             "The next part must start with uppercase letters, followed by a hyphen and digits (e.g., 'DP-123')",
             "There should be a space after the ticket number, followed by a description",
-            f"Titles must be greater than {min_length} characters."
+            f"Titles must be greater than {min_length} characters.",
+            f"Title must not contain reserved characters ({not_allowed_characters})"
         ]
         rules_message = "\n".join(f"- {rule}" for rule in rules)
         error_message += (

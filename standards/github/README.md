@@ -65,6 +65,10 @@ PR Title Format: `<prefix>: <JIRA-ticket-number> <summary>`
 * A brief summary should follow the ticket number. 
 * The PR title should be greater than 17 characters.
 
+Reserved Characters:
+The PR title must not contain the following reserved characters [ `(` , `)`, `#` ], these characters
+are used on CI/CD automation, and you'll not be able to merge PRs containing these characters.
+
 A valid example is `feat: DP-748 Add PR title validator`
 
 <details>
