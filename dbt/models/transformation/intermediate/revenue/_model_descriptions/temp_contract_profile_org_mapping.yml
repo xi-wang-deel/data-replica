@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: temp_contract_profile_org_mapping
+    config:
+      group: revenue
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

@@ -1,6 +1,7 @@
 {{ config(
     schema = 'marketing',
-    materialized = "table"
+    materialized = "table",
+    enabled = false
 ) }}
 
 with base_sessions as (

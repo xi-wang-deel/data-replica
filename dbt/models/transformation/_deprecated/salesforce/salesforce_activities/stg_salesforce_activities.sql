@@ -4,7 +4,8 @@
     schema = 'salesforce',
     tags = ['salesforce'],
     unique_key = 'unique_activity_key',
-    on_schema_change='append_new_columns'
+    on_schema_change='append_new_columns',
+    enabled = false
 ) }}
 
 with events_input as (

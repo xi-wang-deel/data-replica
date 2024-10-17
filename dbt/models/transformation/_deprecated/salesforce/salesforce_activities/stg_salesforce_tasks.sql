@@ -4,7 +4,8 @@
     schema = 'salesforce',
     tags = ['salesforce'],
     unique_key = 'task_id',
-    on_schema_change='sync_all_columns'
+    on_schema_change='sync_all_columns',
+    enabled = false
 ) }}
 
 select
