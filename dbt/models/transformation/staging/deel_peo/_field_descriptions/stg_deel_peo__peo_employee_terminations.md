@@ -55,3 +55,63 @@ Timestamp when PEO Termination was created
 {% docs stg_deel_peo__peo_employee_terminations__updated_at %}
 Timestamp when PEO Termination was updated
 {% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__custom_termination_reason_id %}
+ID from the custom organization termination reason.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__deel_termination_reason_id %}
+ID of the termination reason table (stg_deel_public__termination_reasons)
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__severance_document_id %}
+The severance document id.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__considerations %}
+Extra considerations regarding the termination to be used by Operations team.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__employee_email %}
+Personal employee email
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__has_severance %}
+If the employee must receive severance.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__missing_hours_from_cycle %}
+Hours the employee has not completed from final payment cycle.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__payment_method %}
+The employee payment method
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__severance_amount %}
+The severance amount if exists.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__termination_impact %}
+The termination impact.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__time_off_unused_days %}
+Confirmed employee unused hours for Time Off.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__time_off_used_days %}
+Confirmed employee used hours for Time Off.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__time_off_vacation_days_policy %}
+Policy for employee yearly vacation days.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__final_payment_date %}
+The date in which the employee will be paid the final sum.
+{% enddocs %}
+
+{% docs stg_deel_peo__peo_employee_terminations__termination_reason %}
+The employee termination reason
+{% enddocs %}
