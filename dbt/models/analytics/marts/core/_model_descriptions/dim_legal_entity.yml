@@ -172,3 +172,27 @@ models:
       - name: alviere_status_reason
         description: |
           {{ doc("stg_deel_fin_account_factory__accounts__status_reason") }}
+
+      - name: first_gp_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_gp_cycle_start_date") }}
+
+      - name: first_gp_regular_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_gp_regular_cycle_start_date") }}
+
+      - name: first_eor_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_eor_cycle_start_date") }}
+
+      - name: first_eor_regular_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_eor_regular_cycle_start_date") }}
+
+      - name: first_peo_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_peo_cycle_start_date") }}
+
+      - name: first_peo_regular_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_peo_regular_cycle_start_date") }}

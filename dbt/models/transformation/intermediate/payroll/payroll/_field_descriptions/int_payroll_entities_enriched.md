@@ -41,3 +41,26 @@ Date on which the USP (embedded) payroll was activated for the entity. This is t
 If the timestamp is not present in the vendor mapping history table, the USP enablement date will be the first payroll setting created for the entity
 {% enddocs %}
 
+{% docs int_payroll_entities_enriched__first_gp_cycle_start_date %}
+First cycle start date for GP payroll cycles regardless of the type of payroll (regular, off cycle, etc...)
+{% enddocs %}
+
+{% docs int_payroll_entities_enriched__first_gp_regular_cycle_start_date %}
+First cycle start date for GP REGULAR payroll cycles
+{% enddocs %}
+
+{% docs int_payroll_entities_enriched__first_eor_cycle_start_date %}
+First cycle start date for EOR payroll cycles regardless of the type of payroll (regular, off cycle, etc...)
+{% enddocs %}
+
+{% docs int_payroll_entities_enriched__first_eor_regular_cycle_start_date %}
+First cycle start date for EOR REGULAR payroll cycles
+{% enddocs %}
+
+{% docs int_payroll_entities_enriched__first_peo_cycle_start_date %}
+First cycle start date for PEO payroll cycles regardless of the type of payroll (regular, off cycle, etc...)
+{% enddocs %}
+
+{% docs int_payroll_entities_enriched__first_peo_regular_cycle_start_date %}
+First cycle start date for PEO REGULAR payroll cycles
+{% enddocs %}

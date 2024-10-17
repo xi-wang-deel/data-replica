@@ -11,6 +11,13 @@
 
 --TODO: move logic from dim_gp_entities_historical to this model
 
+-- return all the experience types, aka the type of payroll
+{% set experience_types = dbt_utils.get_column_values(
+    table=ref('int_payroll_events'),
+    where="experience_type in ('GP', 'EOR', 'PEO')",
+    column='experience_type')
+%}
+
 with payroll_settings_aggregated_to_entity as (
     select
         payroll_legal_entity_id::varchar as payroll_legal_entity_id,
@@ -61,6 +68,19 @@ usp_enablement as (
     where settings.usp_setting_created_at is not null
 ),
 
+first_payroll_cycle as (
+    select
+        payroll_legal_entity_id,
+        {% for et in experience_types %}
+            min(iff(experience_type = '{{ et }}', cycle_start_date, null)) as first_{{ et | lower() }}_cycle_start_date,
+            min(iff(experience_type = '{{ et }}' and payroll_event_type = 'REGULAR', cycle_start_date, null))
+                as first_{{ et | lower() }}_regular_cycle_start_date
+        {% if not loop.last %}, {% endif %}
+        {% endfor %}
+    from {{ ref('int_payroll_events') }}
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -77,6 +97,10 @@ final as (
         -- Booleans
 
         -- Dates
+        {% for experience_type in experience_types %}
+            first_{{ experience_type | lower() }}_cycle_start_date,
+            first_{{ experience_type | lower() }}_regular_cycle_start_date,
+        {% endfor %}
 
         -- Timestamps
         ps.first_payroll_setting_created_at,
@@ -90,6 +114,8 @@ final as (
             on ps.payroll_legal_entity_id = le.legal_entity_id
         left join usp_enablement as usp
             on ps.payroll_legal_entity_id = usp.payroll_legal_entity_id
+        left join first_payroll_cycle as fpc
+            on ps.payroll_legal_entity_id = fpc.payroll_legal_entity_id
 )
 
 select *

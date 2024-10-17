@@ -4,25 +4,27 @@
     tags = ['weekly']
 ) }}
 
-with marketing_channels as (
-    select
-        accounts.organization_id,
-        min_by(
-            attribution.touched_at,
-            attribution.utm_source || ' / ' || attribution.utm_medium
-        ) as marketing_channel_first,
-        max_by(
-            attribution.touched_at,
-            attribution.utm_source || ' / ' || attribution.utm_medium
-        ) as marketing_channel_last
-    from
-        {{ ref('int_attribution') }} as attribution
-        inner join {{ ref('salesforce_opportunities') }} as opps
-            on attribution.opportunity_id = opps.opportunity_id
-        inner join {{ ref('salesforce_accounts') }} as accounts
-            on opps.account_id = accounts.account_id
-    group by 1
-),
+with
+
+-- marketing_channels as (
+--     select
+--         accounts.organization_id,
+--         min_by(
+--             attribution.touched_at,
+--             attribution.utm_source || ' / ' || attribution.utm_medium
+--         ) as marketing_channel_first,
+--         max_by(
+--             attribution.touched_at,
+--             attribution.utm_source || ' / ' || attribution.utm_medium
+--         ) as marketing_channel_last
+--     from
+--         {{ ref('int_attribution') }} as attribution
+--         inner join {{ ref('salesforce_opportunities') }} as opps
+--             on attribution.opportunity_id = opps.opportunity_id
+--         inner join {{ ref('salesforce_accounts') }} as accounts
+--             on opps.account_id = accounts.account_id
+--     group by 1
+-- ),
 
 organizations as (
     select
@@ -54,14 +56,15 @@ organizations as (
         dim_org.company_size_segment,
         dim_org.company_segment,
         dim_org.account_csm_segment,
-        dim_org.industry,
-        mc.marketing_channel_first,
-        mc.marketing_channel_last,
-        mc.marketing_channel_first = mc.marketing_channel_last as is_first_last_marketing_channel_same
+        dim_org.industry
+
+    --         mc.marketing_channel_first,
+    --         mc.marketing_channel_last,
+    --         mc.marketing_channel_first = mc.marketing_channel_last as is_first_last_marketing_channel_same
     from
         {{ ref('dim_organization') }} as dim_org
-        left join marketing_channels as mc
-            on dim_org.organization_id = mc.organization_id
+--         left join marketing_channels as mc
+--             on dim_org.organization_id = mc.organization_id
 ),
 
 onboarding_details as (
@@ -247,9 +250,9 @@ select
     o.company_segment,
     o.account_csm_segment,
     o.industry,
-    o.marketing_channel_first,
-    o.marketing_channel_last,
-    o.is_first_last_marketing_channel_same,
+    --     o.marketing_channel_first,
+    --     o.marketing_channel_last,
+    --     o.is_first_last_marketing_channel_same,
     od.days_in_onboarding,
     od.is_signed_up_to_deel,
     od.has_company_details_provided,

@@ -61,6 +61,12 @@ with final as (
         updated_at,
         deleted_at,
         gp_customer_deliverables_enabled_at,
+        first_gp_cycle_start_date,
+        first_gp_regular_cycle_start_date,
+        first_eor_cycle_start_date,
+        first_eor_regular_cycle_start_date,
+        first_peo_cycle_start_date,
+        first_peo_regular_cycle_start_date,
 
         first_eor_msa_signed_at,
         first_peo_csa_signed_at,

@@ -51,3 +51,27 @@ models:
       - name: usp_enabled_at
         description: |
           {{ doc("int_payroll_entities_enriched__usp_enabled_at") }}
+
+      - name: first_gp_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_gp_cycle_start_date") }}
+
+      - name: first_gp_regular_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_gp_regular_cycle_start_date") }}
+
+      - name: first_eor_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_eor_cycle_start_date") }}
+
+      - name: first_eor_regular_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_eor_regular_cycle_start_date") }}
+
+      - name: first_peo_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_peo_cycle_start_date") }}
+
+      - name: first_peo_regular_cycle_start_date
+        description: |
+          {{ doc("int_payroll_entities_enriched__first_peo_regular_cycle_start_date") }}          

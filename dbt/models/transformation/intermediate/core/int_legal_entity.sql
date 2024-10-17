@@ -87,6 +87,18 @@ deel_fin_account_factory_accounts_deduped as (
     qualify row_number() over (partition by legal_entity_id order by status asc) = 1 --TODO: hotfix to unblock dag. ticket for real fix: https://letsdeel.atlassian.net/browse/DTP-297
 ),
 
+payroll_entity as (
+    select
+        payroll_legal_entity_id,
+        first_gp_cycle_start_date,
+        first_gp_regular_cycle_start_date,
+        first_eor_cycle_start_date,
+        first_eor_regular_cycle_start_date,
+        first_peo_cycle_start_date,
+        first_peo_regular_cycle_start_date
+    from {{ ref('int_payroll_entities_enriched') }}
+),
+
 final as (
     select
         -- IDs
@@ -143,6 +155,17 @@ final as (
         le.deleted_at,
         gp_doc.created_at as gp_customer_deliverables_enabled_at,
 
+        /*
+            Payroll data at entity level
+            One entity could have more than one payroll type (payroll settings)
+        */
+        payroll_entity.first_gp_cycle_start_date,
+        payroll_entity.first_gp_regular_cycle_start_date,
+        payroll_entity.first_eor_cycle_start_date,
+        payroll_entity.first_eor_regular_cycle_start_date,
+        payroll_entity.first_peo_cycle_start_date,
+        payroll_entity.first_peo_regular_cycle_start_date,
+
         msa.first_eor_msa_signed_at,
         csa.first_peo_csa_signed_at,
 
@@ -176,6 +199,8 @@ final as (
             on le.organization_id = ue.last_organization_id
         left join first_peo_prospect_per_org as pp
             on le.organization_id = pp.organization_id
+        left join payroll_entity
+            on le.legal_entity_id = payroll_entity.payroll_legal_entity_id
 )
 
 select *
