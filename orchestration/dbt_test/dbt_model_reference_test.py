@@ -61,7 +61,7 @@ def dbt_model_reference_test(changed_files: list, is_ci: bool):
         "analytics": ["transformation", "analytics"],
         "outbound_integrations": ["outbound_integrations", "analytics", "transformation"],
         "data_science": ["data_science", "analytics", "transformation"],
-        "people_analytics": ["people_analytics", "analytics", "transformation"],
+        "people_analytics": ["people_analytics", "analytics", "transformation", "raw"],
     }
     invalid_model_db_referencing_map = {
         # the key is the dbt folder and the value is a list of all DBs model in the folder cannot ref

@@ -1,0 +1,7 @@
+version: 2
+
+sources:
+  - name: slack_api
+    database: RAW
+    tables:
+      - name: analytics_members

@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: stg_slack_deel__analytics_members
+    config:
+      group: people
+    description: |
+      Table with daily summary about how many messages, files, reactions were sent in an user level.
+      Also brings information about activeness in different devices. 
+      Each row is a day of activity per user.
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: slack_user_id
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__slack_user_id") }}
+
+      - name: slack_enterprise_id
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__slack_enterprise_id") }}
+
+      - name: slack_team_id
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__slack_team_id") }}
+
+      - name: work_email
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__work_email") }}
+
+      - name: channel_messages_posted_count
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__channel_messages_posted_count") }}
+
+      - name: files_added_count
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__files_added_count") }}
+
+      - name: messages_posted_count
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__messages_posted_count") }}
+
+      - name: reactions_added_count
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__reactions_added_count") }}
+
+      - name: search_count
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__search_count") }}
+
+      - name: slack_calls_count
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__slack_calls_count") }}
+
+      - name: slack_huddles_count
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__slack_huddles_count") }}
+
+      - name: total_calls_count
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__total_calls_count") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__is_active") }}
+
+      - name: is_active_android
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__is_active_android") }}
+
+      - name: is_active_apps
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__is_active_apps") }}
+
+      - name: is_active_desktop
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__is_active_desktop") }}
+
+      - name: is_active_ios
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__is_active_ios") }}
+
+      - name: is_active_slack_connect
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__is_active_slack_connect") }}
+
+      - name: is_active_workflows
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__is_active_workflows") }}
+
+      - name: is_billable_seat
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__is_billable_seat") }}
+
+      - name: is_guest
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__is_guest") }}
+
+      - name: date
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__date") }}
+
+      - name: user_claimed_at
+        description: |
+          {{ doc("stg_slack_deel__analytics_members__user_claimed_at") }}

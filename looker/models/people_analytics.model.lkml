@@ -74,3 +74,10 @@ explore: dim_department_lookup {
   description: ""
 
 }
+
+explore: fact_slack_users_analytics_weekly {
+  label: "Slack Analytics Deelers"
+  view_label: "Slack Weekly Activity"
+  description: "This explore contains data about Deelers regarding their weekly activities on Slack"
+
+}
