@@ -95,3 +95,15 @@ Reference to migrated EOR adjustment id.
 {% docs stg_deel_adjustments__adjustments__adjustment_request_oid %}
 Unique public uuid identifier.
 {% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__adjustment_type %}
+Adjustment type. Reference to the system name of the payroll report column.
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__country %}
+Country for which the adjustment was created.
+{% enddocs %}
+
+{% docs stg_deel_adjustments__adjustments__on_demand_payroll_id %}
+Id of ODP the adjustment belongs. Reference to one_demand_payroll.id
+{% enddocs %}

@@ -29,8 +29,14 @@ final as (
         a.adjustments_id,
         a.contract_oid,
         a.organization_id,
-
+        a.integration_id,
+        a.reviewer_profile_id,
+        a.adjuster_profile_id,
+        a.on_demand_payroll_id,
+        a.last_verified_by_user_id,
+        a.review_id,
         -- Strings
+        a.integration_name,
         a.contract_type,
         a.adjustment_status,
         a.adjustment_title,
@@ -39,17 +45,31 @@ final as (
         a.category_group_label,
         c.name as worker_name,
         o.extracted_legal_company_name as legal_company_name,
+        a.adjustment_type,
+        a.country,
+        a.payroll_verification_status,
+        a.last_verification_reason,
+        a.last_verification_description,
+        a.last_verification_escalation_reason,
+        a.last_verification_escalation_description,
+        a.last_verifier_email,
+        a.last_verification_status,
+        a.decline_reason,
+        a.review_status,
+        a.review_reason,
         -- Numerics
         a.adjustment_amount,
-
+        a.adjustment_amount_usd,
         -- Booleans
-
+        a.is_last_verification_done_by_ai,
         -- Dates
 
         -- Timestamps
         a.created_at,
         a.updated_at,
-        a.adjustment_at
+        a.adjustment_at,
+        a.last_verified_at,
+        a.reviewed_at
 
         -- Semi structured data
     from adjustments as a

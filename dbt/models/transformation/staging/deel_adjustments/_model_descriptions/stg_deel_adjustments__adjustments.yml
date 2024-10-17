@@ -107,3 +107,14 @@ models:
         description: |
           {{ doc("stg_deel_adjustments__adjustments__adjustment_request_oid") }}
           
+      - name: adjustment_type
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__adjustment_type") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__country") }}
+
+      - name: on_demand_payroll_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__on_demand_payroll_id") }}

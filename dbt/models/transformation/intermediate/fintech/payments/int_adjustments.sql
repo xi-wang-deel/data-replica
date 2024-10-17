@@ -35,6 +35,38 @@ organizations as (
     select * from {{ ref('int_contracts') }}
 ),
 
+reviews as (
+    select * from {{ ref('stg_deel_adjustments__reviews') }}
+),
+
+last_verification as (
+    select
+        b.adjustment_id,
+        b.status as last_verification_status,
+        b.reviewed_at as last_verified_at,
+        b.reviewed_user_id as last_verified_by_user_id,
+        b.is_reviewed_by_ai as is_last_verification_done_by_ai,
+        b.reason as last_verification_reason,
+        b.description as last_verification_description,
+        b.reason as last_verification_escalation_reason,
+        b.description as last_verification_escalation_description,
+        u.email as last_verifier_email
+    from
+        {{ ref('stg_deel_adjustments__payroll_verification_details') }} as b
+        left join {{ ref('stg_deel_public__profile') }} as u
+            on b.reviewed_user_id = u.profile_id
+    qualify row_number() over (partition by b.adjustment_id order by b.reviewed_at desc) = 1
+),
+
+forex as (
+    select
+        conversion_date,
+        from_currency,
+        to_currency,
+        fx_rate
+    from {{ ref('int_forex') }}
+),
+
 -- Joining adjustment components together
 final as (
     select
@@ -47,7 +79,13 @@ final as (
         ac.adjustment_category_group_id,
         o.organization_id,
         pe.payroll_event_adjustment_id,
+        a.integration_id,
+        reviews.reviewer_profile_id,
+        a.on_demand_payroll_id,
+        lv.last_verified_by_user_id,
+        reviews.review_id,
         -- Strings
+        a.integration_name,
         a.contract_type,
         a.adjustment_status,
         a.adjustment_title,
@@ -55,17 +93,32 @@ final as (
         a.original_currency,
         ac.adjustment_category_label,
         cg.category_group_label,
+        a.adjustment_type,
+        a.country,
+        a.payroll_verification_status,
+        lv.last_verification_reason,
+        lv.last_verification_description,
+        lv.last_verification_escalation_reason,
+        lv.last_verification_escalation_description,
+        lv.last_verifier_email,
+        lv.last_verification_status,
+        case when a.adjustment_status = 'DENIED' then reviews.reason end as decline_reason,
+        reviews.status as review_status,
+        reviews.reason as review_reason,
+
         -- Numerics
         a.adjustment_amount,
-
+        a.adjustment_amount / forex.fx_rate as adjustment_amount_usd,
         -- Booleans
-
+        lv.is_last_verification_done_by_ai,
         -- Dates
 
         -- Timestamps
         a.created_at,
         a.updated_at,
-        a.adjustment_at
+        a.adjustment_at,
+        lv.last_verified_at,
+        reviews.created_at as reviewed_at
 
         -- Semi structured data
     from adjustments as a
@@ -79,8 +132,18 @@ final as (
             on a.contract_oid = o.contract_oid
         left join test_profiles as t
             on a.adjuster_profile_id = t.test_profile_id
+        left join reviews as reviews
+            on a.adjustments_id = reviews.adjustment_id
+        left join last_verification as lv
+            on a.adjustments_id = lv.adjustment_id
+        left join forex
+            on
+                a.original_currency = forex.to_currency
+                and forex.conversion_date = a.created_at::date
     -- filter out test profiles
     where t.test_profile_id is null
+    qualify row_number() over (partition by a.adjustments_id order by reviews.created_at desc) = 1 -- choose latest reviewer when more than 1
+
 )
 
 select * from final

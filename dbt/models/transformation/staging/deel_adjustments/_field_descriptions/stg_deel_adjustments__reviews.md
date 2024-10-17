@@ -11,6 +11,7 @@ Sequential primary key for the table.
 
 {% docs stg_deel_adjustments__reviews__reviewer_profile_id %}
 Id of user profile that created this review. External reference to public.profile.id.
+In many cases we have more than one reviewer per adjustment ID. This means in our join to adjustments X reviews, we take the latest review record
 {% enddocs %}
 
 {% docs stg_deel_adjustments__reviews__reason %}

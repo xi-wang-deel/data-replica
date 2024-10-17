@@ -67,3 +67,91 @@ models:
       - name: updated_at
         description: |
           {{ doc("unified_adjustments__updated_at") }}
+
+      - name: integration_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__integration_id") }}
+
+      - name: integration_name
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__integration_name") }}
+
+      - name: reviewer_profile_id
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__reviewer_profile_id") }}
+
+      - name: adjuster_profile_id
+        description: |
+          {{ doc("int_adjustments__adjuster_profile_id") }}
+
+      - name: adjustment_type
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__adjustment_type") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__country") }}
+
+      - name: payroll_verification_status
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__payroll_verification_status") }}
+
+      - name: on_demand_payroll_id
+        description: |
+          {{ doc("stg_deel_adjustments__adjustments__on_demand_payroll_id") }}
+
+      - name: is_last_verification_done_by_ai
+        description: |
+          {{ doc("int_adjustments__is_last_verification_done_by_ai") }}
+
+      - name: last_verification_description
+        description: |
+          {{ doc("int_adjustments__last_verification_description") }}
+
+      - name: last_verification_escalation_description
+        description: |
+          {{ doc("int_adjustments__last_verification_escalation_description") }}
+
+      - name: last_verification_escalation_reason
+        description: |
+          {{ doc("int_adjustments__last_verification_escalation_reason") }}
+
+      - name: last_verification_reason
+        description: |
+          {{ doc("int_adjustments__last_verification_reason") }}
+
+      - name: last_verification_status
+        description: |
+          {{ doc("int_adjustments__last_verification_status") }}
+
+      - name: last_verifier_email
+        description: |
+          {{ doc("int_adjustments__last_verifier_email") }}
+
+      - name: last_verified_at
+        description: |
+          {{ doc("int_adjustments__last_verified_at") }}
+
+      - name: last_verified_by_user_id
+        description: |
+          {{ doc("int_adjustments__last_verified_by_user_id") }}
+
+      - name: adjustment_amount_usd
+        description: |
+          {{ doc("int_adjustments__amount_usd") }}
+
+      - name: review_id
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__id") }}
+
+      - name: review_status
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__status") }}
+
+      - name: review_reason
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__reason") }}
+
+      - name: reviewed_at
+        description: |
+          {{ doc("stg_deel_adjustments__reviews__created_at") }}

@@ -34,6 +34,7 @@ with final as (
         vendor_name,
         integration_name,
         payroll_verification_status,
+        country,
         -- Numerics
         original_currency_amount
             as adjustment_amount,
