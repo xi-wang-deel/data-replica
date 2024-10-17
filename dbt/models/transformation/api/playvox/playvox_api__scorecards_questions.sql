@@ -1,10 +1,10 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    schema = "playvox",
-    tags = ["playvox"],
-    unique_key = "scorecard_question_key",
-    on_schema_change = "append_new_columns"
+    schema = 'playvox',
+    tags = ['playvox'],
+    unique_key = 'scorecard_question_key',
+    on_schema_change = 'append_new_columns'
 ) }}
 
 select distinct

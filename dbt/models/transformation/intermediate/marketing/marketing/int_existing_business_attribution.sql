@@ -1,9 +1,9 @@
 -- int_existing_business_attribution
 
 {{ config(
-    schema = "marketing",
-    materialized = "table",
-    tags = ["salesforce"]
+    schema = 'marketing',
+    materialized = 'table',
+    tags = ['salesforce']
 ) }}
 
 -- Import Salesforce models

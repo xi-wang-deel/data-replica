@@ -1,9 +1,9 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    schema = "api_typeform",
-    tags = ["typeform"],
-    unique_key = "unique_record_id",
+    schema = 'api_typeform',
+    tags = ['typeform'],
+    unique_key = 'unique_record_id',
     on_schema_change='append_new_columns',
     full_refresh = false
 ) }}

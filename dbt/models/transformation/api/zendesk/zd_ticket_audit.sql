@@ -1,9 +1,9 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    schema = "api_zendesk",
-    tags = ["zendesk_api_audits"],
-    unique_key = "audit_key",
+    schema = 'api_zendesk',
+    tags = ['zendesk_api_audits'],
+    unique_key = 'audit_key',
 ) }}
 
 select

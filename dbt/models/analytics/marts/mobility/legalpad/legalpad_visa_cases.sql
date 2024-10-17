@@ -88,7 +88,7 @@ with cases as (
         rfe_case,
         sf_case_id,
         stage_order
-    from {{ ref("int_salesforce_legalpad_cases") }}
+    from {{ ref('int_salesforce_legalpad_cases') }}
 )
 
 select * from cases

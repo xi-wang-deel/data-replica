@@ -1,8 +1,8 @@
 {{ config(
-    materialized = "table",
-    unique_key = "profile_id",
-    schema = "machine_learning",
-    tags = ["twice_a_day"]
+    materialized = 'table',
+    unique_key = 'profile_id',
+    schema = 'machine_learning',
+    tags = ['twice_a_day']
 ) }}
 
 with attackers_ids as (

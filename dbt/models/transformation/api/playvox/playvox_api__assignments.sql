@@ -1,10 +1,10 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    schema = "playvox",
-    tags = ["playvox"],
-    unique_key = "workload_key",
-    on_schema_change = "append_new_columns"
+    schema = 'playvox',
+    tags = ['playvox'],
+    unique_key = 'workload_key',
+    on_schema_change = 'append_new_columns'
 ) }}
 
 -- Force dbt to run dims first

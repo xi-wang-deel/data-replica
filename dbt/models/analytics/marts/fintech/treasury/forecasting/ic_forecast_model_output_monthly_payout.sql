@@ -60,7 +60,7 @@ with final as (
         -- Semi-structured data
 
     from
-        {{ ref("stg_deel_treasury__ic_forecast_model_output_monthly_payout") }}
+        {{ ref('stg_deel_treasury__ic_forecast_model_output_monthly_payout') }}
 )
 
 select *

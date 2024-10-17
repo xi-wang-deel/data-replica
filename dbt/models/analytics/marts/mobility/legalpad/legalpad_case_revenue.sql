@@ -26,7 +26,7 @@ with case_revenue as (
         case_create_date,
         contribution_date,
         service_price_contribution
-    from {{ ref("int_salesforce_legalpad_revenue_per_case") }}
+    from {{ ref('int_salesforce_legalpad_revenue_per_case') }}
 )
 
 select *

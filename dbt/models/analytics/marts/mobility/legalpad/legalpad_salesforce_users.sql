@@ -31,7 +31,7 @@ with salesforce_users as (
         last_login_date,
         created_date
     from
-        {{ ref("stg_salesforce_legalpad__user") }}
+        {{ ref('stg_salesforce_legalpad__user') }}
 )
 
 select *

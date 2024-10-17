@@ -97,7 +97,7 @@ with final as (
         self_reported_visa_expiry_date,
         most_recent_lp_an_expiry_date_niv
     from
-        {{ ref("stg_salesforce_legalpad__contact") }}
+        {{ ref('stg_salesforce_legalpad__contact') }}
 )
 
 select *

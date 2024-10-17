@@ -30,7 +30,7 @@ with opportunities_products as (
         pricebook_product_id,
         opplineitem_created_date
     from
-        {{ ref("int_salesforce_legalpad_opportunities_with_product_line_items") }}
+        {{ ref('int_salesforce_legalpad_opportunities_with_product_line_items') }}
 )
 
 select *

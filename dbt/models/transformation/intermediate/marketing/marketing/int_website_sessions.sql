@@ -1,8 +1,8 @@
 -- int_website_sessions.sql
 {{ config(
     schema = 'marketing',
-    materialized = "view",
-    tags = ["salesforce"]
+    materialized = 'view',
+    tags = ['salesforce']
 ) }}
 
 with amplitude_sessions as (

@@ -86,18 +86,18 @@ final as (
             when legal_entity_document_requirements_applicable_stage = upper('anytime') then null
         end as was_uploaded_in_time
 
-    from {{ ref("stg_deel_public__legal_entities") }} as le
-        inner join {{ ref("stg_deel_public__legal_entity_document_submissions") }} as leds
+    from {{ ref('stg_deel_public__legal_entities') }} as le
+        inner join {{ ref('stg_deel_public__legal_entity_document_submissions') }} as leds
             on le.legal_entity_id = leds.legal_entity_id
-        left join {{ ref("stg_deel_public__legal_entity_document_requirements") }} as ledr
+        left join {{ ref('stg_deel_public__legal_entity_document_requirements') }} as ledr
             on leds.legal_entity_document_requirement_id = ledr.legal_entity_document_requirements_id
-        left join {{ ref("stg_deel_public__legal_entity_document_requirement_checks") }} as ledrc
+        left join {{ ref('stg_deel_public__legal_entity_document_requirement_checks') }} as ledrc
             on ledr.legal_entity_document_requirements_id = ledrc.legal_entity_document_requirement_id
-        left join {{ ref("stg_deel_public__legal_entity_document_requirement_locations") }} as ledrl
+        left join {{ ref('stg_deel_public__legal_entity_document_requirement_locations') }} as ledrl
             on ledr.legal_entity_document_requirements_id = ledrl.legal_entity_document_requirement_id
-        left join {{ ref("stg_deel_public__legal_entity_document_submission_checks") }} as ledsc
+        left join {{ ref('stg_deel_public__legal_entity_document_submission_checks') }} as ledsc
             on leds.legal_entity_document_submissions_id = ledsc.legal_entity_document_submission_id
-        left join {{ ref("stg_deel_public__legal_entity_document_submission_files") }} as ledsf
+        left join {{ ref('stg_deel_public__legal_entity_document_submission_files') }} as ledsf
             on leds.legal_entity_document_submissions_id = ledsf.legal_entity_document_submission_id
         left join first_payroll as fp
             on le.legal_entity_id = fp.payroll_legal_entity_id

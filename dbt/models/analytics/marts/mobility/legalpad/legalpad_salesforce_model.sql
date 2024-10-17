@@ -15,7 +15,7 @@ with upsell_check as (
         opportunity_id,
         rank() over (partition by account_id order by close_date asc) as deal_num,
         deal_num > 1 as is_upsell_deal
-    from {{ ref("stg_salesforce_legalpad__opportunity") }}
+    from {{ ref('stg_salesforce_legalpad__opportunity') }}
     where stage_name = 'Closed Won'
 ),
 
@@ -112,10 +112,10 @@ salesforce_model as (
         a.billing_state,
         a.billing_country
     from
-        {{ ref("stg_salesforce_legalpad__lead") }} as l
-        full outer join {{ ref("stg_salesforce_legalpad__opportunity") }} as o
+        {{ ref('stg_salesforce_legalpad__lead') }} as l
+        full outer join {{ ref('stg_salesforce_legalpad__opportunity') }} as o
             on l.converted_opportunity_id = o.opportunity_id
-        left join {{ ref("stg_salesforce_legalpad__account") }} as a
+        left join {{ ref('stg_salesforce_legalpad__account') }} as a
             on a.account_id = coalesce(o.account_id, l.converted_account_id)
         left join upsell_check as uc
             on o.opportunity_id = uc.opportunity_id

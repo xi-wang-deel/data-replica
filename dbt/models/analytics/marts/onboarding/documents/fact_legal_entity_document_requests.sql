@@ -27,8 +27,8 @@ with final as (
         document_requests.submitted_at,
         document_requests.created_at,
         document_requests.updated_at
-    from {{ ref("stg_deel_external_data__legal_entity_document_requests") }} as document_requests
-        left join {{ ref("stg_deel_public__legal_entity_document_requirements") }} as document_requirements
+    from {{ ref('stg_deel_external_data__legal_entity_document_requests') }} as document_requests
+        left join {{ ref('stg_deel_public__legal_entity_document_requirements') }} as document_requirements
             on document_requests.legal_entity_document_requirement_id = document_requirements.legal_entity_document_requirements_id
 )
 

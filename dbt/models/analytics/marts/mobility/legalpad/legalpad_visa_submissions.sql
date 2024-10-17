@@ -31,8 +31,8 @@ with final as (
         cases.case_closed_date,
         cases.opportunity_id
     from
-        {{ ref("int_salesforce_legalpad_submissions") }} as submissions
-        left join {{ ref("int_salesforce_legalpad_cases") }} as cases
+        {{ ref('int_salesforce_legalpad_submissions') }} as submissions
+        left join {{ ref('int_salesforce_legalpad_cases') }} as cases
             on cases.sf_case_id = submissions.case_id
 )
 

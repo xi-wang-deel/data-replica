@@ -15,7 +15,7 @@ with date_order as (
         snapshot_month,
         snapshot_created_date,
         rank() over (partition by snapshot_month order by snapshot_created_date asc) as monthly_snapshot_number
-    from {{ ref("stg_salesforce_legalpad__case_snapshot") }}
+    from {{ ref('stg_salesforce_legalpad__case_snapshot') }}
 ),
 
 case_history as (
@@ -52,7 +52,7 @@ case_history as (
         c.last_action_date,
         c.projected_ship_date
     from
-        {{ ref("stg_salesforce_legalpad__case_snapshot") }} as c
+        {{ ref('stg_salesforce_legalpad__case_snapshot') }} as c
         left join date_order as d
             on d.snapshot_created_date = c.snapshot_created_date
 )

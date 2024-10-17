@@ -66,7 +66,7 @@ career_assignments as (
         company_users.user_id,
         company_users.company_id,
         'career_assignment' as assignment_type
-    from {{ ref("stg_zavvy_company_user_role_card_levels") }} as role_card_levels
+    from {{ ref('stg_zavvy_company_user_role_card_levels') }} as role_card_levels
         inner join company_users
             on role_card_levels.company_user_id = company_users.company_user_id
 ),

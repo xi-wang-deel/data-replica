@@ -1,7 +1,7 @@
 {{ config(
-    materialized = "view",
-    schema = "playvox",
-    tags = ["playvox"],
+    materialized = 'view',
+    schema = 'playvox',
+    tags = ['playvox'],
 ) }}
 
 with base as (

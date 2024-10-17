@@ -32,7 +32,7 @@ with zendesk_tickets as (
 
 product_reviews as (
     select *
-    from {{ ref("stg_deel_public__product_reviews") }}
+    from {{ ref('stg_deel_public__product_reviews') }}
     where product = 'onboarding'
     -- getting earliest review for each profile
     qualify row_number() over (partition by profile_id order by created_at asc) = 1
@@ -134,10 +134,10 @@ final as (
             as is_activated_30_days_after_onboarding,
         coalesce(datediff(minute, invoices.first_invoice_paid_at, pivoted.onboarding_completed) <= 86400, false)
             as is_activated_60_days_after_onboarding
-    from {{ ref("int_signup_and_onboarding_pivoted") }} as pivoted
-        left join {{ ref("int_signup_and_onboarding_invoices") }} as invoices
+    from {{ ref('int_signup_and_onboarding_pivoted') }} as pivoted
+        left join {{ ref('int_signup_and_onboarding_invoices') }} as invoices
             on pivoted.profile_id = invoices.profile_id
-        left join {{ ref("int_signup_and_onboarding_contracts") }} as contracts
+        left join {{ ref('int_signup_and_onboarding_contracts') }} as contracts
             on pivoted.profile_id = contracts.profile_id
         left join product_reviews
             on pivoted.profile_id = product_reviews.profile_id

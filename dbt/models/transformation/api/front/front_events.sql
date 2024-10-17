@@ -1,9 +1,9 @@
 {{ config(
     materialized = 'incremental',
     transient = false,
-    schema = "api_front",
-    tags = ["api_front"],
-    unique_key = "unique_record_id",
+    schema = 'api_front',
+    tags = ['api_front'],
+    unique_key = 'unique_record_id',
     on_schema_change='sync_all_columns',
     full_refresh = false
 ) }}
