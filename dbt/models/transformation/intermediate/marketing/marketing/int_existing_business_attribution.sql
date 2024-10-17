@@ -1,4 +1,4 @@
--- int_existing_business_attribution.sql
+-- int_existing_business_attribution
 
 {{ config(
     schema = "marketing",

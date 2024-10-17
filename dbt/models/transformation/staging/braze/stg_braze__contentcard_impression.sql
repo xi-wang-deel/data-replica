@@ -11,7 +11,7 @@ with final as (
     select distinct
         id as impression_id,
         user_id,
-        external_user_id,
+        try_to_numeric(external_user_id) as external_user_id,
         coalesce(campaign_id, canvas_id) as campaign_id,
         canvas_step_api_id as canvas_step_id,
         time::timestamp_tz(9) as impression_time

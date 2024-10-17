@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_salesforce_prospects_attribution
+    config:
+      group: marketing
     description: |
       Data Owner: Petter Premberg
 

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_salesforce_account_products
+    config:
+      group: marketing
     columns:
       - name: account_product_id
         data_tests:

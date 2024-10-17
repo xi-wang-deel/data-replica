@@ -18,7 +18,7 @@ attribution_touchpoints as (
 ),
 
 marketing_campaigns as (
-    select * from {{ ref('marketing_campaigns') }}
+    select * from {{ ref('int_marketing_campaigns') }}
 ),
 
 campaign_product_mapping as (

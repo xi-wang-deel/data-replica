@@ -1,4 +1,4 @@
--- int_new_business_attribution.sql
+-- int_new_business_attribution
 
 
 {{ config(
