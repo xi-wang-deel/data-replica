@@ -9,7 +9,7 @@
 {% set fields_changed = ["crediting_value_rule", "organization_id", 
 "credited_arr", "credit_at", "crediting_month", "product_credit_type", 
 "credited_owner_email", "first_payment_date", "opportunity_id",
-"signed_date", "product_name_sfdc", "year_1", "year_2", "year_3", "year_4", "year_5"] %}
+"signed_date", "product_name_sfdc", "year_1", "year_2", "year_3", "year_4", "year_5", "is_credited"] %}
 
 
 with flattened_raw_audits as (

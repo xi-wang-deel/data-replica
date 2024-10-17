@@ -158,12 +158,13 @@ pre_audit as ( -- Adds crediting window exception rules
         om.credited_owner_job_title,
         om.crediting_role,
         case
+            when om.crediting_role = 'Expansion' then 'Expansion' -- assigning all deals assigned to GWC as expansion as per request from revops
             when e.exception_days is null
                 then o.credit_status
             when o.credit_date::date <= dateadd('day', e.exception_days, o.crediting_window_end)
                 then 'New'
             else 'Expansion'
-        end as credit_status,
+        end as crediting_status,
         coalesce((o.ae_territory_designation is null or o.ae_territory_designation = 'Primary Territory'), false) as is_primary_territory,
         o.snapshot_date,
         o.is_live,
@@ -178,7 +179,14 @@ pre_audit as ( -- Adds crediting window exception rules
         end as is_window_exception,
         e.exception_days as requested_exception_days,
         false as is_audit_override,
-        null as audit_file_row
+        null as audit_file_row,
+        case
+            when om.crediting_role = 'Expansion' then true
+            when om.crediting_role = 'New Business' and crediting_status = 'New' then true
+            when om.crediting_role = 'Both' then true
+            else false
+        end as is_credit_status_due,
+        is_credit_status_due and is_primary_territory as is_credited
 
     from sales_crediting_arr as o
         left join greatest_exception as e
@@ -224,7 +232,7 @@ audit_flow_adjustments as (
         ) as credited_owner_current_manager_email_deelhr,
         coalesce(om.crediting_role, pre.crediting_role) as crediting_role,
         coalesce(om.credited_owner_job_title, pre.credited_owner_job_title) as credited_owner_job_title,
-        coalesce(post.credit_status, pre.credit_status) as credit_status,
+        coalesce(post.credit_status, pre.crediting_status) as credit_status,
         coalesce(post.is_primary_territory, pre.is_primary_territory) as is_primary_territory,
         coalesce(pre.snapshot_date, current_date) as snapshot_date,
         coalesce(pre.is_live, true) as is_live,
@@ -232,7 +240,9 @@ audit_flow_adjustments as (
         coalesce(pre.is_window_exception, false) as is_window_exception,
         pre.requested_exception_days,
         coalesce(post.is_audit_override, pre.is_audit_override) as is_audit_override,
-        null as audit_file_row -- keeping this in so we can track the rows added in the googlesheet e.g. 50:50 splits
+        null as audit_file_row, -- keeping this in so we can track the rows added in the googlesheet e.g. 50:50 splits
+        coalesce(post.is_credit_status_due, pre.is_credit_status_due) as is_credit_status_due,
+        coalesce(coalesce(post.is_credited, post.is_credit_status_due and post.is_primary_territory), pre.is_credited) as is_credited -- allowing for the fact that is_credited wasnt an available input in audits in the past
 
     from pre_audit as pre
         left join audit_requests_flow as post
@@ -282,7 +292,9 @@ additional_credits as (
         is_window_exception,
         requested_exception_days,
         is_audit_override,
-        audit_file_row
+        audit_file_row,
+        true as is_credit_status_due,
+        true as is_credited
     from audit_requests_flow
     where (adjustment_type = 'overwrite' and split_credit_rank > 1) or (adjustment_type = 'addition')
 ),
@@ -317,6 +329,7 @@ google_sheet_overrides as (
         coalesce(
             la.credit_status,
             case
+                when om.crediting_role = 'Expansion' then 'Expansion' -- assigning all deals assigned to GWC as expansion as per request from revops
                 when la.credited_owner_id is not null and la.crediting_window_start is null
                     then 'New'
                 when crediting_window_end_adjusted is null
@@ -333,7 +346,14 @@ google_sheet_overrides as (
         false as is_window_exception,
         null as requested_exception_days,
         true as is_audit_override,
-        la.sheet_row as audit_file_row
+        la.sheet_row as audit_file_row,
+        case
+            when la.crediting_role = 'Expansion' then true
+            when la.crediting_role = 'New Business' and credit_status = 'New' then true
+            when la.crediting_role = 'Both' then true
+            else false
+        end as is_credit_status_due,
+        is_credit_status_due and la.is_primary_territory as is_credited
     from override_mapped_audit_log_adjustment as la
         left join rpt_credit_owner_meta as om
             on
@@ -361,14 +381,7 @@ final as (
     select
         row_number() over (order by credit_date, organization_id, contract_id, crediting_value_rule, uid) as id,
         *,
-        credit_date as credit_at, -- the engineers need this in the front end but we will remove this when they move the dates over
-        case
-            when crediting_role = 'Expansion' and credit_status = 'Expansion' then true
-            when crediting_role = 'New Business' and credit_status = 'New' then true
-            when crediting_role = 'Both' then true
-            else false
-        end as is_credit_status_due,
-        is_credit_status_due and is_primary_territory as is_credited
+        credit_date as credit_at -- the engineers need this in the front end but we will remove this when they move the dates over
     from unified
     where credit_date >= '2024-05-01' -- Show only May forward
 )

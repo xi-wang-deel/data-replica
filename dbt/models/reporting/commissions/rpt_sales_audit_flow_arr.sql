@@ -75,7 +75,9 @@ final as (
         false as is_window_exception,
         null as requested_exception_days,
         true as is_audit_override,
-        null as audit_file_row
+        null as audit_file_row,
+        true as is_credit_status_due,
+        ar.is_credited::boolean as is_credited
     from {{ ref('int_my_sales_audit_requests') }} as ar
 
         left join {{ ref('dim_organization') }} as do

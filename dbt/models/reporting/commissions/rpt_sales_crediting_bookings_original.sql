@@ -200,7 +200,8 @@ sfdc_order_forms as ( -- Joins SFDC and Admin on Order form level
         admin.organization_ids,
         admin.superseded_opportunity_id,
         admin.first_payment_at is not null as is_paid,
-        ss.is_superseded
+        ss.is_superseded,
+        so.billing_term
 
     from salesforce_opportunity as so
         left join salesforce_quote as sq
@@ -511,6 +512,7 @@ core_credits as ( -- Define the Core AE crediting lines and related OF attribute
         (sof.opportunity_stage = 'Closed Won') as is_closed_won,
         (sof.first_contract_created_at is not null) as is_synced,
         (sof.first_payment_at is not null) as is_payment_initiated,
+        (sof.billing_term = 'Monthly in Arrears') as is_monthly_in_arrears,
 
         case
             when do.organization_id is null and sof.organization_ids_array is not null
@@ -567,9 +569,12 @@ original as ( -- Joins owner data and stipulates crediting rules
             when dc.crediting_owner_type = 'CORE'
                 then (
                     dc.is_product_credit_eligible
-                    and dc.is_synced
-                    and dc.is_payment_initiated
-                    and (dc.has_valid_contract or dc.is_superseded)
+                    and ((
+                        dc.is_synced
+                        and (dc.is_payment_initiated)
+                        and (dc.has_valid_contract or dc.is_superseded)
+                    )
+                    or (dc.is_monthly_in_arrears and dc.is_signed))
                 )
             when dc.crediting_owner_type = 'SPECIALIST'
                 then (
@@ -580,6 +585,7 @@ original as ( -- Joins owner data and stipulates crediting rules
                     )
                 )
         end as is_credited,
+        dc.is_monthly_in_arrears,
         dc.is_superseding,
         dc.is_superseded,
 
@@ -593,18 +599,6 @@ original as ( -- Joins owner data and stipulates crediting rules
         dc.org_ids_with_contracts,
 
         -- Fields for OF meta & crediting rules
-        to_varchar(
-            case
-                when dc.crediting_owner_type = 'SPECIALIST'
-                    then coalesce(least_ignore_nulls(dc.signed_date, dc.first_contract_created_date), current_date)
-                when dc.crediting_owner_type = 'CORE' and is_credited
-                    then dc.first_payment_date
-                when not is_credited and not dc.is_payment_initiated
-                    then current_date
-                else dc.first_payment_date
-            end,
-            'yyyy-MM'
-        ) as crediting_month,
         dc.account_id,
         dc.organization_id,
         dc.opportunity_stage,
@@ -642,11 +636,13 @@ original as ( -- Joins owner data and stipulates crediting rules
         dc.first_contract_created_date,
         dc.first_payment_date,
         case
-            when not is_credited then null
-            when dc.crediting_owner_type = 'CORE' then dc.first_payment_date
+            when dc.crediting_owner_type = 'CORE' and is_credited and dc.is_monthly_in_arrears then dc.signed_date
+            when dc.crediting_owner_type = 'CORE' and is_credited then dc.first_payment_date
             when dc.crediting_owner_type = 'SPECIALIST' then least_ignore_nulls(dc.signed_date, dc.first_contract_created_date)
+            when not is_credited and not dc.is_payment_initiated then current_date
+            else dc.first_payment_date
         end as credit_at,
-
+        to_varchar(credit_at, 'yyyy-MM') as crediting_month,
         dc.first_payment_at as first_payment_at_utc,
 
         coalesce(

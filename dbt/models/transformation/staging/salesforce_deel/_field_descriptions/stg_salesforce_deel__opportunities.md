@@ -339,3 +339,7 @@ The date when the opportunity was converted to Onboarding Stage
 {% docs stg_salesforce_deel_opportunities__is_from_legal_pad_migration %}
 True if the opportunity in Salesforce came from the Legal Pad migration on Oct 5th 2024.
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__billing_term %}
+Defines how the billing is set up: Annual upfront, Monthly upfront, Quarterly upfroint, Semi-Annual upfront or Monthly in Arrears
+{% enddocs %}
