@@ -167,3 +167,11 @@ models:
       - name: first_payroll_submitted_at
         description: |
           {{ doc("rpt_eor_payroll_cycle_quality__first_payroll_submitted_at") }}
+
+      - name: count_missing_payments
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_missing_payments") }}
+
+      - name: count_payment_created_late
+        description: |
+          {{ doc("rpt_eor_payroll_cycle_quality__count_payment_created_late") }}

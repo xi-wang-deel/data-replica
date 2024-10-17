@@ -416,7 +416,7 @@ Last icp g2n uploaded timestamp of the payroll cycle
 TRUE when the payroll cycle was created for an entity with payroll vendor integrated
 {% enddocs %}
 
-{% docs fact_payroll_cycles__is_pcc_cycle_deactivaded %}
+{% docs fact_payroll_cycles__is_pcc_cycle_deactivated %}
 TRUE: if the payroll cycle is deactivated in PCC
 FALSE: the payroll cycle is re-activate through PCC OR the cycle isn't updated status through PCC therefore by default it is active
 {% enddocs %}

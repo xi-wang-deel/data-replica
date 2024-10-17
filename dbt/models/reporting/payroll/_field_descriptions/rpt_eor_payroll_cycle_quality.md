@@ -156,3 +156,10 @@ First date the client submitted the payroll report
 Count of contracts with payslips generated but not published
 {% enddocs %}
 
+{% docs rpt_eor_payroll_cycle_quality__count_missing_payments %}
+Count of contracts with payment request created at is null
+{% enddocs %}
+
+{% docs rpt_eor_payroll_cycle_quality__count_payment_created_late %}
+Count of contracts with payment request created after the expected pay date
+{% enddocs %}

@@ -407,7 +407,7 @@ final as (
         iff(has_payroll_milestone_overdue = true or has_payment_milestone_overdue = true, true, false) as has_milestone_overdue,
         coalesce(date_trunc(day, pe.payroll_setting_deactivated_at) <= pe.cycle_start_date, false) as is_cycle_post_deactivation,
         vm.legal_entity_id is not null as has_payroll_vendor_integration,
-        coalesce(ca.is_active = false, false) as is_pcc_cycle_deactivaded,
+        coalesce(ca.is_active = false, false) as is_pcc_cycle_deactivated,
 
 
         -- Dates
