@@ -28,6 +28,7 @@ class DbtMaterializationType(str, Enum):
     snapshot = "snapshot"
     test = "test"
     materialized_view = "materialized_view"
+    dynamic_table = "dynamic_table"
 
 
 class NodeDeps(BaseModel):
