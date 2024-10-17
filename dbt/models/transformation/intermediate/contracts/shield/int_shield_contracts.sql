@@ -21,15 +21,15 @@ latest_amendment as (
         contractor_signed_at as latest_contractor_signed_at,
         client_signature as latest_deel_signature,
         client_signed_at as latest_deel_signed_at
-    from {{ ref('int_work_statements') }}
-    qualify row_number() over(partition by contract_id order by created_at desc) = 1
+    from {{ ref('stg_deel_public__work_statements') }}
+    qualify row_number() over (partition by contract_id order by created_at desc) = 1
 ),
 
 work_statement_ct as (
     select
         contract_id,
         count(*) as ct_ws
-    from {{ ref('int_work_statements') }}
+    from {{ ref('stg_deel_public__work_statements') }}
     group by 1
 ),
 
@@ -53,7 +53,11 @@ final as (
         la.latest_deel_signed_at,
         s.client_signature as latest_client_signature,
         s.client_signed_at as latest_client_signed_at,
-        iff(la.latest_contractor_signed_at is not null and latest_client_signed_at is not null, datediff('hour', greatest(la.latest_contractor_signed_at, latest_client_signed_at), la.latest_deel_signed_at), null) as hours_deel_signs_after_last_party,
+        iff(
+            la.latest_contractor_signed_at is not null and latest_client_signed_at is not null,
+            datediff('hour', greatest(la.latest_contractor_signed_at, latest_client_signed_at), la.latest_deel_signed_at),
+            null
+        ) as hours_deel_signs_after_last_party,
         wsc.ct_ws as ct_work_statements,
         s.updated_at,
         s.created_at,

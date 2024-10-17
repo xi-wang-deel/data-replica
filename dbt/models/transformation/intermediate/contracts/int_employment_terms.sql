@@ -103,7 +103,7 @@ base_work_statements as ( --could have multiples rows per contract
         i_ws.cycle_scale as payment_cycle_scale,
         to_timestamp_ntz(i_ws.completion_date)::date as expected_end_date,
         coalesce(i_ws.to_be_applied_date, i_ws.effective_plain_date) as employment_term_effective_date
-    from {{ ref('int_work_statements') }} as i_ws
+    from {{ ref('stg_deel_public__work_statements') }} as i_ws
         left join contracts as c
             on i_ws.contract_id = c.contract_id
     qualify row_number() over (partition by i_ws.contract_id, i_ws.status order by i_ws.created_at desc) = 1

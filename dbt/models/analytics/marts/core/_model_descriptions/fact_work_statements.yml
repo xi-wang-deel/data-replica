@@ -244,7 +244,7 @@ models:
 
       - name: invite_sent_at
         description: |
-          {{ doc("int_work_statements__invite_sent_at") }}
+          {{ doc("fact_work_statements__invite_sent_at") }}
 
       - name: createdat
         description: |
@@ -256,4 +256,4 @@ models:
 
       - name: next_or_current_effective_date
         description: |
-          {{ doc("int_work_statements__next_or_current_effective_date") }}
+          {{ doc("fact_work_statements__next_or_current_effective_date") }}
