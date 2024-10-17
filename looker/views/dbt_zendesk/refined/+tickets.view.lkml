@@ -3139,7 +3139,7 @@ view: +tickets {
     filters: [is_chats_breach_higher_1m: "Yes"]
     sql:case when ${is_chats_breach_higher_1m} = 'Yes' then ${id} end;;
     drill_fields: [response_detail2*]
-    description: "Total chats where speed of answer was higher than 1 minute"
+    description: "Total tickets where speed of answer was higher than 1 minute"
   }
 
   measure: count_chats_adherence_higher_1m {
@@ -3150,7 +3150,7 @@ view: +tickets {
     filters: [is_chats_breach_higher_1m: "No"]
     sql:case when ${is_chats_breach_higher_1m} = 'No' then ${id} end;;
     drill_fields: [response_detail2*]
-    description: "Total chats where speed of answer was lower than 1 minute"
+    description: "Total tickets where speed of answer was lower than 1 minute"
   }
 
   measure: pct_breach_higher_1m {
@@ -3161,7 +3161,7 @@ view: +tickets {
     sql:
     coalesce(${count_chats_breach_higher_1m}/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
-    description: "Percentage of chats where speed of answer was higher than 1 minute"
+    description: "Percentage of tickets where speed of answer was higher than 1 minute"
   }
 
   measure: pct_adherence_higher_1m {
@@ -3172,7 +3172,7 @@ view: +tickets {
     sql:
     coalesce(${count_chats_adherence_higher_1m}/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
-    description: "Percentage of chats where speed of answer was lower than 1 minute"
+    description: "Percentage of tickets where speed of answer was lower than 1 minute"
   }
 
   dimension: is_email_breach_higher_8hs {
@@ -3191,7 +3191,7 @@ view: +tickets {
     filters: [is_email_breach_higher_8hs: "Yes"]
     sql:case when ${is_email_breach_higher_8hs} = 'Yes' then ${id} end;;
     drill_fields: [response_detail2*]
-    description: "Total emails where speed of answer was higher than 8 hours"
+    description: "Total tickets where speed of answer was higher than 8 hours"
   }
 
   measure: count_email_adherence_higher_8hs {
@@ -3202,7 +3202,7 @@ view: +tickets {
     filters: [is_email_breach_higher_8hs: "No"]
     sql:case when ${is_email_breach_higher_8hs} = 'No' then ${id} end;;
     drill_fields: [response_detail2*]
-    description: "Total emails where speed of answer was lower than 8 hours"
+    description: "Total tickets where speed of answer was lower than 8 hours"
   }
 
   measure: pct_breach_higher_8hs {
@@ -3212,7 +3212,7 @@ view: +tickets {
     value_format: "0.00\%"
     sql: coalesce(${count_email_breach_higher_8hs}/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
-    description: "Percentage of emails where speed of answer was higher than 8 hours"
+    description: "Percentage of tickets where speed of answer was higher than 8 hours"
   }
 
   measure: pct_adherence_higher_8hs {
@@ -3222,7 +3222,104 @@ view: +tickets {
     value_format: "0.00\%"
     sql: coalesce(${count_email_adherence_higher_8hs}/nullif(${count_distinct_tickets},0),0) * 100;;
     drill_fields: [response_detail2*]
-    description: "Percentage of emails where speed of answer was lower than 8 hours"
+    description: "Percentage of tickets where speed of answer was lower than 8 hours"
+  }
+
+  dimension: is_email_breach_higher_24hs {
+    label: "Speed of Answer (24hs) is Breached?"
+    group_label: "SLAs - Manual"
+    type: yesno
+    hidden: yes
+    sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>1440 then true else false end;;
+  }
+
+  measure: count_email_breach_higher_24hs {
+    label: "Speed Of Answer (24hs) Breach Count"
+    group_label: "SLAs - Manual"
+    type: count_distinct
+    value_format: "0"
+    filters: [is_email_breach_higher_24hs: "Yes"]
+    sql:${is_email_breach_higher_24hs} = 'Yes';;
+    drill_fields: [response_detail2*]
+    description: "Total tickets where speed of answer was higher than 24 hours"
+  }
+
+  measure: count_email_adherence_higher_24hs {
+    label: "Speed Of Answer (24hs) Adherence Count"
+    group_label: "SLAs - Manual"
+    type: count_distinct
+    value_format: "0"
+    filters: [is_email_breach_higher_24hs: "No"]
+    sql:${is_email_breach_higher_24hs} = 'No';;
+    drill_fields: [response_detail2*]
+    description: "Total emails where speed of answer was lower than 24 hours"
+  }
+
+  measure: pct_breach_higher_24hs {
+    label: "Speed Of Answer (24hs) Breach %"
+    group_label: "SLAs - Manual"
+    type: number
+    value_format: "0.00\%"
+    sql: coalesce(${count_email_breach_higher_24hs}/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+    description: "Percentage of tickets where speed of answer was higher than 24 hours"
+  }
+
+  measure: pct_adherence_higher_24hs {
+    label: "Speed Of Answer (24hs) Adherence %"
+    group_label: "SLAs - Manual"
+    type: number
+    value_format: "0.00\%"
+    sql: coalesce(${count_email_adherence_higher_24hs}/nullif(${count_distinct_tickets},0),0) * 100;;
+    drill_fields: [response_detail2*]
+    description: "Percentage of tickets where speed of answer was lower than 24 hours"
+  }
+
+  dimension: is_speed_of_answer_higher_than_threshold {
+    hidden: yes
+    type: yesno
+    sql:(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end) > coalesce({% parameter sla_time_threshold_in_minutes %}, {% parameter sla_time_threshold_in_hours %}*60, {% parameter sla_time_threshold_in_days %}*24*60) ;;
+    description: "True if Speed of Answer is higher than threshold Parameter"
+  }
+
+  measure: count_tickets_breach_speed_of_answer_threshold {
+    label: "Speed Of Answer (Manual Threshold) Breach Count"
+    group_label: "SLAs - Manual"
+    type: count_distinct
+    filters:  [is_speed_of_answer_higher_than_threshold: "Yes"]
+    sql: ${ticket_link} ;;
+    drill_fields: [response_detail2*]
+    description: "Count tickets where response time for Speed of Answer is higher than threshold Parameter"
+  }
+
+  measure: pct_tickets_breach_speed_of_answer_threshold {
+    label: "Speed Of Answer (Manual Threshold) Breach %"
+    group_label: "SLAs - Manual"
+    type: number
+    value_format_name: percent_2
+    sql: ${count_tickets_breach_speed_of_answer_threshold}/nullif(${count},0);;
+    drill_fields: [response_detail2*]
+    description: "Percentage of tickets where Speed of Answer is higher than threshold Parameter"
+  }
+
+  measure: count_tickets_adherence_speed_of_answer_threshold {
+    label: "Speed Of Answer (Manual Threshold) Adherence Count"
+    group_label: "SLAs - Manual"
+    type: count_distinct
+    filters:  [is_speed_of_answer_higher_than_threshold: "No"]
+    sql: ${ticket_link} ;;
+    drill_fields: [response_detail2*]
+    description: "Count tickets where response time for Speed of Answer is within the threshold Parameter"
+  }
+
+  measure: pct_tickets_adherence_speed_of_answer_threshold {
+    label: "Speed Of Answer (Manual Threshold) Adherence %"
+    group_label: "SLAs - Manual"
+    type: number
+    value_format_name: percent_2
+    sql: ${count_tickets_adherence_speed_of_answer_threshold}/nullif(${count},0);;
+    drill_fields: [response_detail2*]
+    description: "Percentage of tickets where Speed of Answer is compliant with threshold Parameter"
   }
 
 
