@@ -78,7 +78,8 @@ with final as (
         has_admin_benefit_change,
         is_admin_benefit_change_pre_contract_start_date,
         is_insurer_list_3_months,
-        is_insurer_list
+        is_insurer_list,
+        is_ben_admin
 
     from {{ ref('int_ba_benefits') }}
 )

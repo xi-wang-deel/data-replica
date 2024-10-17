@@ -298,7 +298,13 @@ final as (
         and contracts.deel_sign_sow_at is not null
         and contracts.deel_countersign_ea_at is not null
         and contracts.employee_sign_ea_at is not null
-            as is_insurer_list
+            as is_insurer_list,
+
+        coalesce(
+            ba_contract_benefits.contract_type != 'EOR'
+            or client_selected_provider.is_administered_by_deel = true
+            or employee_selected_provider.is_administered_by_deel = true, false
+        ) as is_ben_admin
     from ba_contract_benefits
         left join ba_benefit_providers as client_selected_provider
             on ba_contract_benefits.client_selected_provider_id = client_selected_provider.ba_benefit_provider_id

@@ -316,3 +316,7 @@ models:
       - name: total_annual_contribution
         description: |
           {{ doc("int_ba_benefits__total_annual_contribution") }}
+
+      - name: is_ben_admin
+        description: |
+          {{ doc("int_ba_benefits__is_ben_admin") }}

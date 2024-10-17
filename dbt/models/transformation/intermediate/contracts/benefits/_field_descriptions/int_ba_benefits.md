@@ -307,3 +307,7 @@
 {% docs int_ba_benefits__total_annual_contribution %}
 "Total annual contribution calculated as employee total contribution + client total contribution."
 {% enddocs %}
+
+{% docs int_ba_benefits__is_ben_admin %}
+Flag indicating if benefit is handled through Benefits Admin
+{% enddocs %}
