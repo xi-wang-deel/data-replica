@@ -11,6 +11,7 @@
 with final as (
     select
         id as organization_profile_id,
+        {{ dbt_utils.generate_surrogate_key(['profileid', 'organizationid']) }} as surrogate_key,
         profileid as profile_id,
         organizationid as organization_id,
         job_seniority_id,
@@ -26,7 +27,6 @@ with final as (
     from {{ source('deel_public', 'organizationprofiles') }}
     where
         _fivetran_deleted = false
-        and id != 315818 -- temporarily excluded row because of duplicate of id 327975
 )
 
 select *

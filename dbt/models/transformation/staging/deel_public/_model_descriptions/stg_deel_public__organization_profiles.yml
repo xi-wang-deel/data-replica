@@ -19,3 +19,10 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: surrogate_key
+        description: |
+          {{ doc("deel_public__organization_profiles__surrogate_key") }}
+        data_tests:
+          - unique
+          - not_null
