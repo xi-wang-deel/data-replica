@@ -387,18 +387,6 @@ view: dim_deel_employees_ssot {
     description: "The amount paid for the commission"
   }
 
-  dimension: commission_pct_base_pay {
-    type: string
-    sql: ${TABLE}.commission_pct_base_pay ;;
-    description: "The percentage that the commission corresponds to the base pay salary"
-  }
-
-  dimension: commission_pct_ote {
-    type: string
-    sql: ${TABLE}.commission_pct_ote ;;
-    description: "The percentage that the commission corresponds to the OTE (base pay + commissions)"
-  }
-
   dimension: offer_accepted_date {
     type: string
     sql: ${TABLE}.offer_accepted_date ;;
@@ -458,6 +446,12 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.status ;;
     description: "Employment hiring status"
+  }
+
+  dimension: contract_status {
+    type: string
+    sql: ${TABLE}.contract_status ;;
+    description: "Contract status"
   }
 
   dimension: is_worker_active {

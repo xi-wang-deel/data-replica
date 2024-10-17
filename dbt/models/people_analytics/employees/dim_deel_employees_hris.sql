@@ -72,6 +72,7 @@ hris_employees as ( -- Get all HRIS employments for Deel HRIS Profiles + add add
         he.created_at as contract_created_at,
         c.contract_type_main,
         int_con.is_active_now as is_contract_active_now,
+        int_con.status as contract_status,
 
         p.phone_number,
         p.timezone,
@@ -513,6 +514,7 @@ final as (
         he.team_id,
         he.contract_oid,
         he.contract_id,
+        he.contract_status,
         he.is_primary,
         he.worker_id,
         sf.sfdc_user_id,
@@ -574,8 +576,8 @@ final as (
         commission.frequency as commission_frequency,
         commission.target_commission_amount as on_target_commission,
         commission.target_commission_amount_estimated_usd,
-        round(div0(commission.target_commission_amount, base_annual_compensation), 2) as commission_pct_base_pay,
-        round(div0(commission.target_commission_amount, (base_annual_compensation + commission.target_commission_amount)), 2) as commission_pct_ote,
+        -- round(div0(commission.target_commission_amount, base_annual_compensation), 2) as commission_pct_base_pay, --will be refactored to take into consideration different currencies
+        -- round(div0(commission.target_commission_amount, (base_annual_compensation + commission.target_commission_amount)), 2) as commission_pct_ote, --will be refactored to take into consideration different currencies
         -- coalesce(commission.target_commission_amount,0) + coalesce(base_annual_compensation,0) + coalesce(bonus.target_bonus_annual_amount,0) as total_cash_compensation, --will be refactored to take into consideration different currencies
         null as offer_accepted_date,
         he.start_date,
@@ -716,17 +718,21 @@ final as (
             else false
         end as is_worker_active_today_amendment,
         coalesce(is_worker_active_today_contract and is_worker_active_today_amendment, false) as is_worker_active_today_row,
-        max(is_worker_active_today_row) over (partition by he.worker_id) as is_worker_active,
-        row_number()
-            over (
-                partition by he.worker_id
-                order by
-                    is_worker_active_today_row desc,
-                    he.contract_start_date desc,
-                    coalesce(he.completion_date, current_date) desc,
-                    et_effective_from desc
-            )
-        = 1 as is_last_record
+        max(is_worker_active_today_contract) over (partition by he.worker_id) as is_worker_active,
+        case
+            when is_worker_active_today_row then true else
+
+                row_number()
+                    over (
+                        partition by he.worker_id
+                        order by
+                            is_worker_active_today_row desc,
+                            he.contract_start_date desc,
+                            coalesce(he.completion_date, current_date) desc,
+                            et_effective_from desc
+                    )
+                = 1
+        end as is_last_record
 
     from hris_employees as he
         left join last_hris_compensation as lhc
@@ -757,6 +763,8 @@ final as (
             on he.worker_id = mm.worker_id
         left join employment_terms as et
             on he.contract_oid = et.contract_oid
+
+    where he.contract_status not in ('user_cancelled', 'cancelled', 'rejected')
     qualify
         row_number() over (partition by he.worker_id, he.contract_oid, et.employment_terms_id, et.work_statement_id order by et.effective_from desc)
         = 1

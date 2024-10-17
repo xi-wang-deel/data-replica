@@ -35,9 +35,11 @@ with final as (
         timezone,
         acquired_org,
         region,
+        residence_country,
         is_on_pto_now
     from {{ ref('dim_deel_employees_hris') }}
     where is_last_record
+    qualify row_number() over (partition by worker_id order by is_last_record) = 1 --exclude hybrids
 )
 
 select * from final

@@ -154,7 +154,6 @@ For the columns that can have null values, be aware to use equal_null function i
 ("target_annual_bonus","target_annual_bonus","abs((coalesce(hris_value,0) - coalesce(try_cast(ssot_value as number), 0))) >= 1"),
 ("on_target_commission","on_target_commission","abs((coalesce(hris_value,0) - coalesce(try_cast(ssot_value as number), 0))) >= 1"),
 ("target_annual_bonus_","target_annual_bonus_pct_base_pay","abs((coalesce(hris_value,0) - coalesce(try_cast(ssot_value as number), 0))) >= 0.1"),
-("commission_split","commission_pct_base_pay","abs((coalesce(hris_value,0) - coalesce(try_cast(ssot_value as number), 0))) >= 0.1"),
 ("nationality","nationality",""),
 ("eligible_for_rehire","hris_is_eligible_for_rehire","not(equal_null(to_boolean(ssot_value), hris_value))"),
 ("tenure_days","tenure_days",""),

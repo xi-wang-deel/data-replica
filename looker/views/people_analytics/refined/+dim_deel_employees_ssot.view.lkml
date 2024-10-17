@@ -219,14 +219,6 @@ view: +dim_deel_employees_ssot {
     group_label: "Compensation"
   }
 
-  dimension: commission_pct_base_pay {
-    group_label: "Compensation"
-  }
-
-  dimension: commission_pct_ote {
-    group_label: "Compensation"
-  }
-
   dimension: offer_accepted_date {
 
   }
@@ -833,4 +825,210 @@ view: +dim_deel_employees_ssot {
     sql: listagg(distinct ${contract_type_main},' / ') within group (order by  ${contract_type_main});;
     description: "Use this field together with the 'Group Hybrids' filter to return the list of contract types for them"
   }
+ 
+  measure: collapsed_type {
+    type: string
+    label: "Collapsed Type"
+    sql: listagg(distinct ${type},' / ') within group (order by  ${type});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of types (FTE or IC) for them"
+  }
+
+
+  measure: collapsed_ats_request {
+    type: string
+    label: "Collapsed ATS Request Number"
+    sql: listagg(distinct ${ats_request_number},' / ') within group (order by  ${ats_request_number});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of ATS request for them"
+  }
+
+  measure: collapsed_status {
+    type: string
+    sql: listagg(distinct ${status},' / ') within group (order by  ${status});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of statuses for them"
+  }
+
+  measure: collapsed_hrbp {
+    type: string
+    sql: listagg(distinct ${hr_business_partner},' / ') within group (order by  ${hr_business_partner});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of HR Business Partners for them"
+  }
+
+  measure: collapsed_department_top_level {
+    type: string
+    sql: listagg(distinct ${department_top_level},' / ') within group (order by  ${department_top_level});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Department Top Level for them"
+  }
+
+  measure: collapsed_department_route {
+    type: string
+    sql: listagg(distinct ${department_route},' / ') within group (order by  ${department_route});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Department Route for them"
+  }
+
+  measure: collapsed_department {
+    type: string
+    sql: listagg(distinct ${department},' / ') within group (order by  ${department});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Department for them"
+  }
+
+  measure: collapsed_finance_department {
+    type: string
+    sql: listagg(distinct ${finance_department},' / ') within group (order by  ${finance_department});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Finance Department for them"
+  }
+
+  measure: collapsed_acquired_org {
+    type: string
+    sql: listagg(distinct ${acquired_org},' / ') within group (order by  ${acquired_org});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Acquired Org for them"
+  }
+
+  measure: collapsed_contract_country_code {
+    type: string
+    sql: listagg(distinct ${contract_country_code},' / ') within group (order by  ${contract_country_code});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Contract Country Code for them"
+  }
+
+  measure: collapsed_contract_country {
+    type: string
+    sql: listagg(distinct ${contract_country},' / ') within group (order by  ${contract_country});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Contract Country for them"
+  }
+
+  measure: collapsed_timezone {
+    type: string
+    sql: listagg(distinct ${timezone},' / ') within group (order by  ${timezone});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Timezone for them"
+  }
+
+  measure: collapsed_base_pay_currency {
+    type: string
+    sql: listagg(distinct ${base_pay_currency},' / ') within group (order by  ${base_pay_currency});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Base Pay Currency for them"
+  }
+
+  measure: collapsed_commission_currency {
+    type: string
+    sql: listagg(distinct ${commission_currency},' / ') within group (order by  ${commission_currency});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Commission Currency for them"
+  }
+
+  measure: collapsed_bonus_currency {
+    type: string
+    sql: listagg(distinct ${bonus_currency},' / ') within group (order by  ${bonus_currency});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Bonus Currency for them"
+  }
+  
+  measure: collapsed_personal_email {
+    type: string
+    sql: listagg(distinct ${personal_email},' / ') within group (order by  ${personal_email});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Personal Email for them"
+  }
+  
+  measure: collapsed_is_rehire {
+    type:  string
+    sql:
+     {% if group_hybrids._parameter_value == 'true' %}
+       max(max(${is_rehire})) over (partition by worker_id)
+      {% else %}
+      ${is_rehire}
+    {% endif %};;
+    description: "Use this field together with the 'Group Hybrids' filter to return if hybrid is rehire"
+  }
+
+  measure: collapsed_team_name {
+    type:  string
+    sql: listagg(distinct ${team_name},' / ') within group (order by  ${team_name});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of Team Name for them"
+  }
+  
+  measure: collapsed_sales_region {
+    type:  string
+    sql: listagg(distinct ${sales_region},' / ') within group (order by  ${sales_region});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of sales_region for them"
+  }
+  
+  measure: collapsed_sales_segment {
+    type:  string
+    sql: listagg(distinct ${sales_segment},' / ') within group (order by  ${sales_segment});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of sales_segment for them"
+  }
+  
+  measure: collapsed_sales_product_line {
+    type:  string
+    sql: listagg(distinct ${sales_product_line},' / ') within group (order by  ${sales_product_line});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of sales_product_line for them"
+  }
+  
+  measure: collapsed_sales_team {
+    type:  string
+    sql: listagg(distinct ${sales_team},' / ') within group (order by  ${sales_team});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of sales_team for them"
+  }
+  
+  measure: collapsed_sales_subregion {
+    type:  string
+    sql: listagg(distinct ${sales_subregion},' / ') within group (order by  ${sales_subregion});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of sales_subregion for them"
+  }
+  
+  measure: collapsed_is_manager {
+    type:  string
+    sql:
+    {% if group_hybrids._parameter_value == 'true' %}
+    max(max(${is_manager})) over (partition by worker_id)
+    {% else %}
+    ${is_manager}
+    {% endif %};;
+    description: "Use this field together with the 'Group Hybrids' filter to return if hybrid is manager"
+  }
+  
+  measure: collapsed_department_tier_2 {
+    type:  string
+    sql: listagg(distinct ${department_tier_2},' / ') within group (order by  ${department_tier_2});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of department_tier_2 for them"
+  }
+  
+  measure: collapsed_department_tier_3 {
+    type:  string
+    sql: listagg(distinct ${department_tier_3},' / ') within group (order by  ${department_tier_3});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of department_tier_3 for them"
+  }
+  
+  measure: collapsed_department_tier_4 {
+    type:  string
+    sql: listagg(distinct ${department_tier_4},' / ') within group (order by  ${department_tier_4});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of department_tier_4 for them"
+  }
+  
+  measure: collapsed_department_tier_5 {
+    type:  string
+    sql: listagg(distinct ${department_tier_5},' / ') within group (order by  ${department_tier_5});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of department_tier_5 for them"
+  }
+  
+  measure: collapsed_manager_level_2 {
+    type:  string
+    sql: listagg(distinct ${manager_level_2},' / ') within group (order by  ${manager_level_2});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of manager_level_2 for them"
+  }
+  
+  measure: collapsed_manager_level_3 {
+    type:  string
+    sql: listagg(distinct ${manager_level_3},' / ') within group (order by  ${manager_level_3});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of manager_level_3 for them"
+  }
+  
+  measure: collapsed_manager_level_4 {
+    type:  string
+    sql: listagg(distinct ${manager_level_4},' / ') within group (order by  ${manager_level_4});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of manager_level_4 for them"
+  }
+  
+  measure: collapsed_manager_level_5 {
+    type:  string
+    sql: listagg(distinct ${manager_level_5},' / ') within group (order by  ${manager_level_5});;
+    description: "Use this field together with the 'Group Hybrids' filter to return the list of manager_level_5 for them"
+  }
+  
 }
