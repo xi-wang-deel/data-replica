@@ -29,6 +29,7 @@ with final as (
 
         -- Booleans
         is_syncing,
+        iff(superseding_quote_c = 'Yes', true, false) as is_superseding,
 
         -- Dates
         start_date_c as quote_start_date,

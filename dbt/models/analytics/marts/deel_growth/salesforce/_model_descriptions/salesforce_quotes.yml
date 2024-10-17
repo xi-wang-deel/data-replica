@@ -118,3 +118,7 @@ models:
       - name: has_auto_approved_workflow
         description: |
           {{ doc("int_salesforce_quotes_has_auto_approved_workflow") }}
+
+      - name: is_superseding
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__is_superseding") }}

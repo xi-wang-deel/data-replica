@@ -72,3 +72,8 @@ Time when the quote was last modified
 Matches the value of is_syncing in Salesforce.Quote for the relevant quote
 {% enddocs %}
 
+{% docs stg_salesforce_deel_quotes__is_superseding %}
+True if the quote is "superseding" another quote, i.e. correcting its outcome which was previously incorrect
+{% enddocs %}
+
+

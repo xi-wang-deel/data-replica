@@ -47,6 +47,7 @@ quotes_approvals as (
 
         -- Booleans
         quotes.is_syncing,
+        quotes.is_superseding,
 
         -- Dates
         quotes.quote_start_date,
