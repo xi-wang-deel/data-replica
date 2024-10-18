@@ -2029,6 +2029,7 @@ final as (
                 revenue_union.profile_id = prof_split.profile_id
                 and revenue_union.revenue_date::date = prof_split.date
                 and profile.profile_type = prof_split.profile_type
+                and profile.profile_type = 'contractor'
                 and revenue_union.team_id is null
         left join teams
             on
