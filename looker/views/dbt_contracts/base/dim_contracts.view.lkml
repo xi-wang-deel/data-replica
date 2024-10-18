@@ -770,6 +770,13 @@ with a single user_id. This id is only used in the back-end of the app"
 A contract is payable if it has any invoice issued in a given month (open, pending, processing, paid)."
   }
 
+  dimension: ic_is_multirate_active {
+    group_label: "Contract IC specific info"
+    type: yesno
+    sql: ${TABLE}.ic_is_multirate_active ;;
+    description: "Flag indicating if the ic contract has a multi rate nature active at the moment"
+  }
+
   dimension: eor_employee_contract_admin_dash_link {
     group_label: "Contract EOR specific info"
     type: string

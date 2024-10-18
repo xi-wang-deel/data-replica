@@ -549,6 +549,13 @@ view: fact_contracts_activity {
     description: "Boolean flag to indicate that contractor is paid through external payment provider"
   }
 
+  dimension: ic_is_multirate_active_on_date {
+    type: yesno
+    group_label: "Contract IC specific info"
+    sql: ${TABLE}.ic_is_multirate_active_on_date ;;
+    description: "Boolean flag to identify if the ic contract has multirate active on the given date"
+  }
+
   dimension: count_total_invoices_paid_at_per_worker {
     type: number
     group_label: "Contract IC specific info"
