@@ -1549,6 +1549,13 @@ explore: rpt_eor_payroll_cycle_quality {
     sql_on: ${dim_legal_entity.country_code} = ${dim_country.alpha_2} ;;
     fields: [dim_country.country]
   }
+
+  join: rpt_payroll_quality_by_contract {
+    view_label: "Quality by Contract"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${rpt_eor_payroll_cycle_quality.payroll_event_id} = ${rpt_payroll_quality_by_contract.payroll_event_id} ;;
+  }
 }
 
 explore: fact_payout_packages {

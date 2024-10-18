@@ -229,7 +229,23 @@ view: rpt_eor_payroll_cycle_quality {
   measure: count_payroll_cycles {
     type: count_distinct
     sql: ${payroll_event_id} ;;
-    drill_fields: [detail*]
+    drill_fields: [
+      payroll_event_id,
+      legal_entity_name,
+      cycle_start_date,
+      cycle_end_date,
+      cycle_quality,
+      rpt_payroll_quality_by_contract.contract_oid,
+      rpt_payroll_quality_by_contract.contract_payroll_quality,
+      rpt_payroll_quality_by_contract.has_payslip_published_ontime,
+      rpt_payroll_quality_by_contract.payslip_publishing_status,
+      rpt_payroll_quality_by_contract.has_g2n_generated_after_payroll_published,
+      rpt_payroll_quality_by_contract.was_cycle_accurate,
+      rpt_payroll_quality_by_contract.was_rejected,
+      rpt_payroll_quality_by_contract.was_payment_ontime,
+      rpt_payroll_quality_by_contract.payment_request_status,
+      rpt_payroll_quality_by_contract.has_customer_contact
+      ]
     description: "Count number of payroll cycles"
 
   }

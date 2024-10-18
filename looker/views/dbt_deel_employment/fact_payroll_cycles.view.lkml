@@ -1191,6 +1191,44 @@ view: fact_payroll_cycles {
     group_label: "G2N Timestamps"
   }
 
+  dimension_group: last_status_changed {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_status_changed_at ;;
+    description: "The timestamp of the last status update in PCC by PRM"
+    group_label: "Payroll Timestamps"
+  }
+
+  dimension: last_cycle_status_action {
+    type: string
+    sql: ${TABLE}.last_cycle_status_action ;;
+    description: "Deactivate if the cycle was turned off by PRM, activate if the deactivate action was undo by PRM"
+  }
+
+  dimension: last_status_changed_by_id {
+    type: string
+    group_label: "ID"
+    sql: ${TABLE}.last_status_changed_by_id ;;
+    description: "The user_id of the PRM who took action on the cycle in PCC"
+  }
+
+  dimension: is_pcc_cycle_deactivated {
+    type: yesno
+    sql: ${TABLE}.is_pcc_cycle_deactivated ;;
+    description:
+    "
+    TRUE: if the payroll cycle is deactivated in PCC
+    FALSE: the payroll cycle is re-activate through PCC OR the cycle isn't updated status through PCC therefore by default it is active
+    "
+  }
 
 #}
 
