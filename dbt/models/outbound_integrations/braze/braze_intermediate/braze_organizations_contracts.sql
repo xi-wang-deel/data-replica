@@ -53,6 +53,7 @@ final as (
         within group (order by case when coalesce(has_mobility_management_fee_subscription, false) = true then country end)
             as active_immigration_country_list,
         max(contract_type = 'peo') as has_active_peo,
+        max(is_hourly_compensation = true) as has_hourly_compensated_worker,
         count(*) as num_active_contracts
     from base_contracts
     where

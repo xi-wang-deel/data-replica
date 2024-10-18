@@ -23,7 +23,8 @@
     'current_domestic_payroll_provider', 'is_in_onboarding', 'eor_hiring_objectives_list', 'is_churned',
     'profile_country', 'job_title', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'is_employee', 'count_invoices_gp_outstanding',
     'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_days_ic_outstanding', 'count_days_gp_outstanding',
-    'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization', 'count_days_gp_pending', 'count_days_ic_pending'] %}
+    'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization', 'count_days_gp_pending', 'count_days_ic_pending',
+    'has_hourly_compensated_worker'] %}
 
 {% set old_column_names = get_column_names_in_table(this) %}
 
@@ -126,6 +127,7 @@ organization_properties as (
         organization_contracts.has_active_shield,
         organization_contracts.has_active_peo,
         organization_contracts.has_active_immigration,
+        organization_contracts.has_hourly_compensated_worker,
         organizations.is_churn as is_churned,
         salesforce_gainsight.is_in_onboarding,
         organization_contracts.first_contract_start_date,
@@ -212,6 +214,7 @@ users_all_orgs as (
         coalesce(organization_properties.has_active_shield, false) as has_active_shield,
         coalesce(organization_properties.has_active_peo, false) as has_active_peo,
         coalesce(organization_properties.has_active_immigration, false) as has_active_immigration,
+        coalesce(organization_properties.has_hourly_compensated_worker, false) as has_hourly_compensated_worker,
         coalesce(organization_properties.is_in_onboarding, false) as is_in_onboarding,
         coalesce(organization_properties.is_churned, false) as is_churned,
         coalesce(organization_properties.has_paid_invoice, false) as has_paid_invoice,
