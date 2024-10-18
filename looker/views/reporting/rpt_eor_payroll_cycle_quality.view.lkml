@@ -226,7 +226,7 @@ view: rpt_eor_payroll_cycle_quality {
 
 #{
 
-  measure: count_payroll_cycles {
+  measure: count_payroll_cycles_with_drillfields {
     type: count_distinct
     sql: ${payroll_event_id} ;;
     drill_fields: [
@@ -246,9 +246,16 @@ view: rpt_eor_payroll_cycle_quality {
       rpt_payroll_quality_by_contract.payment_request_status,
       rpt_payroll_quality_by_contract.has_customer_contact
       ]
-    description: "Count number of payroll cycles"
-
+    description: "Count number of payroll cycles with contract level drill fields"
   }
+
+  measure: count_payroll_cycles {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+    drill_fields: [detail*]
+    description: "Count number of payroll cycles with payroll cycle drill fields"
+  }
+
 
   measure: count_g2n_version {
     type: sum
