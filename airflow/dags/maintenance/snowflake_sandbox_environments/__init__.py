@@ -12,9 +12,14 @@ import logging
 
 
 log = logging.getLogger("airflow.task")
-sand_dbs = ["TRANSFORMATION", "ANALYTICS", "OUTBOUND_INTEGRATIONS", "PEOPLE_ANALYTICS", "DATA_SCIENCE",
-            "CUSTOMER_ANALYTICS_REPORTING"]
-dev_dbs = sand_dbs + ["RAW"]
+sand_dbs = [
+    "TRANSFORMATION",
+    "ANALYTICS",
+    "OUTBOUND_INTEGRATIONS",
+    "PEOPLE_ANALYTICS",
+    "DATA_SCIENCE",
+]
+dev_dbs = sand_dbs + ["RAW", "CUSTOMER_ANALYTICS_REPORTING"]
 
 
 default_args = {
@@ -37,7 +42,7 @@ default_args = {
     tags=["dev", "daily"],
     default_args=default_args,
     render_template_as_native_obj=True,
-    )
+)
 def main():
     @task
     def start_task():
@@ -66,7 +71,9 @@ def main():
         return {
             "prefixes": process_xcoms.override(task_id="prefixes")(configs, "prefixes"),
             "databases": process_xcoms.override(task_id="dbs")(configs, "databases"),
-            "manual_config": process_xcoms.override(task_id="manual_config")(configs, "manual_config"),
+            "manual_config": process_xcoms.override(task_id="manual_config")(
+                configs, "manual_config"
+            ),
         }
 
     @task
@@ -79,16 +86,22 @@ def main():
     t_start_task = start_task()
     t_set_configs = set_configs()
     g_process_configs = process_configs(t_set_configs)
-    t_generate_dev_dbs = create_dev_dbs.override(task_id="generate_dev_dbs").partial(
-        manual_config=g_process_configs["manual_config"]).expand(
+    t_generate_dev_dbs = (
+        create_dev_dbs.override(task_id="generate_dev_dbs")
+        .partial(manual_config=g_process_configs["manual_config"])
+        .expand(
             prefix=["dev"],
             db=dev_dbs,
         )
-    t_generate_sand_dbs = create_dev_dbs.override(task_id="generate_sand_dbs").partial(
-        manual_config=g_process_configs["manual_config"]).expand(
+    )
+    t_generate_sand_dbs = (
+        create_dev_dbs.override(task_id="generate_sand_dbs")
+        .partial(manual_config=g_process_configs["manual_config"])
+        .expand(
             prefix=g_process_configs["prefixes"],
             db=g_process_configs["databases"],
         )
+    )
     t_end_task = end_task()
 
     t_start_task >> t_set_configs
