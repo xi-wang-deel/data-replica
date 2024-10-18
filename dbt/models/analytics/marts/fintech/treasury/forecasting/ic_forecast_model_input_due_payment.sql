@@ -19,33 +19,6 @@ with load_payment_cycle as (
     where start_at >= dateadd(month, -18, current_date())
 ),
 
-generated_indexes as (
-    select seq4() % 7 + 1 as generated_index
-    from table(generator(ROWCOUNT => 24))
-),
-
-payment_cycle_with_lag_info as (
-    select
-        *,
-        lag(due_at) over (partition by contract_id, contract_id order by due_at) as lag_due_at,
-        datediff('day', lag_due_at, due_at) as days_between_due_dates
-
-    from load_payment_cycle
-),
-
-payment_cycle_with_synthetic_date as (
-    select
-        pc.*,
-        gi.*,
-        dateadd('day', gi.generated_index * pc.days_between_due_dates, pc.due_at) as synthetic_due_at
-
-    from payment_cycle_with_lag_info as pc
-        cross join generated_indexes as gi
-    where
-        pc.status = 'active'
-        and synthetic_due_at is not null
-),
-
 due_payment_with_synthetic_date as (
     select
         pc.due_at,
@@ -58,14 +31,15 @@ due_payment_with_synthetic_date as (
     from load_payment_cycle as pc
     union all
     select
-        pcs.synthetic_due_at as due_at,
-        pcs.start_at,
-        date_trunc('day', pcs.synthetic_due_at) as payment_due_date,
-        pcs.contract_id,
+        due_at,
+        sdp.start_at,
+        date_trunc('day', sdp.due_at) as payment_due_date,
+        sdp.contract_id,
         true as is_due_payment_synthetic,
-        {{ dbt_utils.generate_surrogate_key(['pcs.payment_cycle_id', 'pcs.generated_index']) }} as payment_cycle_id
+        sdp.unique_key as payment_cycle_id
 
-    from payment_cycle_with_synthetic_date as pcs
+    from {{ ref('ic_forecast_model_input_synthetic_due_payment') }} as sdp
+    where is_synthetic = true
 ),
 
 load_contracts as (
@@ -77,7 +51,7 @@ load_contracts as (
         payment_cycle_scale,
         compensation_scale
 
-    from {{ ref('dim_contracts') }}
+    from {{ ref('int_contracts') }}
     where
         contract_type_group in ('fixed', 'payg', 'milestone')
 ),

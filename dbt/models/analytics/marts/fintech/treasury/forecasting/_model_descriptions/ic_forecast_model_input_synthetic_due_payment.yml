@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_synthetic_due_payment
+    config:
+      group: finance
+    description: |
+      
+      Supports ic forecast model. Represents the synthetic due payments generated to forecast upcoming cycles. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("ic_forecast_model_input_synthetic_due_payment__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_id
+        description: |
+          {{ doc("ic_forecast_model_input_synthetic_due_payment__contract_id") }}
+
+      - name: is_synthetic
+        description: |
+          {{ doc("ic_forecast_model_input_synthetic_due_payment__is_synthetic") }}
+
+      - name: start_at
+        description: |
+          {{ doc("ic_forecast_model_input_synthetic_due_payment__start_at") }}
+
+      - name: end_at
+        description: |
+          {{ doc("ic_forecast_model_input_synthetic_due_payment__end_at") }}
+
+      - name: due_at
+        description: |
+          {{ doc("ic_forecast_model_input_synthetic_due_payment__due_at") }}
