@@ -50,15 +50,15 @@ explore: client_scoring {}
 explore: workbench_transaction_monitoring_rules_hit {}
 
 # Product recommendations
-explore: product_recommendations {
-  from: product_recommendations
-  view_label: "» Product Recommendations"
+explore: organization_product_recommendations {
+  view_label: "» Organization Product Recommendations"
+
   join: dim_organization {
     from: dim_organization
     view_label: "Organization"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${product_recommendations.organization_id} = ${dim_organization.organization_id} ;;
+    sql_on: ${organization_product_recommendations.organization_id} = ${dim_organization.organization_id} ;;
   }
 
   join: salesforce_users {
@@ -69,4 +69,16 @@ explore: product_recommendations {
     fields: [salesforce_users.manager_name]
     sql_on: ${dim_organization.csm_id} = ${salesforce_users.user_id} ;;
   }
+}
+
+  explore: prospects_product_recommendations {
+    view_label: "» Prospects Product Recommendations"
+
+    join: dim_country {
+      from: dim_country
+      view_label: "Org Country"
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${dim_country.alpha_2} = ${prospects_product_recommendations.country_code} ;;
+    }
 }
