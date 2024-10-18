@@ -12,7 +12,7 @@ view: unified_adjustments {
 
 ## Owner: Bohdan Karasov
 ## Created date: 05/21/24
-## Updated date: 05/21/24
+## Updated date: 10/18/24
 ## Description: Table surfacing expense adjustments made on an invoice along with organization and team information
 
 #}
@@ -30,9 +30,13 @@ view: unified_adjustments {
       contract_type,
       adjustment_status,
       adjustment_title,
+      adjustment_type,
       created_raw,
+      reviewed_raw,
+      original_currency,
       adjustment_amount,
-      original_currency
+      adjustment_amount_usd,
+      is_last_verification_done_by_ai
     ]
   }
 
@@ -53,18 +57,21 @@ view: unified_adjustments {
   }
 
   dimension: adjustments_id {
+    group_label: "Adjustment Details"
     type: number
     sql: ${TABLE}.adjustments_id ;;
     description: "Sequential primary key for the table"
   }
 
   dimension: contract_oid {
+    group_label: "Adjuster Details"
     type: string
     sql: ${TABLE}.contract_oid ;;
     description: "Hashed ID for the contract, used on Deel Platform"
   }
 
   dimension: organization_id {
+    group_label: "Adjuster Details"
     hidden: yes
     type: number
     sql: ${TABLE}.organization_id ;;
@@ -72,54 +79,205 @@ view: unified_adjustments {
   }
 
   dimension: contract_type {
+    group_label: "Adjuster Details"
     type: string
     sql: ${TABLE}.contract_type ;;
     description: "Type of contract (payg tasks, time based, etc.)"
   }
 
   dimension: adjustment_status {
+    group_label: "Adjustment Details"
     type: string
     sql: ${TABLE}.adjustment_status ;;
     description: "Approval status of adjustment"
   }
 
   dimension: adjustment_title {
+    group_label: "Adjustment Details"
     type: string
     sql: ${TABLE}.adjustment_title ;;
     description: "Title of adjustment, provided by user"
   }
 
   dimension: original_currency {
+    group_label: "Adjustment Details"
     type: string
     sql: ${TABLE}.original_currency ;;
     description: "Original currency of adjustment for when it was not the contract currency"
   }
 
   dimension: adjustment_category_label {
+    group_label: "Adjustment Details"
     type: string
     sql: ${TABLE}.adjustment_category_label ;;
     description: "Name of the adjustment category"
   }
 
   dimension: category_group_label {
+    group_label: "Adjustment Details"
+    label: "Adjustment Category Group Label"
     type: string
     sql: ${TABLE}.category_group_label ;;
     description: "Name of the category group."
   }
 
   dimension: legal_company_name {
+    group_label: "Adjuster Details"
     type: string
     sql: ${TABLE}.legal_company_name ;;
     description: "The legal name of the organization"
   }
 
   dimension: adjustment_amount {
+    group_label: "Adjustment Details"
     type: number
     sql: ${TABLE}.adjustment_amount ;;
     description: "Adjustment amount"
   }
 
+  dimension: integration_id {
+    group_label: "Integration Details"
+    type: string
+    sql: ${TABLE}.integration_id ;;
+    description: "Reference to adjustment integration."
+  }
+
+  dimension: integration_name {
+    group_label: "Integration Details"
+    type: string
+    sql: ${TABLE}.integration_name ;;
+    description: "The name of the integration."
+  }
+
+  dimension: reviewer_profile_id {
+    group_label: "Review Details"
+    type: number
+    sql: ${TABLE}.reviewer_profile_id ;;
+    description: "Id of user profile that created this review. External reference to public.profile.id.
+    In many cases we have more than one reviewer per adjustment ID. This means in our join to adjustments X reviews, we take the latest review record."
+  }
+
+  dimension: adjuster_profile_id {
+    group_label: "Adjuster Details"
+    type: number
+    sql: ${TABLE}.adjuster_profile_id ;;
+    description: "Reference to adjuster profile."
+  }
+
+  dimension: on_demand_payroll_id {
+    group_label: "Adjustment Details"
+    type: number
+    sql: ${TABLE}.on_demand_payroll_id ;;
+    description: "Id of ODP the adjustment belongs. Reference to one_demand_payroll.id"
+  }
+
+  dimension: last_verified_by_user_id {
+    group_label: "Review Details"
+    type: number
+    sql: ${TABLE}.last_verified_by_user_id ;;
+    description: "Latest record within verification table for user verifying adjustment."
+  }
+
+  dimension: adjustment_type {
+    group_label: "Adjustment Details"
+    type: string
+    sql: ${TABLE}.adjustment_type ;;
+    description: "Reference to the system name of the payroll report column."
+  }
+
+  dimension: country {
+    group_label: "Adjustment Details"
+    type: string
+    sql: ${TABLE}.country ;;
+    description: "Country for which the adjustment was created."
+  }
+
+  dimension: payroll_verification_status {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.payroll_verification_status ;;
+    description: "Payroll verification status for the adjustments."
+  }
+
+  dimension: last_verification_reason {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.last_verification_reason ;;
+    description: "Latest record within verification table for verification reason."
+  }
+
+  dimension: last_verification_description {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.last_verification_description ;;
+    description: "Latest record within verification table for verification description."
+  }
+
+  dimension: last_verification_escalation_reason {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.last_verification_escalation_reason ;;
+    description: "Latest record within verification table for verification escalation reason."
+  }
+
+  dimension: last_verification_escalation_description {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.last_verification_escalation_description ;;
+    description: "Latest record within verification table for escalation description."
+  }
+
+  dimension: last_verifier_email {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.last_verifier_email ;;
+    description: "Latest record within verification table for last verifier email."
+  }
+
+  dimension: last_verification_status {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.last_verification_status ;;
+    description: "Latest record within verification table for status."
+  }
+
+  dimension: decline_reason {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.decline_reason ;;
+    description: "If adjustment_status = DENIED, it shows review reason."
+  }
+
+  dimension: review_status {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.review_status ;;
+    description: "Indicates if this review is an approval or declining."
+  }
+
+  dimension: review_reason {
+    group_label: "Review Details"
+    type: string
+    sql: ${TABLE}.review_reason ;;
+    description: "Reason of review, used when declining."
+  }
+
+  dimension: adjustment_amount_usd {
+    group_label: "Adjustment Details"
+    type: number
+    sql: ${TABLE}.adjustment_amount_usd ;;
+    description: "Conversion of local currency to adjustment amount in USD using the created date = fx conversion date"
+  }
+
+  dimension: is_last_verification_done_by_ai {
+    group_label: "Review Details"
+    type: yesno
+    sql: ${TABLE}.is_last_verification_done_by_ai ;;
+    description: "True if last verification was done by AI"
+  }
+
   dimension_group: created {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -135,6 +293,7 @@ view: unified_adjustments {
   }
 
   dimension_group: updated {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -150,6 +309,7 @@ view: unified_adjustments {
   }
 
   dimension_group: adjustment {
+    group_label: "Timestamps"
     type: time
     timeframes: [
       raw,
@@ -163,6 +323,39 @@ view: unified_adjustments {
     sql: ${TABLE}.adjustment_at ;;
     description: "Timestamp provided by user for when the adjustment happened"
   }
+
+  dimension_group: last_verified {
+    group_label: "Timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.last_verified_at ;;
+    description: "Latest record within verification table for verified date"
+  }
+
+  dimension_group: reviewed {
+    group_label: "Timestamps"
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.reviewed_at ;;
+    description: "Timestamp of when the record was created."
+  }
+
 
 #}
 

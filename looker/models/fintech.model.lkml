@@ -286,6 +286,20 @@ explore: unified_adjustments {
     relationship: many_to_one
     sql_on: ${unified_adjustments.organization_id} = ${dim_organization.id} ;;
   }
+  join: dim_profile_reviewer {
+    from: dim_profile
+    view_label: "Reviewer Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${unified_adjustments.reviewer_profile_id} = ${dim_profile_reviewer.profile_id} ;;
+  }
+  join: dim_profile_adjuster {
+    from: dim_profile
+    view_label: "Adjuster Profile"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${unified_adjustments.adjuster_profile_id} = ${dim_profile_adjuster.profile_id} ;;
+  }
 }
 
 explore: fact_invoice_summary_reports {
