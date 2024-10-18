@@ -26,8 +26,8 @@ with final as (
         lower(table_catalog) as table_catalog,
         lower(table_schema) as table_schema,
         lower(table_name) as table_name,
-        lower(table_catalog) || '.' || lower(table_schema) || '.' || lower(table_name) as table_reference,
         lower(column_name) as column_name,
+        lower(table_catalog) || '.' || lower(table_schema) || '.' || lower(table_name) as table_reference,
         comment,
         length(comment) as comment_length,
         length(comment) > 0 as is_column_described

@@ -35,10 +35,14 @@ dbt_groups as (
 
 int_dbt_model_columns as (
     select
-        node_id,
-        count_if(is_column_defined) as num_columns_defined,
-        count_if(is_column_described) as num_columns_described,
-        boolor_agg(is_primary_key_tested) as is_primary_key_tested
+        table_reference,
+        count_if(is_column_active = true) as num_columns,
+        count_if(is_column_active = false and is_column_defined = true) as num_columns_overdefined,
+        count_if(is_column_active = true and is_column_defined = true) as num_columns_defined,
+        count_if(is_column_active = true and is_column_defined = false) as num_columns_undefined,
+        count_if(is_column_active = true and is_column_described = true) as num_columns_described,
+        count_if(is_column_active = true and is_column_described = false) as num_columns_undescribed,
+        boolor_agg(is_primary_key_tested = true) as is_primary_key_tested
     from {{ ref('int_dbt_model_columns') }}
     group by 1
 ),
@@ -63,9 +67,12 @@ final as (
 
         -- Numbers
         mn.num_model_dependencies,
+        coalesce(dmc.num_columns, 0) as num_columns,
+        coalesce(dmc.num_columns_overdefined, 0) as num_columns_overdefined,
         coalesce(dmc.num_columns_defined, 0) as num_columns_defined,
         coalesce(dmc.num_columns_described, 0) as num_columns_described,
-        num_columns_defined - num_columns_described as num_columns_undescribed,
+        coalesce(dmc.num_columns_undescribed, 0) as num_columns_undescribed,
+        coalesce(dmc.num_columns_undefined, 0) as num_columns_undefined,
 
         -- Booleans
         mn.is_testing_required,
@@ -83,7 +90,7 @@ final as (
     from
         model_nodes as mn
         left join int_dbt_model_columns as dmc
-            on mn.node_id = dmc.node_id
+            on mn.table_reference = dmc.table_reference
         left join dbt_groups as dg
             on mn.group_name = dg.group_name
 )

@@ -24,6 +24,12 @@ Returns TRUE if a column is defined on a model yml file
 
 {% docs int_dbt_model_columns__is_column_described %}
 Returns TRUE if a column is defined and has a description present
+
+( we remove whitespace and cases where the description is "" or 'TBD')
+{% enddocs %}
+
+{% docs int_dbt_model_columns__is_column_active %}
+Returns TRUE if a column is actively present in the Snowflake Information Schema
 {% enddocs %}
 
 {% docs int_dbt_model_columns__column_tests %}

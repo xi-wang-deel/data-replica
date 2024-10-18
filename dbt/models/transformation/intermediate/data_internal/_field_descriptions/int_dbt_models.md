@@ -18,16 +18,32 @@ Array of nodes that the parent node is dependent on
 Combined string using table database, schema, and name
 {% enddocs %}
 
+{% docs int_dbt_models__num_columns %}
+The number of columns that are active present in the Snowflake Information Schema
+{% enddocs %}
+
 {% docs int_dbt_models__num_columns_defined %}
-The number of columns that are defined on a model yml file
+The number of columns that are defined on a model yml file and active in Snowflake
+{% enddocs %}
+
+{% docs int_dbt_models__num_columns_undefined %}
+The number of columns that are not defined on a model yml file, but present in the Snowflake Information Schema
+{% enddocs %}
+
+{% docs int_dbt_models__num_columns_overdefined %}
+The number of columns that are defined on a model yml file, but NOT present in the Snowflake Information Schema
 {% enddocs %}
 
 {% docs int_dbt_models__num_columns_described %}
-The number of defined columns with a description present
+The number of defined and active columns with a description present
+
+( we remove whitespace and cases where the description is "" or 'TBD')
 {% enddocs %}
 
 {% docs int_dbt_models__num_columns_undescribed %}
-The difference between columns defined and columns described
+The number of columns that are active in Snowflake, but lack a description
+
+( we remove whitespace and cases where the description is "" or 'TBD')
 {% enddocs %}
 
 {% docs int_dbt_models__is_group_assigned %}

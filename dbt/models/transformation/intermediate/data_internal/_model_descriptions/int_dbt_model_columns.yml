@@ -6,6 +6,9 @@ models:
       group: data_platform
     description: |      
       This model is for flattening the model/columns object from the manifest data. This will provide a row per node and column combination. This table will then bring in information about column documentation, testing, and other attributes.
+      
+      In addition to the manifest data, we will introduce Snowflake Column data to have an entire picture of columns per node.
+
     columns:
       - name: unique_key
         data_tests:
@@ -47,6 +50,10 @@ models:
       - name: is_column_described
         description: |
           {{ doc("int_dbt_model_columns__is_column_described") }}
+
+      - name: is_column_active
+        description: |
+          {{ doc("int_dbt_model_columns__is_column_active") }}
 
       - name: column_tests
         description: |

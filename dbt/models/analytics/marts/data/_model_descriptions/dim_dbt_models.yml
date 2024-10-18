@@ -71,9 +71,21 @@ models:
         description: |
           {{ doc("int_dbt_models__num_model_dependencies") }}
 
+      - name: num_columns
+        description: |
+          {{ doc("int_dbt_models__num_columns") }}
+
+      - name: num_columns_overdefined
+        description: |
+          {{ doc("int_dbt_models__num_columns_overdefined") }}
+
       - name: num_columns_defined
         description: |
           {{ doc("int_dbt_models__num_columns_defined") }}
+
+      - name: num_columns_undefined
+        description: |
+          {{ doc("int_dbt_models__num_columns_undefined") }}  
 
       - name: num_columns_described
         description: |
