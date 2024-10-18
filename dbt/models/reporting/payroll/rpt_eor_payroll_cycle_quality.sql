@@ -1,5 +1,7 @@
 -- rpt_eor_payroll_cycle_quality.sql
 
+-- This version of EOR payroll quality uses legacy logic, which is scheduled to be deprecated around November–December 2024
+
 {{ config(
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
@@ -51,18 +53,18 @@ corrected_payslip_packages as (
     group by 1
 ),
 
-payout_requests as (
+payout_packages as (
     select
-        payroll_event_id,
-        contract_oid,
-        payout_request_id,
-        payout_package_id,
-        payout_request_status,
-        payout_request_payment_timeliness,
-        last_request_created_at,
-        last_request_approved_at,
-        last_request_payment_done_at
-    from {{ ref('fact_payroll_processing') }}
+        pr.payroll_event_id,
+        pr.beneficiary_id as contract_oid,
+        pr.beneficiary_profile_id,
+        pr.request_created_at,
+        pr.request_completed_at,
+        c.expected_pay_date
+    from {{ ref('fact_payment_requests') }} as pr
+        left join {{ ref('int_payroll_calendar_steps_mapped') }} as c
+            on pr.payroll_event_id = c.payroll_event_id
+    where pr.purpose_code = 'SALARY'
 ),
 
 fact_pp as (
@@ -138,24 +140,16 @@ pp as (
         pc.payroll_event_id,
         count(
             distinct
-            case when pp.last_request_payment_done_at <= pc.expected_pay_date then pp.contract_oid end
+            case when pp.request_completed_at <= pc.expected_pay_date then pp.contract_oid end
         ) as count_payment_completed_ontime,
         count(
             distinct
-            case when date_trunc(day, pp.last_request_created_at) > pc.expected_pay_date then pp.contract_oid end
-        ) as count_payment_created_late,
-        count(
-            distinct
-            case when pp.last_request_created_at <= pc.expected_pay_date then pp.contract_oid end
+            case when pp.request_created_at <= pc.expected_pay_date then pp.contract_oid end
         ) as count_payment_created_ontime,
-        count(
-            distinct
-            case when pp.last_request_created_at is null then pp.contract_oid end
-        ) as count_missing_payments,
         count(distinct pp.contract_oid) as count_contracts_payroll_package
 
     from {{ ref('fact_payroll_cycles') }} as pc
-        left join payout_requests as pp
+        left join payout_packages as pp
             on pc.payroll_event_id = pp.payroll_event_id
     where
         pc.experience_type = 'EOR'
@@ -197,8 +191,6 @@ payroll_cycles as (
         pp.count_payment_completed_ontime,
         pp.count_payment_created_ontime,
         pp.count_contracts_payroll_package,
-        pp.count_payment_created_late,
-        pp.count_missing_payments,
         pm.error_pcc_messages_per_cycle,
         cpp.total_payroll_packages,
         cpp.count_corrected_payroll_packages,
@@ -254,7 +246,6 @@ final as (
         case
             when expected_pay_date is null then 'missing_calendar'
             when expected_pay_date::date > current_date() then 'in_progress'
-            when count_missing_payments > 0 or count_contracts_payroll_package = 0 then 'missing_payment'
             when was_payment_ontime = false then 'bad'
             when
                 was_payslip_ontime = true

@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: rpt_eor_payroll_cycle_quality
+  - name: rpt_eor_payroll_cycle_quality_v2
     config:
       group: payroll
     description: |
