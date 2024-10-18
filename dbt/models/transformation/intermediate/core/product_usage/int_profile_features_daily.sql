@@ -122,6 +122,60 @@ daily_ic_profiles_used_early_withdrawal as (
     group by all
 ),
 
+
+profiles_w_documents_engagement as (
+
+    select
+        de.last_engagement_date::date as start_date,
+        dateadd('day', 180, de.last_engagement_date)::date as end_date, -- measuring occurrence as instance in time
+        de.profile_id as profile_id,
+        c.organization_id
+
+    from
+        (
+            -- submissions
+            select
+                profile_id,
+                updated_at::date as last_engagement_date
+            from {{ ref('stg_deel_public__worker_document_submissions') }}
+
+            union all
+            -- signatures
+            select
+                profile_id,
+                sign_date_time::date as last_engagement_date
+            from {{ ref('stg_deel_public__worker_document_signatures') }}
+
+            union all
+            -- acknowledgements
+            select
+                profile_id,
+                acknowledgement_date_time::date as last_engagement_date
+            from {{ ref('stg_deel_public__worker_document_acknowledgements') }}
+        ) as de
+        inner join {{ ref('int_contracts') }} as c
+            on
+                de.profile_id = c.worker_profile_id
+),
+
+daily_profiles_w_documents_engagement as (
+    select
+        spine.date,
+        spine.profile_id,
+        spine.organization_id,
+        'hr' as feature_category,
+        'documents_engagement' as feature_name,
+        'count_documents_engagements_last_180d' as metric_name,
+        count(*) as metric_result
+    from daily_profile_spine as spine
+        inner join profiles_w_documents_engagement as pwde
+            on
+                spine.date between pwde.start_date and pwde.end_date
+                and spine.profile_id = pwde.profile_id
+                and spine.organization_id = pwde.organization_id
+    group by all
+),
+
 profile_feature_measures_union as ( -- Union all profile feature CTE's into one table
     select *
     from daily_ic_profiles_w_ongoing_advances
@@ -135,6 +189,11 @@ profile_feature_measures_union as ( -- Union all profile feature CTE's into one 
 
     select *
     from daily_ic_profiles_used_early_withdrawal
+
+    union all
+
+    select *
+    from daily_profiles_w_documents_engagement
 ),
 
 final as (

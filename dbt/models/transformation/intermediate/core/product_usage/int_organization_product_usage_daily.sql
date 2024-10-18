@@ -62,7 +62,10 @@ active_contract_counts as ( -- CTE for daily count of active contracts per org
         count(distinct case when ac.contract_type_main = 'eor' and ac.is_active_on_date = true then ac.hris_profile_id end)
             as hris_profiles_with_eor_contracts_active,
         count(distinct case when ac.is_active_on_date = true then ac.hris_profile_id end)
-            as hris_profiles_active
+            as hris_profiles_active,
+        -- Profiles active
+        count(distinct case when ac.is_active_on_date = true then ac.worker_profile_id end)
+            as profiles_active
     from {{ ref('int_contract_activity_daily') }} as ac
     group by all
 ),
@@ -1507,7 +1510,8 @@ fintech__orgs_w_push_payment_method__cte1 as (
     from active_contract_counts as acc
         left join {{ ref('int_organization_features_daily') }} as iofd
             on
-                acc.organization_id = iofd.organization_id
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
                 and iofd.feature_name = 'client_w_push_payment_method'
     where acc.total_contracts_active > 0
     group by all
@@ -1533,7 +1537,8 @@ fintech__orgs_w_pull_payment_method__cte1 as (
     from active_contract_counts as acc
         left join {{ ref('int_organization_features_daily') }} as iofd
             on
-                acc.organization_id = iofd.organization_id
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
                 and iofd.feature_name = 'client_w_pull_payment_method'
     where acc.total_contracts_active > 0
     group by all
@@ -1555,7 +1560,7 @@ contractors__mass_line_item_uploads__cte1 as (
             when iofd.metric_result is not null then 'adopted'
             else 'no_adoption'
         end as adoption_status,
-        coalesce(iofd.metric_result is not null, false) as is_adopted
+        coalesce(iofd.metric_result = 1, false) as is_adopted
     from active_contract_counts as acc
         left join {{ ref('int_organization_features_daily') }} as iofd
             on
@@ -1564,6 +1569,89 @@ contractors__mass_line_item_uploads__cte1 as (
                 and iofd.feature_name = 'mass_line_item_uploads'
     where acc.ic_contracts_active > 0
     qualify row_number() over (partition by acc.date, acc.organization_id order by iofd.metric_result desc nulls last) = 1
+),
+
+hr__deel_hr_setup__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'hr' as feature_category,
+        'deel_hr_setup' as feature_name,
+        'count_orgs_w_deel_hr_setup_date' as input_metric_1_name,
+        'orgs_active' as input_metric_2_name,
+        'pct_orgs_w_deel_hr_setup_date' as output_metric_name_1,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when input_metric_1 = 1 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.organization_id = iofd.organization_id
+                and acc.date = iofd.reporting_date
+                and iofd.feature_name = 'deel_hr_setup'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__deel_hr_custom_fields__cte1 as (
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'hr' as feature_category,
+        'deel_hr_custom_fields' as feature_name,
+        'count_contracts_using_custom_fields_w_value' as input_metric_1_name,
+        'total_contracts_active' as input_metric_2_name,
+        'pct_contracts_using_custom_fields_w_value' as output_metric_name_1,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        acc.total_contracts_active as input_metric_2,
+        input_metric_1 / input_metric_2 as output_metric,
+        case
+            when output_metric != 0 and output_metric < .10 then 'early_adoption'
+            when output_metric >= .10 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.organization_id = iofd.organization_id
+                and acc.date = iofd.reporting_date
+                and iofd.feature_name = 'deel_hr_custom_fields'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
+hr__profiles_w_documents_engagement_cte1 as (
+    select
+        acc.date,
+        acc.organization_id,
+        'hr' as feature_category,
+        'documents_engagement' as feature_name,
+        'count_profiles_w_documents_engagements_last_180d' as input_metric_1_name,
+        'profiles_active' as input_metric_2_name,
+        'pct_profiles_w_documents_engagements_last_180d' as output_metric_name,
+        count(distinct ipfd.profile_id) as input_metric_1,
+        acc.profiles_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .02 then 'early_adoption'
+            when output_metric >= .02 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_profile_features_daily') }} as ipfd
+            on
+                acc.organization_id = ipfd.organization_id
+                and acc.date = ipfd.date
+                and ipfd.feature_name = 'documents_engagement'
+    where acc.total_contracts_active > 0
+    group by all
 ),
 
 feature_metric_union as (
@@ -1805,6 +1893,21 @@ feature_metric_union as (
 
     select *
     from contractors__mass_line_item_uploads__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_setup__cte1
+
+    union all
+
+    select *
+    from hr__deel_hr_custom_fields__cte1
+
+    union all
+
+    select *
+    from hr__profiles_w_documents_engagement_cte1
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
