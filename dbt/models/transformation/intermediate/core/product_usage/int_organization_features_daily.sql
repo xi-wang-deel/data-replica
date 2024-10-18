@@ -413,7 +413,7 @@ hr__count_dashboard_usage_30d as (
                 events.event_at::date as event_date
             from {{ ref('int_amplitude_events') }} as events
                 left join {{ ref('stg_deel_public__organizations') }} as org
-                    on events.organization_uuid = org.organization_uuid
+                    on org.organization_uuid = events.organization_uuid
             where
                 ((
                     contains(lower(events.page_url), 'analytics')
@@ -734,6 +734,28 @@ hr__count_contracts_using_custom_fields_w_value as (
     group by all
 ),
 
+peo__is_peo_autopayroll_activated as (
+    select
+        min(flows.created_at)::date as start_date,
+        current_date as end_date,
+        flows.organization_id,
+        'peo' as feature_category,
+        'peo_autopayroll' as feature_name,
+        'is_peo_autopayroll_activated' as metric_name,
+        1 as metric_result
+    from {{ ref('stg_deel_public__hris_workflows') }} as flows
+        inner join {{ ref('int_product_activations') }} as pa
+            on flows.organization_id = pa.organization_id
+        left join {{ ref('deel_hr_hris_workflow_actions') }} as act
+            on flows.hris_workflow_id = act.hris_workflow_id
+    where
+        flows.is_active
+        and pa.is_deel_peo_enabled
+        and lower(act.action_display_name) = 'automate payroll'
+    group by all
+
+),
+
 organization_feature_union as ( -- Union all organization feature CTE's into one table
     select *
     from deel_ai__count_deel_ai_conversations
@@ -887,6 +909,11 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from hr__count_contracts_using_custom_fields_w_value
+
+    union all
+
+    select *
+    from peo__is_peo_autopayroll_activated
 
 ),
 
