@@ -127,3 +127,7 @@ models:
       - name: is_superseding
         description: |
           {{ doc("stg_salesforce_deel_quotes__is_superseding") }}
+
+      - name: tcv_usd
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__tcv_usd") }}

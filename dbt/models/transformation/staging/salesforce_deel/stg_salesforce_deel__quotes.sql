@@ -26,6 +26,7 @@ with final as (
 
         -- Numerics
         discount as quote_discount,
+        grand_total as tcv_usd,
 
         -- Booleans
         is_syncing,

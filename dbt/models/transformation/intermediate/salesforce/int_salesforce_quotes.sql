@@ -43,6 +43,7 @@ quotes_approvals as (
 
         -- Numerics
         quotes.quote_discount,
+        quotes.tcv_usd,
         approval_workflows.dealhub_workflow_step,
 
         -- Booleans
