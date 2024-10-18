@@ -48,12 +48,14 @@ view: dim_dbt_models {
   }
 
   dimension: group_name {
+    group_label: "Group Dimensions"
     type: string
     sql: ${TABLE}.group_name ;;
     description: "Group for the node"
   }
 
   dimension: slack_group_id {
+    group_label: "Group Dimensions"
     type: string
     sql: ${TABLE}.slack_group_id ;;
     description: "The slack group assigned to the group['owner'] object"
@@ -119,43 +121,71 @@ view: dim_dbt_models {
     description: "Number of dependencies, specifically the node dependency object"
   }
 
+  dimension: num_columns {
+    group_label: "Column Counts"
+    type: number
+    sql: ${TABLE}.num_columns ;;
+    description: "The number of columns that are active present in the Snowflake Information Schema"
+  }
+
+  dimension: num_columns_overdefined {
+    group_label: "Column Counts"
+    type: number
+    sql: ${TABLE}.num_columns_overdefined ;;
+    description: "The number of columns that are defined on a model yml file, but NOT present in the Snowflake Information Schema"
+  }
+
   dimension: num_columns_defined {
+    group_label: "Column Counts"
     type: number
     sql: ${TABLE}.num_columns_defined ;;
-    description: "The number of columns that are defined on a model yml file"
+    description: "The number of columns that are defined on a model yml file and active in Snowflake"
+  }
+
+  dimension: num_columns_undefined {
+    group_label: "Column Counts"
+    type: number
+    sql: ${TABLE}.num_columns_undefined ;;
+    description: "The number of columns that are not defined on a model yml file, but present in the Snowflake Information Schema"
   }
 
   dimension: num_columns_described {
+    group_label: "Column Counts"
     type: number
     sql: ${TABLE}.num_columns_described ;;
-    description: "The number of defined columns with a description present"
+    description: "The number of defined and active columns with a description present (we remove whitespace and cases where the description is double quotes or 'TBD')"
   }
 
   dimension: num_columns_undescribed {
+    group_label: "Column Counts"
     type: number
     sql: ${TABLE}.num_columns_undescribed ;;
-    description: "The difference between columns defined and columns described"
+    description: "The number of columns that are active in Snowflake, but lack a description (we remove whitespace and cases where the description is double quotes or 'TBD')"
   }
 
   dimension: is_pk_tested {
+    group_label: "Model Booleans"
     type: yesno
     sql: ${TABLE}.is_primary_key_tested ;;
     description: "Returns TRUE if a column has both unique and not_null testing applied"
   }
 
   dimension: is_described {
+    group_label: "Model Booleans"
     type: yesno
     sql: ${TABLE}.is_described ;;
     description: "Boolean field showing if a model has a description present"
   }
 
   dimension: is_testing_required {
+    group_label: "Model Booleans"
     type: yesno
     sql: ${TABLE}.is_testing_required ;;
     description: "Returns TRUE if a model is either in the staging directory or containing multiple model dependencies"
   }
 
   dimension: is_group_assigned {
+    group_label: "Model Booleans"
     type: yesno
     sql: ${TABLE}.is_group_assigned ;;
     description: "Returns TRUE if the model has a dbt group assigned"
@@ -203,6 +233,7 @@ view: dim_dbt_models {
 #{
 
   measure: count_models {
+    group_label: "Model Measures"
     hidden: no
     type: count
     description: "Count of nodes (dbt models)"
