@@ -22,11 +22,6 @@ channels as (
     from {{ ref('base_slack_deel__channels') }}
 ),
 
-base_organization as (
-    select *
-    from {{ ref('base_organization') }}
-),
-
 final as (
     select
 
@@ -38,9 +33,9 @@ final as (
 
         -- Strings
         ch.channel_name,
-        bo.slack_node,
-        bo.name as organization_name,
-        bo.organization_id,
+        ch.slack_node,
+        ch.organization_name,
+        ch.organization_id,
 
         -- Numerics
         ca.total_members_count,
@@ -91,8 +86,6 @@ final as (
         channels_activity as ca
         left join channels as ch
             on ca.slack_channel_id = ch.slack_channel_id
-        left join base_organization as bo
-            on ca.slack_channel_id = bo.slack_channel_id
 )
 
 select *
