@@ -366,6 +366,18 @@ view: salesforce_quotes {
     drill_fields: [drill_set*]
   }
 
+  measure: tcv_approved {
+    label: "$ TCV Approved"
+    type: sum
+    sql: ${TABLE}.tcv_usd ;;
+    filters: [
+      quote_status: "Approved, Won"
+    ]
+    description: "The sum of approved Total Contract Value from DealHub quotes, status Approved, Won"
+    value_format_name: usd_0
+    drill_fields: [drill_set*]
+  }
+
   measure: num_quotes_superseding {
     label: "# Superseding Quotes"
     type: count_distinct
