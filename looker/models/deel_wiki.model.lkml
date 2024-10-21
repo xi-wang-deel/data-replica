@@ -2,7 +2,7 @@ connection: "snowflake_analytics"
 
 
 # Standard includes
-include: "../views/dbt_deel_wiki/*/*.view.lkml"
+include: "@{wiki_PATH}/*/*.view.lkml"
 
 # Specific includes, order alphabetically
 

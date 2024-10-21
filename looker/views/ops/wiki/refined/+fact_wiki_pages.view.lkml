@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_deel_wiki/base/fact_wiki_pages.view.lkml"
+include: "../base/fact_wiki_pages.view.lkml"
 
 
 view: +fact_wiki_pages {

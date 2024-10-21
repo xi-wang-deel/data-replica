@@ -61,3 +61,7 @@ constant: playvox_PATH {
 constant: simplesat_PATH {
   value:"/looker/views/ops/simplesat"
 }
+
+constant: wiki_PATH {
+  value: "/looker/views/ops/wiki"
+}
