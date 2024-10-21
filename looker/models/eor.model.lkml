@@ -42,7 +42,8 @@ explore: eor_contracts_base {
     filters: [
               is_probable_fake_quote: "No",
               is_internal: "No",
-              eor_type: "deel, affiliate"
+              eor_type: "deel, affiliate",
+              is_duplicate: "No"
             ]
   }
 
@@ -932,6 +933,29 @@ explore: eor_template_redline_requests {
     sql_on: ${eor_template_redline_requests.creator_organization_id} = ${dim_organization.organization_id};;
     fields: [dim_organization.company_name, dim_organization.admin_org_link, dim_organization.eor_contracts_active,
             dim_organization.total_eor_contracts_ever]
+  }
+}
+
+explore: eor_contract_entity_movements {
+  fields: [
+    ALL_FIELDS*
+    , -dim_eor_contracts.count_onboardings_with_delayed_start_date
+  ]
+  label: "EOR Contract Entity Movements"
+  view_label: "» Contract Entity Movements"
+  join: dim_organization {
+    view_label: "Organization"
+    relationship: many_to_one
+    sql_on: ${eor_contract_entity_movements.organization_id} = ${dim_organization.organization_id};;
+    fields: [dim_organization.company_name, dim_organization.admin_org_link, dim_organization.eor_contracts_active,
+      dim_organization.total_eor_contracts_ever]
+  }
+  join: dim_eor_contracts {
+    view_label: "EOR Contract"
+    relationship: many_to_one
+    sql_on: ${eor_contract_entity_movements.eor_contract_id} = ${dim_eor_contracts.eor_contract_id};;
+    # fields: [dim_organization.company_name, dim_organization.admin_org_link, dim_organization.eor_contracts_active,
+    #   dim_organization.total_eor_contracts_ever]
   }
 }
 
