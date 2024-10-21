@@ -28,7 +28,7 @@ Commit messages should be descriptive. The more precise and descriptive commit m
   * Benefits to this process include the simplification to the review process in which changes are organized by layer. Additionally, this makes it easier to write descriptions for bigger PRs where you can more commonly forget each change made. 
 
 ## Local Tests
-Before you push your local commits to the remote branch and open a Pull Request, you should run local tests. CI runs cost money which gets quite expensive as the team gets bigger, so please execute these tests before you push to your remote branch and open a PR.
+> 🚨 Before you push your local commits to the remote branch and open a Pull Request, you should run local tests. CI runs cost money 💰 which gets quite expensive as the team gets bigger, so please execute these tests before you push to your remote branch and open a PR.
 
 * For DBT changes, you should **always** build changes locally with a dbt build command
 * After you validate your DBT changes, you should execute the local test suite
@@ -108,8 +108,11 @@ It is important to apply and fill out the proper PR template for your dbt and Lo
 ## CI/CD
 On the creation of a Pull Request, we run GitHub Actions to execute our PR Workflows.
 * [pr.yaml](../../.github/workflows/pr.yaml)
-  * This workflow executes a number of jobs, including the dbt build, SQL lint, and dbt CI Tests.
-  * You can find more information about [dbt CI Tests here](../../orchestration/dbt_test/README.md).
+  * This workflow executes a number of jobs, including the dbt build, SQL lint, and dbt Checks.
+  * One of the jobs executed is the [run_dbt_checks](../../orchestration/run_dbt_checks_pkg/README.md) script.
+    * You can find more information about the individual [dbt checks here](../../orchestration/dbt_test/README.md). 
+    * During the CI execution, we set up two steps depending on the type of dbt check (error or warning).
+      * We only require errors checks to pass.
   * This workflow is triggered on a commit to the remote branch.
 * [pr-title-validator.yaml](../../.github/workflows/pr.yaml)
   * This workflow executes the [pr_title_check.py](../../orchestration/pr_title_check/pr_title_check.py) which validates the constraints defined in the [PR Titles](README.md#PR-Titles) section above.

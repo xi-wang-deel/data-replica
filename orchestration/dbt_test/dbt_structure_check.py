@@ -4,7 +4,6 @@ import os
 import sys
 from collections import defaultdict
 from orchestration.utils.logging_utils import log
-from orchestration.utils.github_utils import comment_on_pr
 
 
 def validate_directory_structure(changed_files: list, schema_structure: list) -> str:
@@ -123,7 +122,7 @@ def validate_schema_and_db(changed_files: list, schema_structure: list, manifest
     return message
 
 
-def process_files(changed_files: list, is_ci: bool) -> None:
+def process_files(changed_files: list) -> None:
     """
     Main function that coordinates the validation checks for directory structure and database/schema consistency
     for the changed files.
@@ -135,12 +134,10 @@ def process_files(changed_files: list, is_ci: bool) -> None:
 
     If any validation errors are found:
     - Logs the errors.
-    - If running in CI, posts the error message as a comment on the pull request using `comment_on_pr`.
     - Exits the program with a non-zero status code.
 
     Args:
         changed_files (list): List of changed files to validate.
-        is_ci (bool): Flag indicating whether the script is running in a Continuous Integration (CI) environment.
     """
     current_dir = os.path.dirname(os.path.abspath(__file__))
     abs_csv_path = os.path.join(current_dir, "schema_structure.csv")
@@ -167,8 +164,6 @@ def process_files(changed_files: list, is_ci: bool) -> None:
     # Log errors and exit if any issues found
     if error_messages:
         log.error(error_messages)
-        if is_ci:
-            comment_on_pr(comment_body=error_messages)
         sys.exit(1)
     else:
         log.info("All files passed directory structure and schema validation checks.")
@@ -181,8 +176,7 @@ if __name__ == "__main__":
 
     if changed_files_str:
         changed_files = changed_files_str.split()
-        is_ci = os.environ.get("CI", "false").lower() == "true"
-        process_files(changed_files=changed_files, is_ci=is_ci)
+        process_files(changed_files=changed_files)
     else:
         log.error("No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument.")
         sys.exit(1)

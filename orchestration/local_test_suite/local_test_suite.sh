@@ -15,6 +15,7 @@ PYTHON_LINT_REQUIREMENTS="$ORCHESTRATION_DIR/python_lint/requirements.txt"
 PYTHON_FLAKE8="$ORCHESTRATION_DIR/python_lint/.flake8"
 DBT_CHECK_SCRIPT="$ORCHESTRATION_DIR/run_dbt_checks_pkg/run_dbt_checks/main.py"
 IMPACT_ANALYSIS_SCRIPT="$ORCHESTRATION_DIR/dbt_test/dbt_ci_impact_analysis.py"
+IMPACT_ANALYSIS_CONFIG_SCRIPT="$ORCHESTRATION_DIR/dbt_test/dbt_ci_impact_analysis_config_test.py"
 
 # Initialize flags and variables
 run_dbt_parse=false
@@ -312,17 +313,32 @@ if [ "$run_impact_analysis" = true ]; then
     print_colored CYAN "            Running Additional Impact Analysis              "
     print_colored CYAN "============================================================"
 
-    print_colored MAGENTA "Running dbt_ci_impact_analysis.py..."
-    output=$(CHANGED_FILES="$changed_files" python3 "$IMPACT_ANALYSIS_SCRIPT" 2>&1)
+    print_colored MAGENTA "Running dbt_ci_impact_analysis_config_test.py..."
+    output=$(CHANGED_FILES="$changed_files" python3 "$IMPACT_ANALYSIS_CONFIG_SCRIPT" 2>&1)
     exit_code=$?
-    echo "Full output of dbt_ci_impact_analysis.py:"
+    echo "Full output of dbt_ci_impact_analysis_config_test.py:"
     echo "$output"
     if [ $exit_code -eq 0 ]; then
+        print_colored GREEN "Impact analysis config test passed.."
         echo
-        print_colored YELLOW "Impact analysis test finished, see results above."
     else
         echo
-        print_colored RED "Impact analysis test failed."
+        print_colored RED "Impact analysis config test failed."
+    fi
+
+    if [ $exit_code -eq 0 ]; then
+        print_colored MAGENTA "Running dbt_ci_impact_analysis.py..."
+        output=$(CHANGED_FILES="$changed_files" python3 "$IMPACT_ANALYSIS_SCRIPT" 2>&1)
+        exit_code=$?
+        echo "Full output of dbt_ci_impact_analysis.py:"
+        echo "$output"
+        if [ $exit_code -eq 0 ]; then
+            echo
+            print_colored YELLOW "Impact analysis test finished, see results above."
+        else
+            echo
+            print_colored RED "Impact analysis test failed."
+        fi
     fi
 fi
 

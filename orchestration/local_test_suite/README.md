@@ -21,9 +21,10 @@ The local test suite is executed against modified files on your local branch, sp
 
 The following tests are executed during the local testing suite:
 1. **Python Lint** - see details [here](https://docs.google.com/document/d/19V7iF4eOlyeDaBDg1PFdgfGVL-wtVMI22Mnx7opHVT4/edit#heading=h.q7w91ncz7soa) about BlackConnect tooling
-2. **SQL Lint** - see details [here](../../standards/analytics_engineering/documents/sql_formatting.md#sql-lint) for local command
-3. **dbt CI Checks** - see details [here](../dbt_test/README.md) about each check
-3. **dbt Impact Analysis** - see details [here](../../standards/analytics_engineering/documents/documentation_and_tests.md#custom-ci-impact-analysis) about this system
+2. **SQL Lint** - see details [here](../../standards/analytics_engineering/documents/sql_formatting.md) for local command
+3. **run dbt checks** - see package details [here](../../orchestration/run_dbt_checks_pkg/README.md) for executing a collection of dbt checks (errors + warnings) 
+   1. See details [here](../dbt_test/README.md) about each individual check
+4. **dbt Impact Analysis** - see details [here](../../standards/analytics_engineering/documents/documentation_and_tests.md) about this system
 
 Note, some of our tests require an updated manifest. If you have not built all models locally, utilize `run_local_tests --parse` to first update the manifest before execution of the tests.
 

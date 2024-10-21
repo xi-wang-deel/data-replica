@@ -1,7 +1,9 @@
 import os
+import re
 import sys
 import argparse
 import subprocess
+from orchestration.utils.github_utils import comment_on_pr
 
 colors = {
     "RED": "\033[31m",
@@ -120,47 +122,45 @@ def parse_dbt_project():
 
 # Dictionary to categorize tests
 # Utilize the key to define the file with data/orchestration
-# Utilize the value to define the status - active / test / disabled
+# Utilize the nested dictionary to define the status - active/test/disabled, and type - error/warning
 test_categories = {
-    "dbt_test/dbt_docs_test.py": "active",
-    "dbt_test/dbt_dir_test.py": "active",
-    "dbt_test/dbt_mandatory_tests_check.py": "active",
-    "dbt_test/dbt_schema_test.py": "active",
-    "dbt_test/dbt_configs_check.py": "active",
-    "dbt_test/dbt_ci_impact_analysis_config_test.py": "active",
-    "dbt_test/dbt_model_reference_test.py": "active",
-    "dbt_test/dbt_deprecation_test.py": "active",
-    "dbt_test/dbt_syntax_check.py": "test",
-    "dbt_test/dbt_yml_check.py": "test",
-    "dbt_test/dbt_structure_check.py": "test",
+    "dbt_test/dbt_deprecation_test.py": {"status": "active", "type": "error"},
+    "dbt_test/dbt_docs_test.py": {"status": "active", "type": "error"},
+    "dbt_test/dbt_structure_check.py": {"status": "active", "type": "error"},
+    "dbt_test/dbt_model_reference_test.py": {"status": "active", "type": "warning"},
+    "dbt_test/dbt_syntax_check.py": {"status": "active", "type": "warning"},
+    "dbt_test/dbt_yml_check.py": {"status": "active", "type": "warning"},
 }
 
 
-def run_tests(dbt_models, specific_test_file=None, test_status="all"):
+def run_tests(dbt_models, specific_test_file=None, test_status="all", test_type="all"):
     """
     Runs specified dbt tests on the given models and returns failed tests.
 
     Args:
         dbt_models (list): List of dbt models to test.
-        specific_test_file (str, optional): A specific test file to run. Overrides test_status.
+        specific_test_file (str, optional): A specific test file to run. Overrides test_status and test_type.
         test_status (str, optional): Status of tests to run: 'active', 'test', 'disabled', or 'all'. Defaults to 'all'.
+        test_type (str, optional): Type of tests to run: 'error', 'warning', or 'all'. Defaults to 'all'.
 
     Returns:
         list: Names of tests that failed.
     """
     dbt_test_path = "orchestration"
 
-    # Filter tests based on their status
+    # Filter tests based on their status and type
     if specific_test_file:
         test_files_to_run = [specific_test_file]
     else:
-        if test_status == "all":
-            test_files_to_run = list(test_categories.keys())
-        else:
-            test_files_to_run = [test for test, status in test_categories.items() if status == test_status]
+        test_files_to_run = [
+            test for test, properties in test_categories.items()
+            if (test_status == "all" or properties["status"] == test_status)
+            and (test_type == "all" or properties["type"] == test_type)
+        ]
 
     results_log = []
     failed_tests = []
+    test_output = []
 
     for test_name in test_files_to_run:
         test_file = os.path.join(dbt_test_path, test_name)
@@ -178,16 +178,36 @@ def run_tests(dbt_models, specific_test_file=None, test_status="all"):
                 results_log.append(f"Test passed using {test_name}")
                 print_colored(f"Test passed using {test_name}", colors["GREEN"])
             else:
+                # Determine the test type for appropriate emoji
+                test_properties = test_categories.get(test_name, {})
+
                 results_log.append(f"Test failed for {test_name}")
+
+                # todo: (186-194) this is a temporary solution to mute a line from the log function containing severity
+                # Define a regex pattern to match log lines that start with a timestamp
+                timestamp_pattern = r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d{3}"
+                # Strip the stderr and split into individual lines
+                stderr_output = result.stderr.strip()
+                # Split the stderr output by lines and filter out lines matching the log pattern
+                filtered_output = "\n".join(
+                    line for line in stderr_output.splitlines() if not re.match(timestamp_pattern, line))
+                indented_output = "\n".join(f"  {line}" for line in filtered_output.splitlines())
+
+                # Log output with emoji based on test type
+                if test_properties.get("type") == "error":
+                    test_output.append(f"\n❌ Test failed for {test_name}\n{indented_output}\n")
+                elif test_properties.get("type") == "warning":
+                    test_output.append(f"\n⚠️️ Warning for {test_name}\n{indented_output}\n")
+
                 print_colored(f"Test failed using {test_name}", colors["RED"])
-                print(result.stderr.strip())  # To print error messages (without extra lines)
+                print(result.stderr.strip())
                 failed_tests.append(test_name)
 
         else:
             results_log.append(f"Test file {test_file} not found. Skipping.")
             print_colored(f"Test file {test_file} not found. Skipping.", colors["YELLOW"])
 
-    return failed_tests
+    return failed_tests, test_output
 
 
 def main():
@@ -205,6 +225,8 @@ def main():
         -l, --list-file: Provide a list of specific files to treat as changed.
         -p, --parse: Trigger dbt parse step before running tests.
         -s, --status: Specify the status of tests to run ('all', 'active', 'disabled', 'test'; default: 'active').
+        --type: Type of dbt check and alert style  ('all', 'error', 'warning'; default: 'all').
+        --ci: Argument for ONLY CI execution. Used to signal PR comment.
 
     Exits with status code 1 if any tests fail.
     """
@@ -248,6 +270,17 @@ def main():
         default='active',
         help="Specify the status of tests to run. Options: 'all' (default) or 'active'."
     )
+    parser.add_argument(
+        "--ci",
+        action="store_true",
+        help="Argument for ONLY CI execution. Used to signal PR comment."
+    )
+    parser.add_argument(
+        "--type",
+        choices=['all', 'error', 'warning'],
+        default='all',
+        help="Specify the type of tests to run. Options: 'all' (default), 'error', or 'warning'."
+    )
 
     args = parser.parse_args()
 
@@ -270,7 +303,6 @@ def main():
         if not dbt_files:
             print_colored("No changed dbt files found.", colors["YELLOW"])
             sys.exit(0)
-        # print_dbt_files(dbt_files, "Files found in directory:")
 
     # Run dbt parse if the --parse flag is set
     if args.parse:
@@ -278,7 +310,14 @@ def main():
             return
 
     # Run tests on the collected dbt models and capture failing tests
-    failing_tests = run_tests(dbt_models=dbt_files, specific_test_file=args.test_file, test_status=args.status)
+    failing_tests, test_output = run_tests(
+        dbt_models=dbt_files,
+        specific_test_file=args.test_file,
+        test_status=args.status,
+        test_type=args.type
+    )
+
+    output_messages = ""
 
     # Exit with status code 1 if any test failed
     if failing_tests:
@@ -288,6 +327,17 @@ def main():
         print_colored("Failing tests:", colors["RED"])
         for test in failing_tests:
             print_colored(f"- {test}", colors["RED"])
+
+        for output in test_output:
+            output_messages += f"{output}\n"  # append error output to create messages
+
+        output_messages += (
+            "See more details about our "
+            "[dbt Validation Checks](https://github.com/letsdeel/data/blob/master/orchestration/dbt_test/README.md)."
+        )
+
+        if args.ci:
+            comment_on_pr(comment_body=output_messages)
         sys.exit(1)
     else:
         print_colored("\nAll tests passed.", colors["GREEN"])

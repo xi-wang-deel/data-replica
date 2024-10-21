@@ -1,4 +1,4 @@
--- running_active_clients.sql
+-- running_active_clients
 
 {{
   config(

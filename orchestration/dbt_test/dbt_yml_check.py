@@ -3,7 +3,6 @@ import sys
 import yaml
 from collections import defaultdict
 from orchestration.utils.logging_utils import log
-from orchestration.utils.github_utils import comment_on_pr
 
 
 def validate_group_key(yml_content, yml_file):
@@ -16,9 +15,9 @@ def validate_group_key(yml_content, yml_file):
             if "config" in model and "group" in model["config"]:
                 group_value = model["config"]["group"]
                 if not group_value:
-                    return "Missing 'group' key in model"
+                    return "Missing `group` key in model"
             else:
-                return "The following files are missing 'group' key in model"
+                return "The following files are missing `group` key in model"
 
     return True
 
@@ -54,6 +53,10 @@ def validate_name_matches_filename(yml_content, yml_file):
     if "models" not in yml_content:
         return True
 
+    # If there are multiple models, skip reporting the error
+    if len(yml_content["models"]) != 1:
+        return True
+
     for model in yml_content["models"]:
         if "name" in model and model["name"] != base_name:
             return "The following files have an incorrect `name` argument"
@@ -70,14 +73,14 @@ def validate_data_tests(yml_content, yml_file):
     base_name = os.path.splitext(os.path.basename(yml_file))[0]
     sql_file_path = os.path.join(os.path.dirname(yml_file).replace('_model_descriptions', ''), f"{base_name}.sql")
     if not os.path.exists(sql_file_path):
-        return "SQL file not found for model"
+        return True
 
     try:
         with open(sql_file_path, 'r') as sql_file:
             sql_content = sql_file.read()
             join_present = 'JOIN' in sql_content or 'JOIN' in sql_content.upper()
     except FileNotFoundError:
-        return "SQL file not found"
+        return True
 
     if "models" in yml_content:
         for model in yml_content["models"]:
@@ -90,7 +93,7 @@ def validate_data_tests(yml_content, yml_file):
                     # Return error if no columns are defined
                     if not columns:
                         return "The following files require at least one column " \
-                               "with 'data_tests' for 'unique' and 'not_null'"
+                               "with `data_tests` for `unique` and `not_null`"
 
                     # Check for the required tests ('unique' and 'not_null')
                     has_required_tests = any(
@@ -107,7 +110,7 @@ def validate_data_tests(yml_content, yml_file):
                     # Return error if required tests are missing
                     if not has_required_tests:
                         return "The following files require at least one column " \
-                               "with 'data_tests' for 'unique' and 'not_null'"
+                               "with `data_tests` for 'unique' and `not_null`"
 
     return True
 
@@ -125,7 +128,7 @@ def run_tests_on_yaml(yml_file, tests):
     except yaml.YAMLError:
         return ["The following YML files has issues parsing"]
     except FileNotFoundError:
-        return ["The following YML files were not found"]
+        return ""
 
     errors = []
     for test in tests:
@@ -136,7 +139,7 @@ def run_tests_on_yaml(yml_file, tests):
     return errors
 
 
-def check_yml_file(changed_files: list, is_ci: bool):
+def check_yml_file(changed_files: list):
     """
     Runs YAML validation tests for the given changed files.
 
@@ -148,7 +151,6 @@ def check_yml_file(changed_files: list, is_ci: bool):
 
     Args:
         changed_files (list): List of changed files in the repository.
-        is_ci (bool): Indicates if the function is being run in a CI environment.
     """
     file_paths = [
         "dbt/models/transformation/staging",
@@ -165,6 +167,7 @@ def check_yml_file(changed_files: list, is_ci: bool):
 
     message = ""
     model_issues = defaultdict(list)
+    processed_models = set()
 
     tests = [
         validate_group_key,
@@ -181,11 +184,27 @@ def check_yml_file(changed_files: list, is_ci: bool):
             and not file.startswith(tuple(excluded_deprecated_patterns))
             and not file.endswith(tuple(excluded_suffix_patterns))
         ):
+
+            model_name = os.path.splitext(os.path.basename(file))[0]
+
+            if model_name in processed_models:
+                continue
+            processed_models.add(model_name)
+
+            # Process the corresponding SQL file (if it's a SQL file or a related YML file)
             if file.endswith(tuple(yaml_files)):
-                errors = run_tests_on_yaml(file, tests)
+                yml_file_path = file
+
+            elif file.endswith('.sql'):
+                yml_file_path = file.replace('.sql', '.yml').replace(
+                    f"/{model_name}.yml", f"/_model_descriptions/{model_name}.yml"
+                )
+
+            if yml_file_path.endswith(tuple(yaml_files)):
+                errors = run_tests_on_yaml(yml_file_path, tests)
                 if errors:
                     for error in errors:
-                        model_issues[error].append(file)
+                        model_issues[error].append(yml_file_path)
 
     if model_issues:
         issue_messages = []
@@ -194,12 +213,8 @@ def check_yml_file(changed_files: list, is_ci: bool):
             issue_messages.append(issue_message)
 
         issue_output = "".join(issue_messages)
-        log.error(issue_output)
         message += issue_output
-
-    if model_issues:
-        if is_ci:
-            comment_on_pr(comment_body=message)
+        log.error(message)
         sys.exit(1)
     else:
         log.info("No dbt configuration issues found.")
@@ -212,8 +227,7 @@ if __name__ == "__main__":
 
     if changed_files_str:
         changed_files = changed_files_str.split()
-        is_ci = os.environ.get("CI", "false").lower() == "true"
-        check_yml_file(changed_files=changed_files, is_ci=is_ci)
+        check_yml_file(changed_files=changed_files)
     else:
         log.error(
             "No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument."

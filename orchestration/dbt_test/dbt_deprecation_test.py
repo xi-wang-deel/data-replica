@@ -2,10 +2,9 @@ import os
 import sys
 import json
 from orchestration.utils.logging_utils import log
-from orchestration.utils.github_utils import comment_on_pr
 
 
-def check_deprecated_files(changed_files: list, is_ci: bool):
+def check_deprecated_files(changed_files: list):
     """
     Validates files in the 'changed_files' list containing '/_deprecated'
     are located in the correct directories and that models with '/_deprecated'
@@ -14,7 +13,6 @@ def check_deprecated_files(changed_files: list, is_ci: bool):
 
     Parameters:
     - changed_files (list): A list of file paths that have been modified.
-    - is_ci (bool): A flag indicating if the function is running in a CI environment.
     """
 
     allowed_directories = [
@@ -75,7 +73,6 @@ def check_deprecated_files(changed_files: list, is_ci: bool):
             f"\n```\n    - {wrong_dir_str}"
             "\n```"
         )
-        log.error(mwd_message)
         message += mwd_message
 
     if deprecated_models_enabled:
@@ -86,19 +83,10 @@ def check_deprecated_files(changed_files: list, is_ci: bool):
             f"\n```\n    - {deprecated_models_enabled_str}"
             "\n```"
         )
-        log.error(dme_message)
         message += dme_message
 
-        message += (
-            "\n\nSee here for details about our "
-            "[dbt Model Deprecation](https://github.com/letsdeel/data/blob/master/"
-            "standards/analytics_engineering/documents/project_and_model_structure.md#dbt-model-deprecation) "
-            "standards."
-        )
-
     if models_wrong_directory or deprecated_models_enabled:
-        if is_ci:
-            comment_on_pr(comment_body=message)
+        log.error(message)
         sys.exit(1)
     else:
         log.info("All models follow dbt deprecation standards.")
@@ -111,8 +99,7 @@ if __name__ == "__main__":
 
     if changed_files_str:
         changed_files = changed_files_str.split()
-        is_ci = os.environ.get("CI", "false").lower() == "true"
-        check_deprecated_files(changed_files=changed_files, is_ci=is_ci)
+        check_deprecated_files(changed_files=changed_files)
     else:
         log.error(
             "No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument.")

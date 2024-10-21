@@ -1,8 +1,7 @@
-from orchestration.utils.logging_utils import log
-from orchestration.utils.github_utils import comment_on_pr
 import json
 import os
 import sys
+from orchestration.utils.logging_utils import log
 
 
 MANIFEST_PATH = "dbt/target/manifest.json"
@@ -45,13 +44,12 @@ def get_db_and_dir():
     return node_details
 
 
-def dbt_model_reference_test(changed_files: list, is_ci: bool):
+def dbt_model_reference_test(changed_files: list):
     """
     Tests that models only reference models from allowed DBs.
 
     Args:
         changed_files (list): A list of files that have been changed.
-        is_ci (bool): A boolean indicating whether the test is running in a Continuous Integration environment.
 
     Returns:
         None
@@ -115,19 +113,15 @@ def dbt_model_reference_test(changed_files: list, is_ci: bool):
 
     if wrong_model_refs:
         wrong_model_refs_sorted = dict(sorted(wrong_model_refs.items()))
-        wmr_message = "\n\nThe following models have references from DBs or folders that are not allowed:\n"
+        wmr_message = "\n\nThe following models have `invalid model references`:\n"
         wmr_message += "```"
         for model, dbs in wrong_model_refs_sorted.items():
-            wmr_message += f"\n{model}\n"
+            wmr_message += f"\n   - {model}\n"
             for db in dbs:
-                wmr_message += f"    - {db}"
+                wmr_message += f"       - {db}"
         wmr_message += "```"
-        log.error(wmr_message)
         message += wmr_message
-
-    if wrong_model_refs:
-        if is_ci:
-            comment_on_pr(comment_body=message)
+        log.error(wmr_message)
         sys.exit(1)
     else:
         log.info("All changed models reference models from allowed DBs")
@@ -140,8 +134,7 @@ if __name__ == "__main__":
 
     if changed_files_str:
         changed_files = changed_files_str.split()
-        is_ci = os.environ.get("CI", "false").lower() == "true"
-        dbt_model_reference_test(changed_files=changed_files, is_ci=is_ci)
+        dbt_model_reference_test(changed_files=changed_files)
     else:
         log.error(
             "No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument.")

@@ -144,8 +144,6 @@ def validate_ci_impact_analysis_config(changed_files: list, is_ci: bool):
 
         log.error(errors_str)
         message += errors_str
-
-    if incorrect_meta_config:
         if is_ci:
             comment_on_pr(comment_body=message)
         sys.exit(1)

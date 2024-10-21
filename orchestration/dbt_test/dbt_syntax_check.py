@@ -2,7 +2,6 @@ import os
 import sys
 import re
 from orchestration.utils.logging_utils import log
-from orchestration.utils.github_utils import comment_on_pr
 
 # Define directories and their expected database variables
 expected_db_for_dirs = {
@@ -84,7 +83,7 @@ def check_double_quotes_in_config_or_ref(sql_content: str) -> str:
     ref_blocks = re.findall(ref_pattern, sql_content)
     for block in config_blocks + ref_blocks:
         if '"' in block:
-            return "The following models contain double quotes in config or ref blocks"
+            return "The following models contain `double quotes` in config or ref blocks"
     return None
 
 
@@ -171,7 +170,7 @@ def run_syntax_checks_with_details(sql_content: str, file: str):
     return issues_with_details
 
 
-def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_patterns: list, is_ci: bool):
+def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_patterns: list):
     """
     Processes SQL and YAML files in a dbt project to identify and log configuration issues.
 
@@ -179,7 +178,6 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
         changed_files (list): A list of files that have been modified.
         file_paths (list): A list of paths to check for relevant files.
         excluded_prefix_patterns (list): Patterns to exclude specific files from processing.
-        is_ci (bool): A flag indicating whether the process is running in a continuous integration (CI) environment.
 
     Returns:
         None: The function logs issues found in the files and exits with an error code if issues are present.
@@ -202,7 +200,10 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
             processed_models.add(model_name)
 
             # Process the corresponding SQL file (if it's a SQL file or a related YML file)
-            sql_file_path = file if file.endswith('.sql') else file.replace('.yml', '.sql')
+            if file.endswith('.sql'):
+                sql_file_path = file
+            else:
+                sql_file_path = file.replace('.yml', '.sql').replace("_model_descriptions/", "")
             if not os.path.exists(sql_file_path):
                 continue  # Skip if the SQL file does not exist
 
@@ -210,14 +211,14 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
                 sql_content = sql_file.read()
 
                 # Check for issues
-                issues = run_syntax_checks(sql_content, file)
-                issues_with_details = run_syntax_checks_with_details(sql_content, file)
+                issues = run_syntax_checks(sql_content, sql_file_path)
+                issues_with_details = run_syntax_checks_with_details(sql_content, sql_file_path)
 
                 # Add the issues to the issue_to_files dictionary
                 for issue in issues:
                     if issue not in issue_to_files:
                         issue_to_files[issue] = []
-                    issue_to_files[issue].append(file)
+                    issue_to_files[issue].append(sql_file_path)
 
                 # Aggregate and organize issues with their respective files and details
                 for issue_message, details, file in issues_with_details:
@@ -255,14 +256,12 @@ def process_sql_files(changed_files: list, file_paths: list, excluded_prefix_pat
 
     if issue_to_files:
         log.error(message)
-        if is_ci:
-            comment_on_pr(comment_body=message)
         sys.exit(1)
     else:
         log.info("No dbt configuration issues found.")
 
 
-def check_sql_file(changed_files: list, is_ci: bool):
+def check_sql_file(changed_files: list):
     """
     Check modified SQL files in specified dbt model directories for configuration issues.
     This function filters the changed files to include only relevant dbt model files
@@ -271,7 +270,6 @@ def check_sql_file(changed_files: list, is_ci: bool):
 
     Args:
         changed_files (list): Modified files to check.
-        is_ci (bool): Flag to indicate if running in a CI environment.
     """
     file_paths = [
         "dbt/models/transformation/",
@@ -284,7 +282,7 @@ def check_sql_file(changed_files: list, is_ci: bool):
     ]
     excluded_deprecated_patterns = [path for path in changed_files if "/_deprecated/" in path]
 
-    process_sql_files(changed_files, file_paths, excluded_deprecated_patterns, is_ci)
+    process_sql_files(changed_files, file_paths, excluded_deprecated_patterns)
 
 
 if __name__ == "__main__":
@@ -294,8 +292,7 @@ if __name__ == "__main__":
 
     if changed_files_str:
         changed_files = changed_files_str.split()
-        is_ci = os.environ.get("CI", "false").lower() == "true"
-        check_sql_file(changed_files=changed_files, is_ci=is_ci)
+        check_sql_file(changed_files=changed_files)
     else:
         log.error("No changed files provided. Please set CHANGED_FILES env var or pass as command-line argument.")
         sys.exit(1)
