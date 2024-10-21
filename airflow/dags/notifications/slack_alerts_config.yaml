@@ -555,3 +555,12 @@
 
   query_path: alert_queries/fintech/treasury_financial_account_quality_control_flag.sql
   slack_users_column: slack_user_id
+
+- name: fintech_integrity_freshness
+  owner: finance
+  type: send_query_results
+  schedule_interval: '@hourly'
+  channel: C07RLCELSGG
+  message: |
+    <!here> The following model(s) exceed expected freshness. Please investigate.
+  query_path: alert_queries/fintech/fintech_integrity_freshness.sql
