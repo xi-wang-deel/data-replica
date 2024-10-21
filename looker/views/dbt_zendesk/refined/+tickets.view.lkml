@@ -3239,18 +3239,17 @@ view: +tickets {
     type: count_distinct
     value_format: "0"
     filters: [is_email_breach_higher_24hs: "Yes"]
-    sql:${is_email_breach_higher_24hs} = 'Yes';;
+    sql: case when ${is_email_breach_higher_24hs} = 'Yes'then ${id} end;;
     drill_fields: [response_detail2*]
     description: "Total tickets where speed of answer was higher than 24 hours"
   }
-
   measure: count_email_adherence_higher_24hs {
     label: "Speed Of Answer (24hs) Adherence Count"
     group_label: "SLAs - Manual"
     type: count_distinct
     value_format: "0"
     filters: [is_email_breach_higher_24hs: "No"]
-    sql:${is_email_breach_higher_24hs} = 'No';;
+    sql: case when ${is_email_breach_higher_24hs} = 'No' then ${id} end;;
     drill_fields: [response_detail2*]
     description: "Total emails where speed of answer was lower than 24 hours"
   }

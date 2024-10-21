@@ -178,7 +178,16 @@ view: peo_contracts {
     description: "The status of the contract related integration on Prism.
     -STARTED = Initial state for onboarding contracts, before integrating with Prism
     -IN_PROGRESS =  Currently not being used
-    -ACTIVE = Ccontract was already created on Prism by the peo service integration"
+    -ACTIVE = Contract was already created on Prism by the peo service integration"
+  }
+
+  dimension: prism_contract_admin_status {
+    type: string
+    group_label: "Contract details"
+    sql: ${TABLE}.prism_contract_admin_status ;;
+    description: "The status of the contract-related integration on Prism as displayed in Deel Admin.
+    -PENDING = Initial state for onboarding contracts, before integrating with Prism
+    -SYNCED = Contract was already created on Prism by the peo service integration"
   }
 
   dimension: job_code {
