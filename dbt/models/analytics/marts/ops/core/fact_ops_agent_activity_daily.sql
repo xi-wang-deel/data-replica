@@ -42,7 +42,6 @@ with final as (
         zd_resolution_time_breaches as zd_trt_breaches,
         zd_tickets_with_frt_still_unreplied,
         zd_tickets_with_nrt_still_unreplied,
-        zd_tickets_with_3_days_still_unreplied,
         zd_tickets_with_5_days_still_unsolved,
         jira_issues_assigned,
         jira_issues_finally_resolved,

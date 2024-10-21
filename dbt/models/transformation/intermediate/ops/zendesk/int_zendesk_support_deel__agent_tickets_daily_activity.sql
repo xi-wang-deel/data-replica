@@ -30,6 +30,9 @@ slas as (
         date_trunc('day', sla_breached_at) as sla_breached_date,
         -- next_instance_breached_at needs to be included in this coalesce for the edge cases where two SLAs overlap in a day
         coalesce(metric_fulfilled_at, next_instance_breached_at, current_timestamp) as sla_end_at,
+        dateadd(hour, 24, sla_breached_at) as sla_breached_at_plus_24_hours, -- this is the time that the first RT Falcon flag would be raised if the SLA is not fulfilled
+        iff(sla_breached_at_plus_24_hours < sla_end_at, sla_breached_at_plus_24_hours, null) as falcon_rt_first_flagged_at,
+        date_trunc('day', falcon_rt_first_flagged_at) as falcon_rt_first_flagged_date,
         case
             when date(sla_end_at) = date(next_instance_breached_at)
                 then date(sla_end_at) - interval '1 day'
@@ -79,6 +82,44 @@ tickets_status_history as ( -- calculates some window functions on a subset of t
     where event_category = 'status'
 ),
 
+end_date as ( -- assigns an "end date" to a ticket.
+-- Tickets are only considered closed if they do not move into a "non closed" status in the future
+    select
+        ticket_id,
+        max(iff(event_starting_value_name = 'solved', event_started_at, null)) as max_solved_at,
+        max(iff(event_starting_value_name = 'closed', event_started_at, null)) as max_closed_at,
+        max(iff(event_starting_value_name = 'deleted', event_started_at, null)) as max_deleted_at,
+        coalesce(max_solved_at, max_closed_at, max_deleted_at) as ticket_end_at,
+        date_trunc('day', ticket_end_at) as ticket_closed_date
+    from tickets_status_history
+    where next_non_closed_field_value is null -- filters for status changes where the ticket does not reopen in future
+    group by all
+),
+
+tickets as ( -- gets some basic information about the ticket, including the start and end date
+    select
+        tickets_base.ticket_id,
+        -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
+        coalesce(nullif(tickets_base.first_escalation_assignee_id, '-1'), 'no_user_attributed') as first_escalation_assignee_id,
+        coalesce(nullif(tickets_base.csat_owner_agent_id, '-1'), 'no_user_attributed') as csat_user_id,
+        tickets_base.ticket_linked_organization_id,
+        date_trunc('day', tickets_base.first_escalated_at) as first_escalated_date,
+        date_trunc('day', tickets_base.created_at) as created_date,
+        date_trunc('day', tickets_base.csat_inserted_at) as csat_inserted_date,
+        created_date as custom_start_date,
+        coalesce(end_date.ticket_closed_date, current_date) as custom_end_date,
+        tickets_base.status,
+        tickets_base.business_unit,
+        tickets_base.primary_product_code,
+        tickets_base.custom_product_team,
+        tickets_base.agent_csat_score,
+        contains(tickets_base.all_tags_aggregated, 'long_process') as is_long_process
+    from
+        tickets_base
+        left join end_date
+            on tickets_base.ticket_id = end_date.ticket_id
+),
+
 ticket_sla_count as ( -- aggregates SLA breach count on a ticket x assignee x day level
     select
         ticket_id,
@@ -95,6 +136,16 @@ ticket_sla_count as ( -- aggregates SLA breach count on a ticket x assignee x da
 ),
 
 overdues_reflags as (
+/*
+    This CTE creates rolling counts of overdue breaches. We use these counts for the Falcon project to monitor controls on agent responses.
+    This controls are:
+    FRT breach and still unreplied after 24 hours
+    NRT breach and still unreplied after 24 hours
+    No reply from agent in 3 days (72 hours)
+    Ticket is not solved by the end of 5 days since creation.
+
+    This overdues CTE handles the first 3 of these controls.
+    */
     select
         date_spine.date,
         overdues.ticket_id,
@@ -111,10 +162,14 @@ overdues_reflags as (
 
         left join slas as overdues
             on
-                date_spine.date between date(overdues.sla_breached_date) and date(overdues.sla_end_date)
-                and datediff('hour', overdues.sla_breached_at, overdues.sla_end_at) > 24
+                date_spine.date between date(overdues.falcon_rt_first_flagged_date) and date(overdues.sla_end_date)
                 and overdues.metric in ('first_reply_time', 'next_reply_time')
--- has to be done as two separate joins  because both SLAs can breach in one day (targets can be as little as 2 min)
+
+        left join tickets as tickets
+            on overdues.ticket_id = tickets.ticket_id
+
+    where
+        tickets.is_long_process = false -- filter out long process tickets
 ),
 
 assigned_users as (-- aggregates  ticket assignments x assignee x date
@@ -190,45 +245,6 @@ ticket_qa_scores as ( -- gets ticket QA evaluation scores for agent
         intryc_qa_evaluations
 ),
 
-end_date as ( -- assigns an "end date" to a ticket.
--- Tickets are only considered closed if they do not move into a "non closed" status in the future
-    select
-        ticket_id,
-        max(iff(event_starting_value_name = 'solved', event_started_at, null)) as max_solved_at,
-        max(iff(event_starting_value_name = 'closed', event_started_at, null)) as max_closed_at,
-        max(iff(event_starting_value_name = 'deleted', event_started_at, null)) as max_deleted_at,
-        coalesce(max_solved_at, max_closed_at, max_deleted_at) as ticket_end_at,
-        date_trunc('day', ticket_end_at) as ticket_closed_date
-    from tickets_status_history
-    where next_non_closed_field_value is null -- filters for status changes where the ticket does not reopen in future
-    group by all
-),
-
-tickets as ( -- gets some basic information about the ticket, including the start and end date
-    select
-        tickets_base.ticket_id,
-        -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
-        coalesce(nullif(tickets_base.first_escalation_assignee_id, '-1'), 'no_user_attributed') as first_escalation_assignee_id,
-        coalesce(nullif(tickets_base.no_activity_for_3_days_assignee_id, '-1'), 'no_user_attributed') as no_activity_for_3_days_assignee_id,
-        coalesce(nullif(tickets_base.csat_owner_agent_id, '-1'), 'no_user_attributed') as csat_user_id,
-        tickets_base.ticket_linked_organization_id,
-        date_trunc('day', tickets_base.first_escalated_at) as first_escalated_date,
-        date_trunc('day', tickets_base.tagged_no_activity_for_3_days_at) as tagged_no_activity_for_3_days_date,
-        date_trunc('day', tickets_base.created_at) as created_date,
-        date_trunc('day', tickets_base.csat_inserted_at) as csat_inserted_date,
-        created_date as custom_start_date,
-        coalesce(end_date.ticket_closed_date, current_date) as custom_end_date,
-        tickets_base.status,
-        tickets_base.business_unit,
-        tickets_base.primary_product_code,
-        tickets_base.custom_product_team,
-        tickets_base.agent_csat_score
-    from
-        tickets_base
-        left join end_date
-            on tickets_base.ticket_id = end_date.ticket_id
-),
-
 last_daily_updates as ( -- gets the state of the ticket at the end of the day including status, group and assignee
     select
         ticket_id,
@@ -276,13 +292,6 @@ ticket_activity_joined as ( -- creates a ticket x user x date spine for the days
         first_escalated_date as date
     from
         tickets
-    union
-    select
-        ticket_id,
-        no_activity_for_3_days_assignee_id::string as user_id,
-        tagged_no_activity_for_3_days_date as date
-    from
-        tickets -- to be migrated to int_tickets_daily
     union
     select
         ticket_id,
@@ -338,8 +347,6 @@ final as (
         date_spine.day as d_day_number,
         datediff('days', t.created_date, date_spine.date) as days_since_created, -- to be migrated to int_tickets_daily
         iff(date_spine.date >= t.first_escalated_date, datediff('days', t.first_escalated_date, date_spine.date), null) as days_since_first_escalated, -- to be migrated to int_tickets_daily
-        iff(date_spine.date >= t.tagged_no_activity_for_3_days_date, datediff('days', t.tagged_no_activity_for_3_days_date, date_spine.date), null)
-            as days_since_first_tagged_no_activity_for_3_days,-- to be migrated to int_tickets_daily
         coalesce(r.times_reopened, 0) as ticket_times_reopened,
         coalesce(sla.first_reply_breach_count, 0) as first_reply_breach_count_by_agent,
         coalesce(sla.next_reply_breach_count, 0) as next_reply_breach_count_by_agent,
@@ -358,11 +365,7 @@ final as (
         max(overdues.days_since_frt_first_breached) as days_since_frt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
         max(overdues.days_since_nrt_first_breached) as days_since_nrt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
         case
-            when greatest_ignore_nulls(days_since_nrt_first_breached_and_still_unreplied, days_since_frt_first_breached_and_still_unreplied) > 2
-                then greatest_ignore_nulls(days_since_nrt_first_breached_and_still_unreplied, days_since_frt_first_breached_and_still_unreplied) - 2
-        end as days_since_first_unreplied_in_3_days,
-        case
-            when daily_update.ticket_status not in ('solved', 'closed', 'deleted') and days_since_created >= 5
+            when t.is_long_process = false and daily_update.ticket_status not in ('solved', 'closed', 'deleted') and days_since_created >= 5
                 then days_since_created - 4
         end as days_since_first_unsolved_in_5_days,
 

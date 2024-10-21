@@ -124,10 +124,6 @@ Number of times the agent has had an FRT reflag on this day. This means the agen
 Number of times the agent has had an NRT reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the NRT breached.
 {% enddocs %}
 
-{% docs int_core_ops_agent_daily_activity__zd_tickets_with_3_days_still_unreplied %}
-Number of times the agent has had a 3 days unreplied reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the ticket was flagged as unreplied for 3 days.
-{% enddocs %}
-
 {% docs int_core_ops_agent_daily_activity__zd_tickets_with_5_days_still_unsolved %}
 Number of times the agent has had a 5 days unsolved reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the ticket was flagged as unsolved after 5 days.
 {% enddocs %}

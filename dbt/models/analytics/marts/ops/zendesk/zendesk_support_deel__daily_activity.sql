@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'zendesk',
-    tags = ['daily']
+    tags = ['hourly']
 ) }}
 
 with agent_ticket_activity as (--to be removed with new tickets int daily table
@@ -44,7 +44,6 @@ ticket_daily_metrics as ( -- retrieves all ticket day level metrics
         days_since_first_escalated,
         days_since_frt_first_breached_and_still_unreplied,
         days_since_nrt_first_breached_and_still_unreplied,
-        days_since_first_unreplied_in_3_days,
         days_since_first_unsolved_in_5_days,
         is_ticket_created,
         eod_status,
@@ -59,6 +58,7 @@ ticket_daily_metrics as ( -- retrieves all ticket day level metrics
         boolor_agg(first_reply_breach_count_by_agent > 0) as is_frt_breached,
         boolor_agg(next_reply_breach_count_by_agent > 0) as is_nrt_breached,
         boolor_agg(requester_wait_time_breach_count_by_agent > 0) as is_tpt_breached,
+        boolor_agg(resolution_time_breach_count_by_agent > 0) as is_trt_breached,
         max(ticket_times_reopened) as times_reopened
 
     from
@@ -88,9 +88,8 @@ final as (
         d_day_number,
         days_since_created,
         days_since_first_escalated,
-        days_since_frt_first_breached_and_still_unreplied,
-        days_since_nrt_first_breached_and_still_unreplied,
-        days_since_first_unreplied_in_3_days,
+        iff(is_frt_breached, 0, days_since_frt_first_breached_and_still_unreplied) as days_since_frt_first_breached_and_still_unreplied,
+        iff(is_nrt_breached, 0, days_since_nrt_first_breached_and_still_unreplied) as days_since_nrt_first_breached_and_still_unreplied,
         days_since_first_unsolved_in_5_days,
         total_assignee_changes_to_date,
         total_handlings_to_date,
@@ -122,6 +121,7 @@ final as (
         is_frt_breached,
         is_nrt_breached,
         is_tpt_breached,
+        is_trt_breached,
         iff(
             eod_group_id != lag(eod_group_id) over (partition by ticket_id order by d_date asc),
             true,

@@ -89,7 +89,6 @@ daily_assigned_zendesk_events as (
         d_date as date,
         count(distinct case when days_since_frt_first_breached_and_still_unreplied > 1 then ticket_id end) as tickets_with_frt_still_unreplied,
         count(distinct case when days_since_nrt_first_breached_and_still_unreplied > 1 then ticket_id end) as tickets_with_nrt_still_unreplied,
-        count(distinct case when days_since_first_unreplied_in_3_days > 1 then ticket_id end) as tickets_with_3_days_still_unreplied,
         count(distinct case when days_since_first_unsolved_in_5_days > 1 then ticket_id end) as tickets_with_5_days_still_unsolved
 
     from zendesk_agent_tickets_daily
@@ -224,7 +223,6 @@ final as (
         coalesce(z.resolution_time_breaches, 0) as zd_resolution_time_breaches,
         coalesce(z_eod_assigned.tickets_with_frt_still_unreplied, 0) as zd_tickets_with_frt_still_unreplied,
         coalesce(z_eod_assigned.tickets_with_nrt_still_unreplied, 0) as zd_tickets_with_nrt_still_unreplied,
-        coalesce(z_eod_assigned.tickets_with_3_days_still_unreplied, 0) as zd_tickets_with_3_days_still_unreplied,
         coalesce(z_eod_assigned.tickets_with_5_days_still_unsolved, 0) as zd_tickets_with_5_days_still_unsolved,
 
         coalesce(j.issues_touched, 0) as jira_issues_touched,

@@ -30,6 +30,10 @@ Flag to indicate that the ticket had an FRT breach on this day
 Flag to indicate that the ticket had an NRT breach on this day
 {% enddocs %}
 
+{% docs zendesk_support_deel__daily_activity__is_trt_breached %}
+Flag to indicate that the ticket had an TRT breach on this day
+{% enddocs %}
+
 {% docs zendesk_support_deel__daily_activity__is_reopened_today %}
 Flag to indicate that the ticket has moved to an open state since the previous day.
 (ie. the day before it was closed, today it is open)

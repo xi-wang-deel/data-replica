@@ -91,6 +91,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel__daily_activity__is_tpt_breached") }}
 
+      - name: is_trt_breached
+        description: |
+          {{ doc("zendesk_support_deel__daily_activity__is_trt_breached") }}
+
       - name: is_transferred_to_another_group_category_tomorrow
         description: |
           {{ doc("zendesk_support_deel__daily_activity__is_transferred_to_another_group_category_tomorrow") }}
@@ -137,10 +141,6 @@ models:
       - name: days_since_nrt_first_breached_and_still_unreplied
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_nrt_first_breached_and_still_unreplied") }}
-
-      - name: days_since_first_unreplied_in_3_days
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_unreplied_in_3_days") }}
 
       - name: days_since_first_unsolved_in_5_days
         description: |

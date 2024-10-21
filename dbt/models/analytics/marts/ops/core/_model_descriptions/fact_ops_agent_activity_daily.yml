@@ -124,10 +124,6 @@ models:
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_nrt_still_unreplied") }}
 
-      - name: zd_tickets_with_3_days_still_unreplied
-        description: |
-          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_3_days_still_unreplied") }}
-
       - name: zd_tickets_with_5_days_still_unsolved
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_5_days_still_unsolved") }}
