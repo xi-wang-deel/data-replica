@@ -83,7 +83,6 @@ view: golden_deel_history {
   dimension_group: observed_at {
     type: time
     timeframes: [
-      time,
       date,
       week,
       month,
@@ -91,7 +90,7 @@ view: golden_deel_history {
       day_of_week_index,
       day_of_month
     ]
-    sql: ${TABLE}.observed_at ;;
+    sql: ${TABLE}.observed_date ;;
     description: "Timestamp when record was observed"
   }
 
