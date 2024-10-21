@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_deel_eor_experience__contract_entity_movement_items
+    config:
+      group: eor
+    description:  |
+
+        Table containing contract level data about the contracts impact by entity movements. One row per contract per entity change. 
+
+    columns:
+      - name: contract_entity_movement_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movement_items__contract_entity_movement_id") }}
+
+      - name: contract_entity_movement_item_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movement_items__contract_entity_movement_item_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: destination_legal_entity_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movement_items__destination_legal_entity_id") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movement_items__eor_contract_id") }}
+
+      - name: origin_legal_entity_id
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movement_items__origin_legal_entity_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_eor_experience__contract_entity_movements__updated_at") }}

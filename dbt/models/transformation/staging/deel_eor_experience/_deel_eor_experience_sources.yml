@@ -21,6 +21,8 @@ sources:
       - name: contract_redline_request
       - name: contract_redline_request_item
       - name: contract_redline_request_item_settings
+      - name: contracts_entity_movement
+      - name: contracts_entity_movement_item
       - name: custom_amendment_items
       - name: eor_employee_agreement_template_details
       - name: fixed_adjustments
