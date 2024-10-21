@@ -1,0 +1,40 @@
+version: 2
+models:
+  - name: int_sales_crediting_arr_incremental_based
+    config:
+      group: sales
+    columns:
+      - name: uid
+        description: |
+          {{ doc("int_sales_crediting_arr_incremental_based__uid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__organization_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__contract_id") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__contract_category") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__revenue_stream_id") }}
+
+      - name: crediting_value_rule
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_value_rule") }}
+
+      - name: crediting_date
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_date") }}
+
+      - name: crediting_mrr
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_mrr") }}

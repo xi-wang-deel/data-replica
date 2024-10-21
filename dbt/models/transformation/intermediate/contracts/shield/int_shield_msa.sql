@@ -62,6 +62,7 @@ final as (
         sw.consulting_fee,
         sw.deposit_fee,
         sw.platform_fee,
+        sw.minimum_platform_fee,
         sw.additional_fee,
         sw.setup_fee,
 

@@ -95,6 +95,10 @@ models:
         description: |
           {{ doc("deel_public_shield_sow__platform_fee") }}
 
+      - name: minimum_platform_fee
+        description: |
+          {{ doc("deel_public_shield_sow__minimum_platform_fee") }}
+
       - name: additional_fee
         description: |
           {{ doc("deel_public_shield_sow__additional_fee") }}

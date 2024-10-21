@@ -66,6 +66,7 @@ eor_invoices as (
         inv.currency as invoice_currency,
         inv.transaction_id,
         coalesce(i.issued_at, inv.issued_at, inv.created_at) as invoice_issued_at,
+        coalesce(i.paid_at, inv.paid_at) as invoice_paid_at,
         inv.created_at as invoice_created_at,
         object_construct('invoiceId', inv.invoice_id, 'status', inv.status, 'reactivatedInvoiceId', inv.reactivated_invoice_id) as payload,
         inv.currency as contract_currency,
@@ -234,7 +235,7 @@ eor_invoices as (
         and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
 
-    {{ dbt_utils.group_by(30) }} --noqa: PRS
+    {{ dbt_utils.group_by(31) }} --noqa: PRS
 ),
 
 eor_comission as (
@@ -251,6 +252,7 @@ eor_comission as (
         e.status as invoice_status,
         e.contract_currency,
         e.invoice_issued_at::date as invoice_issued_at,
+        e.invoice_paid_at::date as invoice_paid_at,
         e.profile_id,
         e.team_id,
         e.organization_id,
@@ -322,6 +324,7 @@ select
     contract_oid,
     invoice_status,
     invoice_issued_at,
+    invoice_paid_at,
     profile_id,
     team_id,
     organization_id,
