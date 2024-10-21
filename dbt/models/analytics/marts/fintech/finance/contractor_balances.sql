@@ -144,7 +144,6 @@ cumulative_balances as (
         end as negative_local_currency_balance_occurrence_counter,
 
         -- Booleans
-        (rank() over (partition by profile_id, transaction_currency order by paid_at desc) = 1) as is_current_balance,
 
         -- Dates
 
@@ -172,7 +171,6 @@ contractor_balances_ranking as (
 
         negative_local_currency_balance_occurrence_counter,
 
-        is_current_balance,
 
         created_at,
         paid_at,
@@ -202,7 +200,6 @@ contractor_balances_with_grouped_transactions as (
 
         negative_local_currency_balance_occurrence_counter,
 
-        is_current_balance,
 
         created_at,
         paid_at,
@@ -247,8 +244,6 @@ contractor_balances_with_consecutive_negative_balance_counter as (
         cumulative_sum_amount_usd,
 
         negative_local_currency_balance_occurrence_counter,
-
-        is_current_balance,
 
         created_at,
         paid_at,
@@ -426,7 +421,7 @@ base_contractors_balance as (
         datediff('day', dp.profile_blocked_at, current_timestamp()) as blocked_for_days,
 
         -- Booleans
-        (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.created_at desc) = 1) as is_current_balance,
+        (rank() over (partition by cb.profile_id, cb.transaction_currency order by cb.paid_at desc) = 1) as is_current_balance,
         row_number()
             over (partition by cb.profile_id, cb.paid_at::date order by cb.paid_at desc, abs(cumulative_sum_amount_local_currency) asc)
         = 1 as is_eod_balance,
