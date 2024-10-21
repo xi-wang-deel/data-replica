@@ -247,82 +247,6 @@ explore: deel_hr_mass_edit_usage {
 
 explore: deel_hr_hris_change_requests {}
 
-explore: deel_hr_hris_profiles{
-  label: "HRIS Profiles"
-
-  join: equities {
-    view_label: "Hris profiles with equities"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${equities.hris_profile_id} = ${deel_hr_hris_profiles.hris_profile_id} ;;
-  }
-
-  join: dim_contracts {
-    view_label: "Hris profiles contract details"
-    type: left_outer
-    sql_on: ${deel_hr_hris_profiles.hris_profile_id} = ${dim_contracts.hris_profile_id} ;;
-    relationship: one_to_many
-    fields: [dim_contracts.contract_id,
-      dim_contracts.hris_profile_id,
-      dim_contracts.contract_type_group,
-      dim_contracts.status,
-      dim_contracts.country,
-      dim_contracts.client_profile_id,
-      dim_contracts.admin_dash_link,
-      dim_contracts.is_termination_executed,
-      dim_contracts.end_date,
-      dim_contracts.contract_oid
-      ]
-  }
-
-  join: equities_count_per_hris_profile{
-    view_label: "Average Equity Count per HRIS Profile"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
-  }
-
-  join: organizations {
-    from:  dim_organization
-    view_label: "Organizations"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${deel_hr_hris_profiles.organization_id} = ${organizations.organization_id} ;;
-  }
-
-  join: organization_country {
-    from:  dim_country
-    view_label: "Organizations Country"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organizations.billing_country_code} = ${organization_country.alpha_2} ;;
-  }
-
-  join: contractor_country {
-    from: dim_country
-    view_label: "Contractor Country"
-    relationship: many_to_one
-    sql_on: ${dim_contracts.country} = ${contractor_country.alpha_2} ;;
-  }
-
-  join: client {
-    from: dim_profile
-    view_label: "Client"
-    type: left_outer
-    relationship: many_to_one
-    fields: [client.profile_id , client.country]
-    sql_on: ${dim_contracts.client_profile_id} = ${client.profile_id} ;;
-  }
-
-  join: client_country {
-    from: dim_country
-    view_label: "Client Country"
-    type: left_outer
-    sql_on: ${client.country} = ${client_country.alpha_2} ;;
-    relationship: many_to_one
-  }
-}
-
 explore: time_off_activity {
   label: "Time Off Activity"
   join: dim_organization {
@@ -412,6 +336,15 @@ explore: dim_deel_engage_cs_onboarding_organizations {
 
 explore: fact_hris_profile_monthly {
   view_label: "» Fact HRIS profile monthly"
+
+  join: organization {
+    view_label: "Organizations"
+    from: dim_organization
+    type: left_outer
+    relationship: many_to_one
+    fields: [organization.company_name]
+    sql_on: ${fact_hris_profile_monthly.organization_id} = ${organization.id} ;;
+  }
 }
 
 explore: dim_hris_profiles {}

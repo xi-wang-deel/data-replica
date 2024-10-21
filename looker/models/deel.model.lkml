@@ -40,7 +40,7 @@ include: "../views/dbt_contracts/base/*.view.lkml"
 include: "../views/dbt_contracts/refined/*.view.lkml"
 include: "../views/dbt_payments/base/*.view.lkml"
 include: "../views/dbt_payments/refined/*.view.lkml"
-include: "../views/dbt_deel_hr/base/deel_hr_hris_profiles.view.lkml"
+include: "../views/dbt_deel_hr/base/dim_hris_profiles.view.lkml"
 include: "../views/dbt_deel_hr/base/dim_hris_profile_demographics.view.lkml"
 include: "../views/dbt_deel_hr/refined/+dim_hris_profile_demographics.view.lkml"
 include: "../views/dbt_benefits/base/ba_benefit_enrollment_history.view.lkml"
@@ -1128,7 +1128,7 @@ explore: fact_hofy_equipments {
 
   join: hris_profiles {
     view_label: "Deel HR HRIS Profiles"
-    from:  deel_hr_hris_profiles
+    from:  dim_hris_profiles
     type:  left_outer
     relationship: one_to_one
     fields: [
@@ -1172,7 +1172,7 @@ explore: travel_insurances {
 
   join: hris_profiles {
     view_label: "Deel HR HRIS Profiles"
-    from:  deel_hr_hris_profiles
+    from:  dim_hris_profiles
     type:  left_outer
     relationship: one_to_one
     fields: [
@@ -1217,7 +1217,7 @@ explore: fact_wework_accesses {
 
   join: hris_profiles {
     view_label: "Deel HR HRIS Profiles"
-    from:  deel_hr_hris_profiles
+    from:  dim_hris_profiles
     type:  left_outer
     relationship: one_to_one
     fields: [
@@ -1287,66 +1287,6 @@ explore: provided_equipments {
 
 explore: dim_equities {}
 
-explore: equities {
-  view_label: "» Equities"
-  join: equities_with_contracts {
-    view_label: "Equity Contract Level Information"
-    type:  left_outer
-    relationship: one_to_many
-    sql_on: ${equities.equity_id} = ${equities_with_contracts.equity_id} ;;
-  }
-
-  join: equities_count_per_hris_profile{
-    view_label: "Average Equity Count per HRIS Profile"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${equities.hris_profile_id} = ${equities_count_per_hris_profile.equities_hris_profile_id} ;;
-  }
-
-  join: organizations {
-    from:  dim_organization
-    view_label: "Organizations"
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${equities.organization_id} = ${organizations.organization_id} ;;
-  }
-
-  join: organization_country {
-    from:  dim_country
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${organizations.billing_country_code} = ${organization_country.alpha_2} ;;
-  }
-
-  join: hris_profiles {
-    view_label: "Deel HR HRIS Profiles"
-    from:  deel_hr_hris_profiles
-    type:  left_outer
-    relationship: many_to_one
-    sql_on: ${equities.hris_profile_id} = ${hris_profiles.hris_profile_id} ;;
-  }
-
-  join: contractor_country {
-    from: dim_country
-    relationship: many_to_one
-    sql_on: ${equities_with_contracts.eor_employment_country} = ${contractor_country.alpha_2} ;;
-  }
-
-  join: client {
-    from: dim_profile
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${equities_with_contracts.client_profile_id} = ${client.profile_id} ;;
-  }
-
-  join: client_country {
-    from: dim_country
-    type: left_outer
-    sql_on: ${client.country} = ${client_country.alpha_2} ;;
-    relationship: many_to_one
-  }
-}
-
 explore: equity_organization_agreements {
   description: "Organization equity agreements and documents relating to equity service"
   view_label: "» Equity Organization agreements"
@@ -1357,11 +1297,6 @@ explore: equity_organization_agreements {
     relationship: many_to_one
     sql_on: ${equity_organization_agreements.organization_id} = ${organizations.organization_id} ;;
   }
-}
-
-explore: eor_equity_profile_activity {
-  description: "EOR Equity enabled profiles activity"
-  view_label: "» EOR Equity Profile Activity"
 }
 
 explore: scope_of_work {
