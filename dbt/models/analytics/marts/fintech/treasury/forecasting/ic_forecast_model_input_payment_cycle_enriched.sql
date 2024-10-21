@@ -29,7 +29,9 @@ with unique_work_statements as (
 ic_contracts as (
     select contract_id
     from {{ ref('int_contracts') }}
-    where contract_type_main = 'ic'
+    where
+        contract_type_main = 'ic'
+        and status not in ('user_cancelled', 'cancelled')
 ),
 
 payment_cycle_enriched as (
