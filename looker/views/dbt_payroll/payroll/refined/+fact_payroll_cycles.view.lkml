@@ -505,5 +505,18 @@ view: +fact_payroll_cycles {
     description: "This is the first cycle end date"
   }
 
+  measure: count_entity_with_gl_report_uploaded_manual {
+    label: "# entities with gl report uploaded manually"
+    type: count_distinct
+    group_label: "Payroll Metrics"
+    value_format_name: decimal_0
+    description: "Number of entities with at gl report uploaded manually"
+    sql: ${payroll_legal_entity_id} ;;
+    filters: [is_gl_report_uploaded: "Yes"]
+    drill_fields: [payroll_legal_entity_id, dim_legal_entity.legal_entity_name, dim_legal_entity.organization_id]
+
+  }
+
+
 
 }
