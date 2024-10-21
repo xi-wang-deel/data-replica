@@ -28,11 +28,12 @@ See the above link for information about:
 * Seeds
 * Macros
 
-## [SQL Formatting](documents/sql_formatting.md)
+## [SQL Formatting](documents/formatting_and_validation.md)
 Gain insights into the general principles and formatting standards adhered to in our dbt projects.
 * SQL Lint
 * SQL Formatting
 * Modeling best practices
+* Details/link to dbt Validation Checks
 
 ## [Tags & Materializations](documents/tags_and_materialization.md)
 Discover how we utilize tags and materializations to enhance the functionality and performance of our dbt models. Learn about the strategic use of these features to optimize data processing and retrieval.

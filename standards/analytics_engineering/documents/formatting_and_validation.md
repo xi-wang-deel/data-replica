@@ -1,4 +1,4 @@
-# SQL Formatting
+# Formatting & Validation
 
 SQL formatting standards are crucial for readability and consistency across database projects, enhancing maintainability and facilitating collaboration. Adherence to these standards streamlines code reviews and reduces the risk of errors.
 
@@ -13,6 +13,30 @@ sqlfluff fix models/[path_to_model].sql --templater jinja
 ## SQL Format Guides
 Below you can find a range of formatting guides. Please adhere to these during development within dbt.
 
+<details>
+<summary> Define a <code>schema</code> and <code>materialization</code> </summary>
+
+While default values are available, explicitly defining the schema and materialization makes it easier to navigate the repository locally and understand the structure of each model.
+</details>
+
+<details>
+<summary> Declare an env variable when applicable </summary>
+
+In all directories (excluding `transformation`), we need to declare an environment variable:
+- The analytics directory requires the `SNOWFLAKE_ANALYTICS_DB` env variable
+- The reporting directory requires the `SNOWFLAKE_ANALYTICS_DB` env variable
+- The data_science directory requires the `SNOWFLAKE_DATA_SCIENCE_DB` env variable
+- The outbound_integrations directory requires the `SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB` env variable
+- The people_analytics directory new the `SNOWFLAKE_PEOPLE_ANALYTICS_DB` env variable
+- The customer_analytics directory new the `SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB` env variable
+- The transformation directory new the None
+</details>
+
+<details>
+<summary> Utilize single quotes in <code>config</code> and <code>reference</code> blocks Naming </summary>
+
+For consistency and easier navigation, ensure that all config and reference blocks use single quotes. The only exception to this rule is within post-hook configurations.
+</details>
 
 <details>
 <summary> Column Naming </summary>
@@ -181,6 +205,13 @@ from final
 </details>
 
 <details>
+<summary> Utilize Jinja for all model references </summary>
+
+- Avoid hardcoded table, schema, and database names by using ref() and source() functions in Jinja.
+- This ensures flexibility across environments (dev, staging, prod) and allows dbt to properly track dependencies, optimize build order, and generate accurate documentation.
+- Wrapping your references in Jinja improves maintainability and reduces the risk of errors when models or tables change.</details>
+
+<details>
 <summary> Commenting </summary>
 
 * Add comments to explain complex concepts, reasons for filtering, nuances to the source data, etc.
@@ -295,3 +326,16 @@ where s.id is null
 ```
 
 </details>
+
+
+
+## Validation Checks
+
+We maintain a wide range of standards for our dbt project, covering everything from YAML configurations and SQL syntax to modeling best practices. Manually reviewing each code change for compliance with these standards is highly challenging, so we implement automated validation checks to ensure key standards are consistently met.
+
+Examples of these validation checks include:
+- Ensuring all staging models have unique and not_null tests.
+- Verifying that no analytics models source files directly, ensuring all sources are staged.
+- Checking that no models use double quotes in configuration or reference blocks.
+
+For more information you can find further details about our [dbt Validation Checks](../../../orchestration/dbt_test/README.md).
