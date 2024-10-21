@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: stg_deel_ops_workbench__process_templates
+    config:
+      group: connectivity
+    description: |
+      Stores process templates of Ops Workbench.
+      A template is a preset workflow for frequently used processes, chosen when starting a new process.
+
+    columns:
+      - name: process_template_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_templates__process_template_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ops_team_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_team_users__id") }}
+
+      - name: created_ops_user_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_templates__created_ops_user_id") }}
+
+      - name: last_edited_ops_user_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_templates__last_edited_ops_user_id") }}
+
+      - name: process_template_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_templates__process_template_name") }}
+      
+      - name: process_template_reference
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_templates__process_template_reference") }}
+
+      - name: template_internal_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_templates__template_internal_description") }}
+
+      - name: template_external_description
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_templates__template_external_description") }}
+
+      - name: process_template_created_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_templates__process_template_created_at") }}
+
+      - name: process_template_updated_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__process_templates__process_template_updated_at") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes___fivetran_synced") }}

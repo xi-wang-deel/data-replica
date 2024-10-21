@@ -1,7 +1,7 @@
 # stg_deel_ops_workbench__ops_team_users
 
 {% docs stg_deel_ops_workbench__ops_team_users__id %}
-ops team users PK
+The ID of the Ops team.
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__ops_team_users__role_id %}

@@ -59,3 +59,11 @@ Timestamp from the last time the Process was updated
 {% docs stg_deel_ops_workbench__processes___fivetran_synced %}
 fivetran sync timestamp
 {% enddocs %}
+
+{% docs stg_deel_ops_workbench__processes__process_status %}
+The status of the process. Can be `not_started`, `in_progress`, `closed` or `completed`.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__processes__process_code %}
+Country code of the process.
+{% enddocs %}

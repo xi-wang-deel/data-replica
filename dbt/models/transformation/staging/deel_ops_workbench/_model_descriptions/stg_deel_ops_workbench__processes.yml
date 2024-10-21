@@ -5,69 +5,77 @@ models:
     config:
       group: connectivity
     description: |
-        
-        Stores the processes from ops workbench
+      Stores the processes in Ops Workbench.
+      A process organizes multiple tasks into a workflow, enabling teams to assign, track, and collaborate with internal or external users.
 
     columns:
-      - name: organization_id
-        description: |
-          {{ doc("stg_deel_ops_workbench__processes__organization_id") }}
-
-      - name: owner_id
-        description: |
-          {{ doc("stg_deel_ops_workbench__processes__owner_id") }}
-
-      - name: process_template_id
-        description: |
-          {{ doc("stg_deel_ops_workbench__processes__process_template_id") }}
-
-      - name: processes_id
+      - name: process_id
         description: |
           {{ doc("stg_deel_ops_workbench__processes__processes_id") }}
         data_tests:
           - unique
           - not_null
 
-      - name: team_id
+      - name: process_template_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__process_template_id") }}
+
+      - name: ops_team_id
         description: |
           {{ doc("stg_deel_ops_workbench__processes__team_id") }}
+      
+      - name: ops_owner_user_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__owner_id") }}
+
+      - name: started_ops_user_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__started_by") }}
+      
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__organization_id") }}
 
       - name: worker_hris_profile_id
         description: |
           {{ doc("stg_deel_ops_workbench__processes__worker_hris_profile_id") }}
 
-      - name: external_description
+      - name: process_name
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__processes_name") }}
+      
+      - name: process_external_description
         description: |
           {{ doc("stg_deel_ops_workbench__processes__external_description") }}
 
-      - name: internal_description
+      - name: process_internal_description
         description: |
           {{ doc("stg_deel_ops_workbench__processes__internal_description") }}
 
-      - name: processes_name
+      - name: process_started_at
         description: |
-          {{ doc("stg_deel_ops_workbench__processes__processes_name") }}
-
-      - name: started_by
+          {{ doc("stg_deel_ops_workbench__processes__started_at") }}
+      
+      - name: process_status
         description: |
-          {{ doc("stg_deel_ops_workbench__processes__started_by") }}
+          {{ doc("stg_deel_ops_workbench__processes__process_status") }}
 
-      - name: created_at
+      - name: process_country
         description: |
-          {{ doc("stg_deel_ops_workbench__processes__created_at") }}
+          {{ doc("stg_deel_ops_workbench__processes__process_code") }}
 
-      - name: estimated_due_at
+      - name: process_estimated_due_at
         description: |
           {{ doc("stg_deel_ops_workbench__processes__estimated_due_at") }}
 
-      - name: started_at
+      - name: process_created_at
         description: |
-          {{ doc("stg_deel_ops_workbench__processes__started_at") }}
-
-      - name: updated_at
+          {{ doc("stg_deel_ops_workbench__processes__created_at") }}
+      
+      - name: process_updated_at
         description: |
           {{ doc("stg_deel_ops_workbench__processes__updated_at") }}
 
-      - name: _fivetran_synced
+      - name: fivetran_synced_at
         description: |
           {{ doc("stg_deel_ops_workbench__processes___fivetran_synced") }}

@@ -13,7 +13,7 @@ Reference to the Process
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__process_steps__process_step_id %}
-PK for model
+The ID of the process step.
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__process_steps__external_description %}
@@ -25,9 +25,17 @@ The process step number
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__process_steps__step_type %}
-The process step type
+The process step type, can be internal or external.
 {% enddocs %}
 
-{% docs stg_deel_ops_workbench__process_steps___fivetran_synced %}
-""
+{% docs stg_deel_ops_workbench__process_steps__activation_delay_sec %}
+Activation delay in seconds for the process step.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__process_steps__is_shown_on_organization_tracker %}
+Boolean indicating if the step should be shown on organization process tracker.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__process_steps__is_shown_on_worker_tracker %}
+Boolean indicating if the step should be shown on worker process tracker
 {% enddocs %}

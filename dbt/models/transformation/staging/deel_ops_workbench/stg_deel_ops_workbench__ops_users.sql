@@ -26,6 +26,7 @@ with final as (
 
         -- Semi-structured data
     from {{ source('deel_ops_workbench', 'ops_users') }}
+    where _fivetran_deleted = false
 )
 
 select *
