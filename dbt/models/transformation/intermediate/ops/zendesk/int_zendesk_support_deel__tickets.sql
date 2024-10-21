@@ -29,6 +29,7 @@ group_positions as (
     select
         ticket_id,
         max(iff(field_sequence_order_asc = 1, field_value, null)) as first_group_ever,
+        max(iff(field_sequence_order_asc = 1, field_value_raw, null)) as first_group_id_ever,
         max(iff(field_sequence_order_asc = 2, field_value, null)) as second_group_ever,
         max(iff(field_sequence_order_desc = 1, field_value, null)) as last_group_ever_base,
         case
@@ -36,7 +37,8 @@ group_positions as (
             when last_group_ever_base like '%L2%' then 'L2 Support'
             else last_group_ever_base
         end as last_group_ever,
-        max(iff(field_sequence_order_desc = 1, assigned_group_category, null)) as last_group_category_ever
+        max(iff(field_sequence_order_desc = 1, assigned_group_category, null)) as last_group_category_ever,
+        max(iff(field_sequence_order_asc = 1, assigned_group_category, null)) as first_group_category_ever
     from
         zd_tickets_field_history
     where field_name = 'group_id'
@@ -260,6 +262,8 @@ final as (
         t.sunshine_conversation_id,
         t.ex_escalated_ticket_id,
         t.escalated_from_ticket_id,
+        t.follow_up_from_ticket_id,
+        t.transferred_from_ticket_id,
         t.fin_crime_escalated_ticket_id,
         t.payroll_escalated_ticket_id,
         t.legal_escalated_ticket_id,
@@ -586,6 +590,8 @@ final as (
         tg.is_tagged_cx_dsat_followup_created,
         tg.is_tagged_phone_support_dsat_ticket,
         tg.is_tagged_dsat,
+        tg.is_tagged_hrx_support_separate_customer_escalation as is_deescalated_to_cx_by_hrx,
+        tg.is_tagged_escalation_declined as is_declined_escalation_ticket,
         tg.is_tagged_proactive_call_incident,
 
         {{ dbt_greatest(['tg.is_tagged_norah_pod_max_at', 'tg.is_tagged_client_pod_max_at', 'tg.is_tagged_country_pod_max_at',
@@ -672,8 +678,10 @@ final as (
         iff(admin_tags.organization_id is not null, true, false) as is_paygroup_tag_in_admin,
 
         gp.first_group_ever,
+        gp.first_group_id_ever,
         gp.second_group_ever,
         gp.last_group_ever,
+        gp.first_group_category_ever,
         escalated_gp.last_group_ever as escalated_ticket_last_group_ever,
         coalesce(escalated_gp.last_group_ever, gp.last_group_ever) as last_group_ever_incl_escalated_ticket,
         first_features.hrx_form_sla_breached_explain_what_happened,

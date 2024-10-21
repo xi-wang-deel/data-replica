@@ -68,6 +68,14 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__escalated_from_ticket_id") }}
 
+      - name: transferred_from_ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__transferred_from_ticket_id") }}
+
+      - name: follow_up_from_ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__follow_up_from_ticket_id") }}
+
       - name: escalated_side_ticket_id
         description: |
           {{ doc("zendesk_support_deel_tickets__escalated_side_ticket_id") }}
@@ -616,6 +624,14 @@ models:
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_dsat") }}
 
+      - name: is_deescalated_to_cx_by_hrx
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_hrx_support_separate_customer_escalation") }}
+
+      - name: is_declined_escalation_ticket
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined") }}
+
       - name: is_tagged_email_ticket
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_email_ticket") }}
@@ -651,6 +667,14 @@ models:
       - name: last_group_category_ever
         description: |
           {{ doc("int_zendesk_support_deel__tickets__last_group_category_ever") }}
+
+      - name: first_group_category_ever
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__first_group_category_ever") }}
+
+      - name: first_group_id_ever
+        description: |
+          {{ doc("int_zendesk_support_deel__tickets__first_group_id_ever") }}
 
       - name: last_group_ever
         description: |

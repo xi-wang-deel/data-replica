@@ -201,6 +201,14 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__escalated_from_ticket_id") }}
 
+      - name: transferred_from_ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__transferred_from_ticket_id") }}
+
+      - name: follow_up_from_ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__follow_up_from_ticket_id") }}
+
       - name: fin_crime_escalated_ticket_id
         description: |
           {{ doc("zendesk_support_deel_tickets__fin_crime_escalated_ticket_id") }}

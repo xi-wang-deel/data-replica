@@ -26,3 +26,11 @@ models:
       - name: business_unit
         description: |
           {{ doc("business_unit_zendesk_mapping__business_unit") }}
+
+      - name: transferred_from_ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__transferred_from_ticket_id") }}
+
+      - name: follow_up_from_ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__follow_up_from_ticket_id") }}

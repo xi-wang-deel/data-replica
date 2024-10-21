@@ -228,6 +228,14 @@ Shows the ex escalated side ticket id
 Shows the previous ticket id that originated the escalation
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__transferred_from_ticket_id %} 
+Unique identifier of the ticket that this ticket was transferred from (ie. where this ticket originated from). Relevant for L2 to L2 transfers
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__follow_up_from_ticket_id %} 
+Unique ID of the ticket that this ticket is a follow up from (ie. where this ticket originated from)
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__fin_crime_escalated_ticket_id %} 
 Shows the fincrime escalated side ticket id
 {% enddocs %}

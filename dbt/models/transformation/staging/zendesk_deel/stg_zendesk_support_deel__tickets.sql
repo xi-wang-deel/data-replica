@@ -26,6 +26,8 @@ with final as (
         tic.custom_sunshine_conversation_id as sunshine_conversation_id,
         tic.custom_ex_escalated_ticket as ex_escalated_ticket_id,
         tic.custom_ticket_escalated_from as escalated_from_ticket_id,
+        tic.custom_transferred_l_2_ticket_id as transferred_from_ticket_id,
+        tic.via_followup_source_id as follow_up_from_ticket_id,
         tic.custom_fin_crime_escalated_ticket as fin_crime_escalated_ticket_id,
         tic.custom_payroll_escalated_ticket as payroll_escalated_ticket_id,
         tic.custom_legal_escalated_ticket as legal_escalated_ticket_id,

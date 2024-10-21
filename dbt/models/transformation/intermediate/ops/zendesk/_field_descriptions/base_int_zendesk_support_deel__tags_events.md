@@ -408,6 +408,14 @@ Cases tagged for DSAT (Customer Satisfaction) with no involvement indicating DSA
 Cases tagged for DSAT (Customer Satisfaction) remediation indicating a need for remedial actions to address issues raised in DSAT feedback
 {% enddocs %}
 
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_hrx_support_separate_customer_escalation %}
+Cases when HRX return a ticket to L1 for support request
+{% enddocs %}
+
+{% docs base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined %}
+Cases where the escalation from L1 to L2 was declined by the L2 team
+{% enddocs %}
+
 {% docs base_int_zendesk_support_deel__tags_events__is_tagged_norah_spam %}
 Cases tagged as Norah spam indicating spam-related cases associated with the Norah processes
 {% enddocs %}

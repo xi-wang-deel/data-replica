@@ -53,7 +53,7 @@ tickets_tags as ( --CTE to filter out the tags used to identify the custom chann
             'client_pod_2_incoming_call',
             'client_pod_1_incoming_call'
         )--noqa
-    group by ticket_id
+    group by 1
 ),
 
 brands as (
@@ -122,7 +122,7 @@ channel_mappings as (
                 when {{ row[2] }} then {{ row[0] }}
                 {% if not loop.last %}
                 {% else %}
-                    else via_channel
+                    else tickets.via_channel
                 {% endif %}
             {% endfor %}
         end as via_channel,
@@ -131,7 +131,7 @@ channel_mappings as (
                 when {{ row[2] }} then {{ row[1] }}
                 {% if not loop.last %}
                 {% else %}
-                    else via_channel
+                    else tickets.via_channel
                 {% endif %}
             {% endfor %}
         end as via_channel_category
@@ -162,6 +162,8 @@ final as (
         tickets.sunshine_conversation_id,
         tickets.ex_escalated_ticket_id,
         tickets.escalated_from_ticket_id,
+        tickets.transferred_from_ticket_id,
+        tickets.follow_up_from_ticket_id,
         tickets.fin_crime_escalated_ticket_id,
         tickets.payroll_escalated_ticket_id,
         tickets.legal_escalated_ticket_id,

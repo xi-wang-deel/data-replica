@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__ticket_movements
+    config:
+      group: ops
+    description: |
+      
+      This model tracks movements between tickets in the form of escalations, transfers and followups.
+      One row per movement (unique by the original_ticket and new_ticket)
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: linked_ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__linked_ticket_id") }}
+
+      - name: original_ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__original_ticket_id") }}
+
+      - name: root_ticket_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__root_ticket_id") }}
+
+      - name: movement_author_id
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__movement_author_id") }}
+
+      - name: chain_depth
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__chain_depth") }}
+
+      - name: is_escalation_declined
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__is_escalation_declined") }}
+
+      - name: is_incorrect_escalation
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__is_incorrect_escalation") }}
+
+      - name: moved_from_level
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_level") }}
+
+      - name: moved_from_group
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__moved_from_group") }}
+
+      - name: moved_to_level
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_level") }}
+
+      - name: moved_to_group
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__moved_to_level") }}
+
+      - name: movement_type
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__movement_type") }}
+
+      - name: moved_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_movements__moved_at") }}

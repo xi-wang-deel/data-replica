@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: base_int_zendesk_support_deel__tags_events
+    config:
+      group: ops
     description:  |
         Data Owner: Javier Gamboa [Central Ops]
         
@@ -267,6 +269,14 @@ models:
       - name: is_tagged_dsat_remediation
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_dsat_remediation") }}
+
+      - name: is_tagged_hrx_support_separate_customer_escalation
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_hrx_support_separate_customer_escalation") }}
+
+      - name: is_tagged_escalation_declined
+        description: |
+          {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined") }}
 
       - name: is_tagged_email_ticket
         description: |

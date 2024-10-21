@@ -18,7 +18,11 @@ with final as (
         iff(g._fivetran_deleted = true, 'deleted', 'active') as group_status,
         gc.group_category,
         gc.group_subcategory,
-        gc.level as group_level,
+        case
+            when gc.level in ('1', '2')
+                then 'L' || gc.level
+            else gc.level
+        end as group_level,
         gc.poc as group_poc,
         gc.description as group_description,
 

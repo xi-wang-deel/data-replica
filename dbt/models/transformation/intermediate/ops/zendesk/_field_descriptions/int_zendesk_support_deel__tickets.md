@@ -192,6 +192,14 @@ Indicates whether the organization linked to the ticket is tagged as Paygroup in
 Most recent group category on the ticket
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__tickets__first_group_category_ever %}
+First group category on the ticket
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__tickets__first_group_id_ever %}
+Unique ID of the first group on the ticket
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__tickets__last_group_ever %}
 Most recent group on the ticket
 {% enddocs %}
