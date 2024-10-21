@@ -9,6 +9,9 @@ include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_fintech/base/*.view.lkml"
 include: "../views/dbt_fintech/refined/*.view.lkml"
+include: "../views/dbt_payments/base/*.view.lkml"
+include: "../views/dbt_payments/refined/*.view.lkml"
+include: "../views/dbt_payments/derived/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
 include: "../views/dbt_deel_pricing/base/*.view.lkml"
 include: "../views/dbt_deel_pricing/refined/*.view.lkml"
@@ -197,6 +200,12 @@ explore: payment_transactions {
     type: left_outer
     relationship: many_to_one
     sql_on: ${team.team_id} = ${invoices.team_id} ;;
+  }
+  join: automation_approval_results {
+    from: automation_approval_results
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${invoice_payments_transactions.invoice_id} = ${automation_approval_results.resource_id} ;;
   }
 }
 
