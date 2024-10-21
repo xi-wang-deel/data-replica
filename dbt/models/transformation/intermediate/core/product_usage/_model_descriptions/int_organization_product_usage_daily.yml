@@ -29,6 +29,10 @@ models:
       - name: feature_name
         description: |
           {{ doc("int_organization_product_usage_daily__feature_name") }}
+        data_tests:
+          - relationships:
+              to: source('data_team', 'manual_product_feature_ssot')
+              field: product_item_name
 
       - name: input_metric_1_name
         description: |
