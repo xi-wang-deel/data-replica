@@ -330,11 +330,13 @@
             profile_id,
             question,
             answer,
-            feedback_score
+            feedback_score,
+            user_category,
+            user_type
         from {{ ref('fact_deel_ai_conversations') }}
         where
             organization_id != 0 -- the 0 is generally for workers we only need clients 
-            and lower(user_category) != 'deel_internal'
+            and lower(user_category) like '%client%'
             and lower(user_type) != 'support_user'
             and feedback_score = 1
     ),
@@ -869,7 +871,9 @@
             object_construct(
                 'Question', question,
                 'Answer', answer,
-                'Feedback Score', feedback_score
+                'Feedback Score', feedback_score,
+                'User Category', user_category,
+                'User Type', user_type
             ) as meta_data
         from deel_ai_1_star_rating
 
