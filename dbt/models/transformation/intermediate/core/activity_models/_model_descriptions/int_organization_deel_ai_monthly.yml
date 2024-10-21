@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: int_organization_deel_ai_monthly
+    config:
+      group: connectivity
+    description: |
+      This model provides monthly metrics on Deel AI usage for each organization, including active AI usage, number of active users, and number of conversations.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_month
+        description: |
+          {{ doc("common_fields__reporting_month") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+
+      - name: has_active_ai_usage
+        description: |
+          {{ doc("int_organization_deel_ai_monthly__has_active_ai_usage") }}
+
+      - name: count_active_ai_users
+        description: |
+          {{ doc("int_organization_deel_ai_monthly__count_active_ai_users") }}
+
+      - name: count_ai_conversations
+        description: |
+          {{ doc("int_organization_deel_ai_monthly__count_ai_conversations") }}

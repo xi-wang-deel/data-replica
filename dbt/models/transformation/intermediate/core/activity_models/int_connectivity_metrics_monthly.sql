@@ -60,20 +60,39 @@ api_gmv as (
 
 ),
 
+ai_metrics as (
+
+    select
+        organization_id,
+        reporting_month,
+        has_active_ai_usage,
+        count_active_ai_users,
+        count_ai_conversations
+    from {{ ref('int_organization_deel_ai_monthly') }}
+
+),
+
 final as (
 
     select
         {{ dbt_utils.generate_surrogate_key(['active_orgs_monthly.reporting_month', 'active_orgs_monthly.organization_id']) }} as unique_key,
         active_orgs_monthly.organization_id,
         active_orgs_monthly.reporting_month,
+
         coalesce(integration_metrics.has_active_deel_integration, false) as has_active_deel_integration,
         coalesce(integration_metrics.has_active_partner_integration, false) as has_active_partner_integration,
         coalesce(integration_metrics.count_active_deel_integrations, 0) as count_active_deel_integrations,
         coalesce(integration_metrics.count_active_partner_integrations, 0) as count_active_partner_integrations,
+
         coalesce(api_metrics.has_active_api_usage, false) as has_active_api_usage,
         coalesce(api_metrics.count_api_requests, 0) as count_api_requests,
         coalesce(api_metrics.count_webhook_subs, 0) as count_webhook_subs,
-        coalesce(api_gmv.api_gmv_usd, 0) as api_gmv_usd
+        coalesce(api_gmv.api_gmv_usd, 0) as api_gmv_usd,
+
+        coalesce(ai_metrics.has_active_ai_usage, false) as has_active_ai_usage,
+        coalesce(ai_metrics.count_active_ai_users, 0) as count_active_ai_users,
+        coalesce(ai_metrics.count_ai_conversations, 0) as count_ai_conversations
+
     from active_orgs_monthly
         left join integration_metrics
             on
@@ -87,10 +106,15 @@ final as (
             on
                 active_orgs_monthly.organization_id = api_gmv.organization_id
                 and active_orgs_monthly.reporting_month = api_gmv.reporting_month
+        left join ai_metrics
+            on
+                active_orgs_monthly.organization_id = ai_metrics.organization_id
+                and active_orgs_monthly.reporting_month = ai_metrics.reporting_month
     where
         integration_metrics.organization_id is not null
         or api_metrics.organization_id is not null
         or api_gmv.organization_id is not null
+        or ai_metrics.organization_id is not null
 
 )
 

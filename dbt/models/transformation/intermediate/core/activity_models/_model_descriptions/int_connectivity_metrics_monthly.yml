@@ -21,7 +21,7 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("base_organization__organization_id") }}
+          {{ doc("deel_public_organization__id") }}
 
       - name: has_active_api_usage
         description: |
@@ -54,3 +54,15 @@ models:
       - name: api_gmv_usd
         description: |
           {{ doc("fact_api_gmv__gmv_amount_usd") }}
+
+      - name: has_active_ai_usage
+        description: |
+          {{ doc("int_organization_deel_ai_monthly__has_active_ai_usage") }}
+
+      - name: count_active_ai_users
+        description: |
+          {{ doc("int_organization_deel_ai_monthly__count_active_ai_users") }}
+
+      - name: count_ai_conversations
+        description: |
+          {{ doc("int_organization_deel_ai_monthly__count_ai_conversations") }}
