@@ -25,6 +25,15 @@ deelhr_static as ( -- CTE to get Deel workers name, email and manager ifnormatio
     qualify row_number() over (partition by hp.work_email order by hp.created_at desc) = 1
 ),
 
+distinct_cred_value_rules as ( -- we have multiple revenue_stream_ids for one crediting_value_rule. Here we just need to have 1 value to show on the audit so can take the max
+    select
+        crediting_value_rule,
+        contract_category,
+        max(revenue_stream_id) as revenue_stream_id
+    from {{ ref('crediting_value_rev_streams') }}
+    group by all
+),
+
 final as (
 
     select
@@ -96,7 +105,7 @@ final as (
         left join deelhr_static as hr
             on ar.credited_owner_email = hr.work_email
 
-        left join {{ ref('crediting_value_rev_streams') }} as rs
+        left join distinct_cred_value_rules as rs
             on ar.crediting_value_rule = rs.crediting_value_rule
 
     where ar.topic = 'ARR'
