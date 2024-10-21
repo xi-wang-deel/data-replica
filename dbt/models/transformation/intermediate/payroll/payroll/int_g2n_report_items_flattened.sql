@@ -1,4 +1,4 @@
--- int_g2n_report_items_flattened.sql
+-- int_g2n_report_items_flattened
 
 {{
   config(

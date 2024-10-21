@@ -75,12 +75,18 @@ def check_missing_materialized(sql_content: str) -> str:
 def check_double_quotes_in_config_or_ref(sql_content: str) -> str:
     """
     Checks for the presence of double quotes in config or ref blocks in the SQL content.
+    Initial step to remove post hook patterns as this is permitted to include double quotes.
     Returns a message if found; otherwise, returns None.
     """
+    post_hook_pattern = r'post_hook\s*=\s*(\[.*?\]|".*?")\s*,?\s*'
+    modified_sql = re.sub(post_hook_pattern, '', sql_content, flags=re.DOTALL)
+
     config_pattern = r"{{\s*config\([^\)]*\)\s*}}"
     ref_pattern = r"{{\s*ref\([^\)]*\)\s*}}"
-    config_blocks = re.findall(config_pattern, sql_content)
-    ref_blocks = re.findall(ref_pattern, sql_content)
+
+    config_blocks = re.findall(config_pattern, modified_sql)
+    ref_blocks = re.findall(ref_pattern, modified_sql)
+
     for block in config_blocks + ref_blocks:
         if '"' in block:
             return "The following models contain `double quotes` in config or ref blocks"
