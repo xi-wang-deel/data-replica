@@ -361,6 +361,11 @@ explore: fact_ops_workbench_tasks {
   }
 }
 
+explore: fact_ops_workbench_process_templates {
+  label: "Fact Ops Workbench Process Templates"
+  view_label: "Fact Ops Workbench Process Templates"
+}
+
 explore: rpt_gainsight_disengaged_clients {
   label: "Gainsight Disengaged Clients"
   view_label: "Gainsight Disengaged Clients"
