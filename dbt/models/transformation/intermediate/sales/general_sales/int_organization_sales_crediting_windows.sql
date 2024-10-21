@@ -1,6 +1,6 @@
 --int_organization_sales_crediting_windows.sql
 {{ config(
-    materialized = 'view',
+    materialized = 'table',
     schema = 'sales',
     tags = ['hourly']
   )
