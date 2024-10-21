@@ -105,3 +105,23 @@ models:
       - name: has_order_form
         description: |
           {{ doc("int_organization_engagement_daily__has_order_form") }}
+
+      - name: latest_order_form_end_date
+        description: |
+          {{ doc("int_organization_engagement_daily__latest_order_form_end_date") }}
+
+      - name: total_golden_points
+        description: |
+          {{ doc("int_golden_deel__total_points") }}
+
+      - name: total_points_to_golden
+        description: |
+          {{ doc("int_organization_engagement_daily__total_points_to_golden") }}
+
+      - name: saas_revenue_growth_in_window
+        description: |
+          {{ doc("int_organization_engagement_daily__saas_revenue_growth_in_window") }}
+
+      - name: num_saas_primary_products_added
+        description: |
+          {{ doc("int_organization_engagement_daily__num_saas_primary_products_added") }}

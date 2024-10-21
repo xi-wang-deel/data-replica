@@ -17,16 +17,9 @@ daily_engagement as (
     where is_active_in_month -- For engagement reporting we only care about active clients
 ),
 
-final as (
+daily_engagement_with_framework as (
     select
-        -- IDs
-        unique_key,
-        organization_id,
-        account_csm_id,
-
-        -- Strings
-        csm_client_segment_at_date,
-        client_engagement_status,
+        *,
         case -- This field will be used by Luke to track CSM engament performance
             when has_order_form
                 then '5. Has Order Form'
@@ -40,40 +33,83 @@ final as (
                 then '1. Disengaged'
         end as csm_engagement_framework_status,
 
-        -- Numerics
-        engagement_window_length,
-        days_since_last_activity,
-        days_since_last_non_email_activity,
         case -- This field will be used by Luke to track CSM engament performance
             when has_order_form then 4
             when client_engagement_status = 'golden_expanding' then 3
             when client_engagement_status in ('golden_growing', 'golden_flat') then 2
             when client_engagement_status in ('high_engagement', 'low_engagement') then 1
             when client_engagement_status = 'disengaged' then 0
-        end as csm_engagement_framework_score,
+        end as csm_engagement_framework_score
+    from daily_engagement
+),
+
+quarterly_target_baseline as (
+    select
+        organization_id,
+        reporting_date,
+        date_trunc('quarter', reporting_date + interval '1 day') as reporting_quarter, -- Adds a day to report on the following quarter
+        csm_engagement_framework_score as target_baseline_csm_engagement_framework_score
+    from daily_engagement_with_framework
+    where reporting_date = last_day(reporting_date, 'QUARTER') -- Reports last day of the quarter
+),
+
+final as (
+    select
+        -- IDs
+        de.unique_key,
+        de.organization_id,
+        de.account_csm_id,
+
+        -- Strings
+        de.csm_client_segment_at_date,
+        de.client_engagement_status,
+        de.csm_engagement_framework_status,
+
+        case
+            when de.has_slack_channel then 'Slack Engagement'
+            when de.is_high_engagement then 'High Engagement'
+            when de.is_low_engagement then 'Low Engagement'
+            when de.is_disengaged then 'Disengaged'
+        end as engagement_strength,
+
+        -- Numerics
+        de.engagement_window_length,
+        de.days_since_last_activity,
+        de.days_since_last_non_email_activity,
+        de.csm_engagement_framework_score,
+        coalesce(tb.target_baseline_csm_engagement_framework_score, 0) as target_baseline_csm_engagement_framework_score,
+        de.total_golden_points,
+        de.total_points_to_golden,
+        de.saas_revenue_growth_in_window,
+        de.num_saas_primary_products_added,
 
         -- Booleans
-        is_week_last_day_or_now,
-        is_month_last_day_or_now,
-        is_quarter_last_day_or_now,
-        is_year_last_day_or_now,
-        is_disengaged,
-        is_low_engagement,
-        is_high_engagement,
-        is_golden_organization,
-        has_slack_channel,
-        has_new_saas_primary_product_added,
-        has_saas_expansion,
-        has_order_form,
+        de.is_week_last_day_or_now,
+        de.is_month_last_day_or_now,
+        de.is_quarter_last_day_or_now,
+        de.is_year_last_day_or_now,
+        de.is_disengaged,
+        de.is_low_engagement,
+        de.is_high_engagement,
+        de.is_golden_organization,
+        de.has_slack_channel,
+        de.has_new_saas_primary_product_added,
+        de.has_saas_expansion,
+        de.has_order_form,
 
         -- Dates
-        reporting_date,
-        last_activity_date,
-        last_non_email_activity_date
+        de.reporting_date,
+        de.last_activity_date,
+        de.last_non_email_activity_date,
+        de.latest_order_form_end_date
 
         -- Timestamps
         -- Semi-structured data
-    from daily_engagement
+    from daily_engagement_with_framework as de
+        left join quarterly_target_baseline as tb
+            on
+                de.organization_id = tb.organization_id
+                and date_trunc('quarter', de.reporting_date) = tb.reporting_quarter
 )
 
 select * from final

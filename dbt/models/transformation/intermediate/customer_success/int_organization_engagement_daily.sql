@@ -46,22 +46,26 @@ activities as ( -- Get the Gainsight activities related to the disengaged client
 ),
 
 order_forms as ( -- Check the dates where each org had a valid order form in admin
-    select distinct
+    select
         dd.date as reporting_date,
         cc.organization_id,
-        true as has_order_form
+        true as has_order_form,
+        max(cc.end_date::date) as latest_order_form_end_date
     from {{ ref('stg_deel_public__prepaid_billing_client_contracts') }} as cc
         left join {{ ref('int_date') }} as dd
             on
                 cc.start_date <= dd.date
                 and dd.date <= coalesce(cc.canceled_at, cc.end_date)
+    group by all
 ),
 
 golden_deel as ( -- Checks if org is golden each day
     select
         observed_date as reporting_date,
         organization_id,
-        is_golden_organization
+        is_golden_organization,
+        total_points,
+        golden_threshold
     from {{ ref('int_golden_deel_history_deduped') }}
 ),
 
@@ -180,6 +184,7 @@ lagged_revenue_monthly as ( -- Check revenus and products for a 12-month window 
             else div0(saas_revenue_usd_m0, saas_revenue_usd_window_start) - 1
         end as saas_growth,
 
+        num_saas_primary_products_m0 - num_saas_primary_products_window_start as num_saas_primary_products_added,
         num_saas_primary_products_m0 - num_saas_primary_products_window_start > 0 as has_new_saas_primary_product_added,
         saas_growth > 0.25 as has_saas_expansion -- 25% growth as defined by Luke, Head of CS
     from revenue_monthly
@@ -198,6 +203,8 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
         dc.saas_revenue_activity_type,
         rm.saas_revenue_usd_m0,
         rm.saas_revenue_usd_m1,
+        rm.saas_growth as saas_revenue_growth_in_window,
+        rm.num_saas_primary_products_added,
 
         case
             when dc.csm_client_segment_at_date is null then 45
@@ -207,7 +214,12 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
             when dc.csm_client_segment_at_date like '% L2' and coalesce(rm.saas_revenue_usd_m1, 0) * 12 < 25000 then 45
             when dc.csm_client_segment_at_date like '% L2' and coalesce(rm.saas_revenue_usd_m1, 0) * 12 >= 25000 then 30
             when dc.csm_client_segment_at_date like '% L2' then 45
-        end as engagement_window_length
+        end as engagement_window_length,
+
+        gd.total_points as total_golden_points,
+        gd.golden_threshold,
+
+        os.latest_order_form_end_date
 
     from daily_clients_with_activities_and_owners as dc
         left join order_forms as os
@@ -288,10 +300,15 @@ final as ( -- Classify the engagement status on daily level
         reporting_date,
         last_activity_date,
         last_non_email_activity_date,
+        latest_order_form_end_date,
         -- Numerics
         engagement_window_length,
         days_since_last_activity,
         days_since_last_non_email_activity,
+        total_golden_points,
+        golden_threshold - total_golden_points as total_points_to_golden,
+        saas_revenue_growth_in_window,
+        num_saas_primary_products_added,
         --Booleans
         is_week_last_day_or_now::boolean as is_week_last_day_or_now,
         is_month_last_day_or_now::boolean as is_month_last_day_or_now,

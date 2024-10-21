@@ -13,6 +13,9 @@ models:
       - name: unique_key
         description: |
           {{ doc("int_organization_engagement_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
 
       - name: organization_id
         description: |
@@ -109,3 +112,31 @@ models:
       - name: has_order_form
         description: |
           {{ doc("int_organization_engagement_daily__has_order_form") }}
+
+      - name: engagement_strength
+        description: |
+          {{ doc("cs_engagement__engagement_strength") }}
+
+      - name: target_baseline_csm_engagement_framework_score
+        description: |
+          {{ doc("cs_engagement__target_baseline_csm_engagement_framework_score") }}
+
+      - name: total_golden_points
+        description: |
+          {{ doc("int_golden_deel__total_points") }}
+
+      - name: total_points_to_golden
+        description: |
+          {{ doc("int_organization_engagement_daily__total_points_to_golden") }}
+
+      - name: saas_revenue_growth_in_window
+        description: |
+          {{ doc("int_organization_engagement_daily__saas_revenue_growth_in_window") }}
+
+      - name: num_saas_primary_products_added
+        description: |
+          {{ doc("int_organization_engagement_daily__num_saas_primary_products_added") }}
+
+      - name: latest_order_form_end_date
+        description: |
+          {{ doc("int_organization_engagement_daily__latest_order_form_end_date") }}

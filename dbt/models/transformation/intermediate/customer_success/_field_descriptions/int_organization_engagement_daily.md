@@ -71,3 +71,19 @@ Defines if organization grew its SaaS Revenue in 25% or more when compared with 
 {% docs int_organization_engagement_daily__has_order_form %}
 Defines if organization had an active Order Form in admin in the reporting date.
 {% enddocs %}
+
+{% docs int_organization_engagement_daily__latest_order_form_end_date %}
+Date on which the latest Order Form of the Organization ends.
+{% enddocs %}
+
+{% docs int_organization_engagement_daily__total_points_to_golden %}
+Number of points remaining for the Organization to reach Golden status.
+{% enddocs %}
+
+{% docs int_organization_engagement_daily__saas_revenue_growth_in_window %}
+SaaS Revenue growth when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months.
+{% enddocs %}
+
+{% docs int_organization_engagement_daily__num_saas_primary_products_added %}
+Number of SaaS revenue generating primary products increased when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months.
+{% enddocs %}
