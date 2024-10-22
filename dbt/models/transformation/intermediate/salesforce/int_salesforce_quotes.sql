@@ -43,7 +43,8 @@ quotes_approvals as (
 
         -- Numerics
         quotes.quote_discount,
-        quotes.tcv_usd,
+        count(*) over (partition by quotes.quote_id) as num_quote_rows,
+        quotes.tcv_usd / num_quote_rows as tcv_usd,
         approval_workflows.dealhub_workflow_step,
 
         -- Booleans
@@ -73,7 +74,7 @@ quotes_approvals as (
 
 final as (
     select
-        *,
+        * exclude num_quote_rows,
         dealhub_workflow_id is not null as has_approval_workflow,
         coalesce(datediff('seconds', first_manual_decision_at, final_manual_decision_at) < 60, false) as has_automated_workflow
     from quotes_approvals
