@@ -564,3 +564,30 @@
   message: |
     <!here> The following model(s) exceed expected freshness. Please investigate.
   query_path: alert_queries/fintech/fintech_integrity_freshness.sql
+
+- name: fintech_dbt_worst_performers
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 11 * * 0'
+  channel: C07RLCELSGG
+  message: |
+    <!here> The following model(s) are the top 5 worst performing models.
+  query_path: alert_queries/fintech/fintech_dbt_worst_performers.sql
+
+- name: fintech_dbt_unreferenced_models
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 11 * * 0'
+  channel: C07RLCELSGG
+  message: |
+    <!here> The following model(s) do not have any dbt references
+  query_path: alert_queries/fintech/fintech_dbt_unreferenced_models.sql
+
+- name: fintech_dbt_least_queried_models
+  owner: finance
+  type: send_query_results
+  schedule_interval: '0 11 * * 0'
+  channel: C07RLCELSGG
+  message: |
+    <!here> The following model(s) are the top 10 least queried fintech models.
+  query_path: alert_queries/fintech/fintech_dbt_least_queried_models.sql
