@@ -293,3 +293,11 @@ models:
       - name: has_syncing_quote
         description: |
           {{ doc("stg_salesforce_deel_quotes__is_syncing") }}
+
+      - name: closed_won_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__closed_won_reason") }}
+
+      - name: closed_won_details
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__closed_won_details") }}

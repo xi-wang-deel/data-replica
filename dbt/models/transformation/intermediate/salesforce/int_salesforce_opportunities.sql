@@ -237,6 +237,8 @@ final as (
         quote_approvals.last_quote_approval_reason,
         quote_approvals.auto_approver,
         opportunities.billing_term,
+        opportunities.closed_won_reason,
+        opportunities.closed_won_details,
 
         -- Numeric
         opportunity_line_items.num_products,

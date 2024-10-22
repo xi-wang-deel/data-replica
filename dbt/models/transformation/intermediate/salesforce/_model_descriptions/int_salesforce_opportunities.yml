@@ -258,3 +258,11 @@ models:
       - name: onboarding_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__onboarding_date") }}
+
+      - name: closed_won_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__closed_won_reason") }}
+
+      - name: closed_won_details
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__closed_won_details") }}

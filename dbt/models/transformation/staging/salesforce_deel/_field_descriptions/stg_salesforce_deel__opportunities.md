@@ -343,3 +343,11 @@ True if the opportunity in Salesforce came from the Legal Pad migration on Oct 5
 {% docs stg_salesforce_deel_opportunities__billing_term %}
 Defines how the billing is set up: Annual upfront, Monthly upfront, Quarterly upfroint, Semi-Annual upfront or Monthly in Arrears
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__closed_won_reason %}
+The reason why the opportunity could won
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__closed_won_details %}
+The other reason why we could won the opportunity
+{% enddocs %}

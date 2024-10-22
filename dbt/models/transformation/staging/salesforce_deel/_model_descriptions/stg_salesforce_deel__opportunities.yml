@@ -302,3 +302,11 @@ models:
       - name: billing_term
         description: |
           {{ doc("stg_salesforce_deel_opportunities__billing_term") }}
+
+      - name: closed_won_reason
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__closed_won_reason") }}
+
+      - name: closed_won_details
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__closed_won_details") }}
