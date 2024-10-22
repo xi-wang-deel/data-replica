@@ -251,14 +251,6 @@ view: fact_ops_agent_activity_daily {
     description: "Number of times the agent has had an NRT reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the NRT breached."
   }
 
-  dimension: zd_tickets_with_3_days_still_unreplied {
-    label: "# 3 days No Reply Falcon Reflag Tickets"
-    group_label: "ZD Falcon Overdue Reflags"
-    type: number
-    sql: ${TABLE}.zd_tickets_with_3_days_still_unreplied ;;
-    description: "Number of times the agent has had a 3 days unreplied reflag on this day. This means the agent was assigned to the ticket at the end of the day that the reflag happens. This does not include the first day that the ticket was flagged as unreplied for 3 days."
-  }
-
   dimension: zd_tickets_with_5_days_still_unsolved {
     label: "# 5 days Unsolved Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
