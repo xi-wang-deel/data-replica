@@ -461,6 +461,20 @@ view: dim_organization {
     sql: ${TABLE}.is_eor_early_invoice_enabled ;;
   }
 
+  dimension: is_eor_amendment_approval_invitation_enabled {
+    group_label: "1) Organization Booleans"
+    description: "Flag indicating if Invitations are enabled for EOR Amendment Approval for the organization"
+    type: yesno
+    sql: ${TABLE}.is_eor_amendment_approval_invitation_enabled ;;
+  }
+
+  dimension: is_eor_ea_library_enabled {
+    group_label: "1) Organization Booleans"
+    description: "Flag indicating if the EOR EA Library is enabled for the organization"
+    type: yesno
+    sql: ${TABLE}.is_eor_ea_library_enabled ;;
+  }
+
   dimension_group: eor_early_invoice_enabled {
     description: "Time when EOR Early Invoices were enabled for the organization"
     type: time
