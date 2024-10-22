@@ -79,7 +79,7 @@ admin_prepaid_contracts as ( -- Retrieves prepaid contracts from admin not found
         cc.sync_reference as opportunity_id,
         cc.start_date::date as contract_start_date,
         cc.end_date::date as contract_end_date,
-        cc.start_date::date as signed_at,
+        cc.created_at as signed_at,
 
         -- summation logic matches Order cost section in Admin
         cc.prepaid_amount_total + cc.amount_granted + cc.loyalty_credits + cc.partner_credits as total_order_cost,
@@ -227,6 +227,15 @@ admin_of_line_items as (
             on a.account_owner_id = account_owner.user_id
 ),
 
+admin_prepaid_contracts_grouped as (
+    -- singular date fields by opportunity_id, used as fallback values
+    select
+        opportunity_id,
+        min(signed_at)::timestamp as first_signed_at
+    from admin_prepaid_contracts
+    group by all
+),
+
 /*=============================================SFDC SOURCE============================================*/
 sfdc_of_line_items as (
     select
@@ -254,7 +263,7 @@ sfdc_of_line_items as (
         oli.line_item_id,
         oli.product_code,
         p2.product_name,
-        sd.signed_at,
+        coalesce(sd.signed_at, ccg.first_signed_at) as signed_at,
         oli.order_form_start_date as product_start_date,
         oli.order_form_end_date as product_end_date,
         coalesce(regexp_replace(oli.order_form_year, '[^0-9]'), 1)::int as product_year, -- Assumes year 1 when year not assigned as product_year,
@@ -312,6 +321,8 @@ sfdc_of_line_items as (
             on a.organization_id = ado.organization_id
         left join admin_prepaid_contracts as cc
             on oli.opportunity_id = cc.opportunity_id
+        left join admin_prepaid_contracts_grouped as ccg
+            on oli.opportunity_id = ccg.opportunity_id
         left join admin_order_form_mapping as ofm
             on oli.product_code = ofm.salesforce_product_code
         left join admin_contracts_unpivot as ccli
