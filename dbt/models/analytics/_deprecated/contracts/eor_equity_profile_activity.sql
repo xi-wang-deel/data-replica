@@ -9,6 +9,7 @@
     unique_key = 'unique_key',
     incremental_strategy = 'delete+insert',
     on_schema_change = 'sync_all_columns',
+    enabled = false
 ) }}
 
 with date_base as (
@@ -18,7 +19,7 @@ with date_base as (
         date <= current_date()
         {% if is_incremental() %} --noqa
             and date >= (select max(date) from {{ this }})
-        {% endif %}
+    {% endif %}
 ),
 
 eor_equity_enabled_profiles as (

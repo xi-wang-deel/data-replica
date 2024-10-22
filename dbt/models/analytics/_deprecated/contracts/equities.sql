@@ -5,6 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'extras',
     tags = ['daily'],
+    enabled = false
 ) }}
 
 with final as (

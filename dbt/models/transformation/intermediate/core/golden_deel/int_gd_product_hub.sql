@@ -402,10 +402,12 @@ expenses_per_contract as (
 -- EQUITY
 equity_per_contract as (
     select
-        contract_id,
-        count(distinct equity_id) as count_equities
-    from {{ ref('int_equities_with_contracts') }}
-    where contract_type_main is not null
+        c.contract_id,
+        count(distinct e.equity_id) as count_equities
+    from {{ ref('stg_deel_public__equities') }} as e
+        left join {{ ref('int_contracts') }} as c
+            on e.hris_profile_id = c.hris_profile_id
+    where c.contract_type_main is not null
     group by 1
 ),
 

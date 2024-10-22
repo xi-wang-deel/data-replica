@@ -42,7 +42,7 @@ profile_contract as ( -- selects 1 contract per work_email
         hris_profile.start_date,
         to_date(contracts.completion_date) as end_date
     from {{ ref('stg_deel_public__contract') }} as contracts
-        left join {{ ref('int_deel_hr__hris_profiles') }} as hris_profile
+        left join {{ ref('int_hris_profiles') }} as hris_profile
             on contracts.hris_profile_id = hris_profile.hris_profile_id
     qualify row_number() over (partition by hris_profile.work_email order by contracts.created_at desc) = 1
     -- this qualify selects 1 contract per deel work_email, selecting the record with newest created_at timestamp

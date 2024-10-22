@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'deel_hr',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = false
 ) }}
 
 with active_hris_profiles as (

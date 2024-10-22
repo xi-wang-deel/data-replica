@@ -3,7 +3,8 @@
 {{ config(
     materialized = 'table',
     schema = 'contracts',
-    tags = ['daily']
+    tags = ['daily'],
+    enabled = false
 ) }}
 
 with final as (
