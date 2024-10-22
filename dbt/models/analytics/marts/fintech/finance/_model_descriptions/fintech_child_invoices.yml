@@ -102,7 +102,7 @@ models:
 
       - name: _fivetran_synced
         description: |
-          {{ doc("int_fintech_child_invoices___fivetran_synced") }}
+          {{ doc("int_fintech_child_invoices___fivetran_synced") }}          
 
       - name: shield_child_invoice_id
         description: |
@@ -136,9 +136,21 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__amount_diff_usd") }}          
 
+      - name: refunded_revenue_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__refunded_revenue_lc") }}
+
+      - name: refunded_revenue_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__refunded_revenue_usd") }}
+
       - name: deel_shield_fee_lc
         description: |
           {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_lc") }}
+
+      - name: deel_shield_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_usd") }}          
 
       - name: deel_shield_extra_fee_lc
         description: |
@@ -147,10 +159,6 @@ models:
       - name: deel_shield_extra_fee_usd
         description: |
           {{ doc("int_fintech_child_invoices_shield__deel_shield_extra_fee_usd") }}    
-
-      - name: deel_shield_fee_usd
-        description: |
-          {{ doc("int_fintech_child_invoices_shield__deel_shield_fee_usd") }}          
 
       - name: deposit_lc
         description: |
@@ -182,7 +190,7 @@ models:
 
       - name: is_eor_contract_partner
         description: |
-          {{ doc("int_fintech_child_invoices__is_eor_contract_partner") }}
+          {{ doc("int_fintech_child_invoices__is_eor_contract_partner") }}          
 
       - name: employer_cost_lc
         description: |
@@ -208,6 +216,30 @@ models:
         description: |
           {{ doc("int_fintech_child_invoices__eor_management_fee_usd") }}
 
+      - name: eor_benefits_admin_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefits_admin_lc") }}
+
+      - name: eor_benefits_admin_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefits_admin_usd") }}
+
+      - name: eor_benefits_share_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefits_share_lc") }}
+
+      - name: eor_benefits_share_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_benefits_share_usd") }}
+
+      - name: eor_offboarding_fee_lc
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_offboarding_fee_lc") }}
+
+      - name: eor_offboarding_fee_usd
+        description: |
+          {{ doc("int_fintech_child_invoices__eor_offboarding_fee_usd") }}          
+
       - name: eor_partner_fee_lc
         description: |
           {{ doc("int_fintech_child_invoices__eor_partner_fee_lc") }}
@@ -222,7 +254,7 @@ models:
 
       - name: eor_exclusivity_fee_usd
         description: |
-          {{ doc("int_fintech_child_invoices__eor_exclusivity_fee_usd") }}             
+          {{ doc("int_fintech_child_invoices__eor_exclusivity_fee_usd") }}                    
 
       - name: other_eor_revenue_lc
         description: |
@@ -270,7 +302,7 @@ models:
 
       - name: contractor_service_fees_revenue_usd
         description: |
-          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_usd") }}
+          {{ doc("int_fintech_child_invoices__contractor_service_fees_revenue_usd") }}              
 
       - name: travel_insurance_revenue_lc
         description: |
@@ -294,7 +326,7 @@ models:
 
       - name: hofy_equipment__revenue_usd
         description: |
-          {{ doc("int_fintech_child_invoices__hofy_equipment_revenue_lc") }}
+          {{ doc("int_fintech_child_invoices__hofy_equipment_revenue_lc") }}        
 
       - name: premium_revenue_lc
         description: |
@@ -310,4 +342,4 @@ models:
 
       - name: backgroup_checks_revenue_usd
         description: |
-          {{ doc("int_fintech_child_invoices__backgroup_checks_revenue_usd") }}          
+          {{ doc("int_fintech_child_invoices__backgroup_checks_revenue_usd") }}                      

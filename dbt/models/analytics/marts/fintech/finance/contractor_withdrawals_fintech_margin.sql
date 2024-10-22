@@ -131,7 +131,7 @@ tms_base_table as (-- union reconciliations per different providers.
 
     from tms_base
     where
-        provider not in ('bvnk')
+        provider not in ('bvnk') or provider is null
 
     union all
 

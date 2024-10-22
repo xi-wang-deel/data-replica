@@ -32,6 +32,40 @@ Revenue stream id ('9') realized by deel, in LC
 Revenue stream id ('9') realized by deel, in USD
 {% enddocs %}
 
+{% docs int_fintech_child_invoices__eor_benefits_admin_lc %}
+Revenue stream id ('10') realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_benefits_admin_usd %}
+Revenue stream id ('10') realized by deel, in USD
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_benefits_share_lc %}
+Revenue stream id ('41') realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_benefits_share_usd %}
+Revenue stream id ('41') realized by deel, in USD
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_offboarding_fee_lc %}
+Revenue stream id ('57') realized by deel, in LC
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__eor_offboarding_fee_usd %}
+Revenue stream id ('57') realized by deel, in USD
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__refunded_revenue_lc %}
+The invoice amount when status = 'refunded' and contract_id < 0
+Negative contracts are revenue only contracts
+{% enddocs %}
+
+{% docs int_fintech_child_invoices__refunded_revenue_usd %}
+The invoice amount_usd when status = 'refunded' and contract_id < 0
+Negative contracts are revenue only contracts
+{% enddocs %}
+
 {% docs int_fintech_child_invoices__total_gp_revenue_lc %}
 Revenue revenue_category = 'Global payroll' realized by deel, in LC
 {% enddocs %}

@@ -8,7 +8,7 @@
   )
 }}
 
-with base_revenue as ( -- child invoice IC and EOR revenue
+with base_revenue as (/* child invoice IC and EOR revenue */
     select
         invoice_id,
         sum(iff(revenue_stream_id = 28, revenue_in_local_currency, 0)) as contractor_saas_fees_revenue_lc,
@@ -17,11 +17,21 @@ with base_revenue as ( -- child invoice IC and EOR revenue
         sum(iff(revenue_stream_id = 29, revenue_in_usd, 0)) as contractor_service_fees_revenue_usd,
         sum(iff(revenue_category = 'Contractor fees', revenue_in_local_currency, 0)) as total_contractor_fees_revenue_lc,
         sum(iff(revenue_category = 'Contractor fees', revenue_in_usd, 0)) as total_contractor_fees_revenue_usd,
+
         sum(iff(revenue_stream_id = 9, revenue_in_local_currency, 0)) as eor_management_fee_lc,
         sum(iff(revenue_stream_id = 9, revenue_in_usd, 0)) as eor_management_fee_usd,
-        sum(iff(revenue_category = 'EOR', revenue_in_local_currency, 0)) - eor_management_fee_lc as other_eor_revenue_lc,
-        sum(iff(revenue_category = 'EOR', revenue_in_usd, 0)) - eor_management_fee_usd as other_eor_revenue_usd,
-        sum(iff(revenue_stream_id = 38, revenue_in_local_currency, 0)) as eor_immigration_services_lc,
+        sum(iff(revenue_stream_id = 10, revenue_in_local_currency, 0)) as eor_benefits_admin_lc,
+        sum(iff(revenue_stream_id = 10, revenue_in_usd, 0)) as eor_benefits_admin_usd,
+        sum(iff(revenue_stream_id = 41, revenue_in_local_currency, 0)) as eor_benefits_share_lc,
+        sum(iff(revenue_stream_id = 41, revenue_in_usd, 0)) as eor_benefits_share_usd,
+        sum(iff(revenue_stream_id = 57, revenue_in_local_currency, 0)) as eor_offboarding_fee_lc,
+        sum(iff(revenue_stream_id = 57, revenue_in_usd, 0)) as eor_offboarding_fee_usd,
+        sum(iff(revenue_category = 'EOR', revenue_in_local_currency, 0))
+        - sum(iff(revenue_stream_id in (9, 10, 41, 57), revenue_in_local_currency, 0)) as other_eor_revenue_lc,
+        sum(iff(revenue_category = 'EOR', revenue_in_usd, 0))
+        - sum(iff(revenue_stream_id in (9, 10, 41, 57), revenue_in_usd, 0)) as other_eor_revenue_usd,
+
+        sum(iff(revenue_stream_id = 38, revenue_in_local_currency, 0)) as eor_immigration_services_lc, /* revenue_category = 'EOR immigration fees'*/
         sum(iff(revenue_stream_id = 38, revenue_in_usd, 0)) as eor_immigration_services_usd,
         sum(iff(revenue_category = 'Global payroll', revenue_in_local_currency, 0)) as total_gp_revenue_lc,
         sum(iff(revenue_category = 'Global payroll', revenue_in_usd, 0)) as total_gp_revenue_usd,
@@ -49,11 +59,11 @@ with base_revenue as ( -- child invoice IC and EOR revenue
     group by all
 ),
 
-eor_partner_management_fee_revenue as ( -- % of the eor management fee between deel and eor partner
+eor_partner_management_fee_revenue as ( /* % of the eor management fee between deel and eor partner */
     select
         invoice_id,
-        -- weighted avearge of the eor_management_commission per invoice
-        -- a few cases when there's more than 1 management fee per invoice
+        /* weighted avearge of the eor_management_commission per invoice
+        a few cases when there's more than 1 management fee per invoice */
         div0(sum(eor_management_commission * management_fee), sum(management_fee)) as eor_management_commission
     from {{ ref('rev_eor_revenues') }}
     where
@@ -62,7 +72,7 @@ eor_partner_management_fee_revenue as ( -- % of the eor management fee between d
     group by all
 ),
 
-base_hourly_report as ( -- invoice amount detail using invoice hourly report. This CTE categorize the most relevant hourly report type
+base_hourly_report as ( /* invoice amount detail using invoice hourly report. This CTE categorize the most relevant hourly report type */
     select
         invoice_id,
         type,
@@ -73,13 +83,13 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
                 'management_fee', 'foreign_currency_contract_fee', 'anytime_payroll_fee', 'off_boarding_fee',
                 'wework_access', 'health_insurance_fee', 'local_collection_fee', 'life_insurance_fee',
                 'travel_insurance_monthly_subscription_fee', 'pension_fee',
-                -- gp
+                /* gp */
                 'gp_payroll_employee_fee', 'gp_payroll_funding_fee', 'gp_payroll_onboarding_fee',
                 'gp_offcycle_modifications_or_rerun_fee', 'gp_payroll_offboarding_fee', 'gp_add_on_fee',
                 'gp_payroll_entity_setup_fee', 'gp_parallel_run_fee', 'gp_yearly_closing_fee',
-                -- hofy
+                /* hofy */
                 'hofy_equipment_termination_fee', 'hofy_equipment_semiannual_subscription_fee', 'hofy_equipment_monthly_subscription_fee',
-                -- mobility
+                /* mobility */
                 'mobility_immigration_processing_fee', 'mobility_expense_government_fees', 'mobility_documentation_fee',
                 'mobility_government_statutory_legal_fee', 'mobility_business_visa_travel_letter',
                 'mobility_document_collection', 'mobility_document_preparation', 'mobility_expense_translation',
@@ -88,11 +98,11 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
                 'mobility_document_issuance', 'mobility_immigration_dependant_renewal', 'mobility_immigration_fast_track'
             )
             or description in ('Extra management fee for local payment')
-            --the pension fee is ~15 USD, it can change slightly. If above 16 USD it will be employer cost, but they have the same type
+            /*  pension fee is ~15 USD, it can change slightly. If above 16 USD it will be employer cost, but they have the same type */
             or type in ('pension') and total_usd <= 16,
             false
         ) as is_revenue,
-        coalesce(type in ('management_fee'), false) as is_revenue_management_fee,    -- extra, already in is_revenue. To calculate eor_exclusivity_fee
+        coalesce(type in ('management_fee'), false) as is_revenue_management_fee,    /* extra, already in is_revenue. To calculate eor_exclusivity_fee */
         coalesce(type in ('gp_employee_funding', 'us_payroll_employee_funding', 'peo_employee_funding', 'eor_funding_statement'), false)
             as is_employee_funding,
         coalesce(type in ('work'), false) as is_salary,
@@ -105,7 +115,7 @@ base_hourly_report as ( -- invoice amount detail using invoice hourly report. Th
     from {{ ref('int_hourly_report') }}
 ),
 
-base_hourly_report_type_breakdown as ( -- aggregating per child invoice id the hourly report types
+base_hourly_report_type_breakdown as ( /* aggregating per child invoice id the hourly report types */
     select
         invoice_id,
         sum(iff(is_revenue, total, 0)) as revenue_lc,
@@ -143,15 +153,15 @@ base_hourly_report_type_breakdown as ( -- aggregating per child invoice id the h
         sum(total) as total_amount_lc,
         sum(total_usd) as total_amount_usd,
 
-        -- extra, already in revenue_lc/usd
-        sum(iff(is_revenue_management_fee, total, 0)) as management_fee_revenue_lc, -- to calculate eor_exclusivity_fee_lc
+        /* extra, already in revenue_lc/usd */
+        sum(iff(is_revenue_management_fee, total, 0)) as management_fee_revenue_lc, /* to calculate eor_exclusivity_fee_lc */
         sum(iff(is_revenue_management_fee, total_usd, 0)) as management_fee_revenue_usd
 
     from base_hourly_report
     group by all
 ),
 
-base_parent as ( -- select only paid parent invoices. This will be inner joined in the final CTE to keep only child invoices with paid parents
+base_parent as ( /* select only paid parent invoices. This will be inner joined in the final CTE to keep only child invoices with paid parents */
     select invoice_id
     from {{ ref('base_invoices') }}
     where
@@ -159,7 +169,7 @@ base_parent as ( -- select only paid parent invoices. This will be inner joined 
         and status in ('paid', 'processing')
 ),
 
-base_contracts as ( -- product per contract
+base_contracts as ( /* product per contract */
     select
         ic.contract_id,
         ic.contract_type_main,
@@ -168,7 +178,7 @@ base_contracts as ( -- product per contract
             when ic.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
             when ic.contract_type in ('gp_client_agreement', 'global_payroll') then 'gp'
             else 'others'
-        end as contract_aggregation, --definition from revenue dashboard
+        end as contract_aggregation, /* definition from revenue dashboard */
         ec.eor_type,
         ec.exclusivity_end as eor_contracts_exclusivity_end
     from {{ ref('int_contracts') }} as ic
@@ -178,10 +188,10 @@ base_contracts as ( -- product per contract
     group by all
 ),
 
-base_ic_contractor_profiles as ( -- ideally it would be a join with contractor_balances. but it's only in analytics. This CTE will create the same logic used in the contractor_balances table
+base_ic_contractor_profiles as ( /* ideally it would be a join with contractor_balances. but it's only in analytics. This CTE will create the same logic used in the contractor_balances table */
     select
         aca.worker_profile_id as contractor_profile_id,
-        -- remove contractor_profile_id that also are clients, the goal is to have only contractors in the model
+        /* remove contractor_profile_id that also are clients, the goal is to have only contractors in the model */
         max(pc.client_profile_id) is not null as is_contractor_client
     from {{ ref('int_contract_activity_daily') }} as aca
         left join {{ ref('int_contracts') }} as c
@@ -197,7 +207,7 @@ base_ic_contractor_profiles as ( -- ideally it would be a join with contractor_b
         is_contractor_client = false
 ),
 
-contractor_balances as ( --list the same transactions that are in contractor_balance to create is_contractor_balances_invoice
+contractor_balances as ( /* list the same transactions that are in contractor_balance to create is_contractor_balances_invoice */
     select ft.transaction_id
     from {{ ref('int_transactions') }} as ft
         inner join base_ic_contractor_profiles as cp
@@ -208,7 +218,7 @@ contractor_balances as ( --list the same transactions that are in contractor_bal
         and ft.amount != 0
 ),
 
-base_invoices as ( --select child invoices
+base_invoices as ( /* select child invoices */
     select
         i.invoice_id,
         i.contract_id,
@@ -232,6 +242,14 @@ base_invoices as ( --select child invoices
         i.paid_at,
         i.type,
         i._fivetran_synced,
+        case
+            when i.status = 'refunded' and i.contract_id < 0 then i.amount * -1
+            else 0
+        end as refunded_revenue_lc,
+        case
+            when i.status = 'refunded' and i.contract_id < 0 then i.amount_usd * -1
+            else 0
+        end as refunded_revenue_usd,
 
         bc.contract_aggregation,
         bc.eor_contracts_exclusivity_end,
@@ -250,13 +268,13 @@ base_invoices as ( --select child invoices
         coalesce(h.total_amount_lc, 0) as total_amount_lc,
         coalesce(h.total_amount_usd, 0) as total_amount_usd,
 
-        -- eor_exclusivity_fee is when deel will not charge the eor management fee from the client, so it won't be in the revenue tables.
-        -- but the management fee will be in the hourly report
+        /* eor_exclusivity_fee is when deel will not charge the eor management fee from the client, so it won't be in the revenue tables.
+        but the management fee will be in the hourly report */
         case when i.issued_at <= bc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_lc, 0) else 0 end as eor_exclusivity_fee_lc,
         case when i.issued_at <= bc.eor_contracts_exclusivity_end then coalesce(h.management_fee_revenue_usd, 0) else 0 end
             as eor_exclusivity_fee_usd,
 
-        case -- if it's a shield without parent_invoice_id, deposit amount is the sum of deposit and refund
+        case /* if it's a shield without parent_invoice_id, deposit amount is the sum of deposit and refund */
             when sd.type = 'shield_without_parent_invoice_id' then (sd.total_shield_deposit_lc + sd.total_shield_refund_usd)
             when i.type in ('EOR_DEPOSIT') then i.amount
             when is_shield_invoice then coalesce(h_shield.deposit_lc, 0)
@@ -270,7 +288,7 @@ base_invoices as ( --select child invoices
         end as deposit_usd,
         coalesce(h.others_lc, 0) as others_lc,
         coalesce(h.others_usd, 0) as others_usd,
-        case -- if old shield and not shield_deposit, the full invoice amount is the amount to contractor balances
+        case /* if old shield and not shield_deposit, the full invoice amount is the amount to contractor balances */
             when sd.type = 'shield_with_parent_invoice_id' and i.type != 'SHIELD_DEPOSIT' then i.amount
             else (sd.total_shield_service_lc)
         end as to_contractor_balance_lc,
@@ -301,12 +319,12 @@ base_invoices as ( --select child invoices
         left join base_hourly_report_type_breakdown as h
             on
                 i.invoice_id = h.invoice_id
-                and sd.invoice_id is null -- only applicable for deposit amount. Creating another join bellow to reduce iff statements in the query
+                and sd.invoice_id is null /* only applicable for deposit amount. Creating another join bellow to reduce iff statements in the query */
                 and i.type not in ('EOR_DEPOSIT')
         left join base_hourly_report_type_breakdown as h_shield
             on
                 i.invoice_id = h_shield.invoice_id
-                and sd.invoice_id is not null --only necessary for deposit amount
+                and sd.invoice_id is not null /* only necessary for deposit amount */
                 and i.type not in ('EOR_DEPOSIT')
         left join base_contracts as bc
             on i.contract_id = bc.contract_id
@@ -315,24 +333,25 @@ base_invoices as ( --select child invoices
 
     where
         i.is_parent_invoice = false
-        and i.amount > 0 -- saas fees
-        and sd_remove.shield_child_invoice_id is null --removing the duplicate shield invoice
+        and i.amount > 0 /* saas fees */
+        and sd_remove.shield_child_invoice_id is null /* removing the duplicate shield invoice */
+        and not (i.type in ('SHIELD_DEPOSIT') and i.status in ('refunded') and i.payment_method in ('internal')) /* removing the duplicate shield refunded invoice */
         and i.status in ('paid', 'cancelled', 'refunded', 'skipped', 'processing', 'pending')
-        -- exceptions, without parent invoice_id
+        /* exceptions, without parent invoice_id */
         and (
-            ibis.invoice_id is not null  --child invoice with paid parent
-            or (ibis.invoice_id is null and sd.type = 'shield_without_parent_invoice_id') --internal (shield) child invoice without parent
-            or (i.status in ('pending') and i.type = 'EOR_MANAGEMENT_FEE' and ibis.invoice_id is null) --  pending child invoices with revenue, and without parent invoice. Only Applicable for eor_management_fee
+            ibis.invoice_id is not null  /* child invoice with paid parent */
+            or (ibis.invoice_id is null and sd.type = 'shield_without_parent_invoice_id') /* internal (shield) child invoice without parent */
+            or (i.status in ('pending') and i.type = 'EOR_MANAGEMENT_FEE' and ibis.invoice_id is null) /* pending child invoices with revenue, and without parent invoice. Only Applicable for eor_management_fee */
         )
 ),
 
-base_tms as ( -- select tms provider per invoice
+base_tms as ( /* select tms provider per invoice */
     select
         invoice_id,
         provider
     from {{ ref('int_reconciliation_invoices') }}
-    -- filter only one provider per invoice.
-    -- it's prioritizing the most recent INCOMING transaction
+    /* filter only one provider per invoice.
+     it's prioritizing the most recent INCOMING transaction */
     qualify
         row_number() over (partition by invoice_id order by direction asc, transaction_created_at desc) = 1
 ),
@@ -345,7 +364,7 @@ final as (
         i.contractor_profile_id,
         i.organization_id,
         i.parent_invoice_id,
-        i.adjusted_parent_invoice_id, --adjusted parent invoice_id for shield invoices
+        i.adjusted_parent_invoice_id, /* adjusted parent invoice_id for shield invoices */
         i.contractor_tx_id,
         i.shield_child_invoice_id,
         i.shield_parent_invoice_id,
@@ -386,6 +405,8 @@ final as (
         coalesce(i.to_contractor_balance_lc, 0) as to_contractor_balance_lc,
 
         -- revenue
+        coalesce(i.refunded_revenue_lc, 0) as refunded_revenue_lc,
+        coalesce(i.refunded_revenue_usd, 0) as refunded_revenue_usd,
         coalesce(i.deel_shield_fee_lc, 0) as deel_shield_fee_lc,
         coalesce(i.deel_shield_fee_usd, 0) as deel_shield_fee_usd,
         coalesce(i.deel_shield_extra_fee_lc, 0) as deel_shield_extra_fee_lc,
@@ -396,8 +417,15 @@ final as (
         coalesce(r.contractor_service_fees_revenue_usd, 0) as contractor_service_fees_revenue_usd,
         coalesce(r.eor_management_fee_lc, 0) as eor_management_fee_lc,
         coalesce(r.eor_management_fee_usd, 0) as eor_management_fee_usd,
-        -- when eor_type = 'partner', there's a revenue share with the partner.
-        -- it's calculated using the eor_management_commission
+        coalesce(r.eor_benefits_admin_lc, 0) as eor_benefits_admin_lc,
+        coalesce(r.eor_benefits_admin_usd, 0) as eor_benefits_admin_usd,
+        coalesce(r.eor_benefits_share_lc, 0) as eor_benefits_share_lc,
+        coalesce(r.eor_benefits_share_usd, 0) as eor_benefits_share_usd,
+        coalesce(r.eor_offboarding_fee_lc, 0) as eor_offboarding_fee_lc,
+        coalesce(r.eor_offboarding_fee_usd, 0) as eor_offboarding_fee_usd,
+
+        /* when eor_type = 'partner', there's a revenue share with the partner.
+         it's calculated using the eor_management_commission */
         coalesce(
             iff(i.is_eor_contract_partner, r.eor_management_fee_lc * div0((1 - er.eor_management_commission), er.eor_management_commission), 0), 0
         ) as eor_partner_fee_lc,
@@ -433,11 +461,16 @@ final as (
             + coalesce(i.others_lc, 0)
 
             -- revenue
+            - coalesce(refunded_revenue_lc, 0) /* is negative */
             + coalesce(eor_partner_fee_lc, 0)
             + coalesce(i.eor_exclusivity_fee_lc, 0)
             + coalesce(r.contractor_saas_fees_revenue_lc, 0)
             + coalesce(r.contractor_service_fees_revenue_lc, 0)
             + coalesce(r.eor_management_fee_lc, 0)
+            + coalesce(r.eor_benefits_admin_lc, 0)
+            + coalesce(r.eor_benefits_share_lc, 0)
+            + coalesce(r.eor_offboarding_fee_lc, 0)
+
             + coalesce(r.other_eor_revenue_lc, 0)
             + coalesce(r.eor_immigration_services_lc, 0)
             + coalesce(r.total_gp_revenue_lc, 0)
@@ -457,11 +490,15 @@ final as (
             + coalesce(i.others_usd, 0)
 
             -- revenue
+            - coalesce(refunded_revenue_usd, 0) /* is negative */
             + coalesce(eor_partner_fee_usd, 0)
             + coalesce(i.eor_exclusivity_fee_usd, 0)
             + coalesce(r.contractor_saas_fees_revenue_usd, 0)
             + coalesce(r.contractor_service_fees_revenue_usd, 0)
             + coalesce(r.eor_management_fee_usd, 0)
+            + coalesce(r.eor_benefits_admin_usd, 0)
+            + coalesce(r.eor_benefits_share_usd, 0)
+            + coalesce(r.eor_offboarding_fee_usd, 0)
             + coalesce(r.other_eor_revenue_usd, 0)
             + coalesce(r.eor_immigration_services_usd, 0)
             + coalesce(r.total_gp_revenue_usd, 0)
