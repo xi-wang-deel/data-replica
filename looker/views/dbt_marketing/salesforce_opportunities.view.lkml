@@ -674,6 +674,18 @@ view: salesforce_opportunities {
     sql: ${TABLE}."LOST_REASON" ;;
   }
 
+  dimension: closed_won_reason {
+    description: "The reason why the opportunity could won"
+    type: string
+    sql: ${TABLE}."closed_won_reason" ;;
+  }
+
+  dimension: closed_won_details {
+    description: "The details of why we could won the opportunity"
+    type: string
+    sql: ${TABLE}."closed_won_details" ;;
+  }
+
   dimension: is_created_from_prospect {
     group_label: "Boolean Filters"
     type: yesno
@@ -1917,7 +1929,9 @@ view: salesforce_opportunities {
       champion_details,
       next_step_details,
       medicc_last_updated_date,
-      next_step_date
+      next_step_date,
+      closed_won_reason,
+      closed_won_details
     ]
   }
 
@@ -2005,7 +2019,9 @@ view: salesforce_opportunities {
       champion_details,
       next_step_details,
       medicc_last_updated_date,
-      next_step_date
+      next_step_date,
+      closed_won_reason,
+      closed_won_details
       ]
   }
 
