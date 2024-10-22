@@ -6,6 +6,10 @@ Status of an onboarding step - additional details submission
 Status of a contract on Deel Admin
 {% enddocs %}
 
+{% docs int_peo_contracts__prism_contract_admin_status %}
+The status of the contract-related integration on Prism as displayed in Deel Admin.
+{% enddocs %}
+
 {% docs int_peo_contracts__admin_dash_link %}
 Link to Deel Admin
 {% enddocs %}

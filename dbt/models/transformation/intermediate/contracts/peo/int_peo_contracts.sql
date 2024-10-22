@@ -94,6 +94,14 @@ base_contracts as (
         peo_contracts.work_state_file_status,
         peo_contracts.home_state_file_status,
         peo_contracts.peo_contract_status as prism_contract_status,
+        case
+            when prism_contract_status = 'STARTED' then 'PENDING'
+            when prism_contract_status = 'UNDERWRITING' then 'UNDERWRITING'
+            when prism_contract_status = 'ENDED' then 'ENDED'
+            when prism_contract_status = 'ACTIVE' then 'SYNCED'
+            when prism_contract_status = 'IN_PROGRESS' then 'SYNCED' -- currently not in use
+            when prism_contract_status = 'SYNC_FAILED' then 'FAILED TO SYNC'
+        end as prism_contract_admin_status,
         peo_contracts.job_code,
         peo_contracts.gender,
         peo_contracts.marital_status,
@@ -409,6 +417,7 @@ final as (
         base_contracts.work_state_file_status,
         base_contracts.home_state_file_status,
         base_contracts.prism_contract_status,
+        base_contracts.prism_contract_admin_status,
         base_contracts.job_code,
         base_contracts.gender,
         base_contracts.marital_status,
