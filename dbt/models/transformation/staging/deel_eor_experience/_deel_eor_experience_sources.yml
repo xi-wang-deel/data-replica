@@ -27,6 +27,7 @@ sources:
       - name: eor_employee_agreement_template_details
       - name: fixed_adjustments
       - name: one_off_payments
+      - name: organization_settings
       - name: payroll_verification_details
       - name: taxreduction
       - name: taxreductionrule

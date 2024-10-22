@@ -243,6 +243,11 @@ ic_org_settings as (
     select * from {{ ref('stg_deel_public__ic_organization_settings') }}
 ),
 
+eor_org_settings as (
+    select *
+    from {{ ref('stg_deel_eor_experience__organization_settings') }}
+),
+
 gp_entities as ( -- get a list of the active gp country codes
     select
         organization_id,
@@ -489,6 +494,8 @@ final as (
         base_organization.is_whitelabel_enabled,
         ios.has_enabled_milestone_due_date_reminder,
         ios.has_enabled_payg_due_date_reminder,
+        coalesce(eos.is_eor_ea_library_enabled, false) as is_eor_ea_library_enabled,
+        coalesce(eos.is_eor_amendment_approval_invitation_enabled, false) as is_eor_amendment_approval_invitation_enabled,
         base_organization.deel_it_status,
 
         -- Booleans - Product Interest
@@ -620,6 +627,8 @@ final as (
             on base_organization.organization_id = ppm.organization_id
         left join ic_org_settings as ios
             on base_organization.organization_id = ios.organization_id
+        left join eor_org_settings as eos
+            on base_organization.organization_id = eos.organization_id
         -- TODO: delete lines after new NavBar release EoQ2 2024
         ----
         left join top_nav_orgs
