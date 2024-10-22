@@ -200,18 +200,17 @@ eor_conversion as (
             e.mgmt_fee_from_eor_sow_usd * fx_rate
         ))
         and mobility_management_fee is not null as mobility_fee_charged,
+        coalesce(nullif(e.mobility_management_fee, 0), e.mobility_management_fee_usd * fx_rate) as mobility_fee,
+        coalesce(nullif(e.mobility_management_fee_usd, 0), e.mobility_management_fee / fx_rate) as mobility_fee_usd,
         round(case
             when mobility_fee_charged
-                then greatest(0, e.original_management_fee - coalesce(nullif(e.mobility_management_fee, 0), e.mobility_management_fee_usd * fx_rate))
+                then greatest(0, e.original_management_fee - mobility_fee)
             else e.original_management_fee
         end, 2) as management_fee,
         round(case
             when mobility_fee_charged
                 then
-                    greatest(
-                        0,
-                        e.original_management_fee / fx_rate - coalesce(nullif(e.mobility_management_fee_usd, 0), e.mobility_management_fee / fx_rate)
-                    )
+                    greatest(0, e.original_management_fee / fx_rate - mobility_fee_usd)
             else e.original_management_fee / fx_rate
         end, 2) as management_fee_usd,
         coalesce(e.adjustments, 0) as adjustments,
@@ -316,8 +315,8 @@ final as (
         -- old fields that Elijah removed from model (DR-7189)
         --iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300 * fx_rate, 0) as mobility_management_fee_old,
         --iff(has_work_visa and mgmt_fee_from_eor_sow = 899 and management_fee_usd > 300, 300, 0) as mobility_management_fee_usd_old,
-        imm_fees + mobility_management_fee as immigration_fees,
-        imm_fees_usd + mobility_management_fee_usd as immigration_fees_usd,
+        imm_fees + iff(mobility_fee_charged, mobility_fee, 0) as immigration_fees,
+        imm_fees_usd + iff(mobility_fee_charged, mobility_fee_usd, 0) as immigration_fees_usd,
         imm_fees as immigration_fees_split,
         imm_fees_usd as immigration_fees_usd_split,
         expense_fees,
