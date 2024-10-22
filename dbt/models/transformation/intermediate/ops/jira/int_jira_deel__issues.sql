@@ -778,6 +778,8 @@ final as ( -- final to combine all CTEs
         aifhf.psd_payroll_root_cause,
         aifhf.psd_initial_ticket_quality,
         aifhf.payroll_product_area,
+        aifhf.customfield_16649_deel_payroll_product_area,
+        aifhf.customfield_16672_deel_payroll_product_line,
         aifhf.global_payroll_area,
         aifhf.global_payroll_urgency,
         aifhf.does_the_fix_require_deployment,

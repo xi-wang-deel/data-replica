@@ -285,6 +285,8 @@ final as (
         issues.customfield_15142_number_of_questions_escalated,
         issues.all_countries,
         issues.payroll_product_area,
+        issues.customfield_16649_deel_payroll_product_area,
+        issues.customfield_16672_deel_payroll_product_line,
         issues.global_payroll_area,
         issues.global_payroll_urgency,
         issues.ea_redlines,

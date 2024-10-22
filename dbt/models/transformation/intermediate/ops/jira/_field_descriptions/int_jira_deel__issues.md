@@ -1847,6 +1847,20 @@ Source: JIRA  -customfield_10938 -
 Business Owner: .
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_16649_deel_payroll_product_area %}
+OSHD Service Desk: Deel Payroll Product Area -
+label: Deel Payroll Product Area - 
+Source: JIRA  -customfield_16649 - 
+Business Owner: .
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16672_deel_payroll_product_line %}
+OSHD Service Desk: Deel Payroll Product Line -
+label: Deel Payroll Product Line - 
+Source: JIRA  -customfield_16672 - 
+Business Owner: .
+{% enddocs %}
+
 {% docs int_jira_deel_issues__global_payroll_area %}
 OSHD Service Desk: Global Payroll Area -
 label: Global Payroll Area - 

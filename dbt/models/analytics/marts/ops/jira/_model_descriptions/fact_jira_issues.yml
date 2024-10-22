@@ -1222,6 +1222,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__payroll_product_area") }}
 
+      - name: payroll_customfield_16649_deel_payroll_product_area
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16649_deel_payroll_product_area") }}
+
+      - name: payroll_customfield_16672_deel_payroll_product_line
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16672_deel_payroll_product_line") }}
+
       - name: global_payroll_area
         description: |
           {{ doc("int_jira_deel_issues__global_payroll_area") }}
