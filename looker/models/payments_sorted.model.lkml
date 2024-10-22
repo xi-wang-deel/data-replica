@@ -1,7 +1,7 @@
 connection: "snowflake_analytics"
 
 # Standard includes
-include: "../views/dbt/*.view.lkml"
+
 # Specific includes, order alphabetically
 include: "../views/dbt_payments_sorted/*.view.lkml"
 
