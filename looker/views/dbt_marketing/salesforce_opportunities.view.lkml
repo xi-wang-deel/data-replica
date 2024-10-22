@@ -677,13 +677,13 @@ view: salesforce_opportunities {
   dimension: closed_won_reason {
     description: "The reason why the opportunity could won"
     type: string
-    sql: ${TABLE}."closed_won_reason" ;;
+    sql: ${TABLE}."CLOSED_WON_REASON" ;;
   }
 
   dimension: closed_won_details {
     description: "The details of why we could won the opportunity"
     type: string
-    sql: ${TABLE}."closed_won_details" ;;
+    sql: ${TABLE}."CLOSED_WON_DETAILS" ;;
   }
 
   dimension: is_created_from_prospect {
