@@ -35,23 +35,34 @@ sales_crediting_bookings_frozen as ( -- Get the snapshot of each month on the 3 
     qualify dense_rank() over (partition by date_trunc(month, partition_date) order by partition_date) = 3 -- Takes 3rd business day
 ),
 
+past_credited_deals as ( -- Builds a list of past credited Opportunities (by owner type)
+    select distinct
+        opportunity_id,
+        crediting_owner_type
+    from sales_crediting_bookings_frozen
+    where is_credited
+),
+
 post_cancelled_deals as ( -- Gets a list of the delas credited in past months that now are cancelled
     select
-        {{ dbt_utils.generate_surrogate_key(['organization_id', 'opportunity_id', 'product_name_sfdc', 'product_credit_type', 'crediting_month', 'crediting_owner_type']) }} as unique_key, -- creating a separate uid as this adds another line to the exisitng data to remove the revenue
-        * exclude (uid, crediting_month, is_credited, year_1, year_2, year_3, year_4, year_5),
+        {{ dbt_utils.generate_surrogate_key(['o.organization_id', 'o.opportunity_id', 'o.product_name_sfdc', 'o.product_credit_type', 'o.crediting_month', 'o.crediting_owner_type']) }} as unique_key, -- creating a separate uid as this adds another line to the exisitng data to remove the revenue
+        o.* exclude (uid, crediting_month, is_credited, year_1, year_2, year_3, year_4, year_5),
         to_varchar((select max(credit_at) from sales_crediting_bookings_frozen) + interval '1 month', 'yyyy-MM') as crediting_month,
         true as is_credited,
-        year_1 * -1 as year_1,
-        year_2 * -1 as year_2,
-        year_3 * -1 as year_3,
-        year_4 * -1 as year_4,
-        year_5 * -1 as year_5
-    from rpt_sales_crediting_bookings_original
+        o.year_1 * -1 as year_1,
+        o.year_2 * -1 as year_2,
+        o.year_3 * -1 as year_3,
+        o.year_4 * -1 as year_4,
+        o.year_5 * -1 as year_5
+    from rpt_sales_crediting_bookings_original as o
+        inner join past_credited_deals as p
+            on
+                o.opportunity_id = p.opportunity_id
+                and o.crediting_owner_type = p.crediting_owner_type
     where
-        not has_valid_contract
-        and not is_superseded
-        and credit_at >= '2024-06-01'
-        and opportunity_id in (select distinct opportunity_id from sales_crediting_bookings_frozen where is_credited)
+        not o.has_valid_contract
+        and not o.is_superseded
+        and o.credit_at >= '2024-06-01'
 ),
 
 sales_crediting_bookings_live as ( -- Unifies original table with cancelled contracts
