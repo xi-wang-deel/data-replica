@@ -5,7 +5,7 @@ import ftplib
 import io
 import paramiko
 from typing import Any, Dict, List
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from airflow import DAG, AirflowException
 from airflow.models import Variable
@@ -65,11 +65,13 @@ with DAG(
 
     def get_last_sent_date(frequency: Any) -> str:
         today = datetime.utcnow()
-        if type(frequency) == int or (type(frequency) == list and len(frequency) == 1):
+        if isinstance(frequency, int) or (
+            isinstance(frequency, list) and len(frequency) == 1
+        ):
             return f"'{today}'::date - interval '1 month'"
 
         qry = ""
-        if type(frequency) == list:
+        if isinstance(frequency, list):
             tomorrow = today + timedelta(days=1)
             today_day = today.day if tomorrow.day != 1 else -1
             last_sent = [d for d in frequency if d != today_day][0]
@@ -164,52 +166,51 @@ with DAG(
         provider_name = provider["name"]
         provider_manual_filename = provider.get("manual_filename")
         provider_method = provider.get("method").upper()
+        send_changelog = provider.get("send_changelog", False)
 
-        filename = (
-            provider_name
-            + "_deel_members_"
-            + datetime.utcnow().strftime("%Y%m%d")
-            + ".csv"
+        date_utc = datetime.now(tz=timezone.utc).strftime("%Y%m%d")
+        # prefix for the file to be stored on S3
+        filename_prefix = provider_name.replace(" ", "_").lower() + "_deel_members_"
+        date_suffix = (
+            "_" + date_utc + ".csv"
+            if provider.get("filename_date")
+            else ".csv"
         )
+
+        if provider_manual_filename:
+            filename_to_load = provider_manual_filename + date_suffix
+            # This is the filename that will be stored on S3, we always want a date.
+            filename = (
+                provider_manual_filename + date_utc + ".csv"
+            )
+        else:
+            filename_to_load = "deel_members" + date_suffix
+            filename = filename_prefix + date_utc + ".csv"
         file_paths = [create_file(provider, filename, "full")]
 
-        # The email providers should also allow for sending a custom filename.
-        if provider.get("method") == "email":
-            if not provider_manual_filename:
-                filename_changelog = filename.replace(".csv", "_changelog.csv")
-            else:
-                filename = (
-                    provider_manual_filename
-                    + "_"
-                    + datetime.utcnow().strftime("%Y%m%d")
-                    + ".csv"
-                )
-                filename_changelog = (
-                    provider_manual_filename
-                    + "_changelog_"
-                    + datetime.utcnow().strftime("%Y%m%d")
-                    + ".csv"
-                )
-            file_paths = [create_file(provider, filename, "full")]
-            # Also send delta file if method is email
+        if send_changelog:
+            filename_changelog_to_load = (
+                provider.get("manual_filename") + "_changelog" + date_suffix
+                if provider.get("manual_filename")
+                else "deel_members_changelog" + date_suffix
+            )
+            filename_changelog = (
+                provider_manual_filename
+                + "_changelog_"
+                + date_utc
+                + ".csv"
+                if provider.get("manual_filename")
+                else filename_prefix
+                + "changelog_"
+                + date_utc
+                + ".csv"
+            )
             file_paths.append(create_file(provider, filename_changelog, "delta"))
 
         file_paths = [f for f in file_paths if f is not None]
         if not file_paths:
             raise AirflowSkipException("There are no files to send")
 
-        date_suffix = (
-            "_" + datetime.utcnow().strftime("%Y%m%d") + ".csv"
-            if provider.get("filename_date")
-            else ".csv"
-        )
-        filename_to_load = (
-            provider.get("manual_filename") + date_suffix
-            if provider.get("manual_filename")
-            else "deel_members" + date_suffix
-        )
-
-        # No changelog for (S)FTP providers
         if provider_method in ("FTP", "SFTP", "SSH", "GOANYWHERE"):
             path = provider.get("filepath")
             if provider_method == "GOANYWHERE":
@@ -222,14 +223,38 @@ with DAG(
             logging.info(
                 f"{provider_method} file: {file_paths[0]}, {filename_to_load} to {host}"
             )
+            if send_changelog:
+                logging.info(
+                    f"{provider_method} file: {file_paths[1]}, {filename_changelog_to_load} to {host}"
+                )
             if provider.get("method") in ("SFTP", "GOANYWHERE"):
                 sftp_file(
                     file_paths[0], filename_to_load, host, username, password, path
                 )
+
+                if send_changelog:
+                    sftp_file(
+                        file_paths[1],
+                        filename_changelog_to_load,
+                        host,
+                        username,
+                        password,
+                        path,
+                    )
+
             elif provider.get("method") == "FTP":
                 ftp_file(
                     file_paths[0], filename_to_load, host, username, password, path
                 )
+                if send_changelog:
+                    ftp_file(
+                        file_paths[1],
+                        filename_changelog_to_load,
+                        host,
+                        username,
+                        password,
+                        path,
+                    )
             else:  # SSH
                 ssh_file(
                     file_paths[0],
@@ -239,6 +264,15 @@ with DAG(
                     password.replace("\\n", "\n"),
                     path,
                 )
+                if send_changelog:
+                    ssh_file(
+                        file_paths[1],
+                        filename_changelog_to_load,
+                        host,
+                        username,
+                        password.replace("\\n", "\n"),
+                        path,
+                    )
 
         elif provider.get("method") == "email":
             logging.info("Emailing files: {}".format(" - ".join(file_paths)))
