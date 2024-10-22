@@ -515,7 +515,7 @@ explore: salesforce_quotes {
     fields: [salesforce_opportunities.opportunity_owner_id, salesforce_opportunities.opportunity_type, salesforce_opportunities.lifecycle_opportunity_type,
       salesforce_opportunities.product_code_list]
     relationship: many_to_one
-    sql_on: ${salesforce_quotes.quote_id} = ${salesforce_opportunities.quote_id} ;;
+    sql_on: ${salesforce_quotes.opportunity_id} = ${salesforce_opportunities.opportunity_id} ;;
   }
   join: salesforce_users {
     view_label: "Opportunity Owner"
