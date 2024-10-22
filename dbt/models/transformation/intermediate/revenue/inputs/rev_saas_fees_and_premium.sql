@@ -26,7 +26,7 @@ fees as (
         fees.paid_at::date as paid_date,
         fees.issued_at::date as issued_date,
         fees.currency,
-        te.is_deel_shield,
+        iff(cont.contract_id is not null, shd.contract_id is not null, te.is_deel_shield) as is_deel_shield,
         iff(fees.contract_id = -221, true, false) as is_deel_premium,
         iff(fees.currency not like 'USD%' and fees.fx_rate = 1, c.fx_rate_from_forex, fees.fx_rate) as fx_rate,
         fees.payment_method,
@@ -41,8 +41,9 @@ fees as (
         left join {{ ref('stg_deel_public__teams') }} as te
             on fees.team_id = te.team_id
         left join {{ ref('stg_deel_public__contract') }} as cont
-            on cont.contract_oid = fees.transformed_contract_oid
-
+            on fees.transformed_contract_oid = cont.contract_oid
+        left join {{ ref('stg_deel_public__shield_contracts') }} as shd
+            on cont.contract_id = shd.contract_id
     where
         (
             (invoice_status = 'processing' and fees.paid_at is not null)
