@@ -13,6 +13,13 @@ with i9_sections_2 as (
     from {{ ref('stg_deel_public__i9_sections_2') }}
 ),
 
+i9_documents as (
+-- we only get the last uploaded document per i9 screening
+    select *
+    from {{ ref('stg_deel_public__i9_documents') }}
+    qualify row_number() over (partition by i9_section2_id order by created_at desc) = 1
+),
+
 profiles as (
     select
         user_id,
@@ -48,12 +55,14 @@ final as (
         i.representative_last_name,
         i.representative_business_address,
         i.rejection_reason,
+        split_part(i.rejection_reason, ':', 1) as rejection_reason_type,
         i.documents_additional_info,
         i.representative_state,
         i.employee_first_name,
         i.status,
         p.name as reviewer_name,
         p.username as reviewer_username,
+        docs.document_name,
 
         -- Numerics
         -- Dates
@@ -63,11 +72,12 @@ final as (
         i.updated_at,
         i.approved_at
 
-
     from
         i9_sections_2 as i
         left join profiles as p
             on i.reviewer_id = p.user_id
+        left join i9_documents as docs
+            on i.id = docs.i9_section2_id
 )
 
 select *

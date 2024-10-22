@@ -30,6 +30,7 @@ with final as (
         is_available_to_sponsor,
         country_eor_visa_supports,
         country_standalone_visa_supports,
+        country_self_sponsor_visa_supports,
         created_at,
         updated_at,
         _fivetran_synced,

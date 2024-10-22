@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: deel_mobility_cases
+  - name: fact_mobility_cases
     config:
       group: deelhr_engage_onboarding
     description: |
@@ -9,93 +9,86 @@ models:
       Table that contains all data related to deel mobility cases
 
     columns:
-      - name: applicant_id
-        description: |
-          {{ doc("deel_mobility_cases__applicant_id") }}
 
       - name: case_id
         description: |
-          {{ doc("deel_mobility_cases__case_id") }}
+          {{ doc("fact_mobility_cases__case_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: contract_oid
         description: |
-          {{ doc("deel_mobility_cases__contract_oid") }}
+          {{ doc("fact_mobility_cases__contract_oid") }}
 
       - name: new_case_id
         description: |
-          {{ doc("deel_mobility_cases__new_case_id") }}
+          {{ doc("fact_mobility_cases__new_case_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("deel_mobility_cases__organization_id") }}
+          {{ doc("fact_mobility_cases__organization_id") }}
 
       - name: updated_by_id
         description: |
-          {{ doc("deel_mobility_cases__updated_by_id") }}
+          {{ doc("fact_mobility_cases__updated_by_id") }}
 
       - name: case_type_name
         description: |
-          {{ doc("deel_mobility_cases__case_type_name") }}
+          {{ doc("fact_mobility_cases__case_type_name") }}
 
       - name: closure_note
         description: |
-          {{ doc("deel_mobility_cases__closure_note") }}
+          {{ doc("fact_mobility_cases__closure_note") }}
 
       - name: closure_reason_type
         description: |
-          {{ doc("deel_mobility_cases__closure_reason_type") }}
+          {{ doc("fact_mobility_cases__closure_reason_type") }}
 
       - name: country
         description: |
-          {{ doc("deel_mobility_cases__country") }}
+          {{ doc("fact_mobility_cases__country") }}
 
       - name: days_to_close
         description: |
-          {{ doc("deel_mobility_cases__days_to_close") }}
-
-      - name: deel_region
-        description: |
-          {{ doc("deel_mobility_cases__deel_region") }}
+          {{ doc("fact_mobility_cases__days_to_close") }}
 
       - name: has_new_case
         description: |
-          {{ doc("deel_mobility_cases__has_new_case") }}
+          {{ doc("fact_mobility_cases__has_new_case") }}
 
       - name: is_onboarding
         description: |
-          {{ doc("deel_mobility_cases__is_onboarding") }}
+          {{ doc("fact_mobility_cases__is_onboarding") }}
 
       - name: new_case_type_name
         description: |
-          {{ doc("deel_mobility_cases__new_case_type_name") }}
+          {{ doc("fact_mobility_cases__new_case_type_name") }}
 
       - name: status
         description: |
-          {{ doc("deel_mobility_cases__status") }}
+          {{ doc("fact_mobility_cases__status") }}
 
       - name: sub_region
         description: |
-          {{ doc("deel_mobility_cases__sub_region") }}
+          {{ doc("fact_mobility_cases__sub_region") }}
 
       - name: closed_at
         description: |
-          {{ doc("deel_mobility_cases__closed_at") }}
+          {{ doc("fact_mobility_cases__closed_at") }}
 
       - name: created_at
         description: |
-          {{ doc("deel_mobility_cases__created_at") }}
+          {{ doc("fact_mobility_cases__created_at") }}
 
       - name: days_difference_to_expected_completion_date
         description: |
-          {{ doc("deel_mobility_cases__days_difference_to_expected_completion_date") }}
+          {{ doc("fact_mobility_cases__days_difference_to_expected_completion_date") }}
 
       - name: expected_completion_date
         description: |
-          {{ doc("deel_mobility_cases__expected_completion_date") }}
+          {{ doc("fact_mobility_cases__expected_completion_date") }}
 
       - name: updated_at
         description: |
-          {{ doc("deel_mobility_cases__updated_at") }}
+          {{ doc("fact_mobility_cases__updated_at") }}

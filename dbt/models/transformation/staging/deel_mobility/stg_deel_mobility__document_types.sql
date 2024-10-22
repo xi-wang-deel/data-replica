@@ -22,7 +22,8 @@ country_support as (
     select
         country_code,
         count_if(array_contains('EOR'::variant, support_type)) as country_eor_visa_supports,
-        count_if(array_contains('STANDALONE'::variant, support_type)) as country_standalone_visa_supports
+        count_if(array_contains('STANDALONE'::variant, support_type)) as country_standalone_visa_supports,
+        count_if(array_contains('SELF_SPONSORED'::variant, support_type)) as country_self_sponsor_visa_supports
     from source
     group by country_code
 ),
@@ -67,6 +68,7 @@ final as (
         requirements.minimum_timeline,
         country_support.country_eor_visa_supports,
         country_support.country_standalone_visa_supports,
+        country_support.country_self_sponsor_visa_supports,
 
         -- Booleans
         source.is_available_to_sponsor,

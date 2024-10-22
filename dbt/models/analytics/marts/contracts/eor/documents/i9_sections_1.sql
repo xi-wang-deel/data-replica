@@ -46,6 +46,7 @@ final as (
         i.preparer_or_translator_city,
         i.street,
         i.rejection_reason,
+        split_part(i.rejection_reason, ':', 1) as rejection_reason_type,
         i.state,
         i.legal_status,
         i.first_name,
@@ -75,6 +76,8 @@ final as (
         i.dob,
 
         -- Timestamps
+        cont.created_at as contract_created_at,
+        cont.activated_at as contract_activated_at,
         i.created_at,
         i.updated_at,
         i.approved_at,
@@ -85,6 +88,8 @@ final as (
         i9_sections_1 as i
         left join profiles as p
             on i.reviewer_id = p.user_id
+        left join {{ ref('int_contracts') }} as cont
+            on i.contract_id = cont.contract_id
 )
 
 select *

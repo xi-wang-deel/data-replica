@@ -59,7 +59,7 @@ with final as (
 
     from
         {{ ref('stg_deel_mobility__cases') }} as cases
-        inner join {{ ref('int_contracts') }} as contracts
+        left join {{ ref('int_contracts') }} as contracts
             on cases.contract_oid = contracts.contract_oid
         left join {{ ref('stg_deel_mobility__case_types') }} as types
             on cases.case_type_id = types.case_type_id
