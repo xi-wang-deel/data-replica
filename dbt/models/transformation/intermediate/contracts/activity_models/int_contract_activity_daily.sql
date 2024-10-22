@@ -64,11 +64,8 @@ employment_terms as (
         compensation_currency,
         compensation_scale,
         compensation_rate,
-        compensation_rate_usd,
         annualized_compensation_estimated,
-        annualized_compensation_estimated_usd,
         annualized_earnings,
-        annualized_earnings_usd,
         effective_from,
         effective_to
     from {{ ref('int_employment_terms_scd') }}
@@ -279,11 +276,12 @@ final as (
         emp_terms.compensation_currency,
         emp_terms.compensation_scale,
         emp_terms.compensation_rate,
-        emp_terms.compensation_rate_usd,
+        round(emp_terms.compensation_rate / fx_t.fx_rate, 2) as compensation_rate_usd,
         emp_terms.annualized_compensation_estimated,
-        emp_terms.annualized_compensation_estimated_usd,
+        round(emp_terms.annualized_compensation_estimated / fx_t.fx_rate, 2) as annualized_compensation_estimated_usd,
         emp_terms.annualized_earnings,
-        emp_terms.annualized_earnings_usd,
+        round(emp_terms.annualized_earnings / fx_t.fx_rate, 2) as annualized_earnings_usd,
+
 
         -- Payments and Invoices
         -- Shows the latest payment cycle details
@@ -395,6 +393,10 @@ final as (
             on
                 contracts.contract_id = mca.contract_id
                 and d.date between mca.activated_at and coalesce(mca.deactivated_at, current_date)
+        left join {{ ref('int_forex') }} as fx_t
+            on
+                d.date = fx_t.conversion_date
+                and emp_terms.compensation_currency = fx_t.to_currency
     where d.date <= current_date
 )
 

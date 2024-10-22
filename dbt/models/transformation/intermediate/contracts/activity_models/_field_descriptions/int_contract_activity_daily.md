@@ -163,3 +163,17 @@ Boolean flag to identify if the termination that occurred on a given date was du
 {% docs int_contract_activity_daily__ic_is_multirate_active_on_date %}
 Boolean flag to identify if the ic contract has multirate active on the given date
 {% enddocs %}
+
+{% docs int_contract_activity_daily__annualized_compensation_estimated_usd %}
+The estimated annual gross compensation in USD. The FX rate used for conversion is the rate of the given date. Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale
+{% enddocs %}
+
+{% docs int_contract_activity_daily__compensation_rate_usd %}
+The compensation rate (gross value) in USD. The FX rate used for conversion is the rate of the given date.
+{% enddocs %}
+
+{% docs int_contract_activity_daily__annualized_earnings_usd %}
+It is the annualized amount, in USD, for the contract's earnings based in the paid invoices 
+for the last three months from the last paid invoice. The FX rate used for conversion is the rate of the given date.
+{% enddocs %}
+
