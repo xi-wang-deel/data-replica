@@ -2,7 +2,7 @@ connection: "snowflake_analytics"
 label: "Cal.com"
 
 # Standard includes
-include: "../views/dbt_calcom/*/*.view.lkml"
+include: "@{calcom_PATH}/*/*.view.lkml"
 
 # Specific includes, order alphabetically
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"

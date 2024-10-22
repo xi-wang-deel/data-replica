@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_front/base/front_deel__messages.view.lkml"
+include: "../base/front_deel__messages.view.lkml"
 view: +front_deel__messages {
 
 ##################

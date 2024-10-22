@@ -43,23 +43,39 @@ constant: simplesat_SCHEMA {
 }
 
 
-######### PATHS ########
-########################
+######### DOCUMENTATION ########
+################################
 
 constant: documentation_PATH {
   value:"/looker/views/dbt_admin/base/fact_looker_model_explores.view.lkml"
 }
 
-constant: slack_PATH {
-  value:"/looker/views/ops/slack"
+
+######### PATHS ########
+########################
+
+constant: calcom_PATH {
+  value: "/looker/views/ops/calcom"
+}
+
+constant: front_PATH {
+  value: "/looker/views/ops/front"
 }
 
 constant: playvox_PATH {
   value:"/looker/views/ops/playvox"
 }
 
+constant: salesforce_PATH {
+  value: "/looker/views/deel_growth/salesforce"
+}
+
 constant: simplesat_PATH {
   value:"/looker/views/ops/simplesat"
+}
+
+constant: slack_PATH {
+  value:"/looker/views/ops/slack"
 }
 
 constant: wiki_PATH {

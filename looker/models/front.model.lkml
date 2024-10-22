@@ -4,7 +4,7 @@ connection: "snowflake_analytics"
 
 # Specific includes, order alphabetically
 
-include: "../views/dbt_front/*/*.view.lkml"
+include: "@{front_PATH}/*/*.view.lkml"
 
 ################
 #---EXPLORES---#

@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_calcom/base/fact_calcom_bookings.view.lkml"
+include: "../base/fact_calcom_bookings.view.lkml"
 
 view: +fact_calcom_bookings {
 
