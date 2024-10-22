@@ -87,9 +87,16 @@ daily_assigned_zendesk_events as (
     select
         eod_assigned_agent_id,
         d_date as date,
-        count(distinct case when days_since_frt_first_breached_and_still_unreplied > 1 then ticket_id end) as tickets_with_frt_still_unreplied,
-        count(distinct case when days_since_nrt_first_breached_and_still_unreplied > 1 then ticket_id end) as tickets_with_nrt_still_unreplied,
-        count(distinct case when days_since_first_unsolved_in_5_days > 1 then ticket_id end) as tickets_with_5_days_still_unsolved
+        count(distinct case when days_since_frt_first_breached_and_still_unreplied > 1 then ticket_id end)
+            as tickets_with_frt_still_unreplied_2_days_after_breach,
+        count(distinct case when days_since_nrt_first_breached_and_still_unreplied > 1 then ticket_id end)
+            as tickets_with_nrt_still_unreplied_2_days_after_breach,
+        count(distinct case when days_since_first_unsolved_in_5_days > 1 then ticket_id end) as tickets_with_more_than_5_days_still_unsolved,
+        count(distinct case when days_since_frt_first_breached_and_still_unreplied > 0 then ticket_id end)
+            as tickets_with_frt_still_unreplied_at_least_24_hours_after_breach,
+        count(distinct case when days_since_nrt_first_breached_and_still_unreplied > 0 then ticket_id end)
+            as tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach,
+        count(distinct case when days_since_first_unsolved_in_5_days > 0 then ticket_id end) as tickets_with_at_least_5_days_still_unsolved
 
     from zendesk_agent_tickets_daily
     where eod_assigned_agent_id is not null
@@ -221,9 +228,14 @@ final as (
         coalesce(z.next_reply_time_breaches, 0) as zd_next_reply_time_breaches,
         coalesce(z.requester_wait_time_breaches, 0) as zd_requester_wait_time_breaches,
         coalesce(z.resolution_time_breaches, 0) as zd_resolution_time_breaches,
-        coalesce(z_eod_assigned.tickets_with_frt_still_unreplied, 0) as zd_tickets_with_frt_still_unreplied,
-        coalesce(z_eod_assigned.tickets_with_nrt_still_unreplied, 0) as zd_tickets_with_nrt_still_unreplied,
-        coalesce(z_eod_assigned.tickets_with_5_days_still_unsolved, 0) as zd_tickets_with_5_days_still_unsolved,
+        coalesce(z_eod_assigned.tickets_with_frt_still_unreplied_2_days_after_breach, 0) as zd_tickets_with_frt_still_unreplied_2_days_after_breach,
+        coalesce(z_eod_assigned.tickets_with_nrt_still_unreplied_2_days_after_breach, 0) as zd_tickets_with_nrt_still_unreplied_2_days_after_breach,
+        coalesce(z_eod_assigned.tickets_with_more_than_5_days_still_unsolved, 0) as zd_tickets_with_more_than_5_days_still_unsolved,
+        coalesce(z_eod_assigned.tickets_with_frt_still_unreplied_at_least_24_hours_after_breach, 0)
+            as zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach,
+        coalesce(z_eod_assigned.tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach, 0)
+            as zd_tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach,
+        coalesce(z_eod_assigned.tickets_with_at_least_5_days_still_unsolved, 0) as zd_tickets_with_at_least_5_days_still_unsolved,
 
         coalesce(j.issues_touched, 0) as jira_issues_touched,
         coalesce(j.issues_assigned, 0) as jira_issues_assigned,

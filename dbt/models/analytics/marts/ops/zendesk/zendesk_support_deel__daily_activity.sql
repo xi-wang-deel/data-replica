@@ -30,7 +30,7 @@ with agent_ticket_activity as (--to be removed with new tickets int daily table
                 rows between unbounded preceding and current row
             ) as total_handlings_to_date
     from {{ ref('int_zendesk_support_deel__agent_tickets_daily_activity') }}
-    where d_date between '2023-06-14' and dateadd(day, -1, current_date())
+    where d_date between '2023-06-14' and current_date
 ),
 
 ticket_daily_metrics as ( -- retrieves all ticket day level metrics
