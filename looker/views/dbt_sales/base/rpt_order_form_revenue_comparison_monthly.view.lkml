@@ -187,7 +187,6 @@ view: rpt_order_form_revenue_comparison_monthly {
   }
 
   dimension: months_to_realized {
-    hidden: yes
     type: number
     sql: ${TABLE}.months_to_realized ;;
     group_label: "Salesforce Opportunity Realization"
