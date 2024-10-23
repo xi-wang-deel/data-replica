@@ -1970,6 +1970,17 @@ explore: wallets {
     relationship: one_to_one
   }
 
+  join: fact_payment_methods {
+    view_label: "Payment Methods"
+    sql_on: ${dim_legal_entity.organization_id} = ${fact_payment_methods.organization_id} ;;
+    fields: [
+      fact_payment_methods.verification_status,
+      fact_payment_methods.payment_method,
+      fact_payment_methods.is_active
+    ]
+    relationship: many_to_many
+  }
+
   join: dim_organization {
     view_label: "Organization"
     sql_on: ${dim_legal_entity.organization_id} = ${dim_organization.organization_id};;
