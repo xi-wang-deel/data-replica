@@ -5,6 +5,7 @@
     materialized = 'incremental',
     unique_key = 'transaction_id',
     incremental_strategy = 'merge',
+    transient = false,
     schema = 'fintech',
     tags = ['hourly','weekly_full_refresh']
   )
@@ -117,7 +118,9 @@ joined_cte as (
     from
         transactions as t
         left join invoices as i
-            on try_to_number(t.item_id) = i.invoice_id
+            on
+                try_to_number(t.item_id) = i.invoice_id
+                and t.contract_id = i.contract_id
         left join contracts as c
             on i.contract_id = c.contract_id
         left join contracts as c2
