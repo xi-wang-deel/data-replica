@@ -23,3 +23,11 @@ models:
       - name: client_accepted_resignation_at
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows__client_submitted_pto_at") }}
+
+      - name: time_off_scheduled_until_end_date_platform
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__time_off_scheduled_until_end_date_platform") }}
+
+      - name: time_off_scheduled_until_end_date_client
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__time_off_scheduled_until_end_date_client") }}  

@@ -65,6 +65,8 @@ with final as (
         time_from_created_to_documents_confirmed,
         confirmed_severance_amount,
         days_since_created,
+        time_off_scheduled_until_end_date_platform,
+        time_off_scheduled_until_end_date_client,
 
         -- Processing time - hours
         request_hours_to_confirmed,

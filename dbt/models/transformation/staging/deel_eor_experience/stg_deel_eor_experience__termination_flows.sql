@@ -161,6 +161,9 @@ with final as (
         offboarding_payments_data[
             'confirmedAt'
         ]::timestamp as offboarding_payments_step__confirmed_at,
+        offboarding_payments_data[
+            'ptoTimeOffScheduledUntilEndDate'
+        ]::integer as time_off_scheduled_until_end_date_platform,
         documents_data[
             'confirmedAt'
         ]::timestamp as documents_step__confirmed_at,
@@ -192,6 +195,7 @@ with final as (
         end::timestamp as deposit_refund_step__confirmed_at,
         strip_null_value(request_data['ptoAutoconfirmedAt'])::timestamp as pto_auto_confirmed_at,
         request_data['clientSubmittedPtoAt']::timestamp as client_submitted_pto_at,
+        request_data['timeOffScheduledUntilEndDate']::integer as time_off_scheduled_until_end_date_client,
 
         --semi structured data
         machine_instance,

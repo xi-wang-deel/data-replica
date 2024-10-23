@@ -144,6 +144,8 @@ base_termination_flows as (
         termination_flows.legal_fee_amount,
         termination_flows.time_off_used_in_days,
         termination_flows.request_step__severance_amount,
+        termination_flows.time_off_scheduled_until_end_date_platform,
+        termination_flows.time_off_scheduled_until_end_date_client,
 
         --booleans
         termination_flows.is_sensitive,
@@ -706,6 +708,8 @@ final as (
         base_termination_flows.legal_fee_amount,
         base_termination_flows.time_off_used_in_days,
         base_termination_flows.request_step__severance_amount,
+        base_termination_flows.time_off_scheduled_until_end_date_platform,
+        base_termination_flows.time_off_scheduled_until_end_date_client,
 
         -- Processing time - hours
         steps_duration.request_hours_to_confirmed,
