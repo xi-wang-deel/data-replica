@@ -29,6 +29,17 @@ revenue_landing as (
         left join {{ ref('eor_one_off_revenue') }} as o
             on a.contract_id = o.contract_id
     where a.estimate_management_fee_revenue is not null
+
+    union all
+
+    select
+        reporting_month as landing_forecast_month,
+        contract_id,
+        'EOR Monthly Fee' as new_revenue_stream,
+        sum(forecast_revenue) as landing_forecast_amount_usd --this case specifically we are summing because of the estimatives with contracts not created yet
+
+    from {{ ref('eor_funnel_additions') }}
+    group by all
 ),
 
 final as (
