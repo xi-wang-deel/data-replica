@@ -1,4 +1,4 @@
-# stg_deel_public__prepaid_billing_client_contracts
+# stg_deel_public__prepaid_billing_periods
 
 {% docs stg_deel_public__prepaid_billing_periods__prepaid_billing_period_id %}
 Primary Key for the table
