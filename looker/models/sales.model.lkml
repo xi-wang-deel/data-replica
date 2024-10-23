@@ -1,21 +1,36 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
-include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
-include: "../views/dbt_marketing/*.view.lkml"
-include: "../views/dbt_revenue/*.view.lkml"
-include: "../views/dbt_revops/*.view.lkml"
+# Source schema includes
+
 include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_sales/base/*.view.lkml"
-include: "../views/dbt_sales/refined/*.view.lkml"
+include: "../views/dbt_sales/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt/dim_country.view.lkml"
+
+include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+
+include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
+
+include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
+include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
+include: "../views/dbt_marketing/salesforce_opportunity_line_items.view.lkml"
+include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/fact_saas_fees.view.lkml"
+
 include: "../views/dbt_product/fact_admin_tags.view.lkml"
-include: "../views/dbt_marketing/*/*.view.lkml"
-include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
-include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
+
+include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
+include: "../views/dbt_revenue/fact_eor_revenues.view.lkml"
+include: "../views/dbt_revenue/fact_eor_benefit_revenues_extend.view.lkml"
+include: "../views/dbt_revenue/*revenues.view.lkml"
+
+include: "../views/dbt_revops/dim_sales_quotas.view.lkml"
+include: "../views/dbt_revops/fact_quotas_attainment.view.lkml"
+include: "../views/dbt_revops/revops_comission_calculation.view.lkml"
 
 
 ##############

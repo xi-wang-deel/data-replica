@@ -1,6 +1,10 @@
 connection: "snowflake_analytics"
 
-include: "../views/*/*.view.lkml"                # include all views in the views/ folder in this project
+# Source schema includes
+include: "../views/dbt_deel_website/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
 
 explore: fact_wiki_pageviews {
   hidden: yes

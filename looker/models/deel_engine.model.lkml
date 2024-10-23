@@ -1,7 +1,10 @@
 connection: "snowflake_analytics"
 
+# Source schema includes
 include: "../views/dbt_deel_engine/*.view.lkml"
-include: "../views/dbt/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+include: "../views/dbt/dim_country.view.lkml"
 
 explore: fact_deel_engine_rules {
   label: "Deel Engine Rules"

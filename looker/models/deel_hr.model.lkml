@@ -1,26 +1,27 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
+# Source schema includes
+
 include: "../views/dbt_deel_hr/*.view.lkml"
-include: "../views/dbt_success/*.view.lkml"
-include: "../views/dbt_success/*/*.view.lkml"
-include: "../views/dbt_contracts/*.view.lkml"
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
-include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
-include: "../views/dbt_deel_hr/base/*.view.lkml"
-include: "../views/dbt_deel_hr/refined/*.view.lkml"
-include: "../views/dbt_deel_extra/base/*.view.lkml"
-include: "../views/dbt_deel_extra/refined/*.view.lkml"
-include: "../views/dbt_deel_time_tracking/base/*.view.lkml"
-include: "../views/dbt_deel_time_tracking/refined/*.view.lkml"
-include: "../views/dbt_contracts/base/*.view.lkml"
-include: "../views/dbt_contracts/refined/*.view.lkml"
-include: "../views/dbt_core/base/*.view.lkml"
-include: "../views/dbt_core/refined/*.view.lkml"
+include: "../views/dbt_deel_hr/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "../views/dbt_contracts/base/contract_personal_information.view.lkml"
+include: "../views/dbt_contracts/fact_hris_termination_details.view.lkml"
+include: "../views/dbt_contracts/fact_hris_termination_steps.view.lkml"
+
+include: "../views/dbt_core/*/*fact_organization_monthly.view.lkml"
+
+include: "../views/dbt_deel_time_tracking/*/*deel_time_tracking.view.lkml"
+
+include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
+
+include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_user.view.lkml"
+
+
 
 ################
 #---EXPLORES---#

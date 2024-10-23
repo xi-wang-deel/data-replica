@@ -1,18 +1,28 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_marketing/*/*.view.lkml"
+# Source schema includes
+
 include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
-include: "../views/dbt_product/integrations/*/*.view.lkml"
-include: "../views/dbt_workbench/base/*.view.lkml"
-include: "../views/dbt_workbench/refined/*.view.lkml"
-include: "../views/dbt_payroll/*/*/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+include: "../views/dbt/dim_country.view.lkml"
+
+include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+
+include: "../views/dbt_payroll/*/*/*dim_gp_entities.view.lkml"
+
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
+
+include: "../views/dbt_sales/customer_success_manager.view.lkml"
+
+include: "../views/dbt_workbench/*/*fact_ops_workbench_tasks.view.lkml"
+include: "../views/dbt_workbench/*/*fact_ops_workbench_custom_fields.view.lkml"
+include: "../views/dbt_workbench/*/*fact_ops_workbench_daily_user_status.view.lkml"
+include: "../views/dbt_workbench/*/*fact_ops_workbench__team_roles.view.lkml"
+include: "../views/dbt_workbench/*/*fact_ops_workbench_process_templates.view.lkml"
+
 
 ################
 #---EXPLORES---#

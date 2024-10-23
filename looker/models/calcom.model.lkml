@@ -1,12 +1,12 @@
 connection: "snowflake_analytics"
 label: "Cal.com"
 
-# Standard includes
+# Source schema includes
 include: "@{calcom_PATH}/*/*.view.lkml"
 
-# Specific includes, order alphabetically
+# Specific other schemas includes, order alphabetically
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
-include: "../views/dbt_marketing/*/salesforce_users.view.lkml"
+include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 
 
 

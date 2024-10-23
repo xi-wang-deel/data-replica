@@ -1,8 +1,11 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-# Specific includes, order alphabetically
+# Source schema includes
 include: "../views/dbt_admin/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+
 
 ################
 #---EXPLORES---#

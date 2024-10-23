@@ -1,12 +1,21 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
+# Source schema includes
+
+include: "../views/dbt_business_control/*/*.view.lkml"
 include: "../views/dbt_business_control/*.view.lkml"
-include: "../views/dbt_business_control/refined/*.view.lkml"
-include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+
+include: "../views/dbt_postgres_rds/dim_team.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_postgres_rds/dim_user.view.lkml"
+
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+
 include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
 
 # -- utilize named_value_format to declare a custom format

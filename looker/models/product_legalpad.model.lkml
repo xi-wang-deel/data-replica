@@ -1,15 +1,12 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_mobility/*.view.lkml"
-include: "../views/dbt_product_legalpad/*.view.lkml"
-include: "../views/dbt_sales_legalpad/*.view.lkml"
-include: "../views/dbt_emails/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
+# Source schema includes
+
+include: "../views/dbt_product_legalpad/legalpad_product_full_user_questionnaires.view.lkml"
+include: "../views/dbt_product_legalpad/legalpad_product_questionnaire_comments.view.lkml"
+include: "../views/dbt_product_legalpad/legalpad_product_cases.view.lkml"
+
+# Specific other schemas includes, order alphabetically
 
 ################
 #---EXPLORES---#

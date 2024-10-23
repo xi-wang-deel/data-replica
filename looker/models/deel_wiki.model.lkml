@@ -1,10 +1,10 @@
 connection: "snowflake_analytics"
 
 
-# Standard includes
+# Source schema includes
 include: "@{wiki_PATH}/*/*.view.lkml"
 
-# Specific includes, order alphabetically
+# Specific other schemas includes, order alphabetically
 
 
 

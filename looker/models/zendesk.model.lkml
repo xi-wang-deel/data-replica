@@ -1,21 +1,24 @@
 connection: "snowflake_analytics"
 
 
-# Standard includes
+# Source schema includes
+
 include: "../views/dbt_zendesk/*/*.view.lkml"
 
-# Specific includes, order alphabetically
+# Specific other schemas includes, order alphabetically
 include: "../views/dbt/dim_country.view.lkml"
+
 include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
+
 include: "../views/dbt_eor/dim_core_ops_country_owner.view.lkml"
+
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
-include: "../views/dbt_jira/*/fact_jira_issues.view.lkml"
-include: "../views/dbt_jira/*/+fact_jira_issues.view.lkml"
-include: "../views/dbt_jira/*/fact_jira_slas.view.lkml"
-include: "../views/dbt_jira/*/+fact_jira_slas.view.lkml"
+include: "../views/dbt_jira/*/*fact_jira_issues.view.lkml"
+include: "../views/dbt_jira/*/*fact_jira_slas.view.lkml"
 
 ################
 #---EXPLORES---#
