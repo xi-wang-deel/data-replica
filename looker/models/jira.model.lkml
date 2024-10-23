@@ -1,25 +1,26 @@
 connection: "snowflake_analytics"
 
-# Standard includes
+# Source schema includes
 include: "../views/dbt_jira/*/*.view.lkml"
 
-# Specific includes, order alphabetically
+# Specific other schemas includes, order alphabetically
 include: "../views/dbt/dim_country.view.lkml"
+
 include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
 include: "../views/dbt_admin/master_country_teams.view.lkml"
+
+include: "../views/dbt_contracts/*/dim_contracts.view.lkml"
+
 include: "../views/dbt_eor/dim_core_ops_country_owner.view.lkml"
 include: "../views/dbt_eor/eor_redline_requests.view.lkml"
+
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "../views/dbt_contracts/*/dim_contracts.view.lkml"
+
+include: "../views/dbt_product/fact_admin_tags.view.lkml"
+
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
-#include: "../views/dbt_playvox/*/playvox_deel__evaluations.view.lkml"
-#include: "../views/dbt_playvox/*/+playvox_deel__evaluations.view.lkml"
-#include: "../views/dbt_playvox/*/playvox_deel__sections.view.lkml"
-#include: "../views/dbt_playvox/*/+playvox_deel_sections.view.lkml"
-#include: "../views/dbt_playvox/*/playvox_deel__questions.view.lkml"
-#include: "../views/dbt_playvox/*/+playvox_deel_questions.view.lkml"
 
 include: "../views/dbt_zendesk/*/groups.view.lkml"
 include: "../views/dbt_zendesk/*/satisfaction_rating.view.lkml"
@@ -31,8 +32,6 @@ include: "../views/dbt_zendesk/*/users.view.lkml"
 include: "../views/dbt_zendesk/*/+users.view.lkml"
 include: "../views/dbt_zendesk/*/zendesk_support_deel__tickets_support_rate.view.lkml"
 include: "../views/dbt_zendesk/*/+zendesk_support_deel__tickets_support_rate.view.lkml"
-
-include: "../views/dbt_product/*.view.lkml"
 
 
 

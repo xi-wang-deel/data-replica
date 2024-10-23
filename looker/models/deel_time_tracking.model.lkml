@@ -1,8 +1,12 @@
 connection: "snowflake_analytics"
 
+
+# Source schema includes
 include: "../views/dbt_deel_time_tracking/*.view.lkml"
-include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
-include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt_contracts/*/dim_contracts.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_user.view.lkml"
 

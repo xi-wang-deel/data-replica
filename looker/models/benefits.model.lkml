@@ -1,9 +1,8 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
+# Source schema includes
 
-# Specific includes, order alphabetically
+# Specific other schemas includes, order alphabetically
 include: "../views/dbt_benefits/base/dim_ba_benefit_providers_per_country.view.lkml"
 
 access_grant: can_access_pii_data {
@@ -11,14 +10,18 @@ access_grant: can_access_pii_data {
   allowed_values: [ "yes" ]
 }
 
-# EXPLORES
+################
+#---EXPLORES---#
+################
 
 explore: dim_ba_benefit_providers_per_country {
   from: dim_ba_benefit_providers_per_country
   label: "Benefits Providers Per Country"
 }
 
-# VALUE FORMATS
+#####################
+#---VALUE FORMATS---#
+####################
 
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"

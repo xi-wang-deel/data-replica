@@ -1,14 +1,26 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
+# Source schema includes
+
+
+# Specific other schemas includes, order alphabetically
+include: "../views/dbt/dim_country.view.lkml"
+
 include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
-include: "../views/dbt_okrs/*.view.lkml"
-include: "../views/dbt_payments/*.view.lkml"
-include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_marketing/*/*.view.lkml"
+
+include: "../views/dbt_marketing/*/salesforce_users.view.lkml"
+
+include: "../views/dbt_payments/payments.view.lkml"
+include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
+
+include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_postgres_rds/dim_team.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/withdrawals.view.lkml"
+
+include: "../views/dbt_sales/customer_success_manager.view.lkml"
+
 
 ################
 #---EXPLORES---#

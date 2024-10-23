@@ -1,21 +1,23 @@
 connection: "snowflake_analytics"
 
 
-# Standard includes
-include: "../views/dbt_ops/base/*.view.lkml"
-include: "../views/dbt_ops/refined/*.view.lkml"
+# Source schema includes
+include: "../views/dbt_ops/*/*.view.lkml"
 
-include: "../views/dbt_ops/intryc/base/*.view.lkml"
-include: "../views/dbt_ops/intryc/refined/*.view.lkml"
+include: "../views/dbt_ops/intryc/*/*.view.lkml"
 
-# Specific includes, order alphabetically
-include: "../views/dbt_zendesk/base/tickets.view.lkml"
-include: "../views/dbt_zendesk/refined/+tickets.view.lkml"
-include: "../views/dbt_zendesk/base/users.view.lkml"
-include: "../views/dbt_zendesk/refined/+users.view.lkml"
-include: "../views/dbt_payroll/payroll/*/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-include: "../views/dbt_product/*.view.lkml"
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt_payroll/payroll/*/derived_contracts_per_prm_by_entity.view.lkml"
+include: "../views/dbt_payroll/payroll/*/dim_payroll_entities.view.lkml"
+
+
+include: "../views/dbt_product/fact_admin_tags.view.lkml"
+
+include: "../views/dbt_zendesk/*/tickets.view.lkml"
+include: "../views/dbt_zendesk/*/+tickets.view.lkml"
+include: "../views/dbt_zendesk/*/users.view.lkml"
+include: "../views/dbt_zendesk/*/+users.view.lkml"
 
 
 ################

@@ -1,21 +1,36 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
-include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
+
+# Source schema includes
+
 include: "../views/dbt_deel_employment/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_eor/*/*.view.lkml"
-include: "../views/dbt_payroll/*/*/*.view.lkml"
-include: "../views/dbt_payroll/payroll/base/*.view.lkml"
-include: "../views/dbt_payroll/payroll/refined/*.view.lkml"
-include: "../views/dbt_product/*.view.lkml"
-include: "../views/dbt_sales/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt_contracts/*/dim_contracts.view.lkml"
+
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
-include: "../views/reporting/*.view.lkml"
+
+include: "../views/dbt_eor/*/dim_eor_contracts.view.lkml"
+include: "../views/dbt_eor/fact_eor_sow.view.lkml"
+
+include: "../views/dbt_payroll/payroll/*/payroll_packages.view.lkml"
+include: "../views/dbt_payroll/*/*/dim_integration_steps_logs.view.lkml"
+
+include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+
+include: "../views/dbt_product/fact_admin_tags.view.lkml"
+
+include: "../views/dbt_sales/customer_success_manager.view.lkml"
+
+include: "../views/reporting/rpt_payroll_cycle_quality_framework.view.lkml"
+
+
+
+
+
 
 ################
 #---EXPLORES---#

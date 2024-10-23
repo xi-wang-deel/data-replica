@@ -1,7 +1,10 @@
 connection: "snowflake_analytics"
 
-include: "../views/dbt/*.view.lkml"
+# Source schema includes
 include: "../views/dbt_admin/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
 
 # This Model is for Data Platform usage analytics
 
@@ -18,7 +21,7 @@ explore: airflow_runs_daily {}
 explore: dim_dbt_models {}
 
 
-
+# This Model is for Looker usage analytics
 
 explore: fact_looker_explore_components {
   label: "Looker Explores Components"

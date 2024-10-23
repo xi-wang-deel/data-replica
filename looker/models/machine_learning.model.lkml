@@ -1,13 +1,15 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
+# Source schema includes
 include: "../views/dbt_machine_learning/*.view.lkml"
-include: "../views/dbt_core/base/fact_organization_product_usage_daily.view.lkml"
-include: "../views/dbt_core/refined/+fact_organization_product_usage_daily.view.lkml"
-include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt/dim_country.view.lkml"
+include: "../views/dbt_core/*/fact_organization_product_usage_daily.view.lkml"
+include: "../views/dbt_marketing/*/salesforce_users.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+
 
 
 ################

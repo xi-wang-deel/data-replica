@@ -1,12 +1,16 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/dim_country.view.lkml"
-include: "../views/dbt_postgres_rds/dim_user.view.lkml"
-# Specific includes, order alphabetically
+# Source schema includes
+
 include: "../views/dbt_marketing/*.view.lkml"
-include: "../views/dbt_marketing/base/*.view.lkml"
-include: "../views/dbt_marketing/refined/*.view.lkml"
+include: "../views/dbt_marketing/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt/dim_country.view.lkml"
+
+include: "../views/dbt_postgres_rds/dim_user.view.lkml"
+
 include: "../views/dbt_sales/dim_partnerships_manager.view.lkml"
 
 ################
