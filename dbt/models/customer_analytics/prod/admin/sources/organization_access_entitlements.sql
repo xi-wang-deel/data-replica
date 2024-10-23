@@ -1,0 +1,21 @@
+-- organization_access_entitlements.sql
+
+{{
+  config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB'),
+    schema = 'ddd_admin',
+    tags = ['ddd'],
+    )
+}}
+
+with final as (
+    select
+        organization_id,
+        organization_uuid,
+        snowflake_account
+    from {{ ref('seed__organization_access_entitlements') }}
+)
+
+select *
+from final

@@ -5,7 +5,7 @@ with final as (
     from {{ ref(table_name) }} as table_ref
     where table_ref.organization_id in (
         select organization_id
-        from {{ source('customer_analytics', 'organization_access_entitlements') }}
+        from {{ ref('organization_access_entitlements') }}
         where snowflake_account is not null
     )
 )

@@ -55,7 +55,7 @@ final as (
         i.root_invoice_id,
         i.transaction_id,
         i.contractor_tx_id,
-        i.organization_id,
+        coalesce(i.organization_id, le.organization_id) as organization_id,
         i.team_id,
         i.eor_team_id,
         i.payment_method_id,
@@ -136,6 +136,8 @@ final as (
     from child_invoices as i
         left join {{ ref('stg_deel_public__contract') }} as c
             on i.contract_id = c.contract_id
+        left join {{ ref('stg_deel_public__legal_entities') }} as le
+            on c.client_legal_entity_id = le.legal_entity_id
         left join conversion as fx
             on
                 i.currency = fx.to_currency
