@@ -1,0 +1,151 @@
+version: 2
+
+models:
+  - name: dim_worker_contracts_source
+    config:
+      group: data_platform
+    description:
+      This table shows contracts and their corresponding details. A single worker may have multiple contracts.
+
+    columns:
+      - name: contract_id
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_oid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: client_legal_entity_id
+        description: |
+          {{ doc("ddd_int_worker_contracts__client_legal_entity_id") }}
+
+      - name: hris_employment_id
+        description: |
+          {{ doc("ddd_int_worker_contracts__hris_employment_id") }}
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("ddd_int_worker_contracts__hris_profile_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("ddd_int_worker_contracts__organization_id") }}
+
+      - name: organization_uuid
+        description: |
+          {{ doc("ddd_int_worker_contracts__organization_uuid") }}
+
+      - name: team_id
+        description: |
+          {{ doc("ddd_int_worker_contracts__team_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("ddd_int_worker_contracts__user_id") }}
+
+      - name: worker_id
+        description: |
+          {{ doc("ddd_int_worker_contracts__worker_id") }}
+
+      - name: annualized_compensation_estimated
+        description: |
+          {{ doc("ddd_int_worker_contracts__annualized_compensation_estimated") }}
+
+      - name: compensation_currency
+        description: |
+          {{ doc("ddd_int_worker_contracts__compensation_currency") }}
+
+      - name: compensation_rate
+        description: |
+          {{ doc("ddd_int_worker_contracts__compensation_rate") }}
+
+      - name: compensation_scale
+        description: |
+          {{ doc("ddd_int_worker_contracts__compensation_scale") }}
+
+      - name: contract_country
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_country") }}
+
+      - name: contract_name
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_name") }}
+
+      - name: contract_scope
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_scope") }}
+
+      - name: contract_state
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_state") }}
+
+      - name: contract_type_main
+        description: |
+          {{ doc("ddd_int_worker_contracts__contract_type_main") }}
+
+      - name: description
+        description: |
+          {{ doc("ddd_int_worker_contracts__description") }}
+
+      - name: is_hourly_compensation
+        description: |
+          {{ doc("ddd_int_worker_contracts__is_hourly_compensation") }}
+
+      - name: is_primary_employment
+        description: |
+          {{ doc("ddd_int_worker_contracts__is_primary_employment") }}
+
+      - name: job_title
+        description: |
+          {{ doc("ddd_int_worker_contracts__job_title") }}
+
+      - name: pdf
+        description: |
+          {{ doc("ddd_int_worker_contracts__pdf") }}
+
+      - name: seniority_level
+        description: |
+          {{ doc("ddd_int_worker_contracts__seniority_level") }}
+
+      - name: status
+        description: |
+          {{ doc("ddd_int_worker_contracts__status") }}
+
+      - name: worker_status
+        description: |
+          {{ doc("ddd_int_worker_contracts__worker_status") }}
+
+      - name: actual_end_date
+        description: |
+          {{ doc("ddd_int_worker_contracts__actual_end_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("ddd_int_worker_contracts__created_at") }}
+
+      - name: end_date
+        description: |
+          {{ doc("ddd_int_worker_contracts__end_date") }}
+
+      - name: expected_end_date
+        description: |
+          {{ doc("ddd_int_worker_contracts__expected_end_date") }}
+
+      - name: first_work_date
+        description: |
+          {{ doc("ddd_int_worker_contracts__first_work_date") }}
+
+      - name: on_deel_at
+        description: |
+          {{ doc("ddd_int_worker_contracts__on_deel_at") }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("ddd_int_worker_contracts__termination_end_date") }}

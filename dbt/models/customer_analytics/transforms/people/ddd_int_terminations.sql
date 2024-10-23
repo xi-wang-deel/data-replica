@@ -134,8 +134,6 @@ terminations as (
 
 /*
 
- To-Do: Include HRIS Profile ID (or Organization ID) and Worker Name
-
  TBD: Do we keep the following columns?
 
  - termination_id
@@ -154,11 +152,8 @@ final as (
 
         -- ID's
         t.contract_id,
-        workers.hris_profile_id,
         t.termination_reason_id,
         t.termination_impact_id,
-        workers.organization_id,
-        workers.organization_uuid,
 
         -- Strings
         -- To-Do: Include Worker Name
@@ -182,8 +177,6 @@ final as (
     from terminations as t
         left join {{ ref('stg_deel_public__termination_impacts') }} as term_impact
             on t.termination_impact_id = term_impact.termination_impact_id
-        left join {{ ref('ddd_int_workers') }} as workers
-            on t.contract_id = workers.contract_id
 
 )
 

@@ -78,24 +78,24 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         hp.address_id,
         hp.worker_id,
         hp.zavvy_company_user_id,
-        he.hris_employment_id,
-        he.contract_oid,
-        he.team_id,
-        he.client_legal_entity_id,
+        c.hris_employment_id,
+        c.contract_oid,
+        c.team_id,
+        c.client_legal_entity_id,
         c.contract_id,
         hp.manager_hris_profile_id,
         hp.manager_worker_id,
 
-        he.job_title,
-        he.name as contract_name,
-        he.seniority_level,
-        he.hiring_status as worker_status,
-        he.is_primary,
-        he.state as contract_state,
-        he.country as contract_country,
-        he.start_date as contract_start_date,
-        he.completion_date as contract_completed_at,
-        he.created_at as contract_created_at,
+        c.job_title,
+        c.contract_name,
+        c.seniority_level,
+        c.worker_status,
+        c.contract_state,
+        c.contract_country,
+        c.first_work_date as contract_start_date,
+        c.termination_end_date,
+        c.end_date,
+        c.created_at as contract_created_at,
         c.contract_type_main,
         c.status as contract_status,
         c.pdf as contract_url,
@@ -135,18 +135,46 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         ) as full_address,
 
         null as ethnicity, -- need to refactor, prod has changed
-        null as gender -- need to refactor, prod has changed
+        null as gender, -- need to refactor, prod has changed
 
-    from {{ ref('stg_deel_public__hris_employments') }} as he
-        inner join hris_profiles as hp
-            on he.hris_profile_id = hp.hris_profile_id
-        left join {{ ref('stg_deel_public__contract') }} as c
-            on he.contract_oid = c.contract_oid
+        -- Compensation
+        c.compensation_currency,
+        c.compensation_scale,
+        c.compensation_rate,
+        c.annualized_compensation_estimated,
+
+        -- Work
+        coalesce(
+            hp.start_date < current_date
+            and (
+                coalesce(c.termination_end_date, c.end_date) is null
+                or coalesce(c.termination_end_date, c.end_date) >= current_date
+            ), false
+        ) as is_worker_active,
+        case
+            when hp.start_date > current_date or hp.start_date is null then 0
+            when c.termination_end_date is null or c.termination_end_date > current_date then datediff(day, hp.start_date, current_date)
+            when c.termination_end_date <= current_date then datediff(day, hp.start_date, c.termination_end_date)
+        end as tenure_days,
+        floor((case
+            when hp.start_date > current_date or hp.start_date is null then 0
+            when c.termination_end_date is null or c.termination_end_date > current_date then datediff(day, hp.start_date, current_date)
+            when c.termination_end_date <= current_date then datediff(day, hp.start_date, c.termination_end_date)
+        end) / 30) as tenure_months,
+        floor((case
+            when hp.start_date > current_date or hp.start_date is null then 0
+            when c.termination_end_date is null or c.termination_end_date > current_date then datediff(day, hp.start_date, current_date)
+            when c.termination_end_date <= current_date then datediff(day, hp.start_date, c.termination_end_date)
+        end) / 365) as tenure_years
+
+    from hris_profiles as hp
+        inner join {{ ref('ddd_int_worker_contracts') }} as c
+            on hp.hris_profile_id = c.hris_profile_id
         left join {{ ref('stg_deel_public__profile') }} as p
             on c.contractor_profile_id = p.profile_id
         left join {{ ref('stg_deel_public__addresses') }} as a
             on hp.address_id = a.address_id
-    where he.is_primary = true
+    qualify row_number() over (partition by hp.hris_profile_id order by c.is_primary_employment desc, c.created_at desc) = 1
 )
 
 select *

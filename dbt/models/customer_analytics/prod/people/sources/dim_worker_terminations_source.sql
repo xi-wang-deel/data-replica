@@ -20,8 +20,9 @@ with final as (
         t.contract_id,
         t.termination_reason_id,
         t.termination_impact_id,
-        t.organization_id,
-        t.organization_uuid,
+        c.hris_profile_id,
+        c.organization_id,
+        c.organization_uuid,
 
         -- Strings
         -- To-Do: Include Worker Name
@@ -43,6 +44,8 @@ with final as (
         t.termination_updated_at
 
     from {{ ref('ddd_int_terminations') }} as t
+        left join {{ ref('ddd_int_worker_contracts') }} as c
+            on t.contract_id = c.contract_id
 )
 
 select *
