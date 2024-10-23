@@ -46,8 +46,9 @@ as of the reporting_date
         and coalesce(dc.deactivated_at, '3000-01-01') >= reporting_month  -- some older contracts are missing the contract_anticipated_or_realized_end_date
         -- contracts that are active started on or before this month
         -- and ends on or after this month
+        -- if they start on the last day, the management fee invoice falls in the next month based on issued date
+        and eor.actual_start_date < last_day(reporting_month)
         -- to be conservative, assuming we don't charge EORs that end on the 1st of the month (roughly 50% of the time)
-        and eor.actual_start_date <= last_day(reporting_month)
         and coalesce(eor.end_date, '3000-01-01') - interval '1day' >= reporting_month
         -- we can't be certain until the actual countersign date; otherwise it is still in the funnel
         and eor.deel_countersign_ea_at <= current_date

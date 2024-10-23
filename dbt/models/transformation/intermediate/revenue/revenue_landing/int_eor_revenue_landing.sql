@@ -23,11 +23,20 @@ revenue_landing as (
         coalesce(a.reporting_month, o.reporting_month) as landing_forecast_month,
         coalesce(a.contract_id, o.contract_id) as contract_id,
         'EOR Monthly Fee' as new_revenue_stream,
-        coalesce(a.estimate_management_fee_revenue, 0) + coalesce(o.one_off_management_fee_revenue, 0) as landing_forecast_amount_usd
+        case
+            when
+                -- an EOR's last month management fee is sometimes charged as a one-time fee: this check prevents double-counting
+                abs(coalesce(a.estimate_management_fee_revenue, 0) - coalesce(o.one_off_management_fee_revenue, 0)) <= 1
+                then coalesce(a.estimate_management_fee_revenue, 0)
+            else
+                coalesce(a.estimate_management_fee_revenue, 0) + coalesce(o.one_off_management_fee_revenue, 0)
+        end as landing_forecast_amount_usd
 
     from {{ ref('eor_recurrent_revenue_windows') }} as a
-        left join {{ ref('eor_one_off_revenue') }} as o
-            on a.contract_id = o.contract_id
+        full join {{ ref('eor_one_off_revenue') }} as o
+            on
+                a.contract_id = o.contract_id
+                and a.reporting_month = o.reporting_month
     where a.estimate_management_fee_revenue is not null
 
     union all
