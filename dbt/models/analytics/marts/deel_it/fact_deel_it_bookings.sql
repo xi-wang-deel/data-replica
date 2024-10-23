@@ -1,10 +1,10 @@
 -- fact_deel_it_bookings.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "deel_it",
-    tags = ["daily", "hofy"],
+    schema = 'deel_it',
+    tags = ['hofy'],
 ) }}
 
 with deel_it_account_owners as (

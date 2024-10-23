@@ -1,10 +1,10 @@
 -- fact_deel_it_acquisition_monthly.sql
 
 {{ config(
-    materialized = "table",
+    materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
-    schema = "deel_it",
-    tags = ["daily", "hofy"],
+    schema = 'deel_it',
+    tags = ['hofy'],
 ) }}
 
 with mqls as (

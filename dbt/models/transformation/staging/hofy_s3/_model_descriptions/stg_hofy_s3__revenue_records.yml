@@ -1,0 +1,112 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__revenue_records
+    config:
+      group: deel_it
+    description:  |
+
+      Individual revenue records to mimic what gets posted to the Netsuite accounts. Where they exist we use the revenue recognition records that get posted to the journal, where they do not we use invoice entries. This allows us to get a historic daily view of recognised revenue. Note that revenue records for a month are timestamped by date but aren't actually created until after month end, therefore current month values are generally underestimates.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc('stg_hofy_s3__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__contract_id") }}
+
+      - name: invoice_entry_id
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__invoice_entry_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__invoice_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__organization_id") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__revenue_stream_id") }}
+
+      - name: arr_simple_gbp
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__arr_simple_gbp") }}
+
+      - name: arr_simple_usd
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__arr_simple_usd") }}
+
+      - name: company_size_segment
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__company_size_segment") }}
+
+      - name: deel_customer_type
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__deel_customer_type") }}
+
+      - name: end_user_country_code
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__end_user_country_code") }}
+
+      - name: end_user_state
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__end_user_state") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__hofy_subsidiary_name") }}
+
+      - name: invoice_entry_type
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__invoice_entry_type") }}
+
+      - name: is_deel
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__is_deel") }}
+
+      - name: new_revenue_type
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__new_revenue_type") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__organization_name") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__reporting_month") }}
+
+      - name: revenue_gbp
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__revenue_gbp") }}
+
+      - name: revenue_stream_name
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__revenue_stream_name") }}
+
+      - name: revenue_usd
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__revenue_usd") }}
+
+      - name: source_table
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__source_table") }}
+
+      - name: cohort_start_date
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__cohort_start_date") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("stg_hofy_s3__revenue_records__reporting_date") }}
+        data_tests:
+          - not_null
+

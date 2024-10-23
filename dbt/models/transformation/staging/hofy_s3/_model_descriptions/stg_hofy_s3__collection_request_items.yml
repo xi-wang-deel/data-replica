@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__collection_request_items
+    config:
+      group: deel_it
+    description:  |
+
+      Item level detail for collection requests - what are the items to be collected. Especially useful when the items may be collected in more than one shipment or if the collection is expected to be incomplete.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__assignment_id") }}
+
+      - name: collection_request_id
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__collection_request_id") }}
+
+      - name: collection_request_items_id
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__collection_request_items_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: shipment_id
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__shipment_id") }}
+
+      - name: cardboard_box_packaging_status
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__cardboard_box_packaging_status") }}
+
+      - name: disabled
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__disabled") }}
+
+      - name: form_sent_count
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__form_sent_count") }}
+
+      - name: form_set_at_times
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__form_set_at_times") }}
+
+      - name: manufacturer_packaging_status
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__manufacturer_packaging_status") }}
+
+      - name: missing_item
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__missing_item") }}
+
+      - name: number_of_parcels_to_collect
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__number_of_parcels_to_collect") }}
+
+      - name: packaging_tracking_link
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__packaging_tracking_link") }}
+
+      - name: packaging_tracking_reference
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__packaging_tracking_reference") }}
+
+      - name: shipment_completed_on
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__shipment_completed_on") }}
+
+      - name: shipment_labels_status
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__shipment_labels_status") }}
+
+      - name: shipment_status
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__shipment_status") }}
+
+      - name: packaging_sent_to_user_date
+        description: |
+          {{ doc("stg_hofy_s3__collection_request_items__packaging_sent_to_user_date") }}
+

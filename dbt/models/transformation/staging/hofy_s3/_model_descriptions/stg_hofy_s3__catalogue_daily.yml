@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__catalogue_daily
+    config:
+      group: deel_it
+    description:  |
+
+      A daily view of the product catalogue available for our customers to rent or buy in each country that we operate. The history is rebuild from the logs so we can track how our offering is changing over time per geography. Note that this is the default catalogue per country, but some organization will have customizations based off of this baseline catalogue.
+
+    columns:
+
+      - name: unique_key
+        description: |
+          {{ doc('stg_hofy_s3__unique_key') }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_id
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__product_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__variant_id") }}
+
+      - name: country
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__country") }}
+
+      - name: date_day
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__date_day") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__product_category") }}
+
+      - name: product_name
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__product_name") }}
+
+      - name: product_tier
+        description: |
+          {{ doc("stg_hofy_s3__catalogue_daily__product_tier") }}
+
+

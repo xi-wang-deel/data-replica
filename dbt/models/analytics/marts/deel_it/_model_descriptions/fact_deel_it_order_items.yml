@@ -1,0 +1,194 @@
+version: 2
+
+models:
+  - name: fact_deel_it_order_items
+    config:
+      group: deel_it
+    description:  |
+
+      For an order, what items were ordered. Overlaps a lot with request_items (approved requests become orders). Used for compute order level metrics.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("fact_deel_it_order_items__assignment_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_deel_it_order_items__contract_id") }}
+
+      - name: delivery_address_id
+        description: |
+          {{ doc("fact_deel_it_order_items__delivery_address_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_order_items__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: item_id
+        description: |
+          {{ doc("fact_deel_it_order_items__item_id") }}
+
+      - name: order_id
+        description: |
+          {{ doc("fact_deel_it_order_items__order_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_deel_it_order_items__organization_id") }}
+
+      - name: service_bundle_id
+        description: |
+          {{ doc("fact_deel_it_order_items__service_bundle_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("fact_deel_it_order_items__user_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("fact_deel_it_order_items__variant_id") }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc("fact_deel_it_order_items__warehouse_id") }}
+
+      - name: warranty_bundle_id
+        description: |
+          {{ doc("fact_deel_it_order_items__warranty_bundle_id") }}
+
+      - name: budget_amount
+        description: |
+          {{ doc("fact_deel_it_order_items__budget_amount") }}
+
+      - name: budget_amount_gbp
+        description: |
+          {{ doc("fact_deel_it_order_items__budget_amount_gbp") }}
+
+      - name: budget_currency
+        description: |
+          {{ doc("fact_deel_it_order_items__budget_currency") }}
+
+      - name: custom_sourcing_fee_gbp
+        description: |
+          {{ doc("fact_deel_it_order_items__custom_sourcing_fee_gbp") }}
+
+      - name: delivered_on
+        description: |
+          {{ doc("fact_deel_it_order_items__delivered_on") }}
+
+      - name: express_delivery_requested
+        description: |
+          {{ doc("fact_deel_it_order_items__express_delivery_requested") }}
+
+      - name: is_approved
+        description: |
+          {{ doc("fact_deel_it_order_items__is_approved") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("fact_deel_it_order_items__is_main_hofy_warehouse") }}
+
+      - name: is_warehouse_in_core_country
+        description: |
+          {{ doc("fact_deel_it_order_items__is_warehouse_in_core_country") }}
+
+      - name: order_item_status
+        description: |
+          {{ doc("fact_deel_it_order_items__order_item_status") }}
+
+      - name: order_status
+        description: |
+          {{ doc("fact_deel_it_order_items__order_status") }}
+
+      - name: organization_approved_order_sequence
+        description: |
+          {{ doc("fact_deel_it_order_items__organization_approved_order_sequence") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_deel_it_order_items__organization_name") }}
+
+      - name: organization_user_first_order_sequence
+        description: |
+          {{ doc("fact_deel_it_order_items__organization_user_first_order_sequence") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("fact_deel_it_order_items__parent_product_category") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("fact_deel_it_order_items__payment_schema") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("fact_deel_it_order_items__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("fact_deel_it_order_items__product_category") }}
+
+      - name: product_name
+        description: |
+          {{ doc("fact_deel_it_order_items__product_name") }}
+
+      - name: sku
+        description: |
+          {{ doc("fact_deel_it_order_items__sku") }}
+
+      - name: tcv_gbp
+        description: |
+          {{ doc("fact_deel_it_order_items__tcv_gbp") }}
+
+      - name: to_country_code
+        description: |
+          {{ doc("fact_deel_it_order_items__to_country_code") }}
+
+      - name: to_country_is_core
+        description: |
+          {{ doc("fact_deel_it_order_items__to_country_is_core") }}
+
+      - name: to_country_name
+        description: |
+          {{ doc("fact_deel_it_order_items__to_country_name") }}
+
+      - name: to_country_region
+        description: |
+          {{ doc("fact_deel_it_order_items__to_country_region") }}
+
+      - name: user_approved_order_sequence
+        description: |
+          {{ doc("fact_deel_it_order_items__user_approved_order_sequence") }}
+
+      - name: warehouse_country_name
+        description: |
+          {{ doc("fact_deel_it_order_items__warehouse_country_name") }}
+
+      - name: warehouse_country_region
+        description: |
+          {{ doc("fact_deel_it_order_items__warehouse_country_region") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("fact_deel_it_order_items__warehouse_name") }}
+
+      - name: was_custom_sourced
+        description: |
+          {{ doc("fact_deel_it_order_items__was_custom_sourced") }}
+
+      - name: with_courier_on
+        description: |
+          {{ doc("fact_deel_it_order_items__with_courier_on") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_deel_it_order_items__created_at") }}
+
+      - name: decision_at
+        description: |
+          {{ doc("fact_deel_it_order_items__decision_at") }}
+

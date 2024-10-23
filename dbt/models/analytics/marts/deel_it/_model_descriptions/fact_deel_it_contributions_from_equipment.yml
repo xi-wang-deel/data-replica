@@ -1,0 +1,302 @@
+version: 2
+
+models:
+  - name: fact_deel_it_contributions_from_equipment
+    config:
+      group: deel_it
+    description:  |
+
+      Financial table showing the forecast CM1 margin per equipment contract. We update this calculation over time as we learn more about each contract such as early cancellations. We use assumptions arount processes such as repair rate to estimate the cost to us of servicing those contracts. This allows us to say - for the contracts placed today, what do we expect their CM1 margin to be once completed. Sibling table to contributions_from_services.
+
+    columns:
+      - name: billing_entity_id
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__billing_entity_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__contract_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__hofy_subsidiary_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__organization_id") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__purchase_contract_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__rental_contract_id") }}
+
+      - name: term_and_condition_id
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__term_and_condition_id") }}
+
+      - name: billing_entity_country_name
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__billing_entity_country_name") }}
+
+      - name: billing_entity_default_country_name
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__billing_entity_default_country_name") }}
+
+      - name: billing_entity_default_country_region
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__billing_entity_default_country_region") }}
+
+      - name: billing_entity_name
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__billing_entity_name") }}
+
+      - name: billing_entity_region
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__billing_entity_region") }}
+
+      - name: bundle_type
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__bundle_type") }}
+
+      - name: cm1_margin_gbp
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cm1_margin_gbp") }}
+
+      - name: cm1_margin_percent
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cm1_margin_percent") }}
+
+      - name: cm1_margin_usd
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cm1_margin_usd") }}
+
+      - name: cogs_cm1_usd
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_cm1_usd") }}
+
+      - name: cogs_usd_avg_other_cost
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_avg_other_cost") }}
+
+      - name: cogs_usd_clearance_cost
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_clearance_cost") }}
+
+      - name: cogs_usd_custom_shipping
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_custom_shipping") }}
+
+      - name: cogs_usd_custom_sourcing
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_custom_sourcing") }}
+
+      - name: cogs_usd_end_of_contract_purchase_cost
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_end_of_contract_purchase_cost") }}
+
+      - name: cogs_usd_expected_residual_value
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_expected_residual_value") }}
+
+      - name: cogs_usd_express_shipping
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_express_shipping") }}
+
+      - name: cogs_usd_financing_cost
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_financing_cost") }}
+
+      - name: cogs_usd_laptop_config_cost
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_laptop_config_cost") }}
+
+      - name: cogs_usd_npv_residual_value
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_npv_residual_value") }}
+
+      - name: cogs_usd_other
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_other") }}
+
+      - name: cogs_usd_procurement_amount
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_procurement_amount") }}
+
+      - name: cogs_usd_redistribution_fee
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_redistribution_fee") }}
+
+      - name: cogs_usd_repair
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_repair") }}
+
+      - name: cogs_usd_replacement
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_replacement") }}
+
+      - name: cogs_usd_service_cost
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_service_cost") }}
+
+      - name: cogs_usd_warranty_cost
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__cogs_usd_warranty_cost") }}
+
+      - name: contract_item_type
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__contract_item_type") }}
+
+      - name: customer_acquisition_channel_l1
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__customer_acquisition_channel_l1") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__hofy_subsidiary_name") }}
+
+      - name: initial_term
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__initial_term") }}
+
+      - name: is_user_country_in_core
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__is_user_country_in_core") }}
+
+      - name: is_user_in_usa
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__is_user_in_usa") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__organization_name") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__parent_product_category") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__price_currency") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__product_category") }}
+
+      - name: product_name
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__product_name") }}
+
+      - name: product_operating_system
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__product_operating_system") }}
+
+      - name: shipment_type
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__shipment_type") }}
+
+      - name: shipment_warehouse_type
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__shipment_warehouse_type") }}
+
+      - name: sku
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__sku") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__supplier_name") }}
+
+      - name: supplier_name_top_20
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__supplier_name_top_20") }}
+
+      - name: target_usd_procurement_price
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__target_usd_procurement_price") }}
+
+      - name: tcv_discount_usd
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_discount_usd") }}
+
+      - name: tcv_usd
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd") }}
+
+      - name: tcv_usd_assembled_delivery
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd_assembled_delivery") }}
+
+      - name: tcv_usd_cancellation
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd_cancellation") }}
+
+      - name: tcv_usd_credit_note
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd_credit_note") }}
+
+      - name: tcv_usd_early_rental_end
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd_early_rental_end") }}
+
+      - name: tcv_usd_end_of_contract_purchase
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd_end_of_contract_purchase") }}
+
+      - name: tcv_usd_packaging
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd_packaging") }}
+
+      - name: tcv_usd_purchase
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd_purchase") }}
+
+      - name: tcv_usd_rental
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd_rental") }}
+
+      - name: tcv_usd_service
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd_service") }}
+
+      - name: tcv_usd_warranty
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__tcv_usd_warranty") }}
+
+      - name: term_and_condition_name
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__term_and_condition_name") }}
+
+      - name: user_country_code
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__user_country_code") }}
+
+      - name: user_country_name
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__user_country_name") }}
+
+      - name: user_region
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__user_region") }}
+
+      - name: was_ever_assigned
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__was_ever_assigned") }}
+
+      - name: was_ever_delivered
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__was_ever_delivered") }}
+
+      - name: reporting_date
+        description: |
+          {{ doc("fact_deel_it_contributions_from_equipment__reporting_date") }}
+

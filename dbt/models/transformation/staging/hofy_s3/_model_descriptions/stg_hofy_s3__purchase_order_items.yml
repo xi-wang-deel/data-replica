@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__purchase_order_items
+    config:
+      group: deel_it
+    description:  |
+
+      Items orders with each purchase order. Purchase orders are when Deel IT buys something from a supplier either to add to our inventory or to ship directly to one of our customers. Used by procurement team to track inbound inventory for stock level management.
+
+    columns:
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__hofy_subsidiary_id") }}
+
+      - name: id
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: purchase_order_id
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__purchase_order_id") }}
+
+      - name: supplier_id
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__supplier_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__variant_id") }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__warehouse_id") }}
+
+      - name: estimated_receive_on
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__estimated_receive_on") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__hofy_subsidiary_name") }}
+
+      - name: is_dropship
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__is_dropship") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__is_main_hofy_warehouse") }}
+
+      - name: is_warehouse_in_core_country
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__is_warehouse_in_core_country") }}
+
+      - name: ordered_on
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__ordered_on") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__parent_product_category") }}
+
+      - name: price_amount
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__price_amount") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__product_category") }}
+
+      - name: product_name
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__product_name") }}
+
+      - name: purchase_order_currency
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__purchase_order_currency") }}
+
+      - name: purchase_order_reference
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__purchase_order_reference") }}
+
+      - name: quantity
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__quantity") }}
+
+      - name: received_quantity
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__received_quantity") }}
+
+      - name: sku
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__sku") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__status") }}
+
+      - name: supplier_billing_country_code
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__supplier_billing_country_code") }}
+
+      - name: supplier_billing_country_name
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__supplier_billing_country_name") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__supplier_name") }}
+
+      - name: supplier_name_top_20
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__supplier_name_top_20") }}
+
+      - name: unit_price_amount
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__unit_price_amount") }}
+
+      - name: variant_style
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__variant_style") }}
+
+      - name: warehouse_country_code
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__warehouse_country_code") }}
+
+      - name: warehouse_country_name
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__warehouse_country_name") }}
+
+      - name: warehouse_country_region
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__warehouse_country_region") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__warehouse_name") }}
+
+      - name: warranty
+        description: |
+          {{ doc("stg_hofy_s3__purchase_order_items__warranty") }}
+

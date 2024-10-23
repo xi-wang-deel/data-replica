@@ -1,0 +1,53 @@
+-- fact_deel_it_inspections.sql
+
+{{ config(
+    materialized = 'table',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'deel_it',
+    tags = ['hofy'],
+) }}
+
+with final as (
+
+    select
+
+        -- ids
+        assignment_id,
+        id,
+        item_id,
+        public_id,
+
+        -- strings
+        activation_lock_removal_status,
+        damage_note,
+        damaged_parts,
+        damaged_parts_note,
+        device_check_status,
+        grade,
+        missing_parts,
+        missing_parts_note,
+        org_mdm_removal_status,
+        status,
+        user_account_removal_status,
+
+        -- numerics
+
+        -- booleans
+        is_latest_item_grading,
+        is_missing_original_packaging,
+
+        -- dates
+        activation_lock_removal_status_updated_at,
+        completed_at,
+        device_check_status_updated_at,
+        in_progress_at,
+        org_mdm_removal_status_updated_at,
+        pending_at,
+        status_updated_at,
+        user_account_removal_status_updated_at
+
+    from {{ ref('stg_hofy_s3__inspections') }}
+
+)
+
+select * from final

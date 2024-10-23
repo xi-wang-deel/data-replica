@@ -1,0 +1,226 @@
+version: 2
+
+models:
+  - name: fact_deel_it_shipments
+    config:
+      group: deel_it
+    description:  |
+
+      Tracker for shipments. A shipment is a collection of one or more boxes each containing one or more items to be either delivered to or collected from a customer. Here we track origin, destination, dates and tracking info. Mostly used by the fulfillment team. Note we do not separately model consignments (which a set of item to be delivered is split across multiple shipments).
+
+    columns:
+      - name: from_address_id
+        description: |
+          {{ doc("fact_deel_it_shipments__from_address_id") }}
+
+      - name: from_user_id
+        description: |
+          {{ doc("fact_deel_it_shipments__from_user_id") }}
+
+      - name: from_warehouse_id
+        description: |
+          {{ doc("fact_deel_it_shipments__from_warehouse_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_shipments__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: public_id
+        description: |
+          {{ doc("fact_deel_it_shipments__public_id") }}
+
+      - name: shipment_tracking_external_id
+        description: |
+          {{ doc("fact_deel_it_shipments__shipment_tracking_external_id") }}
+
+      - name: to_address_id
+        description: |
+          {{ doc("fact_deel_it_shipments__to_address_id") }}
+
+      - name: to_user_id
+        description: |
+          {{ doc("fact_deel_it_shipments__to_user_id") }}
+
+      - name: to_warehouse_id
+        description: |
+          {{ doc("fact_deel_it_shipments__to_warehouse_id") }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc("fact_deel_it_shipments__warehouse_id") }}
+
+      - name: backorder_on
+        description: |
+          {{ doc("fact_deel_it_shipments__backorder_on") }}
+
+      - name: booked_on
+        description: |
+          {{ doc("fact_deel_it_shipments__booked_on") }}
+
+      - name: completed_on
+        description: |
+          {{ doc("fact_deel_it_shipments__completed_on") }}
+
+      - name: courier
+        description: |
+          {{ doc("fact_deel_it_shipments__courier") }}
+
+      - name: courier_reference
+        description: |
+          {{ doc("fact_deel_it_shipments__courier_reference") }}
+
+      - name: estimate_end_on
+        description: |
+          {{ doc("fact_deel_it_shipments__estimate_end_on") }}
+
+      - name: estimate_start_on
+        description: |
+          {{ doc("fact_deel_it_shipments__estimate_start_on") }}
+
+      - name: estimated_availability_end_on
+        description: |
+          {{ doc("fact_deel_it_shipments__estimated_availability_end_on") }}
+
+      - name: estimated_availability_start_on
+        description: |
+          {{ doc("fact_deel_it_shipments__estimated_availability_start_on") }}
+
+      - name: from_country
+        description: |
+          {{ doc("fact_deel_it_shipments__from_country") }}
+
+      - name: from_country_is_core
+        description: |
+          {{ doc("fact_deel_it_shipments__from_country_is_core") }}
+
+      - name: from_country_name
+        description: |
+          {{ doc("fact_deel_it_shipments__from_country_name") }}
+
+      - name: from_country_region
+        description: |
+          {{ doc("fact_deel_it_shipments__from_country_region") }}
+
+      - name: from_type
+        description: |
+          {{ doc("fact_deel_it_shipments__from_type") }}
+
+      - name: hofy_warehouse_type
+        description: |
+          {{ doc("fact_deel_it_shipments__hofy_warehouse_type") }}
+
+      - name: is_hofy_warehouse
+        description: |
+          {{ doc("fact_deel_it_shipments__is_hofy_warehouse") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("fact_deel_it_shipments__is_main_hofy_warehouse") }}
+
+      - name: is_warehouse_in_core_country
+        description: |
+          {{ doc("fact_deel_it_shipments__is_warehouse_in_core_country") }}
+
+      - name: last_shipment_tracking_update_estimated_date_of_arrival
+        description: |
+          {{ doc("fact_deel_it_shipments__last_shipment_tracking_update_estimated_date_of_arrival") }}
+
+      - name: last_shipment_tracking_update_is_late
+        description: |
+          {{ doc("fact_deel_it_shipments__last_shipment_tracking_update_is_late") }}
+
+      - name: last_shipment_tracking_update_location
+        description: |
+          {{ doc("fact_deel_it_shipments__last_shipment_tracking_update_location") }}
+
+      - name: last_shipment_tracking_update_message
+        description: |
+          {{ doc("fact_deel_it_shipments__last_shipment_tracking_update_message") }}
+
+      - name: last_shipment_tracking_update_status
+        description: |
+          {{ doc("fact_deel_it_shipments__last_shipment_tracking_update_status") }}
+
+      - name: latest_with_courier_on
+        description: |
+          {{ doc("fact_deel_it_shipments__latest_with_courier_on") }}
+
+      - name: scheduled_on
+        description: |
+          {{ doc("fact_deel_it_shipments__scheduled_on") }}
+
+      - name: shipment_class
+        description: |
+          {{ doc("fact_deel_it_shipments__shipment_class") }}
+
+      - name: shipment_tracking_provider
+        description: |
+          {{ doc("fact_deel_it_shipments__shipment_tracking_provider") }}
+
+      - name: shipment_type
+        description: |
+          {{ doc("fact_deel_it_shipments__shipment_type") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_deel_it_shipments__status") }}
+
+      - name: to_country
+        description: |
+          {{ doc("fact_deel_it_shipments__to_country") }}
+
+      - name: to_country_is_core
+        description: |
+          {{ doc("fact_deel_it_shipments__to_country_is_core") }}
+
+      - name: to_country_name
+        description: |
+          {{ doc("fact_deel_it_shipments__to_country_name") }}
+
+      - name: to_country_region
+        description: |
+          {{ doc("fact_deel_it_shipments__to_country_region") }}
+
+      - name: to_type
+        description: |
+          {{ doc("fact_deel_it_shipments__to_type") }}
+
+      - name: tracking_link
+        description: |
+          {{ doc("fact_deel_it_shipments__tracking_link") }}
+
+      - name: warehouse_country_name
+        description: |
+          {{ doc("fact_deel_it_shipments__warehouse_country_name") }}
+
+      - name: warehouse_country_region
+        description: |
+          {{ doc("fact_deel_it_shipments__warehouse_country_region") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("fact_deel_it_shipments__warehouse_name") }}
+
+      - name: with_courier_on
+        description: |
+          {{ doc("fact_deel_it_shipments__with_courier_on") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_deel_it_shipments__created_at") }}
+
+      - name: shipment_tracking_created_at
+        description: |
+          {{ doc("fact_deel_it_shipments__shipment_tracking_created_at") }}
+
+      - name: shipment_tracking_updated_at
+        description: |
+          {{ doc("fact_deel_it_shipments__shipment_tracking_updated_at") }}
+
+      - name: updated_date
+        description: |
+          {{ doc("fact_deel_it_shipments__updated_date") }}
+

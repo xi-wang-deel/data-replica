@@ -1,0 +1,310 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__assignments
+    config:
+      group: deel_it
+    description:  |
+
+      Fact table for Deel IT assignments. An assignment is a mapping from a physical item (e.g. a laptop) to a contract (e.g. a rental). One contract can map to multiple assignments because assignments are used to track different lifecycle stages. E.g. a rental might be returned to Hofy, it might be rolled over from a fixed term contract to a monthly contract, it might be assigned to another user and so on. The exact logic for when a new assignment gets created is complex and evolving, therefore we recommend to only use this mart if you are confident you understand the business logic behind it. If not then we recommend instead using the marts maintained for specific processes - fct_deliveries, fct_collectoins, fct_orders, fct_contracts and fct_storage_assignments.
+
+    columns:
+      - name: collection_shipment_public_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_public_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__contract_id") }}
+
+      - name: delivery_address_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_address_id") }}
+
+      - name: delivery_shipment_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_id") }}
+
+      - name: delivery_shipment_public_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_public_id") }}
+
+      - name: id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: item_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__item_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__organization_id") }}
+
+      - name: original_rental_contract_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__original_rental_contract_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__public_id") }}
+
+      - name: public_item_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__public_item_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__rental_contract_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__user_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("stg_hofy_s3__assignments__variant_id") }}
+
+      - name: assigned_user_country_code
+        description: |
+          {{ doc("stg_hofy_s3__assignments__assigned_user_country_code") }}
+
+      - name: assigned_user_country_is_core
+        description: |
+          {{ doc("stg_hofy_s3__assignments__assigned_user_country_is_core") }}
+
+      - name: assigned_user_country_name
+        description: |
+          {{ doc("stg_hofy_s3__assignments__assigned_user_country_name") }}
+
+      - name: assigned_user_region
+        description: |
+          {{ doc("stg_hofy_s3__assignments__assigned_user_region") }}
+
+      - name: assignment_exception
+        description: |
+          {{ doc("stg_hofy_s3__assignments__assignment_exception") }}
+
+      - name: assignment_notes
+        description: |
+          {{ doc("stg_hofy_s3__assignments__assignment_notes") }}
+
+      - name: collection_shipment_booked_on
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_booked_on") }}
+
+      - name: collection_shipment_completed_on
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_completed_on") }}
+
+      - name: collection_shipment_scheduled_on
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_scheduled_on") }}
+
+      - name: collection_shipment_status
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_status") }}
+
+      - name: collection_shipment_type
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_type") }}
+
+      - name: collection_shipment_warehouse_country_in_core_country
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_warehouse_country_in_core_country") }}
+
+      - name: collection_shipment_warehouse_country_name
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_warehouse_country_name") }}
+
+      - name: collection_shipment_warehouse_country_region
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_warehouse_country_region") }}
+
+      - name: collection_shipment_warehouse_name
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_warehouse_name") }}
+
+      - name: collection_shipment_with_courier_on
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_with_courier_on") }}
+
+      - name: configuration_status
+        description: |
+          {{ doc("stg_hofy_s3__assignments__configuration_status") }}
+
+      - name: delivered_on
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivered_on") }}
+
+      - name: delivery_shipment_booked_on
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_booked_on") }}
+
+      - name: delivery_shipment_completed_on
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_completed_on") }}
+
+      - name: delivery_shipment_scheduled_on
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_scheduled_on") }}
+
+      - name: delivery_shipment_status
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_status") }}
+
+      - name: delivery_shipment_to_country_is_core
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_to_country_is_core") }}
+
+      - name: delivery_shipment_type
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_type") }}
+
+      - name: delivery_shipment_warehouse_country_in_core_country
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_warehouse_country_in_core_country") }}
+
+      - name: delivery_shipment_warehouse_country_name
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_warehouse_country_name") }}
+
+      - name: delivery_shipment_warehouse_country_region
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_warehouse_country_region") }}
+
+      - name: delivery_shipment_warehouse_name
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_warehouse_name") }}
+
+      - name: delivery_shipment_with_courier_on
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_with_courier_on") }}
+
+      - name: express_delivery_requested
+        description: |
+          {{ doc("stg_hofy_s3__assignments__express_delivery_requested") }}
+
+      - name: is_loaner
+        description: |
+          {{ doc("stg_hofy_s3__assignments__is_loaner") }}
+
+      - name: is_redistribution
+        description: |
+          {{ doc("stg_hofy_s3__assignments__is_redistribution") }}
+
+      - name: is_refurbished
+        description: |
+          {{ doc("stg_hofy_s3__assignments__is_refurbished") }}
+
+      - name: is_replacement
+        description: |
+          {{ doc("stg_hofy_s3__assignments__is_replacement") }}
+
+      - name: is_store_and_reuse
+        description: |
+          {{ doc("stg_hofy_s3__assignments__is_store_and_reuse") }}
+
+      - name: is_store_and_reuse_collection
+        description: |
+          {{ doc("stg_hofy_s3__assignments__is_store_and_reuse_collection") }}
+
+      - name: is_store_and_reuse_delivery
+        description: |
+          {{ doc("stg_hofy_s3__assignments__is_store_and_reuse_delivery") }}
+
+      - name: is_substitution
+        description: |
+          {{ doc("stg_hofy_s3__assignments__is_substitution") }}
+
+      - name: item_assignment_sequence
+        description: |
+          {{ doc("stg_hofy_s3__assignments__item_assignment_sequence") }}
+
+      - name: item_ownership
+        description: |
+          {{ doc("stg_hofy_s3__assignments__item_ownership") }}
+
+      - name: latest_delivery_on
+        description: |
+          {{ doc("stg_hofy_s3__assignments__latest_delivery_on") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("stg_hofy_s3__assignments__manufacturer_part_code") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_hofy_s3__assignments__organization_name") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("stg_hofy_s3__assignments__parent_product_category") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("stg_hofy_s3__assignments__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("stg_hofy_s3__assignments__product_category") }}
+
+      - name: product_name
+        description: |
+          {{ doc("stg_hofy_s3__assignments__product_name") }}
+
+      - name: serial_number
+        description: |
+          {{ doc("stg_hofy_s3__assignments__serial_number") }}
+
+      - name: sku
+        description: |
+          {{ doc("stg_hofy_s3__assignments__sku") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_hofy_s3__assignments__status") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("stg_hofy_s3__assignments__supplier_name") }}
+
+      - name: update_otd_reason
+        description: |
+          {{ doc("stg_hofy_s3__assignments__update_otd_reason") }}
+
+      - name: was_new_starter_delivery
+        description: |
+          {{ doc("stg_hofy_s3__assignments__was_new_starter_delivery") }}
+
+      - name: collection_shipment_created_at
+        description: |
+          {{ doc("stg_hofy_s3__assignments__collection_shipment_created_at") }}
+
+      - name: configured_at
+        description: |
+          {{ doc("stg_hofy_s3__assignments__configured_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_hofy_s3__assignments__created_at") }}
+
+      - name: delivery_pending_at
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_pending_at") }}
+
+      - name: delivery_shipment_created_at
+        description: |
+          {{ doc("stg_hofy_s3__assignments__delivery_shipment_created_at") }}
+
+      - name: employee_start_date
+        description: |
+          {{ doc("stg_hofy_s3__assignments__employee_start_date") }}
+
+      - name: status_updated_at
+        description: |
+          {{ doc("stg_hofy_s3__assignments__status_updated_at") }}
+

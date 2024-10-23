@@ -1,0 +1,206 @@
+version: 2
+
+models:
+  - name: fact_deel_it_collection_requests
+    config:
+      group: deel_it
+    description:  |
+
+      Collection requests from us or our customers. When an item needs to be collected from the user a collection request is issue. The CS team then liaise with the user to return the items, with managed escalations for missing items or non responsive end users.
+
+    columns:
+      - name: collection_shipment_id
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_id") }}
+
+      - name: collection_shipment_public_id
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_public_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_collection_requests__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: user_confirmed_address_id
+        description: |
+          {{ doc("fact_deel_it_collection_requests__user_confirmed_address_id") }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc("fact_deel_it_collection_requests__warehouse_id") }}
+
+      - name: additional_notes
+        description: |
+          {{ doc("fact_deel_it_collection_requests__additional_notes") }}
+
+      - name: can_use_drop_point
+        description: |
+          {{ doc("fact_deel_it_collection_requests__can_use_drop_point") }}
+
+      - name: collection_shipment_booked_on
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_booked_on") }}
+
+      - name: collection_shipment_class
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_class") }}
+
+      - name: collection_shipment_completed_on
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_completed_on") }}
+
+      - name: collection_shipment_courier
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_courier") }}
+
+      - name: collection_shipment_courier_reference
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_courier_reference") }}
+
+      - name: collection_shipment_scheduled_on
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_scheduled_on") }}
+
+      - name: collection_shipment_status
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_status") }}
+
+      - name: collection_shipment_with_courier_on
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_with_courier_on") }}
+
+      - name: form_link
+        description: |
+          {{ doc("fact_deel_it_collection_requests__form_link") }}
+
+      - name: form_sent_at_times
+        description: |
+          {{ doc("fact_deel_it_collection_requests__form_sent_at_times") }}
+
+      - name: form_sent_count
+        description: |
+          {{ doc("fact_deel_it_collection_requests__form_sent_count") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("fact_deel_it_collection_requests__is_main_hofy_warehouse") }}
+
+      - name: number_of_parcels_to_collect
+        description: |
+          {{ doc("fact_deel_it_collection_requests__number_of_parcels_to_collect") }}
+
+      - name: packaging_tracking_link
+        description: |
+          {{ doc("fact_deel_it_collection_requests__packaging_tracking_link") }}
+
+      - name: packaging_tracking_reference
+        description: |
+          {{ doc("fact_deel_it_collection_requests__packaging_tracking_reference") }}
+
+      - name: pickup_country_code
+        description: |
+          {{ doc("fact_deel_it_collection_requests__pickup_country_code") }}
+
+      - name: pickup_country_name
+        description: |
+          {{ doc("fact_deel_it_collection_requests__pickup_country_name") }}
+
+      - name: pickup_country_region
+        description: |
+          {{ doc("fact_deel_it_collection_requests__pickup_country_region") }}
+
+      - name: shipment_labels_status
+        description: |
+          {{ doc("fact_deel_it_collection_requests__shipment_labels_status") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_deel_it_collection_requests__status") }}
+
+      - name: user_availability
+        description: |
+          {{ doc("fact_deel_it_collection_requests__user_availability") }}
+
+      - name: user_availability_1
+        description: |
+          {{ doc("fact_deel_it_collection_requests__user_availability_1") }}
+
+      - name: user_availability_2
+        description: |
+          {{ doc("fact_deel_it_collection_requests__user_availability_2") }}
+
+      - name: user_availability_3
+        description: |
+          {{ doc("fact_deel_it_collection_requests__user_availability_3") }}
+
+      - name: user_availability_4
+        description: |
+          {{ doc("fact_deel_it_collection_requests__user_availability_4") }}
+
+      - name: user_availability_count
+        description: |
+          {{ doc("fact_deel_it_collection_requests__user_availability_count") }}
+
+      - name: warehouse_country_name
+        description: |
+          {{ doc("fact_deel_it_collection_requests__warehouse_country_name") }}
+
+      - name: warehouse_country_region
+        description: |
+          {{ doc("fact_deel_it_collection_requests__warehouse_country_region") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("fact_deel_it_collection_requests__warehouse_name") }}
+
+      - name: was_cancelled
+        description: |
+          {{ doc("fact_deel_it_collection_requests__was_cancelled") }}
+
+      - name: was_completed
+        description: |
+          {{ doc("fact_deel_it_collection_requests__was_completed") }}
+
+      - name: collection_shipment_created_at
+        description: |
+          {{ doc("fact_deel_it_collection_requests__collection_shipment_created_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_deel_it_collection_requests__created_at") }}
+
+      - name: first_active_at
+        description: |
+          {{ doc("fact_deel_it_collection_requests__first_active_at") }}
+
+      - name: first_escalated_at
+        description: |
+          {{ doc("fact_deel_it_collection_requests__first_escalated_at") }}
+
+      - name: form_first_sent_at
+        description: |
+          {{ doc("fact_deel_it_collection_requests__form_first_sent_at") }}
+
+      - name: form_last_opened_by_user_at
+        description: |
+          {{ doc("fact_deel_it_collection_requests__form_last_opened_by_user_at") }}
+
+      - name: form_last_sent_at
+        description: |
+          {{ doc("fact_deel_it_collection_requests__form_last_sent_at") }}
+
+      - name: last_cancelled_at
+        description: |
+          {{ doc("fact_deel_it_collection_requests__last_cancelled_at") }}
+
+      - name: last_completed_at
+        description: |
+          {{ doc("fact_deel_it_collection_requests__last_completed_at") }}
+
+      - name: packaging_sent_to_user_date
+        description: |
+          {{ doc("fact_deel_it_collection_requests__packaging_sent_to_user_date") }}
+

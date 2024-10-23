@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: fact_deel_it_saas_subscriptions
+    config:
+      group: deel_it
+    description:  |
+
+      Tracker for organization SaaS subscription status by month
+
+    data_tests:
+    - dbt_utils.unique_combination_of_columns:
+        combination_of_columns:
+          - organization_id
+          - date_month
+
+    columns:
+      - name: organization_id
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__organization_id") }}
+
+      - name: date_month
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__date_month") }}
+
+      - name: has_activated
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__has_activated") }}
+
+      - name: has_churned
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__has_churned") }}
+
+      - name: is_currently_churned
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__is_currently_churned") }}
+
+      - name: is_latest_date_month
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__is_latest_date_month") }}
+
+      - name: organization_size
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__organization_size") }}
+
+      - name: was_subscribed
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__was_subscribed") }}
+
+      - name: was_subscribed_prior_month
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__was_subscribed_prior_month") }}
+
+      - name: latest_activation_date
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__latest_activation_date") }}
+
+      - name: latest_churn_date
+        description: |
+          {{ doc("fact_deel_it_saas_subscriptions__latest_churn_date") }}
+

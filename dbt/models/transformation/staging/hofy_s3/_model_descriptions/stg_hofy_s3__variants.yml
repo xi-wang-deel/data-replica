@@ -1,0 +1,150 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__variants
+    config:
+      group: deel_it
+    description:  |
+
+      List of all product variants offered by Hofy. We have product categeories like laptops which break down into individual products like MacBook Air 2022 32GB, but then we further divide these into variants e.g. as before but with the UK specific keyboard. Variants are the bottom of the hierarchy and these are what customers can actually buy. They are represented by a SKU code. One SKU code could be a shelf of laptops of that spec in a warehouse. Every item we ship has a SKU code. Note that we also hold variant entries for reconditioned items and one off custom items.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_hofy_s3__variants__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_hofy_s3__variants__organization_id") }}
+
+      - name: product_id
+        description: |
+          {{ doc("stg_hofy_s3__variants__product_id") }}
+
+      - name: availability
+        description: |
+          {{ doc("stg_hofy_s3__variants__availability") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_hofy_s3__variants__is_active") }}
+
+      - name: is_commercial_catalogue
+        description: |
+          {{ doc("stg_hofy_s3__variants__is_commercial_catalogue") }}
+
+      - name: is_internal
+        description: |
+          {{ doc("stg_hofy_s3__variants__is_internal") }}
+
+      - name: is_refurbished
+        description: |
+          {{ doc("stg_hofy_s3__variants__is_refurbished") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("stg_hofy_s3__variants__manufacturer_part_code") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_hofy_s3__variants__organization_name") }}
+
+      - name: os
+        description: |
+          {{ doc("stg_hofy_s3__variants__os") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("stg_hofy_s3__variants__parent_product_category") }}
+
+      - name: price_12_months_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__price_12_months_amount") }}
+
+      - name: price_12_months_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__price_12_months_currency") }}
+
+      - name: price_24_months_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__price_24_months_amount") }}
+
+      - name: price_24_months_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__price_24_months_currency") }}
+
+      - name: price_36_months_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__price_36_months_amount") }}
+
+      - name: price_36_months_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__price_36_months_currency") }}
+
+      - name: price_6_months_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__price_6_months_amount") }}
+
+      - name: price_6_months_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__price_6_months_currency") }}
+
+      - name: price_purchase_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__price_purchase_amount") }}
+
+      - name: price_purchase_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__price_purchase_currency") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("stg_hofy_s3__variants__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("stg_hofy_s3__variants__product_category") }}
+
+      - name: product_is_active
+        description: |
+          {{ doc("stg_hofy_s3__variants__product_is_active") }}
+
+      - name: product_name
+        description: |
+          {{ doc("stg_hofy_s3__variants__product_name") }}
+
+      - name: product_tier
+        description: |
+          {{ doc("stg_hofy_s3__variants__product_tier") }}
+
+      - name: recommended_retail_price_amount
+        description: |
+          {{ doc("stg_hofy_s3__variants__recommended_retail_price_amount") }}
+
+      - name: recommended_retail_price_currency
+        description: |
+          {{ doc("stg_hofy_s3__variants__recommended_retail_price_currency") }}
+
+      - name: sku
+        description: |
+          {{ doc("stg_hofy_s3__variants__sku") }}
+
+      - name: variant_style
+        description: |
+          {{ doc("stg_hofy_s3__variants__variant_style") }}
+
+      - name: was_custom_sourced
+        description: |
+          {{ doc("stg_hofy_s3__variants__was_custom_sourced") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_hofy_s3__variants__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_hofy_s3__variants__updated_at") }}
+

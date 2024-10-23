@@ -1,0 +1,86 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__orders
+    config:
+      group: deel_it
+    description:  |
+
+      User level orders for equipment. Overlaps with requests (approved requests become orders). Mostly used for for OTIF and NECC metrics and associated analysis.
+
+    columns:
+      - name: delivery_address_id
+        description: |
+          {{ doc("stg_hofy_s3__orders__delivery_address_id") }}
+
+      - name: order_id
+        description: |
+          {{ doc("stg_hofy_s3__orders__order_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: residence_address_id
+        description: |
+          {{ doc("stg_hofy_s3__orders__residence_address_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_hofy_s3__orders__user_id") }}
+
+      - name: delivery_fee_amount
+        description: |
+          {{ doc("stg_hofy_s3__orders__delivery_fee_amount") }}
+
+      - name: delivery_fee_currency
+        description: |
+          {{ doc("stg_hofy_s3__orders__delivery_fee_currency") }}
+
+      - name: express_delivery_fee_amount
+        description: |
+          {{ doc("stg_hofy_s3__orders__express_delivery_fee_amount") }}
+
+      - name: express_delivery_fee_currency
+        description: |
+          {{ doc("stg_hofy_s3__orders__express_delivery_fee_currency") }}
+
+      - name: is_manager_order
+        description: |
+          {{ doc("stg_hofy_s3__orders__is_manager_order") }}
+
+      - name: issue_count
+        description: |
+          {{ doc("stg_hofy_s3__orders__issue_count") }}
+
+      - name: to_country_is_core
+        description: |
+          {{ doc("stg_hofy_s3__orders__to_country_is_core") }}
+
+      - name: to_country_region
+        description: |
+          {{ doc("stg_hofy_s3__orders__to_country_region") }}
+
+      - name: was_happy_order
+        description: |
+          {{ doc("stg_hofy_s3__orders__was_happy_order") }}
+
+      - name: was_nenc
+        description: |
+          {{ doc("stg_hofy_s3__orders__was_nenc") }}
+
+      - name: was_otif
+        description: |
+          {{ doc("stg_hofy_s3__orders__was_otif") }}
+
+      - name: was_request_fully_approved
+        description: |
+          {{ doc("stg_hofy_s3__orders__was_request_fully_approved") }}
+
+      - name: was_request_partially_approved
+        description: |
+          {{ doc("stg_hofy_s3__orders__was_request_partially_approved") }}
+
+      - name: ordered_at
+        description: |
+          {{ doc("stg_hofy_s3__orders__ordered_at") }}
+

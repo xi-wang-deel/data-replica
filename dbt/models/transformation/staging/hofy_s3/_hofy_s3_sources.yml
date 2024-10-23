@@ -9,6 +9,40 @@ sources:
       - name: dim_organizations
       - name: fct_bookings
       - name: rpt_acquisition_performance_by_month
+      - name: dim_items
+      - name: dim_suppliers
+      - name: dim_variants
+      - name: fct_active_catalogue_by_country_by_day
+      - name: fct_arr_contributions
+      - name: fct_assignments
+      - name: fct_collection_request_items
+      - name: fct_collection_requests
+      - name: fct_collections
+      - name: fct_contract_addons
+      - name: fct_contracts
+      - name: fct_contributions_from_services
+      - name: fct_contributions_from_equipment
+      - name: fct_daily_fixed_assets
+      - name: fct_daily_inventory
+      - name: fct_deliveries
+      - name: fct_inspections
+      - name: fct_invoice_entries
+      - name: fct_invoices
+      - name: fct_order_items
+      - name: fct_orders
+      - name: fct_product_hardware_policies
+      - name: fct_purchase_contracts
+      - name: fct_purchase_order_items
+      - name: fct_purchase_orders
+      - name: fct_rental_contracts
+      - name: fct_request_items
+      - name: fct_requests
+      - name: fct_revenue_records
+      - name: fct_saas_subscriptions
+      - name: fct_shipments
+      - name: fct_storage_assignments
+      - name: mtr_organization_new_user_equip_rate_per_month
+      - name: mtr_organization_service_uptake_by_month
     freshness:
       warn_after: { count: 24, period: hour }
 

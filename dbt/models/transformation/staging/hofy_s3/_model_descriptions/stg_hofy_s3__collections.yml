@@ -1,0 +1,239 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__collections
+    config:
+      group: deel_it
+    description:  |
+
+      Item level collections - one row per item collected. Allows us to track the outcome of each collection at the item level and query its filecycle - original contract, user, point of origin and current location.
+
+    columns:
+
+      - name: assignment_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__assignment_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: assignment_public_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__assignment_public_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__contract_id") }}
+
+      - name: hofy_warehouse_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__hofy_warehouse_id") }}
+
+      - name: item_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__item_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__organization_id") }}
+
+      - name: partner_organization_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__partner_organization_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__rental_contract_id") }}
+
+      - name: shipment_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__shipment_id") }}
+
+      - name: shipment_public_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__shipment_public_id") }}
+
+      - name: warehouse_id
+        description: |
+          {{ doc("stg_hofy_s3__collections__warehouse_id") }}
+
+      - name: assignment_exception
+        description: |
+          {{ doc("stg_hofy_s3__collections__assignment_exception") }}
+
+      - name: assignment_status
+        description: |
+          {{ doc("stg_hofy_s3__collections__assignment_status") }}
+
+      - name: collection_reason
+        description: |
+          {{ doc("stg_hofy_s3__collections__collection_reason") }}
+
+      - name: courier
+        description: |
+          {{ doc("stg_hofy_s3__collections__courier") }}
+
+      - name: courier_reference
+        description: |
+          {{ doc("stg_hofy_s3__collections__courier_reference") }}
+
+      - name: current_warehouse_bin_identifier
+        description: |
+          {{ doc("stg_hofy_s3__collections__current_warehouse_bin_identifier") }}
+
+      - name: from_country
+        description: |
+          {{ doc("stg_hofy_s3__collections__from_country") }}
+
+      - name: from_country_is_core
+        description: |
+          {{ doc("stg_hofy_s3__collections__from_country_is_core") }}
+
+      - name: from_country_name
+        description: |
+          {{ doc("stg_hofy_s3__collections__from_country_name") }}
+
+      - name: from_country_region
+        description: |
+          {{ doc("stg_hofy_s3__collections__from_country_region") }}
+
+      - name: hofy_warehouse_type
+        description: |
+          {{ doc("stg_hofy_s3__collections__hofy_warehouse_type") }}
+
+      - name: inspection_grade
+        description: |
+          {{ doc("stg_hofy_s3__collections__inspection_grade") }}
+
+      - name: inspection_status
+        description: |
+          {{ doc("stg_hofy_s3__collections__inspection_status") }}
+
+      - name: is_loaner
+        description: |
+          {{ doc("stg_hofy_s3__collections__is_loaner") }}
+
+      - name: is_main_hofy_warehouse
+        description: |
+          {{ doc("stg_hofy_s3__collections__is_main_hofy_warehouse") }}
+
+      - name: is_redistribution
+        description: |
+          {{ doc("stg_hofy_s3__collections__is_redistribution") }}
+
+      - name: is_replacement
+        description: |
+          {{ doc("stg_hofy_s3__collections__is_replacement") }}
+
+      - name: is_store_and_reuse_collection
+        description: |
+          {{ doc("stg_hofy_s3__collections__is_store_and_reuse_collection") }}
+
+      - name: is_user_offboarded
+        description: |
+          {{ doc("stg_hofy_s3__collections__is_user_offboarded") }}
+
+      - name: item_location
+        description: |
+          {{ doc("stg_hofy_s3__collections__item_location") }}
+
+      - name: item_ownership
+        description: |
+          {{ doc("stg_hofy_s3__collections__item_ownership") }}
+
+      - name: item_serial_number
+        description: |
+          {{ doc("stg_hofy_s3__collections__item_serial_number") }}
+
+      - name: item_status
+        description: |
+          {{ doc("stg_hofy_s3__collections__item_status") }}
+
+      - name: latest_item_grade_on_inspection
+        description: |
+          {{ doc("stg_hofy_s3__collections__latest_item_grade_on_inspection") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("stg_hofy_s3__collections__manufacturer_part_code") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_hofy_s3__collections__organization_name") }}
+
+      - name: partner_organization_name
+        description: |
+          {{ doc("stg_hofy_s3__collections__partner_organization_name") }}
+
+      - name: product_category
+        description: |
+          {{ doc("stg_hofy_s3__collections__product_category") }}
+
+      - name: product_name
+        description: |
+          {{ doc("stg_hofy_s3__collections__product_name") }}
+
+      - name: rental_contract_status
+        description: |
+          {{ doc("stg_hofy_s3__collections__rental_contract_status") }}
+
+      - name: rental_contract_type
+        description: |
+          {{ doc("stg_hofy_s3__collections__rental_contract_type") }}
+
+      - name: shipment_booked_on
+        description: |
+          {{ doc("stg_hofy_s3__collections__shipment_booked_on") }}
+
+      - name: shipment_class
+        description: |
+          {{ doc("stg_hofy_s3__collections__shipment_class") }}
+
+      - name: shipment_completed_on
+        description: |
+          {{ doc("stg_hofy_s3__collections__shipment_completed_on") }}
+
+      - name: shipment_created_on
+        description: |
+          {{ doc("stg_hofy_s3__collections__shipment_created_on") }}
+
+      - name: shipment_status
+        description: |
+          {{ doc("stg_hofy_s3__collections__shipment_status") }}
+
+      - name: shipment_type
+        description: |
+          {{ doc("stg_hofy_s3__collections__shipment_type") }}
+
+      - name: shipment_with_courier_on
+        description: |
+          {{ doc("stg_hofy_s3__collections__shipment_with_courier_on") }}
+
+      - name: sku
+        description: |
+          {{ doc("stg_hofy_s3__collections__sku") }}
+
+      - name: warehouse_name
+        description: |
+          {{ doc("stg_hofy_s3__collections__warehouse_name") }}
+
+      - name: inspection_completed_at
+        description: |
+          {{ doc("stg_hofy_s3__collections__inspection_completed_at") }}
+
+      - name: inspection_in_progress_at
+        description: |
+          {{ doc("stg_hofy_s3__collections__inspection_in_progress_at") }}
+
+      - name: inspection_pending_at
+        description: |
+          {{ doc("stg_hofy_s3__collections__inspection_pending_at") }}
+
+      - name: shipment_updated_date
+        description: |
+          {{ doc("stg_hofy_s3__collections__shipment_updated_date") }}
+
+      - name: user_offboarded_at
+        description: |
+          {{ doc("stg_hofy_s3__collections__user_offboarded_at") }}
+

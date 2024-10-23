@@ -1,0 +1,186 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__contract_addons
+    config:
+      group: deel_it
+    description:  |
+
+      Contract addons are addon packs that customers can buy alongside rental or purchase contracts to add enhanced services and warranty. This can include repairs, replacement on failure, loaner laptops and extended warranties. These only exist for non default options - all purchases come with 1 year warranty by default and do not generate a contract addon record. Addons are linked back to rental and purchase contracts through their respective foreign keys.
+
+    columns:
+      - name: addon_id
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__addon_id") }}
+
+      - name: billing_entity_id
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__billing_entity_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__contract_id") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__hofy_subsidiary_id") }}
+
+      - name: id
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__organization_id") }}
+
+      - name: purchase_contract_id
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__purchase_contract_id") }}
+
+      - name: rental_contract_id
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__rental_contract_id") }}
+
+      - name: active_on
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__active_on") }}
+
+      - name: addon_name
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__addon_name") }}
+
+      - name: addon_type
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__addon_type") }}
+
+      - name: billing_entity_name
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__billing_entity_name") }}
+
+      - name: country_code
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__country_code") }}
+
+      - name: country_name
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__country_name") }}
+
+      - name: custom_discount
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__custom_discount") }}
+
+      - name: custom_discount_value_amount
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__custom_discount_value_amount") }}
+
+      - name: duration
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__duration") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__hofy_subsidiary_name") }}
+
+      - name: initial_duration
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__initial_duration") }}
+
+      - name: is_core
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__is_core") }}
+
+      - name: is_loaner_addon
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__is_loaner_addon") }}
+
+      - name: is_premium
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__is_premium") }}
+
+      - name: list_price
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__list_price") }}
+
+      - name: monthly_price_amount
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__monthly_price_amount") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__organization_name") }}
+
+      - name: payment_schema
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__payment_schema") }}
+
+      - name: payment_schema_discount
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__payment_schema_discount") }}
+
+      - name: price_currency
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__price_currency") }}
+
+      - name: region
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__region") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__status") }}
+
+      - name: tcv
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__tcv") }}
+
+      - name: total_contract_current_value_amount
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__total_contract_current_value_amount") }}
+
+      - name: total_contract_current_value_currency
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__total_contract_current_value_currency") }}
+
+      - name: total_contract_current_value_gbp
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__total_contract_current_value_gbp") }}
+
+      - name: total_contract_current_value_usd
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__total_contract_current_value_usd") }}
+
+      - name: total_contract_initial_value_amount
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__total_contract_initial_value_amount") }}
+
+      - name: total_contract_initial_value_currency
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__total_contract_initial_value_currency") }}
+
+      - name: total_contract_initial_value_gbp
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__total_contract_initial_value_gbp") }}
+
+      - name: total_contract_initial_value_usd
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__total_contract_initial_value_usd") }}
+
+      - name: total_discount
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__total_discount") }}
+
+      - name: billing_end_date
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__billing_end_date") }}
+
+      - name: billing_start_date
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__billing_start_date") }}
+
+      - name: created_date
+        description: |
+          {{ doc("stg_hofy_s3__contract_addons__created_date") }}
+

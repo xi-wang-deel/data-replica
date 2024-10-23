@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: fact_deel_it_product_hardware_policies
+    config:
+      group: deel_it
+    description:  |
+
+      Indicates current customer organization settings for product hardware policies such as default end of contract options. Organizations can specify org wide settings and them specific overrides down to which individual products people in each team can order from the catalogue.
+
+    columns:
+      - name: hardware_policy_id
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__hardware_policy_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: organization_id
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__organization_id") }}
+
+      - name: product_id
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__product_id") }}
+
+      - name: hardware_policy_name
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__hardware_policy_name") }}
+
+      - name: is_refurbished
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__is_refurbished") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__organization_name") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__parent_product_category") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__product_brand") }}
+
+      - name: product_category
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__product_category") }}
+
+      - name: product_name
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__product_name") }}
+
+      - name: product_tier
+        description: |
+          {{ doc("fact_deel_it_product_hardware_policies__product_tier") }}
+

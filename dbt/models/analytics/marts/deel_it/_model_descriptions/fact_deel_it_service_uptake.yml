@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: fact_deel_it_service_uptake
+    config:
+      group: deel_it
+    description:  |
+
+      Metric table to compute 2024Q4 OKR. To be deprecated once Deel IT platform source tables migrated.
+
+    columns:
+      - name: avg_service_uptake
+        description: |
+          {{ doc("fact_deel_it_service_uptake__avg_service_uptake") }}
+
+      - name: date_month
+        description: |
+          {{ doc("fact_deel_it_service_uptake__date_month") }}
+        data_tests:
+          - not_null
+          - unique

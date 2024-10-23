@@ -10,7 +10,7 @@ models:
 
       Slack Channel ID: C07GASGF128
 
-      Total TCV booked or invoice per day per organization
+      Bookings for Deel IT. A booking is a binding commitment from a customer that will result in revenue to be recognised either now or at a later date. It might be an equipment rental, purchase, lifecycle service or software subscription. They are built from specific events like contracts where possible, or inferred from invoice entries where not.
 
     columns:
 

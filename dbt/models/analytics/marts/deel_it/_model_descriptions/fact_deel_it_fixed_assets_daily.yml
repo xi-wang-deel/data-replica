@@ -1,0 +1,125 @@
+version: 2
+
+models:
+  - name: fact_deel_it_fixed_assets_daily
+    config:
+      group: deel_it
+    description:  |
+
+      Daily view of Deel IT's fixed assets. These are all the assets that Deel IT owns, irrespective of where they are. We attribute them to our three business entities (UK, US, EU) and store their initial value (typically what we paid to buy them) and what we state their current value to be based on depreciation curves computed in the platform backend and posted to Netsuite.
+
+    data_tests:
+    - dbt_utils.unique_combination_of_columns:
+        combination_of_columns:
+          - id
+          - date_day
+
+    columns:
+      - name: fixed_asset_id
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__fixed_asset_id") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__hofy_subsidiary_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__id") }}
+        data_tests:
+          - not_null
+
+      - name: item_id
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__item_id") }}
+
+      - name: date_day
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__date_day") }}
+        data_tests:
+          - not_null
+
+      - name: fixed_asset_type
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__fixed_asset_type") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__hofy_subsidiary_name") }}
+
+      - name: initial_cost_amount
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__initial_cost_amount") }}
+
+      - name: initial_cost_amount_gbp
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__initial_cost_amount_gbp") }}
+
+      - name: initial_cost_currency
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__initial_cost_currency") }}
+
+      - name: is_item_currently_with_user
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__is_item_currently_with_user") }}
+
+      - name: is_last_day_of_month
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__is_last_day_of_month") }}
+
+      - name: item_current_location_country_code
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__item_current_location_country_code") }}
+
+      - name: item_current_location_state_name
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__item_current_location_state_name") }}
+
+      - name: last_delivered_on
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__last_delivered_on") }}
+
+      - name: net_book_value_amount
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__net_book_value_amount") }}
+
+      - name: net_book_value_amount_gbp
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__net_book_value_amount_gbp") }}
+
+      - name: net_book_value_currency
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__net_book_value_currency") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__parent_product_category") }}
+
+      - name: product_brand_top_20
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__product_brand_top_20") }}
+
+      - name: value_at_activation_amount
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__value_at_activation_amount") }}
+
+      - name: value_at_activation_amount_gbp
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__value_at_activation_amount_gbp") }}
+
+      - name: value_at_activation_currency
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__value_at_activation_currency") }}
+
+      - name: calculated_at
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__calculated_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__created_at") }}
+
+      - name: disposed_at
+        description: |
+          {{ doc("fact_deel_it_fixed_assets_daily__disposed_at") }}
+

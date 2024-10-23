@@ -27,7 +27,7 @@
 
     {% set md_doc_string = table_name ~ '__' ~ column.name | lower %}
     {% do model_docs.append('{% docs ' ~ md_doc_string ~ ' %}') %}
-    {% do model_docs.append('"' ~ column_desc_dict.get(column.name | lower,'') ~ '"') %}
+    {% do model_docs.append(column_desc_dict.get(column.name | lower,'')) %}
     {%- do model_docs.append('{% enddocs %}' ~ '\n') %}
 
 
@@ -40,87 +40,74 @@
     {% do return(model_docs) %}
 {% endmacro %}
 
-{% macro generate_model_yaml(model_name, upstream_descriptions=False, vertical=None) %}
+{% macro generate_model_yaml(model_name, upstream_descriptions=False, group_name=None) %}
 
-{% set model_yaml=[] %}
-{% set model_markdown=[] %}
+    {% set model_yaml=[] %}
+    {% set model_markdown=[] %}
 
-{% set column_desc_dict =  codegen.build_dict_column_descriptions(model_name) if upstream_descriptions else {} %}
+    {% set column_desc_dict =  codegen.build_dict_column_descriptions(model_name) if upstream_descriptions else {} %}
 
-{% set verticals_dict = {
-    "Deel HR, Engage & Onboarding": "C05B5SLE8CX",
-    "Connectivity & Fintech": "C05BE04PLTF",
-    "Payroll": "C05BGTUMZ9Q",
-    "EOR": "C05C6K760TA",
-    "Contractors": "C0609TD9C6N",
-    "GTM Analytics": "C04SEHYPA85",
-    "GTM Tracking": "C05BNFY5JBW"
-} %}
+    {% do model_yaml.append('\n') %}
+    {% do model_yaml.append('version: 2\n') %}
+    {% do model_yaml.append('models:') %}
+    {% do model_yaml.append('  - name: ' ~ model_name | lower) %}
+    {% do model_yaml.append('    config:') %}
+    {% do model_yaml.append('      group: ' ~ group_name | lower) %}
+    {% do model_yaml.append('    description:  |\n') %}
+    {% do model_yaml.append('      Table description\n') %}
+    {% do model_yaml.append('    columns:') %}
 
-{% set vertical_id = verticals_dict.get(vertical, "None") %}
+    {% do model_markdown.append('# ' ~ model_name ~ '\n') %}
 
-{% do model_yaml.append('\n') %}
-{% do model_yaml.append('  - name: ' ~ model_name | lower) %}
-{% do model_yaml.append('    description:  |
-        Data Owner: First Last, ' ~ vertical ~ '
-        Slack Channel ID: ' ~ vertical_id ~ '
-        Dev Owner: None
+    {% set relation=ref(model_name) %}
+    {%- set columns = adapter.get_columns_in_relation(relation) -%}
+
+    {% set id_columns = [] %}
+    {% set date_columns = [] %}
+    {% set other_columns = [] %}
+    {% set fivetran_columns = [] %}
+    {% for column in columns %}
+        {% if column.name.lower().endswith('_id') or column.name.lower().endswith('id')%}
+            {% do id_columns.append(column) %}
+        {% elif column.name.lower().endswith('_date') or column.name.lower().endswith('_at') %}
+            {% do date_columns.append(column) %}
+        {% elif column.name.lower().startswith('_') %}
+            {% do fivetran_columns.append(column) %}
+        {% else %}
+            {% do other_columns.append(column) %}
+        {% endif %}
+    {% endfor %}
+
+    {% set id_columns = id_columns | sort(attribute='name') %}
+    {% set date_columns = date_columns | sort(attribute='name') %}
+    {% set other_columns = other_columns | sort(attribute='name') %}
+    {% set fivetran_columns = fivetran_columns | sort(attribute='name') %}
+
+    {% set updated_columns = id_columns + other_columns + date_columns + fivetran_columns %}
+
+    {% for column in updated_columns %}
+        {% set model_yaml = generate_column_yaml(column, model_yaml, model_name) %}
+    {% endfor %}
+
+    {% for column in updated_columns %}
+        {% set model_markdown = generate_column_docs(column, model_markdown, column_desc_dict, model_name) %}
+    {% endfor %}
+
+    {% if execute %}
+
+        {% set joined_yaml = model_yaml | join('\n') %}
+        {% set joined_docs = model_markdown | join('\n') %}
         
-        Table description 
-') %}
-{% do model_yaml.append('    columns:') %}
+        {{ log(joined_yaml, info=True) }}
+        {{ log(joined_docs, info=True) }}
+        
+        {% do return(joined_docs)%}
+        
+        {% do return({
+            'yaml': joined_yaml,
+            'docs': joined_docs
+        }) %}
 
-{% do model_markdown.append('# ' ~ model_name ~ '\n') %}
-
-{% set relation=ref(model_name) %}
-{%- set columns = adapter.get_columns_in_relation(relation) -%}
-
-{% set id_columns = [] %}
-{% set date_columns = [] %}
-{% set other_columns = [] %}
-{% set fivetran_columns = [] %}
-{% for column in columns %}
-    {% if column.name.lower().endswith('_id') or column.name.lower().endswith('id')%}
-        {% do id_columns.append(column) %}
-    {% elif column.name.lower().endswith('_date') or column.name.lower().endswith('_at') %}
-        {% do date_columns.append(column) %}
-    {% elif column.name.lower().startswith('_') %}
-        {% do fivetran_columns.append(column) %}
-    {% else %}
-        {% do other_columns.append(column) %}
     {% endif %}
-{% endfor %}
-
-{% set id_columns = id_columns | sort(attribute='name') %}
-{% set date_columns = date_columns | sort(attribute='name') %}
-{% set other_columns = other_columns | sort(attribute='name') %}
-{% set fivetran_columns = fivetran_columns | sort(attribute='name') %}
-
-{% set updated_columns = id_columns + other_columns + date_columns + fivetran_columns %}
-
-{% for column in updated_columns %}
-    {% set model_yaml = generate_column_yaml(column, model_yaml, model_name) %}
-{% endfor %}
-
-{% for column in updated_columns %}
-    {% set model_markdown = generate_column_docs(column, model_markdown, column_desc_dict, model_name) %}
-{% endfor %}
-
-{% if execute %}
-
-    {% set joined_yaml = model_yaml | join('\n') %}
-    {% set joined_docs = model_markdown | join('\n') %}
-    
-    {{ log(joined_yaml, info=True) }}
-    {{ log(joined_docs, info=True) }}
-    
-    {% do return(joined_docs)%}
-    
-    {% do return({
-        'yaml': joined_yaml,
-        'docs': joined_docs
-    }) %}
-
-{% endif %}
 
 {% endmacro %}

@@ -1,0 +1,114 @@
+version: 2
+
+models:
+  - name: fact_deel_it_inspections
+    config:
+      group: deel_it
+    description:  |
+
+      Records of item inspections. We inspect items when they are returned to us, typically at the end of rentals. The main information we get is the item grade which tells us about if it can be reused, if it needs repair before being reused, if it needs to be disposed of and if so how much revenue we might get from a reseller. This table is mainly used by the fulfilment team.
+
+    columns:
+      - name: assignment_id
+        description: |
+          {{ doc("fact_deel_it_inspections__assignment_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_inspections__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: item_id
+        description: |
+          {{ doc("fact_deel_it_inspections__item_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("fact_deel_it_inspections__public_id") }}
+
+      - name: activation_lock_removal_status
+        description: |
+          {{ doc("fact_deel_it_inspections__activation_lock_removal_status") }}
+
+      - name: damage_note
+        description: |
+          {{ doc("fact_deel_it_inspections__damage_note") }}
+
+      - name: damaged_parts
+        description: |
+          {{ doc("fact_deel_it_inspections__damaged_parts") }}
+
+      - name: damaged_parts_note
+        description: |
+          {{ doc("fact_deel_it_inspections__damaged_parts_note") }}
+
+      - name: device_check_status
+        description: |
+          {{ doc("fact_deel_it_inspections__device_check_status") }}
+
+      - name: grade
+        description: |
+          {{ doc("fact_deel_it_inspections__grade") }}
+
+      - name: is_latest_item_grading
+        description: |
+          {{ doc("fact_deel_it_inspections__is_latest_item_grading") }}
+
+      - name: is_missing_original_packaging
+        description: |
+          {{ doc("fact_deel_it_inspections__is_missing_original_packaging") }}
+
+      - name: missing_parts
+        description: |
+          {{ doc("fact_deel_it_inspections__missing_parts") }}
+
+      - name: missing_parts_note
+        description: |
+          {{ doc("fact_deel_it_inspections__missing_parts_note") }}
+
+      - name: org_mdm_removal_status
+        description: |
+          {{ doc("fact_deel_it_inspections__org_mdm_removal_status") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_deel_it_inspections__status") }}
+
+      - name: user_account_removal_status
+        description: |
+          {{ doc("fact_deel_it_inspections__user_account_removal_status") }}
+
+      - name: activation_lock_removal_status_updated_at
+        description: |
+          {{ doc("fact_deel_it_inspections__activation_lock_removal_status_updated_at") }}
+
+      - name: completed_at
+        description: |
+          {{ doc("fact_deel_it_inspections__completed_at") }}
+
+      - name: device_check_status_updated_at
+        description: |
+          {{ doc("fact_deel_it_inspections__device_check_status_updated_at") }}
+
+      - name: in_progress_at
+        description: |
+          {{ doc("fact_deel_it_inspections__in_progress_at") }}
+
+      - name: org_mdm_removal_status_updated_at
+        description: |
+          {{ doc("fact_deel_it_inspections__org_mdm_removal_status_updated_at") }}
+
+      - name: pending_at
+        description: |
+          {{ doc("fact_deel_it_inspections__pending_at") }}
+
+      - name: status_updated_at
+        description: |
+          {{ doc("fact_deel_it_inspections__status_updated_at") }}
+
+      - name: user_account_removal_status_updated_at
+        description: |
+          {{ doc("fact_deel_it_inspections__user_account_removal_status_updated_at") }}
+

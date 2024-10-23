@@ -1,0 +1,66 @@
+version: 2
+
+models:
+  - name: stg_hofy_s3__suppliers
+    config:
+      group: deel_it
+    description:  |
+
+      Master list of all Deel ITs suppliers including where they operate, their credit and payment terms.
+
+    columns:
+      - name: id
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: allowed_currencies
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__allowed_currencies") }}
+
+      - name: countries
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__countries") }}
+
+      - name: credit_limit_amount
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__credit_limit_amount") }}
+
+      - name: legal_name
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__legal_name") }}
+
+      - name: payment_term
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__payment_term") }}
+
+      - name: primary_currency
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__primary_currency") }}
+
+      - name: supplier_billing_country_code
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__supplier_billing_country_code") }}
+
+      - name: supplier_billing_country_name
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__supplier_billing_country_name") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__supplier_name") }}
+
+      - name: supplier_type
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__supplier_type") }}
+
+      - name: unlimited_credit
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__unlimited_credit") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_hofy_s3__suppliers__created_at") }}
+

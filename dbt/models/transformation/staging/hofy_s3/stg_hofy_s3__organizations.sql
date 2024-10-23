@@ -22,7 +22,7 @@ test on the organization_id field.
   config(
     materialized = 'view',
     schema = 'hofy_s3',
-    tags = ['hofy', 'daily']
+    tags = ['hofy']
   )
 }}
 

@@ -1,0 +1,369 @@
+version: 2
+
+models:
+  - name: fact_deel_it_items
+    config:
+      group: deel_it
+    description:  |
+
+      Mart of every physical item that Deel IT platform knows about, whether it was procured by us or procured by someone else, whether we own it or someone else does. Tells us about where the item is, where it cam from, what contract it's currently on and meta data about the item itself.
+
+    columns:
+      - name: assigned_organization_id
+        description: |
+          {{ doc("fact_deel_it_items__assigned_organization_id") }}
+
+      - name: assigned_user_id
+        description: |
+          {{ doc("fact_deel_it_items__assigned_user_id") }}
+
+      - name: assigned_warehouse_id
+        description: |
+          {{ doc("fact_deel_it_items__assigned_warehouse_id") }}
+
+      - name: hofy_subsidiary_id
+        description: |
+          {{ doc("fact_deel_it_items__hofy_subsidiary_id") }}
+
+      - name: id
+        description: |
+          {{ doc("fact_deel_it_items__id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: initial_warehouse_id
+        description: |
+          {{ doc("fact_deel_it_items__initial_warehouse_id") }}
+
+      - name: latest_active_contract_id
+        description: |
+          {{ doc("fact_deel_it_items__latest_active_contract_id") }}
+
+      - name: latest_contract_id
+        description: |
+          {{ doc("fact_deel_it_items__latest_contract_id") }}
+
+      - name: procured_by_hofy_subsidiary_id
+        description: |
+          {{ doc("fact_deel_it_items__procured_by_hofy_subsidiary_id") }}
+
+      - name: procured_to_warehouse_id
+        description: |
+          {{ doc("fact_deel_it_items__procured_to_warehouse_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("fact_deel_it_items__public_id") }}
+
+      - name: purchase_order_item_id
+        description: |
+          {{ doc("fact_deel_it_items__purchase_order_item_id") }}
+
+      - name: supplier_id
+        description: |
+          {{ doc("fact_deel_it_items__supplier_id") }}
+
+      - name: variant_id
+        description: |
+          {{ doc("fact_deel_it_items__variant_id") }}
+
+      - name: assigned_hofy_warehouse_bin_identifier
+        description: |
+          {{ doc("fact_deel_it_items__assigned_hofy_warehouse_bin_identifier") }}
+
+      - name: assigned_organization_name
+        description: |
+          {{ doc("fact_deel_it_items__assigned_organization_name") }}
+
+      - name: assigned_user_country_code
+        description: |
+          {{ doc("fact_deel_it_items__assigned_user_country_code") }}
+
+      - name: assigned_user_country_is_core
+        description: |
+          {{ doc("fact_deel_it_items__assigned_user_country_is_core") }}
+
+      - name: assigned_user_country_name
+        description: |
+          {{ doc("fact_deel_it_items__assigned_user_country_name") }}
+
+      - name: assigned_user_region
+        description: |
+          {{ doc("fact_deel_it_items__assigned_user_region") }}
+
+      - name: assigned_warehouse_country_code
+        description: |
+          {{ doc("fact_deel_it_items__assigned_warehouse_country_code") }}
+
+      - name: assigned_warehouse_country_name
+        description: |
+          {{ doc("fact_deel_it_items__assigned_warehouse_country_name") }}
+
+      - name: assigned_warehouse_is_in_core_country
+        description: |
+          {{ doc("fact_deel_it_items__assigned_warehouse_is_in_core_country") }}
+
+      - name: assigned_warehouse_name
+        description: |
+          {{ doc("fact_deel_it_items__assigned_warehouse_name") }}
+
+      - name: assigned_warehouse_type
+        description: |
+          {{ doc("fact_deel_it_items__assigned_warehouse_type") }}
+
+      - name: barcodes
+        description: |
+          {{ doc("fact_deel_it_items__barcodes") }}
+
+      - name: clearance_quote_amount
+        description: |
+          {{ doc("fact_deel_it_items__clearance_quote_amount") }}
+
+      - name: clearance_quote_currency
+        description: |
+          {{ doc("fact_deel_it_items__clearance_quote_currency") }}
+
+      - name: clearance_value_amount
+        description: |
+          {{ doc("fact_deel_it_items__clearance_value_amount") }}
+
+      - name: clearance_value_currency
+        description: |
+          {{ doc("fact_deel_it_items__clearance_value_currency") }}
+
+      - name: current_item_grade
+        description: |
+          {{ doc("fact_deel_it_items__current_item_grade") }}
+
+      - name: hofy_subsidiary_located_in
+        description: |
+          {{ doc("fact_deel_it_items__hofy_subsidiary_located_in") }}
+
+      - name: hofy_subsidiary_name
+        description: |
+          {{ doc("fact_deel_it_items__hofy_subsidiary_name") }}
+
+      - name: initial_warehouse_name
+        description: |
+          {{ doc("fact_deel_it_items__initial_warehouse_name") }}
+
+      - name: is_at_hofy_warehouse
+        description: |
+          {{ doc("fact_deel_it_items__is_at_hofy_warehouse") }}
+
+      - name: is_at_main_hofy_warehouse
+        description: |
+          {{ doc("fact_deel_it_items__is_at_main_hofy_warehouse") }}
+
+      - name: is_at_warehouse
+        description: |
+          {{ doc("fact_deel_it_items__is_at_warehouse") }}
+
+      - name: is_dropship
+        description: |
+          {{ doc("fact_deel_it_items__is_dropship") }}
+
+      - name: is_latest_rental_contract_ended
+        description: |
+          {{ doc("fact_deel_it_items__is_latest_rental_contract_ended") }}
+
+      - name: is_on_active_contract
+        description: |
+          {{ doc("fact_deel_it_items__is_on_active_contract") }}
+
+      - name: item_location
+        description: |
+          {{ doc("fact_deel_it_items__item_location") }}
+
+      - name: last_delivered_on
+        description: |
+          {{ doc("fact_deel_it_items__last_delivered_on") }}
+
+      - name: last_delivered_to_country_code
+        description: |
+          {{ doc("fact_deel_it_items__last_delivered_to_country_code") }}
+
+      - name: last_delivered_to_country_state
+        description: |
+          {{ doc("fact_deel_it_items__last_delivered_to_country_state") }}
+
+      - name: latest_active_contract_type
+        description: |
+          {{ doc("fact_deel_it_items__latest_active_contract_type") }}
+
+      - name: latest_contract_type
+        description: |
+          {{ doc("fact_deel_it_items__latest_contract_type") }}
+
+      - name: latest_inspection_activation_lock_removal_status
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_activation_lock_removal_status") }}
+
+      - name: latest_inspection_damage_note
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_damage_note") }}
+
+      - name: latest_inspection_damanged_parts
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_damanged_parts") }}
+
+      - name: latest_inspection_damanged_parts_note
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_damanged_parts_note") }}
+
+      - name: latest_inspection_device_check_status
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_device_check_status") }}
+
+      - name: latest_inspection_is_missing_original_packaging
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_is_missing_original_packaging") }}
+
+      - name: latest_inspection_item_grade
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_item_grade") }}
+
+      - name: latest_inspection_missing_parts
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_missing_parts") }}
+
+      - name: latest_inspection_missing_parts_note
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_missing_parts_note") }}
+
+      - name: latest_inspection_org_mdm_removal_status
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_org_mdm_removal_status") }}
+
+      - name: latest_inspection_user_account_removal_status
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_user_account_removal_status") }}
+
+      - name: manufacturer_part_code
+        description: |
+          {{ doc("fact_deel_it_items__manufacturer_part_code") }}
+
+      - name: origin
+        description: |
+          {{ doc("fact_deel_it_items__origin") }}
+
+      - name: ownership
+        description: |
+          {{ doc("fact_deel_it_items__ownership") }}
+
+      - name: parent_product_category
+        description: |
+          {{ doc("fact_deel_it_items__parent_product_category") }}
+
+      - name: procured_by_hofy_subsidiary_name
+        description: |
+          {{ doc("fact_deel_it_items__procured_by_hofy_subsidiary_name") }}
+
+      - name: procured_to_warehouse_name
+        description: |
+          {{ doc("fact_deel_it_items__procured_to_warehouse_name") }}
+
+      - name: product_brand
+        description: |
+          {{ doc("fact_deel_it_items__product_brand") }}
+
+      - name: product_brand_top_20
+        description: |
+          {{ doc("fact_deel_it_items__product_brand_top_20") }}
+
+      - name: product_category
+        description: |
+          {{ doc("fact_deel_it_items__product_category") }}
+
+      - name: product_name
+        description: |
+          {{ doc("fact_deel_it_items__product_name") }}
+
+      - name: received_on
+        description: |
+          {{ doc("fact_deel_it_items__received_on") }}
+
+      - name: serial_number
+        description: |
+          {{ doc("fact_deel_it_items__serial_number") }}
+
+      - name: sku
+        description: |
+          {{ doc("fact_deel_it_items__sku") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_deel_it_items__status") }}
+
+      - name: supplier_name
+        description: |
+          {{ doc("fact_deel_it_items__supplier_name") }}
+
+      - name: supplier_name_top_20
+        description: |
+          {{ doc("fact_deel_it_items__supplier_name_top_20") }}
+
+      - name: uploaded_by
+        description: |
+          {{ doc("fact_deel_it_items__uploaded_by") }}
+
+      - name: usable_in_store_and_reuse
+        description: |
+          {{ doc("fact_deel_it_items__usable_in_store_and_reuse") }}
+
+      - name: valuation_current_value_amount
+        description: |
+          {{ doc("fact_deel_it_items__valuation_current_value_amount") }}
+
+      - name: valuation_current_value_amount_gbp
+        description: |
+          {{ doc("fact_deel_it_items__valuation_current_value_amount_gbp") }}
+
+      - name: valuation_current_value_currency
+        description: |
+          {{ doc("fact_deel_it_items__valuation_current_value_currency") }}
+
+      - name: valuation_initial_cost_amount
+        description: |
+          {{ doc("fact_deel_it_items__valuation_initial_cost_amount") }}
+
+      - name: valuation_initial_cost_amount_gbp
+        description: |
+          {{ doc("fact_deel_it_items__valuation_initial_cost_amount_gbp") }}
+
+      - name: valuation_initial_cost_currency
+        description: |
+          {{ doc("fact_deel_it_items__valuation_initial_cost_currency") }}
+
+      - name: valuation_initial_cost_source
+        description: |
+          {{ doc("fact_deel_it_items__valuation_initial_cost_source") }}
+
+      - name: created_at
+        description: |
+          {{ doc("fact_deel_it_items__created_at") }}
+
+      - name: latest_inspection_activation_lock_removal_status_updated_at
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_activation_lock_removal_status_updated_at") }}
+
+      - name: latest_inspection_device_check_status_updated_at
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_device_check_status_updated_at") }}
+
+      - name: latest_inspection_org_mdm_removal_status_updated_at
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_org_mdm_removal_status_updated_at") }}
+
+      - name: latest_inspection_user_account_removal_status_updated_at
+        description: |
+          {{ doc("fact_deel_it_items__latest_inspection_user_account_removal_status_updated_at") }}
+
+      - name: purchased_at
+        description: |
+          {{ doc("fact_deel_it_items__purchased_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("fact_deel_it_items__updated_at") }}

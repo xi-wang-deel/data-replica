@@ -10,7 +10,7 @@ models:
 
       Slack Channel ID: C07GASGF128
 
-      Precomputed report of legacy Hofy customer acquisition by channel
+      Precomputed report of legacy Hofy customer acquisition by channel that includes historic data from Hofys legacy salesforce instance. This allows us to compare sales function performance across the transition period.
 
     columns:
 
