@@ -560,6 +560,20 @@ view: dim_profile {
     group_label: "Client dimensions"
   }
 
+  dimension: count_ic_mass_work_uploads {
+    type: number
+    sql: ${TABLE}.count_ic_mass_work_uploads ;;
+    description: "Number of csv uploads made by the client for mass work statement upload feature"
+    group_label: "Client dimensions"
+  }
+
+  dimension: count_ic_mass_work_uploads_with_errors {
+    type: number
+    sql: ${TABLE}.count_ic_mass_work_uploads_with_errors ;;
+    description: "Number of csv uploads that returned errors after upload that is made by the client for mass work statement upload feature."
+    group_label: "Client dimensions"
+  }
+
   dimension_group: cdd1_approval_date {
     type: time
     timeframes: [
