@@ -2427,6 +2427,26 @@ dimension_group: sla_starting_timer{
 
   }
 
+  dimension: deel_payroll_product_area {
+    type: string
+    sql: ${TABLE}.customfield_16649_deel_payroll_product_area ;;
+    description: "OSHD Service Desk: Deel Payroll Product Area -
+    label: Deel Payroll Product Area -
+    Source: JIRA  -customfield_16649 -
+    Business Owner: ."
+
+  }
+
+  dimension: deel_payroll_product_line {
+    type: string
+    sql: ${TABLE}.customfield_16672_deel_payroll_product_line ;;
+    description: "OSHD Service Desk: Deel Payroll Product Line -
+    label: Deel Payroll Product Line -
+    Source: JIRA  -customfield_16672 -
+    Business Owner: ."
+
+  }
+
   dimension: global_payroll_area {
     type: string
     sql: ${TABLE}.global_payroll_area ;;
