@@ -2003,7 +2003,8 @@ explore: wallets {
       dim_contracts.worker_profile_id,
       dim_contracts.count,
       dim_contracts.worker_email,
-      dim_contracts.worker_kyc]
+      dim_contracts.worker_kyc,
+      dim_contracts.client_legal_entity_id]
     relationship: one_to_many
   }
 
