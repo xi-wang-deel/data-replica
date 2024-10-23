@@ -50,6 +50,9 @@ models:
       - name: is_invoice_synced_within_first_week_since_created
         description: '{{ doc("fact_integrations__is_invoice_synced_within_first_week_since_created") }}'
 
+      - name: is_invoice_synced_within_first_month_since_created
+        description: '{{ doc("fact_integrations__is_invoice_synced_within_first_month_since_created") }}'
+
       - name: integration_created_at
         description: '{{ doc("common_fields__created_at") }}'
 

@@ -61,6 +61,8 @@ final as (
         iff(gp_legal_entities.integration_id is not null, true, false) as is_gp_synced,
         iff(first_invoice.first_invoice_synced_at <= integrations.integration_created_at + interval '1 week', true, false)
             as is_invoice_synced_within_first_week_since_created,
+        iff(first_invoice.first_invoice_synced_at <= integrations.integration_created_at + interval '1 month', true, false)
+            as is_invoice_synced_within_first_month_since_created,
 
         -- Timestamps
         integrations.integration_created_at,
