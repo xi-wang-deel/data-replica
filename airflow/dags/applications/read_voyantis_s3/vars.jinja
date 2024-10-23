@@ -1,0 +1,9 @@
+{% set warehouse_ = "loading" | default("placeholder") %}
+{% set role_ = "loader" | default("placeholder") %}
+{% set run_id = run_id | default("placeholder") %}
+{% set dt_format = "%Y-%m-%d" | default("placeholder") %}
+
+{% set stage_ = "raw.api.s3_import_voyantis" | default("placeholder") %}
+{% set url_ = "s3://deel-data/staging/voyantis/" | default("placeholder") %}
+
+{% set voyantis_predictions = "raw.api.t_voyantis_predictions" | default("placeholder") %}
