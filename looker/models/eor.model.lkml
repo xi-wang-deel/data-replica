@@ -1,32 +1,68 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_contracts/base/contract_personal_information.view.lkml"
-include: "../views/dbt_deel_employment/*.view.lkml"
+
+# Source schema includes
+
 include: "../views/dbt_eor/*.view.lkml"
 include: "../views/dbt_eor/*/*.view.lkml"
-include: "../views/dbt_finance/*/*.view.lkml"
-include: "../views/dbt_mobility/*.view.lkml"
-include: "../views/dbt_mobility/*/*.view.lkml"
-include: "../views/dbt_sales/*.view.lkml"
-include: "../models/eor.model.lkml"
-include: "../views/dbt_treasury/*/*.view.lkml"
-include: "../views/dbt_payments/*.view.lkml"
-include: "../views/dbt_product/*.view.lkml"
-include: "../views/dbt_revenue/*.view.lkml"
-include: "../views/dbt_payroll/*/*/*.view.lkml"
-include: "../views/dbt_simplesat/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt/dim_country.view.lkml"
+
+include: "../views/dbt_admin/master_country_teams.view.lkml"
+include: "../views/dbt_admin/fact_profile_notes.view.lkml"
+
+
+include: "../views/dbt_contracts/base/contract_personal_information.view.lkml"
+include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+
+include: "../views/dbt_deel_employment/payroll_settings_and_schedules.view.lkml"
+include: "../views/dbt_deel_employment/fact_payroll_cycles.view.lkml"
+
 include: "../views/dbt_deel_hr/time_off_requests.view.lkml"
 include: "../views/dbt_deel_hr/time_off_policies.view.lkml"
+
+include: "../views/dbt_finance/*/*contract_deposits.view.lkml"
+
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
-include: "../views/dbt_marketing/*/*.view.lkml"
-include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
-include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
+include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+
+include: "../views/dbt_mobility/fact_mobility_contract_documents.view.lkml"
+include: "../views/dbt_mobility/*/*dim_mobility_document_types.view.lkml"
+
+include: "../views/dbt_postgres_rds/dim_employee_bank_info.view.lkml"
+include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_team.view.lkml"
+include: "../views/dbt_postgres_rds/dim_user.view.lkml"
+include: "../views/dbt_postgres_rds/fact_contract_statuses_history.view.lkml"
+include: "../views/dbt_postgres_rds/fact_hourly_report.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoices_payment_cycles.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoice_payments_transactions.view.lkml"
+include: "../views/dbt_postgres_rds/fact_payment_cycle.view.lkml"
+
+include: "../views/dbt_revenue/fact_eor_benefit_revenues.view.lkml"
+
+include: "../views/dbt_simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
+
+include: "../views/dbt_treasury/*/*fact_treasury_reconciliations.view.lkml"
+
+include: "../views/dbt_payments/fact_payment_transactions.view.lkml"
+
+include: "../views/dbt_payroll/global_payroll/*/*dim_gp_employments.view.lkml"
+
+include: "../views/dbt_payroll/payroll/*/*employee_tax_documents.view.lkml"
+include: "../views/dbt_payroll/payroll/*/*fact_payslips.view.lkml"
+
+include: "../views/dbt_product/fact_admin_tags.view.lkml"
+
+include: "../views/dbt_sales/customer_success_manager.view.lkml"
+
+
 
 ################
 #---EXPLORES---#
