@@ -81,6 +81,23 @@ view: +fact_organization_product_usage_daily {
     allowed_value: {label: "Feature: Client with pull payment method" value: "client_w_pull_payment_method"}
     allowed_value: {label: "Feature: Client with push payment method" value: "client_w_push_payment_method"}
     allowed_value: {label: "Feature: Deel Card" value: "deel_card"}
+    allowed_value: {label: "Feature: PEO Autopayroll" value: "peo_autopayroll"}
+    allowed_value: {label: "BGC: Deel Basic" value: "bgc_deel_basic"}
+    allowed_value: {label: "BGC: Deel Basic Plus" value: "bgc_deel_basic_plus"}
+    allowed_value: {label: "BGC: Deel International" value: "bgc_deel_international"}
+    allowed_value: {label: "BGC: Deel International Plus" value: "bgc_deel_international_plus"}
+    allowed_value: {label: "BGC: Request Credential Verification" value: "bgc_request_credential_verification"}
+    allowed_value: {label: "BGC: Request Criminal Record Check" value: "bgc_request_criminal_record_check"}
+    allowed_value: {label: "BGC: Request Education Verification" value: "bgc_request_education_verification"}
+    allowed_value: {label: "BGC: Request Employment Verification" value: "bgc_request_employment_verification"}
+    allowed_value: {label: "BGC: Request International Criminal Record Check" value: "bgc_request_international_criminal_record_check"}
+    allowed_value: {label: "BGC: Request Softcheck" value: "bgc_request_softcheck"}
+    allowed_value: {label: "BGC: Request Us Criminal Record Check Tier 1" value: "bgc_request_us_criminal_record_check_tier_1"}
+    allowed_value: {label: "BGC: Request Us Criminal Record Check Tier 3" value: "bgc_request_us_criminal_record_check_tier_3"}
+    allowed_value: {label: "Feature: Custom Fields" value: "deel_hr_custom_fields"}
+    allowed_value: {label: "Product: Deel HR setup" value: "deel_hr_setup"}
+    allowed_value: {label: "Feature: Documents Engagement" value: "documents_engagement"}
+    allowed_value: {label: "Feature: Early Withdrawals" value: "early_withdrawals"}
     allowed_value: {label: "All features" value: "all"}
     description: "Use this parameter to select a product item to track."
   }
@@ -203,6 +220,23 @@ view: +fact_organization_product_usage_daily {
           when ${feature_name} = 'client_w_pull_payment_method' then 'Feature: Client with pull payment method'
           when ${feature_name} = 'client_w_push_payment_method' then 'Feature: Client with push payment method'
           when ${feature_name} = 'deel_card' then 'Feature: Deel Card'
+          when ${feature_name} = 'peo_autopayroll' then 'Feature: PEO Autopayroll'
+          when ${feature_name} = 'bgc_deel_basic' then 'BGC: Deel Basic'
+          when ${feature_name} = 'bgc_deel_basic_plus' then 'BGC: Deel Basic Plus'
+          when ${feature_name} = 'bgc_deel_international' then 'BGC: Deel International'
+          when ${feature_name} = 'bgc_deel_international_plus' then 'BGC: Deel International Plus'
+          when ${feature_name} = 'bgc_request_credential_verification' then 'BGC: Request Credential Verification'
+          when ${feature_name} = 'bgc_request_criminal_record_check' then 'BGC: Request Criminal Record Check'
+          when ${feature_name} = 'bgc_request_education_verification' then 'BGC: Request Education Verification'
+          when ${feature_name} = 'bgc_request_employment_verification' then 'BGC: Request Employment Verification'
+          when ${feature_name} = 'bgc_request_international_criminal_record_check' then 'BGC: Request International Criminal Record Check'
+          when ${feature_name} = 'bgc_request_softcheck' then 'BGC: Request Softcheck'
+          when ${feature_name} = 'bgc_request_us_criminal_record_check_tier_1' then 'BGC: Request Us Criminal Record Check Tier 1'
+          when ${feature_name} = 'bgc_request_us_criminal_record_check_tier_3' then 'BGC: Request Us Criminal Record Check Tier 3'
+          when ${feature_name} = 'deel_hr_custom_fields' then 'Feature: Custom Fields'
+          when ${feature_name} = 'deel_hr_setup' then 'Product: Deel HR setup'
+          when ${feature_name} = 'documents_engagement' then 'Feature: Documents Engagement'
+          when ${feature_name} = 'early_withdrawals' then 'Feature: Early Withdrawals'
           else ${feature_name}
         end ;;
     description: "Clean version of an feature name with indication whether it is feature, product or integration."
@@ -268,6 +302,24 @@ view: +fact_organization_product_usage_daily {
           when ${output_metric_name} = 'pct_orgs_w_pull_payment_method' then '% Orgs with pull payment method'
           when ${output_metric_name} = 'pct_orgs_w_push_payment_method' then '% Orgs with push payment method'
           when ${output_metric_name} = 'pct_ic_profiles_w_approved_pos_tx_transaction' then '% IC Profiles with approved pos TX transaction'
+          when ${output_metric_name} = 'count_contracts_w_bgc_deel_basic_last_3_contracts' then 'Count contracts with BGC Deel Basic - out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_deel_basic_plus_last_3_contracts' then 'Count contracts with BGC Deel Basic Plus - out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_deel_international_last_3_contracts' then 'Count contracts with BGC Deel International - out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_deel_international_plus_last_3_contracts' then 'Count contracts with BGC Deel International Plus- out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_request_credential_verification_last_3_contracts' then 'Count contracts with BGC request for credential verification - out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_request_criminal_record_check_last_3_contracts' then 'Count contracts with BGC request for criminal record check - out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_request_education_verification_last_3_contracts' then 'Count contracts with BGC request for education verification - out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_request_employment_verification_last_3_contracts' then 'Count contracts with BGC request for employment verification - out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_request_international_criminal_record_check_last_3_contracts' then 'Count contracts with BGC request for international criminal record check - out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_request_softcheck_last_3_contracts' then 'Count contracts with BGC request for soft check - out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_request_us_criminal_record_check_tier_1_last_3_contracts' then 'Count contracts with BGC request for US criminal record check (Tier 1) - out of last 3 contracts'
+          when ${output_metric_name} = 'count_contracts_w_bgc_request_us_criminal_record_check_tier_3_last_3_contracts' then 'Count contracts with BGC request for US criminal record check (Tier 3) - out of last 3 contracts'
+          when ${output_metric_name} = 'pct_contracts_using_custom_fields_w_value' then '% of contracts using custom fields with a value'
+          when ${output_metric_name} = 'pct_orgs_w_deel_hr_setup_date' then '% of organizations with Deel HR setup date'
+          when ${output_metric_name} = 'pct_profiles_w_documents_engagements_last_180d' then '% of profiles with documents in engagements in the last 180 days'
+          when ${output_metric_name} = 'pct_count_ic_profiles_used_early_withdrawal' then '% of IC profiles used for early withdrawal'
+          when ${output_metric_name} = 'count_contracts_w_bgc_last_3_contracts' then 'Count contracts with BGC in the last 3 contracts'
+          when ${output_metric_name} = 'is_peo_autopayroll_activated' then 'Is PEO autopayroll activated'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."
@@ -326,7 +378,7 @@ view: +fact_organization_product_usage_daily {
     drill_fields: [detail*]
     filters: [is_feature_name_filter_applied: "yes"]
     description: "AVG output metric. An output metric is a KPI that drives the adoption of a given product item. Use output_metric_name in order to find out what is the metric name."
-    value_format: "[<=1]0.0%;0.0"
+    value_format: "[<1]0.0%;0.0"
   }
 
   measure: avg_time_to_adopt_days {
