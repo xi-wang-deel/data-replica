@@ -352,6 +352,84 @@
         from {{ ref('eor_product_signals') }}
         where lower(signal_name) = 'temporary eor quote requested while client opens entity'
     ),
+
+    gp_entities_submission_milestone_overdue as (
+        select
+            pc.payroll_legal_entity_id as entity_id,
+            (replace(pc.expected_payroll_submission_date::date, '-') || entity_id)::int as tech_id,
+            pc.organization_id,
+            ent.legal_entity_name,
+            pc.expected_payroll_submission_date::date as expected_payroll_submission_date,
+            min(pc.expected_payroll_submission_date) + interval '1 day' as timestamp
+            /*
+             * A min is used to ensure the event is triggered only once per entity per day.
+             * Although initially labeled as a date, the expected_milestone_date is actually a timestamp.
+             *
+             * The event timestamp should correspond to the day after the expected milestone date,
+             * indicating when a milestone becomes overdue.
+             */
+        from
+            {{ ref('fact_payroll_cycles') }} as pc
+            left join {{ ref('dim_gp_entities') }} as ent
+                on pc.payroll_legal_entity_id = ent.payroll_legal_entity_id
+        where
+            pc.experience_type = 'GP'
+            and pc.has_submission_milestone_overdue = true
+            and ent.is_payroll_entity_setting_active = true
+        group by all
+    ),
+
+    gp_entities_approval_milestone_overdue as (
+        select
+            pc.payroll_legal_entity_id as entity_id,
+            (replace(pc.expected_payroll_approval_date::date, '-') || entity_id)::int as tech_id,
+            pc.organization_id,
+            ent.legal_entity_name,
+            pc.expected_payroll_approval_date::date as expected_payroll_approval_date,
+            min(expected_payroll_approval_date) + interval '1 day' as timestamp
+            /*
+             * A min is used to ensure the event is triggered only once per entity per day.
+             * Although initially labeled as a date, the expected_milestone_date is actually a timestamp.
+             *
+             * The event timestamp should correspond to the day after the expected milestone date,
+             * indicating when a milestone becomes overdue.
+             */
+        from
+            {{ ref('fact_payroll_cycles') }} as pc
+            left join {{ ref('dim_gp_entities') }} as ent
+                on pc.payroll_legal_entity_id = ent.payroll_legal_entity_id
+        where
+            pc.experience_type = 'GP'
+            and pc.has_approval_milestone_overdue = true
+            and ent.is_payroll_entity_setting_active = true
+        group by all
+    ),
+
+    gp_entities_payment_receipt_milestone_overdue as (
+        select
+            pc.payroll_legal_entity_id as entity_id,
+            (replace(pc.expected_payment_receipt_date::date, '-') || entity_id)::int as tech_id,
+            pc.organization_id,
+            ent.legal_entity_name,
+            pc.expected_payment_receipt_date::date as expected_payment_receipt_date,
+            min(expected_payment_receipt_date) + interval '1 day' as timestamp
+            /*
+             * A min is used to ensure the event is triggered only once per entity per day.
+             * Although initially labeled as a date, the expected_milestone_date is actually a timestamp.
+             *
+             * The event timestamp should correspond to the day after the expected milestone date,
+             * indicating when a milestone becomes overdue.
+             */
+        from
+            {{ ref('fact_payroll_cycles') }} as pc
+            left join {{ ref('dim_gp_entities') }} as ent
+                on pc.payroll_legal_entity_id = ent.payroll_legal_entity_id
+        where
+            pc.experience_type = 'GP'
+            and pc.has_payment_milestone_overdue = true
+            and ent.is_payroll_entity_setting_active = true
+        group by all
+    ),
     -----------------------
     -----------------------
 
@@ -943,6 +1021,57 @@
                 'Contract OID', contract_oid
             ) as meta_data
         from peo_first_time_contract_creation_by_poc
+
+        union all
+
+        select
+            'GP Submission Milestone Overdue' as event,
+            timestamp::timestamp_ntz,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/entities/' || entity_id as admin_link,
+            object_construct(
+                'Entity Name', legal_entity_name,
+                'Type of Milestone Overduew', 'Submission Milestone',
+                'Expected Payroll Submission Date', expected_payroll_submission_date
+            ) as meta_data
+        from gp_entities_submission_milestone_overdue
+
+        union all
+
+        select
+            'GP Approval Milestone Overdue' as event,
+            timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/entities/' || entity_id as admin_link,
+            object_construct(
+                'Entity Name', legal_entity_name,
+                'Type of Milestone Overduew', 'Approval Milestone',
+                'Expected Payroll Approval Date', expected_payroll_approval_date
+            ) as meta_data
+        from gp_entities_approval_milestone_overdue
+
+        union all
+
+        select
+            'GP Payment Receipt Milestone Overdue' as event,
+            timestamp,
+            organization_id,
+            null as profile_id,
+            tech_id,
+            null as events_count,
+            'https://admin.deel.network/organizations/' || organization_id || '/entities/' || entity_id as admin_link,
+            object_construct(
+                'Entity Name', legal_entity_name,
+                'Type of Milestone Overduew', 'Payment Receipt Milestone',
+                'Expected Payment Receipt Date', expected_payment_receipt_date
+            ) as meta_data
+        from gp_entities_payment_receipt_milestone_overdue
     )
 
     select
@@ -951,7 +1080,7 @@
         timestamp,
         organization_id,
         profile_id,
-        tech_id,
+        substring(tech_id, 1, 18)::int as tech_id, -- Ensuring that the tech_id does not exceed the 18-digit - limit set by Gainsight.
         admin_link,
         events_count,
         meta_data
