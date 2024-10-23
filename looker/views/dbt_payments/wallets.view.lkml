@@ -48,6 +48,24 @@ view: wallets {
     sql: ${TABLE}."STATUS" ;;
   }
 
+  dimension: status_reason {
+    type: string
+    description: "Reason for the status of account if in error state; stage validation, invalid business information, business name mismatch"
+    sql: ${TABLE}."STATUS_REASON" ;;
+  }
+
+  dimension: status_error_description {
+    type: string
+    description: "Description of the error provided by Alviere. Null if no error"
+    sql: ${TABLE}."STATUS_ERROR_DESCRIPTION" ;;
+  }
+
+  dimension: status_error_description_details {
+    type: string
+    description: "Additional details on the error provided by Alviere. Null if no error"
+    sql: ${TABLE}."STATUS_ERROR_DESCRIPTION_DETAILS" ;;
+  }
+
   dimension: provider {
     type: string
     description: "Provider of the Wallet"
