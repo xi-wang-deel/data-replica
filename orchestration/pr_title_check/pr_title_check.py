@@ -27,7 +27,7 @@ def validate_pr_title(title):
     """
     regex = r'^[a-z]+:\s[A-Z]+-\d+\s\w*'
     allowed_prefixes = ['feat:', 'fix:', 'refactor:', 'docs:', 'style:', 'test:', 'chore:']
-    not_allowed_characters = ["(", ")", "#"]
+    not_allowed_characters = ["(", ")", "#", "\"", "'"]
     min_length = 17
 
     errors = []
