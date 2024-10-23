@@ -706,7 +706,6 @@ final as (
 
         -- Bank Info
         hubi.bank_info_updated_at,
-        hubi.bank_info_payload,
         hubi.bank_info_payload is not null as has_up_to_date_bank_info,
 
         -- Contract Requirement Aggregates
@@ -1168,7 +1167,6 @@ select
 
 
     -- Semi Structured Data
-    ending_additional_info,
-    bank_info_payload
+    ending_additional_info
 
 from final

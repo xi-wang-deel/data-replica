@@ -1879,14 +1879,6 @@ view: dim_eor_contracts {
 
   }
 
-  dimension: bank_info_payload {
-    type: string
-    group_label: "Payments and Invoices"
-    description: "JSON with all bank details info - you can find it in table format in dim_employee_bank_info."
-    sql: ${TABLE}.bank_info_payload ;;
-
-  }
-
   dimension: ammendments_count {
     type: number
     group_label: "I9 dimensions - US only"
