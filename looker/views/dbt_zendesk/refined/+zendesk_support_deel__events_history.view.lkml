@@ -22,7 +22,7 @@ view: +zendesk_support_deel__events_history {
 #{
 
   set: detail {
-    fields: [tickets.ticket_link, ticket_id, event_started_at_time, event_starting_value_name, event_ended_at_time, event_ending_value_name,  avg_hs_to_handle, response_at_time, avg_hs_to_response]
+    fields: [tickets.ticket_link, ticket_id, event_started_at_time, event_starting_value_name, event_ended_at_time, event_ending_value_name, response_at_time, avg_hs_to_response]
   }
 
   set: detail2 {
@@ -39,6 +39,71 @@ view: +zendesk_support_deel__events_history {
       event_ended_at_time,
       response_time_in_minutes,
       action_time_in_minutes
+    ]
+  }
+
+  set: status_set {
+    fields: [
+      ticket_id,
+      event_starting_name,
+      event_starting_value_name,
+      event_ending_name,
+      event_ending_value_name,
+      author_name,
+      author_role,
+      event_assigned_group,
+      event_assigned_group_category,
+      event_ticket_status,
+      event_subcategory,
+      event_duration_in_seconds,
+      response_time_in_seconds,
+      is_agent_ooo,
+      is_automation_author,
+      is_cx_volume,
+      event_started_at_raw,
+      event_started_at_date,
+      event_started_at_week,
+      event_started_at_month,
+      event_ended_at_raw,
+      event_ended_at_date,
+      event_ended_at_week,
+      event_ended_at_month,
+      response_at_raw,
+      response_at_date,
+      response_at_week,
+      response_at_month
+    ]
+  }
+
+  set: handling_set {
+    fields: [
+      ticket_id,
+      event_starting_name,
+      event_starting_value_name,
+      event_ending_name,
+      event_ending_value_name,
+      author_name,
+      author_role,
+      event_assigned_group,
+      event_assigned_group_category,
+      event_ticket_status,
+      event_subcategory,
+      event_duration_in_seconds,
+      response_time_in_seconds,
+      is_agent_ooo,
+      is_automation_author,
+      event_started_at_raw,
+      event_started_at_date,
+      event_started_at_week,
+      event_started_at_month,
+      event_ended_at_raw,
+      event_ended_at_date,
+      event_ended_at_week,
+      event_ended_at_month,
+      response_at_raw,
+      response_at_date,
+      response_at_week,
+      response_at_month
     ]
   }
 
@@ -117,6 +182,7 @@ view: +zendesk_support_deel__events_history {
 #{
 
   dimension_group: event_action_at {
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Action At"
     type: time
     datatype: timestamp
     timeframes: [
@@ -163,7 +229,7 @@ view: +zendesk_support_deel__events_history {
   }
 
   dimension: event_duration_minutes_formatted {
-    group_label: "Event Duration"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Duration"
     group_item_label: "HH:MM:SS"
     type: number
     sql: ${event_duration_in_seconds}/ 86400.0 ;;
@@ -172,7 +238,7 @@ view: +zendesk_support_deel__events_history {
   }
 
   dimension: event_duration_in_minutes {
-    group_label: "Event Duration"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Duration"
     group_item_label: "Minutes"
     type: number
     value_format_name: duration_minutes
@@ -181,7 +247,7 @@ view: +zendesk_support_deel__events_history {
   }
 
   dimension: event_duration_in_hours {
-    group_label: "Event Duration"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Duration"
     group_item_label: "Hours"
     type: number
     sql: ${event_duration_in_seconds}/ 3600.0 ;;
@@ -190,7 +256,7 @@ view: +zendesk_support_deel__events_history {
   }
 
   dimension: event_duration_in_days {
-    group_label: "Event Duration"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Duration"
     group_item_label: "Days"
     type: number
     value_format_name: decimal_1
@@ -384,6 +450,14 @@ view: +zendesk_support_deel__events_history {
     description: "Count tickets considered as reopened in an CX Interaction"
   }
 
+  measure: count_end_user_reopened_volume {
+    type: count_distinct
+    group_label: "CX measures"
+    filters:  [is_cx_reopened_volume: "yes", cx_volume_status: "Reopened - end_user"]
+    sql: ${tickets_field_history_unique_id};;
+    description: "Count tickets considered as reopened by the end user (from solved) in an CX Interaction"
+  }
+
   measure: count_new_tickets_rt_breach_higher_2m {
     type: count_distinct
     label: "Count New Tickets Breach RT in Chats (More than 2m) "
@@ -414,8 +488,6 @@ view: +zendesk_support_deel__events_history {
     description: "Percentage of tickets where response time for CX Interaction is higher than threshold Parameter"
   }
 
-
-
   measure: count_new_tickets_rt_breach_higher_8hs {
     type: count_distinct
     label: "Count new Tickets Breach RT in Emails (More than 8hs) "
@@ -438,75 +510,71 @@ view: +zendesk_support_deel__events_history {
 
   measure: avg_hs_to_handle {
     type: average
-    group_label: "Handling Metrics (only for 'handling' events)"
-    label: "Average hs to Handle"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Duration"
+    label: "{% assign words = _view._name | split: '_' %} Average hours in {{ words[-1] | capitalize }}"
     sql: ${event_duration_in_hours};;
     drill_fields: [detail*]
-    tags: ["Relevant KPI"]
-    description: "Average Hours between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)
+    description: "{% assign words = _view._name | split: '_' %} Average Hours between ticket {{ words[-1] }} started & {{ words[-1] }} ended
     Calculates the time duration between:
-    A) Moment an agent is assigned or the ticket reopens
+    A) Moment an agent is assigned or the ticket status changes
     B) Until the ticket's status is changed or ticket is reassigned"
-    filters: [event_category: "handling"]
     value_format_name: duration_hours
   }
 
   measure: median_hs_to_handle {
     type: number
-    group_label: "Handling Metrics (only for 'handling' events)"
-    label: "Median hs to Handle"
-    sql: median(case when event_category = 'handling' then ${event_duration_in_hours} end);;
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Duration"
+    label: "{% assign words = _view._name | split: '_' %} Median hours in {{ words[-1] | capitalize }}"
+    sql: median(${event_duration_in_hours});;
     drill_fields: [detail*]
-    description: "Median Hours between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)"
+    description: "{% assign words = _view._name | split: '_' %} Median Hours between ticket {{ words[-1] }} started & {{ words[-1] }} ended"
     value_format_name: duration_hours
   }
 
   measure: avg_hs_to_response {
     type: average
     value_format: "[hh]:mm:ss"
-    group_label: "Time to Response [hs]"
+    group_label: "Time to Response"
     label: "Average hs to Response"
     sql: (${response_time_in_minutes_formatted});;
     drill_fields: [detail*]
     tags: ["Relevant KPI", "Time Processing"]
-    description: "Average Hours between ticket handling started(Status Open/Assigment) & Response
+    description: "{% assign words = _view._name | split: '_' %} Average Hours between ticket {{ words[-1] }} started & Response
     Calculates the time duration between:
-    A) Moment an agent is assigned to a ticket or the ticket reopens
+    A) Moment an agent is assigned to a ticket or the ticket status changes
     B) Until the agent responds publicly in the ticket"
   }
 
   measure: median_hs_to_response {
     type: number
     value_format: "[hh]:mm:ss"
-    group_label: "Time to Response [hs]"
+    group_label: "Time to Response"
     label: "Median hs to Reponse"
     sql: median(${response_time_in_minutes_formatted});;
     drill_fields: [detail*]
-    description: "Median Hours between ticket handling started(Status Open/Assigment) & Response"
+    description: "{% assign words = _view._name | split: '_' %} Median Hours between ticket {{ words[-1] }} started & Response"
   }
 
   measure: avg_minutes_to_handle {
     type: average
-    group_label: "Handling Metrics (only for 'handling' events)"
-    label: "Average minutes to Handle"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Duration"
+    label: "{% assign words = _view._name | split: '_' %} Average minutes in {{ words[-1] | capitalize }}"
     sql: ${event_duration_in_minutes};;
     drill_fields: [detail*]
-    tags: ["Relevant KPI"]
-    description: "Average minutes between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)
+    description: "{% assign words = _view._name | split: '_' %} Average minutes between ticket {{ words[-1] }} started & {{ words[-1] }} ended
     Calculates the time duration between:
-    A) Moment an agent is assigned or the ticket reopens
+    A) Moment an agent is assigned or the ticket status is changes
     B) Until the ticket's status is changed or ticket is reassigned"
-    filters: [event_category: "handling"]
     value_format_name: duration_minutes
   }
 
   measure: median_minutes_to_handle {
     type: number
-    group_label: "Handling Metrics (only for 'handling' events)"
-    label: "Median minutes to Handle"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Duration"
+    label: "{% assign words = _view._name | split: '_' %} Median minutes for {{ words[-1] | capitalize }}"
     sql: median(${event_duration_in_minutes});;
     drill_fields: [detail*]
-    description: "Median minutes between ticket handling started(Status Open/Assigment) & handling ended(Status Update or Reassigment)"
+    description: "{% assign words = _view._name | split: '_' %} Median minutes between ticket {{ words[-1] }} started & {{ words[-1] }} ended"
     value_format_name: duration_minutes
   }
 
@@ -516,12 +584,11 @@ view: +zendesk_support_deel__events_history {
     label: "Average minutes to Action"
     sql: ${action_time_in_minutes};;
     drill_fields: [detail*]
-    tags: ["Relevant KPI"]
-    description: "Average minutes between ticket handling started(Status Open/Assigment) & first action occurred (handling ended OR agent response)
+    description: "{% assign words = _view._name | split: '_' %} Average minutes between ticket {{ words[-1] }} started & first action occurred ({{ words[-1] }} ended OR agent response)
     Calculates the time duration between:
-    A) Moment an agent is assigned or the ticket reopens
+    A) Moment an agent is assigned or the ticket status changes
     B) Until the agent response, ticket's status is changed or ticket is reassigned"
-    filters: [event_category: "handling"]
+    # filters: [event_category: "handling"]
     value_format_name: duration_minutes
   }
 
@@ -529,9 +596,9 @@ view: +zendesk_support_deel__events_history {
     type: number # had to make this a number due to symmetric aggregate issues
     group_label: "Action Time Metrics"
     label: "Median minutes to Action"
-    sql: median(case when event_category = 'handling' then ${action_time_in_minutes} end);;
+    sql: median(${action_time_in_minutes});;
     drill_fields: [detail*]
-    description: "Median minutes between ticket handling started(Status Open/Assigment) & first action occurred (handling ended OR agent response)"
+    description: "{% assign words = _view._name | split: '_' %} Median minutes between ticket {{ words[-1] }} started & first action occurred ({{ words[-1] }} ended OR agent response)"
     value_format_name: duration_minutes
   }
 

@@ -35,6 +35,71 @@ view: zendesk_support_deel__events_history {
     ]
   }
 
+  set: status_set {
+    fields: [
+      ticket_id,
+      event_starting_name,
+      event_starting_value_name,
+      event_ending_name,
+      event_ending_value_name,
+      author_name,
+      author_role,
+      event_assigned_group,
+      event_assigned_group_category,
+      event_ticket_status,
+      event_subcategory,
+      event_duration_in_seconds,
+      response_time_in_seconds,
+      is_agent_ooo,
+      is_automation_author,
+      is_cx_volume,
+      event_started_at_raw,
+      event_started_at_date,
+      event_started_at_week,
+      event_started_at_month,
+      event_ended_at_raw,
+      event_ended_at_date,
+      event_ended_at_week,
+      event_ended_at_month,
+      response_at_raw,
+      response_at_date,
+      response_at_week,
+      response_at_month
+    ]
+  }
+
+  set: handling_set {
+    fields: [
+      ticket_id,
+      event_starting_name,
+      event_starting_value_name,
+      event_ending_name,
+      event_ending_value_name,
+      author_name,
+      author_role,
+      event_assigned_group,
+      event_assigned_group_category,
+      event_ticket_status,
+      event_subcategory,
+      event_duration_in_seconds,
+      response_time_in_seconds,
+      is_agent_ooo,
+      is_automation_author,
+      event_started_at_raw,
+      event_started_at_date,
+      event_started_at_week,
+      event_started_at_month,
+      event_ended_at_raw,
+      event_ended_at_date,
+      event_ended_at_week,
+      event_ended_at_month,
+      response_at_raw,
+      response_at_date,
+      response_at_week,
+      response_at_month
+    ]
+  }
+
 #}
 
 ##################
@@ -91,81 +156,91 @@ view: zendesk_support_deel__events_history {
     }
 
   dimension: event_starting_name {
-    group_label: "Event Start"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Start"
     type: string
     sql: ${TABLE}.event_starting_name ;;
     description: "Name of the event that is being tracked; one of 'status', 'assign'. In most cases this is the same as 'event category', however for handling events, this field indicates the type of event update (status or assignee)"
   }
 
   dimension: event_starting_value_name {
-    group_label: "Event Start"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Start"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Starting Value"
     type: string
     sql: ${TABLE}.event_starting_value_name ;;
     description: "Readable value of the event update; this is either the name of the new assignee or the new status of the ticket, depending on the category of the event."
   }
 
   dimension: event_ending_name {
-    group_label: "Event End"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} End"
     type: string
     sql: ${TABLE}.event_ending_name ;;
     description: "Name of the following event; one of 'status', 'assign'. In most cases this is the same as the 'event category', however for handling events, this field indicates the type of update on the following event (status or assignee)"
   }
 
   dimension: event_ending_value_name {
-    group_label: "Event End"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} End"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Ending Value"
     type: string
     sql: ${TABLE}.event_ending_value_name ;;
     description: "Readable value of the following event's update; this is either the name of the following assignee or the following status of the ticket, depending on the category of the event."
   }
 
   dimension: author_name {
-    group_label: "Event Author"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Author"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Author Name"
     type: string
     sql: ${TABLE}.author_name ;;
     description: "Name of the user that has triggered the update. Linked by 'user id'"
   }
 
   dimension: author_role {
-    group_label: "Event Author"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Author"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Author Role"
     type: string
     sql: ${TABLE}.author_role ;;
     description: "Role of the user that has triggered the update. Linked by user id"
   }
 
   dimension: event_assigned_group {
-    group_label: "Event Group"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Group"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Group"
     type: string
     sql: ${TABLE}.event_assigned_group ;;
     description: "Name of the group assigned to the ticket at the time the event started"
   }
 
   dimension: event_assigned_group_category {
-    group_label: "Event Group"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Group"
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Group Category"
     type: string
     sql: ${TABLE}.event_assigned_group_category ;;
     description: "Category of the group assigned to the ticket at the time the event started"
   }
 
   dimension: event_ticket_status {
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Ticket Status"
     type: string
     sql: ${TABLE}.event_status ;;
     description: "Status of the ticket at the time the event started"
   }
 
   dimension: event_subcategory {
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Subcategory"
     type: string
     sql: ${TABLE}.event_subcategory ;;
     description: "A more detailed breakdown of the event category which highlights the 'initial' event, the 'last' event, and other general updates."
   }
 
   dimension: event_category_activity_rank {
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Activity Rank Asc"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Activity Order"
     type: number
     sql: ${TABLE}.event_category_activity_rank_asc ;;
     description: "Indicates the position of this event activity in ascending order from the starting event to the ending event"
   }
 
   dimension: event_duration_in_seconds {
-    group_label: "Event Duration"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Duration"
     group_item_label: "Seconds"
     type: number
     sql: ${TABLE}.event_duration_in_seconds ;;
@@ -173,7 +248,7 @@ view: zendesk_support_deel__events_history {
     }
 
     dimension: response_time_in_seconds {
-      group_label: "Response Duration"
+      group_label: "Response Time"
       group_item_label: "Seconds"
       type: number
       sql: ${TABLE}.response_time_in_seconds ;;
@@ -181,12 +256,16 @@ view: zendesk_support_deel__events_history {
     }
 
     dimension: is_event_category_first_activity {
+      label: "{% assign words = _view._name | split: '_' %} Is {{ words[-1] | capitalize }} First Activity?"
+      group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Activity Order"
       type: yesno
       sql: ${TABLE}.is_event_category_first_activity ;;
       description: "Boolean to indicate whether this is the first activity in this event category on the ticket."
   }
 
   dimension: is_event_category_last_activity {
+    label: "{% assign words = _view._name | split: '_' %} Is {{ words[-1] | capitalize }} Last Activity?"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Activity Order"
     type: yesno
     sql: ${TABLE}.is_event_category_last_activity ;;
     description: "Boolean to indicate whether this is the last activity in this event category on the ticket."
@@ -217,6 +296,8 @@ view: zendesk_support_deel__events_history {
   }
 
   dimension_group: event_started_at {
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Started At"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Start"
     type: time
     timeframes: [
       raw,
@@ -224,24 +305,22 @@ view: zendesk_support_deel__events_history {
       hour_of_day,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.event_started_at ;;
     description: "Timestamp of the event starting ie. when the field change was made"
   }
 
   dimension_group: event_ended_at {
+    label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} Ended At"
+    group_label: "{% assign words = _view._name | split: '_' %} {{ words[-1] | capitalize }} End"
     type: time
     timeframes: [
       raw,
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.event_ended_at ;;
     description: "Timestamp of the event ending ie. when the following field change was made"
@@ -254,9 +333,7 @@ view: zendesk_support_deel__events_history {
       time,
       date,
       week,
-      month,
-      quarter,
-      year
+      month
     ]
     sql: ${TABLE}.response_at ;;
     description: "Timestamp of the first response to the ticket (ie. a comment was left) after the event started"

@@ -79,7 +79,8 @@ explore: zendesk_support_deel__daily_activity {
 
 }
 
-explore: zendesk_support_deel__events_history {
+explore: zendesk_support_deel__events_history_event {
+  from: zendesk_support_deel__events_history
   label: "Events History"
   view_label: "» Events History"
   description: ""
@@ -88,7 +89,7 @@ explore: zendesk_support_deel__events_history {
     from: tickets
     view_label: "Tickets Details"
     type: left_outer
-    sql_on:${zendesk_support_deel__events_history.ticket_id} = ${tickets.id};;
+    sql_on:${zendesk_support_deel__events_history_event.ticket_id} = ${tickets.id};;
     relationship: many_to_one
     fields: [tickets.tickets_view_pure_set*]
   }
@@ -97,7 +98,7 @@ explore: zendesk_support_deel__events_history {
     from: users
     view_label: "Agent Details"
     type: left_outer
-    sql_on:${zendesk_support_deel__events_history.event_assigned_agent_id} = ${agent.id};;
+    sql_on:${zendesk_support_deel__events_history_event.event_assigned_agent_id} = ${agent.id};;
     relationship: many_to_one
     fields: [agent.name,agent.support_team, agent.pod_affiliation, agent.user_age, agent.agent_cohort_starting_flag_date, agent.agent_cohort_starting_flag_week]
   }
@@ -108,7 +109,38 @@ explore: tickets {
   persist_for: "3 hours"
   sql_always_where: ${is_deleted} = FALSE;;
   #extension: required
+  fields:  [
+    ALL_FIELDS*,
+    -zendesk_support_deel__events_history_handling.event_category,
+    -zendesk_support_deel__events_history_handling.event_starting_name,
+    -zendesk_support_deel__events_history_handling.event_ending_name,
+    -zendesk_support_deel__events_history_handling.is_cx_volume,
+    -zendesk_support_deel__events_history_handling.cx_volume_status,
+    -zendesk_support_deel__events_history_handling.is_cx_new_volume,
+    -zendesk_support_deel__events_history_handling.is_cx_reopened_volume,
+    -zendesk_support_deel__events_history_handling.is_cx_volume_rt_higher_24hs,
+    -zendesk_support_deel__events_history_handling.cx_ticket_status,
+    -zendesk_support_deel__events_history_handling.count_status_changes,
+    -zendesk_support_deel__events_history_handling.count_assignee_changes,
+    -zendesk_support_deel__events_history_handling.count_cx_volume,
+    -zendesk_support_deel__events_history_handling.count_cx_new_volume,
+    -zendesk_support_deel__events_history_handling.count_cx_reopened_volume,
+    -zendesk_support_deel__events_history_handling.count_new_tickets_rt_breach_higher_2m,
+    -zendesk_support_deel__events_history_handling.count_tickets_breach_rt_threshold,
+    -zendesk_support_deel__events_history_handling.pct_tickets_breach_rt_threshold,
+    -zendesk_support_deel__events_history_handling.count_new_tickets_rt_breach_higher_8hs,
+    -zendesk_support_deel__events_history_handling.count_reopened_tickets_rt_breach_higher_24hs,
+    -zendesk_support_deel__events_history_handling.pct_new_tickets_breach_frt_higher_2m,
+    -zendesk_support_deel__events_history_handling.pct_new_tickets_breach_frt_higher_8hs,
+    -zendesk_support_deel__events_history_handling.count_tickets_breach_rt_threshold,
 
+    -zendesk_support_deel__events_history_status.event_category,
+    -zendesk_support_deel__events_history_status.event_starting_name,
+    -zendesk_support_deel__events_history_status.event_ending_name,
+    -zendesk_support_deel__events_history_status.count_handlings,
+    -zendesk_support_deel__events_history_status.count_assignee_changes,
+
+  ]
   join: zendesk_support_deel__events_history_handling {
    from: zendesk_support_deel__events_history
     view_label: "Handling History"
@@ -116,7 +148,7 @@ explore: tickets {
     sql_on: ${tickets.id} = ${zendesk_support_deel__events_history_handling.ticket_id}
             and ${zendesk_support_deel__events_history_handling.event_category} = 'handling';;
     relationship: one_to_many
-  # fields: [zendesk_support_deel__events_history_handling.all_fields_1*, -zendesk_support_deel__events_history_handling.status_specific_fields*]
+    # fields: [zendesk_support_deel__events_history_handling.all_fields_1*, -zendesk_support_deel__events_history_handling.status_specific_fields*]
   }
 
   join: zendesk_support_deel__events_history_status {
