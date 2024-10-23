@@ -215,7 +215,7 @@ view: existing_business_attribution {
   }
 
   measure: expected_arr {
-    type: string
+    type: sum
     label: "$ Expected ARR"
     group_label: "MRR / ARR"
     sql: ${TABLE}.expected_arr * ${opportunity_multiplier} ;;
