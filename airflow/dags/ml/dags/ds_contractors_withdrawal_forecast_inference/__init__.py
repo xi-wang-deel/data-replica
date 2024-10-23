@@ -1,6 +1,7 @@
 import logging
 
 from airflow.decorators import dag, task
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
@@ -37,11 +38,17 @@ def main():
 
         model_infer_engine.run()
 
+    snapshot_daily_payout = SnowflakeOperator(
+        task_id="snapshot_daily_payout",
+        snowflake_conn_id="snowflake_load_conn",
+        sql="sql/snapshot_daily_payout.sql"
+    )
+
     @task
     def end():
         logging.info("Finishing ML Model Infer Workflow")
 
-    start() >> infer() >> end()
+    start() >> infer() >> snapshot_daily_payout >> end()
 
 
 main()
