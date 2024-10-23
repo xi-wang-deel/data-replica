@@ -1,29 +1,67 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_eor/*/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_payments/*/*.view.lkml"
+
+# Source schema includes
 include: "../views/dbt_payroll/*/*/*.view.lkml"
-include: "../views/dbt_postgres_rds/dim_team.view.lkml"
-include: "../views/dbt_deel_employment/*.view.lkml"
-include: "../views/dbt_contracts/*/*.view.lkml"
-include: "../views/dbt_contracts/*.view.lkml"
-include: "../views/dbt_product/*.view.lkml"
-include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_simplesat/*/*.view.lkml"
-include: "../views/reporting/*.view.lkml"
-include: "../views/dbt_product/base/*.view.lkml"
+
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt/dim_country.view.lkml"
+
+include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
+
+include: "../views/dbt_contracts/fact_hris_termination_details.view.lkml"
+include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+
+include: "../views/dbt_eor/dim_employee_additional_info.view.lkml"
+include: "../views/dbt_eor/fact_eor_payslip_approvals.view.lkml"
+include: "../views/dbt_eor/*/*eor_offcycle_payroll_requests.view.lkml"
+include: "../views/dbt_eor/*/*eor_adjustment_requests.view.lkml"
+
 include: "../views/dbt_jira/base/fact_jira_issues.view.lkml"
+
+include: "../views/dbt_ops/*/*dim_country_assignments.view.lkml"
+include: "../views/dbt_ops/*/*dim_entity_assignments.view.lkml"
+
+include: "../views/dbt_payments/*/*fact_payment_requests.view.lkml"
+
+include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_team.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "../views/dbt_postgres_rds/fact_screenings.view.lkml"
+include: "../views/dbt_postgres_rds/fact_cdd2_screenings.view.lkml"
+
+include: "../views/dbt_product/base/dim_organization_all_document_status.view.lkml"
+include: "../views/dbt_product/base/dim_signup_and_onboarding_entities.view.lkml"
+include: "../views/dbt_product/dim_public_files.view.lkml"
+include: "../views/dbt_product/fact_admin_tags.view.lkml"
+include: "../views/dbt_product/fact_compliance_documents.view.lkml"
+
+include: "../views/reporting/rpt_eor_payroll_cycle_quality.view.lkml"
+include: "../views/reporting/rpt_general_ledger_churn.view.lkml"
+include: "../views/reporting/rpt_invoice_and_credit_score.view.lkml"
+include: "../views/reporting/rpt_reconciliation_eor_chile.view.lkml"
+include: "../views/reporting/rpt_recurring_items_potential_adopters.view.lkml"
+include: "../views/reporting/rpt_payroll_recurring_items_category.view.lkml"
+include: "../views/reporting/rpt_payroll_cycle_quality_framework.view.lkml"
+include: "../views/reporting/rpt_payroll_efficiency.view.lkml"
+include: "../views/reporting/rpt_payroll_efficiency_detail.view.lkml"
+include: "../views/reporting/rpt_payroll_gp_scorecard.view.lkml"
+include: "../views/reporting/rpt_payroll_quality_by_contract.view.lkml"
+include: "../views/reporting/rpt_pcc_by_payroll_cycle.view.lkml"
+
+include: "../views/dbt_simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
+
+include: "../views/dbt_sales/customer_success_manager.view.lkml"
+
+include: "../views/dbt_success/base/gainsight_success_plan.view.lkml"
+
 include: "../views/dbt_zendesk/base/tickets.view.lkml"
-include: "../views/dbt_zendesk/base/zendesk_support_deel__events_history.view.lkml"
-include: "../views/dbt_zendesk/refined/+zendesk_support_deel__events_history.view.lkml"
-include: "../views/dbt_ops/base/*.view.lkml"
-include: "../views/dbt_success/base/*.view.lkml"
-include: "../views/dbt_admin/*.view.lkml"
+include: "../views/dbt_zendesk/*/*zendesk_support_deel__events_history.view.lkml"
+
 
 
 
