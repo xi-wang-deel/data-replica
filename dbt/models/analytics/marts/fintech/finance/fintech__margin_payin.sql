@@ -689,3 +689,4 @@ select
     money_received_at,
     _fivetran_synced
 from final
+where not (payin_id = '61f82e1f6211e6cdac966cf155f1a25c' and unique_invoice_filter = false) -- temp remove until the source of the duplication is identified and resolved. 
