@@ -61,6 +61,14 @@ models:
         description: |
           {{ doc("stg_deel_fin_account_factory__accounts__status_reason_data") }}
 
+      - name: status_error_description
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status_error_description") }}
+
+      - name: status_error_description_details
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status_error_description_details") }}
+
       - name: created_at
         description: |
           {{ doc("stg_deel_fin_account_factory__accounts__created_at") }}

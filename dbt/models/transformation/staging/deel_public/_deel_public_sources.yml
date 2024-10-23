@@ -337,3 +337,4 @@ sources:
       - name: etl_jobs
       - name: wallet_transactions
       - name: wallets
+      - name: profile_tasks

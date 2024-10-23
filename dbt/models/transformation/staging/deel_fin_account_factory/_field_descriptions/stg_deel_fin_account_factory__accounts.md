@@ -48,6 +48,14 @@ Status reason
 Status reason raw data
 {% enddocs %}
 
+{% docs stg_deel_fin_account_factory__accounts__status_error_description %}
+Description of the error provided by Alviere. Null if no error
+{% enddocs %}
+
+{% docs stg_deel_fin_account_factory__accounts__status_error_description_details %}
+Additional details on the error provided by Alviere. Null if no error
+{% enddocs %}
+
 {% docs stg_deel_fin_account_factory__accounts__created_at %}
 Account created at timestamp
 {% enddocs %}

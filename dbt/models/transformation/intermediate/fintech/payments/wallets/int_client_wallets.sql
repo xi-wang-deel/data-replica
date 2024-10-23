@@ -9,58 +9,70 @@
   )
 }}
 
-with us_contractor_clients as (
-    select distinct le.legal_entity_id
-    from {{ ref('stg_deel_public__legal_entities') }} as le
-        inner join {{ ref('stg_deel_public__contract') }} as c
-            on le.legal_entity_id = c.client_legal_entity_id
-        inner join {{ ref('int_profile') }} as p
-            on c.contractor_profile_id = p.profile_id
-        inner join {{ ref('stg_deel_public__cdd1_screenings') }} as cs
-            on le.organization_id = cs.organization_id
+with client_wallet_accounts as (
+    select
+        provider_wallet_id,
+        legal_entity_id::varchar as legal_entity_id,
+        provider,
+        status,
+        status_reason,
+        status_error_description,
+        status_error_description_details,
+        created_at
+    from {{ ref('stg_deel_fin_account_factory__accounts') }}
+    where account_type = 'BUSINESS_CONTRACTOR'
+),
+
+client_tnc_tasks as (
+    select distinct legal_entity_id
+    from {{ ref('stg_deel_public__profile_tasks') }}
     where
-        le.is_peo = false
-        and c.contract_type in (
-            'milestones',
-            'time_based',
-            'ongoing_time_based',
-            'pay_as_you_go_time_based',
-            'payg_milestones',
-            'payg_tasks'
-        )
-        and c.status in (
-            'in_progress',
-            'processing_payment',
-            'waiting_for_client_payment'
-        )
-        and p.country = 'US'
-        and p.company_country = 'US'
-        and le.legal_entity_country = 'US'
-        and cs.organization_id = le.organization_id
-        and le.email is not null
-        and le.legal_entity_id != 886 /* Filter out Deel Inc */
+        type = 'ALVIERE_TERMS_AND_CONDITIONS'
+        and legal_entity_id is not null
+),
+
+client_wallets_join as (
+    /*
+    We need this join as there are two ways to create a client wallet account.
+    1. After the clients signs the T&Cs
+    2. Manually through the fin account factory cron job
+    There might be clients eligible for wallet (have received T&Cs) but have not yet accepted T&Cs
+    and there might be clients for whom we created the wallet but have not yet received T&Cs
+    */
+    select
+        client_wallet_accounts.provider_wallet_id,
+        coalesce(client_wallet_accounts.legal_entity_id, client_tnc_tasks.legal_entity_id) as legal_entity_id,
+        client_wallet_accounts.provider,
+        client_wallet_accounts.status,
+        client_wallet_accounts.status_reason,
+        client_wallet_accounts.status_error_description,
+        client_wallet_accounts.status_error_description_details,
+        client_wallet_accounts.created_at
+    from client_wallet_accounts
+        full outer join client_tnc_tasks
+            on client_wallet_accounts.legal_entity_id = client_tnc_tasks.legal_entity_id
 ),
 
 final as (
     select
         -- IDs
-        account.provider_wallet_id,
-        account.legal_entity_id,
+        client_wallets_join.provider_wallet_id,
+        client_wallets_join.legal_entity_id,
         -- Strings
-        account.provider,
-        account.status,
+        client_wallets_join.provider,
+        client_wallets_join.status,
+        client_wallets_join.status_reason,
+        client_wallets_join.status_error_description,
+        client_wallets_join.status_error_description_details,
         -- Booleans
         cwtnc.terms_and_condition_accepted_at is not null as has_accepted_tnc,
         -- Integers
         -- Timestamps
-        account.created_at,
+        client_wallets_join.created_at,
         cwtnc.terms_and_condition_accepted_at as tnc_accepted_at
-    from {{ ref('stg_deel_fin_account_factory__accounts') }} as account
-        inner join us_contractor_clients as clients
-            on account.legal_entity_id = clients.legal_entity_id
+    from client_wallets_join
         left join {{ ref('stg_deel_client_payments__client_wallet_terms_and_conditions') }} as cwtnc
-            on account.legal_entity_id = cwtnc.legal_entity_id
-    where account.account_type = 'BUSINESS_CONTRACTOR'
+            on client_wallets_join.legal_entity_id = cwtnc.legal_entity_id
 )
 
 select *

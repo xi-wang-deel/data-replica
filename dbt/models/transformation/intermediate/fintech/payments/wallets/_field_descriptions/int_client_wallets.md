@@ -20,6 +20,10 @@ Provider name
 Status of account; action required, verification, suspended ...
 {% enddocs %}
 
+{% docs int_client_wallets__status_reason %}
+Reason for the status of account if in error state; stage validation, invalid business information, business name mismatch
+{% enddocs %}
+
 {% docs int_client_wallets__tnc_accepted_at %}
 Timestamp when the terms and conditions were accepted.
 {% enddocs %}

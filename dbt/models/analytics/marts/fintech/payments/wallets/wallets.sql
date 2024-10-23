@@ -13,22 +13,27 @@
 with final as (
     select
         -- IDs
-        wallet_id,
-        profile_id,
-        account_id,
+        wallet.wallet_id,
+        wallet.profile_id,
+        wallet.account_id,
         -- Strings
-        status,
-        provider_ref,
-        provider,
+        wallet.status,
+        account.status_reason,
+        account.status_error_description,
+        account.status_error_description_details,
+        wallet.provider_ref,
+        wallet.provider,
         -- Booleans
-        has_accepted_tnc,
+        wallet.has_accepted_tnc,
         -- Integers
         -- Timestamps
-        created_at,
-        tnc_accepted_at,
-        updated_at
+        wallet.created_at,
+        wallet.tnc_accepted_at,
+        wallet.updated_at
 
-    from {{ ref('stg_deel_public__wallets') }}
+    from {{ ref('stg_deel_public__wallets') }} as wallet
+        left join {{ ref('stg_deel_fin_account_factory__accounts') }} as account
+            on wallet.account_id = account.fin_account_id
 )
 
 select *

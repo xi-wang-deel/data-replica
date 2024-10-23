@@ -21,6 +21,8 @@ with final as (
         status,
         provider,
         status_reason,
+        coalesce(status_reason_data['error_description'], status_reason_data['description'])::varchar as status_error_description,
+        status_reason_data['error_description_details']::varchar as status_error_description_details,
         currency,
         account_type,
 

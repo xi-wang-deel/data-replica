@@ -32,6 +32,10 @@ models:
         description: |
           {{ doc("int_client_wallets__status") }}
 
+      - name: status_reason
+        description: |
+          {{ doc("int_client_wallets__status_reason") }}
+
       - name: tnc_accepted_at
         description: |
           {{ doc("int_client_wallets__tnc_accepted_at") }}
@@ -39,3 +43,11 @@ models:
       - name: created_at
         description: |
           {{ doc("int_client_wallets__created_at") }}
+
+      - name: status_error_description
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status_error_description") }}
+
+      - name: status_error_description_details
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__status_error_description_details") }}

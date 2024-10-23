@@ -18,6 +18,9 @@ with final as (
         -- Strings
         provider,
         status,
+        status_reason,
+        status_error_description,
+        status_error_description_details,
         -- Booleans
         has_accepted_tnc,
         -- Integers
