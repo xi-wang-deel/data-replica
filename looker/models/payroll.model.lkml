@@ -246,7 +246,7 @@ explore: fact_payslips {
     view_label: "Entities"
     type: left_outer
     relationship: many_to_one
-    sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
   join: dim_gp_entities {
