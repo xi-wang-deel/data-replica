@@ -1,13 +1,12 @@
 connection: "snowflake_analytics"
 
-# Source schema includes
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
 include: "../views/dbt_deel_shield/*.view.lkml"
 include: "../views/dbt_deel_shield/base/*.view.lkml"
-
-# Specific other schemas includes, order alphabetically
-
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-
+include: "../views/dbt_deel_shield/refined/*.view.lkml"
 
 
 

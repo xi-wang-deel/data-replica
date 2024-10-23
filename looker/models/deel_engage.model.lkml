@@ -1,21 +1,15 @@
 connection: "snowflake_analytics"
 
-# Source schema includes
-
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_deel_hr/*.view.lkml"
+include: "../views/dbt_success/*.view.lkml"
+include: "../views/dbt_success/*/*.view.lkml"
+include: "../views/dbt_contracts/*.view.lkml"
+include: "../views/dbt_admin/*.view.lkml"
 include: "../views/dbt_deel_engage/*.view.lkml"
-
-
-# Specific other schemas includes, order alphabetically
-
-
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-
-
-
-################
-#---EXPLORES---#
-################
-
 
 explore: deel_engage_plugin_connection_activity {
   view_label: "Connection Activity"

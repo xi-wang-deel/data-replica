@@ -1,41 +1,26 @@
 connection: "snowflake_analytics"
 
-# Source schema includes
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_admin/*.view.lkml"
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
-include: "../views/dbt_fintech/*/*.view.lkml"
-
-# Specific other schemas includes, order alphabetically
-
-include: "../views/dbt/dim_country.view.lkml"
-
-include: "../views/dbt_admin/fact_admin_payment_transaction_info.view.lkml"
-
-include: "../views/dbt_contracts/*/dim_contracts.view.lkml"
-
-include: "../views/dbt_credit_control/*/fact_credit_control.view.lkml"
-
-include: "../views/dbt_deel_adjustments/*/unified_adjustments.view.lkml"
-
-include: "../views/dbt_deel_pricing/*/fact_pricing_applied.view.lkml"
-
-include: "../views/dbt_invoices/*/fact_invoice_summary_reports.view.lkml"
-
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "../views/dbt_postgres_rds/dim_team.view.lkml"
-include: "../views/dbt_postgres_rds/dim_user.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoice_sanity_checks.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoice_payments_transactions.view.lkml"
-include: "../views/dbt_postgres_rds/fact_work_statements.view.lkml"
-
-
-include: "../views/dbt_payments/*/automation_approval_results.view.lkml"
-include: "../views/dbt_payments/invoice_event_log.view.lkml"
-include: "../views/dbt_payments/fact_payment_transactions.view.lkml"
-include: "../views/dbt_payments/payment_classifier_automation_rate.view.lkml"
-include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
-
+include: "../views/dbt_fintech/base/*.view.lkml"
+include: "../views/dbt_fintech/refined/*.view.lkml"
+include: "../views/dbt_payments/base/*.view.lkml"
+include: "../views/dbt_payments/refined/*.view.lkml"
+include: "../views/dbt_payments/derived/*.view.lkml"
+include: "../views/dbt_payments/*.view.lkml"
+include: "../views/dbt_deel_pricing/base/*.view.lkml"
+include: "../views/dbt_deel_pricing/refined/*.view.lkml"
+include: "../views/dbt_deel_adjustments/base/*.view.lkml"
+include: "../views/dbt_deel_adjustments/refined/*.view.lkml"
+include: "../views/dbt_invoices/base/*.view.lkml"
+include: "../views/dbt_invoices/refined/*.view.lkml"
+include: "../views/dbt_credit_control/base/*.view.lkml"
+include: "../views/dbt_credit_control/refined/*.view.lkml"
 
 
 ################

@@ -1,23 +1,15 @@
 connection: "snowflake_analytics"
 
-# Source schema includes
-include: "../views/dbt_treasury/*/*.view.lkml"
-
-
-# Specific other schemas includes, order alphabetically
-include: "../views/dbt/dim_country.view.lkml"
-
-include: "../views/dbt_contracts/*/dim_contracts.view.lkml"
-
-include: "../views/dbt_payments/payments.view.lkml"
-include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
-
-include: "../views/dbt_payroll/payroll/*/fact_payslips.view.lkml"
-
-include: "../views/dbt_postgres_rds/dim_team.view.lkml"
-include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
-include: "../views/dbt_postgres_rds/withdrawals.view.lkml"
-
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
+include: "../views/dbt_payments/*.view.lkml"
+include: "../views/dbt_payroll/payroll/base/fact_payslips.view.lkml"
+include: "../views/dbt_payroll/payroll/refined/+fact_payslips.view.lkml"
+include: "../views/dbt_treasury/base/*.view.lkml"
+include: "../views/dbt_treasury/refined/*.view.lkml"
 
 
 ################

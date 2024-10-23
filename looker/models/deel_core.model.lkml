@@ -1,21 +1,16 @@
 connection: "snowflake_analytics"
 
-# Source schema includes
-
-include: "../views/dbt_core/*/*.view.lkml"
-
-# Specific other schemas includes, order alphabetically
-
-include: "../views/dbt_marketing/*/salesforce_users.view.lkml"
-include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
-
-
-
-
-################
-#---EXPLORES---#
-################
-
+include: "/looker/views/dbt_postgres_rds/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_marketing/*/*.view.lkml"
+include: "../views/dbt_success/*.view.lkml"
+include: "../views/dbt_success/*/*.view.lkml"
+include: "../views/dbt_product/integrations/*/*.view.lkml"
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_core/base/*.view.lkml"
+include: "../views/dbt_core/refined/*.view.lkml"
+include: "../views/dbt_admin/*/*.view.lkml"
+include: "../views/dbt_deel_hr/*/*.view.lkml"
 
 access_grant: can_view_region_model {
   user_attribute: team

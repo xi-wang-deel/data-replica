@@ -1,20 +1,13 @@
 connection: "snowflake_analytics"
 
-
-# Source schema includes
-
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
 include: "../views/dbt_deel_invoicing/*.view.lkml"
-
-# Specific other schemas includes, order alphabetically
-
-include: "../views/dbt_marketing/salesforce_prospects.view.lkml"
-
-include: "../views/dbt_payments_sorted/sorted_business.view.lkml"
-include: "../views/dbt_payments_sorted/sorted_auth_user.view.lkml"
-
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-
-include: "../views/dbt_sales/salesforce_model.view.lkml"
+include: "../views/dbt_payments_sorted/*.view.lkml"
+include: "../views/dbt_marketing/*.view.lkml"
+include: "../views/dbt_sales/*.view.lkml"
 
 
 #case sensistivity

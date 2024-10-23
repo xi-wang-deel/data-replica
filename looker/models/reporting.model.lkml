@@ -1,20 +1,14 @@
 connection: "snowflake_analytics"
 
-# Source schema includes
-
-include: "../views/reporting/*/rpt_pending_revenue_forecast.view.lkml"
-include: "../views/reporting/*/rpt_currency_balance_daily.view.lkml"
-include: "../views/reporting/rpt_high_salary_contracts.view.lkml"
-include: "../views/reporting/rpt_large_adhoc_payments.view.lkml"
-include: "../views/reporting/rpt_avg_us_salaries_by_state.view.lkml"
-include: "../views/reporting/rpt_deel_user_conversations.view.lkml"
-
-# Specific other schemas includes, order alphabetically
-
-include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
-include: "../views/dbt_marketing/*/salesforce_users.view.lkml"
-
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+# Standard includes
+include: "../views/dbt/*.view.lkml"
+include: "../views/dbt_postgres_rds/*.view.lkml"
+# Specific includes, order alphabetically
+include: "../views/dbt_marketing/*.view.lkml"
+include: "../views/dbt_marketing/base/*.view.lkml"
+include: "../views/reporting/*.view.lkml"
+include: "../views/reporting/base/*.view.lkml"
+include: "../views/reporting/refined/*.view.lkml"
 
 
 ################
