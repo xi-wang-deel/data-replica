@@ -398,6 +398,18 @@ view: salesforce_opportunities {
     sql: ${TABLE}."OPPORTUNITY_TYPE" ;;
   }
 
+  dimension: opportunity_type_gtm {
+    label: "Opportunity Type - GTM"
+    type: string
+    sql: ${TABLE}."OPPORTUNITY_TYPE_GTM" ;;
+    description: "Type of opportunity according to the 2025 sales plan:
+    - new_logo: The account associated with the opportunity had never generated revenue at the time the opportunity was created
+    - returning_logo: The account has had revenue in the past, but not in the last 180 days prior to the opportunity being created
+    - cross_sell: The account has had revenue in the last 180 days, but not on the same primary product as on the line item in question
+    - expansion: The account had revenue on the same product in the last 180 days prior to the opportunity being created"
+  }
+
+
   dimension: lifecycle_opportunity_type {
     type: string
     description: "The stage in the customer's lifecycle the opportunity falls under:
