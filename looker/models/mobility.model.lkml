@@ -1,27 +1,52 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
+# Source schema includes
+
+
 include: "../views/dbt_mobility/*.view.lkml"
-include: "../views/dbt_mobility/base/*.view.lkml"
-include: "../views/dbt_mobility/refined/*.view.lkml"
-#include: "../views/dbt_product_legalpad/*.view.lkml"
-include: "../views/dbt_sales_legalpad/*.view.lkml"
-include: "../views/dbt_emails/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_eor/*/*.view.lkml"
-include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_jira/*/*.view.lkml"
-include: "../views/dbt_success/*.view.lkml"
-include: "../views/dbt_success/*/*.view.lkml"
-include: "../views/dbt_revenue/*.view.lkml"
-include: "../views/dbt_deel_hr/*.view.lkml"
-include: "../views/dbt_contracts/*/*.view.lkml"
-include: "../views/dbt_core/*/*.view.lkml"
-include: "../views/dbt_form_builder/*/*.view.lkml"
+include: "../views/dbt_mobility/*/*.view.lkml"
+
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt/dim_country.view.lkml"
+
+
+include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+
+
+include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
+
+
+include: "../views/dbt_deel_hr/dim_organization_settings.view.lkml"
+
+
+include: "../views/dbt_form_builder/*/*fact_form_builder_answers.view.lkml"
+include: "../views/dbt_form_builder/*/*fact_form_builder_forms.view.lkml"
+include: "../views/dbt_form_builder/*/*fact_form_builder_submissions.view.lkml"
+
+
+include: "../views/dbt_jira/*/*fact_jira_issues.view.lkml"
+
+
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+
+
+include: "../views/dbt_revenue/*revenues.view.lkml"
+include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
+include: "../views/dbt_revenue/fact_eor_revenues.view.lkml"
+
+
+include: "../views/dbt_sales/salesforce_model.view.lkml"
+
+
+include: "../views/dbt_sales_legalpad/legalpad_salesforce_pricebook.view.lkml"
+include: "../views/dbt_sales_legalpad/legalpad_salesforce_model.view.lkml"
+
+
+
 
 ################
 #---EXPLORES---#
