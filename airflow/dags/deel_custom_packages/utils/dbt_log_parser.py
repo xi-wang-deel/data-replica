@@ -125,9 +125,10 @@ class RunResultsProcessor:
 # Class to Join dataframes
 # I need to rewrite this class to account for joining on depends on for test failures
 class JoinDf:
-    def __init__(self, df1, df2):
+    def __init__(self, df1, df2, invocation_id):
         self.df1 = df1
         self.df2 = df2
+        self.invocation_id = invocation_id
 
     # C06BXR86VJ7 refers to the Data Pipeline Error Alerts Channel
     def send_failures_to_default_slack_id(self, df, default_slack_id: str = "C06BXR86VJ7"):
@@ -149,6 +150,8 @@ class JoinDf:
 
         df = df.iloc[:, [8, 14, 1, 3, 4, 5, 15, 12, 13, 9]]
 
+        df["invocation_id"] = self.invocation_id
+
         return df
 
 
@@ -162,6 +165,8 @@ class DBTLogParser:
         logging.info("Parsing Manifest and run_results!")
         with open(self.manifest_file_path) as fh:
             data = json.load(fh)
+
+        invocation_id = data.get("metadata", {}).get("invocation_id", None)
 
         # manifest.json actions
         m = Manifest(**data)
@@ -195,7 +200,7 @@ class DBTLogParser:
         rr_result = rr_processor.process_data()
 
         # join run result df and manifest df
-        j = JoinDf(rr_result, lookup_result)
+        j = JoinDf(rr_result, lookup_result, invocation_id)
         final_df = j.join_dataframes()
 
         if final_df.empty:
