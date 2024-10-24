@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.backends import default_backend
 from deel_custom_packages.utils.dbt_utils import get_snapshot_tables_from_manifest
+from airflow.exceptions import AirflowNotFoundException
 from airflow.models import Variable
 from airflow.hooks.base import BaseHook
 from snowflake.connector.pandas_tools import write_pandas
@@ -16,8 +17,17 @@ from jinja2 import Template
 from typing import List, Tuple, Any
 
 
-snowflake_config = BaseHook.get_connection("snowflake_conn")
-snowflake_extra = json.loads(snowflake_config.get_extra())
+def get_snowflake_config(get_extras: bool = False) -> Any:
+    try:
+        config = BaseHook.get_connection("snowflake_conn")
+    except AirflowNotFoundException:
+        config = None
+
+    if get_extras and config:
+        return json.loads(config.get_extra())
+
+    return config
+
 
 FILE_TYPE_MAP = {
     "JSON": "RAW.API.json_format_strip_array",
@@ -33,18 +43,24 @@ def snowflake_connection(
     Returns a Snowflake connector
     There are two user types dbt and airflow. airflow is the default user and it belogns to the cloner role by default.
     """
+    snowflake_config = get_snowflake_config()
+    snowflake_extra = get_snowflake_config(get_extras=True)
     if Variable.get("is_prod", "false") != "true":
-        key_path = snowflake_extra["private_key"]
-        passphrase = snowflake_extra["passphrase"]
-        pk = get_private_key(key_path, passphrase)
+        if snowflake_config:
+            key_path = snowflake_extra["private_key"]
+            passphrase = snowflake_extra["passphrase"]
+            pk = get_private_key(key_path, passphrase)
 
-        config = {
-            "user": snowflake_config.login,
-            "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
-            "private_key": pk,
-            "role": snowflake_extra["extra__snowflake__role"],
-            "warehouse": snowflake_extra["extra__snowflake__warehouse"],
-        }
+            config = {
+                "user": snowflake_config.login,
+                "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
+                "private_key": pk,
+                "role": snowflake_extra["extra__snowflake__role"],
+                "warehouse": snowflake_extra["extra__snowflake__warehouse"],
+            }
+
+        else:
+            config = {}
 
     elif user == "dbt":
         pk_path = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")
@@ -81,7 +97,11 @@ def snowflake_connection(
             "database": database,
             "warehouse": warehouse,
         }
-    return snowflake.connector.connect(**config)
+
+    if config:
+        return snowflake.connector.connect(**config)
+
+    return None
 
 
 def get_private_key(key_path: str, passphrase: str, key_content: str = "") -> bytes:
@@ -302,7 +322,7 @@ def check_table_duplicates(
 
 def remove_table_duplicates(
     con: snowflake_connection(), table_name: str, unique_key: str
-) -> snowflake_connection().cursor():
+):
     """
     removes duplicates from table
     """
