@@ -70,6 +70,26 @@ active_contract_counts as ( -- CTE for daily count of active contracts per org
     group by all
 ),
 
+total_contracts_cte as ( -- final calculation for all contracts product metric
+    select
+        date,
+        organization_id,
+        'contract_type' as feature_category,
+        'total_contracts' as feature_name,
+        'total_contracts_active' as input_metric_1_name,
+        null as input_metric_2_name,
+        input_metric_1_name as output_metric_name,
+        total_contracts_active as input_metric_1,
+        null as input_metric_2,
+        input_metric_1 as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts
+),
+
 eor__eor_contracts_cte1 as ( -- final calculation for EOR Contracts product metrics
     select
         date,
@@ -1682,6 +1702,12 @@ peo__peo_autopayroll_cte1 as (
 ),
 
 feature_metric_union as (
+
+    select *
+    from total_contracts_cte
+
+    union all
+
     select *
     from eor__eor_contracts_cte1
 
