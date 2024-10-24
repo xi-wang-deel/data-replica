@@ -33,7 +33,7 @@ base_steps as (
         lower(replace(product.product_name, ' ', '_')) as checklist_type,
         entity_data.organization_id,
         step.completed_at as step_completed_at,
-        checklist.completed_at as onboarding_completed_at
+        de_step.is_dismissible
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
         inner join {{ ref('stg_deel_onboarding__active_products') }} as active_product
             on checklist.active_product_id = active_product.active_product_id
@@ -45,10 +45,36 @@ base_steps as (
             on checklist.checklist_id = step.checklist_id
         inner join {{ ref('stg_deel_onboarding__default_steps') }} as de_step
             on step.default_step_id = de_step.default_step_id
-    where de_step.title != 'Create client account'
 ),
 
-invoice_data_orgs as (
+mandatory_steps_completed as ( -- getting the count of mandatory total steps and completed steps for each organization
+    select
+        checklist_type,
+        organization_id,
+        -- count only mandatory steps for 'set_up_basics' but all steps for other checklist types
+        -- since 'set_up_basics' has optional steps but most orgs don't complete them
+        count(case
+            when checklist_type = 'basic_set_up' and not is_dismissible then 1
+            when checklist_type != 'basic_set_up' then 1
+        end) as total_steps,
+        count(case
+            when step_completed_at is not null then 1
+        end) as completed_steps,
+        max(step_completed_at) as onboarding_completed_at
+    from base_steps
+    group by checklist_type, organization_id
+),
+
+completed_checklists as ( -- getting the completed checklists for each organization
+    select
+        checklist_type,
+        organization_id,
+        onboarding_completed_at
+    from mandatory_steps_completed
+    where completed_steps >= total_steps
+),
+
+invoice_data_orgs as ( -- getting the first paid invoice date for each organization
     select
         organization_id,
         min(paid_at) as first_paid_invoice_at
@@ -57,20 +83,11 @@ invoice_data_orgs as (
     group by organization_id
 ),
 
-completed_checklists as (
+earliest_step_per_org as ( -- getting the earliest step completed date for each organization
     select
         checklist_type,
         organization_id,
-        onboarding_completed_at
-    from base_steps
-    where onboarding_completed_at is not null
-),
-
-earliest_step_per_org as (
-    select
-        checklist_type,
-        organization_id,
-        min(coalesce(step_completed_at::timestamp, onboarding_completed_at::timestamp)) as earliest_step_completed_at
+        min(step_completed_at::timestamp) as earliest_step_completed_at
     from base_steps
     group by checklist_type, organization_id
 ),
@@ -110,7 +127,7 @@ pivot_steps as (
             {{ step }}_step_at is not null as is_{{ step }}_step_completed,
         {% endfor %}
         max(case when current_step = 'first_profile_completed' then current_step_completed_at end) as first_profile_completed_at,
-        max(current_step != 'link_your_services' and checklist_type = 'set_up_basics' and is_new_setup_basics_onboarding)
+        max(current_step != 'connect_integrations' and checklist_type = 'basic_set_up' and is_new_setup_basics_onboarding)
             as is_onboarded_using_new_framework,
         max(checklist_type = 'deel_hr' and is_new_deel_hr_onboarding) as is_deel_hr_onboarded_using_new_framework
     from
