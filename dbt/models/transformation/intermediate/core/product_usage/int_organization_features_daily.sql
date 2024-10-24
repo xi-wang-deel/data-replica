@@ -170,6 +170,124 @@ eor_cost_calculator___cum_count_contracts_created_w_cost_calculator as (
 
 ),
 
+-- CTE for the count_eor_active_contracts_w_custom_ea metric
+eor_custom_employee_agreements___is_org_using_custom_ea as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_custom_employee_agreements' as feature_name,
+        'is_org_using_custom_ea' as metric_name,
+        1::integer as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_eor_contract_templates') }} as t
+            on
+                org.organization_id = t.organization_id
+                and t.status = 'IN_PRODUCTION'
+    group by all
+
+),
+
+-- CTE for the count_eor_contracts_w_ai_passport_validation metric
+-- Only counts contracts with validation logs created between 90 days prior to the reporting_date and the reporting_date itself
+eor_onboarding_ai_passport_validation___count_eor_contracts_w_ai_passport_validation as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_onboarding_ai_passport_validation' as feature_name,
+        'count_eor_contracts_w_ai_passport_validation' as metric_name,
+        count(distinct logs.contract_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_eor_contracts') }} as eor
+            on org.organization_id = eor.organization_id
+        inner join {{ ref('stg_deel_public__compliance_docs_validation_logs') }} as logs
+            on
+                eor.employee_contract_id = logs.contract_id
+                and eor.eor_type in ('affiliate', 'deel')
+                and eor.is_internal = false
+                and eor.is_probable_fake_quote = false
+                and logs.validation_created_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+    group by all
+
+),
+
+-- CTE for the count_eor_contracts_with_time_off_requested metric
+-- Only counts contracts with time-off requested between 90 days prior to the reporting_date and the reporting_date itself
+eor_time_off_request___count_eor_contracts_with_time_off_requested as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_time_off_request' as feature_name,
+        'count_eor_contracts_with_time_off_requested' as metric_name,
+        count(distinct eor.eor_contract_id) as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_eor_contracts') }} as eor
+            on org.organization_id = eor.organization_id
+        inner join {{ ref('time_off_requests') }} as tor
+            on
+                eor.employee_profile_id = tor.requestor_profile_id
+                and eor.has_termination_details = false
+                and eor.eor_type in ('affiliate', 'deel')
+                and eor.is_internal = false
+                and eor.is_probable_fake_quote = false
+                and tor.created_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+    group by all
+
+),
+
+-- CTE for the is_org_an_entity_calculator_user metric
+-- Only counts contracts with calculator usage between 90 days prior to the reporting_date and the reporting_date itself
+eor_own_entity_calculator___is_org_an_entity_calculator_user as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_own_entity_calculator' as feature_name,
+        'is_org_an_entity_calculator_user' as metric_name,
+        1::integer as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_amplitude_events') }} as evt
+            on
+                org.organization_id = evt.organization_id
+                and evt.page_path = '/services/hiring-tools'
+                and lower(evt.product) = 'eor vs entity calculator'
+                and evt.event_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+    group by all
+
+),
+
+-- CTE for the is_org_an_offboarding_cost_calculator_user metric
+-- Only counts contracts with calculator usage between 90 days prior to the reporting_date and the reporting_date itself
+eor_offboarding_cost_calculator___is_org_an_offboarding_cost_calculator_user as (
+
+    select
+        org.reporting_date::date as start_date,
+        org.reporting_date::date as end_date,
+        org.organization_id,
+        'eor' as feature_category,
+        'eor_offboarding_cost_calculator' as feature_name,
+        'is_org_an_offboarding_cost_calculator_user' as metric_name,
+        1::integer as metric_result
+    from daily_organization_spine as org
+        inner join {{ ref('int_amplitude_events') }} as evt
+            on
+                org.organization_id = evt.organization_id
+                and lower(evt.event_type) = 'offboarding calculator - calculate cost'
+                and evt.event_at::date between org.reporting_date::date - 90 and org.reporting_date::date
+    group by all
+
+),
+
 /*  one row per activity by organization and integration_category
     organization is considered to be active for the entire month by definition */
 integrations__count_active_orgs as (
@@ -412,7 +530,7 @@ hr__count_dashboard_usage_30d as (
                 events.event_at::date as event_date
             from {{ ref('int_amplitude_events') }} as events
                 left join {{ ref('stg_deel_public__organizations') }} as org
-                    on org.organization_uuid = events.organization_uuid
+                    on events.organization_uuid = org.organization_uuid
             where
                 ((
                     contains(lower(events.page_url), 'analytics')
@@ -788,6 +906,31 @@ organization_feature_union as ( -- Union all organization feature CTE's into one
 
     select *
     from eor_cost_calculator___cum_count_contracts_created_w_cost_calculator
+
+    union all
+
+    select *
+    from eor_custom_employee_agreements___is_org_using_custom_ea
+
+    union all
+
+    select *
+    from eor_onboarding_ai_passport_validation___count_eor_contracts_w_ai_passport_validation
+
+    union all
+
+    select *
+    from eor_time_off_request___count_eor_contracts_with_time_off_requested
+
+    union all
+
+    select *
+    from eor_own_entity_calculator___is_org_an_entity_calculator_user
+
+    union all
+
+    select *
+    from eor_offboarding_cost_calculator___is_org_an_offboarding_cost_calculator_user
 
     union all
 

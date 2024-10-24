@@ -570,6 +570,153 @@ eor__eor_cost_calculator__cte as (
     group by all
 ),
 
+-- final calculation for Organizations using EOR Custom Employment Agreements
+eor__eor_custom_employee_agreements__cte1 as ( -- final calculation for EOR CUstom Employee Agreements
+    select
+        acc.date as date,
+        acc.organization_id,
+        'eor' as feature_category,
+        'eor_custom_employee_agreements' as feature_name,
+        'is_org_using_custom_ea' as input_metric_1_name,
+        'orgs_with_active_eor_contracts' as input_metric_2_name,
+        'is_org_using_custom_ea' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'eor_custom_employee_agreements'
+    where
+        acc.eor_contracts_active > 0
+    group by all
+),
+
+-- final calculation for EOR Contracts with AI Passport Validation
+eor__eor_onboarding_ai_passport_validation__cte1 as ( -- final calculation for EOR Onboarding Job Template metrics
+    select
+        cc.reporting_date as date,
+        cc.organization_id,
+        'eor' as feature_category,
+        'eor_onboarding_ai_passport_validation' as feature_name,
+        'count_eor_contracts_w_ai_passport_validation' as input_metric_1_name,
+        'total_quotes_90d' as input_metric_2_name,
+        'pct_eor_contracts_with_ai_validation_passport_90d' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        max(cc.total_eor_contracts_90d) as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric >= .7 then 'adopted'
+            when output_metric >= .4 then 'early_adoption'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from contract_counts as cc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                cc.reporting_date = iofd.reporting_date
+                and cc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'eor_onboarding_ai_passport_validation'
+    where
+        cc.total_eor_contracts_90d > 0
+    group by all
+),
+
+-- final calculation for EOR Time Off Requests
+eor__eor_time_off_request__cte1 as ( -- final calculation for Time Off Requests
+    select
+        acc.date as date,
+        acc.organization_id,
+        'eor' as feature_category,
+        'eor_time_off_request' as feature_name,
+        'count_eor_contracts_with_time_off_requested' as input_metric_1_name,
+        'eor_contracts_active' as input_metric_2_name,
+        'pct_eor_contracts_with_time_off_requested' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        acc.eor_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric >= .7 then 'adopted'
+            when output_metric >= .4 then 'early_adoption'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'eor_time_off_request'
+    where
+        acc.eor_contracts_active > 0
+    group by all
+),
+
+-- final calculation for Organizations using the Entity Calculator
+eor__eor_own_entity_calculator__cte1 as ( -- final calculation for EOR Entity Calculator Usage
+    select
+        acc.date as date,
+        acc.organization_id,
+        'eor' as feature_category,
+        'eor_own_entity_calculator' as feature_name,
+        'is_org_an_entity_calculator_user' as input_metric_1_name,
+        'orgs_with_active_eor_contracts' as input_metric_2_name,
+        'is_org_using_entity_calculator' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'eor_own_entity_calculator'
+    where
+        acc.eor_contracts_active > 0
+    group by all
+),
+
+-- final calculation for Organizations using the EOR Offboarding Cost Calculator
+eor__eor_offboarding_cost_calculator__cte1 as ( -- final calculation for EOR Offboarding Cost Calculator Usage
+    select
+        acc.date as date,
+        acc.organization_id,
+        'eor' as feature_category,
+        'eor_offboarding_cost_calculator' as feature_name,
+        'is_org_an_offboarding_cost_calculator_user' as input_metric_1_name,
+        'orgs_with_active_eor_contracts' as input_metric_2_name,
+        'is_org_an_offboarding_cost_calculator_user' as output_metric_name,
+        coalesce(iofd.metric_result, 0) as input_metric_1,
+        1::integer as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric > 0 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_organization_features_daily') }} as iofd
+            on
+                acc.date = iofd.reporting_date
+                and acc.organization_id = iofd.organization_id
+                and iofd.feature_name = 'eor_offboarding_cost_calculator'
+    where
+        acc.eor_contracts_active > 0
+    group by all
+),
+
 fintech__client_payment_autopay_cte1 as ( -- initial aggregation for Fintech Client Payment AutoPay Feature metrics
     select
         acc.date,
@@ -1789,6 +1936,31 @@ feature_metric_union as (
 
     select *
     from eor__eor_benefits_cte2
+
+    union all
+
+    select *
+    from eor__eor_custom_employee_agreements__cte1
+
+    union all
+
+    select *
+    from eor__eor_onboarding_ai_passport_validation__cte1
+
+    union all
+
+    select *
+    from eor__eor_time_off_request__cte1
+
+    union all
+
+    select *
+    from eor__eor_own_entity_calculator__cte1
+
+    union all
+
+    select *
+    from eor__eor_offboarding_cost_calculator__cte1
 
     union all
 
