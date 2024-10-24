@@ -1,6 +1,6 @@
 include: "/looker/views/dbt_eor/base/dim_eor_contracts.view.lkml"
 include: "/looker/views/dbt_eor/fact_ba_benefits.view.lkml"
-include: "/looker/views/dbt_eor/i9_sections_2.view.lkml"
+include: "/looker/views/dbt_eor/base/i9_sections_2.view.lkml"
 include: "/looker/views/dbt_eor/fact_eor_sow.view.lkml"
 
 

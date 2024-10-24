@@ -132,7 +132,7 @@ view: dim_signup_and_onboarding_organizations {
 
   dimension: is_basic_onboarding_completed {
     type: yesno
-    sql: ${TABLE}.is_basic_onboarding_completed ;;
+    sql: ${TABLE}.is_onboarding_completed ;;
     description: "Boolean which indicates if the organization has completed all the onboarding steps"
   }
 
@@ -373,10 +373,10 @@ view: dim_signup_and_onboarding_organizations {
     description: "Indicates if set up a payment method step was completed"
   }
 
-  dimension: is_link_your_services_step_completed {
+  dimension: is_connect_integrations_step_completed {
     type: yesno
-    sql: ${TABLE}.is_link_your_services_step_completed ;;
-    description: "Indicates if link your services step was completed"
+    sql: ${TABLE}.is_connect_integrations_step_completed ;;
+    description: "Indicates if connect integrations step was completed"
   }
 
   dimension: is_first_personal_details_completed_step_completed {

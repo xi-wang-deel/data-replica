@@ -1,5 +1,5 @@
-include: "/looker/views/dbt_core/base/metrics_platform__product_org_daily.view.lkml"
-view: +metrics_platform__product_org_daily {
+include: "/looker/views/dbt_core/base/metrics_onboarding__product_org_daily.view.lkml"
+view: +metrics_onboarding__product_org_daily {
 
 ##################
 #------SETS------#
@@ -98,9 +98,9 @@ view: +metrics_platform__product_org_daily {
     drill_fields: [detail*]
   }
 
-  measure: sum_platform_revenue_usd {
+  measure: sum_onboarding_revenue_usd {
     type: sum
-    sql: ${platform_services_revenue_usd} ;;
+    sql: ${onboarding_services_revenue_usd} ;;
     drill_fields: [detail*]
   }
 

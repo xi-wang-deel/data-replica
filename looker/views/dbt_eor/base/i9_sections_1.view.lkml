@@ -132,6 +132,12 @@ view: i9_sections_1 {
     description: "I9 section 1 rejection reason."
   }
 
+  dimension: rejection_reason_type {
+    type: string
+    sql: ${TABLE}.rejection_reason_type ;;
+    description: "I9 section 1 rejection reason grouped."
+  }
+
   dimension: state {
     group_label: "Employee Details"
     type: string
@@ -278,6 +284,36 @@ view: i9_sections_1 {
     timeframes: [raw, date, week, month, quarter, year]
     convert_tz: no
     datatype: date
+  }
+
+  dimension_group: contract_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: cast(${TABLE}.contract_created_at as timestamp_ntz);;
+    description: "Timestamp when the linked contract was created"
+  }
+
+  dimension_group: contract_activated {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: cast(${TABLE}.contract_activated_at as timestamp_ntz);;
+    description: "Timestamp when the linked contract was activated"
   }
 
   dimension_group: created {

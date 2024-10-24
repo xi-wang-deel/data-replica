@@ -1,7 +1,7 @@
-view: metrics_platform__product_org_daily {
+view: metrics_onboarding__product_org_daily {
   sql_table_name:
-   -- if dev -- dev_analytics.core.metrics_platform__product_org_daily
-   -- if prod -- analytics.core.metrics_platform__product_org_daily
+   -- if dev -- dev_analytics.core.metrics_onboarding__product_org_daily
+   -- if prod -- analytics.core.metrics_onboarding__product_org_daily
    ;;
 
 ##################
@@ -55,10 +55,10 @@ view: metrics_platform__product_org_daily {
     description: "This field is under TESTING - Field to categorize data by different product types within different Business Unit categories within Deel"
   }
 
-  dimension: platform_services_revenue_usd {
+  dimension: onboarding_services_revenue_usd {
     type: string
-    sql: ${TABLE}.platform_services_revenue_usd ;;
-    description: "Revenue from all platform services accrued by the organization on the specified date"
+    sql: ${TABLE}.onboarding_services_revenue_usd ;;
+    description: "Revenue from all onboarding services accrued by the organization on the specified date"
   }
 
   dimension: mobility_revenue_usd {
@@ -139,10 +139,10 @@ view: metrics_platform__product_org_daily {
     description: "The number of non sponsored mobility cases created by the organization on the specified date."
   }
 
-  dimension: total_platform_services_revenue_usd {
+  dimension: total_onboarding_services_revenue_usd {
     type: string
-    sql: ${TABLE}.total_platform_services_revenue_usd ;;
-    description: "Total revenue accrued for Platform services by organization up until the specified date"
+    sql: ${TABLE}.total_onboarding_services_revenue_usd ;;
+    description: "Total revenue accrued for onboarding services by organization up until the specified date"
   }
 
   dimension: total_mobility_revenue_usd {

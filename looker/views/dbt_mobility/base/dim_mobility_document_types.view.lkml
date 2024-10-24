@@ -102,6 +102,12 @@ view: dim_mobility_document_types {
     description: "Number Standalone Visas the Country Supports"
   }
 
+  dimension: country_self_sponsor_visa_supports {
+    type: number
+    sql: ${TABLE}.country_self_sponsor_visa_supports ;;
+    description: "Number Self sponsor Visas the Country Supports"
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [

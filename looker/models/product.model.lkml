@@ -20,6 +20,7 @@ include: "../views/dbt_success/*.view.lkml"
 include: "../views/dbt_success/*/*.view.lkml"
 include: "../views/dbt_emails/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
+include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_product/base/*.view.lkml"
 include: "../views/dbt_product/refined/*.view.lkml"
 include: "../views/dbt_payroll/*/*/*.view.lkml"
@@ -973,11 +974,11 @@ explore: contract {
       sql_on:  ${dim_organization.account_id} = ${salesforce_model.account_id};;
     }
 
-    join: metrics_platform__product_org_daily {
+    join: metrics_onboarding__product_org_daily {
       view_label: "SP Product Adoption"
       type:  left_outer
       relationship: one_to_many
-      sql_on:  ${dim_organization.organization_id} = ${metrics_platform__product_org_daily.organization_id};;
+      sql_on:  ${dim_organization.organization_id} = ${metrics_onboarding__product_org_daily.organization_id};;
     }
 
   join: dim_profile {

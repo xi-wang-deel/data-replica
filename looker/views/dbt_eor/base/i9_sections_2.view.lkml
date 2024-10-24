@@ -144,6 +144,18 @@ view: i9_sections_2 {
     description: "I9 section 2 rejection reason."
   }
 
+  dimension: rejection_reason_type {
+    type: string
+    sql: ${TABLE}.rejection_reason_type ;;
+    description: "I9 section 2 rejection reason grouped."
+  }
+
+  dimension: document_name {
+    type: string
+    sql: ${TABLE}.document_name ;;
+    description: "Document name"
+  }
+
   dimension: documents_additional_info {
     type: string
     sql: ${TABLE}.documents_additional_info ;;

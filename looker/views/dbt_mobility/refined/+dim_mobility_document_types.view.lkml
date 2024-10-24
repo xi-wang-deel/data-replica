@@ -51,6 +51,13 @@ view: +dim_mobility_document_types {
     description: "Measure for the number of visas that support Standalone sponsorship"
   }
 
+  measure: number_self_sponsor_visas {
+    type: count_distinct
+    sql: case when contains(${support_type}::varchar, 'SELF') then ${document_type_id} end  ;;
+    drill_fields: [detail*]
+    description: "Measure for the number of visas that support Standalone sponsorship"
+  }
+
   measure: number_countries {
     type: count_distinct
     sql: ${country} ;;
@@ -70,6 +77,13 @@ view: +dim_mobility_document_types {
     sql: case when ${country_standalone_visa_supports} > 0 then ${country} end ;;
     drill_fields: [detail*]
     description: "Measure for the distinct number of countries that support Standalone sponsored visas"
+  }
+
+  measure: number_countries_self_sponsor {
+    type: count_distinct
+    sql: case when ${country_self_sponsor_visa_supports} > 0 then ${country} end ;;
+    drill_fields: [detail*]
+    description: "Measure for the distinct number of countries that support Self sponsored visas"
   }
 
 }

@@ -9,8 +9,7 @@ include: "../views/dbt_postgres_rds/refined/*.view.lkml"
 # Specific includes, order alphabetically
 include: "../views/dbt_contracts/*/*.view.lkml"
 include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_eor/base/dim_eor_contracts.view.lkml"
-include: "../views/dbt_eor/refined/+dim_eor_contracts.view.lkml"
+include: "../views/dbt_eor/*/*.view.lkml"
 include: "../views/dbt_fintech/*.view.lkml"
 include: "../views/dbt_finance/*/*.view.lkml"
 include: "../views/dbt_payments/*.view.lkml"
@@ -2043,4 +2042,12 @@ named_value_format: million_thousand_value_format {
 
 named_value_format: negative_million_thousand_value_format {
   value_format: "[<=1000000]0.00,,\"M\";[<=1000]0,\"K\";0"
+}
+
+named_value_format: duration_hours {
+  value_format: "0.0 \" h\""
+}
+
+named_value_format: duration_days {
+  value_format: "0.0 \" d\""
 }
