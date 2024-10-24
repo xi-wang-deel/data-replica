@@ -17,7 +17,9 @@ include: "../views/dbt_product/*.view.lkml"
 include: "../views/dbt_product/*/*.view.lkml"
 include: "../views/dbt_revenue/*.view.lkml"
 include: "../views/dbt_sales/*.view.lkml"
+include: "../views/dbt_marketing/*.view.lkml"
 include: "../views/dbt_marketing/base/*.view.lkml"
+include: "../views/dbt_marketing/refined/*.view.lkml"
 include: "../views/dbt_treasury/base/*.view.lkml"
 include: "../views/dbt_treasury/refined/*.view.lkml"
 include: "../views/dbt_admin/*.view.lkml"
@@ -49,6 +51,7 @@ include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
 include: "../views/dbt_core/*/*.view.lkml"
 include: "../views/dbt_core/*/*.view.lkml"
 include: "../views/dbt_ops/*/*.view.lkml"
+
 
 ################
 #---EXPLORES---#
@@ -1904,18 +1907,51 @@ explore: auto_billing_configurations {
 }
 
 explore: prepaid_billing_client_contracts {
+  fields: [ALL_FIELDS*,
+    -fact_invoices.days_paid_after_issue_and_review_cutoff
+  ]
+
   label: "Prepaid Billing Client Contracts"
+  view_label: "» 1.0 Prepaid Billing Client Contracts"
   join: organization {
+    view_label: "2.0 Organization"
     from: dim_organization
     type: left_outer
     relationship: many_to_one
     sql_on: ${prepaid_billing_client_contracts.organization_id} = ${organization.id} ;;
   }
   join: account_owner {
+    view_label: "2.1 Account Owner"
     from: salesforce_users
     relationship: many_to_one
     sql_on: ${organization.owner_id} = ${account_owner.user_id} ;;
   }
+  join: salesforce_opportunities {
+    view_label: "3.0 Salesforce Opportunities"
+    from: salesforce_opportunities
+    relationship: one_to_one
+    type: left_outer
+    sql_on: ${prepaid_billing_client_contracts.sync_reference} = ${salesforce_opportunities.opportunity_id}  ;;
+  }
+  join: opportunity_owner {
+    view_label: "3.1 Opportunity Owner"
+    from: salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_owner_id} = ${opportunity_owner.user_id} ;;
+  }
+  join: prepaid_billing_periods {
+    view_label: "4.0 Prepaid Billing Period"
+    relationship: one_to_many
+    type: left_outer
+    sql_on: ${prepaid_billing_client_contracts.prepaid_billing_client_contract_id} = ${prepaid_billing_periods.prepaid_billing_client_contract_id} ;;
+  }
+  join: fact_invoices {
+    view_label: "5.0 Invoices"
+    relationship: one_to_one
+    type: left_outer
+    sql_on: ${prepaid_billing_periods.invoice_id} = ${fact_invoices.invoice_id} ;;
+  }
+
 }
 
 explore: fact_paygroup_invoices {
