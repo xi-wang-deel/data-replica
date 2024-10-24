@@ -4,6 +4,7 @@
   config(
     materialized = 'table',
     schema = 'core',
+    snowflake_warehouse = 'TRANSFORMING_S',
     tags = ['daily', 'core', 'product_usage']
   )
 }}
