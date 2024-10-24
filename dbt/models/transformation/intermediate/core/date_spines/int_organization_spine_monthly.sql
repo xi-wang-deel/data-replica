@@ -36,7 +36,7 @@
 
 with organization_spine_daily as (
     select *
-    from {{ ref('int_organization_spine_daily') }}
+    from {{ ref('int_organization_product_spine_daily') }}
     where
     /* utilize date filter to only ingest the latest dimensions per month / or current date */
         (

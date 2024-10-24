@@ -14,7 +14,6 @@ with daily_organization_spine as ( -- import date / contract_id values for date 
         organization_id
     from {{ ref('int_organization_spine_daily') }}
     where organization_id != 'no_organization_attributed'
-    group by all
 ),
 
 deel_ai__count_deel_ai_conversations as (

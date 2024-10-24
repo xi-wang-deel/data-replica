@@ -5,7 +5,7 @@ models:
     config:
       group: data_platform
     description: |
-      This model provides a spine for organization daily activity models. A record will represent an organization, a business unit, and a day.
+      This model provides a spine for organization daily activity models. A record will represent an organization and a day.
     columns:
       - name: unique_key
         description: |
@@ -20,50 +20,7 @@ models:
         description: |
           {{ doc("int_date__date") }}
 
-      - name: is_week_last_day_or_now
-        description: |
-          {{ doc("int_date__is_week_last_day_or_now") }}
-
-      - name: is_month_last_day_or_now
-        description: |
-          {{ doc("int_date__is_month_last_day_or_now") }}
-
-      - name: is_quarter_last_day_or_now
-        description: |
-          {{ doc("int_date__is_quarter_last_day_or_now") }}
-
-      - name: is_year_last_day_or_now
-        description: |
-          {{ doc("int_date__is_year_last_day_or_now") }}
-
       - name: organization_id
         description: |
           {{ doc("deel_public_organization__id") }}
 
-      - name: account_id
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__account_id") }}
-
-      - name: account_owner_id
-        description: |
-          {{ doc("stg_salesforce_deel_accounts__account_owner_id") }}
-
-      - name: business_unit
-        description: |
-          {{ doc("business_units__business_unit") }}
-
-      - name: primary_product_code
-        description: |
-          {{ doc("business_units__primary_product_code") }}
-
-      - name: segment
-        description: |
-          {{ doc("int_organization_salesforce__account_owner_segment") }}
-
-      - name: region
-        description: |
-          {{ doc("int_organization_salesforce__account_owner_region") }}
-
-      - name: sub_region
-        description: |
-          {{ doc("int_organization_salesforce__account_owner_sub_region") }}

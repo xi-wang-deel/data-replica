@@ -16,7 +16,6 @@ with daily_organization_spine as ( -- import date / organization_id values for d
         organization_id
     from {{ ref('int_organization_spine_daily') }}
     where organization_id != 'no_organization_attributed'
-    group by all
 ),
 
 contract_counts as ( -- Generic CTE for any daily count of contracts (not necessarily active) fitting certain criteria per org

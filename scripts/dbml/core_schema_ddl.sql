@@ -1842,7 +1842,7 @@ create or replace TRANSIENT TABLE INT_ORGANIZATION_REVENUE_MONTHLY (
 	IS_ORGANIZATION_GENERATING_SAAS_SERVICE_REVENUE_MONTHLY BOOLEAN COMMENT 'Returns TRUE is the organization has generated SaaS or Service revenues above 0 dollars in a given month'
 )COMMENT='This model is intended to aggegate Revenue activity at the month, organization, business unit, and product code granularity.\n'
 ;
-create or replace TABLE INT_ORGANIZATION_SPINE_DAILY (
+create or replace TABLE int_organization_product_spine_daily (
 	UNIQUE_KEY VARCHAR(32) COMMENT 'Unique id for a record. A surrogate key created from date, organization, and business unit.',
 	REPORTING_DATE DATE,
 	IS_WEEK_LAST_DAY_OR_NOW NUMBER(1,0) COMMENT 'Indicates if it''s the last day of the week or the current date.',
