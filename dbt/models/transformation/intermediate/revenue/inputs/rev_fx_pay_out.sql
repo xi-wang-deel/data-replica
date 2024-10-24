@@ -117,6 +117,7 @@ union_payout as (
             p.invoice_id,
             p.contract_id,
             p.organization_id,
+            p.profile_id,
             s.revenue_stream_id,
             p.currency,
             p.payment_method,
@@ -146,6 +147,7 @@ final as (
         contract_id,
         organization_id,
         revenue_stream_id,
+        profile_id,
 
         -- Strings
         currency,

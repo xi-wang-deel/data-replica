@@ -1021,7 +1021,7 @@ with revenue_union as (
         contract_id,
         revenue_stream_id,
         payment_method,
-        null as profile_id,
+        profile_id,
         null as team_id,
         organization_id,
         false as is_card_transaction,
