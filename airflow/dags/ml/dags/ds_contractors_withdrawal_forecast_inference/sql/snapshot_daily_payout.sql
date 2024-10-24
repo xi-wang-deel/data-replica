@@ -1,10 +1,13 @@
-{% from 'vars.jinja' import database, schema, role %}
+{% from 'vars.jinja' import database, warehouse_, schema, role %}
 
 {% set database = database | default("placeholder") %}
+{% set warehouse_ = warehouse_ | default("placeholder") %}
 {% set schema = schema | default("placeholder") %}
 {% set role = role | default("placeholder") %}
 
 use role {{ role }};
+
+use warehouse {{ warehouse_ }};
 
 create table if not exists {{ database }}.{{ schema }}.ic_forecast_model_output_daily_payout_snapshot as
 select
