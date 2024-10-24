@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_deel_transitions__contract_transitions
+    config:
+      group: contracts
+    description: |
+
+      DEV Owner: Georgiana Calancea, Framework engineering team
+
+      Staging model for storing contracts that are going through the contract transition flow.
+
+    columns:
+      - name: contract_transition_id
+        description: |
+          {{ doc("deel_transitions__contract_transitions__contract_transition_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: old_contract_oid
+        description: |
+          {{ doc("deel_transitions__contract_transitions__old_contract_oid") }}
+
+      - name: new_contract_oid
+        description: |
+          {{ doc("deel_transitions__contract_transitions__new_contract_oid") }}
+
+      - name: old_contract_type
+        description: |
+          {{ doc("deel_transitions__contract_transitions__old_contract_type") }}
+
+      - name: old_contract_type_main
+        description: |
+          {{ doc("deel_transitions__contract_transitions__new_contract_type_main") }}
+
+      - name: new_contract_type
+        description: |
+          {{ doc("deel_transitions__contract_transitions__new_contract_type") }}
+
+      - name: new_contract_type_main
+        description: |
+          {{ doc("deel_transitions__contract_transitions__new_contract_type_main") }}
+
+      - name: transition_status
+        description: |
+          {{ doc("deel_transitions__contract_transitions__transition_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_transitions__contract_transitions__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_transitions__contract_transitions__updated_at") }}
