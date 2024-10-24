@@ -1,34 +1,71 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-include: "../views/dbt_zendesk/*/*.view.lkml"
-include: "../views/dbt_jira/*/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
-include: "../views/dbt_postgres_rds/base/fact_profile_events.view.lkml"
+# Source schema includes
+
 include: "../views/dbt_product/*.view.lkml"
-include: "../views/dbt_product/api/*/*.view.lkml"
-include: "../views/dbt_product/integrations/*/*.view.lkml"
-include: "../views/dbt_product/deel_ai/*.view.lkml"
-include: "../views/dbt_product/whitelabel/*/*.view.lkml"
-include: "../views/dbt_revenue/*.view.lkml"
-include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_success/*.view.lkml"
-include: "../views/dbt_success/*/*.view.lkml"
-include: "../views/dbt_emails/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_eor/*/*.view.lkml"
-include: "../views/dbt_product/base/*.view.lkml"
-include: "../views/dbt_product/refined/*.view.lkml"
-include: "../views/dbt_payroll/*/*/*.view.lkml"
-include: "../views/dbt_contracts/base/*.view.lkml"
-include: "../views/dbt_core/*/*.view.lkml"
-include: "../views/dbt_core/*/*.view.lkml"
-include: "../views/dbt_marketing/*/*.view.lkml"
-include: "../views/dbt_mobile_app/*/*.view.lkml"
+include: "../views/dbt_product/*/*.view.lkml"
+include: "../views/dbt_product/*/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt/dim_country.view.lkml"
+include: "../views/dbt/dim_date.view.lkml"
+
+include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
+include: "../views/dbt_contracts/base/fact_contracts_activity.view.lkml"
+
+include: "../views/dbt_core/*/*metrics_onboarding__product_org_daily.view.lkml"
+
+include: "../views/dbt_eor/*/*i9_sections_1.view.lkml"
+include: "../views/dbt_eor/*/*i9_sections_2.view.lkml"
+
+include: "../views/dbt_emails/fact_emails.view.lkml"
+include: "../views/dbt_emails/fact_daily_digest_content.view.lkml"
+
+
+include: "../views/dbt_jira/*/*fact_jira_issues.view.lkml"
+include: "../views/dbt_jira/*/*fact_jira_slas.view.lkml"
+
+include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+
+include: "../views/dbt_mobile_app/*/*mobile_app_metrics_daily.view.lkml"
+include: "../views/dbt_mobile_app/*/*mobile_app_ratings.view.lkml"
+
+include: "../views/dbt_payroll/*/*/*dim_gp_entities.view.lkml"
+include: "../views/dbt_payroll/*/*/*fact_gp_employments_activity.view.lkml"
+
+
+include: "../views/dbt_postgres_rds/dim_custom_data_reports.view.lkml"
+include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization_profiles.view.lkml"
+include: "../views/dbt_postgres_rds/dim_shareholders.view.lkml"
+include: "../views/dbt_postgres_rds/dim_team_profiles.view.lkml"
+include: "../views/dbt_postgres_rds/dim_user.view.lkml"
+include: "../views/dbt_postgres_rds/fact_screenings.view.lkml"
+include: "../views/dbt_postgres_rds/fact_cdd1_screenings.view.lkml"
+include: "../views/dbt_postgres_rds/fact_cdd1_checks.view.lkml"
+include: "../views/dbt_postgres_rds/fact_cdd2_screenings.view.lkml"
+include: "../views/dbt_postgres_rds/fact_cdd2_checks.view.lkml"
+include: "../views/dbt_postgres_rds/base/fact_profile_events.view.lkml"
+
+
+include: "../views/dbt_postgres_rds/shield_msas.view.lkml"
+include: "../views/dbt_postgres_rds/shield_msas.view.lkml"
+
+include: "../views/dbt_revenue/dim_revenue_stream.view.lkml"
+include: "../views/dbt_revenue/*revenues.view.lkml"
+
+include: "../views/dbt_sales/salesforce_model.view.lkml"
+
+
+include: "../views/dbt_success/*/*churn_and_retention.view.lkml"
+
+include: "../views/dbt_zendesk/*/*groups.view.lkml"
+include: "../views/dbt_zendesk/*/*tickets.view.lkml"
+include: "../views/dbt_zendesk/*/*users.view.lkml"
+
 
 
 ################
