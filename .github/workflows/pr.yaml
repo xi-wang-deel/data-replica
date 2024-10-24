@@ -475,16 +475,3 @@ jobs:
       # - name: Cancel Workflow on Failure
       #   if: failure() && needs.get_changed_files.outputs.run_sql_checks == 'true'
       #   uses: ./.github/actions/cancel-workflow
-
-  python-unit-tests:
-    runs-on: [global-general]
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-python@v4
-        with:
-          python-version: 3.10.8
-      - uses: ./.github/actions/install-uv
-      - name: run unit tests
-        run: |
-          uv pip install -r orchestration/python_unit_tests/requirements.txt
-          pytest airflow/dags/tests/

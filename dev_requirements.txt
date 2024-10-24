@@ -15,5 +15,3 @@ pydantic==2.5.3
 python-dotenv==1.0.0
 pandas==2.2.2
 beautifulsoup4==4.12.2
-apache-airflow==2.8.1
-apache-airflow-providers-amazon==9.0.0
