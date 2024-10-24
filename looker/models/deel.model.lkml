@@ -96,6 +96,10 @@ explore: compensation_report {
   }
 }
 
+explore: dim_contract_transitions {
+  view_label: "» Contract Transitions"
+}
+
 explore: contracts_activity {
 
 # default to having internal deel eors excluded.
