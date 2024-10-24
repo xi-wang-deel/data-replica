@@ -187,11 +187,11 @@ models:
 
       - name: activation_date
         description: |
-          {{ doc("int_contract_milestone_dates__activated_at") }}
+          {{ doc("stg_deel_public__contract__activated_at") }}
 
       - name: deactivation_date
         description: |
-          {{ doc("int_contract_milestone_dates__deactivated_at") }}
+          {{ doc("stg_deel_public__contract__deactivated_at") }}
 
       - name: is_contract_created_on_date
         description: |

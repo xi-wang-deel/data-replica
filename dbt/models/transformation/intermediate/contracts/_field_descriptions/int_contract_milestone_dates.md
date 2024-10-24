@@ -32,16 +32,10 @@ Main contract type:
 6. CMOD
 {% enddocs %}
 
-{% docs int_contract_milestone_dates__activated_at %}
-Timestamp where the contract becomes active (activation logic is different for each contract type)
-{% enddocs %}
-
-{% docs int_contract_milestone_dates__deactivated_at %}
-Timestamp where the contract becomes deactive (deactivation logic is different for each contract type)
-{% enddocs %}
-
 {% docs int_contract_milestone_dates__is_active_now %}
 Boolean showing whether the contract is currently active or not
+Activity rules:
+https://docs.google.com/document/d/1mpbK6u9DGTxqLHL5Np5Wyzbp0GZrdjKyjtzgfcCLrC8/edit?tab=t.0#heading=h.ynpcb2bo2bau
 {% enddocs %}
 
 {% docs int_contract_milestone_dates__first_work_date %} 

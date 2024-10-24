@@ -106,7 +106,7 @@ models:
 
       - name: contract_activated_at
         description: |
-          {{ doc("int_contract_milestone_dates__activated_at") }}
+          {{ doc("stg_deel_public__contract__activated_at") }}
 
       - name: contract_created_at
         description: |

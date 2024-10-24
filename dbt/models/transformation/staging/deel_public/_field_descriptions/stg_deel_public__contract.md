@@ -283,3 +283,17 @@ Contract update date
 {% docs stg_deel_public__contract__is_paid_outside_of_deel %}
 Boolean flag to indicate that contractor is paid through external payment provider
 {% enddocs %}
+
+{% docs stg_deel_public__contract__activated_at %}
+Date when the contract got activated. Activity is defined by each product vertical for each contract type and can vary depending on the 
+contract type concerned.
+Activity rules:
+https://docs.google.com/document/d/1mpbK6u9DGTxqLHL5Np5Wyzbp0GZrdjKyjtzgfcCLrC8/edit?tab=t.0#heading=h.ynpcb2bo2bau
+{% enddocs %}
+
+{% docs stg_deel_public__contract__deactivated_at %}
+Date when the contract got deactivated. Deactivation is defined by each product vertical for each contract type and can vary depending on the 
+contract type concerned.
+Activity rules:
+https://docs.google.com/document/d/1mpbK6u9DGTxqLHL5Np5Wyzbp0GZrdjKyjtzgfcCLrC8/edit?tab=t.0#heading=h.ynpcb2bo2bau
+{% enddocs %}
