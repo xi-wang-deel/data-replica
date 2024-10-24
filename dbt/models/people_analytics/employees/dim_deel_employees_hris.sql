@@ -91,9 +91,6 @@ hris_employees as ( -- Get all HRIS employments for Deel HRIS Profiles + add add
 
         le.name as legal_entity_name,
 
-        coalesce(eth.name, hpd.other_ethnicity) as ethnicity,
-        coalesce(hg.name, hpd.other_gender) as gender,
-
         t.name as people_list_group,
 
         hp.* exclude hris_profile_id
@@ -110,12 +107,6 @@ hris_employees as ( -- Get all HRIS employments for Deel HRIS Profiles + add add
             on hp.address_id = a.address_id
         left join {{ ref('stg_deel_public__legal_entities') }} as le
             on he.client_legal_entity_id = le.legal_entity_id
-        left join raw.deel_public.hris_profile_demographics as hpd
-            on hp.hris_profile_id = hpd.hris_profile_id
-        left join raw.deel_public.hris_ethnicities as eth
-            on hpd.hris_ethnicity_id = eth.id
-        left join raw.deel_public.hris_genders as hg
-            on hpd.hris_gender_id = hg.id
         left join {{ ref('dim_team') }} as t
             on he.team_id = t.team_id
 
@@ -222,14 +213,19 @@ custom_fields as ( -- CTE to get custom field data
         max(case when f.custom_field_id = 320784 then cf.value end) as sales_segment,
         max(case when f.custom_field_id = 320785 then cf.value end) as sales_product_line,
         max(case when f.custom_field_id = 320783 then cf.value end) as sales_team,
-        max(case when f.custom_field_id = 330664 then cf.value end) as team_name
-
+        max(case when f.custom_field_id = 330664 then cf.value end) as team_name,
+        max(case when f.custom_field_id = 312076 then cf.value end) as original_start_date,
+        max(case when f.custom_field_id = 329497 then cf.value end) as visa_type,
+        max(case when f.custom_field_id = 329498 then cf.value end) as visa_expiration_date,
+        max(case when f.custom_field_id = 329495 then cf.value end) as is_on_visa,
+        max(case when f.custom_field_id = 329496 then cf.value end) as is_sponsored_by_deel
 
     from {{ ref('stg_deel_public__hris_profile_custom_fields') }} as cf
         left join {{ ref('stg_deel_public__custom_fields') }} as f on cf.custom_field_id = f.custom_field_id
     where
         f.custom_field_id in (
-            256677, 284999, 310034, 312161, 284966, 310351, 284969, 284967, 284963, 284968, 320781, 320784, 320785, 320783, 320782, 330664
+            256677, 284999, 310034, 312161, 284966, 310351, 284969, 284967, 284963, 284968, 320781, 320784, 320785, 320783, 320782,
+            330664, 312076, 329497, 329498, 329495, 329496
         )
     group by 1
 ),
@@ -505,6 +501,71 @@ employment_terms as ( -- CTE to bring all information about employment terms tog
     where base.effective_from <= aef.max_effective_from
 ),
 
+esg_base as ( -- CTE to be used as a base for ESG data
+    select
+        pd.hris_profile_demographics_id,
+        pd.hris_profile_id,
+        pdo.demographic_option_type,
+        pdo.name
+    from {{ ref('stg_deel_public__new_hris_profile_demographics') }} as pd
+        left join {{ ref('stg_deel_public__hris_profile_demographic_options') }} as pdo
+            on pd.hris_profile_demographic_option_id = pdo.hris_profile_demographic_option_id
+),
+
+esg as ( -- CTE to bring all information about ESG
+    select
+        hris_profile_id,
+        max(case when demographic_option_type = 'GENDER' then name end) as gender,
+        max(case when demographic_option_type = 'ETHNICITY' then name end) as ethnicity,
+        max(case when demographic_option_type = 'PRONOUNS' then name end) as pronouns,
+        max(case when demographic_option_type = 'DISABILITY_STATUS' then name end) as disability_status,
+        max(case when demographic_option_type = 'NEURODIVERSITY' then name end) as neurodiversity,
+        max(case when demographic_option_type = 'RELIGIOUS_BELIEFS' then name end) as religious_beliefs,
+        max(case when demographic_option_type = 'VETERAN_STATUS' then name end) as veteran_status,
+        max(case when demographic_option_type = 'SEXUAL_ORIENTATION' then name end) as sexual_orientation
+
+    from esg_base
+    where
+        hris_profile_id in (
+            select distinct hris_profile_id from hris_employees
+        )
+    group by all
+),
+
+nationalities as ( -- CTE to bring information about Deelers' nationalities
+    select
+        hris_profile_id,
+        code,
+        created_at
+    from {{ ref('stg_deel_public__hris_profile_nationalities') }}
+    where
+        hris_profile_id in (
+            select distinct hris_profile_id from hris_employees
+        )
+    qualify row_number() over (partition by hris_profile_id order by created_at desc) = 1 -- gets the most recent nationality entry
+),
+
+hris_address as ( -- CTE to bring information about Deelers' addresses
+    select
+        hpa.hris_profile_id,
+        a.street,
+        coalesce(a.state, a.province) as state_province,
+        a.city,
+        a.zip,
+        a.country,
+        concat(
+            a.street, ', ', a.city, ', ', state_province, ', ', a.zip, ', ', a.country
+        ) as full_address
+    from {{ ref('stg_deel_public__hris_profile_addresses') }} as hpa
+        left join {{ ref('stg_deel_public__addresses') }} as a
+            on hpa.address_id = a.address_id
+    where
+        hpa.hris_profile_id in (
+            select distinct hris_profile_id from hris_employees
+        )
+    qualify row_number() over (partition by hpa.hris_profile_id order by hpa.created_at desc) = 1 -- gets the most recent address entry
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['he.worker_id','he.contract_oid','et.employment_terms_id','et.work_statement_id'] ) }} as unique_key,
@@ -534,11 +595,11 @@ final as (
         to_char(he.date_of_birth, 'MM-DD') as birthday,
         he.ssn,
         he.passport_number,
-        he.full_address,
-        he.street,
-        he.state_province,
-        he.city,
-        he.country as residence_country_code,
+        ha.full_address,
+        ha.street,
+        ha.state_province,
+        ha.city,
+        ha.country as residence_country_code,
         case
             when co.country_name = 'The United States of America' then 'United States'
             else co.country_name
@@ -582,7 +643,7 @@ final as (
         null as offer_accepted_date,
         he.start_date,
         he.contract_start_date,
-        null as original_start_date,
+        cf.original_start_date,
         he.completion_date,
         he.hiring_status as status,
         coalesce(
@@ -621,6 +682,7 @@ final as (
         ddl.control_mapping as business_control,
         ddl.hr_business_partner,
         ddl.hrbp_email,
+        ddl.dept_head,
         cf.team_name,
         he.people_list_group,
         sf.sfdc_team,
@@ -658,9 +720,7 @@ final as (
         ht.hris_eligible_for_rehire_reason,
         ht.hris_is_eligible_for_rehire,
         he.legal_entity_name,
-        he.nationality,
-        he.ethnicity,
-        he.gender,
+        n.code as nationality,
         null as eeo_reporting_classification,
         null as options_holder_type,
         he.timezone,
@@ -674,6 +734,10 @@ final as (
         cf.is_hybrid,
         cf.dietary_restrictions,
         cf.language,
+        cf.visa_type,
+        cf.visa_expiration_date,
+        cf.is_on_visa,
+        cf.is_sponsored_by_deel,
 
         -- PTO Log Fields from Deel Time Off Plugin in Slack
         daily_pto_logs.min_pto_date_last_4_weeks,
@@ -719,6 +783,14 @@ final as (
         end as is_worker_active_today_amendment,
         coalesce(is_worker_active_today_contract and is_worker_active_today_amendment, false) as is_worker_active_today_row,
         max(is_worker_active_today_contract) over (partition by he.worker_id) as is_worker_active,
+        esg.gender,
+        esg.ethnicity,
+        esg.pronouns,
+        esg.disability_status,
+        esg.neurodiversity,
+        esg.religious_beliefs,
+        esg.veteran_status,
+        esg.sexual_orientation,
         case
             when is_worker_active_today_row then true else
 
@@ -732,7 +804,8 @@ final as (
                             et_effective_from desc
                     )
                 = 1
-        end as is_last_record
+        end as is_last_record,
+        (is_last_record and is_future_contract) as is_new_hire
 
     from hris_employees as he
         left join last_hris_compensation as lhc
@@ -751,8 +824,6 @@ final as (
             on he.hris_profile_id = drc.manager_hris_profile_id
         left join daily_pto_logs
             on he.work_email = daily_pto_logs.employee_deel_email
-        left join countries as co
-            on he.country = co.country_code
         left join countries as coc
             on he.contract_country = coc.country_code
         left join {{ ref('dim_department_lookup') }} as ddl
@@ -763,6 +834,14 @@ final as (
             on he.worker_id = mm.worker_id
         left join employment_terms as et
             on he.contract_oid = et.contract_oid
+        left join esg as esg
+            on he.hris_profile_id = esg.hris_profile_id
+        left join hris_address as ha
+            on he.hris_profile_id = ha.hris_profile_id
+        left join countries as co
+            on ha.country = co.country_code
+        left join nationalities as n
+            on he.hris_profile_id = n.hris_profile_id
 
     where he.contract_status not in ('user_cancelled', 'cancelled', 'rejected')
     qualify

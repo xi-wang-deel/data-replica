@@ -5,7 +5,7 @@ models:
     config:
       group: people
     description: |
-      Table of all Deel Employees pulling from Deel HRIS system
+      Table of all Deel Workers pulling from Deel HRIS system
 
     columns:
       - name: unique_key

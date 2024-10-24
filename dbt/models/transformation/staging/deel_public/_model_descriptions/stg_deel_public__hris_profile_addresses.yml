@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_profile_addresses
+    config:
+      group: people
+    description: |
+      Table containing information about addresses. 
+      Each row brings an address id related to a HRIS Profile
+    
+    columns:
+      - name: hris_profile_address_id
+        description: |
+          {{ doc('stg_deel_public__hris_profile_addresses__hris_profile_address_id') }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hris_profile_id
+        description: |
+          {{ doc('dim_workers_source__hris_profile_id') }}
+
+      - name: address_id
+        description: |
+          {{ doc('stg_deel_public__hris_profile_addresses__address_id') }}
+
+      - name: type
+        description: |
+          {{ doc('stg_deel_public__hris_profile_addresses__type') }}
+
+      - name: created_at
+        description: |
+          {{ doc('stg_deel_public__hris_profile_addresses__created_at') }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc('stg_deel_public__hris_profile_addresses___fivetran_synced') }}

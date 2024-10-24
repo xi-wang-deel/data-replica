@@ -23,3 +23,15 @@ models:
       - name: parent_department
         description: |
           {{ doc('dim_department_lookup__parent_department')}}
+
+      - name: dept_head
+        description: |
+          {{ doc('dim_department_lookup__dept_head')}}
+
+      - name: hr_business_partner
+        description: |
+          {{ doc('dim_department_lookup__hr_business_partner')}}
+
+      - name: hrbp_email
+        description: |
+          {{ doc('dim_department_lookup__hrbp_email')}}

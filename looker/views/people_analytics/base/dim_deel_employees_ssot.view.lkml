@@ -7,12 +7,12 @@ view: dim_deel_employees_ssot {
 ##################
 #---VIEW ADMIN---#
 ##################
-
+    
 #{
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:07/09/24;;
-## Updated date:10/03/24;;
+## Updated date:10/24/24;;
 ## Description:'';;
 
 #}
@@ -38,39 +38,39 @@ view: dim_deel_employees_ssot {
 ##################
 #---DIMENSIONS---#
 ##################
-
+    
 #{
 
   dimension: unique_key {
     primary_key: yes
     type: string
     sql: ${TABLE}.unique_key ;;
-    description: "The unique key for the table. It is made from the worker ID, contract oid, employment terms ID and work statement ID."
+    description: "The unique key for the table. It is made from the worker ID, contract oid, employment terms ID and work statement ID"
   }
 
   dimension: hris_profile_id {
-    type: string
+    type: number
     value_format_name: id
     sql: ${TABLE}.hris_profile_id ;;
     description: "The profile id of a worker on Deel HRIS."
   }
 
   dimension: hris_employment_id {
-    type: string
+    type: number
     value_format_name: id
     sql: ${TABLE}.hris_employment_id ;;
     description: "Reference to the hris employment"
   }
 
   dimension: client_legal_entity_id {
-    type: string
+    type: number
     value_format_name: id
     sql: ${TABLE}.client_legal_entity_id ;;
     description: "Reference to the client legal entity"
   }
 
   dimension: team_id {
-    type: string
+    type: number
     value_format_name: id
     sql: ${TABLE}.team_id ;;
     description: "Reference to Team"
@@ -78,13 +78,12 @@ view: dim_deel_employees_ssot {
 
   dimension: contract_oid {
     type: string
-    value_format_name: id
     sql: ${TABLE}.contract_oid ;;
     description: "Reference to the contract"
   }
 
   dimension: contract_id {
-    type: string
+    type: number
     value_format_name: id
     sql: ${TABLE}.contract_id ;;
     description: "The id of the contract"
@@ -105,7 +104,6 @@ view: dim_deel_employees_ssot {
 
   dimension: sfdc_user_id {
     type: string
-    value_format_name: id
     sql: ${TABLE}.sfdc_user_id ;;
     description: "The Salesforce user ID of that worker"
   }
@@ -172,7 +170,6 @@ view: dim_deel_employees_ssot {
 
   dimension: slack_user_id {
     type: string
-    value_format_name: id
     sql: ${TABLE}.slack_user_id ;;
     description: ""
   }
@@ -336,14 +333,20 @@ view: dim_deel_employees_ssot {
     description: "The normalized annual amount for a variable compensation"
   }
 
+  dimension: target_bonus_annual_amount_estimated_usd {
+    type: number
+    sql: ${TABLE}.target_bonus_annual_amount_estimated_usd ;;
+    description: ""
+  }
+
   dimension: target_annual_bonus_pct_base_pay {
-    type: string
+    type: number
     sql: ${TABLE}.target_annual_bonus_pct_base_pay ;;
     description: "The percentage that the bonus corresponds to the base pay salary"
   }
 
   dimension: target_annual_bonus_pct_total_compensation {
-    type: string
+    type: number
     sql: ${TABLE}.target_annual_bonus_pct_total_compensation ;;
     description: "The percentage that the bonus corresponds to the total compensation (base pay + bonus amount)"
   }
@@ -385,6 +388,12 @@ view: dim_deel_employees_ssot {
     type: number
     sql: ${TABLE}.on_target_commission ;;
     description: "The amount paid for the commission"
+  }
+
+  dimension: target_commission_amount_estimated_usd {
+    type: number
+    sql: ${TABLE}.target_commission_amount_estimated_usd ;;
+    description: ""
   }
 
   dimension: offer_accepted_date {
@@ -454,12 +463,6 @@ view: dim_deel_employees_ssot {
     description: "Contract status"
   }
 
-  dimension: is_worker_active {
-    type: yesno
-    sql: ${TABLE}.is_worker_active ;;
-    description: "Boolean indicating if the worker is active. Checks if they have already started and didn't terminate yet."
-  }
-
   dimension: is_worker_active_today_contract {
     type: yesno
     sql: ${TABLE}.is_worker_active_today_contract ;;
@@ -494,12 +497,12 @@ view: dim_deel_employees_ssot {
     type: string
     sql: ${TABLE}.contract_type_main ;;
     description: "Main contract type:
-    1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
-    2. EOR
-    3. GP
-    4. HRIS
-    5. PEO
-    6. CMOD"
+1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
+2. EOR
+3. GP
+4. HRIS
+5. PEO
+6. CMOD"
   }
 
   dimension: type {
@@ -610,6 +613,12 @@ view: dim_deel_employees_ssot {
     description: ""
   }
 
+  dimension: dept_head {
+    type: string
+    sql: ${TABLE}.dept_head ;;
+    description: ""
+  }
+
   dimension: team_name {
     type: string
     sql: ${TABLE}.team_name ;;
@@ -653,7 +662,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: manager_hris_profile_id {
-    type: string
+    type: number
     value_format_name: id
     sql: ${TABLE}.manager_hris_profile_id ;;
     description: "The hris profile id of the worker manager"
@@ -885,18 +894,6 @@ view: dim_deel_employees_ssot {
     description: "The nationality of the worker"
   }
 
-  dimension: ethnicity {
-    type: string
-    sql: ${TABLE}.ethnicity ;;
-    description: "Worker identification value for ethnicity"
-  }
-
-  dimension: gender {
-    type: string
-    sql: ${TABLE}.gender ;;
-    description: "Worker identification value for gender"
-  }
-
   dimension: eeo_reporting_classification {
     type: string
     sql: ${TABLE}.eeo_reporting_classification ;;
@@ -975,6 +972,30 @@ view: dim_deel_employees_ssot {
     description: "Worker main language"
   }
 
+  dimension: visa_type {
+    type: string
+    sql: ${TABLE}.visa_type ;;
+    description: ""
+  }
+
+  dimension: visa_expiration_date {
+    type: string
+    sql: ${TABLE}.visa_expiration_date ;;
+    description: ""
+  }
+
+  dimension: is_on_visa {
+    type: string
+    sql: ${TABLE}.is_on_visa ;;
+    description: ""
+  }
+
+  dimension: is_sponsored_by_deel {
+    type: string
+    sql: ${TABLE}.is_sponsored_by_deel ;;
+    description: ""
+  }
+
   dimension: min_pto_date_last_4_weeks {
     type: date
     sql: ${TABLE}.min_pto_date_last_4_weeks ;;
@@ -1007,20 +1028,18 @@ view: dim_deel_employees_ssot {
 
   dimension: employment_terms_id {
     type: string
-    value_format_name: id
     sql: ${TABLE}.employment_terms_id ;;
     description: "Reference to employment.employment_terms data source"
   }
 
   dimension: work_statement_id {
     type: string
-    value_format_name: id
     sql: ${TABLE}.work_statement_id ;;
     description: "Reference to public.workStatements data source"
   }
 
   dimension: employment_team_id {
-    type: string
+    type: number
     value_format_name: id
     sql: ${TABLE}.employment_team_id ;;
     description: ""
@@ -1047,7 +1066,7 @@ view: dim_deel_employees_ssot {
   dimension: seniority_level_clean {
     type: string
     sql: ${TABLE}.seniority_level_clean ;;
-    description: "Includes the final seniority level to be used, which is either the one from dim_contracts table or the one extracted from job_title.
+    description: "Includes the final seniority level to be used, which is either the one from dim_contracts table or the one extracted from job_title. 
     In the cases where neither of this information is available, it is assumed to be '2' (mid seniority level)"
   }
 
@@ -1105,32 +1124,18 @@ view: dim_deel_employees_ssot {
     description: "The estimated annual gross compensation in USD. The FX rate used for conversion is the most recent value (current_date). Value in contract payment currency. It is null for HOURLY scale (except for ongoing_time_based IC contract type and hourly EOR) and CUSTOM compensation scale"
   }
 
-  dimension: target_commission_amount_estimated_usd {
-    type: number
-    sql: ${TABLE}.target_commission_amount_estimated_usd ;;
-    description: "The estimated annual commission compensation in USD. The FX rate used for conversion is the most recent value (current_date)"
-  }
-
-
-  dimension: target_bonus_annual_amount_estimated_usd {
-    type: number
-    sql: ${TABLE}.target_bonus_annual_amount_estimated_usd ;;
-    description: "The estimated annual bonus compensation in USD. The FX rate used for conversion is the most recent value (current_date)"
-  }
-
-
   dimension: et_annualized_earnings {
     type: number
     sql: ${TABLE}.et_annualized_earnings ;;
-    description: "It is the annualized amount, in local currency, for the contract's earnings based in the paid invoices
-    for the last three months from the last paid invoice.        "
+    description: "It is the annualized amount, in local currency, for the contract's earnings based in the paid invoices 
+for the last three months from the last paid invoice.        "
   }
 
   dimension: et_annualized_earnings_usd {
     type: number
     sql: ${TABLE}.et_annualized_earnings_usd ;;
-    description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices
-    for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd)"
+    description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices 
+for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd)"
   }
 
   dimension: is_active_employment_term {
@@ -1199,10 +1204,70 @@ view: dim_deel_employees_ssot {
     description: "Boolean to indicate what is the active row for an worker that is active today, that means flagging the row where both the contract and amendment is active for a given worker"
   }
 
+  dimension: is_worker_active {
+    type: yesno
+    sql: ${TABLE}.is_worker_active ;;
+    description: "Boolean indicating if the worker is active. Checks if they have already started and didn't terminate yet."
+  }
+
+  dimension: gender {
+    type: string
+    sql: ${TABLE}.gender ;;
+    description: "Worker identification value for gender"
+  }
+
+  dimension: ethnicity {
+    type: string
+    sql: ${TABLE}.ethnicity ;;
+    description: "Worker identification value for ethnicity"
+  }
+
+  dimension: pronouns {
+    type: string
+    sql: ${TABLE}.pronouns ;;
+    description: ""
+  }
+
+  dimension: disability_status {
+    type: string
+    sql: ${TABLE}.disability_status ;;
+    description: ""
+  }
+
+  dimension: neurodiversity {
+    type: string
+    sql: ${TABLE}.neurodiversity ;;
+    description: ""
+  }
+
+  dimension: religious_beliefs {
+    type: string
+    sql: ${TABLE}.religious_beliefs ;;
+    description: ""
+  }
+
+  dimension: veteran_status {
+    type: string
+    sql: ${TABLE}.veteran_status ;;
+    description: ""
+  }
+
+  dimension: sexual_orientation {
+    type: string
+    sql: ${TABLE}.sexual_orientation ;;
+    description: ""
+  }
+
   dimension: is_last_record {
     type: yesno
     sql: ${TABLE}.is_last_record ;;
-    description: "Boolean to indicate if that is the last record that we have for a given worker, whether they are still active or not. In case of a terminated worker, it indicates what was the contract that was terminated last, along with its amendment. There is only one last record for each worker ID."
+    description: "Boolean to indicate if that is the last record that we have for a given worker, whether they are still active or not. In case of a terminated worker, it indicates what was the contract that was terminated last, along with its amendment. There is only one last record for each worker ID"
+  }
+
+  dimension: is_new_hire {
+    type: yesno
+    sql: ${TABLE}.is_new_hire ;;
+    description: ""
   }
 
 #}

@@ -16,7 +16,8 @@ with final as (
         department as department_hr,
         current_biz_control_mapping as control_mapping,
         hr_business_partner,
-        hrbp_email
+        hrbp_email,
+        dept_head
 
 
     from people_analytics_raw.google_sheets.department_lookup

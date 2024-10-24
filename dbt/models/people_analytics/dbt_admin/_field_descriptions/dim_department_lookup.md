@@ -11,3 +11,15 @@ Name of the Parent Deparment
 {% docs dim_department_lookup__control_mapping %}
 Name of the Control Mapping
 {% enddocs %}
+
+{% docs dim_department_lookup__dept_head %}
+The Head of the department 
+{% enddocs %}
+
+{% docs dim_department_lookup__hr_business_partner %}
+The Human Resources Business Partner for the department
+{% enddocs %}
+
+{% docs dim_department_lookup__hrbp_email %}
+The e-mail of the Human Resources Business Partner for the department
+{% enddocs %}

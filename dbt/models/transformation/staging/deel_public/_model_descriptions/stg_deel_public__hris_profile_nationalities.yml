@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hris_profile_nationalities
+    config:
+      group: people
+    description: |
+      Table that brings information regarding nationalities. Each row is a nationality of a HRIS Profile ID
+
+    columns:
+      - name: hris_profile_nationality_id
+        description: |
+          {{ doc('stg_deel_public__hris_profile_nationalities__hris_profile_nationality_id') }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: hris_profile_id
+        description: |
+          {{ doc('dim_workers_source__hris_profile_id') }}
+      
+      - name: code
+        description: |
+          {{ doc('stg_deel_public__hris_profile_nationalities__code') }}
+      
+      - name: created_at
+        description: |
+          {{ doc('stg_deel_public__hris_profile_nationalities__created_at') }}
+      
+      - name: _fivetran_synced
+        description: |
+          {{ doc('stg_deel_public__hris_profile_nationalities___fivetran_synced') }}

@@ -339,3 +339,5 @@ sources:
       - name: wallets
       - name: hr_suite_active_user_snapshots
       - name: profile_tasks
+      - name: hris_profile_nationalities
+      - name: hris_profile_addresses
