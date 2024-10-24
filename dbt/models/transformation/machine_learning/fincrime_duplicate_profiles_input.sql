@@ -7,7 +7,7 @@
 
 with attackers_ids as (
     select profile_id
-    from {{ ref('dim_profile') }}
+    from {{ ref('stg_deel_public__profile') }}
     where
         email regexp '[0-9]+@qq.com'
         and created_at < '2023-12-01'::date
@@ -28,7 +28,7 @@ profile_screening as (
         entity_id,
         screening_at,
         status
-    from {{ ref('fact_screenings') }}
+    from {{ ref('stg_deel_public__screenings') }}
     where entity_type = 'Profile'
 ),
 
@@ -42,12 +42,31 @@ screening_last as (
 
 all_withdraw_methods as (
     select
-        profile_id,
-        array_unique_agg(payment_method) as withdraw_payment_method,
-        array_cat(array_unique_agg(payload:email), array_unique_agg(payload:paypal)) as withdraw_email,
-        array_unique_agg(payload['accountNumber']) as withdraw_account_number
-    from {{ ref('withdraw_method_snapshot') }}
-    group by profile_id
+        pmp.profile_id,
+        array_unique_agg(pmp.provider) as withdraw_payment_method,
+        array_cat(array_unique_agg(pm.data:email), array_unique_agg(pm.data:paypal)) as withdraw_email,
+        array_unique_agg(
+            coalesce(
+                pm.data:accountNumber,
+                pm.data:iban,
+                pm.data:bank_account,
+                pm.data:revolut,
+                concat(pm.data:paypal, 'paypal'),
+                pm.data:binancePayId,
+                concat(pm.data:cardNumber, pm.data:firstName),
+                case when pm.data:selectedMethod = 'COINBASE' then concat(pm.data:email, 'coinbase') end
+            )
+        ) as withdraw_account_number
+    from
+        {{ ref('int_payments_method') }} as pmp -- includes profile id
+        inner join {{ ref('stg_deel_payments__method') }} as pm -- includes data/payload
+            on pmp.payment_method_id = pm.payment_method_id
+        left join {{ ref('stg_deel_public__profile') }} as prof
+            on pmp.profile_id = prof.profile_id
+    where
+        pmp.provider != 'PAYONEER'
+        and prof.country != 'AR'
+    group by pmp.profile_id
 ),
 
 contract_info as (
@@ -117,8 +136,8 @@ select
     split_part(p.email, '@', -1) = 'deel.com' as is_deeler,
     u.verified_at is not null as is_verified
 from
-    {{ ref('dim_profile') }} as p
-    left join {{ ref('dim_user') }} as u
+    {{ ref('stg_deel_public__profile') }} as p
+    left join {{ ref('stg_deel_public__users') }} as u
         on p.user_id = u.user_id
     -- last screening info
     left join screening_last as sl
