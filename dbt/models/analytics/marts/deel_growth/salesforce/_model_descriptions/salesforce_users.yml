@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: salesforce_users
+    config:
+      group: marketing
     description: |
-      Data Owner: Petter Premberg, Revenue & Growth
-
-      Slack Channel ID: C04SEHYPA85
 
       Information about the current state of users on Salesforce (internal employees)
 
@@ -13,6 +12,9 @@ models:
       - name: user_id
         description: |
           {{ doc("stg_salesforce_deel_users__user_id") }}
+        data_tests:
+          - not_null
+          - unique
 
       - name: manager_id
         description: |

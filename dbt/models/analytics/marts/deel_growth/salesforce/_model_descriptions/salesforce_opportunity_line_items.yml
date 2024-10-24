@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: salesforce_opportunity_line_items
+    config:
+      group: marketing
     description: |
-      Data Owner: Petter Premberg, Revenue & Growth
-
-      Slack Channel ID: C04SEHYPA85
 
       Model for Salesforce line items, with information of estimated quantity and price set for each opportunity. Note
       that these values are estimates set by Sales when the opportunity is created, and we currently have no way of 
@@ -119,3 +118,7 @@ models:
       - name: expected_mrr
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_end_date") }}
+
+      - name: opportunity_type_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }}

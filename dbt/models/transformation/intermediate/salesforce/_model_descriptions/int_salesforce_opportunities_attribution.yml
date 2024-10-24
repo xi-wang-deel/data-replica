@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: int_salesforce_opportunities_attribution
+    config:
+      group: marketing
     description: |
-      Data Owner: Petter Premberg
 
       This model stores marketing touch-points on opportunity level. A touch-point in our case is either interaction
       with an ad generating a website session, or a form fill on our website. We collect all touch-points up until
@@ -11,11 +12,16 @@ models:
       based on number of touch-points and order for each opportunity.
 
     columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_salesforce_opportunities_attribution__unique_key") }}
+        data_tests:
+          - not_null
+          - unique
+
       - name: touchpoint_id
         description: |
           {{ doc("deel_marketing_int_attribution_touchpoints__touchpoint_id") }}
-        data_tests:
-          - not_null
 
       - name: prospect_id
         description: |

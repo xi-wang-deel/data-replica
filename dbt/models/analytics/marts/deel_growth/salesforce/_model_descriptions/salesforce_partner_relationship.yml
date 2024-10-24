@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: salesforce_partner_relationship
+    config:
+      group: marketing
     description: |
-      Data Owner: Petter Premberg, GTM Data Analytics 
-
-      Slack Channel ID: C04SEHYPA85
 
       Staging model dedicated for the partnerships relationships. Previously this whole relationship was implemented by Data but for a better
       organization and management by the Partnerships team, it's moved now to a dedicated object in Salesforce that generates a unique

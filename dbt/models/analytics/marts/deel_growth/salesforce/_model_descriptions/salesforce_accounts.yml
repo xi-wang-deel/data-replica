@@ -45,26 +45,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__record_type_id") }}
 
-      - name: partnership_manager_id
-        description: |
-          {{ doc("int_partnership_managers__partnership_manager_id") }}
-
-      - name: partnership_team_opportunity_id
-        description: |
-          {{ doc("int_partnership_managers__partnership_team_opportunity_id") }}
-
-      - name: opportunity_team_partnership_manager_id
-        description: |
-          {{ doc("int_partnership_managers__opportunity_team_partnership_manager_id") }}
-
-      - name: account_team_partnership_manager_id
-        description: |
-          {{ doc("int_partnership_managers__account_team_partnership_manager_id") }}
-
-      - name: true_partner_manager_id
-        description: |
-          {{ doc("int_partnership_managers__true_partner_manager_id") }}
-
       - name: account_name
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_name") }}

@@ -2,10 +2,9 @@ version: 2
 
 models:
   - name: salesforce_activities
+    config:
+      group: marketing
     description: |
-      Data Owner: Petter Premberg, Revenue & Growth
-
-      Slack Channel ID: C04SEHYPA85
 
       Activities (events/tasks) from Salesforce, i.e. different types of comms related to specific accounts. 
 

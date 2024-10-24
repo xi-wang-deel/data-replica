@@ -43,6 +43,7 @@ opportunity_line_items as ( -- Get line item info. Note - if an opportunity has 
     select
         opportunity_id,
         min(lifecycle_opportunity_line_item_type) as lifecycle_opportunity_type,
+        min(opportunity_type_gtm) as opportunity_type_gtm,
         min(first_invoice_date) as first_invoice_date,
         -- Filter out DHR/default value line items for count of products on the opportunity
         count(distinct case
@@ -196,6 +197,7 @@ final as (
         opportunities.forecasting_category,
         opportunity_line_items.product_code_list,
         opportunity_line_items.lifecycle_opportunity_type,
+        coalesce(opportunity_line_items.opportunity_type_gtm, 'no_products') as opportunity_type_gtm,
         opportunities.onboarding_journey_types,
         opportunities.main_value,
         opportunities.main_challenge,

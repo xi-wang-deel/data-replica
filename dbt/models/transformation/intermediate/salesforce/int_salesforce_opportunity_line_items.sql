@@ -26,6 +26,10 @@ opportunities as (
     select * from {{ ref('stg_salesforce_deel__opportunities') }}
 ),
 
+opportunity_types_gtm as (
+    select * from {{ ref('int_salesforce_opportunity_type_gtm') }}
+),
+
 opportunity_owner as (
     select
         user_id,
@@ -94,6 +98,7 @@ final as (
         coalesce(business_units.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(business_units.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         lifecycle_opportunity_types.lifecycle_opportunity_line_item_type,
+        opportunity_types_gtm.opportunity_type_gtm,
 
         -- Numerics
         line_items.line_item_quantity,
@@ -134,10 +139,12 @@ final as (
             on
                 line_items.opportunity_id = lifecycle_opportunity_types.opportunity_id
                 and business_units.primary_product_code = lifecycle_opportunity_types.primary_product_code
-        left join product_codes
-            on line_items.product_code = product_codes.product_code
         left join opportunities
             on line_items.opportunity_id = opportunities.opportunity_id
+        left join product_codes
+            on line_items.product_code = product_codes.product_code
+        left join opportunity_types_gtm
+            on line_items.line_item_id = opportunity_types_gtm.line_item_id
         left join opportunity_owner
             on opportunities.opportunity_owner_id = opportunity_owner.user_id
 )

@@ -294,6 +294,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_quotes__is_syncing") }}
 
+      - name: opportunity_type_gtm
+        description: |
+          {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }}
+          
       - name: closed_won_reason
         description: |
           {{ doc("stg_salesforce_deel_opportunities__closed_won_reason") }}

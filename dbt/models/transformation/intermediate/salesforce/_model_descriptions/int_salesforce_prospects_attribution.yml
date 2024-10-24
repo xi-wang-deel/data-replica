@@ -5,7 +5,6 @@ models:
     config:
       group: marketing
     description: |
-      Data Owner: Petter Premberg
 
       This model stores marketing touch-points on prospect level. A touch-point in our case is either interaction
       with an add, generating a website session, or a form fill on our website. We collect all touch-points up until

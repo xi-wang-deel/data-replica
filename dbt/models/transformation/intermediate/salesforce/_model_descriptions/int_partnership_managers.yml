@@ -1,9 +1,0 @@
-version: 2
-
-models:
-  - name: int_partnership_managers
-    columns:
-      - name: unique_key
-        data_tests:
-          - unique
-          - not_null
