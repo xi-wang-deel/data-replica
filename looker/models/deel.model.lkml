@@ -1,56 +1,190 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-include: "../views/dbt_postgres_rds/base/*.view.lkml"
-include: "../views/dbt_postgres_rds/refined/*.view.lkml"
-# Specific includes, order alphabetically
-include: "../views/dbt_contracts/*/*.view.lkml"
-include: "../views/dbt_eor/*.view.lkml"
-include: "../views/dbt_eor/*/*.view.lkml"
-include: "../views/dbt_fintech/*.view.lkml"
-include: "../views/dbt_finance/*/*.view.lkml"
-include: "../views/dbt_payments/*.view.lkml"
-include: "../views/dbt_product/*.view.lkml"
-include: "../views/dbt_product/*/*.view.lkml"
-include: "../views/dbt_revenue/*.view.lkml"
-include: "../views/dbt_sales/*.view.lkml"
-include: "../views/dbt_marketing/*.view.lkml"
-include: "../views/dbt_marketing/base/*.view.lkml"
-include: "../views/dbt_marketing/refined/*.view.lkml"
-include: "../views/dbt_treasury/base/*.view.lkml"
-include: "../views/dbt_treasury/refined/*.view.lkml"
-include: "../views/dbt_admin/*.view.lkml"
-include: "../views/dbt_deel_extra/*.view.lkml"
-include: "../views/dbt_deel_extra/base/*.view.lkml"
-include: "../views/dbt_deel_extra/refined/*.view.lkml"
-include: "../views/dbt_deel_shield/*.view.lkml"
-include: "../views/dbt_contracts/*.view.lkml"
-include: "../views/dbt_deel_framework/*.view.lkml"
-include: "../views/dbt_deel_framework/base/*.view.lkml"
-include: "../views/dbt_deel_framework/refined/*.view.lkml"
-include: "../views/dbt_payroll/*/*/*.view.lkml"
+# Source schema includes
+
+
+
+# Specific other schemas includes, order alphabetically
+
+
+include: "../views/dbt/dim_country.view.lkml"
+include: "../views/dbt/dim_date.view.lkml"
+
+
+include: "../views/dbt_admin/dbt_monitoring_alerts.view.lkml"
+include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
+include: "../views/dbt_admin/dim_looker_users.view.lkml"
+include: "../views/dbt_admin/fact_dbt_model_executions.view.lkml"
+
+
+include: "../views/dbt_benefits/*/*ba_benefit_enrollment_history.view.lkml"
+
+
+include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "../views/dbt_contracts/*/*compensation_report.view.lkml"
+include: "../views/dbt_contracts/*/*contracts_activity.view.lkml"
+include: "../views/dbt_contracts/*/*contract_movements_monthly.view.lkml"
+include: "../views/dbt_contracts/*/*contract_requirements.view.lkml"
+include: "../views/dbt_contracts/base/contract_personal_information.view.lkml"
+include: "../views/dbt_contracts/base/dim_contract_transitions.view.lkml"
+include: "../views/dbt_contracts/contract_terminations.view.lkml"
+include: "../views/dbt_contracts/refined/+contract_terminations.view.lkml"
+include: "../views/dbt_contracts/fact_ba_change_report.view.lkml"
+include: "../views/dbt_contracts/deel_service_reports.view.lkml"
+
+
+include: "../views/dbt_deel_extra/*/*provided_equipments.view.lkml"
+include: "../views/dbt_deel_extra/base/dim_equities.view.lkml"
+include: "../views/dbt_deel_extra/base/equipment_activity.view.lkml"
+include: "../views/dbt_deel_extra/base/equity_organization_agreements.view.lkml"
+include: "../views/dbt_deel_extra/base/hris_and_gp_contract_amendments.view.lkml"
+include: "../views/dbt_deel_extra/contractor_file_requirements_and_uploads.view.lkml"
+include: "../views/dbt_deel_extra/dpa_activity.view.lkml"
+include: "../views/dbt_deel_extra/travel_insurances.view.lkml"
+include: "../views/dbt_deel_extra/travel_insurance_activity.view.lkml"
+include: "../views/dbt_deel_extra/nda_activity.view.lkml"
+include: "../views/dbt_deel_extra/hofy_equipments.view.lkml"
+include: "../views/dbt_deel_extra/wework_accesses.view.lkml"
+include: "../views/dbt_deel_extra/wework_activity.view.lkml"
+
+
+include: "../views/dbt_deel_framework/*/*scope_of_work.view.lkml"
+include: "../views/dbt_deel_framework/document_templates.view.lkml"
+
+
+include: "../views/dbt_deel_hr/*/*dim_hris_profiles.view.lkml"
+include: "../views/dbt_deel_hr/*/*dim_hris_profile_demographics.view.lkml"
+
+
+include: "../views/dbt_eor/*/*dim_eor_contracts.view.lkml"
+include: "../views/dbt_eor/dim_core_ops_country_owner.view.lkml"
+include: "../views/dbt_eor/*/*i9_sections_1.view.lkml"
+
+
+include: "../views/dbt_finance/*/*contract_deposits.view.lkml"
+include: "../views/dbt_finance/*/*contractor_balances.view.lkml"
+include: "../views/dbt_finance/*/*fintech__margin_payin.view.lkml"
+
+
+include: "../views/dbt_fintech/dim_card_user.view.lkml"
+include: "../views/dbt_fintech/fact_cards.view.lkml"
+
+
 include: "../views/dbt_machine_learning/fincrime_risk_scoring_contractor.view.lkml"
-include: "../views/dbt_simplesat/*/*.view.lkml"
-include: "../views/dbt_workbench/base/*.view.lkml"
-include: "../views/dbt_workbench/refined/*.view.lkml"
-include: "../views/dbt_payments/base/*.view.lkml"
-include: "../views/dbt_contracts/base/*.view.lkml"
-include: "../views/dbt_contracts/refined/*.view.lkml"
-include: "../views/dbt_payments/base/*.view.lkml"
-include: "../views/dbt_payments/refined/*.view.lkml"
-include: "../views/dbt_deel_hr/base/dim_hris_profiles.view.lkml"
-include: "../views/dbt_deel_hr/base/dim_hris_profile_demographics.view.lkml"
-include: "../views/dbt_deel_hr/refined/+dim_hris_profile_demographics.view.lkml"
-include: "../views/dbt_benefits/base/ba_benefit_enrollment_history.view.lkml"
-include: "../views/dbt_benefits/refined/+ba_benefit_enrollment_history.view.lkml"
+
+
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
+include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
-include: "../views/dbt_core/*/*.view.lkml"
-include: "../views/dbt_core/*/*.view.lkml"
-include: "../views/dbt_ops/*/*.view.lkml"
+
+
+include: "../views/dbt_ops/*/dim_country_assignments.view.lkml"
+include: "../views/dbt_ops/*/dim_entity_assignments.view.lkml"
+
+
+include: "../views/dbt_payments/*/*client_balance_transactions.view.lkml"
+include: "../views/dbt_payments/*/*payments_method_validations.view.lkml"
+include: "../views/dbt_payments/*/*prepaid_billing_client_contracts.view.lkml"
+include: "../views/dbt_payments/base/fact_payment_requests.view.lkml"
+include: "../views/dbt_payments/base/prepaid_billing_periods.view.lkml"
+include: "../views/dbt_payments/auto_billing_configurations.view.lkml"
+include: "../views/dbt_payments/client_wallets.view.lkml"
+include: "../views/dbt_payments/fact_bts_payment_requests.view.lkml"
+include: "../views/dbt_payments/fact_payment_transactions.view.lkml"
+include: "../views/dbt_payments/fact_pro_rata_payments.view.lkml"
+include: "../views/dbt_payments/payments.view.lkml"
+include: "../views/dbt_payments/payments_method.view.lkml"
+include: "../views/dbt_payments/payment_requests_joined.view.lkml"
+include: "../views/dbt_payments/payout_packages.view.lkml"
+include: "../views/dbt_payments/share_authorizations.view.lkml"
+include: "../views/dbt_payments/wallets.view.lkml"
+include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
+
+
+include: "../views/dbt_payroll/*/*/*derived_prms_capacity.view.lkml"
+include: "../views/dbt_payroll/*/*/*dim_payroll_employments.view.lkml"
+include: "../views/dbt_payroll/*/*/*fact_gp_employments_activity.view.lkml"
+include: "../views/dbt_payroll/*/*/*fact_payroll_cycles.view.lkml"
+
+
+include: "../views/dbt_postgres_rds/*/*fact_poa_verifications.view.lkml"
+include: "../views/dbt_postgres_rds/*/*dim_invoicing_service_invoices.view.lkml"
+include: "../views/dbt_postgres_rds/*/*fact_admin_role_requests.view.lkml"
+include: "../views/dbt_postgres_rds/*/*fact_admin_role_approvals.view.lkml"
+include: "../views/dbt_postgres_rds/*/*fact_profile_events.view.lkml"
+include: "../views/dbt_postgres_rds/dim_automation_rule.view.lkml"
+include: "../views/dbt_postgres_rds/dim_client_method.view.lkml"
+include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization_onboarding_info.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization_profiles.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_postgres_rds/dim_team.view.lkml"
+include: "../views/dbt_postgres_rds/dim_team_profiles.view.lkml"
+include: "../views/dbt_postgres_rds/dim_shareholders.view.lkml"
+include: "../views/dbt_postgres_rds/dim_user.view.lkml"
+include: "../views/dbt_postgres_rds/fact_cdd1_screenings.view.lkml"
+include: "../views/dbt_postgres_rds/fact_cdd2_screenings.view.lkml"
+include: "../views/dbt_postgres_rds/fact_cdd1_checks.view.lkml"
+include: "../views/dbt_postgres_rds/fact_cdd2_checks.view.lkml"
+include: "../views/dbt_postgres_rds/fact_hourly_report.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoices_payment_cycles.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoice_payments_transactions.view.lkml"
+include: "../views/dbt_postgres_rds/fact_paygroup_invoices.view.lkml"
+include: "../views/dbt_postgres_rds/fact_payment_cycle.view.lkml"
+include: "../views/dbt_postgres_rds/fact_payment_methods.view.lkml"
+include: "../views/dbt_postgres_rds/fact_poa_documents.view.lkml"
+include: "../views/dbt_postgres_rds/fact_ndas.view.lkml"
+include: "../views/dbt_postgres_rds/fact_transactions.view.lkml"
+include: "../views/dbt_postgres_rds/fact_trusted_devices.view.lkml"
+include: "../views/dbt_postgres_rds/fact_saas_fees.view.lkml"
+include: "../views/dbt_postgres_rds/fact_screenings.view.lkml"
+include: "../views/dbt_postgres_rds/fact_work_statements.view.lkml"
+include: "../views/dbt_postgres_rds/running_30_d_active_contractors.view.lkml"
+include: "../views/dbt_postgres_rds/running_active_clients.view.lkml"
+include: "../views/dbt_postgres_rds/shielded_contract_refund_methods.view.lkml"
+include: "../views/dbt_postgres_rds/shield_deposit_refunds.view.lkml"
+include: "../views/dbt_postgres_rds/withdrawals.view.lkml"
+
+
+include: "../views/dbt_product/*/*dim_custom_termination_reasons.view.lkml"
+include: "../views/dbt_product/*/*dim_email_notification_settings.view.lkml"
+include: "../views/dbt_product/*/*dim_organization_document_status.view.lkml"
+include: "../views/dbt_product/*/*dim_organization_all_document_status.view.lkml"
+include: "../views/dbt_product/*/*dim_products_of_interests.view.lkml"
+include: "../views/dbt_product/*/*dim_notifications.view.lkml"
+include: "../views/dbt_product/*/*dim_signup_and_onboarding_entities.view.lkml"
+include: "../views/dbt_product/*/*dim_signup_and_onboarding_entity_steps.view.lkml"
+include: "../views/dbt_product/*/*dim_signup_and_onboarding_organizations.view.lkml"
+include: "../views/dbt_product/*/*dim_signup_and_onboarding_organization_steps.view.lkml"
+include: "../views/dbt_product/*/*rpt_product_recommendation_ab_test.view.lkml"
+include: "../views/dbt_product/*/*rpt_organization_document_summary.view.lkml"
+include: "../views/dbt_product/dim_feedbacks.view.lkml"
+include: "../views/dbt_product/dim_public_files.view.lkml"
+include: "../views/dbt_product/fact_admin_tags.view.lkml"
+include: "../views/dbt_product/first_contract_type_per_country.view.lkml"
+include: "../views/dbt_product/first_contract_type_per_organization.view.lkml"
+include: "../views/dbt_product/rpt_product_adoption_date.view.lkml"
+include: "../views/dbt_product/worker_document_requirements.view.lkml"
+
+
+include: "../views/dbt_sales/customer_success_manager.view.lkml"
+
+
+include: "../views/dbt_treasury/*/*fact_treasury_reconciliations.view.lkml"
+include: "../views/dbt_treasury/*/*fact_treasury_transactions.view.lkml"
+
+include: "../views/dbt_workbench/*/*fact_ops_workbench_tasks.view.lkml"
+
+
+
+
+
+
+
+
+
 
 
 ################
