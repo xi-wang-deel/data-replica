@@ -1,0 +1,719 @@
+-- int_organization_gd_features.sql
+
+{{ config(
+    materialized = 'table',
+    schema = 'core',
+    unique_key = 'organization_id',
+    tags = ['daily', 'product'],
+) }}
+
+
+with max_reporting_date as (
+    select max(reporting_date) as max_date
+    from {{ ref('int_organization_product_usage_daily') }}
+),
+
+organizations_with_api_integration as (
+    select organization_id
+    from {{ ref('int_organization_api_monthly') }}
+    -- Applied 2 day lag due to issues with refreshing in the beginning of the month
+    where
+        reporting_month = date_trunc('month', current_date() - interval '2 day')
+        and (is_org_subscribed_to_webhook = true or is_org_actively_using_api = true)
+    group by 1
+),
+
+organizations_with_total_contracts as (
+    select
+        organization_id,
+        output_metric::int as total_active_contracts,
+        is_adopted as has_active_contracts
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'total_contracts'
+),
+
+organizations_base as (
+    select
+        o.organization_id,
+        o.legal_company_name_clean,
+        o.organization_admin_emails,
+        o.company_size_segment,
+        o.company_segment,
+        o.account_csm_segment,
+        o.industry,
+        o.csm,
+        o.csm_journey,
+        o.count_entities,
+        o.is_deel_engage_enabled,
+        o.is_churn as is_organization_churned,
+        owtc.total_active_contracts,
+        owtc.has_active_contracts,
+        iff(owai.organization_id is not null, true, false) as is_api_integration_adopted
+
+    from {{ ref('base_organization') }} as o
+        left join organizations_with_total_contracts as owtc on o.organization_id = owtc.organization_id
+        left join organizations_with_api_integration as owai on o.organization_id = owai.organization_id
+),
+
+organizations_with_seniorities as (
+    select
+        organization_id,
+        max(stakeholder_seniority_level_finance) as stakeholder_seniority_level_finance,
+        max(stakeholder_seniority_level_hr) as stakeholder_seniority_level_hr
+    from {{ ref('stg_gainsight_deel__company') }}
+    group by 1
+),
+
+-- stakeholder_seniority
+stakeholder_seniority as (
+    select
+        organization_id,
+        stakeholder_seniority_level_finance,
+        'Finance sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+);
+        no_adoption = score below 4 or missing' as stakeholder_seniority_level_finance_definition,
+        iff(stakeholder_seniority_level_finance in (4, 5), 'adopted', 'no_adoption')
+            as stakeholder_seniority_level_finance_usage_level,
+        iff(stakeholder_seniority_level_finance_usage_level = 'adopted', true, false)
+            as has_engagement_seniority_level_finance_adopted,
+
+        stakeholder_seniority_level_hr,
+        'HR sponsor seniority level in Gainsights; adopted = score 4 or 5 (VP+);
+        no_adoption = score below 4 or missing' as stakeholder_seniority_level_hr_definition,
+        iff(stakeholder_seniority_level_hr in (4, 5), 'adopted', 'no_adoption')
+            as stakeholder_seniority_level_hr_usage_level,
+        iff(stakeholder_seniority_level_hr_usage_level = 'adopted', true, false)
+            as has_engagement_seniority_level_hr_adopted
+    from organizations_with_seniorities
+
+),
+
+-- documents_engagement
+organizations_documents_engagement as (
+    select
+        organization_id,
+        input_metric_1 as active_profiles_with_documents,
+        output_metric as pct_active_profiles_with_documents,
+        '% of active profiles with document engagement (submission, signature, acknowledgement) in last 180 days;'
+        || 'no_adoption = 0%; early_adoption <2%; adopted >=2%' as documents_threshold_definition,
+        adoption_status as documents_usage_level,
+        is_adopted as has_feature_documents_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'documents_engagement'
+),
+
+-- background_check
+organizations_background_check as (
+    select
+        organization_id,
+        input_metric_1 as count_contracts_w_bgc_last_3_contracts,
+        'One BGC requested out of the last three active contracts'
+        || ' created of the relevant type' as background_check_threshold_definition,
+        adoption_status as background_check_usage_level,
+        is_adopted as has_background_check_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'background_checks'
+),
+
+-- contracts_travel_insurance
+organizations_contracts_travel_insurance as (
+    select
+        organization_id,
+        input_metric_1 as active_contracts_with_travel_insurance,
+        output_metric as pct_active_contracts_with_travel_insurance,
+        '% of active contracts with travel insurance; no_adoption = 0%; early_adoption <5%; adopted >=5%'
+            as travel_insurance_threshold_definition,
+        adoption_status as travel_insurance_usage_level,
+        is_adopted as has_feature_travel_insurance_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'contracts_travel_insurance'
+),
+
+-- eor_expenses
+organizations_eor_expenses as (
+    select
+        organization_id,
+        input_metric_1 as active_contracts_with_expenses,
+        output_metric as pct_active_contracts_with_expenses,
+        '% of active contracts with expense in last 3 months; no_adoption 0%; early_adoption <30%; adopted >=30%'
+            as expenses_threshold_definition,
+        adoption_status as expenses_usage_level,
+        is_adopted as has_feature_expenses_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'eor_expenses'
+),
+
+-- equity_grants
+organizations_equity_grants as (
+    select
+        organization_id,
+        input_metric_1 as active_contracts_with_equity,
+        output_metric as pct_active_contracts_with_equity,
+        '% of active contracts with equity tracked (granted or offered); no_adoption 0%; early_adoption <5%; '
+        || 'adopted >=5%' as equity_threshold_definition,
+        adoption_status as equity_usage_level,
+        is_adopted as has_feature_equity_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'equity_grants'
+),
+
+-- deel_hr_time_off
+organizations_deel_hr_time_off as (
+    select
+        organization_id,
+        input_metric_1 as active_contracts_with_time_off,
+        output_metric as pct_active_contracts_with_time_off,
+        '% of active contracts (all except IC) with time off requests submitted in the last 30 days; '
+        || 'no_adoption 0%; early_adoption <20%; adopted >=20%' as time_off_threshold_definition,
+        adoption_status as time_off_usage_level,
+        is_adopted as has_feature_time_off_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'deel_hr_time_off'
+),
+
+-- deel_hr_custom_fields
+organizations_deel_hr_custom_fields as (
+    select
+        organization_id,
+        input_metric_1 as active_workers_using_custom_fields_with_value,
+        output_metric as pct_active_workers_with_custom_field_value,
+        '% of active contracts with at least one custom field value applied; no_adoption =0%; '
+        || 'early_adoption <10%; adopted >=10%' as custom_field_threshold_definition,
+        adoption_status as custom_field_usage_level,
+        is_adopted as has_feature_custom_field_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'deel_hr_custom_fields'
+),
+
+-- eor_benefits
+organizations_eor_benefits as (
+    select
+        organization_id,
+        input_metric_1 as active_contracts_with_benefits,
+        output_metric as pct_active_contracts_with_benefits,
+        'Percentage of active EOR contract enrolled to benefits (of any type); no_adoption: 0 contracts enrolled; '
+        || 'early_adoption: Less than 30% EOR active contracts enrolled; '
+        || 'adopted: 30% or more EOR active contracts enrolled"' as benefits_threshold_definition,
+        adoption_status as benefits_usage_level,
+        is_adopted as has_feature_benefits_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'eor_benefits'
+),
+
+-- misclassification_assessment
+organizations_misclassification_assessment as (
+    select
+        organization_id,
+        input_metric_1 as active_profiles_with_misclassification_assessment,
+        output_metric as pct_active_profiles_with_misclassification_assessment,
+        '% of active profiles (IC) with misclassification assessment in the last 12 months; no_adoption 0%; '
+        || 'early_adoption <10%; adopted >=10%' as misclassification_assessment_threshold_definition,
+        adoption_status as misclassification_assessment_usage_level,
+        is_adopted as has_feature_misclassification_assessment_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'misclassification_assessment'
+),
+
+-- deel_ai
+organizations_deel_ai as (
+    select
+        organization_id,
+        input_metric_1 as deel_ai_conversations_last_30_days,
+        '>=1 conversation from client or worker in last 30 day; '
+        || 'no_adoption: 0 conversations in the last 30 days; adoption: '
+        || 'at least 1 conversation in the last 30 days' as deel_ai_threshold_definition,
+        adoption_status as deel_ai_usage_level,
+        is_adopted as has_feature_deel_ai_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'deel_ai'
+),
+
+-- peo_autopayroll
+organizations_peo_autopayroll as (
+    select
+        organization_id,
+        is_adopted as is_peo_autopayroll_adopted,
+        '0 if it\'s not adopted, 1 if it\'s adopted' as peo_autopayroll_threshold_definition,
+        adoption_status as peo_autopayroll_usage_level,
+        is_adopted as has_feature_peo_autopayroll_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'peo_autopayroll'
+),
+
+-- deel_hr_workflows
+organizations_deel_hr_workflows as (
+    select
+        organization_id,
+        output_metric as total_active_workflows_per_org,
+        'active workflows per org; no_adoption =0; adopted >=1' as workflows_threshold_definition,
+        adoption_status as workflows_usage_level,
+        is_adopted as has_feature_workflows_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'deel_hr_workflows'
+),
+
+-- deel_hr_org_chart_relationships
+organizations_deel_hr_org_chart_relationships as (
+    select
+        organization_id,
+        'no_adoption: no usage; adoption:  >=1 uses' as org_chart_threshold_definition,
+        adoption_status as org_chart_usage_level,
+        is_adopted as is_org_chart_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'deel_hr_org_chart_relationships'
+),
+
+-- deel_hr_setup
+organizations_deel_hr_setup as (
+    select
+        organization_id,
+        'If an org has active contracts and deel HR setup date is in place, '
+        || 'we consider it as adopted.' as deel_hr_threshold_definition,
+        adoption_status as deel_hr_usage_level,
+        is_adopted as is_deel_hr_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'deel_hr_setup'
+),
+
+-- deel_hr_setup
+organizations_contracts_provided_equipment as (
+    select
+        organization_id,
+        input_metric_1 as active_contracts_with_equipment,
+        output_metric as pct_active_contracts_with_equipment,
+        'Percentage of active contracts with at least one equipment currently tracked out of all relevant contracts. '
+        || 'This DOES NOT includes HOFY or equipment tracked through Deel. no_adoption: 0%; '
+        || 'early_adoption: <10% of contracts; adopted: >10% of contracts' as equipment_threshold_definition,
+        adoption_status as equipment_usage_level,
+        is_adopted as has_feature_equipment_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'contracts_provided_equipment'
+),
+
+-- client_payment_autopay
+organizations_client_payment_autopay as (
+    select
+        organization_id,
+        input_metric_1 as active_contracts_with_autopay,
+        output_metric as pct_active_contracts_with_autopay,
+        '%active contracts with autopay enabled on a team level; '
+        || 'no_adoption: 0%; early_adoption: Less than 30% of contracts; '
+        || 'adopted: 30% or more contracts' as autopay_threshold_definition,
+        adoption_status as autopay_usage_level,
+        is_adopted as has_feature_autopay_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'client_payment_autopay'
+),
+
+-- ic_contracts
+organizations_ic_contracts as (
+    select
+        organization_id,
+        input_metric_1 as active_ic_contracts,
+        output_metric as pct_active_ic_contracts,
+        'adopted: at least 1 active IC contract' as ic_contracts_threshold_definition,
+        adoption_status as ic_contracts_usage_level,
+        is_adopted as has_ic_contracts_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'ic_contracts'
+),
+
+-- gp_contracts
+organizations_gp_contracts as (
+    select
+        organization_id,
+        input_metric_1 as active_gp_contracts,
+        output_metric as pct_active_gp_contracts,
+        'adopted: at least 1 active GP contract' as gp_contracts_threshold_definition,
+        adoption_status as gp_contracts_usage_level,
+        is_adopted as has_gp_contracts_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'gp_contracts'
+),
+
+-- hris_contracts
+organizations_hris_contracts as (
+    select
+        organization_id,
+        input_metric_1 as active_hris_contracts,
+        output_metric as pct_active_hris_contracts,
+        'adopted: at least 1 active hris contract' as hris_contracts_threshold_definition,
+        adoption_status as hris_contracts_usage_level,
+        is_adopted as has_hris_contracts_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'hris_contracts'
+),
+
+
+-- eor_contracts
+organizations_eor_contracts as (
+    select
+        organization_id,
+        input_metric_1 as active_eor_contracts,
+        output_metric as pct_active_eor_contracts,
+        'adopted: at least 1 active eor contract' as eor_contracts_threshold_definition,
+        adoption_status as eor_contracts_usage_level,
+        is_adopted as has_eor_contracts_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'eor_contracts'
+),
+
+-- peo_contracts
+organizations_peo_contracts as (
+    select
+        organization_id,
+        input_metric_1 as active_peo_contracts,
+        output_metric as pct_active_peo_contracts,
+        'adopted: at least 1 active peo contract' as peo_contracts_threshold_definition,
+        adoption_status as peo_contracts_usage_level,
+        is_adopted as has_peo_contracts_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'peo_contracts'
+),
+
+-- ic_shielded_contracts
+organizations_ic_shielded_contracts as (
+    select
+        organization_id,
+        input_metric_1 as active_ic_shielded_contracts,
+        output_metric as pct_active_ic_shielded_contracts,
+        'adopted: at least 1 active ic_shielded contract' as ic_shielded_contracts_threshold_definition,
+        adoption_status as ic_shielded_contracts_usage_level,
+        is_adopted as has_ic_shielded_contracts_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'ic_shielded_contracts'
+),
+
+-- eor_mobility_contracts
+organizations_eor_mobility_contracts as (
+    select
+        organization_id,
+        input_metric_1 as active_eor_contracts_with_mobility,
+        output_metric as pct_eor_contracts_with_mobility,
+        'adopted: at least 1 active eor_mobility contract' as eor_mobility_contracts_threshold_definition,
+        adoption_status as eor_mobility_contracts_usage_level,
+        is_adopted as has_eor_mobility_contracts_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'eor_mobility_contracts'
+),
+
+-- eor_hourly_contracts
+organizations_eor_hourly_contracts as (
+    select
+        organization_id,
+        input_metric_1 as active_hourly_eor_contracts,
+        output_metric as pct_active_hourly_eor_contracts,
+        'adopted: at least 1 active eor_hourly contract' as hourly_eor_contracts_threshold_definition,
+        adoption_status as hourly_eor_contracts_usage_level,
+        is_adopted as has_hourly_eor_contracts_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'eor_hourly_contracts'
+),
+
+-- integrations_ats
+organizations_integrations_ats as (
+    select
+        organization_id,
+        input_metric_1 as count_active_ats_integrations,
+        output_metric as pct_active_ats_integrations,
+        'adopted: the organization has an ats integration' as integrations_ats_threshold_definition,
+        adoption_status as integrations_ats_usage_level,
+        is_adopted as has_integration_ats_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'integrations_ats'
+),
+
+-- integrations_accounting
+organizations_integrations_accounting as (
+    select
+        organization_id,
+        input_metric_1 as count_active_bookkeeping_integrations,
+        output_metric as pct_active_bookkeeping_integrations,
+        'adopted: the organization has an accounting integration' as integrations_accounting_threshold_definition,
+        adoption_status as integrations_accounting_usage_level,
+        is_adopted as has_integration_accounting_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'integrations_accounting'
+),
+
+-- integrations_calendar
+organizations_integrations_calendar as (
+    select
+        organization_id,
+        input_metric_1 as count_active_calendar_integrations,
+        output_metric as pct_active_calendar_integrations,
+        'adopted: the organization has a calendar integration' as integrations_calendar_threshold_definition,
+        adoption_status as integrations_calendar_usage_level,
+        is_adopted as has_integration_calendar_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'integrations_calendar'
+),
+
+-- integrations_company_communications
+organizations_integrations_company_communications as (
+    select
+        organization_id,
+        input_metric_1 as count_active_company_communications_integrations,
+        output_metric as pct_active_company_communications_integrations,
+        'adopted: the organization has a
+        company_communications integration' as company_communications_integrations_threshold_definition,
+        adoption_status as company_communications_integrations_usage_level,
+        is_adopted as has_integration_company_communications_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'integrations_company_communications'
+),
+
+-- integrations_expense_management
+organizations_integrations_expense_management as (
+    select
+        organization_id,
+        input_metric_1 as count_active_expense_management_integrations,
+        output_metric as pct_active_expense_management_integrations,
+        'adopted: the organization has an '
+        || 'expense_management integration' as integrations_expense_management_threshold_definition,
+        adoption_status as integrations_expense_management_usage_level,
+        is_adopted as has_integration_expense_management_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'integrations_expense_management'
+),
+
+-- integrations_hris
+organizations_integrations_hris as (
+    select
+        organization_id,
+        input_metric_1 as count_active_hris_integrations,
+        output_metric as pct_active_hris_integrations,
+        'adopted: the organization has an hris integration' as integrations_hris_threshold_definition,
+        adoption_status as integrations_hris_usage_level,
+        is_adopted as has_integration_hris_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'integrations_hris'
+),
+
+-- integrations_sso
+organizations_integrations_sso as (
+    select
+        organization_id,
+        input_metric_1 as count_active_sso_integrations,
+        output_metric as pct_active_sso_integrations,
+        'adopted: the organization has an sso integration' as sso_integrations_threshold_definition,
+        adoption_status as sso_integrations_usage_level,
+        is_adopted as has_sso_integrationso_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'integrations_sso'
+),
+
+-- integrations_equity
+organizations_integrations_equity as (
+    select
+        organization_id,
+        input_metric_1 as count_active_equity_integrations,
+        output_metric as pct_active_equity_integrations,
+        'adopted: the organization has an equity integration' as integrations_equity_threshold_definition,
+        adoption_status as integrations_equity_usage_level,
+        is_adopted as has_integration_equity_adopted
+    from {{ ref('int_organization_product_usage_daily') }}
+    where
+        true
+        and reporting_date = (select max_date from max_reporting_date)
+        and feature_name = 'integrations_equity'
+)
+
+select
+    ob.*,
+    de.* exclude (organization_id),
+    sen.* exclude (organization_id),
+    bc.* exclude (organization_id),
+    ti.* exclude (organization_id),
+    eor_exp.* exclude (organization_id),
+    eg.* exclude (organization_id),
+    hrto.* exclude (organization_id),
+    hrcf.* exclude (organization_id),
+    eor_ben.* exclude (organization_id),
+    misclass.* exclude (organization_id),
+    deel_ai.* exclude (organization_id),
+    autopayroll.* exclude (organization_id),
+    workflows.* exclude (organization_id),
+    org_chart_rel.* exclude (organization_id),
+    deel_hr_setup.* exclude (organization_id),
+    autopay.* exclude (organization_id),
+    ic_contracts.* exclude (organization_id),
+    gp_contracts.* exclude (organization_id),
+    hris_contracts.* exclude (organization_id),
+    eor_contracts.* exclude (organization_id),
+    peo_contracts.* exclude (organization_id),
+    ic_shielded_contracts.* exclude (organization_id),
+    eor_mobility_contracts.* exclude (organization_id),
+    eor_hourly_contracts.* exclude (organization_id),
+    integrations_ats.* exclude (organization_id),
+    integrations_accounting.* exclude (organization_id),
+    integrations_calendar.* exclude (organization_id),
+    integrations_company_communications.* exclude (organization_id),
+    integrations_expense_management.* exclude (organization_id),
+    integrations_hris.* exclude (organization_id),
+    integrations_sso.* exclude (organization_id),
+    integrations_equity.* exclude (organization_id),
+    cpe.* exclude (organization_id)
+
+from organizations_base as ob
+    left join stakeholder_seniority as sen
+        on ob.organization_id = sen.organization_id
+    left join organizations_background_check as bc
+        on ob.organization_id = bc.organization_id
+    left join organizations_documents_engagement as de
+        on ob.organization_id = de.organization_id
+    left join organizations_contracts_travel_insurance as ti
+        on ob.organization_id = ti.organization_id
+    left join organizations_eor_expenses as eor_exp
+        on ob.organization_id = eor_exp.organization_id
+    left join organizations_equity_grants as eg
+        on ob.organization_id = eg.organization_id
+    left join organizations_deel_hr_time_off as hrto
+        on ob.organization_id = hrto.organization_id
+    left join organizations_deel_hr_custom_fields as hrcf
+        on ob.organization_id = hrcf.organization_id
+    left join organizations_eor_benefits as eor_ben
+        on ob.organization_id = eor_ben.organization_id
+    left join organizations_misclassification_assessment as misclass
+        on ob.organization_id = misclass.organization_id
+    left join organizations_deel_ai as deel_ai
+        on ob.organization_id = deel_ai.organization_id
+    left join organizations_peo_autopayroll as autopayroll
+        on ob.organization_id = autopayroll.organization_id
+    left join organizations_deel_hr_workflows as workflows
+        on ob.organization_id = workflows.organization_id
+    left join organizations_deel_hr_org_chart_relationships as org_chart_rel
+        on ob.organization_id = org_chart_rel.organization_id
+    left join organizations_client_payment_autopay as autopay
+        on ob.organization_id = autopay.organization_id
+    left join organizations_ic_contracts as ic_contracts
+        on ob.organization_id = ic_contracts.organization_id
+    left join organizations_gp_contracts as gp_contracts
+        on ob.organization_id = gp_contracts.organization_id
+    left join organizations_hris_contracts as hris_contracts
+        on ob.organization_id = hris_contracts.organization_id
+    left join organizations_eor_contracts as eor_contracts
+        on ob.organization_id = eor_contracts.organization_id
+    left join organizations_peo_contracts as peo_contracts
+        on ob.organization_id = peo_contracts.organization_id
+    left join organizations_ic_shielded_contracts as ic_shielded_contracts
+        on ob.organization_id = ic_shielded_contracts.organization_id
+    left join organizations_eor_mobility_contracts as eor_mobility_contracts
+        on ob.organization_id = eor_mobility_contracts.organization_id
+    left join organizations_eor_hourly_contracts as eor_hourly_contracts
+        on ob.organization_id = eor_hourly_contracts.organization_id
+    left join organizations_integrations_ats as integrations_ats
+        on ob.organization_id = integrations_ats.organization_id
+    left join organizations_integrations_accounting as integrations_accounting
+        on ob.organization_id = integrations_accounting.organization_id
+    left join organizations_integrations_calendar as integrations_calendar
+        on ob.organization_id = integrations_calendar.organization_id
+    left join organizations_integrations_company_communications as integrations_company_communications
+        on ob.organization_id = integrations_company_communications.organization_id
+    left join organizations_integrations_expense_management as integrations_expense_management
+        on ob.organization_id = integrations_expense_management.organization_id
+    left join organizations_integrations_hris as integrations_hris
+        on ob.organization_id = integrations_hris.organization_id
+    left join organizations_integrations_sso as integrations_sso
+        on ob.organization_id = integrations_sso.organization_id
+    left join organizations_integrations_equity as integrations_equity
+        on ob.organization_id = integrations_equity.organization_id
+    left join organizations_deel_hr_setup as deel_hr_setup
+        on ob.organization_id = deel_hr_setup.organization_id
+    left join organizations_contracts_provided_equipment as cpe
+        on ob.organization_id = cpe.organization_id
