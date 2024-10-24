@@ -1034,7 +1034,7 @@
             'https://admin.deel.network/organizations/' || organization_id || '/entities/' || entity_id as admin_link,
             object_construct(
                 'Entity Name', legal_entity_name,
-                'Type of Milestone Overduew', 'Submission Milestone',
+                'Type of Milestone Overdue', 'Submission Milestone',
                 'Expected Payroll Submission Date', expected_payroll_submission_date
             ) as meta_data
         from gp_entities_submission_milestone_overdue
@@ -1051,7 +1051,7 @@
             'https://admin.deel.network/organizations/' || organization_id || '/entities/' || entity_id as admin_link,
             object_construct(
                 'Entity Name', legal_entity_name,
-                'Type of Milestone Overduew', 'Approval Milestone',
+                'Type of Milestone Overdue', 'Approval Milestone',
                 'Expected Payroll Approval Date', expected_payroll_approval_date
             ) as meta_data
         from gp_entities_approval_milestone_overdue
@@ -1068,7 +1068,7 @@
             'https://admin.deel.network/organizations/' || organization_id || '/entities/' || entity_id as admin_link,
             object_construct(
                 'Entity Name', legal_entity_name,
-                'Type of Milestone Overduew', 'Payment Receipt Milestone',
+                'Type of Milestone Overdue', 'Payment Receipt Milestone',
                 'Expected Payment Receipt Date', expected_payment_receipt_date
             ) as meta_data
         from gp_entities_payment_receipt_milestone_overdue
