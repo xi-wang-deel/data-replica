@@ -4,10 +4,10 @@ import logging
 import urllib.parse
 import time
 from typing import Dict
-from airflow import AirflowException
+from airflow.exceptions import AirflowException
 from airflow.models import SkipMixin
 from airflow.models.baseoperator import BaseOperator
-from datetime import datetime
+from datetime import datetime, timezone
 from deel_custom_packages.utils.snowflake_utils import get_last_updated_at, get_table_column_names
 from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
 from deel_custom_packages.utils.airflow_utils import make_request, write_dict_csv, write_csv_object
@@ -130,6 +130,7 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
 
     def _str_to_unix(self, date: str):
         date_object = datetime.strptime(date, "%Y-%m-%d")
+        date_object = date_object.replace(tzinfo=timezone.utc)
         unix_timestamp = int(date_object.timestamp())
 
         return unix_timestamp
@@ -148,8 +149,9 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
             "parameters[interval_end]": end_date,
         }
         query_string = urllib.parse.urlencode(params, safe="[]")
-        for col in self.columns:
-            query_string += f"&parameters[columns][]={col}"
+        if self.columns:
+            for col in self.columns:
+                query_string += f"&parameters[columns][]={col}"
 
         url = f"{self.base_url}?{query_string}"
         log.info(f"Creating report {url}")
@@ -158,7 +160,10 @@ class StripeReportsOperator(BaseOperator, SkipMixin):
             r.raise_for_status()
             report_id = r.json()["id"]
         except Exception as e:
-            raise AirflowException(f"Error in creating the report: {r.json()}, {e}")
+            error_message = f"Error in creating the report: {e}"
+            if 'r' in locals() and hasattr(r, 'json'):
+                error_message += f", Response: {r.json()}"
+            raise AirflowException(error_message)
 
         return report_id
 
