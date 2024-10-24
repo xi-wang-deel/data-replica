@@ -145,3 +145,15 @@ models:
       - name: is_employee_agreement_countersign_enabled
         description: |
           {{ doc("stg_deel_public_eor__eors__is_employee_agreement_countersign_enabled") }}
+
+      - name: odp_payment_processing_sla
+        description: |
+          {{ doc("stg_deel_public_eor__eors__odp_payment_processing_sla") }}
+
+      - name: odp_payment_settlement_sla
+        description: |
+          {{ doc("stg_deel_public_eor__eors__odp_payment_settlement_sla") }}
+
+      - name: odp_payroll_processing_sla
+        description: |
+          {{ doc("stg_deel_public_eor__eors__odp_payroll_processing_sla") }}          

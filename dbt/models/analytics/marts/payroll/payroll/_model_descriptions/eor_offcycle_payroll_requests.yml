@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: eor_offcycle_payroll_requests
+    config:
+      group: payroll
+    description:  |
+
+      Analytics model for On Demand EOR payroll, also called as One Off payments
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: on_demand_payroll_id
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__on_demand_payroll_id") }}
+
+      - name: contract_oid
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__contract_oid") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__eor_contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__invoice_id") }}
+
+      - name: payment_request_id
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__payment_request_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__payroll_event_id") }}
+
+      - name: submitted_by_profile_id
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__submitted_by_profile_id") }}
+
+      - name: anytime_payroll_fee_usd
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__anytime_payroll_fee_usd") }}
+
+      - name: contract_termination_completed
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__contract_termination_completed") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__employment_country") }}
+
+      - name: hours_open_payment
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__hours_open_payment") }}
+
+      - name: hours_open_prm
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__hours_open_prm") }}
+
+      - name: hours_open_total
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__hours_open_total") }}
+
+      - name: is_active
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__is_active") }}
+
+      - name: is_ongoing_termination
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__is_ongoing_termination") }}
+
+      - name: is_payment_completed
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__is_payment_completed") }}
+
+      - name: is_payroll_cycle_closed
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__is_payroll_cycle_closed") }}
+
+      - name: odp_payment_processing_sla
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__odp_payment_processing_sla") }}
+
+      - name: odp_payment_settlement_sla
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__odp_payment_settlement_sla") }}
+
+      - name: odp_payroll_processing_sla
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__odp_payroll_processing_sla") }}
+
+      - name: odp_total_buffer
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__odp_total_buffer") }}
+
+      - name: one_off_payment_initiated_by
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__one_off_payment_initiated_by") }}
+
+      - name: payment_request_status
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__payment_request_status") }}
+
+      - name: payroll_event_state
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__payroll_event_state") }}
+
+      - name: request_status
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__request_status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__created_at") }}
+
+      - name: cycle_closed_at
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__cycle_closed_at") }}
+
+      - name: deel_reviewed_at
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__deel_reviewed_at") }}
+
+      - name: estimated_payday_at
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__estimated_payday_at") }}
+
+      - name: last_payout_request_deleted_at
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__last_payout_request_deleted_at") }}
+
+      - name: payment_completed_at
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__payment_completed_at") }}
+
+      - name: payment_created_at
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__payment_created_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__submitted_at") }}
+
+      - name: termination_completed_end_date
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__termination_completed_end_date") }}
+
+      - name: termination_requested_at
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__termination_requested_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__updated_at") }}

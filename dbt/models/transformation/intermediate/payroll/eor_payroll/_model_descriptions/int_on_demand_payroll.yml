@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: int_on_demand_payroll
+    config:
+      group: payroll
+    description:  |
+
+      This model is a payroll/adjustment model that only includes one-off payments from EOR (payroll on demand) and their SLAs.
+      It replaces the old int_eor_one_off_payments.sql model due to the change in data sources made by the engineering team.
+
+    columns:
+      - name: on_demand_payroll_id
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__on_demand_payroll_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: contract_oid
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__contract_oid") }}
+
+      - name: eor_contract_id
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__eor_contract_id") }}
+
+      - name: invoice_id
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__invoice_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_event_adjustments__payroll_event_id") }}
+
+      - name: submitted_by_profile_id
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__submitted_by_profile_id") }}
+
+      - name: employment_country
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__eor_employment_country") }}
+
+      - name: initiated_by
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__initiated_by") }}
+
+      - name: is_active
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__is_active") }}
+
+      - name: odp_payment_processing_sla
+        description: |
+          {{ doc("stg_deel_public_eor__eors__odp_payment_processing_sla") }}
+
+      - name: odp_payment_settlement_sla
+        description: |
+          {{ doc("stg_deel_public_eor__eors__odp_payment_settlement_sla") }}
+
+      - name: odp_payroll_processing_sla
+        description: |
+          {{ doc("stg_deel_public_eor__eors__odp_payroll_processing_sla") }}
+
+      - name: odp_total_buffer
+        description: |
+          {{ doc("int_on_demand_payroll__odp_total_buffer") }}
+
+      - name: status
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__status") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__created_at") }}
+
+      - name: deel_reviewed_at
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__deel_reviewed_at") }}
+
+      - name: estimated_payday_at
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__estimated_payday_at") }}
+
+      - name: last_payout_request_deleted_at
+        description: |
+          {{ doc("int_on_demand_payroll__last_payout_request_deleted_at") }}
+
+      - name: submitted_at
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__submitted_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_adjustments__on_demand_payroll__updated_at") }}

@@ -137,3 +137,15 @@ ID of last health provider EOR enrolled
 {% docs stg_deel_public_eor__eors__is_employee_agreement_countersign_enabled %} 
 Controls the automatic countersignature by Deel on the Employment Agreement docs 
 {% enddocs %}
+
+{% docs stg_deel_public_eor__eors__odp_payment_processing_sla %} 
+Number of days estimated between PRM requests the payment (payout) to payment is made
+{% enddocs %}
+
+{% docs stg_deel_public_eor__eors__odp_payment_settlement_sla %} 
+Number of days estimated between payment is made to money arrives in the employee’s bank account.
+{% enddocs %}
+
+{% docs stg_deel_public_eor__eors__odp_payroll_processing_sla %} 
+Number of days estimated between client request to PRM issues the invoice
+{% enddocs %}
