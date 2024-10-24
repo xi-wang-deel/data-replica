@@ -1,9 +1,17 @@
 connection: "people_analytics"
 
-include: "../views/people_analytics/base/*.view.lkml"
-include: "../views/people_analytics/refined/*.view.lkml"
-include: "../views/dbt_admin/*.view.lkml"
+# Source schema includes
 
+include: "../views/people_analytics/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+
+
+
+################
+#---EXPLORES---#
+################
 
 # # Select the views that should be a part of this model,
 # # and define the joins that connect them together.
