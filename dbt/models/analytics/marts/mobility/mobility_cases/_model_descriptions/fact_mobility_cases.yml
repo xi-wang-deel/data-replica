@@ -9,7 +9,6 @@ models:
       Table that contains all data related to deel mobility cases
 
     columns:
-
       - name: case_id
         description: |
           {{ doc("fact_mobility_cases__case_id") }}
@@ -20,6 +19,10 @@ models:
       - name: contract_oid
         description: |
           {{ doc("fact_mobility_cases__contract_oid") }}
+
+      - name: applicant_id
+        description: |
+          {{ doc("fact_mobility_cases__applicant_id") }}
 
       - name: new_case_id
         description: |
@@ -52,6 +55,10 @@ models:
       - name: days_to_close
         description: |
           {{ doc("fact_mobility_cases__days_to_close") }}
+
+      - name: fact_region
+        description: |
+          {{ doc("fact_mobility_cases__fact_region") }}
 
       - name: has_new_case
         description: |

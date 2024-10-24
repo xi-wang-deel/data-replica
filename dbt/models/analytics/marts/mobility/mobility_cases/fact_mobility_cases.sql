@@ -72,6 +72,4 @@ with final as (
 
 )
 
-select *
-from
-    final
+select * from final
