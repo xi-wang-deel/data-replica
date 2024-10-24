@@ -69,6 +69,8 @@ create table if not exists {{ evaluations_table }}
     evaluator_email varchar,
     reviewee_name varchar,
     reviewee_email varchar,
+    duration_seconds varchar,
+    sampling_rule_name varchar,
     run_id varchar,
     run_timestamp timestamp_ltz default current_timestamp(),
     metadata_file_last_modified timestamp_ltz,
