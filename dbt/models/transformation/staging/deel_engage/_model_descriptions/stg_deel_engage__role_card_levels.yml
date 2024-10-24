@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_deel_engage__role_card_levels
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+        This model is for staging the data from the zavvy_public.role_card_levels source
+
+    columns:
+      - name: role_card_level_id
+        description: |
+          {{ doc("stg_deel_engage__role_card_levels__role_card_level_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: role_card_id
+        description: |
+          {{ doc("stg_deel_engage__role_card_levels__role_card_id") }}
+
+      - name: role_card_level_title
+        description: |
+          {{ doc("stg_deel_engage__role_card_levels__role_card_level_title") }}
+
+      - name: career_leveling_framework_level_id
+        description: |
+          {{ doc("stg_deel_engage__role_card_levels__career_leveling_framework_level_id") }}
+
+      - name: role_card_level_position
+        description: |
+          {{ doc("stg_deel_engage__role_card_levels__role_card_level_position") }}
+
+      - name: role_card_level_label
+        description: |
+          {{ doc("stg_deel_engage__role_card_levels__role_card_level_label") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__role_card_levels__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__role_card_levels__updated_at") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_engage__role_card_levels__fivetran_synced") }}

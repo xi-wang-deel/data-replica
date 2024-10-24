@@ -38,7 +38,7 @@ with final as (
         -- Semi-structured data
 
     from {{ ref('stg_deel_wiki__users') }} as u
-        left join {{ ref('int_deel_engage_deel_org_chart') }} as org
+        left join {{ ref('int_deel_hr_deel_org_chart') }} as org
             on u.user_email = org.deel_work_email
 )
 

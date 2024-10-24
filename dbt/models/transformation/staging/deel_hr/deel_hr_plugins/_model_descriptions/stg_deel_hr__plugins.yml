@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: stg_deel_hr__plugins
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This model is for staging the data from the engage.plugins source
+
+    columns:
+      - name: plugin_id
+        data_tests:
+          - unique
+          - not_null

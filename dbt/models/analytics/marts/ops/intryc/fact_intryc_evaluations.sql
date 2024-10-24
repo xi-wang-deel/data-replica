@@ -16,7 +16,7 @@ with intryc_evaluations as (--CTE to get users details
 org_chart_relationships as (--CTE to get users TLs details
     select *
     from
-        {{ ref('int_deel_engage_deel_org_chart') }}
+        {{ ref('int_deel_hr_deel_org_chart') }}
 ),
 
 final as (

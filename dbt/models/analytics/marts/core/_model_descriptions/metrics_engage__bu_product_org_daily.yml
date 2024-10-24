@@ -1,0 +1,76 @@
+version: 2
+
+models:
+  - name: metrics_engage__bu_product_org_daily
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This table contains daily metrics for Deel Engage products and organizations, at the daily level
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_organization_engage_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: reporting_date
+        description: |
+          {{ doc("int_organization_engage_daily__reporting_date") }}
+
+      - name: business_unit
+        description: |
+          {{ doc("int_organization_engage_daily__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("int_organization_engage_daily__primary_product_code") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_organization_engage_daily__organization_id") }}
+
+      - name: engage_performance_status
+        description: |
+          {{ doc("int_organization_engage_daily__engage_performance_status") }}
+
+      - name: engage_career_status
+        description: |
+          {{ doc("int_organization_engage_daily__engage_career_status") }}
+
+      - name: engage_learning_status
+        description: |
+          {{ doc("int_organization_engage_daily__engage_learning_status") }}
+
+      - name: is_deel_engage_enabled
+        description: |
+          {{ doc("int_organization_engage_daily__is_deel_engage_enabled") }}
+
+      - name: count_career_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_assignments") }}
+
+      - name: count_career_paths
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_paths") }}
+
+      - name: count_ai_created_career_paths
+        description: |
+          {{ doc("int_organization_engage_daily__count_ai_created_career_paths") }}
+
+      - name: count_career_frameworks
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_frameworks") }}
+
+      - name: count_career_competencies
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_competencies") }}
+
+      - name: total_active_worker_users_count
+        description: |
+          {{ doc("int_organization_engage_daily__total_active_worker_users_count") }}
+
+      - name: pricing_plan_fee
+        description: |
+          {{ doc("int_organization_engage_daily__pricing_plan_fee") }}

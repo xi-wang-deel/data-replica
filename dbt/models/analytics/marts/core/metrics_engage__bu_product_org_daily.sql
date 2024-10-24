@@ -1,0 +1,44 @@
+-- metrics_deel_engage__bu_product_org_daily
+
+{{
+  config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'core',
+    unique_key = 'unique_key',
+    tags = ['daily', 'core']
+  )
+}}
+
+with final as (
+    select
+        unique_key,
+        reporting_date,
+        organization_id,
+        business_unit,
+        primary_product_code,
+
+        engage_performance_status,
+        engage_career_status,
+        engage_learning_status,
+        is_deel_engage_enabled,
+
+        -- career
+        count_career_assignments,
+        count_career_paths,
+        count_ai_created_career_paths,
+        count_career_frameworks,
+        count_career_competencies,
+
+        -- learning
+
+        -- performance
+
+        -- misc
+        total_active_worker_users_count,
+        pricing_plan_fee
+
+    from {{ ref('int_organization_engage_daily') }}
+)
+
+select * from final

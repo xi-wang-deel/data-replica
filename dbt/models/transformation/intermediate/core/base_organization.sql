@@ -441,7 +441,7 @@ engage_active_apps as (
     select
         organization_id,
         listagg(distinct app_name, ', ') as engage_apps_active_list
-    from {{ ref('int_deel_engage_plugin_connections') }}
+    from {{ ref('int_deel_hr_plugin_connections') }}
     where is_active = true
     group by 1
 ),

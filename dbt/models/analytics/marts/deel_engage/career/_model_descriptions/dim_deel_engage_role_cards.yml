@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: dim_deel_engage_role_cards
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+        this dim model describes the role cards in the engage platform
+
+    columns:
+      - name: role_card_id
+        description: |
+          {{ doc("stg_deel_engage__role_cards__role_card_id") }}
+        data_tests:
+          - unique
+          - not_null
+      
+      - name: role_card_group_id
+        description: |
+          {{ doc("stg_deel_engage__role_cards__role_card_group_id") }}
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_engage__role_cards__company_id") }}
+
+      - name: title
+        description: |
+          {{ doc("stg_deel_engage__role_cards__title") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__role_cards__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__role_cards__updated_at") }}
+
+      - name: is_template
+        description: |
+          {{ doc("stg_deel_engage__role_cards__is_template") }}
+
+      - name: visibility_id
+        description: |
+          {{ doc("stg_deel_engage__role_cards__visibility_id") }}
+
+      - name: duplicated_from_id
+        description: |
+          {{ doc("stg_deel_engage__role_cards__duplicated_from_id") }}
+
+      - name: career_leveling_framework_id
+        description: |
+          {{ doc("stg_deel_engage__role_cards__career_leveling_framework_id") }}
+
+      - name: position
+        description: |
+          {{ doc("stg_deel_engage__role_cards__position") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_deel_engage__role_cards__fivetran_synced") }}

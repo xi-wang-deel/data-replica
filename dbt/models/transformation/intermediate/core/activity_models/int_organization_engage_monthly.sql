@@ -1,4 +1,5 @@
 -- int_organization_engage_monthly.sql
+-- TODO: update to use deel engage data rather than hr plugin data
 
 {{
   config(
@@ -23,7 +24,7 @@ plugin_connections as ( -- getting plugin connection data, and filtering out ina
         plugin_installation_id,
         date_trunc(month, created_at) as created_at,
         date_trunc(month, plugin_end_date) as plugin_end_date
-    from {{ ref('int_deel_engage_plugin_connections') }}
+    from {{ ref('int_deel_hr_plugin_connections') }}
     where created_at is not null and status = 'active'
 ),
 

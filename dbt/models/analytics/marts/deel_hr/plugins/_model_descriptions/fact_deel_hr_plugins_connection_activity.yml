@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: fact_deel_hr_plugins_connection_activity
+    config:
+      group: deelhr_engage_onboarding
+    description: |
+      This activity model contains daily information about each Organization and its plugin usage
+
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null

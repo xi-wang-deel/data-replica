@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_deel_public__hr_suite_active_user_snapshots
+    config:
+        group: deelhr_engage_onboarding
+    description: |
+        This model is for staging the data from the hr_suite.hr_suite_active_user_snapshots source
+
+    columns:
+      - name: hr_suite_active_user_snapshot_id
+        description: |
+          {{ doc("stg_deel_public__hr_suite_active_user_snapshots__hr_suite_active_user_snapshot_id") }}
+        data_tests:
+          - unique
+          - not_null

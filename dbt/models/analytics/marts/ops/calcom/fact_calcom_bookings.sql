@@ -9,7 +9,7 @@
 
 with deel_user_org_details as (
     select *
-    from {{ ref('int_deel_engage_deel_org_chart') }}
+    from {{ ref('int_deel_hr_deel_org_chart') }}
 ),
 
 final as (

@@ -337,4 +337,5 @@ sources:
       - name: etl_jobs
       - name: wallet_transactions
       - name: wallets
+      - name: hr_suite_active_user_snapshots
       - name: profile_tasks

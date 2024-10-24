@@ -21,19 +21,19 @@ models:
 
       - name: deel_work_email
         description: |
-          {{ doc("int_deel_engage_deel_org_chart__deel_work_email") }}
+          {{ doc("int_deel_hr_deel_org_chart__deel_work_email") }}
 
       - name: org_chart_name
         description: |
-          {{ doc("int_deel_engage_deel_org_chart__name") }}
+          {{ doc("int_deel_hr_deel_org_chart__name") }}
 
       - name: job_title
         description: |
-          {{ doc("int_deel_engage_deel_org_chart__job_title") }}
+          {{ doc("int_deel_hr_deel_org_chart__job_title") }}
 
       - name: department
         description: |
-          {{ doc("int_deel_engage_deel_org_chart__department") }}
+          {{ doc("int_deel_hr_deel_org_chart__department") }}
 
       - name: default_warehouse
         description: |

@@ -6,6 +6,7 @@ models:
       group: data_platform
     description: |
       This model is intended to aggegate Engage activity at the day, organization, business unit, and product code granularity.
+
     columns:
       - name: unique_key
         description: |
@@ -24,14 +25,50 @@ models:
         description: |
           {{ doc("int_organization_engage_daily__reporting_date") }}
 
-      - name: is_month_last_day_or_now
-        description: |
-          {{ doc("int_date__is_month_last_day_or_now") }}
-
       - name: organization_id
         description: |
           {{ doc("int_organization_engage_daily__organization_id") }}
 
-      - name: engage_plugins_active_daily
+      - name: engage_performance_status
         description: |
-          {{ doc("int_organization_engage_daily__engage_plugins_active_daily") }}
+          {{ doc("int_organization_engage_daily__engage_performance_status") }}
+
+      - name: engage_career_status
+        description: |
+          {{ doc("int_organization_engage_daily__engage_career_status") }}
+
+      - name: engage_learning_status
+        description: |
+          {{ doc("int_organization_engage_daily__engage_learning_status") }}
+
+      - name: is_deel_engage_enabled
+        description: |
+          {{ doc("int_organization_engage_daily__is_deel_engage_enabled") }}
+
+      - name: count_career_assignments
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_assignments") }}
+
+      - name: count_career_paths
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_paths") }}
+
+      - name: count_ai_created_career_paths
+        description: |
+          {{ doc("int_organization_engage_daily__count_ai_created_career_paths") }}
+
+      - name: count_career_frameworks
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_frameworks") }}
+
+      - name: count_career_competencies
+        description: |
+          {{ doc("int_organization_engage_daily__count_career_competencies") }}
+
+      - name: total_active_worker_users_count
+        description: |
+          {{ doc("int_organization_engage_daily__total_active_worker_users_count") }}
+
+      - name: pricing_plan_fee
+        description: |
+          {{ doc("int_organization_engage_daily__pricing_plan_fee") }}

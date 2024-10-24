@@ -4,14 +4,62 @@
 Unique id for a record. A surrogate key created from date, organization, and business unit, and primary product code.
 {% enddocs %}
 
+{% docs int_organization_engage_daily__business_unit %}
+The business unit to which the organization belongs
+{% enddocs %}
+
 {% docs int_organization_engage_daily__reporting_date %}
 Day that the organization's engage activity occurred
 {% enddocs %}
 
 {% docs int_organization_engage_daily__organization_id %}
-Deel organization identifier, sources from the deel_engage.plugin_installations dataset
+Deel organization identifier
 {% enddocs %}
 
-{% docs int_organization_engage_daily__engage_plugins_active_daily %}
-Total number of plugins with a status = active on a given day
+{% docs int_organization_engage_daily__primary_product_code %}
+The primary product code of the product. Mapping done via seed (search_keywords_business_units_product_code_mapping)
+{% enddocs %}
+
+{% docs int_organization_engage_daily__engage_performance_status %}
+The status of the Deel Engage Performance product for the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__engage_career_status %}
+The status of the Deel Engage Career product for the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__engage_learning_status %}
+The status of the Deel Engage Learning product for the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__is_deel_engage_enabled %}
+Indicates whether the Deel Engage product is enabled for the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_career_assignments %}
+The number of career assignments associated with the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_career_paths %}
+The number of career paths defined for the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_ai_created_career_paths %}
+The number of AI-created career paths for the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_career_frameworks %}
+The number of career frameworks available for the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__count_career_competencies %}
+The number of competencies defined for the career framework in the organization
+{% enddocs %}
+
+{% docs int_organization_engage_daily__total_active_worker_users_count %}
+The total number of active workers within Deel Engage
+{% enddocs %}
+
+{% docs int_organization_engage_daily__pricing_plan_fee %}
+The pricing for Deel Engage in dollars
 {% enddocs %}

@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: deel_hr_suite
+    database: RAW
+    tables:
+      - name: ai_creations
+      - name: ai_creation_requests
+      - name: linked_urls

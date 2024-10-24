@@ -788,11 +788,11 @@ final as (
     from int_jira_issues as issues
         left join {{ ref('int_jira_deel__oshd_tier_mapping') }} as tier_mapping
             on issues.issue_id = tier_mapping.issue_id
-        left join {{ ref('int_deel_engage_deel_org_chart') }} as assig_org
+        left join {{ ref('int_deel_hr_deel_org_chart') }} as assig_org
             on issues.assignee_email = assig_org.deel_work_email
-        left join {{ ref('int_deel_engage_deel_org_chart') }} as report_org
+        left join {{ ref('int_deel_hr_deel_org_chart') }} as report_org
             on issues.reporter_email = report_org.deel_work_email
-        left join {{ ref('int_deel_engage_deel_org_chart') }} as account_owner_org
+        left join {{ ref('int_deel_hr_deel_org_chart') }} as account_owner_org
             on issues.opsf_account_owner_email = account_owner_org.deel_work_email
         left join zd_escalated_domain as zd_domain
             on issues.issue_id = zd_domain.jira_issue_id

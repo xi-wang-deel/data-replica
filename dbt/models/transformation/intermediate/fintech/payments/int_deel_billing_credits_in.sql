@@ -38,9 +38,9 @@ with final as (
     from {{ ref('stg_deel_public__profile_events') }} as events
         left join {{ ref('stg_deel_public__users') }} as users
             on events.actor_id = users.user_id
-        left join {{ ref('dim_organization') }} as orgs
+        left join {{ ref('base_organization') }} as orgs
             on events.payload['organizationId'] = orgs.organization_id
-        left join {{ ref('int_deel_engage_deel_org_chart') }} as chart
+        left join {{ ref('int_deel_hr_deel_org_chart') }} as chart
             on users.email = chart.deel_work_email
     where events.type = 'deel_credits.granted'
 )

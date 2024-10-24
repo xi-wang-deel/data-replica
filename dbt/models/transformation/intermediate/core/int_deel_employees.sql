@@ -10,7 +10,7 @@
 
 with org_chart_today as (
     select *
-    from {{ ref('int_deel_engage_deel_org_chart') }}
+    from {{ ref('int_deel_hr_deel_org_chart') }}
 ),
 
 salesforce_users_today as (

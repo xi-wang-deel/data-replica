@@ -1,8 +1,22 @@
 version: 2
 
 sources:
-  - name: deel_engage
-    database: RAW
+  - name: zavvy_public
+    database: "RAW"
     tables:
-      - name: plugins
-      - name: plugin_installations
+      - name: misc_company_administrative_infos
+      - name: users
+      - name: companies
+      - name: company_users
+      - name: company_sample_objects
+      - name: assignments
+      - name: feedback_cycle_company_users
+      - name: company_user_role_card_levels
+      - name: competencies
+      - name: role_card_levels
+      - name: role_cards
+      - name: role_card_groups
+      - name: hris_organization_user_role_card_levels
+      - name: linked_urls
+      - name: role_card_competencies
+      
