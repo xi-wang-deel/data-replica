@@ -7,7 +7,7 @@
   ) }}
 
 with bing as (
-    select * from {{ ref('int_paid_platforms_bing') }}
+    select * exclude date_campaign_country_id from {{ ref('int_paid_platforms_bing') }}
 ),
 
 bench as (

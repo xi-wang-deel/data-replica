@@ -33,19 +33,28 @@ final as (
         current_names.campaign_name,
         campaign_stats.campaign_id::varchar as campaign_join_key,
         'bing' as platform_source,
-        'paid-search' as platform_medium,
+        iff(current_names.campaign_name ilike '%_native_%', 'native-ads', 'paid-search') as platform_medium,
         'paid' as budget_team,
-        campaign_stats.num_clicks,
-        campaign_stats.num_impressions,
-        campaign_stats.cost,
+        sum(campaign_stats.num_clicks) as num_clicks,
+        sum(campaign_stats.num_impressions) as num_impressions,
+        sum(campaign_stats.cost) as cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
         null as num_platform_calculate_conversions,
         null as num_platform_video_views,
-        null as num_platform_video_views_75
+        null as num_platform_video_views_75,
+        {{ dbt_utils.generate_surrogate_key(['traffic_date',
+                                    'platform_source',
+                                    'platform_medium',
+                                    'campaign_join_key',
+                                    'ad_name',
+                                    'iso_country_code_2'
+                                    ]
+                                      ) }} as date_campaign_country_id
     from campaign_stats
         left join current_names
             on campaign_stats.campaign_id = current_names.campaign_id
+    group by all
 )
 
 select * from final
