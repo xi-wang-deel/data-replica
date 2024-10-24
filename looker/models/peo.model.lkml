@@ -1,23 +1,25 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt_deel_peo/base/peo_contracts.view.lkml"
-include: "../views/dbt_deel_peo/refined/+peo_contracts.view.lkml"
+# Source schema includes
 
-# Specific includes
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_deel_peo/*/*.view.lkml"
+
+
+# Specific other schemas includes, order alphabetically
+
+include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+
 include: "../views/dbt_emails/fact_emails.view.lkml"
-include: "../views/dbt_deel_peo/base/peo_benefit_groups.view.lkml"
-include: "../views/dbt_deel_peo/base/peo_organization_applications.view.lkml"
-include: "../views/dbt_deel_peo/base/prism_resource_requests.view.lkml"
-include: "../views/dbt_deel_peo/base/fact_peo_user_events_pivoted.view.lkml"
-include: "../views/dbt_deel_peo/base/fact_peo_contract_changelog.view.lkml"
+
+include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
 include: "../views/dbt_marketing/salesforce_accounts.view.lkml"
 include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
-include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
-include: "../views/dbt_contracts/base/dim_contracts.view.lkml"
-include: "../views/dbt_contracts/refined/+dim_contracts.view.lkml"
+
+
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+
+
 
 ################
 #---EXPLORES---#

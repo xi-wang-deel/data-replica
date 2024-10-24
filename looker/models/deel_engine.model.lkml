@@ -6,6 +6,13 @@ include: "../views/dbt_deel_engine/*.view.lkml"
 # Specific other schemas includes, order alphabetically
 include: "../views/dbt/dim_country.view.lkml"
 
+
+################
+#---EXPLORES---#
+################
+
+
+
 explore: fact_deel_engine_rules {
   label: "Deel Engine Rules"
   view_label: "» Deel Engine Rules"

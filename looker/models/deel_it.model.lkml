@@ -1,9 +1,12 @@
 connection: "snowflake_analytics"
 
 
-# Standard includes
+# Source schema includes
+
 include: "../views/dbt_deel_it/base/fact_deel_it_acquisition_monthly.view.lkml"
 include: "../views/dbt_deel_it/*/*fact_deel_it_bookings.view.lkml"
+
+# Specific other schemas includes, order alphabetically
 
 
 ################

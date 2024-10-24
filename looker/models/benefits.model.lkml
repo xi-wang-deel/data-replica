@@ -11,7 +11,10 @@ access_grant: can_access_pii_data {
   allowed_values: [ "yes" ]
 }
 
-# EXPLORES
+################
+#---EXPLORES---#
+################
+
 
 explore: dim_ba_benefit_providers_per_country {
   from: dim_ba_benefit_providers_per_country

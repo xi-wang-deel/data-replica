@@ -1,10 +1,12 @@
 connection: "@{analytics_deel_connection}"
 include: "@{documentation_PATH}"
 
-# Standard includes
+# Source schema includes
+
 include: "@{playvox_PATH}/*/*.view.lkml"
 
-# Specific includes, order alphabetically
+# Specific other schemas includes, order alphabetically
+
 #include: "../views/dbt_zendesk/base/groups.view.lkml"
 #include: "../views/dbt_zendesk/base/satisfaction_rating.view.lkml"
 #include: "../views/dbt_zendesk/refined/+satisfaction_rating.view.lkml"

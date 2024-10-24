@@ -1,7 +1,17 @@
 connection: "snowflake_analytics"
 
-include: "../views/dbt/*.view.lkml"
+# Source schema includes
+
 include: "../views/dbt_admin/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+
+
+################
+#---EXPLORES---#
+################
+
 
 # This Model is for Data Platform usage analytics
 

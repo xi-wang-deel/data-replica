@@ -1,9 +1,12 @@
 connection: "@{analytics_deel_connection}"
 include: "@{documentation_PATH}"
 
-# Standard includes
+# Source schema includes
 
 include: "@{slack_PATH}/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
 include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
 
 

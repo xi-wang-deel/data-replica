@@ -1,41 +1,16 @@
 connection: "snowflake_analytics"
 
-# Standard includes
-include: "../views/dbt/*.view.lkml"
-include: "../views/dbt_postgres_rds/*.view.lkml"
-# Specific includes, order alphabetically
+# Source schema includes
+
+include: "../views/dbt_finance/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
 include: "../views/dbt/dim_country.view.lkml"
-include: "../views/dbt_finance/base/contract_deposits.view.lkml"
-include: "../views/dbt_finance/base/contractor_withdrawals_fintech_margin.view.lkml"
-include: "../views/dbt_finance/base/contractor_balances_daily.view.lkml"
-include: "../views/dbt_finance/base/deposit_liabilities.view.lkml"
-include: "../views/dbt_finance/base/fintech_child_invoices.view.lkml"
-include: "../views/dbt_finance/base/fintech__margin_payin.view.lkml"
-include: "../views/dbt_finance/base/fintech_payout_payslip.view.lkml"
-include: "../views/dbt_finance/base/intercompany_transactions.view.lkml"
-include: "../views/dbt_finance/base/monthly_fintech_margin.view.lkml"
-include: "../views/dbt_finance/base/rpt_fintech_revenue_monthly_rev_stream_diff.view.lkml"
-include: "../views/dbt_finance/base/rpt_fintech_revenue_monthly_org_contract.view.lkml"
-include: "../views/dbt_finance/base/rpt_fintech_revenue_monthly_rev_shift.view.lkml"
-include: "../views/dbt_finance/base/fintech_margin_all_payin.view.lkml"
-
-include: "../views/dbt_finance/refined/+contract_deposits.view.lkml"
-include: "../views/dbt_finance/refined/+contractor_withdrawals_fintech_margin.view.lkml"
-include: "../views/dbt_finance/refined/+contractor_balances_daily.view.lkml"
-include: "../views/dbt_finance/refined/+deposit_liabilities.view.lkml"
-include: "../views/dbt_finance/refined/+fintech_child_invoices.view.lkml"
-include: "../views/dbt_finance/refined/+fintech__margin_payin.view.lkml"
-include: "../views/dbt_finance/refined/+fintech_payout_payslip.view.lkml"
-include: "../views/dbt_finance/refined/+intercompany_transactions.view.lkml"
-include: "../views/dbt_finance/refined/+monthly_fintech_margin.view.lkml"
-include: "../views/dbt_finance/refined/+rpt_fintech_revenue_monthly_rev_stream_diff.view.lkml"
-include: "../views/dbt_finance/refined/+rpt_fintech_revenue_monthly_org_contract.view.lkml"
-include: "../views/dbt_finance/refined/+rpt_fintech_revenue_monthly_rev_shift.view.lkml"
-include: "../views/dbt_finance/refined/+fintech_margin_all_payin.view.lkml"
-
-# fact_invoices include
-include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
+include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_team.view.lkml"
+include: "../views/dbt_postgres_rds/fact_invoices.view.lkml"
 
 ################
 #---EXPLORES---#
