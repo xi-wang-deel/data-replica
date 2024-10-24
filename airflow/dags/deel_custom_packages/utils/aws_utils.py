@@ -8,6 +8,9 @@ import logging
 from airflow.models import Variable
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
+
+from deel_custom_packages.utils.os.os_utils import OSUtils
+
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -224,6 +227,7 @@ def prep_copy_file(
     do_truncate=True,
     add_column_quotes=False,
     destination_table: str = None,
+    wipe_local_files: bool = False
 ):
     # Remove the default after rebooking airflow
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
@@ -257,6 +261,11 @@ def prep_copy_file(
                 FIELD_OPTIONALLY_ENCLOSED_BY = '"');
         """
         )
+
+        if wipe_local_files:
+            log.info(f"Removing file {file_path} from Airflow local storage.")
+            OSUtils.remove_file(path=file_path)
+
     return copy_sql
 
 

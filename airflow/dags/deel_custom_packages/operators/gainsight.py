@@ -73,7 +73,7 @@ class GainsightApiOperator(BaseOperator):
             csv_files = write_dict_csv(f"{table_name}.csv", data)
 
             return prep_copy_file(
-                S3Interface(), [csv_files], "gainsight", do_truncate=False
+                S3Interface(), [csv_files], "gainsight", do_truncate=False, wipe_local_files=True
             )
         else:
             self.custom_logger.info(f"No data found from {self.endpoint_type}")
