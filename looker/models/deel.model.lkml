@@ -2142,6 +2142,18 @@ explore: client_wallets {
     relationship: one_to_one
   }
 
+  join: fact_invoices {
+    view_label: "Client Paid Invoices"
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_invoices.recipient_legal_entity_id}
+      and ${fact_invoices.status} = 'paid' and ${fact_invoices.is_parent_invoice} = false
+      and ${fact_invoices.type} != 'CREDIT_NOTE';;
+    fields: [
+      fact_invoices.invoice_id,
+      fact_invoices.paid_date
+    ]
+    relationship: one_to_many
+  }
+
   join: fact_payment_methods {
     view_label: "Alviere ACH Payment Methods"
     sql_on: ${dim_legal_entity.organization_id} = ${fact_payment_methods.organization_id}
@@ -2183,6 +2195,18 @@ explore: client_wallets {
     relationship: one_to_many
   }
 
+  join: fact_invoices_contractors {
+    from: fact_invoices
+    view_label: "Paid Invoices for Contractor"
+    sql_on: ${dim_contracts.worker_profile_id} = ${fact_invoices_contractors.contractor_profile_id}
+      and ${fact_invoices_contractors.status} = 'paid';;
+    fields: [
+      fact_invoices_contractors.invoice_id,
+      fact_invoices_contractors.paid_date
+    ]
+    relationship: many_to_many
+  }
+
   join: contractor_wallets {
     from: wallets
     view_label: "Contractor Wallets"
@@ -2212,6 +2236,18 @@ explore: contractor_wallets {
       dim_contracts.client_legal_entity_id,
       dim_contracts.contract_id,
       dim_contracts.is_active_now
+    ]
+    relationship: one_to_many
+  }
+
+  join: fact_invoices_contractors {
+    from: fact_invoices
+    view_label: "Paid Invoices for Contractor"
+    sql_on: ${contractor_wallets.profile_id} = ${fact_invoices_contractors.contractor_profile_id}
+      and ${fact_invoices_contractors.status} = 'paid';;
+    fields: [
+      fact_invoices_contractors.invoice_id,
+      fact_invoices_contractors.paid_date
     ]
     relationship: one_to_many
   }
