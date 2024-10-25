@@ -185,7 +185,7 @@ quality_join as (
         coalesce(r.count_rejection > 0, false) as was_rejected,
         coalesce(r.count_rejected_by_client > 0, false) as was_rejected_by_client,
         coalesce(pc.first_payroll_reverted_at is not null, false) as was_payroll_reverted,
-        coalesce(date_trunc(day, pp.last_request_payment_done_at) <= pc.expected_pay_date, false) as was_payment_ontime,
+        coalesce(date_trunc(day, pp.last_request_created_at) <= pc.expected_pay_date, false) as was_payment_ontime,
         coalesce(cc.error_pcc_messages_per_contract > 0, false) as has_customer_contact,
         coalesce(gc.count_g2n = 1, false) as has_single_g2n_uploaded,
         coalesce(pd.count_payslips_uploaded_after_publishing_date > 0, false) as has_payslip_reuploaded_after_publishing_date,
