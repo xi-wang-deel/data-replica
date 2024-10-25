@@ -1913,9 +1913,8 @@ profiles_to_split_input as ( -- prevention in case base_profile_team_mapping wil
         date,
         profile_type,
         team_id,
-        sum(count(*)) over (partition by profile_id, date, profile_type) as team_count
+        team_count
     from {{ ref('base_profile_team_mapping') }}
-    group by 1, 2, 3, 4
 ),
 
 org_map as (
@@ -1923,9 +1922,8 @@ org_map as (
         date,
         contractor_profile_id,
         organization_id,
-        count(*) over (partition by contractor_profile_id, date) as org_count
+        org_count_per_profile
     from {{ ref('temp_contract_profile_org_mapping') }}
-    group by 1, 2, 3
 ),
 
 teams as (
@@ -1934,6 +1932,7 @@ teams as (
         organization_id,
         count(organization_id) over (partition by team_id) as count_orgs
     from {{ ref('stg_deel_public__teams') }}
+    group by 1, 2
 ),
 
 final as (
@@ -1949,7 +1948,7 @@ final as (
         revenue_union.is_card_transaction,
         revenue_union.profile_id::int as profile_id,
         revenue_union.report_id,
-        org_map.org_count,
+        org_map.org_count_per_profile,
         prof_split.team_count,
         case
             when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 28804 then 7594
@@ -1962,15 +1961,15 @@ final as (
             when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 112592 then 26627
             -- bug found in those revenue streams where the qty of orgs is teams structure is smaller than the one on profile to org mapping
             -- so we are adding this condition to streams 2,4,8 as a way to prevent that
-            when revenue_union.revenue_stream_id in (2, 4, 8) and coalesce(prof_split.team_count, org_map.org_count) > teams.count_orgs
+            when revenue_union.revenue_stream_id in (2, 4, 8) and coalesce(prof_split.team_count, org_map.org_count_per_profile) > teams.count_orgs
                 then org_map.organization_id
             else coalesce(teams.organization_id, org_map.organization_id, revenue_union.organization_id)
         end as organization_id,
         revenue_union.type as revenue_stream_type,
         revenue_union.payment_method,
         profile.created_at as profile_created_date,
-        revenue_union.revenue_in_usd / coalesce(prof_split.team_count, org_map.org_count, 1) as revenue_in_usd,
-        revenue_union.amount_in_local_currency / coalesce(prof_split.team_count, org_map.org_count, 1) as revenue_in_local_currency,
+        revenue_union.revenue_in_usd / coalesce(prof_split.team_count, org_map.org_count_per_profile, 1) as revenue_in_usd,
+        revenue_union.amount_in_local_currency / coalesce(prof_split.team_count, org_map.org_count_per_profile, 1) as revenue_in_local_currency,
         revenue_union.currency,
         revenue_union.fx_rate,
         revenue_union.status,
@@ -1979,37 +1978,6 @@ final as (
             manual_shift.invoice_id = revenue_union.invoice_id
             and manual_shift.revenue_stream_id = revenue_union.revenue_stream_id, false
         ) as is_revenue_switched,
-        count(*) over (partition by revenue_union.revenue_stream_id, to_char(revenue_union.revenue_date, 'YYYY-MM')) as rows_in_mth_per_rev_stream,
-        case
-            when
-                to_char(revenue_union.revenue_date, 'YYYY-MM') = '2023-04' and revenue_union.revenue_stream_id = 36
-                then (revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1)) + (56069 / rows_in_mth_per_rev_stream)
-            when
-                to_char(revenue_union.revenue_date, 'YYYY-MM') = '2023-04' and revenue_union.revenue_stream_id = 52
-                then (revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1)) + (133722 / rows_in_mth_per_rev_stream)
-            else (revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1))
-        end as revenue_in_usd_new,
-        revenue_in_usd_new as mrr_in_usd_new,
-        case
-            when
-                to_char(revenue_union.revenue_date, 'YYYY-MM') = '2023-03' and revenue_union.revenue_stream_id = 36
-                then ((revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1)) * 12 + (100291 / rows_in_mth_per_rev_stream))
-            when
-                to_char(revenue_union.revenue_date, 'YYYY-MM') = '2023-04' and revenue_union.revenue_stream_id = 36
-                then ((revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1)) + (56069 / rows_in_mth_per_rev_stream)) * 12
-            when
-                to_char(revenue_union.revenue_date, 'YYYY-MM') = '2023-03' and revenue_union.revenue_stream_id = 52
-                then ((revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1)) * 12 - (367443 / rows_in_mth_per_rev_stream))
-            when
-                to_char(revenue_union.revenue_date, 'YYYY-MM') = '2023-04' and revenue_union.revenue_stream_id = 52
-                then
-                    (
-                        (revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1)) * 12
-                        + (33430 / rows_in_mth_per_rev_stream)
-                        + (133722 / rows_in_mth_per_rev_stream) * 12
-                    )
-            else (revenue_union.revenue_in_usd / coalesce(prof_split.team_count, 1)) * 12
-        end as arr_in_usd_new,
         rs.business_unit,
         rs.primary_product_code,
         rs.new_revenue_type,
@@ -2018,7 +1986,8 @@ final as (
     from
         revenue_union
         left join {{ ref('stg_deel_public__profile') }} as profile
-            on revenue_union.profile_id = profile.profile_id
+            on
+                revenue_union.profile_id = profile.profile_id
         left join org_map
             on
                 revenue_union.revenue_date::date = org_map.date
