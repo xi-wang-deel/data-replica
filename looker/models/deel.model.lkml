@@ -2220,7 +2220,7 @@ explore: contractor_wallets {
     sql_on: ${contractor_wallets.profile_id} = ${dim_profile.profile_id} ;;
     fields: [
       dim_profile.company_type,
-      dim_profile.co  untry,
+      dim_profile.country,
       dim_profile.tax_residence_country]
     relationship: one_to_one
   }
