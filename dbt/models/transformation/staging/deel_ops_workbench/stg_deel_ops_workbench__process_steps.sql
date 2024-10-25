@@ -22,11 +22,11 @@ with final as (
 
         -- numerics
         step_number,
-        activation_delay as activation_delay_sec,
+        (activation_delay / 3600)::int as activation_delay_hours,  -- can only take whole hours
 
         -- booleans
-        show_on_organization_tracker as is_shown_on_organization_tracker,
-        show_on_worker_tracker as is_shown_on_worker_tracker,
+        show_on_organization_tracker as is_step_shown_on_organization_tracker,
+        show_on_worker_tracker as is_step_shown_on_worker_tracker,
 
         -- timestamps
         _fivetran_synced as fivetran_synced_at

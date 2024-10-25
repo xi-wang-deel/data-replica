@@ -28,6 +28,7 @@ with final as (
         sla_time as sla_time_seconds_historic,
         high_priority,
         -- Booleans
+        status in ('COMPLETED', 'CLOSED') as is_task_completed,
         -- Dates
 
         -- Timestamps

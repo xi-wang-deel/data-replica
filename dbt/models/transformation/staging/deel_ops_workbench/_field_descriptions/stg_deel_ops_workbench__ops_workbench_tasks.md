@@ -67,3 +67,7 @@ Timestamp when the task was marked as completed
 {% docs stg_deel_ops_workbench__ops_workbench_tasks___fivetran_synced %}
 When the record was synced via Fivetran
 {% enddocs %}
+
+{% docs stg_deel_ops_workbench__ops_workbench_tasks__is_task_completed %}
+Indicates if the task has been marked as completed or closed.
+{% enddocs %}

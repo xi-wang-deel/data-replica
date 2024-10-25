@@ -98,3 +98,19 @@ models:
       - name: process_template_updated_at
         description: |
           {{ doc("stg_deel_ops_workbench__process_templates__process_template_updated_at") }}
+
+      - name: process_url
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__process_url") }}
+      
+      - name: is_process_completed
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__is_process_completed") }}
+
+      - name: is_process_sla_breached
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__is_process_sla_breached") }}
+
+      - name: process_completed_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__process_completed_at") }}

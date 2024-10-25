@@ -60,6 +60,10 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__high_priority") }}
 
+      - name: is_task_completed
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__is_task_completed") }}
+      
       - name: created_at
         description: |
           {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__created_at") }}

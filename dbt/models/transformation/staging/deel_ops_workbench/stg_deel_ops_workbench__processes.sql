@@ -24,13 +24,21 @@ with final as (
         internal_description as process_internal_description,
         external_description as process_external_description,
         lower(status) as process_status,
+        'https://admin.deel.network/ops-workbench-processes/' || process_id as process_url,
         country as process_country,
 
         -- numerics
         -- booleans
+        process_status in ('completed', 'closed') as is_process_completed,
+        coalesce(
+            iff(is_process_completed = true, updated_at, null),
+            current_timestamp
+        ) > estimated_due_date as is_process_sla_breached,
+
         -- timestamps
         started_at as process_started_at,
         estimated_due_date as process_estimated_due_at,
+        iff(is_process_completed = true, updated_at, null) as process_completed_at, -- updated_at is taken as proxy
         created_at as process_created_at,
         updated_at as process_updated_at,
         _fivetran_synced as fivetran_synced_at

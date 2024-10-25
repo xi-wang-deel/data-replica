@@ -76,6 +76,10 @@ models:
         description: |
           {{ doc("int_ops_workbench_tasks__is_breached_sla") }}
 
+      - name: is_task_completed
+        description: |
+          {{ doc("stg_deel_ops_workbench__ops_workbench_tasks__is_task_completed") }}
+
       - name: is_reopened
         description: |
           {{ doc("int_ops_workbench_tasks__is_reopened") }}

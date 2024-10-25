@@ -101,6 +101,7 @@ final as (
 
         -- Booleans
         coalesce(tasks.completed_at, current_timestamp) > tasks.due_at as is_breached_sla,
+        tasks.is_task_completed,
         reopened.task_id is not null as is_reopened,
 
         -- Numerics

@@ -52,15 +52,19 @@ final as (
         templates.template_internal_description,
         processes.process_name,
         processes.process_status,
+        processes.process_url,
         processes.process_internal_description,
         processes.process_country,
 
         teams.team_name,
 
         iff(processes.process_id is not null, true, false) as is_template_used,
+        processes.is_process_completed,
+        processes.is_process_sla_breached,
 
         processes.process_started_at,
         processes.process_estimated_due_at,
+        processes.process_completed_at,
         processes.process_created_at,
         processes.process_updated_at,
         templates.process_template_created_at,

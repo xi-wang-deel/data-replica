@@ -60,9 +60,25 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__processes__process_status") }}
 
+      - name: process_url
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__process_url") }}
+
       - name: process_country
         description: |
           {{ doc("stg_deel_ops_workbench__processes__process_code") }}
+
+      - name: is_process_completed
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__is_process_completed") }}
+
+      - name: is_process_sla_breached
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__is_process_sla_breached") }}
+
+      - name: process_completed_at
+        description: |
+          {{ doc("stg_deel_ops_workbench__processes__process_completed_at") }}
 
       - name: process_estimated_due_at
         description: |

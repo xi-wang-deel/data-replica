@@ -35,21 +35,21 @@ models:
         description: |
           {{ doc("stg_deel_ops_workbench__process_steps__step_number") }}
 
-      - name: activation_delay_sec
+      - name: activation_delay_hours
         description: |
-          {{ doc("stg_deel_ops_workbench__process_steps__activation_delay_sec") }}
+          {{ doc("stg_deel_ops_workbench__process_steps__activation_delay_hours") }}
 
       - name: step_type
         description: |
           {{ doc("stg_deel_ops_workbench__process_steps__step_type") }}
 
-      - name: is_shown_on_organization_tracker
+      - name: is_step_shown_on_organization_tracker
         description: |
-          {{ doc("stg_deel_ops_workbench__process_steps__is_shown_on_organization_tracker") }}
+          {{ doc("stg_deel_ops_workbench__process_steps__is_step_shown_on_organization_tracker") }}
 
-      - name: is_shown_on_worker_tracker
+      - name: is_step_shown_on_worker_tracker
         description: |
-          {{ doc("stg_deel_ops_workbench__process_steps__is_shown_on_worker_tracker") }}
+          {{ doc("stg_deel_ops_workbench__process_steps__is_step_shown_on_worker_tracker") }}
 
       - name: fivetran_synced_at
         description: |

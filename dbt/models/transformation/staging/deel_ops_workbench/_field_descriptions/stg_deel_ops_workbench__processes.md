@@ -67,3 +67,19 @@ The status of the process. Can be `not_started`, `in_progress`, `closed` or `com
 {% docs stg_deel_ops_workbench__processes__process_code %}
 Country code of the process.
 {% enddocs %}
+
+{% docs stg_deel_ops_workbench__processes__is_process_completed %}
+Flags if the process has been completed or closed.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__processes__is_process_sla_breached %}
+Flags if the process has breached its SLA based on due dates and completion times.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__processes__process_completed_at %}
+Timestamp when the process was completed.
+{% enddocs %}
+
+{% docs stg_deel_ops_workbench__processes__process_url %}
+URL of the process in Deel Admin.
+{% enddocs %}
