@@ -37,6 +37,10 @@ models:
         description: |
           {{ doc("cs_engagement__csm_engagement_framework_status") }}
 
+      - name: csm_engagement_framework_status_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__csm_engagement_framework_status_end_last_quarter") }}
+
       - name: reporting_date
         description: |
           {{ doc("int_date__date") }}
@@ -112,6 +116,14 @@ models:
       - name: has_order_form
         description: |
           {{ doc("int_organization_engagement_daily__has_order_form") }}
+
+      - name: is_active_in_month
+        description: |
+          {{ doc("int_organization_engagement_daily__is_active_in_month") }}
+
+      - name: was_active_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__was_active_end_last_quarter") }}
 
       - name: engagement_strength
         description: |

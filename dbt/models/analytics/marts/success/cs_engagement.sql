@@ -14,13 +14,14 @@ with
 daily_engagement as (
     select *
     from {{ ref('int_organization_engagement_daily') }}
-    where is_active_in_month -- For engagement reporting we only care about active clients
 ),
 
 daily_engagement_with_framework as (
     select
         *,
         case -- This field will be used by Luke to track CSM engament performance
+            when not is_active_in_month
+                then '0. Inactive'
             when has_order_form
                 then '5. Has Order Form'
             when client_engagement_status = 'golden_expanding'
@@ -34,6 +35,7 @@ daily_engagement_with_framework as (
         end as csm_engagement_framework_status,
 
         case -- This field will be used by Luke to track CSM engament performance
+            when not is_active_in_month then 0
             when has_order_form then 4
             when client_engagement_status = 'golden_expanding' then 3
             when client_engagement_status in ('golden_growing', 'golden_flat') then 2
@@ -48,9 +50,12 @@ quarterly_target_baseline as (
         organization_id,
         reporting_date,
         date_trunc('quarter', reporting_date + interval '1 day') as reporting_quarter, -- Adds a day to report on the following quarter
+        csm_engagement_framework_status as csm_engagement_framework_status_end_last_quarter,
         csm_engagement_framework_score as target_baseline_csm_engagement_framework_score
     from daily_engagement_with_framework
-    where reporting_date = last_day(reporting_date, 'QUARTER') -- Reports last day of the quarter
+    where
+        reporting_date = last_day(reporting_date, 'QUARTER') -- Reports last day of the quarter
+        and is_active_in_month
 ),
 
 final as (
@@ -64,6 +69,7 @@ final as (
         de.csm_client_segment_at_date,
         de.client_engagement_status,
         de.csm_engagement_framework_status,
+        tb.csm_engagement_framework_status_end_last_quarter,
 
         case
             when de.has_slack_channel then 'Slack Engagement'
@@ -96,6 +102,8 @@ final as (
         de.has_new_saas_primary_product_added,
         de.has_saas_expansion,
         de.has_order_form,
+        de.is_active_in_month,
+        tb.organization_id is not null as was_active_end_last_quarter,
 
         -- Dates
         de.reporting_date,
@@ -110,6 +118,9 @@ final as (
             on
                 de.organization_id = tb.organization_id
                 and date_trunc('quarter', de.reporting_date) = tb.reporting_quarter
+    where
+        de.is_active_in_month
+        or was_active_end_last_quarter -- We need to include clients active EOQ to properly calculate target
 )
 
 select * from final
