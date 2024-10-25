@@ -7,9 +7,24 @@
     tags = ['daily']
 ) }}
 
-with organization_signals as ( -- pull in all signals
+with eor_organization_signals as ( -- pull in all signals
     select *
     from {{ ref('eor_organization_product_signals') }}
+),
+
+peo_organization_signals as ( -- pull in all signals
+    select *
+    from {{ ref('peo_organization_product_signals') }}
+),
+
+organization_signals as (
+    select *
+    from eor_organization_signals
+
+    union all
+
+    select *
+    from peo_organization_signals
 ),
 
 max_signal_date as ( -- grab max date - representing the most recent creation of signals (only the latest ones will be needed for the final table)

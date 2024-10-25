@@ -145,17 +145,6 @@ models:
         description: |
           {{ doc("sales_product_signals__updated_at") }}
 
-  - name: eor_product_signals_syncari
-    description: |
-      Data Owner: CS Analytics Engineering            
-      Model Description: This model takes the most recently created EOR signals at the organization level, and ingests them into Salesforce through Syncari.
-    columns:
-      - name: unique_key
-        description: ""
-        data_tests:
-          - unique
-          - not_null
-
   - name: upsell_referrals_syncari
     description: |
       Data Owner: CS Analytics Engineering            

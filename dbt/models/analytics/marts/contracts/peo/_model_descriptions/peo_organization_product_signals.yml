@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: peo_organization_product_signals
+    config:
+      group: contracts
+    description: |
+      
+      Model containing the daily PQL triggers per org. One row per org per day they triggered a PQL. 
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("peo_organization_product_signals__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("peo_product_signals__organization_id") }}
+
+      - name: sf_account_id
+        description: |
+          {{ doc("peo_product_signals__sf_account_id") }}
+
+      - name: sf_main_poc_id
+        description: |
+          {{ doc("peo_product_signals__sf_main_poc_id") }}
+
+      - name: sf_owner_user_id
+        description: |
+          {{ doc("peo_product_signals__sf_owner_user_id") }}
+
+      - name: count_signals
+        description: |
+          {{ doc("peo_organization_product_signals__count_signals") }}
+
+      - name: created_quarter
+        description: |
+          {{ doc("peo_product_signals__created_quarter") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("peo_product_signals__organization_name") }}
+
+      - name: recommended_product
+        description: |
+          {{ doc("peo_product_signals__recommended_product") }}
+
+      - name: referral_name
+        description: |
+          {{ doc("peo_organization_product_signals__referral_name") }}
+
+      - name: signal_names
+        description: |
+          {{ doc("peo_organization_product_signals__signal_names") }}
+
+      - name: created_at
+        description: |
+          {{ doc("peo_product_signals__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("peo_product_signals__updated_at") }}
