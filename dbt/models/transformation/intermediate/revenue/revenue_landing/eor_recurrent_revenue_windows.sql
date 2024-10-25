@@ -30,6 +30,8 @@ as of the reporting_date
         case
             -- no charge for exclusivity
             when eor.exclusivity_end >= reporting_month then 0
+            -- when the EOR starts on the last day of the previous month, then two invoices will be issued this month (1st + end of month)
+            when reporting_month - interval '1 day' = eor.actual_start_date then 2 * eor.management_fee_usd * eor.eor_management_commission
             -- charge for all other scenarios
             else eor.management_fee_usd * eor.eor_management_commission
         end as estimate_management_fee_revenue
