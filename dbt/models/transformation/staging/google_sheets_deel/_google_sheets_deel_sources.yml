@@ -39,3 +39,6 @@ sources:
       - name: region_segment_new_logo_targets
       - name: ops_urgent_requests
       - name: paygroup_managed_payroll_input
+      - name: paygroup_cases_input
+      - name: payspace_managed_payroll_input
+      - name: payspace_professional_services_input

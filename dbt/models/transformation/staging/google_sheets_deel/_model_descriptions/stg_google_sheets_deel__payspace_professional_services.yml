@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__payspace_professional_services
+    config:
+      group: customer_success
+    description: |
+      Ingestion of this sheet: 
+      hhttps://docs.google.com/spreadsheets/d/1hsN98nz-sxaYoej1IxWNAnLzpNJr3_yYz3sgJj7cj8o/edit?gid=0#gid=0
+
+    columns:
+      - name: case_number
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_professional_services__case_number") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: country
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__country") }}
+
+      - name: case_title
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__case_title") }}
+
+      - name: local_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__local_currency") }}
+
+      - name: payspace_edition
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_professional_services__payspace_edition") }}
+
+      - name: opportunity_name
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__opportunity_name") }}
+
+      - name: opportunity_owner_name
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__opportunity_owner_name") }}
+
+      - name: account_name
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__account_name") }}
+
+      - name: mrr_in_local_currency
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__mrr_in_local_currency") }}
+
+      - name: case_created_date
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_managed_payroll__case_created_date") }}
+
+      - name: implementation_modules
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_professional_services__implementation_modules") }}
+
+      - name: fivetran_synced_at
+        description: |
+          {{ doc("common_fields__fivetran_synced_at") }}
+
+      - name: case_owner
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_professional_services__case_owner") }}
+
+      - name: is_case_closed
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_professional_services__is_case_closed") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_professional_services__start_date") }}
+
+      - name: close_date
+        description: |
+          {{ doc("stg_google_sheets_deel__payspace_professional_services__close_date") }}
