@@ -18,7 +18,7 @@ with final as (
         -- Strings
         old_contract_type as old_contract_type,
         case
-            when old_contract_type in ('PAY_AS_YOU_GO_TIME_BASED', 'PAYG_TASKS', 'ONGOING_TIME_BASED', 'PAYG_MILESTONE') then 'ic'
+            when old_contract_type in ('PAY_AS_YOU_GO_TIME_BASED', 'PAYG_TASKS', 'ONGOING_TIME_BASED', 'PAYG_MILESTONES') then 'ic'
             when old_contract_type = 'EOR' then 'eor'
             when old_contract_type = 'HRIS_DIRECT_EMPLOYEE' then 'hris'
             when old_contract_type = 'GLOBAL_PAYROLL' then 'gp'
@@ -26,7 +26,7 @@ with final as (
         end as old_contract_type_main,
         new_contract_type,
         case
-            when new_contract_type in ('PAY_AS_YOU_GO_TIME_BASED', 'PAYG_TASKS', 'ONGOING_TIME_BASED', 'PAYG_MILESTONE') then 'ic'
+            when new_contract_type in ('PAY_AS_YOU_GO_TIME_BASED', 'PAYG_TASKS', 'ONGOING_TIME_BASED', 'PAYG_MILESTONES') then 'ic'
             when new_contract_type = 'EOR' then 'eor'
             when new_contract_type = 'HRIS_DIRECT_EMPLOYEE' then 'hris'
             when new_contract_type = 'GLOBAL_PAYROLL' then 'gp'

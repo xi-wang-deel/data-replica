@@ -198,9 +198,9 @@ premium as (
         null as product_id,
         'premium' as product_type,
         'ongoing' as service_type,
-        coalesce(premium.deactivated_at is null and current_date > premium.activated_at, false) as is_active,
-        min(premium.activated_at::timestamp_ntz) as activated_at,
-        max(premium.deactivated_at::timestamp_ntz) as deactivated_at
+        coalesce(max(premium.deactivated_at is null) and current_date > max(premium.activated_at), false) as is_active,
+        max(premium.activated_at::timestamp_ntz) as activated_at,
+        max(coalesce(premium.deactivated_at::timestamp_ntz, '9999-01-01')) as deactivated_at
     from
         {{ ref('int_premium_activity') }} as premium
         left join {{ ref('stg_deel_public__contract') }} as contract
