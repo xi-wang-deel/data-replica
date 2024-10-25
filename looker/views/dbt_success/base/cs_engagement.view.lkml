@@ -61,6 +61,18 @@ view: cs_engagement {
     description: "Classifies the Client's engagement level into a the CSM Engagement Framework categories to be used as an evaluation of CSM's portifolio concentration."
   }
 
+  dimension: csm_engagement_framework_status_end_last_quarter {
+    type: string
+    sql: ${TABLE}.csm_engagement_framework_status ;;
+    description: "Defines the Organization's CSM Framework Status in the last day of the previous quarter from the reporting date. This is used as baseline for target setting."
+  }
+
+  dimension: engagement_strength {
+    type: string
+    sql: ${TABLE}.engagement_strength ;;
+    description: "Classification of the level of engagement strength for each Organization between `Disengaged`, `Low Engagement`, `High Engagement` and `Slack Engagement`."
+  }
+
   dimension: engagement_window_length {
     type: number
     sql: ${TABLE}.engagement_window_length ;;
@@ -85,6 +97,38 @@ view: cs_engagement {
     hidden: yes
     sql: ${TABLE}.csm_engagement_framework_score ;;
     description: "Classifies the Client's engagement level into a the CSM Engagement Framework scores to be used as an evaluation of CSM's portifolio concentration."
+  }
+
+  dimension: target_baseline_csm_engagement_framework_score {
+    type: number
+    hidden: yes
+    sql: ${TABLE}.target_baseline_csm_engagement_framework_score ;;
+    description: "Engagement Framework score at the baseline date, where the baseline date is the last date of the previous quarter. This baseline is used to calculate targets in Looker."
+  }
+
+  dimension: total_golden_points {
+    type: number
+    sql: ${TABLE}.total_golden_points ;;
+    description: "Part of CSM scoring system - sum of feature, product and integration points"
+  }
+
+  dimension: total_points_to_golden {
+    type: number
+    sql: ${TABLE}.total_points_to_golden ;;
+    description: "Number of points remaining for the Organization to reach Golden status."
+  }
+
+  dimension: saas_revenue_growth_in_window {
+    type: string
+    hidden:  yes
+    sql: ${TABLE}.saas_revenue_growth_in_window ;;
+    description: "SaaS Revenue growth when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months."
+  }
+
+  dimension: num_saas_primary_products_added {
+    type: number
+    sql: ${TABLE}.num_saas_primary_products_added ;;
+    description: "Number of SaaS revenue generating primary products increased when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months."
   }
 
   dimension: is_week_last_day_or_now {
@@ -163,6 +207,19 @@ view: cs_engagement {
     description: "Defines if organization had an active Order Form in admin in the reporting date."
   }
 
+  dimension: is_active_in_month {
+    type: yesno
+    sql: ${TABLE}.is_active_in_month ;;
+    description: "Defines if organization is classified as Active by CS standpoint. Has already generated SaaS revenue and is not churned or churning in the month of the reporting date."
+  }
+
+  dimension: was_active_end_last_quarter {
+    type: yesno
+    hidden:  yes
+    sql: ${TABLE}.was_active_end_last_quarter ;;
+    description: "Boolean that flags if Organization was considered Active in the last day of the previous quarter from the reporting date. Organizations flagged as True are also included in reporting for target comparison purposes."
+  }
+
   dimension: reporting_date {
     type: date
     allow_fill: no
@@ -182,6 +239,12 @@ view: cs_engagement {
     hidden: yes
     sql: ${TABLE}.last_non_email_activity_date ;;
     description: "Date of the last engagement qualifying activity recorded in Gainsight that is not of type 'Email', before the reporting date."
+  }
+
+  dimension: latest_order_form_end_date {
+    type: date
+    sql: ${TABLE}.latest_order_form_end_date ;;
+    description: "Date on which the latest Order Form of the Organization ends."
   }
 
 #}

@@ -62,8 +62,16 @@ view: +cs_engagement {
       dim_organization.company_name,
       cs_engagement.csm_client_segment_at_date,
       dim_salesforce_user.name,
+      cs_engagement.engagement_strength,
+      cs_engagement.is_golden_organization,
+      cs_engagement.total_golden_points,
+      cs_engagement.total_points_to_golden,
+      cs_engagement.saas_revenue_growth,
+      cs_engagement.num_saas_primary_products_added,
+      cs_engagement.has_order_form,
+      cs_engagement.latest_order_form_end_date,
       cs_engagement.csm_engagement_framework_status,
-      cs_engagement.csm_engagement_framework_score
+      cs_engagement.csm_engagement_framework_status_end_last_quarter
     ]
   }
 
@@ -126,6 +134,13 @@ view: +cs_engagement {
       ;;
   }
 
+  dimension: saas_revenue_growth {
+    description: "Percentage of SaaS Revenue Growth when compared with 12 months before OR the first SaaS month if it has happened in less than 12 months."
+    type: number
+    sql: ${saas_revenue_growth_in_window} ;;
+    value_format_name: percent_1
+  }
+
 #}
 
 ##################
@@ -134,23 +149,32 @@ view: +cs_engagement {
 
 #{
 
+  measure: total_clients {
+    label: "# Clients"
+    description: "Number of Clients. Can include active clients in the month and clients that were active in the end of last quarter."
+    label_from_parameter: reporting_timeframe
+    sql: ${organization_id};;
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
   measure: total_active_clients {
     label: "# Active Clients"
     description: "Number of CS Active clients. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
     label_from_parameter: reporting_timeframe
-    sql:
-      {% if reporting_timeframe._parameter_value == 'year' %}
-        iff(${is_year_last_day_or_now}, ${organization_id}, null)
-      {% elsif reporting_timeframe._parameter_value == 'quarter' %}
-        iff(${is_quarter_last_day_or_now}, ${organization_id}, null)
-      {% elsif reporting_timeframe._parameter_value == 'month' %}
-        iff(${is_month_last_day_or_now}, ${organization_id}, null)
-      {% elsif reporting_timeframe._parameter_value == 'week' %}
-        iff(${is_week_last_day_or_now}, ${organization_id}, null)
-      {% else %}
-        ${organization_id}
-      {% endif %}
-      ;;
+    sql: ${organization_id};;
+    filters: [is_active_in_month : "yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
+  measure: total_active_clients_end_last_quarter {
+    label: "# Active Clients End of Last Quarter"
+    description: ""
+    label_from_parameter: reporting_timeframe
+    sql: ${organization_id};;
+    hidden:  yes
+    filters: [was_active_end_last_quarter : "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -159,20 +183,8 @@ view: +cs_engagement {
     label: "# Disengaged Clients"
     description: "Number of Disengaged Clients. A disengaged client is a client that is active in the month, doesn't have a slack channel and hadn't any activity during it's segment's assigned engagement widow."
     label_from_parameter: reporting_timeframe
-    sql:
-      {% if reporting_timeframe._parameter_value == 'year' %}
-        iff(${is_year_last_day_or_now}, ${organization_id}, null)
-      {% elsif reporting_timeframe._parameter_value == 'quarter' %}
-        iff(${is_quarter_last_day_or_now}, ${organization_id}, null)
-      {% elsif reporting_timeframe._parameter_value == 'month' %}
-        iff(${is_month_last_day_or_now}, ${organization_id}, null)
-      {% elsif reporting_timeframe._parameter_value == 'week' %}
-        iff(${is_week_last_day_or_now}, ${organization_id}, null)
-      {% else %}
-        ${organization_id}
-      {% endif %}
-      ;;
-    filters: [is_disengaged : "yes"]
+    sql: ${organization_id};;
+    filters: [is_disengaged : "yes", is_active_in_month : "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -181,20 +193,8 @@ view: +cs_engagement {
     label: "# Clients with Order Form"
     description: "Number of Clients under an active Order Form in admin."
     label_from_parameter: reporting_timeframe
-    sql:
-      {% if reporting_timeframe._parameter_value == 'year' %}
-        iff(${is_year_last_day_or_now}, ${organization_id}, null)
-      {% elsif reporting_timeframe._parameter_value == 'quarter' %}
-        iff(${is_quarter_last_day_or_now}, ${organization_id}, null)
-      {% elsif reporting_timeframe._parameter_value == 'month' %}
-        iff(${is_month_last_day_or_now}, ${organization_id}, null)
-      {% elsif reporting_timeframe._parameter_value == 'week' %}
-        iff(${is_week_last_day_or_now}, ${organization_id}, null)
-      {% else %}
-        ${organization_id}
-      {% endif %}
-      ;;
-    filters: [has_order_form : "yes"]
+    sql: ${organization_id};;
+    filters: [has_order_form : "yes", is_active_in_month : "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -210,7 +210,7 @@ view: +cs_engagement {
   measure: perc_clients_with_order_forms {
     label: "% Clients with Order Form"
     description: "% of of Clients under an active Order Form in admin."
-    sql:${total_disengaged_clients} / nullif(${total_active_clients}, 0) ;;
+    sql:${total_clients_with_order_form} / nullif(${total_active_clients}, 0) ;;
     type: number
     value_format_name: percent_2
   }
@@ -218,19 +218,18 @@ view: +cs_engagement {
   measure: csm_engagement_framework_score_sum {
     label: "Sum of CSM Engagement Portfolio Scores"
     description: "Sum of total engagement framework scores. Used for final score calculation"
-    sql:
-      {% if reporting_timeframe._parameter_value == 'year' %}
-        iff(${is_year_last_day_or_now}, ${csm_engagement_framework_score}, null)
-      {% elsif reporting_timeframe._parameter_value == 'quarter' %}
-        iff(${is_quarter_last_day_or_now}, ${csm_engagement_framework_score}, null)
-      {% elsif reporting_timeframe._parameter_value == 'month' %}
-        iff(${is_month_last_day_or_now}, ${csm_engagement_framework_score}, null)
-      {% elsif reporting_timeframe._parameter_value == 'week' %}
-        iff(${is_week_last_day_or_now}, ${csm_engagement_framework_score}, null)
-      {% else %}
-        ${csm_engagement_framework_score}
-      {% endif %}
-      ;;
+    sql: ${csm_engagement_framework_score};;
+    filters: [is_active_in_month : "yes"]
+    type: sum
+    hidden: yes
+    value_format_name: decimal_0
+  }
+
+  measure: target_baseline_csm_engagement_framework_score_sum {
+    label: "Sum of Target CSM Engagement Portfolio Scores"
+    description: "Sum of target engagement framework scores. Used for target score calculation"
+    sql: ${target_baseline_csm_engagement_framework_score};;
+    filters: [was_active_end_last_quarter : "yes"]
     type: sum
     hidden: yes
     value_format_name: decimal_0
@@ -240,6 +239,19 @@ view: +cs_engagement {
     label: "CSM Engagement Portfolio Score"
     description: "Final score for the CSM Engagement Framework on the client portfolio. Calculated by the weigthed average of client scores. 4 points if client has an Order Form, 3 points if its Golden and expanding, 2 if Goldenn but not expanding, 1 if it's engaged and 0 for disengaged clients."
     sql:${csm_engagement_framework_score_sum} / nullif(${total_active_clients}, 0) ;;
+    type: number
+    value_format_name: decimal_3
+    drill_fields: [detail*]
+  }
+
+  measure: csm_engagement_framework_score_target {
+    label: "Target CSM Engagement Portfolio Score"
+    description: "Target score for the CSM Engagement Framework on the client portfolio. Defined as 20% increase over Score on the last day of previous quarter."
+    sql:
+    case
+      when ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_end_last_quarter}, 0) > 4 then 4
+      else ${target_baseline_csm_engagement_framework_score_sum}*1.2 / nullif(${total_active_clients_end_last_quarter}, 0)
+    end;;
     type: number
     value_format_name: decimal_3
     drill_fields: [detail*]
