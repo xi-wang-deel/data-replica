@@ -34,6 +34,7 @@ with final as (
         invoice_id,
         report_id,
         public_id,
+        refunded_line_item_id,
         -- strings
         type,
         sub_description,
@@ -61,9 +62,9 @@ with final as (
     from {{ source('deel_public', 'invoice_line_item') }}
     where
         true
-        {% if is_incremental() %}
+    {% if is_incremental() %} -- noqa
         and _fivetran_synced >= '{{ max_date }}' -- noqa
-        {% endif %}
+    {% endif %}
 )
 
 select *

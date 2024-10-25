@@ -1,0 +1,65 @@
+version: 2
+
+models:
+  - name: fact_invoice_line_items_source
+    config:
+      group: data_platform
+    description: |
+        
+        Each line in this table represents 1 invoice line item, which is related to a Work invoice
+
+    columns:
+      - name: line_item_id
+        description: |
+          {{ doc("fact_invoice_line_items_source__line_item_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: invoice_id
+        description: |
+          {{ doc("fact_invoice_line_items_source__invoice_id") }}
+
+      - name: report_id
+        description: |
+          {{ doc("fact_invoice_line_items_source__report_id") }}
+
+      - name: public_id
+        description: |
+          {{ doc("fact_invoice_line_items_source__public_id") }}
+
+      - name: refunded_line_item_id
+        description: |
+          {{ doc("fact_invoice_line_items_source__refunded_line_item_id") }}
+
+      - name: type
+        description: |
+          {{ doc("fact_invoice_line_items_source__type") }}
+
+      - name: description
+        description: |
+          {{ doc("fact_invoice_line_items_source__description") }}   
+
+      - name: original_currency
+        description: |
+          {{ doc("fact_invoice_line_items_source__original_currency") }}
+
+      - name: is_record_deleted
+        description: |
+          {{ doc("fact_invoice_line_items_source__is_record_deleted") }}
+
+      - name: total
+        description: |
+          {{ doc("fact_invoice_line_items_source__total") }}
+
+      - name: amount_refunded
+        description: |
+          {{ doc("fact_invoice_line_items_source__amount_refunded") }}
+
+      - name: created_date
+        description: |
+          {{ doc("fact_invoice_line_items_source__created_date") }}           
+
+      - name: deleted_date
+        description: |
+          {{ doc("fact_invoice_line_items_source__deleted_date") }}
