@@ -24,9 +24,9 @@ models:
         description: |
           {{ doc("stg_deel_eor_experience__termination_flows__client_submitted_pto_at") }}
 
-      - name: time_off_scheduled_until_end_date_platform
+      - name: time_off_scheduled_until_end_date_hrx
         description: |
-            {{ doc("stg_deel_eor_experience__termination_flows__time_off_scheduled_until_end_date_platform") }}
+            {{ doc("stg_deel_eor_experience__termination_flows__time_off_scheduled_until_end_date_hrx") }}
 
       - name: time_off_scheduled_until_end_date_client
         description: |

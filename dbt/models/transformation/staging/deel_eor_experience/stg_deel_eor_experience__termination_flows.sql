@@ -163,7 +163,7 @@ with final as (
         ]::timestamp as offboarding_payments_step__confirmed_at,
         offboarding_payments_data[
             'ptoTimeOffScheduledUntilEndDate'
-        ]::integer as time_off_scheduled_until_end_date_platform,
+        ]::integer as time_off_scheduled_until_end_date_hrx,
         documents_data[
             'confirmedAt'
         ]::timestamp as documents_step__confirmed_at,

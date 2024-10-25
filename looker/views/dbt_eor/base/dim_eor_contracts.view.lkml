@@ -5698,6 +5698,20 @@ view: dim_eor_contracts {
     group_label: "SOW Timestamps"
   }
 
+  dimension: termination_time_off_scheduled_until_end_date_hrx {
+    type: number
+    description: "Employee remaining PTO until end date, as inputted by HRX"
+    group_label: "Termination Info"
+    sql: ${TABLE}."TERMINATION_TIME_OFF_SCHEDULED_UNTIL_END_DATE_HRX" ;;
+  }
+
+  dimension: termination_time_off_scheduled_until_end_date_client {
+    type: number
+    description: "Employee remaining PTO until end date, as inputted by the client"
+    group_label: "Termination Info"
+    sql: ${TABLE}."TERMINATION_TIME_OFF_SCHEDULED_UNTIL_END_DATE_CLIENT" ;;
+  }
+
 #}
 
 ##################

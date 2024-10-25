@@ -316,8 +316,8 @@ Timestamp indicating when EOR resignation was auto-confirmed
 Timestamp indicating when EOR resignation was accepted by the client
 {% enddocs %}
 
-{% docs stg_deel_eor_experience__termination_flows__time_off_scheduled_until_end_date_platform %}
-Employee remaining PTO until end date, as computed on-platform
+{% docs stg_deel_eor_experience__termination_flows__time_off_scheduled_until_end_date_hrx %}
+Employee remaining PTO until end date, as inputted by HRX
 {% enddocs %}
 
 {% docs stg_deel_eor_experience__termination_flows__time_off_scheduled_until_end_date_client %}
