@@ -12,6 +12,20 @@ view: wallets {
   ## Created date: 2024-10-09
   ## Updated date: 2024-10-09
   ## Description: One row of data illustrates "account" like data. Account id, provider and so on. This can be connected to wallet transactions for more data on individual transactions
+  
+  ############
+  #---SETS---#
+  ############
+  
+  set: detail {
+    fields: [
+      profile_id,
+      account_id,
+      status,
+      status_reason,
+      has_accepted_tnc
+    ]
+  }
 
   ##################
   #---DIMENSIONS---#
@@ -118,6 +132,7 @@ view: wallets {
     description: "Count of distinct Wallet ID"
     sql: ${wallet_id}  ;;
     value_format_name: decimal_0
+    drill_fields: [detail*]
   }
 
   measure: count_users {
@@ -125,5 +140,6 @@ view: wallets {
     description: "Count of distinct Profile ID"
     sql: ${profile_id}  ;;
     value_format_name: decimal_0
+    drill_fields: [detail*]
   }
 }
