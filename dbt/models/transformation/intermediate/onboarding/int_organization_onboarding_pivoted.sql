@@ -45,6 +45,11 @@ base_steps as (
             on checklist.checklist_id = step.checklist_id
         inner join {{ ref('stg_deel_onboarding__default_steps') }} as de_step
             on step.default_step_id = de_step.default_step_id
+    -- filtering out instances of steps with no completion date when there is a duplicate with a completion date
+    qualify row_number() over (
+        partition by entity_data.organization_id, checklist_type, de_step.title
+        order by decode(step_completed_at, null, 1, 0)
+    ) = 1
 ),
 
 mandatory_steps_completed as ( -- getting the count of mandatory total steps and completed steps for each organization
