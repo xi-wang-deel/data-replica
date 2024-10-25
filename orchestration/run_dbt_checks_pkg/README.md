@@ -2,6 +2,8 @@
 
 **`run_dbt_checks`** is a Python CLI tool designed to streamline and automate checks on your dbt models. It offers flexible options for running dbt parsing, validating model files, and executing tests across your project. This document provides details on key functionality and the various flags/options available to users. Additionally, it includes example usage, output, and information on where this tool has been implemented throughout the project.
 
+Demo Video 🎦: [run_dbt_checks Demo Video](https://drive.google.com/file/d/1lggAcO6hx75IXCXDCDlnrw-xjr6c51la/view?usp=sharing)
+
 ## Key Features
 
 - **Dynamic Target Selection:** Supports flexible processes to target specific files.
