@@ -44,11 +44,23 @@ def main():
         sql="sql/snapshot_daily_payout.sql"
     )
 
+    snapshot_daily_payin = SnowflakeOperator(
+        task_id="snapshot_daily_payin",
+        snowflake_conn_id="snowflake_load_conn",
+        sql="sql/snapshot_daily_payin.sql"
+    )
+
+    snapshot_monthly_payout = SnowflakeOperator(
+        task_id="snapshot_monthly_payout",
+        snowflake_conn_id="snowflake_load_conn",
+        sql="sql/snapshot_monthly_payout.sql"
+    )
+
     @task
     def end():
         logging.info("Finishing ML Model Infer Workflow")
 
-    start() >> infer() >> snapshot_daily_payout >> end()
+    start() >> infer() >> [snapshot_daily_payout, snapshot_daily_payin, snapshot_monthly_payout] >> end()
 
 
 main()
