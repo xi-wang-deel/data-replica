@@ -197,6 +197,7 @@ view: salesforce_quotes {
     timeframes: [
       raw,
       time,
+      hour_of_day,
       date,
       week,
       day_of_week_index,
@@ -215,6 +216,7 @@ view: salesforce_quotes {
       raw,
       time,
       date,
+      hour_of_day,
       day_of_week_index,
       day_of_week,
       week,
@@ -231,6 +233,7 @@ view: salesforce_quotes {
     timeframes: [
       raw,
       time,
+      hour_of_day,
       date,
       day_of_week_index,
       day_of_week,
@@ -249,6 +252,7 @@ view: salesforce_quotes {
       raw,
       time,
       date,
+      hour_of_day,
       day_of_week_index,
       day_of_week,
       week,
@@ -265,6 +269,7 @@ view: salesforce_quotes {
     timeframes: [
       raw,
       time,
+      hour_of_day,
       date,
       week,
       day_of_week_index,
@@ -282,6 +287,7 @@ view: salesforce_quotes {
     timeframes: [
       raw,
       time,
+      hour_of_day,
       date,
       week,
       day_of_week_index,
