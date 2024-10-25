@@ -1,4 +1,5 @@
 -- stg_deel_public__my_sales_snowflake_audits.sql
+
 {{
   config(
     materialized = 'view',

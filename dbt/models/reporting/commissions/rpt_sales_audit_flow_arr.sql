@@ -61,8 +61,8 @@ final as (
         rs.revenue_stream_id,
         do.crediting_window_start,
         do.crediting_window_end,
-        ar.credited_arr * (ar.split_proportion) as credited_arr, --asking for the raw data to be given as proportion to avoid /100
-        credited_arr / 12 as credited_mrr,
+        ar.credited_arr,
+        ar.credited_arr / 12 as credited_mrr,
         om.segment,
         om.region,
         om.sub_region,
@@ -86,7 +86,8 @@ final as (
         true as is_audit_override,
         null as audit_file_row,
         true as is_credit_status_due,
-        ar.is_credited::boolean as is_credited
+        ar.is_credited::boolean as is_credited,
+        coalesce(ar.split_proportion, 1) as comp_split_proportion
     from {{ ref('int_my_sales_audit_requests') }} as ar
 
         left join {{ ref('dim_organization') }} as do

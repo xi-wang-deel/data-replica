@@ -37,7 +37,7 @@ final as (
         ad.adjustment_type,
         ad.request_created_at,
         ad.split_credit_rank,
-        true as is_credited,
+        coalesce(ad.is_credited, true)::boolean as is_credited,
         false as is_superseding,
         true as is_product_credit_eligible,
         null as is_signed,
@@ -64,6 +64,7 @@ final as (
                         then ad.first_payment_date
                     when crediting_owner_type = 'SPECIALIST'
                         then coalesce(ad.signed_date, current_date)
+                    else ad.first_payment_date
                 end,
                 'yyyy-MM'
             )
@@ -93,14 +94,15 @@ final as (
         case
             when crediting_owner_type = 'CORE' then ad.first_payment_date
             when crediting_owner_type = 'SPECIALIST' then ad.signed_date
+            else ad.first_payment_date
         end as credit_date,
-        ad.year_1 * (ad.split_proportion) as year_1,
-        ad.year_2 * (ad.split_proportion) as year_2,
-        ad.year_3 * (ad.split_proportion) as year_3,
-        ad.year_4 * (ad.split_proportion) as year_4,
-        ad.year_5 * (ad.split_proportion) as year_5,
-        (year_1 + year_2 + year_3 + year_4 + year_5) as total_commitment_usd,
-        null as prior_commitment_usd,
+        ad.year_1 as year_1_,
+        ad.year_2 as year_2_,
+        ad.year_3 as year_3_,
+        ad.year_4 as year_4_,
+        ad.year_5 as year_5_,
+        (year_1_ + year_2_ + year_3_ + year_4_ + year_5_) as total_commitment_usd_,
+        null as prior_commitment_usd_,
         null as incremental_commitment_usd,
         om.segment,
         om.region,
@@ -114,7 +116,9 @@ final as (
         current_date as snapshot_date,
         true as is_live,
         true as is_audit_override,
-        null as audit_file_row
+        null as audit_file_row,
+        coalesce(ad.split_proportion, 1) as comp_split_proportion
+
 
     from {{ ref('int_my_sales_audit_requests') }} as ad
         left join {{ ref('dim_organization') }} as do
