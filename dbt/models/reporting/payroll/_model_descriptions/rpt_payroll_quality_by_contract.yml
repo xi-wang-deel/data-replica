@@ -172,10 +172,6 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__has_payslip_published_ontime") }}
 
-      - name: is_payslip_published_on_time
-        description: |
-          {{ doc("rpt_payroll_quality_by_contract__is_payslip_published_on_time") }}
-
       - name: is_soft_gp_enabled
         description: |
           {{ doc("rpt_payroll_quality_by_contract__is_soft_gp_enabled") }}
@@ -315,3 +311,50 @@ models:
       - name: payroll_event_created_at
         description: |
           {{ doc("rpt_payroll_quality_by_contract__payroll_event_created_at") }}
+      
+      - name: has_single_g2n_uploaded
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_single_g2n_uploaded") }}
+
+      - name: has_single_liability_uploaded
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_single_liability_uploaded") }}
+      
+      - name: has_payslip_deleted
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_payslip_deleted") }}
+
+      - name: has_payslip_reuploaded_after_publishing_date
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__has_payslip_reuploaded_after_publishing_date") }}
+
+      - name: was_payroll_reverted
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_payroll_reverted") }}
+
+      - name: was_payroll_submission_late_more_than_2days
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_payroll_submission_late_more_than_2days") }}
+
+      - name: was_rejected_by_client
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_rejected_by_client") }}
+
+      - name: payroll_accuracy
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_accuracy") }}
+      
+      - name: payroll_external_timeliness
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_external_timeliness") }}
+
+      - name: contract_payroll_quality_v2
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__contract_payroll_quality_v2") }}
+
+
+      
+
+
+
+      

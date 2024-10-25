@@ -20,6 +20,16 @@ with g2n_by_cycle as (
     group by g.payroll_event_external_id
 ),
 
+-- Liabilities metrics 
+liability_report as (
+    select
+        l.payroll_event_id,
+        count(distinct l.deel_liability_report_id) as count_liability
+    from {{ ref('fact_deel_liability_report_items') }} as l
+    group by l.payroll_event_id
+),
+
+
 -- Payroll Rejection Metrics 
 payroll_rejected_events as (
     select
@@ -105,11 +115,15 @@ payslip_deleted as (
         ps.payroll_event_external_id as payroll_event_id,
         c.contract_oid,
         count(case when ps.payslip_deleted_at is not null and ps.payslip_deleted_at > ps.payslip_published_at then ps.payslip_id end)
-            as count_payslips_deleted_after_publishing
+            as count_payslips_deleted_after_publishing,
+        count(case when date_trunc(day, ps.payslip_created_at) > cal.expected_payslips_published_date then ps.payslip_id end)
+            as count_payslips_uploaded_after_publishing_date
 
     from {{ ref('stg_deel_public__payslips') }} as ps
         left join {{ ref('int_contracts') }} as c
             on coalesce(ps.eor_contract_id, ps.global_payroll_contract_id, ps.peo_contract_id, ps.hris_contract_id) = c.contract_id
+        left join {{ ref('int_payroll_calendar_steps_mapped') }} as cal
+            on ps.payroll_event_external_id = cal.payroll_event_id
     group by
         ps.payroll_event_external_id,
         c.contract_oid
@@ -119,27 +133,29 @@ customers_contact as (
     select
         psm.payroll_event_id,
         c.contract_oid,
-        count(distinct psm.payroll_support_request_message_id) as count_pcc_messages_per_contract,
-        count(distinct case when rc.root_cause is not null then psm.payroll_support_request_message_id end)
-            as error_pcc_messages_per_contract
+        count(distinct psm.payroll_support_request_message_id) as error_pcc_messages_per_contract
+
     from
         {{ ref('payroll_support_messages') }} as psm
         left join {{ ref('zendesk_support_deel__tickets') }} as z
             on psm.zendesk_ticket_id = z.ticket_id
-        left join {{ ref('payroll_quality_root_causes') }} as rc
-            on z.last_chat_load_root_cause = rc.root_cause
         left join {{ ref('int_contracts') }} as c
             on psm.affected_employee_contract_id = c.contract_id
     where
-        psm.payroll_step in ('PAYROLL_PACKAGE', 'PAYROLL_SUBMISSION')
+        psm.payroll_step in ('PAYROLL_PAYMENT', 'OTHER_REQUESTS')
         and psm.affected_employee_contract_id is not null
+        and z.last_chat_load_root_cause like 'global_payroll%'
+        and z.last_chat_load_root_cause not like '%question%'
     group by psm.payroll_event_id, c.contract_oid
 ),
-
 
 quality_join as (
     select
         pp.*,
+        coalesce(datediff(day, pc.expected_payroll_submission_date, pc.last_payroll_submitted_at) >= 2, false)
+            as was_payroll_submission_late_more_than_2days,
+        pc.last_payroll_submitted_at,
+        pc.expected_payroll_submission_date,
         pc.expected_pay_date,
         pc.payroll_submission_status,
         pc.payroll_publishing_status,
@@ -164,17 +180,25 @@ quality_join as (
             and coalesce(r.count_rejected_by_client > 0, false) = false,
             false
         ) as was_cycle_accurate,
+        coalesce(pd.count_payslips_deleted_after_publishing > 0, false) as has_payslip_deleted,
+        payslip_publishing_status = 'late' or payslip_publishing_status = 'overdue' as is_payslip_published_late,
         coalesce(r.count_rejection > 0, false) as was_rejected,
+        coalesce(r.count_rejected_by_client > 0, false) as was_rejected_by_client,
+        coalesce(pc.first_payroll_reverted_at is not null, false) as was_payroll_reverted,
         coalesce(date_trunc(day, pp.last_request_payment_done_at) <= pc.expected_pay_date, false) as was_payment_ontime,
         coalesce(cc.error_pcc_messages_per_contract > 0, false) as has_customer_contact,
+        coalesce(gc.count_g2n = 1, false) as has_single_g2n_uploaded,
+        coalesce(pd.count_payslips_uploaded_after_publishing_date > 0, false) as has_payslip_reuploaded_after_publishing_date,
         gc.count_g2n,
         gc.count_deleted_g2n,
         gc.count_g2n_after_payroll_published,
+        lr.count_liability,
+        coalesce(lr.count_liability = 1, false) as has_single_liability_uploaded,
         r.count_rejection,
         r.count_rejected_by_client,
         i.count_items_adjusted_on_payroll_report,
         pd.count_payslips_deleted_after_publishing,
-        cc.count_pcc_messages_per_contract,
+        pd.count_payslips_uploaded_after_publishing_date,
         cc.error_pcc_messages_per_contract as count_error_pcc_messages_per_contract
     from
         {{ ref('fact_payroll_processing') }} as pp
@@ -184,6 +208,9 @@ quality_join as (
         left join
             g2n_by_cycle as gc
             on pp.payroll_event_id = gc.payroll_event_id
+        left join
+            liability_report as lr
+            on pp.payroll_event_id = lr.payroll_event_id
         left join
             rejection_metrics as r
             on pp.payroll_event_id = r.payroll_event_id
@@ -218,7 +245,56 @@ quality_cat as (
                 and was_cycle_accurate = true
                 then 'perfect'
             else 'satisfactory'
-        end as contract_payroll_quality
+        end as contract_payroll_quality,
+        case
+            when
+                payment_request_status = 'missing_calendar'
+                or payslip_publishing_status = 'missing_calendar'
+                or payroll_submission_status = 'missing_calendar'
+                then 'missing_calendar'
+            when payment_request_status = 'missing_payment' then 'missing_payment'
+            when
+                was_payroll_submission_late_more_than_2days = true
+                or was_payment_ontime = false
+                then 'bad'
+            when
+                has_payslip_published_ontime = true
+                and was_payment_ontime = true
+                then 'perfect'
+            else 'satisfactory'
+        end as payroll_external_timeliness,
+        case
+            when
+                has_payslip_deleted = true
+                or has_customer_contact = true
+                then 'bad'
+            when
+                has_single_g2n_uploaded = true
+                and has_single_liability_uploaded = true
+                then 'perfect'
+            else 'satisfactory'
+        end as payroll_accuracy,
+        case
+            when
+                payment_request_status = 'missing_calendar'
+                or payslip_publishing_status = 'missing_calendar'
+                or payroll_submission_status = 'missing_calendar'
+                then 'missing_calendar'
+            when payment_request_status = 'missing_payment' then 'missing_payment'
+            when
+                was_payroll_submission_late_more_than_2days = true
+                or was_payment_ontime = false
+                or has_payslip_deleted = true
+                or has_customer_contact = true
+                then 'bad'
+            when
+                has_payslip_published_ontime = true
+                and was_payment_ontime = true
+                and has_single_g2n_uploaded = true
+                and has_single_liability_uploaded = true
+                then 'perfect'
+            else 'satisfactory'
+        end as contract_payroll_quality_v2
     from quality_join
 ),
 
@@ -300,7 +376,6 @@ final as (
         count_rejected_by_client,
         count_items_adjusted_on_payroll_report,
         count_payslips_deleted_after_publishing,
-        count_pcc_messages_per_contract,
         count_error_pcc_messages_per_contract,
 
 
@@ -317,12 +392,15 @@ final as (
         last_request_approved_at,
         last_request_payment_done_at,
         /* payslips fields */
-        is_payslip_published_on_time,
         /* payroll quality boolean */
+        was_payroll_submission_late_more_than_2days,
         has_payslip_published_ontime,
-        has_g2n_generated_after_payroll_published,
-        was_cycle_accurate,
-        was_rejected,
+        has_payslip_reuploaded_after_publishing_date,
+        has_payslip_deleted,
+        has_single_g2n_uploaded,
+        has_single_liability_uploaded,
+        was_rejected_by_client,
+        was_payroll_reverted,
         was_payment_ontime,
         has_customer_contact,
 
@@ -349,7 +427,12 @@ final as (
         /* payout request fields */
         /* payslips fields */
         last_payslip_created_at,
-        last_payslip_published_at
+        last_payslip_published_at,
+
+        /* new quality metrics */
+        contract_payroll_quality_v2,
+        payroll_external_timeliness,
+        payroll_accuracy
 
 
 

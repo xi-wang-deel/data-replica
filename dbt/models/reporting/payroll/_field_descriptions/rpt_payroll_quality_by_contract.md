@@ -173,10 +173,6 @@ Boolean flag indicates if the contract has g2n generated after payroll published
 Boolean flag indicates if the contract has payslips published ontime
 {% enddocs %}
 
-{% docs rpt_payroll_quality_by_contract__is_payslip_published_on_time %}
-TRUE if the payslip on time (in the expected day) or early (before the expected day)
-{% enddocs %}
-
 {% docs rpt_payroll_quality_by_contract__is_soft_gp_enabled %}
 Indicates that an entity payroll is processed by a third party
 {% enddocs %}
@@ -332,4 +328,44 @@ Expected date to pay the payout request
 
 {% docs rpt_payroll_quality_by_contract__payroll_event_created_at %}
 Date when the payroll cycle was created
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__contract_payroll_quality_v2 %}
+This is a work in progress of payroll quality by contract, will replace the current payroll quality framework once it is finalized
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__payroll_accuracy %}
+This describe the payroll accuracy of the cycle which is a part of v2 payroll quality by contract
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__payroll_external_timeliness %}
+This describe the payroll external timeliness which is a part of v2 payroll quality by contract
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_rejected_by_client %}
+TRUE if the cycle has any rejection from a client user
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_payroll_submission_late_more_than_2days %}
+TRUE if the client payroll submission was later than 2 days compared to the expected submission date on the calendar
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_payroll_reverted %}
+TRUE if the cycle has any payroll revert timestamp
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_payslip_reuploaded_after_publishing_date %}
+TRUE if the contract in that cycle has any payslip reuploaded after the expected publishing date
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_payslip_deleted %}
+TRUE if the contract in that cycle has any payslip deleted
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_single_liability_uploaded %}
+TRUE if the cycle only has one liability report uploaded
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__has_single_g2n_uploaded %}
+TRUE if the cycle only has one g2n report uploaded
 {% enddocs %}
