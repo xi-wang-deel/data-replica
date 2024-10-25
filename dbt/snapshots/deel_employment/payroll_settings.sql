@@ -13,7 +13,28 @@
 }}
 
 select
-    {{ dbt_utils.star(source('deel_employment', 'payroll_settings')) }}
+    id,
+    icp_id,
+    experience_type,
+    payroll_legal_entity_id,
+    updated_at,
+    created_at,
+    cycle_type,
+    _fivetran_deleted,
+    _fivetran_synced,
+    is_active,
+    embedded_payroll_enabled,
+    is_soft_gp_enabled,
+    last_payroll_event,
+    deactivated_by,
+    deactivated_at,
+    legal_entity_internal_id,
+    name,
+    deactivation_reason,
+    deactivation_subreason,
+    deactivation_reason_additional_details,
+    try_cast(payroll_submission_policy_id as integer) as payroll_submission_policy_id,
+
 from
     {{ source('deel_employment', 'payroll_settings') }}
 
