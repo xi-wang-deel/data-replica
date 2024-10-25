@@ -94,6 +94,14 @@ dimension: days_after_issued_date_cnt {
     drill_fields: [detail*]
   }
 
+  measure: max_overdue_days_cnt {
+    group_label: "3) Max Measures"
+    type: max
+    sql: ${overdue_days_cnt} ;;
+    description: "The maximum number of days invoice is overdue"
+    drill_fields: [detail*]
+  }
+
 #}
 
 #########################################

@@ -1,7 +1,7 @@
 view: eor_offcycle_payroll_requests {
   sql_table_name:
-    -- if dev -- dev_analytics.eor.eor_offcycle_payroll_requests
-    -- if prod -- analytics.eor.eor_offcycle_payroll_requests
+    -- if dev -- dev_analytics.payroll.eor_offcycle_payroll_requests
+    -- if prod -- analytics.payroll.eor_offcycle_payroll_requests
     ;;
 
   dimension: anytime_payroll_fee_usd {
@@ -77,12 +77,7 @@ view: eor_offcycle_payroll_requests {
       quarter,
       year
     ]
-    sql: ${TABLE}."ESTIMATED_PAYDAY" ;;
-  }
-
-  dimension: half_sla_hours {
-    type: number
-    sql: ${TABLE}."HALF_SLA_HOURS" ;;
+    sql: ${TABLE}."ESTIMATED_PAYDAY_AT" ;;
   }
 
   dimension: hours_open_payment {
@@ -131,7 +126,7 @@ view: eor_offcycle_payroll_requests {
   dimension: one_off_payment_id {
     type: number
     primary_key: yes
-    sql: ${TABLE}."ONE_OFF_PAYMENT_ID" ;;
+    sql: ${TABLE}."ON_DEMAND_PAYROLL_ID" ;;
   }
 
   dimension: one_off_payment_initiated_by {
@@ -214,11 +209,6 @@ view: eor_offcycle_payroll_requests {
   dimension: submitted_by_profile_id {
     type: number
     sql: ${TABLE}."SUBMITTED_BY_PROFILE_ID" ;;
-  }
-
-  dimension: total_sla_hours {
-    type: number
-    sql: ${TABLE}."TOTAL_SLA_HOURS" ;;
   }
 
   dimension_group: updated {
