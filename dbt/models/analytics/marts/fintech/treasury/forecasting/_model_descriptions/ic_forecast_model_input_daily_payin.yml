@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_input_daily_payin
+    config:
+      group: finance
+    description:  |
+
+      Supports ic forecast model. Table providing payin aggregated per financial_account or payment_method_and_currency.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("ic_forecast_model_input_daily_payin__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: agg_column
+        description: |
+          {{ doc("ic_forecast_model_input_daily_payin__agg_column") }}
+
+      - name: agg_type
+        description: |
+          {{ doc("ic_forecast_model_input_daily_payin__agg_type") }}
+
+      - name: count_payin_contract
+        description: |
+          {{ doc("ic_forecast_model_input_daily_payin__count_payin_contract") }}
+
+      - name: sum_payin_usd
+        description: |
+          {{ doc("ic_forecast_model_input_daily_payin__sum_payin_usd") }}
+
+      - name: created_date
+        description: |
+          {{ doc("ic_forecast_model_input_daily_payin__created_date") }}
