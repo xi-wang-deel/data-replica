@@ -89,7 +89,7 @@ eor_invoices as (
                 es.eor_management_fee_usd, es.management_fee_usd, iff(c.currency ilike 'USD%', es.management_fee, es.management_fee / cfpa.fx_rate)
             )
         ) as management_fee_usd,
-        coalesce(mobility_pf.amount, ib.mobility_monthly_fee, 0) as mobility_management_fee_usd,
+
         inv.currency_rates,
         iff(
             inv.currency_rates['rates'][inv.currency] is null
@@ -99,13 +99,14 @@ eor_invoices as (
         inv.currency_rates['risks'][inv.currency]::numeric(38, 8) as fx_risks,
         inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
         rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
+        coalesce(mobility_pf.amount, ib.mobility_monthly_fee / fx_rate_from_invoice, 0) as mobility_management_fee_usd,
         boolor_agg(sr.type in ('eor_management_fee', 'eor_one_off_management_fee') or (sr.type in ('other', 'additional_fee') and lower(sr.description) in ('extra management fee for local payment', 'management fee'))) as has_management_line_item, -- boolean field to flag if invoice has line items related to mgmt fee. this is to avoid importing $0 records when there is no mgmt related line item.
         boolor_agg(
             sr.type = 'local_collection_fee'
             and lower(sr.description) in ('local payment service')
         ) as has_local_collection_line_item,
         sum(iff(
-            sr.type = 'eor_management_fee', coalesce(eor_pf.amount, ib.eor_monthly_fee), 0
+            sr.type = 'eor_management_fee', coalesce(eor_pf.amount, ib.eor_monthly_fee / fx_rate_from_invoice), 0
         ))
         + sum(
             iff(
@@ -235,7 +236,7 @@ eor_invoices as (
         and inv.status in ('pending', 'preprocessing', 'processing', 'paid', 'open')
         and inv.type not in ('EOR_DEPOSIT', 'CREDIT_NOTE')
 
-    {{ dbt_utils.group_by(31) }} --noqa: PRS
+    group by all
 ),
 
 eor_comission as (

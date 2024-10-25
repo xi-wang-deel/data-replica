@@ -1,4 +1,4 @@
--- int_revenue_union
+-- int_revenue_union.sq
 
 {{
   config(
