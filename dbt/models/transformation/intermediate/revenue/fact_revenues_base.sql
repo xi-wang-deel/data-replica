@@ -44,7 +44,6 @@ base as (
         r.is_card_transaction,
         r.revenue_stream_type,
         r.payment_method,
-        r.profile_created_date,
         round(r.revenue_in_local_currency, 2) as revenue_in_local_currency,
         r.currency,
         r.status,

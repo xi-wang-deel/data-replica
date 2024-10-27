@@ -1907,16 +1907,6 @@ with revenue_union as (
 
 ),
 
-profiles_to_split_input as ( -- prevention in case base_profile_team_mapping will have refresh issues
-    select
-        profile_id,
-        date,
-        profile_type,
-        team_id,
-        team_count
-    from {{ ref('base_profile_team_mapping') }}
-),
-
 org_map as (
     select
         date,
@@ -1944,32 +1934,16 @@ final as (
         revenue_union.invoice_id,
         revenue_union.invoice_oid,
         revenue_union.contract_id,
-        coalesce(revenue_union.team_id, prof_split.team_id) as team_id,
+        revenue_union.team_id,
         revenue_union.is_card_transaction,
         revenue_union.profile_id::int as profile_id,
         revenue_union.report_id,
         org_map.org_count_per_profile,
-        prof_split.team_count,
-        case
-            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 28804 then 7594
-            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110111 then 25710
-            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110113 then 25022
-            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110116 then 3562
-            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110293 then 9644
-            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 110447 then 28893
-            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 112149 then 5123
-            when revenue_union.revenue_stream_id = 5 and coalesce(revenue_union.team_id, prof_split.team_id) = 112592 then 26627
-            -- bug found in those revenue streams where the qty of orgs is teams structure is smaller than the one on profile to org mapping
-            -- so we are adding this condition to streams 2,4,8 as a way to prevent that
-            when revenue_union.revenue_stream_id in (2, 4, 8) and coalesce(prof_split.team_count, org_map.org_count_per_profile) > teams.count_orgs
-                then org_map.organization_id
-            else coalesce(teams.organization_id, org_map.organization_id, revenue_union.organization_id)
-        end as organization_id,
+        coalesce(revenue_union.organization_id, org_map.organization_id, teams.organization_id) as organization_id,
         revenue_union.type as revenue_stream_type,
         revenue_union.payment_method,
-        profile.created_at as profile_created_date,
-        revenue_union.revenue_in_usd / coalesce(prof_split.team_count, org_map.org_count_per_profile, 1) as revenue_in_usd,
-        revenue_union.amount_in_local_currency / coalesce(prof_split.team_count, org_map.org_count_per_profile, 1) as revenue_in_local_currency,
+        div0null(revenue_union.revenue_in_usd, coalesce(org_map.org_count_per_profile, teams.count_orgs, 1)) as revenue_in_usd,
+        div0null(revenue_union.amount_in_local_currency, coalesce(org_map.org_count_per_profile, teams.count_orgs, 1)) as revenue_in_local_currency,
         revenue_union.currency,
         revenue_union.fx_rate,
         revenue_union.status,
@@ -1985,24 +1959,15 @@ final as (
         revenue_union.unique_key
     from
         revenue_union
-        left join {{ ref('stg_deel_public__profile') }} as profile
-            on
-                revenue_union.profile_id = profile.profile_id
         left join org_map
             on
                 revenue_union.revenue_date::date = org_map.date
                 and revenue_union.profile_id = org_map.contractor_profile_id
-
-        left join profiles_to_split_input as prof_split
-            on
-                revenue_union.profile_id = prof_split.profile_id
-                and revenue_union.revenue_date::date = prof_split.date
-                and profile.profile_type = prof_split.profile_type
-                and profile.profile_type = 'contractor'
-                and revenue_union.team_id is null
+                and revenue_union.organization_id is null
         left join teams
             on
-                teams.team_id = coalesce(revenue_union.team_id, prof_split.team_id)
+                revenue_union.team_id = teams.team_id
+                and revenue_union.organization_id is null
         left join {{ ref('revenue_manual_shifted_invoices') }} as manual_shift
             on
                 revenue_union.invoice_id = manual_shift.invoice_id
