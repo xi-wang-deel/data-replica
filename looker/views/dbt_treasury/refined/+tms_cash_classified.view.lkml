@@ -154,6 +154,13 @@ view: +tms_cash_classified {
     description: ""
   }
 
+  measure: total_reversal_refund_usd {
+    type: sum
+    value_format_name: million_value_format
+    sql: iff(${cash_burn_type} in ('reversal_refund_in'), ${others_usd_amount}, 0) ;;
+    description: ""
+  }
+
   measure: total_tms_not_reconciled_usd_amount {
     type: sum
     value_format_name: million_value_format
@@ -264,6 +271,7 @@ view: +tms_cash_classified {
             'gp_out',
             'eor_gp_ap_others_in',
             'eor_gp_ap_others_out',
+            'reversal_refund_in',
             'tms_eor_gp_ap_others_in',
             'tms_eor_gp_ap_others_out',
             'not_reconciled_in',

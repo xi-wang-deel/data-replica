@@ -1,0 +1,213 @@
+view: rpt_deposit_reconciliations {
+  sql_table_name:
+   -- if dev -- dev_analytics.dbt_revenue_reconciliation.rpt_deposit_reconciliations
+   -- if prod -- analytics.dbt_revenue_reconciliation.rpt_deposit_reconciliations
+   ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'HENRIQUE_MIYAMOTO' ;;
+## Created date:10/25/24;;
+## Updated date:10/25/24;;
+## Description:None;;
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
+  dimension: unique_key {
+    type: string
+    primary_key: yes
+    group_label: " IDs"
+    sql: ${TABLE}.unique_key ;;
+    description: "Unique key generated from invoice_id, ns_journal_entry_id, and contract_id"
+  }
+
+  dimension: invoice_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.invoice_id ;;
+    description: "Id of the invoice"
+  }
+
+  dimension: ns_journal_entry_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.ns_journal_entry_id ;;
+    description: "Journal Entry ID from NetSuite transaction lines"
+  }
+
+  dimension: contract_id {
+    type: number
+    group_label: " IDs"
+    sql: ${TABLE}.contract_id ;;
+    description: "References publiccontractid"
+  }
+
+  dimension: ns_account_number {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.ns_account_number ;;
+    description: "Account number from NetSuite transaction lines"
+  }
+
+  dimension: source {
+    type: string
+    sql: ${TABLE}.source ;;
+    description: "Indicates the data source: 'both' for matching deposit and NetSuite, 'deposit' for deposit only, 'netsuite' for NetSuite only"
+  }
+
+  dimension: type {
+    type: string
+    sql: ${TABLE}.type ;;
+    description: "Invoice type"
+  }
+
+  dimension: transaction_type {
+    type: string
+    sql: ${TABLE}.transaction_type ;;
+    description: "Deposit or refund"
+  }
+
+  dimension: deposit_currency {
+    type: string
+    sql: ${TABLE}.deposit_currency ;;
+    description: "Payment currency of the contract, derived based on Shield refunds or the invoice currency"
+  }
+
+  dimension: ns_currency {
+    type: string
+    sql: ${TABLE}.ns_currency ;;
+    description: "Currency from NetSuite transaction lines"
+  }
+
+  dimension: lc_amount {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.lc_amount ;;
+    description: "Local currency amount from the deposit"
+  }
+
+  dimension: usd_amount {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.usd_amount ;;
+    description: "USD amount of the deposit, calculated using NetSuite amounts when available"
+  }
+
+  dimension: ns_lc_amount {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.ns_lc_amount ;;
+    description: "Local currency amount from NetSuite transaction lines"
+  }
+
+  dimension: ns_usd_amount {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.ns_usd_amount ;;
+    description: "USD amount from NetSuite transaction lines"
+  }
+
+  dimension: diff_lc {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.diff_lc ;;
+    description: "Difference between deposit lc_amount and ns_lc_amount"
+  }
+
+  dimension: diff_usd {
+    type: number
+    value_format_name: decimal_2
+    sql: ${TABLE}.diff_usd ;;
+    description: "Difference between deposit usd_amount and ns_usd_amount"
+  }
+
+  dimension: close_match {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.close_match ;;
+    description: "Indicates whether the local currency amounts (lc_amount and ns_lc_amount) are within 5 lc of each other"
+  }
+
+  dimension: is_deposit_date_match {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_deposit_date_match ;;
+    description: "Indicates whether transacted_date matches ns_transaction_date"
+  }
+
+  dimension: is_deposit_year_month_match {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_deposit_year_month_match ;;
+    description: "Indicates whether transacted_date and ns_transaction_date are in the same month and year"
+  }
+
+  dimension: is_lc_amount_approximate_match {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_lc_amount_approximate_match ;;
+    description: "Indicates whether the difference between lc_amount and ns_lc_amount is less than or equal to 1"
+  }
+
+  dimension: is_usd_amount_approximate_match {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_usd_amount_approximate_match ;;
+    description: "Indicates whether the difference between usd_amount and ns_usd_amount is less than or equal to 5"
+  }
+
+  dimension: is_currency_match {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_currency_match ;;
+    description: "Indicates whether deposit_currency matches ns_currency"
+  }
+
+  dimension: match_case_description {
+    type: string
+    sql: ${TABLE}.match_case_description ;;
+    description: "Describes the matching case between deposit data and NetSuite data based on date and amount comparisons"
+  }
+
+  dimension_group: transacted {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.transacted_date ;;
+    description: "Date which is derived from money_received_at"
+  }
+
+  dimension_group: ns_transaction {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.ns_transaction_date ;;
+    description: "Transaction date from NetSuite"
+  }
+#}
+
+}

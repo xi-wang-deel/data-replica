@@ -155,6 +155,12 @@ explore: contract_deposits {
   view_label: "» Contract Deposits"
 }
 
+explore: rpt_deposit_reconciliations {
+  description: "This table reconciles deposit data with NetSuite transaction lines, providing transactio details, currency, and amount comparisons to identify discrepancies and ensure data consistency"
+  label: "NetSuite | Deposit Reconciliations"
+  view_label: "» Deposit Reconciliations"
+}
+
 # VALUE FORMATS
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
