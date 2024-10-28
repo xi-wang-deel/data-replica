@@ -17,6 +17,7 @@ with final as (
         legal_entity_id,
         -- Strings
         provider,
+        currency,
         status,
         status_reason,
         status_error_description,

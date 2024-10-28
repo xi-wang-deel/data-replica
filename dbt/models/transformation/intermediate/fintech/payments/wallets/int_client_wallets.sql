@@ -18,6 +18,7 @@ with client_wallet_accounts as (
         status_reason,
         status_error_description,
         status_error_description_details,
+        currency,
         created_at
     from {{ ref('stg_deel_fin_account_factory__accounts') }}
     where account_type = 'BUSINESS_CONTRACTOR'
@@ -43,6 +44,7 @@ client_wallets_join as (
         client_wallet_accounts.provider_wallet_id,
         coalesce(client_wallet_accounts.legal_entity_id, client_tnc_tasks.legal_entity_id) as legal_entity_id,
         client_wallet_accounts.provider,
+        client_wallet_accounts.currency,
         client_wallet_accounts.status,
         client_wallet_accounts.status_reason,
         client_wallet_accounts.status_error_description,
@@ -60,6 +62,7 @@ final as (
         client_wallets_join.legal_entity_id,
         -- Strings
         client_wallets_join.provider,
+        client_wallets_join.currency,
         client_wallets_join.status,
         client_wallets_join.status_reason,
         client_wallets_join.status_error_description,

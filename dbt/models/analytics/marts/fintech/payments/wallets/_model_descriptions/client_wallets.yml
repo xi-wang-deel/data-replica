@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("int_client_wallets__provider") }}
 
+      - name: currency
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__currency") }}
+
       - name: status
         description: |
           {{ doc("int_client_wallets__status") }}

@@ -23,6 +23,10 @@ models:
       - name: has_accepted_tnc
         description: |
           {{ doc("int_client_wallets__has_accepted_tnc") }}
+      
+      - name: currency
+        description: |
+          {{ doc("stg_deel_fin_account_factory__accounts__currency") }}
 
       - name: provider
         description: |
