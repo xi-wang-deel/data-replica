@@ -57,6 +57,44 @@ child_invoices as (
         and contract_id not in (-223, -200, -218)
 ),
 
+credit_notes as (
+    select
+        root_invoice_id,
+        refund_for
+    from {{ ref('stg_deel_public__invoice') }}
+    where type in ('CREDIT_NOTE', 'CREDIT_STATEMENT')
+),
+
+refund_statements as (
+    select
+        invoice_id,
+        amount_usd,
+        payment_amount_usd,
+        issued_at::date as issued_date
+    from {{ ref('dim_refund_statements_source') }}
+    where contract_id in (-218)
+),
+
+refund_aggregations as (
+    select
+        child_invoices.invoice_id,
+
+        count(distinct refund_statements.invoice_id) as num_refunds_issued,
+
+        sum(refund_statements.amount_usd) as total_refunded_amount_usd,
+
+        min(refund_statements.issued_date) as first_refund_issued_date,
+        max(refund_statements.issued_date) as last_refund_issued_date
+
+    from refund_statements
+        inner join credit_notes
+            on refund_statements.invoice_id = credit_notes.root_invoice_id
+        left join child_invoices
+            on credit_notes.refund_for = child_invoices.invoice_id
+    where child_invoices.invoice_id is not null
+    group by all
+),
+
 final as (
     select
         -- IDs
@@ -67,6 +105,7 @@ final as (
         c.hris_profile_id as worker_hris_profile_id,
         i.profile_id as client_profile_id,
         i.team_id,
+        i.eor_team_id,
         coalesce(i.organization_id, le.organization_id) as organization_id,
         i.recipient_legal_entity_id,
         i.sender_legal_entity_id,
@@ -85,12 +124,14 @@ final as (
         i.amount as amount_local,
         i.fx_exchange_fee_local_currency,
         iff(i.currency in ('USD', 'USDC'), 1, coalesce(i.invoice_local_currency_rate, fx.fx_rate)) as conversion_rate,
-        iff(i.payment_currency in ('USD', 'USDC'), 1, coalesce(i.invoice_payment_local_currency_rate, fx2.fx_rate))
-            as payment_conversion_rate,
         i.fee_credit_applied,
         i.fee,
         i.deel_fee,
         round(i.amount / conversion_rate, 2) as amount_usd,
+        refunds.num_refunds_issued,
+        refunds.total_refunded_amount_usd,
+        refunds.first_refund_issued_date,
+        refunds.last_refund_issued_date,
 
         -- Booleans
         i.is_paid,
@@ -114,19 +155,17 @@ final as (
             on c.client_legal_entity_id = le.legal_entity_id
         left join most_recent_sequencing_books as books
             on i.invoice_id = books.invoice_id
+        left join refund_aggregations as refunds
+            on i.invoice_id = refunds.invoice_id
         left join conversion as fx
             on
                 i.currency = fx.to_currency
                 and coalesce(i.paid_at, i.updated_at)::date = fx.conversion_date
-        left join conversion as fx2
-            on
-                i.payment_currency = fx2.to_currency
-                and coalesce(i.paid_at, i.updated_at)::date = fx2.conversion_date
     {% if is_incremental() %}
     where i._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}
 
 )
 
-select * exclude (amount_local, fx_exchange_fee_local_currency, conversion_rate, payment_conversion_rate)
+select * exclude (amount_local, fx_exchange_fee_local_currency, conversion_rate)
 from final
