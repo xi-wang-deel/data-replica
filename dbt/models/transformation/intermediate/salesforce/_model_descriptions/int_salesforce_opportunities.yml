@@ -270,3 +270,24 @@ models:
       - name: closed_won_details
         description: |
           {{ doc("stg_salesforce_deel_opportunities__closed_won_details") }}
+
+      - name: days_in_sqo
+        description: |
+          {{ doc("int_salesforce_opportunities__days_in_sqo") }}
+
+      - name: days_in_evaluation
+        description: |
+          {{ doc("int_salesforce_opportunities__days_in_evaluation") }}
+
+      - name: days_in_proposal
+        description: |
+          {{ doc("int_salesforce_opportunities__days_in_proposal") }}
+
+      - name: days_in_mutual_agreement
+        description: |
+          {{ doc("int_salesforce_opportunities__days_in_mutual_agreement") }}
+
+      - name: days_in_onboarding
+        description: |
+          {{ doc("int_salesforce_opportunities__days_in_onboarding") }}
+

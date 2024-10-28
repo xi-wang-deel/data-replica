@@ -311,6 +311,60 @@ final as (
         opportunities.mutual_agreement_date,
         opportunities.onboarding_date,
 
+        -- Time in Stage
+        datediff(
+            day,
+            opportunities.sales_qualified_date,
+            coalesce(
+                opportunities.evaluation_date,
+                case
+                    when opportunities.stage_name in ('Closed Won', 'Closed Lost')
+                        then opportunities.opportunity_close_date
+                end
+            )
+        ) as days_in_sqo,
+
+        datediff(
+            day, opportunities.evaluation_date,
+            coalesce(
+                opportunities.proposal_negotiation_date,
+                case
+                    when opportunities.stage_name in ('Closed Won', 'Closed Lost')
+                        then opportunities.opportunity_close_date
+                end
+            )
+        ) as days_in_evaluation,
+
+        datediff(
+            day, opportunities.proposal_negotiation_date,
+            coalesce(
+                opportunities.mutual_agreement_date,
+                case
+                    when opportunities.stage_name in ('Closed Won', 'Closed Lost')
+                        then opportunities.opportunity_close_date
+                end
+            )
+        ) as days_in_proposal,
+
+        datediff(
+            day, opportunities.mutual_agreement_date,
+            coalesce(
+                opportunities.onboarding_date,
+                case
+                    when opportunities.stage_name in ('Closed Won', 'Closed Lost')
+                        then opportunities.opportunity_close_date
+                end
+            )
+        ) as days_in_mutual_agreement,
+
+        datediff(
+            day, opportunities.onboarding_date,
+            case
+                when opportunities.stage_name in ('Closed Won', 'Closed Lost')
+                    then opportunities.opportunity_close_date
+            end
+        ) as days_in_onboarding,
+
         -- Timestamps
         opportunities.opportunity_created_at,
         quotes.quote_created_at,

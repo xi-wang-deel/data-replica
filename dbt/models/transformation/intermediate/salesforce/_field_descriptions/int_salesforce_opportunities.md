@@ -66,3 +66,23 @@ The first user who approved the quote connected to the opportunity
 {% docs int_salesforce_opportunities__last_quote_approver %}
 The last user who approved the quote connected to the opportunity
 {% enddocs %}
+
+{% docs int_salesforce_opportunities__days_in_sqo %}
+Number of days between the Sales Qualified Date and the Next Stage Date.
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__days_in_evaluation %}
+Number of days between the Evaluation Date and the Next Stage Date.
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__days_in_proposal %}
+Number of days between the Proposal / Negotiation Date and the Next Stage Date.
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__days_in_mutual_agreement %}
+Number of days between the Mutual Agreement Date and the Next Stage Date.
+{% enddocs %}
+
+{% docs int_salesforce_opportunities__days_in_onboarding %}
+Number of days between the Onboarding Date and the Next Stage Date.
+{% enddocs %}
