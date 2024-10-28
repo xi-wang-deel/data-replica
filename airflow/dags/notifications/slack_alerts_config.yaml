@@ -545,7 +545,7 @@
 - name: treasury_financial_account_quality_control_flag
   owner: finance
   type: send_query_results_loop
-  schedule_interval: '@daily'
+  schedule_interval: '0 8 * * 1'
   channel: C07RBKFTBPT
   message: |
     :bell: Daily Reminder: Please review these financial accounts:
@@ -591,3 +591,26 @@
   message: |
     <!here> The following model(s) are the top 10 least queried fintech models.
   query_path: alert_queries/fintech/fintech_dbt_least_queried_models.sql
+
+
+- name: treasury_last_financial_transaction
+  owner: finance
+  type: send_query_results_loop
+  schedule_interval: '@daily'
+  channel: C07TUHFJJP4
+  message: |
+    :bell: +48h Last Transaction: Please review these financial accounts:
+
+  query_path: alert_queries/fintech/treasury_last_financial_transaction.sql
+  slack_users_column: slack_user_id
+
+- name: treasury_unreconciled_transactions
+  owner: finance
+  type: send_query_results_loop
+  schedule_interval: '@daily'
+  channel: C07TUHFJJP4
+  message: |
+    :bell: +50 Unreconciled Transactions: Please review these financial accounts:
+
+  query_path: alert_queries/fintech/treasury_last_financial_transaction.sql
+  slack_users_column: slack_user_id
