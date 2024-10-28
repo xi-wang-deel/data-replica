@@ -121,6 +121,12 @@ view: dim_dbt_models {
     description: "Number of dependencies, specifically the node dependency object"
   }
 
+  dimension: num_child_references {
+    type: number
+    sql: ${TABLE}.num_child_references ;;
+    description: "Number of downstream models that reference the given node"
+  }
+
   dimension: num_columns {
     group_label: "Column Counts"
     type: number
@@ -210,6 +216,12 @@ view: dim_dbt_models {
     type: string
     sql: ${TABLE}.model_dependencies ;;
     description: "Array of nodes that the parent node is dependent on"
+  }
+
+  dimension: child_references {
+    type: string
+    sql: ${TABLE}.child_references ;;
+    description: "Array of downstream nodes that reference the given node"
   }
 
   dimension: sources {

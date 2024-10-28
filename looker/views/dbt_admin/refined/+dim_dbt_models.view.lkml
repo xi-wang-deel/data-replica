@@ -82,6 +82,14 @@ view: +dim_dbt_models {
     drill_fields: [detail*]
   }
 
+  measure: sum_child_references {
+    group_label: "Model Measures"
+    type: sum
+    sql: ${num_child_references};;
+    description: "Sum of child nodes that reference the given node"
+    drill_fields: [detail*]
+  }
+
   measure: count_models_described {
     group_label: "Model Measures"
     type: count
