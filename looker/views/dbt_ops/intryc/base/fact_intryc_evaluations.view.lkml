@@ -141,6 +141,13 @@ view: fact_intryc_evaluations {
     description: "Agents current  managers; name assigned."
   }
 
+  dimension: sampling_rule_name {
+    group_label: "1 - Evaluation Details"
+    type: string
+    sql: ${TABLE}.sampling_rule_name ;;
+    description: "Name of the rule that picked this ticket in the sampling."
+  }
+
   dimension: pod_affiliation {
     group_label: "4 - Reviewee"
     type: string
@@ -154,6 +161,14 @@ view: fact_intryc_evaluations {
     type: number
     sql: ${TABLE}.agent_age ;;
     description: "Time in Months since user has been created. Used to see agents seniority"
+  }
+
+  dimension: evaluation_duration_in_seconds {
+    group_label: "1 - Evaluation Details"
+    type: number
+    sql: ${TABLE}.evaluation_duration_in_seconds ;;
+    description: "Number of seconds spent on the evaluation by the QA. This means the time they spend on the main evaluations page."
+    value_format_name: duration_seconds
   }
 
   dimension_group: agent_cohort {

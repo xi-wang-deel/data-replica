@@ -68,6 +68,10 @@ Timestamp when the evaluation was run or processed. This field is crucial for tr
 Numerical score given by the evaluator based on the agent's performance. This score is typically based on predefined criteria and categories.
 {% enddocs %}
 
+{% docs stg_intryc_deel__evaluations__evaluation_duration_in_seconds %}
+Number of seconds spent on the evaluation by the QA. This means the time they spend on the main evaluations page.
+{% enddocs %}
+
 {% docs stg_intryc_deel__evaluations__scorecard_name %}
 Name of the scorecard used for the evaluation. The scorecard includes the criteria and categories against which the agent's performance is measured.
 {% enddocs %}
@@ -82,6 +86,10 @@ Name of the workload or task group associated with the evaluation. This helps in
 
 {% docs stg_intryc_deel__evaluations__completed_at %}
 Timestamp indicating when the evaluation was completed. This field helps in tracking the completion time of the evaluation process.
+{% enddocs %}
+
+{% docs stg_intryc_deel__evaluations__sampling_rule_name %}
+Name of the rule that picked this ticket in the sampling
 {% enddocs %}
 
 {% docs stg_intryc_deel__evaluations__created_at %}

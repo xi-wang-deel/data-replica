@@ -111,3 +111,11 @@ models:
       - name: reviewee_direct_manager_name
         description: |
           {{ doc("int_deel_hr_deel_org_chart__name") }}
+
+      - name: sampling_rule_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__sampling_rule_name") }}
+
+      - name: evaluation_duration_in_seconds
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluation_duration_in_seconds") }}

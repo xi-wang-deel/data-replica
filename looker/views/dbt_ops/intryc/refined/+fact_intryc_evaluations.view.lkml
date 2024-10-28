@@ -92,6 +92,22 @@ dimension: dynamic_timeframe_evaluation_completed {
     description: "The week age between the Agent finished Onboarding and the tickets creation"
   }
 
+  dimension: evaluation_duration_in_minutes {
+    group_label: "1 - Evaluation Details"
+    type: number
+    sql: ${evaluation_duration_in_seconds}/60.0 ;;
+    description: "Number of minutes spent on the evaluation by the QA. This means the time they spend on the main evaluations page."
+    value_format_name: duration_minutes
+  }
+
+  dimension: evaluation_duration_in_hours {
+    group_label: "1 - Evaluation Details"
+    type: number
+    sql: ${evaluation_duration_in_seconds}/3600.0 ;;
+    description: "Number of hours spent on the evaluation by the QA. This means the time they spend on the main evaluations page."
+    value_format_name: duration_hours
+  }
+
 
 #}
 
@@ -154,6 +170,30 @@ dimension: dynamic_timeframe_evaluation_completed {
     type: number
     value_format: "0.0%"
     sql: ${number_of_failed_evaluations}* 1.0 /NULLIF(${count},0) ;;
+  }
+
+  measure: avg_evaluation_duration_in_seconds {
+    label: "Avg Duration in Seconds"
+    group_label: "Evaluation Duration"
+    type: average
+    sql: ${evaluation_duration_in_seconds} ;;
+    value_format_name: duration_seconds
+  }
+
+  measure: avg_evaluation_duration_in_minutes {
+    label: "Avg Duration in Minutes"
+    group_label: "Evaluation Duration"
+    type: average
+    sql: ${evaluation_duration_in_minutes} ;;
+    value_format_name: duration_minutes
+  }
+
+  measure: avg_evaluation_duration_in_hours {
+    label: "Avg Duration in Hours"
+    group_label: "Evaluation Duration"
+    type: average
+    sql: ${evaluation_duration_in_hours} ;;
+    value_format_name: duration_hours
   }
 
 #}

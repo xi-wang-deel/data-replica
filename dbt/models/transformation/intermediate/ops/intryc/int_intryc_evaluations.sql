@@ -37,6 +37,7 @@ final as (
         ev.evaluator_email,
         ev.reviewee_name,
         ev.reviewee_email,
+        ev.sampling_rule_name,
         zdu.support_team_lead,
         zdu.pod_affiliation,
         zdu.user_age as agent_age,
@@ -46,6 +47,7 @@ final as (
         -- Numerics
         ev.scorecard_pass_rate,
         ev.score,
+        ev.evaluation_duration_in_seconds,
 
         -- Booleans
         ev.is_passed,

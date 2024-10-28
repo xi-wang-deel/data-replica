@@ -44,6 +44,14 @@ models:
         description: |
           {{ doc("stg_intryc_deel__evaluations__evaluator_name") }}
 
+      - name: sampling_rule_name
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__sampling_rule_name") }}
+
+      - name: evaluation_duration_in_seconds
+        description: |
+          {{ doc("stg_intryc_deel__evaluations__evaluation_duration_in_seconds") }}
+
       - name: is_passed
         description: |
           {{ doc("stg_intryc_deel__evaluations__is_passed") }}

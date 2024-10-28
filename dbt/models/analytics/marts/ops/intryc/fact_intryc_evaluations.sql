@@ -38,6 +38,7 @@ final as (
         ev.evaluator_email,
         ev.reviewee_name,
         ev.reviewee_email,
+        ev.sampling_rule_name,
         org.department as reviewee_department,
         org.manager_deel_work_email as reviewee_direct_manager_email,
         org.manager_name as reviewee_direct_manager_name,
@@ -49,6 +50,7 @@ final as (
         -- Numerics
         ev.scorecard_pass_rate,
         ev.score,
+        ev.evaluation_duration_in_seconds,
 
         -- Booleans
         ev.is_passed,

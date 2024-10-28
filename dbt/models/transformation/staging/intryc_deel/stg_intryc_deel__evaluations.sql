@@ -27,11 +27,13 @@ select
     reviewee_name,
     reviewee_email,
     metadata_filename,
+    sampling_rule_name,
 
     -- Numerics
     scorecard_pass_rate,
     score_rate as score,
     metadata_file_row_number,
+    duration_seconds as evaluation_duration_in_seconds,
 
     -- Booleans
     iff(value = 'FAIL', false, true) as is_passed,
