@@ -12,14 +12,17 @@ with final as (
     select
         -- IDs
         payments_transaction_id,
+        organization_id,
+        withdrawal_id,
 
         -- Strings
         payment_type,
         review_status,
-        allocation_status
+        allocation_status,
+        org_id_source,
 
         -- Numerics
-
+        allocated_amount
         -- Booleans
 
         -- Dates

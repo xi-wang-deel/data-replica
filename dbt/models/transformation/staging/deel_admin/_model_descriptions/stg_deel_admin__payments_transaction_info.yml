@@ -27,3 +27,19 @@ models:
       - name: allocation_status
         description: |
           {{ doc("stg_deel_admin__payments_transaction_info__allocation_status") }}          
+
+      - name: withdrawal_id
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__withdrawal_id") }}  
+
+      - name: organization_id
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__organization_id") }}  
+
+      - name: org_id_source
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__org_id_source") }}  
+
+      - name: allocated_amount
+        description: |
+          {{ doc("stg_deel_admin__payments_transaction_info__allocated_amount") }}
