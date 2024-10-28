@@ -12,7 +12,8 @@ with final as (
         -- IDs
         v.vendor_id,
         v.public_id,
-        v.organization_id,
+        v.organization_id as vendor_owner_organization_id,
+        ov.organization_id as partner_organization_id,
 
         -- Strings
         v.vendor_name,

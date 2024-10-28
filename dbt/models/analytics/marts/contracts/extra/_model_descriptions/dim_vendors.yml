@@ -18,9 +18,13 @@ models:
           - unique
           - not_null
 
-      - name: organization_id
+      - name: vendor_owner_organization_id
         description: |
-          {{ doc("stg_deel_vms__vendors__organization_id") }}
+          {{ doc("dim_vendors__vendor_owner_organization_id") }}
+
+      - name: partner_organization_id
+        description: |
+          {{ doc("dim_vendors__partner_organization_id") }}
 
       - name: public_id
         description: |

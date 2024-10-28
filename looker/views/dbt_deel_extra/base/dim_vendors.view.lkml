@@ -38,11 +38,18 @@ view: dim_vendors {
     description: "System public id"
   }
 
-  dimension: organization_id {
+  dimension: vendor_owner_organization_id {
     group_label: "IDs"
     type: number
-    sql: ${TABLE}.organization_id ;;
-    description: "Reference to the Organization entity"
+    sql: ${TABLE}.vendor_owner_organization_id ;;
+    description: "If an organization became a vendor - we create record in vendor table with reference to organization by organization_id. This is vendor record owner."
+  }
+
+  dimension: partner_organization_id {
+    group_label: "IDs"
+    type: number
+    sql: ${TABLE}.partner_organization_id ;;
+    description: "Id of organization with whom this vendor working with"
   }
 
   dimension: vendor_name {
