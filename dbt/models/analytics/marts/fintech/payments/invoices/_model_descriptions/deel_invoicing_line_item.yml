@@ -3,7 +3,7 @@ version: 2
 models:
   - name: deel_invoicing_line_item
     config:
-      group: contractors
+      group: payments
     description: |
 
       This model is for storing the line items of the external invoices.

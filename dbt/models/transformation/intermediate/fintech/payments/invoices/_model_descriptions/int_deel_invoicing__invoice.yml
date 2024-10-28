@@ -3,7 +3,7 @@ version: 2
 models:
   - name: int_deel_invoicing__invoice
     config:
-      group: contractors
+      group: payments
     description: |
 
       Dev Owner: Victor Lombardi | Contractor Sorted Team

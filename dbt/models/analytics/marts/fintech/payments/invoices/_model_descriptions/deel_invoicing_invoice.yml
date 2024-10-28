@@ -4,7 +4,7 @@ models:
 
   - name: deel_invoicing_invoice
     config:
-      group: contractors
+      group: payments
     description: |
 
       Dev Owner: Victor Lombardi | Contractor Sorted Team
