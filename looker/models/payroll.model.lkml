@@ -1676,6 +1676,14 @@ explore: dim_payroll_settings {
     relationship: many_to_one
     sql_on: ${dim_payroll_settings.organization_id} = ${dim_organization.organization_id} ;;
   }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll cycles"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_payroll_settings.payroll_settings_id} = ${fact_payroll_cycles.payroll_settings_id} ;;
+  }
+
 }
 
 explore: fact_deel_liability_report_items {
