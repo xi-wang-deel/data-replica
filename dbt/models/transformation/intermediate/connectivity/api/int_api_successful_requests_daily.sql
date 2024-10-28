@@ -32,6 +32,7 @@ with successful_api_requests as (
     where
         is_success = true
         and method in ('post', 'patch', 'delete', 'put', 'get')
+        and request_type in ('direct', 'indirect')
 
 ),
 

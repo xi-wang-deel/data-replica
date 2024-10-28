@@ -5,7 +5,7 @@ models:
     config:
       group: connectivity
     description: |
-      This table returns API requests successfully responded by day.
+      This table returns API requests successfully responded by day, excluding internal requests.
 
     columns:
       - name: pk

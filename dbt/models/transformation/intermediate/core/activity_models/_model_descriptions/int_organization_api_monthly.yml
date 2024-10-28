@@ -6,7 +6,7 @@ models:
       group: connectivity
     description: |
       This table returns active months of organizations using API with one row per organization_id per month.
-      Active implies that organization is actively using Deel API or has a webhook subscription in a given month.
+      Active implies that organization is actively using Deel API or has a webhook subscription in a given month, excluding internal use.
 
     columns:
       - name: unique_key

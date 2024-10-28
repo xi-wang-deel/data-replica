@@ -42,9 +42,7 @@ api_metrics as (
         sum(count_api_requests) as count_api_requests,
         sum(count_webhook_subs) as count_webhook_subs
     from {{ ref('int_organization_api_monthly') }}
-    where
-        has_active_api_usage = true
-        and request_type in ('direct', 'indirect')
+    where has_active_api_usage = true
     group by all
 
 ),

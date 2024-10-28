@@ -46,6 +46,7 @@ active_orgs_webhooks_monthly as (
         true as is_org_subscribed_to_webhook,
         count(*) as count_webhook_subs
     from {{ ref('int_webhook_subscriptions_monthly') }}
+    where request_type in ('direct', 'indirect')
     group by all
 
 ),
