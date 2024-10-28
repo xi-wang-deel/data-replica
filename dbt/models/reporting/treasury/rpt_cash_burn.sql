@@ -38,6 +38,10 @@ with final as (
             2
         ) as tms_eor_gp_ap_others_amount_in,
         round(
+            sum(iff(cash_burn_type in ('reversal_refund_in'), others_usd_amount_in, 0)),
+            2
+        ) as tms_reversal_refund_amount_in,
+        round(
             sum(iff(cash_burn_type in ('not_reconciled_in'), others_usd_amount_in, 0)),
             2
         ) as tms_not_reconciled_usd_amount_in,
@@ -85,6 +89,7 @@ with final as (
                 'contractor_in',
                 'gp_in',
                 'eor_gp_ap_others_in',
+                'reversal_refund_in',
                 'not_reconciled_in',
                 'null_deel_platform_type_in',
                 'cash_pooling_in',

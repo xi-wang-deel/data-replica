@@ -28,9 +28,10 @@ base_deposits as (
     from {{ ref('deposit_liabilities') }}
 ),
 
-base_mobility as (
+base_mobility as ( /* using the same definition as rpt_mobility_invoicing_by_type*/
     select invoice_id
-    from {{ ref('rpt_mobility_invoicing_by_type') }}
+    from {{ ref('fact_eor_revenues') }}
+    where mobility_revenue_usd > 300
     group by all
 ),
 
@@ -138,6 +139,7 @@ final as (
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_pyg_payin then 'paygroup_in'
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_others_payin then 'others_in'
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_eor_gp_ap_others_payin then 'eor_gp_ap_others_in'
+            when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_reversal_refund_payin then 'reversal_refund_in'
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_investments_payin then 'investments_in'
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_eor_payin then 'eor_in'
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_bank_fee_payin then 'bank_fee_in'
@@ -210,6 +212,7 @@ final as (
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_pyg_payin then 'tags__paygroup_in'
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_others_payin then 'tags__others_in'
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_eor_gp_ap_others_payin then 'tags__tms_eor_gp_ap_others_in'
+            when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_reversal_refund_payin then 'tags__reversal_refund_payin'
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_investments_payin then 'tags__investments_in'
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_eor_payin then 'tags__tms_eor_in'
             when t.direction = 'INCOMING' and t.is_reconciled = true and t.is_tms_tags_bank_fee_payin then 'tags__bank_fee_in'

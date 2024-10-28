@@ -96,6 +96,10 @@ models:
         description: |
           {{ doc("classified_tms_transactions__is_tms_tags_eor_gp_ap_others_payin") }}
 
+      - name: is_tms_reversal_refund_payin
+        description: |
+          {{ doc("classified_tms_transactions__is_tms_reversal_refund_payin") }}          
+
       - name: is_tms_tags_eor_gp_ap_others_payout
         description: |
           {{ doc("classified_tms_transactions__is_tms_tags_eor_gp_ap_others_payout") }}

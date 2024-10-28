@@ -64,21 +64,33 @@ tags_classified as (
         max(iff(
             tt.name in
             (
-                'Failed Payment', 'Failed Payment with difference', 'Client payment',
-                'Customer/Client Receipt', 'Returned payment', 'Client Payment',
-                'Client Payment - overpayment', 'Client Payment - With Fee',
-                'VAT Refund', 'Stripe Collection', 'Overpayment', 'Unrecognised Client Payment',
-                'Reimbursement', 'Rejection', 'Payment Failed', 'Partner payments',
-                'Failed payment - with Fees', 'Client Payment - Underpayment',
-                'Client Payment - Open Account', 'Double payment', 'Tax Payment',
+                'Client payment',
+                'Customer/Client Receipt', 'Client Payment',
+
+                'Stripe Collection', 'Unrecognised Client Payment',
+                'Partner payments',
+
+                'Client Payment - Open Account', 'Tax Payment',
                 'Tax Federal', 'TAX - Federal', 'Bank Withholding Tax', 'US Tax',
-                'Client refund', 'Client Refund', 'Client Advance Repayment',
+
                 'CC Payment', 'income sublease', 'Deel fees', 'Client Payment - Open Account',
-                'Reimbursement', 'Client Payment - Underpayment',
-                'Unknown', 'US Tax', 'Tax Federal', 'Double payment', 'Need More Info'
+
+                'Unknown', 'US Tax', 'Tax Federal', 'Need More Info'
             ), true, false
         ))
             as is_tms_tags_eor_gp_ap_others_payin,
+        max(iff(
+            tt.name in
+            (
+                'Failed Payment', 'Failed Payment with difference', 'Returned payment',
+                'Client Payment - overpayment', 'Client Payment - With Fee',
+                'VAT Refund', 'Overpayment', 'Reimbursement', 'Rejection', 'Payment Failed',
+                'Failed payment - with Fees', 'Client Payment - Underpayment',
+                'Double payment',
+                'Client refund', 'Client Refund', 'Client Advance Repayment',
+                'Reimbursement', 'Client Payment - Underpayment'
+            ), true, false
+        )) as is_tms_reversal_refund_payin,
         max(iff(tt.name in ('Global Payroll Payment', 'Global Payroll Customer Receipt'), true, false)) as is_tms_tags_gp_payin,
         max(iff(
             tt.name in
@@ -271,6 +283,7 @@ base_tms as (
         coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_eor_payin = 1, false) as is_tms_tags_eor_payin,
         coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_eor_gp_ap_others_payin = 1, false)
             as is_tms_tags_eor_gp_ap_others_payin,
+        coalesce(t.direction = 'INCOMING' and tags.is_tms_reversal_refund_payin = 1, false) as is_tms_reversal_refund_payin,
         coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_gp_payin = 1, false) as is_tms_tags_gp_payin,
         coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_ic_payin = 1, false) as is_tms_tags_ic_payin,
         coalesce(t.direction = 'INCOMING' and tags.is_tms_tags_intercompany_payin = 1, false) as is_tms_tags_intercompany_payin,
@@ -337,6 +350,7 @@ final as (
         is_tms_tags_bank_fee_payin,
         is_tms_tags_eor_payin,
         is_tms_tags_eor_gp_ap_others_payin,
+        is_tms_reversal_refund_payin,
         is_tms_tags_gp_payin,
         is_tms_tags_ic_payin,
         is_tms_tags_intercompany_payin,
