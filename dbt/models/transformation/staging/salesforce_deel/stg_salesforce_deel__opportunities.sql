@@ -130,6 +130,7 @@ with final as (
     where
         not is_deleted
         and not _fivetran_deleted
+        and lp_opportunity_id_c is null -- to remove the opps from LegalPad
 )
 
 select *
