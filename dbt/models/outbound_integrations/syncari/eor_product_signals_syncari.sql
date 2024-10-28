@@ -28,7 +28,7 @@ organization_signals as (
 ),
 
 max_signal_date as ( -- grab max date - representing the most recent creation of signals (only the latest ones will be needed for the final table)
-    select max(created_at) as max_date
+    select max(created_at)::date as max_date
     from organization_signals
 ),
 
@@ -50,7 +50,7 @@ final as (
         s.updated_at
     from organization_signals as s
         inner join max_signal_date as msd
-            on s.created_at = msd.max_date
+            on s.created_at::date = msd.max_date
 )
 
 select *
