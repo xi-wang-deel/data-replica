@@ -393,6 +393,209 @@ eor__eor_benefits_cte2 as ( -- final calculation for EOR Benefits Feature metric
     from eor__eor_benefits_cte1
 ),
 
+eor__eor_benefits_healthcare_cte1 as ( -- initial aggregation for EOR Healthcare Benefit Feature metrics
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'eor' as feature_category,
+        'eor_benefits_healthcare' as feature_name,
+        count(distinct case when icfd.feature_name = 'eor_benefits_healthcare' then icfd.contract_id end) as count_eor_contracts_w_healthcare_benefit,
+        max(acc.eor_contracts_active) as eor_contracts_active
+    from active_contract_counts as acc
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                acc.date = icfd.date
+                and acc.organization_id = icfd.organization_id
+                and icfd.feature_name = 'eor_benefits_healthcare'
+    where acc.eor_contracts_active > 0
+    group by 1, 2, 3, 4
+),
+
+eor__eor_benefits_healthcare_cte2 as ( -- final calculation for EOR Healthcare Benefit Feature metrics
+    select
+        date,
+        organization_id,
+        feature_category,
+        feature_name,
+        'eor_contracts_w_healthcare_benefit' as input_metric_1_name,
+        'eor_contracts_active' as input_metric_2_name,
+        'pct_active_eor_contracts_w_healthcare_benefit' as output_metric_name,
+        count_eor_contracts_w_healthcare_benefit as input_metric_1,
+        eor_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .30 then 'early_adoption'
+            when output_metric >= .30 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from eor__eor_benefits_healthcare_cte1
+),
+
+eor__eor_benefits_life_insurance_cte1 as ( -- initial aggregation for EOR life insurance Benefit Feature metrics
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'eor' as feature_category,
+        'eor_benefits_life_insurance' as feature_name,
+        count(distinct case when icfd.feature_name = 'eor_benefits_life_insurance' then icfd.contract_id end)
+            as count_eor_contracts_w_life_insurance_benefit,
+        max(acc.eor_contracts_active) as eor_contracts_active
+    from active_contract_counts as acc
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                acc.date = icfd.date
+                and acc.organization_id = icfd.organization_id
+                and icfd.feature_name = 'eor_benefits_life_insurance'
+    where acc.eor_contracts_active > 0
+    group by 1, 2, 3, 4
+),
+
+eor__eor_benefits_life_insurance_cte2 as ( -- final calculation for EOR life insurance Benefit Feature metrics
+    select
+        date,
+        organization_id,
+        feature_category,
+        feature_name,
+        'eor_contracts_w_life_insurance_benefit' as input_metric_1_name,
+        'eor_contracts_active' as input_metric_2_name,
+        'pct_active_eor_contracts_w_life_insurance_benefit' as output_metric_name,
+        count_eor_contracts_w_life_insurance_benefit as input_metric_1,
+        eor_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .30 then 'early_adoption'
+            when output_metric >= .30 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from eor__eor_benefits_life_insurance_cte1
+),
+
+eor__eor_benefits_pension_cte1 as ( -- initial aggregation for EOR pension Benefit Feature metrics
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'eor' as feature_category,
+        'eor_benefits_pension' as feature_name,
+        count(distinct case when icfd.feature_name = 'eor_benefits_pension' then icfd.contract_id end) as count_eor_contracts_w_pension_benefit,
+        max(acc.eor_contracts_active) as eor_contracts_active
+    from active_contract_counts as acc
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                acc.date = icfd.date
+                and acc.organization_id = icfd.organization_id
+                and icfd.feature_name = 'eor_benefits_pension'
+    where acc.eor_contracts_active > 0
+    group by 1, 2, 3, 4
+),
+
+eor__eor_benefits_pension_cte2 as ( -- final calculation for EOR pension Benefit Feature metrics
+    select
+        date,
+        organization_id,
+        feature_category,
+        feature_name,
+        'eor_contracts_w_pension_benefit' as input_metric_1_name,
+        'eor_contracts_active' as input_metric_2_name,
+        'pct_active_eor_contracts_w_pension_benefit' as output_metric_name,
+        count_eor_contracts_w_pension_benefit as input_metric_1,
+        eor_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .30 then 'early_adoption'
+            when output_metric >= .30 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from eor__eor_benefits_pension_cte1
+),
+
+eor__eor_benefits_meal_voucher_cte1 as ( -- initial aggregation for EOR meal_voucher Benefit Feature metrics
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'eor' as feature_category,
+        'eor_benefits_meal_voucher' as feature_name,
+        count(distinct case when icfd.feature_name = 'eor_benefits_meal_voucher' then icfd.contract_id end)
+            as count_eor_contracts_w_meal_voucher_benefit,
+        max(acc.eor_contracts_active) as eor_contracts_active
+    from active_contract_counts as acc
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                acc.date = icfd.date
+                and acc.organization_id = icfd.organization_id
+                and icfd.feature_name = 'eor_benefits_meal_voucher'
+    where acc.eor_contracts_active > 0
+    group by 1, 2, 3, 4
+),
+
+eor__eor_benefits_meal_voucher_cte2 as ( -- final calculation for EOR meal_voucher Benefit Feature metrics
+    select
+        date,
+        organization_id,
+        feature_category,
+        feature_name,
+        'eor_contracts_w_meal_voucher_benefit' as input_metric_1_name,
+        'eor_contracts_active' as input_metric_2_name,
+        'pct_active_eor_contracts_w_meal_voucher_benefit' as output_metric_name,
+        count_eor_contracts_w_meal_voucher_benefit as input_metric_1,
+        eor_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .30 then 'early_adoption'
+            when output_metric >= .30 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from eor__eor_benefits_meal_voucher_cte1
+),
+
+eor__eor_benefits_mental_health_cte1 as ( -- initial aggregation for EOR mental_health Benefit Feature metrics
+    select
+        acc.date,
+        acc.organization_id::string as organization_id,
+        'eor' as feature_category,
+        'eor_benefits_mental_health' as feature_name,
+        count(distinct case when icfd.feature_name = 'eor_benefits_mental_health' then icfd.contract_id end)
+            as count_eor_contracts_w_mental_health_benefit,
+        max(acc.eor_contracts_active) as eor_contracts_active
+    from active_contract_counts as acc
+        left join {{ ref('int_contract_features_daily') }} as icfd
+            on
+                acc.date = icfd.date
+                and acc.organization_id = icfd.organization_id
+                and icfd.feature_name = 'eor_benefits_mental_health'
+    where acc.eor_contracts_active > 0
+    group by 1, 2, 3, 4
+),
+
+eor__eor_benefits_mental_health_cte2 as ( -- final calculation for EOR mental_health Benefit Feature metrics
+    select
+        date,
+        organization_id,
+        feature_category,
+        feature_name,
+        'eor_contracts_w_mental_health_benefit' as input_metric_1_name,
+        'eor_contracts_active' as input_metric_2_name,
+        'pct_active_eor_contracts_w_mental_health_benefit' as output_metric_name,
+        count_eor_contracts_w_mental_health_benefit as input_metric_1,
+        eor_contracts_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when output_metric != 0 and output_metric < .30 then 'early_adoption'
+            when output_metric >= .30 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+
+    from eor__eor_benefits_mental_health_cte1
+),
+
 eor__eor_early_invoicing__cte as ( -- final calculation for EOR Early Invoicing Feature metrics
     select
         cc.reporting_date as date,
@@ -2137,6 +2340,31 @@ feature_metric_union as (
 
     select *
     from peo__peo_autopayroll_cte1
+
+    union all
+
+    select *
+    from eor__eor_benefits_healthcare_cte2
+
+    union all
+
+    select *
+    from eor__eor_benefits_life_insurance_cte2
+
+    union all
+
+    select *
+    from eor__eor_benefits_pension_cte2
+
+    union all
+
+    select *
+    from eor__eor_benefits_meal_voucher_cte2
+
+    union all
+
+    select *
+    from eor__eor_benefits_mental_health_cte2
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte

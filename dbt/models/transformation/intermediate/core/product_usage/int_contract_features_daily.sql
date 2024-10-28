@@ -56,6 +56,96 @@ eor_benefits__is_enrolled_in_benefits as ( -- CTE for the is_enrolled_in_benefit
     group by all
 ),
 
+eor_benefits__is_enrolled_in_benefit_healthcare as ( -- CTE for the is_enrolled_in_benefit_healthcare metric
+    select
+        min(start_at::date) as start_date,
+        max(coalesce(end_at::date, current_date)) as end_date,
+        contract_id,
+        'eor' as feature_category,
+        'eor_benefits_healthcare' as feature_name,
+        'is_enrolled_in_benefit_healthcare' as metric_name,
+        1::integer as metric_result
+    from {{ ref('int_ba_benefits') }}
+    where
+        status = 'ENROLLED'
+        and deleted_at is null
+        and contract_type = 'EOR' -- this metric is only for EOR benefits
+        and benefit_type = 'HEALTHCARE'
+    group by all
+),
+
+eor_benefits__is_enrolled_in_benefit_life_insurance as ( -- CTE for the is_enrolled_in_benefit_life_insurance metric
+    select
+        min(start_at::date) as start_date,
+        max(coalesce(end_at::date, current_date)) as end_date,
+        contract_id,
+        'eor' as feature_category,
+        'eor_benefits_life_insurance' as feature_name,
+        'is_enrolled_in_benefit_life_insurance' as metric_name,
+        1::integer as metric_result
+    from {{ ref('int_ba_benefits') }}
+    where
+        status = 'ENROLLED'
+        and deleted_at is null
+        and contract_type = 'EOR' -- this metric is only for EOR benefits
+        and benefit_type = 'LIFE_INSURANCE'
+    group by all
+),
+
+eor_benefits__is_enrolled_in_benefit_pension as ( -- CTE for the is_enrolled_in_benefit_pension metric
+    select
+        min(start_at::date) as start_date,
+        max(coalesce(end_at::date, current_date)) as end_date,
+        contract_id,
+        'eor' as feature_category,
+        'eor_benefits_pension' as feature_name,
+        'is_enrolled_in_benefit_pension' as metric_name,
+        1::integer as metric_result
+    from {{ ref('int_ba_benefits') }}
+    where
+        status = 'ENROLLED'
+        and deleted_at is null
+        and contract_type = 'EOR' -- this metric is only for EOR benefits
+        and benefit_type = 'PENSION'
+    group by all
+),
+
+eor_benefits__is_enrolled_in_benefit_meal_voucher as ( -- CTE for the is_enrolled_in_benefit_meal_voucher metric
+    select
+        min(start_at::date) as start_date,
+        max(coalesce(end_at::date, current_date)) as end_date,
+        contract_id,
+        'eor' as feature_category,
+        'eor_benefits_meal_voucher' as feature_name,
+        'is_enrolled_in_benefit_meal_voucher' as metric_name,
+        1::integer as metric_result
+    from {{ ref('int_ba_benefits') }}
+    where
+        status = 'ENROLLED'
+        and deleted_at is null
+        and contract_type = 'EOR' -- this metric is only for EOR benefits
+        and benefit_type = 'MEAL_VOUCHER'
+    group by all
+),
+
+eor_benefits__is_enrolled_in_benefit_mental_health as ( -- CTE for the is_enrolled_in_benefit_mental_health metric
+    select
+        min(start_at::date) as start_date,
+        max(coalesce(end_at::date, current_date)) as end_date,
+        contract_id,
+        'eor' as feature_category,
+        'eor_benefits_mental_health' as feature_name,
+        'is_enrolled_in_benefit_mental_health' as metric_name,
+        1::integer as metric_result
+    from {{ ref('int_ba_benefits') }}
+    where
+        status = 'ENROLLED'
+        and deleted_at is null
+        and contract_type = 'EOR' -- this metric is only for EOR benefits
+        and benefit_type = 'MENTAL_HEALTH'
+    group by all
+),
+
 contracts_provided_equipment__count_provided_equipments as ( -- CTE for the count_provided_equipments metric.
     select
         min(equipment_usage_created_at::date) as start_date,
@@ -233,6 +323,31 @@ contract_feature_union as ( -- Union all contract feature CTE's into one table
 
     select *
     from gp_expenses__count_expenses
+
+    union all
+
+    select *
+    from eor_benefits__is_enrolled_in_benefit_healthcare
+
+    union all
+
+    select *
+    from eor_benefits__is_enrolled_in_benefit_life_insurance
+
+    union all
+
+    select *
+    from eor_benefits__is_enrolled_in_benefit_pension
+
+    union all
+
+    select *
+    from eor_benefits__is_enrolled_in_benefit_meal_voucher
+
+    union all
+
+    select *
+    from eor_benefits__is_enrolled_in_benefit_mental_health
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
