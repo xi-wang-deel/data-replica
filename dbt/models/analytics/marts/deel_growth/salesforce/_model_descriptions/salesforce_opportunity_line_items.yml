@@ -122,3 +122,15 @@ models:
       - name: opportunity_type_gtm
         description: |
           {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }}
+
+      - name: dcr_fee_percent
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__dcr_fee_percent") }}
+
+      - name: dcr_fee_type
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__dcr_fee_type") }}
+
+      - name: ic_contract_type
+        description: |
+          {{ doc("stg_salesforce_deel_quote_line_items__ic_contract_type") }}

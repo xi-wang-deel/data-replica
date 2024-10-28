@@ -10,6 +10,10 @@ with line_items as (
     select * from {{ ref('stg_salesforce_deel__opportunity_line_items') }}
 ),
 
+quote_line_items as (
+    select * from {{ ref('stg_salesforce_deel__quote_line_items') }}
+),
+
 product_codes as (
     select
         product_code,
@@ -110,6 +114,9 @@ final as (
         line_items.discount,
         line_items.order_form_minimum_payment,
         line_items.order_form_duration,
+        quote_line_items.dcr_fee_percent,
+        quote_line_items.dcr_fee_type,
+        quote_line_items.ic_contract_type,
 
         -- Booleans
         rank() over (
@@ -147,6 +154,8 @@ final as (
             on line_items.line_item_id = opportunity_types_gtm.line_item_id
         left join opportunity_owner
             on opportunities.opportunity_owner_id = opportunity_owner.user_id
+        left join quote_line_items
+            on line_items.line_item_id = quote_line_items.opportunity_line_item_id
 )
 
 select * from final
