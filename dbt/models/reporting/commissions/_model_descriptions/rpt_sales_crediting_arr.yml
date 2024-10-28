@@ -16,7 +16,6 @@ models:
         data_tests:
           - unique
 
-    columns:
       - name: uid
         description: |
             {{ doc("rpt_sales_crediting_arr__uid") }}
