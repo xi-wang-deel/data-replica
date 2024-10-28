@@ -408,6 +408,21 @@ explore: gainsight_success_plan_history {
   }
 }
 
+explore: paygroup_cases {
+  label: "Paygroup Implementation Cases"
+  view_label: "Paygroup Cases"
+}
+
+explore: payspace_managed_payroll {
+  label: "Payspace Managed Payroll Cases"
+  view_label: "Payspace Managed Payroll Cases"
+}
+
+explore: payspace_professional_services {
+  label: "Payspace Professional Services Cases"
+  view_label: "Payspace Professional Services Cases"
+}
+
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
 }
