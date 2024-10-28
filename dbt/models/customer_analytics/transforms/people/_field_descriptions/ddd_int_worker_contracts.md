@@ -57,3 +57,7 @@ Date in which the contract was first on the Deel platform
 {% docs ddd_int_worker_contracts__termination_end_date %}
 Contract's final termination date
 {% enddocs %}
+
+{% docs ddd_int_worker_contracts__is_contract_active %}
+Boolean indicating whether or not contract is currently active, i.e. the contract has started and has not yet ended.
+{% enddocs %}

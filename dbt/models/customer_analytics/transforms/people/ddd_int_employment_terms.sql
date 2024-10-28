@@ -523,7 +523,6 @@ employment_term_base as (
         end_date,
         min(employment_term_effective_date) as effective_from
     from employment_terms_consolidated
-    where employment_term_effective_date <= current_date
     group by all
     qualify row_number() over (partition by contract_id, effective_from order by is_active_employment_term desc) = 1
 ),
@@ -574,10 +573,12 @@ final as (
         base.end_date,
         base.effective_from,
         case
-            when base.is_active_employment_term then current_date
+            when base.is_active_employment_term then greatest(current_date, base.effective_from)
             else
-                coalesce(lag(base.effective_from) over (partition by base.contract_id order by base.effective_from desc), current_date)
-                - interval '1 day'
+                coalesce(
+                    lag(base.effective_from) over (partition by base.contract_id order by base.effective_from desc) - interval '1 day',
+                    greatest(current_date, base.effective_from)
+                )
         end as effective_to
     from employment_term_base as base
         left join hris_profiles as hp

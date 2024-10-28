@@ -144,13 +144,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
         c.annualized_compensation_estimated,
 
         -- Work
-        coalesce(
-            hp.start_date < current_date
-            and (
-                coalesce(c.termination_end_date, c.end_date) is null
-                or coalesce(c.termination_end_date, c.end_date) >= current_date
-            ), false
-        ) as is_worker_active,
+        c.is_contract_active as is_worker_active,
         case
             when hp.start_date > current_date or hp.start_date is null then 0
             when c.termination_end_date is null or c.termination_end_date > current_date then datediff(day, hp.start_date, current_date)
@@ -174,7 +168,7 @@ final as ( -- Get all HRIS employments for Deel HRIS Profiles + add additional a
             on c.contractor_profile_id = p.profile_id
         left join {{ ref('stg_deel_public__addresses') }} as a
             on hp.address_id = a.address_id
-    qualify row_number() over (partition by hp.hris_profile_id order by c.is_primary_employment desc, c.created_at desc) = 1
+    qualify row_number() over (partition by hp.hris_profile_id order by c.is_primary_employment desc nulls last, c.created_at desc) = 1
 )
 
 select *

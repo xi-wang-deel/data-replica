@@ -28,7 +28,7 @@ with contracts as (
         c.team_id,
         org.organization_id,
         org.organization_uuid,
-        c.client_legal_entity_id,
+        coalesce(shield_agreements.client_legal_entity_id, c.client_legal_entity_id) as client_legal_entity_id,
         c.contract_type_main,
         c.status,
         he.worker_status,
@@ -75,6 +75,11 @@ with contracts as (
                 and he.is_active_employment_term
         left join {{ ref('ddd_int_terminations') }} as ct
             on c.contract_id = ct.contract_id
+        left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
+            on c.contract_id = shield_contracts.contract_id
+        left join {{ ref('stg_deel_public__shield_agreements') }} as shield_agreements
+            on shield_contracts.shield_agreement_datum_id = shield_agreements.shield_agreement_id
+    where c.contract_type_main is not null -- Also removes Employee contracts so as not to double EOR contracts
 
 ),
 
@@ -119,7 +124,7 @@ eor_milestones as (
     from contracts as c
         inner join {{ ref('stg_deel_public__eor_contracts') }} as bec
             on c.contract_id = bec.contract_id
-        left join contracts as empc
+        left join {{ ref('stg_deel_public__contract') }} as empc
             on bec.employee_contract_id = empc.contract_id
         left join {{ ref('stg_deel_public_eor__eor_sow') }} as es
             on
@@ -286,6 +291,7 @@ final as (
         c.compensation_scale,
         c.compensation_rate,
         c.annualized_compensation_estimated,
+        c.status = 'in_progress' and current_date between m.first_work_date and coalesce(m.end_date, current_date) as is_contract_active,
         m.first_work_date,
         m.on_deel_at,
         m.termination_end_date,
