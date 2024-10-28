@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_lifecycle_marketing_conversions
+    config:
+      group: marketing
+    description: |
+      This model stores conversions from lifecycle marketing efforts.
+      It is designed to be joined with the lifecycle marketing performance data later to calculate ROI.
+    columns:
+      - name: date_campaign_id
+        data_tests:
+          - unique
+          - not_null

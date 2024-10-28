@@ -11,6 +11,9 @@ models:
 
     columns:
       - name: braze_performance_unique_key
+        data_tests:
+          - unique
+          - not_null
         description: |
           {{ doc('braze_performance__braze_performance_unique_key') }}
 
@@ -82,3 +85,6 @@ models:
         description: |
           {{ doc('braze_performance__banner_dismissals') }}
 
+      - name: num_sales_qualified
+        description: |
+          {{ doc('braze_performance__num_sales_qualified') }}
