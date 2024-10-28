@@ -343,6 +343,61 @@ view: rpt_payroll_quality_by_contract {
     description: "TRUE if the g2n report has at least one blocking error"
   }
 
+  dimension: was_payroll_submission_late_more_than_2days {
+    type: yesno
+    sql: ${TABLE}.was_payroll_submission_late_more_than_2days ;;
+    description: "TRUE if the client payroll submission was later than 2 days compared to the expected submission date on the calendar"
+  }
+
+  dimension: has_payslip_published_ontime {
+    type: yesno
+    sql: ${TABLE}.has_payslip_published_ontime ;;
+    description: "Boolean flag indicates if the contract has payslips published ontime"
+  }
+
+  dimension: has_payslip_reuploaded_after_publishing_date {
+    type: yesno
+    sql: ${TABLE}.has_payslip_reuploaded_after_publishing_date ;;
+    description: "TRUE if the contract in that cycle has any payslip reuploaded after the expected publishing date"
+  }
+
+  dimension: has_payslip_deleted {
+    type: yesno
+    sql: ${TABLE}.has_payslip_deleted ;;
+    description: "TRUE if the contract in that cycle has any payslip deleted"
+  }
+
+  dimension: has_single_g2n_uploaded {
+    type: yesno
+    sql: ${TABLE}.has_single_g2n_uploaded ;;
+    description: "TRUE if the cycle only has one g2n report uploaded"
+  }
+
+  dimension: has_single_liability_uploaded {
+    type: yesno
+    sql: ${TABLE}.has_single_liability_uploaded ;;
+    description: "TRUE if the cycle only has one liability report uploaded"
+  }
+
+  dimension: was_rejected_by_client {
+    type: yesno
+    sql: ${TABLE}.was_rejected_by_client ;;
+    description: "TRUE if the cycle has any rejection from a client user"
+  }
+
+  dimension: was_payroll_reverted {
+    type: yesno
+    sql: ${TABLE}.was_payroll_reverted ;;
+    description: "TRUE if the cycle has any payroll revert timestamp"
+  }
+
+  dimension: was_payment_ontime {
+    type: yesno
+    sql: ${TABLE}.was_payment_ontime ;;
+    description: "Boolean flag indicates if the contract gets their payment ontime"
+  }
+
+
   dimension_group: last_request_created {
     type: time
     timeframes: [
@@ -388,18 +443,6 @@ view: rpt_payroll_quality_by_contract {
     description: "Last date when the payout request was considered concluded."
   }
 
-  dimension: is_payslip_published_on_time {
-    type: yesno
-    sql: ${TABLE}.is_payslip_published_on_time ;;
-    description: "TRUE if the payslip on time (in the expected day) or early (before the expected day)"
-  }
-
-  dimension: has_payslip_published_ontime {
-    type: yesno
-    sql: ${TABLE}.has_payslip_published_ontime ;;
-    description: "Boolean flag indicates if the contract has payslips published ontime"
-  }
-
   dimension: has_g2n_generated_after_payroll_published {
     type: yesno
     sql: ${TABLE}.has_g2n_generated_after_payroll_published ;;
@@ -418,20 +461,21 @@ view: rpt_payroll_quality_by_contract {
     description: "Whether the payroll cycle was rejected"
   }
 
-  dimension: was_payment_ontime {
-    type: yesno
-    sql: ${TABLE}.was_payment_ontime ;;
-    description: "Boolean flag indicates if the contract gets their payment ontime"
-  }
-
   dimension: has_customer_contact {
     type: yesno
     sql: ${TABLE}.has_customer_contact ;;
     description: "Boolean field indicates whether the client sent messages about this contract"
   }
 
-  dimension: cycle_start_date {
-    type: date
+  dimension_group: cycle_start {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.cycle_start_date ;;
     description: "Cycle start date. It represents the payroll cycle first day of work to consider for liabilities calculations (salary, wages and other liabilities)"
   }
@@ -451,8 +495,15 @@ view: rpt_payroll_quality_by_contract {
     description: "Payroll event lock date. Once the lock date is reached, no further adjustments or changes can be made to the data for that specific payroll cycle."
   }
 
-  dimension: cycle_end_date {
-    type: date
+  dimension_group: cycle_end {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.cycle_end_date ;;
     description: "Cycle end date. It represents the payroll cycle last day of work to consider for liabilities calculations (salary, wages and other liabilities)"
   }
@@ -612,6 +663,64 @@ view: rpt_payroll_quality_by_contract {
     description: ""
   }
 
+  dimension: contract_payroll_quality_v2 {
+    type: string
+    sql: ${TABLE}.contract_payroll_quality_v2 ;;
+    description: "This is a work in progress of payroll quality by contract, will replace the current payroll quality framework once it is finalized"
+  }
+
+  dimension: payroll_external_timeliness {
+    type: string
+    sql: ${TABLE}.payroll_external_timeliness ;;
+    description: "This describe the payroll external timeliness which is a part of v2 payroll quality by contract"
+  }
+
+  dimension: payroll_accuracy {
+    type: string
+    sql: ${TABLE}.payroll_accuracy ;;
+    description: "This describe the payroll accuracy of the cycle which is a part of v2 payroll quality by contract"
+  }
+
+  measure: count_payroll_cycles_drilldown {
+    type: count_distinct
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with drill down on contract level"
+    drill_fields: [detail*]
+
+  }
+
+  measure: count_payroll_cycles {
+    type: count_distinct
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles"
+    drill_fields: [
+      payroll_event_id,
+      payroll_legal_entity_id,
+      payroll_legal_entity_name,
+      cycle_start_date,
+      cycle_end_date,
+      experience_type,
+      payroll_event_type,
+      derived_payroll_quality_by_cycle_v2.payroll_cycle_quality
+    ]
+  }
+
+  set: detail {
+    fields: [
+      payroll_event_id,
+      payroll_legal_entity_id,
+      payroll_legal_entity_name,
+      cycle_start_date,
+      cycle_end_date,
+      experience_type,
+      payroll_event_type,
+      contract_oid,
+      net_pay,
+      payroll_external_timeliness,
+      payroll_accuracy,
+      contract_payroll_quality_v2
+    ]
+  }
 
 #}
 

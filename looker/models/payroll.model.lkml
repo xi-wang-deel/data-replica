@@ -52,6 +52,8 @@ include: "../views/reporting/rpt_payroll_efficiency_detail.view.lkml"
 include: "../views/reporting/rpt_payroll_gp_scorecard.view.lkml"
 include: "../views/reporting/rpt_payroll_quality_by_contract.view.lkml"
 include: "../views/reporting/rpt_pcc_by_payroll_cycle.view.lkml"
+include: "../views/reporting/rpt_pcc_by_payroll_cycle.view.lkml"
+include: "../views/reporting/derived_payroll_quality_by_cycle_v2.view.lkml"
 
 include: "../views/dbt_simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
 
@@ -1802,4 +1804,31 @@ explore: dim_payroll_employments {
   label: "Employments"
   view_label: "» Employments"
   description: "This explore stores the current state of allpayroll employments (GP, PEO and EOR) at the level of employment granularity"
+}
+
+explore: rpt_payroll_quality_by_contract {
+  label: "Payroll Quality V2 - By Contract"
+  view_label: "» Payroll Quality V2 - By Contract"
+  description: "V2 framework to assess the quality of payroll processing by each contract in a payroll cycle"
+
+  join: derived_payroll_quality_by_cycle_v2 {
+    view_label: "V2 Payroll Quality by Cycle"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_quality_by_contract.payroll_event_id} = ${derived_payroll_quality_by_cycle_v2.payroll_event_id} ;;
+  }
+
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_quality_by_contract.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join:  fact_payroll_cycles{
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_payroll_quality_by_contract.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
 }

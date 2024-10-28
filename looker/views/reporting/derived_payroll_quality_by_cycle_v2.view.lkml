@@ -1,0 +1,89 @@
+view: derived_payroll_quality_by_cycle_v2 {
+    derived_table: {
+      sql: with quality_pct as
+              (
+              select payroll_event_id,
+                     contract_payroll_quality_v2,
+                     count(distinct contract_oid) as count_contracts,
+                     count(distinct contract_oid)/ sum(count_contracts) OVER (partition by payroll_event_id ) as quality_pct
+
+              from ANALYTICS.dbt_payroll.rpt_payroll_quality_by_contract
+              where net_pay > 0 and net_pay is not null
+              group by 1,2
+              order by payroll_event_id
+              )
+
+              select payroll_event_id,
+                     contract_payroll_quality_v2 as payroll_cycle_quality
+              from quality_pct
+              qualify row_number() over (partition by payroll_event_id order by quality_pct desc) = 1 ;;
+    }
+
+    dimension: payroll_event_id {
+      type: string
+      sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
+    }
+
+    dimension: payroll_cycle_quality {
+      type: string
+      sql: ${TABLE}."PAYROLL_CYCLE_QUALITY" ;;
+    }
+
+  measure: count_cycles {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+    description: "Count distinct payroll cycles"
+  }
+
+
+  measure: count_perfect_cycles {
+    type: count_distinct
+    filters: [payroll_cycle_quality: "perfect"]
+    sql: ${payroll_event_id} ;;
+    description: "Count of perfect cycles: accurate, on-time, w/o customer contact"
+    group_label: "Payroll Quality Metrics"
+  }
+
+  measure: count_bad_cycles {
+    type: count_distinct
+    filters: [payroll_cycle_quality: "bad"]
+    sql: ${payroll_event_id} ;;
+    description: "Distinct count of bad cycles"
+    group_label: "Payroll Quality Metrics"
+  }
+
+  measure: count_satisfactory_cycles {
+    type: count_distinct
+    filters: [payroll_cycle_quality: "satisfactory"]
+    sql: ${payroll_event_id} ;;
+    description: "Distinct count of satisfactory cycles"
+    group_label: "Payroll Quality Metrics"
+  }
+
+
+  measure: pct_cycles_perfect {
+    type: number
+    sql: ${count_perfect_cycles} / nullif(${count_cycles}, 0) ;;
+    value_format_name: percent_2
+    group_label: "Payroll Quality Metrics"
+    description: "Percentage of perfect cycles out of all cycles"
+  }
+
+  measure: pct_cycles_bad{
+    type: number
+    sql: ${count_bad_cycles} / nullif(${count_cycles}, 0) ;;
+    value_format_name: percent_2
+    group_label: "Payroll Quality Metrics"
+    description: "Percentage of bad cycles out of all cycles"
+  }
+
+  measure: pct_cycles_satisfactory{
+    type: number
+    sql: ${count_satisfactory_cycles} / nullif(${count_cycles}, 0) ;;
+    value_format_name: percent_2
+    group_label: "Payroll Quality Metrics"
+    description: "Percentage of satisfactory cycles out of all cycles"
+  }
+
+
+  }
