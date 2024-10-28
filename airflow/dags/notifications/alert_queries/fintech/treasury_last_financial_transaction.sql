@@ -13,7 +13,7 @@ select
         max(convert_timezone('UTC', t.created_at)),
         convert_timezone('UTC', current_timestamp())
     ) AS hours_since_last_tx,
-    'D0609HCTDKJ' as slack_user_id --@Alejandra Gimenez
+    'U02HHDSJC2V' as slack_user_id --@Alejandra Gimenez
 
 from analytics.treasury.fact_treasury_transactions as t
     inner join analytics.treasury.dim_treasury_account as a

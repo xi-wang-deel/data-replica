@@ -10,7 +10,7 @@ select
     count(distinct t.financial_transaction_id) as count_transactions,
     count(distinct iff(r.is_reconciled = false, t.financial_transaction_id, null)) as count_unreconciled_transactions,
     round(count_unreconciled_transactions / count_transactions, 3) as pct_unreconciled,
-    'D0609HCTDKJ' as slack_user_id --@Alejandra Gimenez
+    'U02HHDSJC2V' as slack_user_id --@Alejandra Gimenez
 
 from analytics.treasury.fact_treasury_transactions as t
     left join analytics.treasury.fact_treasury_reconciliations as r
