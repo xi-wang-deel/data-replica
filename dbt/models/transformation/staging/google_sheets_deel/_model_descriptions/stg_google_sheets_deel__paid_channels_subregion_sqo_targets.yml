@@ -1,0 +1,31 @@
+version: 2
+
+models:
+  - name: stg_google_sheets_deel__paid_channels_subregion_sqo_targets
+    config:
+      group: marketing
+    description: |
+      
+      Ingestion of SQO targets by subregion data from
+      - sheet: https://docs.google.com/spreadsheets/d/1z9Ul7Ehnz_QvR0-BuJwAEC5PuSHr3evPG7E3TxjMAOM/edit?gid=1030296837#gid=1030296837
+      - tab: Targets: Sub-Region, Month
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_subregion_sqo_targets__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: target_month
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_subregion_sqo_targets__target_month") }}
+
+      - name: subregion
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_subregion_sqo_targets__subregion") }}
+
+      - name: sqo_target
+        description: |
+          {{ doc("google_sheets_deel_paid_channels_subregion_sqo_targets__sqo_target") }}
