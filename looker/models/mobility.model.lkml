@@ -303,10 +303,10 @@ explore:  deel_mobility_visa_applicants {
 
   join: document_types {
     from: dim_mobility_document_types
-    view_label: "MBP Document Types"
+    view_label: "MBP Visa Types"
     type: full_outer
     relationship: many_to_one
-    sql_on: ${immigration_wallets.document_type_id} = ${document_types.document_type_id};;
+    sql_on: ${cases.document_type_id} = ${document_types.document_type_id};;
   }
 
   join: mobility_invoicing_by_type {

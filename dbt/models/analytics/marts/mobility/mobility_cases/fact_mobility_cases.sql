@@ -10,7 +10,16 @@
   )
 }}
 
-with final as (
+with last_document as (
+-- we get the last document type id for every case
+    select
+        case_id,
+        document_type_id
+    from {{ ref('stg_deel_mobility__immigration_wallet_versions') }}
+    qualify row_number() over (partition by case_id order by created_at desc) = 1
+),
+
+final as (
     select
         -- ids
         cases.case_id,
@@ -21,7 +30,7 @@ with final as (
         cases.updated_by_id,
         cases.created_by_id,
         -- new name for object visa/wav/via -> document
-        cases.visa_type_id as document_type_id,
+        coalesce(last_document.document_type_id, cases.visa_type_id) as document_type_id,
         cases.draft_contract_oid,
         cases.old_process_id,
 
@@ -69,6 +78,8 @@ with final as (
             on cases.new_case_id = new_cases.case_id
         left join {{ ref('stg_deel_mobility__case_types') }} as new_case_types
             on new_cases.case_type_id = new_case_types.case_type_id
+        left join last_document
+            on cases.case_id = last_document.case_id
 
 )
 

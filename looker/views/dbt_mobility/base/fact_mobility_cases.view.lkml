@@ -83,6 +83,12 @@ view: fact_mobility_cases {
     description: "Id of the draft contract used for the standalone visa"
   }
 
+  dimension: document_type_id {
+    type: string
+    sql: ${TABLE}.document_type_id ;;
+    description: "Unique ID for the visa type of the case, includes both immigration wallets and case visa type"
+  }
+
   dimension: status {
     type: string
     sql: ${TABLE}.status ;;
