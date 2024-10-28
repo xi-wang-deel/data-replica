@@ -217,7 +217,7 @@ custom_fields as ( -- CTE to get custom field data
         max(case when f.custom_field_id = 312076 then cf.value end) as original_start_date,
         max(case when f.custom_field_id = 329497 then cf.value end) as visa_type,
         max(case when f.custom_field_id = 329498 then cf.value end) as visa_expiration_date,
-        max(case when f.custom_field_id = 329495 then cf.value end) as is_on_visa,
+        max(case when f.custom_field_id = 329495 then cf.value end)::boolean as is_on_visa,
         max(case when f.custom_field_id = 329496 then cf.value end) as is_sponsored_by_deel
 
     from {{ ref('stg_deel_public__hris_profile_custom_fields') }} as cf
@@ -566,6 +566,22 @@ hris_address as ( -- CTE to bring information about Deelers' addresses
     qualify row_number() over (partition by hpa.hris_profile_id order by hpa.created_at desc) = 1 -- gets the most recent address entry
 ),
 
+immigration_wallet as ( -- CTE to get additional visa data from immigration wallets
+    select
+        cd.contract_oid,
+        cd.expiry_date as visa_expiration_date,
+        coalesce(lower(cd.sponsored_by) = 'deel', false) as is_sponsored_by_deel,
+        d.document_type_name as visa_type,
+        true as is_on_visa
+    from {{ ref('fact_mobility_contract_documents') }} as cd
+        left join {{ ref('stg_deel_mobility__document_types') }} as d
+            on cd.document_type_id = d.document_type_id
+    where
+        cd.contract_oid in (
+            select distinct contract_oid from hris_employees
+        )
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['he.worker_id','he.contract_oid','et.employment_terms_id','et.work_statement_id'] ) }} as unique_key,
@@ -734,10 +750,10 @@ final as (
         cf.is_hybrid,
         cf.dietary_restrictions,
         cf.language,
-        cf.visa_type,
-        cf.visa_expiration_date,
-        cf.is_on_visa,
-        cf.is_sponsored_by_deel,
+        coalesce(cf.visa_type, iw.visa_type) as visa_type,
+        coalesce(cf.visa_expiration_date, iw.visa_expiration_date) as visa_expiration_date,
+        coalesce(cf.is_on_visa, iw.is_on_visa, false) as is_on_visa,
+        coalesce(cf.is_sponsored_by_deel, iw.is_sponsored_by_deel)::boolean as is_sponsored_by_deel,
 
         -- PTO Log Fields from Deel Time Off Plugin in Slack
         daily_pto_logs.min_pto_date_last_4_weeks,
@@ -842,6 +858,8 @@ final as (
             on ha.country = co.country_code
         left join nationalities as n
             on he.hris_profile_id = n.hris_profile_id
+        left join immigration_wallet as iw
+            on he.contract_oid = iw.contract_oid
 
     where he.contract_status not in ('user_cancelled', 'cancelled', 'rejected')
     qualify
