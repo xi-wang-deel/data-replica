@@ -139,12 +139,24 @@ with final as (
         end as annualized_compensation_estimated,
         case
             when organization_id = '3536' then null
+            else lag(annualized_compensation_estimated, 365, null) over (partition by contract_id order by date)
+        end as annualized_compensation_estimated_365d_ago,
+        case
+            when organization_id = '3536' then null
             else annualized_compensation_estimated_usd
         end as annualized_compensation_estimated_usd,
         case
             when organization_id = '3536' then null
+            else lag(annualized_compensation_estimated_usd, 365, null) over (partition by contract_id order by date)
+        end as annualized_compensation_estimated_usd_365d_ago,
+        case
+            when organization_id = '3536' then null
             else annualized_earnings
         end as annualized_earnings,
+        case
+            when organization_id = '3536' then null
+            else lag(annualized_earnings, 365, null) over (partition by contract_id order by date)
+        end as annualized_earnings_365d_ago,
         case
             when organization_id = '3536' then null
             else annualized_earnings_usd

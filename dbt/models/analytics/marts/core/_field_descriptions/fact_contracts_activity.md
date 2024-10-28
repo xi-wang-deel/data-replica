@@ -43,3 +43,19 @@ Start date of the employee/contractor
 {% docs fact_contracts_activity__compensation_scale %}
 Contract compensation scale
 {% enddocs %}
+
+{% docs fact_contracts_activity__annualized_compensation_estimated_365d_ago %}
+The compensation of a contract 365 days ago (if contracts was active then). Used to calculate compensation growth over time.
+{% enddocs %}
+
+{% docs fact_contracts_activity__annualized_compensation_estimated_usd_365d_ago %}
+The usd compensation of a contract 365 days ago (if contracts was active then). Used to calculate compensation growth over time.
+{% enddocs %}
+
+{% docs fact_contracts_activity__annualized_earnings_365d_ago %}
+The earnings of a contract 365 days ago (if contracts was active then). Used to calculate earnings growth over time.
+{% enddocs %}
+
+{% docs fact_contracts_activity__annualized_earnings_usd_365d_ago %}
+The usd earnings  of a contract 365 days ago (if contracts was active then). Used to calculate earning growth over time.
+{% enddocs %}
