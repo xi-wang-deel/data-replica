@@ -4,7 +4,8 @@
     materialized = "table",
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payments',
-    tags = ['sheets_payments', 'sheets']
+    tags = ['sheets_payments', 'sheets'],
+    enabled = false
 ) }}
 
 select
