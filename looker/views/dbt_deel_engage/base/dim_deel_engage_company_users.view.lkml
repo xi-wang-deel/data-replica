@@ -1,7 +1,7 @@
 view: dim_deel_engage_company_users {
   sql_table_name:
    -- if dev -- dev_analytics.engage.dim_deel_engage_company_users
-   -- if prod -- analytics.engage.dim_engage_company_users
+   -- if prod -- analytics.engage.dim_deel_engage_company_users
    ;;
 
 ##################
