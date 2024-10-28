@@ -8,9 +8,9 @@ models:
       Paid keyword search data from Google and Bing, showing paid marketing kpis on a keyword, campaign, date level.
 
     columns:
-      - name: unique_key
+      - name: date_campaign_keyword
         description: |
-          {{ doc("marketing_deel_paid_search_keywords__unique_key") }}
+          {{ doc("marketing_deel_paid_search_keywords__date_campaign_keyword") }}
         data_tests:
           - unique
           - not_null
@@ -58,3 +58,31 @@ models:
       - name: num_clicks
         description: |
           {{ doc("marketing_deel_paid_search_keywords__num_clicks") }}
+
+      - name: num_platform_engagements
+        description: |
+          {{ doc("stg_paid_platforms__num_platform_engagements") }}
+
+      - name: num_platform_form_submissions
+        description: |
+          {{ doc("stg_paid_platforms__num_platform_form_submissions") }}
+
+      - name: num_prospects
+        description: |
+          {{ doc("marketing_deel_paid_marketing_performance__num_prospects") }}
+
+      - name: num_marketing_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__marketing_qualified") }}
+
+      - name: num_sales_working
+        description: |
+          {{ doc("deel_marketing_int_attribution_prospects__sales_working") }}
+
+      - name: num_sales_qualified
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
+
+      - name: num_closed_won
+        description: |
+          {{ doc("deel_marketing_int_attribution_opportunities__closed_won") }}

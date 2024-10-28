@@ -33,7 +33,7 @@ bing_paid_keyword_data as (
         'paid-search' as utm_medium,
         'bing' as utm_source,
         bdp.campaign_id,
-        bkh.keyword,
+        lower(bkh.keyword) as keyword,
         sum(bdp.cost) as cost,
         sum(bdp.num_impressions) as num_impressions,
         sum(bdp.num_clicks) as num_clicks
@@ -51,7 +51,7 @@ google_paid_keyword_data as (
         'paid-search' as utm_medium,
         'google' as utm_source,
         campaign_id,
-        keyword,
+        lower(keyword) as keyword,
         sum(cost) as cost,
         sum(num_impressions) as num_impressions,
         sum(num_clicks) as num_clicks
@@ -67,7 +67,7 @@ keyword_data_complete as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['kdc.traffic_date','kdc.utm_source','kdc.campaign_id','kdc.keyword']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['kdc.traffic_date','kdc.utm_source','kdc.campaign_id','kdc.keyword']) }} as date_campaign_keyword,
         kdc.traffic_date,
         kdc.utm_medium,
         kdc.utm_source,

@@ -1,5 +1,5 @@
 # paid_search_keywords
-{% docs marketing_deel_paid_search_keywords__unique_key %}
+{% docs marketing_deel_paid_search_keywords__date_campaign_keyword %}
 Primary key for the model, consisting of: date, utm_source, campaign_id, keyword
 {% enddocs %}
 

@@ -9,9 +9,9 @@ models:
       Intermediate model for paid keyword search data from Google and Bing, showing paid marketing kpis on a keyword, campaign, date level.
 
     columns:
-      - name: unique_key
+      - name: date_campaign_keyword
         description: |
-          {{ doc("marketing_deel_paid_search_keywords__unique_key") }}
+          {{ doc("marketing_deel_paid_search_keywords__date_campaign_keyword") }}
         data_tests:
           - unique
           - not_null
