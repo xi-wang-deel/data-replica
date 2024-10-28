@@ -132,6 +132,12 @@ view: fact_integrations {
     description: "Flag whether integration was synced an invoice within first week since it was created."
   }
 
+  dimension: is_invoice_synced_within_first_month_since_created {
+    type: yesno
+    sql: ${TABLE}.is_invoice_synced_within_first_month_since_created ;;
+    description: "Flag whether integration was synced an invoice within first month since it was created."
+  }
+
   dimension_group: integration_created_at {
     type: time
     timeframes: [
