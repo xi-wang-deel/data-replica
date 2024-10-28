@@ -32,21 +32,25 @@ view: rpt_deposit_reconciliations {
   }
 
   dimension: invoice_id {
-    type: number
+    type: string
     group_label: " IDs"
     sql: ${TABLE}.invoice_id ;;
     description: "Id of the invoice"
+    link: {
+      label: "View Invoice in Admin"
+      url: "https://admin.deel.network/invoices/single/{{ value | round }}"
+    }
   }
 
   dimension: ns_journal_entry_id {
-    type: number
+    type: string
     group_label: " IDs"
     sql: ${TABLE}.ns_journal_entry_id ;;
     description: "Journal Entry ID from NetSuite transaction lines"
   }
 
   dimension: contract_id {
-    type: number
+    type: string
     group_label: " IDs"
     sql: ${TABLE}.contract_id ;;
     description: "References publiccontractid"
