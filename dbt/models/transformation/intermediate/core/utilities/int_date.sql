@@ -32,6 +32,7 @@ final as (
         last_day(my_date, 'quarter') as last_day_of_quarter,
         trunc(to_date(my_date), 'year') as first_day_of_year,
         last_day(my_date, 'year') as last_day_of_year,
+        coalesce(date_part(dayofweek, my_date) in (0, 6), false) as is_weekend,
         {{ is_last_day_or_now('week') }},
         {{ is_last_day_or_now('month') }},
         {{ is_last_day_or_now('quarter') }},

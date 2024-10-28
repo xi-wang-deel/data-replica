@@ -28,6 +28,7 @@ with final as (
         last_day_of_quarter,
         first_day_of_year,
         last_day_of_year,
+        is_weekend,
         is_week_last_day_or_now,
         is_month_last_day_or_now,
         is_quarter_last_day_or_now,

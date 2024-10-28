@@ -44,10 +44,13 @@ select
     current_timestamp,
     t.created,
     timestampdiff(minute, t.last_altered, sysdate()) as timestamp_minute_difference,
-    t.last_altered
+    t.last_altered,
+    dd.is_weekend
 from unioned as t
     inner join fintech_models as models
         on lower(t.table_name) = models.model
+    left join dev_analytics.utils.dim_date as dd
+        on t.last_altered::date = dd.date
 ),
 
 final as (
@@ -59,8 +62,11 @@ select
     tags,
     timestamp_minute_difference,
     case
-        when tags ilike '%hourly%' and timestamp_minute_difference <=145 then TRUE
-        when tags ilike '%hourly%' and timestamp_minute_difference > 145 then FALSE
+        when tags ilike '%hourly%' and timestamp_minute_difference <=250 then TRUE
+        when tags ilike '%hourly%' and timestamp_minute_difference > 250 then FALSE
+        /* Weekend hourly cadence is slower*/
+        when tags ilike '%hourly%' and is_weekend = TRUE and timestamp_minute_difference <=450 then TRUE
+        when tags ilike '%hourly%' and is_weekend = TRUE and timestamp_minute_difference > 450 then FALSE
 
         when tags ilike '%bi_daily%' and timestamp_minute_difference <=730 then TRUE
         when tags ilike '%bi_daily%' and timestamp_minute_difference > 730 then FALSE
@@ -79,5 +85,6 @@ select
     table_catalog,
     table_schema,
     table_name,
+    tags,
     timestamp_minute_difference
 from final

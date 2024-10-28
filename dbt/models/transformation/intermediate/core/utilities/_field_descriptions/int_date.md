@@ -92,3 +92,7 @@ Indicates if it's the last day of the quarter or the current date.
 {% docs int_date__is_year_last_day_or_now %}
 Indicates if it's the last day of the year or the current date.
 {% enddocs %}
+
+{% docs int_date__is_weekend %}
+Indicates if date falls on a Saturday or Sunday.
+{% enddocs %}
