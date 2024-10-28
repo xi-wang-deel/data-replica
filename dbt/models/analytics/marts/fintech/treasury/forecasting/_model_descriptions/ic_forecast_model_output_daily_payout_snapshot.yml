@@ -1,0 +1,57 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_output_daily_payout_snapshot
+    config:
+      group: finance
+    description: |
+      
+      Daily snapshot table of ic_forecast_model_output_daily_payout.
+
+    columns:
+      - name: ic_payout_forecast_snapshot_id
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__ic_payout_forecast_snapshot_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ic_payout_forecast_id
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__ic_payout_forecast_id") }}
+
+      - name: agg_type
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__agg_type") }}
+
+      - name: agg_column
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__agg_column") }}
+
+      - name: one_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__one_day_forecast_usd") }}
+
+      - name: three_day_forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__three_day_forecast_usd") }}
+
+      - name: one_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__one_day_actual_usd") }}
+
+      - name: three_day_actual_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__three_day_actual_usd") }}
+
+      - name: forecast_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__forecast_date") }}
+
+      - name: snapshot_saved_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__snapshot_saved_date") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payout_snapshot__saved_at") }}

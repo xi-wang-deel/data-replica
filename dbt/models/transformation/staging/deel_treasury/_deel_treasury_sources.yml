@@ -41,5 +41,7 @@ sources:
     database: transformation
     tables:
       - name: ic_forecast_model_output_daily_payout
+      - name: ic_forecast_model_output_daily_payout_snapshot
       - name: ic_forecast_model_output_daily_payin
+      - name: ic_forecast_model_output_daily_payin_snapshot
       - name: ic_forecast_model_output_monthly_payout

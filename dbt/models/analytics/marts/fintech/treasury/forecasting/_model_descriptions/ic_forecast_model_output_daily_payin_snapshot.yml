@@ -1,0 +1,77 @@
+version: 2
+
+models:
+  - name: ic_forecast_model_output_daily_payin_snapshot
+    config:
+      group: finance
+    description: |
+      
+      Daily snapshot table of ic_forecast_model_output_daily_payin.
+
+    columns:
+      - name: ic_payin_forecast_snapshot_id
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__ic_payin_forecast_snapshot_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: ic_payin_forecast_id
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__ic_payin_forecast_id") }}
+
+      - name: agg_type
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__agg_type") }}
+
+      - name: agg_column
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__agg_column") }}
+
+      - name: payment_cycle_scale
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__payment_cycle_scale") }}
+
+      - name: contract_type
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__contract_type") }}
+
+      - name: forecast_type
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__forecast_type") }}
+
+      - name: forecast_usd
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__forecast_usd") }}
+
+      - name: is_eom_peak_heuristic
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__is_eom_peak_heuristic") }}
+
+      - name: forecast_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__forecast_date") }}
+
+      - name: train_start_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__train_start_date") }}
+
+      - name: train_end_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__train_end_date") }}
+
+      - name: batch_forecast_start_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__batch_forecast_start_date") }}
+
+      - name: batch_forecast_end_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__batch_forecast_end_date") }}
+
+      - name: snapshot_saved_date
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__snapshot_saved_date") }}
+
+      - name: saved_at
+        description: |
+          {{ doc("ic_forecast_model_output_daily_payin_snapshot__saved_at") }}
