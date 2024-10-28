@@ -275,6 +275,13 @@ explore: fact_payslips {
     sql_on: ${fact_payslips.payslip_id} = ${fact_eor_payslip_approvals.payslip_id} ;;
   }
 
+  join: fact_payroll_processing {
+    view_label: "Payroll Processing"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_payslips.payslip_id} = ${fact_payroll_processing.payslip_id} ;;
+  }
+
   join: dim_contracts {
     view_label: "Contracts"
     type: inner
