@@ -223,6 +223,13 @@ explore: payment_transactions {
     relationship: many_to_many
     sql_on: ${invoice_payments_transactions.invoice_id} = ${automation_approval_results.resource_id} ;;
   }
+  join: dim_organization {
+    from: dim_organization
+    view_label: "Payment Organization"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${admin_payments_transaction_info.organization_id} = ${dim_organization.organization_id} ;;
+  }
 }
 
 explore: withdrawal_notifications {

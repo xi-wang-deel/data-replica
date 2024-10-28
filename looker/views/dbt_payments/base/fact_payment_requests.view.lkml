@@ -608,6 +608,20 @@ view: fact_payment_requests {
     description: "Total amount paid in USD (where status was completed)"
   }
 
+  measure: sum_amount_usd {
+    type: sum
+    value_format_name: usd
+    sql: ${amount_usd} ;;
+    description: "Total amount in USD"
+  }
+
+  measure: sum_amount_lc {
+    type: sum
+    value_format_name: decimal_2
+    sql: ${amount} ;;
+    description: "Total amount in local currency"
+  }
+
   measure: percentage_of_retried_requests {
     type: number
     description: "Percentage of requests that has been retried at least once"

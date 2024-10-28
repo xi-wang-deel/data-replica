@@ -637,6 +637,7 @@ explore: child_invoices {
 }
 
 explore: fact_payment_requests {
+  view_label: "» Payment Requests"
   from: fact_payment_requests
   join: fact_bts_payment_requests {
     relationship: one_to_one
@@ -644,6 +645,7 @@ explore: fact_payment_requests {
   }
   join: payments_method {
     from: payments_method
+    view_label: "Payment Method Data"
     type: left_outer
     relationship: many_to_one
     sql_on: ${fact_payment_requests.method_uuid} = ${payments_method.payment_method_uuid} ;;
@@ -655,6 +657,20 @@ explore: fact_payment_requests {
     relationship: many_to_one
     sql_on: ${fact_payment_requests.assignee_per_country_user_id} = ${dim_user.user_id} ;;
     fields: [dim_user.email]
+  }
+  join: dim_contracts {
+    from:  dim_contracts
+    view_label: "Contract Data"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payment_requests.beneficiary_id} = ${dim_contracts.contract_oid} ;;
+  }
+  join: dim_organization {
+    from:  dim_organization
+    view_label: "Organization Data"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_contracts.organization_id} = ${dim_organization.organization_id} ;;
   }
 }
 
