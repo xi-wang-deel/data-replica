@@ -1,6 +1,6 @@
-include: "/looker/views/dbt_deel_hr/base/dim_zavvy_company_users.view.lkml"
+include: "/looker/views/dbt_deel_engage/base/dim_deel_engage_company_users.view.lkml"
 
-view: +dim_zavvy_company_users {
+view: +dim_deel_engage_company_users {
 
 ##################
 #---VIEW ADMIN---#

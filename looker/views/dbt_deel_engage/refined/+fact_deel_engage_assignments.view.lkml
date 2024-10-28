@@ -1,6 +1,6 @@
-include: "/looker/views/dbt_deel_hr/base/fact_zavvy_assignments.view.lkml"
+include: "/looker/views/dbt_deel_engage/base/fact_deel_engage_assignments.view.lkml"
 
-view: +fact_zavvy_assignments {
+view: +fact_deel_engage_assignments {
 
 ##################
 #---VIEW ADMIN---#

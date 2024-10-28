@@ -1,7 +1,7 @@
-view: deel_engage_plugin_connection_activity {
+view: fact_deel_hr_plugins_connection_activity {
   sql_table_name:
-    -- if dev -- dev_analytics.deel_hr.deel_engage_plugin_connection_activity
-    -- if prod -- analytics.deel_hr.deel_engage_plugin_connection_activity
+    -- if dev -- dev_analytics.deel_hr.fact_deel_hr_plugins_connection_activity
+    -- if prod -- analytics.deel_hr.fact_deel_hr_plugins_connection_activity
     ;;
 
   dimension: unique_key {

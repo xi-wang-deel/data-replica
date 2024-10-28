@@ -1,7 +1,7 @@
-view: fact_zavvy_assignments {
+view: fact_deel_engage_assignments {
   sql_table_name:
-   -- if dev -- dev_analytics.engage.fact_zavvy_assignments
-   -- if prod -- analytics.engage.fact_zavvy_assignments
+   -- if dev -- dev_analytics.engage.fact_deel_engage_assignments
+   -- if prod -- analytics.engage.fact_deel_engage_assignments
    ;;
 
 ##################

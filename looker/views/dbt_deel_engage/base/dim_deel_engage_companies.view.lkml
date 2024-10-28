@@ -1,7 +1,7 @@
-view: dim_zavvy_companies {
+view: dim_deel_engage_companies {
   sql_table_name:
-   -- if dev -- dev_analytics.engage.dim_zavvy_companies
-   -- if prod -- analytics.engage.dim_zavvy_companies
+   -- if dev -- dev_analytics.engage.dim_deel_engage_companies
+   -- if prod -- analytics.engage.dim_deel_engage_companies
    ;;
 
 ##################

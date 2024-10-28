@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_deel_hr/base/dim_deel_engage_cs_onboarding_organizations.view.lkml"
+include: "/looker/views/dbt_deel_engage/base/dim_deel_engage_cs_onboarding_organizations.view.lkml"
 view: +dim_deel_engage_cs_onboarding_organizations {
 
 ##################

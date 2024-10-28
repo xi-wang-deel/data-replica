@@ -1,7 +1,7 @@
-view: dim_deel_engage_plugin_connections {
+view: dim_deel_hr_plugins_connections {
   sql_table_name:
-    -- if dev -- dev_analytics.deel_hr.dim_deel_engage_plugin_connections
-    -- if prod -- analytics.deel_hr.dim_deel_engage_plugin_connections
+    -- if dev -- dev_analytics.deel_hr.dim_deel_hr_plugins_connections
+    -- if prod -- analytics.deel_hr.dim_deel_hr_plugins_connections
     ;;
 
   dimension: app_name {
