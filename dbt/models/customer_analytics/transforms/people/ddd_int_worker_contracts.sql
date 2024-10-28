@@ -44,7 +44,13 @@ with contracts as (
         coalesce(he.start_date, c.effective_date) as first_work_date,
         ct.termination_end_date,
         coalesce(he.expected_end_date, c.completion_date) as expected_end_date,
-        coalesce(ct.termination_end_date, he.actual_end_date, c.completed_at) as actual_end_date,
+        -- Nullify actual_end_dates in the future.
+        -- Future termination_end_dates will always match with expected_end_dates
+        iff(
+            coalesce(ct.termination_end_date, he.actual_end_date, c.completed_at) <= current_date,
+            coalesce(ct.termination_end_date, he.actual_end_date, c.completed_at),
+            null
+        ) as actual_end_date,
         case
             when
                 coalesce(ct.termination_end_date, he.actual_end_date, c.completed_at) is null -- actual_end_date is null

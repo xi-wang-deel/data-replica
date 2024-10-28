@@ -21,7 +21,7 @@ with contracts as (
         contract_type_main,
         contract_type,
         completion_date::date as completion_date,
-        completed_at::date as actual_end_date
+        iff(completed_at::date <= current_date, completed_at::date, null) as actual_end_date
     from {{ ref('stg_deel_public__contract') }}
 ),
 
