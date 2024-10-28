@@ -116,6 +116,7 @@ final as (
     from hris_employees as he
         left join direct_report_count as drc
             on he.hris_profile_id = drc.manager_hris_profile_id
+    where he.organization_id is not null
 )
 
 select *

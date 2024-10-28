@@ -46,6 +46,7 @@ with final as (
     from {{ ref('ddd_int_terminations') }} as t
         left join {{ ref('ddd_int_worker_contracts') }} as c
             on t.contract_id = c.contract_id
+    where c.organization_id is not null
 )
 
 select *

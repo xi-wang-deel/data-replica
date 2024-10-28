@@ -1,131 +1,53 @@
 # ddd_int_worker_contracts
 
-{% docs ddd_int_worker_contracts__client_legal_entity_id %}
-Client Legal Entity ID
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__contract_id %}
-Contract ID
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__contract_oid %}
-Contract OID
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__hris_employment_id %}
-HRIS Employment ID corresponding to the Contract.
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__hris_profile_id %}
-HRIS Profile ID of the Worker
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__organization_id %}
-"Organization ID"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__organization_uuid %}
-"Organization UUID"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__team_id %}
-"Team ID of Contract"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__user_id %}
-"User ID of the Worker"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__worker_id %}
-"Worker ID of the Worker"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__annualized_compensation_estimated %}
-"Estimated Annual Compensation"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__compensation_currency %}
-"Compensation Currency"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__compensation_rate %}
-"Compensation Amount"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__compensation_scale %}
-"Frequency (Hourly / Daily / Monthly / Etc.) in which worker gets paid"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__contract_country %}
-"Contract Country"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__contract_name %}
-"Name of Contract"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__contract_scope %}
-"Job Scope of Contract"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__contract_state %}
-"State (Location) of Contract"
-{% enddocs %}
-
 {% docs ddd_int_worker_contracts__contract_type_main %}
-"Type of contract terminated"
+Contract Type. Possible values are: 
+
+ic = Individual Contributor
+eor = Employer of Record
+gp = Global Payroll
+hris = HRIS Direct Employee
+peo = Professional Employer Organization
+cmod = Contractor Outside Deel
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__description %}
-"Contract description"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__is_hourly_compensation %}
-"Flag indicating if compensation_scale is hourly"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__is_primary_employment %}
-Flag Indicating if contract corresponds to the worker's primary employment
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__job_title %}
-"Job title"
+Contract description
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__pdf %}
-"Contract PDF"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__seniority_level %}
-"Employment seniority level"
+Name of Contract PDF
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__status %}
-"Current status of the SOW record."
-{% enddocs %}
+Current status of the Contract. Possible statuses include:
 
-{% docs ddd_int_worker_contracts__worker_status %}
-"Worker Status"
-{% enddocs %}
+new - Contract has just been created. May apply to EOR quotes in draft
+onboarding - Contract is currently in the onboarding process (e.g. pending document submissions)
+waiting_for_employee_contract - Applies to EOR contracts; currently waiting for agreement to be signed between Employee and Deel -
+waiting_for_contractor_sign - Waiting for signature from Independent Contractor
+waiting_for_employee_sign - Waiting for signature from EOR or PEO Employee
+waiting_for_hris_employee_sign - Waiting for signature from direct employee
+waiting_for_eor_sign - Waiting for signature from the Employer of Record (typically a local Deel entity)
+waiting_for_client_sign - Waiting for signature from the Deel client
+waiting_for_provider_sign - Waiting for signature from Deel (applied to Contractor of Record contracts)
+awaiting_deposit_payment - Waiting for deposit payment
+under_review - Documents are currently under review
+onboarded - Contract is fully-onboarded
+in_progress - Contract is fully active. Some contracts may assume this status even before their first work date.
+completed - Contract has been completed; End Date has lapsed.
+user_cancelled - User cancelled the contract
+cancelled - Contract is cancelled
+rejected - Contract quote was rejected
 
-{% docs ddd_int_worker_contracts__actual_end_date %}
-"Actual End Date of Contract"
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__created_at %}
-"Date of the record creation"
+When contract was created
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__end_date %}
-"Contract end date as per the SOW"
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__expected_end_date %}
-"The expected end date of the contract based on the initially agreed terms of employment/termination."
-{% enddocs %}
-
-{% docs ddd_int_worker_contracts__first_work_date %}
-First Work Date of Contract
+The actual end date of the contract if actual end date is available. Otherwise, the expected end date of the contract.
 {% enddocs %}
 
 {% docs ddd_int_worker_contracts__on_deel_at %}

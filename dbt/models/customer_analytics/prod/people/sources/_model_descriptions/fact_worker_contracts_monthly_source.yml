@@ -22,11 +22,11 @@ models:
 
       - name: contract_id
         description: |
-          {{ doc('fact_worker_contracts_monthly_source__contract_id') }}
+          {{ doc('ddd_int_employment_terms__contract_id') }}
 
       - name: hris_profile_id
         description: |
-          {{ doc("fact_worker_contracts_monthly_source__hris_profile_id") }}
+          {{ doc("ddd_int_employment_terms__hris_profile_id") }}
 
       - name: is_on_deel
         description: |
@@ -34,16 +34,26 @@ models:
 
       - name: first_work_date
         description: |
-          {{ doc('fact_worker_contracts_monthly_source__first_work_date') }}
+          {{ doc('ddd_int_employment_terms__start_date') }}
 
       - name: expected_end_date
         description: |
-          {{ doc('fact_worker_contracts_monthly_source__expected_end_date') }}
+          {{ doc('ddd_int_employment_terms__expected_end_date') }}
 
       - name: actual_end_date
         description: |
-          {{ doc('fact_worker_contracts_monthly_source__actual_end_date') }}
+          {{ doc('ddd_int_employment_terms__actual_end_date') }}
 
       - name: end_date
         description: |
-          {{ doc('fact_worker_contracts_monthly_source__end_date') }}
+          {{ doc('ddd_int_worker_contracts__end_date') }}
+
+      - name: organization_id
+        description: |
+          {{ doc("ddd_int_employment_terms__organization_id") }}
+        data_tests:
+          - not_null
+
+      - name: organization_uuid
+        description: |
+          {{ doc("ddd_int_employment_terms__organization_uuid") }}

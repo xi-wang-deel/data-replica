@@ -43,6 +43,7 @@ with final as (
         effective_from,
         effective_to
     from {{ ref('ddd_int_employment_terms') }}
+    where organization_id is not null
 )
 
 select *

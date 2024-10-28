@@ -46,6 +46,7 @@ with final as (
         end_date,
         created_at
     from {{ ref('ddd_int_worker_contracts') }}
+    where organization_id is not null
 
 )
 

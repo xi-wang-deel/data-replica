@@ -47,6 +47,7 @@ final as (
     from date_spine as d
         inner join {{ ref('ddd_int_worker_contracts') }} as c
             on d.month between date_trunc(month, c.first_work_date) and date_trunc(month, coalesce(c.end_date, current_date))
+    where c.organization_id is not null
 
 )
 

@@ -1,19 +1,15 @@
 # int_terminations
 
-{% docs ddd_int_terminations__contract_id %}
-Contract ID of contract being terminated.
-{% enddocs %}
-
 {% docs ddd_int_terminations__termination_id %}
-Termination id
+Unique Identifier of the Termination itself
 {% enddocs %}
 
 {% docs ddd_int_terminations__termination_impact %}
 Impact of termination, primary values are Regrettable / Non-Regrettable
-{% enddocs %} 
+{% enddocs %}
 
-{% docs ddd_int_terminations__contract_type_main %}
-Type of contract terminated
+{% docs ddd_int_terminations__termination_impact_id %}
+Technical ID of Termination Impact
 {% enddocs %}
 
 {% docs ddd_int_terminations__termination_description %}
@@ -25,11 +21,11 @@ Termination Reason
 {% enddocs %}
 
 {% docs ddd_int_terminations__termination_created_at %}
-When termination was requested
+Timestamp when termination was requested
 {% enddocs %}
 
 {% docs ddd_int_terminations__termination_reason_id %}
-ID of the termination reason. Doesn't exist for EOR contracts.
+Unique identifier of the termination reason. Doesn't exist for EOR contracts.
 {% enddocs %}
 
 {% docs ddd_int_terminations__termination_end_date %}
@@ -37,7 +33,7 @@ Final date when the contract termination was effective
 {% enddocs %}
 
 {% docs ddd_int_terminations__termination_updated_at %}
-When termination flow was updated
+Timestamp when termination details were last updated
 {% enddocs %}
 
 {% docs ddd_int_terminations__is_termination_executed %}
@@ -46,8 +42,4 @@ Flag indicating if termination has been executed
 
 {% docs ddd_int_terminations__termination_initiated_by %}
 Indicates whether termination was initiated by Client or Worker
-{% enddocs %}
-
-{% docs ddd_int_terminations__organization_id %}
-Identifier for the organization
 {% enddocs %}

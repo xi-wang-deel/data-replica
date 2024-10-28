@@ -19,7 +19,7 @@ models:
 
       - name: contract_id
         description: | 
-          {{ doc("ddd_int_terminations__contract_id") }}
+          {{ doc("ddd_int_employment_terms__contract_id") }}
         data_tests:
           - unique
           - not_null
@@ -28,9 +28,17 @@ models:
         description: |
           {{ doc("ddd_int_terminations__termination_impact") }}
 
+      - name: termination_impact_id
+        description: |
+          {{ doc("ddd_int_terminations__termination_impact_id") }}
+
+      - name: termination_end_date
+        description: |
+          {{ doc("ddd_int_terminations__termination_end_date") }}
+
       - name: contract_type_main
         description: |
-          {{ doc("ddd_int_terminations__contract_type_main") }}
+          {{ doc("ddd_int_worker_contracts__contract_type_main") }}
 
       - name: termination_description
         description: |
@@ -59,3 +67,5 @@ models:
       - name: termination_initiated_by
         description: |
           {{ doc("ddd_int_terminations__termination_initiated_by") }}
+          
+

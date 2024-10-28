@@ -18,7 +18,7 @@ models:
 
       - name: hris_profile_id
         description: |
-          {{ doc('dim_workers_source__hris_profile_id') }}
+          {{ doc('deel_public_hris_profiles__hris_profile_id') }}
 
       - name: hris_profile_demographic_option_id
         description: |

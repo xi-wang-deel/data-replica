@@ -1,19 +1,21 @@
 # ddd_int_employment_terms
 
 {% docs ddd_int_employment_terms__client_legal_entity_id %}
-Client Legal Entity ID
+Unique Identifier of the Deel Client Legal Entity. A single organization can have multiple legal entities.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__contract_id %}
-Contract ID
+Unique Identifier of the Worker Contract
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__contract_oid %}
-Contract OID
+Unique Identifier of the Worker Contract (hashed string)
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__hris_employment_id %}
-HRIS Employment ID. This is not unique, as a single HRIS Employment can change details over-time. Refer to Unique Key.
+Unique Identifier of the HRIS Employment. 
+This is not unique, as a single HRIS Employment can change details (e.g. compensation) over-time. 
+Refer to the unique_key column for unique Employment Terms.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__hris_profile_id %}
@@ -21,19 +23,19 @@ HRIS Profile ID of the Worker
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__organization_id %}
-Organization ID
+Unique Identifier of the Deel Client Organization (company). A single organization can have multiple legal entities.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__organization_uuid %}
-Organization UUID
+Unique Identifier of the Deel Client Organization (company) in UUID format
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__team_id %}
-Team ID of the contract
+Unique identifier of the Team that the worker contract is part of.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__user_id %}
-User ID of the Worker
+User ID of Worker
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__worker_id %}
@@ -49,7 +51,7 @@ Compensation Currency
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__compensation_rate %}
-Compensation amount
+Raw compensation amount, not necessarily scaled to annual.
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__compensation_scale %}
@@ -105,7 +107,20 @@ Unique Key for the Employment Term and its corresponding details
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__worker_status %}
-Worker Status
+Employment hiring status of the worker. Possible statuses include: 
+
+draft - Quote is still a draft
+quote_requires_changes - Quote requires changes regarding worker details, contract details, etc.
+pending_invite - Pending an invitation to be sent to the worker
+invited - Invitation to join Deel has been sent to the worker
+onboarding - Worker is currently onboarding (e.g. pending signatures or document submissions)
+onboarding_at_risk - Worker onboarding is at risk, i.e. close to deadlines
+onboarding_overdue - Worker onboarding steps (e.g. signatures, documents) are overdue
+onboarded - Worker is fully-onboarded
+active - Worker is active i.e. working
+offboarding - Worker is offboarding
+inactive - Worker is no longer active
+
 {% enddocs %}
 
 {% docs ddd_int_employment_terms__actual_end_date %}
