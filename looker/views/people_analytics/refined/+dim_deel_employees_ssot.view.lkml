@@ -168,6 +168,7 @@ view: +dim_deel_employees_ssot {
   }
 
   dimension_group: bonus_effective_date {
+    label: "Bonus Effective"
     group_label: "Compensation"
   }
 
@@ -200,7 +201,7 @@ view: +dim_deel_employees_ssot {
   }
 
   dimension_group: commission_effective_date {
-    label: "Commission Effective Date"
+    label: "Commission Effective"
   }
 
   dimension: commission_currency {
@@ -220,24 +221,23 @@ view: +dim_deel_employees_ssot {
   }
 
   dimension: offer_accepted_date {
-
+    label: "Offer Accepted"
   }
 
   dimension_group: start_date {
-
-
+    label: "Start"
   }
 
   dimension_group: contract_start_date {
-
+    label: "Contract Start"
   }
 
   dimension: original_start_date {
-
+    label: "Original Start"
   }
 
   dimension_group: completion_date {
-
+    label: "Completion"
   }
 
   dimension: status {
@@ -581,11 +581,11 @@ view: +dim_deel_employees_ssot {
   }
 
   dimension: min_pto_date_last_4_weeks {
-
+    label: "Minimum PTO Date Last 4 Weeks"
   }
 
   dimension: max_pto_date_last_4_weeks {
-
+    label: "Maximum PTO Date Last 4 Weeks"
   }
 
   dimension: is_on_pto_now {
@@ -680,19 +680,22 @@ view: +dim_deel_employees_ssot {
   }
 
   dimension: expected_end_date {
+    label: "Expected End"
     group_label: "Termination"
   }
 
   dimension: actual_end_date {
+    label: "Actual End"
     group_label: "Termination"
   }
 
   dimension: end_date {
+    label: "End"
     group_label: "Termination"
   }
 
   dimension: employment_term_effective_date {
-
+    label: "Employment Term Effective"
   }
 
   dimension: et_effective_from {

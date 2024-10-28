@@ -291,8 +291,6 @@ view: dim_deel_employees_ssot {
   dimension_group: bonus_effective_date {
     type: time
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -354,8 +352,6 @@ view: dim_deel_employees_ssot {
   dimension_group: commission_effective_date {
     type: time
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -430,8 +426,15 @@ view: dim_deel_employees_ssot {
     description: ""
   }
 
-  dimension: original_start_date {
-    type: string
+    dimension_group: original_start_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.original_start_date ;;
     description: "The start date when the worker started for the first time"
   }
@@ -439,8 +442,6 @@ view: dim_deel_employees_ssot {
   dimension_group: completion_date {
     type: time
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -828,8 +829,6 @@ view: dim_deel_employees_ssot {
   dimension_group: termination_end_date {
     type: time
     timeframes: [
-      raw,
-      time,
       date,
       week,
       month,
@@ -978,8 +977,15 @@ view: dim_deel_employees_ssot {
     description: ""
   }
 
-  dimension: visa_expiration_date {
-    type: string
+  dimension_group: visa_expiration_date {
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.visa_expiration_date ;;
     description: ""
   }
