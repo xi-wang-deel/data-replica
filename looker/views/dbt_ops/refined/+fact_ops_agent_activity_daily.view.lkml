@@ -174,90 +174,90 @@ view: +fact_ops_agent_activity_daily {
     description: "Number of TRT breaches by the agent"
   }
 
-  measure: sum_zd_tickets_with_frt_still_unreplied_2_days_after_breach {
+  measure: sum_zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach {
     label: "Total # FRT Falcon Reflag Tickets"
     group_label: "ZD Falcon Overdue Reflags"
     type: sum
-    sql: ${zd_tickets_with_frt_still_unreplied_2_days_after_breach} ;;
+    sql: ${zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach} ;;
     description: "Total number of times the agent has had an FRT Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unreplied.
-    eg. day 0 the FRT is breached, day 1 the ticket is still unreplied and is flagged by falcon, day 2 the ticket is still unreplied and is REFLAGGED. Every day that the FRT is still unfulfilled from day 2 onwards is a reflag.
+    eg. day 0 the FRT is breached and is flagged by Falcon, day 1 the ticket is still unreplied and is REFLAGGED. Every day that the FRT is still unfulfilled from day 1 onwards is a reflag.
     The associated agent is the person assigned to the ticket at the end of the day that the reflag happens."
     link: {
       label: "View Tickets with FRT Unreplied Reflags"
-      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_first_unsolved_in_5_days&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&f[zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied]=%3E1&sorts=zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied+asc"
-    }
-  }
-
-  measure: sum_zd_tickets_with_nrt_still_unreplied_2_days_after_breach {
-    label: "Total # NRT Falcon Reflag Tickets"
-    group_label: "ZD Falcon Overdue Reflags"
-    type: sum
-    sql: ${zd_tickets_with_nrt_still_unreplied_2_days_after_breach} ;;
-    description: "Total number of times the agent has had an NRT Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unreplied.
-    eg. day 0 the NRT is breached, day 1 the ticket is still unreplied and is flagged by falcon, day 2 the ticket is still unreplied and is REFLAGGED. Every day that NRT is still unfulfilled from day 2 onwards is a reflag.
-    The associated agent is the person assigned to the ticket at the end of the day that the reflag happens."
-    link: {
-      label: "View Tickets with NRT Unreplied Reflags"
-      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_first_unsolved_in_5_days&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&f[zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied]=%3E1&sorts=zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied+asc"
-    }
-  }
-
-  measure: sum_zd_tickets_with_more_than_5_days_still_unsolved {
-    label: "Total # 5 days Unsolved Falcon Reflag Tickets"
-    group_label: "ZD Falcon Overdue Reflags"
-    type: sum
-    sql: ${zd_tickets_with_more_than_5_days_still_unsolved} ;;
-    description: "Total number of times the agent has had a '> 5 days Unsolved' Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unsolved.
-    eg. day 1 the ticket has been unsolved for 5 days and is flagged by Falcon, day 2 the ticket is still unsolved and is REFLAGGED. Every day that the ticket is still unsolved from day 2 onwards is a reflag.
-    The associated agent is the person assigned to the ticket at the end of the day that the reflag happens."
-    link: {
-      label: "View Tickets with 5 days Unsolved Reflags"
-      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_first_unsolved_in_5_days&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&&f[zendesk_support_deel__daily_activity.days_since_first_unsolved_in_5_days]=%3E1&sorts=zendesk_support_deel__daily_activity.days_since_first_unsolved_in_5_days+asc"
-    }
-  }
-
-  measure: sum_zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach {
-    label: "Total # FRT Falcon Flag Tickets"
-    group_label: "ZD Falcon Overdue Flags"
-    type: sum
-    sql: ${zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach} ;;
-    description: "Total number of times the agent has had an FRT Falcon flag. This means the FRT breached at least 24 hours ago and is still unreplied.
-    This measure sums the total tickets with this flag.
-    eg. day 0 the FRT is breached, day 1 the ticket is still unreplied and is flagged by falcon, Every day that the FRT is still unfulfilled from day 1 onwards is a flag.
-    The associated agent is the person assigned to the ticket at the end of the day that the flag happens."
-    link: {
-      label: "View Tickets with FRT Unreplied Flags"
-      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_first_unsolved_in_5_days&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&f[zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied]=%3E0&sorts=zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied+asc"
+      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_tpt_first_breached_and_still_unsolved&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&f[zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied]=%3E0&sorts=zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied+asc"
     }
   }
 
   measure: sum_zd_tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach {
-    label: "Total # NRT Falcon Flag Tickets"
-    group_label: "ZD Falcon Overdue Flags"
+    label: "Total # NRT Falcon Reflag Tickets"
+    group_label: "ZD Falcon Overdue Reflags"
     type: sum
     sql: ${zd_tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach} ;;
-    description: "Total number of times the agent has had an NRT Falcon flag. This means the NRT breached at least 24 hours ago and is still unreplied.
-    This measure sums the total tickets with this flag.
-    eg. day 0 the NRT is breached, day 1 the ticket is still unreplied and is flagged by falcon, Every day that the NRT is still unfulfilled from day 1 onwards is a flag.
-    The associated agent is the person assigned to the ticket at the end of the day that the flag happens."
+    description: "Total number of times the agent has had an NRT Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unreplied.
+    eg. day 0 the NRT is breached and is flagged by Falcon, day 1 the ticket is still unreplied and is REFLAGGED. Every day that the NRT is still unfulfilled from day 1 onwards is a reflag.
+    The associated agent is the person assigned to the ticket at the end of the day that the reflag happens."
     link: {
-      label: "View Tickets with NRT Unreplied Flags"
-      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_first_unsolved_in_5_days&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&f[zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied]=%3E0&sorts=zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied+asc"
+      label: "View Tickets with NRT Unreplied Reflags"
+      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_tpt_first_breached_and_still_unsolved&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&f[zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied]=%3E0&sorts=zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied+asc"
     }
   }
 
-  measure: sum_zd_tickets_with_at_least_5_days_still_unsolved {
-    label: "Total # 5 days Unsolved Falcon Flag Tickets"
+  measure: sum_zd_tickets_with_tpt_still_unsolved_at_least_24_hours_after_breach {
+    label: "Total # TPT Falcon Reflag Tickets"
+    group_label: "ZD Falcon Overdue Reflags"
+    type: sum
+    sql: ${zd_tickets_with_tpt_still_unsolved_at_least_24_hours_after_breach} ;;
+    description: "Total number of times the agent has had an TPT Falcon reflag. A reflag means that our Falcon controls have already flagged this ticket and it is still unreplied.
+    eg. day 0 the TPT is breached and is flagged by Falcon, day 1 the ticket is still unreplied and is REFLAGGED. Every day that the TPT is still unfulfilled from day 1 onwards is a reflag.
+    The associated agent is the person assigned to the ticket at the end of the day that the reflag happens."
+    link: {
+      label: "View Tickets with TPT Unsolved Reflags"
+      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_tpt_first_breached_and_still_unsolved&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&&f[zendesk_support_deel__daily_activity.days_since_tpt_first_breached_and_still_unsolved]=%3E0&sorts=zendesk_support_deel__daily_activity.days_since_tpt_first_breached_and_still_unsolved+asc"
+    }
+  }
+
+  measure: sum_zd_tickets_with_frt_breach {
+    label: "Total # FRT Falcon Flag Tickets"
     group_label: "ZD Falcon Overdue Flags"
     type: sum
-    sql: ${zd_tickets_with_at_least_5_days_still_unsolved} ;;
-    description: "Total number of times the agent has had a 5 days unsolved Falcon flag. This means the ticket was created 5 days ago and is still unsolved.
+    sql: ${zd_tickets_with_frt_breach} ;;
+    description: "Total number of times the agent has had an FRT Falcon flag. This means the FRT breached.
     This measure sums the total tickets with this flag.
-    eg. day 1 the ticket has been unsolved for 5 days and is flagged by Falcon. Every day that the ticket is still unsolved from day 1 onwards is a flag.
+    eg. day 0 the FRT is breached and is FLAGGED by Falcon. Every day that the FRT is still unfulfilled from day 0 onwards is a flag.
     The associated agent is the person assigned to the ticket at the end of the day that the flag happens."
     link: {
-      label: "View Tickets with 5 days Unsolved Flags"
-      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_first_unsolved_in_5_days&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&&f[zendesk_support_deel__daily_activity.days_since_first_unsolved_in_5_days]=%3E0&sorts=zendesk_support_deel__daily_activity.days_since_first_unsolved_in_5_days+asc"
+      label: "View Tickets with FRT Unreplied Flags"
+      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_tpt_first_breached_and_still_unsolved&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&f[zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied]=%3E%3D0&sorts=zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied+asc"
+    }
+  }
+
+  measure: sum_zd_tickets_with_nrt_breach {
+    label: "Total # NRT Falcon Flag Tickets"
+    group_label: "ZD Falcon Overdue Flags"
+    type: sum
+    sql: ${zd_tickets_with_nrt_breach} ;;
+    description: "Total number of times the agent has had an NRT Falcon flag. This means the NRT breached.
+    This measure sums the total tickets with this flag.
+    eg. day 0 the NRT is breached and is FLAGGED by Falcon. Every day that the NRT is still unfulfilled from day 0 onwards is a flag.
+    The associated agent is the person assigned to the ticket at the end of the day that the flag happens."
+    link: {
+      label: "View Tickets with NRT Unreplied Flags"
+      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_tpt_first_breached_and_still_unsolved&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&f[zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied]=%3E%3D0&sorts=zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied+asc"
+    }
+  }
+
+  measure: sum_zd_tickets_with_tpt_breach {
+    label: "Total # TPT Falcon Flag Tickets"
+    group_label: "ZD Falcon Overdue Flags"
+    type: sum
+    sql: ${zd_tickets_with_tpt_breach} ;;
+    description: "Total number of times the agent has had an TPT Falcon flag. This means the TPT breached.
+    This measure sums the total tickets with this flag.
+    eg. day 0 the TPT is breached and is FLAGGED by Falcon. Every day that the TPT is still unfulfilled from day 0 onwards is a flag.
+    The associated agent is the person assigned to the ticket at the end of the day that the flag happens."
+    link: {
+      label: "View Tickets with TPT Unsolved Flags"
+      url: "/explore/zendesk/zendesk_support_deel__daily_activity?fields=zendesk_support_deel__daily_activity.calendar_date_date,zendesk_support_deel__daily_activity.ticket_link,zendesk_support_deel__daily_activity.assigned_agent,zendesk_support_deel__daily_activity.days_since_frt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_nrt_first_breached_and_still_unreplied,zendesk_support_deel__daily_activity.days_since_tpt_first_breached_and_still_unsolved&f[zendesk_support_deel__daily_activity.assigned_agent]={{ agent_name._value }}&f[zendesk_support_deel__daily_activity.calendar_date_date]={{ reporting_date._value }}&&f[zendesk_support_deel__daily_activity.days_since_tpt_first_breached_and_still_unsolved]=%3E%3D0&sorts=zendesk_support_deel__daily_activity.days_since_tpt_first_breached_and_still_unsolved+asc"
     }
   }
 

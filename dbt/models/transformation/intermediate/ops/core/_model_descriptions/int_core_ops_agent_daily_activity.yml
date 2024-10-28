@@ -128,18 +128,6 @@ models:
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_resolution_time_breaches") }}
 
-      - name: zd_tickets_with_frt_still_unreplied_2_days_after_breach
-        description: |
-          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied_2_days_after_breach") }}
-
-      - name: zd_tickets_with_nrt_still_unreplied_2_days_after_breach
-        description: |
-          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_nrt_still_unreplied_2_days_after_breach") }}
-
-      - name: zd_tickets_with_more_than_5_days_still_unsolved
-        description: |
-          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_more_than_5_days_still_unsolved") }}
-
       - name: zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach") }}
@@ -148,9 +136,37 @@ models:
         description: |
           {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach") }}
 
-      - name: zd_tickets_with_at_least_5_days_still_unsolved
+      - name: zd_tickets_with_tpt_still_unsolved_at_least_24_hours_after_breach
         description: |
-          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_at_least_5_days_still_unsolved") }}
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_tpt_still_unsolved_at_least_24_hours_after_breach") }}
+
+      - name: zd_tickets_with_frt_still_unreplied
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied") }}
+
+      - name: zd_tickets_with_nrt_still_unreplied
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_nrt_still_unreplied") }}
+
+      - name: zd_tickets_with_tpt_still_unsolved
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_tpt_still_unsolved") }}
+
+      - name: zd_tickets_with_frt_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_frt_breach") }}
+
+      - name: zd_tickets_with_nrt_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_nrt_breach") }}
+
+      - name: zd_tickets_with_tpt_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_tpt_breach") }}
+
+      - name: zd_tickets_with_trt_breach
+        description: |
+          {{ doc("int_core_ops_agent_daily_activity__zd_tickets_with_trt_breach") }}
 
       - name: is_agent_active
         description: |

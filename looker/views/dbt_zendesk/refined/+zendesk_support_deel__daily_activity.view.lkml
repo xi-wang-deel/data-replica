@@ -26,7 +26,7 @@ view: +zendesk_support_deel__daily_activity {
   }
 
   set: falcon_flag_detail {
-    fields: [calendar_date_date, ticket_link, assigned_agent, days_since_frt_first_breached_and_still_unreplied, days_since_nrt_first_breached_and_still_unreplied, days_since_first_unsolved_in_5_days]
+    fields: [calendar_date_date, ticket_link, assigned_agent, days_since_frt_first_breached_and_still_unreplied, days_since_nrt_first_breached_and_still_unreplied, days_since_tpt_first_breached_and_still_unsolved]
   }
 
 
@@ -214,55 +214,55 @@ view: +zendesk_support_deel__daily_activity {
   dimension: has_frt_falcon_flag {
     hidden: yes
     type: yesno
-    sql:  ${days_since_frt_first_breached_and_still_unreplied} > 0 ;;
+    sql:  ${days_since_frt_first_breached_and_still_unreplied} >= 0 ;;
   }
 
   dimension: has_nrt_falcon_flag {
     hidden: yes
     type: yesno
-    sql:  ${days_since_nrt_first_breached_and_still_unreplied} > 0 ;;
+    sql:  ${days_since_nrt_first_breached_and_still_unreplied} >= 0 ;;
   }
 
-  dimension: has_5_days_unsolved_falcon_flag {
+  dimension: has_tpt_falcon_flag {
     hidden: yes
     type: yesno
-    sql:  ${days_since_first_unsolved_in_5_days} > 0 ;;
+    sql:  ${days_since_tpt_first_breached_and_still_unsolved} >= 0 ;;
   }
 
   dimension: has_first_frt_falcon_flag {
     hidden: yes
     type: yesno
-    sql:  ${days_since_frt_first_breached_and_still_unreplied} = 1 ;;
+    sql:  ${days_since_frt_first_breached_and_still_unreplied} = 0 ;;
   }
 
   dimension: has_first_nrt_falcon_flag {
     hidden: yes
     type: yesno
-    sql:  ${days_since_nrt_first_breached_and_still_unreplied} = 1 ;;
+    sql:  ${days_since_nrt_first_breached_and_still_unreplied} = 0 ;;
   }
 
-  dimension: has_first_5_days_unsolved_falcon_flag {
+  dimension: has_first_tpt_falcon_flag {
     hidden: yes
     type: yesno
-    sql:  ${days_since_first_unsolved_in_5_days} = 1 ;;
+    sql:  ${days_since_tpt_first_breached_and_still_unsolved} = 0 ;;
   }
 
   dimension: has_frt_falcon_reflag {
     hidden: yes
     type: yesno
-    sql:  ${days_since_frt_first_breached_and_still_unreplied} > 1 ;;
+    sql:  ${days_since_frt_first_breached_and_still_unreplied} > 0 ;;
   }
 
   dimension: has_nrt_falcon_reflag {
     hidden: yes
     type: yesno
-    sql:  ${days_since_nrt_first_breached_and_still_unreplied} > 1 ;;
+    sql:  ${days_since_nrt_first_breached_and_still_unreplied} > 0 ;;
   }
 
-  dimension: has_5_days_unsolved_falcon_reflag {
+  dimension: has_tpt_falcon_reflag {
     hidden: yes
     type: yesno
-    sql:  ${days_since_first_unsolved_in_5_days} > 1 ;;
+    sql:  ${days_since_tpt_first_breached_and_still_unsolved} > 1 ;;
   }
 
   dimension: has_falcon_flag {
@@ -270,7 +270,7 @@ view: +zendesk_support_deel__daily_activity {
     type: yesno
     sql:  ${has_frt_falcon_flag} or
           ${has_nrt_falcon_flag} or
-          ${has_5_days_unsolved_falcon_flag} ;;
+          ${has_tpt_falcon_flag} ;;
   }
 
   dimension: has_first_falcon_flag {
@@ -278,7 +278,7 @@ view: +zendesk_support_deel__daily_activity {
     type: yesno
     sql:  ${has_first_frt_falcon_flag} or
           ${has_first_nrt_falcon_flag} or
-          ${has_first_5_days_unsolved_falcon_flag} ;;
+          ${has_first_tpt_falcon_flag} ;;
   }
 
   dimension: has_falcon_reflag {
@@ -286,7 +286,7 @@ view: +zendesk_support_deel__daily_activity {
     type: yesno
     sql:  ${has_frt_falcon_reflag} or
           ${has_nrt_falcon_reflag} or
-          ${has_5_days_unsolved_falcon_reflag} ;;
+          ${has_tpt_falcon_reflag} ;;
   }
 
 #}
@@ -977,7 +977,7 @@ view: +zendesk_support_deel__daily_activity {
 
   measure: count_distinct_tickets_first_falcon_flags {
     label: "Tickets with Any Falcon Flag (first time)"
-    description: "Count of distinct tickets with a Falcon flag for the first time (ie. 24 hours still unreplied after FRT breach, 24 hours still unreplied after NRT breach)"
+    description: "Count of distinct tickets with a Falcon flag for the first time (ie. FRT breach, NRT breach)"
     group_label: "Falcon Overdues"
     type: count_distinct
     sql: ${ticket_link} ;;
@@ -987,7 +987,7 @@ view: +zendesk_support_deel__daily_activity {
 
   measure: count_distinct_tickets_falcon_flags {
     label: "Tickets with Any Falcon Flag"
-    description: "Count of distinct tickets with a Falcon flag (can be first time or a reflag"
+    description: "Count of distinct tickets with a Falcon flag (can be first time or a reflag)"
     group_label: "Falcon Overdues"
     type: count_distinct
     sql: ${ticket_link} ;;
@@ -997,7 +997,7 @@ view: +zendesk_support_deel__daily_activity {
 
   measure: count_distinct_tickets_falcon_reflags {
     label: "Tickets with Any Falcon Reflag"
-    description: "Count of distinct tickets with a Falcon reflag (ie. 48 hours still unreplied after FRT breach)"
+    description: "Count of distinct tickets with a Falcon reflag (ie. 24 hours still unreplied after FRT breach)"
     group_label: "Falcon Overdues"
     type: count_distinct
     sql: ${ticket_link} ;;
@@ -1025,13 +1025,13 @@ view: +zendesk_support_deel__daily_activity {
     drill_fields: [falcon_flag_detail*]
   }
 
-  measure: count_distinct_tickets_5days_unsolved_falcon_flag {
-    label: "Tickets with 5 days Unsolved Falcon Flag"
-    description: "Count of distinct tickets that are flagged as 5 days unsolved"
+  measure: count_distinct_tickets_tpt_falcon_flag {
+    label: "Tickets with TPT Falcon Flag"
+    description: "Count of distinct tickets with a TPT Falcon flag"
     group_label: "Falcon Overdues"
     type: count_distinct
     sql: ${ticket_link} ;;
-    filters: [has_5_days_unsolved_falcon_flag: "yes"]
+    filters: [has_tpt_falcon_flag: "yes"]
     drill_fields: [falcon_flag_detail*]
   }
 
@@ -1055,13 +1055,13 @@ view: +zendesk_support_deel__daily_activity {
     drill_fields: [falcon_flag_detail*]
   }
 
-  measure: count_distinct_tickets_5days_unsolved_falcon_reflag {
-    label: "Tickets with 5 days Unsolved Falcon Reflag"
+  measure: count_distinct_tickets_tpt_falcon_reflag {
+    label: "Tickets with TPT Falcon Reflag"
     description: "Count of distinct tickets that have been flagged as 5 days unsolved more than once"
     group_label: "Falcon Overdues"
     type: count_distinct
     sql: ${ticket_link} ;;
-    filters: [has_5_days_unsolved_falcon_reflag: "yes"]
+    filters: [has_tpt_falcon_reflag: "yes"]
     drill_fields: [falcon_flag_detail*]
   }
 

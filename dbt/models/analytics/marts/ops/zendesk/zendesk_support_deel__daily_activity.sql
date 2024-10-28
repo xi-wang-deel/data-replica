@@ -44,7 +44,7 @@ ticket_daily_metrics as ( -- retrieves all ticket day level metrics
         days_since_first_escalated,
         days_since_frt_first_breached_and_still_unreplied,
         days_since_nrt_first_breached_and_still_unreplied,
-        days_since_first_unsolved_in_5_days,
+        days_since_tpt_first_breached_and_still_unsolved,
         is_ticket_created,
         eod_status,
         eod_group_name,
@@ -90,7 +90,7 @@ final as (
         days_since_first_escalated,
         iff(is_frt_breached, 0, days_since_frt_first_breached_and_still_unreplied) as days_since_frt_first_breached_and_still_unreplied,
         iff(is_nrt_breached, 0, days_since_nrt_first_breached_and_still_unreplied) as days_since_nrt_first_breached_and_still_unreplied,
-        days_since_first_unsolved_in_5_days,
+        iff(is_tpt_breached, 0, days_since_tpt_first_breached_and_still_unsolved) as days_since_tpt_first_breached_and_still_unsolved,
         total_assignee_changes_to_date,
         total_handlings_to_date,
         sum(new_agent_flag)

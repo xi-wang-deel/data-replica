@@ -116,40 +116,64 @@ Number of times the agent breached the TPT SLA on this day
 Number of times the agent breached the TRT SLA on this day
 {% enddocs %}
 
-{% docs int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied_2_days_after_breach %}
-Number of times the agent has had an FRT REFLAG on this day. 
-This means that the ticket has already been flagged as being still unreplied more than 24 hours since it breached, and it is being flagged again the next day; essentially the ticket breached FRT 2 days ago and it is still unreplied. 
-The associated agent is the person who was assigned to the ticket at the end of the day that the reflag happened.
-{% enddocs %}
-
-{% docs int_core_ops_agent_daily_activity__zd_tickets_with_nrt_still_unreplied_2_days_after_breach %}
-Number of times the agent has had an NRT REFLAG on this day. 
-This means that the ticket has already been flagged as being still unreplied more than 24 hours since it breached, and it is being flagged again the next day; essentially the ticket breached NRT 2 days ago and it is still unreplied. 
-The associated agent is the person who was assigned to the ticket at the end of the day that the reflag happened.
-{% enddocs %}
-
-{% docs int_core_ops_agent_daily_activity__zd_tickets_with_more_than_5_days_still_unsolved %}
-Number of times the agent has had a 5 days unsolved reflag on this day.
-This means that the ticket has already been flagged as being still unsolved 5 days since being created, and it is being flagged again the next day; essentially the ticket is at least 6 days unsolved. 
-The associated agent is the person who was assigned to the ticket at the end of the day that the reflag happened.
-{% enddocs %}
-
 {% docs int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach %}
-Number of times the agent has had an FRT FLAG on this day. 
+Number of tickets the agent has had an FRT REFLAG on this day. 
 This means that the ticket breached FRT at least 24 hours ago and is still unreplied. Every day that the ticket remains unreplied will count as a flag towards the agent. 
 The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened.
 {% enddocs %}
 
 {% docs int_core_ops_agent_daily_activity__zd_tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach %}
-Number of times the agent has had an NRT FLAG on this day. 
+Number of tickets the agent has had an NRT REFLAG on this day. 
 This means that the ticket breached NRT at least 24 hours ago and is still unreplied. Every day that the ticket remains unreplied will count as a flag towards the agent. 
 The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened.
 {% enddocs %}
 
-{% docs int_core_ops_agent_daily_activity__zd_tickets_with_at_least_5_days_still_unsolved %}
-Number of times the agent has had a 5 days unsolved FLAG on this day.
-This means that the ticket was created at least 5 days ago and is still unsolved. Every day that the ticket remains unsolved will count as a flag towards the agent.
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_tpt_still_unsolved_at_least_24_hours_after_breach %}
+Number of tickets the agent has had a TPT REFLAG on this day.
+This means that the ticket breached TPT at least 24 hours ago and is still unsolved. Every day that the ticket remains unsolved will count as a flag towards the agent.
 The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_frt_still_unreplied %}
+Number of tickets the agent has had an FRT FLAG on this day. 
+This means that the ticket has breached FRT and is still unreplied. The day of the FRT breach and every day that the ticket remains unreplied will count as a flag towards the agent. 
+The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_nrt_still_unreplied %}
+Number of tickets the agent has had an NRT FLAG on this day. 
+This means that the ticket has breached NRT and is still unreplied. The day of the NRT breach and every day that the ticket remains unreplied will count as a flag towards the agent. 
+The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_tpt_still_unsolved %}
+Number of tickets the agent has had an TPT FLAG on this day. 
+This means that the ticket has breached TPT and is still unsolved. The day of the TPT breach and every day that the ticket remains unsolved at the end of the day will count as a flag towards the agent. 
+The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_frt_breach %}
+Number of tickets the agent has breached FRT on this day 
+This means that the ticket has breached FRT on this day, even if it is now replied. 
+The associated agent is the person who was assigned to the ticket at the time that the FRT breached.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_nrt_breach %}
+Number of tickets the agent has breached NRT on this day 
+This means that the ticket has breached NRT on this day, even if it is now replied. 
+The associated agent is the person who was assigned to the ticket at the time that the NRT breached.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_tpt_breach %}
+Number of tickets the agent has breached TPT on this day 
+This means that the ticket has breached TPT on this day, even if it is now replied. 
+The associated agent is the person who was assigned to the ticket at the time that the TPT breached.
+{% enddocs %}
+
+{% docs int_core_ops_agent_daily_activity__zd_tickets_with_trt_breach %}
+Number of tickets the agent has breached TRT on this day 
+This means that the ticket has breached TRT on this day, even if it is now replied. 
+The associated agent is the person who was assigned to the ticket at the time that the TRT breached.
 {% enddocs %}
 
 {% docs int_core_ops_agent_daily_activity__is_agent_active %}

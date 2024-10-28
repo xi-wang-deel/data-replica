@@ -108,30 +108,30 @@ view: zendesk_support_deel__daily_activity {
     }
 
     dimension: days_since_frt_first_breached_and_still_unreplied {
-      label: "FRT Breach Reflags"
+      label: "FRT Breach Flags"
       type: number
       sql: ${TABLE}.days_since_frt_first_breached_and_still_unreplied ;;
       group_label: "Falcon Overdues"
       description: "Number of days since FRT breach has been flagged on this ticket. This is 0 on the day that the FRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
-                    Falcon flags at day 1 and reflags at day 2."
+                    Falcon flags at day 0 and reflags at day 1."
     }
 
     dimension: days_since_nrt_first_breached_and_still_unreplied {
-      label: "NRT Breach Reflags"
+      label: "NRT Breach Flags"
       type: number
       sql: ${TABLE}.days_since_nrt_first_breached_and_still_unreplied ;;
       group_label: "Falcon Overdues"
       description: "Number of days since NRT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
-                    Falcon flags at day 1 and reflags at day 2."
+        Falcon flags at day 0 and reflags at day 1."
     }
 
-    dimension: days_since_first_unsolved_in_5_days {
-      label: "5 days Unsolved Reflags"
+    dimension: days_since_tpt_first_breached_and_still_unsolved {
+      label: "TPT Breach Flags"
       type: number
-      sql: ${TABLE}.days_since_first_unsolved_in_5_days ;;
+      sql: ${TABLE}.days_since_tpt_first_breached_and_still_unsolved ;;
       group_label: "Falcon Overdues"
-      description: "Number of days that the ticket has been flagged as unresolved for 5 days. This is 1 if on 5 days since created, the ticket is still unsolved, then increases by 1 each day until the breach is fulfilled (ie. the ticket is solved).
-      If the ticket is then reopened, the count will continue as though it hadn't stopped. ie. it might flag 1,2,3,4 then null for 3 days then flag 8,9,10."
+      description: "Number of days since TPT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. ticket is solved and not reopened).
+        Falcon flags at day 0 and reflags at day 1.."
     }
 
     dimension: total_distinct_assignees_to_date {

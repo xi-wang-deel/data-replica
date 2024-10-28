@@ -26,6 +26,10 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__ticket_id") }}
 
+      - name: sla_policy_id
+        description: |
+          {{ doc("int_zendesk_support_deel__embedded_slas__sla_policy_id") }}
+
       - name: business_minutes_used_to_fulfill_sla
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__business_minutes_used_to_fulfill_sla") }}
@@ -37,6 +41,10 @@ models:
       - name: is_sla_policy_applied
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__is_sla_policy_applied") }}
+
+      - name: is_target_in_business_hours
+        description: |
+          {{ doc("int_zendesk_support_deel__embedded_slas__is_target_in_business_hours") }}
 
       - name: is_metric_timer_still_counting
         description: |

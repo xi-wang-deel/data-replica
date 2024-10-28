@@ -142,7 +142,7 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_nrt_first_breached_and_still_unreplied") }}
 
-      - name: days_since_first_unsolved_in_5_days
+      - name: days_since_tpt_first_breached_and_still_unsolved
         description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_unsolved_in_5_days") }}
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_tpt_first_breached_and_still_unsolved") }}
 

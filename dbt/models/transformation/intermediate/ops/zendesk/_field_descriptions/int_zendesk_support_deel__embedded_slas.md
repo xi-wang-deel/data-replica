@@ -24,6 +24,10 @@ Total number of calendar minutes spent in paused
 Name of the SLA policy applied on this metric on this ticket
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__embedded_slas__sla_policy_id %}
+Unique ID of the SLA policy applied on this metric on this ticket
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__embedded_slas__sla_target_in_minutes %}
 Number of minutes set as the target for this metric by the SLA policy
 {% enddocs %}
@@ -74,3 +78,6 @@ Timestamp when the SLA should be fulfilled by. Metric activated time + SLA targe
 Boolean to indicate if the metric is still counting ie. it is currently unfulfilled. Metrics can be fulfilled (moved to solved) but then unfulfilled (moved to open again), so this boolean indicates the current status.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__embedded_slas__is_target_in_business_hours %}
+Boolean to indicate if the SLA target is in business hours. Null if there's no SLA policy applied.
+{% enddocs %}

@@ -39,9 +39,27 @@ Boolean to indicate if the SLA is one of our core KPIs. These are limited to the
 'Support SLA (Core Emails) (For Internal Help)',
 'Support SLA (Core chats)',
 'Support L1 Reopenings'
+'SLA 2.0 with Priority L2/3 (L2 & Country L2 Emails)',
+'SLA 2.0 with Priority L1 (Core, Client and Country L1 Emails)'
 And the following metrics:
 - first_reply_time
 - next_reply_time
 - resolution_time
 - requester_wait_time
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__slas__is_core_sla_policy_applied_to_ticket %}
+Boolean to indicate if the ticket has one of our core SLA policies applied to it, even if it does not apply to this metric.
+These are limited to the following SLA policies:
+'L2 SLA',
+'5 Days - Long Process SLA',
+'Support SLA (Client & Country Chats)',
+'Support SLA (Client & Country Emails)',
+'Support SLA (Client & Country Emails) (For Internal Help)',
+'Support SLA (Core Emails)',
+'Support SLA (Core Emails) (For Internal Help)',
+'Support SLA (Core chats)',
+'Support L1 Reopenings',
+'SLA 2.0 with Priority L2/3 (L2 & Country L2 Emails)',
+'SLA 2.0 with Priority L1 (Core, Client and Country L1 Emails)'
 {% enddocs %}

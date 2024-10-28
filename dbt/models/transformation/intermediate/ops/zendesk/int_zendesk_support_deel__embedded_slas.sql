@@ -52,10 +52,11 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['ticket_id', 'instance_id', 'metric']) }} as unique_key,
         ticket_id,
         instance_id,
+        parse_json(replace(sla, 'None', 'null'))['policy']['id']::text as sla_policy_id,
 
         -- Strings
         metric,
-        parse_json(replace(sla, 'None', 'null')):policy:title::text as sla_name,
+        parse_json(replace(sla, 'None', 'null'))['policy']['title']::text as sla_name,
 
         -- Numerics
         floor(datediff(second, event_instance_activated_at, event_instance_last_fulfilled_at) / 60) as metric_duration_minutes, -- floor to align with embedded calc
@@ -70,6 +71,7 @@ final as (
         -- Booleans
         is_sla_policy_applied,
         last_event_type not in ('fulfill', 'update_status') as is_metric_timer_still_counting,
+        parse_json(replace(sla, 'None', 'null'))['business_hours']::boolean as is_target_in_business_hours,
 
         -- Dates
 

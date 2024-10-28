@@ -29,10 +29,14 @@ slas as (
         lead(sla_breached_at) over (partition by ticket_id, metric order by sla_breached_at) as next_instance_breached_at,
         date_trunc('day', sla_breached_at) as sla_breached_date,
         -- next_instance_breached_at needs to be included in this coalesce for the edge cases where two SLAs overlap in a day
-        coalesce(metric_fulfilled_at, next_instance_breached_at, current_timestamp) as sla_end_at,
+        coalesce(
+            dateadd(day, -1, metric_fulfilled_at), -- when metric is fulfilled, stop the flag the previous day
+            next_instance_breached_at,
+            current_timestamp
+        ) as sla_end_at,
         dateadd(hour, 24, sla_breached_at) as sla_breached_at_plus_24_hours, -- this is the time that the first RT Falcon flag would be raised if the SLA is not fulfilled
-        iff(sla_breached_at_plus_24_hours < sla_end_at, sla_breached_at_plus_24_hours, null) as falcon_rt_first_flagged_at,
-        date_trunc('day', falcon_rt_first_flagged_at) as falcon_rt_first_flagged_date,
+        iff(sla_breached_at_plus_24_hours < sla_end_at, sla_breached_at_plus_24_hours, null) as falcon_first_flagged_at,
+        date_trunc('day', falcon_first_flagged_at) as falcon_first_flagged_date,
         case
             when date(sla_end_at) = date(next_instance_breached_at)
                 then date(sla_end_at) - interval '1 day'
@@ -156,14 +160,18 @@ overdues_reflags as (
         case
             when overdues.metric = 'next_reply_time'
                 then row_number() over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
-        end as days_since_nrt_first_breached
+        end as days_since_nrt_first_breached,
+        case
+            when overdues.metric = 'requester_wait_time'
+                then row_number() over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
+        end as days_since_tpt_first_breached
 
     from date_spine
 
         left join slas as overdues
             on
-                date_spine.date between date(overdues.falcon_rt_first_flagged_date) and date(overdues.sla_end_date)
-                and overdues.metric in ('first_reply_time', 'next_reply_time')
+                date_spine.date between date(overdues.falcon_first_flagged_date) and date(overdues.sla_end_date)
+                and overdues.metric in ('first_reply_time', 'next_reply_time', 'requester_wait_time')
 
         left join tickets as tickets
             on overdues.ticket_id = tickets.ticket_id
@@ -365,9 +373,11 @@ final as (
         max(overdues.days_since_frt_first_breached) as days_since_frt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
         max(overdues.days_since_nrt_first_breached) as days_since_nrt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
         case
-            when t.is_long_process = false and daily_update.ticket_status not in ('solved', 'closed', 'deleted') and days_since_created >= 5
-                then days_since_created - 4
-        end as days_since_first_unsolved_in_5_days,
+            when daily_update.ticket_status not in ('solved', 'closed', 'deleted')
+            -- if the ticket is solved at the end of the day, mark this field as null (even if its reopened the next day)
+            -- this is so that the agents assigned on these days are not penalised for tickets reopening the next day
+                then max(overdues.days_since_tpt_first_breached)
+        end as days_since_tpt_first_breached_and_still_unsolved,
 
         -- Booleans
         (t.created_date = date_spine.date) as is_ticket_created,

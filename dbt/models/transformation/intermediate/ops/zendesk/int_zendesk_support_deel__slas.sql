@@ -19,7 +19,9 @@
     'Support SLA (Core Emails)',
     'Support SLA (Core Emails) (For Internal Help)',
     'Support SLA (Core chats)',
-    'Support L1 Reopenings'
+    'Support L1 Reopenings',
+    'SLA 2.0 with Priority L2/3 (L2 & Country L2 Emails)',
+    'SLA 2.0 with Priority L1 (Core, Client and Country L1 Emails)'
     )
 %}
 
@@ -43,6 +45,18 @@ with comments as (
     where is_public = true and role = 'agent'
 ),
 
+events_history as ( -- CTE to bring in events history. This is mainly used to pull the cx_volume flag and timestamps for response for CX FRT, as well as get breach assignees.
+    select *
+    from {{ ref('int_zendesk_support_deel__events_history') }}
+),
+
+tickets_base as ( -- CTE to get the channel for the ticket. Used to assign the target action time for CX.
+    select
+        ticket_id,
+        via_channel_category
+    from {{ ref('base_zendesk_support_deel__tickets') }}
+),
+
 embedded_slas as (
     select
         slas.ticket_id,
@@ -56,6 +70,7 @@ embedded_slas as (
         slas.paused_minutes,
         slas.metric_duration_minutes,
         slas.metric_activated_at,
+        slas.is_target_in_business_hours,
         iff(slas.is_metric_timer_still_counting, null, slas.metric_last_fulfilled_at) as metric_fulfilled_at_base,
         slas.sla_breached_at,
         slas.is_sla_policy_applied,
@@ -72,18 +87,6 @@ embedded_slas as (
                 and slas.metric_activated_at < comments.created
 
     group by all
-),
-
-events_history as ( -- CTE to bring in events history. This is mainly used to pull the cx_volume flag and timestamps for response for CX FRT, as well as get breach assignees.
-    select *
-    from {{ ref('int_zendesk_support_deel__events_history') }}
-),
-
-tickets_base as ( -- CTE to get the channel for the ticket. Used to assign the target action time for CX.
-    select
-        ticket_id,
-        via_channel_category
-    from {{ ref('base_zendesk_support_deel__tickets') }}
 ),
 
 cx_action_times as (
@@ -110,6 +113,7 @@ cx_action_times as (
         0 as paused_minutes,
         calendar_minutes_used_to_fulfill_sla as metric_duration_minutes,
         events.event_started_at as metric_activated_at,
+        false as is_target_in_business_hours,
         events.agent_response_at as metric_fulfilled_at_base,
         dateadd(minute, sla_target_in_minutes, events.event_started_at) as sla_target_at,
         iff(coalesce(events.agent_response_at, current_timestamp) > sla_target_at, sla_target_at, null) as sla_breached_at,
@@ -174,11 +178,13 @@ final as (
         (coalesce(slas.metric_fulfilled_at_base, slas.first_comment) is not null) as is_metric_fulfilled,
         slas.is_metric_timer_still_counting,
         (slas.sla_target_in_minutes is not null) as has_sla_target,
+        slas.is_target_in_business_hours,
         case
             when slas.sla_name in {{ core_sla_names }} and slas.metric in {{ core_sla_metrics }}
                 then true
             else false
         end as is_core_sla_metric,
+        coalesce(boolor_agg(slas.sla_name in {{ core_sla_names }}) over (partition by slas.ticket_id), false) as is_core_sla_policy_applied_to_ticket,
 
         -- Dates
 

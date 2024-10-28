@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__slas__is_core_sla_metric") }}
 
+      - name: is_core_sla_policy_applied_to_ticket
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__is_core_sla_policy_applied_to_ticket") }}    
+
       - name: is_metric_fulfilled
         description: |
           {{ doc("int_zendesk_support_deel__slas__is_metric_fulfilled") }}

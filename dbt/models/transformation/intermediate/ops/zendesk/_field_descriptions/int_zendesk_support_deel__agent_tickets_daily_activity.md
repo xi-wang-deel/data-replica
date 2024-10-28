@@ -120,7 +120,7 @@ Number of days since FRT breach has been flagged on this ticket. This is 0 on th
 Number of days since NRT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__days_since_first_unsolved_in_5_days %}
-Number of days that the ticket has been flagged as unresolved for 5 days. This is 1 if on 5 days since created, the ticket is still unsolved, then increases by 1 each day until the breach is fulfilled (ie. the ticket is solved). 
-If the ticket is then reopened, the count will continue as though it hadn't stopped. ie. it might flag 1,2,3,4 then null for 3 days then flag 8,9,10.
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__days_since_tpt_first_breached_and_still_unsolved %}
+Number of days since TPT breach has been flagged on this ticket. This is 0 on the day that the TPT is breached, then increases by 1 each day until the breach is fulfilled (ie. the ticket is solved and not reopened).
+On the days that the ticket is solved at the end of the day, this field is null.
 {% enddocs %}
