@@ -33,6 +33,16 @@ dbt_groups as (
     from {{ ref('stg_dbt_manifest_deel__groups') }}
 ),
 
+child_model_nodes as (
+    select
+        node_id,
+        count(distinct child_node_id) as num_child_references,
+        listagg(distinct child_name_name, ', ') as child_references
+    from {{ ref('stg_dbt_manifest_deel__child_map') }}
+    where child_node_resource_type = 'model'
+    group by 1
+),
+
 int_dbt_model_columns as (
     select
         table_reference,
@@ -66,7 +76,8 @@ final as (
         mn.description,
 
         -- Numbers
-        mn.num_model_dependencies,
+        coalesce(mn.num_model_dependencies, 0) as num_model_dependencies,
+        coalesce(cmn.num_child_references, 0) as num_child_references,
         coalesce(dmc.num_columns, 0) as num_columns,
         coalesce(dmc.num_columns_overdefined, 0) as num_columns_overdefined,
         coalesce(dmc.num_columns_defined, 0) as num_columns_defined,
@@ -85,6 +96,7 @@ final as (
 
         -- Semi-structured data
         mn.model_dependencies,
+        cmn.child_references,
         mn.sources,
         mn.tags
     from
@@ -93,6 +105,8 @@ final as (
             on mn.table_reference = dmc.table_reference
         left join dbt_groups as dg
             on mn.group_name = dg.group_name
+        left join child_model_nodes as cmn
+            on mn.node_id = cmn.node_id
 )
 
 select *

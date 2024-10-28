@@ -27,6 +27,7 @@ with final as (
 
         -- Numbers
         num_model_dependencies,
+        num_child_references,
         num_columns,
         num_columns_overdefined,
         num_columns_defined,
@@ -45,6 +46,7 @@ with final as (
 
         -- Semi-structured data
         model_dependencies,
+        child_references,
         sources,
         tags
     from {{ ref('int_dbt_models') }}

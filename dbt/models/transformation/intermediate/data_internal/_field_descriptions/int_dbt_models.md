@@ -14,6 +14,14 @@ Number of dependencies, specifically the node dependency object
 Array of nodes that the parent node is dependent on
 {% enddocs %}
 
+{% docs int_dbt_models__child_references %}
+Array of downstream nodes that reference the given node
+{% enddocs %}
+
+{% docs int_dbt_models__num_child_references %}
+Number of downstream models that reference the given node
+{% enddocs %}
+
 {% docs int_dbt_models__table_reference %}
 Combined string using table database, schema, and name
 {% enddocs %}

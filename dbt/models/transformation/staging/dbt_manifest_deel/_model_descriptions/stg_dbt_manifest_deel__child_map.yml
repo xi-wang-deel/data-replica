@@ -26,3 +26,15 @@ models:
       - name: invocation_id
         description: |
           {{ doc("stg_dbt_manifest_deel__child_map__invocation_id") }}
+
+      - name: node_resource_type
+        description: |
+          {{ doc("stg_dbt_manifest_deel__child_map__node_resource_type") }}
+
+      - name: child_node_resource_type
+        description: |
+          {{ doc("stg_dbt_manifest_deel__child_map__child_node_resource_type") }}
+
+      - name: child_name_name
+        description: |
+          {{ doc("stg_dbt_manifest_deel__child_map__child_name_name") }}

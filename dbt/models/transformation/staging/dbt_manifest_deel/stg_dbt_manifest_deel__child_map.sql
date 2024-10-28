@@ -12,9 +12,12 @@ with final as (
         cm.unique_record_id,
         cm.node_id,
         cm.child_node_id,
-        cm.invocation_id
+        cm.invocation_id,
 
         -- Strings
+        split_part(cm.node_id, '.', 1) as node_resource_type,
+        split_part(cm.child_node_id, '.', 1) as child_node_resource_type,
+        split_part(cm.child_node_id, '.', 3) as child_name_name
 
         -- Numbers
 

@@ -63,6 +63,10 @@ models:
         description: |
           {{ doc("int_dbt_models__model_dependencies") }}
 
+      - name: child_references
+        description: |
+          {{ doc("int_dbt_models__child_references") }}          
+
       - name: sources
         description: |
           {{ doc("stg_dbt_manifest_deel__nodes__sources") }}
@@ -70,6 +74,10 @@ models:
       - name: num_model_dependencies
         description: |
           {{ doc("int_dbt_models__num_model_dependencies") }}
+
+      - name: num_child_references
+        description: |
+          {{ doc("int_dbt_models__num_child_references") }}
 
       - name: num_columns
         description: |
