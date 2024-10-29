@@ -20,6 +20,7 @@ with final as (
         schema,
         node_id,
         model,
+        group_name,
         folder,
         materialization,
         tags,

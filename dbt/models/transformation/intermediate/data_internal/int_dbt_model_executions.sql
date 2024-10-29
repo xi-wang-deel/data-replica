@@ -19,6 +19,13 @@ models as (
     where materialization in ('table', 'incremental', 'view')
 ),
 
+manifest_nodes as (
+    select
+        node_id,
+        group_name
+    from {{ ref('stg_dbt_manifest_deel__nodes') }}
+),
+
 snapshot_executions as (
     select * from {{ ref('stg_dbt_artifacts__snapshot_executions') }}
 ),
@@ -101,6 +108,7 @@ dbt_queries_aggregated as (
 
 select
     -- IDs
+    {{ dbt_utils.generate_surrogate_key(['executions.invocation_id', 'executions.node_id']) }} as unique_key,
     executions.invocation_id,
     dbt_queries_aggregated.snowflake_query_id,
 
@@ -109,6 +117,7 @@ select
     executions.schema,
     executions.node_id,
     dbt_dims.model,
+    manifest_nodes.group_name,
     dbt_dims.folder,
     dbt_dims.materialization,
     dbt_dims.tags,
@@ -157,3 +166,6 @@ from executions
         on
             executions.invocation_id = dbt_queries_aggregated.invocation_id
             and executions.node_id = dbt_queries_aggregated.node_id
+
+    left join manifest_nodes
+        on executions.node_id = manifest_nodes.node_id

@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: int_dbt_model_executions
+    config:
+      group: data_platform
+    description: |
+      Mash-up of dbt_artifacts for query performance data on specific dbt models and dbt_snowflake_monitoring for
+      cost / and detailed compute information on Snowflake query level. 
+      
+      Individual fields are described here:
+      - dbt_artifacts: https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.model_executions
+      - dbt_snowflake_monitoring: https://get-select.github.io/dbt-snowflake-monitoring/#!/overview
+    columns:
+      - name: unique_key
+        data_tests:
+          - not_null:
+              where: 'dbt_run_started_at::date >= current_date'
+          - unique:
+              where: 'dbt_run_started_at::date >= current_date'
