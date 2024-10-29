@@ -49,7 +49,7 @@ select
 from unioned as t
     inner join fintech_models as models
         on lower(t.table_name) = models.model
-    left join dev_analytics.utils.dim_date as dd
+    left join analytics.utils.dim_date as dd
         on t.last_altered::date = dd.date
 ),
 
