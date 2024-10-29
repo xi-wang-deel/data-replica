@@ -318,11 +318,12 @@ demo_profiles as (
 mass_uploads as (
     select
         ej.creator_id as profile_id,
-        count(distinct edr.job_id) as count_ic_mass_work_uploads,
+        count(distinct ej.etl_job_id) as count_ic_mass_work_uploads,
         count(distinct case when edr.errors is not null then edr.job_id end) as count_ic_mass_work_uploads_with_errors
     from {{ ref('stg_deel_public__etl_jobs') }} as ej
-        left join {{ ref('stg_deel_public__etl_data_rows') }} as edr
+        inner join {{ ref('stg_deel_public__etl_data_rows') }} as edr
             on ej.etl_job_id = edr.job_id
+    where ej.preset in ('payg_work_reports', 'milestone_reports', 'adjustment_reports')
     group by 1
 )
 
