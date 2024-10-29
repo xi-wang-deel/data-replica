@@ -3,7 +3,7 @@
 {{ config(
     schema = 'marketing',
     materialized = 'view',
-    tags = ['daily']
+    tags = ['salesforce']
 ) }}
 
 with bing_daily_performance as (
