@@ -5,7 +5,8 @@
     materialized = 'table',
     unique_key = 'one_off_payment_id',
     schema = 'payroll',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = False
   )
 }}
 

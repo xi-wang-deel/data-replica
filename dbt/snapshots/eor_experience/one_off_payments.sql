@@ -6,7 +6,8 @@
     target_schema = 'deel_eor_experience',
     unique_key = 'id',
     strategy = 'check',
-    check_cols = 'all'
+    check_cols = 'all',
+    enabled = False
   )
 }}
 

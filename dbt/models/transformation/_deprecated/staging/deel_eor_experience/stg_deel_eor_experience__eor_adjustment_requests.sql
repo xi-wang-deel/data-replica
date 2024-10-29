@@ -4,7 +4,8 @@
   config(
     materialized = 'view',
     schema = 'deel_eor_experience',
-    tags = ['hourly']
+    tags = ['hourly'],
+    enabled = False
   )
 }}
 
