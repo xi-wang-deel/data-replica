@@ -7,7 +7,7 @@
     incremental_strategy = 'merge',
     transient = false,
     schema = 'fintech',
-    tags = ['hourly','weekly_full_refresh']
+    tags = ['hourly','invoice_full_refresh']
   )
 }}
 
