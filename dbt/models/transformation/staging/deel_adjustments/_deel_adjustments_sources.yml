@@ -17,3 +17,4 @@ sources:
       - name: adjustment_attachments
       - name: attachments
       - name: on_demand_payroll
+      - name: payroll_event_on_demand_payrolls

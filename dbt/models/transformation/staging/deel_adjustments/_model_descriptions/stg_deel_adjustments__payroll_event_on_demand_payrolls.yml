@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_deel_adjustments__payroll_event_on_demand_payrolls
+    config:
+      group: payroll
+    description:  |
+
+      Staging model touching adjustments.payroll_event_on_demand_payrolls table that links adjustments.on_demand_payroll table with payroll event ID
+
+    columns:
+      - name: payroll_event_on_demand_payroll_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_event_on_demand_payrolls__payroll_event_on_demand_payroll_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: on_demand_payroll_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_event_on_demand_payrolls__on_demand_payroll_id") }}
+
+      - name: payroll_event_id
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_event_on_demand_payrolls__payroll_event_id") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_adjustments__payroll_event_on_demand_payrolls__created_at") }}
