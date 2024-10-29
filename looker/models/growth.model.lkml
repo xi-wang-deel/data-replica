@@ -639,5 +639,7 @@ explore: rpt_paid_marketing_abm_performance {
     fields: []
     sql_on: ${salesforce_accounts.account_owner_id_current} = ${salesforce_users.user_id};;
   }
-
 }
+
+  explore: paid_channels_subregion_sqo_targets {
+  }
