@@ -113,7 +113,7 @@ view: derived_acquired_companies_data {
         and is_soft_gp_enabled = false
         and has_embedded_payroll_enabled = false
         and month >= '2024-01-01'
-        and t.tag_name not in ('pay group customer', 'paygroup')
+        and (t.is_pay_group = false or t.is_pay_group is null)
     group by all)
 
     , eor_deel_final as (

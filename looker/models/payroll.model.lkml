@@ -1807,6 +1807,13 @@ explore: derived_acquired_companies_data {
   label: "Payroll Acquired Companies Measures"
   view_label: "» Payroll Acquired Companies Measures"
   description: "Explore with high-level metrics for payroll aquired companies like PayGroup or PaySpace"
+
+  join: dim_country {
+    view_label: "Countries"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_country.alpha_2} = ${derived_acquired_companies_data.country} ;;
+  }
 }
 
 explore: rpt_reconciliation_eor_chile {
@@ -1846,4 +1853,10 @@ explore: rpt_payroll_quality_by_contract {
     relationship: many_to_one
     sql_on: ${rpt_payroll_quality_by_contract.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
+}
+
+explore: fact_paygroup_entity_data {
+  label: "Paygroup Entity Data"
+  view_label: "» Paygroup Entity Data"
+  description: "This explore stores the entity level of paygroup data. Data injested from google sheets provided by Paygroup"
 }
