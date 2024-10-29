@@ -34,7 +34,8 @@ default_args = {
 
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
-role = "DEVELOPER" if not is_prod() else "TRANSFORMER"
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
 schema = "api"
 responses_delta_cols = {
     "id": "bigint not null primary key",
@@ -125,15 +126,15 @@ def read_simplesat_responses():
 
     @task
     def load_delta(ti):
-        load_delta_table(task_id="get_data", ti=ti, key="sql_copy", role=role)
+        load_delta_table(task_id="get_data", ti=ti, key="sql_copy", role=role, warehouse=warehouse)
 
     @task
     def merge_data():
-        insert_delta_data(db=raw_db, table_name=responses_table, unique_key="id", role=role)
+        insert_delta_data(db=raw_db, table_name=responses_table, unique_key="id", role=role, warehouse=warehouse)
 
     @task
     def drop_delta():
-        drop_table(db=raw_db, schema="api", table_name=f"{responses_table}_delta", role=role)
+        drop_table(db=raw_db, schema="api", table_name=f"{responses_table}_delta", role=role, warehouse=warehouse)
 
     @task
     def end_task():

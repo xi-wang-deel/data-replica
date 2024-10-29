@@ -63,6 +63,7 @@ dag = DAG(
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
 delta_cols = {
     "ACCOUNT_ID": "VARCHAR NOT NULL PRIMARY KEY",
     "NAME": "VARCHAR",
@@ -155,7 +156,7 @@ for workflow in workflows:
             task_id="load_delta",
             python_callable=load_delta_table,
             provide_context=True,
-            op_kwargs={"task_id": f"{workflow}.get_data", "role": role},
+            op_kwargs={"task_id": f"{workflow}.get_data", "role": role, "warehouse": warehouse},
         )
 
         users_merge_data = PythonOperator(
@@ -163,7 +164,13 @@ for workflow in workflows:
             task_id="merge_data",
             python_callable=insert_delta_data,
             provide_context=True,
-            op_kwargs={"db": raw_db, "table_name": jira_users_table, "unique_key": "account_id", "role": role},
+            op_kwargs={
+                "db": raw_db,
+                "table_name": jira_users_table,
+                "unique_key": "account_id",
+                "role": role,
+                "warehouse": warehouse,
+            },
         )
 
         if workflow == "sunday_workflow":
@@ -179,7 +186,11 @@ for workflow in workflows:
                 task_id="truncate_target_table",
                 python_callable=execute_query,
                 provide_context=True,
-                op_args={f"truncate table {raw_db}.api.{jira_users_table}"},
+                op_kwargs={
+                    "query": f"truncate table {raw_db}.api.{jira_users_table}",
+                    "role": role,
+                    "warehouse": warehouse,
+                },
             )
 
             drop_cursor >> get_data >> users_load_delta >> truncate_target_table >> users_merge_data
@@ -196,7 +207,13 @@ users_drop_delta = PythonOperator(
     provide_context=True,
     trigger_rule="one_success",
     python_callable=drop_table,
-    op_kwargs={"db": raw_db, "schema": "api", "table_name": f"{jira_users_table}_delta", "role": role},
+    op_kwargs={
+        "db": raw_db,
+        "schema": "api",
+        "table_name": f"{jira_users_table}_delta",
+        "role": role,
+        "warehouse": warehouse,
+    },
 )
 
 users_set_cursor = PythonOperator(

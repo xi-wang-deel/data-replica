@@ -35,7 +35,8 @@ default_args = {
 }
 
 
-warehouse = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
+loading_warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
+querying_warehouse = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 schema = "api"
@@ -107,15 +108,19 @@ def main():
 
         @task
         def load_delta(ti):
-            load_delta_table(task_id="test_api.get_data", ti=ti, key="sql_copy", warehouse=warehouse, role=role)
+            load_delta_table(task_id="test_api.get_data", ti=ti, key="sql_copy", warehouse=loading_warehouse, role=role)
 
         @task
         def merge_data():
-            insert_delta_data(db=raw_db, table_name=dummy_data_table, unique_key="id", warehouse=warehouse, role=role)
+            insert_delta_data(
+                db=raw_db, table_name=dummy_data_table, unique_key="id", warehouse=loading_warehouse, role=role
+                )
 
         @task
         def drop_delta():
-            drop_table(db=raw_db, schema=schema, table_name=f"{dummy_data_table}_delta", warehouse=warehouse, role=role)
+            drop_table(
+                db=raw_db, schema=schema, table_name=f"{dummy_data_table}_delta", warehouse=loading_warehouse, role=role
+                )
 
         get_data() >> [create_main_table(), create_delta_table()] >> load_delta() >> merge_data() >> drop_delta()
 
@@ -154,7 +159,7 @@ def main():
         @task
         def run_query():
             query = "select table_name from raw.information_schema.tables limit 1"
-            query_results = execute_query(query, returns_results=True, warehouse=warehouse)
+            query_results = execute_query(query, returns_results=True, warehouse=querying_warehouse)
 
             return query_results
 

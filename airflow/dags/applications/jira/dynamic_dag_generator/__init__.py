@@ -25,6 +25,7 @@ default_args = {
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
 airflow_audit_cols = {
     "_audit_created_date": "TIMESTAMP_TZ",
     "_audit_created_by": "VARCHAR",
@@ -99,7 +100,7 @@ for config in configs:
             task_id="load_delta",
             python_callable=load_delta_table,
             provide_context=True,
-            op_kwargs={"task_id": "get_data", "role": role},
+            op_kwargs={"task_id": "get_data", "role": role, "warehouse": warehouse},
         )
 
         t_merge_data = PythonOperator(
@@ -111,6 +112,7 @@ for config in configs:
                 "table_name": config["dataset"],
                 "unique_key": config["unique_key"],
                 "role": role,
+                "warehouse": warehouse,
             },
         )
 
@@ -118,7 +120,13 @@ for config in configs:
             task_id="drop_delta",
             provide_context=True,
             python_callable=drop_table,
-            op_kwargs={"db": raw_db, "schema": "api", "table_name": f"{config['dataset']}_delta", "role": role},
+            op_kwargs={
+                "db": raw_db,
+                "schema": "api",
+                "table_name": f"{config['dataset']}_delta",
+                "role": role,
+                "warehouse": warehouse,
+            },
         )
 
         start_task >> [

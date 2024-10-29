@@ -31,6 +31,7 @@ log = logging.getLogger("airflow.task")
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
 schema = "api"
 default_args = {
     "owner": get_owner("payments"),
@@ -128,7 +129,9 @@ def main():
 
         @task
         def load_delta(ti):
-            load_delta_table(task_id=f"load_{table_name}.get_data", ti=ti, key="sql_copy", role=role)
+            load_delta_table(
+                task_id=f"load_{table_name}.get_data", ti=ti, key="sql_copy", role=role, warehouse=warehouse
+            )
 
         @task
         def dedup_delta():
@@ -139,6 +142,7 @@ def main():
                 unique_keys=unique_keys,
                 order_by=dedup_order_by,
                 role=role,
+                warehouse=warehouse,
             )
 
         @task
@@ -148,11 +152,12 @@ def main():
                 table_name=table_name,
                 unique_key=unique_keys,
                 role=role,
+                warehouse=warehouse,
             )
 
         @task
         def drop_delta():
-            drop_table(db=raw_db, schema=schema, table_name=f"{table_name}_delta", role=role)
+            drop_table(db=raw_db, schema=schema, table_name=f"{table_name}_delta", role=role, warehouse=warehouse)
 
         (
             get_data()

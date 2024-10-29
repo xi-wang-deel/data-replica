@@ -68,6 +68,7 @@ dag = DAG(
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
 audit_logs_delta_cols = {
     "ID": "BIGINT NOT NULL PRIMARY KEY",
     "REMOTEADDRESS": "VARCHAR",
@@ -107,7 +108,12 @@ audit_logs_create_table = PythonOperator(
     provide_context=True,
     python_callable=create_table,
     op_kwargs={
-        "db": raw_db, "schema": "api", "table_name": audit_logs_table, "cols_dict": audit_logs_cols, "role": role
+        "db": raw_db,
+        "schema": "api",
+        "table_name": audit_logs_table,
+        "cols_dict": audit_logs_cols,
+        "role": role,
+        "warehouse": warehouse,
     }
 )
 
@@ -123,6 +129,7 @@ audit_logs_create_delta = PythonOperator(
         "cols_dict": audit_logs_delta_cols,
         "drop_first": True,
         "role": role,
+        "warehouse": warehouse,
     }
 )
 
@@ -131,7 +138,7 @@ audit_logs_load_delta = PythonOperator(
     task_id="audit_logs_load_delta",
     python_callable=load_delta_table,
     provide_context=True,
-    op_kwargs={"task_id": "audit_logs_get_data", "role": role},
+    op_kwargs={"task_id": "audit_logs_get_data", "role": role, "warehouse": warehouse},
 )
 
 audit_logs_merge_data = PythonOperator(
@@ -139,7 +146,7 @@ audit_logs_merge_data = PythonOperator(
     task_id="audit_logs_merge_data",
     python_callable=insert_delta_data,
     provide_context=True,
-    op_kwargs={"db": raw_db, "table_name": audit_logs_table, "unique_key": "id", "role": role},
+    op_kwargs={"db": raw_db, "table_name": audit_logs_table, "unique_key": "id", "role": role, "warehouse": warehouse},
 )
 
 audit_logs_drop_delta = PythonOperator(
@@ -147,7 +154,13 @@ audit_logs_drop_delta = PythonOperator(
     task_id="audit_logs_drop_delta",
     provide_context=True,
     python_callable=drop_table,
-    op_kwargs={"db": raw_db, "schema": "api", "table_name": f"{audit_logs_table}_delta", "role": role},
+    op_kwargs={
+        "db": raw_db,
+        "schema": "api",
+        "table_name": f"{audit_logs_table}_delta",
+        "role": role,
+        "warehouse": warehouse,
+    },
 )
 
 start_task >> [

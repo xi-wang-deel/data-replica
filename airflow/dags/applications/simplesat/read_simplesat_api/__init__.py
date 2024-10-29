@@ -8,6 +8,7 @@ from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
+import os
 
 default_args = {
     "owner": get_owner("data_platform"),
@@ -18,9 +19,11 @@ default_args = {
     "retry_delay": timedelta(minutes=1),
 }
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
 
 dedup_query = f"""
 use role {role};
+use warehouse {warehouse};
 create or replace temp table RAW.API.SIMPLESAT_DUPS_TEMP AS
 select *
                 from RAW.API.SIMPLESAT_API_DATA where ID IN(select ID
@@ -77,7 +80,7 @@ api_task = SimplesatApiOperator(
 load = SnowflakeOperator(
     task_id="stage_data",
     snowflake_conn_id="snowflake_load_conn",
-    sql=f"use role {role};" + "{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
+    sql=f"use role {role}; use warehouse {warehouse};" + "{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
     dag=dag,
 )
 

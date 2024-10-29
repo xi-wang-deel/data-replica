@@ -32,7 +32,7 @@ The variable name is: "zd_copy_{dataset}" .
 TARGET_WAREHOUSE = "customer_support"
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
-warehouse = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
 
 
 def check_duplicate_step():
@@ -221,6 +221,7 @@ def merge_data():
     with snowflake_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(f"use role {role};")
+        cursor.execute(f"use warehouse {warehouse};")
         res = cursor.execute(merge_sql)
     logging.info(f"Load finished, inserted {res.rowcount} rows.")
 

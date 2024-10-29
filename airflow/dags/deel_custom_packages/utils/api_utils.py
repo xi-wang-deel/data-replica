@@ -35,7 +35,7 @@ def log_api_metadata(
         "created_at": "timestamp_tz"
     }
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
-    warehouse = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
+    warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
     role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
     table = "api_audit_log"
     schema = "api"

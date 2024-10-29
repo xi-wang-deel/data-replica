@@ -11,6 +11,7 @@ from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+warehouse = os.getenv("SNOWFLAKE_LOADING_WAREHOUSE", "LOADING")
 
 
 def load_delta_table(ti):
@@ -29,6 +30,7 @@ def load_delta_table(ti):
     with snowflake_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(f"use role {role};")
+        cursor.execute(f"use warehouse {warehouse};")
         cursor.execute(create_table)
         for statement in copy_query.split(";"):
             cursor.execute(statement)
@@ -50,6 +52,7 @@ def insert_into_snowflake():
     with snowflake_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(f"use role {role};")
+        cursor.execute(f"use warehouse {warehouse};")
         res = cursor.execute(merge_sql)
     logging.info(f"Load finished, inserted {res.rowcount} rows.")
 
