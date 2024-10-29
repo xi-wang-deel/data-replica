@@ -65,6 +65,12 @@ view: fact_dbt_model_executions {
     drill_fields: [drill_set*]
   }
 
+  dimension: group_name {
+    description: "The group assigned to the node through dbt groups"
+    type: string
+    sql: ${TABLE}.group_name ;;
+  }
+
   dimension: dashboard_link {
     type: string
     sql: 'https://deel.cloud.looker.com/dashboards/1526?Dbt+Run+Started+Date=30+day&Model=' || ${model}  ;;
@@ -539,6 +545,7 @@ view: fact_dbt_model_executions {
       snowflake_query_id,
       schema,
       model,
+      group_name,
       query_started_time,
       query_completed_time,
       compute_cost,
