@@ -5,6 +5,7 @@ from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.jira import JiraApiOperator
+from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import (
     create_table,
@@ -23,6 +24,7 @@ default_args = {
 }
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 airflow_audit_cols = {
     "_audit_created_date": "TIMESTAMP_TZ",
     "_audit_created_by": "VARCHAR",
@@ -46,7 +48,7 @@ configs = [
 for config in configs:
     @dag(
         dag_id=config["dag_id"],
-        schedule_interval="@daily",
+        schedule_interval="@daily" if is_prod() else None,
         tags=["api", "jira"],
         default_args=default_args,
         description="Fetch Jira custom fields data via API",
@@ -75,6 +77,7 @@ for config in configs:
                 "schema": "api",
                 "table_name": config["dataset"],
                 "cols_dict": {**config["table_cols"], **airflow_audit_cols},
+                "role": role,
             },
         )
 
@@ -88,6 +91,7 @@ for config in configs:
                 "table_name": f"{config['dataset']}_delta",
                 "cols_dict": config["table_cols"],
                 "drop_first": True,
+                "role": role,
             },
         )
 
@@ -95,7 +99,7 @@ for config in configs:
             task_id="load_delta",
             python_callable=load_delta_table,
             provide_context=True,
-            op_kwargs={"task_id": "get_data"},
+            op_kwargs={"task_id": "get_data", "role": role},
         )
 
         t_merge_data = PythonOperator(
@@ -105,7 +109,8 @@ for config in configs:
             op_kwargs={
                 "db": raw_db,
                 "table_name": config["dataset"],
-                "unique_key": config["unique_key"]
+                "unique_key": config["unique_key"],
+                "role": role,
             },
         )
 
@@ -113,7 +118,7 @@ for config in configs:
             task_id="drop_delta",
             provide_context=True,
             python_callable=drop_table,
-            op_kwargs={"db": raw_db, "schema": "api", "table_name": f"{config['dataset']}_delta"},
+            op_kwargs={"db": raw_db, "schema": "api", "table_name": f"{config['dataset']}_delta", "role": role},
         )
 
         start_task >> [

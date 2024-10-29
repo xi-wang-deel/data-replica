@@ -32,6 +32,7 @@ import pendulum
 
 bucket_name = "astute-reports-591022772026"
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 schema = "api"
 table_name = "pyg_management_operations_report"
 delta_table_cols = {
@@ -143,6 +144,7 @@ def main():
             schema=schema,
             table_name=table_name,
             cols_dict=main_table_cols,
+            role=role,
         )
 
         add_new_api_cols(
@@ -151,7 +153,8 @@ def main():
             schema=schema,
             table_name=table_name,
             csv_headers_task="get_data",
-            csv_headers_xcom_key="csv_headers"
+            csv_headers_xcom_key="csv_headers",
+            role=role,
         )
 
     @task
@@ -162,6 +165,7 @@ def main():
             table_name=f"{table_name}_delta",
             cols_dict=delta_table_cols,
             drop_first=True,
+            role=role,
         )
 
         add_new_api_cols(
@@ -170,20 +174,21 @@ def main():
             schema=schema,
             table_name=f"{table_name}_delta",
             csv_headers_task="get_data",
-            csv_headers_xcom_key="csv_headers"
+            csv_headers_xcom_key="csv_headers",
+            role=role,
         )
 
     @task
     def load_delta(ti):
-        load_delta_table(task_id="get_data", ti=ti, key="sql_copy")
+        load_delta_table(task_id="get_data", ti=ti, key="sql_copy", role=role)
 
     @task
     def merge_data():
-        insert_delta_data(db=raw_db, table_name=table_name, unique_key="file_date")
+        insert_delta_data(db=raw_db, table_name=table_name, unique_key="file_date", role=role)
 
     @task
     def drop_delta():
-        drop_table(db=raw_db, schema=schema, table_name=f"{table_name}_delta")
+        drop_table(db=raw_db, schema=schema, table_name=f"{table_name}_delta", role=role)
 
     @task
     def end_task():

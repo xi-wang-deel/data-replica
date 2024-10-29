@@ -1,4 +1,4 @@
-from deel_custom_packages.utils.airflow_utils import log
+from deel_custom_packages.utils.airflow_utils import log, is_prod
 from deel_custom_packages.utils.snowflake_utils import create_table, execute_query
 from datetime import datetime
 import os
@@ -36,6 +36,7 @@ def log_api_metadata(
     }
     raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
     warehouse = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
+    role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
     table = "api_audit_log"
     schema = "api"
 
@@ -45,7 +46,8 @@ def log_api_metadata(
         schema=schema,
         table_name=table,
         cols_dict=api_audit_cols,
-        warehouse=warehouse
+        warehouse=warehouse,
+        role=role,
     )
     row = (
         dag_id,
@@ -66,4 +68,4 @@ def log_api_metadata(
         insert into {raw_db}.{schema}.{table} ({", ".join(row for row in api_audit_cols.keys())}) values({placeholders})
     """
     log.info(f"writing the API metadata to the {table} table")
-    execute_query(query=query, data=[row], warehouse=warehouse)
+    execute_query(query=query, data=[row], warehouse=warehouse, role=role)

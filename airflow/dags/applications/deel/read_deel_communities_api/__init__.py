@@ -18,6 +18,8 @@ from deel_custom_packages.utils.os_utils import get_current_folder_name
 # }
 # The hour part can be omitted
 
+role = "LOADER" if is_prod() else "DEVELOPER"
+
 
 def check_manual_run(**ti):
     """Checks if the dag was triggered manually with parameters"""
@@ -43,6 +45,7 @@ def load_delta_table(ti):
 
     with snowflake_connection() as conn:
         cursor = conn.cursor()
+        cursor.execute(f"use role {role};")
         cursor.execute(create_table)
         for statement in copy_query.split(";"):
             cursor.execute(statement)
@@ -63,6 +66,7 @@ def insert_into_snowflake():
     """
     with snowflake_connection() as conn:
         cursor = conn.cursor()
+        cursor.execute(f"use role {role};")
         res = cursor.execute(merge_sql)
     logging.info(f"Load finished, inserted {res.rowcount} rows.")
 

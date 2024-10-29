@@ -34,6 +34,7 @@ default_args = {
 
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+role = "DEVELOPER" if not is_prod() else "TRANSFORMER"
 schema = "api"
 responses_delta_cols = {
     "id": "bigint not null primary key",
@@ -90,6 +91,7 @@ def read_simplesat_responses():
             schema=schema,
             table_name=responses_table,
             cols_dict=responses_cols,
+            role=role,
         )
         add_new_api_cols(
             ti=ti,
@@ -97,7 +99,8 @@ def read_simplesat_responses():
             schema=schema,
             table_name=responses_table,
             csv_headers_task="get_data",
-            csv_headers_xcom_key="csv_headers"
+            csv_headers_xcom_key="csv_headers",
+            role=role,
         )
 
     @task
@@ -108,6 +111,7 @@ def read_simplesat_responses():
             table_name=f"{responses_table}_delta",
             cols_dict=responses_delta_cols,
             drop_first=True,
+            role=role,
         )
         add_new_api_cols(
             ti=ti,
@@ -115,20 +119,21 @@ def read_simplesat_responses():
             schema=schema,
             table_name=f"{responses_table}_delta",
             csv_headers_task="get_data",
-            csv_headers_xcom_key="csv_headers"
+            csv_headers_xcom_key="csv_headers",
+            role=role,
         )
 
     @task
     def load_delta(ti):
-        load_delta_table(task_id="get_data", ti=ti, key="sql_copy")
+        load_delta_table(task_id="get_data", ti=ti, key="sql_copy", role=role)
 
     @task
     def merge_data():
-        insert_delta_data(db=raw_db, table_name=responses_table, unique_key="id")
+        insert_delta_data(db=raw_db, table_name=responses_table, unique_key="id", role=role)
 
     @task
     def drop_delta():
-        drop_table(db=raw_db, schema="api", table_name=f"{responses_table}_delta")
+        drop_table(db=raw_db, schema="api", table_name=f"{responses_table}_delta", role=role)
 
     @task
     def end_task():

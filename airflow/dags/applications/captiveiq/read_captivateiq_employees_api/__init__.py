@@ -26,6 +26,7 @@ default_args = {
 
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 employee_delta_cols = {
     "id": "varchar",
     "object": "varchar",
@@ -73,6 +74,7 @@ def main():
             table_name=table_name,
             cols_dict=employee_cols,
             drop_first=True,
+            role=role,
         )
 
     @task
@@ -83,19 +85,20 @@ def main():
             table_name=f"{table_name}_delta",
             cols_dict=employee_delta_cols,
             drop_first=True,
+            role=role,
         )
 
     @task
     def load_delta(ti):
-        load_delta_table(task_id="get_data", ti=ti)
+        load_delta_table(task_id="get_data", ti=ti, role=role)
 
     @task
     def merge_data():
-        insert_delta_data(db=raw_db, table_name=table_name, unique_key="id")
+        insert_delta_data(db=raw_db, table_name=table_name, unique_key="id", role=role)
 
     @task
     def drop_delta():
-        drop_table(db=raw_db, schema="api", table_name=f"{table_name}_delta")
+        drop_table(db=raw_db, schema="api", table_name=f"{table_name}_delta", role=role)
 
     @task
     def end_task():

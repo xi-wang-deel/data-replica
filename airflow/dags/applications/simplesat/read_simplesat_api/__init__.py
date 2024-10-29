@@ -17,8 +17,10 @@ default_args = {
     "retries": 2,
     "retry_delay": timedelta(minutes=1),
 }
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 
-dedup_query = """
+dedup_query = f"""
+use role {role};
 create or replace temp table RAW.API.SIMPLESAT_DUPS_TEMP AS
 select *
                 from RAW.API.SIMPLESAT_API_DATA where ID IN(select ID
@@ -75,7 +77,7 @@ api_task = SimplesatApiOperator(
 load = SnowflakeOperator(
     task_id="stage_data",
     snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
+    sql=f"use role {role};" + "{{ task_instance.xcom_pull(task_ids='fetch_endpoints') }}",
     dag=dag,
 )
 

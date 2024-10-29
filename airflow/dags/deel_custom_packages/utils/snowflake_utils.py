@@ -181,7 +181,7 @@ def get_table_column_names(
     return cols
 
 
-def add_column(database: str, schema_name: str, table_name: str, col_name: str):
+def add_column(database: str, schema_name: str, table_name: str, col_name: str, role: str = None):
     """
     Add missing column in table
     """
@@ -191,6 +191,8 @@ def add_column(database: str, schema_name: str, table_name: str, col_name: str):
     with snowflake_connection() as con:
         logging.info("Adding Column : ")
         logging.info(qry)
+        if role:
+            con.cursor().execute(f"USE ROLE {role}")
         con.cursor().execute(qry)
 
 
@@ -654,7 +656,7 @@ def create_table(
     )
 
 
-def load_delta_table(task_id: str, ti, key: str = "return_value"):
+def load_delta_table(task_id: str, ti, key: str = "return_value", role: str = None):
     """
     Loads a delta table from S3 using the queries pulled from Xcom using the task_id and key provided
     Assumes that the target table already exists and has the same name as the S3 file.
@@ -664,10 +666,10 @@ def load_delta_table(task_id: str, ti, key: str = "return_value"):
     logging.info(f"Preparing to run query: {copy_query}")
     query_list = copy_query.split(";")
     # for idx, query in enumerate(query_list):
-    execute_query(query=query_list, log="Successfully executed all queries")
+    execute_query(query=query_list, role=role, log="Successfully executed all queries")
 
 
-def insert_delta_data(db: str, table_name: str, unique_key: Any):
+def insert_delta_data(db: str, table_name: str, unique_key: Any, role: str = None):
     """
     Inserts data from delta table to the main table.
     Assumes that;
@@ -714,10 +716,10 @@ def insert_delta_data(db: str, table_name: str, unique_key: Any):
 
     query = query_template.render(template_vars)
     logging.info(f"Preparing merge, runing query: {query}")
-    execute_query(query=query, log="Load finished, rows successfully inserted.")
+    execute_query(query=query, role=role, log="Load finished, rows successfully inserted.")
 
 
-def dedup_table(db: str, schema: str, table_name: str, unique_keys: list, order_by: str):
+def dedup_table(db: str, schema: str, table_name: str, unique_keys: list, order_by: str, role: str = None):
     """
     Dedup a table based on a list of unique keys and an order by clause used to determine which rows to keep
     """
@@ -737,7 +739,7 @@ def dedup_table(db: str, schema: str, table_name: str, unique_keys: list, order_
         f"ALTER TABLE {db}.{schema}.{table_name}_dedup RENAME TO {db}.{schema}.{table_name}",
     ]
 
-    execute_query(queries)
+    execute_query(queries, role=role)
 
 
 def bulk_insert(sql: str, values: List[Tuple]):
@@ -870,7 +872,15 @@ class SnowflakeLoader:
         self.load_table(stage_file_path=stage_file_path)
 
 
-def add_new_api_cols(ti, database: str, schema: str, table_name: str, csv_headers_task: str, csv_headers_xcom_key: str):
+def add_new_api_cols(
+        ti,
+        database: str,
+        schema: str,
+        table_name: str,
+        csv_headers_task: str,
+        csv_headers_xcom_key: str,
+        role: str = None
+        ):
     """
     Funtion to add new columns to API ingestion table names if a new column is added in the API.
     Compares a given table column names and the csv headers after getting data from the API.
@@ -899,7 +909,8 @@ def add_new_api_cols(ti, database: str, schema: str, table_name: str, csv_header
                 database=database,
                 schema_name=schema,
                 table_name=table_name,
-                col_name=col
+                col_name=col,
+                role=role,
             )
 
 

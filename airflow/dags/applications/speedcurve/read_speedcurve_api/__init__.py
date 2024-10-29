@@ -10,6 +10,8 @@ from deel_custom_packages.operators.speedcurve import SpeedCurveApiOperator
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+
 
 def load_delta_table(ti):
     """loads data to speedcurve_delta"""
@@ -26,6 +28,7 @@ def load_delta_table(ti):
 
     with snowflake_connection() as conn:
         cursor = conn.cursor()
+        cursor.execute(f"use role {role};")
         cursor.execute(create_table)
         for statement in copy_query.split(";"):
             cursor.execute(statement)
@@ -46,6 +49,7 @@ def insert_into_snowflake():
     """
     with snowflake_connection() as conn:
         cursor = conn.cursor()
+        cursor.execute(f"use role {role};")
         res = cursor.execute(merge_sql)
     logging.info(f"Load finished, inserted {res.rowcount} rows.")
 

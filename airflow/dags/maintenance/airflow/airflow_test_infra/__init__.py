@@ -12,6 +12,7 @@ from airflow.operators.bash import BashOperator
 from airflow import AirflowException
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.infra_test_operator import InfraTestOperator
+from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.dbt_utils import download_latest_manifest
 from deel_custom_packages.utils.os_utils import get_current_folder_name
@@ -20,6 +21,7 @@ from deel_custom_packages.utils.snowflake_utils import (
     create_table,
     load_delta_table,
     insert_delta_data,
+    drop_table,
     execute_query,
 )
 from fivetran_provider_async.operators import FivetranOperator
@@ -35,6 +37,7 @@ default_args = {
 
 warehouse = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 schema = "api"
 test_data_delta_cols = {
     "id": "bigint not null primary key",
@@ -52,7 +55,7 @@ dummy_data_table = "test_infra_table"
 
 @dag(
     dag_id=get_current_folder_name(),
-    schedule="@hourly",
+    schedule="@hourly" if is_prod() else None,
     start_date=datetime(2024, 9, 2),
     on_failure_callback=slack.send_dag_failure_alert,
     max_active_runs=1,
@@ -88,6 +91,7 @@ def main():
                 table_name=dummy_data_table,
                 cols_dict=test_data_cols,
                 drop_first=True,
+                role=role,
             )
 
         @task
@@ -98,17 +102,22 @@ def main():
                 table_name=f"{dummy_data_table}_delta",
                 cols_dict=test_data_delta_cols,
                 drop_first=True,
+                role=role,
             )
 
         @task
         def load_delta(ti):
-            load_delta_table(task_id="test_api.get_data", ti=ti, key="sql_copy")
+            load_delta_table(task_id="test_api.get_data", ti=ti, key="sql_copy", role=role)
 
         @task
         def merge_data():
-            insert_delta_data(db=raw_db, table_name=dummy_data_table, unique_key="id")
+            insert_delta_data(db=raw_db, table_name=dummy_data_table, unique_key="id", role=role)
 
-        get_data() >> [create_main_table(), create_delta_table()] >> load_delta() >> merge_data()
+        @task
+        def drop_delta():
+            drop_table(db=raw_db, schema=schema, table_name=f"{dummy_data_table}_delta", role=role)
+
+        get_data() >> [create_main_table(), create_delta_table()] >> load_delta() >> merge_data() >> drop_delta()
 
     @task_group
     def test_dbt():

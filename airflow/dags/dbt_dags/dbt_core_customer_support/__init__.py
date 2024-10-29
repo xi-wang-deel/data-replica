@@ -30,6 +30,8 @@ The ZendeskApiOperator sets an env variable with the copy query.
 The variable name is: "zd_copy_{dataset}" .
 """
 TARGET_WAREHOUSE = "customer_support"
+raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 
 
 def check_duplicate_step():
@@ -136,7 +138,7 @@ stage_metric_events = SnowflakeOperator(
     task_id="stage_metric_events",
     execution_timeout=timedelta(minutes=60),
     snowflake_conn_id="snowflake_load_conn",
-    sql="{{ task_instance.xcom_pull(task_ids='zd_metric_events.fetch_metric_events') "
+    sql=f"USE ROLE {role};" + "{{ task_instance.xcom_pull(task_ids='zd_metric_events.fetch_metric_events') "
     "}}",
     task_group=zd_metric_events_group,
     dag=dag,
@@ -188,7 +190,6 @@ audit_cols = {
     "_audit_created_by": "VARCHAR",
 }
 audit_logs_cols = {**audit_logs_delta_cols, **audit_cols}
-raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 
 
 def load_delta(ti):
@@ -197,6 +198,7 @@ def load_delta(ti):
 
     with snowflake_connection() as conn:
         cursor = conn.cursor()
+        cursor.execute(f"use role {role};")
         for statement in copy_query.split(";"):
             cursor.execute(statement)
     logging.info(copy_query)
@@ -216,6 +218,7 @@ def merge_data():
     """
     with snowflake_connection() as conn:
         cursor = conn.cursor()
+        cursor.execute(f"use role {role};")
         res = cursor.execute(merge_sql)
     logging.info(f"Load finished, inserted {res.rowcount} rows.")
 
@@ -236,6 +239,7 @@ zd_logs_create_table = PythonOperator(
         "schema": "api",
         "table_name": "zd_ticket_audit_logs",
         "cols_dict": audit_logs_cols,
+        "role": role,
     },
 )
 zd_logs_create_delta = PythonOperator(
@@ -248,6 +252,7 @@ zd_logs_create_delta = PythonOperator(
         "schema": "api",
         "table_name": "zd_ticket_audit_logs_delta",
         "cols_dict": audit_logs_delta_cols,
+        "role": role,
     },
 )
 zd_logs_load_delta = PythonOperator(
@@ -269,6 +274,7 @@ zd_logs_drop_delta = PythonOperator(
         "db": raw_db,
         "schema": "api",
         "table_name": "zd_ticket_audit_logs_delta",
+        "role": role,
     },
 )
 start_task >> download_manifest >> stage_zendesk >> dbt_build >> end_task

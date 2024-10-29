@@ -6,6 +6,7 @@ from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.jira import JiraApiOperator
+from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import (
@@ -32,11 +33,11 @@ def set_start_and_schedule(backfill_variable: str) -> dict:
     """
     current_date = datetime.utcnow()
     start_date = datetime(current_date.year, current_date.month, 1).strftime("%Y-%m-%d")
-    schedule_interval = "@daily"
+    schedule_interval = "@daily" if is_prod() else None
     backfill = False
 
     if Variable.get(backfill_variable):
-        schedule_interval = "@monthly"
+        schedule_interval = "@monthly" if is_prod() else None
         backfill = True
         start_date = Variable.get(backfill_variable)
 
@@ -66,6 +67,7 @@ dag = DAG(
 )
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 audit_logs_delta_cols = {
     "ID": "BIGINT NOT NULL PRIMARY KEY",
     "REMOTEADDRESS": "VARCHAR",
@@ -104,7 +106,9 @@ audit_logs_create_table = PythonOperator(
     task_id="audit_logs_create_table",
     provide_context=True,
     python_callable=create_table,
-    op_kwargs={"db": raw_db, "schema": "api", "table_name": audit_logs_table, "cols_dict": audit_logs_cols}
+    op_kwargs={
+        "db": raw_db, "schema": "api", "table_name": audit_logs_table, "cols_dict": audit_logs_cols, "role": role
+    }
 )
 
 audit_logs_create_delta = PythonOperator(
@@ -118,6 +122,7 @@ audit_logs_create_delta = PythonOperator(
         "table_name": f"{audit_logs_table}_delta",
         "cols_dict": audit_logs_delta_cols,
         "drop_first": True,
+        "role": role,
     }
 )
 
@@ -126,7 +131,7 @@ audit_logs_load_delta = PythonOperator(
     task_id="audit_logs_load_delta",
     python_callable=load_delta_table,
     provide_context=True,
-    op_kwargs={"task_id": "audit_logs_get_data"},
+    op_kwargs={"task_id": "audit_logs_get_data", "role": role},
 )
 
 audit_logs_merge_data = PythonOperator(
@@ -134,7 +139,7 @@ audit_logs_merge_data = PythonOperator(
     task_id="audit_logs_merge_data",
     python_callable=insert_delta_data,
     provide_context=True,
-    op_kwargs={"db": raw_db, "table_name": audit_logs_table, "unique_key": "id"}
+    op_kwargs={"db": raw_db, "table_name": audit_logs_table, "unique_key": "id", "role": role},
 )
 
 audit_logs_drop_delta = PythonOperator(
@@ -142,7 +147,7 @@ audit_logs_drop_delta = PythonOperator(
     task_id="audit_logs_drop_delta",
     provide_context=True,
     python_callable=drop_table,
-    op_kwargs={"db": raw_db, "schema": "api", "table_name": f"{audit_logs_table}_delta"}
+    op_kwargs={"db": raw_db, "schema": "api", "table_name": f"{audit_logs_table}_delta", "role": role},
 )
 
 start_task >> [

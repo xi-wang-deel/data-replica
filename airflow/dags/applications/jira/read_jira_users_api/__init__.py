@@ -16,6 +16,7 @@ from airflow.operators.python_operator import BranchPythonOperator
 from airflow.utils.task_group import TaskGroup
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.jira import JiraApiOperator
+from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.snowflake_utils import (
@@ -49,7 +50,7 @@ def check_day_of_week_fn():
 
 dag = DAG(
     dag_id=get_current_folder_name(),  # read_jira_users_api
-    schedule_interval="@daily",
+    schedule_interval="@daily" if is_prod() else None,
     tags=["api", "jira"],
     default_args=default_args,
     description="Fetch Jira user data via API",
@@ -61,6 +62,7 @@ dag = DAG(
 )
 
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
+role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
 delta_cols = {
     "ACCOUNT_ID": "VARCHAR NOT NULL PRIMARY KEY",
     "NAME": "VARCHAR",
@@ -116,6 +118,7 @@ users_create_table = PythonOperator(
         "schema": "api",
         "table_name": jira_users_table,
         "cols_dict": jira_user_table_cols,
+        "role": role,
     },
 )
 
@@ -130,6 +133,7 @@ users_create_delta = PythonOperator(
         "table_name": f"{jira_users_table}_delta",
         "cols_dict": delta_cols,
         "drop_first": True,
+        "role": role,
     },
 )
 
@@ -151,7 +155,7 @@ for workflow in workflows:
             task_id="load_delta",
             python_callable=load_delta_table,
             provide_context=True,
-            op_kwargs={"task_id": f"{workflow}.get_data"},
+            op_kwargs={"task_id": f"{workflow}.get_data", "role": role},
         )
 
         users_merge_data = PythonOperator(
@@ -159,7 +163,7 @@ for workflow in workflows:
             task_id="merge_data",
             python_callable=insert_delta_data,
             provide_context=True,
-            op_kwargs={"db": raw_db, "table_name": jira_users_table, "unique_key": "account_id"},
+            op_kwargs={"db": raw_db, "table_name": jira_users_table, "unique_key": "account_id", "role": role},
         )
 
         if workflow == "sunday_workflow":
@@ -192,7 +196,7 @@ users_drop_delta = PythonOperator(
     provide_context=True,
     trigger_rule="one_success",
     python_callable=drop_table,
-    op_kwargs={"db": raw_db, "schema": "api", "table_name": f"{jira_users_table}_delta"},
+    op_kwargs={"db": raw_db, "schema": "api", "table_name": f"{jira_users_table}_delta", "role": role},
 )
 
 users_set_cursor = PythonOperator(
