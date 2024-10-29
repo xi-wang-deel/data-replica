@@ -5712,6 +5712,27 @@ view: dim_eor_contracts {
     sql: ${TABLE}."TERMINATION_TIME_OFF_SCHEDULED_UNTIL_END_DATE_CLIENT" ;;
   }
 
+  dimension: onboarding_ea_auto_send_errors {
+    type: string
+    description: "Comma-separated list of errors applying to the EA auto-send. Most values will be single values, not a list."
+    group_label: "Onboarding Info"
+    sql: ${TABLE}."ONBOARDING_EA_AUTO_SEND_ERRORS" ;;
+  }
+
+  dimension: onboarding_ea_auto_send_error_type {
+    type: string
+    description: "EA Auto-send error type, if there is an error."
+    group_label: "Onboarding Info"
+    sql: ${TABLE}."ONBOARDING_EA_AUTO_SEND_ERROR_TYPE" ;;
+  }
+
+  dimension: onboarding_ea_auto_send_error_title {
+    type: string
+    description: "EA Auto-send error title, if there is an error. Not all errors have titles."
+    group_label: "Onboarding Info"
+    sql: ${TABLE}."ONBOARDING_EA_AUTO_SEND_ERROR_TITLE" ;;
+  }
+
 #}
 
 ##################
