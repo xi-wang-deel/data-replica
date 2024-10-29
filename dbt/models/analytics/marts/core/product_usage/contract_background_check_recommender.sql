@@ -1,12 +1,13 @@
 -- contract_background_check_recommender.sql
 
-{{ config(
-    materialized = 'table',
-    transient = true,
-    database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
-    schema = 's3_unload',
-    tags = ['s3_unload_daily']
-) }}
+{{
+  config(
+    materialized = 'view',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
+    schema = 'core',
+    tags = ['daily', 'core', 'product_usage'],
+  )
+}}
 
 with contracts as (
     select *
