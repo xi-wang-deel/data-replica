@@ -34,7 +34,9 @@ base_steps as (
     select
         lower(replace(product.product_name, ' ', '_')) as checklist_type,
         entity_data.legal_entity_id as legal_entity_id,
+        lower(replace(default_step.title, ' ', '_')) as step_name,
         step.completed_at as step_completed_at,
+        step.visible as is_step_visible,
         checklist.completed_at as onboarding_completed_at
     from {{ ref('stg_deel_onboarding__checklists') }} as checklist
         inner join {{ ref('stg_deel_onboarding__active_products') }} as active_product
@@ -45,6 +47,8 @@ base_steps as (
             on checklist.entity_id = entity_data.entity_id
         inner join {{ ref('stg_deel_onboarding__steps') }} as step
             on checklist.checklist_id = step.checklist_id
+        inner join {{ ref('stg_deel_onboarding__default_steps') }} as default_step
+            on step.default_step_id = default_step.default_step_id
 ),
 
 completed_checklists as (
@@ -60,7 +64,7 @@ earliest_step_per_org as (
     select
         checklist_type,
         legal_entity_id,
-        min(coalesce(step_completed_at::timestamp, onboarding_completed_at::timestamp)) as earliest_step_completed_at
+        min(step_completed_at::timestamp) as earliest_step_completed_at
     from base_steps
     group by checklist_type, legal_entity_id
 ),
@@ -105,6 +109,18 @@ pivot_steps as (
     group by legal_entity_id, legal_entity_created_at, profile_type
 ),
 
+pivot_visible_steps as (
+    select
+        legal_entity_id,
+        {% for step in steps %}
+            boolor_agg(case when step_name = '{{ step }}' then is_step_visible end) as is_{{ step }}_step_visible
+        {% if not loop.last %}, {% endif %}
+        {% endfor %}
+    from
+        base_steps
+    group by legal_entity_id
+),
+
 final as (
     select
         pivot_steps.legal_entity_id,
@@ -124,7 +140,10 @@ final as (
             pivot_steps.{{ step }}_step_at,
         {% endfor %}
         {% for step in steps %}
-            pivot_steps.is_{{ step }}_step_completed
+            pivot_steps.is_{{ step }}_step_completed,
+        {% endfor %}
+        {% for step in steps %}
+            pivot_visible_steps.is_{{ step }}_step_visible
         {% if not loop.last %}, {% endif %}
         {% endfor %}
     from pivot_steps
@@ -132,6 +151,8 @@ final as (
             on pivot_steps.legal_entity_id = pivot_checklist_completions.legal_entity_id
         left join pivot_earliest_step
             on pivot_steps.legal_entity_id = pivot_earliest_step.legal_entity_id
+        left join pivot_visible_steps
+            on pivot_steps.legal_entity_id = pivot_visible_steps.legal_entity_id
 )
 
 select * from final

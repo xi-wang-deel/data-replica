@@ -259,6 +259,42 @@ view: dim_signup_and_onboarding_entities {
     description: "Boolean for user going through GP activation using the new framework"
   }
 
+  dimension: is_activate_global_payroll_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_activate_global_payroll_step_visible ;;
+    description: "Indicates if activate payroll step is visible"
+  }
+
+  dimension: is_add_your_people_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_add_your_people_step_visible ;;
+    description: "Indicates if add your people step is visible"
+  }
+
+  dimension: is_first_payroll_cycle_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_first_payroll_cycle_step_visible ;;
+    description: "Indicates if first payroll cycle step is visible"
+  }
+
+  dimension: is_pay_deposit_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_pay_deposit_step_visible ;;
+    description: "Indicates if pay deposit step is visible"
+  }
+
+  dimension: is_upload_registration_documents_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_upload_registration_documents_step_visible ;;
+    description: "Indicates if upload registration documents step is visible"
+  }
+
+  dimension: is_parallel_run_step_visible {
+    type: yesno
+    sql: ${TABLE}.is_parallel_run_step_visible ;;
+    description: "Indicates if parallel run step is visible"
+  }
+
 #}
 
 ##################

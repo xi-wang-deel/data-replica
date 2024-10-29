@@ -3,10 +3,9 @@ version: 2
 models:
 
   - name: int_entity_onboarding_steps
-    description:  |
-        Data Owner: Orest Tokovenko, Deel HR, Engage & Onboarding
-        Slack Channel ID: C05B5SLE8CX
-        Dev Owner: None
+    config:
+      group: deelhr_engage_onboarding
+    description:
         
         TBD 
 

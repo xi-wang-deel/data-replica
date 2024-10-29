@@ -316,6 +316,21 @@ view: i9_sections_1 {
     description: "Timestamp when the linked contract was activated"
   }
 
+  dimension_group: contract_start {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: cast(${TABLE}.contract_start_date as timestamp_ntz);;
+    description: "Timestamp when the linked contract was activated"
+  }
+
   dimension_group: created {
     type: time
     timeframes: [

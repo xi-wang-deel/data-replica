@@ -78,6 +78,7 @@ final as (
         -- Timestamps
         cont.created_at as contract_created_at,
         cont.activated_at as contract_activated_at,
+        cont.start_date as contract_start_date,
         i.created_at,
         i.updated_at,
         i.approved_at,

@@ -33,6 +33,13 @@ with final as (
         dso.is_parallel_run_step_completed,
         dso.is_pay_deposit_step_completed,
         dso.is_upload_registration_documents_step_completed,
+
+        dso.is_activate_global_payroll_step_visible,
+        dso.is_add_your_people_step_visible,
+        dso.is_first_payroll_cycle_step_visible,
+        dso.is_parallel_run_step_visible,
+        dso.is_pay_deposit_step_visible,
+        dso.is_upload_registration_documents_step_visible,
         datediff(minute, dso.earliest_global_payroll_step_completed_at, dso.global_payroll_completed_at) as minutes_in_global_payroll
     from {{ ref('int_entity_onboarding_pivoted') }} as dso
 )
