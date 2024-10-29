@@ -86,10 +86,10 @@ final as (
             when rf.month = (to_char(current_timestamp, 'YYYY-MM')) then 1
             else 0
         end as is_current_month,
-        rf.bod_target as bod_target_revenue,
-        rf.internal_target as internal_target_revenue,
-        rs.actual_revenue,
-        case
+        sum(rf.bod_target) as bod_target_revenue,
+        sum(rf.internal_target) as internal_target_revenue,
+        sum(rs.actual_revenue) as actual_revenue,
+        sum(case
             when rf.month = (to_char(current_timestamp, 'YYYY-MM')) and rf.revenue_stream in ('eorRevenues')
                 then
                     greatest(
@@ -102,7 +102,7 @@ final as (
             when rf.month = (to_char(current_timestamp, 'YYYY-MM'))
                 then round(rs.actual_revenue_mtd / nullif((rh.revenue_mtd_last_3_months / nullif(rh.revenue_total_last_3_months, 0)), 0))
             else 0
-        end as eom_projected_revenue
+        end) as eom_projected_revenue
     from
         {{ ref('stg_google_sheets_deel__revenue_forecast_input') }} as rf
         full join rev_stats as rs
@@ -115,6 +115,7 @@ final as (
             on 1 = 1
         left join eor_revenue_input as eri
             on 1 = 1
+    group by 1, 2, 3
     order by 1, 2
 )
 
