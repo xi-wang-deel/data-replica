@@ -686,7 +686,14 @@ view: rpt_payroll_quality_by_contract {
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles with drill down on contract level"
     drill_fields: [detail*]
+  }
 
+
+  measure: count_contracts_in_cycles {
+    type: count_distinct
+    sql: ${TABLE}.employment_payroll_event_id ;;
+    description: "Count distinct contracts in cycles with drill down on contract level"
+    drill_fields: [detail*]
   }
 
   measure: count_payroll_cycles {
@@ -716,6 +723,10 @@ view: rpt_payroll_quality_by_contract {
       payroll_event_type,
       contract_oid,
       net_pay,
+      was_payroll_submission_late_more_than_2days,
+      was_payment_ontime,
+      has_customer_contact,
+      has_payslip_deleted,
       payroll_external_timeliness,
       payroll_accuracy,
       contract_payroll_quality_v2
