@@ -16,7 +16,7 @@ with base_ipt as (/* payment_transaction and invoice allocated amount */
         i.amount as allocated_amount,
         i.amount * div0(bi.amount_usd, bi.amount) as allocated_amount_usd,
         coalesce(cb.amount, 0) as allocated_to_balance,
-        sum(allocated_amount) over (partition by i.payments_transaction_id) as total_allocated_to_invoices_amount,
+        sum(i.amount) over (partition by i.payments_transaction_id) as total_allocated_to_invoices_amount,
         tr.created_at,
         pt.allocation_status
     from {{ ref('stg_deel_client_payments__payments_transaction_allocations') }} as i

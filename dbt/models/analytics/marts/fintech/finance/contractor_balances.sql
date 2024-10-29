@@ -40,6 +40,7 @@ active_contracts as (
 contractor_withdrawals_fintech_margin as ( -- fintech withdrawal data.
     select
         transaction_id,
+        initial_withdrawal_amount,
         initial_withdrawal_amount_usd,
         provider_cross_border_revenue,
         provider_cross_border_revenue_usd,
@@ -490,7 +491,9 @@ base_deel_advance as (
         case
             when advance_type_id in (1, 3) then (advance_amount_206_usd + da.fx_revenue_usd) / advance_amount_206_count
             when advance_type_id = 2 then (abs(advance_amount_209_210_local_currency) - da.advance_amount_lc) / advance_amount_209_210_count
-            when advance_type_id = 4 then (abs(advance_amount_209_210_local_currency) - da.discount_amount_usd) / advance_amount_209_210_count
+            when advance_type_id = 4 and da.repayment_amount_usd >= da.discount_amount_usd
+                then (abs(advance_amount_209_210_local_currency) - da.discount_amount_usd) / advance_amount_209_210_count
+            when advance_type_id = 4 then (abs(advance_amount_209_210_local_currency) - da.repayment_amount_usd) / advance_amount_209_210_count /* these are cases when the contractor repaid less than advance fee, but repaid amount was more than 0*/
             when
                 advance_type_id = 5
                 then (abs(advance_amount_209_210_local_currency) - (da.repayment_amount_usd - da.discount_amount_usd)) / advance_amount_209_210_count
@@ -546,7 +549,7 @@ final as (
         cb.consecutively_negative_balance_in_days,
         cb.blocked_for_days,
         case
-            when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then cb.amount_usd + cwm.initial_withdrawal_amount_usd
+            when cb.transaction_type = 'pay_out' and cwm.transaction_id is not null then cb.amount_local_currency + cwm.initial_withdrawal_amount
             when
                 cb.transaction_type = 'pay_in' and cb.invoice_id is not null
                 then cb.amount_local_currency - (cb.invoice_amount + cb.invoice_adjustment_vat)

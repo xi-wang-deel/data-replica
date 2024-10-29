@@ -37,6 +37,7 @@ int_invoice_payments_allocation as (/* Allocation of transaction amount to invoi
     from {{ ref('int_invoice_payments_allocation') }}
     where
         is_duplicated_ipt = false
+        and is_financial_transaction_duplicated = false
 ),
 
 aggregated_payin_revenue as (/* Aggregated revenue per parent invoice */
@@ -411,7 +412,10 @@ final as (
         t.name,
         t.provider,
         iff(t.count_currency > 1, 'USD', t.currency_code) as account_currency,
-        t.reconciliation_approach,
+        case
+            when i.payment_method in ('client_balance', 'fee_credits') then i.payment_method
+            else t.reconciliation_approach
+        end as reconciliation_approach,
         t.deel_platform_type,
         case
             when t.deel_platform_type = 'Invoice' and t.total_financial_transactions = 1
