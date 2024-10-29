@@ -33,24 +33,8 @@ with final as (
         state,
         job_title_name,
         contract_type,
-        case
-            when contract_type = 'payg_milestones' then 'milestone'
-            when contract_type = 'ongoing_time_based' then 'fixed'
-            when contract_type in ('pay_as_you_go_time_based', 'payg_tasks') then 'payg'
-            when contract_type = 'eor' then 'eor'
-            when contract_type = 'hris_direct_employee' then 'hris'
-            when contract_type = 'contractor_outside_deel' then 'cmod'
-            when contract_type = 'global_payroll' then 'gp'
-            when contract_type = 'peo' then 'peo'
-        end as contract_type_group,
-        case
-            when contract_type in ('pay_as_you_go_time_based', 'payg_tasks', 'ongoing_time_based', 'payg_milestones') then 'ic'
-            when contract_type = 'eor' then 'eor'
-            when contract_type = 'hris_direct_employee' then 'hris'
-            when contract_type = 'contractor_outside_deel' then 'cmod'
-            when contract_type = 'global_payroll' then 'gp'
-            when contract_type = 'peo' then 'peo'
-        end as contract_type_main,
+        {{ generate_contract_type_group('contract_type') }} as contract_type_group,
+        {{ generate_contract_type_main('contract_type') }} as contract_type_main,
         first_sign,
         currency,
         country,

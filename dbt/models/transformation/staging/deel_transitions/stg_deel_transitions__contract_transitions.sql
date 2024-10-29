@@ -16,22 +16,10 @@ with final as (
         new_contract_oid,
 
         -- Strings
-        old_contract_type as old_contract_type,
-        case
-            when old_contract_type in ('PAY_AS_YOU_GO_TIME_BASED', 'PAYG_TASKS', 'ONGOING_TIME_BASED', 'PAYG_MILESTONES') then 'ic'
-            when old_contract_type = 'EOR' then 'eor'
-            when old_contract_type = 'HRIS_DIRECT_EMPLOYEE' then 'hris'
-            when old_contract_type = 'GLOBAL_PAYROLL' then 'gp'
-            when old_contract_type = 'PEO' then 'peo'
-        end as old_contract_type_main,
-        new_contract_type,
-        case
-            when new_contract_type in ('PAY_AS_YOU_GO_TIME_BASED', 'PAYG_TASKS', 'ONGOING_TIME_BASED', 'PAYG_MILESTONES') then 'ic'
-            when new_contract_type = 'EOR' then 'eor'
-            when new_contract_type = 'HRIS_DIRECT_EMPLOYEE' then 'hris'
-            when new_contract_type = 'GLOBAL_PAYROLL' then 'gp'
-            when new_contract_type = 'PEO' then 'peo'
-        end as new_contract_type_main,
+        lower(old_contract_type) as old_contract_type,
+        {{ generate_contract_type_main('old_contract_type') }} as old_contract_type_main,
+        lower(new_contract_type) as new_contract_type,
+        {{ generate_contract_type_main('new_contract_type') }} as new_contract_type_main,
         status as transition_status,
 
         -- Numerics
