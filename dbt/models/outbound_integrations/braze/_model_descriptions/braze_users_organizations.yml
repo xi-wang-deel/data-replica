@@ -278,3 +278,7 @@ models:
         description: |
           {{ doc("int_contracts__is_hourly_compensation") }}
 
+      - name: count_days_peo_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_peo_outstanding") }}
+
