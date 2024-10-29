@@ -4,42 +4,62 @@ models:
   - name: wallet_transactions
     config:
       group: payments
-    description: |
-      
-      Data collected on wallet transactions
+    description:  |
+
+      Transactions table for wallets for both pay_in and pay_out of contractors
 
     columns:
+      - name: contract_id
+        description: |
+          {{ doc("int_wallet_transactions__contract_id") }}
+
+      - name: profile_id
+        description: |
+          {{ doc("int_wallet_transactions__profile_id") }}
+
       - name: transaction_id
         description: |
-          {{ doc("stg_deel_public__wallet_transactions__transaction_id") }}
-
-      - name: wallet_id
-        description: |
-          {{ doc("stg_deel_public__wallet_transactions__wallet_id") }}
-
-      - name: wallet_transaction_id
-        description: |
-          {{ doc("stg_deel_public__wallet_transactions__wallet_transaction_id") }}
+          {{ doc("int_wallet_transactions__transaction_id") }}
         data_tests:
           - unique
           - not_null
 
-      - name: provider_ref
+      - name: amount
         description: |
-          {{ doc("stg_deel_public__wallet_transactions__provider_ref") }}
+          {{ doc("int_wallet_transactions__amount") }}
+
+      - name: amount_usd
+        description: |
+          {{ doc("int_wallet_transactions__amount_usd") }}
+
+      - name: currency
+        description: |
+          {{ doc("int_wallet_transactions__currency") }}
+
+      - name: currency_fx_rate
+        description: |
+          {{ doc("int_wallet_transactions__currency_fx_rate") }}
 
       - name: status
         description: |
-          {{ doc("stg_deel_public__wallet_transactions__status") }}
+          {{ doc("int_wallet_transactions__status") }}
 
       - name: transaction_type
         description: |
-          {{ doc("stg_deel_public__wallet_transactions__transaction_type") }}
+          {{ doc("int_wallet_transactions__transaction_type") }}
 
       - name: created_at
         description: |
-          {{ doc("stg_deel_public__wallet_transactions__created_at") }}
+          {{ doc("int_wallet_transactions__created_at") }}
 
       - name: updated_at
         description: |
-          {{ doc("stg_deel_public__wallet_transactions__updated_at") }}
+          {{ doc("int_wallet_transactions__updated_at") }}
+
+      - name: wallet_id
+        description: |
+          {{ doc("int_wallet_transactions__wallet_id") }}
+
+      - name: wallet_transaction_id
+        description: |
+          {{ doc("int_wallet_transactions__wallet_transaction_id") }}

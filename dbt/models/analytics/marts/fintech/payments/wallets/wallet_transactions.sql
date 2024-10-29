@@ -13,20 +13,26 @@
 with final as (
     select
         -- IDs
-        wallet_transaction_id,
-        wallet_id,
         transaction_id,
+        wallet_id,
+        wallet_transaction_id,
+        profile_id,
+        contract_id,
         -- Strings
-        provider_ref,
-        status,
         transaction_type,
+        currency,
+        status,
+        -- Numerics
+        amount,
+        currency_fx_rate,
+        amount_usd,
         -- Booleans
         -- Integers
         -- Timestamps
         created_at,
         updated_at
 
-    from {{ ref('stg_deel_public__wallet_transactions') }}
+    from {{ ref('int_wallet_transactions') }}
 )
 
 select *
