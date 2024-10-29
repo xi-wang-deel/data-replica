@@ -37,7 +37,7 @@ revenue_landing as (
             on
                 a.contract_id = o.contract_id
                 and a.reporting_month = o.reporting_month
-    where a.estimate_management_fee_revenue is not null
+    where landing_forecast_amount_usd > 0
 
     union all
 
