@@ -38,6 +38,8 @@ final as (
             when c.channel_name = 'C048CGTJGG2' then 'support'
             when c.channel_name = 'C047X16HSAU' then 'financial_doc'
             when c.channel_name = 'C032M8YMEM6' then 'support-zendesk-issue-reporting'
+            when c.channel_name = 'C0780CQAE4W' then 'mobility-discount-request'
+            when c.channel_name = 'C05PFD9KMPE' then 'sales-deal-desk'
         end as slack_channel_name,
         e.emoji_reactions,
 
