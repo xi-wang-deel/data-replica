@@ -441,6 +441,24 @@ explore: ic_forecast_model_output_daily_payout {
       and ${ic_forecast_model_output_daily_payout.forecast_month} = ${ic_forecast_model_output_monthly_payout.forecast_month}
       and ${ic_forecast_model_output_daily_payout.agg_type} = ${ic_forecast_model_output_monthly_payout.agg_type} ;;
   }
+  join: ic_forecast_model_output_daily_payout_snapshot {
+    from: ic_forecast_model_output_daily_payout_snapshot
+    view_label: "04. IC Forecast Payout Snapshot"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:  ${ic_forecast_model_output_daily_payout.agg_column} = ${ic_forecast_model_output_daily_payout_snapshot.agg_column}
+      and ${ic_forecast_model_output_daily_payout.forecast_date} = ${ic_forecast_model_output_daily_payout_snapshot.forecast_date}
+      and ${ic_forecast_model_output_daily_payout.agg_type} = ${ic_forecast_model_output_daily_payout_snapshot.agg_type} ;;
+  }
+  join: ic_forecast_model_output_daily_payin_snapshot {
+    from: ic_forecast_model_output_daily_payin_snapshot
+    view_label: "05. IC Forecast Payin Snapshot"
+    type: left_outer
+    relationship: one_to_many
+    sql_on:  ${ic_forecast_model_output_daily_payout.agg_column} = ${ic_forecast_model_output_daily_payin_snapshot.agg_column}
+      and ${ic_forecast_model_output_daily_payout.forecast_date} = ${ic_forecast_model_output_daily_payin_snapshot.forecast_date}
+      and ${ic_forecast_model_output_daily_payout.agg_type} = ${ic_forecast_model_output_daily_payin_snapshot.agg_type} ;;
+  }
 }
 
 #
