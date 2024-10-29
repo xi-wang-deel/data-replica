@@ -3064,6 +3064,55 @@ measure: count_cs_dev_tickets {
     description: "Indicates what team has breached SLA breach (“Due date” set in Jira)"
   }
 
+################################
+#  Issue Log     #
+################################
+
+  dimension: is_onboarding_escalation_delayed{
+    group_label: "Issue Log"
+    label: "Is Onboarding Escalation Delayed?"
+    type: yesno
+    sql:  ${customfield_16783_link_to_onboarding_escalation} is not null;;
+    description: "True if the Onboarding Escalation got delayed. On Boarding Escalation Link is not null"
+  }
+
+  measure: count_onbarding_escalation_delayed {
+    type: count
+    label: "Count Onboarding Escalations Delayed"
+    group_label: "Issue Log"
+    filters: [is_onboarding_escalation_delayed: "Yes"]
+    drill_fields: [issue_detail*]
+    description: "Count of Onboarding Escalation delayed. When the Escalation Link is not null"
+  }
+
+  measure: count_onbarding_escalation_on_time {
+    type: count
+    label: "Count Onboarding Escalations On Time"
+    group_label: "Issue Log"
+    filters: [is_onboarding_escalation_delayed: "No"]
+    drill_fields: [issue_detail*]
+    description: "Count of Onboarding Escalation On Time. When the Escalation Link is null"
+  }
+
+  measure: pct_onboarding_escalations_delayed {
+    label: "% Onboarding Escalations Delayed"
+    group_label: "Issue Log"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_onbarding_escalation_delayed}/nullif(${count},0) * 100 ;;
+    drill_fields: [issue_detail*]
+    description: "Percentage of Onboarding Escalation delayed. When the Escalation Link is not null"
+  }
+
+  measure: pct_onboarding_escalations_on_time {
+    label: "% Onboarding Escalations On Time"
+    group_label: "Issue Log"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_onbarding_escalation_on_time}/nullif(${count},0) * 100 ;;
+    drill_fields: [issue_detail*]
+    description: "Percentage of Onboarding Escalation On Time. When the Escalation Link is null"
+  }
 #}
 
 #}

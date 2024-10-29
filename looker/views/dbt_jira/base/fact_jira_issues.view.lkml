@@ -962,6 +962,17 @@ view: fact_jira_issues {
     Business Owner: jaafar.altell@deel.com."
   }
 
+  dimension: customfield_14542_sop_central_qa_poc {
+    group_label: "SOP"
+    label: "SOP Central QA POC"
+    type: string
+    sql: ${TABLE}.customfield_14542_sop_central_qa_poc ;;
+    description: "SOP Project: SOP Central QA POC
+    label: SOP Central QA POC -
+    Source: JIRA  -customfield_14542 -
+    Business Owner: jaafar.altell@deel.com."
+  }
+
   dimension: sop_team {
     label: "Team"
     type: string
@@ -4080,6 +4091,39 @@ dimension_group: sla_starting_timer{
     label: Is the Client in Onboarding? -
     Source: JIRA  -customfield_14447-
     Business Owner: jaafar.altell@deel.com"
+  }
+
+  dimension: customfield_16748_onboarding_delay_category {
+    type: string
+    label: "Onboarding Delay Category"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16748_onboarding_delay_category ;;
+    description: "POST Project:  -
+    label: Delay category associated to a given onboarding escalation.
+    Source: JIRA  -customfield_16748-
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16783_link_to_onboarding_escalation {
+    type: string
+    label: "Link to Onboarding Escalation"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16783_link_to_onboarding_escalation ;;
+    description: "POST Project:  -
+    label: Link associated to the onboarding escalation.
+    Source: JIRA  -customfield_16783-
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16784_onboarding_escalation_qa_final_score {
+    type: string
+    label: "Onboarding Escalation QA Final Score"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16784_onboarding_escalation_qa_final_score ;;
+    description: "POST Project:  -
+    label: Score associated to the onboarding escalation QA.
+    Source: JIRA  -customfield_16784-
+    Business Owner: marina.lima@deel.com"
   }
 
   dimension: customfield_15923_of_revenue_at_risk_amount {
