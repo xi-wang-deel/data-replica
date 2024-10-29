@@ -15,6 +15,8 @@ include: "../views/dbt_payroll/*/*/*dim_gp_entities.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
 
+include: "../views/dbt_product/base/dim_signup_and_onboarding_entities.view.lkml"
+
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
 include: "../views/dbt_workbench/*/*fact_ops_workbench_tasks.view.lkml"
@@ -269,7 +271,7 @@ explore: cs_activity_monthly {
 
 explore: cs_onboarding {
   label: "[IN DEVELOPMENT] CS Onboarding"
-  view_label: "CS Onboarding"
+  view_label: ">> 1.0 CS Onboarding"
   join: dim_organization {
     view_label: "Organization"
     type: left_outer
@@ -278,29 +280,36 @@ explore: cs_onboarding {
   }
   join: dim_salesforce_user {
     from: salesforce_users
-    view_label: "Salesforce Owner"
+    view_label: "1.1 Salesforce Owner"
     type: left_outer
     relationship: many_to_one
     sql_on: ${cs_onboarding.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
   }
   join: gainsight_call_to_action {
-    view_label: "Call to Action"
+    view_label: "1.2 Call to Action"
     type: left_outer
     relationship: one_to_many
     sql_on: ${cs_onboarding.success_plan_id} = ${gainsight_call_to_action.success_plan_id} ;;
   }
   join: dim_gp_entities {
-    view_label: "Global Payroll Entities"
+    view_label: "1.3 Global Payroll Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${cs_onboarding.entity_id} ;;
   }
 
   join: dim_legal_entity {
-    view_label: "Entities"
+    view_label: "1.4 Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${cs_onboarding.entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
+
+  join: dim_signup_and_onboarding_entities {
+    view_label: "1.5 Entity Onboarding Steps"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${cs_onboarding.entity_id} = ${dim_signup_and_onboarding_entities.entity_id} ;;
   }
 }
 
