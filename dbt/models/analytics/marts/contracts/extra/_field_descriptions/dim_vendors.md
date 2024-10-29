@@ -9,5 +9,5 @@ If an organization became a vendor - we create record in vendor table with refer
 {% enddocs %}
 
 {% docs dim_vendors__partner_organization_id %}
- Id of organization with whom this vendor working with
+Id of organization with whom this vendor working with
 {% enddocs %}

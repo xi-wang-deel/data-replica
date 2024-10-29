@@ -129,3 +129,7 @@ models:
       - name: closed_at
         description: |
           {{ doc("dim_requisitions__closed_at") }}
+
+      - name: has_any_candidate
+        description: |
+          {{ doc("dim_requisitions__has_any_candidate") }}
