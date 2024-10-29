@@ -24,7 +24,7 @@ include: "../views/dbt_workbench/*/*fact_ops_workbench_custom_fields.view.lkml"
 include: "../views/dbt_workbench/*/*fact_ops_workbench_daily_user_status.view.lkml"
 include: "../views/dbt_workbench/*/*fact_ops_workbench__team_roles.view.lkml"
 include: "../views/dbt_workbench/*/*fact_ops_workbench_process_templates.view.lkml"
-
+include: "../views/dbt_workbench/*/*fact_ops_workbench_process_steps.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -383,6 +383,11 @@ explore: fact_ops_workbench_tasks {
 explore: fact_ops_workbench_process_templates {
   label: "Fact Ops Workbench Process Templates"
   view_label: "Fact Ops Workbench Process Templates"
+}
+
+explore: fact_ops_workbench_process_steps {
+  label: "Ops Workbench Process Steps"
+  view_label: "Fact Ops Workbench Process Steps"
 }
 
 explore: rpt_gainsight_disengaged_clients {
