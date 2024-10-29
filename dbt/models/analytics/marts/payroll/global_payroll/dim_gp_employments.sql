@@ -71,11 +71,17 @@ gp_contracts as (
         o.onboarding_completed_at,
         fc.created_at,
         fc.expected_end_date as completion_date,
-        fc.state
+        fc.state,
+        fc.creator_profile_id,
+        p.is_deel_employee as is_creator_deel_employee,
+        p.email as creator_email,
+        p.name as creator_name
     from
         {{ ref('int_contracts') }} as fc
         left join onboarding_completed_timestamps as o
             on fc.worker_profile_id = o.profile_id
+        left join {{ ref('dim_profile') }} as p
+            on fc.creator_profile_id = p.profile_id
     where fc.contract_type = 'global_payroll'
 ),
 
@@ -121,6 +127,10 @@ final as (
         gpeo.integration_type,
         'https://admin.deel.network/contracts/' || gp_employments.contract_oid as admin_link_to_contract,
         payroll_settings.payroll_settings_name,
+        gp_contracts.creator_profile_id,
+        gp_contracts.is_creator_deel_employee,
+        gp_contracts.creator_email,
+        gp_contracts.creator_name,
 
         -- Numerics
         gp_employments.registration_lead_time,
