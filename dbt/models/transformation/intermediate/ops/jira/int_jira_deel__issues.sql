@@ -484,6 +484,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_14047_opendeel_article,
         aifhf.customfield_14521_sop_tier,
         aifhf.customfield_14534_sop_team_lead,
+        aifhf.customfield_14542_sop_central_qa_poc,
         ---go_to_market_project
         ijc_fields.first_release_date,
         aifhf.current_release_date,
@@ -984,6 +985,9 @@ final as ( -- final to combine all CTEs
         iff(aifhf.is_legal_local_franchise_registration_required = 'Yes', true, null) as is_legal_local_franchise_registration_required,
         iff(aifhf.is_legal_payroll_registration_required = 'Yes', true, null) as is_legal_payroll_registration_required,
         lower(aifhf.customfield_14447_is_client_in_onboarding)::boolean as customfield_14447_is_client_in_onboarding,
+        aifhf.customfield_16748_onboarding_delay_category,
+        aifhf.customfield_16783_link_to_onboarding_escalation,
+        aifhf.customfield_16784_onboarding_escalation_qa_final_score,
 
 
         -- deel_ops_issue_log_project

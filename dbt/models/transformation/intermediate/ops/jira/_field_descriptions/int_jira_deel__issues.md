@@ -64,6 +64,13 @@ Source: JIRA  -customfield_14534 -
 Business Owner: jaafar.altell@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14542_sop_central_qa_poc %}
+SOP Project: SOP Central QA POC
+label: SOP Central QA POC - 
+Source: JIRA  -customfield_14542 - 
+Business Owner: jaafar.altell@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__first_release_date %}
 GTM First original Release Date - JIRA Project Customfield
 {% enddocs %}
@@ -2879,6 +2886,27 @@ POST Project:  -
 label: Is the Client in Onboarding? -
 Source: JIRA  -customfield_14447- 
 Business Owner: jaafar.altell@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16748_onboarding_delay_category %}
+POST Project:  -
+label: Delay category associated to a given onboarding escalation.
+Source: JIRA  -customfield_16748- 
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16783_link_to_onboarding_escalation %}
+POST Project:  -
+label: Link associated to the onboarding escalation.
+Source: JIRA  -customfield_16783- 
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16784_onboarding_escalation_qa_final_score %}
+POST Project:  -
+label: Score associated to the onboarding escalation QA.
+Source: JIRA  -customfield_16784- 
+Business Owner: marina.lima@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__is_oshd_related_to_gp_onboarding_hris %}

@@ -177,6 +177,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_14534_sop_team_lead") }}
 
+      - name: customfield_14542_sop_central_qa_poc
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14542_sop_central_qa_poc") }}
+
       - name: first_release_date
         description: |
           {{ doc("int_jira_deel_issues__first_release_date") }}
@@ -2392,3 +2396,15 @@ models:
       - name: customfield_14447_is_client_in_onboarding
         description: |
           {{ doc("int_jira_deel_issues__customfield_14447_is_client_in_onboarding") }}
+
+      - name: customfield_16748_onboarding_delay_category
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16748_onboarding_delay_category") }}
+
+      - name: customfield_16784_onboarding_escalation_qa_final_score
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16784_onboarding_escalation_qa_final_score") }}
+
+      - name: customfield_16783_link_to_onboarding_escalation
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16783_link_to_onboarding_escalation") }}
