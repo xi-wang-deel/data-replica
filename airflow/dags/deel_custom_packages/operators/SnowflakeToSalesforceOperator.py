@@ -2,10 +2,12 @@ import csv
 import logging
 import json
 import requests
-from airflow.models import BaseOperator
+from airflow.models import BaseOperator, Variable
 from airflow.utils.decorators import apply_defaults
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.aws_utils import aws_secret
+from airflow.exceptions import AirflowSkipException
+from deel_custom_packages.utils.os.os_utils import OSUtils
 
 log = logging.getLogger("airflow.task")
 
@@ -16,7 +18,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         self,
         model_config: str,
         model_name: str,
-        # salesforce_object: str,
+        salesforce_object: str,
         operation: str = "insert",
         *args,
         **kwargs,
@@ -24,55 +26,73 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         super(SnowflakeToSalesforceOperator, self).__init__(*args, **kwargs)
         self.model_config = model_config
         self.model_name = model_name
-        # self.salesforce_object = salesforce_object
+        self.salesforce_object = salesforce_object
         self.operation = operation
         self.max_csv_size = 100 * 1024 * 1024  # 100 MB
         self.AUTH_URL = (
             "https://deel--uat.sandbox.my.salesforce.com/services/oauth2/token"
         )
 
-    def get_snowflake_data(self):
+    def get_snowflake_data(self, last_updated_at):
         """Fetch data from Snowflake"""
-        snowflake_query = "select * from {}".format(self.model_config["table_name"])
+        table_name = self.model_config["table_name"]
 
+        columns = [
+            x + " as " + y for x, y in self.model_config["column_mappings"].items()
+        ]
+
+        snowflake_query = f"""select {','.join(columns)} from {table_name}
+            where updated_at > '{last_updated_at}' order by updated_at asc"""
+        last_update_query = f"select max(updated_at) from {table_name}"
+        log.info(snowflake_query)
         with snowflake_connection() as conn:
             cursor = conn.cursor()
             cursor.execute(snowflake_query)
             rows = cursor.fetchall()
-        return rows
+            columns = [col[0] for col in cursor.description]
+            cursor.execute(last_update_query)
+            latest_update = cursor.fetchall()
+        return columns, rows, latest_update[0][0]
 
-    def create_csv_files(self, rows):
+    def create_csv_files(self, columns, rows):
         """Create CSV files in chunks of max 100 MB each"""
         csv_files = []
         file_index = 0
         size_accumulator = 0
         current_file = open(
-            f"temp_file_{self.model_name}_{file_index}.csv", "w", newline=""
+            f"temp_file_{self.model_name}_{file_index}.csv",
+            "w",
+            newline="",
+            encoding="utf-8",
         )
         writer = csv.writer(current_file)
-
+        writer.writerow(columns)
         for row in rows:
             writer.writerow(row)
             size_accumulator += sum(len(str(cell)) for cell in row)
 
             if size_accumulator >= self.max_csv_size:
                 current_file.close()
-                csv_files.append(f"temp_file_{file_index}.csv")
+                csv_files.append(f"temp_file_{self.model_name}_{file_index}.csv")
                 file_index += 1
-                current_file = open(f"temp_file_{file_index}.csv", "w", newline="")
+                current_file = open(
+                    f"temp_file_{self.model_name}_{file_index}.csv",
+                    "w",
+                    newline="",
+                    encoding="utf-8",
+                )
                 writer = csv.writer(current_file)
+                writer.writerow(columns)
                 size_accumulator = 0
 
         current_file.close()
-        csv_files.append(f"temp_file_{file_index}.csv")
+        csv_files.append(f"temp_file_{self.model_name}_{file_index}.csv")
         return csv_files
 
     def authenticate_salesforce(self):
         """Authenticate to Salesforce and get an access token"""
         conn = aws_secret("SALESFORCE_AUTH_CREDENTIALS")
-        log.info(conn)
         conn = json.loads(conn)
-        log.info(conn)
         params = {
             "grant_type": "password",
             "client_id": conn["client_id"],
@@ -83,36 +103,40 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
         headers = {"User-Agent": "Mozilla/5.0"}
 
-        log.info(params)
-
         response = requests.post(self.AUTH_URL, data=params, headers=headers)
 
         response.raise_for_status()
-        log.info(response.json())
         return response.json()["access_token"], response.json()["instance_url"]
 
     def create_bulk_job(self, access_token, instance_url):
         """Create a Salesforce Bulk Job"""
-        job_url = f"{instance_url}/services/data/v52.0/jobs/ingest"
+        job_url = f"{instance_url}/services/data/v62.0/jobs/ingest/"
         headers = {
             "Authorization": f"Bearer {access_token}",
             "Content-Type": "application/json",
             "Accept": "application/json",
+            "X-PrettyPrint": "1",
         }
 
         payload = {
             "object": self.salesforce_object,
             "operation": self.operation,
+            "externalIdFieldName": self.model_config["pk"],
             "contentType": "CSV",
+            "lineEnding": "CRLF",
         }
+
+        log.info(payload)
 
         response = requests.post(job_url, headers=headers, json=payload)
         response.raise_for_status()
+        log.info("Bulk Job Created")
+        log.info(response.json())
         return response.json()["id"]
 
     def upload_csv(self, access_token, instance_url, job_id, csv_file):
         """Upload CSV to Salesforce Bulk API"""
-        upload_url = f"{instance_url}/services/data/v52.0/jobs/ingest/{job_id}/batches"
+        upload_url = f"{instance_url}/services/data/v62.0/jobs/ingest/{job_id}/batches"
         headers = {
             "Authorization": f"Bearer {access_token}",
             "Content-Type": "text/csv",
@@ -124,7 +148,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
     def close_bulk_job(self, access_token, instance_url, job_id):
         """Close Salesforce bulk job after CSV upload"""
-        job_close_url = f"{instance_url}/services/data/v52.0/jobs/ingest/{job_id}"
+        job_close_url = f"{instance_url}/services/data/v62.0/jobs/ingest/{job_id}"
         headers = {
             "Authorization": f"Bearer {access_token}",
             "Content-Type": "application/json",
@@ -136,7 +160,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
     def check_job_status(self, access_token, instance_url, job_id):
         """Check the status of the Salesforce Bulk Job"""
-        status_url = f"{instance_url}/services/data/v52.0/jobs/ingest/{job_id}"
+        status_url = f"{instance_url}/services/data/v62.0/jobs/ingest/{job_id}"
         headers = {
             "Authorization": f"Bearer {access_token}",
             "Accept": "application/json",
@@ -144,41 +168,78 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
         response = requests.get(status_url, headers=headers)
         response.raise_for_status()
-        return response.json()["state"]
+
+        log.info(response.json())
+
+        return response.json()["state"], response.json()
 
     def execute(self, context):
-        # Step 1: Fetch data from Snowflake
-        rows = self.get_snowflake_data()
+
+        sf_update_at = Variable.get(
+            "SALESFORCE_LAST_UPDATE", deserialize_json=True, default_var={}
+        )
+
+        last_updated_at = (
+            sf_update_at[self.model_name]
+            if self.model_name in sf_update_at and sf_update_at[self.model_name]
+            else "1900-01-01"
+        )
+
+        log.info(last_updated_at)
+
+        # Step 1: Fetch data from Snowflake and updated latest updated_at
+        columns, rows, latest_updated_at = self.get_snowflake_data(last_updated_at)
+
+        if not rows:
+            log.info("No new data to upload")
+            raise AirflowSkipException("No new data to upload")
+
+        sf_update_at[self.model_name] = str(latest_updated_at)
 
         # Step 2: Create CSV files in chunks of 100 MB
-        csv_files = self.create_csv_files(rows)
-
-        log.info(csv_files)
-        # return csv_files
+        csv_files = self.create_csv_files(columns, rows)
 
         # Step 3: Authenticate with Salesforce
         access_token, instance_url = self.authenticate_salesforce()
 
         # log.info(access_token)
 
-        # # Step 4: Create a Salesforce Bulk Job
-        # job_id = self.create_bulk_job(access_token, instance_url)
+        # Step 4: Create a Salesforce Bulk Job
+        job_id = self.create_bulk_job(access_token, instance_url)
 
-        # # Step 5: Upload CSV files to Salesforce
-        # for csv_file in csv_files:
-        #     self.upload_csv(access_token, instance_url, job_id, csv_file)
+        # Step 5: Upload CSV files to Salesforce
+        for csv_file in csv_files:
+            self.upload_csv(access_token, instance_url, job_id, csv_file)
+            OSUtils.remove_file(csv_file)
 
-        # # Step 6: Close the Salesforce job
-        # self.close_bulk_job(access_token, instance_url, job_id)
+        # Step 6: Close the Salesforce job
+        self.close_bulk_job(access_token, instance_url, job_id)
 
-        # # Step 7: Check job status
-        # status = self.check_job_status(access_token, instance_url, job_id)
-        # while status not in ["JobComplete", "Failed", "Aborted"]:
-        #     self.log.info(f"Job status: {status}, waiting for completion...")
-        #     status = self.check_job_status(access_token, instance_url, job_id)
+        # Step 7: Check job status
+        status, status_response = self.check_job_status(
+            access_token, instance_url, job_id
+        )
+        while status not in ["JobComplete", "Failed", "Aborted"]:
+            log.info(f"Job status: {status}, waiting for completion...")
+            status, status_response = self.check_job_status(
+                access_token, instance_url, job_id
+            )
 
-        # if status == "JobComplete":
-        #     self.log.info("Salesforce job completed successfully.")
-        # else:
-        #     self.log.error(f"Salesforce job failed with status: {status}")
-        #     raise Exception(f"Salesforce job failed with status: {status}")
+        failed_records = status_response["numberRecordsFailed"]
+        processed_records = status_response["numberRecordsProcessed"]
+
+        if status == "JobComplete" and failed_records == 0:
+            log.info("Salesforce job completed successfully.")
+            Variable.set("SALESFORCE_LAST_UPDATE", sf_update_at, serialize_json=True)
+
+        else:
+            log.error(
+                f"""Salesforce job failed with status: {status}
+                and numberRecordsProcessed: {processed_records}
+                and numberRecordsFailed: {failed_records}"""
+            )
+            raise Exception(
+                f"""Salesforce job failed with status: {status}
+                and numberRecordsProcessed: {processed_records}
+                and numberRecordsFailed: {failed_records}"""
+            )

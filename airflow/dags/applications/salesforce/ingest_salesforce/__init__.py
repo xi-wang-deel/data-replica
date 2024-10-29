@@ -10,7 +10,7 @@ from deel_custom_packages.operators.SnowflakeToSalesforceOperator import (
     SnowflakeToSalesforceOperator,
 )
 
-from applications.ingest_salesforce.salesforce_config import MODELS_CONFIG
+from applications.salesforce.ingest_salesforce.salesforce_config import MODELS_CONFIG
 
 from deel_custom_packages.utils.airflow_utils import is_prod
 
@@ -59,7 +59,8 @@ def main():
             task_id=f"load_salesforce_{model}",
             model_config=config,
             model_name=model,
-            operation="insert",
+            operation="upsert",
+            salesforce_object=config['salesforce_object'],
         )
 
         (start_task() >> load_salesforce >> end_task())
