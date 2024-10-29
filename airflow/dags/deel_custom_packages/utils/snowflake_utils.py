@@ -656,7 +656,7 @@ def create_table(
     )
 
 
-def load_delta_table(task_id: str, ti, key: str = "return_value", role: str = None):
+def load_delta_table(task_id: str, ti, key: str = "return_value", warehouse: str = None, role: str = None):
     """
     Loads a delta table from S3 using the queries pulled from Xcom using the task_id and key provided
     Assumes that the target table already exists and has the same name as the S3 file.
@@ -666,10 +666,10 @@ def load_delta_table(task_id: str, ti, key: str = "return_value", role: str = No
     logging.info(f"Preparing to run query: {copy_query}")
     query_list = copy_query.split(";")
     # for idx, query in enumerate(query_list):
-    execute_query(query=query_list, role=role, log="Successfully executed all queries")
+    execute_query(query=query_list, warehouse=warehouse, role=role, log="Successfully executed all queries")
 
 
-def insert_delta_data(db: str, table_name: str, unique_key: Any, role: str = None):
+def insert_delta_data(db: str, table_name: str, unique_key: Any, warehouse: str = None, role: str = None):
     """
     Inserts data from delta table to the main table.
     Assumes that;
@@ -716,10 +716,12 @@ def insert_delta_data(db: str, table_name: str, unique_key: Any, role: str = Non
 
     query = query_template.render(template_vars)
     logging.info(f"Preparing merge, runing query: {query}")
-    execute_query(query=query, role=role, log="Load finished, rows successfully inserted.")
+    execute_query(query=query, warehouse=warehouse, role=role, log="Load finished, rows successfully inserted.")
 
 
-def dedup_table(db: str, schema: str, table_name: str, unique_keys: list, order_by: str, role: str = None):
+def dedup_table(
+        db: str, schema: str, table_name: str, unique_keys: list, order_by: str, warehouse: str = None, role: str = None
+        ):
     """
     Dedup a table based on a list of unique keys and an order by clause used to determine which rows to keep
     """
@@ -739,7 +741,7 @@ def dedup_table(db: str, schema: str, table_name: str, unique_keys: list, order_
         f"ALTER TABLE {db}.{schema}.{table_name}_dedup RENAME TO {db}.{schema}.{table_name}",
     ]
 
-    execute_query(queries, role=role)
+    execute_query(queries, warehouse=warehouse, role=role)
 
 
 def bulk_insert(sql: str, values: List[Tuple]):

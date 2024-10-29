@@ -107,15 +107,15 @@ def main():
 
         @task
         def load_delta(ti):
-            load_delta_table(task_id="test_api.get_data", ti=ti, key="sql_copy", role=role)
+            load_delta_table(task_id="test_api.get_data", ti=ti, key="sql_copy", warehouse=warehouse, role=role)
 
         @task
         def merge_data():
-            insert_delta_data(db=raw_db, table_name=dummy_data_table, unique_key="id", role=role)
+            insert_delta_data(db=raw_db, table_name=dummy_data_table, unique_key="id", warehouse=warehouse, role=role)
 
         @task
         def drop_delta():
-            drop_table(db=raw_db, schema=schema, table_name=f"{dummy_data_table}_delta", role=role)
+            drop_table(db=raw_db, schema=schema, table_name=f"{dummy_data_table}_delta", warehouse=warehouse, role=role)
 
         get_data() >> [create_main_table(), create_delta_table()] >> load_delta() >> merge_data() >> drop_delta()
 

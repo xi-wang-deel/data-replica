@@ -32,6 +32,7 @@ The variable name is: "zd_copy_{dataset}" .
 TARGET_WAREHOUSE = "customer_support"
 raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 role = "LOADER" if is_prod() else "PLATFORM_DEVELOPER"
+warehouse = os.getenv("SNOWFLAKE_RAW_WAREHOUSE", "AIRFLOW")
 
 
 def check_duplicate_step():
@@ -199,6 +200,7 @@ def load_delta(ti):
     with snowflake_connection() as conn:
         cursor = conn.cursor()
         cursor.execute(f"use role {role};")
+        cursor.execute(f"use warehouse {warehouse};")
         for statement in copy_query.split(";"):
             cursor.execute(statement)
     logging.info(copy_query)
