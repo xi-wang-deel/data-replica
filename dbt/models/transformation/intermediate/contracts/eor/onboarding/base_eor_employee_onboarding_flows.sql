@@ -184,6 +184,15 @@ final as (
         eof.ea_signing_data['eaAutoSend']['name']::text as ea_contract_title,
         eof.ea_signing_data['eaAutoSend']['templateId']::text as ea_template_id,
         eof.ea_signing_data['eaAutoSend']['sent']::boolean as is_ea_sent,
+        eof.ea_signing_data['eaAutoSend']['errorType']::text as ea_auto_send_error_type,
+        eof.ea_signing_data['eaAutoSend']['errorTitle']::text as ea_auto_send_error_title,
+        nullif(array_to_string(
+            array_cat(
+                coalesce(eof.ea_signing_data['eaAutoSend']['warnings'], []),
+                coalesce(eof.ea_signing_data['eaAutoSend']['errors'], [])
+            ),
+            ','
+        ), '') as ea_auto_send_errors,
 
         -- Post - active steps
         eof.state_machine_instance['historyValue']['current']['Active']['ComplianceDocs']::text as active_compliance_docs_status,

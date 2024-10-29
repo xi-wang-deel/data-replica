@@ -19,3 +19,15 @@ Contract title of the EA; extracted from EA Signing Data
 {% docs base_eor_employee_onboarding_flows__is_ea_sent %}
 Boolean to indicate if the EA was sent; extracted from EA Signing Data
 {% enddocs %}
+
+{% docs base_eor_employee_onboarding_flows__ea_auto_send_error_type %}
+EA Auto-send error type, if there is an error
+{% enddocs %}
+
+{% docs base_eor_employee_onboarding_flows__ea_auto_send_error_title %}
+EA Auto-send error title, if there is an error. Not all errors have titles
+{% enddocs %}
+
+{% docs base_eor_employee_onboarding_flows__ea_auto_send_errors %}
+Comma-separated list of errors applying to the EA auto-send. Most values will be single values, not a list.
+{% enddocs %}

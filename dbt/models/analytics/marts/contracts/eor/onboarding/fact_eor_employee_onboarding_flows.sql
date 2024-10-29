@@ -177,6 +177,10 @@ select
     is_aged_or_expired,
     aged_or_expired_category,
     is_actionable_by_deel,
-    is_active_actionable_by_deel
+    is_active_actionable_by_deel,
+
+    ea_auto_send_error_type,
+    ea_auto_send_error_title,
+    ea_auto_send_errors
 
 from {{ ref('base_eor_employee_onboarding_flows') }}
