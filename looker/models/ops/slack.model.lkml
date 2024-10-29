@@ -112,5 +112,24 @@ explore: slack_deel__ops_urgent_requests {
       relationship: one_to_one
       fields: [fact_looker_model_explores.documentation_detail*]
     }
+  }
 
-}
+
+  explore: slack_deel__sales_deal_desk_requests {
+    label: "Sales Deal Desk Requests"
+    view_label: "» Sales Deal Desk Requests"
+
+    join: organizations {
+      from: dim_organization
+      type: left_outer
+      relationship: many_to_one
+      sql_on: ${slack_deel__sales_deal_desk_requests.organization_id} = ${organizations.id} ;;
+    }
+
+    join: fact_looker_model_explores {
+      view_label: "- Explore Documentation"
+      sql_where: ${fact_looker_model_explores.explore_name} in ('{{ _explore._name }}') ;;
+      relationship: one_to_one
+      fields: [fact_looker_model_explores.documentation_detail*]
+      }
+  }
