@@ -80,3 +80,7 @@ expected pay date from the calendar
 {% docs gross_to_net_payroll_reports__g2n_updated_at %}
 last time when the g2n report record was updated
 {% enddocs %}
+
+{% docs gross_to_net_payroll_reports__g2n_sequent_number %}
+G2N report sequential number
+{% enddocs %}

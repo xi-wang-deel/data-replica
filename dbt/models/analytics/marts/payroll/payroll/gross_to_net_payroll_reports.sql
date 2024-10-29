@@ -46,7 +46,8 @@ final as (
         g2n.pay_date,
         g2n.g2n_created_at,
         g2n.g2n_deleted_at,
-        g2n.g2n_updated_at
+        g2n.g2n_updated_at,
+        row_number() over (partition by g2n.payroll_event_external_id order by g2n.g2n_created_at) as g2n_sequent_number
     from g2n_report as g2n
 )
 
