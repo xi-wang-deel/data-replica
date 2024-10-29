@@ -373,6 +373,30 @@ view: dim_gp_employments {
     sql: ${TABLE}.is_employee_entity_transfer ;;
   }
 
+  dimension: creator_profile_id {
+    type: string
+    description: "Profile ID of who create the contract"
+    sql: ${TABLE}.creator_profile_id ;;
+  }
+
+  dimension: is_creator_deel_employee {
+    type: yesno
+    description: "Boolean flag was creator deel employee or not"
+    sql: ${TABLE}.is_creator_deel_employee ;;
+  }
+
+  dimension: creator_email {
+    type: string
+    description: "Email of the person who created the contract"
+    sql: ${TABLE}.creator_email ;;
+  }
+
+  dimension: creator_name {
+    type: string
+    description: "Name of the person who created the contract"
+    sql: ${TABLE}.creator_name ;;
+  }
+
 
 #########################
 #---CUSTOM DIMENSIONS---#

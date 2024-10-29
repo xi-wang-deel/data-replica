@@ -231,6 +231,13 @@ view: gross_to_net_payroll_reports {
     description: "Date field when G2N was updated"
   }
 
+  dimension: g2n_sequent_number {
+    type: number
+    group_label: "G2N Information"
+    sql: ${TABLE}.g2n_sequent_number ;;
+    description: "Sequent number of the G2N report"
+  }
+
 #}
 
 ##################
