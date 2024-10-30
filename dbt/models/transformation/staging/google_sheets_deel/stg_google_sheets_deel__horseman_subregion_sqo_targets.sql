@@ -35,9 +35,8 @@ with final as (
         -- Numerics
         sqo_target,
         mrr_target
-    from --raw.google_sheets.horseman_subregion_sqo_targets
-        {{ source('google_sheets', 'horseman_subregion_sqo_targets') }}
-    where plan_version = '2024-08-01'
+    from {{ source('google_sheets', 'horseman_subregion_sqo_targets') }}
+    where plan_version = '2024-10-01'
 )
 
 select *
