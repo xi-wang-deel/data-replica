@@ -342,3 +342,4 @@ sources:
       - name: hris_profile_nationalities
       - name: hris_profile_addresses
       - name: payroll_funding
+      - name: pricing_peo

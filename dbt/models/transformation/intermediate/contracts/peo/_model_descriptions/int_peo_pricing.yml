@@ -1,0 +1,71 @@
+version: 2
+
+models:
+  - name: int_peo_pricing
+    config:
+      group: contractors
+    description: |  
+
+        DEV Owner: 
+
+        Int model for pricing information of PEO contracts.
+
+    columns:
+      - name: pricing_peo_id
+        description: |
+          {{ doc("deel_public_pricing_peo__pricing_peo_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: pricing_id
+        description: |
+          {{ doc("deel_public_pricing_peo__pricing_id") }}
+
+      - name: tier
+        description: |
+          {{ doc("deel_public_pricing_peo__tier") }}
+
+      - name: duration
+        description: |
+          {{ doc("deel_public_pricing_peo__duration") }}
+
+      - name: insured_individuals
+        description: |
+          {{ doc("deel_public_pricing_peo__insured_individuals") }}
+
+      - name: fee_discount
+        description: |
+          {{ doc("deel_public_pricing_peo__fee_discount") }}
+
+      - name: pricing_peo_efective_date
+        description: |
+          {{ doc("deel_public_pricing_peo__pricing_peo_efective_date") }}
+
+      - name: created_at
+        description: |
+          {{ doc("deel_public_pricing_peo__created_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("deel_public_pricing_peo__updated_at") }}
+
+      - name: fees
+        description: |
+          {{ doc("deel_public_pricing_peo__fees") }}
+
+      - name: parsed_fees
+        description: |
+          {{ doc("deel_public_pricing_peo__parsed_fees") }}
+
+      - name: implementation_fee
+        description: |
+          {{ doc("int_peo_pricing__implementation_fee") }}
+
+      - name: employee_fee
+        description: |
+          {{ doc("int_peo_pricing__employee_fee") }}
+
+      - name: physical_check_processing_fee
+        description: |
+          {{ doc("int_peo_pricing__physical_check_processing_fee") }}
