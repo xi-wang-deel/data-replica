@@ -98,6 +98,17 @@ view: +fact_organization_product_usage_daily {
     allowed_value: {label: "Product: Deel HR setup" value: "deel_hr_setup"}
     allowed_value: {label: "Feature: Documents Engagement" value: "documents_engagement"}
     allowed_value: {label: "Feature: Early Withdrawals" value: "early_withdrawals"}
+    allowed_value: {label: "Product: Total Contracts" value: "total_contracts"}
+    allowed_value: {label: "Feature: EOR Time Off Request" value: "eor_time_off_request"}
+    allowed_value: {label: "Feature: EOR Own Entity Calculator" value: "eor_own_entity_calculator"}
+    allowed_value: {label: "Feature: EOR Onboarding AI Passport Validation" value: "eor_onboarding_ai_passport_validation"}
+    allowed_value: {label: "Feature: EOR Offboarding Cost Calculator" value: "eor_offboarding_cost_calculator"}
+    allowed_value: {label: "Feature: EOR Custom Employee Agreements" value: "eor_custom_employee_agreements"}
+    allowed_value: {label: "Feature: EOR Benefit - Pension" value: "eor_benefits_pension"}
+    allowed_value: {label: "Feature: EOR Benefit - Mental Health" value: "eor_benefits_mental_health"}
+    allowed_value: {label: "Feature: EOR Benefit - Meal Voucher" value: "eor_benefits_meal_voucher"}
+    allowed_value: {label: "Feature: EOR Benefit - Life Insurance" value: "eor_benefits_life_insurance"}
+    allowed_value: {label: "Feature: EOR Benefit - Healthcare" value: "eor_benefits_healthcare"}
     allowed_value: {label: "All features" value: "all"}
     description: "Use this parameter to select a product item to track."
   }
@@ -237,6 +248,17 @@ view: +fact_organization_product_usage_daily {
           when ${feature_name} = 'deel_hr_setup' then 'Product: Deel HR setup'
           when ${feature_name} = 'documents_engagement' then 'Feature: Documents Engagement'
           when ${feature_name} = 'early_withdrawals' then 'Feature: Early Withdrawals'
+          when ${feature_name} = 'total_contracts' then 'Product: Total Contracts'
+          when ${feature_name} = 'eor_time_off_request' then 'Feature: EOR Time Off Request'
+          when ${feature_name} = 'eor_own_entity_calculator' then 'Feature: EOR Own Entity Calculator'
+          when ${feature_name} = 'eor_onboarding_ai_passport_validation' then 'Feature: EOR Onboarding AI Passport Validation'
+          when ${feature_name} = 'eor_offboarding_cost_calculator' then 'Feature: EOR Offboarding Cost Calculator'
+          when ${feature_name} = 'eor_custom_employee_agreements' then 'Feature: EOR Custom Employee Agreements'
+          when ${feature_name} = 'eor_benefits_pension' then 'Feature: EOR Benefit - Pension'
+          when ${feature_name} = 'eor_benefits_mental_health' then 'Feature: EOR Benefit - Mental Health'
+          when ${feature_name} = 'eor_benefits_meal_voucher' then 'Feature: EOR Benefit - Meal Voucher'
+          when ${feature_name} = 'eor_benefits_life_insurance' then 'Feature: EOR Benefit - Life Insurance'
+          when ${feature_name} = 'eor_benefits_healthcare' then 'Feature: EOR Benefit - Healthcare'
           else ${feature_name}
         end ;;
     description: "Clean version of an feature name with indication whether it is feature, product or integration."
@@ -320,6 +342,17 @@ view: +fact_organization_product_usage_daily {
           when ${output_metric_name} = 'pct_count_ic_profiles_used_early_withdrawal' then '% of IC profiles used for early withdrawal'
           when ${output_metric_name} = 'count_contracts_w_bgc_last_3_contracts' then 'Count contracts with BGC in the last 3 contracts'
           when ${output_metric_name} = 'is_peo_autopayroll_activated' then 'Is PEO autopayroll activated'
+          when ${output_metric_name} = 'total_contracts_active' then 'Count total contracts active'
+          when ${output_metric_name} = 'pct_eor_contracts_with_time_off_requested' then '% EOR contracts with time off requested'
+          when ${output_metric_name} = 'is_org_using_entity_calculator' then 'Is Org using entity calculator?'
+          when ${output_metric_name} = 'pct_eor_contracts_with_ai_validation_passport_90d' then '% EOR contracts with AI validation passport - last 90 days'
+          when ${output_metric_name} = 'is_org_an_offboarding_cost_calculator_user' then 'Is Org an offboarding cost calculator user?'
+          when ${output_metric_name} = 'is_org_using_custom_ea' then 'Is Org using custom EA?'
+          when ${output_metric_name} = 'pct_active_eor_contracts_w_pension_benefit' then '% EOR contracts enrolled to pension benefit'
+          when ${output_metric_name} = 'pct_active_eor_contracts_w_mental_health_benefit' then '% EOR contracts enrolled to mental health benefit'
+          when ${output_metric_name} = 'pct_active_eor_contracts_w_meal_voucher_benefit' then '% EOR contracts enrolled to meal voucher benefit'
+          when ${output_metric_name} = 'pct_active_eor_contracts_w_life_insurance_benefit' then '% EOR contracts enrolled to life insurance benefit'
+          when ${output_metric_name} = 'pct_active_eor_contracts_w_healthcare_benefit' then '% EOR contracts enrolled to healthcare benefit'
           else ${output_metric_name}
         end ;;
     description: "Clean version of an output metric name."

@@ -16,6 +16,11 @@ view: prospects_product_recommendations{
     sql: ${TABLE}."COUNTRY_CODE" ;;
     description: "2 digits country code"
   }
+  dimension: country {
+    type: string
+    sql: ${TABLE}."COUNTRY" ;;
+    description: "Country name"
+  }
   dimension: explanation {
     type: string
     sql: ${TABLE}."EXPLANATION" ;;
@@ -33,7 +38,7 @@ view: prospects_product_recommendations{
   }
   dimension_group: saved {
     type: time
-    timeframes: [raw, time, date, week, month, quarter, year]
+    timeframes: [time, date]
     sql: ${TABLE}."SAVED_AT" ;;
     description: "Timestamp when recommendation was generated."
   }

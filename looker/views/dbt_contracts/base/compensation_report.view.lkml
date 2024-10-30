@@ -228,8 +228,28 @@ for the last three months from the last paid invoice. The field is pulled from i
     group_label: "Compensation fields"
     type: number
     sql: ${TABLE}.annualized_earnings_usd_365d_ago ;;
-    description: "It is the annualized amount, in USD, for the contract's earnings based in the paid invoices
-    for the last three months from the last paid invoice. The field is pulled from invoice model already in USD (amount_usd). Amount from last 365 days in order to create cohort analysis on compensation data."
+    description: "The usd earnings  of a contract 365 days ago (if contracts was active then). Used to calculate earning growth over time."
+  }
+
+  dimension: annualized_earnings_365d_ago {
+    group_label: "Compensation fields"
+    type: number
+    sql: ${TABLE}.annualized_earnings_365d_ago ;;
+    description: "The earnings of a contract 365 days ago (if contracts was active then). Used to calculate earnings growth over time."
+  }
+
+  dimension: annualized_compensation_estimated_usd_365d_ago {
+    group_label: "Compensation fields"
+    type: number
+    sql: ${TABLE}.annualized_compensation_estimated_usd_365d_ago ;;
+    description: "The usd compensation of a contract 365 days ago (if contracts was active then). Used to calculate compensation growth over time."
+  }
+
+  dimension: annualized_compensation_estimated_365d_ago {
+    group_label: "Compensation fields"
+    type: number
+    sql: ${TABLE}.annualized_compensation_estimated_365d_ago ;;
+    description: "The compensation of a contract 365 days ago (if contracts was active then). Used to calculate compensation growth over time."
   }
 
   dimension: company_size_segment {

@@ -111,12 +111,25 @@ view: +compensation_report {
 
   dimension: pct_yoy_change_annualized_earnings_usd {
     type: number
+    label: "% YoY change of Annualized Earnings USD"
     group_label: "Compensation fields"
     sql: case
             when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then null
             when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_usd_365d_ago} is not null and ${annualized_earnings_usd_365d_ago} > 0 then ${annualized_earnings_usd} / nullif(${annualized_earnings_usd_365d_ago}, 0) - 1
           end;;
-    description: "Percentage year-over-year change of annualized earnings. Dimension compares current earnings and earning from 365 days ago."
+    description: "Percentage year-over-year change of annualized earnings (USD). Dimension compares current earnings and earnings from 365 days ago."
+    value_format_name: percent_1
+  }
+
+  dimension: pct_yoy_change_annualized_earnings {
+    type: number
+    label: "% YoY change of Annualized Earnings"
+    group_label: "Compensation fields"
+    sql: case
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'all_contracts' then null
+            when {% parameter parameter_cohort_vs_all_contracts %} = 'cohort' and ${annualized_earnings_365d_ago} is not null and ${annualized_earnings_365d_ago} > 0 then ${annualized_earnings} / nullif(${annualized_earnings_365d_ago}, 0) - 1
+          end;;
+    description: "Percentage year-over-year change of annualized earnings. Dimension compares current earnings and earnings from 365 days ago."
     value_format_name: percent_1
   }
 
