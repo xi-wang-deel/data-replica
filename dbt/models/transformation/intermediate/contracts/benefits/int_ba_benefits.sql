@@ -127,7 +127,7 @@ contracts as (
         eor_contract.eor_signed_sow_at as deel_sign_sow_at,
         eor_contract.eor_signed_ea_at as deel_countersign_ea_at,
         mile.worker_signed_at as employee_sign_ea_at,
-        coalesce(contract.completion_date, termination.end_date, sow_contract.end_date) as contract_end_date,
+        mile.end_date as contract_end_date,
         org.legal_company_name_clean
     from {{ ref('stg_deel_public__contract') }} as contract
         left join {{ ref('int_eor_contract_mapping') }} as eor_contract
@@ -304,7 +304,14 @@ final as (
             ba_contract_benefits.contract_type != 'EOR'
             or client_selected_provider.is_administered_by_deel = true
             or employee_selected_provider.is_administered_by_deel = true, false
-        ) as is_ben_admin
+        ) as is_ben_admin,
+
+        case
+            when date_part(day, contracts.actual_start_date) = 1 then contracts.actual_start_date::date
+            else date_trunc(month, dateadd(month, 1, contracts.actual_start_date))::date
+        end as eligibility_start_date,
+        last_day(contracts.contract_end_date, month)::date as eligibility_end_date
+
     from ba_contract_benefits
         left join ba_benefit_providers as client_selected_provider
             on ba_contract_benefits.client_selected_provider_id = client_selected_provider.ba_benefit_provider_id

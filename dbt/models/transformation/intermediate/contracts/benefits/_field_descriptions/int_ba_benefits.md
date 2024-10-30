@@ -311,3 +311,12 @@
 {% docs int_ba_benefits__is_ben_admin %}
 Flag indicating if benefit is handled through Benefits Admin
 {% enddocs %}
+
+{% docs int_ba_benefits__eligibility_start_date %}
+Start date of Benefit eligibility. Refers to the first day of the month following the contract's start date.
+If the contract's start date is already the first day of the month, then refers to that start date instead.
+{% enddocs %}
+
+{% docs int_ba_benefits__eligibility_end_date %}
+End date of Benefit eligibility. Refers to the last day of the month of the contract's end date.
+{% enddocs %}

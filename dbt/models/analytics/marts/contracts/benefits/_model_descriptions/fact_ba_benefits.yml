@@ -320,3 +320,11 @@ models:
       - name: is_ben_admin
         description: |
           {{ doc("int_ba_benefits__is_ben_admin") }}
+
+      - name: eligibility_start_date
+        description: |
+          {{ doc("int_ba_benefits__eligibility_start_date") }}
+
+      - name: eligibility_end_date
+        description: |
+          {{ doc("int_ba_benefits__eligibility_end_date") }}
