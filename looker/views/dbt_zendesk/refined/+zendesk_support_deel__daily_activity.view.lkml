@@ -26,7 +26,7 @@ view: +zendesk_support_deel__daily_activity {
   }
 
   set: falcon_flag_detail {
-    fields: [calendar_date_date, ticket_link, assigned_agent, days_since_frt_first_breached_and_still_unreplied, days_since_nrt_first_breached_and_still_unreplied, days_since_tpt_first_breached_and_still_unsolved]
+    fields: [calendar_date_date, ticket_link, assigned_agent, frt_falcon_flags, nrt_falcon_flags, tpt_falcon_flags]
   }
 
 
@@ -215,7 +215,6 @@ view: +zendesk_support_deel__daily_activity {
     label: "FRT Breach Flags"
     type: number
     sql: ${business_days_since_frt_first_breached_and_still_unreplied} + 1 ;;
-    hidden: yes
     group_label: "Falcon Overdues"
     description: "Number of business days since FRT breach has been flagged on this ticket. This is 0 on the day that the FRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
     Over the weekend, the flags are paused and the number does not increase.
@@ -226,7 +225,6 @@ view: +zendesk_support_deel__daily_activity {
     label: "NRT Breach Flags"
     type: number
     sql: ${business_days_since_nrt_first_breached_and_still_unreplied} + 1 ;;
-    hidden: yes
     group_label: "Falcon Overdues"
     description: "Number of business days since NRT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
     Over the weekend, the flags are paused and the number does not increase.
@@ -237,7 +235,6 @@ view: +zendesk_support_deel__daily_activity {
     label: "TPT Breach Flags"
     type: number
     sql: ${business_days_since_tpt_first_breached_and_still_unsolved} + 1 ;;
-    hidden: yes
     group_label: "Falcon Overdues"
     description: "Number of business days since TPT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. ticket is solved and not reopened).
     Over the weekend, the flags are paused and the number does not increase.
