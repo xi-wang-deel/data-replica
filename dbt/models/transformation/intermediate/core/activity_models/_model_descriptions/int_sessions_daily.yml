@@ -1,0 +1,80 @@
+version: 2
+
+models:
+    - name: int_sessions_daily
+      config:
+        group: data_platform
+      description: |
+        Intermediate model for website sessions, based on Amplitude events. 
+
+      columns:
+      - name: unique_key
+        description: |
+          {{ doc("int_sessions_daily__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: session_id
+        description: |
+          {{ doc("stg_amplitude_events__session_id") }}
+
+      - name: user_id
+        description: |
+          {{ doc("stg_amplitude_events__user_id") }}
+
+      - name: event_date
+        description: |
+          {{ doc("int_sessions_daily__event_date") }}
+
+      - name: region
+        description: |
+          {{ doc("int_country__deel_region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("int_country__sub_region") }}
+
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_csm_segment") }}  
+
+      - name: business_unit
+        description: |
+          {{ doc("business_unit_revenue_mapping__business_unit") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("business_unit_revenue_mapping__primary_product_code") }}
+
+      - name: website_sessions
+        description: |
+          {{ doc("int_sessions_daily__website_sessions") }}
+
+      - name: user_sessions
+        description: |
+          {{ doc("int_sessions_daily__user_sessions") }}
+
+      - name: mobile_app_sessions
+        description: |
+          {{ doc("int_sessions_daily__mobile_app_sessions") }}
+
+      - name: demo_booked_sessions
+        description: |
+          {{ doc("int_sessions_daily__demo_booked_sessions") }}
+
+      - name: call_booked_sessions
+        description: |
+          {{ doc("int_sessions_daily__call_booked_sessions") }}
+
+      - name: resource_download_sessions
+        description: |
+          {{ doc("int_sessions_daily__resource_download_sessions") }}
+
+      - name: num_events
+        description: |
+          {{ doc("int_sessions_daily__num_events") }}
+
+      - name: num_pages_viewed
+        description: |
+          {{ doc("int_sessions_daily__num_pages_viewed") }}   
