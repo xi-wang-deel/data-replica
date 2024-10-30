@@ -31,22 +31,20 @@ jobs:
         touch dbt/rsa_dbt_enc_key.p8
         chmod 777 dbt/rsa_dbt_enc_key.p8
         echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY }}" >> dbt/rsa_dbt_enc_key.p8
-
+    
     - name: dbt config
       id: dbt_config
+      uses: mikefarah/yq@master
       env:
         RAW_DB: RAW
-      run: |
-          sudo add-apt-repository ppa:rmescandon/yq
-          sudo apt update -y
-          sudo apt install yq -y
-          yq eval '.snowflake.outputs.transformation.threads = 12' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i dbt/profiles.yml
-          yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
-
+      with:
+        cmd: |          
+          yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.private_key_path = "${{ env.SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' 'dbt/profiles.yml'        
+          yq -i '.vars.raw_db = "${{ env.RAW_DB }}"' 'dbt/dbt_project.yml'
     - name: post dbt config
       id: post_dbt_config
       run: |
@@ -63,17 +61,14 @@ jobs:
         dbt deps                   
         echo "Running dbt parse..." 
         dbt parse
-
+    
     - name: set key path
-      env:
-        DBT_TARGET: /tmp/dbt_target
-      run: |
-          sudo add-apt-repository ppa:rmescandon/yq
-          sudo apt update -y
-          sudo apt install yq -y
-          yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' -i airflow/dags/dbt/profiles.yml
-          yq eval '.target-path = "${{ env.DBT_TARGET }}"' -i airflow/dags/dbt/dbt_project.yml
-
+      uses: mikefarah/yq@master
+      with:
+        cmd: |
+          yq -i '.snowflake.outputs.transformation.private_key_path = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' 'airflow/dags/dbt/profiles.yml'
+          yq -i '.target-path = "${{ env.DBT_TARGET }}"' 'airflow/dags/dbt/dbt_project.yml'
+          
     - name: sync airflow files
       id: sync-airflow-files
       run: |
