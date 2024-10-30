@@ -521,7 +521,10 @@ explore: fact_payroll_entities_activity  {
       dim_organization.legal_entity_country_code,
       dim_organization.company_size,
       dim_organization.account_csm_segment,
-      dim_organization.industry
+      dim_organization.industry,
+      dim_organization.csm_id,
+      dim_organization.csm,
+      dim_organization.csm_email
       ]
   }
 
