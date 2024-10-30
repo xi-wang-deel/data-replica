@@ -25,7 +25,7 @@ and do.csm is not null
 gs as (
 select
     organization_id,
-    iff(is_escalation=true or has_the_issue_been_escalated=true, true, false) as has_issue_been_escalated,
+    iff(is_escalation=true or has_the_issue_been_escalated=true or lower(type_name) = 'client escalation', true, false) as has_issue_been_escalated,
     case when lower(type_name) in ('addressable contract cancellation', 'non-addressable contraction')
       or subject ilike any ('%churn risk%', '%csm churn%', '%churn%', '%shield terminat%', '%shield contraction%', '%own entity%', '%resignation%')
      then subject
