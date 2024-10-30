@@ -298,6 +298,12 @@ last_cycle_activity as (
     qualify row_number() over (partition by ca.tracking_cycle_id order by ca.action_at desc nulls last) = 1
 ),
 
+funding as (
+    select * from {{ ref('stg_deel_public__payroll_funding') }}
+    /* one cycle with 2 non deleted funding records. Qualify to get the record with most recent update_at */
+    qualify row_number() over (partition by payroll_event_external_id order by funding_updated_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -309,6 +315,8 @@ final as (
         pe.icp_id,
         calendar.payroll_calendar_id,
         pe.global_ledger_log_id,
+        ca.last_status_changed_by_id,
+        funding.funding_invoice_id,
 
         -- Strings
         pe.gl_report_id_list,
@@ -332,8 +340,7 @@ final as (
         prms.prm_backup_list,
         vm.vendor,
         ca.last_cycle_status_action,
-        ca.last_status_changed_by_id,
-
+        funding.funding_status,
 
         -- Numerics
         calendar_comparison.payroll_submission_datediff,
@@ -365,6 +372,7 @@ final as (
         zpt.count_payroll_invoices_tickets,
         zpt.count_payroll_adjustments_tickets,
         zpt.count_payroll_payouts_tickets,
+        funding.funding_amount,
 
         -- Booleans
         pe.has_gl_generation_error, --flag with accurate information from 16th Feb, the date when the database in the backend was created
@@ -444,6 +452,8 @@ final as (
         calendar.first_payslip_published_at,
         coalesce(calendar.last_payslip_published_at, scheduled_publish.published_at) as last_payslip_published_at,
         calendar.payment_receipt_date,
+        funding.funding_created_at,
+        funding.funding_payment_completed_at,
         scheduled_publish.published_at as auto_published_at,
         scheduled_publish.created_at as auto_publish_created_at,
         g2n.g2n_created_at,
@@ -489,6 +499,8 @@ final as (
             on pe.payroll_event_id = vm.payroll_event_id
         left join last_cycle_activity as ca
             on pe.payroll_event_id = ca.payroll_event_id
+        left join funding
+            on pe.payroll_event_id = funding.payroll_event_external_id
 )
 
 select *

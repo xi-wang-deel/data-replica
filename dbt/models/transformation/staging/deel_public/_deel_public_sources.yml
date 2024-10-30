@@ -341,3 +341,4 @@ sources:
       - name: profile_tasks
       - name: hris_profile_nationalities
       - name: hris_profile_addresses
+      - name: payroll_funding

@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: stg_deel_public__payroll_funding
+    config:
+      group: payroll
+    description:  |
+
+      Stg model surfacing the data from table public.payroll_funding that have funding data for payroll types (EOR, GP and PEO)
+
+    columns:
+      - name: payroll_funding_id
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__payroll_funding_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: funding_invoice_id
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_invoice_id") }}
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__legal_entity_id") }}
+
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__payroll_event_external_id") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_amount") }}
+
+      - name: funding_status
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_status") }}
+
+      - name: funding_created_at
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_created_at") }}
+
+      - name: funding_payment_completed_at
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_payment_completed_at") }}
+
+      - name: funding_updated_at
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_updated_at") }}

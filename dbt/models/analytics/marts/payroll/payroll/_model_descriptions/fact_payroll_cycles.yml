@@ -464,7 +464,27 @@ models:
 
       - name: last_status_changed_by_id
         description: |
-          {{ doc("fact_payroll_cycles__last_status_changed_by_id") }}                
+          {{ doc("fact_payroll_cycles__last_status_changed_by_id") }}
+
+      - name: funding_invoice_id
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_invoice_id") }}
+
+      - name: funding_status
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_status") }}
+
+      - name: funding_amount
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_amount") }}
+
+      - name: funding_payment_completed_at
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_payment_completed_at") }}
+
+      - name: funding_created_at
+        description: |
+          {{ doc("stg_deel_public__payroll_funding__funding_created_at") }}          
                 
 
                 
