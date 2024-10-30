@@ -43,7 +43,7 @@ slas as (
             else date(sla_end_at)
         end as sla_end_date
     from {{ ref('int_zendesk_support_deel__slas') }}
-    where is_core_sla_metric = true and is_sla_breached = true
+    where is_sla_breached = true
 ),
 
 events_history as (
@@ -164,7 +164,25 @@ overdues_reflags as (
         case
             when overdues.metric = 'requester_wait_time'
                 then row_number() over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
-        end as days_since_tpt_first_breached
+        end as days_since_tpt_first_breached,
+        case
+            when overdues.metric = 'first_reply_time'
+                then
+                    conditional_true_event(date_spine.day_of_week between 1 and 5)
+                        over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
+        end as business_days_since_frt_first_breached,
+        case
+            when overdues.metric = 'next_reply_time'
+                then
+                    conditional_true_event(date_spine.day_of_week between 1 and 5)
+                        over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
+        end as business_days_since_nrt_first_breached,
+        case
+            when overdues.metric = 'requester_wait_time'
+                then
+                    conditional_true_event(date_spine.day_of_week between 1 and 5)
+                        over (partition by overdues.ticket_id, overdues.metric, overdues.instance_id order by date_spine.date)
+        end as business_days_since_tpt_first_breached
 
     from date_spine
 
@@ -378,6 +396,14 @@ final as (
             -- this is so that the agents assigned on these days are not penalised for tickets reopening the next day
                 then max(overdues.days_since_tpt_first_breached)
         end as days_since_tpt_first_breached_and_still_unsolved,
+        max(overdues.business_days_since_frt_first_breached) as business_days_since_frt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
+        max(overdues.business_days_since_nrt_first_breached) as business_days_since_nrt_first_breached_and_still_unreplied, -- max has be taken here as NRT and FRT can breach on the same day so this avoids duplicate rows
+        case
+            when daily_update.ticket_status not in ('solved', 'closed', 'deleted')
+            -- if the ticket is solved at the end of the day, mark this field as null (even if its reopened the next day)
+            -- this is so that the agents assigned on these days are not penalised for tickets reopening the next day
+                then max(overdues.business_days_since_tpt_first_breached)
+        end as business_days_since_tpt_first_breached_and_still_unsolved,
 
         -- Booleans
         (t.created_date = date_spine.date) as is_ticket_created,

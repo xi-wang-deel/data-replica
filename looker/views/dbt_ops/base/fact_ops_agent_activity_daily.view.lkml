@@ -34,6 +34,7 @@ view: fact_ops_agent_activity_daily {
   dimension_group: reporting {
     type: time
     timeframes: [
+      raw,
       date,
       week,
       month
@@ -236,6 +237,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_frt_breach {
+    hidden: yes
     label: "# ZD FRT Breach Tickets"
     group_label: "ZD SLA Breaches"
     type: number
@@ -256,6 +258,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_tpt_breach {
+    hidden: yes
     label: "# ZD TPT Breach Tickets"
     group_label: "ZD SLA Breaches"
     type: number
@@ -266,6 +269,7 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_trt_breach {
+    hidden: yes
     label: "# ZD TRT Breach Tickets"
     group_label: "ZD SLA Breaches"
     type: number
@@ -276,66 +280,45 @@ view: fact_ops_agent_activity_daily {
   }
 
   dimension: zd_tickets_with_frt_still_unreplied {
-    label: "# FRT Falcon Flag Tickets"
-    group_label: "ZD Falcon Overdue Flags"
+    hidden: yes
     type: number
     sql: ${TABLE}.zd_tickets_with_frt_still_unreplied ;;
-    description: "Number of times the agent has had an FRT REFLAG on this day.
-    This means that the ticket has already been flagged as being still unreplied more than 24 hours since it breached, and it is being flagged again the next day; essentially the ticket breached FRT 2 days ago and it is still unreplied.
-    The associated agent is the person who was assigned to the ticket at the end of the day that the reflag happened.
-    This is a subset of the Overdue Flags."
+    description: "Number of tickets the agent is assigned to this day that have breached the FRT SLA (today or previously) and still not been replied to."
   }
 
   dimension: zd_tickets_with_nrt_still_unreplied {
-    label: "# NRT Falcon Flag Tickets"
-    group_label: "ZD Falcon Overdue Flags"
+    hidden: yes
     type: number
     sql: ${TABLE}.zd_tickets_with_nrt_still_unreplied ;;
-    description: "Number of times the agent has had an NRT REFLAG on this day.
-    This means that the ticket has already been flagged as being still unreplied more than 24 hours since it breached, and it is being flagged again the next day; essentially the ticket breached NRT 2 days ago and it is still unreplied.
-    The associated agent is the person who was assigned to the ticket at the end of the day that the reflag happened.
-    This is a subset of the Overdue Flags."
+    description: "Number of tickets the agent is assigned to this day that have breached the NRT SLA (today or previously) and still not been replied to."
   }
 
   dimension: zd_tickets_with_tpt_still_unsolved {
-    label: "# TPT Falcon Flag Tickets"
-    group_label: "ZD Falcon Overdue Flags"
+    hidden: yes
     type: number
     sql: ${TABLE}.zd_tickets_with_tpt_still_unsolved ;;
-    description: "Number of tickets the agent has had an TPT FLAG on this day.
-    This means that the ticket has breached TPT and is still unsolved. The day of the TPT breach and every day that the ticket remains unsolved at the end of the day will count as a flag towards the agent.
-    The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened.
-    This is a subset of the Overdue Flags."
+    description: "Number of tickets the agent is assigned to this day that have breached the TPT SLA (today or previously) and still not been solved."
   }
 
   dimension: zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach {
-    label: "# FRT Falcon Reflag Tickets"
-    group_label: "ZD Falcon Overdue Reflags"
+    hidden: yes
     type: number
     sql: ${TABLE}.zd_tickets_with_frt_still_unreplied_at_least_24_hours_after_breach ;;
-    description: "Number of times the agent has had an FRT FLAG on this day.
-    This means that the ticket breached FRT at least 24 hours ago and is still unreplied. Every day that the ticket remains unreplied will count as a flag towards the agent.
-    The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened."
+    description: "Number of tickets the agent is assigned to this day that have breached the FRT SLA on a previous day and still not been replied to."
   }
 
   dimension: zd_tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach {
-    label: "# NRT Falcon Reflag Tickets"
-    group_label: "ZD Falcon Overdue Reflags"
+    hidden: yes
     type: number
     sql: ${TABLE}.zd_tickets_with_nrt_still_unreplied_at_least_24_hours_after_breach ;;
-    description: "Number of times the agent has had an NRT FLAG on this day.
-    This means that the ticket breached NRT at least 24 hours ago and is still unreplied. Every day that the ticket remains unreplied will count as a flag towards the agent.
-    The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened."
+    description: "Number of tickets the agent is assigned to this day that have breached the NRT SLA on a previous day and still not been replied to."
   }
 
   dimension: zd_tickets_with_tpt_still_unsolved_at_least_24_hours_after_breach {
-    label: "# TPT Falcon Reflag Tickets"
-    group_label: "ZD Falcon Overdue Reflags"
+    hidden: yes
     type: number
     sql: ${TABLE}.zd_tickets_with_tpt_still_unsolved_at_least_24_hours_after_breach ;;
-    description: "Number of tickets the agent has had a TPT REFLAG on this day.
-    This means that the ticket breached TPT at least 24 hours ago and is still unsolved. Every day that the ticket remains unsolved will count as a flag towards the agent.
-    The associated agent is the person who was assigned to the ticket at the end of the day that the flag happened."
+    description: "Number of tickets the agent is assigned to this day that have breached the TPT SLA on a previous day and still not been solved."
   }
 
   dimension: jira_issues_assigned {

@@ -185,6 +185,7 @@ final as (
             else false
         end as is_core_sla_metric,
         coalesce(boolor_agg(slas.sla_name in {{ core_sla_names }}) over (partition by slas.ticket_id), false) as is_core_sla_policy_applied_to_ticket,
+        coalesce(boolor_agg(slas.sla_target_in_minutes is not null) over (partition by slas.ticket_id), false) as is_sla_policy_applied_to_ticket,
 
         -- Dates
 

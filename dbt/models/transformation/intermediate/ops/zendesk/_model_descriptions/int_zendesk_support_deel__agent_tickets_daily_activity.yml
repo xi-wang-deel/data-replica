@@ -152,3 +152,15 @@ models:
       - name: days_since_tpt_first_breached_and_still_unsolved
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__days_since_tpt_first_breached_and_still_unsolved") }}
+
+      - name: business_days_since_frt_first_breached_and_still_unreplied
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_frt_first_breached_and_still_unreplied") }}
+
+      - name: business_days_since_nrt_first_breached_and_still_unreplied
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_nrt_first_breached_and_still_unreplied") }}
+
+      - name: business_days_since_tpt_first_breached_and_still_unsolved
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_tpt_first_breached_and_still_unsolved") }}

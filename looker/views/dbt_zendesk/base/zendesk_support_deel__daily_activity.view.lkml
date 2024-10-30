@@ -108,30 +108,60 @@ view: zendesk_support_deel__daily_activity {
     }
 
     dimension: days_since_frt_first_breached_and_still_unreplied {
-      label: "FRT Breach Flags"
+      label: "Days since FRT breached and still unreplied"
       type: number
       sql: ${TABLE}.days_since_frt_first_breached_and_still_unreplied ;;
-      group_label: "Falcon Overdues"
-      description: "Number of days since FRT breach has been flagged on this ticket. This is 0 on the day that the FRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
-                    Falcon flags at day 0 and reflags at day 1."
+      group_label: "Days since breaches"
+      hidden: yes
+      description: "Number of days since FRT breach has been flagged on this ticket. This is 0 on the day that the FRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer)."
     }
 
     dimension: days_since_nrt_first_breached_and_still_unreplied {
-      label: "NRT Breach Flags"
+      label: "Days since NRT breached and still unreplied"
       type: number
       sql: ${TABLE}.days_since_nrt_first_breached_and_still_unreplied ;;
-      group_label: "Falcon Overdues"
-      description: "Number of days since NRT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
-        Falcon flags at day 0 and reflags at day 1."
+      group_label: "Days since breaches"
+      hidden: yes
+      description: "Number of days since NRT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer)."
     }
 
     dimension: days_since_tpt_first_breached_and_still_unsolved {
-      label: "TPT Breach Flags"
+      label: "Days since TPT breached and still unreplied"
       type: number
       sql: ${TABLE}.days_since_tpt_first_breached_and_still_unsolved ;;
-      group_label: "Falcon Overdues"
-      description: "Number of days since TPT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. ticket is solved and not reopened).
-        Falcon flags at day 0 and reflags at day 1.."
+      group_label: "Days since breaches"
+      hidden: yes
+      description: "Number of days since TPT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. ticket is solved and not reopened)."
+    }
+
+    dimension: business_days_since_frt_first_breached_and_still_unreplied {
+      label: "Business days since FRT breached and still unreplied"
+      type: number
+      sql: ${TABLE}.business_days_since_frt_first_breached_and_still_unreplied ;;
+      hidden: yes
+      group_label: "Business Days since breaches"
+      description: "Number of business days since FRT breach has been flagged on this ticket. This is 0 on the day that the FRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
+      Over the weekend, the flags are paused and the number does not increase."
+    }
+
+    dimension: business_days_since_nrt_first_breached_and_still_unreplied {
+      label: "Business days since NRT breached and still unreplied"
+      type: number
+      sql: ${TABLE}.business_days_since_nrt_first_breached_and_still_unreplied ;;
+      hidden: yes
+      group_label: "Business Days since breaches"
+      description: "Number of business days since NRT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. an agent replies to the customer).
+      Over the weekend, the flags are paused and the number does not increase."
+    }
+
+    dimension: business_days_since_tpt_first_breached_and_still_unsolved {
+      label: "Business days since TPT breached and still unreplied"
+      type: number
+      sql: ${TABLE}.business_days_since_tpt_first_breached_and_still_unsolved ;;
+      hidden: yes
+      group_label: "Business Days since breaches"
+      description: "Number of business days since TPT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each day until the breach is fulfilled (ie. ticket is solved and not reopened).
+      Over the weekend, the flags are paused and the number does not increase."
     }
 
     dimension: total_distinct_assignees_to_date {

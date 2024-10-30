@@ -124,3 +124,16 @@ Number of days since NRT breach has been flagged on this ticket. This is 0 on th
 Number of days since TPT breach has been flagged on this ticket. This is 0 on the day that the TPT is breached, then increases by 1 each day until the breach is fulfilled (ie. the ticket is solved and not reopened).
 On the days that the ticket is solved at the end of the day, this field is null.
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_frt_first_breached_and_still_unreplied %}
+Number of business days since FRT breach has been flagged on this ticket. This is 0 on the day that the FRT is breached, then increases by 1 each business day until the breach is fulfilled (ie. an agent replies to the customer). At the weekend, the count is paused and does not increase, although is still populated.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_nrt_first_breached_and_still_unreplied %}
+Number of business days since NRT breach has been flagged on this ticket. This is 0 on the day that the NRT is breached, then increases by 1 each business day until the breach is fulfilled (ie. an agent replies to the customer). At the weekend, the count is paused and does not increase, although is still populated.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__business_days_since_tpt_first_breached_and_still_unsolved %}
+Number of business days since TPT breach has been flagged on this ticket. This is 0 on the day that the TPT is breached, then increases by 1 each business day until the breach is fulfilled (ie. the ticket is solved and not reopened). At the weekend, the count is paused and does not increase, although is still populated.
+On the days that the ticket is solved at the end of the day, this field is null.
+{% enddocs %}
