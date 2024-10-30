@@ -6,7 +6,7 @@ models:
       group: customer_success
     description: |
       Ingestion of this sheet: 
-      hhttps://docs.google.com/spreadsheets/d/1hsN98nz-sxaYoej1IxWNAnLzpNJr3_yYz3sgJj7cj8o/edit?gid=0#gid=0
+      https://docs.google.com/spreadsheets/d/1hsN98nz-sxaYoej1IxWNAnLzpNJr3_yYz3sgJj7cj8o/edit?gid=0#gid=0
 
     columns:
       - name: case_number

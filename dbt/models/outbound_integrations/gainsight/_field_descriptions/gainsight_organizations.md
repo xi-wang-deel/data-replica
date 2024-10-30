@@ -275,3 +275,19 @@ The highest number of days between the issued and current date, pulled from the 
 {% docs export_gainsight_organizations__count_days_gp_pending %}
 The highest number of days between the issued and current date, pulled from the oldest pending invoice.
 {% enddocs %}
+
+{% docs export_gainsight_organizations__total_amount_usd_invoices_usp_outstanding %}
+Total amount in USD for overdue invoices on USP contracts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__min_invoice_usp_outstanding_date %}
+Earliest due_date across current overdue invoices for USP contacts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_invoices_usp_outstanding %}
+Total number of overdue invoices for USP contracts
+{% enddocs %}
+
+{% docs export_gainsight_organizations__count_days_usp_outstanding %}
+The highest number of days between the due date and current date, pulled from the oldest outstanding invoice.
+{% enddocs %}

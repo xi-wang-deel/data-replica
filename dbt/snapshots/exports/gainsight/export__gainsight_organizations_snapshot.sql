@@ -295,7 +295,7 @@
             cc.is_current_state = true -- select current values from the history table
             and i.money_received_at is null -- in 'push' payment method the money can be received after the invoice status is updated to paid, thus we want to ensure that the invoice has actually been paid under these conditions
             and lower(cc.invoice_category) != 'deposit' -- deposits are excluded
-            and lower(cc.product_category) in ('peo', 'global payroll')
+            and lower(cc.product_category) in ('peo', 'global payroll', 'us payroll')
             and cc.is_written_off = false
     ),
 
@@ -308,6 +308,18 @@
             min(modified_due_date) as min_invoice_peo_outstanding_date
         from credit_control
         where lower(product_category) = 'peo'
+        group by 1
+    ),
+
+    usp_overdue as (
+        select
+            organization_id,
+            count(invoice_id) as count_invoices_usp_outstanding,
+            sum(amount_usd) as total_amount_usd_invoices_usp_outstanding,
+            max(current_overdue_days_cnt) as count_days_usp_outstanding,
+            min(modified_due_date) as min_invoice_usp_outstanding_date
+        from credit_control
+        where lower(product_category) = 'us payroll'
         group by 1
     ),
 
@@ -633,6 +645,9 @@
             gp_overdue.count_days_gp_outstanding,
             gp_overdue.count_invoices_gp_outstanding,
             gp_overdue.total_amount_usd_invoices_gp_outstanding,
+            usp_overdue.count_days_usp_outstanding,
+            usp_overdue.count_invoices_usp_outstanding,
+            usp_overdue.total_amount_usd_invoices_usp_outstanding,
             gp_pending.count_invoices_gp_pending,
             gp_pending.total_amount_usd_invoices_gp_pending,
             datediff(day, gp_pending.min_invoice_gp_pending_date::date, current_date) as count_days_gp_pending,
@@ -665,6 +680,7 @@
             o.max_churn_month,
             gd.deel_hr_first_adoption_date,
             peo_overdue.min_invoice_peo_outstanding_date,
+            usp_overdue.min_invoice_usp_outstanding_date,
             gp_overdue.min_invoice_gp_outstanding_date,
             gp_pending.min_invoice_gp_pending_date,
             ic_overdue.min_invoice_ic_outstanding_date,
@@ -720,6 +736,8 @@
                 on o.organization_id = gp_churn.organization_id
             left join deel_it_revenue as deel_it
                 on o.organization_id = deel_it.organization_id
+            left join usp_overdue
+                on o.organization_id = usp_overdue.organization_id
     )
 
     select *

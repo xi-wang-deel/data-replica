@@ -507,3 +507,19 @@ models:
       - name: count_days_ic_pending
         description: |
           {{ doc("export_gainsight_organizations__count_days_ic_pending") }}
+
+      - name: total_amount_usd_invoices_usp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__total_amount_usd_invoices_usp_outstanding") }}
+
+      - name: min_invoice_usp_outstanding_date
+        description: |
+          {{ doc("export_gainsight_organizations__min_invoice_usp_outstanding_date") }}
+      
+      - name: count_invoices_usp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_invoices_usp_outstanding") }}
+
+      - name: count_days_usp_outstanding
+        description: |
+          {{ doc("export_gainsight_organizations__count_days_usp_outstanding") }}
