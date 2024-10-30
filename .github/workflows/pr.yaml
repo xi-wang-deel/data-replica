@@ -11,7 +11,6 @@ permissions:
   contents: read
 env:
     GITHUB_PULL_REQUEST: ${{ github.event.number }}
-    PRIVATE_KEY_PATH: ${{ github.workspace }}/dbt/rsa_key.p8
     SNOWFLAKE_TRANSFORMATION_DB: PR${{ github.event.number }}_TRANSFORMATION
     SNOWFLAKE_ANALYTICS_DB: PR${{ github.event.number }}_ANALYTICS
     SNOWFLAKE_DATA_SCIENCE_DB: PR${{ github.event.number }}_DATA_SCIENCE
@@ -20,6 +19,7 @@ env:
     SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB: PR${{ github.event.number }}_CUSTOMER_ANALYTICS_REPORTING
     PYTHONPATH: ${{ github.workspace }}
     CI: 'true'  # Setting CI variable to true for DBT standard CI checks
+    ENVIRONMENT: "ci"
 jobs:
   # Job to use the composite action to detect changed files and set check flags
   get_changed_files:
@@ -35,9 +35,11 @@ jobs:
       changed_py_files: ${{ steps.changed-py-files.outputs.all_changed_files }}
       changed_dbt_models: ${{ steps.changed-dbt-models.outputs.changed_dbt_models }}
       changed_airflow_files: ${{ steps.changed-airflow-files.outputs.changed_airflow_files }}
-      deleted_airflow_files: ${{ steps.changed-airflow-files.outputs.deleted_airflow_files }}
+      deleted_airflow_files: ${{ steps.changed-airflow-files.outputs.deleted_airflow_files }}      
+      
     steps:
       - uses: actions/checkout@v3
+      - uses: ./.github/actions/get-secrets
       - name: Get changed files
         id: changed-files
         uses: tj-actions/changed-files@v40
@@ -143,6 +145,7 @@ jobs:
           else
             echo "run_sql_checks=false" >> "$GITHUB_OUTPUT"
           fi
+      
 
   airflow_tests:
     runs-on: [global-general]
@@ -163,7 +166,6 @@ jobs:
       - name: airflow CI s3 sync
         id: airflow-ci-s3-sync
         run: |
-          # TODO: handle deleted files, only upload current commit's changed files.
           echo "Airflow changed files:"          
           echo ${{ env.CHANGED_AIRFLOW_FILES }}
           echo "Airflow deleted files:"          
@@ -209,7 +211,7 @@ jobs:
           echo "Sync Airflow Files Complete!"
           echo "Airflow restart needed? ${restart_airflow}"
           echo "restart_airflow=${restart_airflow}" >> $GITHUB_OUTPUT
-          
+
 
   dbt_tests:
     runs-on: [global-general]
@@ -223,7 +225,8 @@ jobs:
       DBT_PROJECT_DIR: ${{ github.workspace }}/dbt
       DBT_TARGET_DIR: ${{ github.workspace }}/dbt/target
       CHANGED_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
-      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}      
+    
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
@@ -232,7 +235,11 @@ jobs:
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
       - uses: ./.github/actions/dbt-sf-conn
-
+        with:
+          environment: ${{ env.ENVIRONMENT }}
+      - uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: ${{ env.ENVIRONMENT }}     
       - name: run sql
         shell: bash
         run: |
@@ -240,10 +247,11 @@ jobs:
           python3 orchestration/adhoc_sql/run_sql.py adhoc-tests
 
       - name: dbt prep
-        run: |
+        run: |            
             mkdir $DBT_PROFILES_DIR/prod_manifest
             uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
-            cd dbt
+            cd dbt                       
+            dbt debug --connection
             dbt clean
             dbt deps
             cd ..
@@ -281,7 +289,7 @@ jobs:
         working-directory: ${{ github.workspace }}
     env:
       CHANGED_MODELS: ${{ needs.get_changed_files.outputs.changed_dbt_models }}
-      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}   
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
@@ -290,6 +298,11 @@ jobs:
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
       - uses: ./.github/actions/dbt-sf-conn
+        with:
+          environment: ci
+      - uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: ${{ env.ENVIRONMENT }}
 
       - name: get commit message
         run: |
@@ -397,9 +410,7 @@ jobs:
         with:
           python-version: 3.10.8
       - uses: ./.github/actions/install-uv
-      - uses: ./.github/actions/get-secrets
-      - uses: ./.github/actions/dbt-sf-conn
-
+      - uses: ./.github/actions/get-secrets     
       - name: send airflow infra changes alert
         run: |
           uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
@@ -413,15 +424,17 @@ jobs:
       run:
         working-directory: ${{ github.workspace }}
     env:
-      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}      
     steps:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
           python-version: 3.10.8
       - uses: ./.github/actions/install-uv
-      - uses: ./.github/actions/get-secrets
-
+      - uses: ./.github/actions/get-secrets        
+      - uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: ${{ env.ENVIRONMENT }}
       - name: install requirements
         run: |
             uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt
@@ -429,7 +442,7 @@ jobs:
       - name: generate manifest
         run: |
           uv pip install -r orchestration/dbt_test/requirements.txt
-          cd dbt
+          cd dbt 
           dbt deps
           dbt parse
 
@@ -446,7 +459,7 @@ jobs:
       run:
         working-directory: ${{ github.workspace }}
     env:
-      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
+      CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}      
       CI: 'true'  # Setting CI variable to true for DBT standard CI checks
     steps:
       - uses: actions/checkout@v3
@@ -455,7 +468,9 @@ jobs:
           python-version: 3.10.8
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
-
+      - uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: ${{ env.ENVIRONMENT }}
       - name: install requirements
         run: |
             uv pip install --no-build-isolation -r orchestration/dbt_test/requirements.txt

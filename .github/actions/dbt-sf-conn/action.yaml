@@ -1,43 +1,72 @@
 name: authenticate dbt to snowflake
+description: Sets up the dbt profile.
+inputs:
+  environment:
+    description: The environment to prepare the profile for. prod | dev | ci
+    type: string
+    required: true
 
 runs:
   using: "composite"
   steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-python@v4
+    - name: Set profile for PR dbt tests
+      if: ${{ inputs.environment == 'ci' }}
+      id: dbt-tests-profile
+      env:
+        DB_PREFIX: "PR${{ env.GITHUB_PULL_REQUEST }}"
+        RAW_DB: RAW
+      uses: mikefarah/yq@master
       with:
-        python-version: 3.10.8
+        cmd: |     
+          yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.role = "cloner"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.analytics.database = "${{ env.DB_PREFIX }}_analytics"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' 'dbt/profiles.yml'
+          yq -i '.vars.raw_db = "${{ env.RAW_DB }}"' 'dbt/dbt_project.yml'
 
-    - name: Snowflake config
-      id: config-snowflake-key
-      run: |
-          touch "${{ env.PRIVATE_KEY_PATH }}"
-          chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
-          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
-          cat "${{ env.PRIVATE_KEY_PATH }}"
-      shell: bash
+    - name: Set profile for Dev Airflow
+      if: ${{ inputs.environment == 'dev' }}
+      id: airflow-dev-profile
+      env:
+        DB_PREFIX: "DEV"
+        RAW_DB: RAW
+      uses: mikefarah/yq@master
+      with:
+        cmd: |             
+          yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.role = "cloner"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.analytics.database = "${{ env.DB_PREFIX }}_analytics"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' 'dbt/profiles.yml'
+          yq -i '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' 'dbt/profiles.yml'
+          yq -i '.vars.raw_db = "${{ env.RAW_DB }}"' 'dbt/dbt_project.yml'
 
-    - name: dbt config
-      id: dbt_config
+    - name: Set profile for Production Airflow
+      if: ${{ inputs.environment == 'prod' }}
+      id: airflow-prod-profile
       env:
         RAW_DB: RAW
-        DB_PREFIX: "PR${{ env.GITHUB_PULL_REQUEST }}"
-      run: |
-          
-          sudo add-apt-repository ppa:rmescandon/yq
-          sudo apt update -y
-          sudo apt install yq -y
-          yq eval '.snowflake.outputs.transformation.threads = 12' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER }}"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE }}"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.private_key_path = "${{ env.PRIVATE_KEY_PATH }}"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.role = "cloner"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.warehouse = "CI_TESTING"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.transformation.query_tag = "${{ env.DB_PREFIX }}_DBT_CI"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.analytics.database = "${{ env.DB_PREFIX }}_analytics"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.analitics.database = "${{ env.DB_PREFIX }}_analitics"' -i dbt/profiles.yml
-          yq eval '.snowflake.outputs.people_analytics.database = "${{ env.DB_PREFIX }}_people_analytics"' -i dbt/profiles.yml            
-          yq eval '.vars.raw_db = "${{ env.RAW_DB }}"' -i dbt/dbt_project.yml
-      shell: bash
+      uses: mikefarah/yq@master
+      with:
+        cmd: |          
+          yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'        
+          yq -i '.vars.raw_db = "${{ env.RAW_DB }}"' 'dbt/dbt_project.yml'
+    
+    # TODO: Remove this step after we get the final profiles.yml updated.
+    - name: TEMP remove private key path
+      id: remove-private-key-path
+      uses: mikefarah/yq@master
+      with:
+        cmd: |          
+          yq -i 'del (.snowflake.outputs.transformation.private_key_path)' 'dbt/profiles.yml'
+          VAR="{{ env_var('SNOWFLAKE_ACCOUNT') }}" yq -i '.snowflake.outputs.transformation.account = strenv(VAR)' 'dbt/profiles.yml'
+          VAR="{{ env_var('SNOWFLAKE_DBT_USER') }}" yq -i '.snowflake.outputs.transformation.user = strenv(VAR)' 'dbt/profiles.yml'
+          VAR="{{ env_var('SNOWFLAKE_DBT_USER_PRIVATE_KEY') }}" yq -i '.snowflake.outputs.transformation.private_key = strenv(VAR)' 'dbt/profiles.yml'      
+          VAR="{{ env_var('SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE') }}" yq -i '.snowflake.outputs.transformation.private_key_passphrase = strenv(VAR)' 'dbt/profiles.yml'
+    

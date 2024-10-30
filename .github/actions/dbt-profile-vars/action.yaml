@@ -1,0 +1,38 @@
+name: Set dbt profile vars
+description: Sets the environment variables used in the dbt profile.
+inputs:
+    environment:
+        description: The environment to prepare the profile for. prod | ci
+        type: string
+        required: true
+        default: ci
+runs:
+    using: "composite"
+    steps:
+        - name: Set dbt profile vars
+          id: dbt-profile-vars          
+          shell: bash
+          run: |
+            if [[ ${{ inputs.environment }} == "ci" ]]; then
+                echo "Setting the profile vars for the ci environment."
+                echo "SNOWFLAKE_DBT_USER=${DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER}" >> $GITHUB_ENV
+                echo "SNOWFLAKE_DBT_USER_PRIVATE_KEY<<EOF" >> $GITHUB_ENV
+                echo "${DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY}" >> $GITHUB_ENV
+                echo "EOF" >> $GITHUB_ENV
+                echo "SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE=${DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE}" >> $GITHUB_ENV
+                echo "SNOWFLAKE_ACCOUNT=${DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT}" >> $GITHUB_ENV
+            elif [[ ${{ inputs.environment }} == "prod" ]]; then
+                echo "Setting the profile vars for the prod environment."
+                echo "SNOWFLAKE_DBT_USER=${DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER}" >> $GITHUB_ENV
+                echo "SNOWFLAKE_DBT_USER_PRIVATE_KEY<<EOF" >> $GITHUB_ENV
+                echo "${DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY}" >> $GITHUB_ENV
+                echo "EOF" >> $GITHUB_ENV
+                echo "SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE=${DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE}" >> $GITHUB_ENV
+                echo "SNOWFLAKE_ACCOUNT=${DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT}" >> $GITHUB_ENV
+            elif [[ -z "${{ inputs.environment }}" ]]; then
+                echo "The variable ENVIRONMENT is empty!"
+                exit 1
+            else:
+                echo "Bad Environment: ${ENVIRONMENT}. Must be 'ci' or 'prod'"
+                exit 1
+            fi

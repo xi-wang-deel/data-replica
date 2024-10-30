@@ -9,7 +9,7 @@ from orchestration.utils.secrets import (
     PROD_DBS,
     SNOWFLAKE_ACCOUNT,
     SNOWFLAKE_DRONE_USER,
-    SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,
+    SNOWFLAKE_DRONE_USER_PRIVATE_KEY,
     SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE,
 )
 import os
@@ -27,8 +27,8 @@ def snowflake_connection():
         user = SNOWFLAKE_DRONE_USER
         account = SNOWFLAKE_ACCOUNT
         private_key = get_private_key(
-            key_path=SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PATH,
-            passphrase=SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE
+            passphrase=SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE,
+            key_content=SNOWFLAKE_DRONE_USER_PRIVATE_KEY
         )
         config = {
             "user": user,
@@ -47,8 +47,12 @@ def snowflake_connection():
     return snowflake.connector.connect(**config)
 
 
-def get_private_key(key_path: str, passphrase: str, key_content: str = "") -> bytes:
+def get_private_key(key_path: str = "", passphrase: str = "", key_content: str = "") -> bytes:
     """Get the Snowflake Private Key"""
+    if key_path and key_content:
+        raise ValueError("Cannot set key_path and key_content.")
+    elif not key_path and not key_content:
+        raise ValueError("Must set either key_path or key_content.")
     p_key = ""
     if key_path:
         with open(key_path, "rb") as key:
