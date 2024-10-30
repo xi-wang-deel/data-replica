@@ -122,7 +122,6 @@ For the columns that can have null values, be aware to use equal_null function i
 ("identified_gender", "gender",""),
 ("is_a_manager", "is_manager",""),
 ("legal_entity", "legal_entity_name","lower(trim(ssot_value)) != lower(trim(hris_value))"),
-("level", "seniority_level",""),
 ("manager_email", "manager_work_email","lower(trim(ssot_value)) != lower(trim(hris_value))"),
 ("manager_worker_id", "manager_worker_id",""),
 ("original_start_date_m_a", "original_start_date",""),
@@ -144,7 +143,6 @@ For the columns that can have null values, be aware to use equal_null function i
 ("termination_impact", "termination_impact","not(equal_null(lower(trim(ssot_value)),lower(trim(hris_value))))"),
 ("termination_reason_code", "termination_reason",""),
 ("termination_type", "termination_type","not(equal_null(lower(trim(ssot_value)),lower(trim(hris_value))))"),
-("timezone_utc", "timezone",""),
 ("what_is_your_gender_", "gender",""),
 ("what_is_your_race_ethnicity_", "ethnicity",""),
 ("work_email", "work_email","lower(trim(ssot_value)) != lower(trim(hris_value))"),
@@ -282,7 +280,7 @@ and
         inner join filtered_ssot_data as ssot on 
         (ssot.work_email IS NOT NULL AND trim(hris.work_email) = trim(ssot.work_email)) 
      OR (ssot.worker_number IS NOT NULL AND ssot.worker_number = hris.worker_id::varchar)
-     where hris.is_primary
+     where hris.is_last_record
 ) {%- if not loop.last -%}, {% endif %} 
 {% endfor %}
 
@@ -339,6 +337,7 @@ hris_summary as (
     from
 {{ ref('dim_deel_employees_hris') }}
    where worker_id in (select worker_id from checked_ids)
+   and is_last_record
     {%- if not loop.last %} 
     union all 
     {%- endif %}

@@ -232,7 +232,7 @@ view: +dim_deel_employees_ssot {
     label: "Contract Start"
   }
 
-  dimension: original_start_date {
+  dimension_group: original_start_date {
     label: "Original Start"
   }
 
