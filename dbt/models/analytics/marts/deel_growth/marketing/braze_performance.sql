@@ -25,7 +25,7 @@ final as (
         coalesce(bs.braze_performance_unique_key, c.date_campaign_id) as braze_performance_unique_key,
         coalesce(bs.traffic_date, c.sales_qualified_date) as traffic_date,
         coalesce(bs.minimum_campaign_traffic_date, c.minimum_campaign_sales_qualified_date) as minimum_campaign_traffic_date,
-        coalesce(bs.campaign_id, c.utm_campaign) as campaing_id,
+        coalesce(bs.campaign_id, c.utm_campaign) as campaign_id,
         coalesce(bs.canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         coalesce(bs.email_sends, 0) as email_sends,
         coalesce(bs.email_delivered, 0) as email_delivered,
