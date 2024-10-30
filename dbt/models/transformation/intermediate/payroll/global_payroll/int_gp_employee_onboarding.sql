@@ -49,6 +49,8 @@ gp_employees_via_integration as (
         and i.status = 'ready'
         and i.deleted_at is null
         and r.is_synced = true
+    /* two GP contracts with two integration. Qualify to get the most recent integration for them */
+    qualify row_number() over (partition by r.data['deel']['contractId'] order by i.activated_at desc) = 1
 ),
 
 gp_employees_mass_upload_ranking as (
