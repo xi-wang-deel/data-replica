@@ -90,6 +90,7 @@ final as (
         slack_node,
         count_gp_entity_soft_churn,
         count_gp_entity_hard_churn,
+        count_entities,
         -- Contracts
         count_contracts_active_total,
         count_contracts_active_eor,

@@ -523,3 +523,7 @@ models:
       - name: count_days_usp_outstanding
         description: |
           {{ doc("export_gainsight_organizations__count_days_usp_outstanding") }}
+
+      - name: count_entities
+        description: |
+          {{ doc("base_organization__count_entities") }}

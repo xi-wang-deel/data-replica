@@ -72,6 +72,7 @@
             count_total_contracts_active_w_premium,
             count_countries_five_eor,
             count_countries_three_eor,
+            count_entities,
             count_eor_overdue_invoices,
             count_gp_entities_milestone_due_today,
             count_gp_entities_milestone_overdue,
@@ -562,6 +563,7 @@
             o.slack_node,
             gp_churn.count_gp_entity_soft_churn,
             gp_churn.count_gp_entity_hard_churn,
+            o.count_entities,
 
             -- Contracts
             o.count_total_contracts_active as count_contracts_active_total,
