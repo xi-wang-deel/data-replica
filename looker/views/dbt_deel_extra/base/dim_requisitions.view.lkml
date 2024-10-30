@@ -12,7 +12,7 @@ view: dim_requisitions {
 
 ## Owner:'JONNY_DRODGE' ;;
 ## Created date:08/23/24;;
-## Updated date:08/23/24;;
+## Updated date:10/29/24;;
 ## Description:'This view contains requisitions data for the VMS product';;
 
 #}
@@ -155,6 +155,13 @@ view: dim_requisitions {
     type: number
     sql: ${TABLE}.quantity ;;
     description: "Requisition position quantity"
+  }
+
+  dimension: has_any_candidate {
+    group_label: "Requisition data"
+    type: yesno
+    sql: ${TABLE}.has_any_candidate ;;
+    description: "Returns true if this requisition has one or more candidates associated with it."
   }
 
   dimension: yoe_min {
