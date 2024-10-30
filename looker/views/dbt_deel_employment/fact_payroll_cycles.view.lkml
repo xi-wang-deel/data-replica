@@ -1207,6 +1207,43 @@ view: fact_payroll_cycles {
     group_label: "Payroll Timestamps"
   }
 
+  dimension_group: funding_created {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.funding_created_at ;;
+    description: "The timestamp of when the funding is created for the cycle"
+    group_label: "Payroll Timestamps"
+  }
+
+  dimension_group: funding_payment_completed {
+    type: time
+    datatype: datetime
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.funding_payment_completed_at ;;
+    description: "The timestamp of when the funding is completed for the cycle"
+    group_label: "Payroll Timestamps"
+  }
+
+  dimension: funding_amount {
+    type: number
+    sql: ${TABLE}.funding_amount ;;
+    description: "The funding amount of the cycle"
+  }
+
   dimension: last_cycle_status_action {
     type: string
     sql: ${TABLE}.last_cycle_status_action ;;
@@ -1229,6 +1266,14 @@ view: fact_payroll_cycles {
     FALSE: the payroll cycle is re-activate through PCC OR the cycle isn't updated status through PCC therefore by default it is active
     "
   }
+
+  dimension: funding_status {
+    type: string
+    group_label: "Payroll Status"
+    sql: ${TABLE}.funding_status ;;
+    description: "The funding status of the cycle"
+  }
+
 
 #}
 
