@@ -2,9 +2,10 @@ version: 2
 
 models:
   - name: int_website_sessions
-    description: |
-      Data Owner: Petter Premberg
+    config:
+      group: marketing
 
+    description: |
       This model combines website session data from Amplitude and Heap, for use in our attribution model
 
     columns:

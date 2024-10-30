@@ -23,6 +23,7 @@ marketing_programs as (
     from {{ ref('marketing_program_mapping') }}
 ),
 
+-- Sendgrid& Hubspot emails for prospects
 email_campaigns as (
     select
         utm_source,
@@ -50,45 +51,47 @@ paid_platform_campaigns as (
     group by 1, 2, 3, 4, 5, 8
 ),
 
-braze_email_campaigns as (
+braze_email_banner as (
+    -- Braze emails for existing customers
     select
-        'braze' as utm_source,
-        'email' as utm_medium,
         email_sends.campaign_id,
-        campaign_name.campaign_name,
-        email_sends.campaign_id as campaign_join_key,
+        'email' as utm_medium,
         min(email_sends.send_time) as created_at,
-        max(email_sends.send_time) as last_seen_at,
-        1 as priority
+        max(email_sends.send_time) as last_seen_at
     from {{ ref('stg_braze__email_send') }} as email_sends
-        left join
-            {{ ref('stg_braze__campaign_names') }} as campaign_name
-            on
-                email_sends.campaign_id = campaign_name.campaign_id
-    group by all
+    group by 1
+
+    union all
+
+    select
+        banner_sends.campaign_id,
+        'banner' as utm_medium,
+        min(banner_sends.send_time) as created_at,
+        max(banner_sends.send_time) as last_seen_at
+    from {{ ref('stg_braze__contentcard_send') }} as banner_sends
+    group by 1
 ),
 
-braze_banner_campaigns as (
+braze_campaigns as (
     select
         'braze' as utm_source,
-        'banner' as utm_medium,
-        banner_sends.campaign_id,
-        campaign_name.campaign_name,
-        banner_sends.campaign_id as campaign_join_key,
-        min(banner_sends.send_time) as created_at,
-        max(banner_sends.send_time) as last_seen_at,
+        beb.utm_medium,
+        beb.campaign_id,
+        cn.campaign_name,
+        beb.campaign_id as campaign_join_key,
+        beb.created_at,
+        beb.last_seen_at,
         1 as priority
-    from {{ ref('stg_braze__contentcard_send') }} as banner_sends
+    from braze_email_banner as beb
         left join
-            {{ ref('stg_braze__campaign_names') }} as campaign_name
+            {{ ref('stg_braze__campaign_names') }} as cn
             on
-                banner_sends.campaign_id = campaign_name.campaign_id
-    group by all
+                beb.campaign_id = cn.campaign_id
 ),
 
 utm_campaigns as (
     select
-        *,
+        * exclude unique_key,
         2 as priority
     from {{ ref('int_utm_campaigns') }}
 ),
@@ -98,12 +101,9 @@ unioned as (
     union all
     select * from paid_platform_campaigns
     union all
-    select * exclude unique_key
-    from utm_campaigns
+    select * from utm_campaigns
     union all
-    select * from braze_email_campaigns
-    union all
-    select * from braze_banner_campaigns
+    select * from braze_campaigns
 ),
 
 google_campaigns_fixed as (
@@ -148,53 +148,53 @@ with_extracted_fields as (
 
 with_campaign_params as (
     select
-        {{ dbt_utils.generate_surrogate_key(['utm_source',
-                                'utm_medium',
-                                'campaign_join_key']
-                              ) }} as unique_key,
-        wef.*,
-        split_part(wef.geo_info, '-', 1) as region,
-        split_part(wef.geo_info, '-', 2) as tier,
-        split_part(wef.geo_info, '-', 3) as country_code,
-        split_part(wef.campaign_details, '-', 1) as audience,
-        split_part(wef.campaign_details, '-', 2) as targeting,
-        split_part(wef.campaign_details, '-', 3) as other_details,
+        *,
+        split_part(geo_info, '-', 1) as region,
+        split_part(geo_info, '-', 2) as tier,
+        split_part(geo_info, '-', 3) as country_code,
+        split_part(campaign_details, '-', 1) as audience,
+        split_part(campaign_details, '-', 2) as targeting,
+        split_part(campaign_details, '-', 3) as other_details,
         case
             when region in ('nam', 'latam') then 'AMS'
             when region = 'africa' then 'EMEA'
             when region in ('emea', 'ams', 'apac', 'brazil') then upper(region)
             else 'no_region_attributed'
         end as deel_region,
-        coalesce(bu.business_unit, 'no_business_unit_attributed') as business_unit,
-        coalesce(bu.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         case
-            when wef.company_size like '%smb%' then 'SMB'
-            when wef.company_size like '%ent%' then 'ENT'
-            when wef.company_size like '%mm%' then 'MM'
+            when company_size like '%smb%' then 'SMB'
+            when company_size like '%ent%' then 'ENT'
+            when company_size like '%mm%' then 'MM'
             else 'no_segment_attributed'
         end as segment,
-        coalesce(wef.campaign_type ilike '%searchbrand%', false) as is_searchbrand_type,
-        coalesce(wef.campaign_name ilike '%abm%', false) as is_abm_campaign,
-        iff(lower(wef.campaign_group) in ('aware', 'cycle'), lower(wef.campaign_group), null) as marketing_program_campaign_group,
-        {{ dbt_utils.generate_surrogate_key(['wef.utm_medium',
-                                'wef.utm_source',
+        coalesce(campaign_type ilike '%searchbrand%', false) as is_searchbrand_type,
+        coalesce(campaign_name ilike '%abm%', false) as is_abm_campaign,
+        iff(lower(campaign_group) in ('aware', 'cycle'), lower(campaign_group), null) as marketing_program_campaign_group,
+        {{ dbt_utils.generate_surrogate_key(['utm_medium',
+                                'utm_source',
                                 'is_searchbrand_type',
                                 'is_abm_campaign',
                                 'marketing_program_campaign_group'
                                 ]
                               ) }} as marketing_program_unique_key
-    from
-        with_extracted_fields as wef
-        left join business_units as bu
-            on wef.campaign_category = bu.domain_product_name
+    from with_extracted_fields
+
 ),
 
 final as (
     select
+        {{ dbt_utils.generate_surrogate_key(['wcp.utm_source',
+                                'wcp.utm_medium',
+                                'wcp.campaign_join_key']
+                              ) }} as unique_key,
         wcp.*,
+        coalesce(bu.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(bu.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
         coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team
     from with_campaign_params as wcp
+        left join business_units as bu
+            on wcp.campaign_category = bu.domain_product_name
         left join marketing_programs as mp
             on wcp.marketing_program_unique_key = mp.marketing_program_unique_key
 )

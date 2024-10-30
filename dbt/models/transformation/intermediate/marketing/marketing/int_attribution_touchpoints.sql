@@ -59,23 +59,7 @@ sf_campaigns as (
 ),
 
 website_sessions as (
-    select
-        *,
-        case
-            when utm_term ilike any ('%eor%', '%employer of record%') then 'eor'
-            when utm_term ilike any ('%contractor%', '%freelancer%') then 'ic'
-            when utm_term ilike '%payroll%' then 'gp'
-            when utm_term ilike '%visa%' then 'mob'
-            when utm_term ilike '%peo%' then 'peo'
-        end as utm_term_product,
-        case
-            when utm_term ilike any ('%eor%', '%employer of record%') then 'eor'
-            when utm_term ilike any ('%contractor%', '%freelancer%') then 'contractor'
-            when utm_term ilike '%payroll%' then 'payroll'
-            when utm_term ilike '%visa%' then 'mobility'
-            when utm_term ilike '%peo%' then 'incubation'
-        end as utm_term_business_unit
-    from {{ ref('int_website_sessions') }}
+    select * from {{ ref('int_website_sessions') }}
     where utm_source != 'braze' /* filter out braze to avoid double counting of touchpoints */
 ),
 
@@ -158,24 +142,8 @@ website_touchpoints as (
         prospects.account_id,
         null as salesforce_campaign_id,
         website_sessions.session_source as touchpoint_source,
-        case
-            when website_sessions.utm_source is not null
-                then website_sessions.utm_source
-            when website_sessions.referrer is null
-                then 'direct'
-            when website_sessions.referrer like '%google%'
-                then 'google'
-            when website_sessions.referrer like '%bing%'
-                then 'bing'
-        end as utm_source,
-        case
-            when website_sessions.utm_medium is not null
-                then website_sessions.utm_medium
-            when
-                website_sessions.referrer like '%google%'
-                or website_sessions.referrer like '%bing%'
-                then 'organic'
-        end as utm_medium,
+        website_sessions.utm_source,
+        website_sessions.utm_medium,
         website_sessions.utm_campaign,
         website_sessions.utm_content,
         website_sessions.utm_term,
