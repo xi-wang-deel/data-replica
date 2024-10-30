@@ -249,13 +249,10 @@ quality_cat as (
         case
             when
                 payment_request_status = 'missing_calendar'
-                or payslip_publishing_status = 'missing_calendar'
-                or payroll_submission_status = 'missing_calendar'
                 then 'missing_calendar'
             when payment_request_status = 'missing_payment' then 'missing_payment'
             when
-                was_payroll_submission_late_more_than_2days = true
-                or was_payment_ontime = false
+                was_payment_ontime = false
                 then 'bad'
             when
                 has_payslip_published_ontime = true
@@ -271,24 +268,23 @@ quality_cat as (
             when
                 has_single_g2n_uploaded = true
                 and has_single_liability_uploaded = true
+                and was_rejected_by_client = false
                 then 'perfect'
             else 'satisfactory'
         end as payroll_accuracy,
         case
             when
                 payment_request_status = 'missing_calendar'
-                or payslip_publishing_status = 'missing_calendar'
-                or payroll_submission_status = 'missing_calendar'
                 then 'missing_calendar'
             when payment_request_status = 'missing_payment' then 'missing_payment'
             when
-                was_payroll_submission_late_more_than_2days = true
-                or was_payment_ontime = false
+                was_payment_ontime = false
                 or has_payslip_deleted = true
                 or has_customer_contact = true
                 then 'bad'
             when
                 has_payslip_published_ontime = true
+                and was_rejected_by_client = false
                 and was_payment_ontime = true
                 and has_single_g2n_uploaded = true
                 and has_single_liability_uploaded = true
