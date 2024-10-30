@@ -262,6 +262,24 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."PRODUCT_CODE" ;;
   }
 
+  dimension: dcr_fee_percent {
+    view_label: "Quotes/Order Forms"
+    type: number
+    sql: ${TABLE}.dcr_fee_percent ;;
+    value_format_name: percent_1
+  }
+
+  dimension: dcr_fee_type {
+    view_label: "Quotes/Order Forms"
+    type: string
+    sql: ${TABLE}.dcr_fee_type ;;
+  }
+
+  dimension: ic_contract_type {
+    view_label: "Quotes/Order Forms"
+    type: string
+    sql: ${TABLE}.ic_contract_type ;;
+  }
 
   dimension: product_code_grouped {
     type: string

@@ -454,6 +454,14 @@ explore: salesforce_opportunity_line_items {
     relationship: many_to_one
     sql_on: ${salesforce_opportunities.opportunity_sdr_owner_id} = ${sdr_opportunity_owner.user_id} ;;
   }
+  join: hr_solutions_consultant {
+    fields: [name]
+    view_label: "Users"
+    from:  salesforce_users
+    relationship: many_to_one
+    sql_on: ${salesforce_opportunities.opportunity_hr_solutions_consultant_id} = ${hr_solutions_consultant.user_id} ;;
+  }
+
 }
 
 explore: sales_activities_daily {

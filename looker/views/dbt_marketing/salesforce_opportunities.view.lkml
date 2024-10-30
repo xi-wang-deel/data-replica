@@ -2020,6 +2020,7 @@ view: salesforce_opportunities {
       quote_payment_term,
       lifecycle_opportunity_type,
       opportunity_peo_solutions_consultant_id,
+      opportunity_hr_solutions_consultant_id,
       discovery_sheet,
       metrics,
       economic_buyer,
