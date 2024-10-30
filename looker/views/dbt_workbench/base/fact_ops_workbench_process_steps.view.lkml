@@ -33,6 +33,10 @@ view: fact_ops_workbench_process_steps {
   dimension: process_id {
     type: string
     sql: ${TABLE}.process_id ;;
+    link: {
+      label: "Deel Admin"
+      url: "https://admin.deel.network/ops-workbench-processes/{{ value }}"
+    }
     description: "fk of table - process_id"
   }
 
