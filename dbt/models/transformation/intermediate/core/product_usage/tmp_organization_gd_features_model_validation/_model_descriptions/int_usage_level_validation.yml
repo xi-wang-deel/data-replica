@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: int_usage_level_validation
+    config:
+      group: data_platform
+    description: |
+      This tmp model is used to compare usage level column values between int_gd_product_hub and 
+      int_organization_gd_features. Once validation is done we will deprecate/delete this model
+    columns:
+      - name: unique_key
+        data_tests:
+          - unique
+          - not_null
