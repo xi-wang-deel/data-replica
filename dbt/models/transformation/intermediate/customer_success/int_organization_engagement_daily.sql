@@ -258,10 +258,11 @@ daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
     select
         *,
 
-        (
+        coalesce(
             not has_slack_channel
             and engagement_window_length - days_since_last_activity > 0
-            and engagement_window_length - days_since_last_activity <= 7
+            and engagement_window_length - days_since_last_activity <= 7,
+            false
         ) as is_almost_disengaged,
         (
             is_active_in_month
