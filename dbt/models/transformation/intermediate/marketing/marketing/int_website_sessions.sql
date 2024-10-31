@@ -95,6 +95,8 @@ enriched as (
         session_date,
         session_started_at
     from unioned
+    /* filter out braze to avoid double counting in int_attribution_touchpoints */
+    where utm_source != 'braze'
 ),
 
 final as (

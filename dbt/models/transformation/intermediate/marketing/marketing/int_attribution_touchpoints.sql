@@ -60,7 +60,6 @@ sf_campaigns as (
 
 website_sessions as (
     select * from {{ ref('int_website_sessions') }}
-    where utm_source != 'braze' /* filter out braze to avoid double counting of touchpoints */
 ),
 
 braze_email_touchpoints as (
