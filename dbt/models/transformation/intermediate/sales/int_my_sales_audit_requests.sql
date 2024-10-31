@@ -77,12 +77,12 @@ pivoted_data as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['pd.group_id']) }} as unique_key,
         pd.* exclude (credited_owner_email, group_id),
         coalesce(ef.credited_owner_email, pd.credited_owner_email) as credited_owner_email,
         coalesce(ef.split_percentage / 100, 1) as split_proportion,
         -- split rank is used downstream to assign UIDs to the additional rows created for split credits
-        dense_rank() over (partition by pd.group_id order by ef.split_percentage, ef.credited_owner_email) as split_credit_rank
+        dense_rank() over (partition by pd.group_id order by ef.split_percentage, ef.credited_owner_email) as split_credit_rank,
+        {{ dbt_utils.generate_surrogate_key(['pd.group_id', 'split_credit_rank']) }} as unique_key
     from pivoted_data as pd
         left join emails_flattened as ef
             on pd.group_id = ef.group_id
