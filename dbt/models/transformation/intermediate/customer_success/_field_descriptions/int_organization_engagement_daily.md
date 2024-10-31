@@ -16,6 +16,10 @@ The CSM Segment at the reporting date. Assumes the first GS snapshot - Jan 23rd,
 The engagement status of the organization in the reporting date.
 {% enddocs %}
 
+{% docs int_organization_engagement_daily__saas_primary_product_codes_m0 %}
+List of all the primary product codes that are generating revenue for the organization in the month of the reporting date.
+{% enddocs %}
+
 {% docs int_organization_engagement_daily__last_activity_date %}
 Date of the last engagement qualifying activity recorded in Gainsight, before the reporting date. Engagement qualifying activity type names: 'Meeting', 'Email', 'Call', 'Client Business Review', 'Success Plan & Meeting', 'Client Visit', 'Slack/Whatsapp'.
 {% enddocs %}
@@ -38,6 +42,10 @@ Number of days between the the engagement qualifying activity recorded in Gainsi
 
 {% docs int_organization_engagement_daily__is_active_in_month %}
 Defines if organization is classified as Active by CS standpoint. Has already generated SaaS revenue and is not churned or churning in the month of the reporting date.
+{% enddocs %}
+
+{% docs int_organization_engagement_daily__is_almost_disengaged %}
+Defines if the organization is at risk of being classified as Disengaged. Doesn't have a slack channel and is 7 days away from having a full engagement window with no activity.
 {% enddocs %}
 
 {% docs int_organization_engagement_daily__is_disengaged %}

@@ -92,6 +92,17 @@ revenue_monthly as ( -- Monthly revenue and number of rev generating primary pro
                 null
             )
         ) as num_saas_primary_products_m0,
+        listagg(
+            distinct
+            iff(
+                (
+                    primary_product_code not in ('no_primary_product_attributed', 'pysp', 'pyg')
+                    and saas_revenue_usd > 0
+                ),
+                primary_product_code,
+                null
+            ), ' | '
+        ) within group (order by 1) as saas_primary_product_codes_m0,
         coalesce(sum(saas_revenue_usd), 0) as saas_revenue_usd_m0
     from {{ ref('int_organization_revenue_monthly') }}
     group by all
@@ -205,6 +216,7 @@ daily_client_engagement_base as ( -- Defines required fields on Org daily used f
         rm.saas_revenue_usd_m1,
         rm.saas_growth as saas_revenue_growth_in_window,
         rm.num_saas_primary_products_added,
+        nullif(rm.saas_primary_product_codes_m0, '') as saas_primary_product_codes_m0,
 
         case
             when dc.csm_client_segment_at_date is null then 45
@@ -246,6 +258,11 @@ daily_client_engagement_base_enriched as ( -- Defines engagement level booleans
     select
         *,
 
+        (
+            not has_slack_channel
+            and engagement_window_length - days_since_last_activity > 0
+            and engagement_window_length - days_since_last_activity <= 7
+        ) as is_almost_disengaged,
         (
             is_active_in_month
             and not has_slack_channel
@@ -296,6 +313,7 @@ final as ( -- Classify the engagement status on daily level
             when is_disengaged
                 then 'disengaged'
         end as client_engagement_status,
+        saas_primary_product_codes_m0,
         -- Dates
         reporting_date,
         last_activity_date,
@@ -315,6 +333,7 @@ final as ( -- Classify the engagement status on daily level
         is_quarter_last_day_or_now::boolean as is_quarter_last_day_or_now,
         is_year_last_day_or_now::boolean as is_year_last_day_or_now,
         is_active_in_month,
+        is_almost_disengaged,
         is_disengaged,
         is_low_engagement,
         is_high_engagement,

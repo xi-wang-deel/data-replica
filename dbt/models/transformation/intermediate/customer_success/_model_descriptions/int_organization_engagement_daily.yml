@@ -26,9 +26,13 @@ models:
         description: |
           {{ doc("int_organization_engagement_daily__csm_client_segment_at_date") }}
 
-      - name: engagement_status
+      - name: client_engagement_status
         description: |
           {{ doc("int_organization_engagement_daily__client_engagement_status") }}
+
+      - name: saas_primary_product_codes_m0
+        description: |
+          {{ doc("int_organization_engagement_daily__saas_primary_product_codes_m0") }}
 
       - name: reporting_date
         description: |
@@ -73,6 +77,10 @@ models:
       - name: is_active_in_month
         description: |
           {{ doc("int_organization_engagement_daily__is_active_in_month") }}
+
+      - name: is_almost_disengaged
+        description: |
+          {{ doc("int_organization_engagement_daily__is_almost_disengaged") }}
 
       - name: is_disengaged
         description: |

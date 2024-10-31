@@ -68,6 +68,7 @@ final as (
         -- Strings
         de.csm_client_segment_at_date,
         de.client_engagement_status,
+        de.saas_primary_product_codes_m0,
         de.csm_engagement_framework_status,
         tb.csm_engagement_framework_status_end_last_quarter,
 
@@ -94,6 +95,7 @@ final as (
         de.is_month_last_day_or_now,
         de.is_quarter_last_day_or_now,
         de.is_year_last_day_or_now,
+        de.is_almost_disengaged,
         de.is_disengaged,
         de.is_low_engagement,
         de.is_high_engagement,
