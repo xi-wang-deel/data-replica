@@ -47,14 +47,6 @@
   query_path: alert_queries/risky_payment_query.sql
   dbt_command: "dbt --use-experimental-parser build -s tag:risky_payments"
 
-- name: wf_new_payroll_entity
-  owner: data_platform
-  type: send_query_results
-  schedule_interval: '0 9 * * *'
-  channel: C05FR1B6220
-  message: 'List of new entities (EOR/GP)'
-  query_path: alert_queries/wf_new_payroll_entity_query.sql
-
 - name: dbt_worst_performers
   owner: data_platform
   type: send_query_results_loop
@@ -596,7 +588,7 @@
 - name: treasury_last_financial_transaction
   owner: finance
   type: send_query_results_loop
-  schedule_interval: '@daily'
+  schedule_interval: '0 8 * * 1'
   channel: C07TUHFJJP4
   message: |
     :bell: +48h Last Transaction: Please review these financial accounts:
@@ -607,10 +599,10 @@
 - name: treasury_unreconciled_transactions
   owner: finance
   type: send_query_results_loop
-  schedule_interval: '@daily'
+  schedule_interval: '0 8 * * 1'
   channel: C07TUHFJJP4
   message: |
-    :bell: +50 Unreconciled Transactions: Please review these financial accounts:
+    :bell: +75 Unreconciled Transactions: Please review these financial accounts:
 
   query_path: alert_queries/fintech/treasury_last_financial_transaction.sql
   slack_users_column: slack_user_id

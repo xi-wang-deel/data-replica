@@ -27,5 +27,5 @@ where
     and a.is_subledger_account = false
 group by all
 having
-    count_unreconciled_transactions > 50
+    count_unreconciled_transactions > 75
 order by 1
