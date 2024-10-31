@@ -11,30 +11,53 @@ view: derived_payroll_quality_by_cycle_v2 {
               where net_pay > 0 and net_pay is not null
               group by 1,2
               order by payroll_event_id
-              )
+              ),
 
+            quality_cycle as (
               select payroll_event_id,
                      contract_payroll_quality_v2 as payroll_cycle_quality
               from quality_pct
-              qualify row_number() over (partition by payroll_event_id order by quality_pct desc) = 1 ;;
+              qualify row_number() over (partition by payroll_event_id order by quality_pct desc) = 1
+            ),
+
+            cycle_order as (
+            select payroll_event_id,
+                   payroll_legal_entity_id,
+                   cycle_start_date,
+                   row_number() over (partition by payroll_legal_entity_id order by cycle_start_date asc) as cycle_order
+                   from ANALYTICS.payroll.fact_payroll_cycles
+                   where payroll_event_type != 'PARALLEL'
+            )
+
+            select qc.*,
+                   co.cycle_order
+            from quality_cycle qc
+            left join cycle_order co
+            on qc.payroll_event_id = co.payroll_event_id
+              ;;
     }
 
-    dimension: payroll_event_id {
+  dimension: payroll_event_id {
       type: string
       sql: ${TABLE}."PAYROLL_EVENT_ID" ;;
-    }
+  }
 
-    dimension: payroll_cycle_quality {
+  dimension: payroll_cycle_quality {
       type: string
       sql: ${TABLE}."PAYROLL_CYCLE_QUALITY" ;;
-    }
+  }
+
+  dimension: cycle_order {
+    type: number
+    sql: ${TABLE}."CYCLE_ORDER" ;;
+    description: "the order number of the payroll cycle, excluding PARALLEL cycle. E.g, 1 = first non parallel cycle"
+  }
 
   measure: count_cycles {
     type: count_distinct
     sql: ${payroll_event_id} ;;
     description: "Count distinct payroll cycles"
   }
-
 
   measure: count_perfect_cycles {
     type: count_distinct
@@ -59,7 +82,6 @@ view: derived_payroll_quality_by_cycle_v2 {
     description: "Distinct count of satisfactory cycles"
     group_label: "Payroll Quality Metrics"
   }
-
 
   measure: pct_cycles_perfect {
     type: number
