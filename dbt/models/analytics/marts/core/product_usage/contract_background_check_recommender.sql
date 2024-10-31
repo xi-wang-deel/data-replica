@@ -71,6 +71,7 @@ final as (
         bgc_spine.contract_id,
         bgc_spine.feature_name,
         bgc_adoption.contract_id is not null as is_feature_adopted,
+        contracts.organization_id,
         contracts.is_active_now as is_contract_active_now,
         contracts.activated_at as contract_activated_at,
         contracts.contract_type_main,

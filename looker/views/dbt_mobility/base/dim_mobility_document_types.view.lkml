@@ -90,6 +90,24 @@ view: dim_mobility_document_types {
     description: "Boolean for can a company sponsor this document type"
   }
 
+  dimension: visa_supports_eor {
+    type: yesno
+    sql: ${TABLE}.visa_supports_eor ;;
+    description: "Boolean for the visa supporting EOR contracts"
+  }
+
+  dimension: visa_supports_standalone {
+    type: yesno
+    sql: ${TABLE}.visa_supports_standalone ;;
+    description: "Boolean for the visa supporting standalone"
+  }
+
+  dimension: visa_supports_self_sponsored {
+    type: yesno
+    sql: ${TABLE}.visa_supports_self_sponsored ;;
+    description: "Boolean for the visa supporting self sponsor"
+  }
+
   dimension: country_eor_visa_supports {
     type: number
     sql: ${TABLE}.country_eor_visa_supports ;;

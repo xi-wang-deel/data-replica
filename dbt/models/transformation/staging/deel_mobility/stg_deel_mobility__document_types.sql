@@ -72,6 +72,9 @@ final as (
 
         -- Booleans
         source.is_available_to_sponsor,
+        array_contains('EOR'::variant, source.support_type) as visa_supports_eor,
+        array_contains('STANDALONE'::variant, source.support_type) as visa_supports_standalone,
+        array_contains('SELF_SPONSORED'::variant, source.support_type) as visa_supports_self_sponsored,
 
         -- Timestamps
         source.created_at,
