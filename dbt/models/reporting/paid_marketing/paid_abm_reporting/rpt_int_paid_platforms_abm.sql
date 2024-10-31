@@ -2,6 +2,7 @@
 
 {{ config(
     schema = 'marketing',
+    database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     materialized = 'table',
     tags = ['salesforce']
   ) }}
