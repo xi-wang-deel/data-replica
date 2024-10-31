@@ -122,6 +122,19 @@ view: fact_ba_benefits {
     timeframes: [raw, time, date, week, month, quarter, year]
     sql: CAST(${TABLE}."DELETED_AT" AS TIMESTAMP_NTZ) ;;
   }
+  dimension_group: eligibility_start {
+    type: time
+    timeframes: [date]
+    sql: ${TABLE}.eligibility_start_date ;;
+    description: "Start date of Benefit eligibility. Refers to the first day of the month following the contract's start date.
+    If the contract's start date is already the first day of the month, then refers to that start date instead."
+  }
+  dimension_group: eligibility_end {
+    type: time
+    timeframes: [date]
+    sql: ${TABLE}.eligibility_end_date ;;
+    description: "End date of Benefit eligibility. Refers to the last day of the month of the contract's end date."
+  }
   dimension: dependents_coverage_cost {
     type: number
     sql: ${TABLE}."DEPENDENTS_COVERAGE_COST" ;;
