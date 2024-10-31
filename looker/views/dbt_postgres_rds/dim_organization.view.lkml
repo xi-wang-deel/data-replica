@@ -1563,6 +1563,14 @@ view: dim_organization {
     sql: ${TABLE}.is_support_enabled ;;
   }
 
+  dimension: is_auto_billing_enabled {
+    group_label: "1) Organization Dimensions"
+    description: "Boolean flag representing if the auto billing feature is enabled on the organization"
+    type: yesno
+    sql: ${TABLE}.is_auto_billing_enabled ;;
+  }
+
+
 #}
 
 ##################
