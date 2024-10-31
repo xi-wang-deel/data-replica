@@ -202,15 +202,15 @@ def generate_dev_environment(prefix: str, db: str, manual_config: bool = False):
     # TODO: Remove these permissions once the sales commissions on Deel admin panel integration is done.
     deel_admin_panel_role_grants = """
         grant usage on database dev_analytics to role deel_admin_panel_integration;
-        grant usage on schema DEV_ANALYTICS.dbt_commissions to role deel_admin_panel_integration;
-        grant select, delete, update, insert on all tables in schema DEV_ANALYTICS.dbt_commissions
+        grant usage on schema DEV_ANALYTICS.rpt_commissions to role deel_admin_panel_integration;
+        grant select, delete, update, insert on all tables in schema DEV_ANALYTICS.rpt_commissions
         to role deel_admin_panel_integration;
 
-        grant select, delete, update, insert on future tables in schema DEV_ANALYTICS.dbt_commissions
+        grant select, delete, update, insert on future tables in schema DEV_ANALYTICS.rpt_commissions
         to role deel_admin_panel_integration;
 
         -- future grants at schema level take precedence over future grants at DB level
-        grant select  on future tables in schema DEV_ANALYTICS.dbt_commissions
+        grant select  on future tables in schema DEV_ANALYTICS.rpt_commissions
         to role REPORTER;
     """
 
