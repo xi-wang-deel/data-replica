@@ -1,7 +1,7 @@
 view: rpt_financial_account_missing_balances_backlog {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_treasury.rpt_financial_account_missing_balances_backlog
-   -- if prod -- analytics.dbt_treasury.rpt_financial_account_missing_balances_backlog
+   -- if dev -- dev_analytics.rpt_treasury.rpt_financial_account_missing_balances_backlog
+   -- if prod -- analytics.rpt_treasury.rpt_financial_account_missing_balances_backlog
    ;;
 
 ##################

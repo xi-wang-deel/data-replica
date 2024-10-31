@@ -1,7 +1,7 @@
 view: rpt_treasury_financial_accounts {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_treasury.rpt_treasury_financial_accounts
-    -- if prod -- analytics.dbt_treasury.rpt_treasury_financial_accounts
+    -- if dev -- dev_analytics.rpt_treasury.rpt_treasury_financial_accounts
+    -- if prod -- analytics.rpt_treasury.rpt_treasury_financial_accounts
     ;;
 
 ##################

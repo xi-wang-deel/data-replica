@@ -1,7 +1,7 @@
 view: rpt_order_form_line_items_monthly {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_order_forms.rpt_order_form_line_items_monthly
-   -- if prod -- analytics.dbt_order_forms.rpt_order_form_line_items_monthly
+   -- if dev -- dev_analytics.rpt_order_forms.rpt_order_form_line_items_monthly
+   -- if prod -- analytics.rpt_order_forms.rpt_order_form_line_items_monthly
    ;;
 
 ##################

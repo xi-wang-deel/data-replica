@@ -1,7 +1,7 @@
 view: rpt_high_salary_contracts {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payments.rpt_high_salary_contracts
-    -- if prod -- analytics.dbt_payments.rpt_high_salary_contracts
+    -- if dev -- dev_analytics.rpt_payments.rpt_high_salary_contracts
+    -- if prod -- analytics.rpt_payments.rpt_high_salary_contracts
     ;;
   dimension: admin_dash_link {
     type: string

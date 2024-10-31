@@ -11,8 +11,8 @@
 
 view: rpt_mobility_invoicing_by_type {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_mobility.rpt_mobility_invoicing_by_type
-    -- if prod -- analytics.dbt_mobility.rpt_mobility_invoicing_by_type
+    -- if dev -- dev_analytics.rpt_mobility.rpt_mobility_invoicing_by_type
+    -- if prod -- analytics.rpt_mobility.rpt_mobility_invoicing_by_type
     ;;
 #}
 

@@ -1,7 +1,7 @@
 view: rpt_sales_crediting_arr {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_commissions.rpt_sales_crediting_arr
-   -- if prod -- analytics.dbt_commissions.rpt_sales_crediting_arr
+   -- if dev -- dev_analytics.rpt_commissions.rpt_sales_crediting_arr
+   -- if prod -- analytics.rpt_commissions.rpt_sales_crediting_arr
    ;;
 
 ##################

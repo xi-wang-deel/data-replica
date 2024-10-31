@@ -1,7 +1,7 @@
 view: rpt_paid_marketing_abm_performance {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.rpt_paid_marketing_abm_performance
-    -- if prod -- analytics.dbt_marketing.rpt_paid_marketing_abm_performance
+    -- if dev -- dev_analytics.rpt_marketing.rpt_paid_marketing_abm_performance
+    -- if prod -- analytics.rpt_marketing.rpt_paid_marketing_abm_performance
     ;;
 
   dimension_group: traffic {

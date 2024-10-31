@@ -1,7 +1,7 @@
 view: rpt_deel_user_conversations {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_deel_wiki.rpt_deel_user_conversations
-    -- if prod -- analytics.dbt_deel_wiki.rpt_deel_user_conversations
+    -- if dev -- dev_analytics.rpt_deel_wiki.rpt_deel_user_conversations
+    -- if prod -- analytics.rpt_deel_wiki.rpt_deel_user_conversations
     ;;
   dimension: answer {
     type: string

@@ -1,7 +1,7 @@
 view: rpt_false_positive_reconciliations {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_treasury.rpt_false_positive_reconciliations
-    -- if prod -- analytics.dbt_treasury.rpt_false_positive_reconciliations
+    -- if dev -- dev_analytics.rpt_treasury.rpt_false_positive_reconciliations
+    -- if prod -- analytics.rpt_treasury.rpt_false_positive_reconciliations
     ;;
 
 ##################

@@ -1,8 +1,8 @@
 view: rpt_payroll_cycle_quality_framework {
   label: "payroll"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.rpt_payroll_cycle_quality_framework
-    -- if prod -- analytics.dbt_payroll.rpt_payroll_cycle_quality_framework
+    -- if dev -- dev_analytics.rpt_payroll.rpt_payroll_cycle_quality_framework
+    -- if prod -- analytics.rpt_payroll.rpt_payroll_cycle_quality_framework
     ;;
 
 ##################

@@ -1,7 +1,7 @@
 view: rpt_fintech_revenue_monthly_org_contract {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_finance.rpt_fintech_revenue_monthly_org_contract
-   -- if prod -- analytics.dbt_finance.rpt_fintech_revenue_monthly_org_contract
+   -- if dev -- dev_analytics.rpt_finance.rpt_fintech_revenue_monthly_org_contract
+   -- if prod -- analytics.rpt_finance.rpt_fintech_revenue_monthly_org_contract
    ;;
 
 ##################

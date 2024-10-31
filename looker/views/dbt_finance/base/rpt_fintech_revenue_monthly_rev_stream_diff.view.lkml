@@ -1,7 +1,7 @@
 view: rpt_fintech_revenue_monthly_rev_stream_diff {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_finance.rpt_fintech_revenue_monthly_rev_stream_diff
-   -- if prod -- analytics.dbt_finance.rpt_fintech_revenue_monthly_rev_stream_diff
+   -- if dev -- dev_analytics.rpt_finance.rpt_fintech_revenue_monthly_rev_stream_diff
+   -- if prod -- analytics.rpt_finance.rpt_fintech_revenue_monthly_rev_stream_diff
    ;;
 
 ##################

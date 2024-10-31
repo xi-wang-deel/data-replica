@@ -1,7 +1,7 @@
 view: rpt_fx_monthly_activity {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_treasury.rpt_fx_monthly_activity
-   -- if prod -- analytics.dbt_treasury.rpt_fx_monthly_activity
+   -- if dev -- dev_analytics.rpt_treasury.rpt_fx_monthly_activity
+   -- if prod -- analytics.rpt_treasury.rpt_fx_monthly_activity
    ;;
 
 ##################

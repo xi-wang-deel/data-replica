@@ -37,7 +37,7 @@ view: fact_payroll_implement_quality_score {
              h.handover_outcome,
              coalesce(g.pim_1_email,g.pim_2_email) as pim_email,
              coalesce(csat_q.unique_record_id,csat_bu.unique_record_id) as csat_id
-       from DBT_PAYROLL.RPT_PAYROLL_CYCLE_QUALITY_FRAMEWORK f
+       from rpt_payroll.RPT_PAYROLL_CYCLE_QUALITY_FRAMEWORK f
       left join PAYROLL.FACT_PAYROLL_CYCLES c
       on f.payroll_event_id = c.payroll_event_id
       left join PAYROLL.DIM_GP_ENTITIES gp

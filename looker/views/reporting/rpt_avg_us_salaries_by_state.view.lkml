@@ -1,7 +1,7 @@
 view: rpt_avg_us_salaries_by_state {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_policy.rpt_avg_us_salaries_by_state
-    -- if prod -- analytics.dbt_policy.rpt_avg_us_salaries_by_state
+    -- if dev -- dev_analytics.rpt_policy.rpt_avg_us_salaries_by_state
+    -- if prod -- analytics.rpt_policy.rpt_avg_us_salaries_by_state
     ;;
   dimension: avg_annualized_salary_usd {
     type: number

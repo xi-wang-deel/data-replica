@@ -1,7 +1,7 @@
 view: rpt_sales_crediting_bookings {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_commissions.rpt_sales_crediting_bookings
-   -- if prod -- analytics.dbt_commissions.rpt_sales_crediting_bookings
+   -- if dev -- dev_analytics.rpt_commissions.rpt_sales_crediting_bookings
+   -- if prod -- analytics.rpt_commissions.rpt_sales_crediting_bookings
    ;;
 
 ##################

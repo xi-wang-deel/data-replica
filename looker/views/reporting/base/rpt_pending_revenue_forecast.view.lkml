@@ -1,7 +1,7 @@
 view: rpt_pending_revenue_forecast {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payments.rpt_pending_revenue_forecast
-    -- if prod -- analytics.dbt_payments.rpt_pending_revenue_forecast
+    -- if dev -- dev_analytics.rpt_payments.rpt_pending_revenue_forecast
+    -- if prod -- analytics.rpt_payments.rpt_pending_revenue_forecast
     ;;
 ##################
 #---VIEW ADMIN---#

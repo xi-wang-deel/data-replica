@@ -1,7 +1,7 @@
 view: rpt_gainsight_disengaged_clients {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_success.rpt_gainsight_disengaged_clients
-   -- if prod -- analytics.dbt_success.rpt_gainsight_disengaged_clients
+   -- if dev -- dev_analytics.rpt_success.rpt_gainsight_disengaged_clients
+   -- if prod -- analytics.rpt_success.rpt_gainsight_disengaged_clients
    ;;
 
 ##################

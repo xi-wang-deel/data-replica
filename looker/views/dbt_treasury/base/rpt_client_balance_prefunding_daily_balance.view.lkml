@@ -1,7 +1,7 @@
 view: rpt_client_balance_prefunding_daily_balance {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_treasury.rpt_client_balance_prefunding_daily_balance
-   -- if prod -- analytics.dbt_treasury.rpt_client_balance_prefunding_daily_balance
+   -- if dev -- dev_analytics.rpt_treasury.rpt_client_balance_prefunding_daily_balance
+   -- if prod -- analytics.rpt_treasury.rpt_client_balance_prefunding_daily_balance
    ;;
 
 ##################

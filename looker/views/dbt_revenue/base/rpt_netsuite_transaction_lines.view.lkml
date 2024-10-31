@@ -1,7 +1,7 @@
 view: rpt_netsuite_transaction_lines {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_revenue_reconciliation.rpt_netsuite_transaction_lines
-   -- if prod -- analytics.dbt_revenue_reconciliation.rpt_netsuite_transaction_lines
+   -- if dev -- dev_analytics.rpt_revenue_reconciliation.rpt_netsuite_transaction_lines
+   -- if prod -- analytics.rpt_revenue_reconciliation.rpt_netsuite_transaction_lines
    ;;
 
 ##################

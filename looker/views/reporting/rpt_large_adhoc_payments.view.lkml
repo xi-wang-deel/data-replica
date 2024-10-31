@@ -1,7 +1,7 @@
 view: rpt_large_adhoc_payments {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payments.rpt_large_adhoc_payments
-    -- if prod -- analytics.dbt_payments.rpt_large_adhoc_payments
+    -- if dev -- dev_analytics.rpt_payments.rpt_large_adhoc_payments
+    -- if prod -- analytics.rpt_payments.rpt_large_adhoc_payments
     ;;
 
   dimension: admin_dash_link {

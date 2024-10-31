@@ -1,7 +1,7 @@
 view: rpt_product_recommendation_ab_test {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_onboarding.rpt_product_recommendation_ab_test
-   -- if prod -- analytics.dbt_onboarding.rpt_product_recommendation_ab_test
+   -- if dev -- dev_analytics.rpt_onboarding.rpt_product_recommendation_ab_test
+   -- if prod -- analytics.rpt_onboarding.rpt_product_recommendation_ab_test
    ;;
 
 ##################

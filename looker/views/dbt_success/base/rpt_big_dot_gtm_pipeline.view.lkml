@@ -1,7 +1,7 @@
 view: rpt_big_dot_gtm_pipeline {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_success.rpt_big_dot_gtm_pipeline
-    -- if prod -- analytics.dbt_success.rpt_big_dot_gtm_pipeline
+    -- if dev -- dev_analytics.rpt_success.rpt_big_dot_gtm_pipeline
+    -- if prod -- analytics.rpt_success.rpt_big_dot_gtm_pipeline
     ;;
 
 ##################

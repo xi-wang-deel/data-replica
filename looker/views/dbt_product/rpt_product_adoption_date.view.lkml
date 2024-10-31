@@ -1,7 +1,7 @@
 view: rpt_product_adoption_date {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_onboarding.rpt_product_adoption_date
-   -- if prod -- analytics.dbt_onboarding.rpt_product_adoption_date
+   -- if dev -- dev_analytics.rpt_onboarding.rpt_product_adoption_date
+   -- if prod -- analytics.rpt_onboarding.rpt_product_adoption_date
    ;;
 
 ##################

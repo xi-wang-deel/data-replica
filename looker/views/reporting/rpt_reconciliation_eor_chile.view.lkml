@@ -1,8 +1,8 @@
 view: rpt_reconciliation_eor_chile {
   label: "rpt_reconciliation_eor_chile"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.rpt_reconciliation_eor_chile
-   -- if prod -- analytics.dbt_payroll.rpt_reconciliation_eor_chile
+   -- if dev -- dev_analytics.rpt_payroll.rpt_reconciliation_eor_chile
+   -- if prod -- analytics.rpt_payroll.rpt_reconciliation_eor_chile
    ;;
 
 ##################

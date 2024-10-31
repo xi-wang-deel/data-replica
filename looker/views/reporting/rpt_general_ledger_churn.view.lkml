@@ -1,8 +1,8 @@
  view: rpt_general_ledger_churn {
   label: "rpt_general_ledger_churn"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.rpt_general_ledger_churn
-   -- if prod -- analytics.dbt_payroll.rpt_general_ledger_churn
+   -- if dev -- dev_analytics.rpt_payroll.rpt_general_ledger_churn
+   -- if prod -- analytics.rpt_payroll.rpt_general_ledger_churn
    ;;
 
 ##################

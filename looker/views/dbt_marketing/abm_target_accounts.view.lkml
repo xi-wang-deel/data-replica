@@ -1,7 +1,7 @@
 view: rpt_d_abm_target_accounts {
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_marketing.rpt_d_abm_target_accounts
-    -- if prod -- analytics.dbt_marketing.rpt_d_abm_target_accounts
+    -- if dev -- dev_analytics.rpt_marketing.rpt_d_abm_target_accounts
+    -- if prod -- analytics.rpt_marketing.rpt_d_abm_target_accounts
     ;;
 
     dimension: account_name {

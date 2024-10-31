@@ -1,8 +1,8 @@
 view: rpt_payroll_quality_by_contract {
   label: "payroll"
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_payroll.rpt_payroll_quality_by_contract
-   -- if prod -- analytics.dbt_payroll.rpt_payroll_quality_by_contract
+   -- if dev -- dev_analytics.rpt_payroll.rpt_payroll_quality_by_contract
+   -- if prod -- analytics.rpt_payroll.rpt_payroll_quality_by_contract
    ;;
 
 ##################

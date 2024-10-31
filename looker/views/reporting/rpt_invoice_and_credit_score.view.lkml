@@ -1,8 +1,8 @@
 view: rpt_invoice_and_credit_score {
   label: "rpt_invoice_and_credit_score"
   sql_table_name:
-    -- if dev -- dev_analytics.dbt_payroll.rpt_invoice_and_credit_score
-    -- if prod -- analytics.dbt_payroll.rpt_invoice_and_credit_score
+    -- if dev -- dev_analytics.rpt_payroll.rpt_invoice_and_credit_score
+    -- if prod -- analytics.rpt_payroll.rpt_invoice_and_credit_score
     ;;
 ##################
 #---VIEW ADMIN---#
