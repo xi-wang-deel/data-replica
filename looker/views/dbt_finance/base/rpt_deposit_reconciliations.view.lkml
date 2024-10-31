@@ -1,7 +1,7 @@
 view: rpt_deposit_reconciliations {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_revenue_reconciliation.rpt_deposit_reconciliations
-   -- if prod -- analytics.dbt_revenue_reconciliation.rpt_deposit_reconciliations
+   -- if dev -- dev_analytics.rpt_revenue_reconciliation.rpt_deposit_reconciliations
+   -- if prod -- analytics.rpt_revenue_reconciliation.rpt_deposit_reconciliations
    ;;
 
 ##################

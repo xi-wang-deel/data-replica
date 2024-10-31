@@ -1,7 +1,7 @@
 view: rpt_treasury_liquidity_unpivot {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_treasury.rpt_treasury_liquidity_unpivot
-   -- if prod -- analytics.dbt_treasury.rpt_treasury_liquidity_unpivot
+   -- if dev -- dev_analytics.rpt_treasury.rpt_treasury_liquidity_unpivot
+   -- if prod -- analytics.rpt_treasury.rpt_treasury_liquidity_unpivot
    ;;
 ##################
 #---VIEW ADMIN---#
