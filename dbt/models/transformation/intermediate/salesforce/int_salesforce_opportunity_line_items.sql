@@ -132,7 +132,7 @@ final as (
         line_items.first_invoice_date,
         line_items.order_form_start_date,
         line_items.order_form_end_date,
-        opportunities.qualified_meeting_date,
+        opportunities.sales_qualified_date,
 
         -- Timestamps
         line_items.line_item_created_at,
