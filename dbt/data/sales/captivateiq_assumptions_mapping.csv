@@ -1,0 +1,75 @@
+field_name,description,segment,field_role_mapping,field_frequency,quota_frequency,date_diff_month,field_type,field_category,sub_category
+EXP ARR (Weight),Weight of the metric (we multiply this by the annual commission target),,All,Annual,Annual,12,Weight,ARR,Expansion
+NB ARR (Weight),Weight of the metric (we multiply this by the annual commission target),,All,Annual,Annual,12,Weight,ARR,New Business
+BKG (Weight),Weight of the metric (we multiply this by the annual commission target),,All,Annual,Annual,12,Weight,Bookings,New Business
+BKG (Quarter M1 Ramp),Percentage of ramping for New Business ARR metric of the first month in a quarter,SMB/MM,AE,Month,Quarter,3,Ramping,Bookings,New Business
+BKG (Quarter M2 Ramp),Percentage of ramping for New Business ARR metric of the second month in a quarter,SMB/MM,AE,Month,Quarter,2,Ramping,Bookings,New Business
+BKG (Quarter M3 Ramp),Percentage of ramping for New Business ARR metric of the third month in a quarter,SMB/MM,AE,Month,Quarter,1,Ramping,Bookings,New Business
+BKG (Quarterly Quota),New Business ARR quota (amount of the entire quarter),SMB/MM,AE,Quarter,Quarter,3,Quota,Bookings,New Business
+EXP ARR (Quarter M1 Ramp),Percentage of ramping for expansion ARR metric of the first month in a quarter,SMB/MM,AE,Month,Quarter,3,Ramping,ARR,Expansion
+EXP ARR (Quarter M2 Ramp),Percentage of ramping for expansion ARR metric of the second month in a quarter,SMB/MM,AE,Month,Quarter,2,Ramping,ARR,Expansion
+EXP ARR (Quarter M3 Ramp),Percentage of ramping for expansion ARR metric of the third month in a quarter,SMB/MM,AE,Month,Quarter,1,Ramping,ARR,Expansion
+NB ARR (Quarter M1 Ramp),Percentage of ramping for new business ARR metric of the first month in a quarter,SMB/MM,AE,Month,Quarter,3,Ramping,ARR,New Business
+NB ARR (Quarter M2 Ramp),Percentage of ramping for new business ARR metric of the second month in a quarter,SMB/MM,AE,Month,Quarter,2,Ramping,ARR,New Business
+NB ARR (Quarter M3 Ramp),Percentage of ramping for new business ARR metric of the third month in a quarter,SMB/MM,AE,Month,Quarter,1,Ramping,ARR,New Business
+BKG CS (Quarter M1 Ramp),Percentage of ramping for cross-sell New Business ARR ARR metric of the first month in a quarter (this metric is only used in GWC plans),SMB/MM,GWC,Month,Quarter,3,Ramping,Bookings,Expansion
+BKG CS (Quarter M2 Ramp),Percentage of ramping for cross-sell New Business ARR ARR metric of the second month in a quarter (this metric is only used in GWC plans),SMB/MM,GWC,Month,Quarter,2,Ramping,Bookings,Expansion
+BKG CS (Quarter M3 Ramp),Percentage of ramping for cross-sell New Business ARR ARR metric of the third month in a quarter (this metric is only used in GWC plans),SMB/MM,GWC,Month,Quarter,1,Ramping,Bookings,Expansion
+BKG CS (Quarterly Quota),Cross-sell New Business ARR quota (amount of the entire quarter) - this metric is only used in GWC plans,SMB/MM,GWC,Quarter,Quarter,3,Quota,Bookings,Expansion
+BKG CS (Weight),Weight of the metric cross-sell New Business ARR (we multiply this by the annual commission target) - this only applicable for GWC plans,SMB/MM,GWC,Annual,Annual,12,Weight,Bookings,Expansion
+EXP ARR (Quarter M1 Quota),Total quota for expansion ARR metric of the first month in a quarter,SMB/MM,GWC,Month,Quarter,3,Quota,ARR,Expansion
+EXP ARR (Quarter M2 Quota),Total quota for expansion ARR metric of the second month in a quarter,SMB/MM,GWC,Month,Quarter,2,Quota,ARR,Expansion
+EXP ARR (Quarter M3 Quota),Total quota for expansion ARR metric of the third month in a quarter,SMB/MM,GWC,Month,Quarter,1,Quota,ARR,Expansion
+NB ARR (Quarter M1 Quota),Total quota for new business ARR metric of the first month in a quarter,SMB/MM,AE,Month,Quarter,3,Quota,ARR,New Business
+NB ARR (Quarter M2 Quota),Total quota for new business ARR metric of the second month in a quarter,SMB/MM,AE,Month,Quarter,2,Quota,ARR,New Business
+NB ARR (Quarter M3 Quota),Total quota for new business ARR metric of the third month in a quarter,SMB/MM,AE,Month,Quarter,1,Quota,ARR,New Business
+NLP (Weight),Weight of the metric New Logo Points (we multiply this by the annual commission target) - this only applicable for ESMB plans,ESMB,AE,Annual,Annual,12,Weight,Logo Points,New Business
+BKG (Half M1 Ramp),Percentage of ramping for New Business ARR metric of the first month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,6,Ramping,Bookings,New Business
+BKG (Half M2 Ramp),Percentage of ramping for New Business ARR metric of the 2nd month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,5,Ramping,Bookings,New Business
+BKG (Half M3 Ramp),Percentage of ramping for New Business ARR metric of the 3rd month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,4,Ramping,Bookings,New Business
+BKG (Half M4 Ramp),Percentage of ramping for New Business ARR metric of the 4th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,3,Ramping,Bookings,New Business
+BKG (Half M5 Ramp),Percentage of ramping for New Business ARR metric of the 5th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,2,Ramping,Bookings,New Business
+BKG (Half M6 Ramp),Percentage of ramping for New Business ARR metric of the 6th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,1,Ramping,Bookings,New Business
+LP (Quarter M1 Quota),Logo Points Quota - amount of the 1st month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,3,Quota,Logo Points,Expansion
+LP (Quarter M1 Ramp),Percentage of ramping for Logo Points metric of the first month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,3,Ramping,Logo Points,Expansion
+LP (Quarter M2 Quota),Logo Points Quota - amount of the second month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,2,Quota,Logo Points,Expansion
+BKG (Semi-Annual Quota),New Business ARR quota (amount of the entire semester),ENT,AE,Semi-Annual,Semi-Annual,6,Quota,Bookings,New Business
+LP (Quarter M2 Ramp),Percentage of ramping for Logo Points metric of the second month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,2,Ramping,Logo Points,Expansion
+LP (Quarter M3 Quota),Logo Points Quota - amount of the third month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,1,Quota,Logo Points,Expansion
+LP (Quarter M3 Ramp),Percentage of ramping for Logo Points metric of the third month in a quarter - this is only applicable for PEO Specialists plans,Specialist,PEO,Month,Quarter,1,Ramping,Logo Points,Expansion
+NB ARR (Half M1 Ramp),Percentage of ramping for new business ARR metric of the first month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,6,Ramping,ARR,New Business
+NB ARR (Half M2 Ramp),Percentage of ramping for new business ARR metric of the 2nd month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,5,Ramping,ARR,New Business
+NB ARR (Half M3 Ramp),Percentage of ramping for new business ARR metric of the 3rd month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,4,Ramping,ARR,New Business
+NB ARR (Half M4 Ramp),Percentage of ramping for new business ARR metric of the 4th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,3,Ramping,ARR,New Business
+NB ARR (Half M5 Ramp),Percentage of ramping for new business ARR metric of the 5th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,2,Ramping,ARR,New Business
+NB ARR (Half M6 Ramp),Percentage of ramping for new business ARR metric of the 6th month in a semester - this is only applicable for Enterprise plans.,ENT,AE,Month,Semi-Annual,1,Ramping,ARR,New Business
+NB ARR (Quarterly Quota),New business ARR quota (amount of the entire quarter),ENT,AE,Quarter,Quarter,3,Quota,ARR,New Business
+NB ARR (Semi-Annual Quota),New business ARR quota (amount of the entire semester),ENT,AE,Semi-Annual,Semi-Annual,6,Quota,ARR,New Business
+NLP (Quarter M1 Quota),New Logo Points Quota - amount of the 1st month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,3,Quota,Logo Points,New Business
+NLP (Quarter M1 Ramp),Percentage of ramping for New Logo Points metric of the first month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,3,Ramping,Logo Points,New Business
+NLP (Quarter M2 Quota),New Logo Points Quota - amount of the second month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,2,Quota,Logo Points,New Business
+NLP (Quarter M2 Ramp),Percentage of ramping for New Logo Points metric of the second month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,2,Ramping,Logo Points,New Business
+NLP (Quarter M3 Quota),New Logo Points Quota - amount of the third month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,1,Quota,Logo Points,New Business
+NLP (Quarter M3 Ramp),Percentage of ramping for New Logo Points metric of the third month in a quarter - this is only applicable for ESMB plans,ESMB,AE,Month,Quarter,1,Ramping,Logo Points,New Business
+ENT ARR (Half M1 Ramp),Percentage of ramping for new business ARR metric of the first month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,6,Ramping,ARR,New Business
+ENT ARR (Half M2 Ramp),Percentage of ramping for new business ARR metric of the 2nd month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,5,Ramping,ARR,New Business
+ENT ARR (Half M3 Ramp),Percentage of ramping for new business ARR metric of the 3rd month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,4,Ramping,ARR,New Business
+ENT ARR (Half M4 Ramp),Percentage of ramping for new business ARR metric of the 4th month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,3,Ramping,ARR,New Business
+ENT ARR (Half M5 Ramp),Percentage of ramping for new business ARR metric of the 5th month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,2,Ramping,ARR,New Business
+ENT ARR (Half M6 Ramp),Percentage of ramping for new business ARR metric of the 6th month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,1,Ramping,ARR,New Business
+ENT ARR (Semi-Annual Quota),New business ARR quota (amount of the entire semester),ENT,Country Leader,Semi-Annual,Semi-Annual,6,Quota,ARR,New Business
+ENT ARR (Weight),Weight of the metric New Business ARR (we multiply this by the annual commission target) - this only applicable for Country Leaders plans,ENT,Country Leader,Annual,Annual,6,Weight,ARR,New Business
+ENT BKG (Half M1 Ramp),Percentage of ramping for New Business ARR metric of the first month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,6,Ramping,Bookings,New Business
+ENT BKG (Half M2 Ramp),Percentage of ramping for New Business ARR metric of the 2nd month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,5,Ramping,Bookings,New Business
+ENT BKG (Half M3 Ramp),Percentage of ramping for New Business ARR metric of the 3rd month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,4,Ramping,Bookings,New Business
+ENT BKG (Half M4 Ramp),Percentage of ramping for New Business ARR metric of the 4th month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,3,Ramping,Bookings,New Business
+ENT BKG (Half M5 Ramp),Percentage of ramping for New Business ARR metric of the 5th month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,2,Ramping,Bookings,New Business
+ENT BKG (Half M6 Ramp),Percentage of ramping for New Business ARR metric of the 6th month in a semester - this is only applicable for Country Leaders plans.,ENT,Country Leader,Month,Semi-Annual,1,Ramping,Bookings,New Business
+ENT BKG (Semi-Annual Quota),New Business ARR quota (amount of the entire semester),ENT,Country Leader,Semi-Annual,Semi-Annual,6,Quota,Bookings,New Business
+ENT BKG (Weight),Weight of the metric New Business ARR (we multiply this by the annual commission target) - this is only applicable for Country Leaders plans,ENT,Country Leader,Annual,Annual,12,Weight,Bookings,New Business
+SMB/MM REV (Quarter M1 Ramp),Percentage of ramping for SMB/MM Revenue metric of the first month in a quarter,SMB/MM,All,Month,Quarter,3,Ramping,ARR,Revenue
+SMB/MM REV (Quarter M2 Ramp),Percentage of ramping for SMB/MM Revenue metric of the second month in a quarter,SMB/MM,All,Month,Quarter,2,Ramping,ARR,Revenue
+SMB/MM REV (Quarter M3 Ramp),Percentage of ramping for SMB/MM Revenue metric of the third month in a quarter,SMB/MM,All,Month,Quarter,1,Ramping,ARR,Revenue
+SMB/MM REV (Quarterly Quota),SMB/MM Revenue quota (amount of the entire quarter),SMB/MM,AE,Quarter,Quarter,3,Quota,ARR,Revenue
+SMB/MM REV (Weight),Weight of the metric SMB/MM revenue (we multiply this by the annual commission target) - this is only applicable for Country Leaders plans,SMB/MM,All,Annual,Annual,12,Weight,ARR,Revenue
+Strategic Overlay BKG (Weight),Weight of the metric Strategic Overlay New Business ARR (we multiply this by the annual commission target) - this is only applicable for Enterprise Manager plan,ENT,Manager,Annual,Annual,12,Weight,Bookings,

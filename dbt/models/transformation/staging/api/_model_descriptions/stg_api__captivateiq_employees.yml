@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_api__captivateiq_employees
+    config:
+      group: sales
+    description: |
+
+      Storing employee data for sales rep from captivate IQ .
+
+    columns:
+      - name: captivateiq_employee_id
+        description: |
+          {{ doc("stg_api__captivateiq_employees__captivateiq_employee_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: object
+        description: |
+          {{ doc("stg_api__captivateiq_employees__object") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_api__captivateiq_employees__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_api__captivateiq_employees__end_date") }}
