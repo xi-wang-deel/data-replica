@@ -20,6 +20,7 @@ with payments as (
     select
         *,
         iff(contract_id in (-208, -207) or contract_type_main = 'ic', true, false) as ic_flag,
+        iff(contract_id in (-230, -243), true, false) as bc_flag, -- picking out ic & background check invoices to be used in the window logic
         iff(status = 'processing', datediff(day, paid_at, current_date), null) as time_in_processing
     from
         {{ ref('base_invoices') }}
@@ -68,7 +69,9 @@ first_prod_payments as ( -- used to identify the first invoice payments for IC a
         nbw.organization_id,
         nbw.first_payment_or_deposit,
         min(iff(p.ic_flag, p.paid_at, null)) as ic_first_payment_or_deposit,
+        min(iff(not p.ic_flag and not p.bc_flag, p.paid_at, null)) as non_ic_bc_first_payment_or_deposit, -- background checks are skewing the crediting window start as they are often bought at the same time as IC
         min(iff(not p.ic_flag, p.paid_at, null)) as non_ic_first_payment_or_deposit
+    --  coalesce(non_ic_bc_first_payment_or_deposit, non_ic_first_payment_or_deposit) as non_ic_or_bc_first_payment_or_deposit -- needed for when there's no background checks
 
     from org_new_biz_window as nbw
 
@@ -80,7 +83,7 @@ first_prod_payments as ( -- used to identify the first invoice payments for IC a
 ),
 
 salesforce_enrichment as (
-    -- use this for boh=t account onwer segment and team as well sa the exception days 
+    -- use this for both account onwer segment and team as well sa the exception days 
     select
         account_name,
         account_id,
@@ -133,22 +136,27 @@ window_working as (
         se.standard_crediting_window_length_days,
         se.ic_crediting_window_length_days,
         fpp.first_payment_or_deposit,
+        iff(fpp.non_ic_bc_first_payment_or_deposit < fpp.non_ic_first_payment_or_deposit or fpp.non_ic_bc_first_payment_or_deposit is null, fpp.non_ic_bc_first_payment_or_deposit, fpp.non_ic_first_payment_or_deposit) as non_ic_or_bc_first_payment_or_deposit, -- needed for when there's no background checks or only background checks
+
+        -- the below are used for when there's a gwc assigned to the account. We don't restart the credting window in this case, even if the org hasn't paid for >6 months
         first_value(fpp.first_payment_or_deposit)
             over (partition by fpp.organization_id order by fpp.first_payment_or_deposit asc)
             as first_payment_date,
         first_value(fpp.ic_first_payment_or_deposit)
             over (partition by fpp.organization_id order by fpp.ic_first_payment_or_deposit asc)
             as first_ic_payment_date,
-        first_value(fpp.non_ic_first_payment_or_deposit)
-            over (partition by fpp.organization_id order by fpp.non_ic_first_payment_or_deposit asc)
-            as first_non_ic_payment_date,
+        first_value(non_ic_or_bc_first_payment_or_deposit)
+            over (partition by fpp.organization_id order by non_ic_or_bc_first_payment_or_deposit asc)
+            as first_non_ic_or_bc_payment_date,
 
+        -- if the account is not assigned to a gwc then we restart the crediting window when an org hasnt paid for >6 months 
         iff(is_gwc, first_payment_date, fpp.first_payment_or_deposit)::date as all_crediting_window_start_date,
         iff(is_gwc, first_ic_payment_date, fpp.ic_first_payment_or_deposit)::date as ic_crediting_window_start_date,
-        iff(is_gwc, first_non_ic_payment_date, fpp.non_ic_first_payment_or_deposit)::date as non_ic_crediting_window_start_date,
+        iff(is_gwc, first_non_ic_or_bc_payment_date, non_ic_or_bc_first_payment_or_deposit)::date as non_ic_bc_crediting_window_start_date,
 
         (se.standard_crediting_window_length_days + se.sf_crediting_window_exception_days) as st_window_length_days,
         (se.ic_crediting_window_length_days + se.sf_crediting_window_exception_days) as ic_window_length_days,
+
         dateadd(
             day,
             st_window_length_days,
@@ -164,10 +172,8 @@ window_working as (
         dateadd(
             day,
             st_window_length_days,
-            non_ic_crediting_window_start_date
-        ) as non_ic_crediting_window_end_date
-
-
+            non_ic_bc_crediting_window_start_date
+        ) as non_ic_bc_crediting_window_end_date
     from first_prod_payments as fpp
 
         left join salesforce_enrichment as se
@@ -197,22 +203,22 @@ final as (
         ic_window_length_days,
         all_crediting_window_start_date,
         ic_crediting_window_start_date,
-        non_ic_crediting_window_start_date,
+        non_ic_bc_crediting_window_start_date,
 
         case
             when (all_crediting_window_start_date < '2024-08-01' or ic_crediting_window_length_days = 0) then all_crediting_window_start_date -- the extended IC crediting window kicks in from 1st aug 2024
-            when ic_crediting_window_start_date < non_ic_crediting_window_start_date then ic_crediting_window_start_date
-            when ic_crediting_window_start_date > non_ic_crediting_window_start_date then non_ic_crediting_window_start_date
+            when ic_crediting_window_start_date < non_ic_bc_crediting_window_start_date then ic_crediting_window_start_date
+            when ic_crediting_window_start_date > non_ic_bc_crediting_window_start_date then non_ic_bc_crediting_window_start_date
             when ic_crediting_window_start_date is not null then ic_crediting_window_start_date
-            else non_ic_crediting_window_start_date
+            else non_ic_bc_crediting_window_start_date
         end as crediting_window_start,
 
         case
             when (all_crediting_window_start_date < '2024-08-01' or ic_crediting_window_length_days = 0) then all_crediting_window_end_date
             when
-                non_ic_crediting_window_start_date > ic_crediting_window_end_date or non_ic_crediting_window_start_date is null
+                non_ic_bc_crediting_window_start_date > ic_crediting_window_end_date or non_ic_bc_crediting_window_start_date is null
                 then ic_crediting_window_end_date
-            else non_ic_crediting_window_end_date
+            else non_ic_bc_crediting_window_end_date
         end as crediting_window_end,
         dateadd(day, -sf_crediting_window_exception_days, crediting_window_end) as crediting_window_end_original -- this is needed for revops flows
 

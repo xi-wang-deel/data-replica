@@ -47,8 +47,8 @@ PGGP,gp,payroll,,FALSE,FALSE
 GBR-O-C-Pension,gp,payroll,,FALSE,FALSE
 NOR-M-C-Liability payment report,gp,payroll,,FALSE,FALSE
 "PER-M-C-Process and payslips for Mandatory
- Explore
- Filter on "PER-M-C-Process and payslips for Mandatory"",gp,payroll,,FALSE,FALSE
+  Explore
+  Filter on PER-M-C-Process and payslips for Mandatory,gp,payroll,,FALSE,FALSE"
 BEL-O-C-Accidents at Work Insurance,gp,payroll,,FALSE,FALSE
 NLD-O-C- ruling request,gp,payroll,,FALSE,FALSE
 PRT-M-C-registration on social security,gp,payroll,,FALSE,FALSE
@@ -93,17 +93,17 @@ AUS-O-C-Tax liability payments to Inland,gp,payroll,,FALSE,FALSE
 MYS-O-C-Payment of LEVY for client,gp,payroll,,FALSE,FALSE
 NZL-O-C-Tax liability payments to Inland,gp,payroll,,FALSE,FALSE
 BGR-M-C-Registration of new EAs,gp,payroll,,FALSE,FALSE
-Deel HR + Engage,eng,hris,,FALSE,FALSE
+Deel HR + Engage,eng,hris,,TRUE,TRUE
 GP-T2,gp,payroll,,FALSE,FALSE
 PRT-O-C-Social Security registration proof,gp,payroll,,FALSE,FALSE
 HKG-O-C-MPF new member enrolment,gp,payroll,,FALSE,FALSE
 AUS-O-C-Payroll Tax lodgement,gp,payroll,,FALSE,FALSE
 URY-M-C-Process and payslips for Mandatory,gp,payroll,,FALSE,FALSE
-UK Payroll,gp,payroll,GP,FALSE,TRUE
+UK Payroll,gp,payroll,GP,TRUE,TRUE
 PTF,gp,payroll,GP,FALSE,TRUE
 IC-P,ic,contractor,PREMIUM,FALSE,TRUE
 Managed HR,gp,payroll,GP,FALSE,TRUE
-PAY-OB,gp,payroll,GP,FALSE,TRUE
+PAY-OB,gp,payroll,GP,FALSE,FALSE
 NLD-O-C-Taxation split payroll,gp,payroll,,FALSE,FALSE
 BGR-M-C-Sibmit Declaration Form 1,gp,payroll,,FALSE,FALSE
 NLD-O-C-Reimbursement request for maternity,gp,payroll,,FALSE,FALSE
@@ -147,3 +147,13 @@ U-PLT-FLT-LAPTOPS,it,deel_it,,FALSE,FALSE
 U-PLT-FLT-PHONES,it,deel_it,,FALSE,FALSE
 U-PLT-ENTRY,it,deel_it,,FALSE,FALSE
 GCS-3,,,CONSULTING,FALSE,TRUE
+DCP,ic,contractor,CONTRACTOR,FALSE,TRUE
+DCE,ic,contractor,CONTRACTOR,FALSE,TRUE
+RS,,,,FALSE,TRUE
+PSP,pysp,payroll,PAYSPACE,FALSE,TRUE
+PSP-AGLS,pysp,payroll,PAYSPACE,FALSE,FALSE
+PSP-CB,pysp,payroll,PAYSPACE,FALSE,FALSE
+PSP-CPR,pysp,payroll,PAYSPACE,FALSE,FALSE
+PSP-IMP,pysp,payroll,PAYSPACE,FALSE,TRUE
+US - Consular Support,,,OTHER,FALSE,FALSE
+Implementation_Fees_One_Time,,,,FALSE,TRUE
