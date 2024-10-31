@@ -7,7 +7,7 @@ view: derived_payroll_quality_by_cycle_v2 {
                      count(distinct contract_oid) as count_contracts,
                      count(distinct contract_oid)/ sum(count_contracts) OVER (partition by payroll_event_id ) as quality_pct
 
-              from ANALYTICS.dbt_payroll.rpt_payroll_quality_by_contract
+              from ANALYTICS.rpt_payroll.rpt_payroll_quality_by_contract
               where net_pay > 0 and net_pay is not null
               group by 1,2
               order by payroll_event_id
