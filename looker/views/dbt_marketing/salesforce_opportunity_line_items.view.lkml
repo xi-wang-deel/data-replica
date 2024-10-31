@@ -49,9 +49,8 @@ view: salesforce_opportunity_line_items {
     sql: ${TABLE}."FIRST_INVOICE_DATE" ;;
   }
 
-  dimension_group: qualified_meeting {
+  dimension_group: sales_qualified {
     view_label: "Pipeline Timing"
-    description: "Qualified meeting date, it is filled with sqo date if opp is sqo but missing qualified meeting date"
     type: time
     timeframes: [
       date,
@@ -61,7 +60,7 @@ view: salesforce_opportunity_line_items {
       quarter,
       year
     ]
-    sql: ${TABLE}."QUALIFIED_MEETING_DATE" ;;
+    sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
   }
 
   dimension_group: order_form_start {
@@ -321,15 +320,6 @@ view: salesforce_opportunity_line_items {
     ]
     description: "Count of closed won opportunities"
     drill_fields: [salesforce_opportunities.opportunity_name, salesforce_opportunities.opportunity_created_date, salesforce_opportunities.first_demo_date, salesforce_opportunities.sales_qualified_date, salesforce_opportunities.opportunity_close_date, salesforce_opportunities.stage_name, total_unit_price]
-  }
-
-  measure: num_qm {
-    label: "# QM"
-    type: count_distinct
-    sql: ${opportunity_id} ;;
-    filters: [qualified_meeting_date: "-NULL"
-    ]
-    description: "Count of qualified meeting opportunities"
   }
 
   measure: line_item_list_price {

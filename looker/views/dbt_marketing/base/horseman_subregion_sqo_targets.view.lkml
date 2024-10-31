@@ -61,7 +61,7 @@ view: horseman_subregion_sqo_targets {
   parameter: target_metric_selection {
     type: string
     allowed_value: {
-      label: "New Business QM vs SQO Target"
+      label: "New Business SQO vs SQO Target"
       value: "sqo"
     }
     allowed_value: {
@@ -83,10 +83,10 @@ view: horseman_subregion_sqo_targets {
 
   measure: sqo_metric {
     group_label: "SQO"
-    label: "# QM"
+    label: "# SQO"
     type: number
-    sql: case when ${has_product} then ${salesforce_opportunity_line_items.num_qm}
-      else ${salesforce_opportunities.num_qualified_meeting_opportunities} end ;;
+    sql: case when ${has_product} then ${salesforce_opportunity_line_items.num_sqo}
+      else ${salesforce_opportunities.num_sales_qualified_opportunities} end ;;
   }
 
   measure: mrr_metric {
