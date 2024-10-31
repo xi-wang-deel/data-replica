@@ -98,6 +98,7 @@ include: "../views/dbt_payments/payment_requests_joined.view.lkml"
 include: "../views/dbt_payments/payout_packages.view.lkml"
 include: "../views/dbt_payments/share_authorizations.view.lkml"
 include: "../views/dbt_payments/wallets.view.lkml"
+include: "../views/dbt_payments/wallet_transactions.view.lkml"
 include: "../views/dbt_payments/withdrawal_notifications.view.lkml"
 
 
@@ -2160,12 +2161,23 @@ explore: client_wallets {
 
   join: fact_invoices {
     view_label: "Client Paid Invoices"
-    sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_invoices.recipient_legal_entity_id}
+    sql_on: ${client_wallets.legal_entity_id} = ${fact_invoices.recipient_legal_entity_id}
       and ${fact_invoices.status} = 'paid' and ${fact_invoices.is_parent_invoice} = false
       and ${fact_invoices.type} != 'CREDIT_NOTE';;
     fields: [
       fact_invoices.invoice_id,
-      fact_invoices.paid_date
+      fact_invoices.paid_date,
+      fact_invoices.paid_week,
+      fact_invoices.paid_month,
+      fact_invoices.money_received_date,
+      fact_invoices.money_received_week,
+      fact_invoices.money_received_month,
+      fact_invoices.amount_usd,
+      fact_invoices.payment_method,
+      fact_invoices.beneficiary_details,
+      fact_invoices.amount_usd,
+      fact_invoices.recipient_legal_entity_id,
+      fact_invoices.type
     ]
     relationship: one_to_many
   }
@@ -2236,7 +2248,8 @@ explore: client_wallets {
       dim_profile.company_type,
       dim_profile.country,
       dim_profile.tax_residence_country,
-      dim_profile.count_distinct]
+      dim_profile.count_distinct,
+      dim_profile.email]
     relationship: one_to_one
   }
 }
@@ -2273,7 +2286,8 @@ explore: contractor_wallets {
     fields: [
       dim_profile.company_type,
       dim_profile.country,
-      dim_profile.tax_residence_country]
+      dim_profile.tax_residence_country,
+      dim_profile.email]
     relationship: one_to_one
   }
 
@@ -2315,6 +2329,12 @@ explore: contractor_wallets {
       dim_organization.csm,
       dim_organization.csm_email]
     relationship: many_to_one
+  }
+
+  join: wallet_transactions {
+    view_label: "Contractor Wallet Transactions"
+    sql_on: ${contractor_wallets.wallet_id} = ${wallet_transactions.wallet_id} ;;
+    relationship: one_to_many
   }
 }
 

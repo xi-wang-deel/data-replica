@@ -1,0 +1,137 @@
+view: wallet_transactions {
+  sql_table_name:
+    -- if dev -- dev_analytics.payments.wallet_transactions
+    -- if prod -- analytics.payments.wallet_transactions
+    ;;
+
+  ##################
+  #---VIEW ADMIN---#
+  ##################
+
+  ## Owner: Marc Ballbé
+  ## Created date: 2024-10-30
+  ## Updated date: 2024-10-30
+  ## Description: Transactions table for wallets for both pay_in and pay_out of contractors
+
+  ############
+  #---SETS---#
+  ############
+
+  ##################
+  #---DIMENSIONS---#
+  ##################
+
+  dimension: transaction_id {
+    primary_key: yes
+    type: string
+    description: "Reference to the transaction this transaction belongs to"
+    sql: ${TABLE}.transaction_id ;;
+  }
+
+  dimension: wallet_id {
+    type: string
+    description: "Wallet ID"
+    sql: ${TABLE}.wallet_id ;;
+  }
+
+  dimension: profile_id {
+    type: number
+    description: "Contractor's Profile ID"
+    sql: ${TABLE}.profile_id ;;
+  }
+
+  dimension: transaction_type {
+    type: string
+    description: "Wallet transaction type. 'pay-in' for money coming into the wallet and 'pay-out' for money going out of the wallet"
+    sql: ${TABLE}.transaction_type ;;
+  }
+
+  dimension: currency {
+    type: string
+    description: "Currency code of the transfer. It is registered in three letters format"
+    sql: ${TABLE}.currency ;;
+  }
+
+  dimension: status {
+    type: string
+    description: "Status of the wallet transaction"
+    sql: ${TABLE}.status ;;
+  }
+
+  dimension: amount {
+    type: number
+    description: "Transaction amonunt in the currency specified by the 'currency' dimension"
+    sql: ${TABLE}.amount ;;
+  }
+
+  dimension: amount_usd {
+    type: number
+    description: "Transaction amonunt in USD"
+    sql: ${TABLE}.amount_usd ;;
+  }
+
+  dimension_group: created {
+    type: time
+    description: "Time when the wallet transaction was created"
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.created_at ;;
+  }
+
+  ##################
+  #--- MEASURES ---#
+  ##################
+
+
+  measure: count_transactions {
+    type: count_distinct
+    description: "Count of all distinct Transaction IDs"
+    sql: ${transaction_id}  ;;
+    value_format_name: decimal_0
+  }
+
+  measure: count_pay_in_transactions {
+    type: count_distinct
+    description: "Count of distinct pay in Transaction IDs"
+    sql: ${transaction_id}  ;;
+    filters: [transaction_type: "pay_in"]
+    value_format_name: decimal_0
+  }
+
+  measure: count_pay_out_transactions {
+    type: count_distinct
+    description: "Count of distinct pay in Transaction IDs"
+    sql: ${transaction_id}  ;;
+    filters: [transaction_type: "pay_out"]
+    value_format_name: decimal_0
+  }
+
+  measure: sum_amount_usd {
+    type: sum
+    description: "Sum of all transaction amounts in USD in absolute value"
+    sql: abs(${amount_usd})  ;;
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_pay_in_amount_usd {
+    type: sum
+    description: "Sum of pay in transaction amounts in USD"
+    sql: ${amount_usd}  ;;
+    filters: [transaction_type: "pay_in"]
+    value_format_name: currency_value_format
+  }
+
+  measure: sum_pay_out_amount_usd {
+    type: sum
+    description: "Sum of pay out transaction amounts in USD"
+    sql: ${amount_usd}  ;;
+    filters: [transaction_type: "pay_out"]
+    value_format_name: currency_value_format
+  }
+}
