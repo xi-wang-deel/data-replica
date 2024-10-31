@@ -336,11 +336,41 @@ sources:
 
 
 ### Where do we get alerted to test failures?
+
+#### Default Slack Channel for All Test Failures
 We have set up Slack alerting for dbt test failures, providing a convenient way to stay informed about data quality issues. This ensures that the right teams are promptly alerted to any test failures, enabling quick resolution and efficient debugging.
 
 With this functionality, we output messaging to the [#data-pipeline-error-alerts](https://letsdeel.slack.com/archives/C06BXR86VJ7) channel in Slack. We have an internal On-Call Schedule that dedicates Analytics Engineers to coverage of the channel for a dedicated period. You can refer [here](https://docs.google.com/document/d/1GTLvFEx-prymYkuUtSZDWG0tsN8Hpcnf8RKMK2ig3JU/edit) for more context to this system.
 
 <img width="974" alt="Screenshot 2024-03-14 at 7 35 18 AM" src="https://github.com/letsdeel/data/assets/102390158/5da8e353-e29c-4d9c-86a3-73472d6ed459">
+
+#### Setting-up Custom Slack Channels for Test Warnings
+We have the capability to re-route DBT Tests to custom Slack channels if their severity is set to _warn_. This configuration can be set-up under the `meta` parameter at model-level as follows: 
+
+```
+{{ config(
+    severity = 'warn',
+    meta = {'slack_channel_id': 'C07K2U9SP2N'}
+) }}
+```
+
+This can also be set-up within the model YML as follows: 
+
+```
+- name: contract_id
+  description: |
+    {{ doc("stg_deel_public__contract__contract_id") }}
+  data_tests:
+    - unique:
+        error_if: '>=100'
+        meta: {'slack_channel_id': 'C07K2U9SP2N'}
+```
+
+These alerts will then be sent to the specified Slack channel **only if they are warnings**, not errors. All error messages will be sent to the [#data-pipeline-error-alerts](https://letsdeel.slack.com/archives/C06BXR86VJ7) channel.
+
+In the last example given, the `error_if` configuration ensures that if there are less than 100 violating results, the test will only return a warning, in which case the message will be sent to the specified Slack channel.
+If there are 100 or more violating results, the test will return an error, and the message will be sent to _#data-pipeline-error-alerts_. 
+
 
 ## Custom CI Impact Analysis
 Testing is a critical part of the development process, especially when dealing with key metrics that are widely used across the company. These metrics must be thoroughly validated and reviewed before any code changes are merged into production to ensure data consistency and accuracy. To streamline this process, we’ve implemented a CI testing system that automates the comparison of aggregate metrics between the production and PR databases. This allows us to catch discrepancies early by flagging any misalignments prior to merging code changes.
