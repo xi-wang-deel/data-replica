@@ -37,5 +37,17 @@ True if the country is in the European Union
 {% enddocs %}
 
 {% docs int_country__region_tier %}
-True if the country is in the European Union
+Tier of the region
+{% enddocs %}
+
+{% docs int_country__payroll_region %}
+Region the country is in, as defined by the Payroll Ops team
+{% enddocs %}
+
+{% docs int_country__payroll_subregion %}
+Subregion the country is in, as defined by the Payroll Ops team
+{% enddocs %}
+
+{% docs int_country__payroll_region_tier %}
+Tier of the region, defined by Payroll Ops team
 {% enddocs %}

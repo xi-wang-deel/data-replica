@@ -25,7 +25,10 @@ with final as (
         rating,
         zendesk_employee_country,
         is_european_union,
-        region_tier
+        region_tier,
+        payroll_region,
+        payroll_subregion,
+        payroll_region_tier
     from {{ ref('int_country') }}
 )
 

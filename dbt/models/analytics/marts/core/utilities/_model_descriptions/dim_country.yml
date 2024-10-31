@@ -49,3 +49,15 @@ models:
       - name: region_tier
         description: |
           {{ doc("int_country__region_tier") }}
+
+      - name: payroll_region
+        description: |
+          {{ doc("int_country__payroll_region") }}
+
+      - name: payroll_subregion
+        description: |
+          {{ doc("int_country__payroll_subregion") }}
+
+      - name: payroll_region_tier
+        description: |
+          {{ doc("int_country__payroll_region_tier") }}
