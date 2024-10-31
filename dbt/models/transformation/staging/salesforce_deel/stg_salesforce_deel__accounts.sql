@@ -30,6 +30,7 @@ with final as (
         name as account_name,
         website as account_website,
         cs_customer_tier_c as cs_customer_tier,
+        country_iso_code_c as account_country_iso_code,
         billing_country as account_billing_country_name,
         company_hq_c as account_company_hq_country_name,
         type as account_type,

@@ -64,6 +64,10 @@ Channel associated with the partner account
 The name of the account's billing country
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__account_country_iso_code %}
+The ISO alpha-2 country code of the account
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__partner_type %}
 The type of partner associated with the account:
 - Perk

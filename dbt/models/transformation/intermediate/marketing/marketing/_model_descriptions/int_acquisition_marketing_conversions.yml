@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: int_acquisition_marketing_conversions
+    config:
+      group: marketing
+    description: |
+
+      This model stores conversions from acquisition marketing efforts at the product level. 
+      It is designed to be used in;
+        acquisition_marketing_performance_by_product dataset to calculate ROI by product dimension
+        acquisition_marketing_performance dataset to calculate ROI total
+
+    columns:
+      - name: date_campaign_country_product_id
+        data_tests:
+          - unique
+          - not_null

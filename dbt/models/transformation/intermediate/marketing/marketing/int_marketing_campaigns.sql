@@ -23,6 +23,11 @@ marketing_programs as (
     from {{ ref('marketing_program_mapping') }}
 ),
 
+manual_inputs as (
+    select distinct platform_source
+    from {{ ref('stg_paid_platforms__paid_platforms_manual_inputs') }}
+),
+
 -- Sendgrid& Hubspot emails for prospects
 email_campaigns as (
     select
@@ -191,12 +196,18 @@ final as (
         coalesce(bu.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(bu.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
         coalesce(mp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
-        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team
+        coalesce(mp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
+        iff(
+            mp.has_utm_content = true
+            or mi.platform_source is not null, 1, 0
+        ) as has_utm_content
     from with_campaign_params as wcp
         left join business_units as bu
             on wcp.campaign_category = bu.domain_product_name
         left join marketing_programs as mp
             on wcp.marketing_program_unique_key = mp.marketing_program_unique_key
+        left join manual_inputs as mi
+            on wcp.utm_source = mi.platform_source
 )
 
 select * from final

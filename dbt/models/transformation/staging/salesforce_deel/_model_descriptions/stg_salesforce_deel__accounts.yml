@@ -55,6 +55,10 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_website") }}
 
+      - name: account_country_iso_code
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_country_iso_code") }}
+
       - name: account_billing_country_name
         description: |
           {{ doc("stg_salesforce_deel_accounts__account_billing_country_name") }}

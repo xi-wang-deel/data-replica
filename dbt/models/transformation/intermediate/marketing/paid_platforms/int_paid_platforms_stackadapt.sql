@@ -29,18 +29,29 @@ final as (
             when sd.campaign_type = 'NativeCampaign' then 'native-ads'
         end as platform_medium,
         'paid' as budget_team,
-        sd.num_clicks,
-        sd.num_impressions,
-        sd.cost,
+        sum(sd.num_clicks) as num_clicks,
+        sum(sd.num_impressions) as num_impressions,
+        sum(sd.cost) as cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
         null as num_platform_calculate_conversions,
         null as num_platform_video_views,
-        null as num_platform_video_views_75
+        null as num_platform_video_views_75,
+        null as num_attendees,
+        null as num_events,
+        {{ dbt_utils.generate_surrogate_key(['traffic_date',
+                                    'platform_source',
+                                    'platform_medium',
+                                    'campaign_join_key',
+                                    'ad_name',
+                                    'iso_country_code_2'
+                                    ]
+                                      ) }} as date_campaign_country_id
     from
         stats_delivery as sd
         left join campaign as c
             on sd.campaign_id = c.campaign_id
+    group by all
 )
 
 select * from final

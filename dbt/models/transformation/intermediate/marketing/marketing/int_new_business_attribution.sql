@@ -1,23 +1,40 @@
 -- int_new_business_attribution
 
-
 {{ config(
    schema = 'marketing',
-   materialized = 'view',
+   materialized = 'table',
    tags = ['salesforce']
 ) }}
 
-
 -- Import Salesforce models
 with opportunities as (
-    select *
-    from {{ ref('int_salesforce_opportunities') }}
+    select
+        *,
+        iff(
+            qualifying_source_category
+            in ('Inbound Marketing Direct', 'Inbound Product'), 1, 0
+        ) as is_marketing_direct,
+        iff(
+            qualifying_source_category
+            in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo'), 1, 0
+        ) as is_marketing_influenced,
+        iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
+        iff(opportunity_won_date is not null, 1, 0) as closed_won
+    from {{ ref('int_salesforce_opportunities') }} -- TO DO: update with int_salesforce_opportunity_type_gtm model and opportunity_type_gtm field
     where opportunity_type = 'New Business'
 ),
 
 
 opportunity_line_items as (
-    select * from {{ ref('int_salesforce_opportunity_line_items') }}
+    select
+        opportunity_id,
+        business_unit,
+        primary_product_code,
+        count(primary_product_code) over (partition by opportunity_id) as opportunity_num_items,
+        sum(expected_mrr) as expected_mrr,
+        sum(expected_mrr * 12) as expected_arr
+    from {{ ref('int_salesforce_opportunity_line_items') }}
+    group by 1, 2, 3
 ),
 
 
@@ -26,8 +43,26 @@ accounts as (
 ),
 
 
+account_owner as (
+    select
+        user_id,
+        sub_region,
+        segment
+    from {{ ref('stg_salesforce_deel__users') }}
+),
+
+
 contacts as (
     select * from {{ ref('stg_salesforce_deel__contacts') }}
+),
+
+
+-- Contact Roles is used to identify all contacts linked to an opportunity
+opportunity_contact_roles as (
+    select distinct
+        opportunity_id,
+        contact_id
+    from {{ ref('stg_salesforce_deel__opportunity_contact_roles') }}
 ),
 
 
@@ -38,108 +73,123 @@ touchpoints as (
 ),
 
 
-account_opportunities as (
+touchpoints_with_opportunity_id as (
     select
-        o.account_id,
-        oli.business_unit,
-        oli.primary_product_code,
-        count(*) over (partition by o.account_id) as num_line_items,
-        1 / iff(num_line_items = 0, 1, num_line_items) as product_account_multiplier,
-        max(case when o.sales_qualified_date is not null then 1 else 0 end) as accounts_sales_qualified,
-        max(case when o.closed_won_date is not null then 1 else 0 end) as accounts_closed_won,
-        min(o.sales_qualified_date) as first_sales_qualified_date,
-        sum(oli.expected_mrr * 12) as pipeline_arr_generated,
-        sum(o.sqo_closed_won_ratio_last_month * oli.expected_mrr * 12) as estimated_arr_forecast,
-        sum(iff(o.stage_name = 'Closed Won', oli.expected_mrr * 12, 0)) as closed_won_arr
+        t.*,
+        ocr.opportunity_id
     from
-        opportunities as o
-        left join opportunity_line_items as oli
-            on o.opportunity_id = oli.opportunity_id
-    group by 1, 2, 3
+        touchpoints as t
+        left join opportunity_contact_roles as ocr
+            on t.contact_id = ocr.contact_id
 ),
 
 
--- Pick out opportunity fields
 account_conversions as (
     select
         a.account_id,
+        a.account_country_iso_code,
+        ao.sub_region as account_owner_sub_region,
+        ao.segment as account_owner_segment,
         max(iff(c.marketing_qualified_at is not null, 1, 0)) as accounts_marketing_qualified,
         max(iff(c.first_demo_occurred_date is not null, 1, 0)) as accounts_demo_occurred,
         max(iff(c.sales_ready_date is not null, 1, 0)) as accounts_sales_ready,
-        max(iff(c.sales_working_at is not null, 1, 0)) as accounts_sales_working,
-        max(o.opportunity_created_at) as last_new_business_opportunity_created_at,
-        max(coalesce(o.opportunity_created_at::date, current_date)) as attribution_window_end_date
+        max(iff(c.sales_working_at is not null, 1, 0)) as accounts_sales_working
     from
         accounts as a
         left join contacts as c
             on a.account_id = c.account_id
-        left join opportunities as o
-            on a.account_id = o.account_id
-    group by 1
+        left join account_owner as ao
+            on a.account_owner_id = ao.user_id
+    group by 1, 2, 3, 4
 ),
 
 
--- Join touchpoints to conversion metrics
-touchpoints_accounts as (
+-- Join touchpoints to opportunities
+touchpoints_opportunities as (
     select
-        t.* exclude (account_id),
-        ac.*,
-        count(*) over (partition by ac.account_id) as num_touches
+        o.opportunity_id,
+        o.account_id,
+        o.opportunity_created_at,
+        o.qualifying_source_category,
+        o.is_marketing_direct,
+        o.is_marketing_influenced,
+        o.sales_qualified_date,
+        o.sales_qualified,
+        o.closed_won,
+        o.sqo_closed_won_ratio_last_month,
+        o.stage_name,
+        o.opportunity_owner_sub_region,
+        o.opportunity_owner_segment,
+        twoi.* exclude (account_id, opportunity_id),
+        coalesce(count(twoi.touchpoint_id) over (partition by twoi.opportunity_id), 1) as opportunity_num_touches
     from
-        account_conversions as ac
-        left join touchpoints as t
+        opportunities as o
+        left join touchpoints_with_opportunity_id as twoi
             on
-                ac.account_id = t.account_id
-                and t.touched_at::date between ac.attribution_window_end_date - interval '90 days'
-                and ac.attribution_window_end_date
+                o.opportunity_id = twoi.opportunity_id
+                and twoi.touched_at::date between dateadd('days', -90, o.opportunity_created_at) and o.opportunity_created_at::date
 ),
 
 
 touchpoints_conversions as (
     select
         -- IDs
-        ta.touchpoint_id,
-        ta.account_id,
-        ta.salesforce_campaign_id,
+        top.touchpoint_id,
+        top.account_id,
+        top.salesforce_campaign_id,
+        top.opportunity_id,
 
 
         -- Strings
-        ta.utm_medium,
-        ta.utm_source,
-        ta.utm_campaign,
-        ta.utm_content,
-        ta.utm_term,
-        ta.utm_place,
-        ta.salesforce_campaign_name,
-        ta.touchpoint_source,
-        coalesce(ao.business_unit, 'no_products') as business_unit,
-        coalesce(ao.primary_product_code, 'no_products') as primary_product_code,
+        ac.account_country_iso_code,
+        top.utm_medium,
+        top.utm_source,
+        top.utm_campaign,
+        top.utm_content,
+        top.utm_term,
+        top.utm_place,
+        top.salesforce_campaign_name,
+        top.touchpoint_source,
+        top.qualifying_source_category,
+        coalesce(oli.business_unit, 'no_business_unit_attributed') as business_unit,
+        coalesce(oli.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        coalesce(ac.account_owner_sub_region, 'no_account_owner_sub_region_attributed') as account_owner_sub_region,
+        coalesce(ac.account_owner_segment, 'no_account_owner_segment_attributed') as account_owner_segment,
+        coalesce(top.opportunity_owner_sub_region, 'no_opportunity_owner_sub_region_attributed') as opportunity_owner_sub_region,
+        coalesce(top.opportunity_owner_segment, 'no_opportunity_owner_segment_attributed') as opportunity_owner_segment,
 
 
         -- Numerics
-        ta.accounts_marketing_qualified,
-        ta.accounts_demo_occurred,
-        ta.accounts_sales_ready,
-        ta.accounts_sales_working,
-        ao.accounts_sales_qualified,
-        ao.accounts_closed_won,
-        ao.pipeline_arr_generated,
-        ao.estimated_arr_forecast,
-        ao.closed_won_arr,
-        1 / coalesce(ta.num_touches, 1) as account_multiplier,
-        ao.product_account_multiplier,
+        ac.accounts_marketing_qualified,
+        ac.accounts_demo_occurred,
+        ac.accounts_sales_ready,
+        ac.accounts_sales_working,
+        top.is_marketing_direct,
+        top.is_marketing_influenced,
+        top.sales_qualified,
+        top.closed_won,
+        oli.expected_arr as pipeline_arr_generated,
+        oli.expected_mrr as pipeline_mrr_generated,
+        top.sqo_closed_won_ratio_last_month * oli.expected_arr as estimated_arr_forecast,
+        iff(top.stage_name = 'Closed Won', oli.expected_arr, 0) as closed_won_arr,
+        1 / iff(oli.opportunity_num_items = 0, 1, oli.opportunity_num_items) as product_opportunity_multiplier,
+        1 / iff(top.opportunity_num_touches = 0, 1, top.opportunity_num_touches) as opportunity_multiplier,
+        -- account gets the touches of all its Opps!
+        coalesce(count(top.touchpoint_id) over (partition by top.account_id), 1) as account_num_touches,
+        1 / iff(account_num_touches = 0, 1, account_num_touches) as account_multiplier,
 
 
         -- Timestamps
-        ta.touched_at,
-        ta.last_new_business_opportunity_created_at,
-        ao.first_sales_qualified_date
+        top.touched_at,
+        top.sales_qualified_date
 
 
     from
-        touchpoints_accounts as ta
-        left join account_opportunities as ao
-            on ta.account_id = ao.account_id
+        touchpoints_opportunities as top
+        left join opportunity_line_items as oli
+            on top.opportunity_id = oli.opportunity_id
+        left join account_conversions as ac
+            on top.account_id = ac.account_id
 ),
 
 
@@ -148,6 +198,7 @@ final as (
        {{ dbt_utils.generate_surrogate_key([
            'touchpoint_id',
            'account_id',
+           'opportunity_id',
            'business_unit',
            'primary_product_code'
            ]

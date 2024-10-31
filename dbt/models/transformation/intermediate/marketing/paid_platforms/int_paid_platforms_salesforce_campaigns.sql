@@ -6,40 +6,78 @@
     tags = ['salesforce']
   ) }}
 
+{% set campaign_structure = {
+    'medium': 1,
+    'source': 2,
+    'campaign': 3
+} %}
+
 with campaign_stats as (
-    select * from {{ ref('stg_salesforce_deel__campaigns') }}
+    select
+        *,
+        iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 1), null) as medium,
+        iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 2), null) as source,
+        iff(contains(utm_campaign, ':'), split_part(utm_campaign, ':', 3), null) as campaign,
+        split_part(campaign, '_', 1) as region,
+        split_part(split_part(campaign, '-', 3), '_', 1) as country
+    from {{ ref('stg_salesforce_deel__campaigns') }}
     where
         utm_campaign is not null
         and start_date is not null
         and campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar')
 ),
 
+campaign_members as (
+    select * from {{ ref('stg_salesforce_deel__campaign_members') }}
+),
+
+aggregated as (
+    select
+        cs.start_date as traffic_date,
+        cs.campaign_name,
+        cs.campaign_name as campaign_join_key,
+        cs.source as platform_source,
+        cs.medium as platform_medium,
+        upper(cs.country) as iso_country_code_2,
+        coalesce(sum(cs.cost), 0) as cost,
+        count(cm.campaign_member_id) as num_attendees,
+        count(distinct cs.campaign_id) as num_events
+    from campaign_stats as cs
+        left join campaign_members as cm on cs.campaign_id = cm.campaign_id
+    group by all
+),
+
 final as (
     select
-        start_date as traffic_date,
-        null as iso_country_code_2,
+        traffic_date,
+        iso_country_code_2,
         null as ad_id,
         null as ad_name,
         null as campaign_id,
         campaign_name,
-        campaign_name as campaign_join_key,
-        'na' as platform_source, -- TO DO: platform_source value must be defined
-        'na' as platform_medium, -- TO DO: platform_medium value must be defined
-        case
-            when
-                split_part(campaign_name, '_', 4) in ('tshowsponsorship', 'tshowattendance', 'tshowsponsorship', 'event', 'hostedevent', 'webinar')
-                then 'event'
-            when split_part(campaign_name, '_', 4) in ('mngmtevents', 'strongoak', 'intevent', 'intwebinar') then 'international'
-        end as budget_team,
+        campaign_join_key,
+        platform_source,
+        platform_medium,
         null as num_clicks,
         null as num_impressions,
-        coalesce(cost, 0) as cost,
+        null as budget_team,
+        cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
         null as num_platform_calculate_conversions,
         null as num_platform_video_views,
-        null as num_platform_video_views_75
-    from campaign_stats
+        null as num_platform_video_views_75,
+        num_attendees,
+        num_events,
+        {{ dbt_utils.generate_surrogate_key(['traffic_date',
+                                    'platform_source',
+                                    'platform_medium',
+                                    'campaign_join_key',
+                                    'ad_name',
+                                    'iso_country_code_2'
+                                    ]
+                                      ) }} as date_campaign_country_id
+    from aggregated
 )
 
 select * from final

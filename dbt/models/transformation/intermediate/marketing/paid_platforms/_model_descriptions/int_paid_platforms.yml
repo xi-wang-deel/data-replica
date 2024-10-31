@@ -5,7 +5,6 @@ models:
     config:
       group: marketing
     description: |
-      Data Owner: Petter Premberg
 
       This model unions platform data on a granularity of date, source, medium, campaign join key (name or ID), ad name 
       and country 

@@ -30,17 +30,28 @@ final as (
         'peoplemanagingpeople' as platform_source,
         'paid-listicle' as platform_medium,
         'paid' as budget_team,
-        l.num_clicks,
-        l.num_impressions,
-        l.cost,
+        sum(l.num_clicks) as num_clicks,
+        sum(l.num_impressions) as num_impressions,
+        sum(l.cost) as cost,
         null as num_platform_engagements,
         null as num_platform_form_submissions,
         null as num_platform_calculate_conversions,
         null as num_platform_video_views,
-        null as num_platform_video_views_75
+        null as num_platform_video_views_75,
+        null as num_attendees,
+        null as num_events,
+        {{ dbt_utils.generate_surrogate_key(['traffic_date',
+                                    'platform_source',
+                                    'platform_medium',
+                                    'campaign_join_key',
+                                    'ad_name',
+                                    'iso_country_code_2'
+                                    ]
+                                      ) }} as date_campaign_country_id
     from listicle_stats as l
         left join campaign_mapping as c
             on l.listicle_name = c.listicle_name
+    group by all
 )
 
 select * from final

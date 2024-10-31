@@ -22,15 +22,28 @@ final as (
         'tiktok' as platform_source,
         'paid-social' as platform_medium,
         'paid' as budget_team,
-        num_clicks,
-        num_impressions,
-        cost,
-        num_platform_engagements,
+        sum(num_clicks) as num_clicks,
+        sum(num_impressions) as num_impressions,
+        sum(cost) as cost,
+        sum(num_platform_engagements) as num_platform_engagements,
         null as num_platform_form_submissions,
         null as num_platform_calculate_conversions,
-        num_platform_video_views,
-        num_platform_video_views_75
+        sum(num_platform_video_views) as num_platform_video_views,
+        sum(num_platform_video_views_75) as num_platform_video_views_75,
+        null as num_attendees,
+        null as num_events,
+        {{ dbt_utils.generate_surrogate_key(['traffic_date',
+                                    'platform_source',
+                                    'platform_medium',
+                                    'campaign_join_key',
+                                    'campaign_id',
+                                    'ad_name',
+                                    'ad_id',
+                                    'iso_country_code_2'
+                                    ]
+                                      ) }} as date_campaign_country_id
     from campaign_stats
+    group by all
 )
 
 select * from final

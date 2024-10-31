@@ -7,7 +7,7 @@
   ) }}
 
 with bing as (
-    select * exclude date_campaign_country_id from {{ ref('int_paid_platforms_bing') }}
+    select * from {{ ref('int_paid_platforms_bing') }}
 ),
 
 bench as (
@@ -104,7 +104,9 @@ aggregated as (
         sum(num_platform_form_submissions) as num_platform_form_submissions,
         sum(num_platform_calculate_conversions) as num_platform_calculate_conversions,
         sum(num_platform_video_views) as num_platform_video_views,
-        sum(num_platform_video_views_75) as num_platform_video_views_75
+        sum(num_platform_video_views_75) as num_platform_video_views_75,
+        sum(num_attendees) as num_attendees,
+        sum(num_events) as num_events
     from unioned
     group by all
 ),

@@ -211,7 +211,19 @@ final as (
         sum(num_platform_form_submissions) as num_platform_form_submissions,
         sum(num_platform_calculate_conversions) as num_platform_calculate_conversions,
         sum(num_platform_video_views) as num_platform_video_views,
-        sum(num_platform_video_views_75) as num_platform_video_views_75
+        sum(num_platform_video_views_75) as num_platform_video_views_75,
+        null as num_attendees,
+        null as num_events,
+        {{ dbt_utils.generate_surrogate_key(['traffic_date',
+                                    'platform_source',
+                                    'platform_medium',
+                                    'campaign_join_key',
+                                    'campaign_id',
+                                    'ad_name',
+                                    'ad_id',
+                                    'iso_country_code_2'
+                                    ]
+                                      ) }} as date_campaign_country_id
     from unioned
     group by all
 )
