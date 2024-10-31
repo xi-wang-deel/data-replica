@@ -2,15 +2,13 @@ from bs4 import BeautifulSoup
 import json
 import logging
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import execute_query
 
 from airflow.models import Variable
 
 log = logging.getLogger("airflow.task")
 
 SOP_QUERY = """
-use role TRANSFORMER;
-use warehouse TRANSFORMING;
 with page_tags as (
     select
         pt.page_id,
@@ -35,6 +33,8 @@ left join page_tags as pt
 where
     (pt.tags_list ilike '%knowledge base, sop%' or pt.tags_list ilike '%sop kb%');
 """
+role = "TRANSFORMER"
+warehouse = "TRANSFORMING"
 
 
 def element_to_jsonl_with_text(element, page_id, element_id, parent_id):
@@ -69,23 +69,6 @@ def element_to_jsonl_with_text(element, page_id, element_id, parent_id):
     return jsonl_lines
 
 
-def get_json_from_snowflake():
-    """
-    Executes a Snowflake SQL query and returns the results in the specified format.
-    """
-    with snowflake_connection() as con:
-        cursor = con.cursor()
-        cursor.execute(SOP_QUERY.split(";")[0])
-        cursor.execute(SOP_QUERY.split(";")[1])
-        results = cursor.execute(SOP_QUERY.split(";")[2])
-        rows = results.fetchall()
-        # Get column names from the cursor description
-        column_names = [desc[0] for desc in results.description]
-        # Create a list of dictionaries
-        result_list = [dict(zip(column_names, row)) for row in rows]
-        return result_list
-
-
 def convert_html_to_json_with_relationship():
     """
     Converts the HTML code to a JSON structure with parent-child relationships.
@@ -94,7 +77,7 @@ def convert_html_to_json_with_relationship():
     file_name = "wiki_sop.json"
     bucket_name = Variable.get("s3_bucket", None)
 
-    sf_table = get_json_from_snowflake()
+    sf_table = execute_query(query=SOP_QUERY, role=role, warehouse=warehouse, returns_results=True)
     element_list = []
     for row in sf_table:
         page_id = row["PAGE_ID"]

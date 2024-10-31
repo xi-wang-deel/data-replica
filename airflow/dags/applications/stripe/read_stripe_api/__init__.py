@@ -4,7 +4,7 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import execute_query
 from deel_custom_packages.operators.stripe import StripeOperator
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -27,9 +27,7 @@ raw_db = os.getenv("SNOWFLAKE_RAW_DB", "RAW")
 def stage_data(ti):
     sql_query = ti.xcom_pull(task_ids="fetch_endpoints", key="return_value")
     sql_queries = sql_query.split(";")
-    with snowflake_connection() as con:
-        for q in sql_queries:
-            con.cursor().execute(q)
+    execute_query(query=sql_queries)
 
 
 dag = DAG(

@@ -7,7 +7,7 @@ from airflow.decorators import dag, task
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
 from deel_custom_packages.utils.os_utils import get_current_folder_name
-from deel_custom_packages.utils.snowflake_utils import snowflake_connection
+from deel_custom_packages.utils.snowflake_utils import get_last_updated_at
 from deel_custom_packages.utils.aws_utils import S3Interface, prep_copy_file, Secrets
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.airflow_utils import is_prod
@@ -30,12 +30,13 @@ def audit_logs():
     @task
     def get_last_target_date() -> str:
         raw_db = os.getenv("SNOWFLAKE_RAW_DB")
-        query = (
-            f"select ifnull(max(captured_at), '2021-12-31') "
-            f"from {raw_db}.public.audit_cdc"
+        date = get_last_updated_at(
+            database=raw_db,
+            schema_name="public",
+            table_name="audit_cdc",
+            date_col="captured_at",
+            default="2021-12-31",
         )
-        with snowflake_connection() as con:
-            date = con.cursor().execute(query).fetchone()[0]
 
         logging.info(f"Getting audit data from {date}")
         return str(date)
