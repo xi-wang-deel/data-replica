@@ -55,6 +55,12 @@ view: cs_engagement {
     description: "The engagement status of the organization in the reporting date."
   }
 
+  dimension: saas_primary_product_codes_m0 {
+    type: string
+    sql: ${TABLE}.saas_primary_product_codes_m0 ;;
+    description: "List of all the primary product codes that are generating revenue for the organization in the month of the reporting date."
+  }
+
   dimension: csm_engagement_framework_status {
     type: string
     sql: ${TABLE}.csm_engagement_framework_status ;;
@@ -157,6 +163,12 @@ view: cs_engagement {
     hidden: yes
     sql: ${TABLE}.is_year_last_day_or_now ;;
     description: "Indicates if it's the last day of the year or the current date."
+  }
+
+  dimension: is_almost_disengaged {
+    type: yesno
+    sql: ${TABLE}.is_almost_disengaged ;;
+    description: "Defines if the organization is at risk of being classified as Disengaged. Doesn't have a slack channel and is 7 days away from having a full engagement window with no activity."
   }
 
   dimension: is_disengaged {
