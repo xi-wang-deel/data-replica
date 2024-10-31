@@ -20,9 +20,10 @@ Demo Video 🎦: [run_dbt_checks Demo Video](https://drive.google.com/file/d/1lg
 | dbt_deprecation_test.py    | active  | error   |
 | dbt_docs_test.py           | active  | error   |
 | dbt_structure_check.py     | active  | error   |
+| dbt_syntax_check.py        | active  | error   |
+| dbt_yml_check.py           | active  | error   |
 | dbt_model_reference_test.py| active  | warning |
-| dbt_syntax_check.py        | active  | warning |
-| dbt_yml_check.py           | active  | warning |
+
 
 *Checks with type `error` will block a PR merge when failing during CI. Type `warning` will only inform the user without blocking.
 
