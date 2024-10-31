@@ -20,6 +20,13 @@ select
     us_employee_profile.last_name as last_name,
     int_c.worker_email as employee_email,
     c.gender as gender,
+    case
+        when lower(c.gender) in ('man', 'hombre', 'masculino', 'm', 'male', 'boy') then 'male'
+        when lower(c.gender) in ('female', 'f', 'woman', 'girl') then 'female'
+        when lower(c.gender) in ('intersex', 'non-binary', 'diverse', 'other', 'genderqueer', 'genderfluid', 'x') then 'other'
+        when lower(c.gender) in ('undisclosed', 'prefer not to disclose', 'i prefer not to say', 'prefer not to say') then 'undisclosed'
+        else 'unknown'
+    end as gender_clean,
     c.data:additionalInfo:socialSecurity::text as ssn,
     c.data:additionalInfo:nameChinese::text as name_chinese,
     c.data:additionalInfo:passportNumber::text as passport_number,
@@ -376,7 +383,7 @@ from {{ ref('stg_deel_public__contract') }} as c
     left join {{ ref('stg_deel_public__addresses') }} as hp_address on hris_p.address_id = hp_address.address_id
     left join {{ ref('stg_deel_public__addresses') }} as p_address on us_employee_profile.address_id = p_address.address_id
     left join {{ ref('stg_deel_employment__employments') }} as us_employee_employment on c.contract_oid = us_employee_employment.contract_oid
-    left join {{ ref('dim_employee_contract_additional_info') }} as employee_contract_additional_info on eor_contract.employee_contract_id = employee_contract_additional_info.employee_contract_id
+    left join {{ ref('int_employee_contract_additional_info') }} as employee_contract_additional_info on eor_contract.employee_contract_id = employee_contract_additional_info.employee_contract_id
     left join {{ ref('stg_deel_employment__employment_terms') }} as us_employee_employment_active_term
         on
             us_employee_employment.employment_id = us_employee_employment_active_term.employment_id

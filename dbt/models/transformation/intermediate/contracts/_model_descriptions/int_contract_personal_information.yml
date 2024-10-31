@@ -319,3 +319,7 @@ models:
       - name: passport_validity_date
         description: |
           {{ doc("int_contract_personal_information__passport_validity_date") }}
+
+      - name: gender_clean
+        description: |
+          {{ doc("int_contract_personal_information__gender_clean") }}
