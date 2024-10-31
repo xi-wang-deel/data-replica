@@ -59,11 +59,11 @@ final as (
                                     'utm_campaign'
                                     ]
         ) }} as unique_key,
-        utm_source,
-        utm_medium,
+        lower(utm_source) as utm_source,
+        lower(utm_medium) as utm_medium,
         null as campaign_id,
         lower(utm_campaign) as campaign_name,
-        utm_campaign as campaign_join_key,
+        lower(utm_campaign) as campaign_join_key,
         min(created_at) as created_at,
         max(last_seen_at) as last_seen_at
     from unioned
