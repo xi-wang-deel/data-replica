@@ -147,4 +147,12 @@ explore: peo_contracts {
     relationship: one_to_many
     sql_on: ${peo_contracts.deel_contract_id} = ${peo_contract_changelog.contract_id} ;;
   }
+
+  join: peo_pricing {
+    from: peo_pricing
+    view_label: "PEO Pricing Fees"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${peo_contracts.organization_id} = ${peo_pricing.organization_id} ;;
+  }
 }

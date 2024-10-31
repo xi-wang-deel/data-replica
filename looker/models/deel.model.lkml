@@ -179,7 +179,7 @@ include: "../views/dbt_treasury/*/*fact_treasury_transactions.view.lkml"
 include: "../views/dbt_workbench/*/*fact_ops_workbench_tasks.view.lkml"
 
 
-
+include: "../views/dbt_deel_peo/*/*peo_pricing.view.lkml"
 
 
 
@@ -1913,6 +1913,13 @@ explore: organization {
     sql_on: ${salesforce_accounts.peo_obm_id} = ${account_peo_onboarding_manager.user_id} ;;
   }
 
+  join: peo_pricing {
+    from: peo_pricing
+    view_label: "PEO Pricing Fees"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${organization.organization_id} = ${peo_pricing.organization_id} ;;
+  }
 
 }
 
