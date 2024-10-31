@@ -1,0 +1,91 @@
+name: sync-master-s3
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: The environment to prepare the profile for. prod | dev | ci
+        type : string
+        required: true
+        default: dev 
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  sync-master-s3:
+    runs-on: [global-general]
+    env:
+      RAW_DB: RAW
+    steps:
+    - uses: actions/checkout@v3
+    - uses: actions/setup-python@v4
+      with:
+        python-version: 3.10.8
+    - uses: ./.github/actions/install-uv
+    - uses: ./.github/actions/get-secrets
+
+    - uses: ./.github/actions/dbt-sf-conn
+      with: 
+        environment: ${{ github.event.inputs.environment }}
+    - uses: ./.github/actions/dbt-profile-vars
+      with:
+        environment: ${{ github.event.inputs.environment }}
+    - name: Set environment variables
+      id: set-env-vars
+      env:
+        environment: ${{ github.event.inputs.environment }}
+      # TODO: REMOVE DEBUG LINES BEFORE PROD
+      # This is really not needed since we are only doing a dbt parse bellow, so no connection to SNFL needed.
+      # but let's leave it in to test if the profile can connect to dbt (dbt debug).
+      run: |
+        cat dbt/profiles.yml
+        echo "ENVIRONMENT: ${environment}"
+        s3_path=s3://deel-data/airflow_ci/
+        prefix="DEV_"        
+        if [ ${environment} == "prod" ]; then
+            echo "Setting up prod profile."
+            s3_path=s3://deel-data/airflow/
+            prefix=""            
+        fi
+        echo "S3_PATH=${s3_path}" >> $GITHUB_ENV
+        echo "PREFIX=${prefix}" >> $GITHUB_ENV
+        echo "RAW_DB=RAW" >> $GITHUB_ENV
+        echo "SNOWFLAKE_ANALYTICS_DB=${prefix}ANALYTICS" >> $GITHUB_ENV
+        echo "SNOWFLAKE_TRANSFORMATION_DB=${prefix}TRANSFORMATION" >> $GITHUB_ENV
+        echo "SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB=${prefix}OUTBOUND_INTEGRATIONS" >> $GITHUB_ENV
+        echo "SNOWFLAKE_PEOPLE_ANALYTICS_DB=${prefix}PEOPLE_ANALYTICS" >> $GITHUB_ENV
+        echo "SNOWFLAKE_DATA_SCIENCE_DB=${prefix}DATA_SCIENCE" >> $GITHUB_ENV
+        echo "SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB=${prefix}CUSTOMER_ANALYTICS_REPORTING" >> $GITHUB_ENV
+
+    - name: post dbt config
+      id: post_dbt_config
+      run: |
+        cp -a dbt/. airflow/dags/dbt/
+        cp -a sql/. airflow/dags/sql/
+
+    - name: build dbt          
+      run: |
+        uv pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt
+        cd airflow/dags/dbt
+        echo "testing dbt profile and Snowflake connection..."
+        dbt debug --connection
+        echo "Running dbt clean..."
+        dbt clean
+        echo "Running dbt deps..."
+        dbt deps                   
+        echo "Running dbt parse..." 
+        dbt parse       
+
+    - name: sync airflow files
+      id: sync-airflow-files
+      run: |
+        sudo apt update -y
+        sudo apt install zip -y
+        cd airflow/plugins
+        chmod -R 755 .
+        zip -r plugins.zip .
+        cd -
+        aws s3 sync airflow/dags s3://deel-data/airflow_ci/dags --delete
+        aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow_ci/requirements.txt"
+        aws s3 cp "airflow/startup.sh" "s3://deel-data/airflow_ci/startup.sh"
+        aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow_ci/plugins.zip"
