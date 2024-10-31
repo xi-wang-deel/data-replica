@@ -216,6 +216,18 @@ models:
         description: |
           {{ doc("test_int_child_invoices__is_written_off") }}
 
+      - name: fx_exchange_fee_local_currency
+        description: |
+          {{ doc("stg_deel_public__invoice__fx_exchange_fee_local_currency") }}
+
+      - name: invoice_local_currency_rate
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_local_currency_rate") }}
+
+      - name: invoice_payment_local_currency_rate
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_payment_local_currency_rate") }}
+
       - name: payment_amount
         description: |
           {{ doc("test_int_child_invoices__payment_amount") }}

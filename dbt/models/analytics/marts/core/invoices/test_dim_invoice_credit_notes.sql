@@ -71,6 +71,8 @@ final as (
         payment_conversion_rate,
         amount_usd,
         payment_amount_usd,
+        invoice_local_currency_rate,
+        invoice_payment_local_currency_rate,
         fx_exchange_fee_usd,
         reconciled_amount,
         actual_amount_paid,

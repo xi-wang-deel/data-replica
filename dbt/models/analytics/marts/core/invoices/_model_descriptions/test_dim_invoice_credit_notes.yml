@@ -252,6 +252,18 @@ models:
         description: |
           {{ doc("test_dim_invoice_credit_notes__payment_amount") }}
 
+      - name: fx_exchange_fee_local_currency
+        description: |
+          {{ doc("stg_deel_public__invoice__fx_exchange_fee_local_currency") }}
+
+      - name: invoice_local_currency_rate
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_local_currency_rate") }}
+
+      - name: invoice_payment_local_currency_rate
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_payment_local_currency_rate") }}
+
       - name: payment_amount_usd
         description: |
           {{ doc("test_dim_invoice_credit_notes__payment_amount_usd") }}

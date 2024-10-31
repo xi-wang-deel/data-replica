@@ -66,6 +66,8 @@ final as (
         total_tax,
         amount,
         payment_amount,
+        invoice_local_currency_rate,
+        invoice_payment_local_currency_rate,
         fx_exchange_fee_local_currency,
         conversion_rate,
         payment_conversion_rate,

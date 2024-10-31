@@ -222,6 +222,26 @@ extra amount adjustment
 Invoice credit applied to the amount (lc)
 {% enddocs %}
 
+{% docs stg_deel_public__invoice__provider_fixed %}
+Payment provider fixed fee
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__provider_variable %}
+Payment provider variable fee
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__fx_exchange_fee_local_currency %}
+exchange fee associated with the invoice in payment currency
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__invoice_local_currency_rate %}
+Currency conversion rate to local currency
+{% enddocs %}
+
+{% docs stg_deel_public__invoice__invoice_payment_local_currency_rate %}
+Currency conversion rate to payment currency
+{% enddocs %}
+
 {% docs stg_deel_public__invoice__is_parent_invoice %}
 Whether or not the invoice is considered a parent invoice. 
 A parent invoice is an invoice whose contract ID is -223 or -200 (Engineering's definition) or -218 (refund statement, we add this contract id for analytics purposes).

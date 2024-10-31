@@ -212,6 +212,26 @@ models:
         description: |
           {{ doc("stg_deel_public__invoice__fee_credit_applied") }}
 
+      - name: provider_fixed
+        description: |
+          {{ doc("stg_deel_public__invoice__provider_fixed") }}
+
+      - name: provider_variable
+        description: |
+          {{ doc("stg_deel_public__invoice__provider_variable") }}
+
+      - name: fx_exchange_fee_local_currency
+        description: |
+          {{ doc("stg_deel_public__invoice__fx_exchange_fee_local_currency") }}
+
+      - name: invoice_local_currency_rate
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_local_currency_rate") }}
+
+      - name: invoice_payment_local_currency_rate
+        description: |
+          {{ doc("stg_deel_public__invoice__invoice_payment_local_currency_rate") }}
+
       - name: is_parent_invoice
         description: |
           {{ doc("stg_deel_public__invoice__is_parent_invoice") }}
