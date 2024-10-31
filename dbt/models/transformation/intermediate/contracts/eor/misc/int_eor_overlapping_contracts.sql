@@ -89,49 +89,59 @@ id_groupings as (
 
 ),
 
--- Window functions to obtain each employee's next contract snapshot
-windows as (
-    select
-        c.employee_profile_id,
-        snap.*,
-        fip.min_in_progress,
-        lead(snap.contract_id) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_contract_id,
-        lead(snap.contract_oid) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_contract_oid,
-        lead(snap.status) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_status,
-        lead(snap.country) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_country,
-        lead(snap.effective_date) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_effective_date,
-        lead(snap.dbt_updated_at) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_dbt_updated_at,
-        lead(fip.min_in_progress) over (partition by c.employee_profile_id order by snap.dbt_updated_at) as second_min_in_progress
-    from snap_sample as snap
-        left join first_in_progress as fip
-            on snap.contract_oid = fip.contract_oid
-        left join eor_contracts as c
-            on snap.contract_oid = c.contract_oid
-    where
-        c.employee_profile_id is not null
-
-    union all
+snap_joined as (
 
     select
         c.employee_profile_id,
         snap.*,
         fip.min_in_progress,
-        lead(snap.contract_id) over (partition by i.id_group order by snap.dbt_updated_at) as second_contract_id,
-        lead(snap.contract_oid) over (partition by i.id_group order by snap.dbt_updated_at) as second_contract_oid,
-        lead(snap.status) over (partition by i.id_group order by snap.dbt_updated_at) as second_status,
-        lead(snap.country) over (partition by i.id_group order by snap.dbt_updated_at) as second_country,
-        lead(snap.effective_date) over (partition by i.id_group order by snap.dbt_updated_at) as second_effective_date,
-        lead(snap.dbt_updated_at) over (partition by i.id_group order by snap.dbt_updated_at) as second_dbt_updated_at,
-        lead(fip.min_in_progress) over (partition by i.id_group order by snap.dbt_updated_at) as second_min_in_progress
+        fop.min_out_of_progress,
+        i.id_group
     from snap_sample as snap
         left join first_in_progress as fip
             on snap.contract_oid = fip.contract_oid
+        left join first_out_of_progress as fop
+            on snap.contract_oid = fop.contract_oid
         left join eor_contracts as c
             on snap.contract_oid = c.contract_oid
         left join id_groupings as i
             on snap.contract_oid = i.contract_oid
-    where
-        i.id_group is not null
+
+),
+
+-- Window functions to obtain each employee's next contract snapshot
+windows as (
+    select
+        snap.*,
+        snap_2.contract_id as second_contract_id,
+        snap_2.contract_oid as second_contract_oid,
+        snap_2.status as second_status,
+        snap_2.country as second_country,
+        snap_2.effective_date as second_effective_date,
+        snap_2.dbt_updated_at as second_dbt_updated_at,
+        snap_2.min_in_progress as second_min_in_progress
+    from snap_joined as snap
+        inner join snap_joined as snap_2
+            on
+                snap.employee_profile_id = snap_2.employee_profile_id
+                and snap_2.dbt_updated_at between snap.dbt_updated_at and coalesce(snap.min_out_of_progress, '2100-01-01')
+
+    union all
+
+    select
+        snap.*,
+        snap_2.contract_id as second_contract_id,
+        snap_2.contract_oid as second_contract_oid,
+        snap_2.status as second_status,
+        snap_2.country as second_country,
+        snap_2.effective_date as second_effective_date,
+        snap_2.dbt_updated_at as second_dbt_updated_at,
+        snap_2.min_in_progress as second_min_in_progress
+    from snap_joined as snap
+        inner join snap_joined as snap_2
+            on
+                snap.id_group = snap_2.id_group
+                and snap_2.dbt_updated_at between snap.dbt_updated_at and coalesce(snap.min_out_of_progress, '2100-01-01')
 
 ),
 
@@ -193,10 +203,12 @@ final as (
                 then datediff('day', coalesce(first_contract_end_at, current_date()), second_contract_start_at)
             else datediff('day', coalesce(second_contract_end_at, current_date()), first_contract_start_at)
         end as days_between_contracts,
-        (
-            w.dbt_updated_at > kt.deel_countersign_ea_at
-            and w.second_dbt_updated_at > second_kt.deel_countersign_ea_at
-            and days_between_contracts <= 90
+        coalesce(
+            (
+                w.dbt_updated_at > kt.deel_countersign_ea_at
+                and w.second_dbt_updated_at > second_kt.deel_countersign_ea_at
+                and days_between_contracts <= 90
+            ), false
         ) as is_risk_alert,
         w.dbt_updated_at as first_dbt_updated_at,
         w.second_dbt_updated_at
