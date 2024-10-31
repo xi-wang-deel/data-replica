@@ -2182,7 +2182,6 @@ explore: client_wallets {
       fact_invoices.amount_usd,
       fact_invoices.payment_method,
       fact_invoices.beneficiary_details,
-      fact_invoices.amount_usd,
       fact_invoices.recipient_legal_entity_id,
       fact_invoices.type
     ]
@@ -2192,7 +2191,7 @@ explore: client_wallets {
   join: fact_payment_methods {
     view_label: "Alviere ACH Payment Methods"
     sql_on: ${dim_legal_entity.organization_id} = ${fact_payment_methods.organization_id}
-      and ${fact_payment_methods.payment_method} = 'alviere_ach' and ${fact_payment_methods.is_active};;
+      and ${fact_payment_methods.payment_method} in ('alviere_ach', 'stripe_ach') and ${fact_payment_methods.is_active};;
     fields: [
       fact_payment_methods.verification_status,
       fact_payment_methods.payment_method,
@@ -2210,7 +2209,8 @@ explore: client_wallets {
       dim_organization.company_name,
       dim_organization.csm,
       dim_organization.csm_email,
-      dim_organization.count_ic_contracts_active]
+      dim_organization.count_ic_contracts_active,
+      dim_organization.last_payment_date]
     relationship: many_to_one
   }
 
@@ -2226,20 +2226,9 @@ explore: client_wallets {
       dim_contracts.client_legal_entity_id,
       dim_contracts.organization_id,
       dim_contracts.contract_id,
-      dim_contracts.is_active_now]
+      dim_contracts.is_active_now,
+      dim_contracts.last_payment_at_date]
     relationship: one_to_many
-  }
-
-  join: fact_invoices_contractors {
-    from: fact_invoices
-    view_label: "Paid Invoices for Contractor"
-    sql_on: ${dim_contracts.worker_profile_id} = ${fact_invoices_contractors.contractor_profile_id}
-      and ${fact_invoices_contractors.status} = 'paid';;
-    fields: [
-      fact_invoices_contractors.invoice_id,
-      fact_invoices_contractors.paid_date
-    ]
-    relationship: many_to_many
   }
 
   join: contractor_wallets {
@@ -2271,19 +2260,8 @@ explore: contractor_wallets {
     fields: [
       dim_contracts.client_legal_entity_id,
       dim_contracts.contract_id,
-      dim_contracts.is_active_now
-    ]
-    relationship: one_to_many
-  }
-
-  join: fact_invoices_contractors {
-    from: fact_invoices
-    view_label: "Paid Invoices for Contractor"
-    sql_on: ${contractor_wallets.profile_id} = ${fact_invoices_contractors.contractor_profile_id}
-      and ${fact_invoices_contractors.status} = 'paid';;
-    fields: [
-      fact_invoices_contractors.invoice_id,
-      fact_invoices_contractors.paid_date
+      dim_contracts.is_active_now,
+      dim_contracts.last_payment_at_date
     ]
     relationship: one_to_many
   }
