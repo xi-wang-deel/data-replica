@@ -2210,6 +2210,7 @@ explore: client_wallets {
       dim_organization.csm,
       dim_organization.csm_email,
       dim_organization.count_ic_contracts_active,
+      dim_organization.new_organization_or_invoice_paid,
       dim_organization.last_payment_date]
     relationship: many_to_one
   }

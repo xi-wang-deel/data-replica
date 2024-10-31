@@ -2131,6 +2131,14 @@ view: dim_organization {
     It will be deleted after the feature has been released to a 100%"
   }
 
+  dimension: new_organization_or_invoice_paid {
+    type: string
+    sql: case when datediff('day', ${created_at_date}, current_date()) < 20 then 'New Organization'
+      when datediff('day', ${last_payment_date}, current_date()) < 90 then 'Invoice Paid Last 90 days'
+      else 'Inactive' end ;;
+    description: "Custom dimension for Alviere Wallet rollout to allow to only show orgs that have paid an invoice or that are new"
+  }
+
 #}
 
 #}
