@@ -123,3 +123,34 @@ Employer cost added by H&S team to G2N to be paid to providers. This cost is not
 Addition of gross taxable earnings to regular salary, specific to certain countries and months
 {% enddocs %}
 
+{% docs int_g2n_report_items_flattened___bonus___other %}
+One of the bonus components existent in G2N
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___sign_on_bonus %}
+Sign on bonus specific for some countries. It is one of the bonus components
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___bonus_payment %}
+One of the bonus components existent in G2N
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___taxable_allowance___other %}
+One of the allowance components existent in G2N
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___allowance___other %}
+One of the allowance components existent in G2N
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___other_taxes_er %}
+One of the employer contribution components. Can be used to calculate the eor_ops_employer_contributions field indirectly
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___er___social_security %}
+One of the employer contribution components, this one for social security. Can be used to calculate the eor_ops_employer_contributions field indirectly
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___health__wellness_allowance %}
+One of the health allowance components existent in G2N
+{% enddocs %}

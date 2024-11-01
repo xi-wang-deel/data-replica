@@ -34,7 +34,10 @@
         'EE - Income Tax', 'Total Taxes', 'Total Wage Additions',
         'Net Addition','Remote Working Expenses', 'Bonus - country specific',
         'Expense Reimbursement (not taxable)', 'Wage additions - country specific',
-        'Private Medical Insurance', 'Health and Safety Training', '13th/14th Month'
+        'Private Medical Insurance', 'Health and Safety Training', '13th/14th Month',
+        'Bonus - Other', 'Sign-on Bonus', 'Bonus Payment', 'Taxable allowance - other',
+        'Allowance - Other', 'Other Taxes ER', 'ER - Social Security',
+        'Health & Wellness Allowance'
     ]
 -%}
 
@@ -57,7 +60,7 @@
     The set will be used in CTEs to clean and transform numerical data fields  */
 {% set numerical_column_names = [] %}
 {% for field in data_numerical_fields %}
-    {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '') %}
+    {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '').replace('&', '') %}
     {% if field[0].isdigit() %}
         {% set new_field = '_' + new_field %}
     {% endif %}
@@ -100,7 +103,7 @@ numerical_fields_transformed as (
     select
         g2n_report_item_id,
     {% for field in data_numerical_fields %}
-        {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '') %}
+        {% set new_field = field.lower().replace(' ', '_').replace('-', '_').replace('/', '_').replace('(', '').replace(')', '').replace('&', '') %}
         {% if field[0].isdigit() %}
             {% set new_field = '_' + new_field %}
         {% endif %}
@@ -219,7 +222,15 @@ coalescing_transformed_fields as (
         bonus___country_specific,
         private_medical_insurance,
         health_and_safety_training,
-        _13th_14th_month
+        _13th_14th_month,
+        bonus___other,
+        sign_on_bonus,
+        bonus_payment,
+        taxable_allowance___other,
+        allowance___other,
+        other_taxes_er,
+        er___social_security,
+        health__wellness_allowance
 
     from all_transformed_fields
 ),
@@ -257,6 +268,14 @@ final as (
         coalesce(ctf.private_medical_insurance, 0) as private_medical_insurance,
         coalesce(ctf.health_and_safety_training, 0) as health_and_safety_training,
         coalesce(ctf._13th_14th_month, 0) as _13th_14th_month,
+        coalesce(ctf.bonus___other, 0) as bonus___other,
+        coalesce(ctf.sign_on_bonus, 0) as sign_on_bonus,
+        coalesce(ctf.bonus_payment, 0) as bonus_payment,
+        coalesce(ctf.taxable_allowance___other, 0) as taxable_allowance___other,
+        coalesce(ctf.allowance___other, 0) as allowance___other,
+        coalesce(ctf.other_taxes_er, 0) as other_taxes_er,
+        coalesce(ctf.er___social_security, 0) as er___social_security,
+        coalesce(ctf.health__wellness_allowance, 0) as health__wellness_allowance,
 
         -- Booleans
 

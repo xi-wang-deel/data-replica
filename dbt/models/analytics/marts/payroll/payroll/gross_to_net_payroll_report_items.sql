@@ -43,6 +43,14 @@ with final as (
         private_medical_insurance,
         health_and_safety_training,
         _13th_14th_month,
+        bonus___other,
+        sign_on_bonus,
+        bonus_payment,
+        taxable_allowance___other,
+        allowance___other,
+        other_taxes_er,
+        er___social_security,
+        health__wellness_allowance,
 
         -- Booleans
         -- Dates

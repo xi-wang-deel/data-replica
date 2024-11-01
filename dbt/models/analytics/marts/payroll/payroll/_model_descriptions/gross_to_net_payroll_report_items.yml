@@ -123,3 +123,35 @@ models:
       - name: _13th_14th_month
         description: |
           {{ doc("gross_to_net_payroll_report_items___13th_14th_month") }}
+
+      - name: bonus___other
+        description: |
+          {{ doc("int_g2n_report_items_flattened___bonus___other") }}
+
+      - name: sign_on_bonus
+        description: |
+          {{ doc("int_g2n_report_items_flattened___sign_on_bonus") }}
+
+      - name: bonus_payment
+        description: |
+          {{ doc("int_g2n_report_items_flattened___bonus_payment") }}
+
+      - name: taxable_allowance___other
+        description: |
+          {{ doc("int_g2n_report_items_flattened___taxable_allowance___other") }}
+
+      - name: allowance___other
+        description: |
+          {{ doc("int_g2n_report_items_flattened___allowance___other") }}
+
+      - name: other_taxes_er
+        description: |
+          {{ doc("int_g2n_report_items_flattened___other_taxes_er") }}          
+
+      - name: er___social_security
+        description: |
+          {{ doc("int_g2n_report_items_flattened___er___social_security") }}
+
+      - name: health__wellness_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___health__wellness_allowance") }}
