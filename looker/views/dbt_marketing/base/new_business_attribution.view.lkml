@@ -28,7 +28,7 @@ view: new_business_attribution {
             or business_unit._is_selected or business_unit._is_filtered %}
           1
         {% else %}
-          ${TABLE}.product_account_multiplier
+          ${TABLE}.product_opportunity_multiplier
         {% endif %} ;;
   }
 
@@ -47,11 +47,52 @@ view: new_business_attribution {
     description: "Account ID from Salesforce"
   }
 
+  dimension: opportunity_id {
+    type: string
+    group_label: "IDs"
+    sql: ${TABLE}.opportunity_id ;;
+    description: "Opportunity ID from Salesforce"
+  }
+
   dimension: salesforce_campaign_id {
+    hidden: yes
     type: string
     group_label: "IDs"
     sql: ${TABLE}.salesforce_campaign_id ;;
     description: "Campaign ID from Salesforce"
+  }
+
+  dimension: is_marketing_direct {
+    hidden: yes
+    type: yesno
+    group_label: "IDs"
+    sql: ${TABLE}.is_marketing_direct ;;
+  }
+
+  dimension: is_marketing_influenced {
+    hidden: yes
+    type: yesno
+    group_label: "IDs"
+    sql: ${TABLE}.is_marketing_influenced ;;
+  }
+
+  dimension: marketing_influence_type {
+    type: string
+    sql: case when ${is_marketing_direct} and ${touchpoint_id} is not null then '1. Marketing Direct - Touched'
+        when ${is_marketing_influenced} and ${touchpoint_id} is not null then '2. Marketing Influenced - Touched'
+        when ${touchpoint_id} is not null then '3. Marketing Touched - Not Influenced'
+        when ${is_marketing_direct} and ${touchpoint_id} is null then '4. Marketing Direct - Not Touched'
+        when ${is_marketing_influenced} and ${touchpoint_id} is null then '5. Marketing Influenced - Not Touched'
+        else '6. Not Touched' end ;;
+    description: "Classification of marketing influence based on qualifying source, touchpoints. Just for demo purposes while building"
+  }
+
+  dimension: marketing_influence_type_2 {
+    type: string
+    sql: case when ${is_marketing_direct} then '1. Marketing Direct'
+        when ${touchpoint_id} is not null then '2. Marketing Influenced'
+        else '3. Not Touched' end ;;
+    description: "Classification of marketing influence based on qualifying source, touchpoints. Just for demo purposes while building"
   }
 
   dimension: utm_medium {
@@ -91,6 +132,7 @@ view: new_business_attribution {
   }
 
   dimension: salesforce_campaign_name {
+    hidden: yes
     type: string
     group_label: "Traffic Source"
     sql: ${TABLE}.salesforce_campaign_name ;;
@@ -113,6 +155,30 @@ view: new_business_attribution {
     description: "Primary Product code based on the opportunity's line items"
   }
 
+  dimension: qualifying_source_category {
+    type: string
+    sql: ${TABLE}.qualifying_source_category ;;
+    description: "Qualifying Source Category of the opportunity on Salesforce"
+  }
+
+  dimension: opportunity_owner_region {
+    type: string
+    sql: ${TABLE}.opportunity_owner_region ;;
+    description: "Region of the Opportunity Owner on Salesforce"
+  }
+
+  dimension: opportunity_owner_sub_region {
+    type: string
+    sql: ${TABLE}.opportunity_owner_region ;;
+    description: "Sub Region of the Opportunity Owner on Salesforce"
+  }
+
+  dimension: opportunity_owner_segment {
+    type: string
+    sql: ${TABLE}.opportunity_owner_segment ;;
+    description: "Segment of the Opportunity Owner on Salesforce"
+  }
+
   dimension: account_multiplier {
     type: number
     hidden: yes
@@ -121,10 +187,25 @@ view: new_business_attribution {
     touchpoints will get the same share, so 1 / # touchpoints)"
   }
 
+  dimension: opportunity_multiplier {
+    type: number
+    sql: ${TABLE}.opportunity_multiplier ;;
+    description: "% of opportunities attributed to the touchpoint in question, according to an even touch attribution model (i.e. all an opps'
+    touchpoints will get the same share, so 1 / # touchpoints)"
+  }
+
   dimension: product_account_multiplier {
     hidden: yes
     type: number
     sql: ${TABLE}.product_account_multiplier ;;
+    description: "1 / number of product line items for new business opportunities under the account in question, used to be able to sum
+    non-additive Conversions in our account level attribution models"
+  }
+
+  dimension: product_opportunity_multiplier {
+    hidden: yes
+    type: number
+    sql: ${TABLE}.product_opportunity_multiplier ;;
     description: "1 / number of product line items for new business opportunities under the account in question, used to be able to sum
     non-additive Conversions in our account level attribution models"
   }
@@ -159,7 +240,7 @@ view: new_business_attribution {
     description: "Timestamp when the account's last New Business opportunity was created"
   }
 
-  dimension_group: first_sales_qualified {
+  dimension_group: sales_qualified {
     type: time
     timeframes: [
       date,
@@ -168,7 +249,7 @@ view: new_business_attribution {
       quarter,
       year
     ]
-    sql: ${TABLE}.first_sales_qualified_date ;;
+    sql: ${TABLE}.sales_qualified_date ;;
     description: "Timestamp when the account's first New Business opportunity becomes sales qualified"
   }
 
@@ -177,6 +258,7 @@ view: new_business_attribution {
 ##################
 
   measure: accounts_marketing_qualified {
+    hidden: yes
     type: sum
     group_label: "Conversions"
     sql: ${TABLE}.accounts_marketing_qualified * ${account_multiplier} * ${product_multiplier} ;;
@@ -184,7 +266,24 @@ view: new_business_attribution {
     value_format_name: decimal_0
   }
 
+  measure: opportunities_sales_qualified {
+    type: sum
+    group_label: "Conversions"
+    sql: ${TABLE}.sales_qualified * ${opportunity_multiplier} * ${product_multiplier} ;;
+    description: "The number of accounts with at least one marketing qualified contact"
+    value_format_name: decimal_0
+  }
+
+  measure: opportunities_closed_won {
+    type: sum
+    group_label: "Conversions"
+    sql: ${TABLE}.closed_won * ${opportunity_multiplier} * ${product_multiplier} ;;
+    description: "The number of accounts with at least one marketing qualified contact"
+    value_format_name: decimal_0
+  }
+
   measure: accounts_demo_occurred {
+    hidden: yes
     type: sum
     group_label: "Conversions"
     sql: ${TABLE}.accounts_demo_occurred * ${account_multiplier} * ${product_multiplier} ;;
@@ -193,6 +292,7 @@ view: new_business_attribution {
   }
 
   measure: accounts_sales_ready {
+    hidden: yes
     type: sum
     group_label: "Conversions"
     sql: ${TABLE}.accounts_sales_ready * ${account_multiplier} * ${product_multiplier} ;;
@@ -201,6 +301,7 @@ view: new_business_attribution {
   }
 
   measure: accounts_sales_working {
+    hidden: yes
     type: sum
     group_label: "Conversions"
     sql: ${TABLE}.accounts_sales_working * ${account_multiplier} * ${product_multiplier} ;;
@@ -209,6 +310,7 @@ view: new_business_attribution {
   }
 
   measure: accounts_sales_qualified {
+    hidden: yes
     type: sum
     group_label: "Conversions"
     sql: ${TABLE}.accounts_sales_qualified * ${account_multiplier} * ${product_multiplier} ;;
@@ -217,6 +319,7 @@ view: new_business_attribution {
   }
 
   measure: accounts_closed_won {
+    hidden: yes
     type: sum
     group_label: "Conversions"
     sql: ${TABLE}.accounts_closed_won * ${account_multiplier} * ${product_multiplier} ;;
@@ -228,7 +331,7 @@ view: new_business_attribution {
     type: sum
     group_label: "MRR / ARR"
     label: "$ Pipeline ARR Generated"
-    sql: ${TABLE}.pipeline_arr_generated * ${account_multiplier} ;;
+    sql: ${TABLE}.pipeline_arr_generated * ${opportunity_multiplier} ;;
     description: "Total attributed [$] pipeline (ARR forecast for all open + closed opportunities)"
     value_format_name: usd_0
   }
@@ -237,7 +340,7 @@ view: new_business_attribution {
     type: sum
     group_label: "MRR / ARR"
     label: "$ Estimated ARR Forecast"
-    sql: ${TABLE}.estimated_arr_forecast * ${account_multiplier} ;;
+    sql: ${TABLE}.estimated_arr_forecast * ${opportunity_multiplier} ;;
     description: "Estimation of Attributed [$] Closed Won ARR forecast based on # SQO, last 30 day win rate + deal size"
     value_format_name: usd_0
   }
@@ -246,7 +349,7 @@ view: new_business_attribution {
     type: sum
     group_label: "MRR / ARR"
     label: "$ Closed Won ARR"
-    sql: ${TABLE}.closed_won_arr * ${account_multiplier} ;;
+    sql: ${TABLE}.closed_won_arr * ${opportunity_multiplier} ;;
     description: "Attributed [$] Closed Won ARR"
     value_format_name: usd_0
   }
