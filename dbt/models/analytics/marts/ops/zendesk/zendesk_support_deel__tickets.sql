@@ -29,10 +29,9 @@ base_conversation as (
     from {{ ref('int_zendesk_support_deel__tickets_base_conversation') }}
 ),
 
-zd_slas as (
+ticket_metrics as (
     select *
-    from {{ ref('int_zendesk_support_deel__slas') }}
-    where has_sla_target = true
+    from {{ ref('int_zendesk_support_deel__ticket_metrics') }}
 ),
 
 eor_onboarding_dimensions as (
@@ -111,61 +110,13 @@ zd_jira_datapoints as (
     group by 1
 ),
 
-zd_all_metrics_events as (
-    select
-        ticket_id,
-        count(case when metric = 'agent_work_time' then ticket_id end) as count_agent_work_time,
-        count(case when metric = 'requester_wait_time' then ticket_id end) as count_requester_wait_time,
-        count(case when metric = 'first_reply_time' then ticket_id end) as count_first_reply_time,
-        count(case when metric = 'next_reply_time' then ticket_id end) as count_next_reply_time,
-        count(case when metric = 'periodic_update_time' then ticket_id end) as count_periodic_update_time,
-        count(case when metric = 'agent_work_time' and is_sla_breached then ticket_id end) as count_agent_work_time_breach,
-        count(case when metric = 'requester_wait_time' and is_sla_breached then ticket_id end) as count_requester_wait_time_breach,
-        count(case when metric = 'first_reply_time' and is_sla_breached then ticket_id end)
-            as count_first_reply_time_breach,
-        count(case when metric = 'next_reply_time' and is_sla_breached then ticket_id end)
-            as count_next_reply_time_breach,
-        count(case when metric = 'periodic_update_time' and is_sla_breached then ticket_id end) as count_periodic_update_time_breach,
-        max(case when metric = 'agent_work_time' and is_sla_breached then sla_breached_at end) as agent_work_time_breached_at,
-        max(case when metric = 'requester_wait_time' and is_sla_breached then sla_breached_at end) as requester_wait_time_breached_at,
-        max(case when metric = 'first_reply_time' and is_sla_breached then sla_breached_at end)
-            as first_reply_time_breached_at,
-        max(case when metric = 'next_reply_time' and is_sla_breached then sla_breached_at end)
-            as next_reply_time_breached_at,
-        max(case when metric = 'periodic_update_time' and is_sla_breached then sla_breached_at end) as periodic_update_time_breached_at,
-        max(coalesce(metric = 'agent_work_time' and is_sla_breached and is_metric_fulfilled = false, false))
-            as is_agent_work_time_last_breach_still_unfulfilled,
-        max(coalesce(metric = 'requester_wait_time' and is_sla_breached and not is_metric_fulfilled = false, false))
-            as is_requester_wait_time_last_breach_still_unfulfilled,
-        max(coalesce(metric = 'first_reply_time' and is_sla_breached and not is_metric_fulfilled = false, false))
-            as is_first_reply_time_last_breach_still_unfulfilled,
-        max(coalesce(metric = 'next_reply_time' and is_sla_breached and not is_metric_fulfilled = false, false))
-            as is_next_reply_time_last_breach_still_unfulfilled,
-        max(coalesce(metric = 'periodic_update_time' and is_sla_breached and not is_metric_fulfilled = false, false))
-            as is_periodic_update_time_last_breach_still_unfulfilled,
-        max(case when metric = 'agent_work_time' then sla_name end) as agent_work_time_sla_name,
-        max(case when metric = 'requester_wait_time' then sla_name end) as requester_wait_time_sla_name,
-        max(case when metric = 'first_reply_time' then sla_name end) as first_reply_time_sla_name,
-        max(case when metric = 'next_reply_time' then sla_name end) as next_reply_time_sla_name,
-        max(case when metric = 'periodic_update_time' then sla_name end) as periodic_update_time_sla_name,
-        max(case when metric = 'agent_work_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end) as total_minutes_agent_work_time,
-        max(case when metric = 'requester_wait_time' and instance_id = 1 then business_minutes_used_to_fulfill_sla end)
-            as total_minutes_requester_wait_time,
-        max(case when metric = 'periodic_update_time' then business_minutes_used_to_fulfill_sla end)
-            as total_minutes_periodic_update_time,
-        avg(case when metric = 'first_reply_time' then business_minutes_used_to_fulfill_sla end) as avg_min_first_reply_time,
-        avg(case when metric = 'next_reply_time' then business_minutes_used_to_fulfill_sla end) as avg_min_next_reply_time
-    from zd_slas
-    group by 1
-),
-
 first_status_update__and_comment_after_breach as (
     select
         b.ticket_id,
         min(eh.event_started_at) as first_status_update_after_breach_at,
         min(com.created) as first_comment_after_breach_at
     from
-        zd_all_metrics_events as b
+        ticket_metrics as b
         left join events_history as eh
             on
                 b.ticket_id = eh.ticket_id
@@ -422,16 +373,12 @@ select
     escalated_ticket.status as escalated_side_ticket_status,
     escalated_ticket.priority as escalated_side_ticket_priority,
     escalated_ticket_assignee.name as escalated_ticket_assignee,
-    ame.agent_work_time_sla_name,
-    ame.requester_wait_time_sla_name,
-    ame.first_reply_time_sla_name,
-    ame.next_reply_time_sla_name,
-    ame.periodic_update_time_sla_name,
-    ame.total_minutes_agent_work_time,
-    ame.total_minutes_requester_wait_time,
-    ame.total_minutes_periodic_update_time,
-    ame.avg_min_first_reply_time,
-    ame.avg_min_next_reply_time,
+    metric.agent_work_time_sla_name,
+    metric.requester_wait_time_sla_name,
+    metric.first_reply_time_sla_name,
+    metric.next_reply_time_sla_name,
+    metric.periodic_update_time_sla_name,
+    metric.resolution_time_sla_name,
     escalated_from_ticket.handoff_destination as escalated_ticket_handoffed_to,
     escalated_from_ticket.priority as ticket_escalated_from_priority,
     rpt.requester_previous_ticket_recipient_email,
@@ -474,16 +421,36 @@ select
     comments_aggregated.number_of_requester_public_comments,
     comments_aggregated.number_of_hrx_public_comments,
     t.times_l2_escalated,
-    ame.count_agent_work_time,
-    ame.count_requester_wait_time,
-    ame.count_first_reply_time,
-    ame.count_next_reply_time,
-    ame.count_periodic_update_time,
-    ame.count_agent_work_time_breach,
-    ame.count_requester_wait_time_breach,
-    ame.count_first_reply_time_breach,
-    ame.count_next_reply_time_breach,
-    ame.count_periodic_update_time_breach,
+    metric.agent_work_time_sla_instances,
+    metric.requester_wait_time_sla_instances,
+    metric.first_reply_time_sla_instances,
+    metric.next_reply_time_sla_instances,
+    metric.periodic_update_time_sla_instances,
+    metric.resolution_time_sla_instances,
+    metric.agent_work_time_sla_breaches,
+    metric.requester_wait_time_sla_breaches,
+    metric.first_reply_time_sla_breaches,
+    metric.next_reply_time_sla_breaches,
+    metric.periodic_update_time_sla_breaches,
+    metric.resolution_time_sla_breaches,
+    metric.first_reply_time_business_minutes,
+    metric.first_reply_time_calendar_minutes,
+    metric.resolution_time_business_minutes,
+    metric.resolution_time_calendar_minutes,
+    metric.requester_wait_time_business_minutes,
+    metric.requester_wait_time_calendar_minutes,
+    metric.avg_next_reply_time_business_minutes,
+    metric.avg_next_reply_time_calendar_minutes,
+    metric.agent_work_time_business_minutes,
+    metric.agent_work_time_calendar_minutes,
+    metric.avg_periodic_update_time_business_minutes,
+    metric.avg_periodic_update_time_calendar_minutes,
+    metric.first_reply_time_sla_target_in_minutes,
+    metric.resolution_time_sla_target_in_minutes,
+    metric.requester_wait_time_sla_target_in_minutes,
+    metric.next_reply_time_sla_target_in_minutes,
+    metric.agent_work_time_sla_target_in_minutes,
+    metric.periodic_update_time_sla_target_in_minutes,
     t.num_days_flagged_by_falcon,
     coalesce(internal_help.internal_help_assistance_requests, 0) as internal_help_assistance_requests_on_this_ticket,
     coalesce(internal_help.internal_help_transfer_approvals, 0) as internal_help_transfer_approvals_on_this_ticket,
@@ -587,16 +554,18 @@ select
             and iff(original_ticket.tags_deescalate_to_support = true or jira.was_incorrectly_escalated = 'true', true, false)
             then true
     end as original_ticket_was_incorrectly_escalated,
-    iff(ame.count_agent_work_time_breach > 0, true, false) as was_resolution_sla_breached,
-    iff(ame.count_requester_wait_time_breach > 0, true, false) as was_requester_wait_time_sla_breached,
-    iff(ame.count_first_reply_time_breach > 0, true, false) as was_first_reply_sla_breached,
-    iff(ame.count_next_reply_time_breach > 0, true, false) as was_next_reply_sla_breached,
-    iff(ame.count_periodic_update_time_breach > 0, true, false) as was_periodic_update_time_sla_breached,
-    ame.is_agent_work_time_last_breach_still_unfulfilled as is_resolution_last_breach_still_unfulfilled,
-    ame.is_requester_wait_time_last_breach_still_unfulfilled,
-    ame.is_first_reply_time_last_breach_still_unfulfilled,
-    ame.is_next_reply_time_last_breach_still_unfulfilled,
-    ame.is_periodic_update_time_last_breach_still_unfulfilled,
+    iff(metric.agent_work_time_sla_breaches > 0, true, false) as was_agent_work_time_sla_breached,
+    iff(metric.requester_wait_time_sla_breaches > 0, true, false) as was_requester_wait_time_sla_breached,
+    iff(metric.first_reply_time_sla_breaches > 0, true, false) as was_first_reply_time_sla_breached,
+    iff(metric.next_reply_time_sla_breaches > 0, true, false) as was_next_reply_time_sla_breached,
+    iff(metric.periodic_update_time_sla_breaches > 0, true, false) as was_periodic_update_time_sla_breached,
+    iff(metric.resolution_time_sla_breaches > 0, true, false) as was_resolution_time_sla_breached,
+    metric.is_agent_work_time_last_breach_still_unfulfilled,
+    metric.is_requester_wait_time_last_breach_still_unfulfilled,
+    metric.is_first_reply_time_last_breach_still_unfulfilled,
+    metric.is_next_reply_time_last_breach_still_unfulfilled,
+    metric.is_periodic_update_time_last_breach_still_unfulfilled,
+    metric.is_resolution_time_last_breach_still_unfulfilled,
     t.has_autoclosed_tag,
     t.has_ai_sentiment_tag,
     t.has_negative_sentiment_tag,
@@ -669,11 +638,12 @@ select
     comments_aggregated.last_requester_comment_created_at,
     rci.last_root_cause_date,
     escalated_from_ticket.created_at as ticket_escalated_from_created_at,
-    ame.agent_work_time_breached_at,
-    ame.requester_wait_time_breached_at,
-    ame.first_reply_time_breached_at,
-    ame.next_reply_time_breached_at,
-    ame.periodic_update_time_breached_at,
+    metric.agent_work_time_breached_at,
+    metric.requester_wait_time_breached_at,
+    metric.first_reply_time_breached_at,
+    metric.next_reply_time_breached_at,
+    metric.periodic_update_time_breached_at,
+    metric.resolution_time_breached_at,
     after_breach.first_status_update_after_breach_at,
     after_breach.first_comment_after_breach_at,
     calcom.first_booking_started_at as first_calcom_booking_started_at,
@@ -724,8 +694,8 @@ from
         on t.ticket_id = tsd.ticket_id
     left join {{ ref('int_zendesk_support_deel__root_cause_mapping') }} as rci
         on t.ticket_id = rci.ticket_id
-    left join zd_all_metrics_events as ame
-        on t.ticket_id = ame.ticket_id
+    left join ticket_metrics as metric
+        on t.ticket_id = metric.ticket_id
     left join zd_jira_datapoints as jira
         on coalesce(original_ticket.ticket_id, t.ticket_id) = jira.ticket_id
     left join count_reopens as reopens

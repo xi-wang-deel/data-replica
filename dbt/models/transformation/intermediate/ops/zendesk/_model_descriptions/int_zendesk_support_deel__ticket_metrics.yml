@@ -1,0 +1,265 @@
+version: 2
+
+models:
+  - name: int_zendesk_support_deel__ticket_metrics
+    config:
+      group: ops
+    description:  |
+
+      Table containing metrics on each ticket. This contains details about business and calendar minutes used to fulfill different kinds of metrics, as well as SLA breach details 
+
+    columns:
+      - name: ticket_id
+        description: |
+          {{ doc("zendesk_support_deel_tickets__ticket_id") }}
+        data_tests:
+          - not_null
+          - unique
+
+      - name: agent_work_time_business_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_business_minutes") }}
+
+      - name: agent_work_time_calendar_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_calendar_minutes") }}
+
+      - name: agent_work_time_sla_breaches
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_sla_breaches") }}
+
+      - name: agent_work_time_sla_instances
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_sla_instances") }}
+
+      - name: agent_work_time_sla_name
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_sla_name") }}
+
+      - name: agent_work_time_sla_target_in_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_sla_target_in_minutes") }}
+
+      - name: avg_next_reply_time_business_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_business_minutes") }}
+
+      - name: avg_next_reply_time_calendar_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_calendar_minutes") }}
+
+      - name: avg_periodic_update_time_business_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_business_minutes") }}
+
+      - name: avg_periodic_update_time_calendar_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_calendar_minutes") }}
+
+      - name: first_reply_time_business_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_business_minutes") }}
+
+      - name: first_reply_time_calendar_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_calendar_minutes") }}
+
+      - name: first_reply_time_sla_breaches
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_sla_breaches") }}
+
+      - name: first_reply_time_sla_instances
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_sla_instances") }}
+
+      - name: first_reply_time_sla_name
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_sla_name") }}
+
+      - name: first_reply_time_sla_target_in_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_sla_target_in_minutes") }}
+
+      - name: has_agent_work_time_sla_target
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__has_agent_work_time_sla_target") }}
+
+      - name: has_first_reply_time_sla_target
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__has_first_reply_time_sla_target") }}
+
+      - name: has_next_reply_time_sla_target
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__has_next_reply_time_sla_target") }}
+
+      - name: has_periodic_update_time_sla_target
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__has_periodic_update_time_sla_target") }}
+
+      - name: has_requester_wait_time_sla_target
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__has_requester_wait_time_sla_target") }}
+
+      - name: has_resolution_time_sla_target
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__has_resolution_time_sla_target") }}
+
+      - name: is_agent_work_time_last_breach_still_unfulfilled
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_agent_work_time_last_breach_still_unfulfilled") }}
+
+      - name: is_agent_work_time_sla_target_in_business_hours
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_agent_work_time_sla_target_in_business_hours") }}
+
+      - name: is_core_sla_policy_applied_to_ticket
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_core_sla_policy_applied_to_ticket") }}
+
+      - name: is_first_reply_time_last_breach_still_unfulfilled
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_first_reply_time_last_breach_still_unfulfilled") }}
+
+      - name: is_first_reply_time_sla_target_in_business_hours
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_first_reply_time_sla_target_in_business_hours") }}
+
+      - name: is_next_reply_time_last_breach_still_unfulfilled
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_next_reply_time_last_breach_still_unfulfilled") }}
+
+      - name: is_next_reply_time_sla_target_in_business_hours
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_next_reply_time_sla_target_in_business_hours") }}
+
+      - name: is_periodic_update_time_last_breach_still_unfulfilled
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_periodic_update_time_last_breach_still_unfulfilled") }}
+
+      - name: is_periodic_update_time_sla_target_in_business_hours
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_periodic_update_time_sla_target_in_business_hours") }}
+
+      - name: is_requester_wait_time_last_breach_still_unfulfilled
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_requester_wait_time_last_breach_still_unfulfilled") }}
+
+      - name: is_requester_wait_time_sla_target_in_business_hours
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_requester_wait_time_sla_target_in_business_hours") }}
+
+      - name: is_resolution_time_last_breach_still_unfulfilled
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_resolution_time_last_breach_still_unfulfilled") }}
+
+      - name: is_resolution_time_sla_target_in_business_hours
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_resolution_time_sla_target_in_business_hours") }}
+
+      - name: is_sla_policy_applied_to_ticket
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__is_sla_policy_applied_to_ticket") }}
+
+      - name: next_reply_time_sla_breaches
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__next_reply_time_sla_breaches") }}
+
+      - name: next_reply_time_sla_instances
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__next_reply_time_sla_instances") }}
+
+      - name: next_reply_time_sla_name
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__next_reply_time_sla_name") }}
+
+      - name: next_reply_time_sla_target_in_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__next_reply_time_sla_target_in_minutes") }}
+
+      - name: periodic_update_time_sla_breaches
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__periodic_update_time_sla_breaches") }}
+
+      - name: periodic_update_time_sla_instances
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__periodic_update_time_sla_instances") }}
+
+      - name: periodic_update_time_sla_name
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__periodic_update_time_sla_name") }}
+
+      - name: periodic_update_time_sla_target_in_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__periodic_update_time_sla_target_in_minutes") }}
+
+      - name: requester_wait_time_business_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_business_minutes") }}
+
+      - name: requester_wait_time_calendar_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_calendar_minutes") }}
+
+      - name: requester_wait_time_sla_breaches
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_sla_breaches") }}
+
+      - name: requester_wait_time_sla_instances
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_sla_instances") }}
+
+      - name: requester_wait_time_sla_name
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_sla_name") }}
+
+      - name: requester_wait_time_sla_target_in_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_sla_target_in_minutes") }}
+
+      - name: resolution_time_business_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_business_minutes") }}
+
+      - name: resolution_time_calendar_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_calendar_minutes") }}
+
+      - name: resolution_time_sla_breaches
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_sla_breaches") }}
+
+      - name: resolution_time_sla_instances
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_sla_instances") }}
+
+      - name: resolution_time_sla_name
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_sla_name") }}
+
+      - name: resolution_time_sla_target_in_minutes
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_sla_target_in_minutes") }}
+
+      - name: agent_work_time_breached_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_breached_at") }}
+
+      - name: first_reply_time_breached_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_breached_at") }}
+
+      - name: next_reply_time_breached_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__next_reply_time_breached_at") }}
+
+      - name: periodic_update_time_breached_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__periodic_update_time_breached_at") }}
+
+      - name: requester_wait_time_breached_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_breached_at") }}
+
+      - name: resolution_time_breached_at
+        description: |
+          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_breached_at") }}

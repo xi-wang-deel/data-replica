@@ -68,42 +68,6 @@ Average next reply time in business minutes
 Number of times the 'agent_work_time' SLA is applied to the ticket
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__count_agent_work_time_breach %}
-Number of times the 'agent_work_time' SLA is breached on the ticket
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__count_first_reply_time %}
-Number of times the first reply time SLA is applied to the ticket
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__count_first_reply_time_breach %}
-Number of times the first reply time SLA is breached on the ticket
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__count_next_reply_time %}
-Number of times the next reply time SLA is applied to the ticket
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__count_next_reply_time_breach %}
-Number of times the next reply time SLA is breached on the ticket
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__count_periodic_update_time %}
-Number of times the 'periodic_update_time' SLA is applied to the ticket
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__count_periodic_update_time_breach %}
-Number of times the 'periodic_update_time' SLA is breached on the ticket
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__count_requester_wait_time %}
-Number of times the 'requester_wait_time' SLA is applied to the ticket
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__count_requester_wait_time_breach %}
-Number of times the 'requester_wait_time' SLA is breached on the ticket
-{% enddocs %}
-
 {% docs zendesk_support_deel__tickets__domain_product_team_mapping %}
 Domain product team
 {% enddocs %}
@@ -255,32 +219,12 @@ Indicates whether the EOR quote was approved.
 Indicates whether the ticket was escalated to JIRA Engineering Level 3 (Jira escalated tag applied)
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__was_first_reply_sla_breached %}
-Indicates whether the first reply SLA was breached at least once.
-{% enddocs %}
-
 {% docs zendesk_support_deel__tickets__is_internal_help_ticket %}
 Indicates whether the ticket is a internal help ticket (ie. was triggered by a 'Support Internal requests')
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__was_next_reply_sla_breached %}
-Indicates whether the next reply SLA was breached at least once.
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__was_periodic_update_time_sla_breached %}
-Indicates whether the periodic update time SLA was breached at least once.
-{% enddocs %}
-
 {% docs zendesk_support_deel__tickets__is_poa_approved %}
 Indicates whether the POA has been approved.
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__was_requester_wait_time_sla_breached %}
-Indicates whether the requester wait time SLA was breached at least once.
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__was_resolution_sla_breached %}
-Indicates whether the resolution SLA was breached at least once.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__is_submitted_during_employee_onboarding %}
@@ -442,10 +386,6 @@ This is calculated by looking at the number of tickets with support_internal_req
 Indicates whether the ticket is on hold with JIRA escalation already closed.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__agent_work_time_breached_at %}
-Timestamp when the 'agent work time' SLA was breached.
-{% enddocs %}
-
 {% docs zendesk_support_deel__tickets__fintech_frt_at %}
 Timestamp of the first comment left by a Fintech group user
 {% enddocs %}
@@ -502,11 +442,6 @@ Timestamp for the last comment made by the requester on the ticket, whether inte
 Timestamp for Requester Last Public Comment
 {% enddocs %}
 
-
-{% docs zendesk_support_deel__tickets__first_reply_time_breached_at %}
-Timestamp when the first reply time was breached.
-{% enddocs %}
-
 {% docs zendesk_support_deel__tickets__first_status_update_after_breach_at %}
 Timestamp of the first status update after a requester wait time breach.
 {% enddocs %}
@@ -527,20 +462,8 @@ Timestamp of the last public comment created by a Payroll agent on the ticket. A
 Date of the last identified root cause.
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__next_reply_time_breached_at %}
-Timestamp when the next reply time SLA was breached.
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__periodic_update_time_breached_at %}
-Timestamp when the periodic update time SLA was breached.
-{% enddocs %}
-
 {% docs zendesk_support_deel__tickets__requester_previous_ticket_created_at %}
 Timestamp of the requester's previous ticket creation.
-{% enddocs %}
-
-{% docs zendesk_support_deel__tickets__requester_wait_time_breached_at %}
-Timestamp when the requester wait time SLA was breached.
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__tag_l1_escalated_to_l2_support_at %}
@@ -555,24 +478,28 @@ Creation timestamp of the ticket that this one was escalated from
 True if ticket is tagged as 'variance_used' and not tagged 'variance_reason_unclear', null if not tagged 'variance_used'
 {% enddocs %}
 
-{% docs  zendesk_support_deel__tickets__is_resolution_last_breach_still_unfulfilled %}
-Is true if Agent Work Time last breach is still active.
+{% docs zendesk_support_deel__tickets__was_agent_work_time_sla_breached %}
+Has agent_work_time SLA breached at least once on this ticket
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__is_requester_wait_time_last_breach_still_unfulfilled %}
-Is true if Requester Wait Time last breach is still active. 
-{% enddocs %}
-  
-{% docs zendesk_support_deel__tickets__is_first_reply_time_last_breach_still_unfulfilled %}
-Is true if First Reply Time SLA last breach is still active.
+{% docs zendesk_support_deel__tickets__was_requester_wait_time_sla_breached %}
+Has requester_wait_time SLA breached at least once on this ticket
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__is_next_reply_time_last_breach_still_unfulfilled %}
-Is true if Next Reply Time last breach is still active.
+{% docs zendesk_support_deel__tickets__was_first_reply_time_sla_breached %}
+Has first_reply_time SLA breached at least once on this ticket
 {% enddocs %}
 
-{% docs zendesk_support_deel__tickets__is_periodic_update_time_last_breach_still_unfulfilled %}
-Is true if Periodic Update Time last breach is still active.
+{% docs zendesk_support_deel__tickets__was_next_reply_time_sla_breached %}
+Has next_reply_time SLA breached at least once on this ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__was_resolution_time_sla_breached %}
+Has resolution_time SLA breached at least once on this ticket
+{% enddocs %}
+
+{% docs zendesk_support_deel__tickets__was_periodic_update_time_sla_breached %}
+Has periodic_update_time SLA breached at least once on this ticket
 {% enddocs %}
 
 {% docs zendesk_support_deel__tickets__first_calcom_booking_started_at %}
