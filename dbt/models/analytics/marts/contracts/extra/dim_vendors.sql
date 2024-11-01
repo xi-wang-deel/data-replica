@@ -27,7 +27,7 @@ with final as (
         v.vendor_description,
 
         -- Numbers
-        count(distinct case when r.has_any_candidate = true then r.requisition_id end) as count_of_requsitions_w_candidates,
+        count(distinct case when r.has_any_candidate = true then r.requisition_id end) as count_of_requisitions_w_candidates,
 
         -- Booleans
         max(iff(c.candidate_id is not null, true, false)) as has_submitted_any_candidate,

@@ -81,3 +81,7 @@ models:
       - name: has_submitted_any_candidate
         description: |
           {{ doc("dim_vendors__has_submitted_any_candidate") }}
+
+      - name: count_of_requisitions_w_candidates
+        description: |
+          {{ doc("dim_vendors__count_of_requisitions_w_candidates") }}

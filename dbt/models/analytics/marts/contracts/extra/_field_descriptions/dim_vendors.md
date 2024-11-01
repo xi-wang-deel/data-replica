@@ -11,3 +11,7 @@ If an organization became a vendor - we create record in vendor table with refer
 {% docs dim_vendors__partner_organization_id %}
 Id of organization with whom this vendor working with
 {% enddocs %}
+
+{% docs dim_vendors__count_of_requisitions_w_candidates %}
+Total number of requisitions submitted by the Vendor with at least one candidate
+{% enddocs %}
