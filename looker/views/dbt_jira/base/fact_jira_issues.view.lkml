@@ -1410,6 +1410,61 @@ dimension_group: sla_starting_timer{
                   Business Owner: louis.tissot@deel.com."
   }
 
+  dimension: customfield_14963_sentry_project_type {
+    label: "Project Type"
+    group_label: "Sentry"
+    type: string
+    sql: ${TABLE}.customfield_14963_sentry_project_type;;
+    description: "Sentry Service Desk: SEN  -
+    label: Project Type
+    Source: JIRA  -customfield_14963-
+    Business Owner: nick@deel.com."
+  }
+
+  dimension: customfield_15041_sentry_environment {
+    label: "Environment"
+    group_label: "Sentry"
+    type: string
+    sql: ${TABLE}.customfield_15041_sentry_environment;;
+    description: "Sentry Service Desk: SEN  -
+    label: Environment
+    Source: JIRA  -customfield_15041-
+    Business Owner: nick@deel.com."
+  }
+
+  dimension: customfield_14965_15044__sentry_code_owner {
+    label: "Code Owner"
+    group_label: "Sentry"
+    type: string
+    sql: ${TABLE}.customfield_14965_15044__sentry_code_owner;;
+    description: "Sentry Service Desk: SEN  -
+    label: Code Owner
+    Source: JIRA  -customfield_15044 & 14965-
+    Business Owner: nick@deel.com."
+  }
+
+  dimension: customfield_14925_sentry_issue_link {
+    label: "Sentry Issue Link"
+    group_label: "Sentry"
+    type: string
+    sql: ${TABLE}.customfield_14925_sentry_issue_link;;
+    description: "Sentry Service Desk: SEN  -
+    label: Sentry Issue Link
+    Source: JIRA  -customfield_14925-
+    Business Owner: nick@deel.com."
+  }
+
+  dimension: customfield_14970_sentry_datadog_link {
+    label: "Datadog Link"
+    group_label: "Sentry"
+    type: string
+    sql: ${TABLE}.customfield_14970_sentry_datadog_link;;
+    description: "Sentry Service Desk: SEN  -
+    label: Datadog Link
+    Source: JIRA  -customfield_14970-
+    Business Owner: nick@deel.com."
+  }
+
 
   dimension: amount_to_be_refunded {
     type: string
@@ -4328,7 +4383,7 @@ dimension_group: sla_starting_timer{
   }
 
   dimension: opsf_admin_org_link {
-    type: number
+    type: string
     label: "Admin Organization Link"
     group_label: "Issue Log"
     sql: ${TABLE}.opsf_admin_org_link ;;
@@ -5236,6 +5291,17 @@ dimension_group: sla_starting_timer{
     description: "POST Project: If Other, please describe reason for loss here -
     label: If Other, please describe reason for loss here
     Source: JIRA customfield_15756 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16944_onboarding_escalations_category {
+    type: string
+    label: "Onboarding - Escalation Category"
+    group_label: "Issue Log - Performance"
+    sql: ${TABLE}.customfield_16944_onboarding_escalations_category ;;
+    description: "POST Project: Onboarding - Escalation Category
+    label: Onboarding - Escalation Category
+    Source: JIRA customfield_16944 -
     Business Owner: marina.lima@deel.com"
   }
 

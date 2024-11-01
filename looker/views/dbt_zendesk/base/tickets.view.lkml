@@ -421,17 +421,51 @@ view: tickets{
     }
 
     dimension: is_variance_used {
+      label: "Is Tagged variance_used"
       type: yesno
-      group_label: "Tags"
+      group_label: "G2N Variance"
       sql: ${TABLE}.is_variance_used ;;
       description: "True if variance_used tag has been added to the ticket"
     }
 
     dimension: is_variance_reason_unclear {
+      label: "Is Tagged variance_reason_unclear"
       type: yesno
-      group_label: "Tags"
+      group_label: "G2N Variance"
       sql: ${TABLE}.is_variance_reason_unclear ;;
       description: "True if variance_reason_unclear tag has been added to the ticket"
+    }
+
+    dimension: g2n_was_the_variance_report_used {
+      label: "Was the Variance Report Used?"
+      type: yesno
+      group_label: "G2N Variance"
+      sql: ${TABLE}.g2n_was_the_variance_report_used;;
+      description: "This field captures whether the variance report was utilized in handling the Zendesk support ticket. It is derived from the `custom_was_the_variance_report_used_` column, excluding null values."
+    }
+
+    dimension: g2n_why_do_we_still_need_to_escalate {
+      label: "Why do we still need to Escalate?"
+      type: string
+      group_label: "G2N Variance"
+      sql: ${TABLE}.g2n_why_do_we_still_need_to_escalate ;;
+      description: "This field describes reasons for escalation, reflecting additional needs for escalation in handling Zendesk support tickets. Based on the `custom_why_do_we_still_need_to_escalate_` column, excluding null values."
+    }
+
+    dimension: g2n_what_was_the_reason_provided {
+      label: "What was the Reason Provided?"
+      type: string
+      group_label: "G2N Variance"
+      sql: ${TABLE}.g2n_what_was_the_reason_provided ;;
+      description: "This field indicates reasons given for the support action taken on the ticket, based on the `custom_what_was_the_reason_provided_` field, excluding null values."
+    }
+
+    dimension: g2n_have_you_been_overpaid_or_underpaid {
+      label: "Have you been Over or Underpaid?"
+      type: string
+      group_label: "G2N Variance"
+      sql: ${TABLE}.g2n_have_you_been_overpaid_or_underpaid ;;
+      description: "This field captures information on overpayment or underpayment issues reported, based on the `CUSTOM_HAVE_YOU_BEEN_OVERPAID_OR_UNDERPAID_` column, excluding null values."
     }
 
     dimension: is_escalated_to_jira_eng_l3 {
@@ -441,6 +475,7 @@ view: tickets{
       sql: ${TABLE}.is_escalated_to_jira_eng_l3;;
       description: "Is true if a ticket has been escalated to JIRA in ZD and the JIRA issue type is (ENG - Escalations or Payments Operations - Escalations). Ticket has any of these tags: 'jira_escalated', 'jira_update', 'jira_assignee_updated', 'jira_created', 'jira_solved', 'jira_in_progress'"
     }
+
 
     dimension: is_submitted_during_employee_onboarding {
       group_label: "CX Dimensions"

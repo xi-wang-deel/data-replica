@@ -1737,6 +1737,130 @@ measure: count_cs_dev_tickets {
     description: "% of Issues with  Correct Activity Logged if Date pushed"
   }
 
+  measure: count_opsxqa_enablement_feedback_submitted {
+    label: "Count CXEN Feedback Submitted"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: [project_key: "CXEN"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Enablement CXEN feedback submitted"
+  }
+
+  measure: count_opsxqa_cxaa_feedback_submitted {
+    label: "Count CXAA Feedback Submitted"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: [project_key: "CXAA"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with CXAA feedback submitted"
+  }
+
+  measure: count_opsxqa_product_feedback_submitted {
+    label: "Count Product Feedback Submitted"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: [project_key: "PF"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Product PF feedback submitted"
+  }
+
+  dimension: is_risk_feedback_submitted{
+    label: "Is Risk Feedback Submitted?"
+    group_label: "OPS Feedback - OpsX QA"
+    hidden: yes
+    type: yesno
+    sql:  ${project_key} = 'POST' AND ${issue_type} != 'OpsX - QA' AND ${status_name} NOT IN ('Feedback Provided', 'Pending Feedback');;
+    description: "True if the Onboarding Escalation got delayed. On Boarding Escalation Link is not null"
+  }
+
+  measure: count_opsxqa_risk_feedback_submitted {
+    label: "Count Risk Feedback Submitted"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: [is_risk_feedback_submitted: "Yes"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Risk POST feedback submitted"
+  }
+
+  measure: count_opsxqa_open_deel_feedback_submitted {
+    label: "Count Open Deel Feedback Submitted"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: [project_key: "ODF", project_key: "KSD"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Open Deel Feedback (ODF) & Knowledge Team Service Desk (KSD)feedback submitted"
+  }
+
+  measure: count_opsxqa_enablement_feedback_implemented {
+    label: "Count CXEN Feedback Implemented"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: [project_key: "CXEN", status_category: "Done"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Enablement CXEN feedback implemented"
+  }
+
+  measure: count_opsxqa_cxaa_feedback_implemented {
+    label: "Count CXAA Feedback Implemented"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: [project_key: "CXAA", status_category: "Done"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with CXAA feedback implemented"
+  }
+
+  dimension: is_product_feedback_implemented{
+    label: "Is Product Feedback Implemented?"
+    group_label: "OPS Feedback - OpsX QA"
+    hidden: yes
+    type: yesno
+    sql:  ${project_key} = 'PF' AND (
+                    ${status_name} LIKE '%On the roadmap%'
+                    OR ${status_name} LIKE '%Complete - customer informed%'
+                    OR ${status_name} LIKE '%Complete - Item delivered%'
+                );;
+    description: "True if the Onboarding Escalation got delayed. On Boarding Escalation Link is not null"
+  }
+
+  measure: count_opsxqa_product_feedback_implemented {
+    label: "Count Product Feedback Implemented"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: [is_product_feedback_implemented: "Yes"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Product PF feedback implemented"
+  }
+
+  dimension: is_risk_feedback_implemented{
+    label: "Is Risk Feedback Implemented?"
+    group_label: "OPS Feedback - OpsX QA"
+    hidden: yes
+    type: yesno
+    sql:  ${project_key} = 'POST' AND ${issue_type} != 'OpsX - QA' AND (
+                    ${status_name} LIKE '%Resolved%'
+                    OR ${status_name} LIKE '%Risk Mitigated%'
+                );;
+    description: "True if the Onboarding Escalation got delayed. On Boarding Escalation Link is not null"
+  }
+
+  measure: count_opsxqa_risk_feedback_implemented {
+    label: "Count Risk Feedback Implemented"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: [is_risk_feedback_implemented: "Yes"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Risk POST feedback implemented"
+  }
+
+  measure: count_opsxqa_open_deel_feedback_implemented {
+    label: "Count Open Deel Feedback Implemented"
+    group_label: "OPS Feedback - OpsX QA"
+    type: count
+    filters: [project_key: "ODF", project_key: "KSD", status_category: "Done"]
+    drill_fields: [issue_detail*]
+    description: "Total Issues with Open Deel Feedback (ODF) & Knowledge Team Service Desk (KSD) feedback implemented"
+  }
+
   measure: sum_number_of_questions_in_questionnaire {
     type: sum
     label: "Sum Number of Questions in Questionnaire"
