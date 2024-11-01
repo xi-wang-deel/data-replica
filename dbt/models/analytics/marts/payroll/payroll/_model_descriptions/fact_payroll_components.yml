@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: fact_payroll_components
+    config:
+      group: payroll
+    description:  |
+
+      This fact table stores data on payroll components and the status of their mapping to legal entities.
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("fact_payroll_components__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: payroll_component_id
+        description: |
+          {{ doc("fact_payroll_components__payroll_component_id") }}
+
+      - name: entity_mapping_status_id
+        description: |
+          {{ doc("fact_payroll_components__entity_mapping_status_id") }}
+
+      - name: payroll_legal_entity_id
+        description: |
+          {{ doc("fact_payroll_components__payroll_legal_entity_id") }}
+
+      - name: country_code
+        description: |
+          {{ doc("fact_payroll_components__country_code") }}
+
+      - name: entity_mapping_status
+        description: |
+          {{ doc("fact_payroll_components__entity_mapping_status") }}
+
+      - name: is_legal_entity_mapped
+        description: |
+          {{ doc("fact_payroll_components__is_legal_entity_mapped") }}
+
+      - name: payroll_component_title
+        description: |
+          {{ doc("fact_payroll_components__payroll_component_title") }}
+
+      - name: payroll_treatment_description
+        description: |
+          {{ doc("fact_payroll_components__payroll_treatment_description") }}
+
+      - name: payroll_component_created_at
+        description: |
+          {{ doc("fact_payroll_components__payroll_component_created_at") }}
