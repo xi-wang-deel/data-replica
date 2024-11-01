@@ -10,18 +10,14 @@
 with opportunities as (
     select
         *,
-        iff(
-            qualifying_source_category
-            in ('Inbound Marketing Direct', 'Inbound Product'), 1, 0
-        ) as is_marketing_direct,
-        iff(
-            qualifying_source_category
-            in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo'), 1, 0
-        ) as is_marketing_influenced,
+        qualifying_source_category in ('Inbound Marketing Direct', 'Inbound Product') as is_marketing_direct,
+        qualifying_source_category in ('Inbound Marketing Influenced', 'Inbound Marketing Influenced Demo') as is_marketing_influenced,
+        iff(is_marketing_direct, 1, 0) as marketing_direct,
+        iff(is_marketing_influenced, 1, 0) as marketing_influenced,
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
         iff(opportunity_won_date is not null, 1, 0) as closed_won
     from {{ ref('int_salesforce_opportunities') }} -- TO DO: update with int_salesforce_opportunity_type_gtm model and opportunity_type_gtm field
-    where opportunity_type = 'New Business'
+    where opportunity_type_gtm = 'new_logo'
 ),
 
 
@@ -113,6 +109,8 @@ touchpoints_opportunities as (
         o.qualifying_source_category,
         o.is_marketing_direct,
         o.is_marketing_influenced,
+        o.marketing_direct,
+        o.marketing_influenced,
         o.sales_qualified_date,
         o.sales_qualified,
         o.closed_won,
@@ -139,7 +137,6 @@ touchpoints_conversions as (
         top.salesforce_campaign_id,
         top.opportunity_id,
 
-
         -- Strings
         ac.account_country_iso_code,
         top.utm_medium,
@@ -158,14 +155,13 @@ touchpoints_conversions as (
         coalesce(top.opportunity_owner_sub_region, 'no_opportunity_owner_sub_region_attributed') as opportunity_owner_sub_region,
         coalesce(top.opportunity_owner_segment, 'no_opportunity_owner_segment_attributed') as opportunity_owner_segment,
 
-
         -- Numerics
         ac.accounts_marketing_qualified,
         ac.accounts_demo_occurred,
         ac.accounts_sales_ready,
         ac.accounts_sales_working,
-        top.is_marketing_direct,
-        top.is_marketing_influenced,
+        top.marketing_direct,
+        top.marketing_influenced,
         top.sales_qualified,
         top.closed_won,
         oli.expected_arr as pipeline_arr_generated,
@@ -178,11 +174,15 @@ touchpoints_conversions as (
         coalesce(count(top.touchpoint_id) over (partition by top.account_id), 1) as account_num_touches,
         1 / iff(account_num_touches = 0, 1, account_num_touches) as account_multiplier,
 
+        -- Booleans
+        top.is_marketing_direct,
+        top.is_marketing_influenced,
+
+        -- Dates
+        top.sales_qualified_date,
 
         -- Timestamps
-        top.touched_at,
-        top.sales_qualified_date
-
+        top.touched_at
 
     from
         touchpoints_opportunities as top

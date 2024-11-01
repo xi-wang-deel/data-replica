@@ -95,31 +95,31 @@ with_metrics as (
         null as num_marketing_qualified_accounts,
         -- ensure per-Opportunity-per-Product sums to 1; used in acquisition_marketing_performance_product.
         sum(sales_qualified * opportunity_multiplier) as num_sales_qualified,
-        sum(is_marketing_direct * sales_qualified * opportunity_multiplier) as num_marketing_direct_sqo,
-        sum(is_marketing_influenced * sales_qualified * opportunity_multiplier) as num_marketing_influenced_sqo,
+        sum(marketing_direct * sales_qualified * opportunity_multiplier) as num_marketing_direct_sqo,
+        sum(marketing_influenced * sales_qualified * opportunity_multiplier) as num_marketing_influenced_sqo,
         sum(closed_won * opportunity_multiplier) as num_closed_won,
-        sum(is_marketing_direct * closed_won * opportunity_multiplier) as num_marketing_direct_closed_won,
-        sum(is_marketing_influenced * closed_won * opportunity_multiplier) as num_marketing_influenced_closed_won,
+        sum(marketing_direct * closed_won * opportunity_multiplier) as num_marketing_direct_closed_won,
+        sum(marketing_influenced * closed_won * opportunity_multiplier) as num_marketing_influenced_closed_won,
         sum(pipeline_mrr_generated * sales_qualified * opportunity_multiplier) as pipeline_mrr_sales_qualified,
-        sum(is_marketing_direct * sales_qualified * pipeline_mrr_generated * opportunity_multiplier)
+        sum(marketing_direct * sales_qualified * pipeline_mrr_generated * opportunity_multiplier)
             as pipeline_mrr_marketing_direct_sqo,
-        sum(is_marketing_influenced * sales_qualified * pipeline_mrr_generated * opportunity_multiplier)
+        sum(marketing_influenced * sales_qualified * pipeline_mrr_generated * opportunity_multiplier)
             as pipeline_mrr_marketing_influenced_sqo,
         sum(estimated_arr_forecast * sales_qualified * opportunity_multiplier) as estimated_arr_forecast_sales_qualified,
-        sum(is_marketing_direct * sales_qualified * estimated_arr_forecast * opportunity_multiplier)
+        sum(marketing_direct * sales_qualified * estimated_arr_forecast * opportunity_multiplier)
             as estimated_arr_forecast_marketing_direct_sqo,
-        sum(is_marketing_influenced * sales_qualified * estimated_arr_forecast * opportunity_multiplier)
+        sum(marketing_influenced * sales_qualified * estimated_arr_forecast * opportunity_multiplier)
             as estimated_arr_forecast_marketing_influenced_sqo,
         -- this part is to ensure each Opportunity totals to 1 when product dimension is excluded; used in acquisition_marketing_performance.
         sum(sales_qualified * opportunity_multiplier * product_opportunity_multiplier) as num_sales_qualified_for_total,
-        sum(is_marketing_direct * sales_qualified * opportunity_multiplier * product_opportunity_multiplier)
+        sum(marketing_direct * sales_qualified * opportunity_multiplier * product_opportunity_multiplier)
             as num_marketing_direct_sqo_for_total,
-        sum(is_marketing_influenced * sales_qualified * opportunity_multiplier * product_opportunity_multiplier)
+        sum(marketing_influenced * sales_qualified * opportunity_multiplier * product_opportunity_multiplier)
             as num_marketing_influenced_sqo_for_total,
         sum(closed_won * opportunity_multiplier * product_opportunity_multiplier) as num_closed_won_for_total,
-        sum(is_marketing_direct * closed_won * opportunity_multiplier * product_opportunity_multiplier)
+        sum(marketing_direct * closed_won * opportunity_multiplier * product_opportunity_multiplier)
             as num_marketing_direct_closed_won_for_total,
-        sum(is_marketing_influenced * closed_won * opportunity_multiplier * product_opportunity_multiplier)
+        sum(marketing_influenced * closed_won * opportunity_multiplier * product_opportunity_multiplier)
             as num_marketing_influenced_closed_won_for_total
     from acquisition_marketing_attribution
     where sales_qualified_date is not null
