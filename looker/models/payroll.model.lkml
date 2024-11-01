@@ -43,7 +43,7 @@ include: "../views/dbt_product/fact_compliance_documents.view.lkml"
 include: "../views/reporting/rpt_eor_payroll_cycle_quality.view.lkml"
 include: "../views/reporting/rpt_general_ledger_churn.view.lkml"
 include: "../views/reporting/rpt_invoice_and_credit_score.view.lkml"
-include: "../views/reporting/rpt_reconciliation_eor_chile.view.lkml"
+include: "../views/reporting/rpt_eor_reconciliation.view.lkml"
 include: "../views/reporting/rpt_recurring_items_potential_adopters.view.lkml"
 include: "../views/reporting/rpt_payroll_recurring_items_category.view.lkml"
 include: "../views/reporting/rpt_payroll_cycle_quality_framework.view.lkml"
@@ -1794,10 +1794,10 @@ explore: derived_acquired_companies_data {
   }
 }
 
-explore: rpt_reconciliation_eor_chile {
-  label: " Reconciliation EOR CHILE"
-  view_label: "» Reconciliation EOR CHILE"
-  description: "Explore with amount reconciliation for EOR CHILE using G2N report data and invoice data"
+explore: rpt_eor_reconciliation {
+  label: " Reconciliation EOR"
+  view_label: "» Reconciliation EOR"
+  description: "Explore with amount reconciliation for EORs using G2N report data and invoice data"
 }
 
 explore: dim_payroll_employments {
