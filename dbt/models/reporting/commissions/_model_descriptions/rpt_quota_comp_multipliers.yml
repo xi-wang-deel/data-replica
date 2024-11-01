@@ -1,0 +1,143 @@
+version: 2
+models:
+ - name: rpt_quota_comp_multipliers
+   config:
+     group: sales
+   description: |
+     Model that combines Sales Rep Quota on a monthly basis with Attainment from ARR and Bookings. This includes multipliers at year and product level.
+     It also includes pipeline coverage for each particular quota and month.
+
+
+   columns:
+     - name: unique_key
+       description: |
+         {{ doc("rpt_quota_comp_multipliers__unique_id") }}
+       data_tests:
+         - unique
+         - not_null
+
+
+     - name: month
+       description: |
+         {{ doc("rpt_quota_comp_multipliers__month") }}
+
+
+     - name: user_id
+       description: |
+          {{ doc("stg_salesforce_deel_users_daily__user_id") }}
+
+
+     - name: manager_id
+       description: |
+         {{ doc("stg_salesforce_deel_users_daily__manager_id") }}
+
+
+     - name: name
+       description: |
+         {{ doc("stg_salesforce_deel_users_daily__name") }}
+
+
+     - name: email
+       description: |
+         {{ doc("stg_salesforce_deel_users_daily__email") }}
+
+
+     - name: title
+       description: |
+         {{ doc("stg_salesforce_deel_users_daily__title") }}
+
+
+     - name: region
+       description: |
+         {{ doc("stg_salesforce_deel_users_daily__region") }}
+
+
+     - name: sub_region
+       description: |
+         {{ doc("stg_salesforce_deel_users_daily__sub_region") }}
+
+
+     - name: segment
+       description: |
+         {{ doc("stg_salesforce_deel_users_daily__segment") }}
+
+
+     - name: sales_role
+       description: |
+         {{ doc("stg_salesforce_deel_users__sales_role") }}
+
+
+     - name: manager
+       description: |
+         {{ doc("stg_salesforce_deel_users_daily__manager") }}
+
+
+     - name: role
+       description: |
+        {{ doc("stg_salesforce_deel_users_daily__role") }}
+
+
+     - name: captivateiq_employee_id
+       description: |
+         {{ doc("stg_api__captivateiq_assumptions__captivateiq_employee_id") }}
+
+
+     - name: quota_category
+       description: |
+         {{ doc("int_sales_employee_quotas__quota_category") }}
+
+
+     - name: quota_sub_category
+       description: |
+         {{ doc("int_sales_employee_quotas__quota_sub_category") }}
+
+
+     - name: employee_start_date
+       description: |
+         {{ doc("int_sales_employee_quotas__employee_start_date") }}
+
+
+     - name: quota_month_start_date
+       description: |
+         {{ doc("int_sales_employee_quotas__quota_month_start_date") }}
+
+
+     - name: monthly_quota_weighting
+       description: |
+         {{ doc("int_sales_employee_quotas__monthly_quota_weighting") }}
+
+
+     - name: monthly_quota_ramping
+       description: |
+         {{ doc("int_sales_employee_quotas__monthly_quota_ramping") }}
+
+
+     - name: month_quota
+       description: |
+         {{ doc("rpt_quota_comp_multipliers__month_quota") }}
+
+
+     - name: quota_quarter_start_date
+       description: |
+         {{ doc("rpt_quota_comp_multipliers__quota_quarter_start_date") }}
+
+
+     - name: quota_half_year_start_date
+       description: |
+         {{ doc("rpt_quota_comp_multipliers__quota_half_year_start_date") }}
+
+
+     - name: quarter_quota
+       description: |
+         {{ doc("rpt_quota_comp_multipliers__quarter_quota") }}
+
+
+     - name: half_year_quota
+       description: |
+         {{ doc("rpt_quota_comp_multipliers__half_year_quota") }}
+
+
+     - name: month_attainment
+       description: |
+         {{ doc("rpt_quota_comp_multipliers__month_attainment") }}
+
