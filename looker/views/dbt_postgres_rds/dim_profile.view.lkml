@@ -21,7 +21,7 @@ view: dim_profile {
   }
 
   dimension: profile_uuid {
-    type: number
+    type: string
     sql: ${TABLE}."PROFILE_UUID";;
   }
 
