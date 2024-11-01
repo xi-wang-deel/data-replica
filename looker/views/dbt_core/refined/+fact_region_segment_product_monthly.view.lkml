@@ -338,25 +338,6 @@ view: +fact_region_segment_product_monthly {
     description: "Expansion Opportunities with a Sales Qualified Date in the observed timeframe. expansion in this context means that the account has had a previous Closed Won opportunity for the same primary product"
   }
 
-  measure: opportunities_new_business_qualified_meeting {
-    group_label: "Opportunities"
-    label: "# NewBiz Opps Qualified Meeting"
-    type: number
-    sql: case when ${has_product} then ${opportunities_new_business_qualified_meeting_non_additive}
-      else ${fact_region_segment_monthly.opportunities_new_business_qualified_meeting} end ;;
-    description: "Number of opportunities where Qualified Meeting Date is set"
-  }
-
-  # measure: expected_mrr_new_business_qualified_meeting {
-  #   group_label: "Opportunities"
-  #   label: "$ NewBiz eMRR Qualified Meeting"
-  #   type: number
-  #   sql: case when ${has_product} then ${expected_mrr_new_business_qualified_meeting_non_additive}
-  #     else ${fact_region_segment_monthly.expected_mrr_new_business_qualified_meeting} end ;;
-  #   description: "Expected MRR for opportunities with a Qualified Meeting"
-  #   value_format_name: usd_0
-  # }
-
   measure: saas_revenue_usd_12m {
     hidden: yes
     type: number

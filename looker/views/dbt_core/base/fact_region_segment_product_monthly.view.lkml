@@ -473,21 +473,6 @@ Details here: https://docs.google.com/document/d/1nqUmA7dPXSB-UMU5s0KlD7lZ2RupV-
     has had a previous Closed Won opportunity for the same primary product   "
   }
 
-  measure: opportunities_new_business_qualified_meeting_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.opportunities_new_business_qualified_meeting ;;
-  }
-
-  measure: expected_mrr_new_business_qualified_meeting_non_additive {
-    type: sum
-    hidden: yes
-    sql: ${TABLE}.expected_mrr_new_business_qualified_meeting ;;
-    description: "Number of Expansion opportunities that have been Sales Qualified by our sales team. Expansion in this context means that the account
-    has had a previous Closed Won opportunity for the same primary product   "
-  }
-
-
   measure: rev_contributing_organizations_non_additive {
     hidden: yes
     group_label: "Organizations"

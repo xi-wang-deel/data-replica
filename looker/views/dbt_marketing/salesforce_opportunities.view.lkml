@@ -158,21 +158,6 @@ view: salesforce_opportunities {
     sql: ${TABLE}."SALES_QUALIFIED_DATE" ;;
   }
 
-  dimension_group: qualified_meeting {
-    view_label: "Pipeline Timing"
-    description: "Qualified meeting date, it is filled with sqo date if opp is sqo but missing qualified meeting date"
-    type: time
-    timeframes: [
-      date,
-      day_of_month,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: COALESCE(${TABLE}."QUALIFIED_MEETING_DATE", ${TABLE}."SALES_QUALIFIED_DATE") ;;
-  }
-
   dimension_group: pre_qualification {
     view_label: "Pipeline Timing"
     label: "First Pre Qualification"
@@ -936,12 +921,6 @@ view: salesforce_opportunities {
     sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', ${TABLE}."SALES_QUALIFIED_DATE" )  ;;
   }
 
-  dimension: mtd_qualified_meeting_flag  {
-    type: yesno
-    hidden: yes
-    sql: date_part('day', CURRENT_TIMESTAMP) >= date_part('day', COALESCE(${TABLE}."SALES_QUALIFIED_DATE", ${TABLE}."QUALIFIED_MEETING_DATE") )  ;;
-  }
-
   dimension: discovery_sheet {
     description: "Link to the Pre-Sale: Global Payroll Discovery Sheet"
     type: string
@@ -1095,18 +1074,6 @@ view: salesforce_opportunities {
         end ;;
   }
 
-  dimension: d_qualified_meeting_date {
-    group_label: "Dynamic Dimensions"
-    sql:
-        case
-          when {% parameter salesforce_opportunities.period_component %} = 'Date' then  to_char(${qualified_meeting_date})
-          when {% parameter salesforce_opportunities.period_component %} = 'Week' then  to_char(${qualified_meeting_week})
-          when {% parameter salesforce_opportunities.period_component %} = 'Month' then to_char(${qualified_meeting_month})
-          when {% parameter salesforce_opportunities.period_component %} = 'Quarter' then to_char(${qualified_meeting_quarter})
-        end ;;
-  }
-
-
   ################
   #---MEASURES---#
   ################
@@ -1221,29 +1188,6 @@ view: salesforce_opportunities {
     filters: [
       sales_qualified_date: "-NULL",
       mtd_sales_qualified_flag: "Yes"
-    ]
-  }
-
-  measure: num_qualified_meeting_opportunities {
-    type: count
-    label: "# QM"
-    description: "Count of qualified meeting opportunities"
-    group_label: "Counts"
-    drill_fields: [drill_set*]
-    filters: [
-      qualified_meeting_date: "-NULL"
-    ]
-  }
-
-  measure: num_qualified_meeting_opportunities_mtd {
-    type: count
-    label: "# QM MtD"
-    description: "Count of qualified meeting opportunities, month to date"
-    group_label: "Counts"
-    drill_fields: [drill_set*]
-    filters: [
-      qualified_meeting_date: "-NULL",
-      mtd_qualified_meeting_flag: "Yes"
     ]
   }
 
@@ -1567,7 +1511,7 @@ view: salesforce_opportunities {
   }
 
   set: drill_set {
-    fields: [opportunity_name, opportunity_created_date, first_demo_date, qualified_meeting_date, sales_qualified_date, opportunity_close_date, stage_name, expected_mrr, opportunity_owner_id, opportunity_sdr_owner_id]
+    fields: [opportunity_name, opportunity_created_date, first_demo_date, sales_qualified_date, opportunity_close_date, stage_name, expected_mrr, opportunity_owner_id, opportunity_sdr_owner_id]
   }
 
 
@@ -1835,11 +1779,6 @@ view: salesforce_opportunities {
       first_demo_month,
       first_demo_quarter,
       first_demo_year,
-      qualified_meeting_date,
-      qualified_meeting_week,
-      qualified_meeting_month,
-      qualified_meeting_quarter,
-      qualified_meeting_year,
       sales_qualified_date,
       sales_qualified_week,
       sales_qualified_month,

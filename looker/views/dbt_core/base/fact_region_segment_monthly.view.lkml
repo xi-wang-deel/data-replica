@@ -285,18 +285,6 @@ view: fact_region_segment_monthly {
     description: ""
   }
 
-  measure: opportunities_new_business_qualified_meeting {
-    type: sum
-    sql: ${TABLE}.opportunities_new_business_qualified_meeting ;;
-    description: ""
-  }
-
-  measure: expected_mrr_new_business_qualified_meeting {
-    type: sum
-    sql: ${TABLE}.expected_mrr_new_business_qualified_meeting ;;
-    description: ""
-  }
-
   measure: saas_revenue_usd_12m {
     hidden: yes
     type: sum

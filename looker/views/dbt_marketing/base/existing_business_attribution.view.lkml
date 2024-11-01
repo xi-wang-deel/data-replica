@@ -187,15 +187,6 @@ view: existing_business_attribution {
 #----MEASURES----#
 ##################
 
-  measure: qualified_meeting {
-    type: sum
-    label: "# QM"
-    group_label: "Conversions"
-    sql: ${TABLE}.qualified_meeting * ${opportunity_multiplier} * ${product_multiplier} ;;
-    description: "Attributed qualified meetings"
-    value_format_name: decimal_0
-  }
-
   measure: sales_qualified {
     type: sum
     label: "# SQO"

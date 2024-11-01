@@ -618,17 +618,6 @@ view: attribution {
       sql: ${TABLE}."SALES_QUALIFIED_DATE";;
     }
 
-    dimension_group: qualified_meeting {
-      view_label: "Milestones"
-      description: "The date the prospect's furthest advanced opportunity had a qualified meeting, if it did"
-      type: time
-      timeframes: [day_of_week, date, week, month, quarter, year]
-      convert_tz: no
-      datatype: date
-      sql: ${TABLE}."QUALIFIED_MEETING_DATE";;
-    }
-
-
     dimension_group: opportunity_close {
       view_label: "Milestones"
       description: "The date when the prospect's furthest advanced opportunity was closed"
@@ -925,19 +914,6 @@ view: attribution {
         when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."TOUCHED_AT")
       end ;;
     }
-
-    dimension: d_qm_date {
-      type: date
-      group_label: "Dynamic Dimension"
-      description: "Dynamic qualified meeting date. It will be updated with Period Component parameter."
-      sql:
-      case
-        when {% parameter period_component %} = 'Date' then  date_trunc(day, ${TABLE}."QUALIFIED_MEETING_DATE")
-        when {% parameter period_component %} = 'Week' then  date_trunc(week, ${TABLE}."QUALIFIED_MEETING_DATE")
-        when {% parameter period_component %} = 'Month' then date_trunc(month, ${TABLE}."QUALIFIED_MEETING_DATE")
-        when {% parameter period_component %} = 'Quarter' then date_trunc(quarter, ${TABLE}."QUALIFIED_MEETING_DATE")
-      end ;;
-    }
 #}
 #}
 
@@ -947,7 +923,7 @@ view: attribution {
 #{
     set: drill_set {
       fields: [contact_id, lead_id, opportunity_id, prospect_country_name, prospect_company_size, utm_medium, utm_source, marketing_campaigns.campaign_name, utm_content,
-        touched_date, marketing_qualified_date, sales_ready_date, demo_occurred_date, qualified_meeting_date, sales_qualified_date, opportunity_close_date,
+        touched_date, marketing_qualified_date, sales_ready_date, demo_occurred_date, sales_qualified_date, opportunity_close_date,
         num_downloads, num_marketing_qualified, num_sales_ready, num_demo, num_sales_qualified, num_closed_won, pipeline_arr_generated]
     }
 #}
@@ -1294,51 +1270,6 @@ view: attribution {
       drill_fields: [drill_set*]
     }
 
-
-#qm{
-    measure: num_qualified_meetings {
-      hidden: yes
-      label: "# QM"
-      description: "Count of Qualified Meetings"
-      type: sum
-      sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."QUALIFIED_MEETING" * ${opportunity_multiplier} * ${cohort_sqo_flag}
-        else ${TABLE}."QUALIFIED_MEETING" * ${opportunity_multiplier}
-      end ;;
-      value_format_name: decimal_1
-    }
-
-    measure: num_qualified_meetings_mtd {
-      hidden: yes
-      description: "Count of Qualified Meetings - Month to Date"
-      type: sum
-      sql:
-      case
-        when {% parameter date_approach %} = 'cohort' then ${TABLE}."QUALIFIED_MEETING" * ${opportunity_multiplier} * ${cohort_sqo_flag}
-        else ${TABLE}."QUALIFIED_MEETING" * ${opportunity_multiplier}
-      end ;;
-      value_format_name: decimal_1
-      filters: [mtd_sqo_flag: "yes"]
-    }
-
-    measure: d_num_qualified_meetings {
-      label: "# QM"
-      type: number
-      group_label: "Conversions"
-      description: "Full month or Month to date count of qualified meetings. This measure is updated by Metric Aggregation Level parameter."
-      label_from_parameter: metric_aggregation_level
-      sql:
-      {% if metric_aggregation_level._parameter_value == 'MTD' %}
-        ${num_qualified_meetings_mtd}
-      {% else %}
-        ${num_qualified_meetings}
-      {% endif %};;
-      value_format_name: decimal_1
-      drill_fields: [drill_set*]
-    }
-#}
-
 #closed_won{
     measure: num_closed_won {
       label: "# Closed Won"
@@ -1616,14 +1547,6 @@ view: attribution {
       group_label: "Ratios"
       type: number
       sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_demo}, 0) ;;
-      value_format_name: percent_2
-    }
-
-    measure: qm_to_sqo {
-      label: "% QM to SQO"
-      group_label: "Ratios"
-      type: number
-      sql: 1.0 * ${d_num_sales_qualified} / nullif(${d_num_qualified_meetings}, 0) ;;
       value_format_name: percent_2
     }
 
