@@ -393,6 +393,10 @@ final as (
         t.long_process_tracker_status,
         t.long_process_workbench_tracker_value,
         t.hofy_product_area,
+        t.g2n_was_the_variance_report_used,
+        t.g2n_why_do_we_still_need_to_escalate,
+        t.g2n_what_was_the_reason_provided,
+        t.g2n_have_you_been_overpaid_or_underpaid,
         proactive_call_assignee.first_proactive_call_assignee_name,
 
         active_features.deel_advance_decision,

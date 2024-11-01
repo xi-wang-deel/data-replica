@@ -2951,6 +2951,42 @@ Source: JIRA  -customfield_14193-
 Business Owner: louis.tissot@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14963_sentry_project_type %}
+Sentry Service Desk: SEN  - 
+label: Project Type
+Source: JIRA  -customfield_14963- 
+Business Owner: nick@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_15041_sentry_environment %}
+Sentry Service Desk: SEN  - 
+label: Environment
+Source: JIRA  -customfield_15041- 
+Business Owner: nick@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_14965_15044__sentry_code_owner %}
+Sentry Service Desk: SEN  - 
+label: Code Owner
+Source: JIRA  -customfield_15044 & 14965- 
+Business Owner: nick@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_14925_sentry_issue_link %}
+Sentry Service Desk: SEN  - 
+label: Sentry Issue Link
+Source: JIRA  -customfield_14925- 
+Business Owner: nick@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_14970_sentry_datadog_link %}
+Sentry Service Desk: SEN  - 
+label: Datadog Link
+Source: JIRA  -customfield_14970- 
+Business Owner: nick@deel.com.
+{% enddocs %}
+
+
 {% docs int_jira_deel_issues__all_countries_multiselect %}
 Service Desk: OSHD: All Countries Multiselect - 
 label: All Countries Multiselect
@@ -3186,6 +3222,13 @@ Business Owner: marina.lima@deel.com
 POST Project: If Other, please describe reason for loss here -
 label: If Other, please describe reason for loss here
 Source: JIRA customfield_15756 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16944_onboarding_escalations_category %}
+POST Project: Onboarding - Escalation Category
+label: Onboarding - Escalation Category
+Source: JIRA customfield_16944 -
 Business Owner: marina.lima@deel.com
 {% enddocs %}
 

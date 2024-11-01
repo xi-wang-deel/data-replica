@@ -73,7 +73,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         'epic_value', 'epic_value2', 'fincrime_type_of_review_requested', 'fincrime_type_of_review_requested2', 'decline_reason', 'decline_reason2',
         'employment_country', 'all_countries_multiselect_1', 'all_countries_multiselect_2', 'withdrawal_currency', 'gtm_item', 'gtm_item2',
         'gtm_product_ops_manager', 'gtm_product_ops_manager2', 'gtm_product_vertical', 'gtm_product_vertical2', 'pf_product_vertical', 'gtm_product_team',
-        'gtm_product_team2', 'issue_domain', 'issue_domain2', 'opsf_issue_manager', 'customfield_10355_manager']) }},
+        'gtm_product_team2', 'issue_domain', 'issue_domain2', 'opsf_issue_manager', 'customfield_10355_manager', 'customfield_14965_sentry_code_owner', 'customfield_15044_sentry_code_owner']) }},
         --l2_and_l3_main_or_sub_category logic
         coalesce(
             acf.oshd_subcategory_deleted1,
@@ -185,6 +185,7 @@ active_issue_field_history_fields as ( --retrieve all active_issue_field_history
         coalesce(acf.issue_domain, acf.issue_domain2) as issue_domain,
         acf.psd_quality_label_reason as gm_visa_type_array,
         coalesce(acf.opsf_issue_manager, acf.customfield_10355_manager) as opsf_issue_manager,
+        coalesce(acf.customfield_15044_sentry_code_owner, acf.customfield_14965_sentry_code_owner) as customfield_14965_15044__sentry_code_owner,
         iff(
             acf.all_countries_multiselect_2 is not null,
             concat(acf.all_countries_multiselect_2, ', ', acf.all_countries_multiselect_1),
@@ -699,7 +700,12 @@ final as ( -- final to combine all CTEs
         aifhf.opsf_client_segment,
         aifhf.opsf_issue_category,
         aifhf.opsf_arr,
-        try_to_number(aifhf.opsf_org_id) as opsf_org_id,
+        coalesce(
+            try_to_number(aifhf.opsf_org_id),
+            try_to_number(
+                regexp_substr(aifhf.opsf_admin_org_link, 'organizations/([0-9]+)(/overview)?', 1, 1, '', 1)
+            )
+        ) as opsf_org_id,
         aifhf.opsf_admin_org_link,
         account_owner_manager.user_name as opsf_account_owner_manager,
         account_owner_manager.email as opsf_account_owner_email,
@@ -990,7 +996,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_16784_onboarding_escalation_qa_final_score,
 
 
-        -- deel_ops_issue_log_project
+        -- deel_ops_issue_log_project risk
         aifhf.is_question_raised_in_accordance_to_gtm_fast_lane_criteria,
         aifhf.is_answer_to_the_request_available_in_open_deel,
         aifhf.customfield_15068_status,
@@ -1007,6 +1013,7 @@ final as ( -- final to combine all CTEs
         try_to_date(aifhf.customfield_15627_follow_up_reminder_date) as customfield_15627_follow_up_reminder_date,
         aifhf.customfield_15628_reason_for_loss,
         aifhf.customfield_15756_describe_reason_for_loss,
+        aifhf.customfield_16944_onboarding_escalations_category,
 
         -----data_team_project
         aifhf.data_action_taken,
@@ -1015,6 +1022,13 @@ final as ( -- final to combine all CTEs
 
         -----GPKTLO_project
         aifhf.issue_urgency,
+
+        ---SENTRY Project
+        aifhf.customfield_14963_sentry_project_type,
+        aifhf.customfield_15041_sentry_environment,
+        aifhf.customfield_14965_15044__sentry_code_owner,
+        aifhf.customfield_14925_sentry_issue_link,
+        aifhf.customfield_14970_sentry_datadog_link,
 
         ---Other projects
         aifhf.all_countries_multiselect,

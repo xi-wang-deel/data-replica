@@ -145,6 +145,14 @@ with final as (
         tic.custom_long_process_tracker_status as long_process_tracker_status,
         tic.custom_long_process_tracker_workbench_link_create_and_paste_ as long_process_workbench_tracker_value,
         tic.custom_hofy_product_area as hofy_product_area,
+        iff(
+            tic.custom_was_the_variance_report_used_ = 'variance_used',
+            true,
+            false
+        ) as g2n_was_the_variance_report_used,
+        nullif(tic.custom_why_do_we_still_need_to_escalate_, '') as g2n_why_do_we_still_need_to_escalate,
+        nullif(tic.custom_what_was_the_reason_provided_, '') as g2n_what_was_the_reason_provided,
+        nullif(tic.custom_have_you_been_overpaid_or_underpaid_, '') as g2n_have_you_been_overpaid_or_underpaid,
 
         -- Numerics
         tic.custom_ai_sentiment_comment_count as ai_sentiment_comment_count,

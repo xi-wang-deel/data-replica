@@ -256,6 +256,10 @@ final as (
         tickets.long_process_tracker_status,
         tickets.long_process_workbench_tracker_value,
         tickets.hofy_product_area,
+        tickets.g2n_was_the_variance_report_used,
+        tickets.g2n_why_do_we_still_need_to_escalate,
+        tickets.g2n_what_was_the_reason_provided,
+        tickets.g2n_have_you_been_overpaid_or_underpaid,
 
         sft.sf_tier,
         sfz.sf_team_size,

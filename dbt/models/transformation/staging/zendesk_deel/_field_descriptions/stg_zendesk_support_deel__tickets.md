@@ -352,6 +352,22 @@ Captures the specific value related to tracking long processes in workbench. It 
 Hofy Groups use this field to identify the ticket Root Cause, similar to 'Root Cause - Support field' used accross L1/L2 tickets.
 {% enddocs %}
 
+{% docs zendesk_support_deel_tickets__g2n_was_the_variance_report_used %}
+This field captures whether the variance report was utilized in handling the Zendesk support ticket. It is derived from the `custom_was_the_variance_report_used_` column, excluding null values.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__g2n_why_do_we_still_need_to_escalate %}
+This field describes reasons for escalation, reflecting additional needs for escalation in handling Zendesk support tickets. Based on the `custom_why_do_we_still_need_to_escalate_` column, excluding null values.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__g2n_what_was_the_reason_provided %}
+This field indicates reasons given for the support action taken on the ticket, with content derived from `custom_what_was_the_reason_provided_`, excluding null values.
+{% enddocs %}
+
+{% docs zendesk_support_deel_tickets__g2n_have_you_been_overpaid_or_underpaid %}
+This field captures information on overpayment or underpayment issues reported, derived from the `CUSTOM_HAVE_YOU_BEEN_OVERPAID_OR_UNDERPAID_` column, excluding null values.
+{% enddocs %}
+
 {% docs zendesk_support_deel_tickets__long_process_tracker_status %} 
 Indicates whether the ticket is being tracked in the workbench as part of a long process or explains why is not being tracked:
 
