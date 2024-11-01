@@ -1838,3 +1838,10 @@ explore: fact_paygroup_entity_data {
   view_label: "» Paygroup Entity Data"
   description: "This explore stores the entity level of paygroup data. Data injested from google sheets provided by Paygroup"
 }
+
+
+explore: fact_payroll_components {
+  label: "Payroll Components"
+  view_label: "» Payroll Components"
+  description: "This explore stores the payroll components data on component granularity"
+}
