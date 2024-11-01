@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: rpt_deposit_reconciliation
+  - name: rpt_deposit_reconciliations
     config:
       group: finance
     description: |
@@ -34,6 +34,10 @@ models:
       - name: deposit_currency
         description: |
           {{ doc("rpt_deposit_reconciliations__deposit_currency") }}
+
+      - name: payment_currency
+        description: |
+          {{ doc("rpt_deposit_reconciliations__payment_currency") }}          
 
       - name: diff_lc
         description: |
@@ -102,6 +106,14 @@ models:
       - name: usd_amount
         description: |
           {{ doc("rpt_deposit_reconciliations__usd_amount") }}
+
+      - name: is_dup_invoice
+        description: |
+          {{ doc("rpt_deposit_reconciliations__is_dup_invoice") }}
+
+      - name: is_dup_ns_je
+        description: |
+          {{ doc("rpt_deposit_reconciliations__is_dup_ns_je") }}          
 
       - name: ns_transaction_date
         description: |

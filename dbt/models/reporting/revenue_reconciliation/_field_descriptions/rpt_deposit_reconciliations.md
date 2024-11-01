@@ -23,6 +23,10 @@ For Shield refunds, this currency is the `currency` we get from connecting the d
 If this connection is not possible, then we assume the refund currency is the invoice currency on the deposit invoice
 {% enddocs %}
 
+{% docs rpt_deposit_reconciliations__payment_currency %}
+currency that the payment was made in
+{% enddocs %}
+
 {% docs rpt_deposit_reconciliations__diff_lc %}
 Difference between deposit lc_amount and ns_lc_amount
 {% enddocs %}
@@ -89,6 +93,14 @@ Invoice type
 
 {% docs rpt_deposit_reconciliations__unique_key %}
 Unique key generated from invoice_id, ns_journal_entry_id, and contract_id
+{% enddocs %}
+
+{% docs rpt_deposit_reconciliations__is_dup_invoice %}
+Indicates whether an invoice has duplicates by checking if the total count of records within the same invoice_id
+{% enddocs %}
+
+{% docs rpt_deposit_reconciliations__is_dup_ns_je %}
+Indicates whether an NS JE has duplicates by checking if the total count of records within the same NS JE
 {% enddocs %}
 
 {% docs rpt_deposit_reconciliations__usd_amount %}

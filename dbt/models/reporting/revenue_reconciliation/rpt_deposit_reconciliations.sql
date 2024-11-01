@@ -1,4 +1,4 @@
--- rpt_deposit_reconciliation
+-- rpt_deposit_reconciliations
 
 {{ config(
     materialized = 'table',
@@ -12,7 +12,8 @@ with base_ns as (
         invoice_id,
         currency as ns_currency,
         transaction_date as ns_transaction_date,
-        journal_entry_id,
+        transaction_id as ns_transaction_id,
+        journal_entry_id::string as journal_entry_id,
         account_number as ns_account_number,
         sum(lc_amount) as ns_lc_amount,
         sum(usd_amount) as ns_usd_amount
@@ -30,18 +31,24 @@ base_deposits as (
     select
         l.invoice_id,
         l.contract_id,
+        c.adjusted_parent_invoice_id, /* it's used for gp and shield invoices */
+
         l.type,
         l.transaction_type,
         l.deposit_currency,
-        l.amount as lc_amount,
+        l.payment_currency,
+
         l.transacted_date,
-        l.invoice_amount_usd_todays_fx_rate,
-        c.adjusted_parent_invoice_id /* it's used for gp and shield invoices */
+
+        sum(l.amount) as lc_amount,
+        sum(l.invoice_amount_usd) as usd_amount
+
     from {{ ref('deposit_liabilities') }} as l
         left join {{ ref('fintech_child_invoices') }} as c
             on l.invoice_id = c.invoice_id
     where
         l.transaction_type = 'deposit'
+    group by all
 ),
 
 joined_data as ( /* join ns and deposit liabilities*/
@@ -52,8 +59,11 @@ joined_data as ( /* join ns and deposit liabilities*/
         l.transaction_type,
         l.deposit_currency,
         l.lc_amount,
+        l.usd_amount,
         l.transacted_date,
+        l.payment_currency,
 
+        coalesce(ns.ns_transaction_id, ns_shield_gp.ns_transaction_id) as ns_transaction_id,
         coalesce(ns.ns_transaction_date, ns_shield_gp.ns_transaction_date) as ns_transaction_date,
         coalesce(ns.ns_account_number, ns_shield_gp.ns_account_number) as ns_account_number,
         coalesce(ns.ns_currency, ns_shield_gp.ns_currency) as ns_currency,
@@ -61,16 +71,8 @@ joined_data as ( /* join ns and deposit liabilities*/
         coalesce(ns.ns_usd_amount, ns_shield_gp.ns_usd_amount) as ns_usd_amount_support,
         coalesce(ns.ns_lc_amount, ns_shield_gp.ns_lc_amount) as ns_lc_amount_support,
 
-        case
-            when
-                ns_usd_amount_support is null
-                or ns_usd_amount_support = 0
-                or ns_usd_amount_support = ns_lc_amount_support
-                then l.invoice_amount_usd_todays_fx_rate
-            else (ns_usd_amount_support / ns_lc_amount_support) * l.lc_amount
-        end as usd_amount,
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
-        coalesce(ns_lc_amount_support, 0) as ns_usd_amount
+        coalesce(ns_usd_amount_support, 0) as ns_usd_amount
 
     from base_deposits as l
     /* due to NS integration, the join is different for eor (child invoice) or gp + shield invoices (adjusted parent invoice) */
@@ -93,17 +95,19 @@ only_ns as ( /* union NS JE that were not able to join in the CTE above, many ca
         null as transaction_type,
         null as deposit_currency,
         null as lc_amount,
+        null as usd_amount,
         null as transacted_date,
+        null as payment_currency,
 
+        ns_transaction_id,
         ns_transaction_date,
         ns_account_number,
         ns_currency as ns_currency,
         journal_entry_id as ns_journal_entry_id,
         ns_usd_amount as ns_usd_amount_support,
         ns_lc_amount as ns_lc_amount_support,
-        null as usd_amount,
         coalesce(ns_lc_amount_support, 0) as ns_lc_amount,
-        coalesce(ns_lc_amount_support, 0) as ns_usd_amount
+        coalesce(ns_usd_amount_support, 0) as ns_usd_amount
     from base_ns as b
 
     where not exists (
@@ -122,11 +126,13 @@ unioned_data as ( /* join all data */
 final as ( /* add categorical fields and booleans descriptions */
     select
     -- IDs
-        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'ns_journal_entry_id', 'contract_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['invoice_id', 'ns_journal_entry_id', 'contract_id', 'ns_transaction_id', 'ns_account_number']) }}
+            as unique_key,
         invoice_id,
         ns_journal_entry_id,
         contract_id,
         ns_account_number,
+        ns_transaction_id,
 
         -- Strings
         case
@@ -137,6 +143,7 @@ final as ( /* add categorical fields and booleans descriptions */
         type,
         transaction_type,
         deposit_currency,
+        payment_currency,
         ns_currency,
         -- fullname,
 
@@ -150,8 +157,8 @@ final as ( /* add categorical fields and booleans descriptions */
 
         -- Booleans
         coalesce(abs(lc_amount - ns_lc_amount) < 5, false) as close_match,
-        transacted_date::date = ns_transaction_date::date as is_deposit_date_match,
-        date_trunc(month, transacted_date) = date_trunc(month, ns_transaction_date) as is_deposit_year_month_match,
+        coalesce(transacted_date::date = ns_transaction_date::date, false) as is_deposit_date_match,
+        coalesce(date_trunc(month, transacted_date) = date_trunc(month, ns_transaction_date), false) as is_deposit_year_month_match,
         abs(diff_lc) <= 1 as is_lc_amount_approximate_match,
         abs(diff_usd) <= 5 as is_usd_amount_approximate_match,
         deposit_currency = ns_currency as is_currency_match,
@@ -169,6 +176,8 @@ final as ( /* add categorical fields and booleans descriptions */
                 then 'Case 6: date mismatch, amount mismatch'
             else 'Case 99: other'
         end as match_case_description,
+        count(*) over (partition by invoice_id) > 1 as is_dup_invoice,
+        count(*) over (partition by ns_journal_entry_id) > 1 as is_dup_ns_je,
 
         -- Dates
         transacted_date,
