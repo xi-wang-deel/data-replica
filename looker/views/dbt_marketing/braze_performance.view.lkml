@@ -147,6 +147,14 @@ view: braze_performance {
     description: "The number of banner dismissals."
   }
 
+  measure: num_sales_qualified {
+    label: "# SQOs"
+    type: sum
+    sql: ${TABLE}.num_sales_qualified ;;
+    description: "Count of SQOs attributed to Braze by our EBiz attribution model"
+    value_format_name: decimal_1
+  }
+
   measure: email_open_rate_pct {
     label: "% Email Open Rate"
     type: number
