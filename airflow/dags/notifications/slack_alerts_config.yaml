@@ -606,3 +606,18 @@
 
   query_path: alert_queries/fintech/treasury_last_financial_transaction.sql
   slack_users_column: slack_user_id
+
+- name: ltpd_overdue_backlog
+  owner: ops
+  type: send_query_results_loop
+  schedule_interval: '0 10 * * 1'
+  channel: C07U21AU58F
+  message: |
+    :wave: Weekly Overdue Assigments:
+    
+    You have overdue project assignments: please take action ASAP!
+
+    Below is a CSV of the overdue project assignments:
+
+  query_path: alert_queries/ops/ltpd_overdue_backlog.sql
+  slack_users_column: slack_user_id
