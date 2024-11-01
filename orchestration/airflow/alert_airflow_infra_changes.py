@@ -1,4 +1,8 @@
-from orchestration.utils.github_utils import get_pr_owner_slack_id, get_pr_files, get_pr_link
+from orchestration.utils.github_utils import (
+    get_pr_owner_slack_id,
+    get_pr_files,
+    get_pr_link,
+)
 from orchestration.utils.slack_utils import send_slack_message
 import os
 
@@ -12,7 +16,8 @@ def generate_slack_message(workflow: str, slack_user_id: str) -> dict:
         "airflow/requirements.txt",
         "airflow/startup.sh",
     ]
-    if workflow == "data-push":
+    # TODO: REMOVE push-dev-test AFTER TESTS ARE COMPLETE.
+    if workflow in ("data-push", "push-dev-test"):
         action = "pushed"
         env = "prod"
     elif workflow == "data-pr":
@@ -24,7 +29,9 @@ def generate_slack_message(workflow: str, slack_user_id: str) -> dict:
     changed_files = get_pr_files(wanted_folders=["airflow"])
 
     changed_airflow_files = [file["filename"] for file in changed_files["airflow"]]
-    changed_infra_files = [file for file in changed_airflow_files if file in airflow_infra_files]
+    changed_infra_files = [
+        file for file in changed_airflow_files if file in airflow_infra_files
+    ]
     message = None
 
     if changed_infra_files:

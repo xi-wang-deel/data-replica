@@ -1,0 +1,203 @@
+name: push-dev-test
+on:
+  push:
+    branches:
+      - master
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  data:
+
+    runs-on: [ global-general ]
+    env:
+      # TODO: REMOVE DEV_ BEFORE PROD
+      SNOWFLAKE_ANALYTICS_DB: DEV_ANALYTICS
+      SNOWFLAKE_TRANSFORMATION_DB: DEV_TRANSFORMATION
+      SNOWFLAKE_DATA_SCIENCE_DB: DEV_DATA_SCIENCE
+      SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB: DEV_OUTBOUND_INTEGRATIONS
+      SNOWFLAKE_PEOPLE_ANALYTICS_DB: DEV_PEOPLE_ANALYTICS
+      SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB: DEV_CUSTOMER_ANALYTICS_REPORTING
+      PYTHONPATH: ${{ github.workspace }}
+    defaults:
+      run:
+        working-directory: ${{ github.workspace }}
+    steps:
+      - uses: actions/checkout@v3
+      - uses: actions/setup-python@v4
+        with:
+          python-version: 3.10.8
+      - name: get secrets
+        uses: ./.github/actions/get-secrets
+
+      - uses: ./.github/actions/install-uv      
+
+      - name: Get PR number
+        env:
+          GITHUB_TOKEN: ${{ env.DATA_PROD_DOPPLER_GITHUB_AUTH_TOKEN }}
+        run: |
+          GITHUB_PULL_REQUEST=$(echo "${{ github.event.head_commit.message }}" | awk -F '[#()]' '{for(i=1;i<=NF;i++) if($i ~ /^[0-9]+$/) print $i}')
+          echo "GITHUB_PULL_REQUEST=$GITHUB_PULL_REQUEST" >> $GITHUB_ENV
+
+      - name: Get changed files
+        id: changed-files
+        uses: tj-actions/changed-files@v40
+        with:
+          include_all_old_new_renamed_files: true
+
+      - name: Append renamed files
+        id: append-renamed-files
+        env:
+          DELETED_FILES: ${{ steps.changed-files.outputs.deleted_files }}
+          RENAMED_FILES: ${{ steps.changed-files.outputs.all_old_new_renamed_files }}
+        run: | 
+          IFS=' ' read -r -a array <<< "$RENAMED_FILES"
+          new_deleted_files=""
+          for element in "${array[@]}"; do
+            first_value=$(echo $element | cut -d',' -f1)
+            new_deleted_files="$new_deleted_files $first_value"
+          done
+          new_deleted_files=$(echo $new_deleted_files | xargs)
+          DELETED_FILES="$DELETED_FILES $new_deleted_files"
+          echo "deleted_files=${DELETED_FILES[@]}" >> "$GITHUB_OUTPUT"
+
+      - name: Get change dbt files
+        id: changed-dbt-files
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+        run: |
+          EMPTY_ARRAY=()
+          echo EMPTY_ARRAY=${EMPTY_ARRAY[@]} >> $GITHUB_ENV
+          changed_dbt_seeds=()
+          for file in ${CHANGED_FILES[@]}; do                      
+            if [[ $file == "dbt/data/"* ]]; then
+            changed_dbt_seeds+=($(echo "$file" | sed 's|^dbt/||'))
+            fi
+          done
+          echo "Found ${#changed_dbt_files[@]} dbt files and ${#changed_dbt_files[@]} dbt seeds."
+          echo CHANGED_DBT_SEEDS=${changed_dbt_seeds[@]} >> $GITHUB_ENV
+    
+
+      - name: dbt-sf-conn
+        id: dbt-sf-conn
+        uses: ./.github/actions/dbt-sf-conn
+        with:
+            environment: prod
+
+      - name: dbt-profile-vars
+        id: dbt-profile-vars
+        uses: ./.github/actions/dbt-profile-vars
+        with:
+            environment: prod
+
+      - name: post dbt config
+        id: post_dbt_config
+        run: |
+          cp -a dbt/. airflow/dags/dbt/
+          cp -a sql/. airflow/dags/sql/
+
+      - name: build dbt          
+        run: |
+          uv pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt
+          cd airflow/dags/dbt          
+          echo "Testing dbt snowflake connection..."
+          dbt debug --connection
+          echo "Running dbt clean..."
+          dbt clean
+          echo "Running dbt deps..."
+          dbt deps                   
+          echo "Running dbt parse..." 
+          dbt parse
+      
+      - name: dbt seed
+        if: ${{ env.CHANGED_DBT_SEEDS != env.EMPTY_ARRAY }}
+        run: |
+            export DBT_PROFILES_DIR=airflow/dags/dbt
+            export DBT_PROJECT_DIR=airflow/dags/dbt
+            python3 orchestration/dbt_seed/dbt_csv_seed.py                  
+
+      - name: run adhoc sql
+        run: |
+          uv pip install --no-build-isolation -r orchestration/adhoc_sql/requirements.txt
+          python3 orchestration/adhoc_sql/run_sql.py adhoc
+        env:
+          DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE: ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}
+          DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER: ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}
+          GITHUB_AUTH_TOKEN: ${{ secrets.GH_PAT }}
+          AWS_ACCESS_KEY_ID: ${{ env.DATA_PROD_DOPPLER_AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ env.DATA_PROD_DOPPLER_AWS_SECRET_ACCESS_KEY }}
+          AWS_REGION: eu-west-1
+          AWS_BUCKET: deel-data
+          AWS_BUCKET_KEY_PATH: archives/adhoc_sql
+      
+      # TODO: CAHANGE PATH TO PROD, REMOVE PROFILES.YAML COPY
+      - name: sync modified DAGs and models
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
+        run: |
+          if [ "${CHANGED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            for file in $CHANGED_FILES; do
+              if [[ "$file" == airflow/dags/* ]]; then
+                aws s3 cp "$file" "s3://deel-data/airflow_ci/${file#airflow/}"
+              elif [[ "$file" == dbt/* ]]; then
+                aws s3 cp "$file" "s3://deel-data/airflow_ci/dags/dbt/${file#dbt/}"
+              fi
+            done
+          else
+            echo "Found no added or modified files"
+          fi
+          echo "copying the manifest and packages"
+            aws s3 cp airflow/dags/dbt/target s3://deel-data/airflow_ci/dags/dbt/target  --recursive
+            aws s3 cp airflow/dags/dbt/packages s3://deel-data/airflow_ci/dags/dbt/packages  --recursive
+            aws s3 cp airflow/dags/dbt/profiles.yml s3://deel-data/airflow_ci/dags/dbt/profiles.yml
+
+      - name: sync deleted  DAGs and models
+        env:
+          DELETED_FILES: ${{ steps.append-renamed-files.outputs.deleted_files }}
+          EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
+        run: |
+          if [ "${DELETED_FILES[*]}" != "${EMPTY_ARRAY[*]}" ]; then
+            for file in $DELETED_FILES; do
+              if [[ "$file" == airflow/* ]]; then
+                aws s3 rm "s3://deel-data/airflow_ci/${file#airflow/}"
+              elif [[ "$file" == dbt/* ]]; then
+                aws s3 rm "s3://deel-data/airflow_ci/dags/dbt/${file#dbt/}"
+              fi
+            done
+          else
+            echo "Found no deleted or renamed files"
+          fi
+
+      - name: copy airflow files
+        run: |
+          sudo apt update -y
+          sudo apt install zip -y
+          cd airflow/plugins
+          chmod -R 755 .
+          zip -r plugins.zip .
+          cd -
+          aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow_ci/requirements.txt"
+          aws s3 cp "airflow/startup.sh" "s3://deel-data/airflow_ci/startup.sh"
+          aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow_ci/plugins.zip"
+  
+      - name: dbt clean
+        run: |
+          uv pip install --no-build-isolation -r orchestration/dbt_cd/clean_dbt_test/requirements.txt
+          python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
+
+      - name: send airflow infra changes alert
+        env:
+          GITHUB_WORKFLOW: ${{ github.workflow }}
+        run: |
+          uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
+          python3 orchestration/airflow/alert_airflow_infra_changes.py
+     
+      - name: notify slack
+        id: slack
+        uses: slackapi/slack-github-action@v1.25.0
+        if: ${{ failure() }}
+        env:
+          SLACK_BOT_TOKEN: ${{ env.DATA_PROD_DOPPLER_SLACK_AIRFLOW_TOKEN }} # TODO Create a github action app and use instead of Airflow
+        with:
+          channel-id: 'C04J5S4U6Q7,C042220D28M' #data-infra-team #data_team_pull_requests
+          slack-message: "<!here> GitHub Action data-push workflow failed \n${{ github.event.pull_request.html_url || github.event.head_commit.url }}"
