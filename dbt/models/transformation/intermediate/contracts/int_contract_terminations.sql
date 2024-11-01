@@ -28,7 +28,7 @@ ic_eor_and_peo as (
         t.termination_reason,
         t.termination_type,
         t.description as termination_description,
-        c.status in ('completed', 'cancelled', 'user_cancelled') and c.completed_at < current_date as is_termination_executed,
+        c.status in ('completed', 'cancelled', 'user_cancelled') and c.completed_at::date <= current_date as is_termination_executed,
         t.is_addressable as is_termination_addressable,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
@@ -63,7 +63,7 @@ ic_eor_and_peo as (
         t.type as termination_type,
         t.request_step__reason_detail as termination_description,
         c.status in ('completed', 'cancelled', 'user_cancelled')
-        and (t.status = 'COMPLETED' or c.completed_at < current_date) as is_termination_executed,
+        and (t.status = 'COMPLETED' or c.completed_at::date <= current_date) as is_termination_executed,
         t.is_addressable as is_termination_addressable,
         t.created_at as termination_created_at,
         t.updated_at as termination_updated_at,
