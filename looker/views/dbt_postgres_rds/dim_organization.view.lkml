@@ -53,7 +53,7 @@ view: dim_organization {
 
   dimension: organization_uuid {
     group_label: "1) Organization Dimensions"
-    type: number
+    type: string
     sql: ${TABLE}."ORGANIZATION_UUID" ;;
   }
 
