@@ -307,7 +307,7 @@
     gp_pending_deactivation as (
         select
             organization_id,
-            (organization_id || replace(gp_hard_churn_date, '-'))::int as tech_id,
+            (payroll_legal_entity_id || replace(gp_hard_churn_date, '-'))::int as tech_id,
             gp_hard_churn_date,
             payroll_legal_entity_id,
             legal_entity_name,
