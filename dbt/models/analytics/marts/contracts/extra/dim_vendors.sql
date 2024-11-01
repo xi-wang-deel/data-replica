@@ -26,6 +26,9 @@ with final as (
         v.notification_email,
         v.vendor_description,
 
+        -- Numbers
+        count(distinct case when r.has_any_candidate = true then r.requisition_id end) as count_of_requsitions_w_candidates,
+
         -- Booleans
         max(iff(c.candidate_id is not null, true, false)) as has_submitted_any_candidate,
 
@@ -39,6 +42,8 @@ with final as (
             on v.vendor_id = ov.vendor_id
         left join {{ ref('stg_deel_vms__vendor_requisitions') }} as vr
             on v.vendor_id = vr.vendor_id
+        left join {{ ref('int_requisitions') }} as r
+            on vr.requisition_id = r.requisition_id
         left join {{ ref('stg_deel_vms__candidates') }} as c
             on vr.vendor_requisition_id = c.vendor_requisition_id
     group by all
