@@ -42,7 +42,7 @@ view: +tickets {
   }
 
   set: sla_periodic_update_time_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_periodic_update_time_sla, count_responses_periodic_update_time_sla_breached, pct_periodic_update_time_sla_responses_breached]
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_periodic_update_time_sla, count_periodic_update_time_sla_breaches, pct_periodic_update_time_sla_instances_breach]
   }
 
   set: sla_first_reply_detail {
@@ -50,7 +50,11 @@ view: +tickets {
   }
 
   set: sla_next_reply_detail {
-    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_next_reply_sla, count_responses_next_reply_sla_breached, pct_next_reply_sla_responses_breached ]
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_responses_next_reply_sla, count_next_reply_time_sla_breaches, pct_next_reply_time_sla_instances_breach]
+  }
+
+  set: sla_agent_work_time_detail {
+    fields: [ticket_link , created_date, status, via_channel, requester.name, count_agent_work_time_sla_tickets, count_agent_work_time_sla_breached_tickets]
   }
 
   set: autoclosed_detail {
@@ -59,8 +63,8 @@ view: +tickets {
 
 
   set: tickets_view_pure_set {
-    fields: [created_date, created_month, priority, custom_root_cause_support, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, was_resolution_sla_breached, was_requester_wait_time_sla_breached, was_first_reply_sla_breached,
-      was_resolution_or_frt_breached, was_next_reply_sla_breached, average_minutes_first_reply_time, average_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
+    fields: [created_date, created_month, priority, custom_root_cause_support, core_ops_program, ticket_escalated_from, escalated_side_ticket_id, was_resolution_time_sla_breached, was_requester_wait_time_sla_breached, was_first_reply_time_sla_breached,
+      was_resolution_or_frt_breached, was_next_reply_time_sla_breached, average_business_minutes_first_reply_time, average_business_minutes_next_reply_time, resolution_time_breached_at_raw, requester_wait_time_breached_at_raw, domain, domain_product_team, custom_employee_country, standardised_custom_employee_country, days_since_updated,
       group_id, last_updated_raw, organization_id, priority_raw, priority_rank, recipient, status, subject, submitter_name, ticket_form_id, ticket_link, type, updated_raw, via_channel, via_channel_category, first_group_ever, second_group_ever, last_group_ever, form_name, request_type,
       last_agent_comment_created_at_raw, last_requester_comment_created_at_raw, hours_since_last_agent_public_comment, last_hrx_public_comment_created_at_raw, last_payroll_public_comment_created_at_raw, last_cx_public_comment_created_at_raw, last_hrx_or_payroll_public_comment_created_at_raw, number_of_public_comments, number_of_hrx_public_comments, times_reopened, times_l2_escalated,
       is_hold, is_pending, is_new, is_open, is_closed , is_deleted, is_isaac, is_layla, is_platform, pod_name, is_long_hold_exit, is_fastlane_approved, is_fastlane_declined, is_sent_to_fastlane, product_area, has_tag_client_churn_risk, has_tag_csm_to_call_client_or_request_to_call_client, has_tag_upset_client, has_tag_reviews_no_response_from_user, has_tag_dsat_no_involvement, has_tag_admin_reduced_trust, has_tag_dsat_remediation, has_tag_country_l2_escalated, has_tags_to_exclude_for_cx, first_escalated_raw, is_jira_active, custom_issue_type, manual_kyc_root_cause, country, escalator_name, escalator_team_lead, escalator_pod, what_is_your_request_or_inquiry_related_to_, why_did_the_user_reach_out, zd_profile_type, admin_tag, tags, agent_who_first_solved, first_ever_assignee_name, first_assignee_support_team_lead, first_assignee_pod_affiliation,
@@ -105,14 +109,14 @@ view: +tickets {
     fields: [ticket_link , created_date, status, assignee.name, groups.name, custom_root_cause_support, escalated_side_ticket_id, escalated_side_ticket_status, escalated_ticket_assignee, escalated_at_raw, escalated_ticket_handoffed_to]
   }
 
- #set: cs_aggregates {
- #  fields: [first_cs_group, count_csm_emails, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
- #  ]
- #}
+  #set: cs_aggregates {
+  #  fields: [first_cs_group, count_csm_emails, count_csm_internal, count_csm_client, count_csm_owned, count_csm_partner, count_csm_to_norah, rate_csm_to_norah, count_csm_norah_to_ex, count_csm_to_other
+  #  ]
+  #}
 
- # set: score_detail {
- #   fields: [ticket_link , created_date, status, csat_source, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback]
- # }
+  # set: score_detail {
+  #   fields: [ticket_link , created_date, status, csat_source, via_channel, subject, agent_owning_csat, agent_csat_score, csat_reason, agent_csat_followup, csat_other_feedback]
+  # }
 
   set: response_detail {
     fields: [
@@ -223,17 +227,17 @@ view: +tickets {
     description: "Custom Filter to captura tickets that are aged or expired - created over 14 days ago."
   }
 
- #dimension: temp_coreops_exclude_certain_root_causes_prior_14th_november {
- #  type: yesno
- #  sql: case
- #        when ${TABLE}.custom_root_cause_support in ('eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance', 'eor__managing_existing_contract__eor_invoices__off-cycle_invoice', 'eor__managing_existing_contract__payslip__item_clarification') and ${created_date} < '2022-11-14' then false
- #        else true
- #        end ;;
- #  description: "Requester: Anilcan, exclude following custom root causes prior 14th November 2022:
- #  eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance,
- #  eor__managing_existing_contract__eor_invoices__off-cycle_invoice,
- #  eor__managing_existing_contract__payslip__item_clarification"
- #}
+  #dimension: temp_coreops_exclude_certain_root_causes_prior_14th_november {
+  #  type: yesno
+  #  sql: case
+  #        when ${TABLE}.custom_root_cause_support in ('eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance', 'eor__managing_existing_contract__eor_invoices__off-cycle_invoice', 'eor__managing_existing_contract__payslip__item_clarification') and ${created_date} < '2022-11-14' then false
+  #        else true
+  #        end ;;
+  #  description: "Requester: Anilcan, exclude following custom root causes prior 14th November 2022:
+  #  eor__managing_existing_contract__payroll__payroll_adjustment_product_guidance,
+  #  eor__managing_existing_contract__eor_invoices__off-cycle_invoice,
+  #  eor__managing_existing_contract__payslip__item_clarification"
+  #}
 
   parameter: timeframe_picker {
     label: "Date Aggregation"
@@ -311,14 +315,14 @@ view: +tickets {
     description: "Dynamic timeframe allowing date agregation in filters - resolution date."
   }
 
- # parameter: name_select {
- #   type: string
- # }
+  # parameter: name_select {
+  #   type: string
+  # }
 
- # dimension: sample_trigger {
- #   sql: random();;
- #   description: "Custom Randomizer to get a sample of tickets"
- # }
+  # dimension: sample_trigger {
+  #   sql: random();;
+  #   description: "Custom Randomizer to get a sample of tickets"
+  # }
 
   ########################## Cohort CX EndUser Ager - LifeCycle Tickets ###############
   dimension: months_since_user_created{
@@ -462,19 +466,19 @@ view: +tickets {
   }
 
   # Customize: Define your subject category buckets
- #dimension: subject_category {
- #  sql: CASE
- #      WHEN ${subject} LIKE 'Chat%' THEN 'Chat'
- #      WHEN ${subject} LIKE 'Offline message%' THEN 'Offline Message'
- #      WHEN ${subject} LIKE 'Phone%' THEN 'Phone Call'
- #      ELSE 'Other'
- #      END
- #       ;;
- #  description: "Custom Channel Category created from the ticket subject:
- #                if subject contains the word 'Chat' => 'Chat'
- #                if subject contains the word 'Offline message' => 'Offline message'
- #                if subject contains the word 'Phone' => 'Phone Call'"
- #}
+  #dimension: subject_category {
+  #  sql: CASE
+  #      WHEN ${subject} LIKE 'Chat%' THEN 'Chat'
+  #      WHEN ${subject} LIKE 'Offline message%' THEN 'Offline Message'
+  #      WHEN ${subject} LIKE 'Phone%' THEN 'Phone Call'
+  #      ELSE 'Other'
+  #      END
+  #       ;;
+  #  description: "Custom Channel Category created from the ticket subject:
+  #                if subject contains the word 'Chat' => 'Chat'
+  #                if subject contains the word 'Offline message' => 'Offline message'
+  #                if subject contains the word 'Phone' => 'Phone Call'"
+  #}
 
   dimension: standardised_custom_employee_country {
     group_label: "Country"
@@ -509,66 +513,41 @@ view: +tickets {
     description: "Custom calculation to get the time between current date & last status update"
   }
 
-# dimension: hs_since_handoff{
-#   type: number
-#   sql: datediff(hour, ${handoff_at_raw}, CURRENT_TIMESTAMP())  ;;
-#   description: "Hs since the ticket escalation handoffed occured"
-# }
-
-# dimension: hs_since_handoff_breach{
-#   type: number
-#   sql: datediff(hour, ${handoff_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
-#   description: "Hs since Breach occured for the handoffed escalation"
-# }
-
-# dimension: hs_since_internal_breach{
-#   type: number
-#   sql: datediff(hour, ${internal_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
-#   description: "Hs since Internal Breach Timestamp occured"
-# }
-
-# dimension: hs_since_external_breach{
-#   type: number
-#   sql: datediff(hour, ${externally_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
-#   description: "Hs since Externally Breach Timestamp occured"
-# }
-
-# dimension: hs_since_extended_breach{
-#   type: number
-#   sql: datediff(hour, ${extendedly_breach_at_raw}, CURRENT_TIMESTAMP())  ;;
-#   description: "Hs since Extendedly Breach Timestamp occured"
-# }
-
   dimension: hs_since_resolution_time_breach{
-    group_label: "SLAs - Embedded"
+    group_label: "SLAs - TRT"
+    label: "Calendar Hs Since TRT Breach"
     type: number
     sql: datediff(hour, ${resolution_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
     description: "Hs since Resolution Time SLA breach Timestamp occured"
   }
 
-  dimension: days_since_resolution_time_breach{
-    group_label: "SLAs - Embedded"
+  dimension: days_since_resolution_time_breach {
+    group_label: "SLAs - TRT"
+    label: "Calendar Days Since TRT Breach"
     type: number
     sql: datediff(day, ${resolution_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
     description: "Days since Resolution Time SLA breach Timestamp occured"
   }
 
-  dimension: hs_since_first_reply_time_breach{
-    group_label: "SLAs - Embedded"
+  dimension: hs_since_first_reply_time_breach {
+    group_label: "SLAs - FRT"
+    label: "Calendar Hs Since FRT Breach"
     type: number
     sql: datediff(hour, ${first_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
     description: "Hs since First Reply Time SLA breach Timestamp occured"
   }
 
-  dimension: days_since_first_reply_time_breach{
-    group_label: "SLAs - Embedded"
+  dimension: days_since_first_reply_time_breach {
+    group_label: "SLAs - FRT"
+    label: "Calendar Days Since FRT Breach"
     type: number
     sql: datediff(day, ${first_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
     description: "Days since First Reply Time SLA breach Timestamp occured"
   }
 
-  dimension: hs_since_next_reply_time_breach{
-    group_label: "SLAs - Embedded"
+  dimension: hs_since_next_reply_time_breach {
+    group_label: "SLAs - NRT"
+    label: "Calendar Hs Since NRT Breach"
     type: number
     sql: datediff(hour, ${next_reply_time_breached_at_raw}, CURRENT_TIMESTAMP())  ;;
     description: "Hs since Next Reply Time SLA breach Timestamp occured"
@@ -584,9 +563,9 @@ view: +tickets {
 
   dimension: was_resolution_or_frt_breached {
     label: "Was Resolution or FRT Breached?"
-    group_label: "SLAs - Embedded"
+    group_label: "SLAs - TRT"
     type: yesno
-    sql: ${was_resolution_sla_breached} = 'Yes' or ${was_first_reply_sla_breached} = 'Yes' ;;
+    sql: ${was_resolution_time_sla_breached} = 'Yes' or ${was_first_reply_time_sla_breached} = 'Yes' ;;
     description: "True if First Reply Time or Resolution Time was breached at least once."
   }
 
@@ -594,7 +573,7 @@ view: +tickets {
 
   dimension: hours_between_ticket_breached_and_following_status_update {
     label: "TPT First Status Update after Breach Hs"
-    group_label: "SLA - Manual"
+    group_label: "SLAs - Actions after Breach"
     type: number
     sql:  datediff(hours, ${requester_wait_time_breached_at_time}, ${first_status_update_after_breach_at_time})  ;;
     value_format_name: duration_hours
@@ -603,7 +582,7 @@ view: +tickets {
 
   dimension: are_hours_between_ticket_breached_and_following_status_update_less_24 {
     label: "TPT is First Status Update after Breach within 24hs?"
-    group_label: "SLA - Manual"
+    group_label: "SLAs - Actions after Breach"
     type: yesno
     sql: (datediff(hours, ${requester_wait_time_breached_at_time}, ${first_status_update_after_breach_at_time})< 24) ;;
     description: "Total Processing Time: True if less than 24hs between ticket breached and following status update."
@@ -611,7 +590,7 @@ view: +tickets {
 
   dimension: hours_between_ticket_breached_and_following_comment {
     label: "TPT First Comment after Breach Hs"
-    group_label: "SLA - Manual"
+    group_label: "SLAs - Actions after Breach"
     type: number
     sql:  datediff(hours, ${requester_wait_time_breached_at_time}, ${first_comment_after_breach_at_time})  ;;
     value_format_name: duration_hours
@@ -620,7 +599,7 @@ view: +tickets {
 
   dimension: are_hours_between_ticket_breached_and_following_comment_less_24 {
     label: "TPT  is First Comment after Breach within 24hs?"
-    group_label: "SLA - Manual"
+    group_label: "SLAs - Actions after Breach"
     type: yesno
     sql: (datediff(hours, ${requester_wait_time_breached_at_time}, ${first_comment_after_breach_at_time})< 24) ;;
     description: "Total Processing Time: True if less than 24hs between ticket TPT breached and following Comment."
@@ -635,7 +614,7 @@ view: +tickets {
     type: yesno
     sql: ${TABLE}.ticket_absorbed_by is not null;;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' & doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed'
-                  Business Owner: Hamdy Mohamed."
+    Business Owner: Hamdy Mohamed."
   }
 
   dimension: is_l1_absorbed{
@@ -644,7 +623,7 @@ view: +tickets {
     type: yesno
     sql: ${TABLE}.ticket_absorbed_by = 'L1';;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed', 'escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'escalated_to_fintech' and solved by groups categories ('L1 Support', 'L2 Support')
-                  Business Owner: Hamdy Mohamed."
+    Business Owner: Hamdy Mohamed."
   }
 
   dimension: is_l2_absorbed{
@@ -653,7 +632,7 @@ view: +tickets {
     type: yesno
     sql: ${TABLE}.ticket_absorbed_by = 'L2';;
     description: "True if ticket is 'inbound',RC is not 'other__random/spam__random/spam' , has 'escalated_from_support' tag but doesnt have any of these tags 'alicia_auto_closed', 'ex_email_auto_closed', 'email_auto_closed', 'closed_thread_auto_closed', 'non-monitored_notification', 'gabriella_auto_closed' and not solved by groups categories ('L1 Support', 'L2 Support')
-                  Business Owner: Hamdy Mohamed."
+    Business Owner: Hamdy Mohamed."
   }
 
   dimension: status_description_ordered {
@@ -749,7 +728,7 @@ view: +tickets {
 
   dimension: trt_start_timestamp {
     label: "TRT Started At"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: date_time
     sql:
         case
@@ -764,14 +743,14 @@ view: +tickets {
   dimension: days_to_solve {
     type: number
     sql: 1.00 * DATEDIFF(day, ${created_date}, ${tickets_history_fact.solved_date}) ;;
-    group_label: "Processing Times"
+    group_label: "DEPRECATED SLAS"
     description: "Days between ticket creation & solved"
   }
 
   dimension: days_to_first_response {
     type: number
     sql: 1.00 * DATEDIFF(day, ${created_date},  ${tickets_history_fact.first_response_date}) ;;
-    group_label: "Processing Times"
+    group_label: "DEPRECATED SLAS"
     description: "Days between ticket creation & First Response"
   }
 
@@ -779,7 +758,7 @@ view: +tickets {
     type: number
     #value_format: "0.00"
     sql: 1.00 * TIMESTAMPDIFF(minute, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
-    group_label: "Processing Times"
+    group_label: "DEPRECATED SLAS"
     description: "Minutes between ticket creation & First Response"
   }
 
@@ -787,7 +766,7 @@ view: +tickets {
     type: number
     #value_format: "0.00"
     sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
-    group_label: "Processing Times"
+    group_label: "DEPRECATED SLAS"
     description: "Seconds between ticket creation & First Response"
   }
 
@@ -798,46 +777,49 @@ view: +tickets {
           then (1.00 * TIMESTAMPDIFF(seconds, ${created_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0)
           else 0
           end;;
-    group_label: "Processing Times"
+    group_label: "DEPRECATED SLAS"
     description: "Time between ticket creation & FRT"
   }
 
- # dimension: minutes_to_fintech_first_response {
- #   label: "Fintech FRT after CX escalation"
- #   type: number
- #   value_format: "[hh]:mm:ss"
- #   sql: (1.00 * TIMESTAMPDIFF(seconds,${escalated_to_fintech_at_raw}, ${fintech_frt_at_raw})/ 86400.0);;
- #   group_label: "Processing Times"
- #   description: "Time between ticket esccalated to Fintech & FRT by a Fintech agent"
- # }
+  # dimension: minutes_to_fintech_first_response {
+  #   label: "Fintech FRT after CX escalation"
+  #   type: number
+  #   value_format: "[hh]:mm:ss"
+  #   sql: (1.00 * TIMESTAMPDIFF(seconds,${escalated_to_fintech_at_raw}, ${fintech_frt_at_raw})/ 86400.0);;
+  #   group_label: "Processing Times"
+  #   description: "Time between ticket esccalated to Fintech & FRT by a Fintech agent"
+  # }
 #
   dimension: hours_to_first_response {
     label: "FRT Hs"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     sql: 1.00 * TIMESTAMPDIFF(hour, ${created_raw},  ${tickets_history_fact.first_response_raw}) ;;
     description: "Hs between ticket creation & FRT"
   }
 
   dimension: minutes_to_first_assigment {
-    label: "First Assignment Minutes"
-    group_label: "SLAs - Manual"
+    label: "First Assignment Calendar Minutes"
+    group_label: "SLAs - First Assignment"
+    group_item_label: "Calendar Minutes"
     type: number
     sql: 1.00 * TIMESTAMPDIFF(minute, ${created_raw}, ${tickets_history_fact.initially_assigned_raw}) ;;
     description: "Minutes between ticket creation & 1st Assignement"
   }
 
   dimension: seconds_to_first_assigment {
-    label: "First Assignment Seconds"
-    group_label: "SLAs - Manual"
+    label: "First Assignment Calendar Seconds"
+    group_label: "SLAs - First Assignment"
+    group_item_label: "Calendar Seconds"
     type: number
     sql: 1.00 * TIMESTAMPDIFF(seconds, ${created_raw}, ${tickets_history_fact.initially_assigned_raw}) ;;
     description: "Seconds between ticket creation & 1st Assignement"
   }
 
   dimension: minutes_seconds_to_first_assigment {
-    label: "First Assignment [hh]:mm:ss"
-    group_label: "SLAs - Manual"
+    label: "First Assignment Calendar [hh]:mm:ss"
+    group_label: "SLAs - First Assignment"
+    group_item_label: "Calendar [hh]:mm:ss"
     type: number
     value_format: "[hh]:mm:ss"
     sql: (1.00 * TIMESTAMPDIFF(seconds, ${created_time},  ${tickets_history_fact.initially_assigned_time}) )/ 86400.0;;
@@ -845,10 +827,11 @@ view: +tickets {
   }
 
   dimension: minutes_between_first_assigment_and_first_response {
-    label: "Speed of Answer Minutes"
-    group_label: "SLAs - Manual"
+    label: "Speed of Answer Calendar Minutes"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Calendar Minutes"
     type: number
-    sql: case when (1.00 * TIMESTAMPDIFF(millisecond, ${tickets_history_fact.initially_assigned_raw}),  ${tickets_history_fact.first_response_raw}) >= 0)
+    sql: case when (1.00 * TIMESTAMPDIFF(millisecond, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw}) >= 0)
           then (1.00 * TIMESTAMPDIFF(minute, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw}))
           else 0
           end;;
@@ -856,8 +839,9 @@ view: +tickets {
   }
 
   dimension: seconds_between_first_assigment_and_first_response {
-    label: "Speed of Answer Seconds"
-    group_label: "SLAs - Manual"
+    label: "Speed of Answer Calendar Seconds"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Calendar Seconds"
     type: number
     sql: case when (1.00 * TIMESTAMPDIFF(millisecond, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw}) >= 0)
           then (1.00 * TIMESTAMPDIFF(seconds, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw}))
@@ -867,8 +851,9 @@ view: +tickets {
   }
 
   dimension: minutes_seconds_between_first_assigment_and_first_response {
-    label: "Speed of Answer hh]:mm:ss"
-    group_label: "SLAs - Manual"
+    label: "Speed of Answer Calendar [hh]:mm:ss"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Calendar [hh]:mm:ss"
     type: number
     value_format: "[hh]:mm:ss"
     sql: case when (1.00 * TIMESTAMPDIFF(seconds, ${tickets_history_fact.initially_assigned_raw},  ${tickets_history_fact.first_response_raw})/ 86400.0 >= 0)
@@ -880,7 +865,7 @@ view: +tickets {
 
   dimension: hours_minutes_seconds_to_solve {
     label: "TRT [hh]:mm:ss"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     value_format: "[hh]:mm:ss"
     sql: 1.00 * TIMESTAMPDIFF(seconds, ${trt_start_timestamp}, ${tickets_history_fact.solved_raw})/ 86400.0 ;;
@@ -889,7 +874,7 @@ view: +tickets {
 
   dimension: hours_to_solve {
     label: "TRT Hs"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     sql: 1.00 * DATEDIFF(hour, ${trt_start_timestamp},  ${tickets_history_fact.solved_raw}) ;;
     description: "Hs between ticket TRT Start Timestamp & Solved"
@@ -897,7 +882,7 @@ view: +tickets {
 
   dimension: minutes_to_solve {
     label: "TRT Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     sql: 1.00 * DATEDIFF(minute, ${trt_start_timestamp},${tickets_history_fact.solved_raw}) ;;
     description: "Minutes between ticket TRT Start Timestamp & Solved"
@@ -905,7 +890,7 @@ view: +tickets {
 
   dimension: minutes_to_close {
     label: "Time to Close Minutes"
-    group_label: "Processing Times"
+    group_label: "DEPRECATED SLAS"
     type: number
     sql: 1.00 * DATEDIFF(minute, ${created_raw},  ${tickets_history_fact.closed_raw}) ;;
     description: "Minutes between ticket Creation & Closed Status"
@@ -913,7 +898,7 @@ view: +tickets {
 
   dimension: hours_to_solve_excluding_onhold {
     label: "Time to Solve Hs Excluding On Hold"
-    group_label: "Processing Times"
+    group_label: "DEPRECATED SLAS"
     type: number
     sql: case when(1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) >=0)
           then (1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0))
@@ -924,7 +909,7 @@ view: +tickets {
 
   dimension: hours_to_solve_excluding_onhold_and_pending {
     label: "DPT Hs to solve excluding onhold and pending"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     sql: case when( 1.00 * DATEDIFF(hour, ${created_raw}, ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0)>=0)
           then ( 1.00 * DATEDIFF(hour, ${created_raw},  ${tickets_history_fact.solved_raw}) - coalesce(${tickets_status_duration.hold_status_duration_hours},0) - coalesce(${tickets_status_duration.pending_status_duration_hours},0))
@@ -935,7 +920,7 @@ view: +tickets {
 
   dimension: hours_to_solve_excluding_pending_and_partial_inbetween_solved {
     label: "TPT Hs to solve excluding pending & Partial Inbetween Solved"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     sql: case when(1.00 * DATEDIFF(hour,${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) - coalesce(${tickets_status_duration.partial_inbetween_solved_status_duration_hours},0)>=0)
           then (1.00 * DATEDIFF(hour, ${created_raw},coalesce(${tickets_history_fact.solved_raw}, ${tickets_history_fact.closed_raw})) - coalesce(${tickets_status_duration.pending_status_duration_hours},0) - coalesce(${tickets_status_duration.partial_inbetween_solved_status_duration_hours},0))
@@ -946,7 +931,7 @@ view: +tickets {
 
   dimension: are_hours_to_solve_excluding_pending_and_partial_inbetween_solved_less_24 {
     label: "TPT (24hs) is not Breached?"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: yesno
     sql: ${hours_to_solve_excluding_pending_and_partial_inbetween_solved} <= 24;;
     description: "Total Processing Time: Hs between ticket Creation & Solved excluding pending status & temporary inbetween Solved status until the ticket was finally Solved are less than 24hs"
@@ -955,28 +940,28 @@ view: +tickets {
 
   ######## Calculation for CSM Inboxes
 
- #dimension: csm_minutes_to_first_response {
- #  group_label: "CS Ops dimensions"
- #  type: number
- #  #value_format: "0.00"
- #  sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.first_response_raw}) ;;
- #  description: "Minutes between ticket received & CSM FRT"
- #}
+  #dimension: csm_minutes_to_first_response {
+  #  group_label: "CS Ops dimensions"
+  #  type: number
+  #  #value_format: "0.00"
+  #  sql: 1.00 * TIMESTAMPDIFF(minute,${created_raw}, ${tickets_history_fact.first_response_raw}) ;;
+  #  description: "Minutes between ticket received & CSM FRT"
+  #}
 
- #dimension: csm_minutes_seconds_to_first_response {
- #  group_label: "CS Ops dimensions"
- #  type: number
- #  value_format: "[hh]:mm:ss"
- #  sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw},${tickets_history_fact.first_response_raw})/ 86400.0 ;;
- #  description: "Time between ticket received & CSM FRT"
- #}
+  #dimension: csm_minutes_seconds_to_first_response {
+  #  group_label: "CS Ops dimensions"
+  #  type: number
+  #  value_format: "[hh]:mm:ss"
+  #  sql: 1.00 * TIMESTAMPDIFF(seconds,${created_raw},${tickets_history_fact.first_response_raw})/ 86400.0 ;;
+  #  description: "Time between ticket received & CSM FRT"
+  #}
 
- #dimension: csm_hours_to_first_response {
- #  group_label: "CS Ops dimensions"
- #  type: number
- #  sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw},${tickets_history_fact.first_response_raw}) ;;
- #  description: "Hs between ticket received & CSM FRT"
- #}
+  #dimension: csm_hours_to_first_response {
+  #  group_label: "CS Ops dimensions"
+  #  type: number
+  #  sql: 1.00 * TIMESTAMPDIFF(hour,${created_raw},${tickets_history_fact.first_response_raw}) ;;
+  #  description: "Hs between ticket received & CSM FRT"
+  #}
 
   ##############################
 
@@ -1056,152 +1041,12 @@ view: +tickets {
   #          Fields (both dimensions and measures) FOR CS OPS NORAH      #
   ############################################################################################
 
-# dimension: first_cs_group{
-#   group_label: "CS Ops dimensions"
-#   label: "First CS Group"
-#   type: string
-#   sql: case when ${first_group_ever} like any ('%CSM Inbox%', '%OBM Inbox%') then ${first_group_ever} when ${first_group_ever} = 'Success Scale Team' and ${second_group_ever} like any ('%CSM Inbox%', '%OBM Inbox%') then ${second_group_ever} else null end;;
-# }
-
-# dimension: bool_csm_internal{
-#   group_label: "CS Ops dimensions"
-#   type: yesno
-#   hidden:  yes
-#   sql: ${TABLE}.is_csm_email = true and ${TABLE}.custom_root_cause_support in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation');;
-# }
-
-# dimension: bool_csm_client{
-#   group_label: "CS Ops dimensions"
-#   type: yesno
-#   hidden:  yes
-#   sql: ${TABLE}.is_csm_email = true and (${TABLE}.custom_root_cause_support not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}.custom_root_cause_support is null);;
-# }
-
-# dimension: bool_csm_owned{
-#   group_label: "CS Ops dimensions"
-#   type: yesno
-#   hidden:  yes
-#   sql: ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and (${TABLE}.custom_root_cause_support <> 'customer_success__partner_request' OR ${TABLE}.custom_root_cause_support is null);;
-# }
-
-# dimension: bool_csm_partner{
-#   group_label: "CS Ops dimensions"
-#   type: yesno
-#   hidden:  yes
-#   sql: ${bool_csm_client} = TRUE and (${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') OR ${groups.name} in ('Customer Success', 'Success Scale Team')) and ${TABLE}.custom_root_cause_support = 'customer_success__partner_request';;
-# }
-
-# dimension: bool_csm_to_norah {
-#   group_label: "CS Ops dimensions"
-#   type: yesno
-#   hidden:  yes
-#   sql: ${bool_csm_client} = TRUE and ${groups.name} in ('Norah','Support L1', 'Support L2');;
-# }
-
-# dimension: bool_csm_to_ex {
-#   group_label: "CS Ops dimensions"
-#   type: yesno
-#   hidden:  yes
-#   sql: ${bool_csm_client} = TRUE and ${groups.name} in ('Employee Experience L1', 'Employee Experience L2') ;;
-# }
-
-# dimension: bool_csm_to_other {
-#   group_label: "CS Ops dimensions"
-#   type: yesno
-#   hidden:  yes
-#   sql: ${bool_csm_client} = TRUE and ${groups.name} not in ('Norah','Support L1', 'Support L2','Employee Experience L1','Employee Experience L2') and not ${groups.name} like any ('%CSM Inbox%', '%OBM Inbox%') and ${groups.name} not in ('Customer Success', 'Success Scale Team') ;;
-# }
-
-# dimension: bool_csm_to_norah_no_tag {
-#   group_label: "CS Ops dimensions"
-#   type: yesno
-#   hidden:  yes
-#   sql: ${bool_csm_client} = TRUE and ${TABLE}.is_norah = true and ${groups.name} in ('Norah','Support L1', 'Support L2') ;;
-# }
-
-# dimension: is_csm_inbox{
-#   group_label: "CS Ops dimensions"
-#   label: "Is CSM Inbox"
-#   type: yesno
-#   hidden:  no
-#   sql: ${first_cs_group} like '%CSM Inbox%';;
-# }
-
-# dimension: is_obm_inbox{
-#   group_label: "CS Ops dimensions"
-#   label: "Is OBM Inbox"
-#   type: yesno
-#   hidden:  no
-#   sql: ${first_cs_group} like '%OBM Inbox%';;
-# }
-
-# dimension: filter_all_csm_obm{
-#   group_label: "CS Ops dimensions"
-#   label: "Filter Only CSM/OBM"
-#   type: yesno
-#   hidden:  no
-#   sql: ${first_cs_group} like any ('%OBM Inbox%','%CSM Inbox%');;
-# }
-#
-  # -------
-  # New Testing
-  # -------
-
-# dimension: cs_inbox_type{
-#   group_label: "CS Ops dimensions"
-#   type:  string
-#   sql: case
-#         when ${first_cs_group} like '%CSM Inbox%' then 'CSM Inbox'
-#         when ${first_cs_group} like '%OBM Inbox%' then 'OBM Inbox' end;;
-# }
-
-# dimension: cs_email_type{
-#   group_label: "CS Ops dimensions"
-#   type:  string
-#   sql: case
-#         when ${TABLE}.is_csm_email = true and ${TABLE}.custom_root_cause_support in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') then 'internal'
-#         when ${TABLE}.is_csm_email = true and (${TABLE}.custom_root_cause_support not in ('other__csm_account_transition','other__internal_email','other__random/spam__random/spam','other__duplicate_conversation__duplicate_conversation') OR ${TABLE}.custom_root_cause_support is null) then 'client' end;;
-# }
-
-# dimension: cs_kpi_links {
-#   group_label: "CS Ops dimensions"
-#   type:  string
-#   sql: 'See Productivity Details'   ;;
-#   link: {
-#     label: "Norah details"
-#     url: "https://deel.cloud.looker.com/dashboards/296"    }
-# }
-#
   dimension: is_internal_help_ticket {
     label: "Is Internal Help Ticket?"
     group_label: "Internal Help"
     type: yesno
     sql: ${form_name} = "Support Internal requests" ;;
   }
-
-# measure: rate_csm_to_norah_drill {
-#   group_label: "CS Ops measures"
-#   label: "% to Norah (Drill)"
-#   type: number
-#   value_format: "0.00\%"
-#   sql: ${rate_csm_to_norah} ;;
-#   link: {
-#     label: "See 20 lowest by Norah %"
-#     url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.rate_csm_to_norah+asc&limit=20"
-#   }
-#   link: {
-#     label: "See 20 highest by email volume"
-#     url: "{{ rate_csm_to_norah_agg._link }}&sorts=tickets.count_csm_emails+desc&limit=20"
-#   }
-# }
-
-# measure: rate_csm_to_norah_agg {
-#   hidden:  yes
-#   type: number
-#   value_format: "0.00\%"
-#   sql: ${rate_csm_to_norah} ;;
-#   drill_fields: [cs_aggregates*]
-# }
 
   measure: count_requested_internal_help_tickets {
     label: "Count Internal Help Requested Tickets (any Type)"
@@ -1245,198 +1090,6 @@ view: +tickets {
     drill_fields: [count_requested_internal_help_assistance_tickets, count_distinct_tickets]
     description: "Internal help tickets (any Type) an agent raises compared to the amount of tickets they handle"
   }
-
-# measure: count_csm_internal {
-#   group_label: "CS Ops measures"
-#   label: "# OBM/CSM internal"
-#   type: count_distinct
-#   filters: {
-#     field: bool_csm_internal
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_csm_client {
-#   group_label: "CS Ops measures"
-#   label: "# OBM/CSM client-facing"
-#   type: count_distinct
-#   filters: {
-#     field: bool_csm_client
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_csm_client_prev_month {
-#   group_label: "CS Ops measures"
-#   label: "# client-facing prev month"
-#   type: count_distinct
-#   filters: {
-#     field: bool_csm_client
-#     value: "Yes"
-#   }
-#   sql: case when date_trunc(month,${created_date}::date) = date_trunc(month,current_timestamp()) - interval '1 month' then ${id} end;;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_csm_owned {
-#   group_label: "CS Ops measures"
-#   label: "# OBM/CSM owned"
-#   type: count_distinct
-#   filters: {
-#     field: bool_csm_owned
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_csm_partner {
-#   group_label: "CS Ops measures"
-#   label: "# OBM/CSM partner"
-#   type: count_distinct
-#   filters: {
-#     field: bool_csm_partner
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_csm_to_norah {
-#   group_label: "CS Ops measures"
-#   label: "# OBM/CSM to Norah"
-#   type: count_distinct
-#   filters: {
-#     field: bool_csm_to_norah
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_csm_to_norah_prev_month {
-#   group_label: "CS Ops measures"
-#   label: "# to Norah Prev Month"
-#   type: count_distinct
-#   filters: {
-#     field: bool_csm_to_norah
-#     value: "Yes"
-#   }
-#   sql: case when date_trunc(month,${created_date}::date) = date_trunc(month,current_timestamp()) - interval '1 month' then ${id} end;;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_csm_norah_to_ex {
-#   group_label: "CS Ops measures"
-#   label: "# OBM/CSM to EX"
-#   type: count_distinct
-#   filters: {
-#     field: bool_csm_to_ex
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_csm_to_other {
-#   group_label: "CS Ops measures"
-#   label: "# OBM/CSM to Other"
-#   type: count_distinct
-#   filters: {
-#     field: bool_csm_to_other
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_csm_to_norah_no_tag {
-#   group_label: "CS Ops measures"
-#   label: "# OBM/CSM to Norah no tag"
-#   type: count_distinct
-#   filters: {
-#     field: bool_csm_to_norah_no_tag
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: rate_csm_to_norah_no_tag {
-#   group_label: "CS Ops measures"
-#   label: "% OBM/CSM to Norah no tag"
-#   type: number
-#   value_format: "0.00\%"
-#   sql: 1.00 * ${count_csm_to_norah_no_tag} /nullif(${count_csm_client},0) * 100 ;;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: rate_csm_to_other {
-#   group_label: "CS Ops measures"
-#   label: "% OBM/CSM to Other"
-#   type: number
-#   value_format: "0.00\%"
-#   sql: 1.00 * ${count_csm_to_other} /nullif(${count_csm_client},0) * 100 ;;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: rate_csm_norah_to_ex {
-#   group_label: "CS Ops measures"
-#   label: "% OBM/CSM to EX"
-#   type: number
-#   value_format: "0.00\%"
-#   sql: 1.00 * ${count_csm_norah_to_ex} /nullif(${count_csm_client},0) * 100 ;;
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: rate_csm_to_norah {
-#   group_label: "CS Ops measures"
-#   label: "% OBM/CSM to Norah"
-#   type: number
-#   value_format: "0.00\%"
-#   sql: 1.00 * ${count_csm_to_norah} /nullif(${count_csm_client},0) * 100 ;;
-#   drill_fields: [ticket_detail*]
-# }
-
-#measure: rate_csm_to_norah_prev_month {
-#  group_label: "CS Ops measures"
-#  label: "% to Norah Prev Month"
-#  type: number
-#  value_format: "0.00\%"
-#  sql: 1.00 * ${count_csm_to_norah_prev_month} /nullif(${count_csm_client_prev_month},0) * 100 ;;
-#  drill_fields: [ticket_detail*]
-#}
-
-#measure: rate_csm_owned {
-#  group_label: "CS Ops measures"
-#  label: "% OBM/CSM owned"
-#  type: number
-#  value_format: "0.00\%"
-#  sql: 1.00 * ${count_csm_owned} /nullif(${count_csm_client},0) * 100 ;;
-#  drill_fields: [ticket_detail*]
-#}
-
-#measure: rate_csm_partner {
-#  group_label: "CS Ops measures"
-#  label: "% OBM/CSM partner"
-#  type: number
-#  value_format: "0.00\%"
-#  sql: 1.00 * ${count_csm_partner} /nullif(${count_csm_client},0) * 100 ;;
-#  drill_fields: [ticket_detail*]
-#}
-
-# measure: csm_avg_minutes_to_first_response {
-#   group_label: "CS Ops measures"
-#   type: average
-#   sql: ${csm_minutes_to_first_response} ;;
-#   value_format_name: decimal_2
-#   filters: [is_unreplied_ticket: "No", is_submitter_agent: "No"]
-#   drill_fields: [csm_response_detail*]
-# }
 
   dimension_group: initially_assigned{
     group_label: "CX Dimensions"
@@ -1788,59 +1441,695 @@ view: +tickets {
 
   ######### SLAs - Embedded ######################
 
-  measure: count_resolution_sla_breached {
-    label: "Resolution Breach Count"
-    group_label: "SLAs - Embedded"
-    type: count
+  ######### SLA Breaches by Ticket Count ############
+
+  measure: count_resolution_time_sla_breached_tickets {
+    label: "Resolution Time Breach Count"
+    group_label: "SLAs - TRT"
+    group_item_label: "Breached Tickets"
+    type: count_distinct
     drill_fields: [breached_at_detail*]
-    filters: [was_resolution_sla_breached: "Yes"]
-    description: "Count Tickets with 'agent work time' SLA breached at least once"
+    sql: ${id} ;;
+    filters: [was_resolution_time_sla_breached: "yes"]
+    description: "Count Tickets with 'resolution time' SLA breached at least once"
   }
 
-  measure: count_is_requester_wait_time_sla_breached {
-    label: "Requester Wait Time Breach Count"
-    group_label: "SLAs - Embedded"
-    type: count
+  measure: count_requester_wait_time_sla_breached_tickets {
+    label: "TPT (excl pending, solved) Breach Ticket Count"
+    group_label: "SLAs - TPT (excluding pending and solved)"
+    group_item_label: "Breached Tickets"
+    type: count_distinct
     drill_fields: [breached_at_detail*]
-    filters: [was_requester_wait_time_sla_breached: "Yes"]
+    sql: ${id} ;;
+    filters: [was_requester_wait_time_sla_breached: "yes"]
     description: "Count Tickets with 'requester wait time' SLA breached at least once"
   }
 
-  measure: count_first_reply_sla_breached {
-    label: "First Reply Breach Count"
-    group_label: "SLAs - Embedded"
-    type: count
+  measure: count_first_reply_time_sla_breached_tickets {
+    label: "FRT Breach Ticket Count"
+    group_label: "SLAs - FRT"
+    group_item_label: "Breached Tickets"
+    type: count_distinct
     drill_fields: [breached_at_detail*]
-    filters: [was_first_reply_sla_breached: "Yes"]
+    sql: ${id} ;;
+    filters: [was_first_reply_time_sla_breached: "yes"]
     description: "Count Tickets with 'first reply time' SLA breached at least once"
   }
 
-  measure: count_next_reply_sla_breached {
-    label: "Next Reply Breach Count"
-    group_label: "SLAs - Embedded"
-    type: count
+  measure: count_next_reply_time_sla_breached_tickets {
+    label: "NRT Breach Ticket Count"
+    group_label: "SLAs - NRT"
+    group_item_label: "Breached Tickets"
+    type: count_distinct
+    sql: ${id} ;;
     drill_fields: [breached_at_detail*]
-    filters: [was_next_reply_sla_breached: "Yes"]
+    filters: [was_next_reply_time_sla_breached: "Yes"]
     description: "Count Tickets with 'next reply time' SLA breached at least once"
+  }
+
+  measure: count_agent_work_time_sla_breached_tickets {
+    label: "TPT (excl pending, hold, solved) Breach Ticket Count"
+    group_label: "SLAs - TPT (excluding pending, hold and solved)"
+    group_item_label: "Breached Tickets"
+    type: count_distinct
+    drill_fields: [breached_at_detail*]
+    sql: ${id} ;;
+    filters: [was_agent_work_time_sla_breached: "yes"]
+    description: "Count Tickets with 'first reply time' SLA breached at least once"
+  }
+
+  measure: count_periodic_update_time_sla_breached_tickets {
+    label: "Periodic Update Breach Ticket Count"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Breached Tickets"
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [breached_at_detail*]
+    filters: [was_periodic_update_time_sla_breached: "Yes"]
+    description: "Count Tickets with 'periodic update time' SLA breached at least once"
+  }
+
+  ######### SLA Breaches ############
+
+  measure: count_next_reply_time_sla_breaches {
+    label: "NRT Breach Ticket Count"
+    group_label: "SLAs - NRT"
+    group_item_label: "Breach Instances"
+    type: sum
+    sql: ${next_reply_time_sla_breaches} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Count total 'next reply time' SLA Breaches"
+  }
+
+  measure: count_periodic_update_time_sla_breaches {
+    label: "Periodic Update Breach Ticket Count"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Breach Instances"
+    type: sum
+    sql: ${periodic_update_time_sla_breaches} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Count total 'periodic update time' SLA Breaches"
+  }
+
+  ######### SLA Instances by Ticket Count ############
+
+  measure: count_resolution_time_sla_tickets {
+    label: "Resolution Time SLA Ticket Count"
+    group_label: "SLAs - TRT"
+    group_item_label: "SLA Applied Tickets"
+    type: count_distinct
+    drill_fields: [breached_at_detail*]
+    sql: ${id} ;;
+    filters: [resolution_time_sla_instances: "> 0"]
+    description: "Count Tickets with 'resolution time' SLA applied"
+  }
+
+  measure: count_requester_wait_time_sla_tickets {
+    label: "Requester Wait Time SLA Ticket Count"
+    group_label: "SLAs - TPT (excluding pending and solved)"
+    group_item_label: "SLA Applied Tickets"
+    type: count_distinct
+    drill_fields: [breached_at_detail*]
+    sql: ${id} ;;
+    filters: [requester_wait_time_sla_instances: "> 0"]
+    description: "Count Tickets with 'requester wait time' SLA applied"
+  }
+
+  measure: count_first_reply_time_sla_tickets {
+    label: "FRT SLA Ticket Count"
+    group_label: "SLAs - FRT"
+    group_item_label: "SLA Applied Tickets"
+    type: count_distinct
+    drill_fields: [breached_at_detail*]
+    sql: ${id} ;;
+    filters: [first_reply_time_sla_instances: "> 0"]
+    description: "Count Tickets with 'first reply time' SLA applied"
+  }
+
+  measure: count_next_reply_time_sla_tickets {
+    label: "NRT SLA Ticket Count"
+    group_label: "SLAs - NRT"
+    group_item_label: "SLA Applied Tickets"
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [breached_at_detail*]
+    filters: [next_reply_time_sla_instances: "> 0"]
+    description: "Count Tickets with 'next reply time' SLA applied"
+  }
+
+  measure: count_agent_work_time_sla_tickets {
+    label: "TPT (excl pending, hold, solved) SLA Ticket Count"
+    group_label: "SLAs - TPT (excluding pending, hold and solved)"
+    group_item_label: "SLA Applied Tickets"
+    type: count_distinct
+    drill_fields: [breached_at_detail*]
+    sql: ${id} ;;
+    filters: [agent_work_time_sla_instances: "> 0"]
+    description: "Count Tickets with 'first reply time' SLA applied"
+  }
+
+  measure: count_periodic_update_time_sla_tickets {
+    label: "Periodic Update SLA Ticket Count"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "SLA Applied Tickets"
+    type: count_distinct
+    sql: ${id} ;;
+    drill_fields: [breached_at_detail*]
+    filters: [periodic_update_time_sla_instances: "> 0"]
+    description: "Count Tickets with 'next reply time' SLA applied"
   }
 
   ######### SLA by Instances ############
 
+  measure: count_next_reply_time_sla_instances {
+    label: "NRT Instances Count"
+    group_label: "SLAs - NRT"
+    group_item_label: "Applied Instances Count"
+    type: sum
+    sql:  ${next_reply_time_sla_instances} ;;
+    drill_fields: [sla_next_reply_detail*]
+    description: "Count each Instance in a Ticket where 'next reply time' SLA was applied"
+  }
+
+  measure: count_periodic_update_time_sla_instances {
+    label: "Periodic Update Time Instances Count"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Applied Instances Count"
+    type: sum
+    sql:  ${periodic_update_time_sla_breaches} ;;
+    drill_fields: [sla_periodic_update_time_detail*]
+    description: "Count each Instance in a Ticket where 'periodic update time' SLA was breached"
+  }
+
+  ######### SLA Instances Breach % ############
+
+  measure: pct_next_reply_time_sla_instances_breach {
+    label: "Next Reply Instances Breach %"
+    group_label: "SLAs - NRT"
+    group_item_label: "Instances Breach %"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_next_reply_time_sla_breaches}/nullif(${count_next_reply_time_sla_instances},0) * 100 ;;
+    drill_fields: [sla_next_reply_detail*]
+    description: "Percentage of Instances in a Ticket where 'next reply time' SLA was breached"
+  }
+
+  measure: pct_periodic_update_time_sla_instances_breach {
+    label: "Periodic Update Time Instances Breach %"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Instances Breach %"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_periodic_update_time_sla_breaches}/nullif(${count_periodic_update_time_sla_instances},0) * 100 ;;
+    drill_fields: [sla_periodic_update_time_detail*]
+    description: "Percentage of Instances in a Ticket where 'periodic update time' SLA was breached"
+  }
+
+  ######### SLA Ticket Breach % ############
+
+  measure: pct_next_reply_time_sla_tickets_breach {
+    label: "Next Reply Tickets Breach %"
+    group_label: "SLAs - NRT"
+    group_item_label: "Tickets Breach %"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_next_reply_time_sla_breached_tickets}/nullif(${count_next_reply_time_sla_tickets},0) * 100 ;;
+    drill_fields: [sla_next_reply_detail*]
+    description: "Percentage of Tickets where 'next reply time' SLA was applied and breached"
+  }
+
+  measure: pct_periodic_update_time_sla_tickets_breach {
+    label: "Periodic Update Time Tickets Breach %"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Tickets Breach %"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_periodic_update_time_sla_breached_tickets}/nullif(${count_periodic_update_time_sla_tickets},0) * 100 ;;
+    drill_fields: [sla_periodic_update_time_detail*]
+    description: "Percentage of Tickets where 'periodic update time' SLA was applied and breached"
+  }
+
+  measure: pct_agent_work_time_sla_tickets_breach {
+    label: "TPT (excl pending, hold, solved) Tickets Breach %"
+    group_label: "SLAs - TPT (excluding pending, hold and solved)"
+    group_item_label: "Tickets Breach %"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_agent_work_time_sla_breached_tickets}/nullif(${count_agent_work_time_sla_tickets},0) * 100 ;;
+    drill_fields: [sla_agent_work_time_detail*]
+    description: "Percentage of Tickets where 'agent work time' SLA was applied and breached"
+  }
+
+  measure: pct_requester_wait_time_sla_tickets_breach {
+    label: "TPT (excl pending, solved) Tickets Breach %"
+    group_label: "SLAs - TPT (excluding pending and solved)"
+    group_item_label: "Tickets Breach %"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_requester_wait_time_sla_breached_tickets}/nullif(${count_requester_wait_time_sla_tickets},0) * 100 ;;
+    drill_fields: [sla_requester_wait_time_detail*]
+    description: "Percentage of Tickets where 'requester wait time' SLA was applied and breached"
+  }
+
+  measure: pct_first_reply_time_sla_tickets_breach {
+    label: "FRT Tickets Breach %"
+    group_label: "SLAs - FRT"
+    group_item_label: "Tickets Breach %"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_first_reply_time_sla_breached_tickets}/nullif(${count_first_reply_time_sla_tickets},0) * 100 ;;
+    drill_fields: [sla_first_reply_detail*]
+    description: "Percentage of Tickets where 'first reply time' SLA was applied and breached"
+  }
+
+  measure: pct_resolution_time_sla_tickets_breach {
+    label: "TRT Tickets Breach %"
+    group_label: "SLAs - TRT"
+    group_item_label: "Tickets Breach %"
+    value_format: "0.00\%"
+    type: number
+    sql: 1.00 * ${count_resolution_time_sla_breached_tickets}/nullif(${count_resolution_time_sla_tickets},0) * 100 ;;
+    drill_fields: [sla_resolution_detail*]
+    description: "Percentage of Tickets where 'resolution time' SLA was applied and breached"
+  }
+
+  ######### SLA Instances Adherence % ############
+
+  measure: pct_periodic_update_time_sla_instances_adherence {
+    label: "Periodic Update Time Instances Adherence %"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Instances Adherence %"
+    value_format: "0.00\%"
+    type: number
+    sql: 100 - ${pct_periodic_update_time_sla_instances_breach} ;;
+    drill_fields: [sla_periodic_update_time_detail*]
+    description: "Percentage of Instances in a Ticket where 'periodic update time' SLA was not breached"
+  }
+
+  measure: pct_next_reply_time_sla_instances_adherence {
+    label: "Next Reply Instances Adherence %"
+    group_label: "SLAs - NRT"
+    group_item_label: "Instances Adherence %"
+    value_format: "0.00\%"
+    type: number
+    sql: 100 - ${pct_next_reply_time_sla_instances_breach};;
+    drill_fields: [sla_next_reply_detail*]
+    description: "Percentage of Instances in a Ticket where 'next reply time' SLA was not breached"
+  }
+
+  ######### SLA timers ############
+
+  measure: average_business_minutes_agent_work_time {
+    label: "TPT Avg Business Minutes (excl pending, hold, solved)"
+    group_label: "SLAs - TPT (excluding pending, hold and solved)"
+    group_item_label: "Avg Business Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${agent_work_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Minutes to complete 'Agent Work Time' SLA."
+  }
+
+  measure: average_business_hours_agent_work_time {
+    label: "TPT Avg Business Hs (excl pending, hold, solved)"
+    group_label: "SLAs - TPT (excluding pending, hold and solved)"
+    group_item_label: "Avg Business Hours"
+    type: average
+    value_format: "0.00"
+    sql: ${agent_work_time_business_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Hours to complete 'Agent Work Time' SLA."
+  }
+
+  measure: average_business_minutes_requester_wait_time {
+    label: "TPT Avg Business Minutes (excl pending, solved)"
+    group_label: "SLAs - TPT (excluding pending and solved)"
+    group_item_label: "Avg Business Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${requester_wait_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Minutes to complete 'Requester Wait Time' SLA."
+  }
+
+  measure: average_business_hours_requester_wait_time {
+    label: "TPT Avg Business Hs (excl pending, solved)"
+    group_label: "SLAs - TPT (excluding pending and solved)"
+    group_item_label: "Avg Business Hours"
+    type: average
+    value_format: "0.00"
+    sql: (${requester_wait_time_business_minutes}/60) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Hours to complete 'Requester Wait Time' SLA."
+  }
+
+  measure: average_business_minutes_resolution_time {
+    label: "TRT Avg Business Minutes"
+    group_label: "SLAs - TRT"
+    group_item_label: "Avg Business Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${resolution_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Minutes to complete 'Resolution Time' SLA."
+  }
+
+  measure: average_business_hours_resolution_time {
+    label: "TRT Avg Business Hours"
+    group_label: "SLAs - TRT"
+    group_item_label: "Avg Business Hours"
+    type: average
+    value_format: "0.00"
+    sql: (${resolution_time_business_minutes}/60) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Hours to complete 'Resolution Time' SLA."
+  }
+
+  measure: average_business_minutes_periodic_update_time {
+    label: "Periodic Update Time Avg Business Minutes"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Avg Business Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_periodic_update_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Minutes to complete 'Periodic Wait Time' SLA."
+  }
+
+  measure: average_business_hours_periodic_update_time {
+    label: "Periodic Update Time Avg Business Hours"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Avg Business Hours"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_periodic_update_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Hours to complete 'Periodic Wait Time' SLA."
+  }
+
+  measure: average_business_minutes_first_reply_time {
+    label: "First Reply Avg Business Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "Avg Business Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${first_reply_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Minutes to complete 'First Reply Time' SLA."
+  }
+
+  measure: average_business_hours_first_reply_time {
+    label: "First Reply Avg Business Hs"
+    group_label: "SLAs - FRT"
+    group_item_label: "Avg Business Hours"
+    type: average
+    value_format: "0.00"
+    sql: ${first_reply_time_business_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Business Hs to complete 'First Reply Time' SLA."
+  }
+
+  measure: average_business_minutes_next_reply_time {
+    label: "NRT Avg Business Minutes"
+    group_label: "SLAs - NRT"
+    group_item_label: "Avg Business Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_next_reply_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Minutes to complete 'Next Reply Time' SLA."
+  }
+
+  measure: average_business_hours_next_reply_time {
+    label: "NRT Avg Business Hs"
+    group_label: "SLAs - NRT"
+    group_item_label: "Avg Business Hours"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_next_reply_time_business_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Hs to complete 'Next Reply Time' SLA."
+  }
+
+  measure: average_calendar_minutes_requester_wait_time {
+    label: "TPT Avg Calendar Minutes (excl pending, solved)"
+    group_label: "SLAs - TPT (excluding pending and solved)"
+    group_item_label: "Avg Calendar Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${requester_wait_time_calendar_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar Minutes to complete 'Requester Wait Time' SLA."
+  }
+
+  measure: average_calendar_hours_requester_wait_time {
+    label: "TPT Avg Calendar Minutes (excl pending, solved)"
+    group_label: "SLAs - TPT (excluding pending and solved)"
+    group_item_label: "Avg Calendar Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${requester_wait_time_calendar_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar Hours to complete 'Requester Wait Time' SLA."
+  }
+
+  measure: average_calendar_minutes_first_reply_time {
+    label: "First Reply Avg Calendar Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "Avg Calendar Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${first_reply_time_calendar_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar Minutes to complete 'First Reply Time' SLA."
+  }
+
+  measure: average_calendar_hours_first_reply_time {
+    label: "First Reply Avg Calendar Hs"
+    group_label: "SLAs - FRT"
+    group_item_label: "Avg Calendar Hours"
+    type: average
+    value_format: "0.00"
+    sql: ${first_reply_time_calendar_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar Hs to complete 'First Reply Time' SLA."
+  }
+
+  measure: average_calendar_minutes_next_reply_time {
+    label: "Next Reply Avg Calendar Minutes"
+    group_label: "SLAs - NRT"
+    group_item_label: "Avg Calendar Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_next_reply_time_calendar_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar Minutes to complete 'Next Reply Time' SLA."
+  }
+
+  measure: average_calendar_hours_next_reply_time {
+    label: "Next Reply Avg Calendar Hs"
+    group_label: "SLAs - NRT"
+    group_item_label: "Avg Calendar Hours"
+    type: average
+    value_format: "0.00"
+    sql: ${avg_next_reply_time_calendar_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar Hs to complete 'Next Reply Time' SLA."
+  }
+
+  measure: average_calendar_minutes_resolution_time {
+    label: "Resolution Time Avg Calendar Minutes"
+    group_label: "SLAs - TRT"
+    group_item_label: "Avg Calendar Minutes"
+    type: average
+    value_format: "0.00"
+    sql: ${resolution_time_calendar_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar Minutes to complete 'Resolution Time' SLA."
+  }
+
+  measure: average_calendar_hours_resolution_time {
+    label: "Resolution Time Avg Calendar Hs"
+    group_label: "SLAs - TRT"
+    group_item_label: "Avg Calendar Hours"
+    type: average
+    value_format: "0.00"
+    sql: ${resolution_time_calendar_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Avg Calendar Hs to complete 'Resolution Time' SLA."
+  }
+
+  measure: median_business_minutes_requester_wait_time {
+    label: "TPT Median Business Minutes (excl pending, solved)"
+    group_label: "SLAs - TPT (excluding pending and solved)"
+    group_item_label: "Median Business Minutes"
+    type: median
+    value_format: "0.00"
+    sql: ${requester_wait_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Requester Wait Time' SLA."
+  }
+
+  measure: median_business_hours_requester_wait_time {
+    label: "TPT Median Business Hs (excl pending, solved)"
+    group_label: "SLAs - TPT (excluding pending and solved)"
+    group_item_label: "Median Business Hours"
+    type: median
+    value_format: "0.00"
+    sql: (${requester_wait_time_business_minutes}/60) ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Hs to complete 'Requester Wait Time' SLA."
+  }
+
+  measure: median_business_minutes_agent_work_time {
+    label: "TPT Median Business Minutes (excl pending, hold, solved)"
+    group_label: "SLAs - TPT (excluding pending, hold and solved)"
+    group_item_label: "Median Business Minutes"
+    type: median
+    value_format: "0.00"
+    sql: ${agent_work_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Agent Work Time' SLA."
+  }
+
+  measure: median_business_hours_agent_work_time {
+    label: "TPT Median Business Minutes (excl pending, hold, solved)"
+    group_label: "SLAs - TPT (excluding pending, hold and solved)"
+    group_item_label: "Median Business Hours"
+    type: median
+    value_format: "0.00"
+    sql: ${agent_work_time_business_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Hours to complete 'Agent Work Time' SLA."
+  }
+
+  measure: median_business_minutes_periodic_update_time {
+    label: "Periodic Update Time Median Business Minutes"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Median Business Minutes"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_periodic_update_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Periodic Wait Time' SLA."
+  }
+
+  measure: median_business_hours_periodic_update_time {
+    label: "Periodic Update Time Median Business Hours"
+    group_label: "SLAs - Periodic Update"
+    group_item_label: "Median Business Hours"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_periodic_update_time_business_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Hours to complete 'Periodic Wait Time' SLA."
+  }
+
+  measure: median_business_minutes_first_reply_time {
+    label: "First Reply Median Business Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "Median Business Minutes"
+    type: median
+    value_format: "0.00"
+    sql: ${first_reply_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'First Reply Time' SLA."
+  }
+
+  measure: median_business_hours_first_reply_time {
+    label: "First Reply Median Business Hs"
+    group_label: "SLAs - FRT"
+    group_item_label: "Median Business Hours"
+    type: median
+    value_format: "0.00"
+    sql: ${first_reply_time_business_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median BusinessHs to complete 'First Reply Time' SLA."
+  }
+
+  measure: median_business_minutes_next_reply_time {
+    label: "NRT Median Business Minutes"
+    group_label: "SLAs - NRT"
+    group_item_label: "Median Business Minutes"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_next_reply_time_business_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Minutes to complete 'Next Reply Time' SLA."
+  }
+
+  measure: median_business_hours_next_reply_time {
+    label: "NRT Median Business Hs"
+    group_label: "SLAs - NRT"
+    group_item_label: "Median Business Hours"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_next_reply_time_business_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Hs to complete 'Next Reply Time' SLA."
+  }
+
+  measure: median_calendar_minutes_first_reply_time {
+    label: "First Reply Median Calendar Minutes"
+    group_label: "SLAs - FRT"
+    group_item_label: "Median Calendar Minutes"
+    type: median
+    value_format: "0.00"
+    sql: ${first_reply_time_calendar_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Calendar Minutes to complete 'First Reply Time' SLA."
+  }
+
+  measure: median_calendar_hours_first_reply_time {
+    label: "FRT Median Calendar Hs"
+    group_label: "SLAs - FRT"
+    group_item_label: "Median Calendar Hours"
+    type: median
+    value_format: "0.00"
+    sql: ${first_reply_time_calendar_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Calendar Hs to complete 'First Reply Time' SLA."
+  }
+
+  measure: median_calendar_minutes_next_reply_time {
+    label: "Next Reply Median Calendar Minutes"
+    group_label: "SLAs - NRT"
+    group_item_label: "Median Calendar Minutes"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_next_reply_time_calendar_minutes} ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Calendar Minutes to complete 'Next Reply Time' SLA."
+  }
+
+  measure: median_calendar_hours_next_reply_time {
+    label: "NRT Median Calendar Hs"
+    group_label: "SLAs - NRT"
+    group_item_label: "Median Calendar Hours"
+    type: median
+    value_format: "0.00"
+    sql: ${avg_next_reply_time_calendar_minutes}/60 ;;
+    drill_fields: [breached_at_detail*]
+    description: "Median Calendar Hs to complete 'Next Reply Time' SLA."
+  }
+
+  ### DEPRECATED
+
   dimension: is_resolution_agent_work_time_breached {
     label: "Is Resolution Instances Breached?"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     hidden: yes
     type: yesno
-    sql: ${TABLE}.count_agent_work_time_breach > 0 ;;
+    sql: ${agent_work_time_sla_breaches} > 0 ;;
     description: "Flags if  any Response Instance in a Ticket with 'agent work time' SLA was breached"
   }
 
 
   measure: count_responses_resolution_sla_breached {
     label: "Resolution Instances Breach Count"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     type: sum
-    sql:  ${TABLE}.count_agent_work_time_breach;;
+    sql:  ${agent_work_time_sla_breaches};;
     filters: [is_resolution_agent_work_time_breached: "Yes"]
     drill_fields: [sla_resolution_detail*]
     description: "Count each Instance in a Ticket where 'agent work time' SLA was breached"
@@ -1848,18 +2137,18 @@ view: +tickets {
 
   dimension: is_requester_wait_time_breached {
     label: "Is Requester Wait Time Instances Breached?"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     hidden: yes
     type: yesno
-    sql: ${TABLE}.count_requester_wait_time_breach > 0 ;;
+    sql: ${requester_wait_time_sla_breaches} > 0 ;;
     description: "Flags if  any Response Instance in a Ticket with 'requester wait time' SLA was breached"
   }
 
   measure: count_responses_requester_wait_time_sla_breached {
     label: "Requester Wait Time Instances Breach Count"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     type: sum
-    sql:  ${TABLE}.count_requester_wait_time_breach;;
+    sql:  ${requester_wait_time_sla_breaches} ;;
     filters: [is_requester_wait_time_breached: "Yes"]
     drill_fields: [sla_requester_wait_time_detail*]
     description: "Count each Instance in a Ticket where 'requester wait time' SLA was breached"
@@ -1867,109 +2156,89 @@ view: +tickets {
 
   dimension: is_first_reply_time_breached {
     label: "Is First Reply Instances Breached?"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     hidden: yes
     type: yesno
-    sql: ${TABLE}.count_first_reply_time_breach > 0 ;;
+    sql: ${first_reply_time_sla_breaches} > 0 ;;
     description: "Flags if  any Response Instance in a Ticket with 'first reply time' SLA was breached"
   }
 
   measure: count_responses_first_reply_sla_breached {
     label: "First Reply Instances Breach Count"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     type: sum
-    sql:  ${TABLE}.count_first_reply_time_breach;;
-    filters: [is_first_reply_time_breached: "Yes"]
+    sql:  ${first_reply_time_sla_breaches} ;;
     drill_fields: [sla_first_reply_detail*]
     description: "Count each Response Instance in a Ticket where 'first reply time' SLA was breached"
   }
 
   dimension: is_next_reply_time_breached {
     label: "Next Reply Instances Breached?"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     hidden: yes
     type: yesno
-    sql: ${TABLE}.count_next_reply_time_breach > 0 ;;
+    sql: ${next_reply_time_sla_breaches} > 0 ;;
     description: "Flags if  any Response Instance in a Ticket with 'next reply time' SLA was breached"
-  }
-
-  measure: count_responses_next_reply_sla_breached {
-    label: "Next Reply Instances Breach Count"
-    group_label: "SLAs - Embedded"
-    type: sum
-    sql:  ${TABLE}.count_next_reply_time_breach;;
-    filters: [is_next_reply_time_breached: "Yes"]
-    drill_fields: [sla_next_reply_detail*]
-    description: "Count each Instance in a Ticket where 'next reply time' SLA was breached"
   }
 
   dimension: is_periodic_update_time_breached {
     label: "Periodic Update Time Instances Breached?"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     hidden: yes
     type: yesno
-    sql: ${TABLE}.count_periodic_update_time_breach > 0 ;;
+    sql: ${periodic_update_time_sla_breaches} > 0 ;;
     description: "Flags if  any Response Instance in a Ticket with 'periodic update time' SLA was breached"
-  }
-
-  measure: count_responses_periodic_update_time_sla_breached {
-    label: "Periodic Update Time Instances Breach Count"
-    group_label: "SLAs - Embedded"
-    type: sum
-    sql:  ${TABLE}.count_periodic_update_time_breach;;
-    filters: [is_periodic_update_time_breached: "Yes"]
-    drill_fields: [sla_periodic_update_time_detail*]
-    description: "Count each Instance in a Ticket where 'periodic update time' SLA was breached"
   }
 
   measure: count_responses_resolution_sla {
     label: "Resolution Instances Count"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     type: sum
-    sql:  ${TABLE}.count_agent_work_time ;;
+    sql:  ${agent_work_time_sla_instances} ;;
     drill_fields: [sla_resolution_detail*]
     description: "Count total Instances in a Ticket for 'agent work time' SLA"
   }
 
   measure: count_responses_requester_wait_time_sla {
     label: "Requester Wait Time Instances Count"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     type: sum
-    sql:  ${TABLE}.count_requester_wait_time ;;
+    sql:  ${requester_wait_time_sla_instances} ;;
     drill_fields: [sla_requester_wait_time_detail*]
     description: "Count total Instances in a Ticket for 'requester wait time' SLA"
   }
 
   measure: count_responses_first_reply_sla{
     label: "First Reply Instances Count"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     type: sum
-    sql:  ${TABLE}.count_first_reply_time ;;
+    sql:  ${first_reply_time_sla_instances} ;;
     drill_fields: [sla_first_reply_detail*]
     description: "Count total Instances in a Ticket for 'first reply time' SLA"
   }
 
   measure: count_responses_next_reply_sla {
     label: "Next Reply Instances Count"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     type: sum
-    sql:  ${TABLE}.count_next_reply_time ;;
+    sql:  ${next_reply_time_sla_instances} ;;
     drill_fields: [sla_next_reply_detail*]
     description: "Count total Instances in a Ticket for 'next reply time' SLA"
   }
 
   measure: count_responses_periodic_update_time_sla {
     label: "Periodic Update Time Instances Count"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
+    group_item_label: "Instances Count"
     type: sum
-    sql:  ${TABLE}.count_periodic_update_time ;;
+    sql:  ${periodic_update_time_sla_instances} ;;
     drill_fields: [sla_periodic_update_time_detail*]
     description: "Count total Instances in a Ticket for 'periodic update time' SLA"
   }
 
   measure: pct_resolution_sla_responses_breached {
     label: "Resolution Instances Breach %"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_responses_resolution_sla_breached}/nullif(${count_responses_resolution_sla},0) * 100 ;;
@@ -1979,7 +2248,7 @@ view: +tickets {
 
   measure: pct_resolution_sla_responses_adherence {
     label: "Resolution Instances Adherence %"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     value_format: "0.00\%"
     type: number
     sql: 100 - 1.00 * ${count_responses_resolution_sla_breached}/nullif(${count_responses_resolution_sla},0) * 100 ;;
@@ -1989,7 +2258,7 @@ view: +tickets {
 
   measure: pct_requester_wait_time_sla_responses_breached {
     label: "Requester Wait Time Instances Breach %"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_responses_requester_wait_time_sla_breached}/nullif(${count_responses_requester_wait_time_sla},0) * 100 ;;
@@ -1999,7 +2268,7 @@ view: +tickets {
 
   measure: pct_requester_wait_time_sla_responses_adherence {
     label: "Requester Wait Time Instances Adherence %"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     value_format: "0.00\%"
     type: number
     sql: 100 - 1.00 * ${count_responses_requester_wait_time_sla_breached}/nullif(${count_responses_requester_wait_time_sla},0) * 100 ;;
@@ -2009,7 +2278,7 @@ view: +tickets {
 
   measure: pct_first_reply_sla_responses_breached {
     label: "First Reply Instances Breach %"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_responses_first_reply_sla_breached}/nullif(${count_responses_first_reply_sla},0) * 100 ;;
@@ -2019,55 +2288,13 @@ view: +tickets {
 
   measure: pct_first_reply_sla_responses_adherence {
     label: "First Reply Instances Adherence %"
-    group_label: "SLAs - Embedded"
+    group_label: "DEPRECATED SLAS"
     value_format: "0.00\%"
     type: number
     sql: 100 - 1.00 * ${count_responses_first_reply_sla_breached}/nullif(${count_responses_first_reply_sla},0) * 100 ;;
     drill_fields: [sla_first_reply_detail*]
     description: "Percentage of Instances in a Ticket where 'first reply time' SLA was  not breached"
   }
-
-  measure: pct_next_reply_sla_responses_breached {
-    label: "Next Reply Instances Breach %"
-    group_label: "SLAs - Embedded"
-    value_format: "0.00\%"
-    type: number
-    sql: 1.00 * ${count_responses_next_reply_sla_breached}/nullif(${count_responses_next_reply_sla},0) * 100 ;;
-    drill_fields: [sla_next_reply_detail*]
-    description: "Percentage of Instances in a Ticket where 'next reply time' SLA was breached"
-  }
-
-  measure: pct_next_reply_sla_responses_adherence {
-    label: "Next Reply Instances Adherence %"
-    group_label: "SLAs - Embedded"
-    value_format: "0.00\%"
-    type: number
-    sql: 100 - 1.00 * ${count_responses_next_reply_sla_breached}/nullif(${count_responses_next_reply_sla},0) * 100 ;;
-    drill_fields: [sla_next_reply_detail*]
-    description: "Percentage of Instances in a Ticket where 'next reply time' SLA was not breached"
-  }
-
-  measure: pct_periodic_update_time_sla_responses_breached {
-    label: "Periodic Update Time Instances Breach %"
-    group_label: "SLAs - Embedded"
-    value_format: "0.00\%"
-    type: number
-    sql: 1.00 * ${count_responses_periodic_update_time_sla_breached}/nullif(${count_responses_periodic_update_time_sla},0) * 100 ;;
-    drill_fields: [sla_periodic_update_time_detail*]
-    description: "Percentage of Instances in a Ticket where 'periodic update time' SLA was breached"
-  }
-
-  measure: pct_periodic_update_time_sla_responses_adherence {
-    label: "Periodic Update Time Instances Adherence %"
-    group_label: "SLAs - Embedded"
-    value_format: "0.00\%"
-    type: number
-    sql: 100 - 1.00 * ${count_responses_periodic_update_time_sla_breached}/nullif(${count_responses_periodic_update_time_sla},0) * 100 ;;
-    drill_fields: [sla_periodic_update_time_detail*]
-    description: "Percentage of Instances in a Ticket where 'periodic update time' SLA was not breached"
-  }
-
-
 
   ###################  ###################  ###################  ###################
 
@@ -2129,7 +2356,7 @@ view: +tickets {
 
   measure: avg_days_to_solve {
     label: "TRT Avg Days"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: average
     sql: ${days_to_solve} ;;
     value_format_name: decimal_2
@@ -2143,7 +2370,7 @@ view: +tickets {
 
   measure: avg_minutes_to_solve {
     label: "TRT Avg Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: average
     sql:  ${minutes_to_solve} ;;
     value_format_name: decimal_2
@@ -2157,7 +2384,7 @@ view: +tickets {
 
   measure: avg_minutes_to_solve_escalated {
     label: "TRT Escalated Avg Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: average
     sql:  ${minutes_to_solve} ;;
     value_format_name: decimal_2
@@ -2168,7 +2395,7 @@ view: +tickets {
 
   measure: median_minutes_to_solve {
     label: "TRT Median Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: median
     sql:${minutes_to_solve};;
     value_format_name: decimal_2
@@ -2182,7 +2409,7 @@ view: +tickets {
 
   measure: median_hs_to_solve {
     label: "TRT Median Hs"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: median
     sql:${hours_to_solve};;
     value_format_name: decimal_2
@@ -2194,27 +2421,9 @@ view: +tickets {
     description: "Total Resolution Time or Time to Solve: Median hours from ticket creation to solved"
   }
 
-# measure: median_minutes_to_solve_number {
-#   label: "Median Minutes to Solve (Technical)"
-#   type: number
-#   sql:median(${minutes_to_solve});;
-#   value_format_name: decimal_2
-#   drill_fields: [response_detail*]
-#   description: "Total Resolution Time or Time to Solve:  Median minutes from ticket creation to solved (technical)"
-# }
-
-# measure: median_hs_to_solve_number {
-#   type: number
-#   label: "Median Hs to Solve (Technical)"
-#   sql:median(${hours_to_solve});;
-#   value_format_name: decimal_2
-#   drill_fields: [response_detail*]
-#   description: "Total Resolution Time or Time to Solve: Median hours from ticket creation to solved(technical)"
-# }
-
   measure: median_minutes_to_solve_escalated {
     label: "TRT Escalated Median Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: median
     sql:  ${minutes_to_solve} ;;
     value_format_name: decimal_2
@@ -2225,7 +2434,7 @@ view: +tickets {
 
   measure: average_minutes_to_solve_escalated {
     label: "TRT Escalated Avg Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: average
     sql:  ${minutes_to_solve} ;;
     value_format_name: decimal_2
@@ -2236,7 +2445,7 @@ view: +tickets {
 
   measure: median_minutes_to_solve_not_escalated {
     label: "TRT Escalated Avg Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: median
     sql:  ${minutes_to_solve} ;;
     value_format_name: decimal_2
@@ -2247,7 +2456,7 @@ view: +tickets {
 
   measure: average_minutes_to_solve_not_escalated {
     label: "TRT Not Escalated Avg Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: average
     sql:  ${minutes_to_solve} ;;
     value_format_name: decimal_2
@@ -2258,7 +2467,7 @@ view: +tickets {
 
   measure: minutes_to_solve_p10 {
     label: "TRT p10 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 10
     sql: ${minutes_to_solve};;
@@ -2269,7 +2478,7 @@ view: +tickets {
 
   measure: minutes_to_solve_p25 {
     label: "TRT p25 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 25
     sql: ${minutes_to_solve};;
@@ -2280,7 +2489,7 @@ view: +tickets {
 
   measure: minutes_to_solve_p50 {
     label: "TRT p50 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 50
     sql: ${minutes_to_solve};;
@@ -2291,7 +2500,7 @@ view: +tickets {
 
   measure: minutes_to_solve_p75 {
     label: "TRT p75 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 75
     sql: ${minutes_to_solve};;
@@ -2302,7 +2511,7 @@ view: +tickets {
 
   measure: minutes_to_solve_p90 {
     label: "TRT p90 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 90
     sql: ${minutes_to_solve};;
@@ -2313,7 +2522,7 @@ view: +tickets {
 
   measure: minutes_to_solve_p95 {
     label: "TRT p95 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 95
     sql: ${minutes_to_solve};;
@@ -2324,7 +2533,7 @@ view: +tickets {
 
   measure: hours_to_solve_p90 {
     label: "TRT p90 Hs"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 90
     sql: ${minutes_to_solve}/60;;
@@ -2336,7 +2545,7 @@ view: +tickets {
 
   measure: days_to_solve_p90 {
     label: "TRT p90 Days"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 90
     value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
@@ -2349,7 +2558,7 @@ view: +tickets {
 
   measure: minutes_to_solve_escalated_p10 {
     label: "TRT Escalated p10 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 10
     sql: ${minutes_to_solve};;
@@ -2360,7 +2569,7 @@ view: +tickets {
 
   measure: minutes_to_solve_escalated_p25 {
     label: "TRT Escalated p25 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 25
     sql: ${minutes_to_solve};;
@@ -2371,7 +2580,7 @@ view: +tickets {
 
   measure: minutes_to_solve_escalated_p50 {
     label: "TRT Escalated p50(median) Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 50
     sql: ${minutes_to_solve};;
@@ -2382,7 +2591,7 @@ view: +tickets {
 
   measure: minutes_to_solve_escalated_p75 {
     label: "TRT Escalated p75 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 75
     sql: ${minutes_to_solve};;
@@ -2393,7 +2602,7 @@ view: +tickets {
 
   measure: minutes_to_solve_escalated_p90 {
     label: "TRT Escalated p90 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 90
     sql: ${minutes_to_solve};;
@@ -2405,7 +2614,7 @@ view: +tickets {
 
   measure: minutes_to_solve_escalated_p95 {
     label: "TRT Escalated p95 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 95
     sql: ${minutes_to_solve};;
@@ -2416,7 +2625,7 @@ view: +tickets {
 
   measure: minutes_to_solve_not_escalated_p10 {
     label: "TRT Not Escalated p10 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 10
     sql: ${minutes_to_solve};;
@@ -2427,7 +2636,7 @@ view: +tickets {
 
   measure: minutes_to_solve_not_escalated_p25 {
     label: "TRT Not Escalated p25 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 25
     sql: ${minutes_to_solve};;
@@ -2438,7 +2647,7 @@ view: +tickets {
 
   measure: minutes_to_solve_not_escalated_p50 {
     label: "TRT Not Escalated p50(median) Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 50
     sql: ${minutes_to_solve};;
@@ -2449,7 +2658,7 @@ view: +tickets {
 
   measure: minutes_to_solve_not_escalated_p75 {
     label: "TRT Not Escalated p75 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 75
     sql: ${minutes_to_solve};;
@@ -2460,7 +2669,7 @@ view: +tickets {
 
   measure: minutes_to_solve_not_escalated_p90 {
     label: "TRT Not Escalated p90 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 90
     sql: ${minutes_to_solve};;
@@ -2472,7 +2681,7 @@ view: +tickets {
 
   measure: minutes_to_solve_not_escalated_p95 {
     label: "TRT Not Escalated p95 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "CHANGED SLAS"
     type: percentile
     percentile: 95
     sql: ${minutes_to_solve};;
@@ -2483,7 +2692,7 @@ view: +tickets {
 
   measure: median_minutes_to_close {
     label: "Time to Close Median Minutes"
-    group_label: "Processing Times"
+    group_label: "DEPRECATED SLAS"
     type: median
     sql:${minutes_to_close};;
     value_format_name: decimal_2
@@ -2496,7 +2705,7 @@ view: +tickets {
   }
 
   measure: avg_minutes_handling_time {
-    group_label: "Processing Times"
+    group_label: "DEPRECATED SLAS"
     type: average
     sql:  1.00 * datediff(minute, ${tickets_history_fact.initially_assigned_raw}, ${tickets_history_fact.solved_raw}) ;;
     value_format_name: decimal_2
@@ -2510,7 +2719,7 @@ view: +tickets {
 
   measure: avg_hours_to_solve {
     label: "TRT Avg Hs"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: average
     sql:  ${minutes_to_solve}/60 ;;
     filters: [is_solved: "Yes"]
@@ -2521,7 +2730,7 @@ view: +tickets {
 
   measure: avg_hours_to_solve_excluding_onhold {
     label: "Time to Solve Avg Hs Excluding On Hold"
-    group_label: "Processing Times"
+    group_label: "DEPRECATED SLAS"
     type: average
     sql:  1.00 * ${hours_to_solve_excluding_onhold} ;;
     filters: [is_solved: "Yes"]
@@ -2553,7 +2762,7 @@ view: +tickets {
 
   measure: avg_hours_to_solve_excluding_onhold_and_pending {
     label: "DPT Avg Hs to solve excluding onhold & pending"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: average
     sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
     filters: [is_solved: "Yes"]
@@ -2564,7 +2773,7 @@ view: +tickets {
 
   measure: median_hours_to_solve_excluding_onhold_and_pending {
     label: "DPT p50 (median) Hs to solve excluding onhold & pending"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: median
     sql:  1.00 * ${hours_to_solve_excluding_onhold_and_pending} ;;
     filters: [is_solved: "Yes"]
@@ -2575,7 +2784,7 @@ view: +tickets {
 
   measure: avg_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
     label: "TPT Avg Hs to solve excluding pending & Partial Inbetween Solved"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: average
     sql:  1.00 * ${hours_to_solve_excluding_pending_and_partial_inbetween_solved} ;;
     filters: [is_solved: "Yes"]
@@ -2586,7 +2795,7 @@ view: +tickets {
 
   measure: median_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
     label: "TPT p50 (median) Hs to solve excluding pending & Partial Inbetween Solved"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: median
     sql:  1.00 * ${hours_to_solve_excluding_pending_and_partial_inbetween_solved} ;;
     filters: [is_solved: "Yes"]
@@ -2597,7 +2806,7 @@ view: +tickets {
 
   measure: p90_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
     label: "TPT p90 Hs to solve excluding pending & Partial Inbetween Solved"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: percentile
     percentile: 90
     sql: ${hours_to_solve_excluding_pending_and_partial_inbetween_solved};;
@@ -2608,7 +2817,7 @@ view: +tickets {
 
   measure: p90_hours_to_solve_excluding_onhold_and_pending {
     label: "DPT p90 Hs to solve excluding onhold and pending"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: percentile
     percentile: 90
     sql: ${hours_to_solve_excluding_onhold_and_pending};;
@@ -2619,7 +2828,7 @@ view: +tickets {
 
   measure: count_less_than_24_hours_to_solve_excluding_pending_and_partial_inbetween_solved {
     label: "TPT (24hs) Adherence Count excluding pending & Partial Inbetween Solved"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: count
     filters: [is_solved: "Yes", are_hours_to_solve_excluding_pending_and_partial_inbetween_solved_less_24: "Yes"]
     drill_fields: [response_detail*]
@@ -2628,7 +2837,7 @@ view: +tickets {
 
   measure: pct_tpt_solved_within_24hs {
     label: "TPT (24hs) Adherence % excluding pending & Partial Inbetween Solved"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_less_than_24_hours_to_solve_excluding_pending_and_partial_inbetween_solved}/nullif(${count_solved_tickets},0) * 100 ;;
@@ -2638,7 +2847,7 @@ view: +tickets {
 
   measure: pct_tpt_breached_within_24hs {
     label: "TPT (24hs) Breach % excluding pending & Partial Inbetween Solved"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     value_format: "0.00\%"
     type: number
     sql: 100 - (${count_less_than_24_hours_to_solve_excluding_pending_and_partial_inbetween_solved}/nullif(${count_solved_tickets},0) * 100) ;;
@@ -2648,7 +2857,7 @@ view: +tickets {
 
   dimension: are_hours_to_solve_less_6 {
     label: "TRT (6hs) is not breached?"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: yesno
     sql: ${hours_minutes_seconds_to_solve} <= 0.2511;;
     description: "Hs between ticket Creation & Solved are less than 6hs"
@@ -2656,7 +2865,7 @@ view: +tickets {
 
   measure: count_less_than_6_hs_to_solve {
     label: "TRT (6hs) Adherence Count"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: count
     filters: [is_solved: "Yes", are_hours_to_solve_less_6: "Yes"]
     drill_fields: [response_detail*]
@@ -2665,7 +2874,7 @@ view: +tickets {
 
   measure: pct_solved_within_6hs {
     label: "TRT (6hs) Adherence %"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_less_than_6_hs_to_solve}/nullif(${count_solved_tickets},0) * 100 ;;
@@ -2675,7 +2884,7 @@ view: +tickets {
 
   dimension: are_hours_to_solve_less_24 {
     label: "TRT (24hs) is not breached?"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: yesno
     sql: ${hours_minutes_seconds_to_solve} <= 1.00;;
     description: "Hs between ticket Creation & Solved are less than 24hs"
@@ -2683,7 +2892,7 @@ view: +tickets {
 
   measure: count_less_than_24_hs_to_solve {
     label: "TRT (24hs) Adherence Count"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: count
     filters: [is_solved: "Yes", are_hours_to_solve_less_24: "Yes"]
     drill_fields: [response_detail*]
@@ -2692,7 +2901,7 @@ view: +tickets {
 
   measure: pct_solved_within_24hs {
     label: "TRT (24hs) Adherence %"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     value_format: "0.00\%"
     type: number
     sql: 1.00 * ${count_less_than_24_hs_to_solve}/nullif(${count_solved_tickets},0) * 100 ;;
@@ -2714,8 +2923,9 @@ view: +tickets {
   #}
 
   measure: avg_hs_to_first_assigment {
-    label: "First Assignment Avg Hs"
-    group_label: "SLAs - Manual"
+    label: "First Assignment Avg Calendar Hs"
+    group_label: "SLAs - First Assignment"
+    group_item_label: "Avg Calendar Hours"
     type: average
     sql: coalesce(${minutes_to_first_assigment}/60, 0) ;;
     value_format_name: decimal_2
@@ -2728,8 +2938,9 @@ view: +tickets {
   }
 
   measure: median_hs_to_first_assigment {
-    label: "First Assignment Median Hs"
-    group_label: "SLAs - Manual"
+    label: "First Assignment Median Calendar Hs"
+    group_label: "SLAs - First Assignment"
+    group_item_label: "Median Calendar Hours"
     type: median
     sql: coalesce(${minutes_to_first_assigment}/60, 0) ;;
     value_format_name: decimal_2
@@ -2742,8 +2953,9 @@ view: +tickets {
   }
 
   measure: avg_minutes_to_first_assigment {
-    label: "First Assignment Avg Minutes"
-    group_label: "SLAs - Manual"
+    label: "First Assignment Avg Calendar Minutes"
+    group_label: "SLAs - First Assignment"
+    group_item_label: "Avg Calendar Minutes"
     type: average
     sql: ${minutes_to_first_assigment} ;;
     value_format_name: decimal_2
@@ -2768,8 +2980,9 @@ view: +tickets {
 # }
 
   measure: median_minutes_seconds_to_first_assigment {
-    label: "First Assignment Median [hh]:mm:ss"
-    group_label: "SLAs - Manual"
+    label: "First Assignment Median Calendar [hh]:mm:ss"
+    group_label: "SLAs - First Assignment"
+    group_item_label: "Median Calendar [hh]:mm:ss"
     type: median
     sql: ${minutes_seconds_to_first_assigment} ;;
     value_format: "[hh]:mm:ss"
@@ -2781,19 +2994,20 @@ view: +tickets {
     description: "Median created from created to initially assigned"
   }
 
- measure: median_seconds_to_first_assigment {
-   label: "First Assignment Median Seconds"
-   group_label: "SLAs - Manual"
-   type: median
-   sql: ${seconds_to_first_assigment} ;;
-   value_format: "0.00"
-   filters: {
-     field: is_unreplied_ticket
-     value: "No"
-   }
-   drill_fields: [response_detail2*]
-   description: "Median seconds from created to initially assigned"
- }
+  measure: median_seconds_to_first_assigment {
+    label: "First Assignment Median Calendar Seconds"
+    group_label: "SLAs - First Assignment"
+    group_item_label: "Median Calendar Seconds"
+    type: median
+    sql: ${seconds_to_first_assigment} ;;
+    value_format: "0.00"
+    filters: {
+      field: is_unreplied_ticket
+      value: "No"
+    }
+    drill_fields: [response_detail2*]
+    description: "Median seconds from created to initially assigned"
+  }
 
   measure: calculated_minutes_to_first_assigment_responded {
     type: number
@@ -2804,8 +3018,9 @@ view: +tickets {
   }
 
   measure: median_calculated_minutes_to_first_assigment {
-    label: "First Assignment Median Minutes"
-    group_label: "SLAs - Manual"
+    label: "First Assignment Median Calendar Minutes"
+    group_label: "SLAs - First Assignment"
+    group_item_label: "Median Calendar Minutes"
     type: number
     sql: median(${calculated_minutes_to_first_assigment_responded});;
     value_format: "0.00"
@@ -2815,7 +3030,7 @@ view: +tickets {
 
   measure: avg_minutes_to_first_response {
     label: "FRT Avg Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: average
     sql: ${minutes_to_first_response} ;;
     value_format_name: decimal_2
@@ -2828,8 +3043,9 @@ view: +tickets {
   }
 
   measure: avg_minutes_between_assigment_and_first_response {
-    label: "Speed of Answer Avg Minutes"
-    group_label: "SLAs - Manual"
+    label: "Speed of Answer Avg Calendar Minutes"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Avg Calendar Minutes"
     type: average
     sql: ${minutes_between_first_assigment_and_first_response} ;;
     value_format_name: decimal_2
@@ -2841,51 +3057,10 @@ view: +tickets {
     description: "Average minutes from assigned to first response"
   }
 
-# measure: median_minutes_between_assigment_and_first_response {
-#   label: "Speed of Answer p50 (median) Minutes"
-#   group_label: "SLAs - Manual"
-#   type: median
-#   sql: ${minutes_between_first_assigment_and_first_response} ;;
-#   value_format_name: decimal_2
-#   filters: {
-#     field: is_unreplied_ticket
-#     value: "No"
-#   }
-#   drill_fields: [response_detail*]
-#   description: "Median minutes from assigned to first response"
-# }
-
-# measure: median_seconds_between_assigment_and_first_response {
-#   type: median
-#   sql: ${seconds_between_first_assigment_and_first_response} ;;
-#   value_format_name: decimal_2
-#   filters: {
-#     field: is_unreplied_ticket
-#     value: "No"
-#   }
-#   drill_fields: [response_detail*]
-#   description: "Median time from assigned to first response"
-# }
-#
-# measure: calculated_minutes_between_assigment_and_first_response_responded {
-#   type: number
-#   hidden:  yes
-#   sql: case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end;;
-#   value_format: "0.00"
-#   drill_fields: [response_detail*]
-# }
-
-# measure: median_minutes_between_assigment_and_first_response {
-#   type: number
-#   sql: median(${minutes_between_first_assigment_and_first_response});;
-#   value_format: "0.00"
-#   drill_fields: [response_detail*]
-#   description: "Median time from assigned to first response"
-# }
-
   measure: median_calculated_minutes_between_assigment_and_first_response {
-    label: "Speed of Answer p50 (median) [hh]:mm:ss"
-    group_label: "SLAs - Manual"
+    label: "Speed of Answer Median Calendar [hh]:mm:ss"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "Median Calendar [hh]:mm:ss"
     type: median
     sql: ${minutes_seconds_between_first_assigment_and_first_response} ;;
     value_format: "[hh]:mm:ss"
@@ -2899,7 +3074,7 @@ view: +tickets {
 
   measure: avg_hours_to_first_response {
     label: "FRT Avg Hs"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: average
     sql: ${hours_to_first_response} ;;
     value_format_name: decimal_2
@@ -2909,7 +3084,7 @@ view: +tickets {
 
   measure: median_minutes_to_first_response {
     label: "FRT p50 (median) Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: median
     sql: ${minutes_to_first_response} ;;
     value_format_name: decimal_2
@@ -2923,7 +3098,7 @@ view: +tickets {
 
   measure: median_minutes_seconds_to_first_response {
     label: "FRT p50 (median) [hh]:mm:ss"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: median
     sql: ${minutes_seconds_to_first_response} ;;
     value_format: "[hh]:mm:ss"
@@ -2937,7 +3112,7 @@ view: +tickets {
 
   measure: median_hours_to_first_response {
     label: "FRT p50 (median) Hs"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     sql: median(${hours_to_first_response}) ;;
     value_format_name: decimal_2
@@ -2947,7 +3122,7 @@ view: +tickets {
 
   measure: minutes_to_first_response_p10 {
     label: "FRT p10 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: percentile
     percentile: 10
     sql: ${minutes_to_first_response};;
@@ -2957,7 +3132,7 @@ view: +tickets {
 
   measure: minutes_to_first_response_p25 {
     label: "FRT p25 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: percentile
     percentile: 25
     sql: ${minutes_to_first_response};;
@@ -2967,7 +3142,7 @@ view: +tickets {
 
   measure: minutes_to_first_response_median {
     label: "FRT p50 (median) Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     sql: median(${minutes_to_first_response};;
     drill_fields: [ticket_detail*]
@@ -2976,7 +3151,7 @@ view: +tickets {
 
   measure: minutes_to_first_response_p75 {
     label: "FRT p75 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: percentile
     percentile: 75
     sql: ${minutes_to_first_response};;
@@ -2986,7 +3161,7 @@ view: +tickets {
 
   measure: minutes_to_first_response_p90 {
     label: "FRT p90 Minutes"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: percentile
     percentile: 90
     sql: ${minutes_to_first_response};;
@@ -2996,7 +3171,7 @@ view: +tickets {
 
   measure: days_to_first_response_p90 {
     label: "FRT p90 Days"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: percentile
     percentile: 90
     value_format: "[>=1]d\"days\" h\"h\" m\"m\" s\"s\";h\"h\" m\"m\" s\"s\"; 0s"
@@ -3125,7 +3300,7 @@ view: +tickets {
 
   dimension: is_chats_breach_higher_1m {
     label: "Speed of Answer (1m) is Breached?"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
     type: yesno
     hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>1 then true else false end;;
@@ -3133,7 +3308,8 @@ view: +tickets {
 
   measure: count_chats_breach_higher_1m {
     label: "Speed Of Answer (1m) Breach Count"
-    group_label: "SLAs - Manual"
+    group_item_label: "(1m) Breach Count"
+    group_label: "SLAs - Speed of Answer"
     type: count_distinct
     value_format: "0"
     filters: [is_chats_breach_higher_1m: "Yes"]
@@ -3144,7 +3320,8 @@ view: +tickets {
 
   measure: count_chats_adherence_higher_1m {
     label: "Speed Of Answer (1m) Adherence Count"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(1m) Adherence Count"
     type: count_distinct
     value_format: "0"
     filters: [is_chats_breach_higher_1m: "No"]
@@ -3155,7 +3332,8 @@ view: +tickets {
 
   measure: pct_breach_higher_1m {
     label: "Speed Of Answer (1m) Breach %"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(1m) Breach %"
     type: number
     value_format: "0.00\%"
     sql:
@@ -3166,7 +3344,8 @@ view: +tickets {
 
   measure: pct_adherence_higher_1m {
     label: "Speed Of Answer (1m) Adherence %"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(1m) Adherence %"
     type: number
     value_format: "0.00\%"
     sql:
@@ -3177,7 +3356,7 @@ view: +tickets {
 
   dimension: is_email_breach_higher_8hs {
     label: "Speed of Answer (8hs) is Breached?"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: yesno
     hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>480 then true else false end;;
@@ -3185,7 +3364,8 @@ view: +tickets {
 
   measure: count_email_breach_higher_8hs {
     label: "Speed Of Answer (8hs) Breach Count"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(8hs) Breach Count"
     type: count_distinct
     value_format: "0"
     filters: [is_email_breach_higher_8hs: "Yes"]
@@ -3196,7 +3376,8 @@ view: +tickets {
 
   measure: count_email_adherence_higher_8hs {
     label: "Speed Of Answer (8hs) Adherence Count"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(8hs) Adherence Count"
     type: count_distinct
     value_format: "0"
     filters: [is_email_breach_higher_8hs: "No"]
@@ -3207,7 +3388,8 @@ view: +tickets {
 
   measure: pct_breach_higher_8hs {
     label: "Speed Of Answer (8hs) Breach %"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(8hs) Breach %"
     type: number
     value_format: "0.00\%"
     sql: coalesce(${count_email_breach_higher_8hs}/nullif(${count_distinct_tickets},0),0) * 100;;
@@ -3217,7 +3399,8 @@ view: +tickets {
 
   measure: pct_adherence_higher_8hs {
     label: "Speed Of Answer (8hs) Adherence %"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(8hs) Adherence %"
     type: number
     value_format: "0.00\%"
     sql: coalesce(${count_email_adherence_higher_8hs}/nullif(${count_distinct_tickets},0),0) * 100;;
@@ -3227,7 +3410,7 @@ view: +tickets {
 
   dimension: is_email_breach_higher_24hs {
     label: "Speed of Answer (24hs) is Breached?"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
     type: yesno
     hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_between_first_assigment_and_first_response})/60) end)>1440 then true else false end;;
@@ -3235,7 +3418,8 @@ view: +tickets {
 
   measure: count_email_breach_higher_24hs {
     label: "Speed Of Answer (24hs) Breach Count"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(24hs) Breach Count"
     type: count_distinct
     value_format: "0"
     filters: [is_email_breach_higher_24hs: "Yes"]
@@ -3245,7 +3429,8 @@ view: +tickets {
   }
   measure: count_email_adherence_higher_24hs {
     label: "Speed Of Answer (24hs) Adherence Count"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(24hs) Adherence Count"
     type: count_distinct
     value_format: "0"
     filters: [is_email_breach_higher_24hs: "No"]
@@ -3256,7 +3441,8 @@ view: +tickets {
 
   measure: pct_breach_higher_24hs {
     label: "Speed Of Answer (24hs) Breach %"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(24hs) Breach %"
     type: number
     value_format: "0.00\%"
     sql: coalesce(${count_email_breach_higher_24hs}/nullif(${count_distinct_tickets},0),0) * 100;;
@@ -3266,7 +3452,8 @@ view: +tickets {
 
   measure: pct_adherence_higher_24hs {
     label: "Speed Of Answer (24hs) Adherence %"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(24hs) Adherence %"
     type: number
     value_format: "0.00\%"
     sql: coalesce(${count_email_adherence_higher_24hs}/nullif(${count_distinct_tickets},0),0) * 100;;
@@ -3283,7 +3470,8 @@ view: +tickets {
 
   measure: count_tickets_breach_speed_of_answer_threshold {
     label: "Speed Of Answer (Manual Threshold) Breach Count"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(Manual Threshold) Breach Count"
     type: count_distinct
     filters:  [is_speed_of_answer_higher_than_threshold: "Yes"]
     sql: ${ticket_link} ;;
@@ -3293,7 +3481,8 @@ view: +tickets {
 
   measure: pct_tickets_breach_speed_of_answer_threshold {
     label: "Speed Of Answer (Manual Threshold) Breach %"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(Manual Threshold) Breach %"
     type: number
     value_format_name: percent_2
     sql: ${count_tickets_breach_speed_of_answer_threshold}/nullif(${count},0);;
@@ -3303,7 +3492,8 @@ view: +tickets {
 
   measure: count_tickets_adherence_speed_of_answer_threshold {
     label: "Speed Of Answer (Manual Threshold) Adherence Count"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(Manual Threshold) Adherence Count"
     type: count_distinct
     filters:  [is_speed_of_answer_higher_than_threshold: "No"]
     sql: ${ticket_link} ;;
@@ -3313,7 +3503,8 @@ view: +tickets {
 
   measure: pct_tickets_adherence_speed_of_answer_threshold {
     label: "Speed Of Answer (Manual Threshold) Adherence %"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Speed of Answer"
+    group_item_label: "(Manual Threshold) Adherence %"
     type: number
     value_format_name: percent_2
     sql: ${count_tickets_adherence_speed_of_answer_threshold}/nullif(${count},0);;
@@ -3328,7 +3519,7 @@ view: +tickets {
 
   dimension: is_chats_frt_breach_higher_2m {
     label: "FRT (2m) is Breached?"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: yesno
     #hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>2 then true else false end;;
@@ -3336,7 +3527,7 @@ view: +tickets {
 
   measure: count_chats_breach_higher_2m {
     label: "FRT (2m) Breach Count"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: count_distinct
     value_format: "0"
     filters: [is_chats_frt_breach_higher_2m: "Yes"]
@@ -3347,7 +3538,7 @@ view: +tickets {
 
   measure: count_chats_adherence_higher_2m {
     label: "FRT (2m) Adherence Count"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: count_distinct
     value_format: "0"
     filters: [is_chats_frt_breach_higher_2m: "No"]
@@ -3358,7 +3549,7 @@ view: +tickets {
 
   measure: pct_breach_higher_2m {
     label: "FRT (2m) Breach %"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     value_format: "0.00\%"
     sql: coalesce(${count_chats_breach_higher_2m}/nullif(${count_distinct_tickets},0),0) * 100;;
@@ -3368,7 +3559,7 @@ view: +tickets {
 
   measure: pct_adherence_higher_2m {
     label: "FRT (2m) Adherence %"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     value_format: "0.00\%"
     sql: coalesce(${count_chats_adherence_higher_2m}/nullif(${count_distinct_tickets},0),0) * 100;;
@@ -3378,7 +3569,7 @@ view: +tickets {
 
   dimension: is_email_frt_breach_higher_8hs {
     label: "FRT (8hs) is Breached?"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: yesno
     #hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>480 then true else false end;;
@@ -3387,7 +3578,7 @@ view: +tickets {
 
   measure: count_email_frt_breach_higher_8hs {
     label: "FRT (8hs) Breach Count"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: sum
     value_format: "0"
     filters: [is_email_frt_breach_higher_8hs: "Yes"]
@@ -3398,7 +3589,7 @@ view: +tickets {
 
   measure: count_email_frt_adherence_higher_8hs {
     label: "FRT (8hs) Adherence Count"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: sum
     value_format: "0"
     filters: [is_email_frt_breach_higher_8hs: "No"]
@@ -3409,7 +3600,7 @@ view: +tickets {
 
   measure: pct_breach_frt_higher_8hs {
     label: "FRT (8hs) Breach %"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     value_format: "0.00\%"
     sql: coalesce(${count_email_frt_breach_higher_8hs}/nullif(${count_distinct_tickets},0),0) * 100;;
@@ -3419,7 +3610,7 @@ view: +tickets {
 
   measure: pct_adherence_frt_higher_8hs {
     label: "FRT (8hs) Adherence %"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     value_format: "0.00\%"
     sql: coalesce(${count_email_frt_adherence_higher_8hs}/nullif(${count_distinct_tickets},0),0) * 100;;
@@ -3429,7 +3620,7 @@ view: +tickets {
 
   dimension: is_frt_higher_24hs {
     label: "FRT (24hs) is Breached?"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: yesno
     hidden: yes
     sql: case when(case when ${is_unreplied_ticket} = false then ((${seconds_to_first_response})/60) end)>1440 and (${minutes_to_first_status_update})>1440 then true else false end;;
@@ -3437,7 +3628,7 @@ view: +tickets {
 
   measure: count_frt_breach_higher_24hs {
     label: "FRT (24hs) Breach Count"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: count_distinct
     value_format: "0"
     filters: [is_frt_higher_24hs: "Yes"]
@@ -3448,7 +3639,7 @@ view: +tickets {
 
   measure: count_frt_adherence_higher_24hs {
     label: "FRT (24hs) Adherence Count"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: count_distinct
     value_format: "0"
     filters: [is_frt_higher_24hs: "No"]
@@ -3459,7 +3650,7 @@ view: +tickets {
 
   measure: pct_frt_breach_higher_24hs {
     label: "FRT (24hs) Breach %"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     value_format: "0.00\%"
     sql:coalesce(${count_frt_breach_higher_24hs}/nullif(${count_distinct_tickets},0),0) * 100;;
@@ -3469,7 +3660,7 @@ view: +tickets {
 
   measure: pct_frt_adherence_higher_24hs {
     label: "FRT (24hs) Adherence %"
-    group_label: "SLAs - Manual"
+    group_label: "DEPRECATED SLAS"
     type: number
     value_format: "0.00\%"
     sql:coalesce(${count_frt_adherence_higher_24hs}/nullif(${count_distinct_tickets},0),0) * 100;;
@@ -3721,14 +3912,14 @@ view: +tickets {
     value_format_name: percent_1
   }
 
- measure: avg_time_from_created_to_now_business_hours {
-   type: average
-   sql: ${time_from_created_to_now_business_hours};;
-   group_label: "HRX measures"
-   value_format_name: duration_hours
-   description: "AVG Time in business hours (weekends excluded) from created to now."
-   drill_fields: [HRX_ticket_detail*]
- }
+  measure: avg_time_from_created_to_now_business_hours {
+    type: average
+    sql: ${time_from_created_to_now_business_hours};;
+    group_label: "HRX measures"
+    value_format_name: duration_hours
+    description: "AVG Time in business hours (weekends excluded) from created to now."
+    drill_fields: [HRX_ticket_detail*]
+  }
 
   #measures first response inside/outside SLA
 # measure: ex_count_first_response_inside_sla {
@@ -3744,19 +3935,19 @@ view: +tickets {
 #   description: "Count tickets with first EX response inside SLA (24h)."
 # }
 
- measure: ex_count_first_response_outside_sla {
-  hidden: yes
-   group_label: "HRX measures"
-   label: "Count Distinct first response outside SLA"
-   type: count_distinct
-   filters: {
-     field: ex_is_first_response_inside_sla
-     value: "No"
-   }
-   sql: ${id};;
-   drill_fields: [ticket_detail*]
-   description: "Count tickets with first EX response outside SLA (24h)."
- }
+  measure: ex_count_first_response_outside_sla {
+    hidden: yes
+    group_label: "HRX measures"
+    label: "Count Distinct first response outside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_first_response_inside_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets with first EX response outside SLA (24h)."
+  }
 
 # measure: ex_pct_first_response_inside_sla {
 #   group_label: "HRX measures"
@@ -3767,195 +3958,60 @@ view: +tickets {
 #   value_format_name: percent_1
 # }
 
- measure: ex_pct_first_response_outside_sla {
-   group_label: "HRX measures"
-   label: "% first response outside SLA"
-   type: number
-   sql: 1.00 * ${ex_count_first_response_outside_sla}/nullif(${count},0) ;;
-   drill_fields: [ticket_detail*]
-   value_format_name: percent_1
- }
+  measure: ex_pct_first_response_outside_sla {
+    group_label: "HRX measures"
+    label: "% first response outside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_first_response_outside_sla}/nullif(${count},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
 
 
   # measures - solved inside/outside SLA
- measure: ex_count_solved_inside_sla {
-   group_label: "HRX measures"
-   label: "Count Distinct solved inside SLA"
-   type: count_distinct
-   filters: {
-     field: ex_is_solved_inside_sla
-     value: "Yes"
-   }
-   sql: ${id};;
-   drill_fields: [ticket_detail*]
-   description: "Count tickets solved inside SLA (5d)."
- }
+  measure: ex_count_solved_inside_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved inside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_sla
+      value: "Yes"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved inside SLA (5d)."
+  }
 
- measure: ex_count_solved_outside_sla {
-   group_label: "HRX measures"
-   label: "Count Distinct solved outside SLA"
-   type: count_distinct
-   filters: {
-     field: ex_is_solved_inside_sla
-     value: "No"
-   }
-   sql: ${id};;
-   drill_fields: [ticket_detail*]
-   description: "Count tickets solved outside SLA (5d)."
- }
+  measure: ex_count_solved_outside_sla {
+    group_label: "HRX measures"
+    label: "Count Distinct solved outside SLA"
+    type: count_distinct
+    filters: {
+      field: ex_is_solved_inside_sla
+      value: "No"
+    }
+    sql: ${id};;
+    drill_fields: [ticket_detail*]
+    description: "Count tickets solved outside SLA (5d)."
+  }
 
- measure: ex_pct_solved_inside_sla {
-   group_label: "HRX measures"
-   label: "% solved inside SLA"
-   type: number
-   sql: 1.00 * ${ex_count_solved_inside_sla}/nullif(${count_solved_tickets},0) ;;
-   drill_fields: [ticket_detail*]
-   value_format_name: percent_1
- }
+  measure: ex_pct_solved_inside_sla {
+    group_label: "HRX measures"
+    label: "% solved inside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_inside_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
 
- measure: ex_pct_solved_outside_sla {
-   group_label: "HRX measures"
-   label: "% solved outside SLA"
-   type: number
-   sql: 1.00 * ${ex_count_solved_outside_sla}/nullif(${count_solved_tickets},0) ;;
-   drill_fields: [ticket_detail*]
-   value_format_name: percent_1
- }
-
-  # measures - solved inside/outside POA SLA
-# measure: ex_count_solved_inside_poa_sla {
-#   group_label: "HRX measures"
-#   label: "Count Distinct solved inside POA SLA"
-#   type: count_distinct
-#   filters: {
-#     field: ex_is_solved_inside_poa_sla
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-#   description: "Count tickets solved inside POA SLA (3h)."
-# }
-
-# measure: ex_count_solved_outside_poa_sla {
-#   group_label: "HRX measures"
-#   label: "Count Distinct solved outside POA SLA"
-#   type: count_distinct
-#   filters: {
-#     field: ex_is_solved_inside_poa_sla
-#     value: "No"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-#   description: "Count tickets solved outside POA SLA (3h)."
-# }
-
-# measure: ex_pct_solved_inside_poa_sla {
-#   group_label: "HRX measures"
-#   label: "% solved inside POA SLA"
-#   type: number
-#   sql: 1.00 * ${ex_count_solved_inside_poa_sla}/nullif(${count_solved_tickets},0) ;;
-#   drill_fields: [ticket_detail*]
-#   value_format_name: percent_1
-# }
-
-# measure: ex_pct_solved_outside_poa_sla {
-#   group_label: "HRX measures"
-#   label: "% solved outside POA SLA"
-#   type: number
-#   sql: 1.00 * ${ex_count_solved_outside_poa_sla}/nullif(${count_solved_tickets},0) ;;
-#   drill_fields: [ticket_detail*]
-#   value_format_name: percent_1
-# }
-
-  # measures - solved inside/outside GP Deposit SLA
-# measure: ex_count_solved_inside_gp_deposit_sla {
-#   group_label: "HRX measures"
-#   label: "Count Distinct solved inside GP Deposit SLA"
-#   type: count_distinct
-#   filters: {
-#     field: ex_is_solved_inside_gp_deposit_sla
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-#   description: "Count tickets solved inside GP Deposit SLA (24h)."
-# }
-
-# measure: ex_count_solved_outside_gp_deposit_sla {
-#   group_label: "HRX measures"
-#   label: "Count Distinct solved outside GP Deposit SLA"
-#   type: count_distinct
-#   filters: {
-#     field: ex_is_solved_inside_gp_deposit_sla
-#     value: "No"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-#   description: "Count tickets solved outside GP Deposit SLA (24h)."
-# }
-
-# measure: ex_pct_solved_inside_gp_deposit_sla {
-#   group_label: "HRX measures"
-#   label: "% solved inside GP Deposit SLA"
-#   type: number
-#   sql: 1.00 * ${ex_count_solved_inside_gp_deposit_sla}/nullif(${count_solved_tickets},0) ;;
-#   drill_fields: [ticket_detail*]
-#   value_format_name: percent_1
-# }
-
-# measure: ex_pct_solved_outside_gp_deposit_sla {
-#   group_label: "HRX measures"
-#   label: "% solved outside GP Deposit SLA"
-#   type: number
-#   sql: 1.00 * ${ex_count_solved_outside_gp_deposit_sla}/nullif(${count_solved_tickets},0) ;;
-#   drill_fields: [ticket_detail*]
-#   value_format_name: percent_1
-# }
-
-# # measures - solved inside/outside Quotes SLA
-# measure: ex_count_solved_inside_quotes_sla {
-#   group_label: "HRX measures"
-#   label: "Count Distinct solved inside Quotes SLA"
-#   type: count_distinct
-#   filters: {
-#     field: ex_is_solved_inside_quotes_sla
-#     value: "Yes"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-#   description: "Count tickets solved inside Quotes SLA (30min)."
-# }
-
-# measure: ex_count_solved_outside_quotes_sla {
-#   group_label: "HRX measures"
-#   label: "Count Distinct solved outside Quotes SLA"
-#   type: count_distinct
-#   filters: {
-#     field: ex_is_solved_inside_quotes_sla
-#     value: "No"
-#   }
-#   sql: ${id};;
-#   drill_fields: [ticket_detail*]
-#   description: "Count tickets solved outside Quotes SLA (30min)."
-# }
-
-# measure: ex_pct_solved_inside_quotes_sla {
-#   group_label: "HRX measures"
-#   label: "% solved inside Quotes SLA"
-#   type: number
-#   sql: 1.00 * ${ex_count_solved_inside_quotes_sla}/nullif(${count_solved_tickets},0) ;;
-#   drill_fields: [ticket_detail*]
-#   value_format_name: percent_1
-# }
-
-# measure: ex_pct_solved_outside_quotes_sla {
-#   group_label: "HRX measures"
-#   label: "% solved outside Quotes SLA"
-#   type: number
-#   sql: 1.00 * ${ex_count_solved_outside_quotes_sla}/nullif(${count_solved_tickets},0) ;;
-#   drill_fields: [ticket_detail*]
-#   value_format_name: percent_1
-# }
+  measure: ex_pct_solved_outside_sla {
+    group_label: "HRX measures"
+    label: "% solved outside SLA"
+    type: number
+    sql: 1.00 * ${ex_count_solved_outside_sla}/nullif(${count_solved_tickets},0) ;;
+    drill_fields: [ticket_detail*]
+    value_format_name: percent_1
+  }
 
 # measures - first solved inside/outside SLA
   measure: ex_count_first_solved_inside_sla {
@@ -4146,7 +4202,7 @@ view: +tickets {
     value_format_name: duration_hours
     drill_fields: [autoclosed_detail*]
     description: "Total hs between new ticket created after requesters' previous ticket was autoclosed."
-    }
+  }
 
   measure: average_minutes_between_ticket_created_and_previous_autoclosed {
     group_label: "Autoclosed"
@@ -4521,7 +4577,7 @@ view: +tickets {
 
   measure: average_hours_between_ticket_breached_and_following_status_update {
     label: "TPT Status Update after Breach Avg Hs"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Actions after Breach"
     type: average
     sql: ${hours_between_ticket_breached_and_following_status_update} ;;
     value_format_name: duration_hours
@@ -4531,7 +4587,7 @@ view: +tickets {
 
   measure: count_status_updated_after_breach_within_24hs {
     label: "TPT Status Update after breach within 24hs Count"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Actions after Breach"
     type: count_distinct
     sql: case
             when ${are_hours_between_ticket_breached_and_following_status_update_less_24} = 'Yes' then ${id}
@@ -4543,7 +4599,7 @@ view: +tickets {
 
   measure: pct_status_updated_after_breach_within_24hs {
     label: "TPT Status Update after breach within 24hs %"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Actions after Breach"
     type: number
     sql: 1.00 * ${count_status_updated_after_breach_within_24hs}/nullif(${count},0) ;;
     drill_fields: [sla_requester_wait_time_detail*]
@@ -4553,7 +4609,7 @@ view: +tickets {
 
   measure: average_hours_between_ticket_breached_and_following_comment {
     label: "TPT Comment after Breach Avg Hs"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Actions after Breach"
     type: average
     sql: ${hours_between_ticket_breached_and_following_comment} ;;
     value_format_name: duration_hours
@@ -4563,7 +4619,7 @@ view: +tickets {
 
   measure: count_comment_after_breach_within_24hs {
     label: "TPT Comment after breach within 24hs Count"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Actions after Breach"
     type: count_distinct
     sql: case
             when ${are_hours_between_ticket_breached_and_following_comment_less_24} = 'Yes' then ${id}
@@ -4575,7 +4631,7 @@ view: +tickets {
 
   measure: pct_comment_after_breach_within_24hs {
     label: "TPT Comment after breach within 24hs %"
-    group_label: "SLAs - Manual"
+    group_label: "SLAs - Actions after Breach"
     type: number
     sql: 1.00 * ${count_comment_after_breach_within_24hs}/nullif(${count},0) ;;
     drill_fields: [sla_requester_wait_time_detail*]
@@ -4652,186 +4708,6 @@ view: +tickets {
 
   ###############
 
-# measure: avg_fintech_hs_to_first_response {
-#   type: average
-#   value_format: "[hh]:mm:ss"
-#   group_label: "Time to Response [hs]"
-#   label: "Average Fintech hs to Reponse after CX escalation"
-#   sql: ${minutes_to_fintech_first_response};;
-#   drill_fields: [response_detail3*]
-#   description: "Average Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
-# }
-
-# measure: median_fintech_hs_to_first_response {
-#   type: number
-#   value_format: "[hh]:mm:ss"
-#   group_label: "Time to Response [hs]"
-#   label: "Median Fintech hs to Reponse after CX Escalation"
-#   sql: median(${minutes_to_fintech_first_response});;
-#   drill_fields: [response_detail3*]
-#   description: "Median Hours between ticket escalated to Finetch & First Response by a Fintech Agent"
-# }
-
-  measure: average_minutes_agent_work_time {
-    label: "Resolution Avg Minutes"
-    group_label: "SLAs - Embedded"
-    type: average
-    value_format: "0.00"
-    sql: ${total_minutes_agent_work_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Minutes to complete 'Agent Work Time' SLA."
-  }
-
-  measure: average_minutes_requester_wait_time {
-    label: "Requester Wait Time Avg Minutes"
-    group_label: "SLAs - Embedded"
-    type: average
-    value_format: "0.00"
-    sql: ${total_minutes_requester_wait_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Minutes to complete 'Requester Wait Time' SLA."
-  }
-
-  measure: average_hours_requester_wait_time {
-    label: "Requester Wait Time Avg hs"
-    group_label: "SLAs - Embedded"
-    type: average
-    value_format: "0.00"
-    sql: (${total_minutes_requester_wait_time}/24) ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Hours to complete 'Requester Wait Time' SLA."
-  }
-
-  measure: average_minutes_periodic_update_time {
-    label: "Periodic Update Time Avg Minutes"
-    group_label: "SLAs - Embedded"
-    type: average
-    value_format: "0.00"
-    sql: ${total_minutes_periodic_update_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Minutes to complete 'Periodic Wait Time' SLA."
-  }
-
-  measure: average_minutes_first_reply_time {
-    label: "First Reply Avg Minutes"
-    group_label: "SLAs - Embedded"
-    type: average
-    value_format: "0.00"
-    sql: ${avg_minutes_first_reply_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Minutes to complete 'First Reply Time' SLA."
-  }
-
-  measure: average_hs_first_reply_time {
-    label: "First Reply Avg Hs"
-    group_label: "SLAs - Embedded"
-    type: average
-    value_format: "0.00"
-    sql: ${avg_minutes_first_reply_time}/60 ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Hs to complete 'First Reply Time' SLA."
-  }
-
-  measure: average_minutes_next_reply_time {
-    label: "Next Reply Time Avg Minutes"
-    group_label: "SLAs - Embedded"
-    type: average
-    value_format: "0.00"
-    sql: ${avg_minutes_next_reply_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Minutes to complete 'Next Reply Time' SLA."
-  }
-
-  measure: average_hs_next_reply_time {
-    label: "Next Reply Time Avg Hs"
-    group_label: "SLAs - Embedded"
-    type: average
-    value_format: "0.00"
-    sql: ${avg_minutes_next_reply_time}/60 ;;
-    drill_fields: [breached_at_detail*]
-    description: "Avg Hs to complete 'Next Reply Time' SLA."
-  }
-
-  measure: median_hs_requester_wait_time {
-    label: "Requester Wait Time Median Hs"
-    group_label: "SLAs - Embedded"
-    type: median
-    value_format: "0.00"
-    sql: (${total_minutes_requester_wait_time}/60) ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Hs to complete 'Requester Wait Time' SLA."
-  }
-
-  measure: median_minutes_agent_work_time {
-    label: "Resolution Median Minutes"
-    group_label: "SLAs - Embedded"
-    type: median
-    value_format: "0.00"
-    sql: ${total_minutes_agent_work_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Minutes to complete 'Agent Work Time' SLA."
-  }
-
-  measure: median_minutes_requester_wait_time {
-    label: "Requester Wait Time Median Minutes"
-    group_label: "SLAs - Embedded"
-    type: median
-    value_format: "0.00"
-    sql: ${total_minutes_requester_wait_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Minutes to complete 'Requester Wait Time' SLA."
-  }
-
-  measure: median_minutes_periodic_update_time {
-    label: "Periodic Update Time Median Hs"
-    group_label: "SLAs - Embedded"
-    type: median
-    value_format: "0.00"
-    sql: ${total_minutes_periodic_update_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Minutes to complete 'Periodic Wait Time' SLA."
-  }
-
-  measure: median_minutes_first_reply_time {
-    label: "First Reply Median Minutes"
-    group_label: "SLAs - Embedded"
-    type: median
-    value_format: "0.00"
-    sql: ${avg_minutes_first_reply_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Minutes to complete 'First Reply Time' SLA."
-  }
-
-  measure: median_hs_first_reply_time {
-    label: "First Reply Median Hs"
-    group_label: "SLAs - Embedded"
-    type: median
-    value_format: "0.00"
-    sql: ${avg_minutes_first_reply_time}/60 ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Hs to complete 'First Reply Time' SLA."
-  }
-
-  measure: median_minutes_next_reply_time {
-    label: "Next Reply Time Median Minutes"
-    group_label: "SLAs - Embedded"
-    type: median
-    value_format: "0.00"
-    sql: ${avg_minutes_next_reply_time} ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Minutes to complete 'Next Reply Time' SLA."
-  }
-
-  measure: median_hs_next_reply_time {
-    label: "Next Reply Time Median Hs"
-    group_label: "SLAs - Embedded"
-    type: median
-    value_format: "0.00"
-    sql: ${avg_minutes_next_reply_time}/60 ;;
-    drill_fields: [breached_at_detail*]
-    description: "Median Hs to complete 'Next Reply Time' SLA."
-  }
-
   measure: median_times_reopened {
     group_label: "Reopens"
     type: number
@@ -4862,17 +4738,17 @@ view: +tickets {
     description: "Count Tickets Escalated by CX to any external team . Are considered tickets with any of these tags: ('escalate_to_kyc', 'escalate_to_emp_exp', 'sent_to_exp', 'escalated_to_employee_exp', 'escalate_to_employee_experience_l1', 'escalate_to_sales', 'escalate_to_csm', 'sent_to_csm', 'escalated_to_payroll', 'jira_escalated', 'pop_request_dlocal', 'escalated_to_mobility', 'l2_slack_consult', 'l2_escalated_to_payroll', 'l2_escalated_to_mobility', 'l2_escalated_to_hrx')"
   }
 
- #measure: count_l1_escalated_to_l2_support{
- #  group_label: "Escalations"
- #  type: count_distinct
- #  filters: {
- #    field: has_tag_l1_escalated_to_l2_support
- #    value: "Yes"
- #  }
- #  sql: ${id};;
- #  drill_fields: [ticket_detail*]
- #  description: "Count  tickets with any of these tags: ('escalated_to_l2_support')"
- #}
+  #measure: count_l1_escalated_to_l2_support{
+  #  group_label: "Escalations"
+  #  type: count_distinct
+  #  filters: {
+  #    field: has_tag_l1_escalated_to_l2_support
+  #    value: "Yes"
+  #  }
+  #  sql: ${id};;
+  #  drill_fields: [ticket_detail*]
+  #  description: "Count  tickets with any of these tags: ('escalated_to_l2_support')"
+  #}
 
   measure: count_cx_escalated_to_any_team {
     label: "Count L1 Escalated to any Team (CX Country Specs Or L2 External Teams)"
@@ -4910,7 +4786,7 @@ view: +tickets {
 
   measure: count_tickets_with_tag_frt_is_breached{
     label: "FRT Breached Count"
-    group_label: "SLAs - Tags"
+    group_label: "DEPRECATED SLAS"
     type: count_distinct
     filters: {
       field: has_tags_frt_is_breached
@@ -4923,7 +4799,7 @@ view: +tickets {
 
   measure: pct_with_tag_frt_is_breached {
     label: "FRT Breached %"
-    group_label: "SLAs - Tags"
+    group_label: "DEPRECATED SLAS"
     type: number
     sql: ${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0) ;;
     value_format_name: percent_1
@@ -4933,7 +4809,7 @@ view: +tickets {
 
   measure: pct_without_tag_frt_is_breached {
     label: "FRT Adherence %"
-    group_label: "SLAs - Tags"
+    group_label: "DEPRECATED SLAS"
     type: number
     value_format: "0.00\%"
     sql: 100 - (${count_tickets_with_tag_frt_is_breached} / nullif(${count}, 0)) ;;
@@ -5252,31 +5128,6 @@ view: +tickets {
     description: "Percentage of Tickets that have tag tag_l1_incorrect_level_raise_at / L1 tickets Escalated to Payroll or HRX"
   }
 
-# measure: count_delayed_handoff {
-#   type: count_distinct
-#   group_label: "CX measures"
-#   sql: case when ${is_delayed_handoff} = 'Yes' then ${id} end ;;
-#   filters: [is_delayed_handoff: "Yes"]
-#   drill_fields: [ticket_escalated_detail*]
-# }
-
-# measure: count_handoffed {
-#   type: count_distinct
-#   group_label: "CX measures"
-#   sql: case when ${is_handoffed} = 'Yes' then ${id} end ;;
-#   filters: [is_handoffed: "Yes"]
-#   drill_fields: [ticket_escalated_detail*]
-# }
-
-# measure: delayed_handoff_percentage {
-#   type: number
-#   label: " Delayed Handoffed %"
-#   group_label: "CX measures"
-#   value_format: "0.0%"
-#   sql: ${count_delayed_handoff}* 1.0 /NULLIF(${count_handoffed},0) ;;
-#   drill_fields: [ticket_escalated_detail*]
-# }
-
   measure: count_jira_escalated {
     group_label: "Escalations"
     type: count_distinct
@@ -5302,57 +5153,6 @@ view: +tickets {
     sql: ${count_jira_escalated_to_engineering_l3}* 1.0 /NULLIF(${count},0) ;;
     drill_fields: [ticket_escalated_detail*]
   }
-
-# measure: count_jira_escalated_and_internally_breached {
-#   type: count_distinct
-#   group_label: "CX measures"
-#   sql: case when ${is_jira_escalated} = 'Yes' and ${is_internally_breached} = 'Yes' then ${id} end ;;
-#   filters: [is_jira_escalated: "Yes",is_internally_breached: "Yes" ]
-#   drill_fields: [ticket_escalated_detail*]
-# }
-
-# measure: jira_escalated_1st_internal_breach_percentage {
-#   type: number
-#   label: " JIRA Escalated 1st Internal Breach %"
-#   group_label: "CX measures"
-#   value_format: "0.0%"
-#   sql: ${count_jira_escalated_and_internally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
-#   drill_fields: [ticket_escalated_detail*]
-# }
-
-# measure: count_jira_escalated_and_externally_breached {
-#   type: count_distinct
-#   group_label: "CX measures"
-#   sql: case when ${is_jira_escalated} = 'Yes' and ${is_externally_breached} = 'Yes' then ${id} end ;;
-#   filters: [is_jira_escalated: "Yes",is_externally_breached: "Yes" ]
-#   drill_fields: [ticket_escalated_detail*]
-# }
-
-# measure: jira_escalated_2ns_external_breach_percentage {
-#   type: number
-#   label: " JIRA Escalated 2nd External Breach %"
-#   group_label: "CX measures"
-#   value_format: "0.0%"
-#   sql: ${count_jira_escalated_and_externally_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
-#   drill_fields: [ticket_escalated_detail*]
-# }
-
-# measure: count_jira_escalated_and_extendedly_breached {
-#   type: count_distinct
-#   group_label: "CX measures"
-#   sql: case when ${is_jira_escalated} = 'Yes' and ${is_extendedly_breached} = 'Yes' then ${id} end ;;
-#   filters: [is_jira_escalated: "Yes",is_extendedly_breached: "Yes" ]
-#   drill_fields: [ticket_escalated_detail*]
-# }
-
-# measure: jira_escalated_3rd_extendedly_breach_percentage {
-#   type: number
-#   label: " JIRA Escalated 3rd Extendedly Breach %"
-#   group_label: "CX measures"
-#   value_format: "0.0%"
-#   sql: ${count_jira_escalated_and_extendedly_breached}* 1.0 /NULLIF(${count_jira_escalated},0) ;;
-#   drill_fields: [ticket_escalated_detail*]
-# }
 
   measure: count_cx_slack_escalated {
     label: "Count CX Escalated to Slack Consult"
@@ -5403,42 +5203,6 @@ view: +tickets {
   #                 #
   # MEASURES FOR BO #
   ###################
-
-# measure: count_tickets_with_poa_tag {
-#   group_label: "BO dimensions"
-#   type: count
-#   filters: [has_poa_tag: "Yes"]
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_tickets_with_advance_tag {
-#   group_label: "BO dimensions"
-#   type: count
-#   filters: [has_advance_tag: "Yes"]
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_tickets_with_eor_quote_tag {
-#   group_label: "BO dimensions"
-#   type: count
-#   filters: [has_eor_quote_tag: "Yes"]
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_tickets_with_amendment_tag {
-#   group_label: "BO dimensions"
-#   type: count
-#   filters: [has_eor_amendment_tag: "Yes"]
-#   drill_fields: [ticket_detail*]
-# }
-
-# measure: count_tickets_with_eor_quote_or_amendment_tag {
-#   group_label: "BO dimensions"
-#   type: count
-#   filters: [has_eor_quote_or_amendment_tag: "Yes"]
-#   drill_fields: [ticket_detail*]
-# }
-
 
 
   measure: count_abandoned_chats {
