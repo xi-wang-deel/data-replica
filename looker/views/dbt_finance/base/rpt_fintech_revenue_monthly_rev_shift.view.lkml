@@ -46,6 +46,13 @@ view: rpt_fintech_revenue_monthly_rev_shift {
     description: "Type of the organization. Currently we have individual, company or null"
   }
 
+  dimension: month_diff {
+    type: number
+    group_label: " Month Diff"
+    sql: ${TABLE}.month_diff ;;
+    description: "Difference between invoice issued_month and paid_month"
+  }
+
   dimension: organization_revenue_type {
     type: string
     sql: ${TABLE}.organization_revenue_type ;;

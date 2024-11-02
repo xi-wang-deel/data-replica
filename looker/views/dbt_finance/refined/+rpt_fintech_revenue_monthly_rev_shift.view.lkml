@@ -82,6 +82,19 @@ view: +rpt_fintech_revenue_monthly_rev_shift {
     ;;
   }
 
+  dimension: month_diff_bucket {
+    type: string
+    group_label: " Month Diff"
+    sql:
+      case
+        when ${month_diff} = 0 then '0'
+        when ${month_diff} = 1 then '1'
+        when ${month_diff} < 5 then '2 - 4'
+        else '5+'
+      end
+        ;;
+    description: "Month diff bucket"
+  }
 #}
 
 #################

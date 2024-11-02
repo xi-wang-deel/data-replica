@@ -56,6 +56,13 @@ view: rpt_deposit_reconciliations {
     description: "References publiccontractid"
   }
 
+  dimension: ns_transaction_id {
+    type: string
+    group_label: " IDs"
+    sql: ${TABLE}.contract_id ;;
+    description: "NS transaction_id"
+  }
+
   dimension: ns_account_number {
     type: string
     group_label: " IDs"
@@ -84,6 +91,12 @@ view: rpt_deposit_reconciliations {
   dimension: deposit_currency {
     type: string
     sql: ${TABLE}.deposit_currency ;;
+    description: "Payment currency of the contract, derived based on Shield refunds or the invoice currency"
+  }
+
+  dimension: payment_currency {
+    type: string
+    sql: ${TABLE}.payment_currency ;;
     description: "Payment currency of the contract, derived based on Shield refunds or the invoice currency"
   }
 
@@ -175,6 +188,20 @@ view: rpt_deposit_reconciliations {
     group_label: " Booleans"
     sql: ${TABLE}.is_currency_match ;;
     description: "Indicates whether deposit_currency matches ns_currency"
+  }
+
+  dimension: is_dup_invoice {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_dup_invoice ;;
+    description: "Indicates whether an invoice has duplicates by checking if the total count of records within the same invoice_id"
+  }
+
+  dimension: is_dup_ns_je {
+    type: yesno
+    group_label: " Booleans"
+    sql: ${TABLE}.is_dup_ns_je ;;
+    description: "Indicates whether an NS JE has duplicates by checking if the total count of records within the same NS JE"
   }
 
   dimension: match_case_description {
