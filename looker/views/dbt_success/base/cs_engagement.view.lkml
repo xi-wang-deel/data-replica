@@ -229,7 +229,7 @@ view: cs_engagement {
     type: yesno
     hidden:  yes
     sql: ${TABLE}.was_active_end_last_quarter ;;
-    description: "Boolean that flags if Organization was considered Active in the last day of the previous quarter from the reporting date. Organizations flagged as True are also included in reporting for target comparison purposes."
+    description: "Boolean that flags if Organization was considered Active in the last day of the previous quarter from the reporting date. Organizations flagged as 'True' are also included in reporting for target comparison purposes."
   }
 
   dimension: reporting_date {
