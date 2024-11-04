@@ -414,7 +414,9 @@ terminations as (
         t.desired_end_date as requested_termination_date,
         t.status as termination_status,
         t.created_at as termination_requested_at,
-        t.type as termination_type
+        t.type as termination_type,
+        t.custom_termination_reason_id,
+        t.is_eligible_for_rehire
     from {{ ref('eor_termination_flows') }} as t
     where
         t.status != 'CANCELLED'

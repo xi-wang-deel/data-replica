@@ -463,9 +463,9 @@ models:
         description: |
           {{ doc('dim_deel_employees_hris__nationality') }}
 
-      - name: hris_is_eligible_for_rehire
+      - name: is_eligible_for_rehire
         description: |
-          {{ doc('dim_deel_employees_hris__hris_is_eligible_for_rehire') }}
+          {{ doc('dim_deel_employees_hris__is_eligible_for_rehire') }}
 
       - name: hris_eligible_for_rehire_reason
         description: |
@@ -714,3 +714,15 @@ models:
       - name: et_effective_to
         description: |
           {{ doc("dim_deel_employees_hris__et_effective_to") }}
+
+      - name: is_new_hire
+        description: |
+          {{ doc("dim_deel_employees_hris__is_new_hire") }}
+
+      - name: detailed_status
+        description: |
+          {{ doc("dim_deel_employees_hris__detailed_status") }}
+
+      - name: custom_termination_reason
+        description: |
+          {{ doc("dim_deel_employees_hris__custom_termination_reason") }}

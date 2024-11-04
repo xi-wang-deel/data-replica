@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_hris_termination_details
+    config:
+      group: deelhr_engage_onboarding
     description: |
       Data Owner: 
 
@@ -115,3 +117,7 @@ models:
       - name: client_confirmed_at
         description: |
           {{ doc("deel_public_hris_termination_details__client_confirmed_at") }}
+
+      - name: custom_termination_reason_id
+        description: |
+            {{ doc("deel_public_custom_termination_reasons__custom_termination_reason_id") }}

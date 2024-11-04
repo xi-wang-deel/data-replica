@@ -24,6 +24,8 @@ with final as (
         old_termination_id,
         xstate_template_id,
         resignation_template_id,
+        termination_impact_id,
+        custom_termination_reason_id,
 
         --strings
         prm_status,
@@ -109,6 +111,7 @@ with final as (
         employee_documents_sent_offline,
         is_deel_pto_confirmed,
         is_pto_auto_confirmed,
+        is_eligible_for_rehire,
 
         --dates
         desired_end_date,

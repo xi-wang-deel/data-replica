@@ -178,21 +178,25 @@ last_hris_compensation as ( -- Get the most recent HRIS compensation record for 
 
 hris_terminations as ( -- CTE for Terminations
     select
-        contract_id,
-        termination_reason,
+        t.contract_id,
+        t.termination_reason,
+        r.name as custom_termination_reason,
         case
-            when hris_termination_is_voluntary then 'Voluntary'
-            when hris_termination_is_voluntary = 'False' then 'Involuntary' end as
+            when t.hris_termination_is_voluntary then 'Voluntary'
+            when t.hris_termination_is_voluntary = 'False' then 'Involuntary' end as
         termination_type,
-        hris_termination_additional_details,
-        termination_impact,
-        hris_termination_executed_by,
-        hris_termination_severance_amount,
-        is_termination_addressable,
-        hris_is_eligible_for_rehire,
-        hris_eligible_for_rehire_reason,
-        termination_end_date
-    from {{ ref('int_contract_terminations') }}
+        t.hris_termination_additional_details,
+        t.termination_impact,
+        t.hris_termination_executed_by,
+        t.hris_termination_severance_amount,
+        t.is_termination_addressable,
+        t.is_eligible_for_rehire,
+        t.hris_is_eligible_for_rehire,
+        t.hris_eligible_for_rehire_reason,
+        t.termination_end_date
+    from {{ ref('int_contract_terminations') }} as t
+        left join {{ ref('dim_custom_termination_reasons') }} as r
+            on t.custom_termination_reason_id = r.custom_termination_reason_id
 ),
 
 custom_fields as ( -- CTE to get custom field data
@@ -333,7 +337,7 @@ direct_report_count as ( -- Counts the number of direct reports per Manager
             on he.contract_id = ht.contract_id
     where
         he.manager_worker_id is not null
-        and he.start_date < current_date
+        and he.contract_start_date <= current_date
         and (coalesce(ht.termination_end_date, he.completion_date) is null or coalesce(ht.termination_end_date, he.completion_date) > current_date)
         and he.is_primary = true
     group by all
@@ -582,6 +586,13 @@ immigration_wallet as ( -- CTE to get additional visa data from immigration wall
         )
 ),
 
+slack_data as ( -- Get Slack data regarding workers
+    select
+        slack_user_id,
+        work_email
+    from {{ ref('stg_slack_deel__analytics_members') }}
+),
+
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['he.worker_id','he.contract_oid','et.employment_terms_id','et.work_statement_id'] ) }} as unique_key,
@@ -605,7 +616,7 @@ final as (
         he.work_email,
         null as invite_email,
         he.email as personal_email,
-        he.slack_user_id,
+        sd.slack_user_id,
         he.phone_number,
         he.date_of_birth,
         to_char(he.date_of_birth, 'MM-DD') as birthday,
@@ -661,7 +672,13 @@ final as (
         he.contract_start_date,
         cf.original_start_date,
         he.completion_date,
-        he.hiring_status as status,
+        case
+            when he.hiring_status in ('pending_invite', 'onboarding_overdue', 'active', 'offboarding') then 'active'
+            when he.hiring_status in ('draft', 'invited', 'onboarding', 'onboarding_at_risk', 'onboarded', 'quote_requires_changes') then 'onboarding'
+            when he.hiring_status in ('inactive') then 'terminated'
+            else he.hiring_status
+        end as status,
+        he.hiring_status as detailed_status,
         coalesce(
             he.contract_start_date < current_date
             and (
@@ -727,6 +744,7 @@ final as (
         null as weekly_hours,
         ht.is_termination_addressable,
         ht.termination_reason,
+        ht.custom_termination_reason,
         ht.termination_end_date,
         ht.termination_type,
         ht.hris_termination_additional_details,
@@ -734,7 +752,7 @@ final as (
         ht.hris_termination_executed_by,
         ht.hris_termination_severance_amount,
         ht.hris_eligible_for_rehire_reason,
-        ht.hris_is_eligible_for_rehire,
+        ht.is_eligible_for_rehire,
         he.legal_entity_name,
         n.code as nationality,
         null as eeo_reporting_classification,
@@ -860,8 +878,12 @@ final as (
             on he.hris_profile_id = n.hris_profile_id
         left join immigration_wallet as iw
             on he.contract_oid = iw.contract_oid
+        left join slack_data as sd
+            on he.work_email = sd.work_email
 
-    where he.contract_status not in ('user_cancelled', 'cancelled', 'rejected')
+    where
+        he.contract_status not in ('user_cancelled', 'cancelled', 'rejected')
+        and coalesce(ht.custom_termination_reason, '') != 'accepted not started (ans)'
     qualify
         row_number() over (partition by he.worker_id, he.contract_oid, et.employment_terms_id, et.work_statement_id order by et.effective_from desc)
         = 1

@@ -64,6 +64,7 @@ final as (
         t.contract_id,
         t.agent_profile_id,
         prm.icp_profile_id,
+        t.custom_termination_reason_id,
 
         -- Strings
         t.additional_details,

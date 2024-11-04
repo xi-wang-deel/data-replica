@@ -45,6 +45,7 @@ final as (
         contract_terminations.termination_letter_id,
         letters.file_id as termination_letter_file_id,
         contract_terminations.termination_impact_id,
+        contract_terminations.custom_termination_reason_id,
 
         -- Strings
         contracts.contract_type,
@@ -67,6 +68,7 @@ final as (
             else
                 coalesce(letters.client_signed_at is not null and letters.worker_signed_at is not null, false)
         end as is_termination_letter_signed,
+        contract_terminations.is_eligible_for_rehire,
 
         -- Dates
         contract_terminations.completion_date,

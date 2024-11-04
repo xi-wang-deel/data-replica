@@ -327,3 +327,11 @@ models:
       - name: time_off_scheduled_until_end_date_client
         description: |
             {{ doc("stg_deel_eor_experience__termination_flows__time_off_scheduled_until_end_date_client") }}   
+
+      - name: custom_termination_reason_id
+        description: |
+            {{ doc("deel_public_custom_termination_reasons__custom_termination_reason_id") }}
+
+      - name: is_eligible_for_rehire
+        description: |
+            {{ doc("stg_deel_eor_experience__termination_flows__is_eligible_for_rehire") }}

@@ -323,3 +323,7 @@ Employee remaining PTO until end date, as inputted by HRX
 {% docs stg_deel_eor_experience__termination_flows__time_off_scheduled_until_end_date_client %}
 Employee remaining PTO until end date, as inputted by the client
 {% enddocs %}
+
+{% docs stg_deel_eor_experience__termination_flows__is_eligible_for_rehire %}
+Boolean indicating if the worker is eligible for being rehired
+{% enddocs %}

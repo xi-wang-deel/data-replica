@@ -22,6 +22,7 @@ with final as (
         xstate_template_id,
         resignation_template_id,
         trim(request_data['terminationImpactId'])::numeric as termination_impact_id,
+        trim(request_data['customTerminationReasonId'])::numeric as custom_termination_reason_id,
 
         --strings
         prm_status,
@@ -81,6 +82,7 @@ with final as (
         --booleans
         is_sensitive,
         request_data['usedTimeOff']['isDeelPtoConfirmed']::boolean as is_deel_pto_confirmed,
+        request_data['eligibleForRehire']::string as is_eligible_for_rehire,
 
         -- For is_employee_staying_with_deel, NULL means the employee did not check any option upon offboarding.
         -- In this case, we assume the worst-case scenario that the employee is leaving Deel.

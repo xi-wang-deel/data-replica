@@ -344,7 +344,7 @@ Boolean indicating if the worker is active. Checks if they have already started 
 The nationality of the worker
 {% enddocs %}
 
-{% docs dim_deel_employees_hris__hris_is_eligible_for_rehire %}
+{% docs dim_deel_employees_hris__is_eligible_for_rehire %}
 Boolean indicating if the worker is eligible for being rehired
 {% enddocs %}
 
@@ -501,7 +501,7 @@ Boolean to indicate if the workers contract is active, that is, it began in the 
 {% enddocs %}
 
 {% docs dim_deel_employees_hris__is_last_record %}
-Boolean to indicate if that is the last record that we have for a given worker, whether they are still active or not. In case of a terminated worker, it indicates what was the contract that was terminated last, along with its amendment. There is only one last record for each worker ID
+Boolean to indicate if that is the last record that we have for a given worker, whether they are still active or not. In case of a terminated worker, it indicates what was the contract that was terminated last, along with its amendment. There is only one last record for each worker ID. The exception is hybrid workers, that have two active contracts at the same time.
 {% enddocs %}
 
 {% docs dim_deel_employees_hris__et_effective_to %}
@@ -509,6 +509,17 @@ The date in where the employment term/work statement/amendment stops being valid
 {% enddocs %}
 
 {% docs dim_deel_employees_hris__unique_key %}
-The unique key for the table. It is made from the worker ID, contract oid, employment terms ID and work statement ID
+The unique key for the table. It is built from the worker ID, contract oid, employment terms ID and work statement ID
 {% enddocs %}
 
+{% docs dim_deel_employees_hris__is_new_hire %}
+Boolean to indicate if some worker is a new hire, that is, if the worker has a contract in the future and does not have any past contracts.
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__detailed_status %}
+The detailed status of a worker. Some examples are: offboarding, pending_invite, onboarding_at_risk
+{% enddocs %}
+
+{% docs dim_deel_employees_hris__custom_termination_reason %}
+A field where the customer can write with they own words what was the reason for termination
+{% enddocs %}

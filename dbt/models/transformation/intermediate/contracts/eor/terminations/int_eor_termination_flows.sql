@@ -48,6 +48,7 @@ base_termination_flows as (
         termination_flows.xstate_template_id,
         termination_flows.resignation_template_id,
         termination_flows.termination_impact_id,
+        termination_flows.custom_termination_reason_id,
 
         --strings
         termination_flows.prm_status,
@@ -163,6 +164,7 @@ base_termination_flows as (
         termination_flows.is_employee_sign_off_enabled_on_country,
         termination_flows.is_pto_auto_confirmed,
         termination_flows.has_client_accepted_resignation_request,
+        termination_flows.is_eligible_for_rehire,
 
         --dates
         termination_flows.desired_end_date,
@@ -650,6 +652,7 @@ final as (
         base_termination_flows.xstate_template_id,
         base_termination_flows.resignation_template_id,
         base_termination_flows.termination_impact_id,
+        base_termination_flows.custom_termination_reason_id,
 
         --strings
         base_termination_flows.prm_status,
@@ -844,6 +847,7 @@ final as (
         base_termination_flows.is_deel_pto_confirmed,
         base_termination_flows.is_pto_auto_confirmed,
         base_termination_flows.has_client_accepted_resignation_request,
+        base_termination_flows.is_eligible_for_rehire,
 
         --dates
         base_termination_flows.desired_end_date,

@@ -106,3 +106,7 @@ timestamp for the worker signing the termination letter
 {% docs int_ic_contract_terminations__updated_at %}
 timestamp for the last time the record was updated
 {% enddocs %}
+
+{% docs int_ic_contract_terminations__is_eligible_for_rehire %}
+Boolean indicating if the worker is eligible for being rehired
+{% enddocs %}

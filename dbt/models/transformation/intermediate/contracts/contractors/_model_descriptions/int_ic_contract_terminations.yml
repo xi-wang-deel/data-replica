@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: int_ic_contract_terminations
+    config:
+      group: contractors
     description: |
       Data Owner: 
 
@@ -108,3 +110,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("int_ic_contract_terminations__updated_at") }}
+
+      - name: custom_termination_reason_id
+        description: |
+            {{ doc("deel_public_custom_termination_reasons__custom_termination_reason_id") }}
+
+      - name: is_eligible_for_rehire
+        description: |
+            {{ doc("int_ic_contract_terminations__is_eligible_for_rehire") }}

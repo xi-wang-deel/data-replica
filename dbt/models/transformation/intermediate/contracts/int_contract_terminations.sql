@@ -45,7 +45,9 @@ ic_eor_and_peo as (
         t.termination_letter_client_signed_at as ic_termination_letter_client_signed_at,
         t.termination_letter_worker_signed_at as ic_termination_letter_worker_signed_at,
         t.termination_letter_signed_at as ic_termination_letter_signed_at,
-        t.termination_letter_created_at as ic_termination_letter_created_at
+        t.termination_letter_created_at as ic_termination_letter_created_at,
+        t.custom_termination_reason_id,
+        try_cast(t.is_eligible_for_rehire as boolean) as is_eligible_for_rehire
 
     from {{ ref('int_ic_contract_terminations') }} as t
         left join contracts as c
@@ -81,7 +83,9 @@ ic_eor_and_peo as (
         null as ic_termination_letter_client_signed_at,
         null as ic_termination_letter_worker_signed_at,
         null as ic_termination_letter_signed_at,
-        null as ic_termination_letter_created_at
+        null as ic_termination_letter_created_at,
+        t.custom_termination_reason_id,
+        try_cast(t.is_eligible_for_rehire as boolean) as is_eligible_for_rehire
 
     from {{ ref('int_eor_termination_flows') }} as t
         inner join {{ ref('stg_deel_public__eor_contracts') }} as ec
@@ -119,7 +123,9 @@ ic_eor_and_peo as (
         null as ic_termination_letter_client_signed_at,
         null as ic_termination_letter_worker_signed_at,
         null as ic_termination_letter_signed_at,
-        null as ic_termination_letter_created_at
+        null as ic_termination_letter_created_at,
+        null as custom_termination_reason_id,
+        null as is_eligible_for_rehire
 
     from {{ ref('stg_deel_peo__peo_employee_terminations') }} as t
         inner join {{ ref('stg_deel_peo__peo_contracts') }} as peo
@@ -158,6 +164,7 @@ all_contracts as (
         coalesce(iep.termination_reason_id, hris.termination_reason_id) as termination_reason_id,
         coalesce(iep.termination_impact_id, hris.termination_impact_id) as termination_impact_id,
         coalesce(iep.contract_id, hris.contract_id) as contract_id,
+        coalesce(iep.custom_termination_reason_id, hris.custom_termination_reason_id) as custom_termination_reason_id,
         coalesce(iep.contract_type_main, hris.contract_type_main) as contract_type_main,
         coalesce(iep.termination_reason, hris.termination_reason) as termination_reason,
         coalesce(iep.termination_type, hris.type) as termination_type,
@@ -166,6 +173,7 @@ all_contracts as (
         coalesce(iep.termination_end_date, hris.effective_from, hris.end_date) as termination_end_date,
         coalesce(iep.termination_desired_end_date, hris.desired_end_date) as termination_desired_end_date,
         coalesce(iep.is_termination_executed, hris.is_termination_executed, false) as is_termination_executed,
+        coalesce(iep.is_eligible_for_rehire, hris.is_eligible_for_rehire) as is_eligible_for_rehire,
 
         -- IC/EOR/PEO Specific Fields
         iep.termination_description,
@@ -238,6 +246,7 @@ final as (
         ac.hris_termination_executed_by,
         ac.hris_termination_agent_profile_id,
         ac.hris_termination_icp_profile_id,
+        ac.custom_termination_reason_id,
 
         -- Strings
         ac.contract_type_main,
@@ -276,6 +285,7 @@ final as (
         ac.hris_termination_is_severance_confirmed_with_icp,
         ac.hris_termination_is_end_date_confirmed_with_client,
         ac.hris_is_eligible_for_rehire,
+        ac.is_eligible_for_rehire,
 
         -- Dates
         -- If termination_end_date is in the past but termination has not yet been executed, nullify termination_end_date

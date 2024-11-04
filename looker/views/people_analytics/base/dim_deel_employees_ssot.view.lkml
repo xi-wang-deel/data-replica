@@ -12,7 +12,7 @@ view: dim_deel_employees_ssot {
 
 ## Owner:'MARLON_MORO' ;;
 ## Created date:07/09/24;;
-## Updated date:10/24/24;;
+## Updated date:10/31/24;;
 ## Description:'';;
 
 #}
@@ -45,7 +45,7 @@ view: dim_deel_employees_ssot {
     primary_key: yes
     type: string
     sql: ${TABLE}.unique_key ;;
-    description: "The unique key for the table. It is made from the worker ID, contract oid, employment terms ID and work statement ID"
+    description: "The unique key for the table. It is built from the worker ID, contract oid, employment terms ID and work statement ID"
   }
 
   dimension: hris_profile_id {
@@ -87,6 +87,12 @@ view: dim_deel_employees_ssot {
     value_format_name: id
     sql: ${TABLE}.contract_id ;;
     description: "The id of the contract"
+  }
+
+  dimension: contract_status {
+    type: string
+    sql: ${TABLE}.contract_status ;;
+    description: ""
   }
 
   dimension: is_primary {
@@ -387,7 +393,7 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: target_commission_amount_estimated_usd {
-    type: number
+    type: string
     sql: ${TABLE}.target_commission_amount_estimated_usd ;;
     description: ""
   }
@@ -458,10 +464,10 @@ view: dim_deel_employees_ssot {
     description: "Employment hiring status"
   }
 
-  dimension: contract_status {
+  dimension: detailed_status {
     type: string
-    sql: ${TABLE}.contract_status ;;
-    description: "Contract status"
+    sql: ${TABLE}.detailed_status ;;
+    description: "The detailed status of a worker. Some examples are: offboarding, pending_invite, onboarding_at_risk"
   }
 
   dimension: is_worker_active_today_contract {
@@ -474,7 +480,7 @@ view: dim_deel_employees_ssot {
     type: yesno
     sql: ${TABLE}.is_contract_active_now ;;
     description: "Boolean showing whether the contract is currently active or not"
-  }
+    }
 
   dimension: tenure_days {
     type: number
@@ -826,6 +832,12 @@ view: dim_deel_employees_ssot {
     description: "Technical name indicating termination reason"
   }
 
+  dimension: custom_termination_reason {
+    type: string
+    sql: ${TABLE}.custom_termination_reason ;;
+    description: "A field where the customer can write with they own words what was the reason for termination"
+  }
+
   dimension_group: termination_end_date {
     type: time
     timeframes: [
@@ -875,9 +887,9 @@ view: dim_deel_employees_ssot {
     description: "The reason indicating why the worker is eligible for being rehired"
   }
 
-  dimension: hris_is_eligible_for_rehire {
+  dimension: is_eligible_for_rehire {
     type: yesno
-    sql: ${TABLE}.hris_is_eligible_for_rehire ;;
+    sql: ${TABLE}.is_eligible_for_rehire ;;
     description: "Boolean indicating if the worker is eligible for being rehired"
   }
 
@@ -991,13 +1003,13 @@ view: dim_deel_employees_ssot {
   }
 
   dimension: is_on_visa {
-    type: string
+    type: yesno
     sql: ${TABLE}.is_on_visa ;;
     description: ""
   }
 
   dimension: is_sponsored_by_deel {
-    type: string
+    type: yesno
     sql: ${TABLE}.is_sponsored_by_deel ;;
     description: ""
   }
@@ -1267,13 +1279,13 @@ for the last three months from the last paid invoice. The field is pulled from i
   dimension: is_last_record {
     type: yesno
     sql: ${TABLE}.is_last_record ;;
-    description: "Boolean to indicate if that is the last record that we have for a given worker, whether they are still active or not. In case of a terminated worker, it indicates what was the contract that was terminated last, along with its amendment. There is only one last record for each worker ID"
+    description: "Boolean to indicate if that is the last record that we have for a given worker, whether they are still active or not. In case of a terminated worker, it indicates what was the contract that was terminated last, along with its amendment. There is only one last record for each worker ID. The exception is hybrid workers, that have two active contracts at the same time."
   }
 
   dimension: is_new_hire {
     type: yesno
     sql: ${TABLE}.is_new_hire ;;
-    description: ""
+    description: "Boolean to indicate if some worker is a new hire, that is, if the worker has a contract in the future and does not have any past contracts."
   }
 
 #}
