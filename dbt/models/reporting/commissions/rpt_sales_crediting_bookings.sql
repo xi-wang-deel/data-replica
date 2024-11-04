@@ -45,7 +45,7 @@ past_credited_deals as ( -- Builds a list of past credited Opportunities (by own
 
 post_cancelled_deals as ( -- Gets a list of the delas credited in past months that now are cancelled
     select
-        {{ dbt_utils.generate_surrogate_key(['o.organization_id', 'o.opportunity_id', 'o.product_name_sfdc', 'o.product_credit_type', 'o.crediting_month', 'o.crediting_owner_type']) }} as unique_key, -- creating a separate uid as this adds another line to the exisitng data to remove the revenue
+        {{ dbt_utils.generate_surrogate_key(['o.uid', '-1']) }} as unique_key, -- creating a separate uid as this adds another line to the exisitng data to remove the revenue
         o.* exclude (uid, credit_at, crediting_month, is_credited, year_1, year_2, year_3, year_4, year_5),
         date_trunc('month', (select max(credit_at) from sales_crediting_bookings_frozen) + interval '1 month') as credit_at,
         to_varchar((select max(credit_at) from sales_crediting_bookings_frozen) + interval '1 month', 'yyyy-MM') as crediting_month,
