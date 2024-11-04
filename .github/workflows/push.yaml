@@ -103,11 +103,11 @@ jobs:
 
       - name: dbt config
         id: dbt_config
-        uses: mikefarah/yq@master
         env:
           RAW_DB: RAW
+        uses: ./.github/actions/yq
         with:
-          cmd: |          
+          cmd: |  
             yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'
             yq -i '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' 'dbt/profiles.yml'
             yq -i '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}"' 'dbt/profiles.yml'
@@ -148,12 +148,12 @@ jobs:
           CHANGED_DBT_SEEDS: ${{ env.CHANGED_DBT_SEEDS }}
       
       - name: set key path
-        uses: mikefarah/yq@master
+        uses: ./.github/actions/yq
         with:
-          cmd: |
+          cmd: |  
             yq -i '.snowflake.outputs.transformation.private_key_path = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' 'airflow/dags/dbt/profiles.yml'
             yq -i '.target-path = "${{ env.DBT_TARGET }}"' 'airflow/dags/dbt/dbt_project.yml'
-        
+      
         env:
           DBT_TARGET: /tmp/dbt_target
       - name: run adhoc sql

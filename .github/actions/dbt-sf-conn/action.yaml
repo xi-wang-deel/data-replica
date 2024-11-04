@@ -15,9 +15,9 @@ runs:
       env:
         DB_PREFIX: "PR${{ env.GITHUB_PULL_REQUEST }}"
         RAW_DB: RAW
-      uses: mikefarah/yq@master
+      uses: ./.github/actions/yq
       with:
-        cmd: |     
+        cmd: |
           yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'
           yq -i '.snowflake.outputs.transformation.role = "cloner"' 'dbt/profiles.yml'
           yq -i '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' 'dbt/profiles.yml'
@@ -34,9 +34,9 @@ runs:
       env:
         DB_PREFIX: "DEV"
         RAW_DB: RAW
-      uses: mikefarah/yq@master
+      uses: ./.github/actions/yq
       with:
-        cmd: |             
+        cmd: |
           yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'
           yq -i '.snowflake.outputs.transformation.role = "cloner"' 'dbt/profiles.yml'
           yq -i '.snowflake.outputs.transformation.database = "${{ env.DB_PREFIX }}_TRANSFORMATION"' 'dbt/profiles.yml'
@@ -52,18 +52,18 @@ runs:
       id: airflow-prod-profile
       env:
         RAW_DB: RAW
-      uses: mikefarah/yq@master
+      uses: ./.github/actions/yq
       with:
-        cmd: |          
+        cmd: |
           yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'        
           yq -i '.vars.raw_db = "${{ env.RAW_DB }}"' 'dbt/dbt_project.yml'
     
     # TODO: Remove this step after we get the final profiles.yml updated.
     - name: TEMP remove private key path
       id: remove-private-key-path
-      uses: mikefarah/yq@master
+      uses: ./.github/actions/yq
       with:
-        cmd: |          
+        cmd: |
           yq -i 'del (.snowflake.outputs.transformation.private_key_path)' 'dbt/profiles.yml'
           VAR="{{ env_var('SNOWFLAKE_ACCOUNT') }}" yq -i '.snowflake.outputs.transformation.account = strenv(VAR)' 'dbt/profiles.yml'
           VAR="{{ env_var('SNOWFLAKE_DBT_USER') }}" yq -i '.snowflake.outputs.transformation.user = strenv(VAR)' 'dbt/profiles.yml'

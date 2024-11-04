@@ -1,0 +1,32 @@
+name: install uv
+inputs:
+  cmd:
+    description: 'The Command which should be run'
+    required: true
+outputs:
+  result:
+    description: "The complete result from the yq command being run"
+runs:
+  using: "composite"
+  steps:
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v2
+      with:
+        role-to-assume: arn:aws:iam::221581667315:role/github-action-role
+        aws-region: eu-west-1
+
+    - name: Login to Amazon ECR
+      id: login-ecr
+      uses: aws-actions/amazon-ecr-login@v2
+      with:
+        registries: 974360507615
+
+    - name: Pull action image
+      shell: bash
+      run: docker pull 974360507615.dkr.ecr.eu-west-1.amazonaws.com/docker-hub/mikefarah/yq:4-githubaction
+
+    - name: yq
+      id: run-yq
+      uses: ./.github/actions/base-yq
+      with:
+        cmd: ${{ inputs.cmd }}
