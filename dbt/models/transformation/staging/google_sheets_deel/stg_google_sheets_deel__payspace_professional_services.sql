@@ -23,7 +23,7 @@ with final as (
         requested_consultant as case_owner,
 
         -- Numbers
-        to_number(replace(mrr_local, ',', ''))::float as mrr_in_local_currency,
+        (replace(replace(mrr_local, ')', ''), ',', ''))::float as mrr_in_local_currency,
 
         -- Booleans
         case

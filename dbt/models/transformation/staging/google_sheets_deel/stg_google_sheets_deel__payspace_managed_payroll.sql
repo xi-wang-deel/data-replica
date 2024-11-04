@@ -25,7 +25,7 @@ with final as (
         business_manager_full_name as business_manager_name,
 
         -- Numbers
-        to_number(replace(mrr_local, ',', ''))::float as mrr_in_local_currency,
+        (replace(mrr_local, ',', ''))::float as mrr_in_local_currency,
 
         -- Booleans
 
