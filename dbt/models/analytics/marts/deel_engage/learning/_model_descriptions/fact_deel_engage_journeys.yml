@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: fact_deel_engage_journeys
+    config:
+      group: deelhr_engage_onboarding
+    description:  |
+      This fact model describes the journeys in Engage Career
+
+    columns:
+      - name: journey_id
+        description: |
+          {{ doc("stg_deel_engage__journeys__journey_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: company_id
+        description: |
+          {{ doc("stg_deel_engage__journeys__company_id") }}
+
+      - name: created_by_user_id
+        description: |
+          {{ doc("stg_deel_engage__journeys__created_by_user_id") }}
+
+      - name: draft_for_id
+        description: |
+          {{ doc("stg_deel_engage__journeys__draft_for_id") }}
+
+      - name: recent_editor_id
+        description: |
+          {{ doc("stg_deel_engage__journeys__recent_editor_id") }}
+
+      - name: visibility_id
+        description: |
+          {{ doc("stg_deel_engage__journeys__visibility_id") }}
+
+      - name: is_cohort_based
+        description: |
+          {{ doc("stg_deel_engage__journeys__is_cohort_based") }}
+
+      - name: is_self_assignment_allowed
+        description: |
+          {{ doc("stg_deel_engage__journeys__is_self_assignment_allowed") }}
+
+      - name: is_template
+        description: |
+          {{ doc("stg_deel_engage__journeys__is_template") }}
+
+      - name: is_time_based
+        description: |
+          {{ doc("stg_deel_engage__journeys__is_time_based") }}
+
+      - name: journey_title
+        description: |
+          {{ doc("stg_deel_engage__journeys__journey_title") }}
+
+      - name: repetition_frequency
+        description: |
+          {{ doc("stg_deel_engage__journeys__repetition_frequency") }}
+
+      - name: repetition_timezone
+        description: |
+          {{ doc("stg_deel_engage__journeys__repetition_timezone") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_engage__journeys__archived_at") }}
+
+      - name: created_at
+        description: |
+          {{ doc("stg_deel_engage__journeys__created_at") }}
+
+      - name: published_at
+        description: |
+          {{ doc("stg_deel_engage__journeys__published_at") }}
+
+      - name: recent_edit_at
+        description: |
+          {{ doc("stg_deel_engage__journeys__recent_edit_at") }}
+
+      - name: repetition_starts_at
+        description: |
+          {{ doc("stg_deel_engage__journeys__repetition_starts_at") }}
+
+      - name: updated_at
+        description: |
+          {{ doc("stg_deel_engage__journeys__updated_at") }}

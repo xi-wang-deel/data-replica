@@ -19,4 +19,7 @@ sources:
       - name: hris_organization_user_role_card_levels
       - name: linked_urls
       - name: role_card_competencies
+      - name: completions
+      - name: journeys
+      - name: journey_repetitions
       
