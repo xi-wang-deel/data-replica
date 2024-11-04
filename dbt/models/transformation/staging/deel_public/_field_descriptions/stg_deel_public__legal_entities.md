@@ -167,3 +167,15 @@ legal entity fivetran deleted
 {% docs stg_deel_public__legal_entities___fivetran_synced %}
 legal entity synced at
 {% enddocs %}
+
+{% docs stg_deel_public__legal_entities__is_registration_action_required %}
+TRUE if the registration status is in DRAFT
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__archived_at %}
+Date when it was archived. If active, should be null
+{% enddocs %}
+
+{% docs stg_deel_public__legal_entities__registration_status %}
+Indicates the registration status of an entity
+{% enddocs %}

@@ -40,6 +40,8 @@ with final as (
         handover_outcome,
         alviere_status,
         alviere_status_reason,
+        registration_status,
+        payroll_type,
 
         -- Numerics
         sequence_number_of_entity_per_org,
@@ -54,12 +56,14 @@ with final as (
         is_gp_plugin_enabled,
         is_missing_information,
         has_org_opted_in_ghq_for_peo,
+        is_registration_action_required,
 
         -- Timestamps
         gp_plugin_enabled_at,
         created_at,
         updated_at,
         deleted_at,
+        archived_at,
         gp_customer_deliverables_enabled_at,
         first_gp_cycle_start_date,
         first_gp_regular_cycle_start_date,

@@ -51,6 +51,7 @@ with final as (
         le.handover_file_link,
         le.handover_status,
         le.handover_outcome,
+        le.registration_status,
         -- Numerics
         le.registrationnumber as registration_number,
         le.phone,
@@ -61,12 +62,14 @@ with final as (
         le.useaddressaspostaladdress as is_use_addressas_postal_address,
         le.is_gp_expenses_enabled,
         le.onboarded_with_existing_payroll_provider as was_onboarded_with_existing_payroll_provider,
+        le.registration_status = 'DRAFT' as is_registration_action_required,
         -- Dates
         -- Timestamps
         le.onboarding_completed_at,
         le.createdat as created_at,
         le.updatedat as updated_at,
         le.deletedat as deleted_at,
+        le.archived_at,
         le._fivetran_deleted,
         le._fivetran_synced
         -- Semi-structured data

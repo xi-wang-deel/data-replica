@@ -179,3 +179,15 @@ models:
       - name: _fivetran_synced
         description: |
           {{ doc("stg_deel_public__legal_entities___fivetran_synced") }}
+
+      - name: is_registration_action_required
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_registration_action_required") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public__legal_entities__archived_at") }} 
+
+      - name: registration_status
+        description: |
+          {{ doc("stg_deel_public__legal_entities__registration_status") }}               

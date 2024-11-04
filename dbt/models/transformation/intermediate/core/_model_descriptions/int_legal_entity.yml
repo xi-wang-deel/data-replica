@@ -195,4 +195,20 @@ models:
 
       - name: first_peo_regular_cycle_start_date
         description: |
-          {{ doc("int_payroll_entities_enriched__first_peo_regular_cycle_start_date") }}          
+          {{ doc("int_payroll_entities_enriched__first_peo_regular_cycle_start_date") }}
+
+      - name: is_registration_action_required
+        description: |
+          {{ doc("stg_deel_public__legal_entities__is_registration_action_required") }}
+
+      - name: archived_at
+        description: |
+          {{ doc("stg_deel_public__legal_entities__archived_at") }}
+
+      - name: payroll_type
+        description: |
+          {{ doc("int_legal_entity__payroll_type") }}     
+
+      - name: registration_status
+        description: |
+          {{ doc("stg_deel_public__legal_entities__registration_status") }}          

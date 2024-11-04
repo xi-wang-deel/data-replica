@@ -99,6 +99,24 @@ payroll_entity as (
     from {{ ref('int_payroll_entities_enriched') }}
 ),
 
+
+payroll_type as (
+    select
+        payroll_legal_entity_id,
+        case
+            when (experience_type = 'GP' and is_soft_gp_enabled) then 'PAYROLL_CONNECT'
+            when (experience_type = 'GP' and has_embedded_payroll_enabled) then 'US_PAYROLL'
+            else experience_type
+        end as payroll_type
+    from {{ ref('stg_deel_employment__payroll_settings') }}
+    /* An entity could have two or more active payroll settings.
+        the qualify order by is_payroll_entity_setting_active is used to get the active settings.
+        in case the entity only have non-active settings or only have active settings,
+        all records will have the same payroll type therefore any record is suitable in the logic
+    */
+    qualify row_number() over (partition by payroll_legal_entity_id order by is_payroll_entity_setting_active desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -129,8 +147,10 @@ final as (
         le.handover_file_link,
         le.handover_status,
         le.handover_outcome,
+        le.registration_status,
         fin_accounts.status as alviere_status,
         fin_accounts.status_reason as alviere_status_reason,
+        iff(payroll_type.payroll_type is not null, payroll_type.payroll_type, 'NOT_AVAILABLE') as payroll_type,
 
         -- Numerics
         row_number() over (partition by le.organization_id order by le.created_at) as sequence_number_of_entity_per_org,
@@ -147,12 +167,14 @@ final as (
         -- hasMissingDetailsLabel function
         le.vat_id is null or le.registration_number is null or base_org.industry is null as is_missing_information,
         pp.has_org_opted_in_ghq as has_org_opted_in_ghq_for_peo,
+        le.is_registration_action_required,
 
         -- Timestamps
         gi.gp_plugin_enabled_at,
         le.created_at,
         le.updated_at,
         le.deleted_at,
+        le.archived_at,
         gp_doc.created_at as gp_customer_deliverables_enabled_at,
 
         /*
@@ -201,6 +223,8 @@ final as (
             on le.organization_id = pp.organization_id
         left join payroll_entity
             on le.legal_entity_id = payroll_entity.payroll_legal_entity_id
+        left join payroll_type
+            on le.legal_entity_id = payroll_type.payroll_legal_entity_id
 )
 
 select *

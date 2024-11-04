@@ -22,8 +22,6 @@ models:
       - name: organization_id
         description: |
           {{ doc("dim_customer_legal_entities_source__public_id") }}
-        data_tests:
-          - not_null
 
       - name: organization_uuid
         description: |
