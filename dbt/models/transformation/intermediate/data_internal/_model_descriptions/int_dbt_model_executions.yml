@@ -11,6 +11,7 @@ models:
       Individual fields are described here:
       - dbt_artifacts: https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.model_executions
       - dbt_snowflake_monitoring: https://get-select.github.io/dbt-snowflake-monitoring/#!/overview
+
     columns:
       - name: unique_key
         data_tests:

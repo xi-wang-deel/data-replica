@@ -26,6 +26,7 @@ with final as (
         tags,
         resource_type,
         depends_on_nodes,
+        status,
 
         -- Query Info
         cloud_services_cost,

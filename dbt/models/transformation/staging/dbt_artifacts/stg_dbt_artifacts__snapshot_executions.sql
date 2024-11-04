@@ -12,6 +12,7 @@ with final as (
         schema,
         name as snapshot,
         node_id,
+        status,
         run_started_at as dbt_run_started_at,
         query_completed_at as dbt_run_completed_at,
         total_node_runtime as total_run_time_seconds_dbt

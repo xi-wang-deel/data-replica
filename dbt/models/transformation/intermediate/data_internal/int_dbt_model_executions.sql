@@ -123,6 +123,7 @@ select
     dbt_dims.tags,
     dbt_dims.resource_type,
     dbt_dims.depends_on_nodes,
+    executions.status,
 
     -- Query Info
     -- Note: Cloud Services appears to be very understated in the source data, ~80%, so we calculate based on Credits

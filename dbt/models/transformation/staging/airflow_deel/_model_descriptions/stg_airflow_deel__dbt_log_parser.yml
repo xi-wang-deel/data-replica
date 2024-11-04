@@ -2,15 +2,103 @@ version: 2
 
 models:
   - name: stg_airflow_deel__dbt_log_parser
+    config:
+      group: data_platform
     description: |
-      Data Owner: Analytics Engineering
+      This staging files pulls in dbt error logs from the airflow source. We utilize this table to alias and lightly transform the data for modeling with other aiflow sources.
 
-      Slack Channel ID: 
-
-      Model Description: This staging files pulls in dbt error logs from the airflow source. We utilize this table to alias and lightly transform the data for modeling with other aiflow sources.
     columns:
       - name: error_key
-        description: ""
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__error_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: run_key
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__run_key") }}
+
+      - name: invocation_id
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__invocation_id") }}
+
+      - name: dag_id
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__dag_id") }}
+
+      - name: task_id
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__task_id") }}
+
+      - name: run_id
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__run_id") }}
+
+      - name: slack_id
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__slack_id") }}
+
+      - name: error_owner
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__error_owner") }}
+
+      - name: error_type
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__error_type") }}
+
+      - name: clean_node_name
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__clean_node_name") }}
+
+      - name: depends_on
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__depends_on") }}
+
+      - name: error_status
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__error_status") }}
+
+      - name: error_message
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__error_message") }}
+
+      - name: error_result
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__error_result") }}
+
+      - name: error_path
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__error_path") }}
+
+      - name: duration
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__duration") }}
+
+      - name: nodes_skipped
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__nodes_skipped") }}
+
+      - name: is_model_error
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__is_model_error") }}
+
+      - name: is_test_error
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__is_test_error") }}
+
+      - name: is_test_warning
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__is_test_warning") }}
+
+      - name: is_test_failure
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__is_test_failure") }}
+
+      - name: start_date
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__start_date") }}
+
+      - name: end_date
+        description: |
+          {{ doc("stg_airflow_deel__dbt_log_parser__end_date") }}

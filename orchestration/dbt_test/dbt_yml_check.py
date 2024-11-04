@@ -159,7 +159,11 @@ def check_yml_file(changed_files: list):
     ]
     yaml_files = ["yaml", "yml"]
     all_file_types = yaml_files + ["sql"]
-    excluded_deprecated_patterns = [path for path in changed_files if "/_deprecated/" in path]
+    exclude_path_patterns = ["/_deprecated/", "/dbt_artifacts/"]
+    excluded__path_patterns = [
+        path for path in changed_files
+        if any(pattern in path for pattern in exclude_path_patterns)
+    ]
     excluded_suffix_patterns = [
         "sources.yaml",
         "sources.yml",
@@ -181,7 +185,7 @@ def check_yml_file(changed_files: list):
         if (
             file.startswith(tuple(file_paths))
             and file.endswith(tuple(all_file_types))
-            and not file.startswith(tuple(excluded_deprecated_patterns))
+            and not file.startswith(tuple(excluded__path_patterns))
             and not file.endswith(tuple(excluded_suffix_patterns))
         ):
 

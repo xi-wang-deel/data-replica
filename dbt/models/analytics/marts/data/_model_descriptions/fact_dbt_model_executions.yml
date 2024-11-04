@@ -9,6 +9,7 @@ models:
       cost / and detailed compute information on Snowflake query level. Individual fields are described here:
       - dbt_artifacts: https://brooklyn-data.github.io/dbt_artifacts/#!/model/model.dbt_artifacts.model_executions
       - dbt_snowflake_monitoring: https://get-select.github.io/dbt-snowflake-monitoring/#!/overview
+
     columns:
       - name: invocation_id
         description: |
@@ -49,6 +50,10 @@ models:
       - name: depends_on_nodes
         description: |
           {{ doc("fact_dbt_model_executions__depends_on_nodes") }}
+
+      - name: status
+        description: |
+          {{ doc("fact_dbt_model_executions__status") }}
 
       - name: cloud_services_cost
         description: |

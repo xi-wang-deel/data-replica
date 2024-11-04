@@ -13,7 +13,7 @@ with final as (
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['run_id', 'path', 'start_date']) }} as error_key,
         {{ dbt_utils.generate_surrogate_key(['run_id', 'dag_id']) }} as run_key,
-
+        invocation_id,
         dag_id,
         task_id,
         run_id,
@@ -31,6 +31,7 @@ with final as (
 
         -- Numbers
         duration,
+        models_skipped as nodes_skipped,
 
         -- Booleans
         process_type in ('model', 'snapshot') and status = 'error' as is_model_error,
