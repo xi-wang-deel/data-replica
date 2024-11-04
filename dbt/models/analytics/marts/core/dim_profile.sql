@@ -37,6 +37,8 @@ final as (
         i.first_name,
         i.middle_name,
         i.last_name,
+        i.first_name_english_characters,
+        i.last_name_english_characters,
         i.username,
         i.birth_date,
         i.age,

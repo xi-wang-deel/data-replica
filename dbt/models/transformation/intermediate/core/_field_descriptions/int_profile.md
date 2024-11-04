@@ -115,3 +115,11 @@ Number of csv uploads made by the client for the new mass work statement upload 
 {% docs int_profile__count_ic_mass_work_uploads_with_errors %}
 Number of csv uploads that returned errors after upload that is made by the client for the new mass work statement upload feature.
 {% enddocs %}
+
+{% docs int_profile__first_name_english_characters %}
+First name with non-English characters translated to English characters
+{% enddocs %}
+
+{% docs int_profile__last_name_english_characters %}
+Last name with non-English characters translated to English characters
+{% enddocs %}

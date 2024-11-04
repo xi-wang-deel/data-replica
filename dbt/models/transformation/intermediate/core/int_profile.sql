@@ -356,6 +356,8 @@ select distinct
     bp.first_name,
     bp.middle_name,
     bp.last_name,
+    {{ english_characters_only('bp.first_name') }} as first_name_english_characters,
+    {{ english_characters_only('bp.last_name') }} as last_name_english_characters,
     bp.username,
     coalesce(bp.birth_date, pi.birth_date) as birth_date,
     bp.age,

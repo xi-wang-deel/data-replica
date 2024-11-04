@@ -297,3 +297,11 @@ models:
       - name: count_ic_mass_work_uploads_with_errors
         description: |
           {{ doc("int_profile__count_ic_mass_work_uploads_with_errors") }}
+
+      - name: first_name_english_characters
+        description: |
+          {{ doc("int_profile__first_name_english_characters") }}
+
+      - name: last_name_english_characters
+        description: |
+          {{ doc("int_profile__last_name_english_characters") }}

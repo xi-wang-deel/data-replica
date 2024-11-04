@@ -23,12 +23,12 @@ duplicate_scores as (
         c_1.eor_signed_ea_at is not null as first_contract_is_fully_countersigned,
         c_2.eor_signed_ea_at is not null as second_contract_is_fully_countersigned,
         jarowinkler_similarity(
-            regexp_replace(translate(lower(c_1.worker_name), 'áéíóúàèìòùäëïöüãõâêîôûçñ', 'aeiouaeiouaeiouaoaeioucn'), '[^a-zA-Z0-9]', ''),
-            regexp_replace(translate(lower(c_2.worker_name), 'áéíóúàèìòùäëïöüãõâêîôûçñ', 'aeiouaeiouaeiouaoaeioucn'), '[^a-zA-Z0-9]', '')
+            regexp_replace({{ english_characters_only('c_1.worker_name') }}, '[^a-zA-Z0-9]', ''),
+            regexp_replace({{ english_characters_only('c_2.worker_name') }}, '[^a-zA-Z0-9]', '')
         ) as name_similarity,
         jarowinkler_similarity(
-            regexp_replace(translate(lower(c_1.worker_email), 'áéíóúàèìòùäëïöüãõâêîôûçñ', 'aeiouaeiouaeiouaoaeioucn'), '[^a-zA-Z0-9]', ''),
-            regexp_replace(translate(lower(c_2.worker_email), 'áéíóúàèìòùäëïöüãõâêîôûçñ', 'aeiouaeiouaeiouaoaeioucn'), '[^a-zA-Z0-9]', '')
+            regexp_replace({{ english_characters_only('c_1.worker_email') }}, '[^a-zA-Z0-9]', ''),
+            regexp_replace({{ english_characters_only('c_2.worker_email') }}, '[^a-zA-Z0-9]', '')
         ) as email_similarity
     from contracts as c_1
         inner join contracts as c_2
