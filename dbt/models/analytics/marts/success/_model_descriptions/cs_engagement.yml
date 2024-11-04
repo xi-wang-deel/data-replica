@@ -45,6 +45,10 @@ models:
         description: |
           {{ doc("cs_engagement__csm_engagement_framework_status_end_last_quarter") }}
 
+      - name: csm_client_segment_end_last_quarter
+        description: |
+          {{ doc("cs_engagement__csm_client_segment_end_last_quarter") }}
+
       - name: reporting_date
         description: |
           {{ doc("int_date__date") }}
@@ -132,6 +136,10 @@ models:
       - name: was_active_end_last_quarter
         description: |
           {{ doc("cs_engagement__was_active_end_last_quarter") }}
+
+      - name: is_included_in_portfolio
+        description: |
+          {{ doc("cs_engagement__is_included_in_portfolio") }}
 
       - name: engagement_strength
         description: |

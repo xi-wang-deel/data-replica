@@ -20,6 +20,14 @@ Engagement Framework score at the baseline date, where the baseline date is the 
 Defines the Organization's CSM Framework Status in the last day of the previous quarter from the reporting date. This is used as baseline for target setting.
 {% enddocs %}
 
+{% docs cs_engagement__csm_client_segment_end_last_quarter %}
+The CSM Segment on the last day of the previous quarter.
+{% enddocs %}
+
 {% docs cs_engagement__was_active_end_last_quarter %}
 Boolean that flags if Organization was considered Active in the last day of the previous quarter from the reporting date. Organizations flagged as True are also included in reporting for target comparison purposes.
+{% enddocs %}
+
+{% docs cs_engagement__is_included_in_portfolio %}
+Boolean that flags whether or not the organization should be included in portfolio reports (organization must be active in the reporting month and not belong to the 'Pooled Scale' segment).
 {% enddocs %}

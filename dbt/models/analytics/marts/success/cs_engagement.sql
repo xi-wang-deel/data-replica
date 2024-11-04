@@ -51,7 +51,8 @@ quarterly_target_baseline as (
         reporting_date,
         date_trunc('quarter', reporting_date + interval '1 day') as reporting_quarter, -- Adds a day to report on the following quarter
         csm_engagement_framework_status as csm_engagement_framework_status_end_last_quarter,
-        csm_engagement_framework_score as target_baseline_csm_engagement_framework_score
+        csm_engagement_framework_score as target_baseline_csm_engagement_framework_score,
+        csm_client_segment_at_date as csm_client_segment_end_last_quarter
     from daily_engagement_with_framework
     where
         reporting_date = last_day(reporting_date, 'QUARTER') -- Reports last day of the quarter
@@ -71,6 +72,7 @@ final as (
         de.saas_primary_product_codes_m0,
         de.csm_engagement_framework_status,
         tb.csm_engagement_framework_status_end_last_quarter,
+        tb.csm_client_segment_end_last_quarter,
 
         case
             when de.has_slack_channel then 'Slack Engagement'
@@ -106,6 +108,7 @@ final as (
         de.has_order_form,
         de.is_active_in_month,
         tb.organization_id is not null as was_active_end_last_quarter,
+        de.is_active_in_month and coalesce(lower(de.csm_client_segment_at_date), '') not like '%scale%' as is_included_in_portfolio,
 
         -- Dates
         de.reporting_date,
