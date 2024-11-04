@@ -61,6 +61,7 @@ view: +dim_entity_assignments {
     type: count_distinct
     sql: ${legal_entity_id} ;;
     description: "Number of unique legal entities"
+    drill_fields: [legal_entity_id, entity_name, entity_country_code]
   }
 
   measure: count_gp_assignments {
@@ -70,6 +71,7 @@ view: +dim_entity_assignments {
     sql: ${legal_entity_id} ;;
     filters: [entity_assignment_type: "GP"]
     description: "Number of GP legal entities"
+    drill_fields: [legal_entity_id, entity_name, entity_country_code]
   }
 
   measure: count_eor_assignments {
@@ -79,6 +81,7 @@ view: +dim_entity_assignments {
     sql: ${legal_entity_id} ;;
     filters: [entity_assignment_type: "EOR"]
     description: "Number of EOR legal entities"
+    drill_fields: [legal_entity_id, entity_name, entity_country_code]
   }
 
   measure: count_active_contracts {

@@ -1080,13 +1080,6 @@ explore: fact_payroll_cycles {
     relationship: many_to_many
     sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
     sql_where:  ${dim_entity_assignments.assigned_role} = 'PRM' ;;
-    fields: [
-      dim_entity_assignments.assigned_email,
-      dim_entity_assignments.assigned_full_name,
-      dim_entity_assignments.assigned_role,
-      dim_entity_assignments.is_assigned_profile_active,
-      dim_entity_assignments.entity_assignment_updated_at_date,
-      dim_entity_assignments.entity_assignment_updated_at_month]
   }
 
   join: dim_country {
@@ -1096,6 +1089,7 @@ explore: fact_payroll_cycles {
     sql_on: ${dim_legal_entity.country_code} = ${dim_country.alpha_2} ;;
     fields: [dim_country.country]
   }
+
 
 }
 

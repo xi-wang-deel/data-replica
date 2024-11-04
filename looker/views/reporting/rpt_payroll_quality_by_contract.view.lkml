@@ -700,23 +700,40 @@ view: rpt_payroll_quality_by_contract {
     type: count_distinct
     sql: ${TABLE}.payroll_event_id ;;
     description: "Count distinct payroll cycles"
-    drill_fields: [
-      payroll_event_id,
-      payroll_legal_entity_id,
-      payroll_legal_entity_name,
-      cycle_start_date,
-      cycle_end_date,
-      experience_type,
-      payroll_event_type,
-      derived_payroll_quality_by_cycle_v2.payroll_cycle_quality
-    ]
+    drill_fields: [cycle_details*]
   }
+
+  measure: count_payroll_cycles_with_late_payments {
+    type: count_distinct
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with any late payments"
+    filters: [ was_payment_ontime: "no"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_with_payslip_deleted {
+    type: count_distinct
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with any deleted payslip"
+    filters: [ has_payslip_deleted: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
+  measure: count_payroll_cycles_with_customers_issue {
+    type: count_distinct
+    sql: ${TABLE}.payroll_event_id ;;
+    description: "Count distinct payroll cycles with any customer issues"
+    filters: [ has_customer_contact: "yes"]
+    drill_fields: [cycle_details*]
+  }
+
 
   set: detail {
     fields: [
       payroll_event_id,
       payroll_legal_entity_id,
       payroll_legal_entity_name,
+      payroll_legal_entity_country_code,
       cycle_start_date,
       cycle_end_date,
       experience_type,
@@ -732,6 +749,21 @@ view: rpt_payroll_quality_by_contract {
       contract_payroll_quality_v2
     ]
   }
+
+  set: cycle_details {
+    fields: [
+      payroll_event_id,
+      payroll_legal_entity_id,
+      payroll_legal_entity_name,
+      payroll_legal_entity_country_code,
+      cycle_start_date,
+      cycle_end_date,
+      experience_type,
+      payroll_event_type,
+      derived_payroll_quality_by_cycle_v2.payroll_cycle_quality
+    ]
+  }
+
 
 #}
 
