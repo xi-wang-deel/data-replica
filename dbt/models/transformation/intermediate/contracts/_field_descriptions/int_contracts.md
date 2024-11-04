@@ -487,3 +487,7 @@ Flag indicating if the ic contract has a multi rate nature active at the moment
 {% docs int_contracts__eor_expected_pay_date %}
 Date EOR contract expect to be paid. It is considering the regular cycle end date as the pay date 
 {% enddocs %}
+
+{% docs int_contracts__is_created_through_contract_transition_flow %}
+Shows true if the given contract was initiated using the contract transition feature.
+{% enddocs %}

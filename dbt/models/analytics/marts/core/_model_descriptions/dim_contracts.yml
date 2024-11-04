@@ -1185,3 +1185,7 @@ models:
       - name: ic_is_multirate_active
         description: |
           {{ doc("int_contracts__ic_is_multirate_active") }}
+
+      - name: is_created_through_contract_transition_flow
+        description: |
+          {{ doc("int_contracts__is_created_through_contract_transition_flow") }}

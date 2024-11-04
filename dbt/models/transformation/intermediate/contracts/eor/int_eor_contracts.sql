@@ -400,6 +400,7 @@ final as (
         c.was_in_mass_upload,
         c.termination_end_date,
         c.is_termination_executed,
+        c.is_created_through_contract_transition_flow,
 
         -- Fields derived from int_contracts fields
         to_char(actual_start_date, 'DD-MM-YYYY') as actual_start_date_dd_mm_yyyy,
