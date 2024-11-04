@@ -12,7 +12,7 @@ view: dim_vendors {
 
 ## Owner:'JONNY_DRODGE' ;;
 ## Created date:08/23/24;;
-## Updated date:08/23/24;;
+## Updated date:11/01/24;;
 ## Description:'This view contains vendor data for the VMS product';;
 
 #}
@@ -120,6 +120,13 @@ view: dim_vendors {
     type: yesno
     sql: ${TABLE}.has_submitted_any_candidate ;;
     description: "Returns true if this vendor has submitted one or more candidates so far."
+  }
+
+  dimension: count_of_requisitions_w_candidates {
+    group_label: "Vendor data"
+    type: number
+    sql: ${TABLE}.count_of_requisitions_w_candidates ;;
+    description: "Total number of requisitions submitted by the Vendor with at least one candidate"
   }
 
   dimension_group: created_at {
