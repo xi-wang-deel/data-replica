@@ -1,4 +1,4 @@
--- acquisition_marketing_performance
+-- acquisition_marketing_performance_daily
 
 {{ config(
     schema = 'marketing',

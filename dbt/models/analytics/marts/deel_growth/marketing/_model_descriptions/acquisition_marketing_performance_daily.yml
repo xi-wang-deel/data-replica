@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: acquisition_marketing_performance
+  - name: acquisition_marketing_performance_daily
     config:
       group: marketing
     description: |
