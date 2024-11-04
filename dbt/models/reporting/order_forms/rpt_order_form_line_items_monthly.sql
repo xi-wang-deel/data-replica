@@ -4,7 +4,7 @@
     materialized = 'table',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'order_forms',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with of_line_items as (
@@ -12,8 +12,9 @@ with of_line_items as (
 ),
 
 month_array as (
-    select dateadd(month, seq4(), '2023-01-01')::date as reporting_month
-    from table(generator(rowcount => 240))
+    select date as reporting_month
+    from {{ ref('dim_date') }}
+    where day = 1
 ),
 
 final as (

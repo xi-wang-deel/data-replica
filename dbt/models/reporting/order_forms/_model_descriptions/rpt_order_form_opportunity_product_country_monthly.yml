@@ -1,0 +1,112 @@
+version: 2
+
+models:
+  - name: rpt_order_form_opportunity_product_country_monthly
+    config:
+      group: sales
+    description: |
+      Data Owner: GTM Analytics
+      Description: Monthly spine of committed OFs with row presenting a Reporting Month + Organization ID + Opportunity ID + Primary Product Code + Product Code + Country.
+      Also includes net_change_ fields which measured the difference in Committed Revenues month-over-month, which means
+      there is an extra month after the product's Commitment End Month to measure the negative net_change in Committed Revenues
+      (i.e. Committed Revenues goes to $0).
+
+    columns:
+      - name: unique_key
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: opportunity_id
+        description: |
+          {{ doc("rpt_order_form_line_items__opportunity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_order_form_line_items__organization_id") }}
+
+      - name: net_change_in_committed_monthly_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_monthly_recurring_revenue") }}
+
+      - name: net_change_in_committed_one_time_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_one_time_revenue") }}
+
+      - name: net_change_in_committed_primary_recurring_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_primary_recurring_quantity") }}
+
+      - name: net_change_in_committed_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_quantity") }}
+
+      - name: net_change_in_committed_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_revenue") }}
+
+      - name: committed_monthly_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_monthly_recurring_revenue") }}
+
+      - name: committed_one_time_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_one_time_revenue") }}
+
+      - name: committed_primary_recurring_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_primary_recurring_quantity") }}
+
+      - name: committed_quantity
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_quantity") }}
+
+      - name: committed_revenue
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_revenue") }}
+
+      - name: country_name
+        description: |
+          {{ doc("rpt_order_form_line_items__country_name") }}
+
+      - name: is_recurring
+        description: |
+          {{ doc("rpt_order_form_line_items__is_recurring") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("rpt_order_form_line_items__organization_name") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("rpt_order_form_line_items__primary_product_code") }}
+
+      - name: product_code
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__product_code") }}
+
+      - name: product_name
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name") }}
+
+      - name: quantity_type
+        description: |
+          {{ doc("rpt_order_form_line_items__quantity_type") }}
+
+      - name: reporting_month
+        description: |
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__reporting_month") }}
+
+      - name: source
+        description: |
+          {{ doc("rpt_order_form_line_items__source") }}
+
+      - name: sync_status
+        description: |
+          {{ doc("rpt_order_form_line_items__sync_status") }}
+
+      - name: signed_at
+        description: |
+          {{ doc("rpt_order_form_line_items__signed_at") }}

@@ -8,34 +8,6 @@ A unique id created from reporting_month, organization_id, and primary_product_c
 The month to compare commitment and realized commitment.
 {% enddocs %}
 
-{% docs rpt_order_form_revenue_comparison_monthly__organization_id %}
-Organization ID from dim_organization.
-{% enddocs %}
-
-{% docs rpt_order_form_revenue_comparison_monthly__organization_name %}
-Name of Organization. Uses dim_organization where possible, but if the underlying OF is not linked to an Organization, then it uses SF Account name.
-{% enddocs %}
-
-{% docs rpt_order_form_revenue_comparison_monthly__primary_product_code %}
-In this table, commitments are grouped by primary_product_code.
-{% enddocs %}
-
-{% docs rpt_order_form_revenue_comparison_monthly__committed_monthly_recurring_revenue %}
-Committed recurring revenue this month.
-{% enddocs %}
-
-{% docs rpt_order_form_revenue_comparison_monthly__committed_one_time_revenue %}
-Committed one-time revenue this month.
-{% enddocs %}
-
-{% docs rpt_order_form_revenue_comparison_monthly__committed_revenue %}
-Total committed revenue (recurring and one-time) this month.
-{% enddocs %}
-
-{% docs rpt_order_form_revenue_comparison_monthly__committed_primary_recurring_quantity %}
-Committed quantity, only for the main products that drive seat pricing. See the quantity_type field in rpt_order_form_line_items. Not available for admin-only order forms.
-{% enddocs %}
-
 {% docs rpt_order_form_revenue_comparison_monthly__count_primary_products_this_month %}
 Number of primary products for this organization this month.
 {% enddocs %}

@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'order_forms',
     unique_key = 'unique_key',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with of_line_items_monthly as (

@@ -11,6 +11,192 @@ models:
 
     columns:
       - name: unique_key
+        description: |
+          {{ doc("rpt_order_form_line_items__unique_key") }}
         data_tests:
           - unique
           - not_null
+
+      - name: account_owner_id
+        description: |
+          {{ doc("rpt_order_form_line_items__account_owner_id") }}
+
+      - name: client_billing_entity_id
+        description: |
+          {{ doc("rpt_order_form_line_items__client_billing_entity_id") }}
+
+      - name: line_item_id
+        description: |
+          {{ doc("rpt_order_form_line_items__line_item_id") }}
+
+      - name: opportunity_id
+        description: |
+          {{ doc("rpt_order_form_line_items__opportunity_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("rpt_order_form_line_items__organization_id") }}
+
+      - name: prepaid_contract_id
+        description: |
+          {{ doc("rpt_order_form_line_items__prepaid_contract_id") }}
+
+      - name: account_owner_name
+        description: |
+          {{ doc("rpt_order_form_line_items__account_owner_name") }}
+
+      - name: account_owner_region
+        description: |
+          {{ doc("rpt_order_form_line_items__account_owner_region") }}
+
+      - name: account_owner_segment
+        description: |
+          {{ doc("rpt_order_form_line_items__account_owner_segment") }}
+
+      - name: account_owner_sub_region
+        description: |
+          {{ doc("rpt_order_form_line_items__account_owner_sub_region") }}
+
+      - name: calculated_product_duration_months
+        description: |
+          {{ doc("rpt_order_form_line_items__calculated_product_duration_months") }}
+
+      - name: committed_annual_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_line_items__committed_annual_recurring_revenue") }}
+
+      - name: committed_monthly_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_line_items__committed_monthly_recurring_revenue") }}
+
+      - name: committed_one_time_revenue
+        description: |
+          {{ doc("rpt_order_form_line_items__committed_one_time_revenue") }}
+
+      - name: committed_primary_recurring_quantity
+        description: |
+          {{ doc("rpt_order_form_line_items__committed_primary_recurring_quantity") }}
+
+      - name: committed_quantity
+        description: |
+          {{ doc("rpt_order_form_line_items__committed_quantity") }}
+
+      - name: committed_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_line_items__committed_recurring_revenue") }}
+
+      - name: committed_revenue
+        description: |
+          {{ doc("rpt_order_form_line_items__committed_revenue") }}
+
+      - name: committed_revenue_end_month
+        description: |
+          {{ doc("rpt_order_form_line_items__committed_revenue_end_month") }}
+
+      - name: committed_revenue_start_month
+        description: |
+          {{ doc("rpt_order_form_line_items__committed_revenue_start_month") }}
+
+      - name: country_name
+        description: |
+          {{ doc("rpt_order_form_line_items__country_name") }}
+
+      - name: is_committed_revenue_now
+        description: |
+          {{ doc("rpt_order_form_line_items__is_committed_revenue_now") }}
+
+      - name: is_recurring
+        description: |
+          {{ doc("rpt_order_form_line_items__is_recurring") }}
+
+      - name: list_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_list_price") }}
+
+      - name: net_price
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__net_price") }}
+
+      - name: order_form_duration_years
+        description: |
+          {{ doc("rpt_order_form_line_items__order_form_duration_years") }}
+
+      - name: organization_name
+        description: |
+          {{ doc("rpt_order_form_line_items__organization_name") }}
+
+      - name: primary_product_code
+        description: |
+          {{ doc("rpt_order_form_line_items__primary_product_code") }}
+
+      - name: product_code
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__product_code") }}
+
+      - name: product_duration_months
+        description: |
+          {{ doc("rpt_order_form_line_items__product_duration_months") }}
+
+      - name: product_name
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name") }}
+
+      - name: product_year
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_year") }}
+
+      - name: quantity_type
+        description: |
+          {{ doc("rpt_order_form_line_items__quantity_type") }}
+
+      - name: source
+        description: |
+          {{ doc("rpt_order_form_line_items__source") }}
+
+      - name: sync_status
+        description: |
+          {{ doc("rpt_order_form_line_items__sync_status") }}
+
+      - name: year_1_committed_annual_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_line_items__year_1_committed_annual_recurring_revenue") }}
+
+      - name: year_1_committed_monthly_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_line_items__year_1_committed_monthly_recurring_revenue") }}
+
+      - name: year_1_committed_one_time_revenue
+        description: |
+          {{ doc("rpt_order_form_line_items__year_1_committed_one_time_revenue") }}
+
+      - name: year_1_committed_primary_recurring_quantity
+        description: |
+          {{ doc("rpt_order_form_line_items__year_1_committed_primary_recurring_quantity") }}
+
+      - name: year_1_committed_quantity
+        description: |
+          {{ doc("rpt_order_form_line_items__year_1_committed_quantity") }}
+
+      - name: year_1_committed_recurring_revenue
+        description: |
+          {{ doc("rpt_order_form_line_items__year_1_committed_recurring_revenue") }}
+
+      - name: year_1_committed_revenue
+        description: |
+          {{ doc("rpt_order_form_line_items__year_1_committed_revenue") }}
+
+      - name: first_invoice_date
+        description: |
+          {{ doc("rpt_order_form_line_items__first_invoice_date") }}
+
+      - name: product_end_date
+        description: |
+          {{ doc("rpt_order_form_line_items__product_end_date") }}
+
+      - name: product_start_date
+        description: |
+          {{ doc("rpt_order_form_line_items__product_start_date") }}
+
+      - name: signed_at
+        description: |
+          {{ doc("rpt_order_form_line_items__signed_at") }}

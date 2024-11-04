@@ -5,7 +5,7 @@
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'order_forms',
     unique_key = 'unique_key',
-    tags = ['hourly']
+    tags = ['daily']
 ) }}
 
 with
@@ -147,6 +147,11 @@ admin_contracts_unpivot as ( -- Unpivot admin products
         -- iff(primary_product_code = 'OTHER', contract_start_date, contract_end_date) as of_product_end_date, -- other products are assumed to be one-time
         greatest(datediff('month', of_product_start_date, of_product_end_date), 1) as of_product_duration_months, -- 1 month minimum duration for one-time products'
         ceil(of_product_duration_months / 12) as of_product_duration_years, -- 1 year minimum duration
+        of_product_duration_months > 1 as is_recurring, --assumes all products longer than 1 month are recurring
+        case
+            when is_recurring = true then 'primary_recurring'
+            else 'one-time'
+        end as quantity_type, -- not relevant for admin
 
         total_amount,
         total_amount / of_product_duration_months as monthly_amount
@@ -180,6 +185,8 @@ admin_contracts_yearly as (
         max(a.of_product_duration_years) over (partition by a.prepaid_contract_id) as order_form_duration_years,
         datediff('month', product_start_date, product_end_date + interval '1 day') as product_duration_months,
         product_duration_months as calculated_product_duration_months,
+        a.is_recurring,
+        a.quantity_type,
         a.primary_product_code,
         product_duration_months * a.monthly_amount as total_amount
 
@@ -204,6 +211,7 @@ admin_of_line_items as (
         acy.line_item_id,
         null as product_code,
         null as product_name,
+        null as country_name,
         acy.signed_at,
         acy.product_start_date,
         acy.product_end_date,
@@ -211,6 +219,8 @@ admin_of_line_items as (
         acy.order_form_duration_years,
         acy.product_duration_months,
         acy.calculated_product_duration_months,
+        acy.is_recurring,
+        acy.quantity_type,
         null as first_invoice_date,
         null as list_price,
         null as net_price,
@@ -237,6 +247,34 @@ admin_prepaid_contracts_grouped as (
 ),
 
 /*=============================================SFDC SOURCE============================================*/
+
+sfdc_recurring_products as (
+    -- per Nico I., line items with the "year" field set are recurring
+    -- pre-CPQ deals would not have this, so this CTE produces the list of product codes that are recurring
+    -- primary_recurring is a concept by data team
+    select distinct
+        oli.product_code,
+        oli.product_code in (
+            'EOR',
+            'IC', 'IC-P',
+            'SHD', 'SHD-A',
+            'PEO-T1', 'PEO-T2',
+            'USP',
+            'GP',
+            'MOB-EOR',
+            'DHR',
+            'ENG'
+        ) as is_primary_recurring
+    from salesforce_opportunity_line_item as oli
+        left join salesforce_opportunity as o
+            on oli.opportunity_id = o.opportunity_id
+    where
+        o.deal_type = 'Committed'
+        and o.deal_room_status = 'WON'
+        and oli.product_code != 'GP End of the Year Report' -- manual exclusion
+        and oli.order_form_year is not null
+),
+
 sfdc_of_line_items as (
     select
         'salesforce' as source,
@@ -263,13 +301,25 @@ sfdc_of_line_items as (
         oli.line_item_id,
         oli.product_code,
         p2.product_name,
+        oli.line_item_country_name as country_name,
         coalesce(sd.signed_at, ccg.first_signed_at) as signed_at,
         oli.order_form_start_date as product_start_date,
         oli.order_form_end_date as product_end_date,
         coalesce(regexp_replace(oli.order_form_year, '[^0-9]'), 1)::int as product_year, -- Assumes year 1 when year not assigned as product_year,
         (max(product_year) over (partition by oli.opportunity_id))::int as order_form_duration_years,
-        oli.order_form_duration as product_duration_months,
-        coalesce(datediff(month, product_start_date, product_end_date + interval '1 day'), 1) as calculated_product_duration_months,
+        coalesce(oli.order_form_duration, 1) as product_duration_months, -- Assumes minimum 1 month
+
+        case
+            when oli.product_code = 'GP End of the Year Report' then 1
+            else coalesce(datediff(month, product_start_date, product_end_date + interval '1 day'), 1)
+        end as calculated_product_duration_months,
+
+        rp.product_code is not null as is_recurring,
+        case
+            when rp.is_primary_recurring = true then 'primary_recurring'
+            when rp.product_code is not null then 'secondary_recurring'
+            else 'one-time'
+        end as quantity_type,
         oli.first_invoice_date as first_invoice_date,
         oli.line_item_list_price as list_price,
         oli.net_price,
@@ -315,6 +365,8 @@ sfdc_of_line_items as (
             on oli.product_code = p.domain_product_name
         left join salesforce_product2 as p2
             on oli.product_id = p2.product_name_id
+        left join sfdc_recurring_products as rp
+            on oli.product_code = rp.product_code
         left join salesforce_account as a
             on o.account_id = a.account_id
         left join dim_organization as ado
@@ -362,17 +414,11 @@ union_sources as (
 /*=============================================CALCULATE METRICS============================================*/
 final as (
     select
-        * exclude (total_amount, quantity, calculated_product_duration_months),
+        * exclude (total_amount, quantity),
 
         {{ dbt_utils.generate_surrogate_key(['prepaid_contract_id', 'line_item_id']) }} as unique_key,
 
         quantity as committed_quantity,
-
-        case
-            when product_code = 'GP End of the Year Report' then 1
-            else calculated_product_duration_months
-        end as adj_calculated_product_duration_months,
-        adj_calculated_product_duration_months as calculated_product_duration_months,
 
         case
             when product_code = 'GP End of the Year Report' then date_from_parts(year(product_start_date), 12, 1)
@@ -387,29 +433,11 @@ final as (
 
         date_trunc(month, current_date()) between committed_revenue_start_month and committed_revenue_end_month as is_committed_revenue_now,
 
-        adj_calculated_product_duration_months > 1 as is_recurring,
         iff(is_recurring, total_amount / product_duration_months, 0) as committed_monthly_recurring_revenue,
         committed_monthly_recurring_revenue * 12 as committed_annual_recurring_revenue,
         iff(is_recurring, total_amount, 0) as committed_recurring_revenue,
         iff(is_recurring, 0, total_amount) as committed_one_time_revenue,
         total_amount as committed_revenue,
-
-        case
-            when product_code in (
-                'EOR',
-                'IC', 'IC-P',
-                'SHD', 'SHD-A',
-                'PEO-T1', 'PEO-T2',
-                'USP',
-                'GP',
-                'MOB-EOR', 'MOB-SA',
-                'DHR',
-                'ENG'
-            ) then 'primary_recurring'
-            when source = 'admin' and primary_product_code not in ('other') then 'primary_recurring'
-            when is_recurring then 'secondary_recurring'
-            else 'one-time'
-        end as quantity_type,
         case when quantity_type = 'primary_recurring' then quantity end as committed_primary_recurring_quantity,
 
         -- for ease of querying

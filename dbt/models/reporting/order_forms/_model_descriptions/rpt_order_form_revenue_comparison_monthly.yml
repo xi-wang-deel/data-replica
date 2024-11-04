@@ -23,31 +23,31 @@ models:
 
       - name: organization_id
         description: |
-          {{ doc("rpt_order_form_revenue_comparison_monthly__organization_id") }}
+          {{ doc("rpt_order_form_line_items__organization_id") }}
 
       - name: organization_name
         description: |
-          {{ doc("rpt_order_form_revenue_comparison_monthly__organization_name") }}
+          {{ doc("rpt_order_form_line_items__organization_name") }}
 
       - name: primary_product_code
         description: |
-          {{ doc("rpt_order_form_revenue_comparison_monthly__primary_product_code") }}
+          {{ doc("rpt_order_form_line_items__primary_product_code") }}
 
       - name: committed_monthly_recurring_revenue
         description: |
-          {{ doc("rpt_order_form_revenue_comparison_monthly__committed_monthly_recurring_revenue") }}
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_monthly_recurring_revenue") }}
           
       - name: committed_one_time_revenue
         description: |
-          {{ doc("rpt_order_form_revenue_comparison_monthly__committed_one_time_revenue") }}
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_one_time_revenue") }}
 
       - name: committed_revenue
         description: |
-          {{ doc("rpt_order_form_revenue_comparison_monthly__committed_revenue") }}
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_revenue") }}
 
       - name: committed_primary_recurring_quantity
         description: |
-          {{ doc("rpt_order_form_revenue_comparison_monthly__committed_primary_recurring_quantity") }}
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_primary_recurring_quantity") }}
 
       - name: count_primary_products_this_month
         description: |
