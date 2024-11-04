@@ -181,6 +181,24 @@ view: fact_ops_workbench_process_steps {
     description: "True if completed or current time higher than due_at time"
   }
 
+  dimension: process_owner_email {
+    type: string
+    sql: ${TABLE}.process_owner_email ;;
+    description: "Email of the process owner"
+  }
+
+  dimension: ops_owner_user_id {
+    type: string
+    sql: ${TABLE}.ops_owner_user_id ;;
+    description: "user_id of the process owner"
+  }
+
+  dimension: assignee_email {
+    type: string
+    sql: ${TABLE}.assignee_email ;;
+    description: "Email of the assigne of the task"
+  }
+
   dimension_group: process_started_at {
     type: time
     timeframes: [
