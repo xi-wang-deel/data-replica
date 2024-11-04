@@ -9,7 +9,7 @@ Concatenated link to access workbench task in admin directly
 {% enddocs %}
 
 {% docs int_ops_workbench_tasks__assignee_email %}
-Assignee email from dim_user table
+Task assignee user email.
 {% enddocs %}
 
 {% docs int_ops_workbench_tasks__time_in_escalated_minutes %}

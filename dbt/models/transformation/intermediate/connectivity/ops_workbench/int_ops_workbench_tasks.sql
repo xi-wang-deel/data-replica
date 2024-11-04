@@ -137,7 +137,7 @@ final as (
         left join time_in_status as status_time
             on tasks.task_id = status_time.task_id
         left join {{ ref('stg_deel_ops_workbench__ops_users') }} as ops_users
-            on tasks.assignee_id = ops_users.ops_users_id
+            on tasks.assignee_id = ops_users.ops_user_id
         left join {{ ref('stg_deel_public__users') }} as user
             on ops_users.user_id = user.user_id
         left join {{ ref('stg_deel_ops_workbench__task_configurations') }} as task_configs

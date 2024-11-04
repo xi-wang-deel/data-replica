@@ -5,11 +5,10 @@ models:
     config:
       group: connectivity
     description: |
-
-      This model is for storing data about ops workbench users from the ops_workbench.ops_users source.
+      This model stores Ops Workbench users.
 
     columns:
-      - name: ops_users_id
+      - name: ops_user_id
         description: |
           {{ doc("stg_deel_ops_workbench__ops_users__ops_users_id") }}
         data_tests:

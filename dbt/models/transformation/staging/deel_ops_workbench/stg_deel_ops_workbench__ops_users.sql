@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        id as ops_users_id,
+        id as ops_user_id,
         user_id,
 
         -- Strings

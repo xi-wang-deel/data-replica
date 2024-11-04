@@ -1,7 +1,7 @@
 # stg_deel_ops_workbench__ops_users
 
 {% docs stg_deel_ops_workbench__ops_users__ops_users_id %}
-Primary key
+ID of the Ops user.
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__ops_users__user_id %}

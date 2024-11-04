@@ -5,7 +5,7 @@ The Organization which owns this Process
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__processes__owner_id %}
-The user that owns the process
+ID of the user who owns the process.
 {% enddocs %}
 
 {% docs stg_deel_ops_workbench__processes__process_template_id %}

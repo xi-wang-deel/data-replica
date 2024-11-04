@@ -59,6 +59,7 @@ tasks as (
         task_id,
         assignee_id,
         assignee_user_id,
+        assignee_email,
         admin_link as task_url,
         description as task_description,
         lower(status) as task_status,
@@ -72,12 +73,25 @@ tasks as (
 
 ),
 
+ops_users as (
+
+    select
+        ops_users.ops_user_id,
+        ops_users.user_id,
+        users.email
+    from {{ ref('stg_deel_ops_workbench__ops_users') }} as ops_users
+        inner join {{ ref('stg_deel_public__users') }} as users
+            on ops_users.user_id = users.user_id
+
+),
+
 final as (
 
     select
         steps.process_step_id,
         processes.process_id,
         processes.ops_team_id,
+        processes.ops_owner_user_id,
         processes.organization_id,
         processes.worker_hris_profile_id,
         tasks.task_id,
@@ -91,7 +105,9 @@ final as (
         processes.process_internal_description,
         processes.process_country,
         processes.team_name,
+        ops_users.email as process_owner_email,
         steps.step_type,
+        tasks.assignee_email,
         tasks.task_url,
         tasks.task_status,
         tasks.task_description,
@@ -117,6 +133,7 @@ final as (
     from processes
         inner join steps on processes.process_id = steps.process_id
         left join tasks on steps.ops_workbench_task_id = tasks.task_id
+        left join ops_users on processes.ops_owner_user_id = ops_users.ops_user_id
 
 )
 
