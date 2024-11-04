@@ -11,12 +11,18 @@ with incremental_metrics as (
 
 source_metrics as (
     select
-        business_unit,
-        reporting_month,
-        business_unit || reporting_month as unique_key,
-        round(sum(revenue_usd),0) as rev_intermediate
-    from transformation.core.int_organization_revenue_monthly
-    where true
+        orm.business_unit,
+        orm.reporting_month,
+        orm.business_unit || orm.reporting_month as unique_key,
+        round(sum(orm.revenue_usd),0) as rev_intermediate
+    from
+        transformation.core.int_organization_revenue_monthly as orm
+        /* filter out deleted organizations (known difference due to organization join in spine) */
+        left join raw.deel_public.organizations as o
+            on o.id::text = orm.organization_id
+    where
+        true
+        and o.deletedat is null
     group by all
 ),
 
