@@ -10,10 +10,10 @@
 
 with final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['le.payroll_legal_entity_id', 'pc.payroll_component_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['le.legal_entity_id', 'pc.payroll_component_id']) }} as unique_key,
         le.legal_entity_name,
         le.country_code,
-        le.payroll_legal_entity_id,
+        le.legal_entity_id as payroll_legal_entity_id,
         lems.entity_mapping_status_id,
         lems.is_legal_entity_mapped,
         pc.payroll_component_id,
@@ -25,11 +25,11 @@ with final as (
         pc.title as payroll_component_title,
         pc.payroll_treatment_description,
         pc.created_at as payroll_component_created_at
-    from {{ ref('dim_gp_entities') }} as le
+    from {{ ref('dim_legal_entity') }} as le
         left join {{ ref('stg_deel_payroll_inputs_core__payroll_components') }} as pc
-            on le.payroll_legal_entity_id = pc.legal_entity_id
+            on le.legal_entity_id = pc.legal_entity_id
         left join {{ ref('stg_deel_payroll_inputs_core__legal_entity_mapping_statuses') }} as lems
-            on le.payroll_legal_entity_id = lems.legal_entity_id
+            on le.legal_entity_id = lems.legal_entity_id
 )
 
 select
@@ -41,6 +41,7 @@ select
 
 
     -- Strings
+    legal_entity_name,
     payroll_component_title,
     payroll_treatment_description,
     entity_mapping_status,

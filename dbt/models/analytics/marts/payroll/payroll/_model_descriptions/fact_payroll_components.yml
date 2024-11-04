@@ -51,3 +51,7 @@ models:
       - name: payroll_component_created_at
         description: |
           {{ doc("fact_payroll_components__payroll_component_created_at") }}
+
+      - name: legal_entity_name
+        description: |
+          {{ doc("fact_payroll_components__legal_entity_name") }}

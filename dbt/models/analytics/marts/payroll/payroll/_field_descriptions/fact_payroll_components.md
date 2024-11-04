@@ -40,3 +40,7 @@ Payroll component created at timestamp
 {% docs fact_payroll_components__unique_key %}
 Primary key
 {% enddocs %}
+
+{% docs fact_payroll_components__legal_entity_name %}
+Legal entity name
+{% enddocs %}
