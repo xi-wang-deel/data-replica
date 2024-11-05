@@ -18,6 +18,7 @@ with final as (
         healthplanid as health_plan_id,
         refundmethodid as refund_client_method_id,
         resignationlettertemplateid as resignation_letter_template_id,
+        ea_template_instance_id,
 
         quoterequestedat as quote_requested_at,
         quoterespondedat as quote_responded_at,

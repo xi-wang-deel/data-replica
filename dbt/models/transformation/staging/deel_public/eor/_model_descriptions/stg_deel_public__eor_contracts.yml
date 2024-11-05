@@ -203,3 +203,7 @@ models:
       - name: work_arrangement_description
         description: |
           {{ doc("stg_deel_public__eor_contracts__work_arrangement_description") }}
+
+      - name: ea_template_instance_id
+        description: |
+          {{ doc("stg_deel_public__eor_contracts__ea_template_instance_id") }}

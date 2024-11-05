@@ -629,3 +629,7 @@ Flag indicating whether the contract was created from a pre-existing draft quote
 {% docs dim_eor_contracts__eor_expected_pay_date %}
 Date EOR contract expect to be paid. It is considering the regular cycle end date as the pay date 
 {% enddocs %}
+
+{% docs dim_eor_contracts__ea_template_id %}
+ID of template used for contract EA. Can be used to join to eor_contract_templates table.
+{% enddocs %}

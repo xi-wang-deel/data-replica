@@ -254,3 +254,7 @@ This column specifies the work arrangement type (e.g., REMOTE, ON_SITE_OR_HYBRID
 {% docs stg_deel_public__eor_contracts__work_arrangement_description %}
 This column provides a description of the work arrangement, with a maximum length of 1000 characters
 {% enddocs %}
+
+{% docs stg_deel_public__eor_contracts__ea_template_instance_id %}
+Unique identifier of the instance of the EA Template used for the contract
+{% enddocs %}

@@ -414,6 +414,7 @@ final as (
         -- Primary & Secondary IDs
         ec.eor_contract_id,
         es.eor_sow_id as active_eor_sow_id,
+        ti.template_id as ea_template_id,
 
         -- EOR flags
         eors.is_internal,
@@ -902,6 +903,8 @@ final as (
             on ec.contract_id = mile.contract_id
         left join {{ ref('int_eor_duplicate_contracts') }} as dupes
             on ec.eor_contract_id = dupes.eor_contract_id
+        left join {{ ref('stg_deel_eor_experience__template_instances') }} as ti
+            on ec.ea_template_instance_id = ti.template_instance_id
 
 )
 
@@ -927,6 +930,7 @@ select
     refund_client_method_id,
     employee_personal_id,
     duplicate_original_eor_contract_id,
+    ea_template_id,
 
     -- Strings
     status,

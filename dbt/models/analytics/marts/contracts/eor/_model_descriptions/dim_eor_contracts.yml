@@ -3250,3 +3250,7 @@ models:
         description: |
           {{ doc("deel_public_hris_profiles__oid") }}
 
+      - name: ea_template_id
+        description: |
+          {{ doc("dim_eor_contracts__ea_template_id") }}
+
