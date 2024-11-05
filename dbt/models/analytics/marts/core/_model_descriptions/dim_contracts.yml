@@ -1186,6 +1186,11 @@ models:
         description: |
           {{ doc("int_contracts__ic_is_multirate_active") }}
 
+      - name: shield_sow_client_signed_at
+        description: |
+          {{ doc("deel_public_shield_contracts__client_signed_at") }}
+
       - name: is_created_through_contract_transition_flow
         description: |
           {{ doc("int_contracts__is_created_through_contract_transition_flow") }}
+

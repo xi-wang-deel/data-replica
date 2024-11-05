@@ -574,6 +574,7 @@ final as (
             else false
         end as is_contract_misclassification_assesment_eligible,
         mrc.ic_is_multirate_active,
+        shield_contracts.client_signed_at as shield_sow_client_signed_at,
 
 
         -- Contract EOR specific info
