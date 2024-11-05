@@ -1,4 +1,4 @@
-name: sync-master-s3
+name: sync-master-s3-dev-test
 on:
   workflow_dispatch:
     inputs:
