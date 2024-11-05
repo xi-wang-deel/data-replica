@@ -2,14 +2,41 @@ import csv
 import logging
 import json
 import requests
+from io import StringIO
+import boto3
 from airflow.models import BaseOperator, Variable
 from airflow.utils.decorators import apply_defaults
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.aws_utils import aws_secret
 from airflow.exceptions import AirflowSkipException
 from deel_custom_packages.utils.os.os_utils import OSUtils
+from datetime import datetime
 
 log = logging.getLogger("airflow.task")
+
+FAILURE_LOG_QUERY = """
+use role loader;
+use warehouse loading;
+use schema raw.api;
+insert into raw.api.salesforce_failures(
+    sf__Id,
+    sf__Error,
+    data,
+    sf__Object,
+    run_id,
+    run_timestamp
+)
+select
+    $1:sf__Id::varchar as sf__Id,
+    $1:sf__Error::varchar as sf__Error,
+    $1:data::variant as data,
+    $1:sf__Object::varchar as sf__Object,
+    $1:run_id::varchar as run_id,
+    current_timestamp as run_timestamp
+from @s3_salesforce_stage
+    (pattern => '{file_pattern}')
+
+"""
 
 
 class SnowflakeToSalesforceOperator(BaseOperator):
@@ -30,7 +57,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         self.operation = operation
         self.max_csv_size = 100 * 1024 * 1024  # 100 MB
         self.AUTH_URL = (
-            "https://deel--uat.sandbox.my.salesforce.com/services/oauth2/token"
+            "https://deel.my.salesforce.com/services/oauth2/token"
         )
 
     def get_snowflake_data(self, last_updated_at):
@@ -42,7 +69,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         ]
 
         snowflake_query = f"""select {','.join(columns)} from {table_name}
-            where updated_at > '{last_updated_at}' order by updated_at asc"""
+            where updated_at > '{last_updated_at}' order by updated_at asc;"""
         last_update_query = f"select max(updated_at) from {table_name}"
         log.info(snowflake_query)
         with snowflake_connection() as conn:
@@ -173,7 +200,71 @@ class SnowflakeToSalesforceOperator(BaseOperator):
 
         return response.json()["state"], response.json()
 
+    def get_failed_records(self, access_token, instance_url, job_id):
+        """Check the failed records of the Salesforce Bulk Job"""
+        status_url = (
+            f"{instance_url}/services/data/v62.0/jobs/ingest/{job_id}/failedResults"
+        )
+        headers = {
+            "Authorization": f"Bearer {access_token}",
+            "Accept": "application/json",
+        }
+
+        log.info(status_url)
+        response = requests.get(status_url, headers=headers)
+
+        response.raise_for_status()
+        csv_content = response.text.splitlines()
+        jsonl_data = StringIO()  # Use an in-memory file to avoid creating a temp file
+
+        reader = csv.DictReader(csv_content)
+        for row in reader:
+            new_row = {
+                "sf__Id": row["sf__Id"],
+                "sf__Error": row["sf__Error"],
+                "sf__Object": self.salesforce_object,
+                "run_id": self.run_id,
+            }
+            data = {}
+            for key, value in row.items():
+                if key not in ["sf__Id", "sf__Error"]:
+                    data[key] = value
+            new_row["data"] = data
+            log.info(new_row)
+            jsonl_data.write(json.dumps(new_row) + "\n")
+            new_row = None
+            data = None
+
+        # Reset the in-memory file's pointer to the beginning
+        jsonl_data.seek(0)
+
+        s3_client = boto3.client("s3")
+        bucket_name = Variable.get("s3_bucket", None)
+        dt = datetime.today().strftime("%Y-%m-%d")
+        s3_key = (
+            f"staging/salesforce/{self.salesforce_object}/failures/{dt}/{job_id}.json"
+        )
+        s3_client.put_object(
+            Bucket=bucket_name,
+            Key=s3_key,
+            Body=jsonl_data.getvalue(),
+            ContentType="application/json",
+        )
+
+        return s3_key
+
+    def load_failed_records_to_snowflake(self, pattern):
+        """Load failed records to Snowflake"""
+        queries = FAILURE_LOG_QUERY.format(file_pattern=pattern)
+        log.info(queries)
+        with snowflake_connection() as con:
+            cursor = con.cursor()
+            for query in queries.split(";"):
+                cursor.execute(query)
+
     def execute(self, context):
+
+        self.run_id = context["ti"].run_id
 
         sf_update_at = Variable.get(
             "SALESFORCE_LAST_UPDATE", deserialize_json=True, default_var={}
@@ -233,6 +324,12 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             Variable.set("SALESFORCE_LAST_UPDATE", sf_update_at, serialize_json=True)
 
         else:
+            log.info("-------------------------")
+            pattern = self.get_failed_records(access_token, instance_url, job_id)
+            log.info(pattern)
+
+            self.load_failed_records_to_snowflake(pattern)
+            log.info("-------------------------")
             log.error(
                 f"""Salesforce job failed with status: {status}
                 and numberRecordsProcessed: {processed_records}

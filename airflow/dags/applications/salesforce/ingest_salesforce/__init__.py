@@ -9,6 +9,7 @@ from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.operators.SnowflakeToSalesforceOperator import (
     SnowflakeToSalesforceOperator,
 )
+from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 
 from applications.salesforce.ingest_salesforce.salesforce_config import MODELS_CONFIG
 
@@ -19,9 +20,19 @@ log = logging.getLogger("airflow.task")
 default_args = {
     "owner": get_owner("data_platform"),
     "depends_on_past": False,
-    "start_date": datetime(2024, 8, 25),
+    "start_date": datetime(2024, 10, 25),
     "on_failure_callback": slack.send_dag_failure_alert,
     "retries": 1,
+    "params": {
+        "stage": "raw.api.s3_salesforce_stage",
+        "file_format": "s3_salesforce_format",
+        "s3_int": "S3_DEEL_DATA_INTEG",
+        "url": "s3://deel-data/staging/salesforce/",
+        "model_config": MODELS_CONFIG,
+    },
+    "user_defined_macros": {
+        "is_prod": is_prod,
+    },
     "retry_delay": timedelta(minutes=1),
     "concurrency": 1,
 }
@@ -47,6 +58,12 @@ def main():
         """
         log.info("starting DAG run...")
 
+    create_schema = SnowflakeOperator(
+        task_id="create_schema",
+        sql="ddl/create_schema.sql",
+        snowflake_conn_id="snowflake_load_conn",
+    )
+
     @task
     def end_task():
         """
@@ -60,10 +77,10 @@ def main():
             model_config=config,
             model_name=model,
             operation="upsert",
-            salesforce_object=config['salesforce_object'],
+            salesforce_object=config["salesforce_object"],
         )
 
-        (start_task() >> load_salesforce >> end_task())
+        (start_task() >> create_schema >> load_salesforce >> end_task())
 
 
 main()
