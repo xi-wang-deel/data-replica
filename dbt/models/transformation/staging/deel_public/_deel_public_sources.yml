@@ -343,3 +343,4 @@ sources:
       - name: hris_profile_addresses
       - name: payroll_funding
       - name: pricing_peo
+      - name: legal_entity_key_events

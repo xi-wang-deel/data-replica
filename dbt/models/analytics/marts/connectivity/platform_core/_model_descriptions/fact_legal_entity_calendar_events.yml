@@ -1,0 +1,56 @@
+version: 2
+
+models:
+  - name: fact_legal_entity_calendar_events
+    config:
+      group: connectivity
+    description: |      
+      This model provides compliance calendar events for legal entities, with one row per event.
+
+    columns:
+      - name: legal_entity_event_id
+        description: |
+          {{ doc("common_fields__pk") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: legal_entity_id
+        description: |
+          {{ doc("stg_deel_public__legal_entity_profiles__legal_entity_id") }}
+
+      - name: event_type
+        description: |
+          {{ doc("stg_deel_public__legal_entity_key_events__event_type") }}
+
+      - name: event_status
+        description: |
+          {{ doc("stg_deel_public__legal_entity_key_events__event_status") }}
+
+      - name: event_icon
+        description: |
+          {{ doc("stg_deel_public__legal_entity_key_events__event_icon") }}
+
+      - name: event_title
+        description: |
+          {{ doc("stg_deel_public__legal_entity_key_events__event_title") }}
+
+      - name: event_description
+        description: |
+          {{ doc("stg_deel_public__legal_entity_key_events__event_description") }}
+
+      - name: event_start_date
+        description: |
+          {{ doc("stg_deel_public__legal_entity_key_events__event_start_date") }}
+
+      - name: event_end_date
+        description: |
+          {{ doc("stg_deel_public__legal_entity_key_events__event_end_date") }}
+
+      - name: event_created_at
+        description: |
+          {{ doc("common_fields__created_at") }}
+
+      - name: event_updated_at
+        description: |
+          {{ doc("common_fields__updated_at") }}
