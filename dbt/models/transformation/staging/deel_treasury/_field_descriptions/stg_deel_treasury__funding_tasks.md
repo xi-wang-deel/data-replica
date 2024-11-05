@@ -7,6 +7,10 @@ pk
 Reference to financial account
 {% enddocs %}
 
+{% docs deel_treasury__funding_tasks__transfer_id %}
+Reference to the transfer generated from the funding task.
+{% enddocs %}
+
 {% docs deel_treasury__funding_tasks__country_code %}
 FK to country code for the funding task
 {% enddocs %}

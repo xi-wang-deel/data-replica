@@ -13,6 +13,8 @@ with final as (
         -- IDs
         id as funding_tasks_id,
         financial_account_id,
+        transfer_id,
+
         -- Strings
         country_code,
         funding_status,

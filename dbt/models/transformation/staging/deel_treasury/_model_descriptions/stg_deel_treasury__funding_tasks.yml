@@ -20,6 +20,10 @@ models:
         description: |
           {{ doc("deel_treasury__funding_tasks__financial_account_id") }}
 
+      - name: transfer_id
+        description: |
+          {{ doc("deel_treasury__funding_tasks__transfer_id") }}
+
       - name: country_code
         description: |
           {{ doc("deel_treasury__funding_tasks__country_code") }}

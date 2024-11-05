@@ -1,0 +1,49 @@
+version: 2
+
+models:
+  - name: dim_treasury_transfers_automated
+    config:
+      group: finance
+    description: |
+      
+      Contains the information about the funding transfers between financial accounts enriched with funding task information to compute various metrics.
+
+    columns:
+      - name: transfers_id
+        description: |
+          {{ doc("dim_treasury_transfers_automated__transfers_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: has_gp_eor_funding_task
+        description: |
+          {{ doc("dim_treasury_transfers_automated__has_gp_eor_funding_task") }}
+
+      - name: is_transfer_after_mapping
+        description: |
+          {{ doc("dim_treasury_transfers_automated__is_transfer_after_mapping") }}
+
+      - name: is_transfer_after_first_funding_task
+        description: |
+          {{ doc("dim_treasury_transfers_automated__is_transfer_after_first_funding_task") }}
+
+      - name: is_transfer_automated
+        description: |
+          {{ doc("dim_treasury_transfers_automated__is_transfer_automated") }}
+
+      - name: is_eor_gp_automated_transfer
+        description: |
+          {{ doc("dim_treasury_transfers_automated__is_eor_gp_automated_transfer") }}
+
+      - name: is_eor_gp_eligible_transfer
+        description: |
+          {{ doc("dim_treasury_transfers_automated__is_eor_gp_eligible_transfer") }}
+
+      - name: mapping_created_at
+        description: |
+          {{ doc("dim_treasury_transfers_automated__mapping_created_at") }}
+
+      - name: first_funding_task_created_at
+        description: |
+          {{ doc("dim_treasury_transfers_automated__first_funding_task_created_at") }}
