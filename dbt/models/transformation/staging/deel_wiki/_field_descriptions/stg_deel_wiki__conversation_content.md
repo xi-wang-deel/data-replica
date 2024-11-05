@@ -115,3 +115,19 @@ timestamp when feedback review is started
 {% docs deel_wiki_conversation_content__feedback_review_closed_at %}
 timestamp when feedback review is closed
 {% enddocs %}
+
+{% docs deel_wiki_conversation_content__escalation_score %}
+Numeric score indicating the likelihood of escalation to an agent for a conversation message.
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__escalation_score_status %}
+Classification of escalation based on escalation score thresholds.
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__metadata %}
+Metadata of the conversation message.
+{% enddocs %}
+
+{% docs deel_wiki_conversation_content__deel_kb_pages %}
+Deel Knowledge Base pages used when providing the answer.
+{% enddocs %}

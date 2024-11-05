@@ -26,6 +26,13 @@ with final as (
         {{ nullify('gpt_type') }} as gpt_type,
         {{ nullify('ai_type') }} as ai_type,
 
+        case
+            when metadata['escalation_score'] is null then null
+            when metadata['escalation_score']::float > 0.2 then 'forced_escalation'
+            when metadata['escalation_score']::float between 0.0 and 0.2 then 'potential_escalation'
+            else 'low_chance_of_escalation'
+        end as escalation_score_status,
+
         -- Numerics
         score as feedback_score,
         feedback_last_response_time,
@@ -34,6 +41,7 @@ with final as (
         costs:routing::float as routing_cost,
         costs:answer_generation::float as answer_generation_cost,
         routing_cost + answer_generation_cost as cost_per_query,
+        metadata['escalation_score']::float as escalation_score,
 
         -- Booleans
         reviewed as is_feedback_reviewed,
@@ -52,10 +60,11 @@ with final as (
         slack_message_ts::timestamp as slack_message_sent_at,
 
         -- Semi-structured data
-        pages
+        pages as deel_kb_pages,
+        metadata
 
     from {{ source('wiki_deel', 'conversation_content') }}
-    where not _fivetran_deleted
+    where _fivetran_deleted = false
 
 )
 

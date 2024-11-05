@@ -81,6 +81,10 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__ai_type") }}
 
+      - name: escalation_score_status
+        description: |
+          {{ doc("deel_wiki_conversation_content__escalation_score_status") }}
+
       - name: channel
         description: |
           {{ doc("deel_wiki_conversations__channel") }}
@@ -129,6 +133,10 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__cost_per_query") }}
 
+      - name: escalation_score
+        description: |
+          {{ doc("deel_wiki_conversation_content__escalation_score") }}
+      
       - name: conversation_content_rank
         description: |
           {{ doc("fact_deel_ai_conversations__conversation_content_rank") }}

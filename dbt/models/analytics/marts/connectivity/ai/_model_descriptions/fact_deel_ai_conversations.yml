@@ -57,6 +57,14 @@ models:
         description: |
           {{ doc("int_deel_ai_chat_support_conversation_statuses__chat_support_conversation_status") }}
 
+      - name: escalation_score_status
+        description: |
+          {{ doc("deel_wiki_conversation_content__escalation_score_status") }}
+      
+      - name: escalation_score
+        description: |
+          {{ doc("deel_wiki_conversation_content__escalation_score") }}
+
       - name: profile_type
         description: |
           {{ doc("deel_wiki_conversations__profile_type") }}

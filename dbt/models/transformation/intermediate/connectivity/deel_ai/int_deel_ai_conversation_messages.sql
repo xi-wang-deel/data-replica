@@ -78,6 +78,7 @@ final as (
         messages.feedback_group,
         messages.gpt_type,
         messages.ai_type,
+        messages.escalation_score_status,
         conversations.user_type,
         conversations.profile_type,
         conversations.user_category,
@@ -96,6 +97,7 @@ final as (
         messages.routing_cost,
         messages.answer_generation_cost,
         messages.cost_per_query,
+        messages.escalation_score,
         row_number() over (partition by conversations.conversation_id order by messages.created_at) as conversation_content_rank,
         row_number() over (partition by conversations.conversation_id order by messages.created_at desc) as conversation_content_rank_desc,
 

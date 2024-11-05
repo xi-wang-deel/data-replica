@@ -52,6 +52,10 @@ models:
         description: |
           {{ doc("deel_wiki_conversation_content__ai_type") }}
 
+      - name: escalation_score_status
+        description: |
+          {{ doc("deel_wiki_conversation_content__escalation_score_status") }}
+
       - name: feedback_score
         description: |
           {{ doc("deel_wiki_conversation_content__feedback_score") }}
@@ -84,6 +88,10 @@ models:
       - name: cost_per_query
         description: |
           {{ doc("deel_wiki_conversation_content__cost_per_query") }}
+
+      - name: escalation_score
+        description: |
+          {{ doc("deel_wiki_conversation_content__escalation_score") }}
 
       - name: is_feedback_reviewed
         description: |
@@ -124,3 +132,11 @@ models:
       - name: slack_message_sent_at
         description: |
           {{ doc("deel_wiki_conversation_content__slack_message_sent_at") }}
+
+      - name: metadata
+        description: |
+          {{ doc("deel_wiki_conversation_content__metadata") }}
+
+      - name: deel_kb_pages
+        description: |
+          {{ doc("deel_wiki_conversation_content__deel_kb_pages") }}
