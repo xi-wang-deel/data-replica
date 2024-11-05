@@ -190,6 +190,14 @@ view: dim_legal_entity {
     sql: ${TABLE}."REGISTRATION_STATUS" ;;
   }
 
+  dimension: is_active {
+    type: yesno
+    description: "Boolean field indicating if an entity is active"
+    sql:
+    ${TABLE}."REGISTRATION_STATUS" = 'READY'
+    AND ${TABLE}."ARCHIVED_AT" IS NULL ;;
+  }
+
   dimension_group: archived_at {
     type: time
     timeframes: [
