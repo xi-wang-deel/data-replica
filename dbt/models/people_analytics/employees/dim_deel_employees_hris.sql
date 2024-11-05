@@ -117,7 +117,6 @@ org_structure_base as ( -- The base of org structure, regarding deparments and t
         hp.hris_profile_id,
         hp.first_name,
         hp.last_name,
-        p.role_id,
         max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Org Department' then ht.hris_team_name end)
             as org_department,
         max(case when ht.hris_team_id = p.hris_team_id and org.org_structure_name = 'Finance Department' then ht.hris_team_name end)
@@ -148,7 +147,6 @@ org_structure as ( -- Get Org Chart fields from HRIS for Deelers
         hris_profile_id,
         first_name,
         last_name,
-        role_id,
         {%- for i in range (2,10) %}
             department_tier_{{ i }},
         {%- endfor %}
@@ -584,13 +582,16 @@ immigration_wallet as ( -- CTE to get additional visa data from immigration wall
         cd.contract_oid in (
             select distinct contract_oid from hris_employees
         )
+    qualify row_number() over (partition by cd.contract_oid order by cd.expiry_date desc) = 1
+
 ),
 
 slack_data as ( -- Get Slack data regarding workers
-    select
+    select distinct
         slack_user_id,
         work_email
     from {{ ref('stg_slack_deel__analytics_members') }}
+    qualify row_number() over (partition by work_email order by user_claimed_at desc) = 1 -- get only the last claimed user of a given email
 ),
 
 final as (
@@ -815,7 +816,12 @@ final as (
                 and (et_effective_to > current_date or et_effective_to is null) then true
             else false
         end as is_worker_active_today_amendment,
-        coalesce(is_worker_active_today_contract and is_worker_active_today_amendment, false) as is_worker_active_today_row,
+        case
+            when he.contract_type_main != 'cmod'
+                then
+                    coalesce(is_worker_active_today_contract and is_worker_active_today_amendment, false) -- if a contract is not cmod, it should flag the row that has an active contract and amendment
+            else is_worker_active_today_contract end  -- if it is cmod, the flag should have the same value as the is_worker_active_contract, as they don't have amendments, therefore having 1 row per worker
+            as is_worker_active_today_row,
         max(is_worker_active_today_contract) over (partition by he.worker_id) as is_worker_active,
         esg.gender,
         esg.ethnicity,
@@ -882,11 +888,8 @@ final as (
             on he.work_email = sd.work_email
 
     where
-        he.contract_status not in ('user_cancelled', 'cancelled', 'rejected')
+        he.contract_status not in ('cancelled', 'rejected')
         and coalesce(ht.custom_termination_reason, '') != 'accepted not started (ans)'
-    qualify
-        row_number() over (partition by he.worker_id, he.contract_oid, et.employment_terms_id, et.work_statement_id order by et.effective_from desc)
-        = 1
 
 )
 
