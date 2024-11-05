@@ -57,6 +57,10 @@ Flags if there is a color added.
 Flags if there is custom domain added.
 {% enddocs %}
 
+{% docs stg_deel_public__organization_custom_domains__is_setup_completed %}
+Flags if custom domain setup is completed.
+{% enddocs %}
+
 {% docs stg_deel_public__organization_custom_domains__settings %}
 SSO settings of the custom domain.
 {% enddocs %}

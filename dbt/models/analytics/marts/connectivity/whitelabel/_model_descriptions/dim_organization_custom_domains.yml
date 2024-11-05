@@ -11,43 +11,47 @@ models:
     columns:
       - name: custom_domain_id
         description: |
-          '{{ doc("common_fields__pk") }}'
+          {{ doc("common_fields__pk") }}
         data_tests:
           - not_null
           - unique
 
       - name: organization_id
         description: |
-          '{{ doc("deel_public_organization__id") }}'
+          {{ doc("deel_public_organization__id") }}
 
       - name: custom_domain_name
         description: |
-          '{{ doc("stg_deel_public__organization_custom_domains__custom_domain_name") }}'
+          {{ doc("stg_deel_public__organization_custom_domains__custom_domain_name") }}
 
       - name: login_type
         description: |
-          '{{ doc("stg_deel_public__organization_custom_domains__login_type") }}'
+          {{ doc("stg_deel_public__organization_custom_domains__login_type") }}
 
       - name: is_logo_added
         description: |
-          '{{ doc("stg_deel_public__organization_custom_domains__is_logo_added") }}'
+          {{ doc("stg_deel_public__organization_custom_domains__is_logo_added") }}
 
       - name: is_color_added
         description: |
-          '{{ doc("stg_deel_public__organization_custom_domains__is_color_added") }}'
+          {{ doc("stg_deel_public__organization_custom_domains__is_color_added") }}
 
       - name: is_custom_domain_added
         description: |
-          '{{ doc("stg_deel_public__organization_custom_domains__is_custom_domain_added") }}'
+          {{ doc("stg_deel_public__organization_custom_domains__is_custom_domain_added") }}
 
+      - name: is_setup_completed
+        description: |
+          {{ doc("stg_deel_public__organization_custom_domains__is_setup_completed") }}
+      
       - name: is_whitelabel_org
         description: |
-          '{{ doc("dim_organization_custom_domains__is_whitelabel_org") }}'
+          {{ doc("dim_organization_custom_domains__is_whitelabel_org") }}
 
       - name: custom_domain_created_at
         description: |
-          '{{ doc("stg_deel_public__organization_custom_domains__custom_domain_created_at") }}'
+          {{ doc("stg_deel_public__organization_custom_domains__custom_domain_created_at") }}
       
       - name: custom_domain_updated_at
         description: |
-          '{{ doc("common_fields__updated_at") }}'
+          {{ doc("common_fields__updated_at") }}

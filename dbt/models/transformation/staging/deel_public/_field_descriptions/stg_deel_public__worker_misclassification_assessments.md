@@ -1,7 +1,7 @@
 # stg_deel_public__worker_misclassification_assessments
 
 {% docs stg_deel_public__worker_misclassification_assessments__assessment_id %}
-PK of the table
+ID of the worker misclassification assessment
 {% enddocs %}
 
 {% docs stg_deel_public__worker_misclassification_assessments__public_id %}

@@ -10,71 +10,71 @@ models:
     columns:
       - name: compliance_status_id
         description: |
-          '{{ doc("common_fields__pk") }}'
+          {{ doc("common_fields__pk") }}
         data_tests:
           - unique
           - not_null
 
       - name: contract_id
         description: |
-          '{{ doc("stg_deel_public__contract__contract_id") }}'
+          {{ doc("stg_deel_public__contract__contract_id") }}
 
       - name: organization_id
         description: |
-          '{{ doc("deel_public_organization__id") }}'
+          {{ doc("deel_public_organization__id") }}
 
       - name: hris_profile_id
         description: |
-          '{{ doc("stg_deel_public__contract__hris_profile_id") }}'
+          {{ doc("stg_deel_public__contract__hris_profile_id") }}
 
       - name: misclassification_assessment_id
         description: |
-          '{{ doc("stg_deel_public__worker_misclassification_assessments__assessment_id") }}'
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_id") }}
 
       - name: compliance_status
         description: |
-          '{{ doc("stg_deel_public__contract_overall_compliance_statuses__compliance_status") }}'
+          {{ doc("stg_deel_public__contract_overall_compliance_statuses__compliance_status") }}
 
       - name: contract_type_main
         description: |
-          '{{ doc("stg_deel_public__contract__contract_type_main") }}'
+          {{ doc("stg_deel_public__contract__contract_type_main") }}
 
       - name: contract_type
         description: |
-          '{{ doc("stg_deel_public__contract__contract_type") }}'
+          {{ doc("stg_deel_public__contract__contract_type") }}
 
       - name: organization_name
         description: |
-          '{{ doc("base_organization__name") }}'
+          {{ doc("base_organization__name") }}
 
       - name: csm_name
         description: |
-          '{{ doc("int_contracts__csm_name") }}'
+          {{ doc("int_contracts__csm_name") }}
 
       - name: worker_name
         description: |
-          '{{ doc("int_contract_activity_daily__worker_name") }}'
+          {{ doc("int_contract_activity_daily__worker_name") }}
     
       - name: worker_assessment_result
         description: |
-          '{{ doc("stg_deel_public__worker_misclassification_assessments__assessment_result") }}'
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_result") }}
 
       - name: is_contract_active_now
         description: |
-          '{{ doc("stg_deel_public__contract__is_active_now") }}'
+          {{ doc("stg_deel_public__contract__is_active_now") }}
 
       - name: has_worker_assessment
         description: |
-          '{{ doc("fact_contract_compliance_statuses__has_worker_assessment") }}'
+          {{ doc("fact_contract_compliance_statuses__has_worker_assessment") }}
 
       - name: compliance_status_created_at
         description: |
-          '{{ doc("common_fields__created_at") }}'
+          {{ doc("common_fields__created_at") }}
 
       - name: compliance_status_updated_at
         description: |
-          '{{ doc("common_fields__updated_at") }}'
+          {{ doc("common_fields__updated_at") }}
 
       - name: worker_assessment_updated_at
         description: |
-          '{{ doc("stg_deel_public__worker_misclassification_assessments__assessment_updated_at") }}'
+          {{ doc("stg_deel_public__worker_misclassification_assessments__assessment_updated_at") }}
