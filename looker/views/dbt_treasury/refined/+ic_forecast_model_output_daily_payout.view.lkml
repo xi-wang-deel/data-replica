@@ -70,6 +70,14 @@ view: +ic_forecast_model_output_daily_payout {
     description: "Actual payout value for this date and the 2 next days, agg_type and agg_column."
   }
 
+  measure: min_three_day_forecast_minus_one_day_actual_usd {
+    label: "Min Three Day Actual Minus One Day Actual Amount USD"
+    type: min
+    value_format_name: negative_currency_value_format
+    sql: three_day_forecast_usd - one_day_actual_usd ;;
+    description: "Funding strategy buffer. Forecasted payout value for this date and the 2 next days, agg_type and agg_column minus Actual payout value for this date, agg_type and agg_column."
+  }
+
   measure: data_freshness {
     type: min
     group_label: "Metadata"
