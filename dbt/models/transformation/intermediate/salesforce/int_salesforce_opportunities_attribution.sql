@@ -124,7 +124,7 @@ with_attribution as (
 ),
 
 final as (
-    select
+    select distinct
         -- IDs
         {{ dbt_utils.generate_surrogate_key(['touchpoint_id', 'opportunity_id']) }} as unique_key,
         touchpoint_id,
