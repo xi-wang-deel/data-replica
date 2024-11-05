@@ -244,6 +244,22 @@ explore: fact_connectivity_org_monthly_activity {
           AND ${churn_and_retention.analysed_month_raw} =  dateadd(month,2, ${fact_connectivity_org_monthly_activity.activity_month_raw}) --connectivity activity has to be before analysed month
           ;;
   }
+  join: custom_domain_settings {
+    from: dim_organization_custom_domains
+    relationship: one_to_one
+    view_label: "Org Custom domain dimensions"
+    type: left_outer
+    sql_on: ${fact_connectivity_org_monthly_activity.organization_id} = ${custom_domain_settings.organization_id} ;;
+    }
+
+  join: dim_whitelabel_resellers {
+    from: dim_whitelabel_resellers
+    view_label: "Org whitelabel resellers dimensions"
+    relationship: one_to_one
+    type: left_outer
+    sql_on: ${fact_connectivity_org_monthly_activity.organization_id} = ${dim_whitelabel_resellers.organization_id} ;;
+    }
+
 
   join: dim_organization {
     view_label: "Churn and Retention Organization Info"
