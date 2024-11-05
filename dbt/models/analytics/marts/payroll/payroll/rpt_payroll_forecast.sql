@@ -7,35 +7,34 @@
 
 with contracts as (
     select
-        ca.date as active_date,
-        date_trunc('month', ca.date) as active_month,
-        ca.contract_id,
-        ca.contract_oid,
+        c.contract_id,
+        c.contract_oid,
         c.activated_at::date as start_date,
         c.deactivated_at::date as end_date,
-        ca.status,
-        ca.country,
-        ca.admin_dash_link,
+        c.status,
+        c.country,
+        c.admin_dash_link,
         et.annualized_compensation_estimated as salary,
         et.compensation_currency as salary_currency,
-        ca.contract_type_main,
-        case when ca.contract_type_main = 'eor' then 'DEEL' else gpe.payment_method end as payment_method_adj
-    from {{ ref('int_contract_activity_daily') }} as ca
+        c.contract_type_main,
+        case when c.contract_type_main = 'eor' then 'DEEL' else gpe.payment_method end as payment_method
+    from {{ ref('int_contracts') }} as c
         left join {{ ref('int_employment_terms') }} as et
-            on ca.contract_id = et.contract_id
+            on c.contract_id = et.contract_id
         left join {{ ref('dim_gp_entities') }} as gpe
-            on ca.client_legal_entity_id = gpe.payroll_legal_entity_id
-        left join {{ ref('dim_contracts') }} as c
-            on ca.contract_oid = c.contract_oid
+            on c.client_legal_entity_id = gpe.payroll_legal_entity_id
     where
-        ca.is_active_on_date = true
-        and ca.contract_type_main in ('eor', 'gp')
-        and ca.is_hourly_compensation = false
-        and ca.activated_at is not null
+        c.contract_type_main in ('eor', 'gp')
+        and c.is_hourly_compensation = false
+        and c.activated_at is not null
+        and ((c.start_date <= c.end_date) or c.end_date is null)
         and et.is_active_employment_term = true
-        and date_trunc('month', ca.date) >= dateadd('month', -7, date_trunc(month, current_date()))
-        and payment_method_adj = 'DEEL'
+),
 
+dim_date as (
+    select date
+    from {{ ref('dim_date') }}
+    where date >= '2023-09-01' and date < date_trunc('month', current_date()) + 180
 ),
 
 days_in_month as (
@@ -64,6 +63,26 @@ salary_change_log as (
     qualify employment_term_effective_date_end != employment_term_effective_date
 ),
 
+contracts_joined as (
+    select
+        dd.date as active_date,
+        date_trunc('month', dd.date) as active_month,
+        c.contract_id,
+        c.contract_oid,
+        c.start_date,
+        c.end_date,
+        c.status,
+        c.country,
+        c.admin_dash_link,
+        c.salary,
+        c.salary_currency,
+        c.contract_type_main,
+        iff(dd.date >= c.start_date and ((dd.date <= c.end_date) or c.end_date is null), 1, 0) as is_active_day
+    from dim_date as dd
+        cross join contracts as c
+    where c.payment_method = 'DEEL'
+),
+
 contracts_salary_change_joined as (
     select
         cj.active_date,
@@ -78,18 +97,18 @@ contracts_salary_change_joined as (
         cj.salary,
         cj.salary_currency,
         cj.contract_type_main,
+        cj.is_active_day,
         scl.employment_term_effective_date,
         scl.employment_term_effective_date_end,
         scl.cl_annual_salary
-    from contracts as cj
+    from contracts_joined as cj
         left join salary_change_log as scl
             on cj.contract_oid = scl.contract_oid
     where
         cj.active_date >= scl.employment_term_effective_date
         and cj.active_date < scl.employment_term_effective_date_end
+        and cj.is_active_day = 1
 ),
-
-
 
 contracts_final as (
     select
@@ -106,11 +125,13 @@ contracts_final as (
         cj.salary_currency,
         cj.cl_annual_salary,
         cj.contract_type_main,
+        cj.is_active_day,
         m.days_in_month as days_in_month,
-        count(cj.active_date) over (partition by cj.contract_oid, cj.active_month) as cnt_active_days
+        sum(cj.is_active_day) over (partition by cj.contract_oid, cj.active_month) as cnt_active_days
     from contracts_salary_change_joined as cj
         left join days_in_month as m
             on cj.active_month = m.month
+
 ),
 
 g2n_report_items as (
@@ -159,7 +180,6 @@ contract_tax_rate as (
     group by all
 ),
 
-
 country_tax_rate as (
     select
         country,
@@ -172,7 +192,6 @@ country_tax_rate as (
     group by all
 ),
 
-
 bonuses_per_contract as (
     select
         contract_oid,
@@ -182,7 +201,6 @@ bonuses_per_contract as (
     group by all
     having median_bonus >= 0
 ),
-
 
 final_predict as (
     select
@@ -199,6 +217,7 @@ final_predict as (
         f.salary_currency,
         f.cl_annual_salary,
         f.contract_type_main,
+        f.is_active_day,
         f.days_in_month,
         f.cnt_active_days,
         coalesce(pp.expected_pay_date, f.active_month) as expected_pay_date,
@@ -227,9 +246,8 @@ final_predict as (
             on f.contract_oid = bonuses_per_contract.contract_oid
 )
 
-
 select
-    {{ dbt_utils.generate_surrogate_key(['fp.contract_oid', 'fp.expected_pay_date', 'fp.active_month', 'fp.payroll_event_id']) }} as unique_key,
+    {{ dbt_utils.generate_surrogate_key(['fp.contract_oid', 'fp.expected_pay_date', 'fp.active_month']) }} as unique_key,
     c.payroll_legal_entity_id as legal_entity_id,
     c.organization_id,
     fp.expected_pay_date::date as salary_expected_pay_date,
