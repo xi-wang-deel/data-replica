@@ -58,10 +58,6 @@ opportunities_sales_qualified as (
     select * from {{ ref('int_opportunity_sales_qualified_region_monthly') }}
 ),
 
-opportunities_qualified_meeting as (
-    select * from {{ ref('int_opportunity_qualified_meeting_region_monthly') }}
-),
-
 retention_and_churn as (
     select * from {{ ref('int_retention_region_monthly') }}
 ),
@@ -189,7 +185,6 @@ final as (
                 oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won,
             {% endfor %}
         {% endfor %}
-        qm.opportunities_new_business_qualified_meeting,
         t.opportunities_new_business_sales_qualified_target
 
     from
@@ -200,8 +195,6 @@ final as (
             on ds.unique_key = osq.unique_key
         left join opportunities_closed as oc
             on ds.unique_key = oc.unique_key_wo_org
-        left join opportunities_qualified_meeting as qm
-            on ds.unique_key = qm.unique_key
         left join retention_and_churn as rc
             on ds.unique_key = rc.unique_key
         left join targets as t

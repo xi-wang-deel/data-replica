@@ -82,10 +82,6 @@ models:
         description: |
           For prospects: {{ doc("deel_marketing_int_attribution__opportunity_multiplier") }}
 
-      - name: qualified_meeting
-        description: |
-          {{ doc("deel_marketing_int_attribution_opportunities__qualified_meeting") }}
-
       - name: sales_qualified
         description: |
           {{ doc("deel_marketing_int_attribution_opportunities__sales_qualified") }}
@@ -101,10 +97,6 @@ models:
       - name: opportunity_close_date
         description: |
           {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
-
-      - name: qualified_meeting_date
-        description: |
-          {{ doc("stg_salesforce_deel_opportunities__qualified_meeting_date") }}
 
       - name: sales_qualified_date
         description: |

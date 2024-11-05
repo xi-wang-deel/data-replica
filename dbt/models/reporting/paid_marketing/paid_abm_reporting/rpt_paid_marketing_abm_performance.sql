@@ -54,7 +54,6 @@ final as (
         conversions_abm.num_downloads,
         conversions_abm.num_opportinities,
         conversions_abm.num_sales_qualified,
-        conversions_abm.num_qualified_meeting,
         conversions_abm.num_closed_won,
         conversions_abm.pipeline_arr_generated,
         conversions_abm.pipeline_arr_open,

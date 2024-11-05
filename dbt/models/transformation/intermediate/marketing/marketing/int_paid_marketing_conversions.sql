@@ -10,8 +10,8 @@ with attribution as (
     select * from {{ ref('int_attribution') }}
 ),
 
-dim_country as (
-    select * from {{ ref('dim_country') }}
+int_country as (
+    select * from {{ ref('int_country') }}
 ),
 
 manual_inputs as (
@@ -40,7 +40,7 @@ aggregated as (
                 )
                 or manual_inputs.platform_source is not null
                 then null
-            else dim_country.alpha_2
+            else int_country.alpha_2
         end as iso_country_code_2,
         count(attribution.touchpoint_id) as num_touchpoints,
         sum(attribution.prospect_multiplier) as num_prospects,
@@ -52,7 +52,6 @@ aggregated as (
 
         sum(attribution.opportunity_multiplier) as num_opportinities,
         sum(attribution.opportunity_multiplier * attribution.sales_qualified) as num_sales_qualified,
-        sum(attribution.opportunity_multiplier * attribution.qualified_meeting) as num_qualified_meeting,
         sum(attribution.opportunity_multiplier * attribution.closed_won) as num_closed_won,
         sum(attribution.opportunity_multiplier * attribution.pipeline_arr_generated) as pipeline_arr_generated,
         sum(attribution.opportunity_multiplier * attribution.pipeline_arr_open) as pipeline_arr_open,
@@ -70,8 +69,8 @@ aggregated as (
         end) as num_closed_won_d90
     from
         attribution
-        left join dim_country
-            on attribution.prospect_country_name = dim_country.name
+        left join int_country
+            on attribution.prospect_country_name = int_country.name
         left join manual_inputs
             on attribution.utm_source = manual_inputs.platform_source
     where

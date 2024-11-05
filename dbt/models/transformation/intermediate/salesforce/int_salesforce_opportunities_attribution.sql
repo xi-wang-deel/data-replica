@@ -38,10 +38,9 @@ opportunities as (
                 ) then 'Inbound Marketing Influenced'
         end as qualifying_source_category,
         opportunity_created_at,
-        qualified_meeting_date,
         sales_qualified_date,
         opportunity_close_date,
-        iff(qualified_meeting_date is not null, 1, 0) as qualified_meeting,
+
         iff(sales_qualified_date is not null, 1, 0) as sales_qualified,
         iff(opportunity_close_date is not null and stage_name = 'Closed Won', 1, 0) as closed_won,
         pipeline_arr_generated,
@@ -62,7 +61,6 @@ contact_roles_distinct as (
 touchpoints_opportunities as (
     select
         {{ dbt_utils.star(ref('int_attribution_touchpoints'), relation_alias='touchpoints') }},
-        opportunities.qualified_meeting_date,
         opportunities.sales_qualified_date,
         opportunities.opportunity_close_date,
         opportunities.opportunity_id,
@@ -73,7 +71,6 @@ touchpoints_opportunities as (
         opportunities.qualifying_source_category,
         opportunities.opportunity_created_at,
         opportunities.sales_qualified,
-        opportunities.qualified_meeting,
         opportunities.closed_won,
         opportunities.pipeline_arr_generated,
         opportunities.pipeline_arr_open,
@@ -143,7 +140,6 @@ final as (
         -- Numerics
         fifty_fifty_multiplier,
         multiplier,
-        qualified_meeting,
         sales_qualified,
         closed_won,
         pipeline_arr_generated,
@@ -154,7 +150,6 @@ final as (
 
         -- Milestones
         opportunity_created_at,
-        qualified_meeting_date,
         sales_qualified_date,
         opportunity_close_date
 

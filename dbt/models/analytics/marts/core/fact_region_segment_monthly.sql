@@ -106,7 +106,6 @@ final as (
         gtm.opportunities_new_business_partner_closed_won,
         gtm.opportunities_expansion_partner_closed_won + gtm.opportunities_cross_sell_partner_closed_won
             as opportunities_existing_business_partner_closed_won,
-        gtm.opportunities_new_business_qualified_meeting,
         gtm.saas_revenue_usd_12m,
         gtm.saas_revenue_usd_0m,
         gtm.least_saas_revenue_usd_0m_12m,

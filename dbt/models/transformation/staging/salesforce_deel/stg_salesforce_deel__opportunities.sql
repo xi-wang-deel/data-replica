@@ -115,7 +115,6 @@ with final as (
         first_demo_date_c as first_demo_date,
         sales_qualified_date_c as sales_qualified_date,
         close_date as opportunity_close_date,
-        coalesce(qualified_meeting_date_c, sales_qualified_date_c) as qualified_meeting_date,
         signed_contract_date_c as order_form_signed_date,
         medicc_last_updated_c as medicc_last_updated,
         next_step_date_c as next_step_date,

@@ -289,7 +289,6 @@ final as (
 
         -- Dates
         opportunities.first_demo_date,
-        opportunities.qualified_meeting_date,
         opportunities.sales_qualified_date,
         opportunities.opportunity_close_date,
         case

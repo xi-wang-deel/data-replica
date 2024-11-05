@@ -28,7 +28,6 @@ aggregated as (
 
         sum(opportunity_multiplier) as num_opportinities,
         sum(opportunity_multiplier * sales_qualified) as num_sales_qualified,
-        sum(opportunity_multiplier * qualified_meeting) as num_qualified_meeting,
         sum(opportunity_multiplier * closed_won) as num_closed_won,
         sum(opportunity_multiplier * pipeline_arr_generated) as pipeline_arr_generated,
         sum(opportunity_multiplier * pipeline_arr_open) as pipeline_arr_open,

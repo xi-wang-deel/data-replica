@@ -111,10 +111,6 @@ models:
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_start_date") }}
 
-      - name: qualified_meeting_date
-        description: |
-          {{ doc("stg_salesforce_deel_opportunities__qualified_meeting_date") }}
-
       - name: expected_mrr
         description: |
           {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_end_date") }}
