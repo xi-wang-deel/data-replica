@@ -40,6 +40,18 @@ Payment method and currency mapped to this payin considering the previous payout
 Payment method and currency that will be used for this payin. Not used for the forecast but only for validation purposes.
 {% enddocs %}
 
+{% docs ic_forecast_model_input_payin_enriched__previous_payout_currency %}
+Currency mapped to this payin considering the previous payout for this given profile.
+{% enddocs %}
+
+{% docs ic_forecast_model_input_payin_enriched__next_payout_currency %}
+Payout currency that will be used for this payin. Not used for the forecast but only for validation purposes.
+{% enddocs %}
+
+{% docs ic_forecast_model_input_payin_enriched__payin_currency %}
+Payin currency that will be used for this payin. Not used for the forecast but only for validation purposes.
+{% enddocs %}
+
 {% docs ic_forecast_model_input_payin_enriched__previous_payout_financial_account_id %}
 Financial account id mapped to this payin considering the previous payout for this given profile.
 {% enddocs %}

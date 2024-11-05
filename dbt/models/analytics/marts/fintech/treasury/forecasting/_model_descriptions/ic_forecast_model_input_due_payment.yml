@@ -36,6 +36,14 @@ models:
         description: |
           {{ doc("ic_forecast_model_input_due_payment__previous_payout_custom_payment_method_and_currency") }}
 
+      - name: previous_payout_currency
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__previous_payout_currency") }}
+
+      - name: payin_currency
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__payin_currency") }}
+
       - name: previous_payout_financial_account_id
         description: |
           {{ doc("ic_forecast_model_input_due_payment__previous_payout_financial_account_id") }}
@@ -55,6 +63,22 @@ models:
       - name: estimated_paid_work_last_month_payment_method_and_currency_amount_usd
         description: |
           {{ doc("ic_forecast_model_input_due_payment__estimated_paid_work_last_month_payment_method_and_currency_amount_usd") }}
+
+      - name: avg_pay_in_payout_currency_amount_usd
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__avg_pay_in_payout_currency_amount_usd") }}
+
+      - name: estimated_paid_work_last_month_payout_currency_amount_usd
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__estimated_paid_work_last_month_payout_currency_amount_usd") }}
+
+      - name: avg_pay_in_payin_currency_amount_usd
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__avg_pay_in_payin_currency_amount_usd") }}
+
+      - name: estimated_paid_work_last_month_payin_currency_amount_usd
+        description: |
+          {{ doc("ic_forecast_model_input_due_payment__estimated_paid_work_last_month_payin_currency_amount_usd") }}
 
       - name: is_due_payment_synthetic
         description: |

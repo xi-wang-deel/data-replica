@@ -52,6 +52,18 @@ models:
         description: |
           {{ doc("ic_forecast_model_input_payin_enriched__next_payout_custom_payment_method_and_currency") }}
 
+      - name: previous_payout_currency
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__previous_payout_currency") }}
+
+      - name: next_payout_currency
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__next_payout_currency") }}
+
+      - name: payin_currency
+        description: |
+          {{ doc("ic_forecast_model_input_payin_enriched__payin_currency") }}
+
       - name: previous_payout_financial_account_id
         description: |
           {{ doc("ic_forecast_model_input_payin_enriched__previous_payout_financial_account_id") }}

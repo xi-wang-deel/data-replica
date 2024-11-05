@@ -17,6 +17,7 @@ with load_contractor_balances as (
         profile_id,
         transaction_type,
         transaction_currency,
+        transaction_currency as payin_currency,
         transaction_subtype,
         amount_usd,
         cumulative_sum_amount_usd,
@@ -78,6 +79,7 @@ load_contractor_balances_with_withdrawals_financial_account as (
         cb.profile_id,
         cb.transaction_type,
         cb.transaction_currency,
+        cb.payin_currency,
         cb.transaction_subtype,
         cb.amount_usd,
         cb.cumulative_sum_amount_usd,
@@ -116,7 +118,9 @@ balance_suroundings_pay_out as (
             as previous_payout_custom_payment_method_and_currency,
         lead(custom_payment_method_and_currency) ignore nulls
             over (partition by profile_id order by created_at)
-            as next_payout_custom_payment_method_and_currency
+            as next_payout_custom_payment_method_and_currency,
+        lag(final_withdrawal_currency) ignore nulls over (partition by profile_id order by created_at) as previous_payout_currency,
+        lead(final_withdrawal_currency) ignore nulls over (partition by profile_id order by created_at) as next_payout_currency
 
     from load_contractor_balances_with_withdrawals_financial_account
 ),
@@ -149,6 +153,9 @@ pay_in_enriched as (
         b.next_payout_financial_account_id,
         b.previous_payout_custom_payment_method_and_currency,
         b.next_payout_custom_payment_method_and_currency,
+        b.previous_payout_currency,
+        b.next_payout_currency,
+        b.payin_currency,
         c.contract_type,
         c.contract_type_group,
         c.contract_type_main,
@@ -183,6 +190,9 @@ final as (
         payment_cycle_scale,
         previous_payout_custom_payment_method_and_currency,
         next_payout_custom_payment_method_and_currency,
+        previous_payout_currency,
+        next_payout_currency,
+        payin_currency,
 
         -- Numerics
         previous_payout_financial_account_id,

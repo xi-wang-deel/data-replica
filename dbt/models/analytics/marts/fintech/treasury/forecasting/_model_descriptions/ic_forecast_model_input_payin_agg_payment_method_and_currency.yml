@@ -24,7 +24,7 @@ models:
         description: |
           {{ doc("ic_forecast_model_input_payin_agg_payment_method_and_currency__contract_type_group") }}
 
-      - name: previous_payout_financial_account_id
+      - name: previous_payout_custom_payment_method_and_currency
         description: |
           {{ doc("ic_forecast_model_input_payin_agg_payment_method_and_currency__previous_payout_custom_payment_method_and_currency") }}
 
