@@ -394,6 +394,13 @@ explore: dim_treasury_transfers {
     sql_on:  ${all_transactions.reconciliation_id} = ${reconciliations.reconciliation_id} ;;
     fields: []
   }
+  join: treasury_transfers_automated {
+    from: dim_treasury_transfers_automated
+    view_label: "06. Treasury Transfers Automated"
+    type: left_outer
+    relationship: one_to_one
+    sql_on:  ${dim_treasury_transfers.transfers_id} = ${treasury_transfers_automated.transfers_id} ;;
+  }
 }
 
 explore: ic_forecast_model_output_daily_payout {
