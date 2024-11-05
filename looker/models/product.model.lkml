@@ -66,6 +66,8 @@ include: "../views/dbt_zendesk/*/*groups.view.lkml"
 include: "../views/dbt_zendesk/*/*tickets.view.lkml"
 include: "../views/dbt_zendesk/*/*users.view.lkml"
 
+include: "../views/dbt_product/platform_core/*/fact_legal_entity_calendar_events.view.lkml"
+
 
 
 ################
@@ -1363,6 +1365,8 @@ explore: fact_profile_events {
   }
 }
 
+######## DEEL PLATFORM CORE #########
+
 explore: organization_2fa_enforcement_daily {
   view_label: "Organization 2FA Enforcement Daily"
   description: "This model provides organizations with 2FA enforced, with one row per day."
@@ -1385,6 +1389,19 @@ explore: fact_user_daily {
     relationship: many_to_one
     fields: [dim_profile.profile_type,dim_profile.is_employee]
     sql_on: ${fact_user_daily.user_id} = ${dim_profile.users_id} ;;
+  }
+}
+
+explore: dim_legal_entity {
+  label: "Legal Entity Calendar Events"
+  view_label: "» Dim Legal Entity"
+  description: "Data about legal entity calendar events. Main table is dim_legal_entity to ensure all entities are present on the explore."
+
+  join: fact_legal_entity_calendar_events {
+    type: left_outer
+    view_label: "Legal Entity Calendar Events"
+    relationship: one_to_many
+    sql_on: ${dim_legal_entity.legal_entity_id} = ${fact_legal_entity_calendar_events.legal_entity_id} ;;
   }
 }
 
