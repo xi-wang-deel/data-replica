@@ -28,16 +28,15 @@ int_treasury_account as (/* TMS financial accounts */
 int_invoice_payments_allocation as (/* Allocation of transaction amount to invoices (many-many, one-many, one-one) */
     select
         invoice_id,
-        iff(direction = 'INCOMING', allocated_amount, allocated_amount * -1) as allocated_amount,
-        iff(direction = 'INCOMING', allocated_amount_usd, allocated_amount_usd * -1) as allocated_amount_usd,
+        iff(is_duplicated_ipt or is_financial_transaction_duplicated, 0, 1) as issues_boolean,
+        /* For duplicate invoices or financial transactions, IPA allocation will be used, and the result will show as underpaid or unpaid */
+        iff(direction = 'INCOMING', allocated_amount, allocated_amount * -1) * issues_boolean as allocated_amount,
+        iff(direction = 'INCOMING', allocated_amount_usd, allocated_amount_usd * -1) * issues_boolean as allocated_amount_usd,
         tms_fee,
         financial_account_id,
         financial_account_currency,
         direction
     from {{ ref('int_invoice_payments_allocation') }}
-    where
-        is_duplicated_ipt = false
-        and is_financial_transaction_duplicated = false
 ),
 
 aggregated_payin_revenue as (/* Aggregated revenue per parent invoice */

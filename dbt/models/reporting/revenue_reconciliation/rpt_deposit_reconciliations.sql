@@ -31,6 +31,7 @@ base_deposits as (
     select
         l.invoice_id,
         l.contract_id,
+        l.parent_invoice_id,
         c.adjusted_parent_invoice_id, /* it's used for gp and shield invoices */
 
         l.type,
@@ -152,8 +153,8 @@ final as ( /* add categorical fields and booleans descriptions */
         usd_amount,
         ns_lc_amount,
         ns_usd_amount,
-        lc_amount - ns_lc_amount as diff_lc,
-        usd_amount - ns_usd_amount as diff_usd,
+        coalesce(lc_amount, 0) - coalesce(ns_lc_amount, 0) as diff_lc,
+        coalesce(usd_amount, 0) - coalesce(ns_usd_amount, 0) as diff_usd,
 
         -- Booleans
         coalesce(abs(lc_amount - ns_lc_amount) < 5, false) as close_match,
