@@ -18,8 +18,6 @@ from deel_custom_packages.utils.snowflake_utils import (
     check_table_duplicates,
     remove_table_duplicates,
     snowflake_connection,
-    create_table,
-    drop_table,
 )
 from configs.customer_support import TABLES
 from deel_custom_packages.utils.airflow_utils import is_prod
@@ -172,26 +170,6 @@ remove_duplicates = PythonOperator(
     dag=dag, task_id="remove_duplicates", python_callable=check_duplicate_step
 )
 
-audit_logs_delta_cols = {
-    "created_at": "TIMESTAMP_TZ",
-    "actor_id": "BIGINT",
-    "action": "VARCHAR",
-    "id": "BIGINT",
-    "change_description": "VARCHAR",
-    "ip_address": "VARCHAR",
-    "source_label": "VARCHAR",
-    "url": "VARCHAR",
-    "source_type": "VARCHAR",
-    "action_label": "VARCHAR",
-    "source_id": "BIGINT",
-    "actor_name": "VARCHAR",
-}
-audit_cols = {
-    "_audit_created_date": "TIMESTAMP_TZ",
-    "_audit_created_by": "VARCHAR",
-}
-audit_logs_cols = {**audit_logs_delta_cols, **audit_cols}
-
 
 def load_delta(ti):
     copy_query = ti.xcom_pull(task_ids="zd_logs_get_data", key="return_value")
@@ -226,60 +204,6 @@ def merge_data():
     logging.info(f"Load finished, inserted {res.rowcount} rows.")
 
 
-zd_logs_get_data = ZendeskApiOperator(
-    task_id="zd_logs_get_data",
-    execution_timeout=timedelta(minutes=60),
-    dataset="audit_logs",
-    dag=dag,
-)
-zd_logs_create_table = PythonOperator(
-    dag=dag,
-    task_id="zd_logs_create_table",
-    provide_context=True,
-    python_callable=create_table,
-    op_kwargs={
-        "db": raw_db,
-        "schema": "api",
-        "table_name": "zd_ticket_audit_logs",
-        "cols_dict": audit_logs_cols,
-        "role": role,
-    },
-)
-zd_logs_create_delta = PythonOperator(
-    dag=dag,
-    task_id="zd_logs_create_delta",
-    provide_context=True,
-    python_callable=create_table,
-    op_kwargs={
-        "db": raw_db,
-        "schema": "api",
-        "table_name": "zd_ticket_audit_logs_delta",
-        "cols_dict": audit_logs_delta_cols,
-        "role": role,
-    },
-)
-zd_logs_load_delta = PythonOperator(
-    dag=dag,
-    task_id="zd_logs_load_delta",
-    python_callable=load_delta,
-)
-zd_logs_merge_data = PythonOperator(
-    dag=dag,
-    task_id="zd_logs_merge_data",
-    python_callable=merge_data,
-)
-zd_logs_drop_delta = PythonOperator(
-    dag=dag,
-    task_id="zd_logs_drop_delta",
-    provide_context=True,
-    python_callable=drop_table,
-    op_kwargs={
-        "db": raw_db,
-        "schema": "api",
-        "table_name": "zd_ticket_audit_logs_delta",
-        "role": role,
-    },
-)
 start_task >> download_manifest >> stage_zendesk >> dbt_build >> end_task
 (
     start_task
@@ -307,10 +231,3 @@ start_task >> download_manifest >> stage_zendesk >> dbt_build >> end_task
     >> remove_duplicates
     >> dbt_build_metrics
 )
-(
-    [zd_logs_get_data, zd_logs_create_delta]
-    >> zd_logs_load_delta
-    >> zd_logs_merge_data
-    >> zd_logs_drop_delta
-)
-zd_logs_create_table >> zd_logs_merge_data >> zd_logs_drop_delta
