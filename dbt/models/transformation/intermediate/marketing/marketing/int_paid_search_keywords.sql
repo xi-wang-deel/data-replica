@@ -23,10 +23,6 @@ google_keyword_data as (
     select * from {{ ref('stg_paid_platforms__google_keyword_view') }}
 ),
 
-keyword_product_category_mapping as (
-    select * from {{ ref('search_keywords_business_units_product_code_mapping') }}
-),
-
 bing_paid_keyword_data as (
     select
         bdp.traffic_date,
@@ -67,20 +63,9 @@ keyword_data_complete as (
 
 final as (
     select
-        {{ dbt_utils.generate_surrogate_key(['kdc.traffic_date','kdc.utm_source','kdc.campaign_id','kdc.keyword']) }} as date_campaign_keyword,
-        kdc.traffic_date,
-        kdc.utm_medium,
-        kdc.utm_source,
-        kdc.campaign_id,
-        kdc.keyword,
-        iff(kpcm.business_unit = 'other', 'no_business_unit_attributed', kpcm.business_unit) as business_unit,
-        iff(kpcm.primary_product_code = 'other', 'no_primary_product_attributed', kpcm.primary_product_code) as primary_product_code,
-        kdc.cost,
-        kdc.num_impressions,
-        kdc.num_clicks
-    from keyword_data_complete as kdc
-        left join keyword_product_category_mapping as kpcm
-            on kdc.keyword = kpcm.keyword
+        {{ dbt_utils.generate_surrogate_key(['traffic_date','utm_source','campaign_id','keyword']) }} as date_campaign_keyword,
+        *
+    from keyword_data_complete
 )
 
 select * from final
