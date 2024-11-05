@@ -1,4 +1,4 @@
--- test_fact_invoice_payment_statements
+-- fact_invoice_payment_statements
 
 {{ config(
     materialized = 'view',
@@ -9,7 +9,7 @@
 
 with payment_statements as (
     select *
-    from {{ ref('test_int_payment_statements') }}
+    from {{ ref('int_payment_statements') }}
 ),
 
 final as (

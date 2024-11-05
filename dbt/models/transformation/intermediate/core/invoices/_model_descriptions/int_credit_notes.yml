@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: test_int_credit_notes
+  - name: int_credit_notes
     config:
       group: payments
     description: |
@@ -11,214 +11,214 @@ models:
     columns:
       - name: actual_amount_paid
         description: |
-          {{ doc("test_int_credit_notes__actual_amount_paid") }}
+          {{ doc("int_credit_notes__actual_amount_paid") }}
 
       - name: automation_rule_id
         description: |
-          {{ doc("test_int_credit_notes__automation_rule_id") }}
+          {{ doc("int_credit_notes__automation_rule_id") }}
 
       - name: autopay_rule_id
         description: |
-          {{ doc("test_int_credit_notes__autopay_rule_id") }}
+          {{ doc("int_credit_notes__autopay_rule_id") }}
 
       - name: autopilot_root_invoice_id
         description: |
-          {{ doc("test_int_credit_notes__autopilot_root_invoice_id") }}
+          {{ doc("int_credit_notes__autopilot_root_invoice_id") }}
 
       - name: contract_id
         description: |
-          {{ doc("test_int_credit_notes__contract_id") }}
+          {{ doc("int_credit_notes__contract_id") }}
 
       - name: contractor_profile_id
         description: |
-          {{ doc("test_int_credit_notes__contractor_profile_id") }}
+          {{ doc("int_credit_notes__contractor_profile_id") }}
 
       - name: contractor_tx_id
         description: |
-          {{ doc("test_int_credit_notes__contractor_tx_id") }}
+          {{ doc("int_credit_notes__contractor_tx_id") }}
 
       - name: eor_team_id
         description: |
-          {{ doc("test_int_credit_notes__eor_team_id") }}
+          {{ doc("int_credit_notes__eor_team_id") }}
 
       - name: external_transaction_id
         description: |
-          {{ doc("test_int_credit_notes__external_transaction_id") }}
+          {{ doc("int_credit_notes__external_transaction_id") }}
 
       - name: invoice_id
         description: |
-          {{ doc("test_int_credit_notes__invoice_id") }}
+          {{ doc("int_credit_notes__invoice_id") }}
         data_tests:
           - unique
           - not_null
 
       - name: invoice_oid
         description: |
-          {{ doc("test_int_credit_notes__invoice_oid") }}
+          {{ doc("int_credit_notes__invoice_oid") }}
 
       - name: is_early_paid
         description: |
-          {{ doc("test_int_credit_notes__is_early_paid") }}
+          {{ doc("int_credit_notes__is_early_paid") }}
 
       - name: is_paid
         description: |
-          {{ doc("test_int_credit_notes__is_paid") }}
+          {{ doc("int_credit_notes__is_paid") }}
 
       - name: moved_to_processing_by_user_id
         description: |
-          {{ doc("test_int_credit_notes__moved_to_processing_by_user_id") }}
+          {{ doc("int_credit_notes__moved_to_processing_by_user_id") }}
 
       - name: organization_id
         description: |
-          {{ doc("test_int_credit_notes__organization_id") }}
+          {{ doc("int_credit_notes__organization_id") }}
 
       - name: organization_payment_terms_id
         description: |
-          {{ doc("test_int_credit_notes__organization_payment_terms_id") }}
+          {{ doc("int_credit_notes__organization_payment_terms_id") }}
 
       - name: payment_method_id
         description: |
-          {{ doc("test_int_credit_notes__payment_method_id") }}
+          {{ doc("int_credit_notes__payment_method_id") }}
 
       - name: profile_id
         description: |
-          {{ doc("test_int_credit_notes__profile_id") }}
+          {{ doc("int_credit_notes__profile_id") }}
 
       - name: proof_of_payment_file_id
         description: |
-          {{ doc("test_int_credit_notes__proof_of_payment_file_id") }}
+          {{ doc("int_credit_notes__proof_of_payment_file_id") }}
 
       - name: reactivated_invoice_id
         description: |
-          {{ doc("test_int_credit_notes__reactivated_invoice_id") }}
+          {{ doc("int_credit_notes__reactivated_invoice_id") }}
 
       - name: recipient_legal_entity_id
         description: |
-          {{ doc("test_int_credit_notes__recipient_legal_entity_id") }}
+          {{ doc("int_credit_notes__recipient_legal_entity_id") }}
 
       - name: root_invoice_id
         description: |
-          {{ doc("test_int_credit_notes__root_invoice_id") }}
+          {{ doc("int_credit_notes__root_invoice_id") }}
 
       - name: sender_legal_entity_id
         description: |
-          {{ doc("test_int_credit_notes__sender_legal_entity_id") }}
+          {{ doc("int_credit_notes__sender_legal_entity_id") }}
 
       - name: shield_msa_invoice_id
         description: |
-          {{ doc("test_int_credit_notes__shield_msa_invoice_id") }}
+          {{ doc("int_credit_notes__shield_msa_invoice_id") }}
 
       - name: team_id
         description: |
-          {{ doc("test_int_credit_notes__team_id") }}
+          {{ doc("int_credit_notes__team_id") }}
 
       - name: transaction_id
         description: |
-          {{ doc("test_int_credit_notes__transaction_id") }}
+          {{ doc("int_credit_notes__transaction_id") }}
 
       - name: adjustment
         description: |
-          {{ doc("test_int_credit_notes__adjustment") }}
+          {{ doc("int_credit_notes__adjustment") }}
 
       - name: amount
         description: |
-          {{ doc("test_int_credit_notes__amount") }}
+          {{ doc("int_credit_notes__amount") }}
 
       - name: approval_required_reason
         description: |
-          {{ doc("test_int_credit_notes__approval_required_reason") }}
+          {{ doc("int_credit_notes__approval_required_reason") }}
 
       - name: beneficiary_details
         description: |
-          {{ doc("test_int_credit_notes__beneficiary_details") }}
+          {{ doc("int_credit_notes__beneficiary_details") }}
 
       - name: can_release_funds
         description: |
-          {{ doc("test_int_credit_notes__can_release_funds") }}
+          {{ doc("int_credit_notes__can_release_funds") }}
 
       - name: cancellation_reason
         description: |
-          {{ doc("test_int_credit_notes__cancellation_reason") }}
+          {{ doc("int_credit_notes__cancellation_reason") }}
 
       - name: charge_back
         description: |
-          {{ doc("test_int_credit_notes__charge_back") }}
+          {{ doc("int_credit_notes__charge_back") }}
 
       - name: credit_reason
         description: |
-          {{ doc("test_int_credit_notes__credit_reason") }}
+          {{ doc("int_credit_notes__credit_reason") }}
 
       - name: currency
         description: |
-          {{ doc("test_int_credit_notes__currency") }}
+          {{ doc("int_credit_notes__currency") }}
 
       - name: currency_rates
         description: |
-          {{ doc("test_int_credit_notes__currency_rates") }}
+          {{ doc("int_credit_notes__currency_rates") }}
 
       - name: deel_fee
         description: |
-          {{ doc("test_int_credit_notes__deel_fee") }}
+          {{ doc("int_credit_notes__deel_fee") }}
 
       - name: description
         description: |
-          {{ doc("test_int_credit_notes__description") }}
+          {{ doc("int_credit_notes__description") }}
 
       - name: exchange_fee
         description: |
-          {{ doc("test_int_credit_notes__exchange_fee") }}
+          {{ doc("int_credit_notes__exchange_fee") }}
 
       - name: exchange_fees
         description: |
-          {{ doc("test_int_credit_notes__exchange_fees") }}
+          {{ doc("int_credit_notes__exchange_fees") }}
 
       - name: fee
         description: |
-          {{ doc("test_int_credit_notes__fee") }}
+          {{ doc("int_credit_notes__fee") }}
 
       - name: fee_credit_applied
         description: |
-          {{ doc("test_int_credit_notes__fee_credit_applied") }}
+          {{ doc("int_credit_notes__fee_credit_applied") }}
 
       - name: filename
         description: |
-          {{ doc("test_int_credit_notes__filename") }}
+          {{ doc("int_credit_notes__filename") }}
 
       - name: fx_fees_params
         description: |
-          {{ doc("test_int_credit_notes__fx_fees_params") }}
+          {{ doc("int_credit_notes__fx_fees_params") }}
 
       - name: is_auto
         description: |
-          {{ doc("test_int_credit_notes__is_auto") }}
+          {{ doc("int_credit_notes__is_auto") }}
 
       - name: is_organization_payment
         description: |
-          {{ doc("test_int_credit_notes__is_organization_payment") }}
+          {{ doc("int_credit_notes__is_organization_payment") }}
 
       - name: is_paid_to_contractor
         description: |
-          {{ doc("test_int_credit_notes__is_paid_to_contractor") }}
+          {{ doc("int_credit_notes__is_paid_to_contractor") }}
 
       - name: is_parent_invoice
         description: |
-          {{ doc("test_int_credit_notes__is_parent_invoice") }}
+          {{ doc("int_credit_notes__is_parent_invoice") }}
 
       - name: is_payable_off_platform
         description: |
-          {{ doc("test_int_credit_notes__is_payable_off_platform") }}
+          {{ doc("int_credit_notes__is_payable_off_platform") }}
 
       - name: is_sealed
         description: |
-          {{ doc("test_int_credit_notes__is_sealed") }}
+          {{ doc("int_credit_notes__is_sealed") }}
 
       - name: is_written_off
         description: |
-          {{ doc("test_int_credit_notes__is_written_off") }}
+          {{ doc("int_credit_notes__is_written_off") }}
 
       - name: payment_amount
         description: |
-          {{ doc("test_int_credit_notes__payment_amount") }}
+          {{ doc("int_credit_notes__payment_amount") }}
 
       - name: fx_exchange_fee_local_currency
         description: |
@@ -234,159 +234,159 @@ models:
 
       - name: payment_currency
         description: |
-          {{ doc("test_int_credit_notes__payment_currency") }}
+          {{ doc("int_credit_notes__payment_currency") }}
 
       - name: payment_fees
         description: |
-          {{ doc("test_int_credit_notes__payment_fees") }}
+          {{ doc("int_credit_notes__payment_fees") }}
 
       - name: payment_method
         description: |
-          {{ doc("test_int_credit_notes__payment_method") }}
+          {{ doc("int_credit_notes__payment_method") }}
 
       - name: payment_method_fees
         description: |
-          {{ doc("test_int_credit_notes__payment_method_fees") }}
+          {{ doc("int_credit_notes__payment_method_fees") }}
 
       - name: payment_method_type
         description: |
-          {{ doc("test_int_credit_notes__payment_method_type") }}
+          {{ doc("int_credit_notes__payment_method_type") }}
 
       - name: period_end
         description: |
-          {{ doc("test_int_credit_notes__period_end") }}
+          {{ doc("int_credit_notes__period_end") }}
 
       - name: period_start
         description: |
-          {{ doc("test_int_credit_notes__period_start") }}
+          {{ doc("int_credit_notes__period_start") }}
 
       - name: preserve
         description: |
-          {{ doc("test_int_credit_notes__preserve") }}
+          {{ doc("int_credit_notes__preserve") }}
 
       - name: provider_variable
         description: |
-          {{ doc("test_int_credit_notes__provider_variable") }}
+          {{ doc("int_credit_notes__provider_variable") }}
 
       - name: reconciled_amount
         description: |
-          {{ doc("test_int_credit_notes__reconciled_amount") }}
+          {{ doc("int_credit_notes__reconciled_amount") }}
 
       - name: reconciliation_status
         description: |
-          {{ doc("test_int_credit_notes__reconciliation_status") }}
+          {{ doc("int_credit_notes__reconciliation_status") }}
 
       - name: ref
         description: |
-          {{ doc("test_int_credit_notes__ref") }}
+          {{ doc("int_credit_notes__ref") }}
 
       - name: refund_for
         description: |
-          {{ doc("test_int_credit_notes__refund_for") }}
+          {{ doc("int_credit_notes__refund_for") }}
 
       - name: sharing_enabled
         description: |
-          {{ doc("test_int_credit_notes__sharing_enabled") }}
+          {{ doc("int_credit_notes__sharing_enabled") }}
 
       - name: shield_exchange_fee
         description: |
-          {{ doc("test_int_credit_notes__shield_exchange_fee") }}
+          {{ doc("int_credit_notes__shield_exchange_fee") }}
 
       - name: shield_is_prepared
         description: |
-          {{ doc("test_int_credit_notes__shield_is_prepared") }}
+          {{ doc("int_credit_notes__shield_is_prepared") }}
 
       - name: shield_shielded_status
         description: |
-          {{ doc("test_int_credit_notes__shield_shielded_status") }}
+          {{ doc("int_credit_notes__shield_shielded_status") }}
 
       - name: skip_releasing_balance
         description: |
-          {{ doc("test_int_credit_notes__skip_releasing_balance") }}
+          {{ doc("int_credit_notes__skip_releasing_balance") }}
 
       - name: skipped_reason
         description: |
-          {{ doc("test_int_credit_notes__skipped_reason") }}
+          {{ doc("int_credit_notes__skipped_reason") }}
 
       - name: source_of_revenue
         description: |
-          {{ doc("test_int_credit_notes__source_of_revenue") }}
+          {{ doc("int_credit_notes__source_of_revenue") }}
 
       - name: status
         description: |
-          {{ doc("test_int_credit_notes__status") }}
+          {{ doc("int_credit_notes__status") }}
 
       - name: sub_total
         description: |
-          {{ doc("test_int_credit_notes__sub_total") }}
+          {{ doc("int_credit_notes__sub_total") }}
 
       - name: terminate_contract_after_payment
         description: |
-          {{ doc("test_int_credit_notes__terminate_contract_after_payment") }}
+          {{ doc("int_credit_notes__terminate_contract_after_payment") }}
 
       - name: total_tax
         description: |
-          {{ doc("test_int_credit_notes__total_tax") }}
+          {{ doc("int_credit_notes__total_tax") }}
 
       - name: type
         description: |
-          {{ doc("test_int_credit_notes__type") }}
+          {{ doc("int_credit_notes__type") }}
 
       - name: user_rates
         description: |
-          {{ doc("test_int_credit_notes__user_rates") }}
+          {{ doc("int_credit_notes__user_rates") }}
 
       - name: cancelled_at
         description: |
-          {{ doc("test_int_credit_notes__cancelled_at") }}
+          {{ doc("int_credit_notes__cancelled_at") }}
 
       - name: created_at
         description: |
-          {{ doc("test_int_credit_notes__created_at") }}
+          {{ doc("int_credit_notes__created_at") }}
 
       - name: deleted_at
         description: |
-          {{ doc("test_int_credit_notes__deleted_at") }}
+          {{ doc("int_credit_notes__deleted_at") }}
 
       - name: due_date
         description: |
-          {{ doc("test_int_credit_notes__due_date") }}
+          {{ doc("int_credit_notes__due_date") }}
 
       - name: issued_at
         description: |
-          {{ doc("test_int_credit_notes__issued_at") }}
+          {{ doc("int_credit_notes__issued_at") }}
 
       - name: money_received_at
         description: |
-          {{ doc("test_int_credit_notes__money_received_at") }}
+          {{ doc("int_credit_notes__money_received_at") }}
 
       - name: paid_at
         description: |
-          {{ doc("test_int_credit_notes__paid_at") }}
+          {{ doc("int_credit_notes__paid_at") }}
 
       - name: payment_processed_at
         description: |
-          {{ doc("test_int_credit_notes__payment_processed_at") }}
+          {{ doc("int_credit_notes__payment_processed_at") }}
 
       - name: processed_at
         description: |
-          {{ doc("test_int_credit_notes__processed_at") }}
+          {{ doc("int_credit_notes__processed_at") }}
 
       - name: released_by_date
         description: |
-          {{ doc("test_int_credit_notes__released_by_date") }}
+          {{ doc("int_credit_notes__released_by_date") }}
 
       - name: updated_at
         description: |
-          {{ doc("test_int_credit_notes__updated_at") }}
+          {{ doc("int_credit_notes__updated_at") }}
 
       - name: _fivetran_deleted
         description: |
-          {{ doc("test_int_credit_notes___fivetran_deleted") }}
+          {{ doc("int_credit_notes___fivetran_deleted") }}
 
       - name: _fivetran_synced
         description: |
-          {{ doc("test_int_credit_notes___fivetran_synced") }}
+          {{ doc("int_credit_notes___fivetran_synced") }}
 
       - name: contract_type
         description: |
@@ -402,24 +402,24 @@ models:
 
       - name: fx_exchange_fee_local_currency
         description: |
-          {{ doc("test_int_refund_statements__fx_exchange_fee_local_currency") }}
+          {{ doc("int_refund_statements__fx_exchange_fee_local_currency") }}
 
       - name: conversion_rate
         description: |
-          {{ doc("test_int_refund_statements__conversion_rate") }}
+          {{ doc("int_refund_statements__conversion_rate") }}
 
       - name: payment_conversion_rate
         description: |
-          {{ doc("test_int_refund_statements__payment_conversion_rate") }}
+          {{ doc("int_refund_statements__payment_conversion_rate") }}
 
       - name: amount_usd
         description: |
-          {{ doc("test_int_refund_statements__amount_usd") }}
+          {{ doc("int_refund_statements__amount_usd") }}
 
       - name: payment_amount_usd
         description: |
-          {{ doc("test_int_refund_statements__payment_amount_usd") }}
+          {{ doc("int_refund_statements__payment_amount_usd") }}
 
       - name: fx_exchange_fee_usd
         description: |
-          {{ doc("test_int_refund_statements__fx_exchange_fee_usd") }}
+          {{ doc("int_refund_statements__fx_exchange_fee_usd") }}

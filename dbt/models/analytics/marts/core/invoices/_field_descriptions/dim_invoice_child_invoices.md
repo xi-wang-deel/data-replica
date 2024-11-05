@@ -1,90 +1,90 @@
- # test_int_child_invoices
+# dim_invoice_child_invoices
 
-{% docs test_int_child_invoices__actual_amount_paid %}
+{% docs dim_invoice_child_invoices__actual_amount_paid %}
 amount received in the payment currency
 {% enddocs %}
 
-{% docs test_int_child_invoices__automation_rule_id %}
+{% docs dim_invoice_child_invoices__automation_rule_id %}
 References public.automationrules.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__autopay_rule_id %}
+{% docs dim_invoice_child_invoices__autopay_rule_id %}
 References public.automationrules.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__autopilot_root_invoice_id %}
+{% docs dim_invoice_child_invoices__autopilot_root_invoice_id %}
 
 {% enddocs %}
 
-{% docs test_int_child_invoices__contract_id %}
+{% docs dim_invoice_child_invoices__contract_id %}
 References public.contract.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__contractor_profile_id %}
+{% docs dim_invoice_child_invoices__contractor_profile_id %}
 References public.profile.id for contractor profile type
 {% enddocs %}
 
-{% docs test_int_child_invoices__contractor_tx_id %}
+{% docs dim_invoice_child_invoices__contractor_tx_id %}
 Reference to transaction table (outgoing transaction to contractor balance), public.transaction.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__eor_team_id %}
+{% docs dim_invoice_child_invoices__eor_team_id %}
 References public.teams.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__external_transaction_id %}
+{% docs dim_invoice_child_invoices__external_transaction_id %}
 External payment system transaction id from stripe | paypal | wire transfer ref
 {% enddocs %}
 
-{% docs test_int_child_invoices__invoice_id %}
+{% docs dim_invoice_child_invoices__invoice_id %}
 Primary key
 {% enddocs %}
 
-{% docs test_int_child_invoices__invoice_oid %}
+{% docs dim_invoice_child_invoices__invoice_oid %}
 alphanumeric id (also used as slug name for invoice)
 {% enddocs %}
 
-{% docs test_int_child_invoices__is_early_paid %}
+{% docs dim_invoice_child_invoices__is_early_paid %}
 is invoice was early paid to contractor
 {% enddocs %}
 
-{% docs test_int_child_invoices__is_paid %}
+{% docs dim_invoice_child_invoices__is_paid %}
 Whether or not the invoice is paid
 {% enddocs %}
 
-{% docs test_int_child_invoices__moved_to_processing_by_user_id %}
+{% docs dim_invoice_child_invoices__moved_to_processing_by_user_id %}
 References public.users.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__organization_id %}
+{% docs dim_invoice_child_invoices__organization_id %}
 References public.organization.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__organization_payment_terms_id %}
+{% docs dim_invoice_child_invoices__organization_payment_terms_id %}
 referencing the organization payment terms used to calculate the statement due date, public.organization_payment_terms.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__payment_method_id %}
+{% docs dim_invoice_child_invoices__payment_method_id %}
 References public.paymentmethods.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__profile_id %}
+{% docs dim_invoice_child_invoices__profile_id %}
 References public.profile.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__proof_of_payment_file_id %}
+{% docs dim_invoice_child_invoices__proof_of_payment_file_id %}
 References public.files.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__reactivated_invoice_id %}
+{% docs dim_invoice_child_invoices__reactivated_invoice_id %}
 id of new invoice created on reactivation
 {% enddocs %}
 
-{% docs test_int_child_invoices__recipient_legal_entity_id %}
+{% docs dim_invoice_child_invoices__recipient_legal_entity_id %}
 Legal entity id of invoice recipient, public.legalentities.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__root_invoice_id %}
+{% docs dim_invoice_child_invoices__root_invoice_id %}
 When not null, this is the root invoice when part of a mass-payment invoice.
 
 Typically (most of the time), the root invoice corresponds to what Engineering defines as a parent invoice (i.e. a wrapper invoice for mass payments).
@@ -94,211 +94,268 @@ Also note, refund statements are only issued for child credit notes when the ori
 See the definition for is_parent_invoice for more information.
 {% enddocs %}
 
-{% docs test_int_child_invoices__sender_legal_entity_id %}
+{% docs dim_invoice_child_invoices__sender_legal_entity_id %}
 Legal entity id of invoice sender, public.legalentities.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__shield_msa_invoice_id %}
+{% docs dim_invoice_child_invoices__shield_msa_invoice_id %}
 Shield msa invoice id. References public.invoice.id.
 {% enddocs %}
 
-{% docs test_int_child_invoices__team_id %}
+{% docs dim_invoice_child_invoices__team_id %}
 References public.teams.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__transaction_id %}
+{% docs dim_invoice_child_invoices__transaction_id %}
 Reference to transaction table (incoming transaction for client balance), public.transaction.id
 {% enddocs %}
 
-{% docs test_int_child_invoices__adjustment %}
+{% docs dim_invoice_child_invoices__adjustment %}
 extra amount adjustment
 {% enddocs %}
 
-{% docs test_int_child_invoices__amount %}
+{% docs dim_invoice_child_invoices__admin_dash_link %}
+
+{% enddocs %}
+
+{% docs dim_invoice_child_invoices__amount %}
 subTotal + totalTax: sum of the hourly and service report amounts and corresponding line level taxes
 {% enddocs %}
 
-{% docs test_int_child_invoices__approval_required_reason %}
+{% docs dim_invoice_child_invoices__amount_usd %}
+Invoice amount in USD
+{% enddocs %}
+
+{% docs dim_invoice_child_invoices__approval_required_reason %}
 Reason for approval being required
 {% enddocs %}
 
-{% docs test_int_child_invoices__beneficiary_details %}
+{% docs dim_invoice_child_invoices__beneficiary_details %}
 Details of the beneficiary
 {% enddocs %}
 
-{% docs test_int_child_invoices__can_release_funds %}
+{% docs dim_invoice_child_invoices__can_release_funds %}
 boolean to specify whether the invoice funds can be released to the invoice beneficiary
 {% enddocs %}
 
-{% docs test_int_child_invoices__cancellation_reason %}
+{% docs dim_invoice_child_invoices__cancellation_reason %}
 Reason for invoice cancellation
 {% enddocs %}
 
-{% docs test_int_child_invoices__charge_back %}
+{% docs dim_invoice_child_invoices__charge_back %}
 Timestamp of charge back
 {% enddocs %}
 
-{% docs test_int_child_invoices__credit_reason %}
+{% docs dim_invoice_child_invoices__contract_type %}
+Type of contract (payg tasks, time based, etc.)
+{% enddocs %}
+
+{% docs dim_invoice_child_invoices__contract_type_group %}
+Shows the type of contract. There are 4 main contract type groupings deel has;
+1. IC
+    a. Pay as you go: pay_as_you_go_time_based, payg_tasks
+    b. Fixed-term contract: ongoing_time_based
+    c. Milestone: payg_milestones
+2. EOR: eor
+3. Direct Employee
+    a. GP: global_payroll
+    b. HRIS: hris_direct_employee
+    C. CMOD: contractor_outside_deel
+4. PEO: peo 
+5. CMOD: Contractors managed outside of Deel
+{% enddocs %}
+
+{% docs dim_invoice_child_invoices__contract_type_main %}
+Main contract type:
+1. IC: Pay as you go or Fixed-term or Milestone (shielded contracts are also included)
+2. EOR
+3. GP
+4. HRIS
+5. PEO
+6. CMOD
+{% enddocs %}
+
+{% docs dim_invoice_child_invoices__conversion_rate %}
+conversion rate of invoice amount from original currency to target currency
+{% enddocs %}
+
+{% docs dim_invoice_child_invoices__credit_reason %}
 Reason for a credit note to be created
 {% enddocs %}
 
-{% docs test_int_child_invoices__currency %}
+{% docs dim_invoice_child_invoices__currency %}
 currency to use for invoice (contract currency)
 {% enddocs %}
 
-{% docs test_int_child_invoices__currency_rates %}
+{% docs dim_invoice_child_invoices__currency_rates %}
 currency exchange rate when this invoice was created
 {% enddocs %}
 
-{% docs test_int_child_invoices__deel_fee %}
+{% docs dim_invoice_child_invoices__deel_fee %}
 fees to pay to deel (in USD)
 {% enddocs %}
 
-{% docs test_int_child_invoices__description %}
+{% docs dim_invoice_child_invoices__description %}
 Extra text description to show in list
 {% enddocs %}
 
-{% docs test_int_child_invoices__exchange_fee %}
+{% docs dim_invoice_child_invoices__exchange_fee %}
 exchange fee determined by invoice and payment currencies
 {% enddocs %}
 
-{% docs test_int_child_invoices__exchange_fees %}
+{% docs dim_invoice_child_invoices__exchange_fees %}
 list of all payment exchange fees
 {% enddocs %}
 
-{% docs test_int_child_invoices__fee %}
+{% docs dim_invoice_child_invoices__fee %}
 fee related to Invoice->payment_method, setting on pay for invoice (one of Invoice->paymentFees value)
 {% enddocs %}
 
-{% docs test_int_child_invoices__fee_credit_applied %}
+{% docs dim_invoice_child_invoices__fee_credit_applied %}
 Invoice credit applied to the amount (lc)
 {% enddocs %}
 
-{% docs test_int_child_invoices__filename %}
+{% docs dim_invoice_child_invoices__filename %}
 custom filename to use
 {% enddocs %}
 
-{% docs test_int_child_invoices__fx_fees_params %}
+{% docs dim_invoice_child_invoices__fx_exchange_fee_local_currency %}
+exchange fee associated with the invoice in payment currency
+{% enddocs %}
+
+{% docs dim_invoice_child_invoices__fx_exchange_fee_usd %}
+FX exchange fee associated with the invoice in USD
+{% enddocs %}
+
+{% docs dim_invoice_child_invoices__fx_fees_params %}
 Exchange fees parameters
 {% enddocs %}
 
-{% docs test_int_child_invoices__is_auto %}
+{% docs dim_invoice_child_invoices__is_auto %}
 
 {% enddocs %}
 
-{% docs test_int_child_invoices__is_organization_payment %}
+{% docs dim_invoice_child_invoices__is_organization_payment %}
 to easily filter root invoices containing only global organization invoices and are not related to any specific team
 {% enddocs %}
 
-{% docs test_int_child_invoices__is_paid_to_contractor %}
+{% docs dim_invoice_child_invoices__is_paid_to_contractor %}
 true when money from invoice payment paid to contractor
 {% enddocs %}
 
-{% docs test_int_child_invoices__is_parent_invoice %}
+{% docs dim_invoice_child_invoices__is_parent_invoice %}
 Whether or not the invoice is considered a parent invoice. 
 A parent invoice is an invoice whose contract ID is -223 or -200 (Engineering's definition) or -218 (refund statement, we add this contract id for analytics purposes).
 {% enddocs %}
 
-{% docs test_int_child_invoices__is_payable_off_platform %}
+{% docs dim_invoice_child_invoices__is_payable_off_platform %}
 Flag to indicate if invoice is paid outside the platform
 {% enddocs %}
 
-{% docs test_int_child_invoices__is_sealed %}
+{% docs dim_invoice_child_invoices__is_sealed %}
 Whether or not the invoice is sealed
 {% enddocs %}
 
-{% docs test_int_child_invoices__is_written_off %}
+{% docs dim_invoice_child_invoices__is_written_off %}
 Flag to indicate if an invoice has been written off
 {% enddocs %}
 
-{% docs test_int_child_invoices__payment_amount %}
+{% docs dim_invoice_child_invoices__payment_amount %}
 payment amount in the payment currency
 {% enddocs %}
 
-{% docs test_int_child_invoices__payment_currency %}
+{% docs dim_invoice_child_invoices__payment_amount_usd %}
+Invoice payment amount in USD
+{% enddocs %}
+
+{% docs dim_invoice_child_invoices__payment_conversion_rate %}
+conversion rate of payment amount from original currency to target currency
+{% enddocs %}
+
+{% docs dim_invoice_child_invoices__payment_currency %}
 currency to use for receipts (client paid)
 {% enddocs %}
 
-{% docs test_int_child_invoices__payment_fees %}
+{% docs dim_invoice_child_invoices__payment_fees %}
 list of all related fees (deel, wire transfer etc)
 {% enddocs %}
 
-{% docs test_int_child_invoices__payment_method %}
+{% docs dim_invoice_child_invoices__payment_method %}
 method used to pay for this invoice
 {% enddocs %}
 
-{% docs test_int_child_invoices__payment_method_fees %}
+{% docs dim_invoice_child_invoices__payment_method_fees %}
 Fees associated with payment method
 {% enddocs %}
 
-{% docs test_int_child_invoices__payment_method_type %}
+{% docs dim_invoice_child_invoices__payment_method_type %}
 Type of payment method.
 
 * pull: Deel initiates payment, e.g. automatic debit, etc.
 * push: client initiates payment, e.g. Deel gives client payment information and client transfers money from their bank using that information
 {% enddocs %}
 
-{% docs test_int_child_invoices__period_end %}
+{% docs dim_invoice_child_invoices__period_end %}
 End of the period
 {% enddocs %}
 
-{% docs test_int_child_invoices__period_start %}
+{% docs dim_invoice_child_invoices__period_start %}
 Start of the period
 {% enddocs %}
 
-{% docs test_int_child_invoices__preserve %}
+{% docs dim_invoice_child_invoices__preserve %}
 when true this invoice won’t be invalidated
 {% enddocs %}
 
-{% docs test_int_child_invoices__provider_variable %}
+{% docs dim_invoice_child_invoices__provider_variable %}
 
 {% enddocs %}
 
-{% docs test_int_child_invoices__reconciled_amount %}
+{% docs dim_invoice_child_invoices__reconciled_amount %}
 Real reconciled amount of the payment statement, sum of all the related payment transactions.
 {% enddocs %}
 
-{% docs test_int_child_invoices__reconciliation_status %}
+{% docs dim_invoice_child_invoices__reconciliation_status %}
 Represents the reconciliation status of the payment statement
 {% enddocs %}
 
-{% docs test_int_child_invoices__ref %}
+{% docs dim_invoice_child_invoices__ref %}
 external invoice reference
 {% enddocs %}
 
-{% docs test_int_child_invoices__refund_for %}
+{% docs dim_invoice_child_invoices__refund_for %}
 this invoice refunds the invoice with the mentioned id
 {% enddocs %}
 
-{% docs test_int_child_invoices__sharing_enabled %}
+{% docs dim_invoice_child_invoices__sharing_enabled %}
 boolean to specify whether the payment sharing feature is enabled
 {% enddocs %}
 
-{% docs test_int_child_invoices__shield_exchange_fee %}
+{% docs dim_invoice_child_invoices__shield_exchange_fee %}
 shield exchange fee determined by payment method currency
 {% enddocs %}
 
-{% docs test_int_child_invoices__shield_is_prepared %}
+{% docs dim_invoice_child_invoices__shield_is_prepared %}
 Whether or not shield is prepared
 {% enddocs %}
 
-{% docs test_int_child_invoices__shield_shielded_status %}
+{% docs dim_invoice_child_invoices__shield_shielded_status %}
 
 {% enddocs %}
 
-{% docs test_int_child_invoices__skip_releasing_balance %}
+{% docs dim_invoice_child_invoices__skip_releasing_balance %}
 Whether or not to skip releasing balance
 {% enddocs %}
 
-{% docs test_int_child_invoices__skipped_reason %}
+{% docs dim_invoice_child_invoices__skipped_reason %}
 The reason why an invoice was skipped
 {% enddocs %}
 
-{% docs test_int_child_invoices__source_of_revenue %}
+{% docs dim_invoice_child_invoices__source_of_revenue %}
 If revenue is from invoice total or only certain items on it
 {% enddocs %}
 
-{% docs test_int_child_invoices__status %}
+{% docs dim_invoice_child_invoices__status %}
 Original status of the invoice in deel admin, won't match the client platform, so use receivable status for any reporting
 
 invoice status: 
@@ -315,74 +372,74 @@ invoice status:
  * skipped - we should no longer be seeing skipped statuses. It was a historical workaround that removed the need for clients to pay for invoices, however nowadays for issued invoices, we should always be negating them via issuing credit note instead (moving them to credited status if the invoice has not been paid yet)
 {% enddocs %}
 
-{% docs test_int_child_invoices__sub_total %}
+{% docs dim_invoice_child_invoices__sub_total %}
 sum of the amounts of hourly and service reports
 {% enddocs %}
 
-{% docs test_int_child_invoices__terminate_contract_after_payment %}
+{% docs dim_invoice_child_invoices__terminate_contract_after_payment %}
 indicates whether to terminate contarct after payment or not
 {% enddocs %}
 
-{% docs test_int_child_invoices__total_tax %}
+{% docs dim_invoice_child_invoices__total_tax %}
 sum of line level taxes associated with hourly and service reports (in line_item_taxes table)
 {% enddocs %}
 
-{% docs test_int_child_invoices__type %}
+{% docs dim_invoice_child_invoices__type %}
 Invoice type
 {% enddocs %}
 
-{% docs test_int_child_invoices__user_rates %}
+{% docs dim_invoice_child_invoices__user_rates %}
 exchange rates that will cover/hide exchange fees
 {% enddocs %}
 
-{% docs test_int_child_invoices__cancelled_at %}
+{% docs dim_invoice_child_invoices__cancelled_at %}
 Timestamp when the invoice was cancelled
 {% enddocs %}
 
-{% docs test_int_child_invoices__created_at %}
+{% docs dim_invoice_child_invoices__created_at %}
 Timestamp when the invoice record was created
 {% enddocs %}
 
-{% docs test_int_child_invoices__deleted_at %}
+{% docs dim_invoice_child_invoices__deleted_at %}
 Timestamp when the invoice record was soft-deleted
 {% enddocs %}
 
-{% docs test_int_child_invoices__due_date %}
+{% docs dim_invoice_child_invoices__due_date %}
 timestamp when invoice is due
 {% enddocs %}
 
-{% docs test_int_child_invoices__issued_at %}
+{% docs dim_invoice_child_invoices__issued_at %}
 Timestamp when the invoice was issued
 {% enddocs %}
 
-{% docs test_int_child_invoices__money_received_at %}
+{% docs dim_invoice_child_invoices__money_received_at %}
 timestamp when we received actual payment
 {% enddocs %}
 
-{% docs test_int_child_invoices__paid_at %}
+{% docs dim_invoice_child_invoices__paid_at %}
 timestamp when client paid
 {% enddocs %}
 
-{% docs test_int_child_invoices__payment_processed_at %}
+{% docs dim_invoice_child_invoices__payment_processed_at %}
 timestamp when we moved the invoice to paid but it is possible that deel has not received the money yet
 {% enddocs %}
 
-{% docs test_int_child_invoices__processed_at %}
+{% docs dim_invoice_child_invoices__processed_at %}
 date when the invoice was processed, it can happen when the invoice is paid or before Deel receives the funds if it is trusted to receive the money later on. The invoice processing step means that any business logic to release the invoice goods is triggered, it usually means allowing releasing the invoice funds when the invoice is due regardless of client payment status
 {% enddocs %}
 
-{% docs test_int_child_invoices__released_by_date %}
+{% docs dim_invoice_child_invoices__released_by_date %}
 when the contractor money is released
 {% enddocs %}
 
-{% docs test_int_child_invoices__updated_at %}
+{% docs dim_invoice_child_invoices__updated_at %}
 Timestamp when the invoice record was last updated
 {% enddocs %}
 
-{% docs test_int_child_invoices___fivetran_deleted %}
+{% docs dim_invoice_child_invoices___fivetran_deleted %}
 Whether or not the record is deleted via Fivetran
 {% enddocs %}
 
-{% docs test_int_child_invoices___fivetran_synced %}
+{% docs dim_invoice_child_invoices___fivetran_synced %}
 Timestamp of when the record was synced via Fivetran
 {% enddocs %}
