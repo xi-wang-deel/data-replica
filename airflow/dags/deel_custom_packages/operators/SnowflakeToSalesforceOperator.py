@@ -10,6 +10,7 @@ from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.aws_utils import aws_secret
 from airflow.exceptions import AirflowSkipException
 from deel_custom_packages.utils.os.os_utils import OSUtils
+from deel_custom_packages.utils.slack_utils import slack
 from datetime import datetime
 
 log = logging.getLogger("airflow.task")
@@ -56,9 +57,7 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         self.salesforce_object = salesforce_object
         self.operation = operation
         self.max_csv_size = 100 * 1024 * 1024  # 100 MB
-        self.AUTH_URL = (
-            "https://deel.my.salesforce.com/services/oauth2/token"
-        )
+        self.AUTH_URL = "https://deel.my.salesforce.com/services/oauth2/token"
 
     def get_snowflake_data(self, last_updated_at):
         """Fetch data from Snowflake"""
@@ -293,8 +292,6 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         # Step 3: Authenticate with Salesforce
         access_token, instance_url = self.authenticate_salesforce()
 
-        # log.info(access_token)
-
         # Step 4: Create a Salesforce Bulk Job
         job_id = self.create_bulk_job(access_token, instance_url)
 
@@ -319,17 +316,22 @@ class SnowflakeToSalesforceOperator(BaseOperator):
         failed_records = status_response["numberRecordsFailed"]
         processed_records = status_response["numberRecordsProcessed"]
 
-        if status == "JobComplete" and failed_records == 0:
+        if status == "JobComplete":
             log.info("Salesforce job completed successfully.")
             Variable.set("SALESFORCE_LAST_UPDATE", sf_update_at, serialize_json=True)
+            if failed_records != 0:
+                log.info("Sending slack notification")
+                slack.send_message(
+                    message="Some records failed to be inserted into Salesforce for Object: "
+                    + self.salesforce_object,
+                    context=context,
+                )
 
         else:
-            log.info("-------------------------")
             pattern = self.get_failed_records(access_token, instance_url, job_id)
             log.info(pattern)
 
             self.load_failed_records_to_snowflake(pattern)
-            log.info("-------------------------")
             log.error(
                 f"""Salesforce job failed with status: {status}
                 and numberRecordsProcessed: {processed_records}
