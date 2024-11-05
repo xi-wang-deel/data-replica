@@ -81,36 +81,24 @@ view: +fact_last_treasury_balance_per_day {
     sql: ${balance_usd} ;;
   }
 
-  measure: difference_to_be_funded_lc {
-    type: number
-    value_format_name: million_thousand_value_format
-    sql: ${forecasts.sum_amount} - ${sum_balance_lc} ;;
-  }
-
-  measure: difference_to_be_funded_usd {
-    type: number
-    value_format_name: million_thousand_value_format
-    sql: ${forecasts.sum_amount_usd} - ${sum_balance_usd} ;;
-  }
-
   measure: sum_investment_accounts {
     type: number
     value_format_name: million_thousand_value_format
     sql: case
-         when  ${financial_account.account_use} in ('Savings')
-               then sum(${balance_usd})
-         else 0
-         end;;
+        when  ${financial_account.account_use} in ('Savings')
+              then sum(${balance_usd})
+        else 0
+        end;;
   }
 
   measure: sum_client_money {
     type: number
     value_format_name: million_thousand_value_format
     sql: case
-         when  ${financial_account.account_use} in ('PSP')
-               then sum(${balance_usd})
-         else 0
-         end;;
+        when  ${financial_account.account_use} in ('PSP')
+              then sum(${balance_usd})
+        else 0
+        end;;
   }
 
   measure: start_balance {
@@ -172,16 +160,6 @@ view: +fact_last_treasury_balance_per_day {
             ${sum_balance_usd}
           {% elsif currency_selector._parameter_value == 'lc' %}
             ${sum_balance_lc}
-          {% endif %} ;;
-  }
-
-  measure: difference_to_be_funded_dynamic {
-    type: number
-    value_format_name: million_thousand_value_format
-    sql: {% if currency_selector._parameter_value == 'usd' %}
-            ${difference_to_be_funded_usd}
-          {% elsif currency_selector._parameter_value == 'lc' %}
-            ${difference_to_be_funded_lc}
           {% endif %} ;;
   }
 

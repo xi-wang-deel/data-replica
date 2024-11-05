@@ -72,12 +72,6 @@ explore: financial_account {
       and ${reconciliations.deel_platform_id} = ${fact_payslips.payslip_id};;
     fields: [fact_payslips.payslip_id, fact_payslips.payslip_status]
   }
-  join: dim_contracts {
-    type: left_outer
-    view_label: "06. Fact Contracts"
-    relationship: many_to_one
-    sql_on: ${fact_invoices.contract_id} = ${dim_contracts.contract_id} ;;
-  }
   join: withdrawals {
     type: left_outer
     view_label: "05.03 Withdrawals"
@@ -90,12 +84,6 @@ explore: financial_account {
     view_label: "05.03.01 Withdrawals Payments"
     relationship: many_to_one
     sql_on: ${withdrawals.transaction_id} = ${payments.client_ref};;
-  }
-  join: forecast_facts {
-    from:  treasury_forecast_facts
-    view_label: "09. Treasury Forecasts fact"
-    relationship: many_to_one
-    sql_on: ${forecast_facts.financial_account_id} = ${financial_account.financial_account_id} ;;
   }
 
   # core dim details
@@ -137,14 +125,6 @@ explore: financial_account {
     sql_on: ${last_balance_per_day.financial_account_id} = ${monthly_transactions.financial_account_id}
       and ${last_balance_per_day.date_month} = ${monthly_transactions.created_month};;
     fields: [monthly_transactions.financial_account_id, monthly_transactions.created_month, monthly_transactions.direction, monthly_transactions.sum_amount, monthly_transactions.sum_amount_usd]
-  }
-  join: forecasts {
-    from:  treasury_forecasts
-    view_label: "11. Treasury Forecasts per month"
-    type: left_outer
-    relationship: many_to_one
-    sql_on: ${forecasts.financial_account_id} = ${financial_account.financial_account_id}
-      and ${forecasts.forecast_date_month} = ${last_balance_per_day.date_month};;
   }
   join: cash_position_comparison {
     from:  fact_last_treasury_balance_per_day
