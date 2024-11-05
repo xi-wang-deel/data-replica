@@ -521,6 +521,14 @@ with a single user_id. This id is only used in the back-end of the app"
     description: "TRUE for US Payroll (USP) contracts, also called Embedded Payroll. USP is not a type of contract in itself, it is a global payroll contract, but with specificities of the payroll process    "
   }
 
+  dimension: is_created_through_contract_transition_flow {
+    group_label: "Contract Core Info"
+    type: yesno
+    sql: ${TABLE}.is_created_through_contract_transition_flow ;;
+    description: "Shows true if the given contract was initiated using the contract transition feature."
+  }
+
+
   dimension_group: created_at {
     group_label: "Contract Main Milestones"
     type: time
@@ -775,6 +783,22 @@ A contract is payable if it has any invoice issued in a given month (open, pendi
     type: yesno
     sql: ${TABLE}.ic_is_multirate_active ;;
     description: "Flag indicating if the ic contract has a multi rate nature active at the moment"
+  }
+
+  dimension_group: shield_sow_client_signed_at {
+    group_label: "Contract IC specific info"
+    type: time
+    timeframes: [
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year,
+      day_of_month
+    ]
+    sql: ${TABLE}.shield_sow_client_signed_at ;;
+    description: "Timestamp when the client signed the SOW of the shield contract"
   }
 
   dimension: eor_employee_contract_admin_dash_link {
