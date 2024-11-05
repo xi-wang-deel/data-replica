@@ -87,7 +87,8 @@ denormalized_accounts as (
         salesforce_accounts.account_stage as sf_stage,
         partner_ref_codes.partner_ref_code,
         salesforce_accounts.account_initial_mrr,
-        salesforce_accounts.crediting_window_exception_days
+        salesforce_accounts.crediting_window_exception_days,
+        salesforce_accounts.is_opted_out_of_reference_participation
     from
         {{ ref('stg_deel_public__salesforce_accounts') }} as salesforce_accounts_platform
         left join {{ ref('base_salesforce_deel__accounts') }} as salesforce_accounts
@@ -174,7 +175,8 @@ final as (
         sf_stage,
         partner_ref_code,
         account_initial_mrr,
-        crediting_window_exception_days
+        crediting_window_exception_days,
+        is_opted_out_of_reference_participation
     from denormalized_accounts
 
     union all
@@ -223,7 +225,8 @@ final as (
         null as sf_stage,
         null as partner_ref_code,
         null as account_initial_mrr,
-        null as crediting_window_exception_days
+        null as crediting_window_exception_days,
+        null as is_opted_out_of_reference_participation
     from hofy_accounts
 
 )

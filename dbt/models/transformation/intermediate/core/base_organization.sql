@@ -632,6 +632,7 @@ final as (
         coalesce(tc.organization_id is not null, false) as is_trading_company,
         dd_settings.is_daily_digest_active,
         oss.is_support_enabled,
+        salesforce_accounts.is_opted_out_of_reference_participation,
 
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,

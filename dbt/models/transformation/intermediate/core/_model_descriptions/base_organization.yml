@@ -694,3 +694,7 @@ models:
       - name: organization_admin_user_ids
         description: |
           {{ doc("base_organization__organization_admin_user_ids") }}
+
+      - name: is_opted_out_of_reference_participation
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_opted_out_of_reference_participation") }} 

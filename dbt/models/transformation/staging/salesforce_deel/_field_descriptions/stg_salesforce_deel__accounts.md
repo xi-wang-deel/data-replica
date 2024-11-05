@@ -137,6 +137,10 @@ True if the account represents a re-seller
 A High Potential Account is an account that has been identified as having significant potential for growth and is therefore given special attention during onboarding and CS processes
 {% enddocs %}
 
+{% docs stg_salesforce_deel_accounts__is_opted_out_of_reference_participation %}
+Flag to identify whether the account opted out of reference participation. True means the account has opted out and it should be excluded from any reference-related usage.
+{% enddocs %}
+
 {% docs stg_salesforce_deel_accounts__pre_qualification_completion_score %}
 % of pre-qual fields filled out
 {% enddocs %}

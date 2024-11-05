@@ -225,6 +225,10 @@ models:
         description: |
           {{ doc("stg_deel_public__organization_slack_settings__is_support_enabled") }}
 
+      - name: is_opted_out_of_reference_participation
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__is_opted_out_of_reference_participation") }}
+
       - name: was_organization_payable_last_month
         description: |
           {{ doc("int_organization_payables_monthly__is_organization_payable_monthly") }}

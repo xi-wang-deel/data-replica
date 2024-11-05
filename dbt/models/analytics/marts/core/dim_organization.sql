@@ -471,6 +471,7 @@ final as (
         base_organization.is_hris_direct_employee_payroll_data_collection_enabled,
         base_organization.is_daily_digest_active,
         base_organization.is_support_enabled,
+        base_organization.is_opted_out_of_reference_participation,
 
         -- Booleans - Product Activation
         base_organization.has_api_enabled,
