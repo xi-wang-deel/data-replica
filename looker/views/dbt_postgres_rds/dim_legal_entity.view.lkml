@@ -183,6 +183,27 @@ view: dim_legal_entity {
     sql: ${TABLE}."INSURANCE_AMOUNT" ;;
   }
 
+  dimension: registration_status {
+    label: "Registration Status"
+    description: "Status of registration can be READY, DRAFT or PROCESSING"
+    type: string
+    sql: ${TABLE}."REGISTRATION_STATUS" ;;
+  }
+
+  dimension_group: archived_at {
+    type: time
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: CAST(${TABLE}."ARCHIVED_AT" AS TIMESTAMP_NTZ) ;;
+    description: "Timestamp when entity was archived, indicating no longer active."
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [
