@@ -15,11 +15,11 @@ with daily_profile_spine as ( -- import date / profile_id values for date spine
     select
         iac.date::date as date,
         iac.worker_profile_id as profile_id,
-        iac.organization_id
+        iac.organization_id,
+        iac.contract_type_main
     from {{ ref('int_contract_activity_daily') }} as iac
     where
-        iac.contract_type_main = 'ic'
-        and iac.worker_profile_id is not null
+        iac.worker_profile_id is not null
         and iac.organization_id is not null
     group by all
 ),
@@ -51,6 +51,7 @@ daily_ic_profiles_w_ongoing_advances as (
                 spine.date between ipwoa.start_date and ipwoa.end_date
                 and spine.profile_id = ipwoa.profile_id
                 and spine.organization_id = ipwoa.organization_id
+                and spine.contract_type_main = 'ic'
     group by all
 ),
 
@@ -86,6 +87,7 @@ daily_ic_profiles_w_approved_pos_tx_card_transactions as (
                 spine.date between ipwat.start_date and ipwat.end_date
                 and spine.profile_id = ipwat.profile_id
                 and spine.organization_id = ipwat.organization_id
+                and spine.contract_type_main = 'ic'
     group by all
 ),
 
@@ -119,6 +121,7 @@ daily_ic_profiles_used_early_withdrawal as (
                 spine.date between ipuew.start_date and ipuew.end_date
                 and spine.profile_id = ipuew.profile_id
                 and spine.organization_id = ipuew.organization_id
+                and spine.contract_type_main = 'ic'
     group by all
 ),
 
@@ -176,6 +179,52 @@ daily_profiles_w_documents_engagement as (
     group by all
 ),
 
+profiles_w_roles_cte1 as (
+
+    select
+        current_date - 2 as start_date, -- setting start and end dates as current date due to lack of proper timestamps to establish historical tracking / this is temp solution
+        current_date as end_date, -- setting start and end dates as current date due to lack of proper timestamps to establish historical tracking / this is temp solution
+        profile_id,
+        organization_id,
+        'team_role' as role_type,
+        role
+    from {{ ref('int_team_profiles') }}
+    where role is not null
+    group by all
+
+    union all
+
+    select
+        current_date - 2 as start_date, -- setting start and end dates as current date due to lack of proper timestamps to establish historical tracking / this is temp solution
+        current_date as end_date, -- setting start and end dates as current date due to lack of proper timestamps to establish historical tracking / this is temp solution
+        profile_id,
+        organization_id,
+        'org_role' as role_type,
+        role
+    from {{ ref('int_organization_profiles') }}
+    where role is not null
+    group by all
+),
+
+profiles_w_roles_cte2 as (
+    select
+        spine.date,
+        pwr1.profile_id,
+        pwr1.organization_id,
+        'platform' as feature_category,
+        'roles' as feature_name,
+        'count_non_admin_roles_assigned' as metric_name,
+        count(distinct pwr1.role) as metric_result
+    from {{ ref('int_date') }} as spine
+        inner join profiles_w_roles_cte1 as pwr1
+            on
+                spine.date between pwr1.start_date and pwr1.end_date
+    group by 1, 2, 3, 4, 5, 6
+    having
+        listagg(iff(pwr1.role_type = 'org_role', pwr1.role, null), ',') not ilike '%ORGANIZATION_ADMIN%'
+        and listagg(iff(pwr1.role_type = 'team_role', pwr1.role, null), ',') not ilike '%ADMIN%'
+),
+
 profile_feature_measures_union as ( -- Union all profile feature CTE's into one table
     select *
     from daily_ic_profiles_w_ongoing_advances
@@ -194,6 +243,11 @@ profile_feature_measures_union as ( -- Union all profile feature CTE's into one 
 
     select *
     from daily_profiles_w_documents_engagement
+
+    union all
+
+    select *
+    from profiles_w_roles_cte2
 ),
 
 final as (

@@ -2050,6 +2050,34 @@ peo__peo_autopayroll_cte1 as (
     group by all
 ),
 
+platform__roles_cte1 as (
+    select
+        acc.date,
+        acc.organization_id,
+        'platform' as feature_category,
+        'roles' as feature_name,
+        'count_profiles_w_non_admin_roles_assigned' as input_metric_1_name,
+        'profiles_active' as input_metric_2_name,
+        'pct_profiles_w_non_admin_roles_assigned' as output_metric_name,
+        count(distinct ipfd.profile_id) as input_metric_1,
+        acc.profiles_active as input_metric_2,
+        round(input_metric_1 / nullif(input_metric_2, 0), 2) as output_metric,
+        case
+            when input_metric_1 != 0 and input_metric_1 < 2 then 'early_adoption'
+            when input_metric_1 >= 2 then 'adopted'
+            else 'no_adoption'
+        end as adoption_status,
+        coalesce(adoption_status = 'adopted', false) as is_adopted
+    from active_contract_counts as acc
+        left join {{ ref('int_profile_features_daily') }} as ipfd
+            on
+                acc.organization_id = ipfd.organization_id
+                and acc.date = ipfd.date
+                and ipfd.feature_name = 'roles'
+    where acc.total_contracts_active > 0
+    group by all
+),
+
 feature_metric_union as (
 
     select *
@@ -2365,6 +2393,11 @@ feature_metric_union as (
 
     select *
     from eor__eor_benefits_mental_health_cte2
+
+    union all
+
+    select *
+    from platform__roles_cte1
 ),
 
 final as ( -- Join daily_contract_spine to the contract features union cte
