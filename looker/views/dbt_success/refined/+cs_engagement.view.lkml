@@ -163,7 +163,7 @@ view: +cs_engagement {
     description: "Number of CS Active clients. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
-    filters: [is_active_in_month : "yes"]
+    filters: [is_included_in_portfolio : "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -174,7 +174,7 @@ view: +cs_engagement {
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
     hidden:  yes
-    filters: [was_active_end_last_quarter : "yes"]
+    filters: [was_active_end_last_quarter : "yes"] ## GR: Do we need to add a flag for was_included_in_portfolio_end_last_quarter?
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -184,7 +184,7 @@ view: +cs_engagement {
     description: "Number of Disengaged Clients. A disengaged client is a client that is active in the month, doesn't have a slack channel and hadn't any activity during it's segment's assigned engagement widow."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
-    filters: [is_disengaged : "yes", is_active_in_month : "yes"]
+    filters: [is_disengaged : "yes", is_included_in_portfolio : "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -194,7 +194,7 @@ view: +cs_engagement {
     description: "Number of Clients under an active Order Form in admin."
     label_from_parameter: reporting_timeframe
     sql: ${organization_id};;
-    filters: [has_order_form : "yes", is_active_in_month : "yes"]
+    filters: [has_order_form : "yes", is_included_in_portfolio : "yes"]
     type: count_distinct
     value_format_name: decimal_0
   }
@@ -219,7 +219,7 @@ view: +cs_engagement {
     label: "Sum of CSM Engagement Portfolio Scores"
     description: "Sum of total engagement framework scores. Used for final score calculation"
     sql: ${csm_engagement_framework_score};;
-    filters: [is_active_in_month : "yes"]
+    filters: [is_included_in_portfolio : "yes"]
     type: sum
     hidden: yes
     value_format_name: decimal_0
@@ -229,7 +229,7 @@ view: +cs_engagement {
     label: "Sum of Target CSM Engagement Portfolio Scores"
     description: "Sum of target engagement framework scores. Used for target score calculation"
     sql: ${target_baseline_csm_engagement_framework_score};;
-    filters: [was_active_end_last_quarter : "yes"]
+    filters: [was_active_end_last_quarter : "yes"] ## GR: Do we need to add a flag for was_included_in_portfolio_end_last_quarter?
     type: sum
     hidden: yes
     value_format_name: decimal_0

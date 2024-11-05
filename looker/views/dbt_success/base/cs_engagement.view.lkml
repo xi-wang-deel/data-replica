@@ -50,7 +50,7 @@ view: cs_engagement {
 
   dimension: client_engagement_status_raw {
     type: string
-    hidden:  yes
+    hidden: yes
     sql: ${TABLE}.client_engagement_status ;;
     description: "The engagement status of the organization in the reporting date."
   }
@@ -69,8 +69,14 @@ view: cs_engagement {
 
   dimension: csm_engagement_framework_status_end_last_quarter {
     type: string
-    sql: ${TABLE}.csm_engagement_framework_status ;;
+    sql: ${TABLE}.csm_engagement_framework_status_end_last_quarter ;;
     description: "Defines the Organization's CSM Framework Status in the last day of the previous quarter from the reporting date. This is used as baseline for target setting."
+  }
+
+  dimension: csm_client_segment_end_last_quarter {
+    type: string
+    sql: ${TABLE}.csm_client_segment_end_last_quarter ;;
+    description: "The CSM Segment on the last day of the previous quarter."
   }
 
   dimension: engagement_strength {
@@ -227,9 +233,16 @@ view: cs_engagement {
 
   dimension: was_active_end_last_quarter {
     type: yesno
-    hidden:  yes
+    hidden: yes
     sql: ${TABLE}.was_active_end_last_quarter ;;
     description: "Boolean that flags if Organization was considered Active in the last day of the previous quarter from the reporting date. Organizations flagged as 'True' are also included in reporting for target comparison purposes."
+  }
+
+  dimension: is_included_in_portfolio {
+    type: yesno
+    hidden: yes
+    sql: ${TABLE}.is_included_in_portfolio ;;
+    description: "Boolean that flags whether or not the organization should be included in portfolio reports (organization must be active in the reporting month and not belong to the 'Pooled Scale' segment)."
   }
 
   dimension: reporting_date {
