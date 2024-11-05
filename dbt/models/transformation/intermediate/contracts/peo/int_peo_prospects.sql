@@ -57,6 +57,7 @@ with final as (
             on ru_submission_file.public_id = ru.submission_file_id
         left join {{ ref('stg_deel_public__profile') }} as deel_profile
             on deel_profile.profile_id = pp.deel_profile_id
+    qualify row_number() over (partition by pp.organization_id order by pp.created_at) = 1
 )
 
 select *
