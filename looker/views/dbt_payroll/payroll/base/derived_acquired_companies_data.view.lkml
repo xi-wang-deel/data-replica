@@ -64,8 +64,10 @@ view: derived_acquired_companies_data {
     ,  payslips_data as (
     select date_trunc('month', p.cycle_start_date) as month
             , pc.payroll_legal_entity_country_code as country
-            , count(distinct case when p.contract_type_main = 'gp' then p.payslip_id else null end) as count_gp_payslips
+            , count(distinct case when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = false then p.payslip_id else null end) as count_gp_payslips
+            , count(distinct case when p.contract_type_main = 'gp' and pc.has_embedded_payroll_enabled = true then p.payslip_id else null end) as count_usp_payslips
             , count(distinct case when p.contract_type_main = 'eor' then p.payslip_id else null end) as count_eor_payslips
+            , count(distinct case when p.contract_type_main = 'peo' then p.payslip_id else null end) as count_peo_payslips
     from analytics.payroll.fact_payslips p
         left join analytics.payroll.fact_payroll_cycles pc
             on pc.payroll_event_id = p.payroll_event_external_id
@@ -95,6 +97,23 @@ view: derived_acquired_companies_data {
         and is_active_on_date = true
     group by all)
 
+    , peo_deel_data as (
+    select date_trunc('month', ca.date) as month
+            , 'Deel' as company_name
+            , 'PEO' as subsidiary_name
+            , ca.country as country
+            , count(distinct ca.organization_id) as count_organizations
+            , count(distinct c.eor_legal_entity_id) as count_entities
+            , count(distinct ca.contract_oid) as count_employees
+    from analytics.core.fact_contracts_activity ca
+        left join analytics.eor.dim_eor_contracts c
+            on c.contract_oid = ca.contract_oid
+    where 1=1
+        and ca.date >= '2024-01-01'
+        and ca.contract_type_main = 'peo'
+        and is_active_on_date = true
+    group by all)
+
     , gp_deel_data as (
 
     select date_trunc('month', ea.activity_date) as month
@@ -115,6 +134,25 @@ view: derived_acquired_companies_data {
         and month >= '2024-01-01'
         and (t.is_pay_group = false or t.is_pay_group is null)
     group by all)
+
+    , usp_deel_data as (
+    select date_trunc('month', ca.date) as month
+            , 'Deel' as company_name
+            , 'USP' as subsidiary_name
+            , ca.country as country
+            , count(distinct ca.organization_id) as count_organizations
+            , count(distinct c.eor_legal_entity_id) as count_entities
+            , count(distinct ca.contract_oid) as count_employees
+    from analytics.core.fact_contracts_activity ca
+        left join analytics.eor.dim_eor_contracts c
+            on c.contract_oid = ca.contract_oid
+    where 1=1
+        and ca.date >= '2024-01-01'
+        and ca.contract_type_main = 'gp'
+        and is_usp_embedded_contract = true
+        and is_active_on_date = true
+    group by all)
+
 
     , eor_deel_final as (
     select eor_deel_data.month
@@ -144,7 +182,36 @@ view: derived_acquired_companies_data {
         on payslips_data.month = gp_deel_data.month and payslips_data.country = gp_deel_data.country
     )
 
+    , usp_deel_final as (
+    select usp_deel_data.month
+        , usp_deel_data.company_name
+        , usp_deel_data.subsidiary_name
+        , usp_deel_data.country
+        , usp_deel_data.count_organizations
+        , usp_deel_data.count_entities
+        , usp_deel_data.count_employees
+        , payslips_data.count_usp_payslips as count_payslips
+    from usp_deel_data
+        left join payslips_data
+        on payslips_data.month = usp_deel_data.month and payslips_data.country = usp_deel_data.country
+    )
 
+    , peo_deel_final as (
+    select peo_deel_data.month
+        , peo_deel_data.company_name
+        , peo_deel_data.subsidiary_name
+        , peo_deel_data.country
+        , peo_deel_data.count_organizations
+        , peo_deel_data.count_entities
+        , peo_deel_data.count_employees
+        , payslips_data.count_peo_payslips as count_payslips
+    from peo_deel_data
+        left join payslips_data
+        on payslips_data.month = peo_deel_data.month and payslips_data.country = peo_deel_data.country
+    )
+
+
+    , union_final as (
     select *
     from final_astute
     union all
@@ -158,7 +225,22 @@ view: derived_acquired_companies_data {
     from eor_deel_final
     union all
     select *
-    from gp_deel_final;;
+    from gp_deel_final
+    union all
+    select *
+    from usp_deel_final
+    union all
+    select *
+    from peo_deel_final)
+
+    select *
+    from union_final
+      left join analytics.utils.dim_country c
+        on c.alpha_2 = union_final.country
+
+
+
+    ;;
     }
 
     measure: count {
@@ -185,6 +267,21 @@ view: derived_acquired_companies_data {
       type: string
       sql: ${TABLE}."COUNTRY" ;;
     }
+
+  dimension: payroll_region {
+    type: string
+    sql: ${TABLE}."PAYROLL_REGION" ;;
+  }
+
+  dimension: payroll_subregion {
+    type: string
+    sql: ${TABLE}."PAYROLL_SUBREGION" ;;
+  }
+
+  dimension: payroll_region_tier {
+    type: string
+    sql: ${TABLE}."PAYROLL_REGION_TIER" ;;
+  }
 
     measure: count_organizations {
       type: sum
