@@ -3241,3 +3241,12 @@ models:
       - name: termination_time_off_scheduled_until_end_date_client
         description: |
             {{ doc("stg_deel_eor_experience__termination_flows__time_off_scheduled_until_end_date_client") }}  
+
+      - name: hris_profile_id
+        description: |
+          {{ doc("stg_deel_public__contract__hris_profile_id") }}
+
+      - name: hris_profile_oid
+        description: |
+          {{ doc("deel_public_hris_profiles__oid") }}
+

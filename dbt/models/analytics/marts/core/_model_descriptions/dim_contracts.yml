@@ -34,6 +34,10 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__hris_profile_id") }}
 
+      - name: hris_profile_oid
+        description: |
+          {{ doc("deel_public_hris_profiles__oid") }}
+
       - name: employee_profile_id
         description: |
           {{ doc("stg_deel_public__eor_contracts__employee_profile_id") }}

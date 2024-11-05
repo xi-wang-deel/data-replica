@@ -16,7 +16,7 @@ models:
           - unique
           - not_null
 
-      - name: oid
+      - name: hris_profile_oid
         description: |
           {{ doc("deel_public_hris_profiles__oid") }}
 

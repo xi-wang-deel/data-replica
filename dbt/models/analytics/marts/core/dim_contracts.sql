@@ -21,6 +21,7 @@ with final as (
         contracts.eor_employee_contract_oid,
         contracts.eor_id,
         contracts.hris_profile_id,
+        contracts.hris_profile_oid,
         contracts.creator_profile_id,
         contracts.worker_profile_id,
         contracts.worker_user_id,

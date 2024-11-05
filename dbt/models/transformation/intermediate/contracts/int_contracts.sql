@@ -435,6 +435,7 @@ final as (
         contracts.eor_employee_contract_oid,
         contracts.eor_id,
         contracts.hris_profile_id,
+        hris_profiles.hris_profile_oid,
         contracts.creator_profile_id,
         coalesce(worker_profiles.profile_id, eor_contracts.employee_profile_id) as worker_profile_id,
         worker_profiles.user_id as worker_user_id,
@@ -899,6 +900,8 @@ final as (
             on
                 contracts.hris_profile_id = hpd.hris_profile_id
                 and contracts.contract_id = hpd.primary_contract_id
+        left join {{ ref('stg_deel_public__hris_profiles') }} as hris_profiles
+            on contracts.hris_profile_id = hris_profiles.hris_profile_id
         left join {{ ref('stg_deel_public__shield_contracts') }} as shield_contracts
             on contracts.contract_id = shield_contracts.contract_id
         left join {{ ref('stg_deel_public__shield_agreements') }} as shield_aggreements
