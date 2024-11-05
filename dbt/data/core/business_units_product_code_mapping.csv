@@ -103,7 +103,7 @@ UK Payroll,gp,payroll,GP,TRUE,TRUE
 PTF,gp,payroll,GP,FALSE,TRUE
 IC-P,ic,contractor,PREMIUM,FALSE,TRUE
 Managed HR,gp,payroll,GP,FALSE,TRUE
-PAY-OB,gp,payroll,GP,FALSE,FALSE
+PAY-OB,gp,payroll,GP,FALSE,TRUE
 NLD-O-C-Taxation split payroll,gp,payroll,,FALSE,FALSE
 BGR-M-C-Sibmit Declaration Form 1,gp,payroll,,FALSE,FALSE
 NLD-O-C-Reimbursement request for maternity,gp,payroll,,FALSE,FALSE
