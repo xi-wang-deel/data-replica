@@ -160,6 +160,7 @@ jobs:
       S3_PATH: s3://deel-data/airflow_ci/
     steps:
       - uses: actions/checkout@v3
+      - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/get-secrets
 
       - name: airflow CI s3 sync
@@ -231,6 +232,7 @@ jobs:
       - uses: actions/setup-python@v4
         with:
           python-version: 3.10.8
+      - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
       - uses: ./.github/actions/dbt-sf-conn
@@ -294,6 +296,7 @@ jobs:
       - uses: actions/setup-python@v4
         with:
           python-version: 3.10.8
+      - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
       - uses: ./.github/actions/dbt-sf-conn
@@ -408,6 +411,7 @@ jobs:
       - uses: actions/setup-python@v4
         with:
           python-version: 3.10.8
+      - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets     
       - name: send airflow infra changes alert
@@ -429,6 +433,7 @@ jobs:
       - uses: actions/setup-python@v4
         with:
           python-version: 3.10.8
+      - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets        
       - uses: ./.github/actions/dbt-profile-vars
@@ -465,6 +470,7 @@ jobs:
       - uses: actions/setup-python@v4
         with:
           python-version: 3.10.8
+      - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
       - uses: ./.github/actions/dbt-profile-vars

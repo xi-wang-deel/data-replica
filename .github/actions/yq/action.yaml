@@ -1,4 +1,4 @@
-name: install uv
+name: yq
 inputs:
   cmd:
     description: 'The Command which should be run'
@@ -9,11 +9,6 @@ outputs:
 runs:
   using: "composite"
   steps:
-    - name: Configure AWS credentials
-      uses: aws-actions/configure-aws-credentials@v2
-      with:
-        role-to-assume: arn:aws:iam::221581667315:role/github-action-role
-        aws-region: eu-west-1
 
     - name: Login to Amazon ECR
       id: login-ecr
