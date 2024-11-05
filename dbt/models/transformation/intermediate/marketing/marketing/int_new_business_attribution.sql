@@ -139,9 +139,9 @@ touchpoints_conversions as (
 
         -- Strings
         ac.account_country_iso_code,
-        top.utm_medium,
-        top.utm_source,
-        top.utm_campaign,
+        lower(top.utm_medium) as utm_medium,
+        lower(top.utm_source) as utm_source,
+        lower(top.utm_campaign) as utm_campaign,
         top.utm_content,
         top.utm_term,
         top.utm_place,

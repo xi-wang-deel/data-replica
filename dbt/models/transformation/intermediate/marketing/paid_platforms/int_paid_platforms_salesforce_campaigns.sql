@@ -6,12 +6,6 @@
     tags = ['salesforce']
   ) }}
 
-{% set campaign_structure = {
-    'medium': 1,
-    'source': 2,
-    'campaign': 3
-} %}
-
 with campaign_stats as (
     select
         *,
@@ -28,7 +22,11 @@ with campaign_stats as (
 ),
 
 campaign_members as (
-    select * from {{ ref('stg_salesforce_deel__campaign_members') }}
+    select
+        campaign_id,
+        count(campaign_member_id) as num_attendees
+    from {{ ref('stg_salesforce_deel__campaign_members') }}
+    group by 1
 ),
 
 aggregated as (
@@ -40,7 +38,7 @@ aggregated as (
         cs.medium as platform_medium,
         upper(cs.country) as iso_country_code_2,
         coalesce(sum(cs.cost), 0) as cost,
-        count(cm.campaign_member_id) as num_attendees,
+        coalesce(sum(cm.num_attendees), 0) as num_attendees,
         count(distinct cs.campaign_id) as num_events
     from campaign_stats as cs
         left join campaign_members as cm on cs.campaign_id = cm.campaign_id
