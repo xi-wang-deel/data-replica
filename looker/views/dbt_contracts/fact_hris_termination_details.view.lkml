@@ -271,6 +271,21 @@ view: fact_hris_termination_details {
     description: "Date when client confirmed contract termination"
   }
 
+  dimension_group: prm_confirmed_at {
+    type: time
+    datatype: datetime
+    timeframes: [
+      raw,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.prm_confirmed_at;;
+    description: "Date when PRM move the termination to CONFRIMED state"
+  }
+
 
 ##################
 #--- MEASURES ---#
