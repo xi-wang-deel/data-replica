@@ -39,6 +39,13 @@ from @s3_salesforce_stage
 
 """
 
+DEBUG_QUERY = """
+select *
+from raw.api.salesforce_failures
+where run_id = '{run_id}'
+and SF__OBJECT = '{sf_object}'
+"""
+
 
 class SnowflakeToSalesforceOperator(BaseOperator):
     @apply_defaults
@@ -320,18 +327,20 @@ class SnowflakeToSalesforceOperator(BaseOperator):
             log.info("Salesforce job completed successfully.")
             Variable.set("SALESFORCE_LAST_UPDATE", sf_update_at, serialize_json=True)
             if failed_records != 0:
-                log.info("Sending slack notification")
+                log.info("Sending slack notification because some records failed.")
+                pattern = self.get_failed_records(access_token, instance_url, job_id)
+                self.load_failed_records_to_snowflake(pattern)
+                query = DEBUG_QUERY.format(
+                    run_id=self.run_id, sf_object=self.salesforce_object
+                )
                 slack.send_message(
-                    message="Some records failed to be inserted into Salesforce for Object: "
-                    + self.salesforce_object,
+                    message=f"""{failed_records} records failed to be inserted into Salesforce
+                    for Object: {self.salesforce_object}
+                    Check this for debugging: {query}""",
                     context=context,
                 )
 
         else:
-            pattern = self.get_failed_records(access_token, instance_url, job_id)
-            log.info(pattern)
-
-            self.load_failed_records_to_snowflake(pattern)
             log.error(
                 f"""Salesforce job failed with status: {status}
                 and numberRecordsProcessed: {processed_records}
