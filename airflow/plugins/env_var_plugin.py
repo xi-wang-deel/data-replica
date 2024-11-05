@@ -42,7 +42,7 @@ class EnvVarPlugin(AirflowPlugin):
 
         doppler_secrets = Variable.get("doppler", deserialize_json=True)
 
-        # New dbt vars, we can remove the flags on the dbt commands.
+        # New dbt vars, we can remove the flags on the dbt commands
         if Variable.get("is_prod", "false") != "true":  # dev env
 
             DBT_HOME = Variable.get("dbt_home")
