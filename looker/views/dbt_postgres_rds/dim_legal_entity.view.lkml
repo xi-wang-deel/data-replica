@@ -190,6 +190,13 @@ view: dim_legal_entity {
     sql: ${TABLE}."REGISTRATION_STATUS" ;;
   }
 
+  dimension: handover_status {
+    label: "Handover Status"
+    description: "The status of when we execute audit for GP implementation"
+    type: string
+    sql: ${TABLE}.handover_status ;;
+  }
+
   dimension: is_active {
     type: yesno
     description: "Boolean field indicating if an entity is active"

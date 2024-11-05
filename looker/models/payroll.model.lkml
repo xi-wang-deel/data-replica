@@ -721,6 +721,12 @@ explore: dim_gp_entities {
   view_label: "» Global Payroll Entities"
   description: "This explore is the SOT to get all the gp entities and their detailed information"
 
+  join: dim_legal_entity {
+    view_label: "Legal Entities"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_legal_entity.legal_entity_id}  ;;
+  }
 
   join: fact_gp_organization {
     view_label: "Global Payroll Organzations"
