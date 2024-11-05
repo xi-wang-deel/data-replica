@@ -4,7 +4,7 @@ groups:
   - name: data_platform
     owner:
       name: Data Platform
-      slack_group_id: S06H6R3UG7K
+      slack_group_id: S07T0112Q5U
 
   - name: contracts
     owner:
