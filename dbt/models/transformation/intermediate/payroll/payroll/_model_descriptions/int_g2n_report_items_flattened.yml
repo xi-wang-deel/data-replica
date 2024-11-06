@@ -28,6 +28,10 @@ models:
         description: |
           {{ doc("int_g2n_report_items_flattened__g2n_report_id") }}
 
+      - name: payroll_event_external_id
+        description: |
+          {{ doc("int_g2n_report_items_flattened__payroll_event_external_id") }}          
+
       - name: base_salary
         description: |
           {{ doc("int_g2n_report_items_flattened__base_salary") }}

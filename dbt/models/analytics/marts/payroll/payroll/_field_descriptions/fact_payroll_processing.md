@@ -1,5 +1,9 @@
 # fact_payroll_processing
 
+{% docs fact_payroll_processing__unique_key %}
+Table UK. It is the concatenation of contract OID and payroll event ID
+{% enddocs %}
+
 {% docs fact_payroll_processing__contract_id %}
 Numerical contract ID from Deel platform
 {% enddocs %}

@@ -151,7 +151,7 @@ customers_contact as (
 
 quality_join as (
     select
-        pp.*,
+        pp.* exclude (unique_key),
         coalesce(datediff(day, pc.expected_payroll_submission_date, pc.last_payroll_submitted_at) >= 2, false)
             as was_payroll_submission_late_more_than_2days,
         pc.last_payroll_submitted_at,

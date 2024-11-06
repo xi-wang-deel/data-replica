@@ -37,10 +37,19 @@ grouping_g2n_item as (
     group by contract_id, g2n_report_id, contract_oid
 ),
 
+int_employment_term as (
+    select
+        contract_id,
+        name as employee_name,
+        compensation_currency
+    from {{ ref('int_employment_terms') }}
+    where is_active_employment_term
+),
+
 final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['item.contract_id', 'item.g2n_report_id']) }} as unique_key,
+        {{ dbt_utils.generate_surrogate_key(['item.contract_oid', 'item.g2n_report_id']) }} as unique_key,
         item.contract_id,
         item.contract_oid,
         item.g2n_report_id,
@@ -49,7 +58,7 @@ final as (
         pe.organization_id,
 
         -- Strings
-        term.name as employee_name,
+        term.employee_name,
         term.compensation_currency,
         pe.payroll_legal_entity_name,
         pe.payroll_legal_entity_country_code,
@@ -79,15 +88,13 @@ final as (
         item.updated_at
 
     from grouping_g2n_item as item
-        left join {{ ref('int_g2n_reports') }} as g2n
+        inner join {{ ref('int_g2n_reports') }} as g2n
             on item.g2n_report_id = g2n.g2n_report_id
-        left join {{ ref('int_employment_terms') }} as term --TODO: change to int_employment_terms_scd after adding currency to it
+        left join int_employment_term as term
             on item.contract_id = term.contract_id
         left join {{ ref('int_payroll_events') }} as pe
             on g2n.payroll_event_external_id = pe.payroll_event_id
-    where
-        g2n.order_g2n_per_payroll_cycle = 1
-        and term.is_active_employment_term = true
+    where g2n.order_g2n_per_payroll_cycle = 1
 )
 
 select *

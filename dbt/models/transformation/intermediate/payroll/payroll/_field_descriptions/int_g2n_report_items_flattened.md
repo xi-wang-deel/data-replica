@@ -154,3 +154,7 @@ One of the employer contribution components, this one for social security. Can b
 {% docs int_g2n_report_items_flattened___health__wellness_allowance %}
 One of the health allowance components existent in G2N
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened__payroll_event_external_id %}
+Reference to payroll event models
+{% enddocs %}

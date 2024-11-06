@@ -2,13 +2,50 @@
 
 {{ config(
     materialized = 'table',
-    unique_key = 'employment_payroll_event_id',
+    unique_key = 'unique_key',
     database = env_var('SNOWFLAKE_ANALYTICS_DB'),
     schema = 'payroll',
     tags = ['hourly']
 ) }}
 
-with payslips as (
+with employment_payroll_events as (
+    select * from {{ ref('int_deel_employment_payroll_events_joined') }}
+),
+
+g2n_items as (
+    select * from {{ ref('int_g2n_items_grouped_by_contracts') }}
+),
+
+/* get distinct cycle and contracts to identify cases in G2N report but missing
+    in employment.employment_payroll_events source  */
+cycle_contracts_employment_payroll_events as (
+    select distinct
+        contract_oid,
+        payroll_event_id
+    from employment_payroll_events
+),
+
+/* contract and cycle in G2N report but missing in employment.employment_payroll_events source */
+g2n_minus_employment_payroll_events as (
+    select distinct
+        contract_oid,
+        payroll_event_external_id as payroll_event_id
+    from g2n_items
+    minus
+    select distinct
+        contract_oid,
+        payroll_event_id
+    from cycle_contracts_employment_payroll_events
+),
+
+/* all contracts and cycles will be the union of G2N and employment_payroll_events data  */
+all_contracts_in_cycle as (
+    select * from cycle_contracts_employment_payroll_events
+    union all
+    select * from g2n_minus_employment_payroll_events
+),
+
+payslips as (
     select
         payslip_id,
         payroll_package_id,
@@ -42,37 +79,24 @@ payout_requests as (
     qualify row_number() over (partition by payroll_event_id, contract_oid order by first_request_created_at desc) = 1
 ),
 
-g2n_items as (
-    select
-        contract_oid,
-        g2n_report_id,
-        base_salary,
-        gross_pay,
-        net_pay,
-        paid_through_deel,
-        not_paid_through_deel,
-        employer_cost,
-        funding_amount
-    from {{ ref('int_g2n_items_grouped_by_contracts') }}
-),
-
 final as (
     select
         -- IDs
+        {{ dbt_utils.generate_surrogate_key(['acc.contract_oid', 'acc.payroll_event_id']) }} as unique_key,
         /* employee / employment fields */
+        acc.contract_oid,
+        contracts.contract_id,
         epe.employment_payroll_event_id,
         epe.employment_id,
-        epe.contract_oid,
-        contracts.contract_id,
         contracts.worker_profile_id,
         contracts.worker_user_id,
         /* payroll cycle fields */
-        epe.payroll_event_id,
+        acc.payroll_event_id,
         /* client fields */
-        epe.payroll_legal_entity_id,
+        payrolls.payroll_legal_entity_id,
         payrolls.organization_id,
         /* G2N fields */
-        g2n.g2n_report_id,
+        g2n_items.g2n_report_id,
         /* payout request fields */
         pr.payout_request_id,
         pr.payout_package_id,
@@ -86,11 +110,11 @@ final as (
         contracts.contract_type_main,
         epe.employee_status,
         /* payroll cycle fields */
-        epe.payroll_cycle_reference,
-        epe.cycle_state,
-        epe.payroll_event_type,
-        epe.experience_type,
-        epe.cycle_action_state,
+        payrolls.payroll_cycle_reference,
+        payrolls.cycle_state,
+        payrolls.payroll_event_type,
+        payrolls.experience_type,
+        payrolls.cycle_action_state,
         payrolls.payroll_payment_method,
         /* client fields */
         org.name as organization_name,
@@ -138,9 +162,9 @@ final as (
         -- DATES
         /* employee / employment fields */
         /* payroll cycle fields */
-        epe.cycle_start_date,
-        epe.cycle_lock_at,
-        epe.cycle_end_date,
+        payrolls.cycle_start_date,
+        payrolls.cycle_lock_at,
+        payrolls.cycle_end_date,
         /* client fields */
         /* G2N fields */
         /* payout request fields */
@@ -159,34 +183,35 @@ final as (
         payslips.last_payslip_created_at,
         payslips.last_payslip_published_at
 
-    from {{ ref('int_deel_employment_payroll_events_joined') }} as epe
+    from all_contracts_in_cycle as acc
         inner join {{ ref('int_payroll_events') }} as payrolls
-            on epe.payroll_event_id = payrolls.payroll_event_id
+            on acc.payroll_event_id = payrolls.payroll_event_id
         inner join {{ ref('int_contracts') }} as contracts
-            on epe.contract_oid = contracts.contract_oid
+            on acc.contract_oid = contracts.contract_oid
         left join {{ ref('base_organization') }} as org
             on payrolls.organization_id = org.organization_id
-        left join {{ ref('int_g2n_reports') }} as g2n
+        left join employment_payroll_events as epe
             on
-                epe.payroll_event_id = g2n.payroll_event_external_id
-                and g2n.order_g2n_per_payroll_cycle = 1
+                acc.contract_oid = epe.contract_oid
+                and acc.payroll_event_id = epe.payroll_event_id
         left join g2n_items
             on
-                g2n.g2n_report_id = g2n_items.g2n_report_id
-                and epe.contract_oid = g2n_items.contract_oid
+                acc.contract_oid = g2n_items.contract_oid
+                and acc.payroll_event_id = g2n_items.payroll_event_external_id
+        left join {{ ref('int_g2n_reports') }} as g2n
+            on g2n_items.g2n_report_id = g2n.g2n_report_id
         left join {{ ref('int_deel_employees') }} as deel_contracts
             on contracts.worker_profile_id = deel_contracts.hris_profile_id
         left join payout_requests as pr
             on
-                epe.payroll_event_id = pr.payroll_event_id
-                and epe.contract_oid = pr.contract_oid
+                acc.payroll_event_id = pr.payroll_event_id
+                and acc.contract_oid = pr.contract_oid
         left join payslips
             on
-                epe.payroll_event_id = payslips.payroll_event_external_id
-                and epe.contract_oid = payslips.contract_oid
+                acc.payroll_event_id = payslips.payroll_event_external_id
+                and acc.contract_oid = payslips.contract_oid
     where
-        g2n.g2n_deleted_at is null
-        and pr.payout_request_deleted_at is null
+        pr.payout_request_deleted_at is null
         and deel_contracts.engage_org_profile_id is null --PK is null to remove deel employees
 )
 

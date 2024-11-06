@@ -10,12 +10,16 @@ models:
         The table contains data on gross to net (G2N) reports, payment requests, payslips and payroll cycle dimensions.
 
     columns:
-      - name: employment_payroll_event_id
+      - name: unique_key
         description: |
-          {{ doc("fact_payroll_processing__employment_payroll_event_id") }}
+          {{ doc("fact_payroll_processing__unique_key") }}
         data_tests:
           - not_null
           - unique
+
+      - name: employment_payroll_event_id
+        description: |
+          {{ doc("fact_payroll_processing__employment_payroll_event_id") }}
 
       - name: contract_id
         description: |

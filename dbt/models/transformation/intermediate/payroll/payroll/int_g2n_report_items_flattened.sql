@@ -241,6 +241,7 @@ final as (
         g2ni.g2n_report_item_id,
         g2ni.g2n_report_id,
         g2ni.contract_id,
+        g2n_report.payroll_event_external_id,
 
         -- Strings
         ctf.contract_oid,
