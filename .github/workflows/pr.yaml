@@ -213,9 +213,9 @@ jobs:
             chmod -R 755 .
             zip -r plugins.zip .
             cd -
-            aws s3 cp airflow/plugins/plugins.zip "${S3_PATH}plugins.zip"
-            aws s3 cp airflow/requirements.txt "${S3_PATH}requirements.txt"
-            aws s3 cp aws-mwaa-local-runner/docker/config/constraints.txt "${S3_PATH}dags/constraints.txt"
+            aws s3 cp "airflow/plugins/plugins.zip" "${S3_PATH}plugins.zip"
+            aws s3 cp "airflow/requirements.txt" "${S3_PATH}requirements.txt"
+            aws s3 cp "aws-mwaa-local-runner/docker/config/constraints.txt" "${S3_PATH}dags/constraints.txt"
           fi          
           echo "Sync Airflow Files Complete!"
           echo "Airflow restart needed? ${restart_airflow}"
