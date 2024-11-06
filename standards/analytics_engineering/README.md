@@ -28,7 +28,7 @@ See the above link for information about:
 * Seeds
 * Macros
 
-## [SQL Formatting](documents/formatting_and_validation.md)
+## [Formatting and Validation](documents/formatting_and_validation.md)
 Gain insights into the general principles and formatting standards adhered to in our dbt projects.
 * SQL Lint
 * SQL Formatting

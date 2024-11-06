@@ -203,13 +203,43 @@ from final
 * This helps with organization as well as troubleshooting
   * In the case that we have an error, we can swap CTE references and drill into the output of each piece of the code
 </details>
+  
+<details>
+<summary> Dynamic Column Definition </summary>
+
+* It can be useful to leverage set values in dbt to dynamically create columns and avoid rewriting transformations multiple times. 
+  * When we utilize this approach, we need to define all columns in the `final` CTE, without relying on dynamic column creation.
+* Ensure that each column in the `final` CTE has a clear and explicit definition, so that downstream dependencies remain stable and predictable.
+* An explicit column definition approach helps prevent issues from upstream changes that may not be reflected in dynamically generated columns.
+
+❌ An example use case to AVOID:
+```
+...
+),
+
+final as (
+    select
+        process_id,
+        {% for status in status_values %}
+            min(case when status = '{{ status }}' then created_at end) as {{ status | lower }}_first_timestamp,
+            max(case when status = '{{ status }}' then created_at end) as {{ status | lower }}_last_timestamp
+        {% if not loop.last %},{% endif %}
+        {% endfor %}
+    from events
+    group by 1
+)
+
+select * from final
+```
+</details>
 
 <details>
 <summary> Utilize Jinja for all model references </summary>
 
 - Avoid hardcoded table, schema, and database names by using ref() and source() functions in Jinja.
 - This ensures flexibility across environments (dev, staging, prod) and allows dbt to properly track dependencies, optimize build order, and generate accurate documentation.
-- Wrapping your references in Jinja improves maintainability and reduces the risk of errors when models or tables change.</details>
+- Wrapping your references in Jinja improves maintainability and reduces the risk of errors when models or tables change.
+</details>
 
 <details>
 <summary> Commenting </summary>
