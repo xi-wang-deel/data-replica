@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_ops/base/dim_country_assignments.view.lkml"
+include: "../base/dim_country_assignments.view.lkml"
 view: +dim_country_assignments {
 
 ##################

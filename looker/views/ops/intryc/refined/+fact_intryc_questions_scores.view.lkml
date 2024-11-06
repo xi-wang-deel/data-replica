@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_ops/intryc/base/fact_intryc_questions_scores.view.lkml"
+include: "../base/fact_intryc_questions_scores.view.lkml"
 
 view: +fact_intryc_questions_scores {
   ##################

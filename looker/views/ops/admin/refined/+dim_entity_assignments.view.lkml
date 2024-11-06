@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_ops/base/dim_entity_assignments.view.lkml"
+include: "../base/dim_entity_assignments.view.lkml"
 view: +dim_entity_assignments {
 
 ##################

@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_ops/base/fact_ops_agent_activity_daily.view.lkml"
+include: "../base/fact_ops_agent_activity_daily.view.lkml"
 view: +fact_ops_agent_activity_daily {
 
 ##################

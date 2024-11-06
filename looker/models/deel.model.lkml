@@ -78,8 +78,8 @@ include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
 include: "../views/dbt_marketing/base/salesforce_users.view.lkml"
 
 
-include: "../views/dbt_ops/*/*dim_country_assignments.view.lkml"
-include: "../views/dbt_ops/*/*dim_entity_assignments.view.lkml"
+include: "../views/ops/admin/*/*dim_country_assignments.view.lkml"
+include: "../views/ops/admin/*/*dim_entity_assignments.view.lkml"
 
 
 include: "../views/dbt_payments/*/*client_balance_transactions.view.lkml"

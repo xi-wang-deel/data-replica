@@ -1,0 +1,74 @@
+connection: "snowflake_analytics"
+
+
+# Source schema includes
+
+include: "/looker/views/ops/admin/*/*.view.lkml"
+
+# Specific other schemas includes, order alphabetically
+
+include: "/looker/views/dbt_payroll/payroll/*/*derived_contracts_per_prm_by_entity.view.lkml"
+include: "/looker/views/dbt_payroll/payroll/*/*dim_payroll_entities.view.lkml"
+
+
+include: "/looker/views/dbt_product/fact_admin_tags.view.lkml"
+
+################
+#---EXPLORES---#
+################
+
+explore: dim_country_assignments {
+  label: "Country Teams Table"
+  view_label: "» Country Assignments"
+}
+
+explore: dim_entity_assignments {
+  label: "Payroll Entity Assignments"
+  view_label: "» Entity Assignments"
+
+  join: contracts_per_prm {
+    from: derived_contracts_per_prm_by_entity
+    view_label: "Contracts per PRM"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_entity_assignments.legal_entity_id} = ${contracts_per_prm.payroll_legal_entity_id} ;;
+  }
+
+  join: dim_payroll_entities {
+    view_label: "Payroll Entity details"
+    type: full_outer
+    relationship: many_to_one
+    sql_on: ${dim_entity_assignments.legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id} ;;
+  }
+
+  join:  admin_tags {
+    from: fact_admin_tags
+    view_label: "Organization Tag"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${dim_payroll_entities.organization_id} = ${admin_tags.organization_id}  ;;
+  }
+}
+
+
+# VALUE FORMATS
+
+named_value_format: currency_value_format {
+  value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
+}
+
+named_value_format: duration_seconds {
+  value_format: "0 \" sec\""
+}
+
+named_value_format: duration_minutes {
+  value_format: "0.0 \" min\""
+}
+
+named_value_format: duration_hours {
+  value_format: "0.0 \" h\""
+}
+
+named_value_format: duration_days {
+  value_format: "0.0 \" d\""
+}
