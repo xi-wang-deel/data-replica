@@ -164,11 +164,18 @@ CONFIG = [
     },
     {
         "table_name": f"{os.getenv('SNOWFLAKE_RAW_DB')}.hofy_s3.mtr_organization_new_user_equip_rate_per_month",
-        "s3_key": "mtr_organization_new_user_equip_rate_per_month/mtr_organization_new_user_equip_rate_per_month.json.gz",
+        "s3_key": (
+            "mtr_organization_new_user_equip_rate_per_month/"
+            + "mtr_organization_new_user_equip_rate_per_month.json.gz"
+        ),
     },
     {
         "table_name": f"{os.getenv('SNOWFLAKE_RAW_DB')}.hofy_s3.mtr_organization_service_uptake_by_month",
         "s3_key": "mtr_organization_service_uptake_by_month/mtr_organization_service_uptake_by_month.json.gz",
+    },
+    {
+        "table_name": f"{os.getenv('SNOWFLAKE_RAW_DB')}.hofy_s3.int_users",
+        "s3_key": "int_users/int_users.json.gz",
     },
 ]
 
