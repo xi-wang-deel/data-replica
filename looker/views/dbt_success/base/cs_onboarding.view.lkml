@@ -311,16 +311,30 @@
     description: "Date when success plan was closed"
   }
 
-  dimension: current_expected_go_live_date {
+  dimension_group: current_expected_go_live {
     group_label: "Success Plan Dates"
-    type: date
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.actual_go_live_date ;;
     description: "Actual go live date of success plan"
   }
 
-  dimension: initial_expected_go_live_date {
+  dimension_group: initial_expected_go_live {
     group_label: "Success Plan Dates"
-    type: date
+    type: time
+    timeframes: [
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
     sql: ${TABLE}.planned_go_live_date ;;
     description: "Planned go live date of success plan"
   }
