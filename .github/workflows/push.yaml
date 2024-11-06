@@ -26,7 +26,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.10.8
+          python-version: 3.11.7
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/get-secrets
 
@@ -195,16 +195,35 @@ jobs:
           fi
 
       - name: copy airflow files
+        env:
+          CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
         run: |
-          sudo apt update -y
-          sudo apt install zip -y
-          cd airflow/plugins
-          chmod -R 755 .
-          zip -r plugins.zip .
-          cd -
-          aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow/requirements.txt"
-          aws s3 cp "airflow/startup.sh" "s3://deel-data/airflow/startup.sh"
-          aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow/plugins.zip"
+          zip_plugins="False"
+          for file in $CHANGED_FILES; do                      
+              if [[ "$file" == airflow/* ]]; then
+                if [[ "$file" == airflow/startup.sh ]]; then
+                  aws s3 cp "airflow/startup.sh" "s3://deel-data/airflow/startup.sh"
+                fi
+                if [[ "$file" == airflow/requirements.txt ]] || [[ "$file" == airflow/plugins/* ]]; then
+                  zip_plugins="True"
+                fi
+          done
+          if [[ "$zip_plugins" == "True" ]]; then
+            pip3 download -r "airflow/requirements.txt" -d "airflow/plugins"
+            sed -i '1d' airflow/requirements.txt
+            sed -i '1i--find-links /usr/local/airflow/plugins' airflow/requirements.txt
+            sed -i '1i--no-index' airflow/requirements.txt
+            sed -i '1i--constraint "/usr/local/airflow/dags/constraints.txt"' airflow/requirements.txt
+            sudo apt update -y
+            sudo apt install zip -y
+            cd airflow/plugins
+            chmod -R 755 .
+            zip -r plugins.zip .
+            cd -
+            aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow/requirements.txt"
+            aws s3 cp aws-mwaa-local-runner/docker/config/constraints.txt "$s3://deel-data/airflow/dags/constraints.txt"
+            aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow/plugins.zip"
+          fi
 
       - name: dbt clean
         run: |

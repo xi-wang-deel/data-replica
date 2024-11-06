@@ -1,8 +1,19 @@
-airflow-provider-fivetran-async==2.0.0
-apache-airflow-providers-snowflake==5.2.1
-apache-airflow-providers-slack==8.5.1
-apache-airflow-providers-amazon==8.16.0
-python-dotenv==1.0.0
-nltk==3.8.1
-slack_bolt==1.20.1
-beautifulsoup4==4.12.2
+--constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.8.1/constraints-3.11.txt"
+
+airflow-provider-fivetran-async
+apache-airflow-providers-slack
+apache-airflow-providers-snowflake
+apache-airflow-providers-amazon
+python-dotenv
+slack_bolt
+beautifulsoup4
+cron-descriptor
+looker-sdk
+networkx
+nltk
+paramiko
+pydantic
+PyGithub
+sentry-sdk
+snowflake-connector-python
+snowflake-connector-python[pandas]
