@@ -12,7 +12,7 @@ AR,ARG,Argentina,Argentina,32,Argentine Republic,,AMS,LATAM NON-BRAZIL,TRUE,Arge
 AM,ARM,Armenia,Armenia,51,Republic of Armenia,,EMEA,ROEMEA,TRUE,Armenian Dram,AMD,51,Medium,T3,armenia,FALSE,EME,Western Asia,T4
 AW,ABW,Aruba,Aruba,533,,,AMS,LATAM NON-BRAZIL,TRUE,Aruban Guilder,AWG,533,Low,T3,aruba,FALSE,AMERICAS,Caribbean,X - None
 AU,AUS,Australia,Australia,36,,,APAC,ANZ,TRUE,Australian Dollar,AUD,36,Low,T1,australia,FALSE,APAC,Australia and New Zealand,T1
-AT,AUT,Austria,Austria,40,Republic of Austria,,EMEA,DACH,TRUE,Euro,EUR,978,Low,T2,austria,TRUE,EME,Western Europe,T2
+AT,AUT,Austria,Austria,40,Republic of Austria,,EMEA,DACH,TRUE,Euro,EUR,978,Low,T1,austria,TRUE,EME,Western Europe,T1
 AZ,AZE,Azerbaijan,Azerbaijan,31,Republic of Azerbaijan,,EMEA,ROEMEA,TRUE,Azerbaijanian Manat,AZM,31,Medium,T3,azerbaijan,FALSE,EME,Western Asia,T4
 BS,BHS,Bahamas,Bahamas,44,Commonwealth of the Bahamas,,AMS,LATAM NON-BRAZIL,TRUE,Bahamian Dollar,BSD,44,High,T3,bahamas,FALSE,AMERICAS,Caribbean,X - None
 BH,BHR,Bahrain,Bahrain,48,Kingdom of Bahrain,,EMEA,MENA,TRUE,Bahraini Dinar,BHD,48,Low,T5,bahrain,FALSE,GCC+,Western Asia,T4
