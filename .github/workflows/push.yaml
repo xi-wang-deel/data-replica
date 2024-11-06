@@ -207,6 +207,7 @@ jobs:
                 if [[ "$file" == airflow/requirements.txt ]] || [[ "$file" == airflow/plugins/* ]]; then
                   zip_plugins="True"
                 fi
+              fi
           done
           if [[ "$zip_plugins" == "True" ]]; then
             pip3 download -r "airflow/requirements.txt" -d "airflow/plugins"
