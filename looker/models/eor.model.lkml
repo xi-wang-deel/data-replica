@@ -47,7 +47,7 @@ include: "../views/dbt_postgres_rds/fact_payment_cycle.view.lkml"
 
 include: "../views/dbt_revenue/fact_eor_benefit_revenues.view.lkml"
 
-include: "../views/dbt_simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
+include: "/looker/views/ops/simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
 
 include: "../views/dbt_treasury/*/*fact_treasury_reconciliations.view.lkml"
 

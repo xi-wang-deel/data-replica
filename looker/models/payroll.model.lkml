@@ -55,7 +55,7 @@ include: "../views/reporting/rpt_pcc_by_payroll_cycle.view.lkml"
 include: "../views/reporting/rpt_pcc_by_payroll_cycle.view.lkml"
 include: "../views/reporting/derived_payroll_quality_by_cycle_v2.view.lkml"
 
-include: "../views/dbt_simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
+include: "/looker/views/ops/simplesat/*/*simplesat_hrx_nps_surveys.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 

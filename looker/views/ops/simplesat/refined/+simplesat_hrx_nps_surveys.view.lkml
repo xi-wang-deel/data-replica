@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_simplesat/base/simplesat_hrx_nps_surveys.view.lkml"
+include: "../base/simplesat_hrx_nps_surveys.view.lkml"
 
 
 view: +simplesat_hrx_nps_surveys {

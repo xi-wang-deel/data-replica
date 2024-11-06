@@ -2,21 +2,21 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_simplesat/*/*.view.lkml"
+include: "/looker/views/ops/simplesat/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
+include: "/looker/views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
 
-include: "../views/dbt_contracts/*/*dim_contracts.view.lkml"
+include: "/looker/views/dbt_contracts/*/*dim_contracts.view.lkml"
 
-include: "../views/dbt_jira/*/*fact_jira_issues.view.lkml"
+include: "/looker/views/dbt_jira/*/*fact_jira_issues.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "/looker/views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
 
-include: "../views/dbt_sales/customer_success_manager.view.lkml"
+include: "/looker/views/dbt_sales/customer_success_manager.view.lkml"
 
-include: "../views/dbt_zendesk/*/*tickets.view.lkml"
+include: "/looker/views/dbt_zendesk/*/*tickets.view.lkml"
 
 
 
