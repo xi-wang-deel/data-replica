@@ -43,7 +43,7 @@ These tables are crucial for modeling metrics over time, tracking feature usage,
 **Purpose:** These tables create a single source of truth for all product usage at the organization level. The goal is to standardize product usage reporting across several grains (entity, contract, profile, etc.) that all roll up to the organization. These tables are designed in a long format, meaning each row represents one metric for one day for one organization.
 
 **Examples:**
-* `int_organization_product_features_usage_daily`
+* `int_organization_product_usage_daily`
 * `int_contract_features_daily` 
 * `int_profile_features_daily` 
 * `int_entity_features_daily` 

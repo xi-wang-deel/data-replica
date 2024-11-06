@@ -1,4 +1,4 @@
--- fact_organization_product_features_usage_daily.sql
+-- fact_organization_product_usage_daily.sql
 
 {{
   config(
@@ -24,7 +24,7 @@ with final as (
         output_metric,
         adoption_status,
         is_adopted
-    from {{ ref('int_organization_product_features_usage_daily') }}
+    from {{ ref('int_organization_product_usage_daily') }}
 )
 
 select *
