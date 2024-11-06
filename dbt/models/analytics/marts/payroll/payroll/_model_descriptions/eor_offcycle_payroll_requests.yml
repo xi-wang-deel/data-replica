@@ -159,3 +159,11 @@ models:
       - name: updated_at
         description: |
           {{ doc("eor_offcycle_payroll_requests__updated_at") }}
+
+      - name: hours_payroll_processing
+        description: |
+          {{ doc("eor_offcycle_payroll_requests__hours_payroll_processing") }}
+
+      - name: first_request_created_at
+        description: |
+          {{ doc("int_payout_requests_enriched__first_request_created_at") }}

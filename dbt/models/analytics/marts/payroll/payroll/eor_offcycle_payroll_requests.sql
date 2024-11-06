@@ -43,6 +43,12 @@ termination_end_date as (
     where status != 'CANCELLED'
 ),
 
+payout_requests as (
+    select * from {{ ref('int_payout_requests_enriched') }}
+    where payout_request_deleted_at is null
+    qualify row_number() over (partition by payroll_event_id, contract_oid order by first_request_created_at desc) = 1
+),
+
 final as (
     select
         -- IDs
@@ -83,6 +89,7 @@ final as (
             {{ datediff_hours_excluding_weekends('payment_request.request_created_at', 'current_timestamp()') }},
             {{ datediff_hours_excluding_weekends('payment_request.request_created_at', 'payment_request.request_completed_at') }}
         ) as hours_open_payment,
+        {{ datediff_hours_excluding_weekends('odp.created_at', 'pr.first_request_created_at') }} as hours_payroll_processing,
 
         -- Booleans
         odp.is_active,
@@ -108,7 +115,8 @@ final as (
         payment_request.request_completed_at as payment_completed_at,
         odp.last_payout_request_deleted_at,
         ted.created_at as termination_requested_at,
-        ted.end_date::timestamp_ntz as termination_completed_end_date
+        ted.end_date::timestamp_ntz as termination_completed_end_date,
+        pr.first_request_created_at
 
     from {{ ref('int_on_demand_payroll') }} as odp
         left join offcycle_payroll_events
@@ -121,6 +129,10 @@ final as (
                 and odp.payroll_event_id = payment_request.payroll_event_id
         left join termination_end_date as ted
             on odp.eor_contract_id = ted.eor_contract_id
+        left join payout_requests as pr
+            on
+                odp.payroll_event_id = pr.payroll_event_id
+                and odp.contract_oid = pr.contract_oid
 )
 
 select *

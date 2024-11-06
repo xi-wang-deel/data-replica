@@ -54,6 +54,10 @@ Hours, excluding weekends, between the ODP is submitted and the payroll cycle is
 Hours, excluding weekends, between the ODP is submitted and the payment request is completed
 {% enddocs %}
 
+{% docs eor_offcycle_payroll_requests__hours_payroll_processing %}
+Hours, excluding weekends, between the ODP creation time and the payout request creation time
+{% enddocs %}
+
 {% docs eor_offcycle_payroll_requests__is_active %}
 Define if the ODP is active or already finished
 {% enddocs %}
