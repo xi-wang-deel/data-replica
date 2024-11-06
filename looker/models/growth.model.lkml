@@ -124,6 +124,22 @@ explore: new_business_attribution {
   }
 }
 
+explore: acquisition_marketing_performance_product_daily {
+  label: "Acquisition Marketing Performance"
+  view_label: "Acquisition Marketing Performance - by Date / Sub-Region / Segment / Product"
+  join: acquisition_marketing_performance_daily {
+    relationship: many_to_one
+    sql_on: ${acquisition_marketing_performance_product_daily.marketing_program} = ${acquisition_marketing_performance_daily.marketing_program}
+      and ${acquisition_marketing_performance_product_daily.marketing_team} = ${acquisition_marketing_performance_daily.marketing_team}
+      and ${acquisition_marketing_performance_product_daily.reporting_date} = ${acquisition_marketing_performance_daily.reporting_date}
+      and ${acquisition_marketing_performance_product_daily.utm_campaign} = ${acquisition_marketing_performance_daily.utm_campaign}
+      and ${acquisition_marketing_performance_product_daily.iso_country_code_2} = ${acquisition_marketing_performance_daily.iso_country_code_2}
+      and ${acquisition_marketing_performance_product_daily.sub_region} = ${acquisition_marketing_performance_daily.sub_region}
+      and ${acquisition_marketing_performance_product_daily.segment} = ${acquisition_marketing_performance_daily.segment};;
+  }
+}
+
+
 explore: inbound_leads {
   join: lead_country {
     type: left_outer
