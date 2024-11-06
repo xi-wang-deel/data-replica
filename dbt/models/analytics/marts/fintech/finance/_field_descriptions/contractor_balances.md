@@ -121,10 +121,6 @@ boolean to check if amount is consistent.
 It can compare amounts for: margin models, deel cards (TMS amount), and deel advance.
 {% enddocs %}
 
-{% docs fintech_margin_refund_payin__is_deel_internal %}
-boolean to check if invoice organization_id is from deel (organization_id in (5230, 72564, 3536))
-{% enddocs %}
-
 {% docs contractor_balances__created_at %}
 Timestamp when the transaction was created
 {% enddocs %}

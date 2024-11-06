@@ -23,7 +23,7 @@ with pool as (
 
     from {{ ref('int_treasury_transactions') }} as t
         left join {{ ref('int_treasury_reconciliations') }} as r
-            on r.reconciliation_id = t.reconciliation_id
+            on t.reconciliation_id = r.reconciliation_id
         left join {{ ref('base_invoices') }} as i
             on r.deel_platform_id = i.invoice_id
         left join {{ ref('int_treasury_account') }} as a
@@ -67,6 +67,7 @@ final as (
     from pool as ins
         left join pool as outs
             on
+                /* change join to receiver and sender */
                 ins.invoice_id = outs.invoice_id
                 and ins.currency = outs.currency
     where

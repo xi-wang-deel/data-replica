@@ -1,0 +1,255 @@
+-- int_fintech_refund_payin
+
+{{
+  config(
+    materialized = 'table',
+    schema = 'fintech',
+    tags = ['hourly']
+  )
+}}
+
+with base_invoices as (
+    select
+        *,
+        profile_id as client_profile_id
+    from {{ ref('int_refund_statements') }}
+    where
+        status = 'paid'
+),
+
+int_child_invoices as (
+    select
+        *,
+        root_invoice_id as parent_invoice_id
+    from {{ ref('int_child_invoices') }}
+),
+
+payin_revenues as (
+    select
+        coalesce(bi.parent_invoice_id, fr.invoice_id) as parent_invoice_id,
+        sum(iff(fr.revenue_stream_id = 16, fr.revenue_in_local_currency, 0)) as fx_payin_spread,
+        sum(iff(fr.revenue_stream_id = 16, fr.revenue_in_usd, 0)) as fx_payin_spread_usd,
+        sum(iff(fr.revenue_category = 'Fintech invoice', fr.revenue_in_local_currency, 0)) as fintech_revenue,
+        sum(iff(fr.revenue_category = 'Fintech invoice', fr.revenue_in_usd, 0)) as fintech_revenue_usd
+    from {{ ref('fact_revenues_base') }} as fr
+        left join int_child_invoices as bi
+            on fr.invoice_id = bi.invoice_id
+    where fr.revenue_category = 'Fintech invoice' or fr.revenue_stream_id in (5, 29)
+    group by all
+),
+
+base_refund as (
+    select
+        ft.item_id as invoice_id,
+        ft.transaction_type,
+        ft.transaction_id,
+        w.payment_method,
+        w.settlement_amount,
+        round(w.settlement_amount / w.conversion_rate, 2) as settlement_amount_usd,
+        w.withdrawal_id,
+        w.withdrawal_amount_usd,
+        w.transaction_amount
+
+    from {{ ref('int_transactions') }} as ft
+        left join {{ ref('fact_withdrawals') }} as w
+            on w.transaction_id::string = ft.transaction_id::string
+    where
+        w.purpose in ('client_refund')
+),
+
+tms_base as (
+    select
+        r.deel_platform_id,
+        r.deel_platform_type,
+        sum(iff(t.direction = 'INCOMING', t.amount, 0)) as base_tms_cashin,
+        sum(iff(t.direction = 'INCOMING', t.usd_amount, 0)) as base_tms_cashin_usd,
+        sum(iff(t.direction = 'OUTGOING', t.amount * -1, 0)) as base_tms_cashout,
+        sum(iff(t.direction = 'OUTGOING', t.usd_amount * -1, 0)) as base_tms_cashout_usd,
+        sum(iff(t.direction = 'INCOMING', t.amount, t.amount * -1)) as base_net_tms_cashout,
+        sum(iff(t.direction = 'INCOMING', t.usd_amount, t.usd_amount * -1)) as base_net_tms_cashout_usd,
+        sum(t.fee) as base_total_fees,
+        array_agg(distinct t.financial_account_id)[0] as financial_account_id,
+        array_agg(distinct t.financial_transaction_id)[0] as financial_transaction_id,
+        array_agg(distinct r.netsuite_journal_entry_id)[0] as netsuite_journal_entry_id,
+        array_agg(distinct t.provider)[0]::string as provider,
+        array_agg(distinct a.name)[0]::string as name,
+        array_agg(distinct a.currency_code)[0]::string as currency_code,
+        array_agg(distinct t.reconciliation_id)[0] as reconciliation_id,
+        count(r.reconciliation_id) as count_reconciliations,
+        sum(iff(t.direction = 'INCOMING', 1, 0)) > 0 as has_incoming_transaction
+
+    from {{ ref('int_treasury_transactions') }} as t
+        left join {{ ref('int_treasury_reconciliations') }} as r
+            on t.reconciliation_id = r.reconciliation_id
+        left join {{ ref('int_treasury_account') }} as a
+            on t.financial_account_id = a.financial_account_id
+    where
+        r.deel_platform_type in ('Withdrawal', 'ClientRefund')
+    group by all
+),
+
+base_client_balance_transactions as (
+    select
+        item_id as invoice_id,
+        sum(iff(type = 'DEPOSIT_REFUND', amount_usd, 0)) as invoice_deposit_refund_from_client_balance_usd,
+        sum(iff(type = 'DEPOSIT_REFUND', amount, 0)) as invoice_deposit_refund_from_client_balance,
+        sum(iff(type = 'REFUND', amount_usd, 0)) as invoice_refund_from_client_balance_usd,
+        sum(iff(type = 'REFUND', amount, 0)) as invoice_refund_from_client_balance,
+        sum(iff(type = 'MANUAL_ADJUSTMENT', amount_usd, 0)) as invoice_ajustment_from_client_balance_usd,
+        sum(iff(type = 'MANUAL_ADJUSTMENT', amount, 0)) as invoice_ajustment_from_client_balance
+
+    from {{ ref('int_client_balance_transactions') }}
+    where
+        type in ('DEPOSIT_REFUND', 'REFUND', 'MANUAL_ADJUSTMENT')
+        and cancelled_at is null
+    group by all
+),
+
+base_invoices_refunds as (
+    select
+        i.invoice_id,
+        i.invoice_oid,
+        i.client_profile_id,
+        i.organization_id,
+        i.payment_method,
+        i.status,
+        i.type,
+        i.currency,
+        i.payment_currency,
+        i.amount,
+        i.amount_usd,
+        i.payment_amount,
+        i.payment_amount_usd,
+        i.deel_fee,
+        i.deel_fee * (i.payment_amount_usd / i.payment_amount) as deel_fee_usd,
+        i.fee,
+        i.fee * (i.payment_amount_usd / i.payment_amount) as fee_usd,
+        i.is_parent_invoice,
+        i.issued_at,
+        i.paid_at,
+        i._fivetran_synced,
+        coalesce(bc.invoice_deposit_refund_from_client_balance_usd, 0) as deposit_refund_from_client_balance_usd,
+        coalesce(bc.invoice_deposit_refund_from_client_balance, 0) as deposit_refund_from_client_balance,
+        coalesce(bc.invoice_refund_from_client_balance_usd, 0) as refund_from_client_balance_usd,
+        coalesce(bc.invoice_refund_from_client_balance, 0) as refund_from_client_balance,
+        coalesce(bc.invoice_ajustment_from_client_balance_usd, 0) as ajustment_from_client_balance_usd,
+        coalesce(bc.invoice_ajustment_from_client_balance, 0) as ajustment_from_client_balance,
+        i.payment_amount
+        + (deposit_refund_from_client_balance + refund_from_client_balance + ajustment_from_client_balance) as net_payment_amount,
+        i.payment_amount_usd
+        + (deposit_refund_from_client_balance_usd + refund_from_client_balance_usd + ajustment_from_client_balance_usd) as net_payment_amount_usd,
+        bc.invoice_id is not null as is_client_balance_transaction
+
+    from base_invoices as i
+        left join base_client_balance_transactions as bc
+            on i.invoice_id::text = bc.invoice_id::text
+),
+
+final as (
+    select
+    -- IDs
+        {{ dbt_utils.generate_surrogate_key(['i.invoice_id','i.organization_id','tms_withdrawal.financial_account_id',
+                                    'tms_withdrawal.reconciliation_id', 'tms_withdrawal.deel_platform_type']) }} as payin_refund_id,
+        i.invoice_id,
+        i.invoice_oid,
+        i.client_profile_id,
+        i.organization_id,
+        coalesce(tms_withdrawal.financial_transaction_id, tms_client_refund.financial_transaction_id) as financial_account_id,
+        coalesce(tms_withdrawal.financial_transaction_id, tms_client_refund.financial_transaction_id) as financial_transaction_id,
+        coalesce(tms_withdrawal.netsuite_journal_entry_id, tms_client_refund.netsuite_journal_entry_id) as netsuite_journal_entry_id,
+        coalesce(tms_withdrawal.reconciliation_id, tms_client_refund.reconciliation_id) as reconciliation_id,
+        rf.withdrawal_id,
+        rf.transaction_id,
+        -- Strings
+        coalesce(tms_withdrawal.deel_platform_type, tms_client_refund.deel_platform_type) as deel_platform_type,
+        i.payment_method,
+        i.status,
+        i.type,
+        i.currency,
+        i.payment_currency,
+        coalesce(tms_withdrawal.name, tms_client_refund.name) as name,
+        coalesce(tms_withdrawal.provider, tms_client_refund.provider) as provider,
+        coalesce(tms_withdrawal.currency_code, tms_client_refund.currency_code) as account_currency,
+        rf.transaction_type,
+        case
+            when i.is_client_balance_transaction then 'client_balance'
+            when tms_withdrawal.deel_platform_type = 'Withdrawal' then 'direct_refund'
+            when tms_client_refund.deel_platform_type = 'ClientRefund' then 'direct_refund_no_withdrawal'
+        end as refund_source,
+        -- Numerics
+        coalesce(
+            tms_withdrawal.base_net_tms_cashout_usd / nullif(tms_withdrawal.base_net_tms_cashout, 0),
+            tms_client_refund.base_net_tms_cashout_usd / nullif(tms_client_refund.base_net_tms_cashout, 0),
+            i.payment_amount_usd / i.payment_amount
+        ) as tms_fx_rate,
+        rf.settlement_amount,
+        rf.settlement_amount_usd,
+        i.amount,
+        i.amount_usd,
+        i.payment_amount,
+        i.payment_amount_usd,
+        i.fee,
+        i.fee_usd,
+        coalesce(r.fx_payin_spread, 0) as fx_payin_spread,
+        coalesce(r.fx_payin_spread_usd, 0) as fx_payin_spread_usd,
+        coalesce(r.fintech_revenue, 0) + coalesce(i.fee, 0) as fintech_revenue,
+        coalesce(r.fintech_revenue_usd, 0) + coalesce(i.fee_usd, 0) as fintech_revenue_usd,
+        round((i.payment_amount - i.amount - i.fee - coalesce(r.fintech_revenue, 0)), 2) as fintech_revenue_reconciliation,
+        round((i.payment_amount_usd - i.amount_usd - i.fee_usd - coalesce(r.fintech_revenue_usd, 0)), 2)
+            as fintech_revenue_reconciliation_usd,
+        i.deposit_refund_from_client_balance_usd,
+        i.deposit_refund_from_client_balance,
+        i.refund_from_client_balance_usd,
+        i.refund_from_client_balance,
+        i.ajustment_from_client_balance_usd,
+        i.ajustment_from_client_balance,
+        i.net_payment_amount,
+        i.net_payment_amount_usd,
+        coalesce(tms_withdrawal.base_total_fees, tms_client_refund.base_total_fees) as total_fees,
+        coalesce(tms_withdrawal.base_total_fees, tms_client_refund.base_total_fees) * coalesce(tms_fx_rate, 0) as total_fees_usd,
+        coalesce(tms_withdrawal.base_tms_cashin, tms_client_refund.base_tms_cashin) as tms_cashin,
+        coalesce(tms_withdrawal.base_tms_cashin_usd, tms_client_refund.base_tms_cashin_usd) as tms_cashin_usd,
+        coalesce(tms_withdrawal.base_tms_cashout, tms_client_refund.base_tms_cashout) as tms_cashout,
+        coalesce(tms_withdrawal.base_tms_cashout_usd, tms_client_refund.base_tms_cashout_usd) as tms_cashout_usd,
+        coalesce(tms_withdrawal.base_net_tms_cashout, tms_client_refund.base_net_tms_cashout) as net_tms_cashout,
+        coalesce(tms_withdrawal.base_net_tms_cashout_usd, tms_client_refund.base_net_tms_cashout_usd) as net_tms_cashout_usd,
+        coalesce(r.fintech_revenue, 0) - coalesce(total_fees, 0) as fintech_margin,
+        coalesce(r.fintech_revenue_usd, 0)
+        - coalesce(total_fees, 0) * tms_fx_rate as fintech_margin_usd,
+        round(i.net_payment_amount - coalesce(net_tms_cashout, 0) - coalesce(total_fees, 0), 2) as fintech_cost_reconciliation,
+        round(i.net_payment_amount_usd - coalesce(net_tms_cashout_usd, 0) - coalesce(total_fees_usd, 0), 2) as fintech_cost_reconciliation_usd,
+
+        -- Booleans
+        iff(tms_withdrawal.financial_account_id is not null or tms_client_refund.financial_account_id is not null, true, false)
+            as is_paired_tms_transaction,
+        iff(account_currency = i.payment_currency, true, false) as is_currency_consistent,
+        coalesce(abs(i.payment_amount_usd + coalesce(rf.settlement_amount_usd, 0) - total_fees_usd) < 1, false) as is_amount_consistent,
+        coalesce(tms_withdrawal.has_incoming_transaction or tms_client_refund.has_incoming_transaction, false) as has_incoming_transaction,
+
+        -- Dates
+        i.issued_at,
+        i.paid_at,
+
+        -- Timestamps
+        i._fivetran_synced
+        -- Semi-structured data
+    from
+        base_invoices_refunds as i
+        left join base_refund as rf
+            on
+                rf.invoice_id::text = i.invoice_id::text
+                and rf.transaction_type = 'pay_out'
+        left join tms_base as tms_withdrawal
+            on
+                rf.withdrawal_id = tms_withdrawal.deel_platform_id
+                and tms_withdrawal.deel_platform_type = 'Withdrawal'
+        left join tms_base as tms_client_refund
+            on
+                i.invoice_id = tms_client_refund.deel_platform_id
+                and tms_client_refund.deel_platform_type = 'ClientRefund'
+        left join payin_revenues as r
+            on i.invoice_id = r.parent_invoice_id
+)
+
+select *
+from final

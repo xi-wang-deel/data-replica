@@ -18,7 +18,7 @@ models:
 
       - name: payment_method
         description: |
-          {{ doc("fintech_margin_payin__payment_method") }}
+          {{ doc("int_fintech_parent_invoices__payment_method") }}
 
       - name: provider
         description: |
@@ -26,11 +26,11 @@ models:
 
       - name: status
         description: |
-          {{ doc("fintech_margin_payin__status") }}
+          {{ doc("int_fintech_parent_invoices__status") }}
 
       - name: type
         description: |
-          {{ doc("fintech_margin_payin__type") }}
+          {{ doc("int_fintech_parent_invoices__type") }}
 
       - name: currency
         description: |
@@ -42,47 +42,47 @@ models:
 
       - name: amount
         description: |
-          {{ doc("fintech_margin_payin__amount") }}
+          {{ doc("int_fintech_parent_invoices__amount") }}
 
       - name: amount_usd
         description: |
-          {{ doc("fintech_margin_payin__amount_usd") }}
+          {{ doc("int_fintech_parent_invoices__amount_usd") }}
 
       - name: payment_amount
         description: |
-          {{ doc("fintech_margin_payin__payment_amount") }}
+          {{ doc("int_fintech_parent_invoices__payment_amount") }}
 
       - name: payment_amount_usd
         description: |
-          {{ doc("fintech_margin_payin__payment_amount_usd") }}
+          {{ doc("int_fintech_parent_invoices__payment_amount_usd") }}
 
       - name: fx_payin_spread_usd
         description: |
-          {{ doc("fintech_margin_payin__fx_payin_spread_usd") }}
+          {{ doc("int_fintech_parent_invoices__fx_payin_spread_usd") }}
 
       - name: payin_provider_fixed_revenue_usd
         description: |
-          {{ doc("fintech_margin_payin__payin_provider_fixed_revenue_usd") }}
+          {{ doc("int_fintech_parent_invoices__payin_provider_fixed_revenue_usd") }}
 
       - name: provider_variable_revenue_usd
         description: |
-          {{ doc("fintech_margin_payin__provider_variable_revenue_usd") }}
+          {{ doc("int_fintech_parent_invoices__provider_variable_revenue_usd") }}
 
       - name: payment_fees_revenue_usd
         description: |
-          {{ doc("fintech_margin_payin__payment_fees_revenue_usd") }}
+          {{ doc("int_fintech_parent_invoices__payment_fees_revenue_usd") }}
 
       - name: late_payment_fee_revenue_usd
         description: |
-          {{ doc("fintech_margin_payin__late_payment_fee_revenue_usd") }}
+          {{ doc("int_fintech_parent_invoices__late_payment_fee_revenue_usd") }}
 
       - name: shield_revenue_usd
         description: |
-          {{ doc("fintech_margin_payin__shield_revenue_usd") }}
+          {{ doc("int_fintech_parent_invoices__shield_revenue_usd") }}
 
       - name: fintech_revenue_usd
         description: |
-          {{ doc("fintech_margin_payin__fintech_revenue_usd") }}
+          {{ doc("int_fintech_parent_invoices__fintech_revenue_usd") }}
 
       - name: issued_at
         description: |
@@ -94,4 +94,4 @@ models:
 
       - name: _fivetran_synced
         description: |
-          {{ doc("fintech_margin_payin___fivetran_synced") }}
+          {{ doc("int_fintech_parent_invoices___fivetran_synced") }}
