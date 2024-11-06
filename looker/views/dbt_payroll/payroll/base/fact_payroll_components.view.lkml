@@ -55,6 +55,12 @@ view: fact_payroll_components {
     description: "Payroll component title"
   }
 
+  dimension: legal_entity_name {
+    type: string
+    sql: ${TABLE}.legal_entity_name ;;
+    description: "Legal entity name"
+  }
+
   dimension: payroll_treatment_description {
     type: string
     sql: ${TABLE}.payroll_treatment_description ;;
@@ -98,6 +104,7 @@ view: fact_payroll_components {
     type: count_distinct
     sql: ${payroll_legal_entity_id} ;;
     description: "Count distinct entities"
+    drill_fields: [ payroll_legal_entity_id, legal_entity_name, country_code]
   }
 
   measure: count_entities_payroll_components_in_progress {
@@ -105,7 +112,7 @@ view: fact_payroll_components {
     sql: ${payroll_legal_entity_id} ;;
     description: "Count distinct entities"
     filters: [entity_mapping_status: "in_progress"]
-    drill_fields: [payroll_legal_entity_id, payroll_component_id, payroll_component_title, payroll_component_created_date, entity_mapping_status]
+    drill_fields: [detail*]
 
   }
 
@@ -114,8 +121,20 @@ view: fact_payroll_components {
     sql: ${payroll_legal_entity_id} ;;
     description: "Count distinct entities"
     filters: [entity_mapping_status: "completed"]
-    drill_fields: [payroll_legal_entity_id, payroll_component_id, payroll_component_title, payroll_component_created_date, entity_mapping_status]
+    drill_fields: [detail*]
 
+  }
+
+  set: detail {
+    fields: [
+      payroll_legal_entity_id,
+      legal_entity_name,
+      country_code,
+      payroll_component_id,
+      payroll_component_title,
+      payroll_component_created_date,
+      entity_mapping_status
+    ]
   }
 
 #}

@@ -1844,4 +1844,13 @@ explore: fact_payroll_components {
   label: "Payroll Components"
   view_label: "» Payroll Components"
   description: "This explore stores the payroll components data on component granularity"
+
+  join:  fact_payroll_cycles{
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${fact_payroll_components.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
+    fields: [experience_type, has_embedded_payroll_enabled]
+
+  }
 }
