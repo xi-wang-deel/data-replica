@@ -82,8 +82,9 @@ monthly_spine as (
 
 monthly_spine_with_total as (
     select
-        *,
-        coalesce(committed_monthly_recurring_revenue, 0) + coalesce(committed_one_time_revenue, 0) as committed_revenue
+        * exclude (committed_monthly_recurring_revenue),
+        committed_monthly_recurring_revenue as committed_recurring_revenue, -- alias to simplify naming, since it is already a monthly grain
+        coalesce(committed_recurring_revenue, 0) + coalesce(committed_one_time_revenue, 0) as committed_revenue
     from monthly_spine
 ),
 
@@ -92,7 +93,7 @@ monthly_change as (
     -- will be joined back into the spine; separated because this only applies to entries with a reporting_month
     select
         unique_key,
-        {% for column in ["committed_monthly_recurring_revenue", "committed_one_time_revenue", "committed_revenue",
+        {% for column in ["committed_recurring_revenue", "committed_one_time_revenue", "committed_revenue",
                         "committed_primary_recurring_quantity", "committed_quantity"] %}
         coalesce({{ column }}, 0)
         - coalesce(

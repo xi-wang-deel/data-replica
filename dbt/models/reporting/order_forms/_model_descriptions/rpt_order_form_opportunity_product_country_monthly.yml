@@ -27,9 +27,9 @@ models:
         description: |
           {{ doc("rpt_order_form_line_items__organization_id") }}
 
-      - name: net_change_in_committed_monthly_recurring_revenue
+      - name: net_change_in_committed_recurring_revenue
         description: |
-          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_monthly_recurring_revenue") }}
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_recurring_revenue") }}
 
       - name: net_change_in_committed_one_time_revenue
         description: |
@@ -47,9 +47,9 @@ models:
         description: |
           {{ doc("rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_revenue") }}
 
-      - name: committed_monthly_recurring_revenue
+      - name: committed_recurring_revenue
         description: |
-          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_monthly_recurring_revenue") }}
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_recurring_revenue") }}
 
       - name: committed_one_time_revenue
         description: |

@@ -33,9 +33,9 @@ models:
         description: |
           {{ doc("rpt_order_form_line_items__primary_product_code") }}
 
-      - name: committed_monthly_recurring_revenue
+      - name: committed_recurring_revenue
         description: |
-          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_monthly_recurring_revenue") }}
+          {{ doc("rpt_order_form_opportunity_product_country_monthly__committed_recurring_revenue") }}
           
       - name: committed_one_time_revenue
         description: |

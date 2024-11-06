@@ -35,7 +35,7 @@ final as (
         li.product_year,
         li.primary_product_code,
         li.is_recurring,
-        li.committed_monthly_recurring_revenue,
+        li.committed_monthly_recurring_revenue as committed_recurring_revenue,
         li.committed_one_time_revenue,
         li.committed_monthly_recurring_revenue + li.committed_one_time_revenue as committed_revenue,
         li.quantity_type,

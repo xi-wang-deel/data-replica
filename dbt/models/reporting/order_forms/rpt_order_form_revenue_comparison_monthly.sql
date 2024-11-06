@@ -21,7 +21,7 @@ of_primary_products_rollup as (
         organization_id,
         organization_name,
         primary_product_code,
-        sum(committed_monthly_recurring_revenue) as committed_monthly_recurring_revenue,
+        sum(committed_recurring_revenue) as committed_recurring_revenue,
         sum(committed_one_time_revenue) as committed_one_time_revenue,
         sum(committed_revenue) as committed_revenue,
         sum(committed_primary_recurring_quantity) as committed_primary_recurring_quantity

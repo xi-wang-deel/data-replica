@@ -6,8 +6,8 @@ Organization ID is required in the key because Opportunities can be split betwee
 Primary Product Code is required because admin-only OFs do not have product codes.
 {% enddocs %}
 
-{% docs rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_monthly_recurring_revenue %}
-The net change between this month and the previous month in committed monthly recurring revenue.
+{% docs rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_recurring_revenue %}
+The net change between this month and the previous month in committed recurring revenue.
 {% enddocs %}
 
 {% docs rpt_order_form_opportunity_product_country_monthly__net_change_in_committed_one_time_revenue %}
@@ -26,7 +26,7 @@ The net change between this month and the previous month in committed quantity.
 The net change between this month and the previous month in committed revenue.
 {% enddocs %}
 
-{% docs rpt_order_form_opportunity_product_country_monthly__committed_monthly_recurring_revenue %}
+{% docs rpt_order_form_opportunity_product_country_monthly__committed_recurring_revenue %}
 Committed recurring revenue this month.
 {% enddocs %}
 
