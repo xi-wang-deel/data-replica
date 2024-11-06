@@ -10,7 +10,7 @@
 
 with max_reporting_date as (
     select max(reporting_date) as max_date
-    from {{ ref('int_organization_product_usage_daily') }}
+    from {{ ref('int_organization_product_features_usage_daily') }}
 ),
 
 organizations_with_api_integration as (
@@ -28,7 +28,7 @@ organizations_with_total_contracts as (
         organization_id,
         output_metric::int as total_active_contracts,
         is_adopted as has_active_contracts
-    from {{ ref('int_organization_product_usage_daily') }}
+    from {{ ref('int_organization_product_features_usage_daily') }}
     where
         true
         and reporting_date = (select max_date from max_reporting_date)
@@ -101,7 +101,7 @@ organizations_documents_engagement as (
         coalesce(opud.adoption_status, 'no_adoption') as documents_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_documents_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -118,7 +118,7 @@ organizations_background_check as (
         coalesce(opud.adoption_status, 'no_adoption') as background_check_usage_level,
         coalesce(opud.is_adopted, false) as has_background_check_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -136,7 +136,7 @@ organizations_contracts_travel_insurance as (
         coalesce(opud.adoption_status, 'no_adoption') as travel_insurance_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_travel_insurance_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -155,7 +155,7 @@ organizations_eor_expenses as (
         coalesce(opud.adoption_status, 'no_adoption') as expenses_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_expenses_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -173,7 +173,7 @@ organizations_equity_grants as (
         coalesce(opud.adoption_status, 'no_adoption') as equity_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_equity_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -191,7 +191,7 @@ organizations_deel_hr_time_off as (
         coalesce(opud.adoption_status, 'no_adoption') as time_off_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_time_off_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -209,7 +209,7 @@ organizations_deel_hr_custom_fields as (
         coalesce(opud.adoption_status, 'no_adoption') as custom_field_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_custom_field_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -228,7 +228,7 @@ organizations_eor_benefits as (
         coalesce(opud.adoption_status, 'no_adoption') as benefits_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_benefits_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -246,7 +246,7 @@ organizations_misclassification_assessment as (
         coalesce(opud.adoption_status, 'no_adoption') as misclassification_assessment_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_misclassification_assessment_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -264,7 +264,7 @@ organizations_deel_ai as (
         coalesce(opud.adoption_status, 'no_adoption') as deel_ai_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_deel_ai_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -280,7 +280,7 @@ organizations_peo_autopayroll as (
         coalesce(opud.adoption_status, 'no_adoption') as peo_autopayroll_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_peo_autopayroll_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -296,7 +296,7 @@ organizations_deel_hr_workflows as (
         coalesce(opud.adoption_status, 'no_adoption') as workflows_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_workflows_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -311,7 +311,7 @@ organizations_deel_hr_org_chart_relationships as (
         coalesce(opud.adoption_status, 'no_adoption') as org_chart_usage_level,
         coalesce(opud.is_adopted, false) as is_org_chart_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -327,7 +327,7 @@ organizations_deel_hr_setup as (
         coalesce(opud.adoption_status, 'no_adoption') as deel_hr_usage_level,
         coalesce(opud.is_adopted, false) as is_deel_hr_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -346,7 +346,7 @@ organizations_contracts_provided_equipment as (
         coalesce(opud.adoption_status, 'no_adoption') as equipment_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_equipment_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -365,7 +365,7 @@ organizations_client_payment_autopay as (
         coalesce(opud.adoption_status, 'no_adoption') as autopay_usage_level,
         coalesce(opud.is_adopted, false) as has_feature_autopay_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -400,7 +400,7 @@ organizations_ic_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as ic_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_ic_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -417,7 +417,7 @@ organizations_gp_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as gp_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_gp_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -434,7 +434,7 @@ organizations_hris_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as hris_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_hris_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -452,7 +452,7 @@ organizations_eor_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as eor_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_eor_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -469,7 +469,7 @@ organizations_peo_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as peo_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_peo_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -486,7 +486,7 @@ organizations_ic_shielded_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as ic_shielded_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_ic_shielded_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -503,7 +503,7 @@ organizations_eor_mobility_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as eor_mobility_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_eor_mobility_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -520,7 +520,7 @@ organizations_eor_hourly_contracts as (
         coalesce(opud.adoption_status, 'no_adoption') as hourly_eor_contracts_usage_level,
         coalesce(opud.is_adopted, false) as has_hourly_eor_contracts_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -537,7 +537,7 @@ organizations_integrations_ats as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_ats_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_ats_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -554,7 +554,7 @@ organizations_integrations_accounting as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_accounting_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_accounting_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -571,7 +571,7 @@ organizations_integrations_calendar as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_calendar_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_calendar_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -589,7 +589,7 @@ organizations_integrations_company_communications as (
         coalesce(opud.adoption_status, 'no_adoption') as company_communications_integrations_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_company_communications_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -607,7 +607,7 @@ organizations_integrations_expense_management as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_expense_management_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_expense_management_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -624,7 +624,7 @@ organizations_integrations_hris as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_hris_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_hris_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -641,7 +641,7 @@ organizations_integrations_sso as (
         coalesce(opud.adoption_status, 'no_adoption') as sso_integrations_usage_level,
         coalesce(opud.is_adopted, false) as has_sso_integrationso_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
@@ -658,7 +658,7 @@ organizations_integrations_equity as (
         coalesce(opud.adoption_status, 'no_adoption') as integrations_equity_usage_level,
         coalesce(opud.is_adopted, false) as has_integration_equity_adopted
     from organizations_base as ob
-        left join {{ ref('int_organization_product_usage_daily') }} as opud
+        left join {{ ref('int_organization_product_features_usage_daily') }} as opud
             on
                 ob.organization_id = opud.organization_id
                 and opud.reporting_date = (select max_date from max_reporting_date)
