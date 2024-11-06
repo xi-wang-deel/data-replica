@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_zendesk/base/zendesk_support_deel__daily_activity.view.lkml"
+include: "../base/zendesk_support_deel__daily_activity.view.lkml"
 view: +zendesk_support_deel__daily_activity {
 
 

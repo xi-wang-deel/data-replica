@@ -62,9 +62,9 @@ include: "../views/dbt_sales/salesforce_model.view.lkml"
 
 include: "../views/dbt_success/*/*churn_and_retention.view.lkml"
 
-include: "../views/dbt_zendesk/*/*groups.view.lkml"
-include: "../views/dbt_zendesk/*/*tickets.view.lkml"
-include: "../views/dbt_zendesk/*/*users.view.lkml"
+include: "/looker/views/ops/zendesk/*/*groups.view.lkml"
+include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
+include: "/looker/views/ops/zendesk/*/*users.view.lkml"
 
 include: "../views/dbt_product/platform_core/*/fact_legal_entity_calendar_events.view.lkml"
 

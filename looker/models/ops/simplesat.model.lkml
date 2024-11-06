@@ -16,7 +16,7 @@ include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
 
 include: "/looker/views/dbt_sales/customer_success_manager.view.lkml"
 
-include: "/looker/views/dbt_zendesk/*/*tickets.view.lkml"
+include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
 
 
 

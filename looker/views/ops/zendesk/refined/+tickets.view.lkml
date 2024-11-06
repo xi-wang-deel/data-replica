@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_zendesk/base/tickets.view.lkml"
+include: "../base/tickets.view.lkml"
 view: +tickets {
 
 ##################

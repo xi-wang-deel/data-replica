@@ -1,4 +1,4 @@
-view: keywords {
+view: zd_keywords {
   sql_table_name: dbt_machine_learning.zd_keywords ;;
 
 ##################

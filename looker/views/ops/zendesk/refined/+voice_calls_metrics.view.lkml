@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_zendesk/base/voice_calls_metrics.view.lkml"
+include: "../base/voice_calls_metrics.view.lkml"
 view: +voice_calls_metrics {
 
 ##################

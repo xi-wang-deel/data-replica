@@ -61,8 +61,8 @@ include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
 include: "../views/dbt_success/base/gainsight_success_plan.view.lkml"
 
-include: "../views/dbt_zendesk/base/tickets.view.lkml"
-include: "../views/dbt_zendesk/*/*zendesk_support_deel__events_history.view.lkml"
+include: "/looker/views/ops/zendesk/base/tickets.view.lkml"
+include: "/looker/views/ops/zendesk/*/*zendesk_support_deel__events_history.view.lkml"
 
 
 
@@ -103,7 +103,7 @@ explore: payroll_support_messages {
     type: left_outer
     relationship: one_to_one
     sql_on: ${payroll_support_messages.zendesk_ticket_id} = ${zendesk_support_deel__events_history.ticket_id}
-            and ${zendesk_support_deel__events_history.event_category} = 'handling';;
+      and ${zendesk_support_deel__events_history.event_category} = 'handling';;
     fields: [zendesk_support_deel__events_history.avg_hs_to_response, zendesk_support_deel__events_history.median_hs_to_response]
 
   }
@@ -369,7 +369,7 @@ explore: payroll_packages {
       gp_entity.payroll_legal_entity_id,
       gp_entity.has_embedded_payroll_enabled,
       gp_entity.count
-      ]
+    ]
   }
 
   join: dim_organization {
@@ -525,7 +525,7 @@ explore: fact_payroll_entities_activity  {
       dim_organization.csm_id,
       dim_organization.csm,
       dim_organization.csm_email
-      ]
+    ]
   }
 
 }
@@ -695,12 +695,12 @@ explore: dim_gp_employments {
     relationship: one_to_one
     sql_on: ${dim_gp_employments.payroll_legal_entity_id} = ${dim_entity_assignments.legal_entity_id} ;;
     fields: [
-              dim_entity_assignments.assigned_email,
-              dim_entity_assignments.assigned_full_name,
-              dim_entity_assignments.assigned_role,
-              dim_entity_assignments.assigned_role_team,
-              dim_entity_assignments.entity_assignment_created_at_date
-            ]
+      dim_entity_assignments.assigned_email,
+      dim_entity_assignments.assigned_full_name,
+      dim_entity_assignments.assigned_role,
+      dim_entity_assignments.assigned_role_team,
+      dim_entity_assignments.entity_assignment_created_at_date
+    ]
   }
 
   join: dim_deel_org_chart_relationships {
@@ -709,9 +709,9 @@ explore: dim_gp_employments {
     relationship: one_to_one
     sql_on: ${dim_entity_assignments.assigned_email} = ${dim_deel_org_chart_relationships.child_profile_work_email} ;;
     fields: [
-              dim_deel_org_chart_relationships.parent_profile_work_email,
-              dim_deel_org_chart_relationships.custom_label_manager_name
-            ]
+      dim_deel_org_chart_relationships.parent_profile_work_email,
+      dim_deel_org_chart_relationships.custom_label_manager_name
+    ]
   }
 
 }
@@ -1197,10 +1197,10 @@ explore: rpt_payroll_cycle_quality_framework {
     relationship: many_to_one
     sql_on: ${rpt_payroll_cycle_quality_framework.payroll_legal_entity_id} = ${dim_gp_entities.payroll_legal_entity_id} ;;
     fields: [
-              dim_gp_entities.entity_prm,
-              dim_gp_entities.entity_pim,
-              dim_gp_entities.country_cfm
-            ]
+      dim_gp_entities.entity_prm,
+      dim_gp_entities.entity_pim,
+      dim_gp_entities.country_cfm
+    ]
   }
 
   join: dim_organization {
@@ -1222,10 +1222,10 @@ explore: fact_pcc_tasks {
   description: "Payroll Control Center's tasks and their status"
 
   join: fact_payroll_cycles {
-      view_label: "Payroll Cycles"
-      type: left_outer
-      relationship: many_to_one
-      sql_on: ${fact_pcc_tasks.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_pcc_tasks.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
   }
 
   join: dim_legal_entity {
@@ -1411,7 +1411,7 @@ explore: fact_prm_pcc_activity {
   label: "PRMs Activities in PCC"
   view_label: "» PRMs Activities in PCC"
   description: "This table records PRMs' daily activity of task completions in the PCC."
-  }
+}
 
 explore: rpt_invoice_and_credit_score {
   label: "EOR invoice and credit score"
@@ -1547,13 +1547,13 @@ explore: fact_payroll_implement_quality_score {
 
   }
 
-  }
+}
 
 explore: derived_g2n_report_item_variances {
   label: "Employees with Variances"
   view_label: "» Employees with Variances"
   description: "This explore stores aggregated variances metrics by contract by month"
-  }
+}
 
 explore: rpt_eor_payroll_cycle_quality {
   label: "EOR Cycle Quality Framework"

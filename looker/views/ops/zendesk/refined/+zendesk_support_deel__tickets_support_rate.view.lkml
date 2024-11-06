@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_zendesk/base/zendesk_support_deel__tickets_support_rate.view.lkml"
+include: "../base/zendesk_support_deel__tickets_support_rate.view.lkml"
 view: +zendesk_support_deel__tickets_support_rate {
 
 ##################

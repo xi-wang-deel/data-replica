@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_zendesk/base/tickets_history_fact.view.lkml"
+include: "../base/tickets_history_fact.view.lkml"
 view: +tickets_history_fact {
 
 

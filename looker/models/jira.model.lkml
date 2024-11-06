@@ -22,12 +22,12 @@ include: "../views/dbt_product/fact_admin_tags.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
 
-include: "../views/dbt_zendesk/*/groups.view.lkml"
-include: "../views/dbt_zendesk/*/*satisfaction_rating.view.lkml"
-include: "../views/dbt_zendesk/*/*tickets.view.lkml"
-include: "../views/dbt_zendesk/*/tickets_jira_links.view.lkml"
-include: "../views/dbt_zendesk/*/*users.view.lkml"
-include: "../views/dbt_zendesk/*/*zendesk_support_deel__tickets_support_rate.view.lkml"
+include: "/looker/views/ops/zendesk/*/groups.view.lkml"
+include: "/looker/views/ops/zendesk/*/*satisfaction_rating.view.lkml"
+include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
+include: "/looker/views/ops/zendesk/*/zd_jira_links.view.lkml"
+include: "/looker/views/ops/zendesk/*/*users.view.lkml"
+include: "/looker/views/ops/zendesk/*/*zendesk_support_deel__tickets_support_rate.view.lkml"
 
 
 

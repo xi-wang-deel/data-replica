@@ -7,8 +7,8 @@ include: "/looker/views/ops/ops/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
 
-include: "/looker/views/dbt_zendesk/*/*tickets.view.lkml"
-include: "/looker/views/dbt_zendesk/*/*users.view.lkml"
+include: "/looker/views/ops/zendesk/*/*tickets.view.lkml"
+include: "/looker/views/ops/zendesk/*/*users.view.lkml"
 
 
 ################

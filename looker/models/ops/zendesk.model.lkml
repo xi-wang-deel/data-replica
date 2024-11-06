@@ -3,22 +3,26 @@ connection: "snowflake_analytics"
 
 # Source schema includes
 
-include: "../views/dbt_zendesk/*/*.view.lkml"
+include: "/looker/views/ops/zendesk/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-include: "../views/dbt/dim_country.view.lkml"
+include: "/looker/views/dbt/dim_country.view.lkml"
 
-include: "../views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
+include: "/looker/views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
 
-include: "../views/dbt_eor/dim_core_ops_country_owner.view.lkml"
+include: "/looker/views/dbt_eor/dim_core_ops_country_owner.view.lkml"
 
-include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
-include: "../views/dbt_postgres_rds/dim_profile.view.lkml"
+include: "/looker/views/dbt_jira/*/*fact_jira_issues.view.lkml"
+include: "/looker/views/dbt_jira/*/*fact_jira_slas.view.lkml"
 
-include: "../views/dbt_sales/customer_success_manager.view.lkml"
+include: "/looker/views/machine_learning/*/*zd_keywords.view.lkml"
+include: "/looker/views/machine_learning/*/*zd_rca_groups.view.lkml"
 
-include: "../views/dbt_jira/*/*fact_jira_issues.view.lkml"
-include: "../views/dbt_jira/*/*fact_jira_slas.view.lkml"
+
+include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"
+include: "/looker/views/dbt_postgres_rds/dim_profile.view.lkml"
+
+include: "/looker/views/dbt_sales/customer_success_manager.view.lkml"
 
 ################
 #---EXPLORES---#
@@ -303,7 +307,7 @@ explore: tickets {
   }
 
   join: keywords {
-    from: keywords
+    from: zd_keywords
     view_label: "NLP Keywords"
     type: left_outer
     sql_on: ${keywords.ticket_id} = ${tickets.id} ;;
@@ -311,7 +315,7 @@ explore: tickets {
   }
 
   join: rca_groups {
-    from: rca_groups
+    from: zd_rca_groups
     view_label: "Clustering for Auto RCA"
     type: left_outer
     sql_on: ${rca_groups.ticket_id} = ${tickets.id} ;;

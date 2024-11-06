@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_zendesk/base/users.view.lkml"
+include: "../base/users.view.lkml"
 view: +users {
 
 

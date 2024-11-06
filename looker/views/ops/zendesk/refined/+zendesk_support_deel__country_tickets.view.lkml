@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_zendesk/base/zendesk_support_deel__country_tickets.view.lkml"
+include: "../base/zendesk_support_deel__country_tickets.view.lkml"
 view: +zendesk_support_deel__country_tickets {
 
 

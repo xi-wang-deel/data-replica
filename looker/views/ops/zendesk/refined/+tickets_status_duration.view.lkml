@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_zendesk/base/tickets_status_duration.view.lkml"
+include: "../base/tickets_status_duration.view.lkml"
 
 view: +tickets_status_duration {
 

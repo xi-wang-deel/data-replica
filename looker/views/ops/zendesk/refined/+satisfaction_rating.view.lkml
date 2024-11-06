@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_zendesk/base/satisfaction_rating.view.lkml"
+include: "../base/satisfaction_rating.view.lkml"
 view: +satisfaction_rating {
   ##################
 #---VIEW ADMIN---#
