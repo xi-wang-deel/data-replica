@@ -135,7 +135,7 @@ jobs:
           AWS_BUCKET: deel-data
           AWS_BUCKET_KEY_PATH: archives/adhoc_sql
       
-      # TODO: CAHANGE PATH TO PROD, REMOVE PROFILES.YAML COPY
+      # TODO: CAHANGE PATH TO PROD
       - name: sync modified DAGs and models
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
@@ -154,7 +154,6 @@ jobs:
           echo "copying the manifest and packages"
             aws s3 cp airflow/dags/dbt/target s3://deel-data/airflow_ci/dags/dbt/target  --recursive
             aws s3 cp airflow/dags/dbt/packages s3://deel-data/airflow_ci/dags/dbt/packages  --recursive
-            aws s3 cp airflow/dags/dbt/profiles.yml s3://deel-data/airflow_ci/dags/dbt/profiles.yml
 
       - name: sync deleted  DAGs and models
         env:
