@@ -129,7 +129,7 @@ Link to the audit file in the Deel app when we audit a GP implementation
 {% enddocs %}
 
 {% docs stg_deel_public__legal_entities__handover_status %}
-The status of when we execute audit for GP implementation
+The status of when we execute audit for GP implementation. For entities with no data, the default value is “NOT STARTED”, as shown in admin
 {% enddocs %}
 
 {% docs stg_deel_public__legal_entities__handover_outcome %}

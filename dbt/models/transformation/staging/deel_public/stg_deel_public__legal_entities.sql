@@ -49,7 +49,7 @@ with final as (
         le.postaladdress['street']::string as postal_address_street,
         le.postaladdress['zip']::string as postal_address_zip,
         le.handover_file_link,
-        le.handover_status,
+        coalesce(le.handover_status, 'NOT_STARTED') as handover_status,
         le.handover_outcome,
         le.registration_status,
         -- Numerics
