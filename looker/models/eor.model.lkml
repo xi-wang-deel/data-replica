@@ -806,6 +806,16 @@ explore: eor_contracts {
     relationship: one_to_one
     sql_on: ${eor_tax_reduction.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
   }
+  join: eor_employment_verification_letter_requests {
+    view_label: "EOR Employment Verification Letter requests"
+    relationship: one_to_many
+    sql_on: ${eor_employment_verification_letter_requests.eor_contract_id} = ${eor_contracts_base.eor_contract_id} ;;
+  }
+  join: eor_contract_templates {
+    view_label: "EOR Contract Templates"
+    relationship: one_to_one
+    sql_on: ${eor_contract_templates.template_id} = ${eor_contracts_base.ea_template_id} ;;
+  }
 }
 
 explore: eor_payslip_approvals {

@@ -5733,6 +5733,20 @@ view: dim_eor_contracts {
     sql: ${TABLE}."ONBOARDING_EA_AUTO_SEND_ERROR_TITLE" ;;
   }
 
+  dimension: hris_profile_oid {
+    type: string
+    description: "Profile OID HRIS"
+    group_label: "IDs"
+    sql: ${TABLE}."HRIS_PROFILE_OID" ;;
+  }
+
+  dimension: ea_template_id {
+    type: string
+    group_label: "IDs"
+    description: "Template ID of the EA."
+    sql: ${TABLE}.ea_template_id ;;
+  }
+
 #}
 
 ##################
