@@ -31,7 +31,7 @@ Examples:
 Purpose: To standardize product usage reporting at the organization level. These tables track metrics related to product usage, typically at a daily granularity, allowing for consistent reporting and analysis across different entities.
 
 Examples:
-* `fact_organization_product_usage_daily`
+* `fact_organization_product_features_usage_daily`
 
 ## Entity-Relationship Diagram (ERD)
 The Entity-Relationship Diagram (ERD) for the Core Schema visually represents the relationships between the core objects and the various activity and metric tables. This diagram is essential for understanding how different data objects interact within the schema and how they relate to the broader data architecture at Deel.

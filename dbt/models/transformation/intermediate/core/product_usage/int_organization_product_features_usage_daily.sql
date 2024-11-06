@@ -1,4 +1,4 @@
--- int_organization_product_usage_daily.sql
+-- int_organization_product_features_usage_daily.sql
 
 {{
   config(

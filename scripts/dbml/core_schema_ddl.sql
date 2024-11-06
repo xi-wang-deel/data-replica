@@ -1799,8 +1799,8 @@ create or replace TRANSIENT TABLE INT_ORGANIZATION_PLATFORM_DAILY (
 	IS_MOBILITY_ADOPTED BOOLEAN COMMENT 'Boolean for the organization adoption of Mobility'
 )COMMENT='Data Owner: Javier Diez, Platform & HR\nSlack Channel ID: C05B5SLE8CX\nDev Owner: None\n\nIntermediate table for all the activity metrics for platform onboarding subvertical teams\n'
 ;
-create or replace TRANSIENT TABLE INT_ORGANIZATION_PRODUCT_USAGE_DAILY (
-	UNIQUE_KEY VARCHAR(32) COMMENT 'This is a unique md5 hash on date, organization_id, feature_name, and metric_name.',
+create or replace TRANSIENT TABLE int_organization_product_features_usage_daily (
+    UNIQUE_KEY VARCHAR(32) COMMENT 'This is a unique md5 hash on date, organization_id, feature_name, and metric_name.',
 	REPORTING_DATE DATE COMMENT 'Date field formatted as a timestamp',
 	ORGANIZATION_ID VARCHAR(16777216) COMMENT 'Foreign key to organization table',
 	FEATURE_CATEGORY VARCHAR(13) COMMENT 'This is the category of features, for example EOR which will contain all features related to the EOR Product.',
