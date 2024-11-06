@@ -6,7 +6,9 @@ from ml.contractors_withdrawal_forecast.config_construct import (
 )
 from ml.contractors_withdrawal_forecast.queries import (
     PAY_IN_QUERY_AGG_FINANCIAL_ACCOUNT,
-    PAY_IN_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY
+    PAY_IN_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY,
+    PAY_IN_QUERY_AGG_PAYOUT_CURRENCY,
+    PAY_IN_QUERY_AGG_PAYIN_CURRENCY
 )
 
 from ml.contractors_withdrawal_forecast.utils.log.log_utils import get_logger
@@ -29,8 +31,14 @@ class DataOperationsPayin(ConfigConstruct):
         self.logger.info(' -- Start of load_and_prepare_pay_in')
         if self.required_agg == 'financial_account':
             df_payin = self.snowflake_client.query(PAY_IN_QUERY_AGG_FINANCIAL_ACCOUNT)
-        else:
+        elif self.required_agg == 'payment_method_and_currency':
             df_payin = self.snowflake_client.query(PAY_IN_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY)
+        elif self.required_agg == 'payout_currency':
+            df_payin = self.snowflake_client.query(PAY_IN_QUERY_AGG_PAYOUT_CURRENCY)
+        elif self.required_agg == 'payin_currency':
+            df_payin = self.snowflake_client.query(PAY_IN_QUERY_AGG_PAYIN_CURRENCY)
+        else:
+            raise NotImplementedError('The requested aggregation is not implemented')
 
         df_payin.columns = df_payin.columns.str.lower()
         df_payin['created_date'] = pd.to_datetime(df_payin['created_date'])

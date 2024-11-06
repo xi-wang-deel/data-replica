@@ -3,7 +3,9 @@ import numpy as np
 
 from ml.contractors_withdrawal_forecast.queries import (
     DUE_PAYMENT_QUERY_AGG_FINANCIAL_ACCOUNT,
-    DUE_PAYMENT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY
+    DUE_PAYMENT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY,
+    DUE_PAYMENT_QUERY_AGG_PAYOUT_CURRENCY,
+    DUE_PAYMENT_QUERY_AGG_PAYIN_CURRENCY
 )
 from ml.contractors_withdrawal_forecast.config_construct import ConfigConstruct
 
@@ -26,8 +28,14 @@ class DataOperationsDuePayment(ConfigConstruct):
         self.logger.info(' -- Start of load_and_prepare_due_payment')
         if self.required_agg == 'financial_account':
             df_due_payment = self.snowflake_client.query(DUE_PAYMENT_QUERY_AGG_FINANCIAL_ACCOUNT)
-        else:
+        elif self.required_agg == 'payment_method_and_currency':
             df_due_payment = self.snowflake_client.query(DUE_PAYMENT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY)
+        elif self.required_agg == 'payout_currency':
+            df_due_payment = self.snowflake_client.query(DUE_PAYMENT_QUERY_AGG_PAYOUT_CURRENCY)
+        elif self.required_agg == 'payin_currency':
+            df_due_payment = self.snowflake_client.query(DUE_PAYMENT_QUERY_AGG_PAYIN_CURRENCY)
+        else:
+            raise NotImplementedError('The requested aggregation is not implemented')
 
         df_due_payment.columns = df_due_payment.columns.str.lower()
 

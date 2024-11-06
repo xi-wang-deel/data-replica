@@ -20,6 +20,18 @@ LIST_EXEC_PARAMS = [
         'agg_column': 'previous_payout_financial_account_id',
         'agg_column_force_run': [],
         'n_top_records': 15,
+    },
+    {
+        'required_agg': 'payin_currency',
+        'agg_column': 'payin_currency',
+        'agg_column_force_run': [],
+        'n_top_records': 5,
+    },
+    {
+        'required_agg': 'payout_currency',
+        'agg_column': 'previous_payout_currency',
+        'agg_column_force_run': [],
+        'n_top_records': 5,
     }
 ]
 
@@ -36,6 +48,11 @@ DISPLAY_PLOT = False
 ####################
 INPUT_DB = 'analytics'
 INPUT_SCHEMA = 'treasury'
+INPUT_QUERY_PAY_IN_TABLE_NAME = 'ic_forecast_model_input_payin_agg'
+INPUT_QUERY_PAY_OUT_TABLE_NAME = 'ic_forecast_model_input_payout_actual_agg'
+INPUT_QUERY_DUE_PAYMENT_TABLE_NAME = 'ic_forecast_model_input_due_payment_agg'
+INPUT_QUERY_PAY_IN_TO_PAYOUT_TABLE_NAME = 'ic_forecast_model_input_payin_to_payout_agg'
+
 ####################
 ### DATA OUTPUTS ###
 ####################
@@ -78,4 +95,5 @@ LIST_DATE_FORECAST_INTERVAL = [
     ('2024-09-01', '2024-10-01'),
     ('2024-10-01', '2024-11-01'),
     ('2024-11-01', '2024-12-01'),
+    ('2024-12-01', '2025-01-01'),
 ]

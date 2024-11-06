@@ -10,8 +10,12 @@ from ml.contractors_withdrawal_forecast.utils.log.log_utils import get_logger
 from ml.contractors_withdrawal_forecast.queries import (
     PAY_OUT_QUERY_AGG_FINANCIAL_ACCOUNT,
     PAY_OUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY,
+    PAY_OUT_QUERY_AGG_PAYOUT_CURRENCY,
+    PAY_OUT_QUERY_AGG_PAYIN_CURRENCY,
     PAYIN_TO_PAYOUT_QUERY_AGG_FINANCIAL_ACCOUNT,
-    PAYIN_TO_PAYOUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY
+    PAYIN_TO_PAYOUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY,
+    PAYIN_TO_PAYOUT_QUERY_AGG_PAYOUT_CURRENCY,
+    PAYIN_TO_PAYOUT_QUERY_AGG_PAYIN_CURRENCY
 )
 
 from ml.contractors_withdrawal_forecast.utils.os.os_utils import OsUtils
@@ -357,9 +361,18 @@ class ConsolidateForecast(ConfigConstruct):
         if self.required_agg == 'financial_account':
             df_payin_to_payout_density_function = (
                 self.snowflake_client.query(PAYIN_TO_PAYOUT_QUERY_AGG_FINANCIAL_ACCOUNT))
-        else:
+        elif self.required_agg == 'payment_method_and_currency':
             df_payin_to_payout_density_function = (
                 self.snowflake_client.query(PAYIN_TO_PAYOUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY))
+        elif self.required_agg == 'payout_currency':
+            df_payin_to_payout_density_function = (
+                self.snowflake_client.query(PAYIN_TO_PAYOUT_QUERY_AGG_PAYOUT_CURRENCY))
+        elif self.required_agg == 'payin_currency':
+            df_payin_to_payout_density_function = (
+                self.snowflake_client.query(PAYIN_TO_PAYOUT_QUERY_AGG_PAYIN_CURRENCY))
+        else:
+            raise NotImplementedError('The requested aggregation is not implemented')
+
         return df_payin_to_payout_density_function
 
     def __compute_rolling_sum_following_days(self, df_lag, date_col_name, measure_col_name, output_col_name):
@@ -407,8 +420,14 @@ class ConsolidateForecast(ConfigConstruct):
     def __load_actual_payout(self):
         if self.required_agg == 'financial_account':
             df_payout = self.snowflake_client.query(PAY_OUT_QUERY_AGG_FINANCIAL_ACCOUNT)
-        else:
+        elif self.required_agg == 'payment_method_and_currency':
             df_payout = self.snowflake_client.query(PAY_OUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY)
+        elif self.required_agg == 'payout_currency':
+            df_payout = self.snowflake_client.query(PAY_OUT_QUERY_AGG_PAYOUT_CURRENCY)
+        elif self.required_agg == 'payin_currency':
+            df_payout = self.snowflake_client.query(PAY_OUT_QUERY_AGG_PAYIN_CURRENCY)
+        else:
+            raise NotImplementedError('The requested aggregation is not implemented')
 
         df_payout['payout_date'] = pd.to_datetime(df_payout['payout_date'])
 

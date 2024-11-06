@@ -1,32 +1,60 @@
 from ml.contractors_withdrawal_forecast.config import (
     INPUT_DB,
-    INPUT_SCHEMA
+    INPUT_SCHEMA,
+    INPUT_QUERY_PAY_IN_TABLE_NAME,
+    INPUT_QUERY_PAY_OUT_TABLE_NAME,
+    INPUT_QUERY_DUE_PAYMENT_TABLE_NAME,
+    INPUT_QUERY_PAY_IN_TO_PAYOUT_TABLE_NAME
 )
 
 PAY_IN_QUERY_AGG_FINANCIAL_ACCOUNT = f"""
-    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.ic_forecast_model_input_payin_agg_financial_account;
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_IN_TABLE_NAME}_financial_account;
 """
 PAY_IN_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY = f"""
-    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.ic_forecast_model_input_payin_agg_payment_method_and_currency
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_IN_TABLE_NAME}_payment_method_and_currency
+"""
+PAY_IN_QUERY_AGG_PAYOUT_CURRENCY = f"""
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_IN_TABLE_NAME}_payout_currency
+"""
+PAY_IN_QUERY_AGG_PAYIN_CURRENCY = f"""
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_IN_TABLE_NAME}_payin_currency
 """
 
 PAY_OUT_QUERY_AGG_FINANCIAL_ACCOUNT = f"""
-    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.ic_forecast_model_input_payout_actual_agg_financial_account;
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_OUT_TABLE_NAME}_financial_account;
 """
 PAY_OUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY = f"""
-    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.ic_forecast_model_input_payout_actual_agg_payment_method_and_currency;
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_OUT_TABLE_NAME}_payment_method_and_currency;
+"""
+PAY_OUT_QUERY_AGG_PAYOUT_CURRENCY = f"""
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_OUT_TABLE_NAME}_payout_currency;
+"""
+PAY_OUT_QUERY_AGG_PAYIN_CURRENCY = f"""
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_OUT_TABLE_NAME}_payin_currency;
 """
 
 DUE_PAYMENT_QUERY_AGG_FINANCIAL_ACCOUNT = f"""
-    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.ic_forecast_model_input_due_payment_agg_financial_account
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_DUE_PAYMENT_TABLE_NAME}_financial_account
 """
 DUE_PAYMENT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY = f"""
-    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.ic_forecast_model_input_due_payment_agg_payment_method_and_currency
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_DUE_PAYMENT_TABLE_NAME}_payment_method_and_currency
+"""
+DUE_PAYMENT_QUERY_AGG_PAYOUT_CURRENCY = f"""
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_DUE_PAYMENT_TABLE_NAME}_payout_currency
+"""
+DUE_PAYMENT_QUERY_AGG_PAYIN_CURRENCY = f"""
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_DUE_PAYMENT_TABLE_NAME}_payin_currency
 """
 
 PAYIN_TO_PAYOUT_QUERY_AGG_FINANCIAL_ACCOUNT = f"""
-    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.ic_forecast_model_input_payin_to_payout_agg_financial_account;
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_IN_TO_PAYOUT_TABLE_NAME}_financial_account;
 """
 PAYIN_TO_PAYOUT_QUERY_AGG_PAYMENT_METHOD_AND_CURRENCY = f"""
-    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.ic_forecast_model_input_payin_to_payout_agg_payment_method_and_currency;
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_IN_TO_PAYOUT_TABLE_NAME}_payment_method_and_currency;
+"""
+PAYIN_TO_PAYOUT_QUERY_AGG_PAYOUT_CURRENCY = f"""
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_IN_TO_PAYOUT_TABLE_NAME}_payout_currency;
+"""
+PAYIN_TO_PAYOUT_QUERY_AGG_PAYIN_CURRENCY = f"""
+    SELECT * FROM {INPUT_DB}.{INPUT_SCHEMA}.{INPUT_QUERY_PAY_IN_TO_PAYOUT_TABLE_NAME}_payin_currency;
 """
