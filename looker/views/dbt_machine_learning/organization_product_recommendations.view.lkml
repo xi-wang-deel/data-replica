@@ -30,7 +30,7 @@ view: organization_product_recommendations {
   dimension: adoption_status {
     type: string
     sql: ${TABLE}."ADOPTION_STATUS" ;;
-    description: "CSM/Sales depending on who recommends a feature.  Data comes from fact_organization_product_usage_daily."
+    description: "CSM/Sales depending on who recommends a feature.  Data comes from fact_organization_product_features_usage_daily."
   }
   dimension: recommendation_score {
     type: number

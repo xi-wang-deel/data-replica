@@ -34,7 +34,7 @@ view: prospects_product_recommendations{
   dimension: product {
     type: string
     sql: ${TABLE}."PRODUCT" ;;
-    description: "Product/feature name taken from fact_organization_product_usage_daily"
+    description: "Product/feature name taken from fact_organization_product_features_usage_daily"
   }
   dimension_group: saved {
     type: time

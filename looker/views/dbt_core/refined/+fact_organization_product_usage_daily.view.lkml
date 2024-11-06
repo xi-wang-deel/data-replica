@@ -11,7 +11,7 @@ view: +fact_organization_product_usage_daily {
 
 ## Owner:'Maciej Szturo' ;;
 ## Created date:06/24/24;;
-## Description: 'Refined model fact_organization_product_usage_daily. Model is the SSOT for all product data on Organization level
+## Description: 'Refined model fact_organization_product_features_usage_daily. Model is the SSOT for all product data on Organization level
 ##               and it aims to standardize reporting across all products and ensure unified naming conventions for metrics.';
 
 #}
