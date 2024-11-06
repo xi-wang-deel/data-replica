@@ -55,10 +55,10 @@ view: rpt_order_form_revenue_comparison_monthly {
     description: ""
   }
 
-  dimension: committed_monthly_recurring_revenue {
+  dimension: committed_recurring_revenue {
     hidden: yes
     type: string
-    sql: ${TABLE}.committed_monthly_recurring_revenue ;;
+    sql: ${TABLE}.committed_recurring_revenue ;;
     description: "Committed recurring revenue this month."
   }
 
@@ -228,9 +228,9 @@ view: rpt_order_form_revenue_comparison_monthly {
     description: "Counts the number of organization + primary product code combinations this month."
   }
 
-  measure: sum_committed_monthly_recurring_revenue {
+  measure: sum_committed_recurring_revenue {
     type: sum
-    sql: ${committed_monthly_recurring_revenue} ;;
+    sql: ${committed_recurring_revenue} ;;
     value_format_name: usd_0
     description: "Committed recurring revenue this month."
   }
