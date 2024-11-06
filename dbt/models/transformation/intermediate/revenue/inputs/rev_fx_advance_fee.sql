@@ -26,6 +26,17 @@ org_map as (
     group by 1, 2, 3, 4
 ),
 
+repayments as (
+    select
+        repayment_id,
+        advance_id,
+        exchange_fees,
+        --the previous legacy rate was this one below. Starting in July 1st, 2023, the final amount
+        --started to get populated in the exchange fee column
+        0.006 as fixed_legacy_rate
+    from {{ ref('stg_deel_public__repayments') }}
+),
+
 final as (
     select
         -- IDs
@@ -34,19 +45,28 @@ final as (
         tr.transaction_id,
         tr.invoice_id,
         om.contract_id,
-        om.organization_id as organization_id,
+        om.organization_id,
         12 as revenue_stream_id,
         a.advance_id,
 
         -- Strings
-        tr.currency,
+        'USD' as currency,
         null as line_item_type,
         null as invoice_status,
         tr.used_psp as payment_method,
 
         -- Numbers
         iff(tr.currency not like 'USD%' and tr.currency_fx_rate = 1, c.fx_rate_from_forex, tr.currency_fx_rate) as fx_rate,
-        div0null(abs(tr.amount), coalesce(om.org_count, 1)) * 0.006 as amount_in_local_currency,
+        --before July 1st 2023, we had a fixed legacy rate defined on repayments CTE
+        --starting this period, we get the final amount already converted to USD in exchange fees column
+        div0null((
+            case
+                --new rates got automated in 2024-08-24
+                when tr.created_at < '2024-08-24' then abs(tr.amount) * r.fixed_legacy_rate
+                else r.exchange_fees['fees'][tr.currency]::float
+            end
+        ), coalesce(om.org_count, 1))
+            as amount_in_local_currency,
         amount_in_local_currency / fx_rate as revenue_in_usd,
 
         -- Timestamps
@@ -55,7 +75,7 @@ final as (
 
     from
         {{ ref('int_transactions') }} as tr
-        inner join {{ ref('stg_deel_public__repayments') }} as r
+        inner join repayments as r
             on tr.repayment_id = r.repayment_id
         inner join {{ ref('stg_deel_public__advances') }} as a
             on r.advance_id = a.advance_id
@@ -70,6 +90,8 @@ final as (
     where
         tr.contract_id = -206
         and tr.transaction_type = 'pay_out'
+        and amount_in_local_currency is not null
+        and amount_in_local_currency != 0
 )
 
 select *
