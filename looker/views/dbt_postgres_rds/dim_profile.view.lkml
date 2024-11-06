@@ -119,6 +119,14 @@ view: dim_profile {
     group_label: "Personal information"
   }
 
+  dimension: first_name_english_characters {
+    required_access_grants: [can_access_pii_data]
+    type: string
+    sql: ${TABLE}.first_name_english_characters ;;
+    group_label: "Personal information"
+    description: "First name with non-English characters translated to English characters"
+  }
+
   dimension: middle_name {
     required_access_grants: [can_access_pii_data]
     type: string
@@ -213,6 +221,14 @@ view: dim_profile {
     type: string
     sql: ${TABLE}."LAST_NAME" ;;
     group_label: "Personal information"
+  }
+
+  dimension: last_name_english_characters {
+    required_access_grants: [can_access_pii_data]
+    type: string
+    sql: ${TABLE}.last_name_english_characters ;;
+    group_label: "Personal information"
+    description: "Last name with non-English characters translated to English characters"
   }
 
   dimension: last_organization_id {
