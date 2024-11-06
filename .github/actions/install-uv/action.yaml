@@ -6,7 +6,7 @@ runs:
     - uses: actions/checkout@v3
     - uses: actions/setup-python@v4
       with:
-        python-version: 3.10.8
+        python-version: 3.11.7
 
     - name: uv hack
       # Hack uv to use system Python as default venv See: https://github.com/astral-sh/uv/issues/1386#issuecomment-1947801083

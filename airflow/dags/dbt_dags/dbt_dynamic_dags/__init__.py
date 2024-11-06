@@ -85,6 +85,7 @@ for dbt_run in dbt_configs:
             if connector_id:
                 return "fivetran_refresh"
             else:
+                connector_id = "standstill_excepting"  # fivetran connector. This will not be refreshed.
                 return "skip_fivetran_refresh"
 
         @task

@@ -185,6 +185,9 @@ jobs:
                   restart_airflow="True"
                   zip_plugins="True"
                 fi
+                if [[ "$file" == airflow/dags/* ]]; then
+                  aws s3 cp "$file" "${S3_PATH}dags/${file#airflow/dags/}"
+                fi
               elif [[ "$file" == dbt/* ]]; then
                 aws s3 cp "$file" "${S3_PATH}dags/${file}"
               fi
@@ -240,7 +243,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.10.8
+          python-version: 3.11.7
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
@@ -304,7 +307,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.10.8
+          python-version: 3.11.7
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
@@ -356,7 +359,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.10.8
+          python-version: 3.11.7
       - uses: ./.github/actions/install-uv
 
       - name: validate slack alert config
@@ -391,7 +394,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.10.8
+          python-version: 3.11.7
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets     
@@ -413,7 +416,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.10.8
+          python-version: 3.11.7
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets        
@@ -450,7 +453,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.10.8
+          python-version: 3.11.7
       - uses: ./.github/actions/aws-credentials-setup
       - uses: ./.github/actions/install-uv
       - uses: ./.github/actions/get-secrets
@@ -483,7 +486,7 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-python@v4
         with:
-          python-version: 3.10.8
+          python-version: 3.11.7
       - uses: ./.github/actions/install-uv
       - name: run unit tests
         run: |

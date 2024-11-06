@@ -1,16 +1,13 @@
 --constraint "https://raw.githubusercontent.com/apache/airflow/constraints-2.8.1/constraints-3.11.txt"
 
-airflow-provider-fivetran-async
 apache-airflow-providers-slack
 apache-airflow-providers-snowflake
 apache-airflow-providers-amazon
 python-dotenv
-slack_bolt
 beautifulsoup4
 cron-descriptor
 looker-sdk
 networkx
-nltk
 paramiko
 pydantic
 PyGithub
