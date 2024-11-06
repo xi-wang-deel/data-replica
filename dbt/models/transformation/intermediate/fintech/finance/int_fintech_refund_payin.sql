@@ -18,9 +18,7 @@ with base_invoices as (
 ),
 
 int_child_invoices as (
-    select
-        *,
-        root_invoice_id as parent_invoice_id
+    select *
     from {{ ref('int_child_invoices') }}
 ),
 

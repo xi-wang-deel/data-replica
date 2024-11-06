@@ -96,7 +96,7 @@ models:
         description: |
           {{ doc("int_refund_statements__recipient_legal_entity_id") }}
 
-      - name: root_invoice_id
+      - name: parent_invoice_id
         description: |
           {{ doc("int_refund_statements__root_invoice_id") }}
 

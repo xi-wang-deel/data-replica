@@ -19,7 +19,7 @@ final as (
         contract_id,
         contractor_profile_id,
         profile_id,
-        root_invoice_id,
+        parent_invoice_id,
         transaction_id,
         contractor_tx_id,
         organization_id,

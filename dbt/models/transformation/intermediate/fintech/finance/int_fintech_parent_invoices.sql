@@ -21,7 +21,6 @@ with int_payment_statements as (/* platform invoices */
 base_child_invoices as (
     select
         *,
-        root_invoice_id as parent_invoice_id,
         case
             when contract_id in ('-217')
                 then substring(description, position('from Payment', description) + 14, position('from Payment', description) + 21)

@@ -96,7 +96,7 @@ models:
         description: |
           {{ doc("dim_invoice_child_invoices__recipient_legal_entity_id") }}
 
-      - name: root_invoice_id
+      - name: parent_invoice_id
         description: |
           {{ doc("dim_invoice_child_invoices__root_invoice_id") }}
 

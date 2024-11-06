@@ -51,7 +51,7 @@ final as (
         i.contract_id,
         i.contractor_profile_id,
         i.profile_id,
-        i.root_invoice_id,
+        i.root_invoice_id as parent_invoice_id,
         i.transaction_id,
         i.contractor_tx_id,
         i.organization_id,
