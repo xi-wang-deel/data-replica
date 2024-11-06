@@ -807,6 +807,13 @@ explore: dim_gp_entities {
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_signup_and_onboarding_entities.entity_id} ;;
   }
 
+  join: dim_third_parties {
+    view_label: "Third Parties"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_third_parties.legal_entity_id} ;;
+  }
+
 }
 
 explore: fact_gp_employments_activity {
