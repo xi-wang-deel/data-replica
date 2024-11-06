@@ -1570,6 +1570,12 @@ view: dim_organization {
     sql: ${TABLE}.is_auto_billing_enabled ;;
   }
 
+  dimension: is_opted_out_of_reference_participation {
+    group_label: "1) Organization Dimensions"
+    type: yesno
+    sql: ${TABLE}."IS_OPTED_OUT_OF_REFERENCE_PARTICIPATION" ;;
+    description: "Flag (opted_out_of_reference_participation_c) to identify whether the account opted out of reference participation. It is pulled from the Salesforce Account object."
+  }
 
 #}
 
