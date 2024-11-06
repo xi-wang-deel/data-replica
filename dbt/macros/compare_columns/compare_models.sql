@@ -1,8 +1,13 @@
 -- To supplement the argument list as a YML use the following: dbt run-operation compare_models --args "$(cat ../compare_models_config.yml)"
     -- compare_models_config.yml should be outside of the dbt/ directory
 
-{% macro compare_models(database, schema, model, dev_model, pk, exclude_columns=[], renamed_columns={}) %}
+{% macro compare_models(database, schema, model, dev_model, pk, row_limit, exclude_columns=[], renamed_columns={}) %}
 
+    /* This section for setting the default row_limit value to 10 */
+
+    {% if row_limit is none %}
+        {% set row_limit = 10 %}
+    {% endif %}
 
     /* This section is for cleaning the renamed_columns argument.
        In the case that there is a column exclusion in the source table, we will exclude the renamed column as well.
@@ -442,17 +447,21 @@
                             select * from old_table
                             minus
                             select * from new_table
-                            limit 5
                         ),
                         new_minus_old as (
                             select * from new_table
                             minus
                             select * from old_table
-                            limit 5
+                        ),
+                        final as (
+                            select 'Only in original' as record_status, * from old_minus_new
+                            union all
+                            select 'Only in modified' as record_status, * from new_minus_old
                         )
-                        select 'Only in original' as record_status, * from old_minus_new
-                        union all
-                        select 'Only in modified' as record_status, * from new_minus_old;
+                        select *
+                        from final
+                        order by 2,1
+                        limit {{ row_limit }}
                     {% endset %}
 
                     {% set violating_results_for_field = run_query(list_records_for_field_sql) %}

@@ -13,3 +13,6 @@ pk:
 #  Enter the renamed columns as key-value pairs in a dictionary - {original column: renamed column}
 exclude_columns: []
 renamed_columns: {}
+
+# Specify the number of rows to display in the column level comparison output, defaults to 10 rows
+row_limit:
