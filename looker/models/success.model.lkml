@@ -378,6 +378,12 @@ explore: fact_ops_workbench_tasks {
     sql_on: ${fact_ops_workbench_tasks.assignee_id} = ${fact_ops_workbench__team_roles.user_id}
             and ${fact_ops_workbench_tasks.team_id} = ${fact_ops_workbench__team_roles.team_id};;
   }
+  join: fact_ops_workbench_process_steps {
+    view_label: "Long Process Tasks"
+    type: left_outer
+    relationship: one_to_one
+    sql_on: ${fact_ops_workbench_tasks.task_id} = ${fact_ops_workbench_process_steps.task_id};;
+  }
 }
 
 explore: fact_ops_workbench_process_templates {
