@@ -19,6 +19,8 @@ jobs:
       SNOWFLAKE_PEOPLE_ANALYTICS_DB: PEOPLE_ANALYTICS
       SNOWFLAKE_CUSTOMER_ANALYTICS_REPORTING_DB: CUSTOMER_ANALYTICS_REPORTING
       PYTHONPATH: ${{ github.workspace }}
+      GITHUB_WORKFLOW: ${{ github.workflow }}
+      WORKFLOW_RUN_ID: ${{ github.run_id }}
     defaults:
       run:
         working-directory: ${{ github.workspace }}
@@ -239,17 +241,13 @@ jobs:
       - name: send airflow infra changes alert
         env:
           PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
-          GITHUB_WORKFLOW: ${{ github.workflow }}
         run: |
           uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
           python3 orchestration/airflow/alert_airflow_infra_changes.py
 
       - name: notify slack
-        id: slack
-        uses: slackapi/slack-github-action@v1.25.0
+        id: notify-slack
         if: ${{ failure() }}
-        env:
-          SLACK_BOT_TOKEN: ${{ env.DATA_PROD_DOPPLER_SLACK_AIRFLOW_TOKEN }} # TODO Create a github action app and use instead of Airflow
-        with:
-          channel-id: 'C04J5S4U6Q7,C042220D28M' #data-infra-team #data_team_pull_requests
-          slack-message: "<!here> GitHub Action data-push workflow failed \n${{ github.event.pull_request.html_url || github.event.head_commit.url }}"
+        run: |
+          uv pip install --no-build-isolation -r orchestration/workflow_failure/requirements.txt
+          python3 orchestration/workflow_failure/workflow_failure.py

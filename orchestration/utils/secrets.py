@@ -19,6 +19,7 @@ PR_NUMBER = os.getenv("GITHUB_PULL_REQUEST")
 COMMIT_SHA = os.getenv("GITHUB_SHA")
 SOURCE_BRANCH = os.getenv("GITHUB_HEAD_REF")
 GIT_BUILD_EVENT = os.getenv("GITHUB_EVENT_NAME")
+WORKFLOW_RUN_ID = os.getenv("GITHUB_RUN_ID")
 
 # Looker/Spectacles
 LOOKER_USERS = {

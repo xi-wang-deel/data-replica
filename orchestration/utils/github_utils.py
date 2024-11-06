@@ -7,7 +7,7 @@ from requests.adapters import HTTPAdapter
 from urllib3 import __version__ as urllib3_version
 from urllib3.util import Retry
 
-from orchestration.utils.secrets import PR_NUMBER, COMMIT_SHA, GIT_BUILD_EVENT, GITHUB_AUTH_TOKEN  # noqa
+from orchestration.utils.secrets import PR_NUMBER, COMMIT_SHA, GIT_BUILD_EVENT, GITHUB_AUTH_TOKEN, WORKFLOW_RUN_ID
 from orchestration.utils.snowflake_utils import execute_query
 
 logging.basicConfig(
@@ -314,3 +314,10 @@ def get_pr_link(repo_name: str = REPO, pr_number: str = PR_NUMBER) -> str:
     Returns link of the PR
     """
     return f"https://github.com/letsdeel/{repo_name}/pull/{pr_number}"
+
+
+def get_workflow_link(repo_name: str = REPO, workflow_run_id: str = WORKFLOW_RUN_ID) -> str:
+    """
+    Returns link of the workflow run
+    """
+    return f"https://github.com/letsdeel/{repo_name}/actions/runs/{workflow_run_id}"
