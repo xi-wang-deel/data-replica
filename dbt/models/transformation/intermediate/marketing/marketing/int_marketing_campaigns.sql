@@ -15,9 +15,7 @@ marketing_programs as (
         {{ dbt_utils.generate_surrogate_key(['utm_medium',
                                 'utm_source',
                                 'is_searchbrand_type',
-                                'is_abm_campaign',
-                                'marketing_program_campaign_group'
-                                ]
+                                'is_abm_campaign']
                               ) }} as marketing_program_unique_key,
         *
     from {{ ref('marketing_program_mapping') }}
@@ -174,13 +172,16 @@ with_campaign_params as (
         end as segment,
         coalesce(campaign_type ilike '%searchbrand%', false) as is_searchbrand_type,
         coalesce(campaign_name ilike '%abm%', false) as is_abm_campaign,
-        iff(lower(campaign_group) in ('aware', 'cycle'), lower(campaign_group), null) as marketing_program_campaign_group,
+        case
+            when lower(campaign_group) = 'aware' then 'awareness'
+            when lower(campaign_group) in ('consider', 'engage', 'community', 'event', 'decision') then 'consideration'
+            when lower(campaign_group) = 'acq' then 'conversion'
+            when lower(campaign_group) in ('cycle', 'operat') then 'lifecycle'
+        end as funnel_stage,
         {{ dbt_utils.generate_surrogate_key(['utm_medium',
                                 'utm_source',
                                 'is_searchbrand_type',
-                                'is_abm_campaign',
-                                'marketing_program_campaign_group'
-                                ]
+                                'is_abm_campaign']
                               ) }} as marketing_program_unique_key
     from with_extracted_fields
 
