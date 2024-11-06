@@ -61,3 +61,7 @@ Number of unique banner clicks over the course of a campaign. A click is only co
 {% docs braze_performance__banner_dismissals %}
 Number of banner dismissals
 {% enddocs %}
+
+{% docs braze_performance__is_canvas %}
+Flag to identify whether a campaign or a canvas
+{% enddocs %}

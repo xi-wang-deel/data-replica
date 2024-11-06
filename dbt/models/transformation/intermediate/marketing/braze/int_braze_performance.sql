@@ -50,7 +50,10 @@ combine_email_banner as (
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['traffic_date', 'campaign_id', 'canvas_step_id']) }} as braze_performance_unique_key,
-        *
+        *,
+        count(canvas_step_id) over (partition by campaign_id, traffic_date) as num_canvas_per_campaign_in_date,
+        -- canvas_step_id = 'no_canvas_step_id' means it is a campaign, not a canvas as canvases has their IDs
+        iff(canvas_step_id = 'no_canvas_step_id', false, true) as is_canvas
     from
         combine_email_banner
 )

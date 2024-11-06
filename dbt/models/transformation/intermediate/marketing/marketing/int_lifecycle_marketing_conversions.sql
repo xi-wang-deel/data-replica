@@ -56,8 +56,7 @@ final as (
                                     'marketing_team'
                                     ]
                                     ) }} as date_campaign_id,
-        *,
-        min(sales_qualified_date) over (partition by utm_campaign) as minimum_campaign_sales_qualified_date
+        *
     from metrics
 )
 

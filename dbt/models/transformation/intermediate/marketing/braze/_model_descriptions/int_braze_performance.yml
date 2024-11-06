@@ -84,3 +84,7 @@ models:
       - name: banner_dismissals
         description: |
           {{ doc('braze_performance__banner_dismissals') }}
+
+      - name: is_canvas
+        description: |
+          {{ doc('braze_performance__is_canvas') }}

@@ -10,10 +10,7 @@
 }}
 
 with braze_stats as (
-    select
-        *,
-        count(canvas_step_id) over (partition by campaign_id, traffic_date) as num_canvas_per_campaign_in_date
-    from {{ ref('int_braze_performance') }}
+    select * from {{ ref('int_braze_performance') }}
 ),
 
 conversions as (
@@ -24,8 +21,10 @@ final as (
     select
         coalesce(bs.braze_performance_unique_key, c.date_campaign_id) as braze_performance_unique_key,
         coalesce(bs.traffic_date, c.sales_qualified_date) as traffic_date,
-        coalesce(bs.minimum_campaign_traffic_date, c.minimum_campaign_sales_qualified_date) as minimum_campaign_traffic_date,
+        min(bs.minimum_campaign_traffic_date) over (partition by coalesce(bs.campaign_id, c.utm_campaign)) as minimum_campaign_traffic_date,
         coalesce(bs.campaign_id, c.utm_campaign) as campaign_id,
+        min(bs.is_canvas) over (partition by coalesce(bs.campaign_id, c.utm_campaign)) as is_canvas,
+        -- if data is coming only from conversions canvas_step_id will be 'no_canvas_step_id' even if is_canvas = TRUE !
         coalesce(bs.canvas_step_id, 'no_canvas_step_id') as canvas_step_id,
         coalesce(bs.email_sends, 0) as email_sends,
         coalesce(bs.email_delivered, 0) as email_delivered,
