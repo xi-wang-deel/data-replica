@@ -107,5 +107,6 @@ Indicates if a 'reopening' of a ticket should be counted in cx volume metrics. F
 - reopenings from 'solved' by admin/agent where the user is not JIRA (specified IDs are JIRA users)
 - reopenings by end-user or when no user is recorded AND end user left a comment after the reopening
 - reopenings by Jira automations/users
+- when it's not been reopened by a thank you from the end user
 Other cases will default to 'false'
 {% enddocs %}

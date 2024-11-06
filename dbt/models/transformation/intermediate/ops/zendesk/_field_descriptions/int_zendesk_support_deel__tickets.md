@@ -260,6 +260,18 @@ Timestamp of most recent pod tag added
 Number of days that the ticket has been flagged by Falcon. This means that the ticket has been unactioned for this many days, despite being raised in Falcon.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel_tickets__csat_group_assigned_category %}
-Group assigned at the time the CSAT was submitted
+{% docs int_zendesk_support_deel_tickets__csat_group_category %}
+Group category assigned at the time the CSAT was submitted
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets__csat_group_id %}
+Unique ID of the group assigned at the time the CSAT was submitted
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets__csat_group_name %}
+Name of the group assigned at the time the CSAT was submitted
+{% enddocs %}
+
+{% docs int_zendesk_support_deel_tickets__tag_escalation_declined_at %}
+First time the 'escalation_declined' tag was added to the ticket
 {% enddocs %}

@@ -17,7 +17,7 @@ with final as (
         -- Strings
         first_name as admin_profile_first_name,
         last_name as admin_profile_last_name,
-        name as admin_profile_full_name,
+        coalesce(name, first_name || ' ' || last_name) as admin_profile_full_name,
         email as admin_profile_email,
         pic_url,
         phone as admin_profile_phone,

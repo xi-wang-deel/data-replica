@@ -52,12 +52,12 @@ Name of the group that was assigned to the ticket at the end of the day.
 Status of the ticket at the end of the day.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_count_by_agent %}
-Number of FRT breached by the agent on the ticket on each day.
-{% enddocs %}
-
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__is_ticket_created %}
 Boolean to indicate the date that the ticket was created.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_count_by_agent %}
+Number of FRT breached by the agent on the ticket on each day.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_breach_count_by_agent %}
@@ -70,6 +70,22 @@ Number of Requester Wait Time breached by the agent on the ticket on each day (s
 
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_count_by_agent %}
 Number of Resolution Time breached by the agent on the ticket on each day (should never be more than 1)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_unfulfilled_eod_count_by_agent %}
+Number of FRT breaches by the agent on the ticket on each day, that are still unfulfilled at the end of the day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_breach_unfulfilled_eod_count_by_agent %}
+Number of NRT breaches by the agent on the ticket on each day, that are still unfulfilled at the end of the day.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_breach_unfulfilled_eod_count_by_agent %}
+Number of Requester Wait Time breaches by the agent on the ticket on each day, that are still unfulfilled at the end of the day (should never be more than 1)
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_unfulfilled_eod_count_by_agent %}
+Number of Resolution Time breaches by the agent on the ticket on each day, that are still unfulfilled at the end of the day. (should never be more than 1)
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__agent_tickets_daily_activity__ticket_agent_day_key %}

@@ -40,9 +40,17 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__satisfaction_rating__csat_agent_email") }}
 
-      - name: csat_group_assigned_category
+      - name: csat_group_category
         description: |
-          {{ doc("int_zendesk_support_deel_tickets__csat_group_assigned_category") }}
+          {{ doc("int_zendesk_support_deel_tickets__csat_group_category") }}
+
+      - name: csat_group_name
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets__csat_group_name") }}
+
+      - name: csat_group_id
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets__csat_group_id") }}
 
       - name: csat_reason
         description: |
@@ -647,6 +655,10 @@ models:
       - name: is_declined_escalation_ticket
         description: |
           {{ doc("base_int_zendesk_support_deel__tags_events__is_tagged_escalation_declined") }}
+
+      - name: tag_escalation_declined_at
+        description: |
+          {{ doc("int_zendesk_support_deel_tickets__tag_escalation_declined_at") }}
 
       - name: is_tagged_email_ticket
         description: |

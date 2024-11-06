@@ -12,6 +12,13 @@ models:
         This model will be used downstream in the ticket daily activity and agent daily activity.
 
     columns:
+      - name: ticket_agent_day_key
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ticket_agent_day_key") }}
+        data_tests:
+          - not_null
+          - unique
+
       - name: agent_user_id
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__agent_user_id") }}
@@ -78,13 +85,13 @@ models:
         description: |
           {{ doc("zendesk_support_deel_tickets__custom_product_team") }}
 
-      - name: first_reply_breach_count_by_agent
-        description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_count_by_agent") }}
-
       - name: is_ticket_created
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__is_ticket_created") }}
+
+      - name: first_reply_breach_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_count_by_agent") }}
 
       - name: next_reply_breach_count_by_agent
         description: |
@@ -98,12 +105,21 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_count_by_agent") }}
 
-      - name: ticket_agent_day_key
+      - name: first_reply_breach_unfulfilled_eod_count_by_agent
         description: |
-          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__ticket_agent_day_key") }}
-        data_tests:
-          - not_null
-          - unique
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__first_reply_breach_unfulfilled_eod_count_by_agent") }}
+
+      - name: next_reply_breach_unfulfilled_eod_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__next_reply_breach_unfulfilled_eod_count_by_agent") }}
+
+      - name: requester_wait_time_breach_unfulfilled_eod_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__requester_wait_time_breach_unfulfilled_eod_count_by_agent") }}
+
+      - name: resolution_time_breach_unfulfilled_eod_count_by_agent
+        description: |
+          {{ doc("int_zendesk_support_deel__agent_tickets_daily_activity__resolution_time_breach_unfulfilled_eod_count_by_agent") }}
 
       - name: ticket_day_key
         description: |

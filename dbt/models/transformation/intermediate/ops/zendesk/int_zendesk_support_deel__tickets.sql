@@ -20,9 +20,24 @@ mapped_tagged_events as (
     from {{ ref('base_int_zendesk_support_deel__tags_events') }}
 ),
 
-satisfaction_ratings as (
+satisfaction_ratings_base as (
     select *
     from {{ ref('int_zendesk_support_deel__satisfaction_rating') }}
+),
+
+satisfaction_ratings as (
+    select
+        csat.*,
+        max_by(field_history.field_value_raw, field_history.field_updated_at) as csat_group_id,
+        max_by(field_history.field_value, field_history.field_updated_at) as csat_group_name,
+        max_by(field_history.assigned_group_category, field_history.field_updated_at) as csat_group_category
+    from satisfaction_ratings_base as csat
+        left join zd_tickets_field_history as field_history
+            on
+                csat.ticket_id = field_history.ticket_id
+                and csat.csat_inserted_at >= field_history.field_updated_at
+    where field_history.field_name = 'group_id'
+    group by all
 ),
 
 group_positions as (
@@ -45,7 +60,7 @@ group_positions as (
     group by 1
 ),
 
-ticket_first_features as (
+ticket_first_features as ( -- TODO: combine this with CTE below or create int model
 /*
     This CTE takes the first value of various features for each ticket from the tickets field history.
     */
@@ -286,6 +301,7 @@ final as (
         escalated_assignee.first_escalation_assignee_id,
         no_activity_assignee.no_activity_for_3_days_assignee_id,
         proactive_call_assignee.first_proactive_call_assignee_id,
+        csat.csat_group_id,
 
         t.type,
         t.url,
@@ -326,7 +342,7 @@ final as (
         -- CSAT details
         coalesce(csat.csat_source, 'Zendesk') as csat_source,
         csat.csat_agent_email,
-        active_features.csat_group_assigned_category,
+        coalesce(csat.csat_group_category, active_features.csat_group_assigned_category) as csat_group_category,
         coalesce(csat.csat_owner_agent_id, active_features.csat_owner_agent_id::string, t.csat_owner_agent_id::string) as csat_owner_agent_id,
         t.csat_owner_agent_name,
         coalesce(csat.csat_reason, active_features.csat_reason, t.csat_reason) as csat_reason,
@@ -349,6 +365,7 @@ final as (
             null
         ) as csat_inserted_at,
         active_features.is_negative_csat,
+        csat.csat_group_name,
 
         -- Custom fields
         t.custom_domain, --will update name later
@@ -679,6 +696,7 @@ final as (
         tg.is_tagged__1_zd_incident_reviewed_at_min_at as tag_l1_incident_reviewed_at,
         tg.csat_score_min_at as tag_agent_csat_at,
         tg.is_tagged_proactive_call_incident_min_at as tag_proactive_call_incident_at,
+        tg.is_tagged_escalation_declined_min_at as tag_escalation_declined_at,
         iff(admin_tags.organization_id is not null, true, false) as is_paygroup_tag_in_admin,
 
         gp.first_group_ever,

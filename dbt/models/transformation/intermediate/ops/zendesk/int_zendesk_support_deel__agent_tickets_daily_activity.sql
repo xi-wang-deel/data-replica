@@ -130,10 +130,26 @@ ticket_sla_count as ( -- aggregates SLA breach count on a ticket x assignee x da
         -- adding no_user_attributed means when there's no agent assigned means that we still capture these actions
         coalesce(nullif(sla_breach_assignee_id, '-1'), 'no_user_attributed') as sla_breach_assignee_id,
         sla_breached_date,
-        count(iff(metric = 'first_reply_time', true, null)) as first_reply_breach_count,
-        count(iff(metric = 'next_reply_time', true, null)) as next_reply_breach_count,
-        count(iff(metric = 'requester_wait_time', true, null)) as requester_wait_time_breach_count,
-        count(iff(metric = 'resolution_time', true, null)) as resolution_time_breach_count
+        count_if(metric = 'first_reply_time') as first_reply_breach_count,
+        count_if(metric = 'next_reply_time') as next_reply_breach_count,
+        count_if(metric = 'requester_wait_time') as requester_wait_time_breach_count,
+        count_if(metric = 'resolution_time') as resolution_time_breach_count,
+        count_if(
+            metric = 'first_reply_time' -- second clause checks if the metric is still unfulfilled, or was not fulfilled on the day of the breach
+            and (is_metric_fulfilled = false or sla_breached_at::date < metric_fulfilled_at::date)
+        ) as first_reply_breach_unfulfilled_eod_count,
+        count_if(
+            metric = 'next_reply_time'
+            and (is_metric_fulfilled = false or sla_breached_at::date < metric_fulfilled_at::date)
+        ) as next_reply_breach_unfulfilled_eod_count,
+        count_if(
+            metric = 'requester_wait_time'
+            and (is_metric_fulfilled = false or sla_breached_at::date < metric_fulfilled_at::date)
+        ) as requester_wait_time_breach_unfulfilled_eod_count,
+        count_if(
+            metric = 'resolution_time'
+            and (is_metric_fulfilled = false or sla_breached_at::date < metric_fulfilled_at::date)
+        ) as resolution_time_breach_unfulfilled_eod_count
     from
         slas
     group by 1, 2, 3
@@ -378,6 +394,10 @@ final as (
         coalesce(sla.next_reply_breach_count, 0) as next_reply_breach_count_by_agent,
         coalesce(sla.requester_wait_time_breach_count, 0) as requester_wait_time_breach_count_by_agent,
         coalesce(sla.resolution_time_breach_count, 0) as resolution_time_breach_count_by_agent,
+        coalesce(sla.first_reply_breach_unfulfilled_eod_count, 0) as first_reply_breach_unfulfilled_eod_count_by_agent,
+        coalesce(sla.next_reply_breach_unfulfilled_eod_count, 0) as next_reply_breach_unfulfilled_eod_count_by_agent,
+        coalesce(sla.requester_wait_time_breach_unfulfilled_eod_count, 0) as requester_wait_time_breach_unfulfilled_eod_count_by_agent,
+        coalesce(sla.resolution_time_breach_unfulfilled_eod_count, 0) as resolution_time_breach_unfulfilled_eod_count_by_agent,
         coalesce(solved.times_solved_by_agent, 0) as times_solved_by_agent,
         coalesce(assigned.times_assigned_to_agent, 0) as times_assigned_to_agent,
         coalesce(assigned.times_handled_by_agent, 0) as times_handled_by_agent,

@@ -9,6 +9,7 @@ models:
       This model surfaces only the relevant field changes and creates the concept of 'events'; an event is something significant that happens on a ticket. So far, we have created the following events
       - 'assign': when the assignee on the ticket changes. THe event starts and ends with an assignee change and the duration of the event indicates how long the ticket was assigned to an agent for.
       - 'status': when the status on the ticket changes. The event starts and ends with a status change and the duration of the event indicates how long the ticket was in a particular status for.
+      - 'group': when the group on the ticket changes. The event starts and ends with a group change and the duration of the event indicates how long the ticket was assigned to a group for.
       - 'handling': this is custom event and can start and end with either a status change or an assignee change. A 'handling' is considered to be the period of time that a ticket is being actively handled by an agent, therefore not all status changes are included in the handling events. For example, tickets that move from 'hold' to 'open' are not considered a handling event, as during this time the ticket was in a 'waiting' status so was not being actively handled by an agent.
       
       More event categories may be added later on.

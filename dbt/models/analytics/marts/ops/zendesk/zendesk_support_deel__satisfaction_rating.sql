@@ -18,10 +18,12 @@ zd_tickets as (
         ticket_linked_organization_id,
         escalated_from_ticket_id,
         csat_owner_agent_id,
+        csat_group_id,
 
         csat_source,
         csat_agent_email as agent_csat_email,
         csat_reason,
+        csat_group_name as csat_group_assigned_name,
         agent_resolution,
         other_feedback,
         agent_csat_followup,
@@ -31,7 +33,7 @@ zd_tickets as (
         csat_answer2,
         csat_additional_feedback,
         last_group_category_ever,
-        csat_group_assigned_category,
+        csat_group_category as csat_group_assigned_category,
         is_negative_csat,
 
         agent_csat_score,

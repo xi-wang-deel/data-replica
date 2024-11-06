@@ -20,10 +20,10 @@ base_conversation as (
     where is_public = true
 ),
 
-agent_ooo as (
+tags_history as (
     select *
     from {{ ref('stg_zendesk_support_deel__tickets_tag_history') }}
-    where tag = 'agent_ooo'
+    where tag in ('agent_ooo', 'ai-thank-you')
 ),
 
 tickets_field_history_window_functions as (
@@ -50,7 +50,11 @@ ticket_field_events as (
         assigned_group_id as event_assigned_group_id,
 
         -- Strings
-        iff(field_name = 'assignee_id', 'assign', 'status') as event_category,
+        case
+            when field_name = 'assignee_id' then 'assign'
+            when field_name = 'group_id' then 'group'
+            else field_name
+        end as event_category,
         event_category as event_starting_name,
         iff(is_update_active = true, null, event_category) as event_ending_name,
         case
@@ -84,7 +88,7 @@ ticket_field_events as (
     from tickets_field_history_window_functions
 
     where
-        field_name in ('status', 'assignee_id')
+        field_name in ('status', 'assignee_id', 'group_id')
         and field_value_raw is not null
 ),
 
@@ -127,6 +131,8 @@ custom_events as (
         is_automation_author
 
     from ticket_field_events
+
+    where event_category in ('status', 'assign')
 ),
 
 merged_events as (
@@ -192,6 +198,7 @@ final as (
         iff(ranked_activity.event_category_activity_rank_asc = 1, true, false) as is_event_category_first_activity,
         iff(ranked_activity.event_category_activity_rank_desc = 1, true, false) as is_event_category_last_activity,
         iff(agent_ooo.tag is not null, true, false) as is_agent_ooo,
+        ai_thank_you.tag is not null as is_ai_thank_you,
         ranked_activity.is_automation_author,
 
         ranked_activity.event_started_at,
@@ -207,13 +214,15 @@ final as (
 
         -- below field indicates whether a ticket moving to "open" should be counted towards CX volume
         -- false for all groups other than CX (L1 and L2 Support) and any status changes that aren't "open"
-        -- false when the previous status was 'pending' (as this was recently included in reopening logic)
+        -- false when the previous status was 'pending' or 'hold' (as this was recently included in reopening logic)
         -- false when event category is not status
+        -- false when the reopening is due to a 'thank you' from the end user, indicated with an ai-thank-you tag
         iff(
             ranked_activity.event_starting_value_name not in ('reopened', 'first_opened')
             or ranked_activity.event_assigned_group_category not in ('L1 Support', 'L2 Support')
-            or ranked_activity.previous_field_value = 'pending'
-            or ranked_activity.event_category != 'status',
+            or ranked_activity.previous_field_value in ('pending', 'hold')
+            or ranked_activity.event_category != 'status'
+            or is_ai_thank_you,
             false,
             -- below case statement defaults to false unless the following cases are true
             case
@@ -250,14 +259,22 @@ final as (
                     and ranked_activity.event_ended_at >= conversation.created
                 )
 
-        left join agent_ooo
+        left join tags_history as agent_ooo
             on
                 ranked_activity.ticket_id = agent_ooo.ticket_id
                 -- filters only for tags added at the same time that the field was changed
                 and ranked_activity.event_started_at = agent_ooo.updated
+                and agent_ooo.tag = 'agent_ooo'
+
+        left join tags_history as ai_thank_you
+            on
+                ranked_activity.ticket_id = ai_thank_you.ticket_id
+                -- filters only for tags added within 2 minutes after the event
+                and datediff(second, ranked_activity.event_started_at, ai_thank_you.updated) < 120
+                and ai_thank_you.tag = 'ai-thank-you'
 
     group by all
 )
 
-select *
+select * exclude is_ai_thank_you
 from final
