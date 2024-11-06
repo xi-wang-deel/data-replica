@@ -199,7 +199,7 @@ jobs:
             zip -r plugins.zip .
             cd -
             aws s3 cp "airflow/requirements.txt" "s3://deel-data/airflow_ci/requirements.txt"
-            aws s3 cp "aws-mwaa-local-runner/docker/config/constraints.txt" "$s3://deel-data/airflow_ci/dags/constraints.txt"
+            aws s3 cp "aws-mwaa-local-runner/docker/config/constraints.txt" "s3://deel-data/airflow_ci/dags/constraints.txt"
             aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow_ci/plugins.zip"
           fi
   
