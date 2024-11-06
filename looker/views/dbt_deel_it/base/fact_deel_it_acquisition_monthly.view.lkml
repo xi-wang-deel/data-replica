@@ -13,7 +13,7 @@ view: fact_deel_it_acquisition_monthly {
 ## Owner:'PETE_OWLETT' ;;
 ## Created date:09/27/24;;
 ## Updated date:09/27/24;;
-## Description:'Monthly acquisition metrics for Deel IT';;
+## Description:'Continuity report of customer acquisition by channel for Deel IT. We take a legacy report from Hofy pre-acquisition and union it with new SQLs and Wins in salesforce for Deel IT, mapped to the pre-acqusition channels so we can measure performance across the hofy acquisition period.';;
 
 #}
 
@@ -24,6 +24,7 @@ view: fact_deel_it_acquisition_monthly {
 #{
 
   dimension: unique_key {
+    primary_key: yes
     type: string
     sql: ${TABLE}.unique_key ;;
     description: "Unique key for Hofy revenue data load on organization, revenue stream and date."
@@ -31,6 +32,7 @@ view: fact_deel_it_acquisition_monthly {
 
   dimension_group: date_month {
     type: time
+    label: "Calendar "
     timeframes: [
       raw,
       time,
@@ -46,6 +48,7 @@ view: fact_deel_it_acquisition_monthly {
 
   dimension: customer_acquisition_channel_l1 {
     type: string
+    label: "Customer Acquisition Channel L1 (Legacy Hofy)"
     sql: ${TABLE}.customer_acquisition_channel_l1 ;;
     description: "Legacy Hofy acquisition channels https://www.notion.so/hofy/Customer-Acquisition-Channels-44fe65c5e7eb43168c1081deed08c99e?pvs=4"
   }

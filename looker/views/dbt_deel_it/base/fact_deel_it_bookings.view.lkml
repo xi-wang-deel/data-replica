@@ -10,10 +10,10 @@ view: fact_deel_it_bookings {
 
 #{
 
-## Owner:'PETE_PARK' ;;
+## Owner:'PETE_OWLETT' ;;
 ## Created date:10/02/24;;
 ## Updated date:10/02/24;;
-## Description:'';;
+## Description:'Total TCV booked or invoice per day per organization per booking type';;
 
 #}
 
@@ -24,7 +24,9 @@ view: fact_deel_it_bookings {
 #{
 
   dimension: unique_key {
+    primary_key: yes
     type: string
+    group_label: "Unique Key"
     sql: ${TABLE}.unique_key ;;
     description: "Unique key for Hofy revenue data load on organization, revenue stream and date."
   }
@@ -439,6 +441,7 @@ view: fact_deel_it_bookings {
 
   dimension_group: cohort_start_date {
     type: time
+    label: "Cohort Start "
     group_label: "Customers"
     timeframes: [
       raw,
@@ -455,6 +458,7 @@ view: fact_deel_it_bookings {
 
   dimension_group: first_order_date {
     type: time
+    label: "First Order "
     group_label: "Customers"
     timeframes: [
       raw,
@@ -471,6 +475,7 @@ view: fact_deel_it_bookings {
 
   dimension_group: fx_rate_date {
     type: time
+    label: "FX Rate "
     group_label: "Sales"
     timeframes: [
       raw,
@@ -487,6 +492,7 @@ view: fact_deel_it_bookings {
 
   dimension_group: handover_date {
     type: time
+    label: "Handover "
     group_label: "Sales"
     timeframes: [
       raw,
@@ -503,6 +509,7 @@ view: fact_deel_it_bookings {
 
   dimension_group: reporting_date {
     type: time
+    label: "Reporting "
     timeframes: [
       raw,
       time,
@@ -516,23 +523,9 @@ view: fact_deel_it_bookings {
     description: "The calendar reporting date for Hofy's revenue and ARR. This is computed daily for products and services for which we have a daily revenue recognition process, and monthly for products and services where we only recognise the revenue at point of invoice."
   }
 
-  dimension_group: reporting_month {
-    type: time
-    timeframes: [
-      raw,
-      time,
-      date,
-      week,
-      month,
-      quarter,
-      year
-    ]
-    sql: ${TABLE}.reporting_month ;;
-    description: "The calendar month on which the booking was made."
-  }
-
   dimension_group: reporting_quarter {
     type: time
+    label: "Hofy Reporting Quarter "
     timeframes: [
       raw,
       time,

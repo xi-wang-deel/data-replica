@@ -1,22 +1,149 @@
 connection: "snowflake_analytics"
 
 
-# Source schema includes
-
-include: "../views/dbt_deel_it/base/fact_deel_it_acquisition_monthly.view.lkml"
-include: "../views/dbt_deel_it/*/*fact_deel_it_bookings.view.lkml"
-
 # Specific other schemas includes, order alphabetically
-
+include: "../views/dbt_deel_it/*/*.view.lkml"
 
 ################
 #---EXPLORES---#
 ################
 
+explore: fact_deel_it_acquisition_monthly {
+  view_label: "» Deel IT Monthly Acquisition Performance"
+}
+
+explore: fact_deel_it_arr_contributions {
+  view_label: "» Deel IT ARR Contributions"
+}
+
 explore: fact_deel_it_bookings {
   view_label: "» Deel IT Bookings"
 }
 
-explore: fact_deel_it_acquisition_monthly {
-  view_label: "» Deel IT Monthly Acquisition Performance"
+explore: fact_deel_it_catalogue_daily {
+  view_label: "» Deel IT Catalogue Daily"
+}
+
+explore: fact_deel_it_collection_request_items {
+  view_label: "» Deel IT Collection Request Items"
+}
+
+explore: fact_deel_it_collection_requests {
+  view_label: "» Deel IT Collection Requests"
+}
+
+explore: fact_deel_it_collections {
+  view_label: "» Deel IT Collections"
+}
+
+explore: fact_deel_it_contract_addons {
+  view_label: "» Deel IT Contract Addons"
+}
+
+explore: fact_deel_it_contracts {
+  view_label: "» Deel IT Contracts"
+}
+
+explore: fact_deel_it_contributions_from_equipment {
+  view_label: "» Deel IT Contributions from Equipment"
+}
+
+explore: fact_deel_it_contributions_from_services {
+  view_label: "» Deel IT Contributions from Services"
+}
+
+explore: fact_deel_it_deliveries {
+  view_label: "» Deel IT Deliveries"
+}
+
+explore: fact_deel_it_fixed_assets_daily {
+  view_label: "» Deel IT Fixed Assets Daily"
+}
+
+explore: fact_deel_it_inspections {
+  view_label: "» Deel IT Inspections"
+}
+
+explore: fact_deel_it_inventory_daily {
+  view_label: "» Deel IT Inventory Daily"
+}
+
+explore: fact_deel_it_invoice_entries {
+  view_label: "» Deel IT Invoice Entries"
+}
+
+explore: fact_deel_it_invoices {
+  view_label: "» Deel IT Invoices"
+}
+
+explore: fact_deel_it_items {
+  view_label: "» Deel IT Items"
+}
+
+explore: fact_deel_it_new_user_equip_rate {
+  view_label: "» Deel IT New User Equip Rate"
+}
+
+explore: fact_deel_it_order_items {
+  view_label: "» Deel IT Order Items"
+}
+
+explore: fact_deel_it_orders {
+  view_label: "» Deel IT Orders"
+}
+
+explore: fact_deel_it_product_hardware_policies {
+  view_label: "» Deel IT Product Hardware Policies"
+}
+
+explore: fact_deel_it_purchase_contracts {
+  view_label: "» Deel IT Purchase Contracts"
+}
+
+explore: fact_deel_it_purchase_order_items {
+  view_label: "» Deel IT Purchase Order Items"
+}
+
+explore: fact_deel_it_purchase_orders {
+  view_label: "» Deel IT Purchase Orders"
+}
+
+explore: fact_deel_it_rental_contracts {
+  view_label: "» Deel IT Rental Contracts"
+}
+
+explore: fact_deel_it_request_items {
+  view_label: "» Deel IT Request Items"
+}
+
+explore: fact_deel_it_requests {
+  view_label: "» Deel IT Requests"
+}
+
+explore: fact_deel_it_revenue_records {
+  view_label: "» Deel IT Revenue Records"
+}
+
+explore: fact_deel_it_saas_subscriptions {
+  view_label: "» Deel IT Saas Subscriptions"
+}
+
+explore: fact_deel_it_service_uptake {
+  view_label: "» Deel IT Service Uptake"
+}
+
+explore: fact_deel_it_shipments {
+  view_label: "» Deel IT Shipments"
+}
+
+explore: fact_deel_it_storage_assignments {
+  view_label: "» Deel IT Storage Assignments"
+}
+
+explore: fact_deel_it_suppliers {
+  view_label: "» Deel IT Suppliers"
+}
+
+explore: fact_deel_it_variants {
+  view_label: "» Deel IT Variants"
 }
