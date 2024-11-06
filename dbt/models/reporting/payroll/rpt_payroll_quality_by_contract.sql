@@ -162,8 +162,8 @@ quality_join as (
         pc.payroll_approval_status,
         case
             when pp.expected_payslips_published_date is null then 'missing_calendar'
-            when pp.last_payslip_published_at <= pp.expected_payslips_published_date then 'on_time'
-            when pp.last_payslip_published_at > pp.expected_payslips_published_date then 'late'
+            when date_trunc(day, pp.last_payslip_published_at) <= pp.expected_payslips_published_date then 'on_time'
+            when date_trunc(day, pp.last_payslip_published_at) > pp.expected_payslips_published_date then 'late'
             when pp.last_payslip_published_at is null then 'overdue'
         end as payslip_publishing_status,
         case
