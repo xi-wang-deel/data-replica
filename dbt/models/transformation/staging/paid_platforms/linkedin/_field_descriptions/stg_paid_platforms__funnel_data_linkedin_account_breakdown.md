@@ -22,6 +22,10 @@ ID of company/account targeted by the linkedin campaign
 Traffic date corresponds to the date the add was shown / date the cost was booked
 {% enddocs %}
 
+{% docs stg_paid_platforms_funnel_data_linkedin_account_breakdown__num_engagements %}
+Total number of ad engagements incl. social actions (reactions, follows, comments etc.) and clicks (clicks and Landing page clicks)
+{% enddocs %
+
 {% docs stg_paid_platforms_funnel_data_linkedin_account_breakdown__num_clicks %}
 The total number of clicks on the ad
 {% enddocs %}

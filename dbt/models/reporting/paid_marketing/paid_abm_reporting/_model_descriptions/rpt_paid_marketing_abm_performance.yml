@@ -39,9 +39,17 @@ models:
         description: |
           {{ doc("reporting_paid_marketing_rpt_paid_marketing_abm_performance__company_name") }}
 
+      - name: num_engagements
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_engagements") }}
+
       - name: num_clicks
         description: |
           {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_clicks") }}
+
+      - name: num_lp_clicks
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_lp_clicks") }}
 
       - name: num_impressions
         description: |

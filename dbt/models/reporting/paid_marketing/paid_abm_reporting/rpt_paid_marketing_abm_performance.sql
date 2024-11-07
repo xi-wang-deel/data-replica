@@ -42,7 +42,9 @@ final as (
             platform_stats_abm.account_name,
             conversions_abm.prospect_company
         ) as company_name,
+        platform_stats_abm.num_engagements,
         platform_stats_abm.num_clicks,
+        platform_stats_abm.num_lp_clicks,
         platform_stats_abm.num_impressions,
         platform_stats_abm.cost,
         conversions_abm.num_touchpoints,

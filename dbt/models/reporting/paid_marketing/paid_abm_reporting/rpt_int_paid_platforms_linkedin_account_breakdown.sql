@@ -23,6 +23,7 @@ final as (
         case
             when split_part(split_part(campaign_name, '_', 6), '-', 3) = 'ctv' then 'ctv' else 'paid-social'
         end as platform_medium,
+        sum(num_engagements) as num_engagements,
         sum(num_clicks) as num_clicks,
         sum(num_lp_clicks) as num_lp_clicks,
         sum(num_impressions) as num_impressions,

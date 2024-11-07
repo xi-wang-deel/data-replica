@@ -38,6 +38,10 @@ models:
         description: |
           {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__platform_medium") }}
 
+      - name: num_engagements
+        description: |
+          {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_engagements") }}
+
       - name: num_clicks
         description: |
           {{ doc("reporting_paid_marketing_rpt_int_paid_platforms_abm__num_clicks") }}

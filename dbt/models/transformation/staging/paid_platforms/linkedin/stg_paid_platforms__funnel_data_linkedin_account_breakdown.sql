@@ -22,6 +22,7 @@ with final as (
         campaign__linkedin as campaign_name,
         company_id__linkedin as account_id,
         company__linkedin as account_name,
+        sum(total_engagements__linkedin) as num_engagements,
         sum(clicks) as num_clicks,
         sum(landing_page_clicks__linkedin) as num_lp_clicks,
         sum(impressions) as num_impressions,

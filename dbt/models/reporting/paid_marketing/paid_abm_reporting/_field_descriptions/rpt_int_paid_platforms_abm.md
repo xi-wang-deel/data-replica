@@ -24,6 +24,10 @@ Platform medium of the marketing campaign
 Platform source of the marketing campaign
 {% enddocs %}
 
+{% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__num_engagements %}
+Total number of ad engagements incl. social actions (reactions, follows, comments etc.) and clicks (clicks and Landing page clicks). Only for Linkedin.
+{% enddocs %}
+
 {% docs reporting_paid_marketing_rpt_int_paid_platforms_abm__num_clicks %}
 The total number of clicks on the ad 
 {% enddocs %}
