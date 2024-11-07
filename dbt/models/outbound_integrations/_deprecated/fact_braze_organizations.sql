@@ -6,7 +6,7 @@
     unique_key = 'organization_id',
     database = env_var('SNOWFLAKE_OUTBOUND_INTEGRATIONS_DB'),
     schema = 'braze_cloud_ingestion',
-    tags = ['daily']
+    enabled = false
 ) }}
 
 with organizations as (
