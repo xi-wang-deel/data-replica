@@ -12,7 +12,7 @@ select distinct
     ev.created as event_created_at,
     ev.type as event_type,
     ev.recipient,
-    last_value(c.id) over(partition by c.property_email order by c.property_createdate asc) as lastest_hubspot_id,
+    last_value(c.id) over (partition by c.property_email order by c.property_createdate asc) as lastest_hubspot_id,
     ev.portal_id,
     ev.app_id,
     ev.filtered_event,
@@ -21,7 +21,7 @@ select distinct
     ev.sent_by_created,
     ev._fivetran_synced
 
-from {{ source('hubspot', 'email_event') }} ev
-left join {{ source('hubspot', 'contact') }} c
-    on ev.recipient = c.property_email
+from {{ source('hubspot', 'email_event') }} as ev
+    left join {{ source('hubspot', 'contact') }} as c
+        on ev.recipient = c.property_email
 where ev.type not in ('STATUSCHANGE', 'SUPPRESSED', 'DROPPED')

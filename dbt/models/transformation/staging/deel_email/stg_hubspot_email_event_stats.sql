@@ -22,5 +22,5 @@ select
     min(case when ev.event_type in ('OPEN', 'CLICK') then ev.event_created_at end) as email_opened_at,
     min(case when ev.event_type in ('CLICK') then ev.event_created_at end) as email_clicked_at,
     min(case when ev.event_type in ('BOUNCE') then ev.event_created_at end) as email_bounced_at
-from {{ ref('stg_hubspot_email_events') }} ev
+from {{ ref('stg_hubspot_email_events') }} as ev
 group by 1

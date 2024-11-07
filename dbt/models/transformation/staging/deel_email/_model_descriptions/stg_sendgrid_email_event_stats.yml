@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_sendgrid_email_event_stats
+    config:
+      group: sales
     columns:
       - name: sg_message_id
         data_tests:

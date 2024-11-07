@@ -18,6 +18,7 @@ with last_email_per_prospect as (
 final as (
     select
         'outreach-' || ml.id || '-' || pr.id as email_id,
+        ml.relationship_mailbox_id,
         lep.email,
         ml.state,
         ml.subject,
@@ -41,6 +42,7 @@ final as (
             on pr.id = lep.prospect_id
         left join {{ ref('stg_outreach_templates') }} as tl
             on ml.relationship_template_id = tl.template_id
+
     where email_id is not null
     qualify row_number() over (partition by email_id order by ml.created_at) = 1
 )

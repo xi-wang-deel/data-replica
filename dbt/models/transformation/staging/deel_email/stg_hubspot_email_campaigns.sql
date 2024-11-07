@@ -18,4 +18,4 @@ select
     cp.subject,
     cp.type
 
-from {{ source('hubspot', 'email_campaign') }} cp
+from {{ source('hubspot', 'email_campaign') }} as cp

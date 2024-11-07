@@ -12,4 +12,4 @@ select
     tl.created_at,
     tl.name
 
-from {{ source('outreach', 'template') }} tl
+from {{ source('outreach', 'template') }} as tl

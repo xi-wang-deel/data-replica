@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_email__sendgrid_email_events
+    config:
+      group: sales
     description: |
-      Data Owner: Petter Premberg
 
       Staging model for Sendgrid email events (sends, opens, bounces etc). One row per event, can be tied together 
       using message_id
@@ -12,6 +13,9 @@ models:
       - name: email_event_id
         description: |
           {{ doc("stg_deel_email_sendgrid_email_events__email_event_id") }}
+        data_tests:
+          - unique
+          - not_null
       - name: recipient_email_address
         description: |
           {{ doc("stg_deel_email_sendgrid_email_events__recipient_email_address") }}

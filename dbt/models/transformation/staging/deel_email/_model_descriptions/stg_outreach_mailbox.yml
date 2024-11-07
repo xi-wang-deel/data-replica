@@ -1,0 +1,11 @@
+version: 2
+
+models:
+  - name: stg_outreach_mailbox
+    config:
+      group: sales
+    columns:
+      - name: mailbox_id
+        data_tests:
+          - unique
+          - not_null

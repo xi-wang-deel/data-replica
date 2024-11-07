@@ -18,4 +18,4 @@ select
     cp.editor,
     cp.unsubscribe_group_id
 
-from {{ source('sendgrid', 'campaign') }} cp
+from {{ source('sendgrid', 'campaign') }} as cp

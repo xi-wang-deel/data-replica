@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_aws_email_templates
+    config:
+      group: data_platform
     columns:
       - name: template_id
         data_tests:

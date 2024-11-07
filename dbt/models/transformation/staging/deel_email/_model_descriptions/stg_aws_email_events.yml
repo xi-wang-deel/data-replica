@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_aws_email_events
+    config:
+      group: data_platform
     columns:
       - name: event_id
         data_tests:

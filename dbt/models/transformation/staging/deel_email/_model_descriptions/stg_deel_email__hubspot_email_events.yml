@@ -2,8 +2,9 @@ version: 2
 
 models:
   - name: stg_deel_email__hubspot_email_events
+    config:
+      group: sales
     description: |
-      Data Owner: Petter Premberg
 
       Staging model for Hubspot email events (sends, opens, bounces etc); one row per email event.
 

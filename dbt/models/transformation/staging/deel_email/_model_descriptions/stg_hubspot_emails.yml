@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_hubspot_emails
+    config:
+      group: sales
     columns:
       - name: email_id
         data_tests:

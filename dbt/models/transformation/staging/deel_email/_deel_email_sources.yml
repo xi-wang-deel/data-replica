@@ -87,6 +87,11 @@ sources:
       - name: mailing
       - name: prospect
       - name: prospect_email
+      - name: users
+      - name: user_team
+      - name: team
+      - name: mailbox
       - name: template
+
     freshness:
       warn_after: { count: 24, period: hour }
