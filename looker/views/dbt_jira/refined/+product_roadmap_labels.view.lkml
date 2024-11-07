@@ -1,4 +1,4 @@
-include: "../base/product_roadmap_labels.view.lkml"
+include: "/looker/views/dbt_jira/base/product_roadmap_labels.view.lkml"
 
 view: +product_roadmap_labels {
 

@@ -1,4 +1,4 @@
-include: "../base/dim_jira_issue_countries.view.lkml"
+include: "/looker/views/dbt_jira/base/dim_jira_issue_countries.view.lkml"
 
 
 view: +dim_jira_issue_countries {

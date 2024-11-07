@@ -1,4 +1,4 @@
-include: "../base/fact_jira_issue_links.view.lkml"
+include: "/looker/views/dbt_jira/base/fact_jira_issue_links.view.lkml"
 
 view: +fact_jira_issue_links {
 

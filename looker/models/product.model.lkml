@@ -23,8 +23,8 @@ include: "../views/dbt_emails/fact_emails.view.lkml"
 include: "../views/dbt_emails/fact_daily_digest_content.view.lkml"
 
 
-include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
-include: "/looker/views/ops/jira/*/*fact_jira_slas.view.lkml"
+include: "../views/dbt_jira/*/*fact_jira_issues.view.lkml"
+include: "../views/dbt_jira/*/*fact_jira_slas.view.lkml"
 
 include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
 
