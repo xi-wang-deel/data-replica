@@ -414,6 +414,14 @@
   message: ''
   query_path: alert_queries/data_platform/snowflake_security/snowflake_warehouse_change.sql
 
+- name: snowflake_crud_usage
+  owner: data_platform
+  type: send_query_results
+  schedule_interval: '0 1 * * *'
+  channel: C06FPFFQKS9
+  message: 'Yesterday, following people used key CRUD statements:'
+  query_path: alert_queries/data_platform/snowflake_security/snowflake_crud_usage.sql
+
 - name: contracts_activity_qc_comparison
   owner: contractors
   type: send_query_results
