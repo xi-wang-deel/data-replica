@@ -1465,6 +1465,17 @@ dimension_group: sla_starting_timer{
     Business Owner: nick@deel.com."
   }
 
+  dimension: customfield_17014_sentry_issue_type {
+    label: "Issue Type"
+    group_label: "Sentry"
+    type: string
+    sql: ${TABLE}.customfield_17014_sentry_issue_type;;
+    description: "Sentry Service Desk: SEN  -
+    label: Issue Type
+    Source: JIRA  -customfield_17014-
+    Business Owner: nick@deel.com."
+  }
+
 
   dimension: amount_to_be_refunded {
     type: string
@@ -4148,20 +4159,97 @@ dimension_group: sla_starting_timer{
     Business Owner: jaafar.altell@deel.com"
   }
 
-  dimension: customfield_16748_onboarding_delay_category {
+  dimension: customfield_16746_onboarding_success_plan_name {
     type: string
-    label: "Onboarding Delay Category"
+    label: "Onboarding - Success Plan Name"
     group_label: "Issue Log"
-    sql: ${TABLE}.customfield_16748_onboarding_delay_category ;;
-    description: "POST Project:  -
-    label: Delay category associated to a given onboarding escalation.
-    Source: JIRA  -customfield_16748-
+    sql: ${TABLE}.customfield_16746_onboarding_success_plan_name ;;
+    description: "POST Project: - Success plan name associated with the onboarding process
+    label: Onboarding - Success Plan Name.
+    Source: JIRA - customfield_16746 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16747_onboarding_success_plan_type {
+    type: string
+    label: "Onboarding - Success Plan Type"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16747_onboarding_success_plan_type ;;
+    description: "POST Project: - Type of success plan associated with the onboarding process
+    label: Onboarding - Success Plan Type.
+    Source: JIRA - customfield_16747 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16749_onboarding_old_go_live_date {
+    type: date
+    label: "Onboarding - Old Go-live date"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16749_onboarding_old_go_live_date ;;
+    description: "POST Project: - Original go-live date planned for onboarding
+    label: Onboarding - Old Go-live date.
+    Source: JIRA - customfield_16749 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16750_onboarding_new_go_live_date {
+    type: date
+    label: " Onboarding - New Go-live date"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16750_onboarding_new_go_live_date ;;
+    description: "POST Project: - New go-live date after onboarding adjustments
+    label: Onboarding - New Go-live date.
+    Source: JIRA - customfield_16750 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16779_onboarding_delay_summary {
+    type: string
+    label: "Onboarding - Delay Summary"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16779_onboarding_delay_summary ;;
+    description: "POST Project: - Summary of delays encountered during onboarding
+    label: Delay Summary.
+    Source: JIRA - customfield_16779 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16780_onboarding_is_delay_category_confirmed {
+    type: yesno
+    label: "Onboarding - Delay Category Confirmed?"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16780_onboarding_is_delay_category_confirmed = 'Yes';;
+    description: "POST Project: - Confirmation status of the delay category in onboarding
+    label: Delay Category Confirmed?.
+    Source: JIRA - customfield_16780 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16781_onboarding_is_delay_preventable_by_obm {
+    type: yesno
+    label: "Onboarding - Delay Preventable by OBM?"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16781_onboarding_is_delay_preventable_by_obm = 'Yes';;
+    description: "POST Project: - Indicates if the delay could have been prevented by the OBM
+    label: Delay Preventable by OBM?.
+    Source: JIRA - customfield_16781 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16782_onboarding_delay_preventable_clarification {
+    type: string
+    label: "Onboarding - Delay Preventable clarification"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16782_onboarding_delay_preventable_clarification ;;
+    description: "POST Project: - Clarification on the preventability of the delay
+    label: Delay Preventable clarification .
+    Source: JIRA - customfield_16782 -
     Business Owner: marina.lima@deel.com"
   }
 
   dimension: customfield_16783_link_to_onboarding_escalation {
     type: string
-    label: "Link to Onboarding Escalation"
+    label: "Onboarding - Link to Onboarding Escalation"
     group_label: "Issue Log"
     sql: ${TABLE}.customfield_16783_link_to_onboarding_escalation ;;
     description: "POST Project:  -
@@ -4172,12 +4260,45 @@ dimension_group: sla_starting_timer{
 
   dimension: customfield_16784_onboarding_escalation_qa_final_score {
     type: string
-    label: "Onboarding Escalation QA Final Score"
+    label: "Onboarding - Escalation QA Final Score"
     group_label: "Issue Log"
     sql: ${TABLE}.customfield_16784_onboarding_escalation_qa_final_score ;;
     description: "POST Project:  -
     label: Score associated to the onboarding escalation QA.
     Source: JIRA  -customfield_16784-
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16846_16748_onboarding_delay_category {
+    type: string
+    label: "Onboarding - Delay Category"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16846_16748_onboarding_delay_category ;;
+    description: "POST Project: - Category for the delay associated with onboarding
+    label: Delay Category.
+    Source: JIRA - customfield_16748 & 16846 -
+    Business Owner: marina.lima@deel.comm"
+  }
+
+  dimension: customfield_16812_onboarding_timeline_update_type {
+    type: string
+    label: "Onboarding - Timeline Update Type"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16812_onboarding_timeline_update_type ;;
+    description: "POST Project: -  Onboarding - Timeline Update Type
+    label:Onboarding - Timeline Update Typey.
+    Source: JIRA - customfield_16812 -
+    Business Owner: marina.lima@deel.com"
+  }
+
+  dimension: customfield_16944_onboarding_escalations_category {
+    type: string
+    label: "Onboarding - Escalations Category"
+    group_label: "Issue Log"
+    sql: ${TABLE}.customfield_16944_onboarding_escalations_category ;;
+    description: "POST Project: -  Escalation category for issues in onboarding
+    label: Onboarding - Escalations Category.
+    Source: JIRA - customfield_16944 -
     Business Owner: marina.lima@deel.com"
   }
 
@@ -5291,17 +5412,6 @@ dimension_group: sla_starting_timer{
     description: "POST Project: If Other, please describe reason for loss here -
     label: If Other, please describe reason for loss here
     Source: JIRA customfield_15756 -
-    Business Owner: marina.lima@deel.com"
-  }
-
-  dimension: customfield_16944_onboarding_escalations_category {
-    type: string
-    label: "Onboarding - Escalation Category"
-    group_label: "Issue Log - Performance"
-    sql: ${TABLE}.customfield_16944_onboarding_escalations_category ;;
-    description: "POST Project: Onboarding - Escalation Category
-    label: Onboarding - Escalation Category
-    Source: JIRA customfield_16944 -
     Business Owner: marina.lima@deel.com"
   }
 
