@@ -31,10 +31,10 @@ services:
             - "../../dbt:/usr/local/airflow/dbt"
             - "../../airflow/plugins:/usr/local/airflow/plugins"
             - type: bind
-              source: "../../airflow/requirements.txt"
+              source: "../../airflow/dev_requirements.txt"
               target: "/usr/local/airflow/requirements/requirements.txt"
             - type: bind
-              source: "../../airflow/startup.sh"
+              source: "../../airflow/dev_startup.sh"
               target: "/usr/local/airflow/startup/startup.sh"
             - type: bind
               source: "~/.dbt/profiles_docker.yml"
