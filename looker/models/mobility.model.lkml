@@ -26,7 +26,7 @@ include: "../views/dbt_form_builder/*/*fact_form_builder_forms.view.lkml"
 include: "../views/dbt_form_builder/*/*fact_form_builder_submissions.view.lkml"
 
 
-include: "../views/dbt_jira/*/*fact_jira_issues.view.lkml"
+include: "../views/ops/jira/*/*fact_jira_issues.view.lkml"
 
 
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"

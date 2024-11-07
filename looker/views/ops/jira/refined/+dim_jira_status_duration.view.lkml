@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_jira/base/dim_jira_status_duration.view.lkml"
+include: "../base/dim_jira_status_duration.view.lkml"
 view: +dim_jira_status_duration {
 
 ##################

@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_jira/base/fact_jira_deel__events_history.view.lkml"
+include: "../base/fact_jira_deel__events_history.view.lkml"
 
 view: +fact_jira_deel__events_history {
 

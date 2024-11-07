@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_jira/base/dim_jira_issue_labels.view.lkml"
+include: "../base/dim_jira_issue_labels.view.lkml"
 
 view: +dim_jira_issue_labels {
 

@@ -9,7 +9,7 @@ include: "/looker/views/dbt_admin/dim_deel_org_chart_relationships.view.lkml"
 
 include: "/looker/views/dbt_contracts/*/*dim_contracts.view.lkml"
 
-include: "/looker/views/dbt_jira/*/*fact_jira_issues.view.lkml"
+include: "/looker/views/ops/jira/*/*fact_jira_issues.view.lkml"
 
 include: "/looker/views/dbt_postgres_rds/dim_profile.view.lkml"
 include: "/looker/views/dbt_postgres_rds/dim_organization.view.lkml"

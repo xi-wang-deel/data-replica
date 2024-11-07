@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_jira/base/fact_jira__daily_activity.view.lkml"
+include: "../base/fact_jira__daily_activity.view.lkml"
 
 view: +fact_jira__daily_activity {
 
