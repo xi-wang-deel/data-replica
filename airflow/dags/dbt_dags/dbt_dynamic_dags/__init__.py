@@ -36,7 +36,6 @@ for dbt_run in dbt_configs:
     start_date = dbt_run.get("start_date", "2024-01-01")
     fivetran_timeout = dbt_run.get("fivetran_timeout", 60)
 
-    sla_miss_callback = slack.send_miss_sla if sla_time_minutes else None
     sla_time_minutes = timedelta(minutes=sla_time_minutes) if sla_time_minutes else None
 
     if custom_dbt_command:
@@ -62,7 +61,7 @@ for dbt_run in dbt_configs:
         tags=["dbt", "dynamic", "dynamic_dbt_dag"],
         default_args=default_args,
         description=description,
-        sla_miss_callback=sla_miss_callback,
+        sla_miss_callback=slack.send_miss_sla if sla_time_minutes else None,
     )
     def run_dbt_models_dag():
         @task
