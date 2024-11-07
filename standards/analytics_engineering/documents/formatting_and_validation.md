@@ -212,7 +212,7 @@ from final
 * Ensure that each column in the `final` CTE has a clear and explicit definition, so that downstream dependencies remain stable and predictable.
 * An explicit column definition approach helps prevent issues from upstream changes that may not be reflected in dynamically generated columns.
 
-❌ An example use case to AVOID:
+❌ An example use case to avoid:
 ```
 ...
 ),
@@ -226,6 +226,39 @@ final as (
         {% if not loop.last %},{% endif %}
         {% endfor %}
     from events
+    group by 1
+)
+
+select * from final
+```
+
+✅ An example use case to follow:
+```
+...
+),
+
+events_enriched as (
+    select
+        process_id,
+        {% for status in status_values %}
+            min(case when status = '{{ status }}' then created_at end) as {{ status | lower }}_first_timestamp,
+            max(case when status = '{{ status }}' then created_at end) as {{ status | lower }}_last_timestamp
+        {% if not loop.last %},{% endif %}
+        {% endfor %}
+    from events
+    group by 1
+),
+
+final as ( -- utilizing a final CTE to define all dynamic columns
+    select
+        process_id,
+        open_first_timestamp,
+        open_last_timestamp,
+        active_first_timestamp,
+        active_last_timestamp,
+        closed_first_timestamp,
+        closed_last_timestamp
+    from events_enriched
     group by 1
 )
 
