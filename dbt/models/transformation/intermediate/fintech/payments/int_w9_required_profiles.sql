@@ -17,9 +17,23 @@ with contracts as (
     from {{ ref('stg_deel_public__contract') }}
 ),
 
+invoices as (
+    select
+        contract_id,
+        status
+    from {{ ref('int_child_invoices') }}
+
+    union all
+
+    select
+        contract_id,
+        status
+    from {{ ref('int_credit_notes') }}
+),
+
 paid_invoices as (
     select contract_id
-    from {{ ref('base_invoices') }}
+    from invoices
     where status = 'paid'
 ),
 
