@@ -1,174 +1,256 @@
 view: fincrime_risk_scoring_eor {
-  sql_table_name: "DBT_MACHINE_LEARNING"."FINCRIME_RISK_SCORING_EOR" ;;
+  sql_table_name:
+  -- if dev -- dev_analytics.dbt_machine_learning.fincrime_risk_scoring_eor
+  -- if prod -- analytics.dbt_machine_learning.fincrime_risk_scoring_eor
+  ;;
+
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'' ;;
+## Created date:;;
+## Updated date:;;
+## Description:' '.;;
+
+#}
+
+
+##################
+#------SETS------#
+##################
+
+#{
+
+
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: account_verification_normalized_risk_score {
     type: number
-    sql: ${TABLE}."ACCOUNT_VERIFICATION_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.account_verification_normalized_risk_score ;;
   }
+
   dimension: client_payments_normalized_risk_score {
     type: number
-    sql: ${TABLE}."CLIENT_PAYMENTS_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.client_payments_normalized_risk_score ;;
   }
+
   dimension: contracts_normalized_risk_score {
     type: number
-    sql: ${TABLE}."CONTRACTS_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.contracts_normalized_risk_score ;;
   }
+
   dimension: identity_normalized_risk_score {
     type: number
-    sql: ${TABLE}."IDENTITY_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.identity_normalized_risk_score ;;
   }
+
   dimension: is_blocked {
     type: yesno
-    sql: ${TABLE}."IS_BLOCKED" ;;
+    sql: ${TABLE}.is_blocked ;;
   }
+
   dimension: normalized_risk_score {
     type: number
-    sql: ${TABLE}."NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.normalized_risk_score ;;
   }
+
   dimension: profile_id {
     type: number
-    sql: ${TABLE}."PROFILE_ID" ;;
+    sql: ${TABLE}.profile_id ;;
   }
+
   dimension: score_aborted_payments {
     type: number
-    sql: ${TABLE}."SCORE_ABORTED_PAYMENTS" ;;
+    sql: ${TABLE}.score_aborted_payments ;;
   }
+
   dimension: score_address_country {
     type: number
-    sql: ${TABLE}."SCORE_ADDRESS_COUNTRY" ;;
+    sql: ${TABLE}.score_address_country ;;
   }
+
   dimension: score_admin_tag {
     type: number
-    sql: ${TABLE}."SCORE_ADMIN_TAG" ;;
+    sql: ${TABLE}.score_admin_tag ;;
   }
+
   dimension: score_changed_email {
     type: number
-    sql: ${TABLE}."SCORE_CHANGED_EMAIL" ;;
+    sql: ${TABLE}.score_changed_email ;;
   }
+
   dimension: score_changed_name_after_kyc {
     type: number
-    sql: ${TABLE}."SCORE_CHANGED_NAME_AFTER_KYC" ;;
+    sql: ${TABLE}.score_changed_name_after_kyc ;;
   }
+
   dimension: score_changed_password {
     type: number
-    sql: ${TABLE}."SCORE_CHANGED_PASSWORD" ;;
+    sql: ${TABLE}.score_changed_password ;;
   }
+
   dimension: score_citizen_country {
     type: number
-    sql: ${TABLE}."SCORE_CITIZEN_COUNTRY" ;;
+    sql: ${TABLE}.score_citizen_country ;;
   }
+
   dimension: score_client_exists {
     type: number
-    sql: ${TABLE}."SCORE_CLIENT_EXISTS" ;;
+    sql: ${TABLE}.score_client_exists ;;
   }
+
   dimension: score_client_kyc {
     type: number
-    sql: ${TABLE}."SCORE_CLIENT_KYC" ;;
+    sql: ${TABLE}.score_client_kyc ;;
   }
+
   dimension: score_contract_scope {
     type: number
-    sql: ${TABLE}."SCORE_CONTRACT_SCOPE" ;;
+    sql: ${TABLE}.score_contract_scope ;;
   }
+
   dimension: score_contract_status {
     type: number
-    sql: ${TABLE}."SCORE_CONTRACT_STATUS" ;;
+    sql: ${TABLE}.score_contract_status ;;
   }
+
   dimension: score_duplicate_client {
     type: number
-    sql: ${TABLE}."SCORE_DUPLICATE_CLIENT" ;;
+    sql: ${TABLE}.score_duplicate_client ;;
   }
+
   dimension: score_duplicate_eor {
     type: number
-    sql: ${TABLE}."SCORE_DUPLICATE_EOR" ;;
+    sql: ${TABLE}.score_duplicate_eor ;;
   }
+
   dimension: score_duplicate_ic {
     type: number
-    sql: ${TABLE}."SCORE_DUPLICATE_IC" ;;
+    sql: ${TABLE}.score_duplicate_ic ;;
   }
+
   dimension: score_early_withdrawal {
     type: number
-    sql: ${TABLE}."SCORE_EARLY_WITHDRAWAL" ;;
+    sql: ${TABLE}.score_early_withdrawal ;;
   }
+
   dimension: score_ever_blocked {
     type: number
-    sql: ${TABLE}."SCORE_EVER_BLOCKED" ;;
+    sql: ${TABLE}.score_ever_blocked ;;
   }
+
   dimension: score_failed_charge_back {
     type: number
-    sql: ${TABLE}."SCORE_FAILED_CHARGE_BACK" ;;
+    sql: ${TABLE}.score_failed_charge_back ;;
   }
+
   dimension: score_kyc_doc_expiration {
     type: number
-    sql: ${TABLE}."SCORE_KYC_DOC_EXPIRATION" ;;
+    sql: ${TABLE}.score_kyc_doc_expiration ;;
   }
+
   dimension: score_kyc_doc_type {
     type: number
-    sql: ${TABLE}."SCORE_KYC_DOC_TYPE" ;;
+    sql: ${TABLE}.score_kyc_doc_type ;;
   }
+
   dimension: score_kyc_status {
     type: number
-    sql: ${TABLE}."SCORE_KYC_STATUS" ;;
+    sql: ${TABLE}.score_kyc_status ;;
   }
+
   dimension: score_login_recent {
     type: number
-    sql: ${TABLE}."SCORE_LOGIN_RECENT" ;;
+    sql: ${TABLE}.score_login_recent ;;
   }
+
   dimension: score_negative_balance {
     type: number
-    sql: ${TABLE}."SCORE_NEGATIVE_BALANCE" ;;
+    sql: ${TABLE}.score_negative_balance ;;
   }
+
   dimension: score_number_of_active_contracts {
     type: number
-    sql: ${TABLE}."SCORE_NUMBER_OF_ACTIVE_CONTRACTS" ;;
+    sql: ${TABLE}.score_number_of_active_contracts ;;
   }
+
   dimension: score_off_cycles {
     type: number
-    sql: ${TABLE}."SCORE_OFF_CYCLES" ;;
+    sql: ${TABLE}.score_off_cycles ;;
   }
+
   dimension: score_onboarding_completed {
     type: number
-    sql: ${TABLE}."SCORE_ONBOARDING_COMPLETED" ;;
+    sql: ${TABLE}.score_onboarding_completed ;;
   }
+
   dimension: score_payment_cycles {
     type: number
-    sql: ${TABLE}."SCORE_PAYMENT_CYCLES" ;;
+    sql: ${TABLE}.score_payment_cycles ;;
   }
+
   dimension: score_recent {
     type: number
-    sql: ${TABLE}."SCORE_RECENT" ;;
+    sql: ${TABLE}.score_recent ;;
   }
+
   dimension: score_recent_contract {
     type: number
-    sql: ${TABLE}."SCORE_RECENT_CONTRACT" ;;
+    sql: ${TABLE}.score_recent_contract ;;
   }
+
   dimension: score_rfi {
     type: number
-    sql: ${TABLE}."SCORE_RFI" ;;
+    sql: ${TABLE}.score_rfi ;;
   }
+
   dimension: score_risky_payment_method_used {
     type: number
-    sql: ${TABLE}."SCORE_RISKY_PAYMENT_METHOD_USED" ;;
+    sql: ${TABLE}.score_risky_payment_method_used ;;
   }
+
   dimension: score_screening_sanctions {
     type: number
-    sql: ${TABLE}."SCORE_SCREENING_SANCTIONS" ;;
+    sql: ${TABLE}.score_screening_sanctions ;;
   }
+
   dimension: score_screening_type {
     type: number
-    sql: ${TABLE}."SCORE_SCREENING_TYPE" ;;
+    sql: ${TABLE}.score_screening_type ;;
   }
+
   dimension: score_tax_residence_country {
     type: number
-    sql: ${TABLE}."SCORE_TAX_RESIDENCE_COUNTRY" ;;
+    sql: ${TABLE}.score_tax_residence_country ;;
   }
+
   dimension: score_user_verified {
     type: number
-    sql: ${TABLE}."SCORE_USER_VERIFIED" ;;
+    sql: ${TABLE}.score_user_verified ;;
   }
+
   dimension: withdrawals_normalized_risk_score {
     type: number
-    sql: ${TABLE}."WITHDRAWALS_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.withdrawals_normalized_risk_score ;;
   }
+
+  #}
+
+##################
+#---MEASURES  ---#
+##################
+
   measure: count {
     type: count
   }

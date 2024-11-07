@@ -1,5 +1,8 @@
 view: zd_keywords {
-  sql_table_name: dbt_machine_learning.zd_keywords ;;
+  sql_table_name:
+  -- if dev -- dev_analytics.dbt_machine_learning.zd_keywords
+  -- if prod -- analytics.dbt_machine_learning.zd_keywords
+  ;;
 
 ##################
 #---VIEW ADMIN---#

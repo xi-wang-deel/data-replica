@@ -1,20 +1,52 @@
 view: fincrime_duplicate_profiles {
-  sql_table_name: "DBT_MACHINE_LEARNING"."FINCRIME_DUPLICATE_PROFILES"
-    ;;
+  sql_table_name:
+  -- if dev -- dev_analytics.dbt_machine_learning.fincrime_duplicate_profiles
+  -- if prod -- analytics.dbt_machine_learning.fincrime_duplicate_profiles
+  ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'' ;;
+## Created date:;;
+## Updated date:;;
+## Description:' '.;;
+
+#}
+
+
+##################
+#------SETS------#
+##################
+
+#{
+
+
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: criteria {
     type: string
-    sql: ${TABLE}."CRITERIA" ;;
+    sql: ${TABLE}.criteria ;;
   }
 
   dimension: date_difference_hours {
     type: number
-    sql: ${TABLE}."DATE_DIFFERENCE_HOURS" ;;
+    sql: ${TABLE}.date_difference_hours ;;
   }
 
   dimension: duplicate_id {
     type: number
-    sql: ${TABLE}."DUPLICATE_ID" ;;
+    sql: ${TABLE}.duplicate_id ;;
     link: {
       label: "Admin"
       url: "https://admin.deel.network/users/{{ value }}/profile"
@@ -23,7 +55,7 @@ view: fincrime_duplicate_profiles {
 
   dimension: profile_id {
     type: number
-    sql: ${TABLE}."PROFILE_ID" ;;
+    sql: ${TABLE}.profile_id ;;
     link: {
       label: "Admin"
       url: "https://admin.deel.network/users/{{ value }}/profile"
@@ -32,67 +64,67 @@ view: fincrime_duplicate_profiles {
 
   dimension: similarity_percentage {
     type: number
-    sql: ${TABLE}."SIMILARITY_PERCENTAGE" ;;
+    sql: ${TABLE}.similarity_percentage ;;
   }
 
   dimension: similarity_significance {
     type: number
-    sql: ${TABLE}."SIMILARITY_SIGNIFICANCE" ;;
+    sql: ${TABLE}.similarity_significance ;;
   }
 
   dimension: is_same_user {
     type: yesno
-    sql: ${TABLE}."IS_SAME_USER" ;;
+    sql: ${TABLE}.is_same_user ;;
   }
 
   dimension: is_profile_id_deeler {
     type: string
-    sql: ${TABLE}."IS_PROFILE_ID_DEELER" ;;
+    sql: ${TABLE}.is_profile_id_deeler ;;
   }
 
   dimension: is_duplicate_id_deeler {
     type: string
-    sql: ${TABLE}."IS_DUPLICATE_ID_DEELER" ;;
+    sql: ${TABLE}.is_duplicate_id_deeler ;;
   }
 
   dimension: is_profile_id_blocked {
     type: string
-    sql: ${TABLE}."IS_PROFILE_ID_BLOCKED" ;;
+    sql: ${TABLE}.is_profile_id_blocked ;;
   }
 
   dimension: is_duplicate_id_blocked {
     type: string
-    sql: ${TABLE}."IS_DUPLICATE_ID_BLOCKED" ;;
+    sql: ${TABLE}.is_duplicate_id_blocked ;;
   }
 
   dimension: is_profile_id_verified {
     type: string
-    sql: ${TABLE}."IS_PROFILE_ID_VERIFIED" ;;
+    sql: ${TABLE}.is_profile_id_verified ;;
   }
 
   dimension: is_duplicate_id_verified {
     type: string
-    sql: ${TABLE}."IS_DUPLICATE_ID_VERIFIED" ;;
+    sql: ${TABLE}.is_duplicate_id_verified ;;
   }
 
   dimension: profile_id_has_active_contract {
     type: string
-    sql: ${TABLE}."PROFILE_ID_HAS_ACTIVE_CONTRACT" ;;
+    sql: ${TABLE}.profile_id_has_active_contract ;;
   }
 
   dimension: duplicate_id_has_active_contract {
     type: string
-    sql: ${TABLE}."DUPLICATE_ID_HAS_ACTIVE_CONTRACT" ;;
+    sql: ${TABLE}.duplicate_id_has_active_contract ;;
   }
 
   dimension: profile_id_count {
     type: number
-    sql: ${TABLE}."PROFILE_ID_COUNT" ;;
+    sql: ${TABLE}.profile_id_count ;;
   }
 
-  dimension: duplicate_id_count{
+  dimension: duplicate_id_count {
     type: number
-    sql: ${TABLE}."DUPLICATE_ID_COUNT" ;;
+    sql: ${TABLE}.duplicate_id_count ;;
   }
 
   filter: is_either_blocked {
@@ -124,4 +156,6 @@ view: fincrime_duplicate_profiles {
   #   type: number
   #   sql: {% condition %} ${profile_id_count} {% endcondition %} OR {% condition %} ${duplicate_id_count} {% endcondition %} ;;
   # }
+
+   #}
 }

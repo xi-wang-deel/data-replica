@@ -1,135 +1,207 @@
 view: fincrime_risk_scoring_organization {
-  sql_table_name: "DBT_MACHINE_LEARNING"."FINCRIME_RISK_SCORING_ORGANIZATION" ;;
+  sql_table_name:
+  -- if dev -- dev_analytics.dbt_machine_learning.fincrime_risk_scoring_organization
+  -- if prod -- analytics.dbt_machine_learning.fincrime_risk_scoring_organization
+  ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'' ;;
+## Created date:;;
+## Updated date:;;
+## Description:' '.;;
+
+#}
+
+
+##################
+#------SETS------#
+##################
+
+#{
+
+
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
 
   dimension: account_verification_normalized_risk_score {
     type: number
-    sql: ${TABLE}."ACCOUNT_VERIFICATION_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.account_verification_normalized_risk_score ;;
   }
+
   dimension: client_aggregation_normalized_risk_score {
     type: number
-    sql: ${TABLE}."CLIENT_AGGREGATION_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.client_aggregation_normalized_risk_score ;;
   }
+
   dimension: client_payments_normalized_risk_score {
     type: number
-    sql: ${TABLE}."CLIENT_PAYMENTS_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.client_payments_normalized_risk_score ;;
   }
+
   dimension: kyb_normalized_risk_score {
     type: number
-    sql: ${TABLE}."KYB_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.kyb_normalized_risk_score ;;
   }
+
   dimension: normalized_risk_score {
     type: number
-    sql: ${TABLE}."NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.normalized_risk_score ;;
   }
+
   dimension: organization_id {
     type: number
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
+    sql: ${TABLE}.organization_id ;;
   }
+
   dimension: organization_normalized_risk_score {
     type: number
-    sql: ${TABLE}."ORGANIZATION_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.organization_normalized_risk_score ;;
   }
+
   dimension: sales_trust_normalized_risk_score {
     type: number
-    sql: ${TABLE}."SALES_TRUST_NORMALIZED_RISK_SCORE" ;;
+    sql: ${TABLE}.sales_trust_normalized_risk_score ;;
   }
+
   dimension: score_admin_blocked {
     type: number
-    sql: ${TABLE}."SCORE_ADMIN_BLOCKED" ;;
+    sql: ${TABLE}.score_admin_blocked ;;
   }
+
   dimension: score_arr_amount {
     type: number
-    sql: ${TABLE}."SCORE_ARR_AMOUNT" ;;
+    sql: ${TABLE}.score_arr_amount ;;
   }
+
   dimension: score_client_avg_account_verification {
     type: number
-    sql: ${TABLE}."SCORE_CLIENT_AVG_ACCOUNT_VERIFICATION" ;;
+    sql: ${TABLE}.score_client_avg_account_verification ;;
   }
+
   dimension: score_client_avg_contracts {
     type: number
-    sql: ${TABLE}."SCORE_CLIENT_AVG_CONTRACTS" ;;
+    sql: ${TABLE}.score_client_avg_contracts ;;
   }
+
   dimension: score_client_avg_identity {
     type: number
     value_format_name: id
-    sql: ${TABLE}."SCORE_CLIENT_AVG_IDENTITY" ;;
+    sql: ${TABLE}.score_client_avg_identity ;;
   }
+
   dimension: score_client_avg_payments {
     type: number
-    sql: ${TABLE}."SCORE_CLIENT_AVG_PAYMENTS" ;;
+    sql: ${TABLE}.score_client_avg_payments ;;
   }
+
   dimension: score_company_linkedin_url_provided {
     type: number
-    sql: ${TABLE}."SCORE_COMPANY_LINKEDIN_URL_PROVIDED" ;;
+    sql: ${TABLE}.score_company_linkedin_url_provided ;;
   }
+
   dimension: score_company_tier {
     type: number
-    sql: ${TABLE}."SCORE_COMPANY_TIER" ;;
+    sql: ${TABLE}.score_company_tier ;;
   }
+
   dimension: score_company_website_url_provided {
     type: number
-    sql: ${TABLE}."SCORE_COMPANY_WEBSITE_URL_PROVIDED" ;;
+    sql: ${TABLE}.score_company_website_url_provided ;;
   }
+
   dimension: score_cdd1_review_status {
     type: number
-    sql: ${TABLE}."SCORE_CDD1_REVIEW_STATUS" ;;
+    sql: ${TABLE}.score_cdd1_review_status ;;
   }
+
   dimension: score_cdd2_review_status {
     type: number
-    sql: ${TABLE}."SCORE_CDD2_REVIEW_STATUS" ;;
+    sql: ${TABLE}.score_cdd2_review_status ;;
   }
+
   dimension: score_has_account_onboarding_manager {
     type: number
-    sql: ${TABLE}."SCORE_HAS_ACCOUNT_ONBOARDING_MANAGER" ;;
+    sql: ${TABLE}.score_has_account_onboarding_manager ;;
   }
+
   dimension: score_has_account_owner {
     type: number
-    sql: ${TABLE}."SCORE_HAS_ACCOUNT_OWNER" ;;
+    sql: ${TABLE}.score_has_account_owner ;;
   }
+
   dimension: score_has_csm {
     type: number
-    sql: ${TABLE}."SCORE_HAS_CSM" ;;
+    sql: ${TABLE}.score_has_csm ;;
   }
+
   dimension: score_has_early_invoice_processing {
     type: number
-    sql: ${TABLE}."SCORE_HAS_EARLY_INVOICE_PROCESSING" ;;
+    sql: ${TABLE}.score_has_early_invoice_processing ;;
   }
+
   dimension: score_has_salesforce_account {
     type: number
-    sql: ${TABLE}."SCORE_HAS_SALESFORCE_ACCOUNT" ;;
+    sql: ${TABLE}.score_has_salesforce_account ;;
   }
+
   dimension: score_hq_country {
     type: number
-    sql: ${TABLE}."SCORE_HQ_COUNTRY" ;;
+    sql: ${TABLE}.score_hq_country ;;
   }
+
   dimension: score_industry {
     type: number
-    sql: ${TABLE}."SCORE_INDUSTRY" ;;
+    sql: ${TABLE}.score_industry ;;
   }
+
   dimension: score_linked_legal_entities {
     type: number
-    sql: ${TABLE}."SCORE_LINKED_LEGAL_ENTITIES" ;;
+    sql: ${TABLE}.score_linked_legal_entities ;;
   }
+
   dimension: score_number_of_admins {
     type: number
-    sql: ${TABLE}."SCORE_NUMBER_OF_ADMINS" ;;
+    sql: ${TABLE}.score_number_of_admins ;;
   }
+
   dimension: score_number_of_teams {
     type: number
-    sql: ${TABLE}."SCORE_NUMBER_OF_TEAMS" ;;
+    sql: ${TABLE}.score_number_of_teams ;;
   }
+
   dimension: score_personal_linkedin_url_provided {
     type: number
-    sql: ${TABLE}."SCORE_PERSONAL_LINKEDIN_URL_PROVIDED" ;;
+    sql: ${TABLE}.score_personal_linkedin_url_provided ;;
   }
+
   dimension: score_recent_new_admin {
     type: number
-    sql: ${TABLE}."SCORE_RECENT_NEW_ADMIN" ;;
+    sql: ${TABLE}.score_recent_new_admin ;;
   }
+
   dimension: score_screening_status {
     type: number
-    sql: ${TABLE}."SCORE_SCREENING_STATUS" ;;
+    sql: ${TABLE}.score_screening_status ;;
   }
+
+ #}
+
+##################
+#---MEASURES  ---#
+##################
+
   measure: count {
     type: count
   }

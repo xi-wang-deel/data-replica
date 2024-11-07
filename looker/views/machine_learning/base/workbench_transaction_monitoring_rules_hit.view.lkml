@@ -1,6 +1,6 @@
 # This view separates Transaction Monitoring rule names that have been hit using line-change to new rows.
 view: workbench_transaction_monitoring_rules_hit {
-  derived_table: {
+  derived_table: { ##derived table should be done in DBT directly
     sql:
       with split_values as (
         select

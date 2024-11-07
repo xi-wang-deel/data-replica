@@ -1,25 +1,58 @@
 view: adverse_media_articles {
-  sql_table_name: "DBT_MACHINE_LEARNING"."ADVERSE_MEDIA_ARTICLES" ;;
-  
+  sql_table_name:
+  -- if dev -- dev_analytics.dbt_machine_learning.adverse_media_articles
+  -- if prod -- analytics.dbt_machine_learning.adverse_media_articles
+  ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'' ;;
+## Created date:;;
+## Updated date:;;
+## Description:' '.;;
+
+#}
+
+
+##################
+#------SETS------#
+##################
+
+#{
+
+
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
+
   dimension: adverse_media_words {
     type: string
-    sql: ${TABLE}."ADVERSE_MEDIA_WORDS" ;;
+    sql: ${TABLE}.adverse_media_words ;;
   }
   dimension: company_name {
     type: string
-    sql: ${TABLE}."COMPANY_NAME" ;;
+    sql: ${TABLE}.company_name ;;
   }
   dimension: description {
     type: string
-    sql: ${TABLE}."DESCRIPTION" ;;
+    sql: ${TABLE}.description ;;
   }
   dimension: organization_id {
     type: number
-    sql: ${TABLE}."ORGANIZATION_ID" ;;
+    sql: ${TABLE}.organization_id" ;;
   }
   dimension: publish_date {
     type: string
-    sql: ${TABLE}."PUBLISH_DATE" ;;
+    sql: ${TABLE}.publish_date ;;
   }
   # dimension_group: saved {
   #   type: time
@@ -28,19 +61,19 @@ view: adverse_media_articles {
   # }
   dimension: score {
     type: number
-    sql: ${TABLE}."SCORE" ;;
+    sql: ${TABLE}.score ;;
   }
   dimension: sentiment {
     type: string
-    sql: ${TABLE}."SENTIMENT" ;;
+    sql: ${TABLE}.sentiment ;;
   }
   dimension: title {
     type: string
-    sql: ${TABLE}."TITLE" ;;
+    sql: ${TABLE}.title ;;
   }
   dimension: url {
     type: string
-    sql: ${TABLE}."URL" ;;
+    sql: ${TABLE}.url ;;
   }
   dimension: saved_at_date {
     type: string
@@ -59,6 +92,14 @@ view: adverse_media_articles {
         TO_VARCHAR(DATEADD(DAY, -7, ${TABLE}.saved_at), 'Mon YYYY')
     ) ;;
   }
+
+  #}
+
+##################
+#---MEASURES  ---#
+##################
+
+
   measure: count {
     type: count
     drill_fields: [organization_id, company_name, publish_date, adverse_media_words, sentiment, score, title, description, url]

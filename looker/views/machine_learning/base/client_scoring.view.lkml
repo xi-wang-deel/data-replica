@@ -1,5 +1,9 @@
 view: client_scoring {
-  sql_table_name: dbt_machine_learning.client_scoring ;;
+  sql_table_name:
+  -- if dev -- dev_analytics.dbt_machine_learning.client_scoring
+  -- if prod -- analytics.dbt_machine_learning.client_scoring
+  ;;
+
 
 
 ##################

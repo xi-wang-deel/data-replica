@@ -1,98 +1,159 @@
 view: fincrime_transaction_monitoring_withdrawals {
-  sql_table_name: "DBT_MACHINE_LEARNING"."FINCRIME_TRANSACTION_MONITORING_WITHDRAWALS" ;;
+  sql_table_name:
+  -- if dev -- dev_analytics.dbt_machine_learning.fincrime_transaction_monitoring_withdrawals
+  -- if prod -- analytics.dbt_machine_learning.fincrime_transaction_monitoring_withdrawals
+  ;;
+
+##################
+#---VIEW ADMIN---#
+##################
+
+#{
+
+## Owner:'' ;;
+## Created date:;;
+## Updated date:;;
+## Description:' '.;;
+
+#}
+
+
+##################
+#------SETS------#
+##################
+
+#{
+
+
+
+#}
+
+##################
+#---DIMENSIONS---#
+##################
+
+#{
 
   dimension: account_number {
     type: string
-    sql: ${TABLE}."ACCOUNT_NUMBER" ;;
+    sql: ${TABLE}.account_number ;;
   }
+
   dimension: beneficiary_name {
     type: string
-    sql: ${TABLE}."BENEFICIARY_NAME" ;;
+    sql: ${TABLE}.beneficiary_name ;;
   }
+
   dimension: contractor_risk_score {
     type: number
-    sql: ${TABLE}."CONTRACTOR_RISK_SCORE" ;;
+    sql: ${TABLE}.contractor_risk_score ;;
   }
+
   dimension: country {
     type: string
     map_layer_name: countries
-    sql: ${TABLE}."COUNTRY" ;;
+    sql: ${TABLE}.country ;;
   }
+
   dimension_group: created {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}."CREATED_AT" ;;
+    sql: ${TABLE}.created_at ;;
   }
+
   dimension: increase_rate_from_lifetime_median {
     type: number
-    sql: ${TABLE}."INCREASE_RATE_FROM_LIFETIME_MEDIAN" ;;
+    sql: ${TABLE}.increase_rate_from_lifetime_median ;;
   }
+
   dimension: increase_rate_from_monthly_median {
     type: number
-    sql: ${TABLE}."INCREASE_RATE_FROM_MONTHLY_MEDIAN" ;;
+    sql: ${TABLE}.increase_rate_from_monthly_median ;;
   }
+
   dimension: increase_rate_from_quarterly_median {
     type: number
-    sql: ${TABLE}."INCREASE_RATE_FROM_QUARTERLY_MEDIAN" ;;
+    sql: ${TABLE}.increase_rate_from_quarterly_median ;;
   }
+
   dimension: increase_rate_from_weekly_median {
     type: number
-    sql: ${TABLE}."INCREASE_RATE_FROM_WEEKLY_MEDIAN" ;;
+    sql: ${TABLE}.increase_rate_from_weekly_median ;;
   }
+
   dimension: legal_company_name {
     type: string
-    sql: ${TABLE}."LEGAL_COMPANY_NAME" ;;
+    sql: ${TABLE}.legal_company_name ;;
   }
+
   dimension: name_matches {
     type: yesno
-    sql: ${TABLE}."NAME_MATCHES" ;;
+    sql: ${TABLE}.name_matches ;;
   }
+
   dimension: number_of_profiles_sharing_account_number {
     type: number
-    sql: ${TABLE}."NUMBER_OF_PROFILES_SHARING_ACCOUNT_NUMBER" ;;
+    sql: ${TABLE}.number_of_profiles_sharing_account_number ;;
   }
+
   dimension: number_of_profiles_sharing_beneficiary_name {
     type: number
-    sql: ${TABLE}."NUMBER_OF_PROFILES_SHARING_BENEFICIARY_NAME" ;;
+    sql: ${TABLE}.number_of_profiles_sharing_beneficiary_name ;;
   }
+
   dimension: payment_method {
     type: string
-    sql: ${TABLE}."PAYMENT_METHOD" ;;
+    sql: ${TABLE}.payment_method ;;
   }
+
   dimension: profile_name {
     type: string
-    sql: ${TABLE}."PROFILE_NAME" ;;
+    sql: ${TABLE}.profile_name ;;
   }
+
   dimension_group: saved {
     type: time
     timeframes: [raw, time, date, week, month, quarter, year]
-    sql: ${TABLE}."SAVED_AT" ;;
+    sql: ${TABLE}.saved_at ;;
   }
+
   dimension: total_pair_count_last_30_days {
     type: number
-    sql: ${TABLE}."TOTAL_PAIR_COUNT_LAST_30_DAYS" ;;
+    sql: ${TABLE}.total_pair_count_last_30_days ;;
   }
+
   dimension: total_pair_withdrawal_amount_usd_last_30_days {
     type: number
-    sql: ${TABLE}."TOTAL_PAIR_WITHDRAWAL_AMOUNT_USD_LAST_30_DAYS" ;;
+    sql: ${TABLE}.total_pair_withdrawal_amount_usd_last_30_days ;;
   }
+
   dimension: used_risky_method_first_time {
     type: yesno
-    sql: ${TABLE}."USED_RISKY_METHOD_FIRST_TIME" ;;
+    sql: ${TABLE}.used_risky_method_first_time ;;
   }
+
   dimension: withdrawal_amount_usd {
     type: number
-    sql: ${TABLE}."WITHDRAWAL_AMOUNT_USD" ;;
+    sql: ${TABLE}.withdrawal_amount_usd ;;
   }
+
   dimension: withdrawal_id {
     type: number
     primary_key: yes
-    sql: ${TABLE}."WITHDRAWAL_ID" ;;
+    sql: ${TABLE}.withdrawal_id ;;
   }
+
   dimension: withdrawer_profile_id {
     type: number
-    sql: ${TABLE}."WITHDRAWER_PROFILE_ID" ;;
+    sql: ${TABLE}.withdrawer_profile_id ;;
   }
+
+   #}
+
+##################
+#---MEASURES  ---#
+##################
+
   measure: count {
     type: count
     drill_fields: [profile_name, legal_company_name, beneficiary_name, number_of_profiles_sharing_beneficiary_name]

@@ -1,5 +1,9 @@
 view: zd_rca_groups {
-  sql_table_name: dbt_machine_learning.zd_rca_groups ;;
+  sql_table_name:
+  -- if dev -- dev_analytics.dbt_machine_learning.zd_rca_groups
+  -- if prod -- analytics.dbt_machine_learning.zd_rca_groups
+  ;;
+
 ##################
 #---VIEW ADMIN---#
 ##################
