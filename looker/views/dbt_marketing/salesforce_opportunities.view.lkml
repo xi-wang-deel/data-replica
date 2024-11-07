@@ -1898,7 +1898,9 @@ view: salesforce_opportunities {
       medicc_last_updated_date,
       next_step_date,
       closed_won_reason,
-      closed_won_details
+      closed_won_details,
+      loyalty_credits,
+      partner_credits
     ]
   }
 
