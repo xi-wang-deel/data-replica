@@ -554,6 +554,21 @@ sql_table_name:
     description: "Reasons why users engage a support chat conversation; measure per conversation"
   }
 
+  dimension: escalation_score_status {
+    type: string
+    sql: ${TABLE}.escalation_score_status ;;
+    group_label: "Chat Support Dimensions"
+    description: "Classification of escalation based on escalation score thresholds."
+  }
+
+  dimension: escalation_score {
+    type: number
+    sql: ${TABLE}.escalation_score ;;
+    value_format_name: decimal_2
+    group_label: "Chat Support Dimensions"
+    description: "Numeric score indicating the likelihood of escalation to an agent for a conversation message."
+  }
+
 #################
 #--- MEASURES ---#
 #################
@@ -869,6 +884,26 @@ sql_table_name:
     value_format_name: percent_1
     description: "The percentage of chat support conversations (excluding abandoned conversations) have been resolved by AI with no tickets and no escalations request"
   }
+
+  measure: count_forced_escalations {
+    type: count_distinct
+    sql: ${conversation_id};;
+    group_label: "Chat Support Escalaion Score Metrics"
+    filters: [escalation_score_status: "forced_escalation"]
+    description: "Total number of conversations that are flagged as forced escalation based on escalation score"
+    drill_fields: [detail*]
+  }
+
+  measure: count_potential_escalations {
+    type: count_distinct
+    sql: ${conversation_id};;
+    group_label: "Chat Support Escalaion Score Metrics"
+    filters: [escalation_score_status: "potential_escalation"]
+    description: "Total number of conversations that are flagged as potential escalation based on escalation score"
+    drill_fields: [detail*]
+  }
+
+
 
 
 }
