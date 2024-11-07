@@ -347,3 +347,11 @@ The reason why the opportunity could won
 {% docs stg_salesforce_deel_opportunities__closed_won_details %}
 The other reason why we could won the opportunity
 {% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__loyalty_credits %}
+Discounted amount in USD for loyalty credits, tracked on the Opportunity object in Salesforce
+{% enddocs %}
+
+{% docs stg_salesforce_deel_opportunities__partner_credits %}
+Discounted amount in USD for partner credits, tracked on the Opportunity object in Salesforce
+{% enddocs %}

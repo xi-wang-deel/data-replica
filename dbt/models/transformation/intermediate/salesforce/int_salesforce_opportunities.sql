@@ -273,6 +273,8 @@ final as (
             else 0.0
         end as win_probability,
         quotes.quote_discount,
+        opportunities.loyalty_credits,
+        opportunities.partner_credits,
 
         -- Booleans
         opportunities.is_won,

@@ -306,3 +306,11 @@ models:
       - name: closed_won_details
         description: |
           {{ doc("stg_salesforce_deel_opportunities__closed_won_details") }}
+
+      - name: loyalty_credits
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__loyalty_credits") }}
+
+      - name: partner_credits
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__partner_credits") }}

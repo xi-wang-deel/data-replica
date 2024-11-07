@@ -109,6 +109,8 @@ with final as (
         coalesce(expected_mrr_currency_c, amount) as expected_mrr,
         last_stage_change_in_days as num_days_since_last_stage_change,
         amount,
+        loyalty_credits_c as loyalty_credits,
+        partner_credits_c as partner_credits,
 
         -- Timestamps
         created_date as opportunity_created_at,

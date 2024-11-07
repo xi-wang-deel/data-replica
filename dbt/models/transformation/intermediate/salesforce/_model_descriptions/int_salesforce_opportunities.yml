@@ -291,3 +291,10 @@ models:
         description: |
           {{ doc("int_salesforce_opportunities__days_in_onboarding") }}
 
+      - name: loyalty_credits
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__loyalty_credits") }}
+
+      - name: partner_credits
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__partner_credits") }}
