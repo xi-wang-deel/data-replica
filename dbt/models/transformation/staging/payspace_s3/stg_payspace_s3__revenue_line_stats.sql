@@ -39,6 +39,7 @@ with final as (
 
     from {{ source('payspace_s3', 'revenue_line_stats') }}
     where transyearmonth is not null
+    qualify row_number() over (partition by unique_key order by transaction_month desc) = 1
 )
 
 select *
