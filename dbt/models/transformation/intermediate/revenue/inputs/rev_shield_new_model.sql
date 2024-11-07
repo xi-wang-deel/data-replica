@@ -79,9 +79,9 @@ final as (
         -- si.shield_source_invoice_id,
         si.invoice_item_currency,
         fxt.fx_rate_from_forex,
-        coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex) as fx_rate,
+        coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex, si.rate) as fx_rate,
         si.management_fee,
-        round(si.management_fee / coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex), 2) as management_fee_usd
+        round(si.management_fee / coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex, si.rate), 2) as management_fee_usd
     from
         shield_invoices as si
         left join conversion as fxt
