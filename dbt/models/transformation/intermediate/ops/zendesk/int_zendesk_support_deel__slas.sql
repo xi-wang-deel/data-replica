@@ -68,7 +68,8 @@ embedded_slas as (
         iff(slas.is_metric_timer_still_counting, null, slas.last_calendar_minutes_used_to_fulfill_sla) as calendar_minutes_used_to_fulfill_sla,
         iff(slas.is_metric_timer_still_counting, null, slas.last_business_minutes_used_to_fulfill_sla) as business_minutes_used_to_fulfill_sla,
         slas.paused_minutes,
-        slas.metric_duration_minutes,
+        slas.metric_duration_seconds,
+        slas.metric_duration_business_seconds,
         slas.metric_activated_at,
         slas.is_target_in_business_hours,
         iff(slas.is_metric_timer_still_counting, null, slas.metric_last_fulfilled_at) as metric_fulfilled_at_base,
@@ -111,7 +112,8 @@ cx_action_times as (
         datediff(minute, events.event_started_at, events.agent_response_at) as calendar_minutes_used_to_fulfill_sla,
         {{ datediff_hours_excluding_weekends('events.event_started_at', 'events.agent_response_at') }} * 60 as business_minutes_used_to_fulfill_sla,
         0 as paused_minutes,
-        calendar_minutes_used_to_fulfill_sla as metric_duration_minutes,
+        datediff(second, events.event_started_at, events.agent_response_at) as metric_duration_seconds,
+        {{ datediff_seconds_excluding_weekends('events.event_started_at', 'events.agent_response_at') }} as metric_duration_business_seconds,
         events.event_started_at as metric_activated_at,
         false as is_target_in_business_hours,
         events.agent_response_at as metric_fulfilled_at_base,
@@ -169,6 +171,16 @@ final as (
 
         -- Numerics
         slas.sla_target_in_minutes,
+        case
+            when slas.metric in ('next_reply_time', 'first_reply_time')
+                then slas.metric_duration_seconds
+            else slas.calendar_minutes_used_to_fulfill_sla * 60
+        end as calendar_seconds_used_to_fulfill_sla,
+        case
+            when slas.metric in ('next_reply_time', 'first_reply_time')
+                then slas.metric_duration_business_seconds
+            else slas.business_minutes_used_to_fulfill_sla * 60
+        end as business_seconds_used_to_fulfill_sla,
         slas.calendar_minutes_used_to_fulfill_sla,
         slas.business_minutes_used_to_fulfill_sla::numeric as business_minutes_used_to_fulfill_sla,
 

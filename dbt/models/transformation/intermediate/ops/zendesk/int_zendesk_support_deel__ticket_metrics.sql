@@ -105,11 +105,15 @@ ticket_metrics as (
         {% for metric in single_instance_ticket_metrics %}
             max(case when metric = '{{ metric }}' then business_minutes_used_to_fulfill_sla end) as {{ metric }}_business_minutes,
             max(case when metric = '{{ metric }}' then calendar_minutes_used_to_fulfill_sla end) as {{ metric }}_calendar_minutes,
+            max(case when metric = '{{ metric }}' then business_seconds_used_to_fulfill_sla end) as {{ metric }}_business_seconds,
+            max(case when metric = '{{ metric }}' then calendar_seconds_used_to_fulfill_sla end) as {{ metric }}_calendar_seconds,
         {% endfor %}
         -- for metrics where there are mulitple instances per ticket, get the AVERAGE across the ticket business and calendar minutes
         {% for metric in multiple_instance_ticket_metrics %}
             avg(case when metric = '{{ metric }}' then business_minutes_used_to_fulfill_sla end)::numeric as avg_{{ metric }}_business_minutes,
             avg(case when metric = '{{ metric }}' then calendar_minutes_used_to_fulfill_sla end)::numeric as avg_{{ metric }}_calendar_minutes,
+            avg(case when metric = '{{ metric }}' then business_seconds_used_to_fulfill_sla end)::numeric as avg_{{ metric }}_business_seconds,
+            avg(case when metric = '{{ metric }}' then calendar_seconds_used_to_fulfill_sla end)::numeric as avg_{{ metric }}_calendar_seconds,
         {% endfor %}
         -- gets the boolean for whether each metric has an SLA on the ticket
         {% for metric in relevant_ticket_metrics %} --noqa
@@ -154,6 +158,10 @@ final as (
         metric.first_reply_time_calendar_minutes,
         metric.avg_next_reply_time_business_minutes,
         metric.avg_next_reply_time_calendar_minutes,
+        metric.first_reply_time_business_seconds,
+        metric.first_reply_time_calendar_seconds,
+        metric.avg_next_reply_time_business_seconds,
+        metric.avg_next_reply_time_calendar_seconds,
         metric.requester_wait_time_business_minutes,
         metric.requester_wait_time_calendar_minutes,
         metric.resolution_time_business_minutes,

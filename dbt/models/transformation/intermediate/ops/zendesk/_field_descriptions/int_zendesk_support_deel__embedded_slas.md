@@ -16,6 +16,14 @@ Boolean to indicate if the metric has an SLA policy applied on this ticket.
 Number of minutes between the metric was activated until it was fulfilled for the last time.
 {% enddocs %}
 
+{% docs int_zendesk_support_deel__embedded_slas__metric_duration_seconds %}
+Number of seconds between the metric was activated until it was fulfilled for the last time.
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__embedded_slas__metric_duration_business_seconds %}
+Number of business seconds between the metric was activated until it was fulfilled for the last time.
+{% enddocs %}
+
 {% docs int_zendesk_support_deel__embedded_slas__paused_minutes %}
 Total number of calendar minutes spent in paused
 {% enddocs %}

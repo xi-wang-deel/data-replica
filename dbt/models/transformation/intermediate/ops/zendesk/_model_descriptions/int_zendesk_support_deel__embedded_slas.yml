@@ -58,6 +58,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__metric_duration_minutes") }}
 
+      - name: metric_duration_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__embedded_slas__metric_duration_seconds") }}
+
+      - name: metric_duration_business_seconds
+        description: |
+          {{ doc("int_zendesk_support_deel__embedded_slas__metric_duration_business_seconds") }}
+
       - name: paused_minutes
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__paused_minutes") }}

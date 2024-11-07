@@ -59,7 +59,10 @@ final as (
         parse_json(replace(sla, 'None', 'null'))['policy']['title']::text as sla_name,
 
         -- Numerics
-        floor(datediff(second, event_instance_activated_at, event_instance_last_fulfilled_at) / 60) as metric_duration_minutes, -- floor to align with embedded calc
+        datediff(second, event_instance_activated_at, event_instance_last_fulfilled_at) as metric_duration_seconds,
+        {{ datediff_seconds_excluding_weekends('event_instance_activated_at', 'event_instance_last_fulfilled_at') }}
+            as metric_duration_business_seconds,
+        floor(metric_duration_seconds / 60) as metric_duration_minutes, -- floor to align with embedded calc
         parse_json(replace(sla, 'None', 'null'))['target']::number as sla_target_in_minutes,
         parse_json(replace(last_status, 'None', 'null'))['calendar']::number as last_calendar_minutes_used_to_fulfill_sla,
         parse_json(replace(last_status, 'None', 'null'))['business']::number as last_business_minutes_used_to_fulfill_sla,

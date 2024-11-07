@@ -40,6 +40,14 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__embedded_slas__calendar_minutes_used_to_fulfill_sla") }}
 
+      - name: business_seconds_used_to_fulfill_sla
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__business_seconds_used_to_fulfill_sla") }}
+
+      - name: calendar_seconds_used_to_fulfill_sla
+        description: |
+          {{ doc("int_zendesk_support_deel__slas__calendar_seconds_used_to_fulfill_sla") }}
+
       - name: has_sla_target
         description: |
           {{ doc("int_zendesk_support_deel__slas__has_sla_target") }}

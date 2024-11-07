@@ -63,3 +63,14 @@ These are limited to the following SLA policies:
 'SLA 2.0 with Priority L2/3 (L2 & Country L2 Emails)',
 'SLA 2.0 with Priority L1 (Core, Client and Country L1 Emails)'
 {% enddocs %}
+
+{% docs int_zendesk_support_deel__slas__business_seconds_used_to_fulfill_sla %}
+Number of business seconds used to fulfill the SLA. For FRT and NRT this is the number of seconds (excluding weekends) between SLA activated and SLA fulfilled.
+For other metrics, its the business_minutes_used_to_fulfill_sla * 60
+{% enddocs %}
+
+{% docs int_zendesk_support_deel__slas__calendar_seconds_used_to_fulfill_sla %}
+Number of calendar seconds used to fulfill the SLA. For FRT and NRT this is the number of seconds between SLA activated and SLA fulfilled.
+For other metrics, its the calendar_minutes_used_to_fulfill_sla * 60
+{% enddocs %}
+

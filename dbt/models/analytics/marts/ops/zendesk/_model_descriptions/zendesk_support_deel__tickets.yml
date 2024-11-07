@@ -1398,6 +1398,14 @@ models:
       description: |
         {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_calendar_minutes") }}
 
+    - name: avg_next_reply_time_business_seconds
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_business_seconds") }}
+
+    - name: avg_next_reply_time_calendar_seconds
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_calendar_seconds") }}
+
     - name: avg_periodic_update_time_business_minutes
       description: |
         {{ doc("int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_business_minutes") }}
@@ -1413,6 +1421,14 @@ models:
     - name: first_reply_time_calendar_minutes
       description: |
         {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_calendar_minutes") }}
+
+    - name: first_reply_time_business_seconds
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_business_seconds") }}
+
+    - name: first_reply_time_calendar_seconds
+      description: |
+        {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_calendar_seconds") }}
 
     - name: first_reply_time_sla_breaches
       description: |
