@@ -359,6 +359,7 @@
             (replace(pc.expected_payroll_submission_date::date, '-') || entity_id)::int as tech_id,
             pc.organization_id,
             ent.legal_entity_name,
+            pc.payroll_legal_entity_country_code as country,
             pc.expected_payroll_submission_date::date as expected_payroll_submission_date,
             min(pc.expected_payroll_submission_date) + interval '1 day' as timestamp
             /*
@@ -385,6 +386,7 @@
             (replace(pc.expected_payroll_approval_date::date, '-') || entity_id)::int as tech_id,
             pc.organization_id,
             ent.legal_entity_name,
+            pc.payroll_legal_entity_country_code as country,
             pc.expected_payroll_approval_date::date as expected_payroll_approval_date,
             min(expected_payroll_approval_date) + interval '1 day' as timestamp
             /*
@@ -411,6 +413,7 @@
             (replace(pc.expected_payment_receipt_date::date, '-') || entity_id)::int as tech_id,
             pc.organization_id,
             ent.legal_entity_name,
+            pc.payroll_legal_entity_country_code as country,
             pc.expected_payment_receipt_date::date as expected_payment_receipt_date,
             min(expected_payment_receipt_date) + interval '1 day' as timestamp
             /*
@@ -1025,7 +1028,7 @@
         union all
 
         select
-            'GP Submission Milestone Overdue' as event,
+            'GP Submission Milestone Overdue - ' || legal_entity_name || ' - ' || country as event,
             timestamp::timestamp_ntz,
             organization_id,
             null as profile_id,
@@ -1042,7 +1045,7 @@
         union all
 
         select
-            'GP Approval Milestone Overdue' as event,
+            'GP Approval Milestone Overdue - ' || legal_entity_name || ' - ' || country as event,
             timestamp,
             organization_id,
             null as profile_id,
@@ -1059,7 +1062,7 @@
         union all
 
         select
-            'GP Payment Receipt Milestone Overdue' as event,
+            'GP Payment Receipt Milestone Overdue - ' || legal_entity_name || ' - ' || country as event,
             timestamp,
             organization_id,
             null as profile_id,
