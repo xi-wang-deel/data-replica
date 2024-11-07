@@ -179,6 +179,14 @@ explore: eor_offcycle_payroll_requests {
     sql_on: ${dim_contracts.client_legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
     fields: [dim_legal_entity.legal_entity_name]
   }
+
+  join: fact_payroll_cycles {
+    view_label: "Payroll Cycles"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${eor_offcycle_payroll_requests.payroll_event_id} = ${fact_payroll_cycles.payroll_event_id} ;;
+  }
+
 }
 
 explore: employee_tax_documents {

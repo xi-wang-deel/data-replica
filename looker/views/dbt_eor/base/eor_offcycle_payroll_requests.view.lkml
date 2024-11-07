@@ -98,6 +98,12 @@ view: eor_offcycle_payroll_requests {
     description: "Number of hours from On-demand payroll request submitted to payment request completed"
   }
 
+  dimension: hours_payroll_processing {
+    type: number
+    sql: ${TABLE}.hours_payroll_processing ;;
+    description: "Hours, excluding weekends, between the ODP creation time and the payout request creation time"
+  }
+
   dimension: invoice_id {
     type: number
     sql: ${TABLE}."INVOICE_ID" ;;
@@ -223,6 +229,20 @@ view: eor_offcycle_payroll_requests {
       year
     ]
     sql: ${TABLE}."UPDATED_AT" ;;
+  }
+
+  dimension_group: first_request_created {
+    type: time
+    timeframes: [
+      raw,
+      time,
+      date,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.first_request_created_at ;;
   }
 
   dimension: odp_payroll_processing_sla {
