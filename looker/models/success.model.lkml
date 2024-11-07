@@ -15,6 +15,7 @@ include: "../views/dbt_payroll/*/*/*dim_gp_entities.view.lkml"
 include: "../views/dbt_postgres_rds/dim_organization.view.lkml"
 include: "../views/dbt_postgres_rds/dim_legal_entity.view.lkml"
 
+include: "../views/dbt_product/base/dim_organization_all_document_status.view.lkml"
 include: "../views/dbt_product/base/dim_signup_and_onboarding_entities.view.lkml"
 
 include: "../views/dbt_sales/customer_success_manager.view.lkml"
@@ -270,46 +271,54 @@ explore: cs_activity_monthly {
 }
 
 explore: cs_onboarding {
+  description: "Note: Using fields from 1.7. Entity Documents may impact the accuracy of certain metrics. Please avoid using fields from this view."
   label: "[IN DEVELOPMENT] CS Onboarding"
-  view_label: ">> 1.0 CS Onboarding"
+  view_label: ">> 1.0. CS Onboarding"
   join: dim_organization {
-    view_label: "Organization"
+    view_label: "1.1. Organization"
     type: left_outer
     relationship: many_to_one
     sql_on: ${cs_onboarding.organization_id} = ${dim_organization.organization_id} ;;
   }
   join: dim_salesforce_user {
     from: salesforce_users
-    view_label: "1.1 Salesforce Owner"
+    view_label: "1.2. Salesforce Owner"
     type: left_outer
     relationship: many_to_one
     sql_on: ${cs_onboarding.sf_owner_id} = ${dim_salesforce_user.user_id} ;;
   }
   join: gainsight_call_to_action {
-    view_label: "1.2 Call to Action"
+    view_label: "1.3. Call to Action"
     type: left_outer
     relationship: one_to_many
     sql_on: ${cs_onboarding.success_plan_id} = ${gainsight_call_to_action.success_plan_id} ;;
   }
   join: dim_gp_entities {
-    view_label: "1.3 Global Payroll Entities"
+    view_label: "1.4. Global Payroll Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${cs_onboarding.entity_id} ;;
   }
 
   join: dim_legal_entity {
-    view_label: "1.4 Entities"
+    view_label: "1.5. Entities"
     type: left_outer
     relationship: many_to_one
     sql_on: ${cs_onboarding.entity_id} = ${dim_legal_entity.legal_entity_id} ;;
   }
 
   join: dim_signup_and_onboarding_entities {
-    view_label: "1.5 Entity Onboarding Steps"
+    view_label: "1.6. Entity Onboarding Steps"
     type: left_outer
     relationship: many_to_one
     sql_on: ${cs_onboarding.entity_id} = ${dim_signup_and_onboarding_entities.entity_id} ;;
+  }
+
+  join: dim_organization_all_document_status {
+    view_label: "1.7. Entity Documents️ ⛔ (check explore description)"
+    type: left_outer
+    relationship: many_to_many
+    sql_on: ${cs_onboarding.entity_id} = ${dim_organization_all_document_status.legal_entity_id} ;;
   }
 }
 
