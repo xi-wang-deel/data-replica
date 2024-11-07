@@ -991,6 +991,22 @@ view: salesforce_opportunities {
     sql: ${TABLE}."CHAMPION_DETAILS" ;;
   }
 
+  dimension: loyalty_credits {
+    description: "Loyalty credit on the opportunity's quote"
+    view_label: "Quotes/Order Forms"
+    type: number
+    sql: ${TABLE}.loyalty_credits ;;
+    value_format_name: usd
+  }
+
+  dimension: partner_credits {
+    description: "Partner credit on the opportunity's quote"
+    view_label: "Quotes/Order Forms"
+    type: number
+    sql: ${TABLE}.partner_credits ;;
+    value_format_name: usd
+  }
+
   dimension: next_step_details {
     group_label: "MEDDICC"
     description: "Details about the next step required in the opportunity"
