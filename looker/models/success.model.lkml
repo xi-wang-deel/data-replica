@@ -391,6 +391,10 @@ explore: fact_ops_workbench_tasks {
     view_label: "Long Process Tasks"
     type: left_outer
     relationship: one_to_one
+    fields: [fact_ops_workbench_process_steps.process_id,
+             fact_ops_workbench_process_steps.process_template_name,
+             fact_ops_workbench_process_steps.process_name,
+             fact_ops_workbench_process_steps.team_name]
     sql_on: ${fact_ops_workbench_tasks.task_id} = ${fact_ops_workbench_process_steps.task_id};;
   }
 }
