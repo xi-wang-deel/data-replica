@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: contract_background_check_recommender
+  - name: fact_contracts_background_check_usage
     config:
       group: finance
     description: |
@@ -11,7 +11,7 @@ models:
     columns:
       - name: unique_key
         description: |
-          {{ doc("contract_background_check_recommender__unique_key") }}
+          {{ doc("fact_contracts_background_check_usage__unique_key") }}
         data_tests:
           - unique
           - not_null
@@ -28,13 +28,9 @@ models:
         description: |
           {{ doc("stg_deel_public__contract__contract_type_main") }}
 
-      - name: feature_name
+      - name: bgc_type
         description: |
-          {{ doc("contract_background_check_recommender__feature_name") }}
-
-      - name: has_organization_requested_bgc
-        description: |
-          {{ doc("contract_background_check_recommender__has_organization_requested_bgc") }}
+          {{ doc("fact_contracts_background_check_usage__bgc_type") }}
 
       - name: is_contract_active_now
         description: |
@@ -42,7 +38,7 @@ models:
 
       - name: is_feature_adopted
         description: |
-          {{ doc("contract_background_check_recommender__is_feature_adopted") }}
+          {{ doc("fact_contracts_background_check_usage__is_feature_adopted") }}
 
       - name: is_org_bgc_adopted
         description: |
@@ -67,10 +63,6 @@ models:
       - name: organization_country
         description: |
           {{ doc("base_organization__legal_entity_country_code") }}
-
-      - name: organization_has_bgc_account
-        description: |
-          {{ doc("contract_background_check_recommender__organization_has_bgc_account") }}
 
       - name: organization_industry
         description: |
@@ -111,3 +103,11 @@ models:
       - name: contract_created_at
         description: |
           {{ doc("deel_public_contract_terminations__created_at") }}
+
+      - name: has_org_requested_bgc
+        description: |
+          {{ doc("base_organization__has_org_requested_bgc") }}
+
+      - name: org_has_bgc_account
+        description: |
+          {{ doc("base_organization__org_has_bgc_account") }}

@@ -503,6 +503,17 @@ org_hrx_assignments as ( -- This CTE gets the HRX managers assigned to each org 
     group by 1 -- taking max to ensure uniqueness per org. we have a test on the int model to warn if more then one assignee is created per region per org.
 ),
 
+bgc_orgs as (
+    select
+        bga.organization_id,
+        boolor_agg(bgc.organization_id is not null) as org_request_bgc
+    from
+        {{ ref('stg_deel_verifications__background_check_accounts') }} as bga
+        left join {{ ref('stg_deel_verifications__background_checks') }} as bgc
+            on bgc.organization_id = bgc.organization_id
+    group by 1
+),
+
 final as (
     select
         -- IDs
@@ -633,6 +644,8 @@ final as (
         dd_settings.is_daily_digest_active,
         oss.is_support_enabled,
         salesforce_accounts.is_opted_out_of_reference_participation,
+        bgc_orgs.org_request_bgc as has_org_requested_bgc,
+        bgc_orgs.organization_id is not null as org_has_bgc_account,
 
         -- Booleans - Product Activation Pane on Org
         pa.is_deel_hr_enabled,
@@ -849,6 +862,8 @@ final as (
             on org.organization_id = oss.organization_id
         left join org_hrx_assignments as hrx
             on org.organization_id = hrx.organization_id
+        left join bgc_orgs
+            on org.organization_id = bgc_orgs.organization_id
 
 )
 

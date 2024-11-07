@@ -386,3 +386,11 @@ A boolean which indicates if the Deel Engage Plugins activation flow has been co
 List of user IDs of all organization admin profiles.
 {% enddocs %}
 
+{% docs base_organization__has_org_requested_bgc %}
+boolean for has the organization ever requested a BGC
+{% enddocs %}
+
+{% docs base_organization__org_has_bgc_account %}
+boolean for does the organization have a BGC account
+{% enddocs %}
+

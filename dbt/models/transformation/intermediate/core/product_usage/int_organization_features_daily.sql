@@ -801,7 +801,7 @@ on__background_checks_types_last_3_contracts as (
         bgc_spine.date as end_date,
         bgc_spine.organization_id,
         'onboarding' as feature_category,
-        concat('bgc_', bgc_spine.bgc_name) as feature_name,
+        bgc_spine.bgc_name as feature_name,
         concat('count_contracts_w_bgc_', bgc_spine.bgc_name, '_last_3_contracts') as metric_name,
         count(distinct case when bgc_spine.has_background_check then bgc_spine.contract_oid end) as metric_result
     from {{ ref('int_background_checks_daily_adoption') }} as bgc_spine
