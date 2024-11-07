@@ -2888,24 +2888,94 @@ Source: JIRA  -customfield_14447-
 Business Owner: jaafar.altell@deel.com
 {% enddocs %}
 
-{% docs int_jira_deel_issues__customfield_16748_onboarding_delay_category %}
-POST Project:  -
-label: Delay category associated to a given onboarding escalation.
-Source: JIRA  -customfield_16748- 
+{% docs int_jira_deel_issues__customfield_16746_onboarding_success_plan_name %}
+POST Project: - Success plan name associated with the onboarding process
+label: Onboarding - Success Plan Name.
+Source: JIRA - customfield_16746 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16747_onboarding_success_plan_type %}
+POST Project: - Type of success plan associated with the onboarding process
+label: Onboarding - Success Plan Type.
+Source: JIRA - customfield_16747 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16846_16748_onboarding_delay_category %}
+POST Project: - Delay category associated with the onboarding escalation
+label: Onboarding Delay Category.
+Source: JIRA - customfield_16748 & 16846 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16749_onboarding_old_go_live_date %}
+POST Project: - Original go-live date planned for onboarding
+label: Onboarding - Old Go-live date.
+Source: JIRA - customfield_16749 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16750_onboarding_new_go_live_date %}
+POST Project: - New go-live date after onboarding adjustments
+label: Onboarding - New Go-live date.
+Source: JIRA - customfield_16750 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16779_onboarding_delay_summary %}
+POST Project: - Summary of delays encountered during onboarding
+label: Delay Summary.
+Source: JIRA - customfield_16779 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16780_onboarding_is_delay_category_confirmed %}
+POST Project: - Confirmation status of the delay category in onboarding
+label: Delay Category Confirmed.
+Source: JIRA - customfield_16780 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16781_onboarding_is_delay_preventable_by_obm %}
+POST Project: - Indicates if the delay could have been prevented by the OBM
+label: Delay Preventable by OBM?.
+Source: JIRA - customfield_16781 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16782_onboarding_delay_preventable_clarification %}
+POST Project: - Clarification on the preventability of the delay
+label: Delay Preventable clarification .
+Source: JIRA - customfield_16782 -
 Business Owner: marina.lima@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__customfield_16783_link_to_onboarding_escalation %}
-POST Project:  -
-label: Link associated to the onboarding escalation.
-Source: JIRA  -customfield_16783- 
+POST Project: - Link associated with the onboarding escalation
+label: Link to Onboarding Escalation.
+Source: JIRA - customfield_16783 -
 Business Owner: marina.lima@deel.com
 {% enddocs %}
 
 {% docs int_jira_deel_issues__customfield_16784_onboarding_escalation_qa_final_score %}
-POST Project:  -
-label: Score associated to the onboarding escalation QA.
-Source: JIRA  -customfield_16784- 
+POST Project: - QA final score for the onboarding escalation
+label: Onboarding Escalation QA Final Score.
+Source: JIRA - customfield_16784 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16812_onboarding_timeline_update_type %}
+POST Project: - Onboarding - Timeline Update Type
+label: Onboarding - Timeline Update Type.
+Source: JIRA - customfield_16812 -
+Business Owner: marina.lima@deel.com
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_16944_onboarding_escalations_category %}
+POST Project: -  Escalation category for issues in onboarding
+label: Onboarding - Escalations Category.
+Source: JIRA - customfield_16944 -
 Business Owner: marina.lima@deel.com
 {% enddocs %}
 
@@ -2983,6 +3053,13 @@ Business Owner: nick@deel.com.
 Sentry Service Desk: SEN  - 
 label: Datadog Link
 Source: JIRA  -customfield_14970- 
+Business Owner: nick@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_17014_sentry_issue_type %}
+Sentry Service Desk: SEN  - 
+label: Issue Type
+Source: JIRA  -customfield_17014- 
 Business Owner: nick@deel.com.
 {% enddocs %}
 
@@ -3222,13 +3299,6 @@ Business Owner: marina.lima@deel.com
 POST Project: If Other, please describe reason for loss here -
 label: If Other, please describe reason for loss here
 Source: JIRA customfield_15756 -
-Business Owner: marina.lima@deel.com
-{% enddocs %}
-
-{% docs int_jira_deel_issues__customfield_16944_onboarding_escalations_category %}
-POST Project: Onboarding - Escalation Category
-label: Onboarding - Escalation Category
-Source: JIRA customfield_16944 -
 Business Owner: marina.lima@deel.com
 {% enddocs %}
 

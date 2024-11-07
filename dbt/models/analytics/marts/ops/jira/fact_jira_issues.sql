@@ -560,6 +560,13 @@ final as (
         issues.customfield_15627_follow_up_reminder_date,
         issues.customfield_15628_reason_for_loss,
         issues.customfield_15756_describe_reason_for_loss,
+        issues.customfield_16746_onboarding_success_plan_name,
+        issues.customfield_16747_onboarding_success_plan_type,
+        issues.customfield_16846_16748_onboarding_delay_category,
+        issues.customfield_16779_onboarding_delay_summary,
+        issues.customfield_16782_onboarding_delay_preventable_clarification,
+        issues.customfield_16783_link_to_onboarding_escalation,
+        issues.customfield_16812_onboarding_timeline_update_type,
         issues.customfield_16944_onboarding_escalations_category,
         assig_org.department as assignee_department,
         assig_org.manager_deel_work_email as assignee_direct_manager_email,
@@ -684,6 +691,7 @@ final as (
         issues.customfield_14965_15044__sentry_code_owner,
         issues.customfield_14925_sentry_issue_link,
         issues.customfield_14970_sentry_datadog_link,
+        issues.customfield_17014_sentry_issue_type,
         issues.all_countries_multiselect,
         issues.all_countries_multiselect_1,
         issues.all_countries_multiselect_2,
@@ -692,6 +700,7 @@ final as (
         issues.embedded_payroll_root_cause,
         issues.customfield_14730_employer_registration_of_a_client_entity,
         issues.number_of_impacted_users,
+        issues.customfield_16784_onboarding_escalation_qa_final_score,
 
         -- Booleans
         issues.is_assignee_account_deactivated,
@@ -728,9 +737,8 @@ final as (
         issues.gtm_release_caused_by_compliance_reason,
         issues.is_pf_accepted,
         issues.customfield_14447_is_client_in_onboarding,
-        issues.customfield_16748_onboarding_delay_category,
-        issues.customfield_16783_link_to_onboarding_escalation,
-        issues.customfield_16784_onboarding_escalation_qa_final_score,
+        issues.customfield_16780_onboarding_is_delay_category_confirmed,
+        issues.customfield_16781_onboarding_is_delay_preventable_by_obm,
         core_ops_slas.is_coreops_sla_response_breached,
         core_ops_slas.is_coreops_sla_resolution_breached,
         core_ops_slas.is_any_coreops_sla_breached,
@@ -747,7 +755,8 @@ final as (
         issues.ec_compliance_announcement_date,
         issues.ec_compliance_release_date,
         issues.customfield_14552_compsd_team,
-
+        issues.customfield_16749_onboarding_old_go_live_date,
+        issues.customfield_16750_onboarding_new_go_live_date,
 
         -- Timestamps
         issues.created_at,

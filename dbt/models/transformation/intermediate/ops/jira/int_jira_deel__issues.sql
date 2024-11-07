@@ -991,10 +991,6 @@ final as ( -- final to combine all CTEs
         iff(aifhf.is_legal_local_franchise_registration_required = 'Yes', true, null) as is_legal_local_franchise_registration_required,
         iff(aifhf.is_legal_payroll_registration_required = 'Yes', true, null) as is_legal_payroll_registration_required,
         lower(aifhf.customfield_14447_is_client_in_onboarding)::boolean as customfield_14447_is_client_in_onboarding,
-        aifhf.customfield_16748_onboarding_delay_category,
-        aifhf.customfield_16783_link_to_onboarding_escalation,
-        aifhf.customfield_16784_onboarding_escalation_qa_final_score,
-
 
         -- deel_ops_issue_log_project risk
         aifhf.is_question_raised_in_accordance_to_gtm_fast_lane_criteria,
@@ -1013,6 +1009,19 @@ final as ( -- final to combine all CTEs
         try_to_date(aifhf.customfield_15627_follow_up_reminder_date) as customfield_15627_follow_up_reminder_date,
         aifhf.customfield_15628_reason_for_loss,
         aifhf.customfield_15756_describe_reason_for_loss,
+        aifhf.customfield_16746_onboarding_success_plan_name,
+        aifhf.customfield_16747_onboarding_success_plan_type,
+        coalesce(aifhf.customfield_16748_onboarding_delay_category, aifhf.customfield_16846_onboarding_delay_category)
+            as customfield_16846_16748_onboarding_delay_category,
+        try_to_date(aifhf.customfield_16749_onboarding_old_go_live_date) as customfield_16749_onboarding_old_go_live_date,
+        try_to_date(aifhf.customfield_16750_onboarding_new_go_live_date) as customfield_16750_onboarding_new_go_live_date,
+        aifhf.customfield_16779_onboarding_delay_summary,
+        aifhf.customfield_16780_onboarding_is_delay_category_confirmed,
+        aifhf.customfield_16781_onboarding_is_delay_preventable_by_obm,
+        aifhf.customfield_16782_onboarding_delay_preventable_clarification,
+        aifhf.customfield_16783_link_to_onboarding_escalation,
+        try_to_number(aifhf.customfield_16784_onboarding_escalation_qa_final_score) as customfield_16784_onboarding_escalation_qa_final_score,
+        aifhf.customfield_16812_onboarding_timeline_update_type,
         aifhf.customfield_16944_onboarding_escalations_category,
 
         -----data_team_project
@@ -1029,6 +1038,7 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_14965_15044__sentry_code_owner,
         aifhf.customfield_14925_sentry_issue_link,
         aifhf.customfield_14970_sentry_datadog_link,
+        aifhf.customfield_17014_sentry_issue_type,
 
         ---Other projects
         aifhf.all_countries_multiselect,

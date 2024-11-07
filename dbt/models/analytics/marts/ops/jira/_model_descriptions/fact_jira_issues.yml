@@ -2172,6 +2172,54 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_15756_describe_reason_for_loss") }}
 
+      - name: customfield_16746_onboarding_success_plan_name
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16746_onboarding_success_plan_name") }}
+
+      - name: customfield_16747_onboarding_success_plan_type
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16747_onboarding_success_plan_type") }}
+
+      - name: customfield_16846_16748_onboarding_delay_category
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16846_16748_onboarding_delay_category") }}
+
+      - name: customfield_16749_onboarding_old_go_live_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16749_onboarding_old_go_live_date") }}
+
+      - name: customfield_16750_onboarding_new_go_live_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16750_onboarding_new_go_live_date") }}
+
+      - name: customfield_16779_onboarding_delay_summary
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16779_onboarding_delay_summary") }}
+
+      - name: customfield_16780_onboarding_is_delay_category_confirmed
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16780_onboarding_is_delay_category_confirmed") }}
+
+      - name: customfield_16781_onboarding_is_delay_preventable_by_obm
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16781_onboarding_is_delay_preventable_by_obm") }}
+
+      - name: customfield_16782_onboarding_delay_preventable_clarification
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16782_onboarding_delay_preventable_clarification") }}
+
+      - name: customfield_16783_link_to_onboarding_escalation
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16783_link_to_onboarding_escalation") }}
+
+      - name: customfield_16784_onboarding_escalation_qa_final_score
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16784_onboarding_escalation_qa_final_score") }}
+
+      - name: customfield_16812_onboarding_timeline_update_type
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_16812_onboarding_timeline_update_type") }}
+
       - name: customfield_16944_onboarding_escalations_category
         description: |
           {{ doc("int_jira_deel_issues__customfield_16944_onboarding_escalations_category") }}
@@ -2220,6 +2268,10 @@ models:
       - name: customfield_14970_sentry_datadog_link
         description: |
           {{ doc("int_jira_deel_issues__customfield_14970_sentry_datadog_link") }}
+
+      - name: customfield_17014_sentry_issue_type
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_17014_sentry_issue_type") }}
 
       - name: all_countries_multiselect
         description: |
@@ -2421,15 +2473,3 @@ models:
       - name: customfield_14447_is_client_in_onboarding
         description: |
           {{ doc("int_jira_deel_issues__customfield_14447_is_client_in_onboarding") }}
-
-      - name: customfield_16748_onboarding_delay_category
-        description: |
-          {{ doc("int_jira_deel_issues__customfield_16748_onboarding_delay_category") }}
-
-      - name: customfield_16784_onboarding_escalation_qa_final_score
-        description: |
-          {{ doc("int_jira_deel_issues__customfield_16784_onboarding_escalation_qa_final_score") }}
-
-      - name: customfield_16783_link_to_onboarding_escalation
-        description: |
-          {{ doc("int_jira_deel_issues__customfield_16783_link_to_onboarding_escalation") }}
