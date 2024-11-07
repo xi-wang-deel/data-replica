@@ -11,7 +11,7 @@
 with final as (
     select
         -- IDs
-        {{ dbt_utils.generate_surrogate_key(['created_at', 'type', 'organization_id', 'profile_id']) }} as profile_task_id,
+        {{ dbt_utils.generate_surrogate_key(['created_at', 'type', 'organization_id', 'profile_id', 'dismissed']) }} as profile_task_id,
         profile_id,
         data['legalEntity']['id']::varchar as legal_entity_id,
         organization_id,
