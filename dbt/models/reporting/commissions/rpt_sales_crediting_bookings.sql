@@ -61,8 +61,18 @@ post_cancelled_deals as ( -- Gets a list of the delas credited in past months th
                 o.opportunity_id = p.opportunity_id
                 and o.crediting_owner_type = p.crediting_owner_type
     where
-        not o.has_valid_contract
-        and not o.is_superseded
+        (
+            (
+                not o.has_valid_contract
+                and not o.is_superseded
+                and not coalesce(o.is_monthly_in_arrears, false)
+            )
+            or
+            (
+                o.is_monthly_in_arrears
+                and lower(o.quote_status) != 'won'
+            )
+        )
         and o.credit_at >= '2024-06-01'
 ),
 
