@@ -783,15 +783,6 @@ explore: dim_gp_entities {
     relationship: one_to_many
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${fact_payroll_cycles.payroll_legal_entity_id} ;;
     sql_where: ${fact_payroll_cycles.experience_type} = 'GP' ;;
-    fields: [
-      fact_payroll_cycles.payroll_event_id,
-      fact_payroll_cycles.global_ledger_log_id,
-      fact_payroll_cycles.is_deel_liabilities_report_uploaded,
-      fact_payroll_cycles.count_payroll_closed,
-      fact_payroll_cycles.payroll_event_type,
-      fact_payroll_cycles.count,
-      fact_payroll_cycles.cycle_state
-    ]
   }
 
   join:  fact_admin_tags {
