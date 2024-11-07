@@ -19,7 +19,7 @@ include: "../views/dbt_eor/fact_eor_payslip_approvals.view.lkml"
 include: "../views/dbt_eor/*/*eor_offcycle_payroll_requests.view.lkml"
 include: "../views/dbt_eor/*/*eor_adjustment_requests.view.lkml"
 
-include: "../views/dbt_jira/base/fact_jira_issues.view.lkml"
+include: "/looker/views/ops/jira/base/fact_jira_issues.view.lkml"
 
 include: "/looker/views/ops/admin/*/*dim_country_assignments.view.lkml"
 include: "/looker/views/ops/admin/*/*dim_entity_assignments.view.lkml"

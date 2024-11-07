@@ -1,4 +1,4 @@
-include: "/looker/views/dbt_jira/base/fact_jira_slas.view.lkml"
+include: "../base/fact_jira_slas.view.lkml"
 
 view: +fact_jira_slas {
 
