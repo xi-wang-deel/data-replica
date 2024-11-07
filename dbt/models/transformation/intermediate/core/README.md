@@ -44,6 +44,7 @@ These tables are crucial for modeling metrics over time, tracking feature usage,
 
 **Examples:**
 * `int_organization_product_features_usage_daily`
+* `int_organization_product_features_usage_monthly`
 * `int_contract_features_daily` 
 * `int_profile_features_daily` 
 * `int_entity_features_daily` 
