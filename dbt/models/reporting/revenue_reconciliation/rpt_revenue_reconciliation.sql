@@ -101,6 +101,7 @@ ns_data_with_invoices as (
         listagg(transaction_id, ',') within group (order by transaction_date) as list_ns_transaction_ids,
         count(*) > 1 as has_multiple_transactions,
         listagg(unique_key, ',') within group (order by transaction_date) as list_ns_transaction_line_unique_keys,
+        listagg(journal_entry_id, ',') within group (order by transaction_date) as list_ns_journal_entry_ids,
 
         --revenue data
         min(transaction_date) as ns_transaction_date,
@@ -127,6 +128,7 @@ ns_data_no_invoices as (
         transaction_id::string as list_ns_transaction_ids,
         false as has_multiple_transactions,
         unique_key::string as list_ns_tranaction_line_unique_keys,
+        journal_entry_id::string as list_ns_journal_entry_ids,
 
         --revenue data
         transaction_date as ns_transaction_date,
@@ -182,6 +184,7 @@ match_fill as (
         fr.list_revenue_keys,
         ns.list_ns_transaction_ids,
         ns.list_ns_transaction_line_unique_keys,
+        ns.list_ns_journal_entry_ids,
         fr.revenue_date as fr_revenue_date,
         fr.fr_lc_amount,
         fr.fr_usd_amount,
