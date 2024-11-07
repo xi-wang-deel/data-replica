@@ -1,0 +1,20 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_opportunity
+    config:
+        group: marketing
+    description: |
+      Outbound integration model to send opportunity level data from admin to sync to the Opportunity object in Salesforce. 
+
+    columns:
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: deel_opportunity_type
+        description: |
+          {{ doc("int_salesforce_opportunity_type_gtm__opportunity_type_gtm") }}

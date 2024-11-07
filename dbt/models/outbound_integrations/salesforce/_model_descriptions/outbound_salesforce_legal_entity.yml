@@ -23,4 +23,3 @@ models:
       - name: account_id
         description: |
           {{ doc("base_organization__account_id") }}
-          

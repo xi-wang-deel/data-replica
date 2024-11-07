@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: outbound_salesforce_account
+    config:
+        group: marketing
+    description: |
+      Outbound integration model to send organization level data from admin to sync to the Account object in Salesforce. 
+      account_id is taken from the admin UI.
+
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("base_organization__account_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: organization_id
+        description: |
+          {{ doc("base_organization__organization_id") }}
+
+      - name: deel_survey_answer_accounting
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_answer_accounting") }}
+
+      - name: deel_survey_free_text_accounting
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_free_text_accounting") }}
+
+      - name: deel_survey_answer_payroll
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_answer_payroll") }}
+
+      - name: deel_survey_free_text_payroll
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_free_text_payroll") }}
+
+      - name: deel_survey_answer_applicant_tracking
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_answer_applicant_tracking") }}
+
+      - name: deel_survey_free_text_applicant_tracking
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_free_text_applicant_tracking") }}
+
+      - name: deel_survey_answer_hris
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_answer_hris") }}
+
+      - name: deel_survey_free_text_hris
+        description: |
+          {{ doc("outbound_salesforce_account_deel_survey_free_text_hris") }}         
