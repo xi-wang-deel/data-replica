@@ -1,0 +1,132 @@
+version: 2
+models:
+  - name: int_sales_crediting_arr
+    config:
+      group: sales
+    columns:
+      - name: uid
+        description: |
+          {{ doc("int_sales_crediting_arr__uid") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__organization_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: is_credit_within_exception
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_credit_within_exception") }}
+
+      - name: crediting_owner_id
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_owner_id") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__contract_id") }}
+
+      - name: crediting_date
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_date") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__contract_category") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__revenue_stream_id") }}
+
+      - name: crediting_value_rule
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_value_rule") }}
+
+      - name: crediting_mrr
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_mrr") }}
+
+      - name: crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end") }}
+
+      - name: is_primary_territory
+        description: |
+          {{ doc("int_sales_crediting_arr_live__is_primary_territory") }}
+
+      - name: crediting_owner_email
+        description: |
+          {{ doc("stg_salesforce_deel_users__email") }}
+
+      - name: crediting_owner_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+
+      - name: crediting_role
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_role") }}
+
+      - name: crediting_owner_job_title
+        description: |
+          {{ doc("stg_salesforce_deel_users__role") }}
+
+      - name: crediting_owner_manager
+        description: |
+          {{ doc("salesforce_users__manager_name") }}
+
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment") }}
+
+      - name: region
+        description: |
+          {{ doc("stg_salesforce_deel_users__region") }}
+
+      - name: sub_region
+        description: |
+          {{ doc("stg_salesforce_deel_users__sub_region") }}
+
+      - name: crediting_status
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__crediting_status") }}
+
+      - name: is_primary_territory
+        description: |
+          {{ doc("int_sales_crediting_arr_live__is_primary_territory") }}
+
+      - name: is_admin_synced
+        description: |
+          {{ doc("int_sales_crediting_arr_live__is_admin_synced") }}
+
+      - name: is_window_exception
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_window_exception") }}
+
+      - name: requested_exception_days
+        description: |
+          {{ doc("stg_deel_public__sales_exception_requests__exception_days") }}
+
+      - name: is_audit_override
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_audit_override") }}
+
+      - name: audit_row_file
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__audit_row_file") }}
+
+      - name: is_credit_status_due
+        description: |
+          {{ doc("int_sales_crediting_arr_pre_audit__is_credit_status_due") }}

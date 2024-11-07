@@ -58,7 +58,7 @@ final as (
         contract_category,
         revenue_stream_id,
         crediting_value_rule,
-        crediting_date,
+        crediting_date::date as crediting_date,
         sum(crediting_mrr) as crediting_mrr --aggregating here to move all entity_setup payments to one row
     from revenue_credits_working
     where

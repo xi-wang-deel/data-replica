@@ -1160,7 +1160,7 @@ with revenue_union as (
         organization_id,
         false as is_card_transaction,
         issued_at::date as revenue_date,
-        issued_at::date as sales_revenue_date,
+        paid_at::date as sales_revenue_date,
         'deel_shield' as type,
         invoice_item_currency as currency,
         management_fee_usd,

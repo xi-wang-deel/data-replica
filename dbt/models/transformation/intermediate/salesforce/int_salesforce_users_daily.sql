@@ -35,6 +35,15 @@ with final as (
             when role_c in ('Account Executive (Client Development)', 'Global Workforce Consultant') then 'GWC'
             when role_c in ('Sales Development Representative (Outbound)', 'Sales Development Representative (Inbound)') then 'SDR'
         end as sales_role,
+        case
+            when role_c = 'Global Workforce Consultant' then 'Expansion'
+            when role_c = 'Account Executive' then 'New Business'
+            when (
+                role_c in ('Head of Sales', 'Account Executive (Hybrid)', 'Country Leader')
+                or role_c like any ('Team Lead, %', 'Manager, %', 'Director, %')
+            )
+                then 'Both' -- this needed as there are roles that should not be credited at all e.g. Sales Engineer
+        end as crediting_role, -- used for sales comp
         team_c as team,
         sales_lead_c as sales_lead,
         manager_c as manager,

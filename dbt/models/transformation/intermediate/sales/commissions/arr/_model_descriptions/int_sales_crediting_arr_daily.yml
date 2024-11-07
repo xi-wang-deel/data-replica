@@ -1,0 +1,68 @@
+version: 2
+models:
+  - name: int_sales_crediting_arr_daily
+    config:
+      group: sales
+    columns:
+      - name: uid
+        description: |
+          {{ doc("int_sales_crediting_arr_live__unique_key") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: uid
+        description: |
+          {{ doc("int_sales_crediting_arr_live__uid") }}
+
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+
+      - name: organization_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__organization_id") }}
+
+      - name: company_name
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_name") }}
+
+      - name: contract_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__contract_id") }}
+
+      - name: contract_category
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__contract_category") }}
+
+      - name: revenue_stream_id
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__revenue_stream_id") }}
+
+      - name: crediting_value_rule
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_value_rule") }}
+
+      - name: crediting_date
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_date") }}
+
+      - name: crediting_mrr
+        description: |
+          {{ doc("int_sales_crediting_arr_contract_based__crediting_mrr") }}
+
+      - name: crediting_window_start
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+          {{ doc("int_organization_sales_crediting_windows__crediting_window_end") }}
+
+      - name: is_primary_territory
+        description: |
+          {{ doc("int_sales_crediting_arr_live__is_primary_territory") }}
+
+      - name: is_admin_synced
+        description: |
+          {{ doc("int_sales_crediting_arr_live__is_admin_synced") }}

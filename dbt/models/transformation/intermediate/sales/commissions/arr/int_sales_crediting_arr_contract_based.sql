@@ -16,7 +16,12 @@ revenue as (
     select
         *,
         iff(revenue_stream_id in (29), true, false) as is_credited_each_invoice, -- used when there are crediting rules that apply to every invoice vs only the first invoice 
-        min(sales_revenue_date) over (partition by organization_id, contract_id order by sales_revenue_date) as first_payment
+        min(sales_revenue_date) over (partition by organization_id, contract_id order by sales_revenue_date) as first_payment_date,
+        (sum(iff(
+            revenue_stream_id = 38, revenue_in_usd, null
+        ))
+            over (partition by organization_id, contract_id order by sales_revenue_date)
+        > 0) as is_mobility_history
     from {{ ref('fact_revenues_base') }}
     where revenue_stream_id in ('29', '34', '38')
 ),
@@ -31,17 +36,18 @@ contract_credits_working as (
         rb.revenue_stream_id,
         case
             when rb.revenue_stream_id = 29 then rb.sales_revenue_date
-            else rb.first_payment
+            else rb.first_payment_date
         end as crediting_date,
 
         case
             when rb.revenue_stream_id = 29 then rb.revenue_in_usd / 12
-            else c.pricing_plan_fee
+            when rb.revenue_stream_id = 38 then c.mob_pricing_plan_fee
+            when rb.revenue_stream_id = 34 then c.premium_pricing_plan_fee
         end as crediting_mrr,
         case
-            when rb.revenue_stream_id = 38 and c.has_mobility_management_fee_subscription then true
-            when rb.revenue_stream_id = 34 and (c.ic_is_premium_active or rb.first_payment is not null) then true
-            when rb.revenue_stream_id = 29 and rb.first_payment is not null then true
+            when rb.revenue_stream_id = 38 and (c.has_mobility_management_fee_subscription or rb.is_mobility_history) then true
+            when rb.revenue_stream_id = 34 and (c.ic_is_premium_active or rb.first_payment_date is not null) then true
+            when rb.revenue_stream_id = 29 and rb.first_payment_date is not null then true
             else false
         end as is_included_for_credits, --logic to only pull out the rows needed for credits
         rb.is_credited_each_invoice,
@@ -50,7 +56,6 @@ contract_credits_working as (
     from contracts as c
         inner join revenue as rb
             on c.contract_id = rb.contract_id
-
 
         left join {{ ref('crediting_value_rev_streams') }} as cv
             on rb.revenue_stream_id = cv.revenue_stream_id

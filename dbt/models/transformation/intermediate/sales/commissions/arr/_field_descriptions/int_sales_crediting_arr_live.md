@@ -1,0 +1,17 @@
+# int_sales_crediting_arr_live
+
+{% docs int_sales_crediting_arr_live__uid %}
+uid taken from each of the crediting input models: core, contract_based, revenue_based and incremental_based
+{% enddocs %}
+
+{% docs int_sales_crediting_arr_live__is_primary_territory %}
+Uses ae territory designation from salesforce accounts to determine if the account is in the owner's primary territory or not
+{% enddocs %}
+
+{% docs int_sales_crediting_arr_live__is_admin_synced %}
+True if the account_id is completed in base organization
+{% enddocs %}
+
+{% docs int_sales_crediting_arr_live__current_date_crediting_date %}
+Field used for joining onto salesforce_users_daily to give owner information for the current day
+{% enddocs %}

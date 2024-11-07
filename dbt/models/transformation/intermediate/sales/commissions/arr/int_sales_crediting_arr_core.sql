@@ -1,4 +1,5 @@
 -- int_sales_crediting_arr_core.sql
+-- used for eor_exclusivity, eor_deel, eor_partner, shield_fixed, contractor_yc_discount, contractor
 {{ config(
     materialized = 'table',
     schema = 'sales',
@@ -27,6 +28,21 @@ contracts as (
     from {{ ref('int_sales_crediting_arr_contracts') }}
 ),
 
+shield_contracts as (
+    select *
+    from {{ ref('int_shield_msa') }}
+    qualify (row_number() over (partition by contract_id order by sow_created_at desc) = 1) -- needed as there is an ammendment to sow contract that created a new line in int_shield_msa
+),
+
+contractor_revenue as (
+    select
+        contract_id,
+        revenue_in_usd,
+        sales_revenue_date,
+        row_number() over (partition by contract_id order by sales_revenue_date, revenue_date) as row_num --used to select the first contractor revenue for the contract
+    from {{ ref('fact_revenues_base') }}
+    where revenue_stream_id = 28
+),
 
 core_credits_working as (
     select
@@ -35,7 +51,6 @@ core_credits_working as (
         ct.contract_category,
         iff(sp.platform_fee_type = 'fixed', sp.platform_fee, null) as shield_fixed_fee,
         iff(sp.platform_fee_type = 'percentage', sp.platform_fee / 100, null) as shield_percentage_fee,
-
         -- crediting_value_rule assignment
         case
             when ct.contract_category = 'eor' and ct.eor_exclusivity_end_date is not null
@@ -44,13 +59,11 @@ core_credits_working as (
                 then 'eor_deel'
             when ct.contract_category = 'shield' and ct.contract_type_group = 'fixed'
                 then 'shield_fixed'
-            when ct.contract_category = 'contractor' and ct.pricing_name in ('YC Alumni', 'YC21')
+            when ct.contract_category = 'contractor' and ct.contractor_pricing_plan_name in ('YC Alumni', 'YC21')
                 then 'contractor_yc_discount'
             when ct.contract_category = 'contractor'
                 then 'contractor'
         end as crediting_value_rule,
-        -- add mapping for revenue_stream_id here
-
         -- crediting_date assignment
         case
             when ct.contract_category = 'eor' then least_ignore_nulls(fp.first_eor_deposit_date, fp.first_payroll_date, fp.first_payment_date) --removing the conditions here as all are netx_status = 'Active'
@@ -60,10 +73,10 @@ core_credits_working as (
 
         -- crediting mrr determination
         case crediting_value_rule
-            when 'eor_deel' then coalesce(ct.eor_management_fee_usd, ct.pricing_plan_fee)
+            when 'eor_deel' then coalesce(ct.eor_management_fee_usd, ct.eor_pricing_plan_fee)
             when 'eor_exclusivity' then 250
-            when 'contractor' then ct.pricing_plan_fee
-            when 'contractor_yc_discount' then ct.pricing_plan_fee / 2
+            when 'contractor' then coalesce(nullif(frb.revenue_in_usd, 0), ct.contractor_pricing_plan_fee)
+            when 'contractor_yc_discount' then coalesce(nullif(frb.revenue_in_usd, 0), ct.contractor_pricing_plan_fee) / 2
             when
                 'shield_fixed'
                 then greatest_ignore_nulls(shield_fixed_fee, (fp.first_shield_deposit_amount * shield_percentage_fee), sp.minimum_platform_fee)
@@ -74,8 +87,14 @@ core_credits_working as (
         left join first_payments as fp
             on ct.contract_id = fp.contract_id
 
-        left join {{ ref('int_shield_msa') }} as sp
-            on ct.contract_id = sp.contract_id
+        left join shield_contracts as sp
+            on ct.shield_msa_contract_id = sp.contract_id
+
+        left join contractor_revenue as frb
+            on
+                ct.contract_id = frb.contract_id
+                and crediting_date::date = frb.sales_revenue_date::date
+                and frb.row_num = 1
 
     where crediting_value_rule is not null
 
@@ -89,7 +108,7 @@ final as (
         c.contract_category,
         cv.revenue_stream_id,
         c.crediting_value_rule,
-        c.crediting_date,
+        c.crediting_date::date as crediting_date,
         c.crediting_mrr
     from core_credits_working as c
 
