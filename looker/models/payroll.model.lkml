@@ -813,6 +813,13 @@ explore: dim_gp_entities {
     sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_third_parties.legal_entity_id} ;;
   }
 
+  join: dim_payroll_settings {
+    view_label: "Payroll Settings"
+    type: left_outer
+    relationship: one_to_many
+    sql_on: ${dim_gp_entities.payroll_legal_entity_id} = ${dim_payroll_settings.payroll_legal_entity_id} ;;
+  }
+
 }
 
 explore: fact_gp_employments_activity {
