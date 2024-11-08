@@ -97,6 +97,7 @@ final as (
         {{ dbt_utils.generate_surrogate_key(['employee_id','payroll_event_id','input_payroll_report_column_id']) }} as unique_key,
         *
     from group_by
+    qualify row_number() over (partition by unique_key order by input_value desc) = 1 -- temp fix for 1 duplicate row
 )
 
 select * from final
