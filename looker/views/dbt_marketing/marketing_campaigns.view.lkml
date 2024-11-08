@@ -107,6 +107,35 @@ view: marketing_campaigns {
     sql: ${TABLE}."VENDOR" ;;
   }
 
+  dimension: deel_region {
+    type: string
+    sql: ${TABLE}.deel_region ;;
+    description: "Grouping of campaign region to deel region definitions. For instance: NAM + LATAM = AMS"
+  }
+
+  dimension: segment {
+    type: string
+    sql: ${TABLE}.segment ;;
+    description: "Grouping of campaign company size to deel company segments"
+  }
+
+  dimension: business_unit {
+    type: string
+    sql: ${TABLE}.business_unit ;;
+    description: "Mapping of campaign category to deel business units"
+  }
+
+  dimension: primary_product_code {
+    type: string
+    sql: ${TABLE}.primary_product_code ;;
+    description: "Mapping of campaign category to deel primary product codes"
+  }
+
+  dimension: has_utm_content {
+    type: yesno
+    sql: ${TABLE}.has_utm_content ;;
+  }
+
   dimension: is_searchbrand_type {
     type: yesno
     sql: ${TABLE}.is_searchbrand_type ;;
@@ -117,9 +146,9 @@ view: marketing_campaigns {
     sql: ${TABLE}.is_abm_campaign ;;
   }
 
-  dimension: marketing_program_campaign_group {
+  dimension: funnel_stage {
     type: string
-    sql: ${TABLE}.marketing_program_campaign_group ;;
+    sql: ${TABLE}.funnel_stage ;;
   }
 
   dimension: marketing_program {
