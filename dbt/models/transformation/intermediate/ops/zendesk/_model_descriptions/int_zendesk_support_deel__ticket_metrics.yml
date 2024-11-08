@@ -16,13 +16,13 @@ models:
           - not_null
           - unique
 
-      - name: agent_work_time_business_minutes
+      - name: agent_work_time_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_business_minutes") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_business_seconds") }}
 
-      - name: agent_work_time_calendar_minutes
+      - name: agent_work_time_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_calendar_minutes") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_calendar_seconds") }}
 
       - name: agent_work_time_sla_breaches
         description: |
@@ -40,14 +40,6 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__ticket_metrics__agent_work_time_sla_target_in_minutes") }}
 
-      - name: avg_next_reply_time_business_minutes
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_business_minutes") }}
-
-      - name: avg_next_reply_time_calendar_minutes
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_calendar_minutes") }}
-
       - name: avg_next_reply_time_business_seconds
         description: |
           {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_business_seconds") }}
@@ -56,21 +48,13 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_calendar_seconds") }}
 
-      - name: avg_periodic_update_time_business_minutes
+      - name: avg_periodic_update_time_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_business_minutes") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_business_seconds") }}
 
-      - name: avg_periodic_update_time_calendar_minutes
+      - name: avg_periodic_update_time_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_calendar_minutes") }}
-
-      - name: first_reply_time_business_minutes
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_business_minutes") }}
-
-      - name: first_reply_time_calendar_minutes
-        description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__first_reply_time_calendar_minutes") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_calendar_seconds") }}
 
       - name: first_reply_time_business_seconds
         description: |
@@ -208,13 +192,13 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__ticket_metrics__periodic_update_time_sla_target_in_minutes") }}
 
-      - name: requester_wait_time_business_minutes
+      - name: requester_wait_time_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_business_minutes") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_business_seconds") }}
 
-      - name: requester_wait_time_calendar_minutes
+      - name: requester_wait_time_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_calendar_minutes") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_calendar_seconds") }}
 
       - name: requester_wait_time_sla_breaches
         description: |
@@ -232,13 +216,13 @@ models:
         description: |
           {{ doc("int_zendesk_support_deel__ticket_metrics__requester_wait_time_sla_target_in_minutes") }}
 
-      - name: resolution_time_business_minutes
+      - name: resolution_time_business_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_business_minutes") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_business_seconds") }}
 
-      - name: resolution_time_calendar_minutes
+      - name: resolution_time_calendar_seconds
         description: |
-          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_calendar_minutes") }}
+          {{ doc("int_zendesk_support_deel__ticket_metrics__resolution_time_calendar_seconds") }}
 
       - name: resolution_time_sla_breaches
         description: |

@@ -4,11 +4,11 @@
 
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__agent_work_time_business_minutes %}
+{% docs int_zendesk_support_deel__ticket_metrics__agent_work_time_business_seconds %}
 Number of business minutes (excludes weekends) used to fulfill the agent_work_time SLA on this ticket.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__agent_work_time_calendar_minutes %}
+{% docs int_zendesk_support_deel__ticket_metrics__agent_work_time_calendar_seconds %}
 Number of calendar minutes (includes weekends) used to fulfill the agent_work_time SLA on this ticket.
 {% enddocs %}
 
@@ -28,36 +28,20 @@ Name of the SLA that is measuring agent_work_time on this ticket.
 Target of the agent_work_time SLA in minutes
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_business_minutes %}
-Average number of business minutes (excludes weekends) used to fulfill next_reply_time across this ticket. This is total minutes divided by the number of instances
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_calendar_minutes %}
-Average number of calendar minutes (includes weekends) used to fulfill next_reply_time across this ticket. This is total minutes divided by the number of instances
-{% enddocs %}
-
 {% docs int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_business_seconds %}
-Average number of business seconds (excludes weekends) used to fulfill next_reply_time across this ticket. This is total minutes divided by the number of instances
+Average number of business minutes (excludes weekends) used to fulfill next_reply_time across this ticket. This is total minutes divided by the number of instances
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__ticket_metrics__avg_next_reply_time_calendar_seconds %}
 Average number of calendar seconds (includes weekends) used to fulfill next_reply_time across this ticket. This is total minutes divided by the number of instances
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_business_minutes %}
+{% docs int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_business_seconds %}
 Average number of business minutes (excludes weekends) used to fulfill periodic_update_time across this ticket. This is total minutes divided by the number of instances
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_calendar_minutes %}
+{% docs int_zendesk_support_deel__ticket_metrics__avg_periodic_update_time_calendar_seconds %}
 Average number of calendar minutes (includes weekends) used to fulfill periodic_update_time across this ticket. This is total minutes divided by the number of instances
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__ticket_metrics__first_reply_time_business_minutes %}
-Number of business minutes (excludes weekends) used to fulfill the first_reply_time SLA on this ticket.
-{% enddocs %}
-
-{% docs int_zendesk_support_deel__ticket_metrics__first_reply_time_calendar_minutes %}
-Number of calendar minutes (includes weekends) used to fulfill the first_reply_time SLA on this ticket.
 {% enddocs %}
 
 {% docs int_zendesk_support_deel__ticket_metrics__first_reply_time_business_seconds %}
@@ -207,11 +191,11 @@ Name of the SLA measuring periodic_update_time on this ticket
 Target of the periodic_update_time SLA in minutes
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__requester_wait_time_business_minutes %}
+{% docs int_zendesk_support_deel__ticket_metrics__requester_wait_time_business_seconds %}
 Number of business minutes (excludes weekends) used to fulfill the requester_wait_time SLA on this ticket.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__requester_wait_time_calendar_minutes %}
+{% docs int_zendesk_support_deel__ticket_metrics__requester_wait_time_calendar_seconds %}
 Number of calendar minutes (includes weekends) used to fulfill the requester_wait_time SLA on this ticket.
 {% enddocs %}
 
@@ -231,11 +215,11 @@ Name of the SLA measuring requester_wait_time on this ticket
 Target of the requester_wait_time SLA in minutes
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__resolution_time_business_minutes %}
+{% docs int_zendesk_support_deel__ticket_metrics__resolution_time_business_seconds %}
 Number of business minutes (excludes weekends) used to fulfill the resolution_time SLA on this ticket.
 {% enddocs %}
 
-{% docs int_zendesk_support_deel__ticket_metrics__resolution_time_calendar_minutes %}
+{% docs int_zendesk_support_deel__ticket_metrics__resolution_time_calendar_seconds %}
 Number of calendar minutes (includes weekends) used to fulfill the resolution_time SLA on this ticket.
 {% enddocs %}
 

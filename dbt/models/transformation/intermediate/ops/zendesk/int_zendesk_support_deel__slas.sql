@@ -176,11 +176,11 @@ final as (
                 then slas.metric_duration_seconds
             else slas.calendar_minutes_used_to_fulfill_sla * 60
         end as calendar_seconds_used_to_fulfill_sla,
-        case
+        (case
             when slas.metric in ('next_reply_time', 'first_reply_time')
                 then slas.metric_duration_business_seconds
             else slas.business_minutes_used_to_fulfill_sla * 60
-        end as business_seconds_used_to_fulfill_sla,
+        end)::numeric as business_seconds_used_to_fulfill_sla,
         slas.calendar_minutes_used_to_fulfill_sla,
         slas.business_minutes_used_to_fulfill_sla::numeric as business_minutes_used_to_fulfill_sla,
 
