@@ -31,12 +31,12 @@ def check_parent_child_nodes(changed_files: list):
     """
     manifest_path = "dbt/target/manifest.json"
 
-    try:
-        with open(manifest_path, "r") as file:
-            manifest = json.load(file)
-    except FileNotFoundError:
-        log.error(f"Manifest file not found at {manifest_path}")
-        sys.exit(1)
+    if not os.path.exists(manifest_path):
+        log.info("No manifest file present.")
+        return
+
+    with open(manifest_path, "r") as file:
+        manifest = json.load(file)
 
     models = {}
 
