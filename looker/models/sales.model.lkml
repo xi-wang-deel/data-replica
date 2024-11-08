@@ -32,7 +32,7 @@ include: "../views/dbt_revops/dim_sales_quotas.view.lkml"
 include: "../views/dbt_revops/fact_quotas_attainment.view.lkml"
 include: "../views/dbt_revops/revops_comission_calculation.view.lkml"
 
-
+include: "../views/dbt_emails/rpt_outreach_emails.view.lkml"
 ##############
 #---ACCESS---#
 ##############
@@ -63,6 +63,20 @@ explore: revops_comission_calculation {}
 explore: fact_quotas_attainment {
   required_access_grants: [can_access_crediting_data]
 }
+
+explore: rpt_outreach_emails {
+  view_label: ">> 1.0.Outreach Email"
+  join: salesforce_users {
+    view_label: "1.1.Sales Call User"
+    from: salesforce_users
+    type:  left_outer
+    relationship: many_to_one
+    sql_on: ${rpt_outreach_emails.user_id} = ${salesforce_users.user_id} ;;
+  }
+
+}
+
+
 
 # explore: dim_crediting_multipliers {
 #   required_access_grants: [can_access_crediting_data]
