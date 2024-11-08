@@ -341,6 +341,23 @@ view: rpt_pcc_by_payroll_cycle {
     description: "The average number of days from PRM published payroll packages to publish payslips"
   }
 
+  measure: count_overdue_cycles {
+    type: count_distinct
+    sql: ${payroll_event_id} ;;
+    filters: [cycle_overdue: "yes"]
+    description: "Count of cycles that have at least one overdue task"
+    drill_fields: [
+      dim_legal_entity.legal_entity_id,
+      dim_legal_entity.legal_entity_name,
+      payroll_event_id,
+      cycle_start_date,
+      cycle_end_date,
+      dim_country.country,
+      fact_payroll_cycles.cycle_type,
+      fact_payroll_cycles.payroll_event_type,
+]
+  }
+
 
 
 #}

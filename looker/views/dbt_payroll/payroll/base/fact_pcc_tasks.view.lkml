@@ -262,10 +262,15 @@ view: fact_pcc_tasks {
 
   dimension: task_overdue {
     type: yesno
-    sql: days_till_task_completion < 0;;
+    sql: ${days_till_task_completion} < 0 and ${task_state} not in ('done', 'not_applicable', 'disabled');;
     description: "Boolean field indicates whether task is overdue"
   }
 
+  dimension: is_milestone_tasks {
+    type: yesno
+    sql: ${task_template_id} in (19, 27, 28, 334, 335, 336, 510, 513, 514)  ;;
+    description: "Boolean field indicates whether task is a milestone task"
+  }
 
 
 #}
