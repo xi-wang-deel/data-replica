@@ -35,6 +35,7 @@ def make_request(
     req_timeout=60,
     request_type: str = "GET",
     data: str = None,
+    auth: Tuple[str, str] = None,
     **kwargs,
 ) -> requests.models.Response:
     """Helper function for HTTP requests"""

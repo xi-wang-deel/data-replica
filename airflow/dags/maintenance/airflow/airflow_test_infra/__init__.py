@@ -12,6 +12,7 @@ from airflow.operators.bash import BashOperator
 from airflow import AirflowException
 from dag_owners.owners import get_owner
 from deel_custom_packages.operators.infra_test_operator import InfraTestOperator
+from deel_custom_packages.operators.fivetran import CustomFivetranOperator
 from deel_custom_packages.utils.airflow_utils import is_prod
 from deel_custom_packages.utils.aws_utils import Secrets
 from deel_custom_packages.utils.dbt_utils import download_latest_manifest
@@ -24,7 +25,6 @@ from deel_custom_packages.utils.snowflake_utils import (
     drop_table,
     execute_query,
 )
-from fivetran_provider_async.operators import FivetranOperator
 import logging
 import os
 
@@ -134,7 +134,7 @@ def main():
             """
             download_latest_manifest()
 
-        t_fivetran_refresh = FivetranOperator(
+        t_fivetran_refresh = CustomFivetranOperator(
             task_id="fivetran_refresh",
             fivetran_conn_id="fivetran_conn",
             connector_id="standstill_excepting",  # connector ID for fivetran_log
