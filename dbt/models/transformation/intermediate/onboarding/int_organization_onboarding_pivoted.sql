@@ -79,12 +79,29 @@ completed_checklists as ( -- getting the completed checklists for each organizat
     where completed_steps >= total_steps
 ),
 
+invoices as (
+    select
+        child.organization_id,
+        min(child.paid_at) as first_paid_invoice_at
+    from {{ ref('int_child_invoices') }} as child
+    where child.is_paid = true
+    group by all
+
+    union all
+
+    select
+        payment_s.organization_id,
+        min(payment_s.paid_at) as first_paid_invoice_at
+    from {{ ref('int_payment_statements') }} as payment_s
+    where payment_s.is_paid = true
+    group by all
+),
+
 invoice_data_orgs as ( -- getting the first paid invoice date for each organization
     select
         organization_id,
-        min(paid_at) as first_paid_invoice_at
-    from {{ ref('base_invoices') }}
-    where is_paid = true
+        min(first_paid_invoice_at) as first_paid_invoice_at
+    from invoices
     group by organization_id
 ),
 
@@ -158,7 +175,7 @@ final as (
         pivot_steps.organization_created_at,
         pivot_steps.profile_type,
         -- 1. prefer the first_profile_completed_at date from pivot_steps if it's available
-        -- 2. if first_profile_completed_at from pivot_steps is not available, use the at_least_one_client_completed_at date 
+        -- 2. if first_profile_completed_at from pivot_steps is not available, use the at_least_one_client_completed_at date
         --    if at least one client belonging to the organization has completed their profile
         --    or onboarding step in their profile onboarding funnel
         case
