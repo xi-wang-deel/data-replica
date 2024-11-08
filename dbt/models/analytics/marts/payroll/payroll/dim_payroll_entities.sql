@@ -53,6 +53,10 @@ final as (
         entities.country_code,
         entities.payment_method,
         vm.vendor,
+        countries.payroll_region,
+        countries.payroll_subregion,
+        countries.payroll_region_tier,
+
 
         -- Booleans
         entity_settings.is_payroll_entity_setting_active,
@@ -91,6 +95,8 @@ final as (
             on
                 entity_settings.payroll_legal_entity_id::string = vm.legal_entity_id
                 and vm.entity_vendor_order_desc = 1
+        left join {{ ref('int_country') }} as countries
+            on entities.country_code = countries.alpha_2
 )
 
 select *

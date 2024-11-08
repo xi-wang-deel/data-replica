@@ -87,3 +87,15 @@ models:
       - name: vendor_entity_created_at
         description: |
           {{ doc("int_vendor_entities_history__vendor_entity_created_at") }}
+      
+      - name: payroll_region
+        description: |
+          {{ doc("int_country__payroll_region") }}
+
+      - name: payroll_subregion
+        description: |
+          {{ doc("int_country__payroll_subregion") }}
+
+      - name: payroll_region_tier
+        description: |
+          {{ doc("int_country__payroll_region_tier") }}
