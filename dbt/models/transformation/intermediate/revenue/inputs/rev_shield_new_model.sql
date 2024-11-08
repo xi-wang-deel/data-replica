@@ -27,7 +27,7 @@ shield_invoices as (
         inv.currency as invoice_currency,
         inv.transaction_id,
         inv.currency as contract_currency,
-        inv.profile_id,
+        inv.client_profile_id as profile_id,
         inv.team_id,
         inv.organization_id,
         inv.currency_rates,
@@ -36,16 +36,10 @@ shield_invoices as (
         hr.currency as invoice_item_currency,
         -- hr.shield_source_invoice_id,  -- Invoice 3583087 has more than one id. That creates dups in revenue
         hr.shield_source_contract_id,
-        iff(
-            inv.currency_rates['rates'][hr.currency] is null
-            and hr.currency like 'USD%', 1, inv.currency_rates['rates'][hr.currency]::numeric(38, 8)
-        ) as rate,
-        inv.currency_rates['risks'][hr.currency]::numeric(38, 8) as fx_risks,
-        inv.currency_rates['risk']::numeric(38, 8) as fx_risk,
-        rate * (1 + coalesce(fx_risks, fx_risk, 0)) as fx_rate_from_invoice,
+        inv.fx_rate as fx_rate_from_invoice,
         sum(hr.total) as management_fee
     from
-        {{ ref('stg_deel_public__invoice') }} as inv
+        {{ ref('base_invoices') }} as inv
         inner join {{ ref('stg_deel_public__contract') }} as c
             on
                 inv.contract_id = c.contract_id
@@ -79,9 +73,9 @@ final as (
         -- si.shield_source_invoice_id,
         si.invoice_item_currency,
         fxt.fx_rate_from_forex,
-        coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex, si.rate) as fx_rate,
+        coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex) as fx_rate,
         si.management_fee,
-        round(si.management_fee / coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex, si.rate), 2) as management_fee_usd
+        round(si.management_fee / coalesce(si.fx_rate_from_invoice, fxt.fx_rate_from_forex), 2) as management_fee_usd
     from
         shield_invoices as si
         left join conversion as fxt

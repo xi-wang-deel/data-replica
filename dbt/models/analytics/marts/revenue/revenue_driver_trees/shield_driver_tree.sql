@@ -1,4 +1,4 @@
--- shield_driver_tree.sql
+-- shield_driver_tree.sq
 
 {{ config(
     materialized = 'table',

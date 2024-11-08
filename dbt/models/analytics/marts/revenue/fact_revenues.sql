@@ -1,4 +1,4 @@
--- fact_revenues.sql
+-- fact_revenues.sq
 
 {{ config(
     materialized = "table",
