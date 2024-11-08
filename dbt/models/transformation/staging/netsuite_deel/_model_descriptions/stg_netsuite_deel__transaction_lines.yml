@@ -12,3 +12,27 @@ models:
         data_tests:
           - unique
           - not_null
+
+      - name: account_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__account_id") }}
+
+      - name: transaction_id
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__transaction_id") }}
+
+      - name: memo
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__memo") }}
+
+      - name: net_amount
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__net_amount") }}
+
+      - name: unique_key
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines__unique_key") }}
+
+      - name: _fivetran_synced
+        description: |
+          {{ doc("stg_netsuite_deel__transaction_lines___fivetran_synced") }}

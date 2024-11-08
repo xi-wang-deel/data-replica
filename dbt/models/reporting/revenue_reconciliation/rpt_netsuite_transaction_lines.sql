@@ -7,28 +7,49 @@
     tags = ['daily']
 ) }}
 
-with final as (
+with stg_netsuite_deel__transaction_lines as (
     select
+        *,
+        memo like 'https://admin.deel.network/invoices/single%' as is_tl_memo_invoice,
+        iff(is_tl_memo_invoice, replace(memo, 'https://admin.deel.network/invoices/single/', ''), null)::string as transaction_line_invoice_id
+    from {{ ref('stg_netsuite_deel__transaction_lines') }}
+),
+
+final as (
+    select
+        -- IDs
         tl.unique_key,
-
         nsacc.account_number as account_number,
-        nsacc.account_description,
-        nsacc.account_name,
-        nsacc.account_type,
-        tl.net_amount * -1 as lc_amount,
-        round((tl.net_amount * t.exchange_rate), 2) * -1 as usd_amount,
-        1 / nullif(t.exchange_rate, 0) as fx_rate,
-        t.exchange_rate as lc_fx_rate,
-        c.symbol as currency,
-
         t.reconciliation_id,
         t.invoice_id,
         t.journal_entry_id,
         t.transaction_id,
+        tl.transaction_line_invoice_id,
+
+        -- Strings
+        nsacc.account_description,
+        nsacc.account_name,
+        nsacc.account_type,
+        c.symbol as currency,
+        tl.memo,
+        -- Numerics
+        tl.net_amount * -1 as lc_amount,
+        round((tl.net_amount * t.exchange_rate), 2) * -1 as usd_amount,
+        1 / nullif(t.exchange_rate, 0) as fx_rate,
+        t.exchange_rate as lc_fx_rate,
+
+        -- Booleans
+
+        -- Dates
+
+        -- Timestamps
         t.transaction_date,
         t.reversal_date
+
+        -- Semi-structured data
+
     from
-        {{ ref('stg_netsuite_deel__transaction_lines') }} as tl
+        stg_netsuite_deel__transaction_lines as tl
         left join {{ ref('stg_netsuite_deel__transactions') }} as t
             on tl.transaction_id = t.transaction_id
         left join {{ ref('stg_netsuite_deel__accounts') }} as nsacc

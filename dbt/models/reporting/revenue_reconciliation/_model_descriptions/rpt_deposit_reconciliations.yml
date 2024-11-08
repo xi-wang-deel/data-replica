@@ -23,6 +23,10 @@ models:
         description: |
           {{ doc("rpt_deposit_reconciliations__invoice_id") }}
 
+      - name: ns_invoice_id
+        description: |
+          {{ doc("rpt_deposit_reconciliations__invoice_id") }}          
+
       - name: ns_journal_entry_id
         description: |
           {{ doc("rpt_deposit_reconciliations__ns_journal_entry_id") }}

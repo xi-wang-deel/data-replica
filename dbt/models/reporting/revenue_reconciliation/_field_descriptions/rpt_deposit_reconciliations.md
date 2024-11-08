@@ -8,6 +8,10 @@ References publiccontractid
 Id of the invoice
 {% enddocs %}
 
+{% docs rpt_deposit_reconciliations__ns_invoice_id %}
+Id of the invoice, from NS fields
+{% enddocs %}
+
 {% docs rpt_deposit_reconciliations__ns_journal_entry_id %}
 Journal Entry ID from NetSuite transaction lines
 {% enddocs %}

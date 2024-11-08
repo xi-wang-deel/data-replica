@@ -17,7 +17,7 @@ with final as (
         expenseaccount as account_id,
 
         -- Strings
-
+        memo,
         -- Numerics
         netamount as net_amount,
 
