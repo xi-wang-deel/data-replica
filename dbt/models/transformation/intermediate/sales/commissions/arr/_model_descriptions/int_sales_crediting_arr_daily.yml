@@ -4,9 +4,9 @@ models:
     config:
       group: sales
     columns:
-      - name: uid
+      - name: unique_key
         description: |
-          {{ doc("int_sales_crediting_arr_live__unique_key") }}
+          {{ doc("common_fields__pk") }}
         data_tests:
           - unique
           - not_null
