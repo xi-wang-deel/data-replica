@@ -44,6 +44,25 @@ child_invoices as (
         and contract_id not in (-223, -200, -218)
 ),
 
+-- this will be used to coalesce the organization id of the child invoices using the parent's org id, like we used to do in base invoices
+payment_statements as (
+    select
+        invoice_id,
+        organization_id
+    from {{ ref('stg_deel_public__invoice') }}
+    where
+        contract_id in (-223, -200)
+),
+
+base_team as (
+    select
+        team_id,
+        organization_id
+    from {{ ref('base_team') }}
+    where team_id is not null
+),
+
+
 final as (
     select
         -- IDs
@@ -54,7 +73,7 @@ final as (
         i.root_invoice_id as parent_invoice_id,
         i.transaction_id,
         i.contractor_tx_id,
-        i.organization_id,
+        coalesce(i.organization_id, ps.organization_id, t1.organization_id) as organization_id,
         i.team_id,
         i.eor_team_id,
         i.payment_method_id,
@@ -168,6 +187,11 @@ final as (
             on
                 i.payment_currency = fx2.to_currency
                 and coalesce(i.paid_at, i.updated_at)::date = fx2.conversion_date
+        left join payment_statements as ps
+            on
+                parent_invoice_id = ps.invoice_id
+        left join base_team as t1
+            on i.team_id = t1.team_id
     {% if is_incremental() %}
     where i._fivetran_synced >= '{{ max_date }}' -- noqa
     {% endif %}

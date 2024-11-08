@@ -104,7 +104,7 @@ first_paid_at as (
 
 last_payin_to_contractor as (
     select
-        coalesce(child_invoices.organization_id, ps.organization_id, t1.organization_id) as organization_id,
+        child_invoices.organization_id,
         withdrawals.withdrawal_id
     from withdrawals
         left join payments
@@ -115,10 +115,6 @@ last_payin_to_contractor as (
             on
                 payments_method.profile_id = child_invoices.contractor_profile_id
                 and withdrawals.created_at >= child_invoices.paid_at --only consider invoices paid before the withdrawal creation
-        left join {{ ref('int_payment_statements') }} as ps
-            on child_invoices.parent_invoice_id = ps.invoice_id
-        left join {{ ref('base_team') }} as t1
-            on child_invoices.team_id = t1.team_id
     where
         child_invoices.status = 'paid'
         and child_invoices.type = 'PAYMENT'
