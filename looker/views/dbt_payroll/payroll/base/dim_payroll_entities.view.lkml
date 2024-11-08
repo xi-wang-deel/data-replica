@@ -139,6 +139,24 @@ view: dim_payroll_entities {
     description: "Date of payment switch from SELF to DEEL"
   }
 
+  dimension: payroll_region {
+    type: string
+    sql: ${TABLE}.payroll_region ;;
+    description: "Region the country is in, as defined by the Payroll Ops team"
+  }
+
+  dimension: payroll_subregion {
+    type: string
+    sql: ${TABLE}.payroll_subregion ;;
+    description: "Subregion the country is in, as defined by the Payroll Ops team"
+  }
+
+  dimension: payroll_region_tier {
+    type: string
+    sql: ${TABLE}.payroll_region_tier ;;
+    description: "Tier of the region, defined by Payroll Ops team"
+  }
+
   dimension_group: created_at {
     type: time
     timeframes: [

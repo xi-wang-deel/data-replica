@@ -346,6 +346,13 @@ explore: fact_payslips {
       dim_entity_assignments.entity_assignment_updated_at_month]
   }
 
+  join: dim_payroll_entities {
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payroll_cycles.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id}  ;;
+    fields: [payroll_region, payroll_subregion, payroll_region_tier]
+  }
 }
 
 explore: payroll_packages {

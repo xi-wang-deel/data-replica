@@ -106,6 +106,7 @@ include: "../views/dbt_payroll/*/*/*derived_prms_capacity.view.lkml"
 include: "../views/dbt_payroll/*/*/*dim_payroll_employments.view.lkml"
 include: "../views/dbt_payroll/*/*/*fact_gp_employments_activity.view.lkml"
 include: "../views/dbt_payroll/*/*/*fact_payroll_cycles.view.lkml"
+include: "../views/dbt_payroll/*/*/*dim_payroll_entities.view.lkml"
 
 
 include: "../views/dbt_postgres_rds/*/*fact_poa_verifications.view.lkml"
@@ -356,6 +357,15 @@ explore: contracts_activity {
     type: left_outer
     relationship: many_to_many
     sql_on: ${dim_legal_entity.organization_id} = ${fact_admin_tags.organization_id}  ;;
+  }
+
+  join: dim_payroll_entities {
+    from: dim_payroll_entities
+    view_label: "Payroll Entities"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${dim_payroll_employments.payroll_legal_entity_id} = ${dim_payroll_entities.payroll_legal_entity_id}  ;;
+    fields: [payroll_region, payroll_subregion, payroll_region_tier]
   }
 }
 
