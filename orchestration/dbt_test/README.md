@@ -124,7 +124,6 @@ See code [here.](dbt_model_reference_test.py)
 </details>
 
 
-
 ### Secondary Checks
 Secondary dbt Checks are scripts that we run outside the `run_dbt_checks` package. These are added to systems like the PR workflow and the local test suite to enhance developers capabilities.
 
@@ -187,6 +186,18 @@ See code [here.](dbt_ci_impact_analysis.py)
 This check is for sending a message post `dbt build`. We review the run results for the dbt execution to trigger a message containing models that ran for over 3 minutes.
 
 See code [here.](dbt_model_runtime_check.py)
+
+</details>
+
+
+<details>
+<summary> dbt_tag_sequencing_check.py </summary><p></p>
+
+This validation check is used to identify and notify developers of potential scheduling conflicts between parent-child model relationships. Specifically, we will review changed models to identify changes on a parent model that refreshes at a `daily` interval, and a child model with an `hourly` refresh rate.
+
+If any such conflicts are found, the script logs an error and exits.
+
+See code [here.](dbt_tag_sequencing_check.py)
 
 </details>
 

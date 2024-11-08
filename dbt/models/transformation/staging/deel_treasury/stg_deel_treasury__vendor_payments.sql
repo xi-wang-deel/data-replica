@@ -1,4 +1,4 @@
--- stg_deel_treasury__vendor_payments
+-- stg_deel_treasury__vendor_payments.sql
 
 {{
   config(

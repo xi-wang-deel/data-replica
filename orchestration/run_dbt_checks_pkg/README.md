@@ -24,7 +24,6 @@ Demo Video 🎦: [run_dbt_checks Demo Video](https://drive.google.com/file/d/1lg
 | dbt_yml_check.py           | active  | error   |
 | dbt_model_reference_test.py| active  | warning |
 
-
 *Checks with type `error` will block a PR merge when failing during CI. Type `warning` will only inform the user without blocking.
 
 For more details about the **dbt checks executed**, see further [documentation](../../orchestration/dbt_test/README.md).

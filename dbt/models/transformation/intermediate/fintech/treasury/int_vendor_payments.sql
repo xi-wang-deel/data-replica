@@ -1,4 +1,4 @@
--- int_vendor_payments
+-- int_vendor_payments.sql
 
 {{ config(
     materialized = 'table',
