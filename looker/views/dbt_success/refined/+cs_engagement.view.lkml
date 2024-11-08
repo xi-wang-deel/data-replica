@@ -168,6 +168,16 @@ view: +cs_engagement {
     value_format_name: decimal_0
   }
 
+  measure: total_active_clients_excluding_scale {
+    label: "# Active Clients"
+    description: "Number of CS Active clients. A CS Active Client is a client that has started generating SaaS Revenue and is not churned or churning in the reporting month."
+    label_from_parameter: reporting_timeframe
+    sql: ${organization_id};;
+    filters: [is_included_in_portfolio : "yes"]
+    type: count_distinct
+    value_format_name: decimal_0
+  }
+
   measure: total_active_clients_end_last_quarter {
     label: "# Active Clients End of Last Quarter"
     description: ""
@@ -238,7 +248,7 @@ view: +cs_engagement {
   measure: csm_engagement_framework_score_final {
     label: "CSM Engagement Portfolio Score"
     description: "Final score for the CSM Engagement Framework on the client portfolio. Calculated by the weigthed average of client scores. 4 points if client has an Order Form, 3 points if its Golden and expanding, 2 if Goldenn but not expanding, 1 if it's engaged and 0 for disengaged clients."
-    sql:${csm_engagement_framework_score_sum} / nullif(${total_active_clients}, 0) ;;
+    sql:${csm_engagement_framework_score_sum} / nullif(${total_active_clients_excluding_scale}, 0) ;;
     type: number
     value_format_name: decimal_3
     drill_fields: [detail*]
