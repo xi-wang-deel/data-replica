@@ -29,7 +29,9 @@ rev_line_stats as (
         revenue_type,
         sum(payslips_billed) as payslips_billed
     from {{ ref('stg_payspace_s3__revenue_line_stats') }}
-    where is_main_payment_option = true
+    where
+        payslips_billed != '-'
+        and is_main_payment_option = true
     group by all
 ),
 

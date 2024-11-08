@@ -31,7 +31,7 @@ with final as (
         coalesce(ismainpaymentoption = '-1', false) as is_main_payment_option,
 
         -- Numerics
-        iff(qty = '-', 0, qty)::numeric as payslips_billed,
+        qty as payslips_billed,
         amount::float as amount_local,
 
         -- Dates
@@ -39,25 +39,8 @@ with final as (
 
     from {{ source('payspace_s3', 'revenue_line_stats') }}
     where transyearmonth is not null
-),
-
-deduped as ( -- hotfix due to duplicated rows in Payspace data, w/ different numeric values
-    select
-        unique_key,
-        payspace_organization_id,
-        payspace_entity_id,
-        payspace_entity_name,
-        line_item_description,
-        line_item_description_manual,
-        revenue_type,
-        is_deposit,
-        is_main_payment_option,
-        transaction_month,
-        sum(payslips_billed) as payslips_billed,
-        sum(amount_local) as amount_local
-    from final
-    group by all
 )
 
 select *
-from deduped
+
+from final
