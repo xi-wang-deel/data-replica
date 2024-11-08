@@ -5,8 +5,8 @@ label: "Cal.com"
 include: "@{calcom_PATH}/*/*.view.lkml"
 
 # Specific other schemas includes, order alphabetically
-include: "../views/dbt_marketing/salesforce_opportunities.view.lkml"
-include: "../views/dbt_marketing/*/*salesforce_users.view.lkml"
+include: "/looker/views/dbt_marketing/salesforce_opportunities.view.lkml"
+include: "/looker/views/dbt_marketing/*/*salesforce_users.view.lkml"
 
 
 
