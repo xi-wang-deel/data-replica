@@ -550,7 +550,7 @@ view: tickets{
     }
 
     dimension: was_agent_work_time_sla_breached {
-      group_label: "SLAs - TPT (excluding pending, hold and solved)"
+      group_label: "SLAs - Actionable Time (Open/New)"
       group_item_label: "Was NRT SLA Breached?"
       type: yesno
       sql: ${TABLE}.was_agent_work_time_sla_breached ;;
@@ -600,7 +600,7 @@ view: tickets{
     }
 
     dimension: is_agent_work_time_last_breach_still_unfulfilled {
-      group_label: "SLAs - TPT (excluding pending, hold and solved)"
+      group_label: "SLAs - Actionable Time (Open/New)"
       group_item_label: "Is Still Breached?"
       type: yesno
       sql: ${TABLE}.is_agent_work_time_last_breach_still_unfulfilled ;;
@@ -645,7 +645,7 @@ view: tickets{
 
     dimension: agent_work_time_sla_instances {
       group_item_label: "SLA Instances"
-      group_label: "SLAs - TPT (excluding pending, hold and solved)"
+      group_label: "SLAs - Actionable Time (Open/New)"
       hidden: yes
       type: number
       sql: ${TABLE}.agent_work_time_sla_instances ;;
@@ -705,7 +705,7 @@ view: tickets{
 
     dimension: agent_work_time_sla_breaches {
       hidden: yes
-      group_label: "SLAs - TPT (excluding pending, hold and solved)"
+      group_label: "SLAs - Actionable Time (Open/New)"
       type: number
       sql: ${TABLE}.agent_work_time_sla_breaches ;;
       description: "Number of times the Agent Work Time was breached."
@@ -713,101 +713,101 @@ view: tickets{
 
     ######## SLAs - Timers ########
 
-    dimension: requester_wait_time_business_minutes {
+    dimension: requester_wait_time_business_seconds {
       group_label: "SLAs - TPT (excluding pending and solved)"
       group_item_label: "Business Minutes"
       type: number
-      sql: ${TABLE}.requester_wait_time_business_minutes ;;
+      sql: ${TABLE}.requester_wait_time_business_seconds ;;
       description: "Total time spent working on a ticket, excluding weekends. Time from ticket created until finally solved. Excluding time spent in solved and pending. If ticket is not in solved/closed then this is null."
     }
 
-    dimension: requester_wait_time_calendar_minutes {
+    dimension: requester_wait_time_calendar_seconds {
       group_label: "SLAs - TPT (excluding pending and solved)"
       group_item_label: "Calendar Minutes"
       type: number
-      sql: ${TABLE}.requester_wait_time_calendar_minutes ;;
+      sql: ${TABLE}.requester_wait_time_calendar_seconds ;;
       description: "Total time spent working on a ticket. Time from ticket created until finally solved. Excluding time spent in solved and pending. If ticket is not in solved/closed then this is null."
     }
 
-    dimension: agent_work_time_business_minutes {
-      group_label: "SLAs - TPT (excluding pending, hold and solved)"
+    dimension: agent_work_time_business_seconds {
+      group_label: "SLAs - Actionable Time (Open/New)"
       group_item_label: "Business Minutes"
       type: number
-      sql: ${TABLE}.agent_work_time_business_minutes ;;
+      sql: ${TABLE}.agent_work_time_business_seconds ;;
       description: "Total time spent working on a ticket, excluding weekends. Time from ticket created until finally solved. Excluding time spent in solved, hold and pending. If ticket is not in solved/closed then this is null."
     }
 
-    dimension: agent_work_time_calendar_minutes {
-      group_label: "SLAs - TPT (excluding pending, hold and solved)"
+    dimension: agent_work_time_calendar_seconds {
+      group_label: "SLAs - Actionable Time (Open/New)"
       group_item_label: "Calendar Minutes"
       type: number
-      sql: ${TABLE}.agent_work_time_calendar_minutes ;;
+      sql: ${TABLE}.agent_work_time_calendar_seconds ;;
       description: "Total time spent working on a ticket. Time from ticket created until finally solved. Excluding time spent in solved, hold and pending. If ticket is not in solved/closed then this is null."
     }
 
-    dimension: avg_periodic_update_time_business_minutes {
+    dimension: avg_periodic_update_time_business_seconds {
       group_label: "SLAs - Periodic Update"
       group_item_label: "Avg Business Minutes per Ticket"
       type: number
-      sql: ${TABLE}.avg_periodic_update_time_business_minutes ;;
+      sql: ${TABLE}.avg_periodic_update_time_business_seconds ;;
       description: "Average Minutes spent in SLA Response, excluding weekends."
     }
 
-    dimension: avg_periodic_update_time_calendar_minutes {
+    dimension: avg_periodic_update_time_calendar_seconds {
       group_label: "SLAs - Periodic Update"
       group_item_label: "Avg Calendar Minutes per Ticket"
       type: number
-      sql: ${TABLE}.avg_periodic_update_time_calendar_minutes ;;
+      sql: ${TABLE}.avg_periodic_update_time_calendar_seconds ;;
       description: "Average Minutes spent in SLA Response."
     }
 
-    dimension: first_reply_time_business_minutes {
-      group_label: "SLAs - FRT"
-      group_item_label: "Business Minutes"
-      type: number
-      sql: ${TABLE}.first_reply_time_business_minutes ;;
-      description: "In general, this is the time from ticket creation to first public comment from an agent excluding weekends."
-    }
-
-    dimension: first_reply_time_calendar_minutes {
-      group_label: "SLAs - FRT"
-      group_item_label: "Calendar Minutes"
-      type: number
-      sql: ${TABLE}.first_reply_time_calendar_minutes ;;
-      description: "In general, this is the time from ticket creation to first public comment from an agent."
-    }
-
-    dimension: resolution_time_business_minutes {
+    dimension: resolution_time_business_seconds {
       group_item_label: "Business Minutes"
       group_label: "SLAs - TRT"
       type: number
-      sql: ${TABLE}.resolution_time_business_minutes ;;
+      sql: ${TABLE}.resolution_time_business_seconds ;;
       description: "Total time to solve a ticket, excluding weekends. Time from ticket created until the last time it was moved to solved. Excluding time spend in solved ticket status. If ticket is not in solved/closed then this is null."
     }
 
-    dimension: resolution_time_calendar_minutes {
+    dimension: resolution_time_calendar_seconds {
       group_item_label: "Calendar Minutes"
       group_label: "SLAs - TRT"
       type: number
-      sql: ${TABLE}.resolution_time_calendar_minutes ;;
+      sql: ${TABLE}.resolution_time_calendar_seconds ;;
       description: "Total time to solve a ticket. Time from ticket created until the last time it was moved to solved. Excluding time spend in solved ticket status. If ticket is not in solved/closed then this is null."
     }
 
-    dimension: avg_next_reply_time_business_minutes {
+    dimension: first_reply_time_business_seconds {
+      group_label: "SLAs - FRT"
+      group_item_label: "Business Minutes"
+      type: number
+      sql: ${TABLE}.first_reply_time_business_seconds ;;
+      description: "In general, this is the time from ticket creation to first public comment from an agent excluding weekends."
+    }
+
+    dimension: first_reply_time_calendar_seconds {
+      group_label: "SLAs - FRT"
+      group_item_label: "Calendar Minutes"
+      type: number
+      sql: ${TABLE}.first_reply_time_calendar_seconds ;;
+      description: "In general, this is the time from ticket creation to first public comment from an agent."
+    }
+
+    dimension: avg_next_reply_time_business_seconds {
       group_item_label: "Avg Business Minutes per Ticket"
       label: "Avg NRT Business Minutes per Ticket"
       group_label: "SLAs - NRT"
       type: number
-      sql: ${TABLE}.avg_next_reply_time_business_minutes ;;
+      sql: ${TABLE}.avg_next_reply_time_business_seconds ;;
       description: "Average next reply time across the ticket, excluding weekends. NRT is defined as time between oldest unanswered customer comment and the next public comment from an agent."
     }
 
-    dimension: avg_next_reply_time_calendar_minutes {
+    dimension: avg_next_reply_time_calendar_seconds {
       group_item_label: "Avg Calendar Minutes per Ticket"
       label: "Avg NRT Calendar Minutes per Ticket"
       group_label: "SLAs - NRT"
       type: number
-      sql: ${TABLE}.avg_next_reply_time_calendar_minutes ;;
+      sql: ${TABLE}.avg_next_reply_time_calendar_seconds ;;
       description: "Average next reply time across the ticket, in calendar minutes. NRT is defined as time between oldest unanswered customer comment and the next public comment from an agent."
     }
 
@@ -846,8 +846,8 @@ view: tickets{
     }
 
     dimension_group: agent_work_time_breached_at {
-      label: "TPT (excl pending, hold, solved) Breached At"
-      group_label: "SLAs - TPT (excluding pending, hold and solved)"
+      label: "Open/New Time Breached At"
+      group_label: "SLAs - Actionable Time (Open/New)"
       type: time
       datatype: timestamp
       timeframes: [
@@ -913,7 +913,7 @@ view: tickets{
 
     dimension: agent_work_time_sla_name {
       group_item_label: "SLA Name"
-      group_label: "SLAs - TPT (excluding pending, hold and solved)"
+      group_label: "SLAs - Actionable Time (Open/New)"
       type: string
       sql: ${TABLE}.agent_work_time_sla_name ;;
       description: "SLA Name assigned to Agent Work Time metric"
@@ -2982,13 +2982,13 @@ view: tickets{
       description: "True if tickets have the following tags: l2_confirmed."
     }
 
-    dimension: has_tags_frt_is_breached{
-      label: "Is FRT Breached? - SoP v2"
-      group_label: "DEPRECATED SLAS"
-      type: yesno
-      sql: ${TABLE}.tags_frt_is_breached = true;;
-      description: "True if tickets have the following tags: frt_is_breached, notify_control_1."
-    }
+    # dimension: has_tags_frt_is_breached{
+    #   label: "Is FRT Breached? - SoP v2"
+    #   group_label: "DEPRECATED SLAS"
+    #   type: yesno
+    #   sql: ${TABLE}.tags_frt_is_breached = true;;
+    #   description: "True if tickets have the following tags: frt_is_breached, notify_control_1."
+    # }
 
     dimension: has_tags_escalated_to_phone_support{
       label: "Is Escalated to Phone Support"
