@@ -245,7 +245,7 @@ def obsolete_objects_cleanup(
                 drop_table_sql = drop_view.format(
                     database=database,
                     schema=schema,
-                    table_name=table,
+                    view_name=table,
                 )
             else:
                 drop_table_sql = drop_table.format(
