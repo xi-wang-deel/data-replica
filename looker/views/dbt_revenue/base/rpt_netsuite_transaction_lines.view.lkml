@@ -122,7 +122,7 @@ set: detail {
   }
 
   dimension: journal_entry_id {
-    type: number
+    type: string
     sql: ${TABLE}.journal_entry_id ;;
     description: ""
   }

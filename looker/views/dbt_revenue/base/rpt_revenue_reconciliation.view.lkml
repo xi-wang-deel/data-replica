@@ -42,13 +42,15 @@ view: rpt_revenue_reconciliation {
       ns_revenue_date,
       fr_lc_amount,
       ns_lc_amount,
+      dim_diff_ns_to_fr_lc,
       fr_usd_amount,
       ns_usd_amount,
+      dim_diff_ns_to_fr_usd,
       fr_fx_rate,
       ns_fx_rate,
       fr_currency,
       ns_currency,
-      list_ns_transaction_line_unique_keys,
+      list_ns_journal_entry_ids,
       list_revenue_keys,
     ]
   }
@@ -106,7 +108,7 @@ view: rpt_revenue_reconciliation {
     type: string
     sql: ${TABLE}.list_ns_transaction_ids ;;
     label: "List NS Transaction IDs"
-    description: "List of transaction_id's from netsuite."
+    description: "List of Transaction ID's from NetSuite."
     link: {
       label: "View NS Revenue Entries"
       url: "https://deel.cloud.looker.com/looks/8452?f[netsuite_transaction_lines.transaction_id]={{ value }}"
@@ -117,10 +119,21 @@ view: rpt_revenue_reconciliation {
     type: string
     sql: ${TABLE}.list_ns_transaction_line_unique_keys ;;
     label: "List NS Transaction Line Unique Keys"
-    description: "List of transaction_line_id's from netsuite."
+    description: "List of Unique Key's from NetSuite."
     link: {
       label: "View NS Revenue Entries"
       url: "https://deel.cloud.looker.com/looks/8452?f[netsuite_transaction_lines.unique_key]={{ value }}"
+    }
+  }
+
+  dimension: list_ns_journal_entry_ids {
+    type: string
+    sql: ${TABLE}.list_ns_journal_entry_ids ;;
+    label: "List NS Journal Entry IDs"
+    description: "List of Journal Entry IDs from NetSuite."
+    link: {
+      label: "View NS Revenue Entries"
+      url: "https://deel.cloud.looker.com/looks/8452?f[netsuite_transaction_lines.journal_entry_id]={{ value }}"
     }
   }
 
@@ -300,6 +313,24 @@ view: rpt_revenue_reconciliation {
     type: number
     sql: ${TABLE}.match_case ;;
     description: "Match case number."
+  }
+
+  dimension: dim_diff_ns_to_fr_usd {
+    type: number
+    sql: coalesce(${ns_usd_amount}, 0) - coalesce(${fr_usd_amount}, 0) ;;
+    hidden: yes
+    label: "Diff NS to FR USD"
+    value_format_name: usd
+    description: "NS USD Amount subtracted by FR USD Amount."
+  }
+
+  dimension: dim_diff_ns_to_fr_lc {
+    type: number
+    sql: coalesce(${ns_lc_amount}, 0) - coalesce(${fr_lc_amount}, 0) ;;
+    hidden: yes
+    label: "Diff NS to FR LC"
+    value_format_name: usd
+    description: "NS USD Amount subtracted by FR USD Amount."
   }
 
 #}
