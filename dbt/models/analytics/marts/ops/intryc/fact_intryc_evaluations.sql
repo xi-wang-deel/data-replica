@@ -46,6 +46,12 @@ final as (
         ev.agent_age,
         ev.agent_cohort,
         ev.agent_cohort_starting_flag,
+        ev.evaluation_product_question_comment,
+        ev.evaluation_process_question_comment,
+        ev.evaluation_infra_question_comment,
+        ev.evaluation_knowledge_question_comment,
+        ev.evaluation_qa_question_comment,
+        ev.evaluation_other_question_comment,
 
         -- Numerics
         ev.scorecard_pass_rate,

@@ -761,6 +761,10 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__pf_cumulative_arr") }}
 
+      - name: customfield_14652_pf_declining_reason
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_14652_pf_declining_reason") }}
+
       - name: customfield_12995_current_workaround
         description: |
           {{ doc("int_jira_deel_issues__customfield_12995_current_workaround") }}

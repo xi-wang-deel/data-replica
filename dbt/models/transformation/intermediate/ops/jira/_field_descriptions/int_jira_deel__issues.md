@@ -966,6 +966,13 @@ Source: JIRA  -customfield_12865 -
 Business Owner: mihir.vibhu@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_14652_pf_declining_reason %}
+Product Feedback Project: PF Declining Reason -
+label: PF Declining Reason - 
+Source: JIRA  -customfield_14652 - 
+Business Owner: mihir.vibhu@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__customfield_12995_current_workaround %}
 Product Feedback Project: Current workaround/solution -
 label: Current workaround/solution - 

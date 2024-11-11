@@ -1,0 +1,51 @@
+version: 2
+
+models:
+  - name: stg_zendesk_support_deel__root_causes_custom_object_mapping
+    config:
+      group: ops
+    description: |
+      Data Owner: Javier Gamboa
+
+      Slack Channel ID: C0514AZSN9Z
+
+      OPS Owner: Lolu Olaoye (jesuloluwa@deel.com)
+
+      This model is for storing the zendesk Root Cause Custom Object details. Light transformations are performed here to make the Root Cause data ready for further data modeling.
+      Root Cause Master List: https://docs.google.com/spreadsheets/d/1LcRrGh5In8R2-qssFA3M5f5Io9TYb6xpOkCae7sYO5M/edit?gid=0#gid=0
+
+    columns:
+      - name: root_cause_id
+        description: |
+          {{ doc("stg_zendesk_support_deel__root_causes_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: root_cause_raw_name
+        description: |
+          {{ doc("stg_zendesk_support_deel__root_causes_raw_name") }}
+
+      - name: root_cause_display_name
+        description: |
+          {{ doc("stg_zendesk_support_deel__root_causes_display_name") }}
+
+      - name: field_name
+        description: |
+          {{ doc("stg_zendesk_support_deel__field_name") }}
+
+      - name: field_value
+        description: |
+          {{ doc("stg_zendesk_support_deel__field_value") }}
+
+      - name: rcm_created_at
+        description: |
+          {{ doc("stg_zendesk_support_deel__rcm_created_at") }}
+
+      - name: rcm_updated_at
+        description: |
+          {{ doc("stg_zendesk_support_deel__rcm_updated_at") }}
+
+      - name: rcm_root_cause_json
+        description: |
+          {{ doc("stg_zendesk_support_deel__rcm_root_cause_json") }}

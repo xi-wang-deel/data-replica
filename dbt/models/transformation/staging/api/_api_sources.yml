@@ -63,6 +63,7 @@ sources:
       - name: pyg_management_operations_report
       - name: captivateiq_assumptions
       - name: captivateiq_employees
+      - name: zd_support_root_cause_records
 
   - name: slack_api
     database: RAW

@@ -17,6 +17,21 @@ zd_users as (--CTE to get users details
     from {{ ref('int_zendesk_support_deel__users') }}
 ),
 
+evaluations_general_feedback as ( -- CTE to get intryc evaluations general feedback
+    select
+        evaluation_id,
+        max(case when criterion_name = 'Product' then question_comment end) as evaluation_product_question_comment,
+        max(case when criterion_name = 'Process' then question_comment end) as evaluation_process_question_comment,
+        max(case when criterion_name = 'Infrastructure (A&A)' then question_comment end) as evaluation_infra_question_comment,
+        max(case when criterion_name = 'Knowledge' then question_comment end) as evaluation_knowledge_question_comment,
+        max(case when criterion_name = 'QA Data' then question_comment end) as evaluation_qa_question_comment,
+        max(case when criterion_name = 'Other' then question_comment end) as evaluation_other_question_comment
+    from
+        {{ ref('stg_intryc_deel__evaluations_questions_scores') }}
+    where criterion_group in ('QA Data Capture', 'Flywheel Question')
+    group by evaluation_id
+),
+
 final as (
     select
     --Primary Key
@@ -43,6 +58,12 @@ final as (
         zdu.user_age as agent_age,
         zdu.agent_cohort,
         zdu.agent_cohort_starting_flag,
+        egf.evaluation_product_question_comment,
+        egf.evaluation_process_question_comment,
+        egf.evaluation_infra_question_comment,
+        egf.evaluation_knowledge_question_comment,
+        egf.evaluation_qa_question_comment,
+        egf.evaluation_other_question_comment,
 
         -- Numerics
         ev.scorecard_pass_rate,
@@ -65,6 +86,8 @@ final as (
         intryc_evaluations as ev
         left join zd_users as zdu
             on ev.reviewee_email = zdu.email
+        left join evaluations_general_feedback as egf
+            on ev.evaluation_id = egf.evaluation_id
 )
 
 select *

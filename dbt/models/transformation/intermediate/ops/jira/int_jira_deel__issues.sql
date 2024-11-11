@@ -648,6 +648,8 @@ final as ( -- final to combine all CTEs
         aifhf.pf_exception_triggered,
         aifhf.pf_impact_calculation,
         aifhf.pf_cumulative_arr,
+        aifhf.customfield_14652_pf_declining_reason,
+        aifhf.customfield_15990_is_revenue_at_risk_feedback_or_escalation,
         aifhf.customfield_12995_current_workaround,
         aifhf.customfield_15127_count_votes,
         aifhf.customfield_15690_cumulative_count_of_votes,
@@ -658,7 +660,6 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_15925_pg_causing_revenue_at_risk,
         aifhf.customfield_15954_cal_revenue_at_risk,
         aifhf.customfield_15955_status_revenue_at_risk,
-        aifhf.customfield_15990_is_revenue_at_risk_feedback_or_escalation,
         ijc_fields.pf_times_duedate_updated,
 
         --product_customer_interview_project

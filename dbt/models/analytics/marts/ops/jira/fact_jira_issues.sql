@@ -365,6 +365,7 @@ final as (
         issues.pf_exception_triggered,
         issues.pf_impact_calculation,
         issues.pf_cumulative_arr,
+        issues.customfield_14652_pf_declining_reason,
         issues.customfield_12995_current_workaround,
         issues.customfield_15127_count_votes,
         issues.customfield_15690_cumulative_count_of_votes,
