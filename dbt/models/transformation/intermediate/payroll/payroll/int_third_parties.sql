@@ -17,6 +17,8 @@ with third_parties as (
 third_parties_settings as (
     select *
     from {{ ref('stg_deel_employment__third_parties_settings') }}
+    /* getting the most recent setting for each THIRD PARTY and ENTITY  */
+    qualify row_number() over (partition by third_party_id, legal_entity_id order by created_at desc) = 1
 ),
 
 liabilities_bank_dimensions as (
