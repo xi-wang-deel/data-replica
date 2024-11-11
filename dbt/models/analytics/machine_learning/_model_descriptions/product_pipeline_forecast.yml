@@ -1,0 +1,163 @@
+version: 2
+
+models:
+  - name: product_pipeline_forecast
+    config:
+      group: data_science
+    description: |
+      Owner: Daniel Ko
+
+      Table which combines data from Salesforce, Gainsight and Deel Admin to forecast number of onboarding contracts.
+    columns:
+      - name: account_id
+        description: |
+          {{ doc("stg_salesforce_deel_accounts__account_id") }}
+      - name: organization_id
+        description: |
+          {{ doc("deel_public_organization__id") }}
+      - name: entity_id
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__entity_id") }}
+      - name: country_name
+        description: |
+          {{ doc("int_country__name") }}
+      - name: country_code
+        description: |
+          {{ doc("int_country__alpha_2") }}
+      - name: segment
+        description: |
+          {{ doc("stg_salesforce_deel_users__segment") }}
+      - name: opportunity_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__opportunity_id") }}
+      - name: opportunity_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_name") }}
+      - name: opportunity_owner_id
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_owner_id") }}
+      - name: opportunity_owner_name
+        description: |
+          {{ doc("stg_salesforce_deel_users__name") }}
+      - name: product_name
+        description: |
+          {{ doc("stg_salesforce_deel_product_info__product_name") }}
+      - name: product_code_list
+      - name: line_item_region
+        description: |
+          {{ doc("int_country__deel_region") }}
+      - name: opportunity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+      - name: stage_name
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__stage_name") }}
+      - name: num_days_since_last_stage_change
+      - name: line_item_created_at
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__line_item_created_at") }}
+      - name: opportunity_close_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_close_date") }}
+      - name: first_invoice_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__first_invoice_date") }}
+      - name: order_form_start_date
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_start_date") }}
+      - name: order_form_year
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__order_form_year") }}
+      - name: coalesced_line_item_quantity
+        description: |
+          {{ doc("product_pipeline_forecast__coalesced_line_item_quantity") }}
+      - name: median_net_price
+        description: |
+          {{ doc("product_pipeline_forecast__median_net_price") }}
+      - name: success_plan_name
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_name") }}
+      - name: success_plan_url
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__success_plan_url") }}
+      - name: success_plan_type
+        description: |
+          {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
+      - name: success_plan_owner_id
+        description: |
+          {{ doc("stg_gainsight_deel__user__sf_user_id") }}
+      - name: success_plan_owner_name
+        description: |
+          {{ doc("int_gainsight_success_plan__owner_name") }}
+      - name: success_plan_status
+        description: |
+          {{ doc("stg_gainsight_deel__da_picklist__picklist_name") }}
+      - name: planned_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__planned_go_live_date") }}
+      - name: actual_go_live_date
+        description: |
+          {{ doc("stg_gainsight_deel__success_plan__actual_go_live_date") }}
+      - name: employees_onboarded
+        description: |
+          {{ doc("product_pipeline_forecast__employees_onboarded") }}
+      - name: has_embedded_payroll_enabled
+      - name: is_soft_gp_enabled
+      - name: is_pay_group
+      - name: experience_type
+        description: |
+          {{ doc("fact_payroll_cycles__experience_type") }}
+      - name: num_active_contracts
+        description: |
+          {{ doc("product_pipeline_forecast__num_active_contracts") }}
+      - name: num_active_contracts_parallel
+        description: |
+          {{ doc("product_pipeline_forecast__num_active_contracts_parallel") }}
+      - name: pipeline_class
+        description: |
+          {{ doc("product_pipeline_forecast__pipeline_class") }}
+      - name: is_stale_opportunity
+        description: |
+          {{ doc("product_pipeline_forecast__is_stale_opportunity") }}
+      - name: naive_start_date
+        description: |
+          {{ doc("product_pipeline_forecast__naive_start_date") }}
+      - name: estimated_start_date
+        description: |
+          {{ doc("product_pipeline_forecast__estimated_start_date") }}
+      - name: later_naive_or_estimated_start_date
+        description: |
+          {{ doc("product_pipeline_forecast__later_naive_or_estimated_start_date") }}
+      - name: is_unrealistic_later_start_date
+        description: |
+          {{ doc("product_pipeline_forecast__is_unrealistic_later_start_date") }}
+      - name: adjusted_estimated_start_date
+        description: |
+          {{ doc("product_pipeline_forecast__adjusted_estimated_start_date") }}
+      - name: num_days_estimated_to_onboarding
+        description: |
+          {{ doc("product_pipeline_forecast__num_days_estimated_to_onboarding") }}
+      - name: num_days_estimated_in_stage
+        description: |
+          {{ doc("product_pipeline_forecast__num_days_estimated_in_stage") }}
+      - name: coalesced_go_live_date
+        description: |
+          {{ doc("product_pipeline_forecast__coalesced_go_live_date") }}
+      - name: quantity_sales
+        description: |
+          {{ doc("product_pipeline_forecast__quantity_sales") }}
+      - name: quantity_onboarding
+        description: |
+          {{ doc("product_pipeline_forecast__quantity_onboarding") }}
+      - name: adjusted_quantity_sales
+        description: |
+          {{ doc("product_pipeline_forecast__adjusted_quantity_sales") }}
+      - name: mrr_sales
+        description: |
+          {{ doc("product_pipeline_forecast__mrr_sales") }}
+      - name: mrr_onboarding
+        description: |
+          {{ doc("product_pipeline_forecast__mrr_onboarding") }}
+      - name: mrr_total
+        description: |
+          {{ doc("product_pipeline_forecast__mrr_total") }}

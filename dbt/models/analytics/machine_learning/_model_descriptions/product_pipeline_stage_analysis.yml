@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: product_pipeline_stage_analysis
+    config:
+      group: data_science
+    description: |
+      Owner: Daniel Ko
+
+      Table that takes 2 months of Salesforce opportunities for average analysis.
+    columns:
+      - name: pre_qualification_closed_won_ratio
+      - name: sales_qualified_closed_won_ratio
+        description: |
+          {{ doc("product_pipeline_stage_analysis__sales_qualified_closed_won_ratio") }}
+      - name: evaluation_closed_won_ratio
+      - name: proposal_negotiation_closed_won_ratio
+      - name: mutual_agreement_closed_won_ratio
+      - name: onboarding_closed_won_ratio
+      - name: days_pre_qualification_to_sales_qualified
+      - name: days_sales_qualified_to_evaluation
+      - name: days_evaluation_to_proposal_negotiation
+      - name: days_proposal_negotiation_to_mutual_agreement
+      - name: days_mutual_agreement_to_onboarding
+      - name: days_onboarding_to_closed_won
+      - name: days_pre_qualification_to_onboarding
+      - name: days_sales_qualified_to_onboarding
+      - name: days_evaluation_to_onboarding
+      - name: days_proposal_negotiation_to_onboarding
+      - name: days_pre_qualification_to_closed_won
+      - name: days_sales_qualified_to_closed_won
+      - name: days_evaluation_to_closed_won
+      - name: days_proposal_negotiation_to_closed_won
+      - name: days_mutual_agreement_to_closed_won
+      - name: product_code
+        description: |
+          {{ doc("stg_salesforce_deel_opportunity_line_items__product_code") }}
+      - name: opportunity_type
+        description: |
+          {{ doc("stg_salesforce_deel_opportunities__opportunity_type") }}
+      - name: total_opportunities
+        description: |
+          {{ doc("product_pipeline_stage_analysis__total_opportunities") }}
