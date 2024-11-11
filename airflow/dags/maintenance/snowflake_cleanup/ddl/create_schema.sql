@@ -1,4 +1,5 @@
-{% from 'vars.jinja' import warehouse_, archive_db, monitoring_schema, snowflake_snapshot_tables_tbl, snowflake_snapshot_schemas_tbl, snowflake_snapshot_databases_tbl with context %}
+{% from 'vars.jinja' import warehouse_, archive_db, monitoring_schema, snowflake_snapshot_tables_tbl with context %}
+{% from 'vars.jinja' import snowflake_snapshot_schemas_tbl, snowflake_snapshot_databases_tbl with context %}
 {% from 'vars.jinja' import snowflake_snapshot_tables_view, snowflake_snapshot_schemas_view, snowflake_snapshot_databases_view with context %}
 
 {% set warehouse_ = warehouse_ | default("placeholder") %}
@@ -48,14 +49,12 @@ create table if not exists {{ snowflake_snapshot_tables_tbl }}
     run_id varchar,
     run_timestamp timestamp_ltz
 )
-cluster by (table_name, run_timestamp::date)
-;
+cluster by (table_name, run_timestamp::date);
 
 create or replace view {{ snowflake_snapshot_tables_view }} as
-select
-    *
+select *
 from {{ snowflake_snapshot_tables_tbl }}
-where run_timestamp = (select max(run_timestamp) from {{ snowflake_snapshot_tables_tbl }});
+qualify max(run_timestamp) over (partition by table_catalog) = run_timestamp;
 
 
 create table if not exists {{ snowflake_snapshot_schemas_tbl }}
@@ -76,12 +75,10 @@ create table if not exists {{ snowflake_snapshot_schemas_tbl }}
     run_id varchar,
     run_timestamp timestamp_ltz
 )
-cluster by (schema_name, run_timestamp::date)
-;
+cluster by (schema_name, run_timestamp::date);
 
 create or replace view {{ snowflake_snapshot_schemas_view }} as
-select
-    *
+select *
 from {{ snowflake_snapshot_schemas_tbl }}
 where run_timestamp = (select max(run_timestamp) from {{ snowflake_snapshot_schemas_tbl }});
 
@@ -103,11 +100,9 @@ create table if not exists {{ snowflake_snapshot_databases_tbl }}
     run_id varchar,
     run_timestamp timestamp_ltz
 )
-cluster by (name, run_timestamp::date)
-;
+cluster by (name, run_timestamp::date);
 
 create or replace view {{ snowflake_snapshot_databases_view }} as
-select
-    *
+select *
 from {{ snowflake_snapshot_databases_tbl }}
 where run_timestamp = (select max(run_timestamp) from {{ snowflake_snapshot_databases_tbl }});
