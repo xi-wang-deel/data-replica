@@ -4093,6 +4093,17 @@ dimension_group: sla_starting_timer{
     Business Owner: mihir.vibhu@deel.com."
   }
 
+  dimension: customfield_14652_pf_declining_reason {
+    type: string
+    label: "PF Declining Reason "
+    group_label: "Product Feedback"
+    sql: ${TABLE}.customfield_14652_pf_declining_reason ;;
+    description: "Product Feedback Project: PF Declining Reason -
+    label: PF Declining Reason -
+    Source: JIRA  -customfield_14652 -
+    Business Owner: mihir.vibhu@deel.com."
+  }
+
   dimension: customfield_12995_current_workaround {
     type: string
     label: "Current workaround/solution"
@@ -4162,7 +4173,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16746_onboarding_success_plan_name {
     type: string
     label: "Onboarding - Success Plan Name"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16746_onboarding_success_plan_name ;;
     description: "POST Project: - Success plan name associated with the onboarding process
     label: Onboarding - Success Plan Name.
@@ -4173,7 +4184,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16747_onboarding_success_plan_type {
     type: string
     label: "Onboarding - Success Plan Type"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16747_onboarding_success_plan_type ;;
     description: "POST Project: - Type of success plan associated with the onboarding process
     label: Onboarding - Success Plan Type.
@@ -4184,7 +4195,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16749_onboarding_old_go_live_date {
     type: date
     label: "Onboarding - Old Go-live date"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16749_onboarding_old_go_live_date ;;
     description: "POST Project: - Original go-live date planned for onboarding
     label: Onboarding - Old Go-live date.
@@ -4195,7 +4206,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16750_onboarding_new_go_live_date {
     type: date
     label: " Onboarding - New Go-live date"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16750_onboarding_new_go_live_date ;;
     description: "POST Project: - New go-live date after onboarding adjustments
     label: Onboarding - New Go-live date.
@@ -4217,7 +4228,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16780_onboarding_is_delay_category_confirmed {
     type: yesno
     label: "Onboarding - Delay Category Confirmed?"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16780_onboarding_is_delay_category_confirmed = 'Yes';;
     description: "POST Project: - Confirmation status of the delay category in onboarding
     label: Delay Category Confirmed?.
@@ -4228,7 +4239,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16781_onboarding_is_delay_preventable_by_obm {
     type: yesno
     label: "Onboarding - Delay Preventable by OBM?"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16781_onboarding_is_delay_preventable_by_obm = 'Yes';;
     description: "POST Project: - Indicates if the delay could have been prevented by the OBM
     label: Delay Preventable by OBM?.
@@ -4239,7 +4250,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16782_onboarding_delay_preventable_clarification {
     type: string
     label: "Onboarding - Delay Preventable clarification"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16782_onboarding_delay_preventable_clarification ;;
     description: "POST Project: - Clarification on the preventability of the delay
     label: Delay Preventable clarification .
@@ -4250,7 +4261,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16783_link_to_onboarding_escalation {
     type: string
     label: "Onboarding - Link to Onboarding Escalation"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16783_link_to_onboarding_escalation ;;
     description: "POST Project:  -
     label: Link associated to the onboarding escalation.
@@ -4261,7 +4272,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16784_onboarding_escalation_qa_final_score {
     type: string
     label: "Onboarding - Escalation QA Final Score"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16784_onboarding_escalation_qa_final_score ;;
     description: "POST Project:  -
     label: Score associated to the onboarding escalation QA.
@@ -4272,7 +4283,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16846_16748_onboarding_delay_category {
     type: string
     label: "Onboarding - Delay Category"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16846_16748_onboarding_delay_category ;;
     description: "POST Project: - Category for the delay associated with onboarding
     label: Delay Category.
@@ -4283,7 +4294,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16812_onboarding_timeline_update_type {
     type: string
     label: "Onboarding - Timeline Update Type"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16812_onboarding_timeline_update_type ;;
     description: "POST Project: -  Onboarding - Timeline Update Type
     label:Onboarding - Timeline Update Typey.
@@ -4294,7 +4305,7 @@ dimension_group: sla_starting_timer{
   dimension: customfield_16944_onboarding_escalations_category {
     type: string
     label: "Onboarding - Escalations Category"
-    group_label: "Issue Log"
+    group_label: "Issue Log - Onboarding"
     sql: ${TABLE}.customfield_16944_onboarding_escalations_category ;;
     description: "POST Project: -  Escalation category for issues in onboarding
     label: Onboarding - Escalations Category.
@@ -5555,10 +5566,18 @@ dimension_group: sla_starting_timer{
 ###########################################
 
 
-  dimension: pci_interview_date {
-    type: date
+  dimension_group: pci_interview_date {
+    type: time
     sql: ${TABLE}.pci_interview_date ;;
-    label: "Interview Date"
+    timeframes: [
+      date,
+      day_of_week,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    label: "Interview"
     group_label: "Product Customer Interview"
     description: "Product Customer Interview Project: Interview Date -
     label: Interview Date -
