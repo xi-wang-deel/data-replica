@@ -16,6 +16,7 @@ queries_parsed as (
         schema_name,
         role_name,
         execution_status,
+        query_text,
         query_text_cleaned,
         case
             when query_type = 'DROP'
@@ -61,3 +62,18 @@ table_output as (
 select *
 from table_output
 order by 1, 2, 3, 4
+
+-- -- in the case that you need to drill into a detailed view...
+-- -- commend out the above query and use the query below
+-- -- you can alter the date filter on line 36 as needed
+
+-- select
+--     query_id,
+--     user_name,
+--     role_name,
+--     execution_status,
+--     query_text,
+--     query_type_enriched,
+--     object_reference,
+-- from queries_parsed
+-- order by 1, 2, 3, 4
