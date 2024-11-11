@@ -27,7 +27,7 @@ select
     -- Semi-structured data
 
 from
-    {{ ref('base_invoices') }}
+    {{ ref('int_child_invoices') }}
 where
     team_id = 34784
     and is_paid = true
