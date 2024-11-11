@@ -6,15 +6,37 @@
     tags = ['hourly']
 ) }}
 
-with invoices_fx as (
+with invoices as (
     select
-        i.invoice_id,
-        i.paid_at,
-        i.updated_at,
-        i.currency,
-        i.fx_rate as invoice_fx_rate,
-        i.currency_rates
-    from {{ ref('base_invoices') }} as i
+        invoice_id,
+        paid_at,
+        updated_at,
+        currency,
+        conversion_rate as invoice_fx_rate,
+        currency_rates
+    from {{ ref('int_child_invoices') }}
+
+    union all
+
+    select
+        invoice_id,
+        paid_at,
+        updated_at,
+        currency,
+        conversion_rate as invoice_fx_rate,
+        currency_rates
+    from {{ ref('int_credit_notes') }}
+),
+
+invoices_fx as (
+    select
+        invoice_id,
+        paid_at,
+        updated_at,
+        currency,
+        invoice_fx_rate,
+        currency_rates
+    from invoices
 ),
 
 conversion as (
