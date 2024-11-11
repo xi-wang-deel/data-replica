@@ -196,6 +196,54 @@ view: fact_intryc_evaluations {
     description: "4 weeks after the Agent cohort started"
   }
 
+  dimension: evaluation_product_question_comment {
+    label: "Product Comment"
+    group_label: "5 - Evaluation General Feedback"
+    type: string
+    sql: ${TABLE}.evaluation_product_question_comment ;;
+    description: "Captures comments associated with the Product criterion in the evaluation process."
+  }
+
+  dimension: evaluation_process_question_comment {
+    label: "Process Comment"
+    group_label: "5 - Evaluation General Feedback"
+    type: string
+    sql: ${TABLE}.evaluation_process_question_comment ;;
+    description: "Captures comments associated with the Process criterion in the evaluation process."
+  }
+
+  dimension: evaluation_infra_question_comment {
+    label: "Infrastructure Comment"
+    group_label: "5 - Evaluation General Feedback"
+    type: string
+    sql: ${TABLE}.evaluation_infra_question_comment ;;
+    description: "Captures comments associated with the Infrastructure criterion in the evaluation process."
+  }
+
+  dimension: evaluation_knowledge_question_comment {
+    label: "Knowledge Comment"
+    group_label: "5 - Evaluation General Feedback"
+    type: string
+    sql: ${TABLE}.evaluation_knowledge_question_comment ;;
+    description: "Captures comments associated with the Knowledge criterion in the evaluation process."
+  }
+
+  dimension: evaluation_qa_question_comment {
+    label: "QA Data Comment"
+    group_label: "5 - Evaluation General Feedback"
+    type: string
+    sql: ${TABLE}.evaluation_qa_question_comment ;;
+    description: "Captures comments associated with the QA Data criterion in the evaluation process."
+  }
+
+  dimension: evaluation_other_question_comment {
+    label: "Other Comment"
+    group_label: "5 - Evaluation General Feedback"
+    type: string
+    sql: ${TABLE}.evaluation_other_question_comment ;;
+    description: "Captures comments associated with the Other criterion in the evaluation process."
+  }
+
   dimension: scorecard_pass_rate {
     group_label: "1 - Evaluation Details"
     type: number
