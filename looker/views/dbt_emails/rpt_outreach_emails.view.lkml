@@ -1,7 +1,7 @@
 view: rpt_outreach_emails {
   sql_table_name:
-   -- if dev -- dev_analytics.dbt_sales.rpt_outreach_emails
-   -- if prod -- analytics.dbt_sales.rpt_outreach_emails
+   -- if dev -- dev_analytics.rpt_sales.rpt_outreach_emails
+   -- if prod -- analytics.rpt_sales.rpt_outreach_emails
    ;;
 
 ##################
