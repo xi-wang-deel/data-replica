@@ -38,6 +38,8 @@ final as (
         1 / nullif(t.exchange_rate, 0) as fx_rate,
         t.exchange_rate as lc_fx_rate,
 
+        t.external_id,
+        t.link_to_inv,
         -- Booleans
 
         -- Dates

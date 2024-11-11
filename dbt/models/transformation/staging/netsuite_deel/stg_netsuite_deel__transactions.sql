@@ -17,8 +17,10 @@ with final as (
         try_to_number(custbodydeel_invoice_id) as invoice_id,
         tranid as journal_entry_id,
         currency as currency_id,
+        externalid as external_id,
 
         -- Strings
+        custbody_deel_link_to_inv as link_to_inv,
 
         -- Numerics
         exchangerate as exchange_rate,

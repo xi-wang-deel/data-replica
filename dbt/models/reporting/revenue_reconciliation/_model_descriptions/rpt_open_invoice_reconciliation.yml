@@ -1,0 +1,127 @@
+version: 2
+
+models:
+  - name: rpt_open_invoice_reconciliation
+    config:
+      group: finance
+    description:  |
+
+      This table reconciles open invoices data with NetSuite transaction lines, providing transaction details, currency, 
+      and amount comparisons to identify discrepancies and ensure data consistency.
+
+    columns:
+      - name: ns_invoice_id
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__ns_invoice_id") }}
+
+      - name: platform_invoice_id
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_invoice_id") }}
+
+      - name: admin_dash_link
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__admin_dash_link") }}
+
+      - name: match_case_description
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__match_case_description") }}
+
+      - name: is_invoice_open_eoy_2023
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__is_invoice_open_eoy_2023") }}
+
+      - name: is_invoice_paid_date_match
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__is_invoice_paid_date_match") }}
+
+      - name: is_invoice_issued_date_match
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__is_invoice_issued_date_match") }}
+
+      - name: is_ns_invoice_missing
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__is_ns_invoice_missing") }}
+
+      - name: is_lc_amount_approximate_match
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__is_lc_amount_approximate_match") }}          
+
+      - name: is_usd_amount_approximate_match
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__is_usd_amount_approximate_match") }}    
+
+      - name: ns_je_link
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__ns_je_link") }}
+
+      - name: ns_journal_entry
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__ns_journal_entry") }}
+
+      - name: platform_invoice_amount_lc
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_invoice_amount_lc") }}
+
+      - name: platform_invoice_amount_usd
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_invoice_amount_usd") }}
+
+      - name: ns_invoice_amount_lc
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__ns_invoice_amount_lc") }}
+
+      - name: ns_invoice_amount_usd
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__ns_invoice_amount_usd") }}
+
+      - name: platform_invoice_abs_amount_lc
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_invoice_abs_amount_lc") }}
+
+      - name: platform_invoice_abs_amount_usd
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_invoice_abs_amount_usd") }}
+
+      - name: ns_invoice_abs_amount_lc
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__ns_invoice_abs_amount_lc") }}
+
+      - name: ns_invoice_abs_amount_usd
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__ns_invoice_abs_amount_usd") }}
+
+      - name: platform_netsuite_diff_lc
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_netsuite_diff_lc") }}
+
+      - name: platform_netsuite_diff_usd
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_netsuite_diff_usd") }}
+
+      - name: platform_netsuite_abs_diff_lc
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_netsuite_abs_diff_lc") }}
+
+      - name: platform_netsuite_abs_diff_usd
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_netsuite_abs_diff_usd") }}
+
+      - name: ns_transaction_date
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__ns_transaction_date") }}
+
+      - name: platform_invoice_issued_at
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_invoice_issued_at") }}
+
+      - name: platform_invoice_issued_date
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_invoice_issued_date") }}
+
+      - name: platform_invoice_paid_date
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_invoice_paid_date") }}
+
+      - name: platform_invoice_paid_at
+        description: |
+          {{ doc("rpt_open_invoice_reconciliation__platform_invoice_paid_at") }}
