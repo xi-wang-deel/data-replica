@@ -66,40 +66,44 @@ refunds as (
     select
         c.contract_id,
         c.contract_oid,
-        i.invoice_id,
+        cn.invoice_id,
         hr.hourly_report_id,
-        i.organization_id,
+        ci.organization_id,
         si.status,
         le.legal_entity_id,
         o.name as organization_name,
         le.name as legal_entity_name,
         'gp' as type,
-        i.currency,
-        i.amount,
-        i.payment_amount,
-        i.created_at as transacted_date,
-        i.refund_for,
-        i.money_received_at is null as is_money_received_at_missing,
-        drct.refund_for_contract_termination_from_date
-    from {{ ref('base_invoices') }} as i
+        cn.currency,
+        cn.amount,
+        cn.payment_amount,
+        cn.created_at as transacted_date,
+        cn.refund_for,
+        cn.money_received_at is null as is_money_received_at_missing,
+        drct.refund_for_contract_termination_from_date,
+        cn.type as cn_type,
+        ci.type as ci_type
+    from {{ ref('int_credit_notes') }} as cn
+        inner join {{ ref('int_child_invoices') }} as ci
+            on cn.refund_for = ci.invoice_id
         inner join {{ ref('stg_deel_public__contract') }} as c
-            on i.contract_id = c.contract_id
+            on cn.contract_id = c.contract_id
         inner join {{ ref('stg_deel_public__legal_entities') }} as le
-            on i.recipient_legal_entity_id = le.legal_entity_id
+            on cn.recipient_legal_entity_id = le.legal_entity_id
         inner join {{ ref('stg_deel_public__organizations') }} as o
-            on i.organization_id = o.organization_id
+            on ci.organization_id = o.organization_id
         inner join {{ ref('stg_deel_public__invoice') }} as si
-            on i.refund_for = si.invoice_id
+            on cn.refund_for = si.invoice_id
         inner join {{ ref('stg_deel_public__hourly_report') }} as hr
-            on i.invoice_id = hr.invoice_id
+            on cn.invoice_id = hr.invoice_id
         inner join refund_payables as rp
-            on i.refund_for = rp.invoice_id
-        left join {{ ref('int_deposit_refunds_contract_termination') }} as drct
+            on cn.refund_for = rp.invoice_id
+        inner join {{ ref('int_deposit_refunds_contract_termination') }} as drct
             on
                 c.contract_id = drct.contract_id
     where
-        i.type = 'CREDIT_NOTE'
-        and i.refunded_invoice_type in ('GP_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
+        cn.type = 'CREDIT_NOTE'
+        and ci.type in ('GP_DEPOSIT', 'GP_DEPOSIT_STATEMENT')
 ),
 
 invoice_conversion as (
