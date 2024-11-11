@@ -166,6 +166,7 @@ view: +cs_engagement {
     filters: [is_active_in_month : "yes"]
     type: count_distinct
     value_format_name: decimal_0
+    drill_fields: [detail*]
   }
 
   measure: total_active_clients_excluding_scale {
