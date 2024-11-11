@@ -24,16 +24,22 @@ with base_parent_invoices as (-- All unique parent invoices revenue
         unique_invoice_filter = true
 ),
 
+child_and_credit_notes_invoices as (
+    select * from {{ ref('int_child_invoices') }}
+    union all
+    select * from {{ ref('int_credit_notes') }}
+),
+
 base_child_invoices as (-- all child invoices with contract aggregation
     select
-        bi.invoice_id,
-        bi.parent_invoice_id,
-        bi.currency,
-        bi.payment_currency,
-        bi.amount_usd,
-        bi.payment_amount_usd,
-        bi.status,
-        bi.currency != bi.payment_currency as is_fx_invoices,
+        ci.invoice_id,
+        ci.parent_invoice_id,
+        ci.currency,
+        ci.payment_currency,
+        round(ci.amount_usd, 2) as amount_usd,
+        round(ci.payment_amount_usd, 2) as payment_amount_usd,
+        ci.status,
+        ci.currency != ci.payment_currency as is_fx_invoices,
         case
             when dc.contract_type in ('eor', 'eor_management_fee', 'eor_one_off_management_fee') then 'eor'
             when dc.contract_type in ('ongoing_time_based', 'pay_as_you_go_time_based', 'payg_milestones', 'payg_tasks') then 'ic'
@@ -42,20 +48,23 @@ base_child_invoices as (-- all child invoices with contract aggregation
         end as contract_aggregation, --definition from revenue dashboard
 
         -- calculate the fx % per product
-        sum(bi.payment_amount_usd) over (partition by bi.parent_invoice_id, contract_aggregation) as total_product_payment_amount_usd,
-        div0(bi.payment_amount_usd, total_product_payment_amount_usd) as p_product_child_amount,
+        round(
+            sum(round(ci.payment_amount_usd, 2)) over (partition by ci.parent_invoice_id, contract_aggregation),
+            2
+        )
+            as total_product_payment_amount_usd,
+        round(div0(round(ci.payment_amount_usd, 2), total_product_payment_amount_usd), 2) as p_product_child_amount,
 
         -- calculate the product aggregation percentage inside the invoice
-        sum(bi.payment_amount_usd) over (partition by bi.parent_invoice_id) as total_payment_amount_usd,
-        div0(bi.payment_amount_usd, total_payment_amount_usd) as p_child_amount
-    from {{ ref('base_invoices') }} as bi
+        round(sum(round(ci.payment_amount_usd, 2)) over (partition by ci.parent_invoice_id), 2) as total_payment_amount_usd,
+        round(div0(round(ci.payment_amount_usd, 2), total_payment_amount_usd), 2) as p_child_amount
+    from child_and_credit_notes_invoices as ci
         left join {{ ref('dim_contracts') }} as dc
-            on bi.contract_id = dc.contract_id
+            on ci.contract_id = dc.contract_id
     where
-        bi.is_parent_invoice = false
-        and bi.payment_amount != 0
+        ci.is_parent_invoice = false
+        and ci.payment_amount != 0
 ),
-
 
 base_child_invoices_fx_perc as (-- calculate for each parent invoice how much of the invoice amount is FX, by looking at the child invoices
     select
@@ -169,6 +178,7 @@ final as (-- calculate the revenue impact for each month and parameter
         coalesce(round(ref_fx_payment_amount_usd, 2), 0) as fx_gmv_usd,
         coalesce(round(ref_ratio_fx_payment_payment, 4), 0) as ratio_fx_gmv_usd,
         coalesce(round(ref_ratio_fx_revenue_fx_payment, 4), 0) as ratio_fx_revenue_fx_gmv_usd,
+        previous_payment_amount_usd,
         coalesce(round(previous_payment_amount_usd, 2), 0) as previous_gmv_usd,
         coalesce(round(previous_fx_payin_spread_usd, 2), 0) as previous_fx_payin_spread_usd,
         coalesce(round(previous_fx_payment_amount_usd, 2), 0) as previous_fx_gmv_usd,
