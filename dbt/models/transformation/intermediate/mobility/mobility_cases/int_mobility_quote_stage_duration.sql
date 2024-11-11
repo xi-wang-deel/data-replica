@@ -22,7 +22,7 @@ with final as (
     from {{ ref('stg_deel_mobility__quote_status_updates') }} as updates
         left join {{ ref('stg_deel_mobility__process_quotes') }} as quotes
             on updates.quote_id = quotes.quote_id
-        left join {{ ref('base_invoices') }} as invoices
+        left join {{ ref('int_child_invoices') }} as invoices
             on quotes.invoice_id = invoices.invoice_id
 )
 
