@@ -170,7 +170,7 @@ jobs:
       CHANGED_AIRFLOW_FILES: ${{ needs.get_changed_files.outputs.changed_airflow_files }}
       CHANGED_FILES: ${{ needs.get_changed_files.outputs.changed_files }}
       DELETED_FILES: ${{ needs.get_changed_files.outputs.deleted_files }}
-      S3_PATH: s3://deel-data/airflow_ci/
+      S3_PATH: s3://deel-data/airflow_dev/
     steps:
       - uses: actions/checkout@v3
       - uses: ./.github/actions/aws-credentials-setup

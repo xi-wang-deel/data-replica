@@ -57,14 +57,12 @@ runs:
         cmd: |
           yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'        
           yq -i '.vars.raw_db = "${{ env.RAW_DB }}"' 'dbt/dbt_project.yml'
-    
-    # TODO: Remove this step after we get the final profiles.yml updated.
-    - name: TEMP remove private key path
+        
+    - name: Set dbt profile jinja env vars
       id: remove-private-key-path
       uses: ./.github/actions/yq
       with:
         cmd: |
-          yq -i 'del (.snowflake.outputs.transformation.private_key_path)' 'dbt/profiles.yml'
           VAR="{{ env_var('SNOWFLAKE_ACCOUNT') }}" yq -i '.snowflake.outputs.transformation.account = strenv(VAR)' 'dbt/profiles.yml'
           VAR="{{ env_var('SNOWFLAKE_DBT_USER') }}" yq -i '.snowflake.outputs.transformation.user = strenv(VAR)' 'dbt/profiles.yml'
           VAR="{{ env_var('SNOWFLAKE_DBT_USER_PRIVATE_KEY') }}" yq -i '.snowflake.outputs.transformation.private_key = strenv(VAR)' 'dbt/profiles.yml'      

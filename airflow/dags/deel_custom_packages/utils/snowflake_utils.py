@@ -43,25 +43,41 @@ def snowflake_connection(
     Returns a Snowflake connector
     There are two user types dbt and airflow. airflow is the default user and it belogns to the cloner role by default.
     """
+
     snowflake_config = get_snowflake_config()
     snowflake_extra = get_snowflake_config(get_extras=True)
-    if Variable.get("is_prod", "false") != "true":
-        if snowflake_config:
-            key_path = snowflake_extra["private_key"]
-            passphrase = snowflake_extra["passphrase"]
-            pk = get_private_key(key_path, passphrase)
+    airflow_env = Variable.get("airflow_env", "local")
 
-            config = {
-                "user": snowflake_config.login,
-                "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
-                "private_key": pk,
-                "role": snowflake_extra["extra__snowflake__role"],
-                "warehouse": snowflake_extra["extra__snowflake__warehouse"],
-            }
+    if airflow_env == "local" and snowflake_config:
+        key_path = snowflake_extra["private_key"]
+        passphrase = snowflake_extra["passphrase"]
+        pk = get_private_key(key_path=key_path, passphrase=passphrase)
+        config = {
+            "user": snowflake_config.login,
+            "account": snowflake_extra["account"] + "." + snowflake_extra["region"],
+            "private_key": pk,
+            "role": snowflake_extra["extra__snowflake__role"],
+            "warehouse": snowflake_extra["extra__snowflake__warehouse"],
+        }
+    elif airflow_env == "dev":
 
-        else:
-            config = {}
-
+        key_content = Secrets.get_secret("SNOWFLAKE_DRONE_USER_PRIVATE_KEY")
+        key_passphrase = Secrets.get_secret(
+            "SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE"
+        )
+        print("Key content:", key_content)
+        pk = get_private_key(
+            key_path="", key_content=key_content, passphrase=key_passphrase
+        )
+        snowflake_account = Secrets.get_secret("SNOWFLAKE_ACCOUNT")
+        snowflake_user = Secrets.get_secret("SNOWFLAKE_DRONE_USER")
+        config = {
+            "user": snowflake_user,
+            "account": snowflake_account,
+            "private_key": pk,
+            "role": "CLONER",
+            "warehouse": "CI_TESTING",
+        }
     elif user == "dbt":
         pk_path = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH")
         passphrase = Secrets.get_secret("SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE")
@@ -74,8 +90,7 @@ def snowflake_connection(
             "database": database,
             "warehouse": warehouse,
         }
-
-    else:
+    elif airflow_env == "prod" and snowflake_config:
         # if Variable.get("is_old_airflow", "false") != "true":
         #     pk_content = Secrets.get_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY")
         #     passphrase = Secrets.get_secret("SNOWFLAKE_AIRFLOW_USER_PRIVATE_KEY_PASSPHRASE")
@@ -97,6 +112,9 @@ def snowflake_connection(
             "database": database,
             "warehouse": warehouse,
         }
+    else:
+        log.error("Could not set the airflow user config!")
+        config = {}
 
     if config:
         return snowflake.connector.connect(**config)
@@ -181,7 +199,9 @@ def get_table_column_names(
     return cols
 
 
-def add_column(database: str, schema_name: str, table_name: str, col_name: str, role: str = None):
+def add_column(
+    database: str, schema_name: str, table_name: str, col_name: str, role: str = None
+):
     """
     Add missing column in table
     """
@@ -304,7 +324,9 @@ def delete_sql(target_db, schema, table, pks):
 
 
 def check_table_duplicates(
-    con: snowflake_connection(), table_name: str, unique_key: str
+    con: snowflake.connector.connection.SnowflakeConnection,
+    table_name: str,
+    unique_key: str,
 ) -> snowflake.connector.cursor:
     """
     takes a table name and its unique key and returns a cursor object.
@@ -323,7 +345,9 @@ def check_table_duplicates(
 
 
 def remove_table_duplicates(
-    con: snowflake_connection(), table_name: str, unique_key: str
+    con: snowflake.connector.connection.SnowflakeConnection,
+    table_name: str,
+    unique_key: str,
 ):
     """
     removes duplicates from table
@@ -594,7 +618,7 @@ def create_table_from_file(
         )
     qry = [
         f"use database {db}",
-        fr"""
+        rf"""
             create table if not exists {db}.{schema}.{table_name}
             using template (
             select  REGEXP_REPLACE(array_agg(object_construct(*))::varchar,$$NUMBER\(\d+, \d*\)$$, 'NUMBER')
@@ -656,7 +680,9 @@ def create_table(
     )
 
 
-def load_delta_table(task_id: str, ti, key: str = "return_value", warehouse: str = None, role: str = None):
+def load_delta_table(
+    task_id: str, ti, key: str = "return_value", warehouse: str = None, role: str = None
+):
     """
     Loads a delta table from S3 using the queries pulled from Xcom using the task_id and key provided
     Assumes that the target table already exists and has the same name as the S3 file.
@@ -666,10 +692,17 @@ def load_delta_table(task_id: str, ti, key: str = "return_value", warehouse: str
     logging.info(f"Preparing to run query: {copy_query}")
     query_list = copy_query.split(";")
     # for idx, query in enumerate(query_list):
-    execute_query(query=query_list, warehouse=warehouse, role=role, log="Successfully executed all queries")
+    execute_query(
+        query=query_list,
+        warehouse=warehouse,
+        role=role,
+        log="Successfully executed all queries",
+    )
 
 
-def insert_delta_data(db: str, table_name: str, unique_key: Any, warehouse: str = None, role: str = None):
+def insert_delta_data(
+    db: str, table_name: str, unique_key: Any, warehouse: str = None, role: str = None
+):
     """
     Inserts data from delta table to the main table.
     Assumes that;
@@ -679,9 +712,7 @@ def insert_delta_data(db: str, table_name: str, unique_key: Any, warehouse: str 
             and _audit_created_by
     """
     delta_column_names = get_table_column_names(
-        database=db,
-        schema_name="API",
-        table_name=f"{table_name}_delta"
+        database=db, schema_name="API", table_name=f"{table_name}_delta"
     )
     delta_col_str = ", ".join(delta_column_names)
     prefixed_delta_cols_str = ", ".join(f"delta.{col}" for col in delta_column_names)
@@ -716,12 +747,23 @@ def insert_delta_data(db: str, table_name: str, unique_key: Any, warehouse: str 
 
     query = query_template.render(template_vars)
     logging.info(f"Preparing merge, runing query: {query}")
-    execute_query(query=query, warehouse=warehouse, role=role, log="Load finished, rows successfully inserted.")
+    execute_query(
+        query=query,
+        warehouse=warehouse,
+        role=role,
+        log="Load finished, rows successfully inserted.",
+    )
 
 
 def dedup_table(
-        db: str, schema: str, table_name: str, unique_keys: list, order_by: str, warehouse: str = None, role: str = None
-        ):
+    db: str,
+    schema: str,
+    table_name: str,
+    unique_keys: list,
+    order_by: str,
+    warehouse: str = None,
+    role: str = None,
+):
     """
     Dedup a table based on a list of unique keys and an order by clause used to determine which rows to keep
     """
@@ -875,14 +917,14 @@ class SnowflakeLoader:
 
 
 def add_new_api_cols(
-        ti,
-        database: str,
-        schema: str,
-        table_name: str,
-        csv_headers_task: str,
-        csv_headers_xcom_key: str,
-        role: str = None
-        ):
+    ti,
+    database: str,
+    schema: str,
+    table_name: str,
+    csv_headers_task: str,
+    csv_headers_xcom_key: str,
+    role: str = None,
+):
     """
     Funtion to add new columns to API ingestion table names if a new column is added in the API.
     Compares a given table column names and the csv headers after getting data from the API.
@@ -896,9 +938,7 @@ def add_new_api_cols(
 
     """
     current_cols = get_table_column_names(
-        database=database,
-        schema_name=schema,
-        table_name=table_name
+        database=database, schema_name=schema, table_name=table_name
     )
     current_cols_set = {col.lower() for col in current_cols}
     csv_headers = ti.xcom_pull(task_ids=csv_headers_task, key=csv_headers_xcom_key)

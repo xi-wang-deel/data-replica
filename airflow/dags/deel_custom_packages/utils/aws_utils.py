@@ -23,7 +23,7 @@ def aws_secret(secret_id: str) -> str:
 
     log.warning("The method aws_secret was deprecated, please use `Secrets.get_secret()` method from this file instead")
 
-    if Variable.get("is_prod", "false") != "true":
+    if Variable.get("airflow_env", "local") == "local":
         return os.getenv(secret_id)
 
     secret_name = "data/prod/doppler"
@@ -103,7 +103,7 @@ class Secrets:
             Gets the secret value using the secret ID/key
         """
 
-        if Variable.get("is_prod", "false") != "true":
+        if Variable.get("airflow_env", "local") == "local":
             return os.getenv(secret_id)
 
         secrets = Secrets.__get_all_secrets()

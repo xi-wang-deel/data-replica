@@ -2,7 +2,7 @@ name: Set dbt profile vars
 description: Sets the environment variables used in the dbt profile.
 inputs:
     environment:
-        description: The environment to prepare the profile for. prod | ci
+        description: The environment to prepare the profile for. prod | ci | dev
         type: string
         required: true
         default: ci
@@ -33,6 +33,6 @@ runs:
                 echo "The variable ENVIRONMENT is empty!"
                 exit 1
             else:
-                echo "Bad Environment: ${ENVIRONMENT}. Must be 'ci' or 'prod'"
+                echo "Bad Environment: ${ENVIRONMENT}. Must be 'ci', 'dev' or 'prod'"
                 exit 1
             fi

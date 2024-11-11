@@ -11,7 +11,6 @@ jobs:
 
     runs-on: [ global-general ]
     env:
-      SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH: ${{ github.workspace }}/airflow/dags/dbt/rsa_dbt_enc_key.p8
       SNOWFLAKE_ANALYTICS_DB: ANALYTICS
       SNOWFLAKE_TRANSFORMATION_DB: TRANSFORMATION
       SNOWFLAKE_DATA_SCIENCE_DB: DATA_SCIENCE
@@ -30,12 +29,11 @@ jobs:
         with:
           python-version: 3.11.7
       - uses: ./.github/actions/aws-credentials-setup
-      - uses: ./.github/actions/get-secrets
+      
+      - name: get secrets
+        uses: ./.github/actions/get-secrets
 
-      - uses: ./.github/actions/install-uv
-      # - name: sync
-      #   run: |
-      #     aws s3 sync scripts_etl_glue  s3://deel-data/deel-dataetl/scripts --exclude "*.sql" --exclude "*.ipynb"
+      - uses: ./.github/actions/install-uv      
 
       - name: Get PR number
         env:
@@ -81,27 +79,19 @@ jobs:
           done
           echo "Found ${#changed_dbt_files[@]} dbt files and ${#changed_dbt_files[@]} dbt seeds."
           echo CHANGED_DBT_SEEDS=${changed_dbt_seeds[@]} >> $GITHUB_ENV
+    
 
-      - name: pre dbt config
-        id: pre_dbt_config
-        run: |
-          touch dbt/rsa_dbt_enc_key.p8
-          chmod 777 dbt/rsa_dbt_enc_key.p8
-          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY }}" >> dbt/rsa_dbt_enc_key.p8
-
-      - name: dbt config
-        id: dbt_config
-        env:
-          RAW_DB: RAW
-        uses: ./.github/actions/yq
+      - name: dbt-sf-conn
+        id: dbt-sf-conn
+        uses: ./.github/actions/dbt-sf-conn
         with:
-          cmd: |  
-            yq -i '.snowflake.outputs.transformation.threads = 12' 'dbt/profiles.yml'
-            yq -i '.snowflake.outputs.transformation.account = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_ACCOUNT }}"' 'dbt/profiles.yml'
-            yq -i '.snowflake.outputs.transformation.user = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}"' 'dbt/profiles.yml'
-            yq -i '.snowflake.outputs.transformation.private_key_passphrase = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}"' 'dbt/profiles.yml'
-            yq -i '.snowflake.outputs.transformation.private_key_path = "${{ env.SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' 'dbt/profiles.yml'        
-            yq -i '.vars.raw_db = "${{ env.RAW_DB }}"' 'dbt/dbt_project.yml'
+          environment: prod
+
+      - name: dbt-profile-vars
+        id: dbt-profile-vars
+        uses: ./.github/actions/dbt-profile-vars
+        with:
+          environment: prod
 
       - name: post dbt config
         id: post_dbt_config
@@ -112,44 +102,28 @@ jobs:
       - name: build dbt          
         run: |
           uv pip install --no-build-isolation -r orchestration/build_dbt/requirements.txt
-          cd airflow/dags/dbt
+          cd airflow/dags/dbt          
+          echo "Testing dbt snowflake connection..."
+          dbt debug --connection
           echo "Running dbt clean..."
           dbt clean
           echo "Running dbt deps..."
           dbt deps                   
           echo "Running dbt parse..." 
           dbt parse
-          
+      
       - name: dbt seed
+        if: ${{ env.CHANGED_DBT_SEEDS != env.EMPTY_ARRAY }}
         run: |
-          if [ "${CHANGED_DBT_SEEDS[*]}" != "${EMPTY_ARRAY[*]}" ]; then
             export DBT_PROFILES_DIR=airflow/dags/dbt
             export DBT_PROJECT_DIR=airflow/dags/dbt
-            python3 orchestration/dbt_seed/dbt_csv_seed.py
-          else
-            echo "Found no dbt seeds changed/added. Exiting..."
-          fi
-        env:
-          PRIVATE_KEY_PATH: ./airflow/dags/dbt/rsa_dbt_enc_key.p8
-          GITHUB_AUTH_TOKEN: ${{ secrets.GH_PAT }}
-          EMPTY_ARRAY: ${{ env.EMPTY_ARRAY }}
-          CHANGED_DBT_SEEDS: ${{ env.CHANGED_DBT_SEEDS }}
-      
-      - name: set key path
-        uses: ./.github/actions/yq
-        with:
-          cmd: |  
-            yq -i '.snowflake.outputs.transformation.private_key_path = "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PATH }}"' 'airflow/dags/dbt/profiles.yml'
-            yq -i '.target-path = "${{ env.DBT_TARGET }}"' 'airflow/dags/dbt/dbt_project.yml'
-      
-        env:
-          DBT_TARGET: /tmp/dbt_target
+            python3 orchestration/dbt_seed/dbt_csv_seed.py                  
+
       - name: run adhoc sql
         run: |
           uv pip install --no-build-isolation -r orchestration/adhoc_sql/requirements.txt
           python3 orchestration/adhoc_sql/run_sql.py adhoc
         env:
-          PRIVATE_KEY_PATH: ${{ github.workspace }}/airflow/dags/dbt/rsa_dbt_enc_key.p8
           DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY_PASSPHRASE: ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY_PASSPHRASE }}
           DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY: ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER_PRIVATE_KEY }}
           DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER: ${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DBT_USER }}
@@ -159,7 +133,7 @@ jobs:
           AWS_REGION: eu-west-1
           AWS_BUCKET: deel-data
           AWS_BUCKET_KEY_PATH: archives/adhoc_sql
-  
+      
       - name: sync modified DAGs and models
         env:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
@@ -201,7 +175,7 @@ jobs:
           CHANGED_FILES: ${{ steps.changed-files.outputs.all_changed_files }}
         run: |
           zip_plugins="False"
-          for file in $CHANGED_FILES; do                      
+          for file in $CHANGED_FILES; do
               if [[ "$file" == airflow/* ]]; then
                 if [[ "$file" == airflow/startup.sh ]]; then
                   aws s3 cp "airflow/startup.sh" "s3://deel-data/airflow/startup.sh"
@@ -227,20 +201,13 @@ jobs:
             aws s3 cp "aws-mwaa-local-runner/docker/config/constraints.txt" "s3://deel-data/airflow/dags/constraints.txt"
             aws s3 cp "airflow/plugins/plugins.zip" "s3://deel-data/airflow/plugins.zip"
           fi
-
+  
       - name: dbt clean
         run: |
-          touch "${{ env.PRIVATE_KEY_PATH }}"
-          chmod 777 "${{ env.PRIVATE_KEY_PATH }}"
-          echo "${{ env.DATA_PROD_DOPPLER_SNOWFLAKE_DRONE_USER_PRIVATE_KEY }}" >> "${{ env.PRIVATE_KEY_PATH }}"
           uv pip install --no-build-isolation -r orchestration/dbt_cd/clean_dbt_test/requirements.txt
           python3 orchestration/dbt_cd/clean_dbt_test/drop_dbs.py
-        env:
-          PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
 
       - name: send airflow infra changes alert
-        env:
-          PRIVATE_KEY_PATH: airflow/dags/dbt/rsa_key.p8
         run: |
           uv pip install --no-build-isolation -r orchestration/airflow/requirements.txt
           python3 orchestration/airflow/alert_airflow_infra_changes.py
