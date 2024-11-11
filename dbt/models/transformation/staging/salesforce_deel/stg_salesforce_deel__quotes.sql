@@ -31,6 +31,7 @@ with final as (
         -- Booleans
         is_syncing,
         iff(superseding_quote_c = 'Yes', true, false) as is_superseding,
+        iff(custom_t_cs_c = 'Yes', true, false) as has_custom_tc,
 
         -- Dates
         start_date_c as quote_start_date,

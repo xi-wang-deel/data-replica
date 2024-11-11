@@ -122,3 +122,7 @@ models:
       - name: is_superseding
         description: |
           {{ doc("stg_salesforce_deel_quotes__is_superseding") }}
+
+      - name: has_custom_tc
+        description: |
+          {{ doc("stg_salesforce_deel_quotes__has_custom_tc") }}  

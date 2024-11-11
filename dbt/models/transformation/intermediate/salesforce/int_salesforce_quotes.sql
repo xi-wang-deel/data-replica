@@ -50,6 +50,7 @@ quotes_approvals as (
         -- Booleans
         quotes.is_syncing,
         quotes.is_superseding,
+        quotes.has_custom_tc,
 
         -- Dates
         quotes.quote_start_date,

@@ -76,6 +76,10 @@ Matches the value of is_syncing in Salesforce.Quote for the relevant quote
 True if the quote is "superseding" another quote, i.e. correcting its outcome which was previously incorrect
 {% enddocs %}
 
+{% docs stg_salesforce_deel_quotes__has_custom_tc %}
+True if the quote has custom T&Cs
+{% enddocs %}
+
 {% docs stg_salesforce_deel_quotes__tcv_usd %}
 Total Contract Value for the quote - grand_total on the Quote object in Salesforce
 {% enddocs %}
