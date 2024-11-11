@@ -51,7 +51,7 @@ final as (
         referral_name,
         signal_names,
         count_signals,
-        null as unit_details,
+        'NA' as unit_details,
         recommended_product,
         created_quarter,
         created_at,

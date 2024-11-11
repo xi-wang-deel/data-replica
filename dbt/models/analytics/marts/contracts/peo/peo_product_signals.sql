@@ -121,7 +121,7 @@ final as (
         o.organization_name,
         a.signal_name,
         'Q' || quarter(current_timestamp()) || ' ' || year(current_timestamp()) as created_quarter,
-        'PEO' as recommended_product,
+        'Domestic Payroll/PEO' as recommended_product,
         current_timestamp() as created_at,
         current_timestamp() as updated_at
     from
