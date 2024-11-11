@@ -21,9 +21,9 @@
     'has_active_gp', 'has_active_shield', 'has_active_peo', 'current_accounting_software', 'current_hris',
     'current_contractor_eor_provider', 'current_domestic_payroll_provider', 'is_in_onboarding',
     'eor_hiring_objectives_list', 'is_churned', 'industry', 'dhr_setup_date', 'dhr_aha_date', 'dhr_habit_date', 'count_invoices_gp_outstanding',
-    'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_days_ic_outstanding', 'count_days_gp_outstanding',
-    'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization', 'count_days_gp_pending', 'count_days_ic_pending', 'has_hourly_compensated_worker',
-    'count_days_peo_outstanding'] %}
+    'count_invoices_gp_pending', 'count_invoices_eor_outstanding',  'count_invoices_ic_pending', 'count_invoices_peo_outstanding', 'is_deel_engage_enabled', 'has_usp_enabled', 'is_golden_organization', 'has_hourly_compensated_worker',
+    'count_invoices_usp_outstanding', 'total_amount_usd_invoices_usp_outstanding', 'has_ic_invoice_outstanding_5d_plus', 'has_gp_invoice_outstanding_3d_plus',
+     'has_gp_invoice_pending_2d_plus', 'has_ic_invoice_pending_2d_plus', 'has_peo_invoice_outstanding_3d_plus', 'has_usp_invoice_outstanding_3d_plus'] %}
 
 {% set organization_time_properties = ['first_contract_start_date', 'first_shield_contractor_start_date'] %}
 

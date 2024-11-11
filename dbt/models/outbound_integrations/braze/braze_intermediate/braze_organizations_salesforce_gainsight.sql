@@ -114,12 +114,15 @@ gainsight_invoices as (
         count_invoices_gp_pending,
         count_invoices_eor_outstanding,
         count_invoices_ic_pending,
-        count_days_ic_outstanding,
-        count_days_gp_outstanding,
         count_invoices_peo_outstanding,
-        count_days_gp_pending,
-        count_days_ic_pending,
-        count_days_peo_outstanding
+        count_invoices_usp_outstanding,
+        total_amount_usd_invoices_usp_outstanding,
+        coalesce(count_days_ic_outstanding >= 5, false) as has_ic_invoice_outstanding_5d_plus,
+        coalesce(count_days_gp_outstanding >= 3, false) as has_gp_invoice_outstanding_3d_plus,
+        coalesce(count_days_gp_pending >= 2, false) as has_gp_invoice_pending_2d_plus,
+        coalesce(count_days_ic_pending >= 2, false) as has_ic_invoice_pending_2d_plus,
+        coalesce(count_days_peo_outstanding >= 3, false) as has_peo_invoice_outstanding_3d_plus,
+        coalesce(count_days_usp_outstanding >= 3, false) as has_usp_invoice_outstanding_3d_plus
     from gainsight_organizations
 ),
 

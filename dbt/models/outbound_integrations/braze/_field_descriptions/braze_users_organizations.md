@@ -69,3 +69,27 @@ True if the organization has used the workflows feature
 {% docs braze_users_organizations__is_deel_engage_enabled %}
 True if organization has Deel Engage enabled on Platform, as displayed in Product Activation tab in Admin
 {% enddocs %}
+
+{% docs braze_users_organizations__has_ic_invoice_outstanding_5d_plus %}
+True if the highest number of days between the due date and current date, pulled from the oldest outstanding invoice, is greater than or equal to 5
+{% enddocs %}
+
+{% docs braze_users_organizations__has_gp_invoice_outstanding_3d_plus %}
+True if the highest number of days between the due date and current date, pulled from the oldest outstanding invoice, is greater than or equal to 3
+{% enddocs %}
+
+{% docs braze_users_organizations__has_gp_invoice_pending_2d_plus %}
+True if the highest number of days between the issued and current date, pulled from the oldest pending invoice is greater than or equal to 2
+{% enddocs %}
+
+{% docs braze_users_organizations__has_ic_invoice_pending_2d_plus %}
+True if the highest number of days between the issued and current date, pulled from the oldest pending invoice is greater than or equal to 2
+{% enddocs %}
+
+{% docs braze_users_organizations__has_peo_invoice_outstanding_3d_plus %}
+True if the highest number of days between the due date and current date, pulled from the oldest outstanding invoice, is greater than or equal to 3
+{% enddocs %}
+
+{% docs braze_users_organizations__has_usp_invoice_outstanding_3d_plus %}
+True if the highest number of days between the due date and current date, pulled from the oldest outstanding invoice, is greater than or equal to 3
+{% enddocs %}
