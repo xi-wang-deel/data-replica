@@ -80,7 +80,7 @@ cte_db_snapshot as (
   select
     *
   from
-    raw.snowflake_monitoring.snowflake_tables
+    raw.snowflake_monitoring.snowflake_tables st
   where
     TABLE_CATALOG in (
       {databases}
@@ -90,7 +90,8 @@ cte_db_snapshot as (
       select
         max(run_timestamp)
       from
-        raw.snowflake_monitoring.snowflake_tables
+        raw.snowflake_monitoring.snowflake_tables st2
+       where st2.table_catalog = st.table_catalog
     )
 )
 select
