@@ -10,7 +10,7 @@
 -- Importing CTEs Section
 with fact_invoices as (
     select *
-    from {{ ref('base_invoices') }}
+    from {{ ref('int_child_invoices') }}
 ),
 
 salesforce_opportunity as (
