@@ -52,19 +52,60 @@ timesheets as (
 
 ),
 
+-- Extracting the related contract oid from invoices for Deel Fees
+deel_fees_related_contract_id as (
+    select distinct
+        i.invoice_id,
+        case
+            when
+                i.contract_id in ('-207', '-208')
+                then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
+        end as saas_fees_contract_oid,
+        case
+            when
+                i.contract_id in ('-214')
+                then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
+        end as equipment_fees_contract_oid,
+        case
+            when
+                i.contract_id in ('-215')
+                then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
+        end as dpa_fees_contract_oid,
+        case
+            when
+                i.contract_id in ('-217')
+                then substring(i.description, position('from Payment', i.description) + 14, position('from Payment', i.description) + 21)
+        end as outstanding_balance_payment_id,
+        case
+            when
+                i.contract_id in ('-221')
+                then substring(i.description, position('for contract', i.description) + 13, position('for contract', i.description) + 21)
+        end as premium_fees_contract_oid,
+
+        coalesce(saas_fees_contract_oid, equipment_fees_contract_oid, dpa_fees_contract_oid, premium_fees_contract_oid, cs.contract_oid)
+            as transformed_contract_oid
+    from
+        {{ ref('stg_deel_public__invoice') }} as i
+        left join {{ ref('stg_deel_public__contract') }} as cs
+            on i.contract_id = cs.contract_id
+    where i.contract_id in ('-207', '-208', '-214', '-215', '-217', '-221')
+),
+
 invoices as (
 
     select
-        contract_id,
-        transformed_contract_oid as contract_oid,
-        issued_at as invoice_issued_at,
-        sum(amount_usd) as total_usd
-    from {{ ref('base_invoices') }}
+        i.contract_id,
+        df.transformed_contract_oid as contract_oid,
+        i.issued_at as invoice_issued_at,
+        sum(i.amount_usd) as total_usd
+    from {{ ref('int_child_invoices') }} as i
+        left join deel_fees_related_contract_id as df
+            on i.invoice_id = df.invoice_id
     where
-        status in ('paid', 'processing')
-        and type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
-        and (contract_id not in ('-223', '-200') and contract_id is not null)
-        and issued_at is not null
+        i.status in ('paid', 'processing')
+        and i.type not in ('REFUND_STATEMENT', 'CREDIT_NOTE')
+        and (i.contract_id not in ('-223', '-200') and i.contract_id is not null)
+        and i.issued_at is not null
     group by 1, 2, 3
 
 ),
@@ -93,7 +134,7 @@ joined as (
             when requests.is_contract_created = true then contracts.total_usd
             else requests.amount_usd
         end as gmv,
-        coalesce(gmv, 0) as gmv_amount_usd_filled,
+        coalesce(round(gmv, 2), 0) as gmv_amount_usd_filled,
 
         /* some contracts don't have invoices issued,
         because contract is not completed, e.g. status is in_progress or waiting_for_contractor_sign
