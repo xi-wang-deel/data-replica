@@ -4,7 +4,7 @@ from airflow.utils.dag_parsing_context import get_parsing_context
 from datetime import timedelta, datetime
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG, download_latest_manifest
 from deel_custom_packages.utils.slack_utils import slack
-from fivetran_provider_async.operators import FivetranOperator
+from deel_custom_packages.operators.fivetran import CustomFivetranOperator
 import logging
 import os
 import yaml
@@ -94,7 +94,7 @@ for dbt_run in dbt_configs:
             """
             logging.info("skipping fivetran refresh, no connecot given")
 
-        t_fivetran_refresh = FivetranOperator(
+        t_fivetran_refresh = CustomFivetranOperator(
             task_id="fivetran_refresh",
             fivetran_conn_id="fivetran_conn",
             connector_id=connector_id,

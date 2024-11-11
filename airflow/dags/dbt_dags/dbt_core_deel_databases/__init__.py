@@ -6,7 +6,7 @@ from airflow.exceptions import AirflowException
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import BranchPythonOperator, PythonOperator
 from dag_owners.owners import get_owner
-from fivetran_provider_async.operators import FivetranOperator
+from deel_custom_packages.operators.fivetran import CustomFivetranOperator
 
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from deel_custom_packages.utils.airflow_utils import exe_cmd
@@ -82,7 +82,7 @@ download_manifest = PythonOperator(
     python_callable=download_latest_manifest,
 )
 
-deel_trigger = FivetranOperator(
+deel_trigger = CustomFivetranOperator(
     task_id="deel_trigger",
     fivetran_conn_id="fivetran_conn",
     connector_id=CONNECTOR_ID,

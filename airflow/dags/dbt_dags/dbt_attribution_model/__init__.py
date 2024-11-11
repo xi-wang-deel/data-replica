@@ -3,7 +3,7 @@ import logging
 
 from airflow import DAG
 from datetime import timedelta
-from fivetran_provider_async.operators import FivetranOperator
+from deel_custom_packages.operators.fivetran import CustomFivetranOperator
 from airflow.operators.bash import BashOperator
 from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
@@ -93,7 +93,7 @@ for source, conn_id in fivetran_ids.items():
 
         return not should_skip
 
-    call_fivetran = FivetranOperator(
+    call_fivetran = CustomFivetranOperator(
         task_id=f"call_{source}",
         fivetran_conn_id="fivetran_conn",
         connector_id=conn_id,

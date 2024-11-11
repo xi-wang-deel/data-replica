@@ -2,7 +2,7 @@ import datetime
 from airflow import DAG
 from airflow.utils.task_group import TaskGroup
 from datetime import timedelta
-from fivetran_provider_async.operators import FivetranOperator
+from deel_custom_packages.operators.fivetran import CustomFivetranOperator
 from fivetran_provider_async.sensors import FivetranSensor
 
 from dbt_utils import DbtTaskGenerator
@@ -31,7 +31,7 @@ load_group = TaskGroup(group_id="Fivetran", dag=dag)
 
 # RFIs
 
-stage_payment_rfis = FivetranOperator(
+stage_payment_rfis = CustomFivetranOperator(
     task_id="stage_Payment_RFIs",
     fivetran_conn_id="fivetran_conn",
     connector_id="mustard_automobile",

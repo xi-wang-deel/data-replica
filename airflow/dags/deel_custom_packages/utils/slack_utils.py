@@ -70,7 +70,7 @@ class SlackMessages:
             f"Task: *_{ti.task_id}_*\n"
             f"Check the <{log_url}|Log>."
         )
-        if "fivetranoperator" in ti.operator.lower():
+        if "customfivetranoperator" in ti.operator.lower():
             slack_channel = "C06FPFFQKS9"  # data-platform-integrity-checks
             self.send_message(message=msg, context=context, channel=slack_channel)
 

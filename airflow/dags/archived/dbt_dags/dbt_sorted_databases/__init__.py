@@ -1,7 +1,7 @@
 import datetime
 from airflow import DAG
 from airflow.operators.bash import BashOperator
-from fivetran_provider_async.operators import FivetranOperator
+from deel_custom_packages.operators.fivetran import CustomFivetranOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -23,7 +23,7 @@ dag = DAG(
     catchup=False,
 )
 
-fivetran_trigger = FivetranOperator(
+fivetran_trigger = CustomFivetranOperator(
     task_id="fivetran_trigger",
     fivetran_conn_id="fivetran_conn",
     connector_id="misapprehension_decorated",  # sorted

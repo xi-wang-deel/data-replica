@@ -8,7 +8,7 @@ from airflow.operators.dummy import DummyOperator
 from airflow.operators.python import PythonOperator
 from airflow.providers.snowflake.operators.snowflake import SnowflakeOperator
 from dag_owners.owners import get_owner
-from fivetran_provider_async.operators import FivetranOperator
+from deel_custom_packages.operators.fivetran import CustomFivetranOperator
 
 from deel_custom_packages.operators.zendesk_utils import ZendeskApiOperator
 from deel_custom_packages.utils.os_utils import get_current_folder_name
@@ -78,7 +78,7 @@ zd_audit_group = TaskGroup(group_id="zd_audits", dag=dag)
 zd_link_group = TaskGroup(group_id="zd_links", dag=dag)
 zd_metric_events_group = TaskGroup(group_id="zd_metric_events", dag=dag)
 
-stage_zendesk = FivetranOperator(
+stage_zendesk = CustomFivetranOperator(
     task_id="stage_zendesk",
     fivetran_conn_id="fivetran_conn",
     connector_id="peach_dispatched",

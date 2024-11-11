@@ -2,7 +2,7 @@ import datetime
 from airflow import DAG
 from datetime import timedelta
 from airflow.operators.bash import BashOperator
-from fivetran_provider_async.operators import FivetranOperator
+from deel_custom_packages.operators.fivetran import CustomFivetranOperator
 
 from deel_custom_packages.utils.slack_utils import slack
 from deel_custom_packages.utils.dbt_utils import DBT_CONFIG
@@ -28,7 +28,7 @@ dag = DAG(
 )
 
 
-stage_stripe = FivetranOperator(
+stage_stripe = CustomFivetranOperator(
     task_id="stage_stripe",
     fivetran_conn_id="fivetran_conn",
     connector_id="lukewarm_physiognomy",
