@@ -144,7 +144,20 @@ jobs:
           else
             echo "run_sql_checks=false" >> "$GITHUB_OUTPUT"
           fi
-      
+
+      - name: Check for Spaces in File Paths
+        run: |
+          changed_files=$(git diff --name-only $(git merge-base HEAD origin/master)...HEAD)
+          files_with_spaces=$(echo "$changed_files" | grep ' ' || true)
+          
+          if [ -n "$files_with_spaces" ]; then
+            echo "Error: The following changed file paths contain spaces:"
+            echo "$files_with_spaces"
+            exit 1
+          else
+            echo "All changed file paths are clean and do not contain spaces."
+          fi
+
 
   airflow_tests:
     runs-on: [global-general]
