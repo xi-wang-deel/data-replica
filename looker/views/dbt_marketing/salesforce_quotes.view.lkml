@@ -56,6 +56,13 @@ view: salesforce_quotes {
     description: ""
   }
 
+  dimension: has_custom_tc {
+    label: "Has Custom T&Cs"
+    type: string
+    sql: ${TABLE}.has_custom_tc ;;
+    description: "True if the quote has customized T&Cs"
+  }
+
   dimension: dealhub_workflow_user_id {
     group_label: "DealHub Approval Workflows"
     type: string
