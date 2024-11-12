@@ -352,6 +352,17 @@ models:
         description: |
           {{ doc("rpt_payroll_quality_by_contract__contract_payroll_quality_v2") }}
 
+      - name: was_payroll_submission_late
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__was_payroll_submission_late") }}
+
+      - name: payroll_submission_datediff
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__payroll_submission_datediff") }}
+
+      - name: ticket_last_solved_or_closed_at
+        description: |
+          {{ doc("rpt_payroll_quality_by_contract__ticket_last_solved_or_closed_at") }}
 
       
 

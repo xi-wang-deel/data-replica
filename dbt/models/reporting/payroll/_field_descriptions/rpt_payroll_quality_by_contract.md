@@ -369,3 +369,15 @@ TRUE if the cycle only has one liability report uploaded
 {% docs rpt_payroll_quality_by_contract__has_single_g2n_uploaded %}
 TRUE if the cycle only has one g2n report uploaded
 {% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__was_payroll_submission_late %}
+TRUE if the cycle was submitted after the expected submission date
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__payroll_submission_datediff %}
+Date difference from last client submission date to expected submission date
+{% enddocs %}
+
+{% docs rpt_payroll_quality_by_contract__ticket_last_solved_or_closed_at %}
+The last timestamp of when the support ticket was solved or closed
+{% enddocs %}

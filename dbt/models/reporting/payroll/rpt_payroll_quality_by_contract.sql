@@ -133,12 +133,16 @@ customers_contact as (
     select
         psm.payroll_event_id,
         c.contract_oid,
-        count(distinct psm.payroll_support_request_message_id) as error_pcc_messages_per_contract
+        count(distinct psm.payroll_support_request_message_id) as error_pcc_messages_per_contract,
+        max(case when tfh.field_name = 'status' and tfh.field_value_raw in ('solved', 'closed') then tfh.field_updated_at end)
+            as ticket_last_solved_or_closed_at
 
     from
         {{ ref('payroll_support_messages') }} as psm
         left join {{ ref('zendesk_support_deel__tickets') }} as z
             on psm.zendesk_ticket_id = z.ticket_id
+        left join {{ ref('int_zendesk_support_deel__tickets_field_history_rf') }} as tfh
+            on z.ticket_id = tfh.ticket_id
         left join {{ ref('int_contracts') }} as c
             on psm.affected_employee_contract_id = c.contract_id
     where
@@ -154,6 +158,9 @@ quality_join as (
         pp.* exclude (unique_key),
         coalesce(datediff(day, pc.expected_payroll_submission_date, pc.last_payroll_submitted_at) >= 2, false)
             as was_payroll_submission_late_more_than_2days,
+        coalesce(date_trunc(day, pc.last_payroll_submitted_at) > pc.expected_payroll_submission_date, false)
+            as was_payroll_submission_late,
+        datediff(day, pc.expected_payroll_submission_date, pc.last_payroll_submitted_at) as payroll_submission_datediff,
         pc.last_payroll_submitted_at,
         pc.expected_payroll_submission_date,
         pc.expected_pay_date,
@@ -199,7 +206,8 @@ quality_join as (
         i.count_items_adjusted_on_payroll_report,
         pd.count_payslips_deleted_after_publishing,
         pd.count_payslips_uploaded_after_publishing_date,
-        cc.error_pcc_messages_per_contract as count_error_pcc_messages_per_contract
+        cc.error_pcc_messages_per_contract as count_error_pcc_messages_per_contract,
+        cc.ticket_last_solved_or_closed_at
     from
         {{ ref('fact_payroll_processing') }} as pp
         left join
@@ -365,6 +373,7 @@ final as (
         /* payout request fields */
         payout_request_amount,
         /* payroll quality fields */
+        payroll_submission_datediff,
         count_g2n,
         count_deleted_g2n,
         count_g2n_after_payroll_published,
@@ -389,6 +398,7 @@ final as (
         last_request_payment_done_at,
         /* payslips fields */
         /* payroll quality boolean */
+        was_payroll_submission_late,
         was_payroll_submission_late_more_than_2days,
         has_payslip_published_ontime,
         has_payslip_reuploaded_after_publishing_date,
@@ -424,6 +434,7 @@ final as (
         /* payslips fields */
         last_payslip_created_at,
         last_payslip_published_at,
+        ticket_last_solved_or_closed_at,
 
         /* new quality metrics */
         contract_payroll_quality_v2,
