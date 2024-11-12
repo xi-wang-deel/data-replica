@@ -161,6 +161,12 @@ explore: rpt_deposit_reconciliations {
   view_label: "» Deposit Reconciliations"
 }
 
+explore: rpt_open_invoice_reconciliation {
+  description: "This table reconciles open invoices data with NetSuite transaction lines, providing transaction details, currency, and amount comparisons to identify discrepancies and ensure data consistency."
+  label: "NetSuite | Open Invoice Reconciliation"
+  view_label: "» Open Invoice Reconciliation"
+}
+
 # VALUE FORMATS
 named_value_format: currency_value_format {
   value_format: "[>=1000000]$0.00,,\"M\";[>=1000]$0,\"K\";$0"
