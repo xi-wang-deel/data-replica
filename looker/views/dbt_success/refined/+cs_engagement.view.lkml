@@ -156,6 +156,7 @@ view: +cs_engagement {
     sql: ${organization_id};;
     type: count_distinct
     value_format_name: decimal_0
+    drill_fields: [detail*]
   }
 
   measure: total_active_clients {
