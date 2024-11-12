@@ -80,7 +80,15 @@ sql_table_name:
     type: number
     group_label: "Ids"
     sql: ${TABLE}."CONVERSATION_ID" ;;
+
     description: "Id for the conversation, link to the conversations table "
+  }
+
+  dimension: conversation_link {
+    type: string
+    sql: ${TABLE}."CONVERSATION_ID" ;;
+    html: <a href="ttps://wiki.deel.network/a/ai-conversations?conversation={{ value }}" target="_blank"><img src="https://deel-website-media-prod.s3.amazonaws.com/chat_13872841a6.svg" height=16 width=16> {{ value }}</a> ;;
+    description: "Hyperlink to Deel AI conversation UI "
   }
 
   dimension: user_id {
