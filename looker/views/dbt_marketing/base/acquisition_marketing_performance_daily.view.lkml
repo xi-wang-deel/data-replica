@@ -22,53 +22,11 @@ view: acquisition_marketing_performance_daily {
 #---DIMENSIONS---#
 ##################
 
-  dimension_group: reporting {
-    type: time
-    timeframes: [date, week, month, quarter, year]
-    convert_tz: no
-    datatype: date
-    sql: ${TABLE}."REPORT_DATE" ;;
-  }
-
   dimension: date_campaign_country_id {
     primary_key: yes
     hidden: yes
     type: string
     sql: ${TABLE}."DATE_CAMPAIGN_COUNTRY_ID" ;;
-  }
-
-  dimension: marketing_program {
-    type: string
-    sql: ${TABLE}."MARKETING_PROGRAM" ;;
-  }
-
-  dimension: marketing_team {
-    type: string
-    sql: ${TABLE}."MARKETING_TEAM" ;;
-  }
-
-  dimension: utm_campaign {
-    type: string
-    sql: ${TABLE}."UTM_CAMPAIGN" ;;
-  }
-
-  dimension: iso_country_code_2 {
-    type: string
-    label: "Country Code"
-    sql: ${TABLE}."ISO_COUNTRY_CODE_2" ;;
-    description: "ISO country code 2 from traffic in platforms and account in Salesforce."
-  }
-
-  dimension: segment {
-    type: string
-    sql: ${TABLE}."SEGMENT" ;;
-    description: "Segment based on Opportunity Owner, Account Owner, or Campaign, depending on the relevant metric."
-  }
-
-  dimension: sub_region {
-    type: string
-    sql: ${TABLE}."SUB_REGION" ;;
-    description: "Sub-region based on Opportunity Owner, Account Owner, or Campaign, depending on the relevant metric."
   }
 
 ##################
@@ -81,6 +39,7 @@ view: acquisition_marketing_performance_daily {
     label: "# Opportunities Closed Won"
     sql: ${TABLE}."NUM_CLOSED_WON" ;;
     description: "The number of new logo opportunities that have closed as won."
+    value_format_name: decimal_1
   }
 
   measure: num_marketing_direct_closed_won {
@@ -89,6 +48,7 @@ view: acquisition_marketing_performance_daily {
     label: "# Opportunities Closed Won - Marketing Direct"
     sql: ${TABLE}."NUM_MARKETING_DIRECT_CLOSED_WON" ;;
     description: "The number of new logo opportunities qualified through direct marketing, that have closed as won."
+    value_format_name: decimal_1
   }
 
   measure: num_marketing_influenced_closed_won {
@@ -97,6 +57,7 @@ view: acquisition_marketing_performance_daily {
     label: "# Opportunities Closed Won - Marketing Influenced"
     sql: ${TABLE}."NUM_MARKETING_INFLUENCED_CLOSED_WON" ;;
     description: "The number of new logo opportunities qualified through marketing influence, that have closed as won."
+    value_format_name: decimal_1
   }
 
   measure: num_sales_qualified {
@@ -105,6 +66,7 @@ view: acquisition_marketing_performance_daily {
     label: "# SQO"
     sql: ${TABLE}."NUM_SALES_QUALIFIED" ;;
     description: "The number of new logo opportunities stamped with sales qualified date."
+    value_format_name: decimal_1
   }
 
   measure: num_marketing_direct_sqo {
@@ -113,6 +75,7 @@ view: acquisition_marketing_performance_daily {
     label: "# SQO - Marketing Direct"
     sql: ${TABLE}."NUM_MARKETING_DIRECT_SQO" ;;
     description: "The number of new logo opportunities qualified through direct marketing and stamped with sales qualified date."
+    value_format_name: decimal_1
   }
 
   measure: num_marketing_influenced_sqo {
@@ -121,6 +84,7 @@ view: acquisition_marketing_performance_daily {
     label: "# SQO - Marketing Influenced"
     sql: ${TABLE}."NUM_MARKETING_INFLUENCED_SQO" ;;
     description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
+    value_format_name: decimal_1
   }
 
 }

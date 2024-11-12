@@ -29,6 +29,11 @@ view: acquisition_marketing_performance_product_daily {
     sql: ${TABLE}."REPORT_DATE" ;;
   }
 
+  dimension: funnel_stage {
+    type: string
+    sql: ${TABLE}."FUNNEL_STAGE" ;;
+  }
+
   dimension: marketing_program {
     type: string
     sql: ${TABLE}."MARKETING_PROGRAM" ;;
@@ -39,6 +44,12 @@ view: acquisition_marketing_performance_product_daily {
     hidden: yes
     type: string
     sql: ${TABLE}."DATE_CAMPAIGN_COUNTRY_PRODUCT_ID" ;;
+  }
+
+  dimension: date_campaign_country_id {
+    hidden: yes
+    type: string
+    sql: ${TABLE}."DATE_CAMPAIGN_COUNTRY_ID" ;;
   }
 
   dimension: marketing_team {
@@ -82,6 +93,8 @@ view: acquisition_marketing_performance_product_daily {
 
   measure: cost {
     type: sum
+    group_label: "Platform Metrics"
+    label: "$ Cost"
     sql: ${TABLE}."COST" ;;
     description: "The total amount spent"
     value_format_name: decimal_1
@@ -89,33 +102,83 @@ view: acquisition_marketing_performance_product_daily {
 
   measure: num_attendees {
     type: sum
+    group_label: "Platform Metrics"
     label: "# Attendees"
     sql: ${TABLE}."NUM_ATTENDEES" ;;
     description: "The number of event attendees."
-    value_format_name: decimal_1
+    value_format_name: decimal_0
   }
 
   measure: num_clicks {
     type: sum
+    group_label: "Platform Metrics"
     label: "# Clicks"
     sql: ${TABLE}."NUM_CLICKS" ;;
-    description: "The total number of clicks."
-    value_format_name: decimal_1
+    description: "The total number of clicks from ad platforms."
+    value_format_name: decimal_0
   }
 
   measure: num_events {
     type: sum
+    group_label: "Platform Metrics"
     label: "# Events"
     sql: ${TABLE}."NUM_EVENTS" ;;
     description: "The number of unique events."
-    value_format_name: decimal_1
+    value_format_name: decimal_0
   }
+
   measure: num_impressions {
     type: sum
+    group_label: "Platform Metrics"
     label: "# Impressions"
     sql: ${TABLE}."NUM_IMPRESSIONS" ;;
-    description: "The total number of impressions."
-    value_format_name: decimal_1
+    description: "The total number of impressions from ad platforms."
+    value_format_name: decimal_0
+  }
+
+  measure: num_platform_engagements {
+    type: sum
+    group_label: "Platform Metrics"
+    label: "# Engagements"
+    sql: ${TABLE}."NUM_PLATFORM_ENGAGEMENTS" ;;
+    description: "The total number of engagements from ad platforms."
+    value_format_name: decimal_0
+  }
+
+  measure: num_platform_conversions {
+    type: sum
+    group_label: "Platform Metrics"
+    label: "# Platform Conversions"
+    sql: ${TABLE}."NUM_PLATFORM_CONVERSIONS" ;;
+    description: "The total number of conversions on ad platform like Calculate conversion, event registrations, form submissions."
+    value_format_name: decimal_0
+  }
+
+  measure: num_platform_video_views {
+    type: sum
+    group_label: "Platform Metrics"
+    label: "# Video Views"
+    sql: ${TABLE}."NUM_PLATFORM_VIDEO_VIEWS" ;;
+    description: "The total number of video views on ad platform."
+    value_format_name: decimal_0
+  }
+
+  measure: num_downloads {
+    type: sum
+    group_label: "Platform Metrics"
+    label: "# Downloads"
+    sql: ${TABLE}."NUM_DOWNLOADS" ;;
+    description: "The total count of gated asset downloads."
+    value_format_name: decimal_0
+  }
+
+  measure: num_sessions {
+    type: sum
+    group_label: "Platform Metrics"
+    label: "# Sessions"
+    sql: ${TABLE}."NUM_SESSIONS" ;;
+    description: "The total number of website sessions."
+    value_format_name: decimal_0
   }
 
   measure: num_closed_won_non_additive {
@@ -177,39 +240,6 @@ view: acquisition_marketing_performance_product_daily {
     description: "The number of new logo opportunities qualified through marketing influence and stamped with sales qualified date."
     value_format_name: decimal_1
   }
-
-## ACCOUNT METRICS TBD ##
-  # measure: num_sales_ready_accounts {
-  #   type: sum
-  #   group_label: "Conversions"
-  #   label: "# Accounts Sales Ready"
-  #   sql: ${TABLE}."NUM_SALES_READY_ACCOUNTS" ;;
-  #   description: "The number of accounts with at least one sales ready contact."
-  # }
-
-  # measure: num_marketing_qualified_accounts {
-  #   type: sum
-  #   group_label: "Conversions"
-  #   label: "# Accounts Marketing Qualified"
-  #   sql: ${TABLE}."NUM_MARKETING_QUALIFIED_ACCOUNTS" ;;
-  #   description: "The number of accounts with at least one marketing qualified contact."
-  # }
-
-  # measure: num_sales_working_accounts {
-  #   type: sum
-  #   group_label: "Conversions"
-  #   label: "# Accounts Sales Working"
-  #   sql: ${TABLE}."NUM_SALES_WORKING_ACCOUNTS" ;;
-  #   description: "The number of accounts with at least one sales working contact."
-  # }
-
-  # measure: num_demo_occurred_accounts {
-  #   type: sum
-  #   group_label: "Conversions"
-  #   label: "# Accounts Demo Occured"
-  #   sql: ${TABLE}."NUM_DEMO_OCCURRED_ACCOUNTS" ;;
-  #   description: "The number of accounts with at least one demo occurred contact."
-  # }
 
   measure: pipeline_mrr_marketing_direct_sqo {
     type: sum
