@@ -275,3 +275,15 @@ The first date on which the employment contract takes effect
 {% docs int_peo_contracts__days_missed_past_72_sla %}
 Number of days (excluding weekends) past the 72-hour SLA from the contract's creation date
 {% enddocs %}
+
+{% docs int_peo_contracts__qle_compliance_doc_status %}
+Status of QLE Compliance Doc Submission
+{% enddocs %}
+
+{% docs int_peo_contracts__qle_compliance_doc_submitted_at %}
+Time of QLE Compliance Doc Submission
+{% enddocs %}
+
+{% docs int_peo_contracts__is_qle_compliance_doc_submitted %}
+Boolean indicating if QLE Compliance Doc has been submitted for the contract
+{% enddocs %}

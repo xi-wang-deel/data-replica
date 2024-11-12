@@ -597,3 +597,15 @@ models:
       - name: days_missed_past_72_sla
         description: |
           {{ doc("int_peo_contracts__days_missed_past_72_sla") }}
+
+      - name: qle_compliance_doc_status
+        description: |
+          {{ doc("int_peo_contracts__qle_compliance_doc_status") }}
+
+      - name: qle_compliance_doc_submitted_at
+        description: |
+          {{ doc("int_peo_contracts__qle_compliance_doc_submitted_at") }}
+
+      - name: is_qle_compliance_doc_submitted
+        description: |
+          {{ doc("int_peo_contracts__is_qle_compliance_doc_submitted") }}

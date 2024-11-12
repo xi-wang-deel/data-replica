@@ -383,6 +383,18 @@ first_payroll as (
 
 ),
 
+qle_docs as (
+
+    select
+        deel_contract_id,
+        status,
+        created_at
+    from {{ ref('stg_deel_peo__peo_file_submissions') }}
+    where contract_requirement_id = 14014
+    qualify row_number() over (partition by deel_contract_id order by created_at desc) = 1
+
+),
+
 final as (
     select
 
@@ -475,6 +487,8 @@ final as (
 
         base_contracts.invited_worker_email as invited_email,
 
+        qle_docs.status as qle_compliance_doc_status,
+
         -- Numerics
         base_contracts.compensation_rate,
         base_contracts.compensation_rate_usd,
@@ -517,6 +531,8 @@ final as (
         peo_documents.has_employee_communication_consent_completed,
 
         coalesce(base_contracts.created_at = first_act.org_first_peo_contract_created_at, false) as is_org_first_peo_contract_created,
+
+        qle_docs.deel_contract_id is not null as is_qle_compliance_doc_submitted,
 
         -- Dates
         base_contracts.birth_date,
@@ -581,7 +597,9 @@ final as (
         le.ru_submitted_timestamp,
         -- TO-DO: Remove coalesce once PEO Payroll logic is fixed (@Joao)
         coalesce(base_contracts.first_payment_at, fp.first_payroll_issued_at) as first_payment_at,
-        base_contracts.last_payment_at
+        base_contracts.last_payment_at,
+
+        qle_docs.created_at as qle_compliance_doc_submitted_at
 
     from
         base_contracts
@@ -593,6 +611,8 @@ final as (
             on base_contracts.deel_contract_id = i9sec2.contract_id
         left join compliance_documents_agg
             on base_contracts.deel_contract_id = compliance_documents_agg.deel_contract_id
+        left join qle_docs
+            on base_contracts.deel_contract_id = qle_docs.deel_contract_id
         left join peo_documents
             on base_contracts.deel_contract_id = peo_documents.deel_contract_id
         left join {{ ref('base_organization') }} as organization
