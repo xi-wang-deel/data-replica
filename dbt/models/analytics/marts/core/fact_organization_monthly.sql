@@ -104,22 +104,6 @@ organization_retention_monthly as (
     {% endif %}
 ),
 
-organization_connectivity_product_metrics_monthly as (
-    select *
-    from {{ ref('int_connectivity_metrics_monthly') }}
-    {% if is_incremental() %}
-    where reporting_month >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
-extra_features_monthly as (
-    select *
-    from {{ ref('int_organization_extra_monthly') }}
-    {% if is_incremental() %}
-      where reporting_month >= '{{ max_date }}' -- noqa
-    {% endif %}
-),
-
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
@@ -130,21 +114,6 @@ final as ( -- join all aggregations together and use date spine to represent all
         acods.region,
         acods.sub_region,
         acods.segment,
-
-        -- Product features
-        efm.has_equity_integration_active_monthly,
-        efm.is_eor_equity_enabled_as_direct_grant_monthly,
-        efm.is_eor_equity_enabled_as_deel_grant_monthly,
-        efm.is_eor_equity_enabled_monthly,
-
-        -- Connectivity metrics
-        ocpmm.has_active_deel_integration,
-        ocpmm.has_active_partner_integration,
-        ocpmm.has_active_api_usage,
-        ocpmm.count_active_deel_integrations,
-        ocpmm.count_active_partner_integrations,
-        ocpmm.count_api_requests,
-        ocpmm.count_webhook_subs,
 
         -- Closed Won, Expected MRR, and Line Item Quantity metrics
         ocwm.opportunities_closed_won,
@@ -188,14 +157,10 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = ocwm.unique_key_w_org
         left join organization_retention_monthly as orm
             on acods.unique_key = orm.unique_key
-        left join extra_features_monthly as efm
-            on acods.unique_key = efm.unique_key
         left join organization_revenue_generating_contracts_monthly as orgcm
             on acods.unique_key = orgcm.unique_key
         left join organization_golden_deel_monthly as ogdm
             on acods.unique_key = ogdm.unique_key
-        left join organization_connectivity_product_metrics_monthly as ocpmm
-            on acods.unique_key = ocpmm.unique_key
 )
 
 select *

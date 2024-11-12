@@ -1,4 +1,4 @@
--- fact_organization_product_monthly
+-- fact_organization_product_monthly.sql
 
 {{
   config(
@@ -136,6 +136,22 @@ organization_closed_won_monthly as (
     group by 1
 ),
 
+organization_connectivity_product_metrics_monthly as (
+    select *
+    from {{ ref('int_connectivity_metrics_monthly') }}
+    {% if is_incremental() %}
+    where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
+extra_features_monthly as (
+    select *
+    from {{ ref('int_organization_extra_monthly') }}
+    {% if is_incremental() %}
+      where reporting_month >= '{{ max_date }}' -- noqa
+    {% endif %}
+),
+
 final as ( -- join all aggregations together and use date spine to represent all days for organization
     select
         acods.unique_key,
@@ -244,7 +260,23 @@ final as ( -- join all aggregations together and use date spine to represent all
         orm.products_churned_end_of_month_after_active_12m_orgs_above_500_usd,
         orm.products_active_12m_orgs_above_500_usd,
         orm.products_churned_in_next_12m_orgs_above_500_usd,
-        orm.products_won_back_in_next_12m_orgs_above_500_usd
+        orm.products_won_back_in_next_12m_orgs_above_500_usd,
+
+        -- Equity feature metrics
+        coalesce(efm.has_equity_integration_active_monthly, false) as has_equity_integration_active_monthly,
+        coalesce(efm.is_eor_equity_enabled_as_direct_grant_monthly, false) as is_eor_equity_enabled_as_direct_grant_monthly,
+        coalesce(efm.is_eor_equity_enabled_as_deel_grant_monthly, false) as is_eor_equity_enabled_as_deel_grant_monthly,
+        coalesce(efm.is_eor_equity_enabled_monthly, false) as is_eor_equity_enabled_monthly,
+
+        -- Connectivity metrics
+        coalesce(ocpmm.has_active_deel_integration, false) as has_active_deel_integration,
+        coalesce(ocpmm.has_active_partner_integration, false) as has_active_partner_integration,
+        coalesce(ocpmm.has_active_api_usage, false) as has_active_api_usage,
+        ocpmm.count_active_deel_integrations,
+        ocpmm.count_active_partner_integrations,
+        ocpmm.count_api_requests,
+        ocpmm.count_webhook_subs
+
     from active_org_date_spine as acods
         left join org_rev_monthly as rc
             on acods.unique_key = rc.unique_key
@@ -266,6 +298,10 @@ final as ( -- join all aggregations together and use date spine to represent all
             on acods.unique_key = ocwm.unique_key_w_org
         left join organization_nps_monthly as onm
             on acods.unique_key = onm.unique_key
+        left join extra_features_monthly as efm
+            on acods.organization_month_key = efm.unique_key
+        left join organization_connectivity_product_metrics_monthly as ocpmm
+            on acods.organization_month_key = ocpmm.unique_key
 )
 
 select *
