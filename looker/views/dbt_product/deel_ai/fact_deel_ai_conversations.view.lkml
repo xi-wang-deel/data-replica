@@ -87,7 +87,7 @@ sql_table_name:
   dimension: conversation_link {
     type: string
     sql: ${TABLE}."CONVERSATION_ID" ;;
-    html: <a href="ttps://wiki.deel.network/a/ai-conversations?conversation={{ value }}" target="_blank"><img src="https://deel-website-media-prod.s3.amazonaws.com/chat_13872841a6.svg" height=16 width=16> {{ value }}</a> ;;
+    html: <a href="https://wiki.deel.network/a/ai-conversations?conversation={{ value }}" target="_blank"><img src="https://deel-website-media-prod.s3.amazonaws.com/chat_13872841a6.svg" height=16 width=16> {{ value }}</a> ;;
     description: "Hyperlink to Deel AI conversation UI "
   }
 
