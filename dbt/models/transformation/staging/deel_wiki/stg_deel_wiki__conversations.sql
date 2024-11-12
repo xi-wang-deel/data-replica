@@ -20,7 +20,7 @@ with final as (
         iff(lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user', 'slack_community_user'), 0, organization_id)::varchar
             as organization_id,
 
-        -- no profile_id before 2024-3-10 in the source, filling in with last non-null value
+        -- no profile_id before 2024-03-10 in the source, filling in with last non-null value
         case
             when profile_id is null then last_value(profile_id ignore nulls) over (partition by user_id order by created_at)::varchar
             else profile_id::varchar
@@ -30,8 +30,11 @@ with final as (
         user_type,
         lower(user_email) as user_email,
         title,
-        nullif(profile_type, 'missing') as profile_type_nullified,
-        last_value(profile_type_nullified ignore nulls) over (partition by user_id order by created_at) as profile_type_filled,
+        nullif(profile_type, 'missing') as profile_type_nullified,  -- returns null if 'missing'
+        case
+            when profile_type_nullified is null then last_value(profile_type_nullified ignore nulls) over (partition by user_id order by created_at)
+            else profile_type
+        end as profile_type_filled,
 
         case
             when
@@ -50,6 +53,7 @@ with final as (
                 lower(user_type) = 'slack_community_user' then 'slack_community_user'
             when lower(user_type) in ('deel_admin', 'deel_slack', 'zapier_user', 'extension_user', 'deel_user') then 'deel_internal'
             when lower(user_type) = 'deel_people_slack' then 'internal_slack_ask_people'
+            when lower(user_type) = 'deel_web' then 'deel_web'
             else 'unknown'
         end as user_category,
 
@@ -80,7 +84,7 @@ with final as (
         created_at::timestamp as created_at
 
     from {{ source('wiki_deel', 'conversations') }}
-    where not _fivetran_deleted
+    where _fivetran_deleted = false
 
 )
 
