@@ -217,6 +217,7 @@ view: revenues {
     group_label: "Core Dimensions"
     type: string
     sql: ${TABLE}."BUSINESS_UNIT" ;;
+    case_sensitive: no
   }
 
   dimension: new_revenue_type {

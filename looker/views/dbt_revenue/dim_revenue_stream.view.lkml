@@ -73,6 +73,7 @@ view: dim_revenue_stream {
   dimension: business_unit {
     type: string
     sql:${TABLE}."BUSINESS_UNIT" ;;
+    case_sensitive: no
   }
 
   dimension: new_revenue_type {
