@@ -2290,7 +2290,8 @@ explore: contractor_wallets {
       dim_profile.company_type,
       dim_profile.country,
       dim_profile.tax_residence_country,
-      dim_profile.email]
+      dim_profile.email,
+      dim_profile.is_auto_withdraw_enabled]
     relationship: one_to_one
   }
 
@@ -2337,6 +2338,28 @@ explore: contractor_wallets {
   join: wallet_transactions {
     view_label: "Contractor Wallet Transactions"
     sql_on: ${contractor_wallets.wallet_id} = ${wallet_transactions.wallet_id} ;;
+    relationship: one_to_many
+  }
+
+  join: contractor_balances {
+    sql_on: ${contractor_balances.profile_id} = ${contractor_wallets.profile_id}
+        and ${contractor_balances.is_current_balance};;
+    fields: [
+      contractor_balances.cumulative_sum_amount_usd,
+      contractor_balances.admin_link_to_profile
+    ]
+    relationship: one_to_one
+  }
+
+  join: payments_method {
+    sql_on: ${payments_method.profile_id} = ${contractor_wallets.profile_id}
+        and ${payments_method.funds_distribution} > 0
+        and ${payments_method.status} = 'APPROVED'
+        and ${payments_method.archived_date} is null;;
+    fields: [
+      payments_method.provider,
+      payments_method.funds_distribution
+    ]
     relationship: one_to_many
   }
 }
