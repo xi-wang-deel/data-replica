@@ -114,6 +114,7 @@ select
     c.invited_contractor_email as onboarding_invited_employee_email,
     onb.cancellation_actioner_email as onboarding_cancellation_actioner_email,
 
+
     case
         when nullif(us_employee_bank_info.data['A/C']::text, '') is not null then 'A/C'
         when nullif(us_employee_bank_info.data['Account numbe']::text, '') is not null then 'Account numbe'
@@ -367,6 +368,7 @@ select
         when nullif(c.data:additionalInfo:TIN::text, '') is not null then c.data:additionalInfo:TIN::text
         when nullif(us_employee_bank_info.data['taxID']::text, '') is not null then us_employee_bank_info.data['taxID']::text
     end as bank_information_tax_id,
+    nullif(strip_null_value(c.data['additionalInfo']['finnishPersonalIdNumber'])::text, '') as finnish_personal_id_number,
 
     us_employee_bank_info.updated_at as bank_info_updated_at
 

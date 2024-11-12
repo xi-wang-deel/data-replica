@@ -310,3 +310,7 @@ Name of the requester on the SOW
 {% docs int_contract_personal_information__gender_clean %}
 Cleaned-up version of gender data
 {% enddocs %}
+
+{% docs int_contract_personal_information__finnish_personal_id_number %}
+Finnish Personal ID Number
+{% enddocs %}

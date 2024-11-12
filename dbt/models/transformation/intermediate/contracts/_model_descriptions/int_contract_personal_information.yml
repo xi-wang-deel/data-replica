@@ -323,3 +323,7 @@ models:
       - name: gender_clean
         description: |
           {{ doc("int_contract_personal_information__gender_clean") }}
+
+      - name: finnish_personal_id_number
+        description: |
+          {{ doc("int_contract_personal_information__finnish_personal_id_number") }}
