@@ -76,6 +76,7 @@ view: dim_gp_employments {
 
   dimension: contract_oid {
     type: string
+    primary_key: yes
     sql: ${TABLE}."CONTRACT_OID" ;;
   }
 

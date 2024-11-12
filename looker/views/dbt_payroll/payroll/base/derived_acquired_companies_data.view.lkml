@@ -48,7 +48,7 @@ view: derived_acquired_companies_data {
     from analytics.payroll.fact_payspace_entity_metrics)
 
     , final_payspace as (
-    select transaction_month
+    select date_trunc('month', transaction_month) as transaction_month
             , 'PaySpace' as company_name
             , null as subsidiary_name
             , alpha_2 as country
