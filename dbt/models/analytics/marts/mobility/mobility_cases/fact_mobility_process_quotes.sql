@@ -51,7 +51,7 @@ final as (
         datediff('minutes', quotes.created_at, coalesce(quotes.processed_at, current_timestamp)) as minutes_to_process
 
     from {{ ref('stg_deel_mobility__process_quotes') }} as quotes
-        left join {{ ref('base_invoices') }} as invoices
+        left join {{ ref('int_child_invoices') }} as invoices
             on quotes.invoice_id = invoices.invoice_id
         left join status_duration
             on quotes.quote_id = status_duration.quote_id
