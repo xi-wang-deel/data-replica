@@ -74,13 +74,6 @@ include: "../views/dbt_product/platform_core/*/fact_legal_entity_calendar_events
 #---EXPLORES---#
 ################
 
-explore: deel_premium {
-  join: client {
-    from: dim_profile
-    relationship: many_to_one
-    sql_on: ${deel_premium.client_profile_id} = ${client.profile_id} ;;
-  }
-}
 
 explore: dim_user {
   label: "Product Users"
