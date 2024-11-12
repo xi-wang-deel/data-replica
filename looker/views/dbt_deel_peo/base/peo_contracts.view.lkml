@@ -1374,4 +1374,31 @@ view: peo_contracts {
     sql: ${TABLE}.first_payment_at ;;
   }
 
+  dimension: is_qle_compliance_doc_submitted {
+    type: yesno
+    group_label: "Flags"
+    description: "Boolean indicating if QLE Compliance Doc has been submitted for the contract"
+    sql: ${TABLE}.is_qle_compliance_doc_submitted ;;
+  }
+
+  dimension: qle_compliance_doc_status {
+    type: yesno
+    group_label: "Status"
+    description: "Status of QLE Compliance Doc Submission"
+    sql: ${TABLE}.qle_compliance_doc_status ;;
+  }
+
+  dimension_group: qle_compliance_doc_submitted_at {
+    type: time
+    timeframes: [
+      date,
+      month,
+      week
+    ]
+    group_label: "QLE Compliance doc submitted at"
+    label: ""
+    description: "Time of QLE Compliance Doc Submission"
+    sql: ${TABLE}.qle_compliance_doc_submitted_at ;;
+  }
+
 }
