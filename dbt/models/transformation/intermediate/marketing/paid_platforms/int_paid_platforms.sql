@@ -106,7 +106,8 @@ aggregated as (
         sum(num_platform_video_views) as num_platform_video_views,
         sum(num_platform_video_views_75) as num_platform_video_views_75,
         sum(num_attendees) as num_attendees,
-        sum(num_events) as num_events
+        sum(num_events) as num_events,
+        sum(num_downloads) as num_downloads
     from unioned
     group by all
 ),

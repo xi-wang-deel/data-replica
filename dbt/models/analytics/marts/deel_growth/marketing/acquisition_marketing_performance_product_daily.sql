@@ -22,9 +22,17 @@ final as (
             c.date_campaign_country_product_id
         ) as date_campaign_country_product_id,
         coalesce(
+            ps.date_campaign_country_id,
+            c.date_campaign_country_id
+        ) as date_campaign_country_id, -- to be used to join on in looker model
+        coalesce(
             ps.traffic_date,
             c.report_date
         ) as report_date,
+        coalesce(
+            ps.funnel_stage,
+            c.funnel_stage
+        ) as funnel_stage,
         coalesce(
             ps.marketing_program,
             c.marketing_program
@@ -54,15 +62,16 @@ final as (
             c.primary_product_code
         ) as primary_product_code,
         ps.cost,
+        ps.num_sessions,
         ps.num_clicks,
         ps.num_impressions,
+        ps.num_platform_engagements,
         ps.num_platform_form_submissions,
+        ps.num_platform_conversions,
+        ps.num_platform_video_views,
         ps.num_attendees,
         ps.num_events,
-        c.num_sales_ready_accounts,
-        c.num_sales_working_accounts,
-        c.num_demo_occurred_accounts,
-        c.num_marketing_qualified_accounts,
+        ps.num_downloads,
         c.num_sales_qualified,
         c.num_marketing_direct_sqo,
         c.num_marketing_influenced_sqo,

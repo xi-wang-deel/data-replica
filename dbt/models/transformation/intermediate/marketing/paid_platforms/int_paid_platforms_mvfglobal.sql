@@ -40,6 +40,7 @@ final as (
         null as num_platform_video_views_75,
         null as num_attendees,
         null as num_events,
+        null as num_downloads,
         {{ dbt_utils.generate_surrogate_key(['traffic_date',
                                     'platform_source',
                                     'platform_medium',

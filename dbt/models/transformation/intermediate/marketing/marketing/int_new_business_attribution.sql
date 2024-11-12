@@ -150,10 +150,10 @@ touchpoints_conversions as (
         top.qualifying_source_category,
         coalesce(oli.business_unit, 'no_business_unit_attributed') as business_unit,
         coalesce(oli.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
-        coalesce(ac.account_owner_sub_region, 'no_account_owner_sub_region_attributed') as account_owner_sub_region,
-        coalesce(ac.account_owner_segment, 'no_account_owner_segment_attributed') as account_owner_segment,
-        coalesce(top.opportunity_owner_sub_region, 'no_opportunity_owner_sub_region_attributed') as opportunity_owner_sub_region,
-        coalesce(top.opportunity_owner_segment, 'no_opportunity_owner_segment_attributed') as opportunity_owner_segment,
+        coalesce(ac.account_owner_sub_region, 'no_sub_region_attributed') as account_owner_sub_region,
+        coalesce(ac.account_owner_segment, 'no_segment_attributed') as account_owner_segment,
+        coalesce(top.opportunity_owner_sub_region, 'no_sub_region_attributed') as opportunity_owner_sub_region,
+        coalesce(top.opportunity_owner_segment, 'no_segment_attributed') as opportunity_owner_segment,
 
         -- Numerics
         ac.accounts_marketing_qualified,

@@ -18,13 +18,16 @@ with campaign_stats as (
     where
         utm_campaign is not null
         and start_date is not null
-        and campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar')
+        and (
+            campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar')
+            or is_download_campaign = true
+        )
 ),
 
 campaign_members as (
     select
         campaign_id,
-        count(campaign_member_id) as num_attendees
+        count(campaign_member_id) as num_campaign_members
     from {{ ref('stg_salesforce_deel__campaign_members') }}
     group by 1
 ),
@@ -38,8 +41,9 @@ aggregated as (
         cs.medium as platform_medium,
         upper(cs.country) as iso_country_code_2,
         coalesce(sum(cs.cost), 0) as cost,
-        coalesce(sum(cm.num_attendees), 0) as num_attendees,
-        count(distinct cs.campaign_id) as num_events
+        coalesce(sum(case when cs.campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar') then cm.num_campaign_members end), 0) as num_attendees,
+        count(distinct case when cs.campaign_type in ('Tradeshow', 'Hosted Event', 'Webinar') then cs.campaign_id end) as num_events,
+        coalesce(sum(case when cs.is_download_campaign = true then cm.num_campaign_members end), 0) as num_downloads
     from campaign_stats as cs
         left join campaign_members as cm on cs.campaign_id = cm.campaign_id
     group by all
@@ -67,6 +71,7 @@ final as (
         null as num_platform_video_views_75,
         num_attendees,
         num_events,
+        num_downloads,
         {{ dbt_utils.generate_surrogate_key(['traffic_date',
                                     'platform_source',
                                     'platform_medium',

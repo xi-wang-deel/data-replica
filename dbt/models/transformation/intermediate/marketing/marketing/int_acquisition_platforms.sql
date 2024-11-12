@@ -7,24 +7,59 @@
   ) }}
 
 with paid_platforms as (
-    select * from {{ ref('int_paid_platforms') }}
+    select
+        * exclude date_campaign_country_id,
+        null as num_sessions
+    from {{ ref('int_paid_platforms') }}
 ),
 
--- get only the programs needed
+website_sessions as (
+    select
+        session_date as traffic_date,
+        null as iso_country_code_2,
+        utm_content as ad_name,
+        null as campaign_name,
+        lower(utm_campaign) as campaign_join_key,
+        lower(utm_source) as platform_source,
+        lower(utm_medium) as platform_medium,
+        null as budget_team,
+        null as campaign_id,
+        null as num_clicks,
+        null as num_impressions,
+        null as cost,
+        null as num_platform_engagements,
+        null as num_platform_form_submissions,
+        null as num_platform_calculate_conversions,
+        null as num_platform_video_views,
+        null as num_platform_video_views_75,
+        null as num_attendees,
+        null as num_events,
+        null as num_downloads,
+        count(session_id) as num_sessions
+    from {{ ref('int_website_sessions') }}
+    group by all
+),
+
+unioned as (
+    select * from paid_platforms
+
+    union all
+
+    select * from website_sessions
+),
+
 acquisition_marketing_programs as (
     select
         utm_medium,
         utm_source,
         campaign_join_key,
+        funnel_stage,
         marketing_program,
         marketing_team,
         company_size,
         primary_product_code,
         business_unit
     from {{ ref('int_marketing_campaigns') }}
-    where
-        marketing_program in
-        ('paid_brand_search', 'paid_social', 'paid_search', 'paid_other', 'listicle_leadbuy_listing', 'prospect_email', 'event')
 ),
 
 countries as (
@@ -40,38 +75,42 @@ countries as (
 */
 with_marketing_programs as (
     select
-        pp.traffic_date,
-        pp.iso_country_code_2,
-        pp.ad_name,
-        pp.campaign_name,
-        pp.campaign_join_key,
-        amp.marketing_program,
-        amp.marketing_team,
-        amp.company_size,
-        amp.primary_product_code,
-        amp.business_unit,
-        max(pp.campaign_id) as campaign_id,
-        sum(pp.num_clicks) as num_clicks,
-        sum(pp.num_impressions) as num_impressions,
-        sum(pp.cost) as cost,
-        sum(pp.num_platform_engagements) as num_platform_engagements,
-        sum(pp.num_platform_form_submissions) as num_platform_form_submissions,
-        sum(pp.num_platform_calculate_conversions) as num_platform_calculate_conversions,
-        sum(pp.num_platform_video_views) as num_platform_video_views,
-        sum(pp.num_platform_video_views_75) as num_platform_video_views_75,
-        sum(pp.num_attendees) as num_attendees,
-        sum(pp.num_events) as num_events
-    from paid_platforms as pp
-        inner join acquisition_marketing_programs
-            as amp on pp.platform_medium = amp.utm_medium
-        and pp.platform_source = amp.utm_source
-        and pp.campaign_join_key = amp.campaign_join_key
+        u.traffic_date,
+        u.iso_country_code_2,
+        u.ad_name,
+        u.campaign_join_key,
+        coalesce(amp.funnel_stage, 'no_funnel_stage_attributed') as funnel_stage,
+        coalesce(amp.marketing_program, 'no_marketing_program_attributed') as marketing_program,
+        coalesce(amp.marketing_team, 'no_marketing_team_attributed') as marketing_team,
+        coalesce(amp.company_size, 'no_segment_attributed') as company_size,
+        coalesce(amp.primary_product_code, 'no_primary_product_attributed') as primary_product_code,
+        coalesce(amp.business_unit, 'no_business_unit_attributed') as business_unit,
+        max(u.campaign_name) as campaign_name,
+        max(u.campaign_id) as campaign_id,
+        sum(u.num_clicks) as num_clicks,
+        sum(u.num_impressions) as num_impressions,
+        sum(u.cost) as cost,
+        sum(u.num_platform_engagements) as num_platform_engagements,
+        sum(u.num_platform_form_submissions) as num_platform_form_submissions,
+        sum(u.num_platform_calculate_conversions) as num_platform_conversions,
+        sum(u.num_platform_video_views) as num_platform_video_views,
+        sum(u.num_platform_video_views_75) as num_platform_video_views_75,
+        sum(u.num_attendees) as num_attendees,
+        sum(u.num_events) as num_events,
+        sum(u.num_downloads) as num_downloads,
+        sum(u.num_sessions) as num_sessions
+    from unioned as u
+        left join acquisition_marketing_programs
+            as amp on u.platform_medium = amp.utm_medium
+        and u.platform_source = amp.utm_source
+        and u.campaign_join_key = amp.campaign_join_key
     group by all
 ),
 
 final as (
     select
         {{ dbt_utils.generate_surrogate_key(['wmp.traffic_date',
+                                    'wmp.funnel_stage',
                                     'wmp.marketing_program',
                                     'wmp.marketing_team',
                                     'wmp.campaign_join_key',
@@ -83,6 +122,7 @@ final as (
                                     ]
                                       ) }} as date_campaign_country_product_id,
         {{ dbt_utils.generate_surrogate_key(['wmp.traffic_date',
+                                    'wmp.funnel_stage',
                                     'wmp.marketing_program',
                                     'wmp.marketing_team',
                                     'wmp.campaign_join_key',
@@ -94,13 +134,14 @@ final as (
                                       ) }} as date_campaign_country_id,
         wmp.traffic_date,
         wmp.iso_country_code_2,
+        wmp.funnel_stage,
         wmp.marketing_program,
         wmp.marketing_team,
         wmp.campaign_name,
         wmp.campaign_join_key,
         wmp.campaign_id,
         wmp.ad_name,
-        c.sub_region as campaign_sub_region,
+        coalesce(c.sub_region, 'no_sub_region_attributed') as campaign_sub_region,
         wmp.company_size,
         wmp.primary_product_code,
         wmp.num_clicks,
@@ -108,11 +149,13 @@ final as (
         wmp.cost,
         wmp.num_platform_engagements,
         wmp.num_platform_form_submissions,
-        wmp.num_platform_calculate_conversions,
+        wmp.num_platform_conversions,
         wmp.num_platform_video_views,
         wmp.num_platform_video_views_75,
         wmp.num_attendees,
-        wmp.num_events
+        wmp.num_events,
+        wmp.num_downloads,
+        wmp.num_sessions
     from with_marketing_programs as wmp
         left join countries as c
             on wmp.iso_country_code_2 = c.alpha_2
