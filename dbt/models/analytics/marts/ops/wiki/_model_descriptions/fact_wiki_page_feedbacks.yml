@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: fact_wiki_page_feedbacks
+    config:
+      group: ops
     description: |
       Data Owner: Analytics Engineering Team
 

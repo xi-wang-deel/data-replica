@@ -8,6 +8,11 @@ sources:
       - name: conversation_content
       - name: page_views
       - name: page_feedbacks
+      - name: page_maintenance_tickets
+      - name: page_maintenance_ticket_status_changes
+      - name: maintenance_cycles
+
+
 
   - name: wiki_public
     database: RAW
@@ -19,6 +24,9 @@ sources:
       - name: tags
       - name: users
       - name: usergroups
+      - name: pagehistory
+      - name: pagehistorytags
+      - name: settings
 
   - name: dbt_machine_learning
     database: transformation

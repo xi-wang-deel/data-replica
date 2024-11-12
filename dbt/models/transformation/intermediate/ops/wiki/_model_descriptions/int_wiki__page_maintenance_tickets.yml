@@ -1,0 +1,145 @@
+version: 2
+models:
+  - name: int_wiki__page_maintenance_tickets
+    config:
+      group: ops
+    description: |
+      Data Owner: Analytics Engineering Team
+
+      This model consolidates maintenance ticket data, page maintenance cycles, and ticket status changes for reporting on the lifecycle and scheduling of maintenance tickets across pages.
+
+    columns:
+      - name: maintenance_ticket_id
+        description: |
+          {{ doc("stg_deel_wiki__page_maintenance_tickets__maintenance_ticket_id") }}
+        data_tests:
+          - unique
+          - not_null
+
+      - name: page_id
+        description: |
+          {{ doc("stg_deel_wiki__page_maintenance_tickets__page_id") }}
+
+      - name: assignee_email
+        description: |
+          {{ doc("stg_deel_wiki__page_maintenance_tickets__assignee_email") }}
+
+      - name: maintenance_ticket_status
+        description: |
+          {{ doc("stg_deel_wiki__page_maintenance_tickets__maintenance_ticket_status") }}
+
+      - name: jira_issue_key
+        description: |
+          {{ doc("stg_deel_wiki__page_maintenance_tickets__jira_issue_key") }}
+
+      - name: jira_issue_url
+        description: |
+          {{ doc("stg_deel_wiki__page_maintenance_tickets__jira_issue_url") }}
+
+      - name: rank_newest
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__rank_newest") }}
+
+      - name: rank_oldest
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__rank_oldest") }}
+
+      - name: cycle_interval_months
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__cycle_interval_months") }}
+
+      - name: is_latest_maintenance_ticket
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__is_latest_maintenance_ticket") }}
+
+      - name: is_overdue
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__is_overdue") }}
+
+      - name: was_overdue
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__was_overdue") }}
+
+      - name: is_open
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__is_open") }}
+
+      - name: was_resolved
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__was_resolved") }}
+
+      - name: was_rejected
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__was_rejected") }}
+
+      - name: was_closed
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__was_closed") }}
+
+      - name: ticket_created_date
+        description: |
+          {{ doc("stg_deel_wiki__page_maintenance_tickets__ticket_created_date") }}
+
+      - name: ticket_due_date
+        description: |
+          {{ doc("stg_deel_wiki__page_maintenance_tickets__ticket_due_date") }}
+
+      - name: previous_maintenance_cycle_date
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__previous_maintenance_cycle_date") }}
+
+      - name: next_maintenance_cycle_date
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__next_maintenance_cycle_date") }}
+
+      - name: ticket_created_at
+        description: |
+          {{ doc("stg_deel_wiki__page_maintenance_tickets__ticket_created_at") }}
+
+      - name: ticket_updated_at
+        description: |
+          {{ doc("stg_deel_wiki__page_maintenance_tickets__ticket_updated_at") }}
+
+      - name: page_created_at
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_created_at") }}
+
+      - name: page_updated_at
+        description: |
+          {{ doc("stg_deel_wiki__pages__page_updated_at") }}
+
+      - name: open_at
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__open_at") }}
+
+      - name: in_progress_at
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__in_progress_at") }}
+
+      - name: reopened_at
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__reopened_at") }}
+
+      - name: resolved_at
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__resolved_at") }}
+
+      - name: rejected_at
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__rejected_at") }}
+
+      - name: closed_at
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__closed_at") }}
+
+      - name: hours_open_to_resolved_status
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__hours_open_to_resolved_status") }}
+
+      - name: actual_cycle_days
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__actual_cycle_days") }}
+
+      - name: days_until_next_cycle
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__days_until_next_cycle") }}

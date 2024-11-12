@@ -50,7 +50,8 @@ with final as (
 
         -- Semi-structured data
         content as page_content,
-        render as page_html_render
+        render as page_html_render,
+        split(page_path, '/') as page_path_array
 
     from {{ source('wiki_public', 'pages') }}
     where _fivetran_deleted = false

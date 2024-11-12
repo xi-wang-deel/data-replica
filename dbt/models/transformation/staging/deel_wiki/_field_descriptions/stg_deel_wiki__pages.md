@@ -103,3 +103,7 @@ Page update timestamp
 {% docs stg_deel_wiki__pages___fivetran_synced %}
 Fivetran sync timestamp
 {% enddocs %}
+
+{% docs stg_deel_wiki__pages__page_path_array %}
+Array for the page html path
+{% enddocs %}

@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: fact_wiki_pages
+    config:
+      group: ops
     description: |
       Data Owner: Analytics Engineering Team
 
@@ -64,6 +66,18 @@ models:
         description: |
           {{ doc("stg_deel_wiki__pages__page_path") }}
 
+      - name: root_folder
+        description: |
+          {{ doc("int_wiki__pages__root_folder") }}
+
+      - name: main_folder
+        description: |
+          {{ doc("int_wiki__pages__main_folder") }}
+
+      - name: sub_folder
+        description: |
+          {{ doc("int_wiki__pages__sub_folder") }}
+
       - name: page_title
         description: |
           {{ doc("stg_deel_wiki__pages__page_title") }}
@@ -115,3 +129,19 @@ models:
       - name: tags_list
         description: |
           {{ doc("stg_deel_wiki__tags__tag") }}  
+
+      - name: days_until_next_maintenance_cycle
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__days_until_next_cycle") }}
+
+      - name: current_maintenance_cycle_date
+        description: |
+          {{ doc("fact_wiki_pages__current_maintenance_cycle_date") }}
+
+      - name: previous_maintenance_cycle_date
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__previous_maintenance_cycle_date") }}
+
+      - name: next_maintenance_cycle_date
+        description: |
+          {{ doc("int_wiki__page_maintenance_tickets__next_maintenance_cycle_date") }}

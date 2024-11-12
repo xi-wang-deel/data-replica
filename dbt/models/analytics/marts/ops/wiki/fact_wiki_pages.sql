@@ -30,6 +30,12 @@ page_tags as (
     group by 1
 ),
 
+wiki_maintenance_tickets as (
+    select *
+    from {{ ref('fact_wiki_maintenance_tickets') }}
+    where is_latest_maintenance_ticket = true
+),
+
 final as (
     select
         -- IDs
@@ -53,9 +59,13 @@ final as (
         pt.tags_list,
 
         p.page_path,
+        p.root_folder,
+        p.main_folder,
+        p.sub_folder,
 
         -- Numerics
         p.total_page_views,
+        mt.days_until_next_cycle as days_until_next_maintenance_cycle,
 
         -- Booleans
         p.is_page_published,
@@ -64,6 +74,9 @@ final as (
         p.is_page_scraping_prevented,
 
         -- Dates
+        mt.ticket_created_at::date as current_maintenance_cycle_date,
+        mt.previous_maintenance_cycle_date,
+        mt.next_maintenance_cycle_date,
 
         -- Timestamps
         p.page_created_at,
@@ -78,7 +91,7 @@ final as (
 
 
 
-    from {{ ref('stg_deel_wiki__pages') }} as p
+    from {{ ref('int_wiki__pages') }} as p
         left join wiki_groups as owner_group
             on p.page_owner_group_id = owner_group.group_id
         left join wiki_users as owners
@@ -91,10 +104,9 @@ final as (
             on p.page_owner_id = deletor.user_id
         left join page_tags as pt
             on p.page_id = pt.page_id
+        left join wiki_maintenance_tickets as mt
+            on p.page_id = mt.page_id
 )
 
 select *
 from final
-where
-    is_page_deleted = false
-    and page_title not in ('Open Deel Home Page', 'Home')
