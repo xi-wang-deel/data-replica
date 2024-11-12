@@ -1,0 +1,129 @@
+version: 2
+
+models:
+  - name: admin_panel_sales_crediting_arr
+    config:
+      group: sales
+    description: |
+      This model is the outbound_integration version of sales_crediting_arr. It keeps the exact same structure as the referenced table.
+      Description: Query for  Sales Crediting ARR values used in commisisons calculation & Deel Admin MySales.
+      Data Owner: Juliano Garcia, GTM Analytics
+      Business Owner: Austin Kiessig
+      Slack Channel ID: U06MAQTMF40
+
+    columns:
+      - name: id
+        description: |
+            {{ doc("rpt_sales_crediting_arr__id") }}
+        data_tests:
+          - unique
+
+      - name: uid
+        description: |
+            {{ doc("rpt_sales_crediting_arr__uid") }}
+        data_tests:
+          - unique
+
+      - name: crediting_month
+        description: |
+            {{ doc("rpt_sales_crediting_arr__crediting_month") }}
+
+      - name: account_id
+        description: |
+            {{ doc("rpt_sales_crediting_arr__account_id") }}
+
+      - name: company_name
+        description: |
+            {{ doc("rpt_sales_crediting_arr__company_name") }}
+
+      - name: credited_owner_id
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_id") }}
+
+      - name: organization_id
+        description: |
+            {{ doc("rpt_sales_crediting_arr__organization_id") }}
+
+      - name: contract_id
+        description: |
+            {{ doc("rpt_sales_crediting_arr__contract_id") }}
+
+      - name: contract_category
+        description: |
+            {{ doc("rpt_sales_crediting_arr__contract_category") }}
+
+      - name: crediting_value_rule
+        description: |
+            {{ doc("rpt_sales_crediting_arr__crediting_value_rule") }}
+
+      - name: revenue_stream_id
+        description: |
+            {{ doc("rpt_sales_crediting_arr__revenue_stream_id") }}
+
+      - name: crediting_window_start
+        description: |
+            {{ doc("rpt_sales_crediting_arr__crediting_window_start") }}
+
+      - name: crediting_window_end
+        description: |
+            {{ doc("rpt_sales_crediting_arr__crediting_window_end") }}
+
+      - name: credit_at
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credit_at") }}
+
+      - name: credited_mrr
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_mrr") }}
+
+      - name: credited_arr
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_arr") }}
+
+      - name: segment
+        description: |
+            {{ doc("rpt_sales_crediting_arr__segment") }}
+
+      - name: region
+        description: |
+            {{ doc("rpt_sales_crediting_arr__region") }}
+
+      - name: sub_region
+        description: |
+            {{ doc("rpt_sales_crediting_arr__sub_region") }}
+
+      - name: credited_owner_team
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_team") }}
+
+      - name: credited_owner_name
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_name") }}
+
+      - name: credited_owner_email
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_email") }}
+
+      - name: credited_owner_manager_sfdc
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_manager_sfdc") }}
+
+      - name: credited_owner_manager_email_deelhr
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_manager_email_deelhr") }}
+
+      - name: credited_owner_job_title
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credited_owner_job_title") }}
+
+      - name: credit_status
+        description: |
+            {{ doc("rpt_sales_crediting_arr__credit_status") }}
+
+      - name: is_window_exception
+        description: |
+            {{ doc("rpt_sales_crediting_arr__is_window_exception") }}
+
+      - name: requested_exception_days
+        description: |
+            {{ doc("rpt_sales_crediting_arr__requested_exception_days") }}
