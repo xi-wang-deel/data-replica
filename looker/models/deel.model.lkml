@@ -683,6 +683,13 @@ explore: fact_payment_requests {
     relationship: many_to_one
     sql_on: ${dim_contracts.organization_id} = ${dim_organization.organization_id} ;;
   }
+  join: dim_legal_entity {
+    from:  dim_legal_entity
+    view_label: "Legal Entity Data"
+    type: left_outer
+    relationship: many_to_one
+    sql_on: ${fact_payment_requests.legal_entity_id} = ${dim_legal_entity.legal_entity_id} ;;
+  }
 }
 
 explore: payment_requests_joined {}
