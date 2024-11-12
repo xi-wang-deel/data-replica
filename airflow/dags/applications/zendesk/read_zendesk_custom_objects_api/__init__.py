@@ -33,6 +33,7 @@ delta_cols = {
     "created_at": "TIMESTAMP_TZ",
     "updated_at": "TIMESTAMP_TZ",
     "external_id": "VARCHAR",
+    "extracted_date": "DATE",
 }
 audit_cols = {
     "_audit_created_date": "TIMESTAMP_TZ",
@@ -109,7 +110,7 @@ def main():
         insert_delta_data(
             db=raw_db,
             table_name=table_name,
-            unique_key="id",
+            unique_key=["id", "extracted_date"],
             role=role,
             warehouse=warehouse,
         )

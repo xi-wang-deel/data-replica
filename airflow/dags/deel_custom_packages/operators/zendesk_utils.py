@@ -2,7 +2,7 @@ import os
 import logging
 from datetime import datetime, timedelta
 from airflow import AirflowException
-from airflow.models import Variable
+from airflow.models import Variable, SkipMixin
 from airflow.models.baseoperator import BaseOperator
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection, get_last_updated_at
 from deel_custom_packages.utils.aws_utils import S3Interface, Secrets, prep_copy_file
@@ -12,7 +12,7 @@ from deel_custom_packages.utils.airflow_utils import make_request, write_dict_cs
 log = logging.getLogger("airflow.task")
 
 
-class ZendeskApiOperator(BaseOperator):
+class ZendeskApiOperator(BaseOperator, SkipMixin):
     _ZENDES_USER = Secrets.get_secret("ZENDES_USER")
     _ZENDES_PSWD = Secrets.get_secret("ZENDESK_PASSWORD")
     AUDIT_TABLE_NAME = "zd_ticket_audit"
@@ -56,7 +56,8 @@ class ZendeskApiOperator(BaseOperator):
             copy_query = self._get_custom_object_records(
                 custom_object="support_root_cause",
                 dataset="zd_support_root_cause_records",
-                date=self.date
+                date=self.date,
+                **context
             )
             return copy_query
 
@@ -308,6 +309,16 @@ class ZendeskApiOperator(BaseOperator):
         return sql_copy
 
     def _get_custom_object_records(self, custom_object: str, dataset: str, date: str, **context):
+        """
+        For this endpoint, we cannot filter the data by date. However, we can sort the data by the updated_at
+        column in descending order (explains the -). For a given date, the team wants records who's updated_at match
+        the day. To achieve this, we oder the data by updated_at desc, then traverse through the results and only
+        process data that meets this criteria.
+        - If the min updated_at in a given page is greater than the desired date, we skip that page and continue
+        - if the min updated_at or max updated_at matches the desired date, we process the page
+        - If the max updated_at is less than the desired date, we stop the API calls.
+        - Additionally, we add a new extracted_date column to store the desired date.
+        """
         updated_at = datetime.fromisoformat(date).date()
         url = f"{self.base_url}/custom_objects/{custom_object}/records"
         params = {
@@ -316,9 +327,10 @@ class ZendeskApiOperator(BaseOperator):
         has_more = True
         merged_data = []
         min_update_date = None
+        max_update_date = None
         while has_more:
             try:
-                log.info(f"getting data from: {url} with params {params}. The min_update_date is: {min_update_date}")
+                log.info(f"getting data from: {url} with params {params}.")
                 results = make_request(
                     url, auth=(self._ZENDES_USER, self._ZENDES_PSWD), params=params
                 )
@@ -326,11 +338,36 @@ class ZendeskApiOperator(BaseOperator):
                 data = results.json()["custom_object_records"]
                 has_more = results.json()["meta"]["has_more"]
                 url = results.json()["links"]["next"]
-                min_update_date = max(
+                min_update_date = min(
                     [datetime.fromisoformat(d["updated_at"].replace("Z", "+00:00")).date() for d in data]
                 ) if data else None
-                has_more = False if min_update_date != updated_at else results.json()["meta"]["has_more"]
-                merged_data += data
+                max_update_date = max(
+                    [datetime.fromisoformat(d["updated_at"].replace("Z", "+00:00")).date() for d in data]
+                ) if data else None
+
+                if min_update_date > updated_at:
+                    log.info(f"No data to process. min updated_at: {min_update_date} and we want data for {updated_at}")
+                    continue
+
+                elif max_update_date == updated_at or min_update_date == updated_at:
+                    log.info(f"The is some data to process on this page because we want data for {updated_at}")
+                    log.info(f"The min updated_at is {min_update_date} and the max updated_at is {max_update_date}")
+                    filtered_data = []
+                    for d in data:
+                        record_date = datetime.fromisoformat(d["updated_at"].replace("Z", "+00:00")).date()
+                        if record_date == updated_at:
+                            d["extracted_date"] = updated_at.isoformat()
+                            filtered_data.append(d)
+
+                        has_more = results.json()["meta"]["has_more"]
+                        merged_data += filtered_data
+                    log.info("page data successfully appended")
+
+                elif max_update_date < updated_at:
+                    log.info(f"No more data to process. We want data for {updated_at}")
+                    log.info(f"The min updated_at is {min_update_date} and the max updated_at is {max_update_date}")
+                    has_more = False
+                    continue
 
             except Exception as e:
                 raise AirflowException(f"Error in Zendesk get custom object records: {e}")
