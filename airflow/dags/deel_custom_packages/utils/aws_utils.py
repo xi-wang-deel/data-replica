@@ -9,7 +9,7 @@ from airflow.models import Variable
 from airflow.providers.amazon.aws.hooks.s3 import S3Hook
 from airflow.providers.amazon.aws.hooks.base_aws import AwsBaseHook
 
-from deel_custom_packages.utils.os.os_utils import OSUtils
+from deel_custom_packages.utils.os_utils import OSUtils
 
 from dotenv import load_dotenv
 

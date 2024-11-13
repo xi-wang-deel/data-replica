@@ -5,6 +5,21 @@ import logging
 log = logging.getLogger(__name__)
 
 
+class OSUtils:
+
+    @classmethod
+    def remove_file(self, path: str) -> None:
+        """
+        Removes temporary files after processing.
+        Args:
+            path: The path to the file to be purged.
+
+        Returns:
+            None
+        """
+        os.remove(path=path)
+
+
 def get_current_folder_path():
     caller_filename = inspect.stack()[1].filename
     caller_folder = os.path.dirname(os.path.abspath(caller_filename))

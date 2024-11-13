@@ -9,7 +9,7 @@ from airflow.utils.decorators import apply_defaults
 from deel_custom_packages.utils.snowflake_utils import snowflake_connection
 from deel_custom_packages.utils.aws_utils import aws_secret
 from airflow.exceptions import AirflowSkipException
-from deel_custom_packages.utils.os.os_utils import OSUtils
+from deel_custom_packages.utils.os_utils import OSUtils
 from deel_custom_packages.utils.slack_utils import slack
 from datetime import datetime
 
