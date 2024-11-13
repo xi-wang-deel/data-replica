@@ -37,7 +37,7 @@
         'Private Medical Insurance', 'Health and Safety Training', '13th/14th Month',
         'Bonus - Other', 'Sign-on Bonus', 'Bonus Payment', 'Taxable allowance - other',
         'Allowance - Other', 'Other Taxes ER', 'ER - Social Security',
-        'Health & Wellness Allowance'
+        'Health & Wellness Allowance', 'Remote Work Allowance', 'Life insurance benefit'
     ]
 -%}
 
@@ -230,7 +230,9 @@ coalescing_transformed_fields as (
         allowance___other,
         other_taxes_er,
         er___social_security,
-        health__wellness_allowance
+        health__wellness_allowance,
+        remote_work_allowance,
+        life_insurance_benefit
 
     from all_transformed_fields
 ),
@@ -277,6 +279,8 @@ final as (
         coalesce(ctf.other_taxes_er, 0) as other_taxes_er,
         coalesce(ctf.er___social_security, 0) as er___social_security,
         coalesce(ctf.health__wellness_allowance, 0) as health__wellness_allowance,
+        coalesce(ctf.remote_work_allowance, 0) as remote_work_allowance,
+        coalesce(ctf.life_insurance_benefit, 0) as life_insurance_benefit,
 
         -- Booleans
 

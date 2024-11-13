@@ -51,6 +51,8 @@ with final as (
         other_taxes_er,
         er___social_security,
         health__wellness_allowance,
+        remote_work_allowance,
+        life_insurance_benefit,
 
         -- Booleans
         -- Dates

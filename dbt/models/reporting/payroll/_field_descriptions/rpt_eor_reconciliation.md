@@ -82,7 +82,7 @@ Invoice component amount. For TOTAL, it is the invoice amount
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__g2n_amount %}
-The amount employer should be invoices for a specific cycle
+The amount employer should be invoiced for payroll component described in the invoices
 {% enddocs %}
 
 {% docs rpt_eor_reconciliation__diff_invoice_g2n %}

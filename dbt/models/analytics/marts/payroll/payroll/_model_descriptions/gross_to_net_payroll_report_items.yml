@@ -155,3 +155,11 @@ models:
       - name: health__wellness_allowance
         description: |
           {{ doc("int_g2n_report_items_flattened___health__wellness_allowance") }}
+
+      - name: remote_work_allowance
+        description: |
+          {{ doc("int_g2n_report_items_flattened___remote_work_allowance") }}
+
+      - name: life_insurance_benefit
+        description: |
+          {{ doc("int_g2n_report_items_flattened___life_insurance_benefit") }}

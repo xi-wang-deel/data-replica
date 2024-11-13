@@ -150,7 +150,9 @@ g2n_regular_cycles as (
         sum(ri.allowance___other) as allowance___other,
         sum(ri.other_taxes_er) as other_taxes_er,
         sum(ri.er___social_security) as er___social_security,
-        sum(ri.health__wellness_allowance) as health__wellness_allowance
+        sum(ri.health__wellness_allowance) as health__wellness_allowance,
+        sum(ri.remote_work_allowance) as remote_work_allowance,
+        sum(ri.life_insurance_benefit) as life_insurance_benefit
 
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
@@ -196,7 +198,9 @@ g2n_off_cycles as (
         sum(ri.allowance___other) as allowance___other,
         sum(ri.other_taxes_er) as other_taxes_er,
         sum(ri.er___social_security) as er___social_security,
-        sum(ri.health__wellness_allowance) as health__wellness_allowance
+        sum(ri.health__wellness_allowance) as health__wellness_allowance,
+        sum(ri.remote_work_allowance) as remote_work_allowance,
+        sum(ri.life_insurance_benefit) as life_insurance_benefit
 
     from {{ ref('gross_to_net_payroll_report_items') }} as ri
         inner join {{ ref('gross_to_net_payroll_reports') }} as r
@@ -291,6 +295,7 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
                     + ig2n.health_and_safety_training
                     + ig2n.eor_ops_vacation_accrual_payout
                     + ig2n.eor_ops_severance_payout
+                    - ig2n.remote_work_allowance -- it is counted inside gross pay
 
             when ig2n.invoice_component_type = 'allowance'
                 then
@@ -327,6 +332,8 @@ reconciliation as ( -- TODO: separate offcycle from regular cycle logic
             when ig2n.invoice_component_type = 'accrued_holiday' then ig2n.eor_ops_vacation_accrual_payout
             when ig2n.invoice_component_type = 'severance' then ig2n.eor_ops_severance_payout
             when ig2n.invoice_component_type = '13th_14th_month_salary' then ig2n._13th_14th_month
+            when ig2n.invoice_component_type = 'life_insurance' then ig2n.life_insurance_benefit
+
             else 0
         end as g2n_amount,
 

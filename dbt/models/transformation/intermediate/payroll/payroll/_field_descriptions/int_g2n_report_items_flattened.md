@@ -158,3 +158,11 @@ One of the health allowance components existent in G2N
 {% docs int_g2n_report_items_flattened__payroll_event_external_id %}
 Reference to payroll event models
 {% enddocs %}
+
+{% docs int_g2n_report_items_flattened___remote_work_allowance %}
+Allowance offered to contracts in specific countries
+{% enddocs %}
+
+{% docs int_g2n_report_items_flattened___life_insurance_benefit %}
+Life insurance benefit
+{% enddocs %}
