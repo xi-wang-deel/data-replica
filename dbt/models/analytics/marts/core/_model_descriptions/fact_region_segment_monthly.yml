@@ -266,3 +266,27 @@ models:
       - name: orgs_won_back_in_next_12m_orgs_above_500_usd
         description: |
           {{ doc("int_retention_organization_monthly__orgs_won_back_in_next_12m_orgs_above_500_usd") }}
+
+      - name: website_sessions
+        description: |
+          {{ doc("int_sessions_daily__website_sessions") }}
+
+      - name: user_sessions
+        description: |
+          {{ doc("int_sessions_daily__user_sessions") }}
+
+      - name: mobile_app_sessions
+        description: |
+          {{ doc("int_sessions_daily__mobile_app_sessions") }}
+
+      - name: demo_booked_sessions
+        description: |
+          {{ doc("int_sessions_daily__demo_booked_sessions") }}
+
+      - name: call_booked_sessions
+        description: |
+          {{ doc("int_sessions_daily__call_booked_sessions") }}
+
+      - name: resource_download_sessions
+        description: |
+          {{ doc("int_sessions_daily__resource_download_sessions") }}

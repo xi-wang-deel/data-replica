@@ -124,7 +124,13 @@ final as (
         gtm.orgs_active_12m_orgs_above_500_usd,
         gtm.orgs_churned_in_next_12m_orgs_above_500_usd,
         gtm.orgs_won_back_in_next_12m_orgs_above_500_usd,
-        gtm.opportunities_new_business_sales_qualified_target
+        gtm.opportunities_new_business_sales_qualified_target,
+        gtm.website_sessions,
+        gtm.user_sessions,
+        gtm.mobile_app_sessions,
+        gtm.demo_booked_sessions,
+        gtm.call_booked_sessions,
+        gtm.resource_download_sessions
 
     from
         date_spine as ds

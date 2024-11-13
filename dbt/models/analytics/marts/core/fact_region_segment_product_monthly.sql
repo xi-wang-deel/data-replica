@@ -210,7 +210,13 @@ final as (
         gtm.expected_mrr_new_business_sales_qualified_target,
         gtm.saas_revenue_target,
         gtm.opportunities_new_business_closed_won_target,
-        gtm.ae_ramped_target
+        gtm.ae_ramped_target,
+        gtm.website_sessions,
+        gtm.user_sessions,
+        gtm.mobile_app_sessions,
+        gtm.demo_booked_sessions,
+        gtm.call_booked_sessions,
+        gtm.resource_download_sessions
     from date_spine as spine
         left join region_gtm_monthly as gtm
             on spine.unique_key = gtm.unique_key

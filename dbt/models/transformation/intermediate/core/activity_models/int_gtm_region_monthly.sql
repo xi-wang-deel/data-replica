@@ -66,6 +66,23 @@ targets as (
     select * from {{ ref('int_targets_region_segment_monthly') }}
 ),
 
+sessions as (
+    select
+        date_trunc(month, event_date) as reporting_month,
+        region,
+        sub_region,
+        account_owner_segment as segment,
+        {{ dbt_utils.generate_surrogate_key(['reporting_month', 'region', 'sub_region', 'segment']) }} as unique_key,
+        sum(website_sessions) as website_sessions,
+        sum(user_sessions) as user_sessions,
+        sum(mobile_app_sessions) as mobile_app_sessions,
+        sum(demo_booked_sessions) as demo_booked_sessions,
+        sum(call_booked_sessions) as call_booked_sessions,
+        sum(resource_download_sessions) as resource_download_sessions
+    from {{ ref('int_sessions_daily') }}
+    group by all
+),
+
 ranges_unioned as (
     select
         region,
@@ -110,6 +127,15 @@ ranges_unioned as (
         min(reporting_month) as start_date,
         max(reporting_month) as end_date
     from targets
+    group by all
+    union all
+    select
+        region,
+        sub_region,
+        segment,
+        min(reporting_month) as start_date,
+        max(reporting_month) as end_date
+    from sessions
     group by all
 ),
 
@@ -185,7 +211,13 @@ final as (
                 oc.opportunities_{{ opportunity_type }}_{{ horseman }}_closed_won,
             {% endfor %}
         {% endfor %}
-        t.opportunities_new_business_sales_qualified_target
+        t.opportunities_new_business_sales_qualified_target,
+        s.website_sessions,
+        s.user_sessions,
+        s.mobile_app_sessions,
+        s.demo_booked_sessions,
+        s.call_booked_sessions,
+        s.resource_download_sessions
 
     from
         date_spine as ds
@@ -199,6 +231,8 @@ final as (
             on ds.unique_key = rc.unique_key
         left join targets as t
             on ds.unique_key = t.unique_key
+        left join sessions as s
+            on ds.unique_key = s.unique_key
 )
 
 select * from final

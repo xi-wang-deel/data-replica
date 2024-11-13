@@ -323,3 +323,27 @@ models:
       - name: saas_revenue_deel_governed_usd
         description: |
           {{ doc("int_contract_revenue_daily__saas_revenue_deel_governed_usd") }}
+
+      - name: website_sessions
+        description: |
+          {{ doc("int_sessions_daily__website_sessions") }}
+
+      - name: user_sessions
+        description: |
+          {{ doc("int_sessions_daily__user_sessions") }}
+
+      - name: mobile_app_sessions
+        description: |
+          {{ doc("int_sessions_daily__mobile_app_sessions") }}
+
+      - name: demo_booked_sessions
+        description: |
+          {{ doc("int_sessions_daily__demo_booked_sessions") }}
+
+      - name: call_booked_sessions
+        description: |
+          {{ doc("int_sessions_daily__call_booked_sessions") }}
+
+      - name: resource_download_sessions
+        description: |
+          {{ doc("int_sessions_daily__resource_download_sessions") }}
