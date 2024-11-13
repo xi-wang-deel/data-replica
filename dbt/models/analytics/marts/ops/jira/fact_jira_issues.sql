@@ -702,6 +702,7 @@ final as (
         issues.customfield_14730_employer_registration_of_a_client_entity,
         issues.number_of_impacted_users,
         issues.customfield_16784_onboarding_escalation_qa_final_score,
+        issues.customfield_10089_satisfaction_rating,
 
         -- Booleans
         issues.is_assignee_account_deactivated,
@@ -794,6 +795,7 @@ final as (
         issues.ec_hrx_due_date,
         issues.ec_effective_date,
         issues.opsf_company_trust_customer_joined_date,
+        issues.customfield_10090_satisfaction_rating_date,
 
         -- Semi-structured data
         issues.stakeholders,

@@ -1330,6 +1330,16 @@ measure: count_cs_dev_tickets {
     description: "Average Number of Comments for the aggregated JIRA Issues"
   }
 
+   measure: avg_satisfaction_rating{
+    label: "Satisfaction (CSAT) Average"
+    group_label: "Satisfaction (CSAT)"
+    type: average
+    value_format: "0.0"
+    sql: ${customfield_10089_satisfaction_rating};;
+    drill_fields: [issue_detail*, customfield_10089_satisfaction_rating]
+    description: "Average CSAT score"
+  }
+
   measure: avg_number_of_escalated_issues_oshd {
     type: average
     precision: 2

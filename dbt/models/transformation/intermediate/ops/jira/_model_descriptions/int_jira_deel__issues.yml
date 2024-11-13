@@ -189,6 +189,14 @@ models:
         description: |
           {{ doc("int_jira_deel_issues__customfield_14542_sop_central_qa_poc") }}
 
+      - name: customfield_10089_satisfaction_rating
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10089_satisfaction_rating") }}
+
+      - name: customfield_10090_satisfaction_rating_date
+        description: |
+          {{ doc("int_jira_deel_issues__customfield_10090_satisfaction_rating_date") }}
+
       - name: first_release_date
         description: |
           {{ doc("int_jira_deel_issues__first_release_date") }}

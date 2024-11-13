@@ -486,6 +486,8 @@ final as ( -- final to combine all CTEs
         aifhf.customfield_14521_sop_tier,
         aifhf.customfield_14534_sop_team_lead,
         aifhf.customfield_14542_sop_central_qa_poc,
+        aifhf.customfield_10089_satisfaction_rating,
+        aifhf.customfield_10090_satisfaction_rating_date,
         ---go_to_market_project
         ijc_fields.first_release_date,
         aifhf.current_release_date,

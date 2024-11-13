@@ -973,6 +973,39 @@ view: fact_jira_issues {
     Business Owner: jaafar.altell@deel.com."
   }
 
+  dimension: customfield_10089_satisfaction_rating {
+    label: "Satisfaction (CSAT) Score"
+    group_label: "Satisfaction (CSAT)"
+    type: number
+    sql: ${TABLE}.customfield_10089_satisfaction_rating ;;
+    description: "OSHD Project: Satisfaction (CSAT)
+    label: Satisfaction (CSAT) -
+    Source: JIRA  -customfield_10089 -
+    Business Owner: juraj.podgajski@deel.com."
+  }
+
+  dimension_group: customfield_10090_satisfaction_rating_date {
+    label: "Satisfaction (CSAT) Submitted"
+    group_label: "Satisfaction (CSAT)"
+    type: time
+    timeframes: [
+      time,
+      hour,
+      hour_of_day,
+      date,
+      day_of_week,
+      week,
+      month,
+      quarter,
+      year
+    ]
+    sql: ${TABLE}.customfield_10090_satisfaction_rating_date ;;
+    description: "OSHD Project: Satisfaction (CSAT) Submitted
+    label: Satisfaction (CSAT) Submitted -
+    Source: JIRA  -customfield_10090 -
+    Business Owner: juraj.podgajski@deel.com."
+  }
+
   dimension: sop_team {
     label: "Team"
     type: string

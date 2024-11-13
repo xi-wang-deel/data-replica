@@ -71,6 +71,20 @@ Source: JIRA  -customfield_14542 -
 Business Owner: jaafar.altell@deel.com.
 {% enddocs %}
 
+{% docs int_jira_deel_issues__customfield_10089_satisfaction_rating %}
+OSHD Project: Satisfaction (CSAT)
+label: Satisfaction (CSAT) - 
+Source: JIRA  -customfield_10089 - 
+Business Owner: juraj.podgajski@deel.com.
+{% enddocs %}
+
+{% docs int_jira_deel_issues__customfield_10090_satisfaction_rating_date %}
+OSHD Project: Satisfaction (CSAT) Submitted
+label: Satisfaction (CSAT) Submitted - 
+Source: JIRA  -customfield_10090 - 
+Business Owner: juraj.podgajski@deel.com.
+{% enddocs %}
+
 {% docs int_jira_deel_issues__first_release_date %}
 GTM First original Release Date - JIRA Project Customfield
 {% enddocs %}
