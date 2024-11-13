@@ -629,3 +629,12 @@
 
   query_path: alert_queries/ops/ltpd_overdue_backlog.sql
   slack_users_column: slack_user_id
+
+- name: payroll_nl_cycles_rejected
+  owner: payroll
+  type: send_query_results
+  schedule_interval: '@hourly'
+  channel: C080KGT9SLB
+  message: |
+    :bell: Here are today’s NL payroll cycle rejections:
+  query_path: alert_queries/payroll_nl_cycles_rejected.sql

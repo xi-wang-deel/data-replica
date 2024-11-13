@@ -20,6 +20,7 @@ with final as (
 
         -- Strings
         status,
+        rejection_reason,
 
         -- Numerics
         version,

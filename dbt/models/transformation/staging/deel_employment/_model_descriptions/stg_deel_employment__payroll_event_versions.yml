@@ -59,3 +59,7 @@ models:
       - name: submitted_at
         description: |
           {{ doc("stg_deel_employment__payroll_event_versions__submitted_at") }}
+      
+      - name: rejection_reason
+        description: |
+          {{ doc("stg_deel_employment__payroll_event_versions__rejection_reason") }}

@@ -49,3 +49,7 @@ Timestamp when payroll cycle gets rejected
 {% docs stg_deel_employment__payroll_event_versions__submitted_at %}
 Timestamp when payroll cycle gets submitted
 {% enddocs %}
+
+{% docs stg_deel_employment__payroll_event_versions__rejection_reason %}
+Reason for the payroll cycle version rejection
+{% enddocs %}
