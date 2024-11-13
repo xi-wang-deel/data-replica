@@ -99,7 +99,7 @@ view: attribution {
               when ${utm_medium} in ('paid-listicle') then 'paid-listicle'
               when ${utm_medium} in ('cpc') and ${utm_source} in ('hrlineup','recruiterslineup') then 'paid-listicle'
               --paid-lead-buy/paid-company-listing
-              when ${utm_medium} in ('paid-lead-buy') then 'paid-lead-buy'
+              when ${utm_medium} in ('paid-lead-buy', 'Paid-Lead-Buy') then 'paid-lead-buy'
               when ${utm_medium} in ('paid-company-listing') then 'paid-company-listing'
               --other_paid
               when ${utm_medium} in ('display','paid-video','podcast') then 'other_paid'
@@ -116,11 +116,13 @@ view: attribution {
               --international
               when ${utm_medium} in ('int-content-synd','int-email','int-event','int-lead-buy','int-partner','int-parner','int-social','int-tradeshow','int-sponsored-newsletter','int-webinar','int-website','mm-content-synd') then 'international'
               when ${utm_medium} in ('event') and ${utm_source} in ('int-event') then 'international'
+              when left(${utm_medium}, 4) = 'int-' then 'international'
               --events
               when ${utm_medium} in ('event') and ${utm_source} in ('Partner','event','partnership','partner') then 'events'
-              when ${utm_medium} in ('deel-hosted-event','hosted-deel-event','tradeshow-attendance-only','tradeshow-sponsorship') then 'events'
-              -- null (no utm_medium/source)
-              when ${utm_medium} is null and ${utm_source} is null then null
+              when ${utm_medium} in ('deel-hosted-event','hosted-deel-event','tradeshow-attendance-only','tradeshow-sponsorship', 'Tradeshow', 'Hosted-Event') then 'events'
+              -- direct
+              when ${utm_medium} is null and ${utm_source} is null then 'direct'
+              when ${utm_medium} in ('direct-referral') then 'direct'
               -- The rest
               else 'non-growth'
             end ;;
